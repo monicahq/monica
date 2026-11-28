@@ -90,16 +90,28 @@ export default (config) => ({
         this.clear();
     },
 
+    // The row listens rather than a stretched link, since Safari does not position against a <tr>.
     rowClick(event, uuid) {
-        const fromKeyboard = event.detail === 0;
-        const opensElsewhere = event.metaKey || event.ctrlKey || event.shiftKey;
+        const link = event.currentTarget.querySelector('a[href]');
+        const onLink = link.contains(event.target);
 
-        if (this.count === 0 || fromKeyboard || opensElsewhere) {
+        if (!onLink && event.target.closest('a, button, input, label')) {
             return;
         }
 
-        event.preventDefault();
-        this.toggle(uuid);
+        const fromKeyboard = event.detail === 0;
+        const opensElsewhere = event.metaKey || event.ctrlKey || event.shiftKey;
+
+        if (this.count > 0 && !fromKeyboard && !opensElsewhere) {
+            event.preventDefault();
+            this.toggle(uuid);
+
+            return;
+        }
+
+        if (!onLink) {
+            link.click();
+        }
     },
 
     changeCategory(category, form) {
