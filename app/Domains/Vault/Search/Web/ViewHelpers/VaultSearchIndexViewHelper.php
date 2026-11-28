@@ -49,7 +49,10 @@ class VaultSearchIndexViewHelper
         /** @var Collection<int, Note> */
         $notes = Note::search($term)
             ->where('vault_id', $vault->id)
-            ->get();
+            ->get()
+            ->load('contact')
+            ->filter(fn (Note $note) => $note->contact !== null)
+            ->values();
 
         return $notes->map(fn (Note $note) => [
             'id' => $note->id,
