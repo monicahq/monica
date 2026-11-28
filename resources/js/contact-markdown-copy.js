@@ -28,7 +28,7 @@ export default ({ url, copied, failed }) => ({
             return response.text();
         });
 
-        this.write(text).then((ok) => {
+        void this.write(text).then((ok) => {
             this.state = ok ? 'copied' : 'failed';
 
             if (ok) {

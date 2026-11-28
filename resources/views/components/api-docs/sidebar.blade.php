@@ -9,11 +9,7 @@
   $entry = 'rounded-md px-2.5 py-1.75 text-[14px] transition-colors duration-(--duration-fast) ease-out focus-ring';
 @endphp
 
-<aside
-  x-data="apiDocsSidebarScroll"
-  @click="remember()" @keydown.enter="remember()"
-  class="hidden w-68 shrink-0 self-start border-r border-hairline px-4 py-6 lg:block"
->
+<aside class="hidden w-68 shrink-0 self-start border-r border-hairline px-4 py-6 lg:block">
   <h2 class="mb-2 ml-2.5 text-2xs font-medium tracking-caption text-muted-soft uppercase">Getting started</h2>
 
   <nav class="mb-6.5 flex flex-col gap-px" aria-label="Getting started">
