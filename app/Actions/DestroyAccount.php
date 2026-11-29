@@ -11,6 +11,7 @@ use App\Models\AccountImport;
 use App\Models\File;
 use App\Models\SupportAttachment;
 use App\Models\User;
+use App\Models\VaultDefaultTemplate;
 use Exception;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\Facades\DB;
@@ -130,7 +131,11 @@ class DestroyAccount
 
     private function destroy(): void
     {
-        $this->account->delete();
+        DB::transaction(function (): void {
+            VaultDefaultTemplate::query()->where('account_id', $this->account->id)->delete();
+
+            $this->account->delete();
+        });
     }
 
     private function disk(): Filesystem

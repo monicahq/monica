@@ -14,11 +14,14 @@ use App\Models\File;
 use App\Models\Log;
 use App\Models\MagicLink;
 use App\Models\Payment;
+use App\Models\StructureVersion;
 use App\Models\SupportAttachment;
 use App\Models\SupportMessage;
 use App\Models\SupportRequest;
+use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
+use App\Models\VaultDefaultTemplate;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -51,6 +54,26 @@ class DestroyAccountTest extends TestCase
         $this->assertModelMissing($emailSent);
         $this->assertModelMissing($magicLink);
         $this->assertModelMissing($apiKey);
+    }
+
+    #[Test]
+    public function it_deletes_an_account_whose_vault_has_a_default_template(): void
+    {
+        $account = Account::factory()->create();
+        $template = Template::factory()->create(['account_id' => $account->id]);
+        $version = StructureVersion::factory()->published()->create(['structure_id' => $template->structure->id]);
+        $vault = Vault::factory()->create(['account_id' => $account->id]);
+        $default = VaultDefaultTemplate::factory()->create([
+            'vault_id' => $vault->id,
+            'structure_version_id' => $version->id,
+        ]);
+
+        new DestroyAccount(account: $account)->execute();
+
+        $this->assertModelMissing($account);
+        $this->assertModelMissing($default);
+        $this->assertModelMissing($version);
+        $this->assertModelMissing($vault);
     }
 
     #[Test]
