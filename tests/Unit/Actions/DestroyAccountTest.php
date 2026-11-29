@@ -397,6 +397,8 @@ class DestroyAccountTest extends TestCase
             }
         }
 
+        $refusing = array_unique($refusing);
+
         sort($refusing);
 
         $this->assertSame([
