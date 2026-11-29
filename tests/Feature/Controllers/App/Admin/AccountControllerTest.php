@@ -8,7 +8,10 @@ use App\Models\Account;
 use App\Models\Administrator;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Exceptions;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\TestCase;
 
 class AccountControllerTest extends TestCase
@@ -167,6 +170,24 @@ class AccountControllerTest extends TestCase
             ]);
 
         $response->assertSessionHasErrors('confirmation');
+        $this->assertModelExists($dwight->account);
+    }
+
+    #[Test]
+    public function it_tells_the_administrator_nothing_was_deleted_when_the_database_refuses(): void
+    {
+        Exceptions::fake();
+
+        $dwight = User::factory()->create(['email' => 'dwight.schrute@dundermifflin.com']);
+        Event::listen('eloquent.deleting: '.Account::class, fn () => throw new RuntimeException('The database went away.'));
+
+        $response = $this->actingAs($this->administrator())
+            ->from(route('admin.accounts.show', ['account' => $dwight->account_id]))
+            ->delete(route('admin.accounts.destroy', ['account' => $dwight->account_id]), [
+                'confirmation' => 'dwight.schrute@dundermifflin.com',
+            ]);
+
+        $response->assertSessionHasErrors(['confirmation' => 'Something went wrong, so nothing was deleted. Please try again in a moment.']);
         $this->assertModelExists($dwight->account);
     }
 

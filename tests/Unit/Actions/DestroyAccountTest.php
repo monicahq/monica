@@ -5,27 +5,46 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\DestroyAccount;
+use App\Exceptions\AccountDeletionFailed;
 use App\Exceptions\ProviderUnreachable;
 use App\Models\Account;
 use App\Models\AccountExport;
 use App\Models\AccountImport;
+use App\Models\Contact;
 use App\Models\EmailSent;
+use App\Models\Entity;
+use App\Models\EntityType;
+use App\Models\FieldValue;
 use App\Models\File;
 use App\Models\Log;
 use App\Models\MagicLink;
+use App\Models\MarketplaceInstallation;
+use App\Models\MarketplaceListing;
+use App\Models\MarketplaceListingVersion;
 use App\Models\Payment;
+use App\Models\RecordSnapshot;
+use App\Models\StructureVersion;
 use App\Models\SupportAttachment;
 use App\Models\SupportMessage;
 use App\Models\SupportRequest;
+use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
+use App\Models\VaultDefaultTemplate;
 use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Filesystem\Filesystem;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
+use Mockery;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\Fixtures\Features\ExampleCapability;
 use Tests\TestCase;
 
@@ -317,5 +336,219 @@ class DestroyAccountTest extends TestCase
 
         $this->assertModelMissing($michael->account);
         $this->assertSame([], $client->requests());
+    }
+
+    #[Test]
+    #[DataProvider('orderTheLinkedContactsAreCreatedIn')]
+    public function it_deletes_an_account_whose_records_point_at_one_another(bool $targetIsCreatedFirst): void
+    {
+        $dwight = User::factory()->create();
+        $records = $this->holdLinkedRecords($dwight->account, $targetIsCreatedFirst);
+
+        new DestroyAccount(account: $dwight->account)->execute();
+
+        $this->assertModelMissing($dwight->account);
+
+        foreach ($records as $record) {
+            $this->assertModelMissing($record);
+        }
+    }
+
+    /** @return array<string, array{bool}> */
+    public static function orderTheLinkedContactsAreCreatedIn(): array
+    {
+        return [
+            'the contact pointed at is created first' => [true],
+            'the contact pointed at is created last' => [false],
+        ];
+    }
+
+    #[Test]
+    public function it_deletes_an_account_whose_marketplace_listing_somebody_else_installed(): void
+    {
+        $dwight = User::factory()->create();
+        $jim = User::factory()->create();
+        $listing = MarketplaceListing::factory()->create(['account_id' => $dwight->account_id]);
+        $version = MarketplaceListingVersion::factory()->approved()->create(['marketplace_listing_id' => $listing->id]);
+        $installation = MarketplaceInstallation::factory()->create([
+            'account_id' => $jim->account_id,
+            'marketplace_listing_version_id' => $version->id,
+        ]);
+
+        new DestroyAccount(account: $dwight->account)->execute();
+
+        $this->assertModelMissing($listing);
+        $this->assertModelMissing($version);
+        $this->assertModelMissing($installation);
+        $this->assertModelExists($jim->account);
+        $this->assertModelExists($installation->installable);
+    }
+
+    #[Test]
+    public function it_knows_every_foreign_key_that_would_refuse_the_deletion(): void
+    {
+        $refusing = [];
+
+        foreach (Schema::getTables() as $table) {
+            foreach (Schema::getForeignKeys($table['name']) as $foreignKey) {
+                if (in_array($foreignKey['on_delete'], ['no action', 'restrict'], true)) {
+                    $refusing[] = $table['name'].'.'.implode(',', $foreignKey['columns']);
+                }
+            }
+        }
+
+        $refusing = array_unique($refusing);
+
+        sort($refusing);
+
+        $this->assertSame([
+            'contacts.structure_version_id',
+            'entities.entity_type_id',
+            'entities.structure_version_id',
+            'field_values.related_contact_id',
+            'field_values.related_entity_id',
+            'marketplace_installations.marketplace_listing_version_id',
+            'marketplace_listings.marketplace_category_id',
+            'record_snapshots.structure_version_id',
+            'vault_default_templates.structure_version_id',
+        ], $refusing);
+    }
+
+    #[Test]
+    public function it_changes_nothing_when_the_database_refuses_the_deletion(): void
+    {
+        Exceptions::fake();
+        Storage::fake('local');
+        config(['session.driver' => 'database']);
+        Feature::discover('Tests\Fixtures\Features', base_path('tests/Fixtures/Features'));
+
+        $dwight = User::factory()->create();
+        $records = $this->holdLinkedRecords($dwight->account);
+        $apiKey = $dwight->createToken('Dundie awards bot')->accessToken;
+        $harvest = File::factory()->create(['account_id' => $dwight->account_id, 'disk' => 'local']);
+        Storage::disk('local')->put($harvest->path, 'beet harvest');
+        DB::table('sessions')->insert([
+            'id' => 'dwight-desktop',
+            'user_id' => $dwight->id,
+            'payload' => '',
+            'last_activity' => now()->timestamp,
+        ]);
+        $dwight->account->features()->activate(ExampleCapability::class);
+        $this->refuseTheAccountDeletion();
+
+        $failure = null;
+
+        try {
+            new DestroyAccount(account: $dwight->account)->execute();
+        } catch (AccountDeletionFailed $exception) {
+            $failure = $exception;
+        }
+
+        $this->assertInstanceOf(AccountDeletionFailed::class, $failure);
+        $this->assertSame('Something went wrong, so nothing was deleted. Please try again in a moment.', $failure->getMessage());
+        $this->assertModelExists($dwight->account);
+        $this->assertModelExists($apiKey);
+        $this->assertModelExists($harvest);
+        Storage::disk('local')->assertExists($harvest->path);
+        $this->assertDatabaseHas('sessions', ['id' => 'dwight-desktop']);
+        $this->assertDatabaseHas('features', ['scope' => Feature::serializeScope($dwight->account)]);
+
+        foreach ($records as $record) {
+            $this->assertModelExists($record);
+        }
+
+        Exceptions::assertReported(fn (RuntimeException $exception): bool => $exception->getMessage() === 'The database went away.');
+    }
+
+    #[Test]
+    public function it_deletes_the_account_on_the_next_attempt_and_asks_stripe_once(): void
+    {
+        Exceptions::fake();
+
+        $client = $this->fakeStripe();
+
+        $michael = User::factory()->create();
+        $this->subscribeAccount($michael->account);
+        $this->refuseTheAccountDeletion();
+
+        try {
+            new DestroyAccount(account: $michael->account)->execute();
+        } catch (AccountDeletionFailed) {
+            Event::forget('eloquent.deleting: '.Account::class);
+        }
+
+        new DestroyAccount(account: $michael->account)->execute();
+
+        $this->assertCount(1, $client->requests('DELETE subscriptions/*'));
+        $this->assertModelMissing($michael->account);
+    }
+
+    #[Test]
+    public function it_reports_a_disk_it_cannot_empty_and_still_empties_the_others(): void
+    {
+        Exceptions::fake();
+        Storage::fake('local');
+
+        $unreachable = Mockery::mock(Filesystem::class);
+        $unreachable->shouldReceive('deleteDirectory')->andThrow(new RuntimeException('The bucket is unreachable.'));
+        Storage::set('bucket', $unreachable);
+
+        $dwight = User::factory()->create();
+        File::factory()->create(['account_id' => $dwight->account_id, 'disk' => 'bucket']);
+        $harvest = File::factory()->create(['account_id' => $dwight->account_id, 'disk' => 'local']);
+        Storage::disk('local')->put($harvest->path, 'beet harvest');
+
+        new DestroyAccount(account: $dwight->account)->execute();
+
+        $this->assertModelMissing($dwight->account);
+        Storage::disk('local')->assertMissing($harvest->path);
+        Exceptions::assertReported(fn (RuntimeException $exception): bool => str_contains($exception->getMessage(), 'from the disk bucket'));
+    }
+
+    #[Test]
+    public function it_does_not_fail_when_the_account_is_already_deleted(): void
+    {
+        $dwight = User::factory()->create();
+
+        new DestroyAccount(account: $dwight->account)->execute();
+        new DestroyAccount(account: $dwight->account)->execute();
+
+        $this->assertModelMissing($dwight->account);
+    }
+
+    private function refuseTheAccountDeletion(): void
+    {
+        Event::listen('eloquent.deleting: '.Account::class, fn () => throw new RuntimeException('The database went away.'));
+    }
+
+    /**
+     * Records the database refuses to orphan, all under one account: two contacts with a relation field
+     * from one to the other, a snapshot, an entity, and a template chosen as the default of the vault,
+     * every one on a template version the account owns.
+     *
+     * @return list<Model>
+     */
+    private function holdLinkedRecords(Account $account, bool $targetIsCreatedFirst = false): array
+    {
+        $vault = Vault::factory()->create(['account_id' => $account->id]);
+        $version = StructureVersion::factory()->published()->create([
+            'structure_id' => Template::factory()->create(['account_id' => $account->id])->structure->id,
+        ]);
+        $placement = ['vault_id' => $vault->id, 'structure_version_id' => $version->id];
+
+        $first = Contact::factory()->create($placement);
+        $second = Contact::factory()->create($placement);
+        [$source, $target] = $targetIsCreatedFirst ? [$second, $first] : [$first, $second];
+
+        return [
+            $vault,
+            $version,
+            $first,
+            $second,
+            FieldValue::factory()->create(['valuable_id' => $source->id, 'related_contact_id' => $target->id]),
+            RecordSnapshot::factory()->create(['snapshotable_id' => $first->id]),
+            Entity::factory()->create([...$placement, 'entity_type_id' => EntityType::factory()->create(['account_id' => $account->id])->id]),
+            VaultDefaultTemplate::factory()->create(['vault_id' => $vault->id, 'structure_version_id' => $version->id]),
+        ];
     }
 }

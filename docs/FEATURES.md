@@ -265,3 +265,6 @@ A chronological list of every feature and improvement shipped during development
 * Field values: A field that is not in the section, or a repeated row carrying a key it does not know, is refused instead of silently ignored, and the row shape is documented for the API and the MCP server.
 * Field values: "I do not know the year" is kept on a date inside a repeated field.
 * Durations: A duration field and the duration of a life event go up to a year, and read in weeks, days, hours and minutes.
+* Account settings: Deleting an account now works whatever it holds, including contacts linked to one another, a template chosen as the default of a vault and a listing somebody else installed.
+* Account settings: A deletion that cannot be completed now changes nothing and tells the person nothing was deleted, for the owner and for an administrator.
+* Account settings: The files of a deleted account are removed from the disk only once the account itself is gone, and a file that stays behind is reported.
