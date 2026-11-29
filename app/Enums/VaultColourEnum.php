@@ -69,6 +69,33 @@ enum VaultColourEnum: string implements Translatable
         };
     }
 
+    /**
+     * The colour faintly laid over the canvas, for a band that carries something of this colour.
+     */
+    public function faintTint(): string
+    {
+        return match ($this) {
+            self::Blue => 'bg-[#3f5fd0]/6',
+            self::Green => 'bg-[#4f8a49]/6',
+            self::Amber => 'bg-[#9a6a24]/6',
+            self::Rust => 'bg-[#9a3f2b]/6',
+            self::Violet => 'bg-[#6b4fa8]/6',
+            self::Teal => 'bg-[#2f7f86]/6',
+            self::Plum => 'bg-[#a8447a]/6',
+            self::Slate => 'bg-[#4a4a52]/6',
+        };
+    }
+
+    public static function faintTintFor(?string $colour): string
+    {
+        return self::tryFrom((string) $colour)?->faintTint() ?? 'bg-card';
+    }
+
+    public static function inkFor(?string $colour): string
+    {
+        return self::tryFrom((string) $colour)?->iconForeground() ?? 'text-muted';
+    }
+
     /** @return array{light: string, dark: string, hue: string, alpha: float} */
     public function measurable(): array
     {

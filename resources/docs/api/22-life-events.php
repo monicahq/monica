@@ -29,6 +29,7 @@ $lifeEvent = [
         'duration_in_minutes' => 60,
         'narrative' => 'Michael insisted on paying, then asked for the receipt.',
         'location' => 'Scranton',
+        'user_was_there' => true,
         'participants' => [
             ['id' => '0d3f9b2e-6a41-4c7d-9e58-2b1a7c4e6f90', 'name' => 'Pam Beesly', 'position' => 0, 'role' => null, 'notes' => null],
             ['id' => 'e5a8c1f3-7b29-4d06-8a4e-5c2d9f1b3a67', 'name' => 'Jim Halpert', 'position' => 1, 'role' => null, 'notes' => null],
@@ -72,6 +73,7 @@ $lifeEventAttributes = [
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'description' => 'How long it lasted, in minutes, or null.'],
     ['name' => 'narrative', 'type' => 'string', 'description' => 'What was written about it, or null.'],
     ['name' => 'location', 'type' => 'string', 'description' => 'Where it happened, or null.'],
+    ['name' => 'user_was_there', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to was there. A life event counts towards the Last in touch date of its participants only when they were and its type updates that date.'],
     ['name' => 'participants', 'type' => 'array', 'description' => 'The contacts who were there, in order. The first is the person the life event is recorded for.'],
     ['name' => 'participants[]', 'type' => 'object', 'description' => 'One contact who was there.'],
     ['name' => 'participants[].id', 'type' => 'uuid', 'description' => 'The id of the contact.'],
@@ -103,6 +105,7 @@ $writeParams = [
     ['name' => 'narrative', 'type' => 'string', 'required' => false, 'description' => 'What happened, up to 65,535 characters.', 'example' => 'Michael insisted on paying, then asked for the receipt.'],
     ['name' => 'location', 'type' => 'string', 'required' => false, 'description' => 'Where it happened, up to 255 characters.', 'example' => 'Scranton'],
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'required' => false, 'description' => 'How long it lasted, from 1 to 525,600 minutes (one year).', 'example' => 60],
+    ['name' => 'user_was_there', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the person the key belongs to was there, rather than told about it. Left out of a new life event, it is true. A life event counts towards the Last in touch date of its participants only when it is true and its type updates that date.', 'example' => true],
     ['name' => 'fields', 'type' => 'object', 'required' => false, 'description' => 'The values of the custom fields its type asks for, keyed by field id. A text field takes a string, a select field the id of its choice, a multiple select field a list of them, a date a year, a month and a day. A repeating group takes a list of repetitions, each holding its id when it already exists and its values keyed by the ids of the fields inside the group. A file field cannot be written here and answers 422.', 'example' => ['412' => 'Chicken parm']],
 ];
 
@@ -227,7 +230,7 @@ return [
             'examplePath' => '/vaults/'.$vaultSlug.'/life-events/'.$lifeEventId,
             'description' => 'Change what a life event says: its type, its date, its text and who was there.',
             'body' => [
-                'An attribute left out keeps its value. The title, the narrative, the location and the duration are cleared by null, and the type, the date and the participants cannot be null. Leave fields out and every custom field value stays as it is. Send fields and it replaces the whole set, so a field missing from it is cleared, and a repetition sent without its id replaces the one it stood for. A sensitive field the key cannot see keeps its value unless it is sent.',
+                'An attribute left out keeps its value. The title, the narrative, the location and the duration are cleared by null, and the type, the date and the participants cannot be null. Whether you were there keeps its value when left out, and changing it works the Last in touch date out again for every participant. Leave fields out and every custom field value stays as it is. Send fields and it replaces the whole set, so a field missing from it is cleared, and a repetition sent without its id replaces the one it stood for. A sensitive field the key cannot see keeps its value unless it is sent.',
                 'The first participant has to stay the person the life event is recorded for, and anything else answers 422. To record it for somebody else, delete it and record it again.',
                 'A life event keeps the version of its type\'s fields it was written with while its type stays the same. Choosing another type moves it to that type\'s fields and lets the old values go.',
             ],

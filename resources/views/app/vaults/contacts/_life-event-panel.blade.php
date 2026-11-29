@@ -2,8 +2,10 @@
 {{-- @var \App\ViewModels\Vaults\LifeEventFormBlock $form --}}
 @php
   $oldType = $form->oldType();
-  $chip = 'focus-ring inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-full border border-hairline bg-canvas px-3 text-sm font-medium text-body hover:bg-hover';
   $row = 'focus-ring-inset flex w-full items-center gap-3 border-b border-hairline px-5 py-2.5 text-left last:border-b-0 hover:bg-hover';
+  $line = 'grid gap-2 border-b border-hairline-soft px-4 py-3.5 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-4';
+  $label = 'text-[13px] font-medium text-ink';
+  $person = 'inline-flex h-7.5 items-center gap-1.5 rounded-full border border-hairline text-[13px] font-medium text-ink';
 @endphp
 
 <div id="life-event-panel" x-show="open" x-cloak class="rounded-lg border border-hairline bg-canvas shadow-panel">
@@ -11,13 +13,12 @@
     <input type="hidden" name="life_event_type_id" x-bind:value="type ? type.id : ''" />
 
     @if ($form->choosesSubject())
-      <input type="hidden" name="contact_id" x-bind:value="subject.id" />
+      <input type="hidden" name="contact_id" x-bind:value="subject ? subject.id : ''" />
     @endif
 
-    <div class="flex flex-wrap items-center gap-3 border-b border-hairline p-5">
+    <div class="flex flex-wrap items-center gap-3 border-b border-hairline p-5" x-show="step !== 'details'">
       <div class="flex min-w-0 flex-col">
         <h3 class="text-card-title text-ink">{{ $form->title() }}</h3>
-        <p class="text-xs text-muted" x-show="step === 'who'" x-cloak>{{ $form->captions()['who'] }}</p>
         <p class="text-xs text-muted" x-show="step === 'pick'">{{ $form->captions()['pick'] }}</p>
         <p class="text-xs text-muted" x-show="step === 'details'" x-cloak>{{ $form->captions()['details'] }}</p>
       </div>
@@ -40,41 +41,7 @@
       </button>
     </div>
 
-    @if ($form->choosesSubject())
-      <div x-show="step === 'who'" x-cloak>
-        <div class="flex flex-col gap-3 p-5">
-          <div class="max-w-90">
-            <x-input
-              type="search"
-              id="life-event-subject-search"
-              size="small"
-              :placeholder="__('Search the people in this vault')"
-              aria-label="{{ __('Search the people in this vault') }}"
-              x-model="subjectQuery"
-              x-on:input.debounce.400ms="searchSubjects()"
-              x-on:keydown.enter.prevent="searchSubjects()"
-              autocomplete="off"
-            />
-          </div>
-
-          <div id="life-event-subjects" x-merge="replace" aria-live="polite" class="dim-when-busy"></div>
-        </div>
-
-        <p class="border-t border-hairline p-5 text-sm text-body">
-          {{ __('Not in this vault yet?') }}
-          <x-link :href="route('contacts.new', $form->vault())" :turbo="true">{{ __('Add somebody first.') }}</x-link>
-        </p>
-      </div>
-    @endif
-
     <div x-show="step === 'pick'">
-      @if ($form->choosesSubject())
-        <p class="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-hairline px-5 py-2.5 text-sm text-body">
-          <span>{!! __('For :name', ['name' => '<strong class="font-medium text-ink" x-text="subject.name">'.e($form->contactName()).'</strong>']) !!}</span>
-          <button type="button" x-on:click="changeSubject()" class="focus-ring rounded-sm font-medium text-link underline decoration-hairline-strong underline-offset-2 hover:decoration-ink">{{ __('Change') }}</button>
-        </p>
-      @endif
-
       <div x-show="changing" x-cloak class="flex items-start gap-2.5 border-b border-hairline p-5 text-sm text-body">
         <span class="pt-0.5 text-muted" aria-hidden="true"><x-icon name="info" :size="15" /></span>
         <p><span x-text="copy.keep"></span> <span x-text="dropNote"></span></p>
@@ -164,57 +131,89 @@
     </div>
 
     <div x-show="step === 'details'" x-cloak>
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-hairline p-5">
-        <div class="flex min-w-0 items-center gap-3">
-          @foreach ($form->categories() as $category)
-            @foreach ($category['types'] as $type)
-              <x-section-mark :icon="$type['icon']" :colour="$type['colour']" :size="32" x-show="type && type.id === {{ $type['id'] }}" x-cloak />
-            @endforeach
+      <div class="flex items-center gap-3 rounded-t-[7px] border-b border-hairline p-4" x-bind:class="type ? type.faintTint : ''">
+        @foreach ($form->categories() as $category)
+          @foreach ($category['types'] as $type)
+            <x-section-mark :icon="$type['icon']" :colour="$type['colour']" :size="36" x-show="type && type.id === {{ $type['id'] }}" x-cloak />
           @endforeach
+        @endforeach
 
-          <p class="flex min-w-0 flex-col">
-            <span class="text-xs text-muted" x-text="type ? type.categoryName : ''"></span>
-            <span class="font-medium text-ink" x-text="type ? type.name : ''"></span>
-          </p>
+        <div class="flex min-w-0 flex-1 flex-col">
+          <span class="text-[12.5px] font-medium" x-bind:class="type ? type.ink : ''" x-text="type ? type.categoryName : ''"></span>
+          <h3 class="text-[15px] font-semibold tracking-[-0.01em] text-ink" x-text="type ? type.name : ''"></h3>
         </div>
 
         <x-button.secondary type="button" size="small" x-on:click="changeType($el)">{{ __('Change type') }}</x-button.secondary>
       </div>
 
-      <div class="flex flex-col gap-5 p-5">
-        @if ($errors->hasAny(['life_event_type_id', 'participants', 'participants.*', 'fields']))
+      @if ($errors->hasAny(['life_event_type_id', 'participants', 'participants.*', 'fields']))
+        <div class="border-b border-hairline-soft px-4 py-3.5">
           <x-notice tone="danger">
             {{ $errors->first('life_event_type_id') ?: $errors->first('participants') ?: $errors->first('participants.*') ?: $errors->first('fields') }}
           </x-notice>
-        @endif
+        </div>
+      @endif
 
-        <div class="flex flex-wrap items-start gap-x-12 gap-y-7">
-          <div class="w-60 max-w-full shrink-0">
-            <x-input
-              type="date"
-              id="life-event-date"
-              name="happened_on"
-              :label="__('When did it happen')"
-              x-model="date"
-              :error="$errors->get('happened_on')"
-            />
+      <div class="flex flex-col">
+        <div class="{{ $line }} sm:items-center">
+          <label for="life-event-date" class="{{ $label }}">{{ __('When') }}</label>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex h-9 max-w-60 items-center gap-2 rounded-md border bg-input px-3 text-[13.5px] focus-within:border-focus focus-within:ring-[3px] focus-within:ring-focus-ring/20 {{ $errors->has('happened_on') ? 'border-error' : 'border-hairline-strong' }}">
+              <span class="text-muted" aria-hidden="true"><x-icon name="calendar" :size="15" /></span>
+              <input
+                type="date"
+                id="life-event-date"
+                name="happened_on"
+                x-model="date"
+                class="min-w-0 flex-1 bg-transparent text-ink outline-none"
+                @if ($errors->has('happened_on')) aria-invalid="true" aria-describedby="life-event-date-error" @endif
+              />
+              <span x-show="date === today" class="text-[12.5px] text-muted">{{ __('Today') }}</span>
+            </div>
+
+            <x-error id="life-event-date-error" :messages="$errors->get('happened_on')" />
           </div>
+        </div>
 
-          <div class="flex min-w-0 flex-1 flex-col gap-1.5">
-            <span class="text-label text-ink">{{ __('Who was there') }}</span>
+        <div class="{{ $line }} items-center transition-colors duration-(--duration-slow) ease-[cubic-bezier(0.22,1,0.36,1)]" x-bind:class="userWasThere ? 'bg-success-tint' : ''">
+          <span class="flex items-center gap-1.5">
+            <label for="user-was-there" class="flex items-center gap-2 {{ $label }}">
+              <span class="size-2 rounded-full bg-success" aria-hidden="true"></span>
+              {{ __('I was there') }}
+            </label>
 
+            <x-help
+              :label="__('Help about “I was there”')"
+              :title="__('What does “I was there” change?')"
+              guide="customise.life-event-types#last-in-touch"
+            >{{ __('Only a life event you were there for moves Last in touch on the pages of the people in it, and only when its type says so. Leave it off for something you were told about.') }}</x-help>
+          </span>
+
+          <label for="user-was-there" class="flex w-fit cursor-pointer items-center gap-3">
+            <x-switch id="user-was-there" name="user_was_there" size="small" tone="success" :checked="$form->userWasThere()" x-model="userWasThere" />
+            <span aria-hidden="true" class="text-[13.5px] font-medium" x-bind:class="userWasThere ? 'text-success' : 'text-body'" x-text="presenceLine"></span>
+          </label>
+        </div>
+
+        <div class="{{ $line }}">
+          <span class="{{ $label }} sm:pt-1.5">{{ __('Who else was there') }}</span>
+
+          <div class="flex flex-col gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              @if ($form->choosesSubject())
-                <span class="inline-flex h-8 items-center rounded-full border border-hairline bg-canvas px-3 text-sm font-medium text-body" x-text="subject.name">{{ $form->contactName() }}</span>
-              @else
-                <span class="inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline bg-canvas pr-3 pl-1 text-sm font-medium text-body">
-                  <x-contact-avatar :name="$form->contactName()" :size="24" />
-                  {{ $form->contactName() }}
-                </span>
-              @endif
+              <span class="{{ $person }} pl-1 {{ $form->choosesSubject() ? 'pr-1' : 'pr-2.5' }}" x-show="subject">
+                <span class="flex size-5.5 items-center justify-center rounded-full bg-hover text-[11px] font-semibold text-ink" aria-hidden="true" x-text="subject ? subject.name.charAt(0) : ''">{{ mb_substr($form->contactName(), 0, 1) }}</span>
+                <span x-text="subject ? subject.name : ''">{{ $form->contactName() }}</span>
+
+                @if ($form->choosesSubject())
+                  <button type="button" x-on:click="removeSubject()" x-bind:aria-label="subject ? copy.remove.replace(':name', subject.name) : ''" class="focus-ring flex size-6 items-center justify-center rounded-full text-muted hover:bg-hover hover:text-ink">
+                    <x-icon name="close" :size="14" />
+                  </button>
+                @endif
+              </span>
 
               <template x-for="person in people" x-bind:key="person.id">
-                <span class="inline-flex h-8 items-center gap-1.5 rounded-full border border-hairline bg-canvas pr-1 pl-3 text-sm font-medium text-body">
+                <span class="{{ $person }} pr-1 pl-2.5">
                   <input type="hidden" name="participants[]" x-bind:value="person.id" />
                   <span x-text="person.name"></span>
                   <button type="button" x-on:click="remove(person.id)" x-bind:aria-label="copy.remove.replace(':name', person.name)" class="focus-ring flex size-6 items-center justify-center rounded-full text-muted hover:bg-hover hover:text-ink">
@@ -223,13 +222,11 @@
                 </span>
               </template>
 
-              <button type="button" x-show="! adding" x-on:click="startAdding()" class="{{ $chip }}">
-                <x-icon name="plus" :size="15" />
+              <button type="button" x-show="! adding" x-on:click="startAdding()" class="focus-ring inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-hairline-strong px-3 text-[13px] font-medium text-body hover:bg-hover hover:text-ink">
+                <x-icon name="plus" :size="14" />
                 {{ __('Add someone') }}
               </button>
             </div>
-
-            <p class="text-xs text-muted">{{ __('It shows on the timeline of everyone listed.') }}</p>
 
             <div x-show="adding" x-cloak class="flex max-w-90 flex-col gap-1.5">
               <div class="flex gap-2">
@@ -253,66 +250,77 @@
           </div>
         </div>
 
-        <div class="flex flex-col gap-3.5">
-          <div class="flex flex-col gap-0.5">
-            <span class="text-label text-ink">{{ __('Details') }}</span>
-            <span class="text-xs text-muted">{{ __('Optional. Add only what you want to remember.') }}</span>
-          </div>
+        @foreach ($form->pieces() as $piece => $copy)
+          <fieldset
+            data-piece="{{ $piece }}"
+            x-show="isOpen('{{ $piece }}')"
+            x-bind:disabled="! isOpen('{{ $piece }}')"
+            x-cloak
+            class="{{ $line }} transition-colors duration-(--duration-slow) ease-[cubic-bezier(0.22,1,0.36,1)]"
+            x-bind:class="flashing === '{{ $piece }}' ? 'bg-card' : ''"
+          >
+            <span class="flex flex-col gap-0.5 sm:pt-2">
+              <label for="life-event-{{ $piece }}" class="{{ $label }}">{{ $copy['label'] }}</label>
 
-          @foreach ([
-            'title' => __('Summary'),
-            'narrative' => __('Description'),
-            'location' => __('Place'),
-            'duration_in_minutes' => __('Duration in minutes'),
-          ] as $piece => $label)
-            <fieldset x-show="isOpen('{{ $piece }}')" x-bind:disabled="! isOpen('{{ $piece }}')" x-cloak class="relative">
-              @if ($piece === 'narrative')
-                <x-textarea id="life-event-narrative" name="narrative" :label="$label" :value="$form->pieceValue('narrative')" :placeholder="__('Anything worth remembering')" :error="$errors->get('narrative')" />
-              @elseif ($piece === 'duration_in_minutes')
-                <div class="max-w-50">
-                  <x-input type="number" id="life-event-duration" name="duration_in_minutes" :label="$label" :value="$form->pieceValue('duration_in_minutes')" min="1" :max="\App\Helpers\Duration::LONGEST_IN_MINUTES" :error="$errors->get('duration_in_minutes')" />
-                </div>
-              @else
-                <x-input
-                  :id="'life-event-'.$piece"
-                  :name="$piece"
-                  :label="$label"
-                  :value="$form->pieceValue($piece)"
-                  :placeholder="$piece === 'title' ? __('One line, as it would read on the timeline') : __('A town, an address, a venue')"
-                  :error="$errors->get($piece)"
-                />
+              @if ($copy['hint'])
+                <span id="life-event-{{ $piece }}-hint" class="text-[12.5px] text-muted">{{ $copy['hint'] }}</span>
               @endif
+            </span>
 
-              <button type="button" x-on:click="closePiece('{{ $piece }}')" aria-label="{{ __('Remove :name', ['name' => $label]) }}" class="focus-ring absolute top-0 right-0 rounded-sm text-xs font-medium text-muted hover:text-ink hover:underline">{{ __('Remove') }}</button>
-            </fieldset>
-          @endforeach
+            <div class="flex items-start gap-2">
+              <div class="flex min-w-0 flex-1 flex-col gap-1.5">
+                @if ($piece === 'narrative')
+                  <x-textarea id="life-event-narrative" name="narrative" :value="$form->pieceValue('narrative')" :placeholder="__('Anything worth remembering')" :error="$errors->get('narrative')" />
+                @elseif ($piece === 'duration_in_minutes')
+                  <div class="flex items-center gap-2">
+                    <div class="w-18">
+                      <x-input type="number" id="life-event-duration_in_minutes" name="" inputmode="numeric" min="1" x-model="durationAmount" :error="$errors->get('duration_in_minutes')" />
+                    </div>
 
-          @include('app.vaults.contacts._life-event-fields', [
-            'lifeEventType' => $oldType,
-            'fields' => $oldType ? $form->fieldsOf($oldType) : [],
-            'vault' => $form->vault(),
-          ])
+                    <input type="hidden" name="duration_in_minutes" x-bind:value="durationInMinutes" />
 
-          <div class="flex flex-wrap gap-2">
-            @foreach ([
-              'title' => __('Summary'),
-              'narrative' => __('Description'),
-              'location' => __('Place'),
-              'duration_in_minutes' => __('Duration'),
-            ] as $piece => $label)
-              <button type="button" x-show="! isOpen('{{ $piece }}')" x-on:click="openPiece('{{ $piece }}')" class="{{ $chip }}">
-                <x-icon name="plus" :size="15" />
-                {{ $label }}
-              </button>
-            @endforeach
-          </div>
-        </div>
+                    <fieldset class="flex gap-0.5 rounded-md border border-hairline bg-card p-0.5">
+                      <legend class="sr-only">{{ __('Unit of the duration') }}</legend>
+
+                      @foreach (['minutes' => __('minutes'), 'hours' => __('hours')] as $unit => $unitLabel)
+                        <label class="flex h-7 cursor-pointer items-center rounded-sm border border-transparent px-2.5 text-[13px] font-medium text-muted has-checked:border-primary has-checked:bg-primary has-checked:text-on-primary has-focus-visible:ring-[3px] has-focus-visible:ring-focus-ring/45">
+                          <input type="radio" class="sr-only" name="duration_unit" value="{{ $unit }}" x-model="durationUnit" />
+                          {{ $unitLabel }}
+                        </label>
+                      @endforeach
+                    </fieldset>
+                  </div>
+                @else
+                  <x-input
+                    :id="'life-event-'.$piece"
+                    :name="$piece"
+                    :value="$form->pieceValue($piece)"
+                    :placeholder="$piece === 'title' ? __('One line, as it would read on the timeline') : __('A town, an address, a venue')"
+                    :error="$errors->get($piece)"
+                    :aria-describedby="$copy['hint'] && ! $errors->has($piece) ? 'life-event-'.$piece.'-hint' : null"
+                  />
+                @endif
+              </div>
+
+              <x-button.ghost type="button" size="small" x-on:click="closePiece('{{ $piece }}')" aria-label="{{ __('Remove :name', ['name' => $copy['label']]) }}" class="mt-0.5">
+                <x-icon name="close" :size="14" />
+              </x-button.ghost>
+            </div>
+          </fieldset>
+        @endforeach
+
+        @include('app.vaults.contacts._life-event-fields', [
+          'lifeEventType' => $oldType,
+          'fields' => $oldType ? $form->fieldsOf($oldType) : [],
+          'vault' => $form->vault(),
+          'pieces' => $form->pieces(),
+        ])
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-b-[7px] border-t border-hairline bg-card px-4 py-3">
         <x-button.secondary type="button" x-on:click="cancel($el)">{{ __('Cancel') }}</x-button.secondary>
 
-        <x-button x-bind:disabled="! date">
+        <x-button x-bind:disabled="! date || ! subject">
           @unless ($form->isEditing())
             <x-slot:icon><x-icon name="plus" :size="16" /></x-slot:icon>
           @endunless

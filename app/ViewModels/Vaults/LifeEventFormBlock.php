@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
+use App\Enums\VaultColourEnum;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValue;
@@ -61,12 +62,12 @@ class LifeEventFormBlock
         return $this->isEditing() ? __('Edit life event') : __('Add a life event');
     }
 
-    /** @return array{who: string, pick: string, details: string} */
+    /** @return array{pick: string, details: string} */
     public function captions(): array
     {
         return $this->isEditing()
-            ? ['who' => '', 'pick' => __('Choose a different type'), 'details' => __('Change anything, then save')]
-            : ['who' => __('Choose who it happened to'), 'pick' => __('Step 1 of 2 · Choose what happened'), 'details' => __('Step 2 of 2 · Fill in the details')];
+            ? ['pick' => __('Choose a different type'), 'details' => __('Change anything, then save')]
+            : ['pick' => __('Step 1 of 2 · Choose what happened'), 'details' => __('Step 2 of 2 · Fill in the details')];
     }
 
     public function submitLabel(): string
@@ -106,7 +107,7 @@ class LifeEventFormBlock
         return $value === null ? null : (string) $value;
     }
 
-    /** @return array<int, array{id: int, name: string, typeCount: int, types: array<int, array{id: int, name: string, categoryName: string, icon: string, fieldCountLabel: string, fieldsUrl: string}>}> */
+    /** @return array<int, array{id: int, name: string, typeCount: int, types: array<int, array{id: int, name: string, categoryName: string, icon: string, colour: ?string, fieldCountLabel: string, fieldsUrl: string}>}> */
     public function categories(): array
     {
         return once(fn (): array => LifeEventCategory::query()
@@ -191,27 +192,68 @@ class LifeEventFormBlock
     }
 
     /**
-     * Who the life event is recorded for: the person chosen before the form
-     * came back refused, else the contact the block is built on.
+     * Who the life event is recorded for: the contact the block is built on,
+     * or, where the reader picks, the person chosen before the form came back
+     * refused, and nobody until then.
      */
-    public function subject(): Contact
+    public function subject(): ?Contact
     {
-        return once(function (): Contact {
+        return once(function (): ?Contact {
+            if (! $this->choosesSubject) {
+                return $this->contact;
+            }
+
             $id = old('contact_id');
 
-            if (! $this->choosesSubject || ! is_numeric($id)) {
-                return $this->contact;
+            if (! is_numeric($id)) {
+                return null;
             }
 
             return Contact::query()
                 ->where('vault_id', $this->vault->id)
-                ->find((int) $id) ?? $this->contact;
+                ->find((int) $id);
         });
     }
 
     public function contactName(): string
     {
-        return $this->subject()->first_name ?? $this->subject()->name;
+        $subject = $this->subject();
+
+        if (! $subject instanceof Contact) {
+            return '';
+        }
+
+        return $subject->first_name ?? $subject->name;
+    }
+
+    /**
+     * Whether the switch saying the user was there starts on: what was sent
+     * a moment ago when the form came back refused, else what is stored, and
+     * off for a new life event.
+     */
+    public function userWasThere(): bool
+    {
+        if (old('life_event_type_id') !== null) {
+            return (bool) old('user_was_there');
+        }
+
+        return $this->lifeEvent->user_was_there ?? false;
+    }
+
+    /**
+     * The details every life event can carry, each with its label and the
+     * line under it, in the order the form offers them.
+     *
+     * @return array<string, array{label: string, hint: string|null}>
+     */
+    public function pieces(): array
+    {
+        return [
+            'title' => ['label' => __('Summary'), 'hint' => __('The title on the timeline')],
+            'narrative' => ['label' => __('Description'), 'hint' => null],
+            'location' => ['label' => __('Place'), 'hint' => null],
+            'duration_in_minutes' => ['label' => __('Duration'), 'hint' => null],
+        ];
     }
 
     public function vault(): Vault
@@ -252,7 +294,7 @@ class LifeEventFormBlock
 
         return Contact::query()
             ->where('vault_id', $this->vault->id)
-            ->whereKeyNot($this->subject()->id)
+            ->whereKeyNot($this->subject()->id ?? 0)
             ->whereIn('id', $ids)
             ->get()
             ->sortBy(fn (Contact $contact): int|false => array_search($contact->id, array_values($ids)))
@@ -306,13 +348,23 @@ class LifeEventFormBlock
                 'id' => $oldType->id,
                 'name' => $oldType->name,
                 'categoryName' => $oldType->lifeEventCategory->name,
+                'faintTint' => VaultColourEnum::faintTintFor($oldType->colour),
+                'ink' => VaultColourEnum::inkFor($oldType->colour),
             ] : null,
-            'subject' => ['id' => $this->subject()->id, 'name' => $this->contactName()],
+            'subject' => $this->subject() instanceof Contact ? ['id' => $this->subject()->id, 'name' => $this->contactName()] : null,
+            'userWasThere' => $this->userWasThere(),
+            'duration' => $this->duration(),
             'people' => $this->oldParticipants(),
             'date' => (string) old('happened_on', $defaultDate),
             'today' => $this->today(),
             'types' => collect($categories)->flatMap(fn (array $category): array => $category['types'])
-                ->map(fn (array $type): array => ['id' => $type['id'], 'name' => $type['name'], 'categoryName' => $type['categoryName']])
+                ->map(fn (array $type): array => [
+                    'id' => $type['id'],
+                    'name' => $type['name'],
+                    'categoryName' => $type['categoryName'],
+                    'faintTint' => VaultColourEnum::faintTintFor($type['colour']),
+                    'ink' => VaultColourEnum::inkFor($type['colour']),
+                ])
                 ->values()
                 ->all(),
             'openPieces' => [
@@ -335,8 +387,31 @@ class LifeEventFormBlock
                 'drop' => __('If the new type does not ask for :fields, what you wrote there is dropped.'),
                 'or' => __(' or '),
                 'remove' => __('Remove :name'),
+                'tookPart' => __('Yes, I took part in this :type'),
+                'toldAbout' => __('No, someone told me about it'),
             ],
         ];
+    }
+
+    /**
+     * How long it lasted, as the reader sees it: in hours when the minutes
+     * make whole hours, in minutes otherwise, and in hours for nothing yet.
+     *
+     * @return array{unit: string, amount: string}
+     */
+    private function duration(): array
+    {
+        $minutes = $this->pieceValue('duration_in_minutes');
+
+        if ($minutes === null || ! is_numeric($minutes)) {
+            return ['unit' => 'hours', 'amount' => ''];
+        }
+
+        if ((int) $minutes % 60 === 0) {
+            return ['unit' => 'hours', 'amount' => (string) intdiv((int) $minutes, 60)];
+        }
+
+        return ['unit' => 'minutes', 'amount' => (string) (int) $minutes];
     }
 
     /** @return array{id: int, name: string, categoryName: string, icon: string, colour: ?string, fieldCountLabel: string, fieldsUrl: string} */
@@ -387,6 +462,10 @@ class LifeEventFormBlock
 
         if ($old === null || $column === null || $field->type->holdsAFile() || $field->type->isRepeater()) {
             return null;
+        }
+
+        if ($column === 'value_list_item_id') {
+            return new FieldValue([$column => is_numeric($old) ? (int) $old : null]);
         }
 
         return new FieldValue([$column => $old]);

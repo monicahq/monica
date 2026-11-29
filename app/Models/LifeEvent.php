@@ -46,6 +46,10 @@ use Override;
  * A life event recorded on a group page belongs to that group as well, which is what puts it in the
  * group's shared history. Its participants are still the people who were there.
  *
+ * It also records whether the user was there. Being told about an argument between two contacts is
+ * not seeing them, so a life event counts towards their Last in touch only when the user was there
+ * and its type updates Last in touch.
+ *
  * @property int $id
  * @property string $uuid
  * @property int $account_id
@@ -69,6 +73,7 @@ use Override;
  * @property LifeEventSourceEnum $created_from
  * @property int|null $created_by_user_id
  * @property int $participant_count
+ * @property bool $user_was_there
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property CarbonImmutable|null $deleted_at
@@ -106,6 +111,7 @@ use Override;
     'created_from',
     'created_by_user_id',
     'participant_count',
+    'user_was_there',
 ])]
 #[Hidden([
     'search_name',
@@ -138,6 +144,7 @@ class LifeEvent extends Model
             'created_from' => LifeEventSourceEnum::class,
             'is_shareable' => 'boolean',
             'narrative_is_shareable' => 'boolean',
+            'user_was_there' => 'boolean',
         ];
     }
 
