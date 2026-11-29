@@ -42,6 +42,24 @@ class ImmediateFamilyTest extends TestCase
     }
 
     #[Test]
+    public function it_names_a_parent_instead_of_drawing_the_empty_family(): void
+    {
+        $this->parentage($this->personIn('Robert', 'California'), $this->michael);
+
+        $this->overview()
+            ->assertSee('Robert California')
+            ->assertSee('No children recorded')
+            ->assertDontSee('Add a parent')
+            ->assertSee(route('contacts.relationships.new', ['vault' => $this->vault, 'contact' => $this->michael]));
+    }
+
+    #[Test]
+    public function it_offers_to_add_a_parent_when_nobody_is_recorded(): void
+    {
+        $this->overview()->assertSee('Add a parent');
+    }
+
+    #[Test]
     public function it_does_not_name_somebody_whose_partnership_ended(): void
     {
         $jan = $this->personIn('Jan', 'Levinson');

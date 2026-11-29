@@ -1,7 +1,8 @@
-{{-- The people closest to somebody: the children written down for them, and whoever they are with now. --}}
+{{-- The people closest to somebody: their parents and children written down, and whoever they are with now. --}}
 {{-- @var \App\ViewModels\Vaults\ImmediateFamilyBlock $family --}}
 @php
   $lists = [
+    ['label' => __('Parents'), 'people' => $family->parents(), 'count' => $family->parentCount(), 'empty' => $family->noParentsLine()],
     ['label' => __('Children'), 'people' => $family->children(), 'count' => $family->childCount(), 'empty' => $family->noChildrenLine()],
     ['label' => __('Current partner'), 'people' => $family->currentPartners(), 'count' => $family->currentPartnerCount(), 'empty' => $family->noPartnerLine()],
   ];

@@ -24,7 +24,7 @@ Chandler's record is open. His two children are named under **Children**, each a
 
 1. **Given** the viewed contact is the parent side of two parentage links, **Then** both children are named once each and the list says there are two.
 2. **Given** a child is reached through a link recorded as ended, **Then** they are still listed. Ending contact with a child does not undo parentage.
-3. **Given** the viewed contact is the *child* side, **Then** the parent is not listed. The block looks one way only.
+3. **Given** the viewed contact is the *child* side, **Then** the parent is listed under **Parents**, as [168](../168-immediate-family-parents/spec.md) amends.
 4. **Given** a child was written down without a name, **Then** the block uses the product's existing fallback wording and still links to their record.
 5. **Given** a child is archived, or is partial and kept out of the main people list, **Then** they are listed all the same.
 6. **Given** a child's birthday is recorded with a known year, **Then** their age stands beside their name; absent, or with an unknown year, nothing stands there.
@@ -61,7 +61,7 @@ Somebody's family has not been written down. The block explains what would land 
 
 ### User Story 4 - Trust the block on a crowded record (Priority: P3)
 
-A record with parents, siblings, cousins, colleagues, friends, ex-partners and a couple of children shows the children and the current partner, and nothing else.
+A record with parents, siblings, cousins, colleagues, friends, ex-partners and a couple of children shows the parents, the children and the current partner, and nothing else.
 
 **Why this priority**: it only bites on a record kept for years, but it is what makes the block trustworthy. A block that quietly lets a sibling in is worse than no block.
 
@@ -113,7 +113,7 @@ No new entity. The block reads [Contact](../../spec/models/019-contact-done.md),
 - **SC-004**: Nobody appears twice in one list, at any number of qualifying rows, and no age is shown for an unknown birthday year.
 - **SC-005**: An empty block never states or implies the person has no children and no partner.
 - **SC-006**: Every string the block can show exists in every configured locale after the feature ships.
-- **SC-007**: No parent, sibling, partner's child, or person linked through a user-invented type ever appears.
+- **SC-007**: No sibling, partner's child, or person linked through a user-invented type ever appears. Parents appear, as [168](../168-immediate-family-parents/spec.md) amends.
 
 ## Assumptions
 
