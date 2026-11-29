@@ -30,7 +30,7 @@ class EntityTypePolicy
         $version = $entityType->versionsOnOfferIn($vault)->first();
 
         if ($version === null) {
-            return Response::deny(__('Nothing can be added until this vault has a published template for :name.', ['name' => $entityType->name_plural]));
+            return Response::deny(__('Nothing can be added until a template for :name is published.', ['name' => $entityType->name_plural]));
         }
 
         if ($version->inputFields()->contains(fn (Field $field): bool => $field->is_required && ! $field->canBeFilledIn())) {
