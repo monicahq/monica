@@ -216,12 +216,94 @@ class ImmediateFamilyBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_lists_the_parents_of_a_contact_ordered_by_surname(): void
+    {
+        $vault = Vault::factory()->create();
+        $michael = $this->personIn($vault, 'Michael', 'Scott');
+        $robert = $this->personIn($vault, 'Robert', 'California');
+        $holly = $this->personIn($vault, 'Holly', 'Flax');
+
+        $this->parentage($vault, $robert, $michael);
+        $this->parentage($vault, $holly, $michael);
+
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+
+        $this->assertSame(2, $block->parentCount());
+        $this->assertSame(['Robert California', 'Holly Flax'], array_column($block->parents(), 'name'));
+        $this->assertSame(
+            route('contacts.show', ['vault' => $vault, 'contact' => $robert]),
+            $block->parents()[0]['url'],
+        );
+    }
+
+    #[Test]
+    public function it_offers_no_way_through_to_a_parent_who_is_only_a_name(): void
+    {
+        $vault = Vault::factory()->create();
+        $michael = $this->personIn($vault, 'Michael', 'Scott');
+        $father = Contact::factory()->create([
+            'vault_id' => $vault->id,
+            'account_id' => $vault->account_id,
+            'first_name' => 'Father1',
+            'last_name' => null,
+            'is_partial' => true,
+        ]);
+
+        $this->parentage($vault, $father, $michael);
+
+        $row = (new ImmediateFamilyBlock(vault: $vault, contact: $michael))->parents()[0];
+
+        $this->assertSame('Father1', $row['name']);
+        $this->assertNull($row['url']);
+    }
+
+    #[Test]
+    public function it_does_not_hold_nothing_when_only_a_parent_is_written_down(): void
+    {
+        $vault = Vault::factory()->create();
+        $michael = $this->personIn($vault, 'Michael', 'Scott');
+
+        $this->parentage($vault, $this->personIn($vault, 'Robert', 'California'), $michael);
+
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+
+        $this->assertFalse($block->holdsNothing());
+        $this->assertSame(0, $block->childCount());
+        $this->assertSame(0, $block->currentPartnerCount());
+    }
+
+    #[Test]
+    public function it_lists_a_parent_whose_link_ended_and_leaves_out_grandparents_and_siblings(): void
+    {
+        $vault = Vault::factory()->create();
+        $michael = $this->personIn($vault, 'Michael', 'Scott');
+        $robert = $this->personIn($vault, 'Robert', 'California');
+        $grandparent = $this->personIn($vault, 'Old', 'California');
+        $sibling = $this->personIn($vault, 'Pam', 'Beesly');
+
+        Relationship::factory()->parentage()->ended()->create([
+            'vault_id' => $vault->id,
+            'account_id' => $vault->account_id,
+            'contact_a_id' => $robert->id,
+            'contact_b_id' => $michael->id,
+        ]);
+        $this->parentage($vault, $grandparent, $robert);
+        $this->parentage($vault, $robert, $sibling);
+
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+
+        $this->assertSame(['Robert California'], array_column($block->parents(), 'name'));
+        $this->assertSame([], $block->children());
+    }
+
+    #[Test]
     public function it_asks_the_database_no_more_often_for_twenty_people_than_for_one(): void
     {
         $vault = Vault::factory()->create();
 
         $one = $this->personIn($vault, 'Michael', 'Scott');
         $this->parentage($vault, $one, $this->personIn($vault, 'Pam', 'Beesly'));
+        $this->parentage($vault, $this->personIn($vault, 'Holly', 'Flax'), $one);
 
         $many = $this->personIn($vault, 'Robert', 'California');
 
@@ -229,6 +311,10 @@ class ImmediateFamilyBlockTest extends TestCase
             $child = $this->personIn($vault, "Child{$index}", 'California');
             $this->parentage($vault, $many, $child);
             $this->birthday($child, '1990-01-01');
+
+            $parent = $this->personIn($vault, "Parent{$index}", 'California');
+            $this->parentage($vault, $parent, $many);
+            $this->birthday($parent, '1960-01-01');
         }
 
         $this->warmTheAccountPreferences($vault, $one);
@@ -254,6 +340,7 @@ class ImmediateFamilyBlockTest extends TestCase
         DB::flushQueryLog();
         DB::enableQueryLog();
 
+        $block->parents();
         $block->children();
         $block->currentPartners();
 
