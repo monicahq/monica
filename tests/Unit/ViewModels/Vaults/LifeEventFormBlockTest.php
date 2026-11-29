@@ -95,6 +95,24 @@ class LifeEventFormBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_brings_back_a_choice_as_the_id_it_names_when_the_form_is_refused(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $meal = $this->lifeEventTypeAsking($user, 'Meal', ['Occasion' => FieldTypeEnum::Radio, 'Dish' => FieldTypeEnum::Select]);
+        [$occasion, $dish] = $meal->structure->publishedVersion->inputFields()->all();
+
+        $this->withOldInput([
+            'life_event_type_id' => (string) $meal->id,
+            'fields' => [$occasion->id => '42', $dish->id => ''],
+        ]);
+
+        $fields = $this->block($user, $vault, $jim)->fieldsOf($meal);
+
+        $this->assertSame(42, $fields[0]['rawValue']?->value_list_item_id);
+        $this->assertNull($fields[1]['rawValue']?->value_list_item_id);
+    }
+
+    #[Test]
     public function it_does_not_bring_back_somebody_from_another_vault(): void
     {
         [$user, $vault, $jim] = $this->jim();

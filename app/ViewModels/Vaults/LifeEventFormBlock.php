@@ -464,6 +464,10 @@ class LifeEventFormBlock
             return null;
         }
 
+        if ($column === 'value_list_item_id') {
+            return new FieldValue([$column => is_numeric($old) ? (int) $old : null]);
+        }
+
         return new FieldValue([$column => $old]);
     }
 }
