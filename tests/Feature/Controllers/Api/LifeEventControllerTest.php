@@ -47,6 +47,7 @@ class LifeEventControllerTest extends TestCase
             'duration_in_minutes',
             'narrative',
             'location',
+            'user_was_there',
             'participants',
             'entity_participants',
             'fields',
@@ -281,6 +282,7 @@ class LifeEventControllerTest extends TestCase
         $response->assertCreated();
         $response->assertJsonStructure(['data' => $this->jsonStructure]);
         $response->assertJsonPath('data.attributes.created_from', 'api');
+        $response->assertJsonPath('data.attributes.user_was_there', true);
         $response->assertJsonPath('data.attributes.participants.0.name', $pam->name);
         $response->assertJsonPath('data.attributes.fields.0.value', 'Chicken parm');
         $this->assertDatabaseHas('life_events', ['vault_id' => $vault->id, 'title' => 'Lunch at Cugino’s', 'created_from' => 'api', 'participant_count' => 2]);
@@ -293,9 +295,9 @@ class LifeEventControllerTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", ['participants' => []])
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", ['participants' => [], 'user_was_there' => 'perhaps'])
             ->assertUnprocessable()
-            ->assertJsonValidationErrors(['life_event_type', 'happened_on', 'participants']);
+            ->assertJsonValidationErrors(['life_event_type', 'happened_on', 'participants', 'user_was_there']);
     }
 
     #[Test]
@@ -371,6 +373,7 @@ class LifeEventControllerTest extends TestCase
             'title' => 'Lunch at Cugino’s',
             'location' => 'Scranton',
             'duration_in_minutes' => 90,
+            'user_was_there' => false,
         ])->json('data.id');
 
         $response = $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/life-events/{$uuid}", [
@@ -381,6 +384,7 @@ class LifeEventControllerTest extends TestCase
         $response->assertJsonPath('data.attributes.life_event_type.id', $meal->uuid);
         $response->assertJsonPath('data.attributes.happened_on', '2026-10-09');
         $response->assertJsonPath('data.attributes.participants.1.name', $pam->name);
+        $response->assertJsonPath('data.attributes.user_was_there', false);
         $this->assertDatabaseHas('life_events', [
             'uuid' => $uuid,
             'title' => 'Lunch at Cugino’s',
@@ -388,6 +392,7 @@ class LifeEventControllerTest extends TestCase
             'location' => 'Scranton',
             'duration_in_minutes' => 90,
             'participant_count' => 2,
+            'user_was_there' => false,
         ]);
     }
 

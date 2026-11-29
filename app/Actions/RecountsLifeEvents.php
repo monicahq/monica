@@ -12,7 +12,7 @@ use Carbon\CarbonImmutable;
 
 /**
  * The count of life events a contact took part in, the date of the latest, and the date of the latest
- * already past whose type updates Last in touch, worked out again from what is recorded.
+ * already past that the user was there for and whose type updates Last in touch, worked out again from what is recorded.
  *
  * Shared by the actions that take a life event away from somebody, because a removal cannot be undone
  * by a decrement: when the life event leaving was the latest, only the records say which one is now.
@@ -31,6 +31,7 @@ trait RecountsLifeEvents
             $latest = (clone $lifeEvents)->max('happened_on');
 
             $lastInTouch = (clone $lifeEvents)
+                ->where('user_was_there', true)
                 ->whereDate('happened_on', '<=', CarbonImmutable::today())
                 ->whereIn('life_event_type_id', LifeEventType::query()->withTrashed()->select('id')->where('updates_last_in_touch', true))
                 ->max('happened_on');

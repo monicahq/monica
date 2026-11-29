@@ -137,6 +137,7 @@ class LifeEventFormBlockTest extends TestCase
             lifeEventType: $call,
             happenedOn: CarbonImmutable::parse('2026-08-30'),
             title: 'Call about the move',
+            durationInMinutes: 90,
             participants: [$pam],
             values: [$channel->id => 'Mobile'],
         )->execute();
@@ -144,11 +145,14 @@ class LifeEventFormBlockTest extends TestCase
         $block = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent);
         $projection = $block->projection();
 
+        $this->assertTrue($projection['userWasThere']);
+        $this->assertEquals(['unit' => 'minutes', 'amount' => '90'], $projection['duration']);
+
         $this->assertEquals('put', $block->method());
         $this->assertEquals('details', $projection['step']);
         $this->assertEquals('2026-08-30', $projection['date']);
         $this->assertEquals([['id' => $pam->id, 'name' => 'Pam Beesly']], $projection['people']);
-        $this->assertEquals(['title', "field-{$channel->id}"], $projection['openPieces']);
+        $this->assertEquals(['title', 'duration_in_minutes', "field-{$channel->id}"], $projection['openPieces']);
         $this->assertEquals('Call about the move', $block->pieceValue('title'));
         $this->assertEquals('Mobile', $block->fieldsOf($call)[0]['rawValue']?->value_string);
     }
@@ -190,7 +194,7 @@ class LifeEventFormBlockTest extends TestCase
     }
 
     #[Test]
-    public function it_records_from_the_dashboard_for_whoever_is_chosen(): void
+    public function it_asks_on_the_dashboard_who_it_happened_to_before_anything_else(): void
     {
         [$user, $vault, $michael] = $this->jim();
 
@@ -201,7 +205,8 @@ class LifeEventFormBlockTest extends TestCase
         $this->assertEquals(route('vaults.lifeEvents.create', $vault), $block->action());
         $this->assertEquals(route('vaults.lifeEvents.new', $vault), $projection['newUrl']);
         $this->assertEquals(route('vaults.lifeEventCandidates.index', $vault), $projection['candidatesUrl']);
-        $this->assertEquals(['id' => $michael->id, 'name' => 'Jim'], $projection['subject']);
+        $this->assertNull($projection['subject']);
+        $this->assertSame('who', $projection['step']);
     }
 
     #[Test]
@@ -229,7 +234,34 @@ class LifeEventFormBlockTest extends TestCase
 
         $projection = new LifeEventFormBlock(user: $user, vault: $vault, contact: $michael, choosesSubject: true)->projection();
 
-        $this->assertEquals($michael->id, $projection['subject']['id']);
+        $this->assertNull($projection['subject']);
+    }
+
+    #[Test]
+    public function it_starts_a_new_life_event_as_something_the_user_was_not_at(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+
+        $projection = $this->block($user, $vault, $jim)->projection();
+
+        $this->assertFalse($projection['userWasThere']);
+        $this->assertEquals(['unit' => 'hours', 'amount' => ''], $projection['duration']);
+        $this->assertSame('Yes, I took part in this :type', $projection['copy']['tookPart']);
+        $this->assertSame('No, someone told me about it', $projection['copy']['toldAbout']);
+    }
+
+    #[Test]
+    public function it_brings_back_whether_the_user_was_there_when_the_form_is_refused(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $call = $this->lifeEventTypeAsking($user, 'Call');
+
+        $this->withOldInput(['life_event_type_id' => (string) $call->id, 'user_was_there' => '1', 'duration_in_minutes' => '120']);
+
+        $projection = $this->block($user, $vault, $jim)->projection();
+
+        $this->assertTrue($projection['userWasThere']);
+        $this->assertEquals(['unit' => 'hours', 'amount' => '2'], $projection['duration']);
     }
 
     /** @param  array<string, mixed>  $input */

@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="design_doc_mode" content="canvas">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/styles.css">
+  <script src="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/_ds_bundle.js"></script>
+  <style>body{margin:0;background:var(--card);font-family:var(--font-sans);color:var(--ink)}a{color:var(--text-link);text-decoration-color:var(--hairline-strong)}a:hover{text-decoration-color:var(--ink)}</style>
+</helmet>
+<section style="padding:48px;display:flex;flex-direction:column;gap:24px;border-bottom:1px solid var(--hairline)">
+  <div style="display:flex;flex-direction:column;gap:4px;max-width:720px">
+    <div style="font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)">Turn 3 · Refining <a href="#2b">2b</a></div>
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.02em">Warm treatment, green “I was there”</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+    <!-- 3a -->
+    <div id="3a" style="width:620px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:10px;align-items:baseline">
+        <span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--primary);color:var(--on-primary)">3a</span>
+        <span style="font-size:13.5px;font-weight:600">Warm, with the green switch</span>
+        <span style="font-size:13px;color:var(--muted)"><a href="#2b">2b</a> with the “I was there” row from <a href="#2c">2c</a>.</span>
+      </div>
+      <div style="border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);box-shadow:0 1px 2px rgb(0 0 0 / 0.04);overflow:hidden">
+        <div style="display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--hairline);background:color-mix(in oklch, var(--identity-3) 6%, var(--canvas))">
+          <div style="width:36px;height:36px;border-radius:6px;background:color-mix(in oklch, var(--identity-3) 16%, var(--canvas));display:flex;align-items:center;justify-content:center;color:var(--identity-3)"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5v3.5a1.5 1.5 0 0 0 3 0V2.5M6 7.5v6M11.5 2.5c-1.2 0-2 1.6-2 3.6 0 1.6.8 2.4 2 2.4v5"></path></svg></div>
+          <div style="flex:1;display:flex;flex-direction:column">
+            <span style="font-size:12.5px;color:var(--identity-3);font-weight:500">Relationships and family</span>
+            <span style="font-size:15px;font-weight:600;letter-spacing:-0.01em">Meal</span>
+          </div>
+          <button class="mn-btn mn-btn-secondary mn-btn-small">Change type</button>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:center;border-bottom:1px solid var(--hairline-soft)">
+            <label style="font-size:13px;font-weight:500">When</label>
+            <div style="display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--hairline-strong);border-radius:6px;max-width:240px;font-size:13.5px"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="3.4" width="11.2" height="10.2" rx="1.5"></rect><line x1="2.4" y1="6.4" x2="13.6" y2="6.4"></line><line x1="5.4" y1="2.2" x2="5.4" y2="4.2"></line><line x1="10.6" y1="2.2" x2="10.6" y2="4.2"></line></svg><span style="flex:1">29 November 2026</span><span style="font-size:12.5px;color:var(--muted)">Today</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:center;border-bottom:1px solid var(--hairline-soft);background:{{ f3a.rowBg }};transition:background 220ms cubic-bezier(0.22,1,0.36,1)">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500"><span style="width:8px;height:8px;border-radius:999px;background:var(--success)"></span>I was there</label>
+            <button role="switch" onClick="{{ f3a.toggle }}" aria-checked="{{ f3a.me }}" style="display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;text-align:left;cursor:pointer;font-family:var(--font-sans)">
+              <span style="flex:none;width:36px;height:20px;border-radius:999px;background:{{ f3a.track }};padding:2px;box-sizing:border-box;display:flex;justify-content:{{ f3a.knobSide }};transition:background 150ms cubic-bezier(0.22,1,0.36,1)"><span style="width:16px;height:16px;border-radius:999px;background:#ffffff;box-shadow:0 1px 2px rgb(0 0 0 / 0.2)"></span></span>
+              <span style="font-size:13.5px;font-weight:500;color:{{ f3a.meText }}">{{ f3a.meLabel }}</span>
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start;border-bottom:1px solid var(--hairline-soft)">
+            <label style="font-size:13px;font-weight:500;padding-top:7px">Who was there</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 4px;border:1px solid var(--hairline);border-radius:999px;font-size:13px;font-weight:500"><span style="width:22px;height:22px;border-radius:999px;background:color-mix(in oklch, var(--identity-7) 14%, var(--canvas));color:var(--identity-7);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">M</span>Monica</span>
+                            <button style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px dashed var(--hairline-strong);border-radius:999px;background:transparent;font:500 13px var(--font-sans);color:var(--body);cursor:pointer"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="8" y1="3.2" x2="8" y2="12.8"></line><line x1="3.2" y1="8" x2="12.8" y2="8"></line></svg>Add someone</button>
+            </div>
+          </div>
+          <sc-for list="{{ f3a.rows }}" as="r" hint-placeholder-count="1">
+            <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start;border-bottom:1px solid var(--hairline-soft);background:{{ r.bg }};transition:background 600ms cubic-bezier(0.22,1,0.36,1)">
+              <span style="display:flex;flex-direction:column;gap:2px;padding-top:8px"><label style="font-size:13px;font-weight:500">{{ r.label }}</label><span style="font-size:12.5px;color:var(--muted)">{{ r.hint }}</span></span>
+              <div style="display:flex;gap:8px;align-items:flex-start">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+                  <sc-if value="{{ r.isArea }}" hint-placeholder-val="{{ false }}"><textarea autoFocus="{{ r.focus }}" class="mn-control mn-textarea" placeholder="{{ r.placeholder }}" style="min-height:72px"></textarea></sc-if>
+                  <sc-if value="{{ r.isInput }}" hint-placeholder-val="{{ false }}"><input autoFocus="{{ r.focus }}" class="mn-control" placeholder="{{ r.placeholder }}"></sc-if>
+                  <sc-if value="{{ r.isChoice }}" hint-placeholder-val="{{ false }}">
+                    <div role="radiogroup" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:3px">
+                      <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="4">
+                        <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height:30px;padding:0 12px;border:1px solid {{ o.border }};border-radius:999px;background:{{ o.bg }};font:500 13px var(--font-sans);color:{{ o.color }};cursor:pointer">{{ o.label }}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ r.isDuration }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;gap:8px;align-items:center">
+                      <input autoFocus="{{ r.focus }}" class="mn-control" inputMode="numeric" value="1" style="width:72px">
+                      <div role="radiogroup" style="display:flex;padding:2px;gap:2px;border:1px solid var(--hairline);border-radius:6px;background:var(--card)">
+                        <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="2">
+                          <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height:28px;padding:0 10px;border:1px solid {{ o.segBorder }};border-radius:4px;background:{{ o.segBg }};font:500 13px var(--font-sans);color:{{ o.segColor }};cursor:pointer">{{ o.label }}</button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+                <button onClick="{{ r.remove }}" aria-label="Remove {{ r.label }}" class="mn-btn mn-btn-ghost mn-btn-small" style="padding:0 8px;margin-top:2px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="4" y1="4" x2="12" y2="12"></line><line x1="12" y1="4" x2="4" y2="12"></line></svg></button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px 18px;align-items:start">
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500">Add a detail</span><span style="font-size:12.5px;color:var(--muted)">Optional</span></span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ f3a.chips }}" as="c" hint-placeholder-count="6">
+                <button onClick="{{ c.onClick }}" style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid var(--hairline);border-radius:999px;background:var(--card);font:500 13px var(--font-sans);color:var(--body);cursor:pointer" style-hover="background:var(--hover);color:var(--ink)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="8" y1="3.2" x2="8" y2="12.8"></line><line x1="3.2" y1="8" x2="12.8" y2="8"></line></svg>{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--hairline);background:var(--card)">
+          <button class="mn-btn mn-btn-secondary">Cancel</button>
+          <button class="mn-btn mn-btn-primary">Add to the timeline</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section style="padding:48px;display:flex;flex-direction:column;gap:24px">
+  <div style="display:flex;flex-direction:column;gap:4px;max-width:720px">
+    <div style="font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)">Turn 2 · Visual treatments of <a href="#1a">1a</a></div>
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.02em">Same form, from the most sober to the most colourful</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+
+    <!-- 2a sober -->
+    <div id="2a" style="width:620px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:10px;align-items:baseline">
+        <span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--primary);color:var(--on-primary)">2a</span>
+        <span style="font-size:13.5px;font-weight:600">Sober</span>
+        <span style="font-size:13px;color:var(--muted)">No dividers, no tile, no tint. Only text and fields.</span>
+      </div>
+      <div style="border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);overflow:hidden">
+        <div style="display:flex;align-items:baseline;gap:8px;padding:20px 20px 8px">
+          <span style="font-size:15px;font-weight:600;letter-spacing:-0.01em">Meal</span>
+          <span style="font-size:13px;color:var(--muted)">Relationships and family</span>
+          <span style="flex:1"></span>
+          <a href="#2a" style="font-size:13px">Change type</a>
+        </div>
+        <div style="display:flex;flex-direction:column;padding:4px 0 8px">
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:10px 20px;align-items:center">
+            <label style="font-size:13px;color:var(--muted)">When</label>
+            <div style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 12px;border:1px solid var(--hairline-strong);border-radius:6px;max-width:240px;font-size:13.5px">29 November 2026 <span style="font-size:12.5px;color:var(--muted)">Today</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:10px 20px;align-items:center">
+            <label style="font-size:13px;color:var(--muted)">I was there</label>
+            <button onClick="{{ f2a.toggle }}" aria-pressed="{{ f2a.me }}" style="display:flex;align-items:center;gap:10px;background:transparent;border:0;padding:0;text-align:left;cursor:pointer;font-family:var(--font-sans)">
+              <span style="flex:none;width:16px;height:16px;border-radius:4px;border:1px solid {{ f2a.boxBorder }};background:{{ f2a.boxBg }};color:var(--on-primary);display:flex;align-items:center;justify-content:center"><sc-if value="{{ f2a.me }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4 6.3 11.5 12.8 4.8"></path></svg></sc-if></span>
+              <span style="font-size:13.5px;color:var(--ink)">I took part in this meal</span>
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:10px 20px;align-items:start">
+            <label style="font-size:13px;color:var(--muted);padding-top:5px">Who was there</label>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;min-height:30px">
+              <span style="font-size:13.5px;font-weight:500">Monica</span>
+              <button style="background:transparent;border:0;padding:0;font:400 13.5px var(--font-sans);color:var(--muted);cursor:pointer;text-decoration:underline;text-decoration-color:var(--hairline-strong);text-underline-offset:3px">Add someone</button>
+            </div>
+          </div>
+          <sc-for list="{{ f2a.rows }}" as="r" hint-placeholder-count="1">
+            <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:10px 20px;align-items:start;background:{{ r.bg }};transition:background 600ms cubic-bezier(0.22,1,0.36,1)">
+              <label style="font-size:13px;color:var(--muted);padding-top:9px">{{ r.label }}</label>
+              <div style="display:flex;gap:8px;align-items:flex-start">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+                  <sc-if value="{{ r.isArea }}" hint-placeholder-val="{{ false }}"><textarea autoFocus="{{ r.focus }}" class="mn-control mn-textarea" placeholder="{{ r.placeholder }}" style="min-height:72px"></textarea></sc-if>
+                  <sc-if value="{{ r.isInput }}" hint-placeholder-val="{{ false }}"><input autoFocus="{{ r.focus }}" class="mn-control" placeholder="{{ r.placeholder }}"></sc-if>
+                  <sc-if value="{{ r.isChoice }}" hint-placeholder-val="{{ false }}">
+                    <div role="radiogroup" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:3px">
+                      <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="4">
+                        <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height:30px;padding:0 10px;border:1px solid {{ o.border }};border-radius:6px;background:{{ o.bg }};font:500 13px var(--font-sans);color:{{ o.color }};cursor:pointer">{{ o.label }}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ r.isDuration }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;gap:8px;align-items:center">
+                      <input autoFocus="{{ r.focus }}" class="mn-control" inputMode="numeric" value="1" style="width:72px">
+                      <div role="radiogroup" style="display:flex;padding:2px;gap:2px;border:1px solid var(--hairline);border-radius:6px;background:var(--card)">
+                        <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="2">
+                          <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height:28px;padding:0 10px;border:1px solid {{ o.segBorder }};border-radius:4px;background:{{ o.segBg }};font:500 13px var(--font-sans);color:{{ o.segColor }};cursor:pointer">{{ o.label }}</button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+                <button onClick="{{ r.remove }}" aria-label="Remove {{ r.label }}" class="mn-btn mn-btn-ghost mn-btn-small" style="padding:0 8px;margin-top:2px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="4" y1="4" x2="12" y2="12"></line><line x1="12" y1="4" x2="4" y2="12"></line></svg></button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:10px 20px;align-items:start">
+            <span style="font-size:13px;color:var(--muted);padding-top:1px">Add</span>
+            <div style="display:flex;flex-wrap:wrap;gap:4px 16px">
+              <sc-for list="{{ f2a.chips }}" as="c" hint-placeholder-count="6">
+                <button onClick="{{ c.onClick }}" style="background:transparent;border:0;padding:0;font:400 13.5px var(--font-sans);color:var(--body);cursor:pointer;text-decoration:underline;text-decoration-color:var(--hairline-strong);text-underline-offset:3px" style-hover="color:var(--ink);text-decoration-color:var(--ink)">{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;padding:12px 20px 20px">
+          <button class="mn-btn mn-btn-ghost">Cancel</button>
+          <button class="mn-btn mn-btn-primary">Add to the timeline</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2b soft -->
+    <div id="2b" style="width:620px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:10px;align-items:baseline">
+        <span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--primary);color:var(--on-primary)">2b</span>
+        <span style="font-size:13.5px;font-weight:600">Warm</span>
+        <span style="font-size:13px;color:var(--muted)">The meal colour tints the header. “I was there” becomes a card with your avatar.</span>
+      </div>
+      <div style="border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);box-shadow:0 1px 2px rgb(0 0 0 / 0.04);overflow:hidden">
+        <div style="display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--hairline);background:color-mix(in oklch, var(--identity-3) 6%, var(--canvas))">
+          <div style="width:36px;height:36px;border-radius:6px;background:color-mix(in oklch, var(--identity-3) 16%, var(--canvas));display:flex;align-items:center;justify-content:center;color:var(--identity-3)"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5v3.5a1.5 1.5 0 0 0 3 0V2.5M6 7.5v6M11.5 2.5c-1.2 0-2 1.6-2 3.6 0 1.6.8 2.4 2 2.4v5"></path></svg></div>
+          <div style="flex:1;display:flex;flex-direction:column">
+            <span style="font-size:12.5px;color:var(--identity-3);font-weight:500">Relationships and family</span>
+            <span style="font-size:15px;font-weight:600;letter-spacing:-0.01em">Meal</span>
+          </div>
+          <button class="mn-btn mn-btn-secondary mn-btn-small">Change type</button>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:center;border-bottom:1px solid var(--hairline-soft)">
+            <label style="font-size:13px;font-weight:500">When</label>
+            <div style="display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--hairline-strong);border-radius:6px;max-width:240px;font-size:13.5px"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="var(--muted)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="3.4" width="11.2" height="10.2" rx="1.5"></rect><line x1="2.4" y1="6.4" x2="13.6" y2="6.4"></line><line x1="5.4" y1="2.2" x2="5.4" y2="4.2"></line><line x1="10.6" y1="2.2" x2="10.6" y2="4.2"></line></svg><span style="flex:1">29 November 2026</span><span style="font-size:12.5px;color:var(--muted)">Today</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:center;border-bottom:1px solid var(--hairline-soft)">
+            <label style="font-size:13px;font-weight:500">I was there</label>
+            <button onClick="{{ f2b.toggle }}" aria-pressed="{{ f2b.me }}" style="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid {{ f2b.cardBorder }};border-radius:8px;background:{{ f2b.cardBg }};text-align:left;cursor:pointer;font-family:var(--font-sans);transition:background 150ms cubic-bezier(0.22,1,0.36,1),border-color 150ms cubic-bezier(0.22,1,0.36,1)">
+              <span style="flex:none;width:28px;height:28px;border-radius:999px;background:color-mix(in oklch, var(--identity-1) 14%, var(--canvas));color:var(--identity-1);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600">YO</span>
+              <span style="flex:1;display:flex;flex-direction:column"><span style="font-size:13.5px;font-weight:500;color:var(--ink)">I took part in this meal</span><span style="font-size:12.5px;color:var(--muted)">{{ f2b.sub }}</span></span>
+              <span style="flex:none;width:18px;height:18px;border-radius:999px;border:1px solid {{ f2b.boxBorder }};background:{{ f2b.boxBg }};color:var(--on-primary);display:flex;align-items:center;justify-content:center"><sc-if value="{{ f2b.me }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4 6.3 11.5 12.8 4.8"></path></svg></sc-if></span>
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start;border-bottom:1px solid var(--hairline-soft)">
+            <label style="font-size:13px;font-weight:500;padding-top:7px">Who was there</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 4px;border:1px solid var(--hairline);border-radius:999px;font-size:13px;font-weight:500"><span style="width:22px;height:22px;border-radius:999px;background:color-mix(in oklch, var(--identity-7) 14%, var(--canvas));color:var(--identity-7);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">M</span>Monica</span>
+              <button style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px dashed var(--hairline-strong);border-radius:999px;background:transparent;font:500 13px var(--font-sans);color:var(--body);cursor:pointer"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="8" y1="3.2" x2="8" y2="12.8"></line><line x1="3.2" y1="8" x2="12.8" y2="8"></line></svg>Add someone</button>
+            </div>
+          </div>
+          <sc-for list="{{ f2b.rows }}" as="r" hint-placeholder-count="1">
+            <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start;border-bottom:1px solid var(--hairline-soft);background:{{ r.bg }};transition:background 600ms cubic-bezier(0.22,1,0.36,1)">
+              <span style="display:flex;flex-direction:column;gap:2px;padding-top:8px"><label style="font-size:13px;font-weight:500">{{ r.label }}</label><span style="font-size:12.5px;color:var(--muted)">{{ r.hint }}</span></span>
+              <div style="display:flex;gap:8px;align-items:flex-start">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+                  <sc-if value="{{ r.isArea }}" hint-placeholder-val="{{ false }}"><textarea autoFocus="{{ r.focus }}" class="mn-control mn-textarea" placeholder="{{ r.placeholder }}" style="min-height:72px"></textarea></sc-if>
+                  <sc-if value="{{ r.isInput }}" hint-placeholder-val="{{ false }}"><input autoFocus="{{ r.focus }}" class="mn-control" placeholder="{{ r.placeholder }}"></sc-if>
+                  <sc-if value="{{ r.isChoice }}" hint-placeholder-val="{{ false }}">
+                    <div role="radiogroup" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:3px">
+                      <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="4">
+                        <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height:30px;padding:0 12px;border:1px solid {{ o.border }};border-radius:999px;background:{{ o.bg }};font:500 13px var(--font-sans);color:{{ o.color }};cursor:pointer">{{ o.label }}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ r.isDuration }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;gap:8px;align-items:center">
+                      <input autoFocus="{{ r.focus }}" class="mn-control" inputMode="numeric" value="1" style="width:72px">
+                      <div role="radiogroup" style="display:flex;padding:2px;gap:2px;border:1px solid var(--hairline);border-radius:6px;background:var(--card)">
+                        <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="2">
+                          <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height:28px;padding:0 10px;border:1px solid {{ o.segBorder }};border-radius:4px;background:{{ o.segBg }};font:500 13px var(--font-sans);color:{{ o.segColor }};cursor:pointer">{{ o.label }}</button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+                <button onClick="{{ r.remove }}" aria-label="Remove {{ r.label }}" class="mn-btn mn-btn-ghost mn-btn-small" style="padding:0 8px;margin-top:2px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="4" y1="4" x2="12" y2="12"></line><line x1="12" y1="4" x2="4" y2="12"></line></svg></button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px 18px;align-items:start">
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500">Add a detail</span><span style="font-size:12.5px;color:var(--muted)">Optional</span></span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ f2b.chips }}" as="c" hint-placeholder-count="6">
+                <button onClick="{{ c.onClick }}" style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid var(--hairline);border-radius:999px;background:var(--card);font:500 13px var(--font-sans);color:var(--body);cursor:pointer" style-hover="background:var(--hover);color:var(--ink)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="8" y1="3.2" x2="8" y2="12.8"></line><line x1="3.2" y1="8" x2="12.8" y2="8"></line></svg>{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--hairline);background:var(--card)">
+          <button class="mn-btn mn-btn-secondary">Cancel</button>
+          <button class="mn-btn mn-btn-primary">Add to the timeline</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2c colourful -->
+    <div id="2c" style="width:620px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:10px;align-items:baseline">
+        <span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--primary);color:var(--on-primary)">2c</span>
+        <span style="font-size:13.5px;font-weight:600">Colourful</span>
+        <span style="font-size:13px;color:var(--muted)">Each detail type has its own colour. “I was there” is a switch that turns the row green.</span>
+      </div>
+      <div style="border:1px solid color-mix(in oklch, var(--identity-3) 30%, var(--hairline));border-radius:8px;background:var(--canvas);box-shadow:0 10px 24px -8px rgb(0 0 0 / 0.12);overflow:hidden">
+        <div style="display:flex;align-items:center;gap:14px;padding:20px 16px;background:color-mix(in oklch, var(--identity-3) 14%, var(--canvas))">
+          <div style="width:44px;height:44px;border-radius:8px;background:var(--identity-3);display:flex;align-items:center;justify-content:center;color:#ffffff"><svg width="22" height="22" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5v3.5a1.5 1.5 0 0 0 3 0V2.5M6 7.5v6M11.5 2.5c-1.2 0-2 1.6-2 3.6 0 1.6.8 2.4 2 2.4v5"></path></svg></div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:12.5px;color:color-mix(in oklch, var(--identity-3) 80%, var(--ink));font-weight:500">Relationships and family</span>
+            <span style="font-size:18px;font-weight:600;letter-spacing:-0.02em">Meal</span>
+          </div>
+          <button style="height:30px;padding:0 12px;border:1px solid color-mix(in oklch, var(--identity-3) 35%, var(--canvas));border-radius:6px;background:var(--canvas);font:500 13px var(--font-sans);color:color-mix(in oklch, var(--identity-3) 80%, var(--ink));cursor:pointer">Change type</button>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:center;border-bottom:1px solid var(--hairline-soft)">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500"><span style="width:8px;height:8px;border-radius:999px;background:var(--identity-1)"></span>When</label>
+            <div style="display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--hairline-strong);border-radius:6px;max-width:240px;font-size:13.5px"><span style="flex:1">29 November 2026</span><span style="font-size:12px;font-weight:500;padding:1px 8px;border-radius:999px;background:color-mix(in oklch, var(--identity-1) 12%, var(--canvas));color:var(--identity-1)">Today</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:center;border-bottom:1px solid var(--hairline-soft);background:{{ f2c.rowBg }};transition:background 220ms cubic-bezier(0.22,1,0.36,1)">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500"><span style="width:8px;height:8px;border-radius:999px;background:var(--success)"></span>I was there</label>
+            <button role="switch" onClick="{{ f2c.toggle }}" aria-checked="{{ f2c.me }}" style="display:flex;align-items:center;gap:12px;background:transparent;border:0;padding:0;text-align:left;cursor:pointer;font-family:var(--font-sans)">
+              <span style="flex:none;width:36px;height:20px;border-radius:999px;background:{{ f2c.track }};padding:2px;box-sizing:border-box;display:flex;justify-content:{{ f2c.knobSide }};transition:background 150ms cubic-bezier(0.22,1,0.36,1)"><span style="width:16px;height:16px;border-radius:999px;background:#ffffff;box-shadow:0 1px 2px rgb(0 0 0 / 0.2)"></span></span>
+              <span style="font-size:13.5px;font-weight:500;color:{{ f2c.meText }}">{{ f2c.meLabel }}</span>
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start;border-bottom:1px solid var(--hairline-soft)">
+            <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding-top:7px"><span style="width:8px;height:8px;border-radius:999px;background:var(--identity-7)"></span>Who was there</label>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 4px;border-radius:999px;background:color-mix(in oklch, var(--identity-7) 12%, var(--canvas));font-size:13px;font-weight:500;color:color-mix(in oklch, var(--identity-7) 75%, var(--ink))"><span style="width:22px;height:22px;border-radius:999px;background:var(--identity-7);color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600">M</span>Monica</span>
+              <sc-if value="{{ f2c.me }}" hint-placeholder-val="{{ true }}">
+                <span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px 0 4px;border-radius:999px;background:color-mix(in oklch, var(--identity-1) 12%, var(--canvas));font-size:13px;font-weight:500;color:color-mix(in oklch, var(--identity-1) 75%, var(--ink))"><span style="width:22px;height:22px;border-radius:999px;background:var(--identity-1);color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600">YO</span>You</span>
+              </sc-if>
+              <button style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px dashed var(--hairline-strong);border-radius:999px;background:transparent;font:500 13px var(--font-sans);color:var(--body);cursor:pointer"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="8" y1="3.2" x2="8" y2="12.8"></line><line x1="3.2" y1="8" x2="12.8" y2="8"></line></svg>Add someone</button>
+            </div>
+          </div>
+          <sc-for list="{{ f2c.rows }}" as="r" hint-placeholder-count="1">
+            <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start;border-bottom:1px solid var(--hairline-soft);background:{{ r.bg }};transition:background 600ms cubic-bezier(0.22,1,0.36,1)">
+              <span style="display:flex;flex-direction:column;gap:2px;padding-top:8px"><label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500"><span style="width:8px;height:8px;border-radius:999px;background:{{ r.color }}"></span>{{ r.label }}</label><span style="font-size:12.5px;color:var(--muted);padding-left:16px">{{ r.hint }}</span></span>
+              <div style="display:flex;gap:8px;align-items:flex-start">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+                  <sc-if value="{{ r.isArea }}" hint-placeholder-val="{{ false }}"><textarea autoFocus="{{ r.focus }}" class="mn-control mn-textarea" placeholder="{{ r.placeholder }}" style="min-height:72px"></textarea></sc-if>
+                  <sc-if value="{{ r.isInput }}" hint-placeholder-val="{{ false }}"><input autoFocus="{{ r.focus }}" class="mn-control" placeholder="{{ r.placeholder }}"></sc-if>
+                  <sc-if value="{{ r.isChoice }}" hint-placeholder-val="{{ false }}">
+                    <div role="radiogroup" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:3px">
+                      <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="4">
+                        <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height:30px;padding:0 12px;border:1px solid {{ o.border }};border-radius:999px;background:{{ o.bg }};font:500 13px var(--font-sans);color:{{ o.color }};cursor:pointer">{{ o.label }}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ r.isDuration }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;gap:8px;align-items:center">
+                      <input autoFocus="{{ r.focus }}" class="mn-control" inputMode="numeric" value="1" style="width:72px">
+                      <div role="radiogroup" style="display:flex;padding:2px;gap:2px;border-radius:6px;background:color-mix(in oklch, var(--identity-6) 10%, var(--canvas))">
+                        <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="2">
+                          <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height:28px;padding:0 10px;border:1px solid {{ o.segBorder }};border-radius:4px;background:{{ o.segBg }};font:500 13px var(--font-sans);color:{{ o.segColor }};cursor:pointer">{{ o.label }}</button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+                <button onClick="{{ r.remove }}" aria-label="Remove {{ r.label }}" class="mn-btn mn-btn-ghost mn-btn-small" style="padding:0 8px;margin-top:2px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="4" y1="4" x2="12" y2="12"></line><line x1="12" y1="4" x2="4" y2="12"></line></svg></button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px 18px;align-items:start">
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500">Add a detail</span><span style="font-size:12.5px;color:var(--muted)">Optional</span></span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ f2c.chips }}" as="c" hint-placeholder-count="6">
+                <button onClick="{{ c.onClick }}" style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:0;border-radius:999px;background:{{ c.tint }};font:500 13px var(--font-sans);color:{{ c.ink }};cursor:pointer"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="8" y1="3.2" x2="8" y2="12.8"></line><line x1="3.2" y1="8" x2="12.8" y2="8"></line></svg>{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--hairline);background:color-mix(in oklch, var(--identity-3) 5%, var(--canvas))">
+          <button class="mn-btn mn-btn-secondary">Cancel</button>
+          <button style="height:36px;padding:0 16px;border:0;border-radius:6px;background:var(--identity-3);font:500 13.5px var(--font-sans);color:#ffffff;cursor:pointer" style-hover="background:color-mix(in oklch, var(--identity-3) 85%, var(--ink))">Add to the timeline</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section style="padding:48px;display:flex;flex-direction:column;gap:24px;border-top:1px solid var(--hairline)">
+  <div style="display:flex;flex-direction:column;gap:4px;max-width:720px">
+    <div style="font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)">Turn 1 · Add an event to the timeline</div>
+    <div style="font-size:18px;font-weight:600;letter-spacing:-0.02em">Retained layout</div>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+    <div id="1a" style="width:620px;display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;gap:10px;align-items:baseline">
+        <span style="font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--primary);color:var(--on-primary)">1a</span>
+        <span style="font-size:13.5px;font-weight:600">Aligned rows</span>
+        <span style="font-size:13px;color:var(--muted)">Labels on the left, answers on the right. Details you add become rows.</span>
+      </div>
+      <div style="border:1px solid var(--hairline);border-radius:8px;background:var(--canvas);box-shadow:0 1px 2px rgb(0 0 0 / 0.04);overflow:hidden">
+        <div style="display:flex;align-items:center;gap:12px;padding:16px;border-bottom:1px solid var(--hairline)">
+          <div style="width:36px;height:36px;border-radius:6px;background:var(--card);border:1px solid var(--hairline);display:flex;align-items:center;justify-content:center;color:var(--identity-3)"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.5v3.5a1.5 1.5 0 0 0 3 0V2.5M6 7.5v6M11.5 2.5c-1.2 0-2 1.6-2 3.6 0 1.6.8 2.4 2 2.4v5"></path></svg></div>
+          <div style="flex:1;display:flex;flex-direction:column">
+            <span style="font-size:12.5px;color:var(--muted)">Relationships and family</span>
+            <span style="font-size:15px;font-weight:600;letter-spacing:-0.01em">Meal</span>
+          </div>
+          <button class="mn-btn mn-btn-secondary mn-btn-small">Change type</button>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:center;border-bottom:1px solid var(--hairline-soft)">
+            <label style="font-size:13px;font-weight:500">When</label>
+            <div style="display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 12px;border:1px solid var(--hairline-strong);border-radius:6px;max-width:240px;font-size:13.5px">29 November 2026 <span style="font-size:12.5px;color:var(--muted)">Today</span></div>
+          </div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start;border-bottom:1px solid var(--hairline-soft)">
+            <label style="font-size:13px;font-weight:500;padding-top:1px">I was there</label>
+            <button onClick="{{ f1a.toggle }}" aria-pressed="{{ f1a.me }}" style="display:flex;align-items:flex-start;gap:10px;background:transparent;border:0;padding:0;text-align:left;cursor:pointer;font-family:var(--font-sans)">
+              <span style="flex:none;width:16px;height:16px;margin-top:1px;border-radius:4px;border:1px solid {{ f1a.boxBorder }};background:{{ f1a.boxBg }};color:var(--on-primary);display:flex;align-items:center;justify-content:center"><sc-if value="{{ f1a.me }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 8.4 6.3 11.5 12.8 4.8"></path></svg></sc-if></span>
+              <span style="font-size:13.5px;color:var(--ink)">I took part in this meal</span>
+            </button>
+          </div>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start;border-bottom:1px solid var(--hairline-soft)">
+            <label style="font-size:13px;font-weight:500;padding-top:7px">Who was there</label>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <span style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 4px;border:1px solid var(--hairline);border-radius:999px;font-size:13px;font-weight:500"><span style="width:22px;height:22px;border-radius:999px;background:var(--hover);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--body)">M</span>Monica</span>
+                <button style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px dashed var(--hairline-strong);border-radius:999px;background:transparent;font:500 13px var(--font-sans);color:var(--body);cursor:pointer"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="8" y1="3.2" x2="8" y2="12.8"></line><line x1="3.2" y1="8" x2="12.8" y2="8"></line></svg>Add someone</button>
+              </div>
+              <span style="font-size:12.5px;color:var(--muted)">It shows on the timeline of everyone listed.</span>
+            </div>
+          </div>
+          <sc-for list="{{ f1a.rows }}" as="r" hint-placeholder-count="1">
+            <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px;align-items:start;border-bottom:1px solid var(--hairline-soft);background:{{ r.bg }};transition:background 600ms cubic-bezier(0.22,1,0.36,1)">
+              <span style="display:flex;flex-direction:column;gap:2px;padding-top:8px"><label style="font-size:13px;font-weight:500">{{ r.label }}</label><span style="font-size:12.5px;color:var(--muted)">{{ r.hint }}</span></span>
+              <div style="display:flex;gap:8px;align-items:flex-start">
+                <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+                  <sc-if value="{{ r.isArea }}" hint-placeholder-val="{{ false }}"><textarea autoFocus="{{ r.focus }}" class="mn-control mn-textarea" placeholder="{{ r.placeholder }}" style="min-height:72px"></textarea></sc-if>
+                  <sc-if value="{{ r.isInput }}" hint-placeholder-val="{{ false }}"><input autoFocus="{{ r.focus }}" class="mn-control" placeholder="{{ r.placeholder }}"></sc-if>
+                  <sc-if value="{{ r.isChoice }}" hint-placeholder-val="{{ false }}">
+                    <div role="radiogroup" style="display:flex;flex-wrap:wrap;gap:6px;padding-top:3px">
+                      <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="4">
+                        <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height:30px;padding:0 12px;border:1px solid {{ o.border }};border-radius:999px;background:{{ o.bg }};font:500 13px var(--font-sans);color:{{ o.color }};cursor:pointer">{{ o.label }}</button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ r.isDuration }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex;gap:8px;align-items:center">
+                      <input autoFocus="{{ r.focus }}" class="mn-control" inputMode="numeric" value="1" style="width:72px">
+                      <div role="radiogroup" style="display:flex;padding:2px;gap:2px;border:1px solid var(--hairline);border-radius:6px;background:var(--card)">
+                        <sc-for list="{{ r.options }}" as="o" hint-placeholder-count="2">
+                          <button role="radio" aria-checked="{{ o.on }}" onClick="{{ o.pick }}" style="height:28px;padding:0 10px;border:1px solid {{ o.segBorder }};border-radius:4px;background:{{ o.segBg }};font:500 13px var(--font-sans);color:{{ o.segColor }};cursor:pointer">{{ o.label }}</button>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+                <button onClick="{{ r.remove }}" aria-label="Remove {{ r.label }}" class="mn-btn mn-btn-ghost mn-btn-small" style="padding:0 8px;margin-top:2px"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="4" y1="4" x2="12" y2="12"></line><line x1="12" y1="4" x2="4" y2="12"></line></svg></button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;padding:14px 16px 18px;align-items:start">
+            <span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500">Add a detail</span><span style="font-size:12.5px;color:var(--muted)">Optional</span></span>
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <sc-for list="{{ f1a.chips }}" as="c" hint-placeholder-count="6">
+                <button onClick="{{ c.onClick }}" style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid var(--hairline);border-radius:999px;background:var(--canvas);font:500 13px var(--font-sans);color:var(--body);cursor:pointer" style-hover="background:var(--hover);color:var(--ink)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><line x1="8" y1="3.2" x2="8" y2="12.8"></line><line x1="3.2" y1="8" x2="12.8" y2="8"></line></svg>{{ c.label }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:12px 16px;border-top:1px solid var(--hairline);background:var(--card)">
+          <button class="mn-btn mn-btn-secondary">Cancel</button>
+          <button class="mn-btn mn-btn-primary">Add to the timeline</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    f1a: { me: true, open: ['Note'], vals: { Duration: 'hours' } },
+    f2a: { me: true, open: ['Note'], vals: { Duration: 'hours' } },
+    f2b: { me: true, open: ['Note'], vals: { Duration: 'hours' } },
+    f3a: { me: true, open: ['Note'], vals: { Duration: 'hours' } },
+    f2c: { me: true, open: ['Note', 'Occasion'], vals: { Duration: 'hours', Occasion: 'Catch-up' } },
+  };
+  all = ['Note', 'Summary', 'Place', 'Duration', 'Occasion', 'Meal'];
+  defs = {
+    Note: { kind: 'area', placeholder: 'What you talked about, what you ate', c: 5 },
+    Summary: { kind: 'input', placeholder: 'Dinner at Monica’s new flat', hint: 'The title on the timeline', c: 1 },
+    Place: { kind: 'input', placeholder: 'A restaurant, a city, someone’s home', c: 2 },
+    Duration: { kind: 'duration', options: ['minutes', 'hours'], c: 6 },
+    Occasion: { kind: 'choice', options: ['Birthday', 'Celebration', 'Catch-up', 'Work', 'Just because'], c: 7 },
+    Meal: { kind: 'choice', options: ['Breakfast', 'Brunch', 'Lunch', 'Dinner', 'Drinks'], c: 4 },
+  };
+  upd(id, fn) { this.setState(st => ({ [id]: { ...st[id], ...fn(st[id]) } })); }
+  form(id, colourful) {
+    const f = this.state[id];
+    const ink = 'var(--ink)', line = 'var(--hairline-strong)';
+    const idc = n => `var(--identity-${n})`;
+    const tint = (n, p) => `color-mix(in oklch, var(--identity-${n}) ${p}%, var(--canvas))`;
+    const deep = n => `color-mix(in oklch, var(--identity-${n}) 75%, var(--ink))`;
+    return {
+      me: f.me,
+      toggle: () => this.upd(id, s => ({ me: !s.me })),
+      boxBg: f.me ? ink : 'var(--canvas)',
+      boxBorder: f.me ? ink : line,
+      cardBg: f.me ? 'var(--card)' : 'var(--canvas)',
+      cardBorder: f.me ? 'var(--ink)' : 'var(--hairline)',
+      sub: f.me ? 'Also added to your own timeline' : 'Only on Monica’s timeline',
+      rowBg: f.me ? 'var(--success-tint)' : 'transparent',
+      track: f.me ? 'var(--success)' : 'var(--hairline-strong)',
+      knobSide: f.me ? 'flex-end' : 'flex-start',
+      meText: f.me ? 'var(--success)' : 'var(--body)',
+      gBg: f.me ? 'var(--success-tint)' : 'var(--canvas)',
+      gBorder: f.me ? 'var(--success-edge)' : 'var(--hairline)',
+      meLabel: f.me ? 'Yes, I took part in this meal' : 'No, someone told me about it',
+      rows: f.open.map(label => {
+        const d = this.defs[label], cur = f.vals[label];
+        const pick = v => () => this.upd(id, s => ({ vals: { ...s.vals, [label]: s.vals[label] === v && d.kind === 'choice' ? null : v } }));
+        return {
+          label, hint: d.hint || '', placeholder: d.placeholder || '', color: idc(d.c),
+          isArea: d.kind === 'area', isInput: d.kind === 'input', isChoice: d.kind === 'choice', isDuration: d.kind === 'duration',
+          focus: label === f.last,
+          bg: label === f.flash ? (colourful ? tint(d.c, 10) : 'var(--card)') : 'transparent',
+          remove: () => this.upd(id, s => ({ open: s.open.filter(x => x !== label) })),
+          options: (d.options || []).map(o => {
+            const on = cur === o;
+            return colourful ? {
+              label: o, on, pick: pick(o),
+              bg: on ? idc(d.c) : tint(d.c, 8), color: on ? '#ffffff' : deep(d.c), border: on ? idc(d.c) : tint(d.c, 22),
+              segBg: on ? idc(d.c) : 'transparent', segColor: on ? '#ffffff' : deep(d.c), segBorder: 'transparent',
+            } : {
+              label: o, on, pick: pick(o),
+              bg: on ? 'var(--primary)' : 'var(--canvas)', color: on ? 'var(--on-primary)' : 'var(--body)', border: on ? 'var(--primary)' : 'var(--hairline)',
+              segBg: on ? 'var(--canvas)' : 'transparent', segColor: on ? 'var(--ink)' : 'var(--muted)', segBorder: on ? 'var(--hairline)' : 'transparent',
+            };
+          }),
+        };
+      }),
+      chips: this.all.filter(l => !f.open.includes(l)).map(label => ({
+        label, tint: tint(this.defs[label].c, 12), ink: deep(this.defs[label].c),
+        onClick: () => {
+          this.upd(id, s => ({ open: [...s.open, label], last: label, flash: label }));
+          clearTimeout(this['_t' + id]); this['_t' + id] = setTimeout(() => this.upd(id, () => ({ flash: null })), 900);
+        },
+      })),
+    };
+  }
+  renderVals() {
+    return { f1a: this.form('f1a'), f2a: this.form('f2a'), f2b: this.form('f2b'), f3a: this.form('f3a'), f2c: this.form('f2c', true) };
+  }
+}
+</script>
+</body>
+</html>

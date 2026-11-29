@@ -17,5 +17,18 @@ return [
                 ['field' => 'entityType', 'change' => 'Changed', 'endpoints' => ['GET /vaults/{vault}/entity-types/{entityType}/entities', 'POST /vaults/{vault}/entity-types/{entityType}/entities']],
             ],
         ],
+        [
+            'id' => 'life-event-user-was-there',
+            'kind' => 'Added',
+            'group' => 'Life events',
+            'title' => 'A life event says whether you were there',
+            'summary' => 'A life event now carries user_was_there. Send false for something you were told about, such as an argument between two of your contacts, and the Last in touch date of its participants stays as it is. Left out of a new life event it is true, so an integration that does not send it records life events as before. Left out of an update, it keeps its value.',
+            'why' => 'Last in touch moved for everybody in a life event, even one the person had only heard about.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'user_was_there', 'change' => 'Added', 'endpoints' => ['POST /vaults/{vault}/life-events', 'PUT /vaults/{vault}/life-events/{lifeEvent}']],
+                ['field' => 'data.attributes.user_was_there', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/life-events', 'GET /vaults/{vault}/life-events/{lifeEvent}', 'GET /vaults/{vault}/groups/{group}/life-events']],
+            ],
+        ],
     ],
 ];

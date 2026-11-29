@@ -51,6 +51,7 @@ class CreateLifeEvent
         private readonly array $values = [],
         private readonly LifeEventSourceEnum $createdFrom = LifeEventSourceEnum::Contact,
         private readonly ?Group $group = null,
+        private readonly bool $userWasThere = true,
     ) {}
 
     public function execute(): LifeEvent
@@ -145,6 +146,7 @@ class CreateLifeEvent
             'created_from' => $this->createdFrom,
             'created_by_user_id' => $this->user->id,
             'participant_count' => $participantCount,
+            'user_was_there' => $this->userWasThere,
         ]);
     }
 
@@ -158,7 +160,8 @@ class CreateLifeEvent
             ->whereKey($person->id)
             ->where(fn (Builder $query): Builder => $query->whereNull('last_life_event_at')->orWhere('last_life_event_at', '<', $day))
             ->update(['last_life_event_at' => $day]);
-        if (! $this->lifeEventType->updates_last_in_touch || $day->isFuture()) {
+
+        if (! $this->userWasThere || ! $this->lifeEventType->updates_last_in_touch || $day->isFuture()) {
             return;
         }
 

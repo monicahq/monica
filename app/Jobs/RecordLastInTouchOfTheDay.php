@@ -28,6 +28,7 @@ class RecordLastInTouchOfTheDay implements ShouldQueue
         $lifeEvents = LifeEvent::query()
             ->whereDate('happened_on', '>=', CarbonImmutable::yesterday())
             ->whereDate('happened_on', '<=', CarbonImmutable::today())
+            ->where('user_was_there', true)
             ->whereIn('life_event_type_id', LifeEventType::query()->withTrashed()->select('id')->where('updates_last_in_touch', true))
             ->select('id');
 

@@ -268,3 +268,5 @@ A chronological list of every feature and improvement shipped during development
 * Account settings: Deleting an account now works whatever it holds, including contacts linked to one another, a template chosen as the default of a vault and a listing somebody else installed.
 * Account settings: A deletion that cannot be completed now changes nothing and tells the person nothing was deleted, for the owner and for an administrator.
 * Account settings: The files of a deleted account are removed from the disk only once the account itself is gone, and a file that stays behind is reported.
+* Life events: A life event records whether you were there, through an "I was there" switch that starts off, and only one you were there for moves Last in touch, in the panel, the API and the MCP server.
+* Life events: The details of the life event panel are laid out one per line, with a duration in minutes or hours and short choice lists as buttons, and the dashboard asks who the event happened to before anything else.

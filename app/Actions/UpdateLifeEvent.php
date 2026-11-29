@@ -43,6 +43,7 @@ class UpdateLifeEvent
         private readonly LifeEvent $lifeEvent,
         private readonly LifeEventType $lifeEventType,
         private readonly CarbonImmutable $happenedOn,
+        private readonly bool $userWasThere,
         private readonly ?string $title = null,
         private readonly ?string $narrative = null,
         private readonly ?string $location = null,
@@ -72,6 +73,7 @@ class UpdateLifeEvent
                 'narrative' => $this->narrative,
                 'location' => $this->location,
                 'duration_in_minutes' => $this->durationInMinutes,
+                'user_was_there' => $this->userWasThere,
             ]);
 
             $this->syncParticipants();

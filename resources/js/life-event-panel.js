@@ -13,10 +13,21 @@ export default (projection) => ({
     copy: projection.copy,
     cancelUrl: projection.cancelUrl,
     newUrl: projection.newUrl,
+    today: projection.today,
+    userWasThere: projection.userWasThere,
+    durationUnit: projection.duration.unit,
+    durationAmount: projection.duration.amount,
+    flashing: null,
+    flashTimer: null,
 
     init() {
         if (this.open && this.step === 'pick') {
             this.focusOn('life-event-type-search');
+        }
+
+        if (this.open && this.step === 'who') {
+            this.searchSubjects();
+            this.focusOn('life-event-subject-search');
         }
 
         if (this.cancelUrl && this.open) {
@@ -33,6 +44,24 @@ export default (projection) => ({
     adding: false,
     changing: false,
     dropNote: '',
+
+    get presenceLine() {
+        if (!this.userWasThere) {
+            return this.copy.toldAbout;
+        }
+
+        return this.copy.tookPart.replace(':type', this.type ? this.type.name.toLocaleLowerCase() : '');
+    },
+
+    get durationInMinutes() {
+        const amount = parseInt(this.durationAmount, 10);
+
+        if (Number.isNaN(amount)) {
+            return '';
+        }
+
+        return this.durationUnit === 'hours' ? amount * 60 : amount;
+    },
 
     get searching() {
         return this.query.trim() !== '';
@@ -68,13 +97,23 @@ export default (projection) => ({
         }
 
         this.open = true;
+
+        if (this.step === 'who') {
+            this.searchSubjects();
+            this.focusOn('life-event-subject-search');
+
+            return;
+        }
+
         this.focusOn('life-event-type-search');
     },
 
     pick(id, name, categoryName, fieldsUrl) {
         const sameType = this.type?.id === id;
 
-        this.type = { id, name, categoryName };
+        const known = this.types.find((type) => type.id === id);
+
+        this.type = { id, name, categoryName, faintTint: known?.faintTint ?? '', ink: known?.ink ?? '' };
         this.step = 'details';
         this.changing = false;
         this.query = '';
@@ -118,14 +157,36 @@ export default (projection) => ({
         return this.openPieces.includes(piece);
     },
 
-    openPiece(piece) {
-        if (!this.isOpen(piece)) {
-            this.openPieces.push(piece);
+    openPiece(piece, moveFocus = true) {
+        if (this.isOpen(piece)) {
+            return;
         }
+
+        this.openPieces.push(piece);
+
+        if (moveFocus) {
+            this.$nextTick(() => {
+                document
+                    .querySelector(`#life-event-panel [data-piece="${piece}"]`)
+                    ?.querySelector('input:not([type="hidden"]), textarea, select, button')
+                    ?.focus();
+            });
+        }
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+
+        this.flashing = piece;
+        clearTimeout(this.flashTimer);
+        this.flashTimer = setTimeout(() => {
+            this.flashing = null;
+        }, 900);
     },
 
     closePiece(piece) {
         this.openPieces = this.openPieces.filter((open) => open !== piece);
+        this.$nextTick(() => document.querySelector(`#life-event-panel [data-offer="${piece}"]`)?.focus());
     },
 
     isChosen(id) {
@@ -175,7 +236,10 @@ export default (projection) => ({
     searchPeople() {
         const parameters = new URLSearchParams({ query: this.personQuery });
 
-        parameters.append('except[]', this.subject.id);
+        if (this.subject) {
+            parameters.append('except[]', this.subject.id);
+        }
+
         this.people.forEach((person) => parameters.append('except[]', person.id));
 
         this.$ajax(`${this.candidatesUrl}?${parameters}`, { target: 'life-event-candidates' });
@@ -191,9 +255,12 @@ export default (projection) => ({
         el.closest('form').reset();
 
         this.open = false;
-        this.step = 'pick';
+        this.step = projection.subject ? 'pick' : 'who';
         this.type = null;
         this.subject = projection.subject;
+        this.userWasThere = false;
+        this.durationUnit = 'hours';
+        this.durationAmount = '';
         this.people = [];
         this.openPieces = [];
         this.date = projection.today;

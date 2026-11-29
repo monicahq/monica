@@ -83,6 +83,7 @@ class VaultLifeEventController extends Controller
                 participants: $request->participants($contact)->all(),
                 values: $values,
                 createdFrom: LifeEventSourceEnum::Dashboard,
+                userWasThere: $request->boolean('user_was_there'),
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);

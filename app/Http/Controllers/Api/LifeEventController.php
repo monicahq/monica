@@ -121,6 +121,7 @@ class LifeEventController extends Controller
                 participants: array_slice($people, 1),
                 values: $values ?? [],
                 createdFrom: request()->attributes->get('log_source') === LogSourceEnum::Mcp ? LifeEventSourceEnum::Mcp : LifeEventSourceEnum::Api,
+                userWasThere: (bool) ($validated['user_was_there'] ?? true),
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
@@ -177,6 +178,7 @@ class LifeEventController extends Controller
                 lifeEvent: $lifeEvent,
                 lifeEventType: $lifeEventType,
                 happenedOn: isset($validated['happened_on']) ? CarbonImmutable::parse($validated['happened_on']) : $lifeEvent->happened_on,
+                userWasThere: array_key_exists('user_was_there', $validated) ? (bool) $validated['user_was_there'] : $lifeEvent->user_was_there,
                 title: array_key_exists('title', $validated) ? $validated['title'] : $lifeEvent->title,
                 narrative: array_key_exists('narrative', $validated) ? $validated['narrative'] : $lifeEvent->narrative,
                 location: array_key_exists('location', $validated) ? $validated['location'] : $lifeEvent->location,
@@ -247,6 +249,7 @@ class LifeEventController extends Controller
             'narrative' => [...$sometimes, 'nullable', 'string', 'max:65535'],
             'location' => [...$sometimes, 'nullable', 'string', 'max:255'],
             'duration_in_minutes' => [...$sometimes, 'nullable', 'integer', 'min:1', 'max:'.Duration::LONGEST_IN_MINUTES],
+            'user_was_there' => [...$sometimes, 'boolean'],
             'fields' => ['nullable', 'array'],
         ];
     }
