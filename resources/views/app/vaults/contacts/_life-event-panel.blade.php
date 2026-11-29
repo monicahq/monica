@@ -131,7 +131,7 @@
     </div>
 
     <div x-show="step === 'details'" x-cloak>
-      <div class="flex items-center gap-3 border-b border-hairline p-4" x-bind:class="type ? type.faintTint : ''">
+      <div class="flex items-center gap-3 rounded-t-[7px] border-b border-hairline p-4" x-bind:class="type ? type.faintTint : ''">
         @foreach ($form->categories() as $category)
           @foreach ($category['types'] as $type)
             <x-section-mark :icon="$type['icon']" :colour="$type['colour']" :size="36" x-show="type && type.id === {{ $type['id'] }}" x-cloak />
@@ -317,7 +317,7 @@
         ])
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-card px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-b-[7px] border-t border-hairline bg-card px-4 py-3">
         <x-button.secondary type="button" x-on:click="cancel($el)">{{ __('Cancel') }}</x-button.secondary>
 
         <x-button x-bind:disabled="! date || ! subject">
