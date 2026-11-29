@@ -63,7 +63,7 @@ class Sidebar extends Component
     {
         return EntityType::query()
             ->where('account_id', $this->vault->account_id)
-            ->configuredInVault($this->vault)
+            ->readyForRecords()
             ->orderBy('position')
             ->get()
             ->map(fn (EntityType $type): array => [

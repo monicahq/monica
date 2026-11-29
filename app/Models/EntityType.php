@@ -222,20 +222,15 @@ class EntityType extends Model
     }
 
     /**
-     * Scope the types a vault is set up for: the type is active, the vault has a default for it,
-     * and an active template of the type has a published version. A default whose template was
-     * turned off still counts, since a new record then starts from the first template on offer.
-     * This is what the vault's navigation lists.
+     * Scope the types a new record can be added to: the type is active and an active template of
+     * the type has a published version. Every vault lists such a type in its navigation. A vault's
+     * default for the type only decides which template the form offers first.
      *
      * @param  Builder<EntityType>  $query
      */
-    public function scopeConfiguredInVault(Builder $query, Vault $vault): void
+    public function scopeReadyForRecords(Builder $query): void
     {
         $query->where('is_active', true)
-            ->whereHas('vaultDefaultTemplates', function (Builder $query) use ($vault): void {
-                $query->where('vault_id', $vault->id)
-                    ->where('applies_to', StructureAppliesToEnum::Entity);
-            })
             ->whereIn('id', Structure::query()
                 ->select('entity_type_id')
                 ->whereNotNull('published_version_id')
@@ -245,8 +240,8 @@ class EntityType extends Model
     }
 
     /**
-     * Scope the types whose records a vault can still be reached for. A type is reachable when the
-     * vault is set up for it, or when the vault still holds a record of it, archived or not, so that
+     * Scope the types whose records a vault can still be reached for. A type is reachable when a
+     * new record can be added to it, or when the vault still holds a record of it, archived or not, so that
      * turning a type off never hides what was written.
      *
      * @param  Builder<EntityType>  $query
@@ -255,8 +250,8 @@ class EntityType extends Model
     {
         $query->where(function (Builder $query) use ($vault): void {
             $query
-                ->where(function (Builder $query) use ($vault): void {
-                    $query->configuredInVault($vault);
+                ->where(function (Builder $query): void {
+                    $query->readyForRecords();
                 })
                 ->orWhereHas('entities', function (Builder $query) use ($vault): void {
                     $query->where('vault_id', $vault->id);

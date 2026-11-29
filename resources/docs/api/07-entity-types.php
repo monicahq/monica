@@ -169,7 +169,7 @@ $entityPathParams = [
         'name' => 'entityType',
         'type' => 'uuid',
         'required' => true,
-        'description' => 'The kind of record. A type the vault does not use, which is one with no published template set for it there and no record in it, answers 404.',
+        'description' => 'The kind of record. A type that is turned off or has no published template, and has no record in the vault, answers 404.',
     ],
 ];
 
@@ -509,7 +509,7 @@ return [
             'body' => [
                 'The record is written on the published version of the template the vault uses for this kind, or on the one you name in structure_version_id. Everything is written together or nothing is: a value refused in any section leaves no record behind.',
                 'A field you leave out starts with the default its template gives it, as it would on a new contact. Send it empty to leave it empty.',
-                'A type the vault does not show answers 404. A type the vault still shows because it holds records of it answers 422 with the reason on name when the type was turned off, when the vault has no published template for it and you name none, or when that template requires something that cannot be filled in here.',
+                'A type the vault does not show answers 404. A type the vault still shows because it holds records of it answers 422 with the reason on name when the type was turned off, when it has no published template and you name none, or when that template requires something that cannot be filled in here.',
                 'A relation field takes the id of the record it names: a contact, or a record of the kind the field points at. It has to be in the same vault, and anything else answers 422 on that field.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',

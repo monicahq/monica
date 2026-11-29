@@ -14,7 +14,6 @@ use App\Models\StructureVersion;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
-use App\Models\VaultDefaultTemplate;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -25,13 +24,15 @@ class EntityTypeTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
-    public function it_shows_an_active_type_with_a_published_default_in_the_vault(): void
+    public function it_shows_an_active_type_with_a_published_template_in_every_vault(): void
     {
-        $vault = Vault::factory()->create();
-        $type = $this->typeIn($vault);
-        $this->entityDefaultCarrying($vault, $type, []);
+        $scranton = Vault::factory()->create();
+        $stamford = Vault::factory()->create(['account_id' => $scranton->account_id]);
+        $type = $this->typeIn($scranton);
+        $this->publishedTemplateFor($type);
 
-        $this->assertTrue($this->isVisible($type, $vault));
+        $this->assertTrue($this->isVisible($type, $scranton));
+        $this->assertTrue($this->isVisible($type, $stamford));
     }
 
     #[Test]
@@ -59,7 +60,7 @@ class EntityTypeTest extends TestCase
     {
         $vault = Vault::factory()->create();
         $type = $this->typeIn($vault, ['is_active' => false]);
-        VaultDefaultTemplate::factory()->forEntity($type)->create(['vault_id' => $vault->id]);
+        $this->publishedTemplateFor($type);
         $entity = Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $type->id]);
 
         $entity->delete();
@@ -68,70 +69,49 @@ class EntityTypeTest extends TestCase
     }
 
     #[Test]
-    public function it_hides_a_type_whose_default_is_retired_or_whose_template_is_turned_off(): void
+    public function it_hides_a_type_without_a_published_template_or_whose_template_is_turned_off(): void
     {
         $vault = Vault::factory()->create();
-        $retired = $this->typeIn($vault);
-        VaultDefaultTemplate::factory()->forEntity($retired)->create([
-            'vault_id' => $vault->id,
-            'structure_version_id' => StructureVersion::factory()->retired(),
-        ]);
+        $unpublished = $this->typeIn($vault);
+        Template::factory()->forEntity($unpublished)->create(['account_id' => $vault->account_id]);
         $turnedOff = $this->typeIn($vault);
-        $default = VaultDefaultTemplate::factory()->forEntity($turnedOff)->create(['vault_id' => $vault->id]);
-        $default->structureVersion->structure->owner->update(['is_active' => false]);
+        $this->publishedTemplateFor($turnedOff)->update(['is_active' => false]);
 
-        $this->assertFalse($this->isVisible($retired, $vault));
+        $this->assertFalse($this->isVisible($unpublished, $vault));
         $this->assertFalse($this->isVisible($turnedOff, $vault));
     }
 
     #[Test]
-    public function it_keeps_a_type_configured_when_its_default_template_is_turned_off_but_another_is_on_offer(): void
+    public function it_keeps_a_type_ready_when_its_default_template_is_turned_off_but_another_is_on_offer(): void
     {
         $vault = Vault::factory()->create();
         $type = $this->typeIn($vault);
         $basicAnimal = $this->entityDefaultCarrying($vault, $type, []);
         $basicAnimal->structure->owner->update(['is_active' => false]);
-        $animal = Template::factory()->forEntity($type)->create(['account_id' => $vault->account_id]);
-        $version = StructureVersion::factory()->create(['structure_id' => $animal->structure->id, 'status' => VersionStatusEnum::Published]);
-        $animal->structure->update(['published_version_id' => $version->id]);
+        $this->publishedTemplateFor($type);
 
-        $this->assertTrue($this->isConfigured($type, $vault));
+        $this->assertTrue($this->isReady($type));
     }
 
     #[Test]
-    public function it_decides_each_vault_on_its_own(): void
-    {
-        $scranton = Vault::factory()->create();
-        $stamford = Vault::factory()->create(['account_id' => $scranton->account_id]);
-        $type = $this->typeIn($scranton);
-        $this->entityDefaultCarrying($scranton, $type, []);
-
-        $this->assertTrue($this->isVisible($type, $scranton));
-        $this->assertFalse($this->isVisible($type, $stamford));
-    }
-
-    #[Test]
-    public function it_counts_a_type_as_configured_only_when_the_vault_starts_its_records_from_it(): void
+    public function it_reaches_a_type_without_a_template_only_through_the_records_of_the_vault(): void
     {
         $vault = Vault::factory()->create();
-        $animals = $this->typeIn($vault);
-        $this->entityDefaultCarrying($vault, $animals, []);
         $companies = $this->typeIn($vault);
         Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $companies->id]);
 
-        $this->assertTrue($this->isConfigured($animals, $vault));
-        $this->assertFalse($this->isConfigured($companies, $vault));
+        $this->assertFalse($this->isReady($companies));
         $this->assertTrue($this->isVisible($companies, $vault));
     }
 
     #[Test]
-    public function it_does_not_count_a_turned_off_type_as_configured(): void
+    public function it_does_not_count_a_turned_off_type_as_ready(): void
     {
         $vault = Vault::factory()->create();
         $type = $this->typeIn($vault, ['is_active' => false]);
-        VaultDefaultTemplate::factory()->forEntity($type)->create(['vault_id' => $vault->id]);
+        $this->publishedTemplateFor($type);
 
-        $this->assertFalse($this->isConfigured($type, $vault));
+        $this->assertFalse($this->isReady($type));
     }
 
     #[Test]
@@ -161,8 +141,17 @@ class EntityTypeTest extends TestCase
         return EntityType::query()->whereKey($type->id)->visibleInVault($vault)->exists();
     }
 
-    private function isConfigured(EntityType $type, Vault $vault): bool
+    private function isReady(EntityType $type): bool
     {
-        return EntityType::query()->whereKey($type->id)->configuredInVault($vault)->exists();
+        return EntityType::query()->whereKey($type->id)->readyForRecords()->exists();
+    }
+
+    private function publishedTemplateFor(EntityType $type): Template
+    {
+        $template = Template::factory()->forEntity($type)->create(['account_id' => $type->account_id]);
+        $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id, 'status' => VersionStatusEnum::Published]);
+        $template->structure->update(['published_version_id' => $version->id]);
+
+        return $template;
     }
 }
