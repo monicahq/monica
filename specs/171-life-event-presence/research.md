@@ -28,11 +28,10 @@ So `CreateLifeEvent` takes `bool $userWasThere = true` and `UpdateLifeEvent` a r
 
 ## R4. Dashboard
 
-`VaultDashboardViewModel::lifeEventForm()` stops requiring the `is_me` contact; `LifeEventFormBlock`
-takes `?Contact`, and with no `old('contact_id')` its projection gives `step: 'who'`, `subject: null`.
-Its URLs already go through the `choosesSubject` branch. `life-event-panel.js` starts on `who` and
-searches at once, resets to `who` on cancel, and guards `subject.id` in `searchPeople()`. A vault
-without an `is_me` contact now gets the button too.
+`LifeEventFormBlock` takes a nullable subject; on the dashboard it
+keeps the `is_me` contact for its URLs but chooses nobody, and its projection carries `me`. The `who`
+step is gone: in `life-event-panel.js` the first person chosen in the row becomes the subject, removing
+it promotes the next, and **Add yourself** chooses `me`. Submitting needs a subject.
 
 ## R5. Departures from 3a, for the reviewer
 

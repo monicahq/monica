@@ -62,12 +62,12 @@ class LifeEventFormBlock
         return $this->isEditing() ? __('Edit life event') : __('Add a life event');
     }
 
-    /** @return array{who: string, pick: string, details: string} */
+    /** @return array{pick: string, details: string} */
     public function captions(): array
     {
         return $this->isEditing()
-            ? ['who' => '', 'pick' => __('Choose a different type'), 'details' => __('Change anything, then save')]
-            : ['who' => __('Choose who it happened to'), 'pick' => __('Step 1 of 2 · Choose what happened'), 'details' => __('Step 2 of 2 · Fill in the details')];
+            ? ['pick' => __('Choose a different type'), 'details' => __('Change anything, then save')]
+            : ['pick' => __('Step 1 of 2 · Choose what happened'), 'details' => __('Step 2 of 2 · Fill in the details')];
     }
 
     public function submitLabel(): string
@@ -215,6 +215,18 @@ class LifeEventFormBlock
         });
     }
 
+    /**
+     * The contact standing for the user in this vault, whom the reader can add
+     * to the people who were there in one click.
+     */
+    public function me(): ?Contact
+    {
+        return once(fn (): ?Contact => Contact::query()
+            ->where('vault_id', $this->vault->id)
+            ->where('is_me', true)
+            ->first());
+    }
+
     public function contactName(): string
     {
         $subject = $this->subject();
@@ -340,11 +352,7 @@ class LifeEventFormBlock
         $categories = $this->isRendered() ? $this->categories() : [];
 
         return [
-            'step' => match (true) {
-                $this->subject() === null => 'who',
-                $oldType instanceof LifeEventType => 'details',
-                default => 'pick',
-            },
+            'step' => $oldType instanceof LifeEventType ? 'details' : 'pick',
             'open' => $this->isAskedFor || $oldType instanceof LifeEventType,
             'newUrl' => $this->isRendered() ? null : $this->newUrl(),
             'category' => $oldType->life_event_category_id ?? ($categories[0]['id'] ?? null),
@@ -356,6 +364,7 @@ class LifeEventFormBlock
                 'ink' => VaultColourEnum::inkFor($oldType->colour),
             ] : null,
             'subject' => $this->subject() instanceof Contact ? ['id' => $this->subject()->id, 'name' => $this->contactName()] : null,
+            'me' => $this->me() instanceof Contact ? ['id' => $this->me()->id, 'name' => $this->me()->name] : null,
             'userWasThere' => $this->userWasThere(),
             'duration' => $this->duration(),
             'people' => $this->oldParticipants(),

@@ -78,7 +78,7 @@ confirm each before editing.
 | `UpdateLifeEventTest` | Turning off recounts back to the previous event or null; turning on recounts with it |
 | `DestroyLifeEventTest` | A recount after a deletion skips an event with presence off |
 | `RecordLastInTouchOfTheDayTest` | Today's event with presence off is not counted |
-| `LifeEventFormBlockTest` | Dashboard projection starts on `who` with no subject; a refused `contact_id` is kept; copy carries both sentences |
+| `LifeEventFormBlockTest` | Dashboard projection starts on `pick` with no subject and carries `me`; a refused `contact_id` is kept; copy carries both sentences |
 | `ContactLifeEventControllerTest` | Create and update store the switch, absent means false; a refused form keeps it |
 | `Api\LifeEventControllerTest` | Absent on create is true, false is stored, absent on update keeps, non boolean is 422, read returns it |
 | `SwitchTest`, `FieldInputTest` | `role="switch"` and its label; a hidden label keeps the control's accessible name |

@@ -62,6 +62,7 @@ class LifeEventPanelTest extends TestCase
         $response->assertSee('role="switch"', escape: false);
         $response->assertSee('name="user_was_there"', escape: false);
         $response->assertSee('I was there');
+        $response->assertSee('Add yourself');
         $response->assertSee('name="duration_in_minutes"', escape: false);
         $response->assertSee('role="radiogroup"', escape: false);
         $response->assertSee('aria-labelledby="life-event-field-'.$occasion->id.'-label"', escape: false);

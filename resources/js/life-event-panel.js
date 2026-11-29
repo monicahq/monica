@@ -4,6 +4,7 @@ export default (projection) => ({
     category: projection.category,
     type: projection.type,
     subject: projection.subject,
+    me: projection.me,
     people: projection.people,
     openPieces: projection.openPieces,
     date: projection.date,
@@ -25,11 +26,6 @@ export default (projection) => ({
             this.focusOn('life-event-type-search');
         }
 
-        if (this.open && this.step === 'who') {
-            this.searchSubjects();
-            this.focusOn('life-event-subject-search');
-        }
-
         if (this.cancelUrl && this.open) {
             this.$nextTick(() => {
                 document.getElementById('life-event-panel')?.scrollIntoView({ block: 'start' });
@@ -40,7 +36,6 @@ export default (projection) => ({
 
     query: '',
     personQuery: '',
-    subjectQuery: '',
     adding: false,
     changing: false,
     dropNote: '',
@@ -97,14 +92,6 @@ export default (projection) => ({
         }
 
         this.open = true;
-
-        if (this.step === 'who') {
-            this.searchSubjects();
-            this.focusOn('life-event-subject-search');
-
-            return;
-        }
-
         this.focusOn('life-event-type-search');
     },
 
@@ -193,35 +180,31 @@ export default (projection) => ({
         return this.people.some((person) => person.id === id);
     },
 
-    changeSubject() {
-        this.step = 'who';
-        this.subjectQuery = '';
-        this.searchSubjects();
-        this.focusOn('life-event-subject-search');
+    get canAddMe() {
+        if (!this.me || this.isChosen(this.me.id)) {
+            return false;
+        }
+
+        return !this.subject || this.subject.id !== this.me.id;
     },
 
-    searchSubjects() {
-        const parameters = new URLSearchParams({ query: this.subjectQuery, list: 'life-event-subjects' });
-
-        this.$ajax(`${this.candidatesUrl}?${parameters}`, { target: 'life-event-subjects' });
+    addMe() {
+        this.choose(this.me.id, this.me.name);
     },
 
     choose(id, name) {
-        if (this.step === 'who') {
+        if (!this.subject) {
             this.subject = { id, name };
-            this.remove(id);
-            this.step = 'pick';
-            this.focusOn('life-event-type-search');
-
-            return;
-        }
-
-        if (!this.isChosen(id)) {
+        } else if (!this.isChosen(id)) {
             this.people.push({ id, name });
         }
 
         this.personQuery = '';
         this.searchPeople();
+    },
+
+    removeSubject() {
+        this.subject = this.people.shift() ?? null;
     },
 
     remove(id) {
@@ -255,7 +238,7 @@ export default (projection) => ({
         el.closest('form').reset();
 
         this.open = false;
-        this.step = projection.subject ? 'pick' : 'who';
+        this.step = 'pick';
         this.type = null;
         this.subject = projection.subject;
         this.userWasThere = false;
@@ -266,7 +249,6 @@ export default (projection) => ({
         this.date = projection.today;
         this.query = '';
         this.personQuery = '';
-        this.subjectQuery = '';
         this.adding = false;
         this.changing = false;
         this.dropNote = '';

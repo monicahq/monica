@@ -59,13 +59,13 @@
 - [X] T029 [US3] Write the view test of contracts/form.md in tests/Feature/Views/Vaults/LifeEventPanelTest.php (new)
 - [X] T030 [US3] Run the whole suite and rewrite any assertion under tests/Feature that described the old markup (components rule)
 
-## Phase 6: User Story 4 - The dashboard asks who it happened to first (P2)
+## Phase 6: User Story 4 - On the dashboard, the people are added in their row (P2)
 
 **Independent Test**: quickstart step 5.
 
-- [X] T031 [P] [US4] Test in tests/Unit/ViewModels/Vaults/LifeEventFormBlockTest.php: dashboard projection starts on `who` with no subject; a refused `contact_id` is kept
+- [X] T031 [P] [US4] Test in tests/Unit/ViewModels/Vaults/LifeEventFormBlockTest.php: dashboard projection starts on `pick` with no subject and carries `me`; a refused `contact_id` is kept
 - [X] T032 [US4] Make the contact optional in app/ViewModels/Vaults/LifeEventFormBlock.php and stop requiring the `is_me` contact in app/ViewModels/Vaults/VaultDashboardViewModel.php (research R4)
-- [X] T033 [US4] Start on `who`, reset to it on cancel and guard `subject.id` in resources/js/life-event-panel.js (research R4)
+- [X] T033 [US4] Drop the `who` step, choose the subject in the row and add **Add yourself** in resources/js/life-event-panel.js (research R4)
 
 ## Phase 7: User Story 5 - The API and an assistant can say it (P2)
 

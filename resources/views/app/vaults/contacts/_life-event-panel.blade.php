@@ -19,7 +19,6 @@
     <div class="flex flex-wrap items-center gap-3 border-b border-hairline p-5" x-show="step !== 'details'">
       <div class="flex min-w-0 flex-col">
         <h3 class="text-card-title text-ink">{{ $form->title() }}</h3>
-        <p class="text-xs text-muted" x-show="step === 'who'" x-cloak>{{ $form->captions()['who'] }}</p>
         <p class="text-xs text-muted" x-show="step === 'pick'">{{ $form->captions()['pick'] }}</p>
         <p class="text-xs text-muted" x-show="step === 'details'" x-cloak>{{ $form->captions()['details'] }}</p>
       </div>
@@ -42,41 +41,7 @@
       </button>
     </div>
 
-    @if ($form->choosesSubject())
-      <div x-show="step === 'who'" x-cloak>
-        <div class="flex flex-col gap-3 p-5">
-          <div class="max-w-90">
-            <x-input
-              type="search"
-              id="life-event-subject-search"
-              size="small"
-              :placeholder="__('Search the people in this vault')"
-              aria-label="{{ __('Search the people in this vault') }}"
-              x-model="subjectQuery"
-              x-on:input.debounce.400ms="searchSubjects()"
-              x-on:keydown.enter.prevent="searchSubjects()"
-              autocomplete="off"
-            />
-          </div>
-
-          <div id="life-event-subjects" x-merge="replace" aria-live="polite" class="dim-when-busy"></div>
-        </div>
-
-        <p class="border-t border-hairline p-5 text-sm text-body">
-          {{ __('Not in this vault yet?') }}
-          <x-link :href="route('contacts.new', $form->vault())" :turbo="true">{{ __('Add somebody first.') }}</x-link>
-        </p>
-      </div>
-    @endif
-
     <div x-show="step === 'pick'">
-      @if ($form->choosesSubject())
-        <p class="flex flex-wrap items-center gap-x-2 gap-y-1 border-b border-hairline px-5 py-2.5 text-sm text-body">
-          <span>{!! __('For :name', ['name' => '<strong class="font-medium text-ink" x-text="subject ? subject.name : \'\'">'.e($form->contactName()).'</strong>']) !!}</span>
-          <button type="button" x-on:click="changeSubject()" class="focus-ring rounded-sm font-medium text-link underline decoration-hairline-strong underline-offset-2 hover:decoration-ink">{{ __('Change') }}</button>
-        </p>
-      @endif
-
       <div x-show="changing" x-cloak class="flex items-start gap-2.5 border-b border-hairline p-5 text-sm text-body">
         <span class="pt-0.5 text-muted" aria-hidden="true"><x-icon name="info" :size="15" /></span>
         <p><span x-text="copy.keep"></span> <span x-text="dropNote"></span></p>
@@ -236,9 +201,15 @@
 
           <div class="flex flex-col gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="{{ $person }} pr-2.5 pl-1" x-show="subject">
+              <span class="{{ $person }} pl-1 {{ $form->choosesSubject() ? 'pr-1' : 'pr-2.5' }}" x-show="subject">
                 <span class="flex size-5.5 items-center justify-center rounded-full bg-hover text-[11px] font-semibold text-ink" aria-hidden="true" x-text="subject ? subject.name.charAt(0) : ''">{{ mb_substr($form->contactName(), 0, 1) }}</span>
                 <span x-text="subject ? subject.name : ''">{{ $form->contactName() }}</span>
+
+                @if ($form->choosesSubject())
+                  <button type="button" x-on:click="removeSubject()" x-bind:aria-label="subject ? copy.remove.replace(':name', subject.name) : ''" class="focus-ring flex size-6 items-center justify-center rounded-full text-muted hover:bg-hover hover:text-ink">
+                    <x-icon name="close" :size="14" />
+                  </button>
+                @endif
               </span>
 
               <template x-for="person in people" x-bind:key="person.id">
@@ -250,6 +221,11 @@
                   </button>
                 </span>
               </template>
+
+              <button type="button" x-show="canAddMe" x-on:click="addMe()" class="focus-ring inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-hairline-strong px-3 text-[13px] font-medium text-body hover:bg-hover hover:text-ink">
+                <x-icon name="plus" :size="14" />
+                {{ __('Add yourself') }}
+              </button>
 
               <button type="button" x-show="! adding" x-on:click="startAdding()" class="focus-ring inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-hairline-strong px-3 text-[13px] font-medium text-body hover:bg-hover hover:text-ink">
                 <x-icon name="plus" :size="14" />
@@ -349,7 +325,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 border-t border-hairline bg-card px-4 py-3">
         <x-button.secondary type="button" x-on:click="cancel($el)">{{ __('Cancel') }}</x-button.secondary>
 
-        <x-button x-bind:disabled="! date">
+        <x-button x-bind:disabled="! date || ! subject">
           @unless ($form->isEditing())
             <x-slot:icon><x-icon name="plus" :size="16" /></x-slot:icon>
           @endunless

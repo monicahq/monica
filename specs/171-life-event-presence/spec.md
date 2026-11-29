@@ -43,9 +43,9 @@ The details step is redrawn as 3a: a tinted header with the type's mark, categor
 5. **Given** a custom field offering a short list of choices, **Then** its choices show as selectable pills.
 6. **Given** the Duration detail, **Then** it takes a number in minutes or hours and stores the same duration either way.
 
-### User Story 4 - The dashboard asks who it happened to first (Priority: P2)
+### User Story 4 - On the dashboard, the people are added in their row (Priority: P2)
 
-1. **Given** the vault dashboard, **When** **Add a life event** is opened, **Then** the panel asks who it happened to, and nobody is chosen.
+1. **Given** the vault dashboard, **When** **Add a life event** is opened, **Then** the reader chooses the category and the type first, and on the details step nobody is chosen; **Who was there** offers **Add yourself** and **Add someone**, and the first person added is the one it is recorded for.
 2. **Given** a refused form after a person was chosen, **When** the panel reopens, **Then** that person is still chosen.
 
 ### User Story 5 - The API and an assistant can say it (Priority: P2)
@@ -65,7 +65,6 @@ The details step is redrawn as 3a: a tinted header with the type's mark, categor
 - Switching a type's **Updates “Last in touch”** off and on: events with presence off still do not count.
 - Deleting, restoring, merging, undoing a merge, rolling back an import: events with presence off are left out.
 - A language where the demonstrative depends on the noun's gender, or where nouns keep a capital.
-- A refused form keeps the switch as the user set it.
 - An event recorded from a group's page has no switch and is recorded as attended, as today.
 
 ## Requirements *(mandatory)*
@@ -83,7 +82,7 @@ The details step is redrawn as 3a: a tinted header with the type's mark, categor
 - **FR-009**: The switch MUST be keyboard operable, expose its role and state, and be named by its label.
 - **FR-010**: In creation the switch MUST start off, a deliberate departure from 3a; in editing it MUST start at the stored value.
 - **FR-011**: A refused form MUST come back with the switch as the user set it.
-- **FR-012**: On the dashboard, the panel MUST open on the step that chooses the person, with nobody chosen.
+- **FR-012**: On the dashboard, the panel MUST start with the category and the type, choose nobody, and let **Who was there** add the user or anybody else; on every page, **Add yourself** MUST add the user's own contact.
 - **FR-013**: The Duration detail MUST accept minutes or hours and store the same duration as today.
 - **FR-014**: A custom field offering a short list of choices MUST show as selectable pills.
 - **FR-015**: The API MUST accept presence on creation and update, return it on every read, treat a creation without it as attended, and keep the stored value on an update without it.
@@ -118,3 +117,4 @@ The details step is redrawn as 3a: a tinted header with the type's mark, categor
 
 - Q: Does **I was there** start on, as 3a shows, or off? → A: Off, in creation, from every entry point.
 - Q: The type tile at 12%, as everywhere else, or 16% as in 3a? → A: 12%.
+- Q: On the dashboard, ask who it happened to before the type? → A: No: category, type, then add yourself or others in the row.

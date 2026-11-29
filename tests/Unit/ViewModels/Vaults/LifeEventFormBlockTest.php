@@ -194,9 +194,10 @@ class LifeEventFormBlockTest extends TestCase
     }
 
     #[Test]
-    public function it_asks_on_the_dashboard_who_it_happened_to_before_anything_else(): void
+    public function it_chooses_nobody_on_the_dashboard_and_offers_the_user_to_add_themselves(): void
     {
         [$user, $vault, $michael] = $this->jim();
+        $michael->update(['is_me' => true]);
 
         $block = new LifeEventFormBlock(user: $user, vault: $vault, contact: $michael, choosesSubject: true);
         $projection = $block->projection();
@@ -206,7 +207,8 @@ class LifeEventFormBlockTest extends TestCase
         $this->assertEquals(route('vaults.lifeEvents.new', $vault), $projection['newUrl']);
         $this->assertEquals(route('vaults.lifeEventCandidates.index', $vault), $projection['candidatesUrl']);
         $this->assertNull($projection['subject']);
-        $this->assertSame('who', $projection['step']);
+        $this->assertSame('pick', $projection['step']);
+        $this->assertEquals(['id' => $michael->id, 'name' => $michael->name], $projection['me']);
     }
 
     #[Test]
