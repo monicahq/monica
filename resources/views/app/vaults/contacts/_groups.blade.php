@@ -19,7 +19,7 @@
     <tr
       class="cursor-pointer border-t border-hairline transition-colors duration-(--duration-fast) ease-out hover:bg-hover"
       :class="isSelected('{{ $person['uuid'] }}') && 'bg-hover'"
-      @click="rowClick($event, '{{ $person['uuid'] }}')"
+      data-contact-row="{{ $person['uuid'] }}"
     >
       <td class="w-11 py-2.75 pl-4">
         <x-selection-checkbox

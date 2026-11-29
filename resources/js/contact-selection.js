@@ -11,6 +11,7 @@ export default (config) => ({
 
     init() {
         this.list = this.$el;
+        this.list.addEventListener('click', (event) => this.rowClick(event));
     },
 
     get count() {
@@ -91,8 +92,16 @@ export default (config) => ({
     },
 
     // The row listens rather than a stretched link, since Safari does not position against a <tr>.
-    rowClick(event, uuid) {
-        const link = event.currentTarget.querySelector('a[href]');
+    // The link in the row is its keyboard route, so the listener is a pointer shortcut only.
+    rowClick(event) {
+        const row = event.target.closest('[data-contact-row]');
+
+        if (!row) {
+            return;
+        }
+
+        const uuid = row.dataset.contactRow;
+        const link = row.querySelector('a[href]');
         const onLink = link.contains(event.target);
 
         if (!onLink && event.target.closest('a, button, input, label')) {
