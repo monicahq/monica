@@ -51,7 +51,7 @@
 - [X] T021 [US3] Add `faintTint()` to app/Enums/VaultColourEnum.php: the type colour at 6% per case, `bg-card` for none (research R5)
 - [X] T022 [US3] Dropped with research R8: `x-field-input` keeps its labels, so tests/Feature/Views/Components/FieldInputTest.php needs no new case
 - [X] T023 [US3] Hide the inner labels of custom fields visually in resources/views/app/vaults/contacts/_life-event-fields.blade.php, keeping `x-field-input` unchanged (research R8)
-- [X] T024 [US3] Redraw the details step header, the **When** row, the **Who was there** row and the footer in resources/views/app/vaults/contacts/_life-event-panel.blade.php as block 3a of design/meal-entry-options.dc.html (research R5)
+- [X] T024 [US3] Redraw the details step header, the **When** row, the **Who else was there** row and the footer in resources/views/app/vaults/contacts/_life-event-panel.blade.php as block 3a of design/meal-entry-options.dc.html (research R5)
 - [X] T025 [US3] Redraw the fixed details as 3a rows with hints, ghost remove buttons and the **Add a detail** chips in resources/views/app/vaults/contacts/_life-event-panel.blade.php
 - [X] T026 [US3] Replace the Duration detail with a number, a minutes or hours radio group and a hidden `duration_in_minutes` (research R8) in the same file and resources/js/life-event-panel.js
 - [X] T027 [US3] Redraw custom fields as 3a rows in resources/views/app/vaults/contacts/_life-event-fields.blade.php, `radio` fields as pills in a named `role="radiogroup"` (research R8)
@@ -63,9 +63,9 @@
 
 **Independent Test**: quickstart step 5.
 
-- [X] T031 [P] [US4] Test in tests/Unit/ViewModels/Vaults/LifeEventFormBlockTest.php: dashboard projection starts on `pick` with no subject and carries `me`; a refused `contact_id` is kept
+- [X] T031 [P] [US4] Test in tests/Unit/ViewModels/Vaults/LifeEventFormBlockTest.php: dashboard projection starts on `pick` with no subject; a refused `contact_id` is kept
 - [X] T032 [US4] Make the contact optional in app/ViewModels/Vaults/LifeEventFormBlock.php and stop requiring the `is_me` contact in app/ViewModels/Vaults/VaultDashboardViewModel.php (research R4)
-- [X] T033 [US4] Drop the `who` step, choose the subject in the row and add **Add yourself** in resources/js/life-event-panel.js (research R4)
+- [X] T033 [US4] Drop the `who` step and choose the subject in the row in resources/js/life-event-panel.js (research R4)
 
 ## Phase 7: User Story 5 - The API and an assistant can say it (P2)
 

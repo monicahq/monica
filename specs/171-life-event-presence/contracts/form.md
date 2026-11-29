@@ -24,7 +24,7 @@ From `.claude/rules/testing.md`, the markup contract of the details step:
 - a `label` with `for="user-was-there"` reading “I was there”;
 - the switch unchecked when adding, and checked when editing a life event stored with `true`;
 - after a refused submit, the switch at the value sent;
-- on the vault dashboard, the projection's `step` is `pick`, its `subject` is null and it carries `me`;
+- on the vault dashboard, the projection's `step` is `pick`, and its `subject` is null;
 - a radio custom field rendered inside `role="radiogroup"` with `aria-labelledby` pointing at its
   label;
 - the Duration detail's hidden `name="duration_in_minutes"` and its `role="radiogroup"` of two units.

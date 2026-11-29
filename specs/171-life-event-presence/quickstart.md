@@ -28,8 +28,8 @@ Seed a vault with Jim, Dwight and Pam, all with no life event.
    “Yes, I took part in this meal”. Save. Last in touch on Jim: today.
 3. **A type that does not count (US1).** Type Move, switch on. Save. Last in touch: unchanged.
 4. **Correcting (US2).** Edit the Meal, switch off, save. Last in touch on Jim goes back to nothing.
-5. **Dashboard (US4).** Vault dashboard, **Add a life event**: choose a type, then **Add yourself**
-   or **Add someone** in **Who was there**; nobody is chosen before.
+5. **Dashboard (US4).** Vault dashboard, **Add a life event**: choose a type, then **Add someone**
+   in **Who else was there**; nobody is chosen before.
 6. **Refused form.** Submit with an empty date after turning the switch on: the panel comes back with
    the switch on.
 7. **Design (US3).** Open block 3a of `design/meal-entry-options.dc.html` next to the details step,

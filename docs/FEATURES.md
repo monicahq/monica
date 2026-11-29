@@ -269,4 +269,4 @@ A chronological list of every feature and improvement shipped during development
 * Account settings: A deletion that cannot be completed now changes nothing and tells the person nothing was deleted, for the owner and for an administrator.
 * Account settings: The files of a deleted account are removed from the disk only once the account itself is gone, and a file that stays behind is reported.
 * Life events: A life event records whether you were there, through an "I was there" switch that starts off, and only one you were there for moves Last in touch, in the panel, the API and the MCP server.
-* Life events: The details of the life event panel are laid out one per line, with a duration in minutes or hours and short choice lists as buttons, and the people are added in their row, yourself included with Add yourself, with nobody chosen in advance on the dashboard.
+* Life events: The details of the life event panel are laid out one per line, with a duration in minutes or hours and short choice lists as buttons, and the other people are added under Who else was there, with nobody chosen in advance on the dashboard.

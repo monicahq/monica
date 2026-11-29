@@ -29,9 +29,9 @@ So `CreateLifeEvent` takes `bool $userWasThere = true` and `UpdateLifeEvent` a r
 ## R4. Dashboard
 
 `LifeEventFormBlock` takes a nullable subject; on the dashboard it
-keeps the `is_me` contact for its URLs but chooses nobody, and its projection carries `me`. The `who`
-step is gone: in `life-event-panel.js` the first person chosen in the row becomes the subject, removing
-it promotes the next, and **Add yourself** chooses `me`. Submitting needs a subject.
+keeps the `is_me` contact for its URLs but chooses nobody. The `who` step is gone: in
+`life-event-panel.js` the first person chosen in the row becomes the subject, removing it promotes the
+next. Submitting needs a subject.
 
 ## R5. Departures from 3a, for the reviewer
 

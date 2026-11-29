@@ -215,18 +215,6 @@ class LifeEventFormBlock
         });
     }
 
-    /**
-     * The contact standing for the user in this vault, whom the reader can add
-     * to the people who were there in one click.
-     */
-    public function me(): ?Contact
-    {
-        return once(fn (): ?Contact => Contact::query()
-            ->where('vault_id', $this->vault->id)
-            ->where('is_me', true)
-            ->first());
-    }
-
     public function contactName(): string
     {
         $subject = $this->subject();
@@ -364,7 +352,6 @@ class LifeEventFormBlock
                 'ink' => VaultColourEnum::inkFor($oldType->colour),
             ] : null,
             'subject' => $this->subject() instanceof Contact ? ['id' => $this->subject()->id, 'name' => $this->contactName()] : null,
-            'me' => $this->me() instanceof Contact ? ['id' => $this->me()->id, 'name' => $this->me()->name] : null,
             'userWasThere' => $this->userWasThere(),
             'duration' => $this->duration(),
             'people' => $this->oldParticipants(),

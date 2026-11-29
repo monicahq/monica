@@ -197,7 +197,7 @@
         </div>
 
         <div class="{{ $line }}">
-          <span class="{{ $label }} sm:pt-1.5">{{ __('Who was there') }}</span>
+          <span class="{{ $label }} sm:pt-1.5">{{ __('Who else was there') }}</span>
 
           <div class="flex flex-col gap-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -221,11 +221,6 @@
                   </button>
                 </span>
               </template>
-
-              <button type="button" x-show="canAddMe" x-on:click="addMe()" class="focus-ring inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-hairline-strong px-3 text-[13px] font-medium text-body hover:bg-hover hover:text-ink">
-                <x-icon name="plus" :size="14" />
-                {{ __('Add yourself') }}
-              </button>
 
               <button type="button" x-show="! adding" x-on:click="startAdding()" class="focus-ring inline-flex h-7.5 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-hairline-strong px-3 text-[13px] font-medium text-body hover:bg-hover hover:text-ink">
                 <x-icon name="plus" :size="14" />

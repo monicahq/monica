@@ -4,7 +4,6 @@ export default (projection) => ({
     category: projection.category,
     type: projection.type,
     subject: projection.subject,
-    me: projection.me,
     people: projection.people,
     openPieces: projection.openPieces,
     date: projection.date,
@@ -178,18 +177,6 @@ export default (projection) => ({
 
     isChosen(id) {
         return this.people.some((person) => person.id === id);
-    },
-
-    get canAddMe() {
-        if (!this.me || this.isChosen(this.me.id)) {
-            return false;
-        }
-
-        return !this.subject || this.subject.id !== this.me.id;
-    },
-
-    addMe() {
-        this.choose(this.me.id, this.me.name);
     },
 
     choose(id, name) {

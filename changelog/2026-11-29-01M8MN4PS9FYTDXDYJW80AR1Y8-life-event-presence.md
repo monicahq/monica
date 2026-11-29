@@ -9,4 +9,4 @@ Until now, every life event you recorded moved Last in touch on the pages of the
 
 Now the life event panel has an **I was there** switch, which starts off. Turn it on when you took part, and Last in touch moves as before, if the type of the event says so. Leave it off for news you were told, and Last in touch stays where it was. You can change it later on any life event, and the date is worked out again for everybody in it.
 
-The panel itself is easier to read: each piece sits on a line of its own, details are added from **Add a detail**, a duration can be written in minutes or in hours, and **Add yourself** lists you among the people in one click. On the dashboard, nobody is chosen for you any more: you add yourself or the others once you have picked what happened.
+The panel itself is easier to read: each piece sits on a line of its own, details are added from **Add a detail**, and a duration can be written in minutes or in hours. On the dashboard, nobody is chosen for you any more: once you have picked what happened, you add the others under **Who else was there**.

@@ -37,7 +37,7 @@ Only a life event you were there for moves **Last in touch** on the pages of the
 :::
 
 :::step title="Say who was there"
-Under **Who was there**, Chandler is already listed, because the event is on his page. Choose **Add someone**, search for Monica Geller, and pick her. Add the others the same way, and choose **Add yourself** to list yourself too. The event shows on the timeline of everyone listed.
+Under **Who else was there**, Chandler is already listed, because the event is on his page. Choose **Add someone**, search for Monica Geller, and pick her. Add the others the same way. You are not listed here: **I was there** says whether you took part. The event shows on the timeline of everyone listed.
 :::
 
 :::step title="Add the details you want to keep"
@@ -55,7 +55,7 @@ Monica confirms that the marriage is on the timeline of everybody you listed, an
 
 ## Add a life event from the dashboard
 
-The dashboard of a vault has **Add a life event** too. Choose what happened as on a page, then fill in **Who was there**: nobody is listed yet, not even yourself. Choose **Add yourself** if you took part, and **Add someone** for the others. The first person you add is the one the event is recorded for.
+The dashboard of a vault has **Add a life event** too. Choose what happened as on a page, then fill in **Who else was there**: nobody is listed yet. Choose **Add someone** for each person. The first person you add is the one the event is recorded for.
 
 ## Change a life event
 

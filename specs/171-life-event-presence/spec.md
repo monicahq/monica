@@ -32,7 +32,7 @@ You edit a lunch you had recorded as attended, turn the switch off and save: Mic
 
 ### User Story 3 - The form looks like design 3a (Priority: P1)
 
-The details step is redrawn as 3a: a tinted header with the type's mark, category, name and **Change type**; one row per piece with its label in a left column (**When**, **I was there**, **Who was there**, each opened detail, **Add a detail**); **Cancel** left and the submit button right.
+The details step is redrawn as 3a: a tinted header with the type's mark, category, name and **Change type**; one row per piece with its label in a left column (**When**, **I was there**, **Who else was there**, each opened detail, **Add a detail**); **Cancel** left and the submit button right.
 
 **Independent Test**: compare the details step with 3a side by side, from a contact page, the dashboard and in editing, light and dark, desktop and phone width.
 
@@ -45,7 +45,7 @@ The details step is redrawn as 3a: a tinted header with the type's mark, categor
 
 ### User Story 4 - On the dashboard, the people are added in their row (Priority: P2)
 
-1. **Given** the vault dashboard, **When** **Add a life event** is opened, **Then** the reader chooses the category and the type first, and on the details step nobody is chosen; **Who was there** offers **Add yourself** and **Add someone**, and the first person added is the one it is recorded for.
+1. **Given** the vault dashboard, **When** **Add a life event** is opened, **Then** the reader chooses the category and the type first, and on the details step nobody is chosen; **Who else was there** offers **Add someone**, and the first person added is the one it is recorded for.
 2. **Given** a refused form after a person was chosen, **When** the panel reopens, **Then** that person is still chosen.
 
 ### User Story 5 - The API and an assistant can say it (Priority: P2)
@@ -82,7 +82,7 @@ The details step is redrawn as 3a: a tinted header with the type's mark, categor
 - **FR-009**: The switch MUST be keyboard operable, expose its role and state, and be named by its label.
 - **FR-010**: In creation the switch MUST start off, a deliberate departure from 3a; in editing it MUST start at the stored value.
 - **FR-011**: A refused form MUST come back with the switch as the user set it.
-- **FR-012**: On the dashboard, the panel MUST start with the category and the type, choose nobody, and let **Who was there** add the user or anybody else; on every page, **Add yourself** MUST add the user's own contact.
+- **FR-012**: On the dashboard, the panel MUST start with the category and the type and choose nobody; the row, named **Who else was there**, MUST add the other people, the user being covered by **I was there**.
 - **FR-013**: The Duration detail MUST accept minutes or hours and store the same duration as today.
 - **FR-014**: A custom field offering a short list of choices MUST show as selectable pills.
 - **FR-015**: The API MUST accept presence on creation and update, return it on every read, treat a creation without it as attended, and keep the stored value on an update without it.
@@ -106,7 +106,7 @@ The details step is redrawn as 3a: a tinted header with the type's mark, categor
 ## Assumptions
 
 - Only the details step is redrawn; the steps that choose the person and the type keep their design.
-- The design's sample content (Note, Occasion, Meal, the placeholders) belongs to the Meal type and is not product copy. Fixed details keep their labels (Summary, Description, Place, Duration). The form's own labels are adopted: **When**, **I was there**, **Who was there**, **Add a detail**, **Optional**.
+- The design's sample content (Note, Occasion, Meal, the placeholders) belongs to the Meal type and is not product copy. Fixed details keep their labels (Summary, Description, Place, Duration). The form's own labels are adopted: **When**, **I was there**, **Who else was there**, **Add a detail**, **Optional**.
 - The switch records presence only; it does not add the user's own contact as a participant.
 - The group composer and the group API keep their behaviour and record events as attended.
 - An integration that omits the field gets “attended”, unlike the form, because it cannot show the choice to a person.
@@ -117,4 +117,4 @@ The details step is redrawn as 3a: a tinted header with the type's mark, categor
 
 - Q: Does **I was there** start on, as 3a shows, or off? → A: Off, in creation, from every entry point.
 - Q: The type tile at 12%, as everywhere else, or 16% as in 3a? → A: 12%.
-- Q: On the dashboard, ask who it happened to before the type? → A: No: category, type, then add yourself or others in the row.
+- Q: On the dashboard, ask who it happened to before the type? → A: No: category, type, then the others in **Who else was there**; the switch covers the user, so no **Add yourself**.
