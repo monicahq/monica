@@ -8,7 +8,6 @@ import anchor from '@alpinejs/anchor';
 import ajax from '@imacrayon/alpine-ajax';
 
 import apiChangelog from './api-changelog';
-import apiDocsSidebarScroll from './api-docs-sidebar-scroll';
 import confirmPassword from './confirm-password';
 import contactListColumns from './contact-list-columns';
 import contactMarkdownCopy from './contact-markdown-copy';
@@ -57,7 +56,6 @@ window.addEventListener('touchstart', leaveTurboLinksToTurbo, { capture: true, p
 Turbo.config.drive.unvisitableExtensions.add('.md');
 
 Alpine.data('apiChangelog', apiChangelog);
-Alpine.data('apiDocsSidebarScroll', apiDocsSidebarScroll);
 Alpine.data('carddavDocs', (options) => mcpDocs({ ...options, endpoint: '/dav' }));
 Alpine.data('confirmPassword', confirmPassword);
 Alpine.data('contactNameEditor', contactNameEditor);
@@ -132,7 +130,7 @@ window.slugify = (value) =>
         .toLowerCase()
         .trim()
         .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '')
+        .replace(/^-|-$/g, '')
         .slice(0, 64);
 
 window.copyText = async (text) => {
