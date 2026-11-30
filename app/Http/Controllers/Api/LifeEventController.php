@@ -30,10 +30,13 @@ use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -267,8 +270,17 @@ class LifeEventController extends Controller
      */
     private function participants(Vault $vault, array $addresses): array
     {
+        $uuids = array_values(array_filter($addresses, fn (string $address): bool => Str::isUuid($address)));
+
+        $contacts = Contact::query()
+            ->where('vault_id', $vault->id)
+            ->where(fn (Builder $query): Builder => $query->whereIn('slug', $addresses)->orWhereIn('uuid', $uuids))
+            ->get();
+
         return array_values(array_map(
-            fn (string $address): Contact => Contact::query()->where('vault_id', $vault->id)->addressedBy($address)->firstOrFail(),
+            fn (string $address): Contact => $contacts->firstWhere('slug', $address)
+                ?? $contacts->firstWhere('uuid', $address)
+                ?? throw new ModelNotFoundException()->setModel(Contact::class),
             $addresses,
         ));
     }

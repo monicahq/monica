@@ -1101,6 +1101,34 @@ class ContactViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_offers_more_rows_of_a_repeater_once_the_first_page_is_full(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, ['General' => ['Notes' => ['Notes']]]);
+        $contact = $this->contact($user, $version);
+        $other = $this->contact($user, $version);
+        $notes = $this->noteRepeater($version, 'Notes');
+
+        foreach (range(1, 11) as $number) {
+            $this->writeNote($contact, $notes, "Note {$number}");
+        }
+
+        $this->writeNote($other, $notes, 'Not about this contact.');
+
+        $read = fn (Contact $person): array => new ContactViewModel(
+            user: $user,
+            vault: $person->vault,
+            contact: $person,
+            selectedPageKey: 'general',
+        )->sections()[0]['fields'][0]['rowsMore'];
+
+        $this->assertSame(10, $read($contact)['count']);
+        $this->assertNotNull($read($contact)['nextPageUrl']);
+        $this->assertSame(1, $read($other)['count']);
+        $this->assertNull($read($other)['nextPageUrl']);
+    }
+
+    #[Test]
     public function it_keeps_the_way_to_more_notes_on_a_section_read_beside_the_one_being_edited(): void
     {
         $user = User::factory()->create();

@@ -196,7 +196,7 @@ class StructureVersion extends Model
      */
     public function pages(): HasMany
     {
-        return $this->hasMany(StructureVersionPage::class)->orderBy('position');
+        return $this->hasMany(StructureVersionPage::class)->chaperone('structureVersion')->orderBy('position');
     }
 
     /**
@@ -224,6 +224,7 @@ class StructureVersion extends Model
     public function assembly(): HasMany
     {
         return $this->hasMany(StructureVersionSection::class)
+            ->chaperone('structureVersion')
             ->with([
                 'sectionVersion.section',
                 'sectionVersion.fields.valueList.items',

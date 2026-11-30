@@ -47,12 +47,26 @@ class CreateNotificationPreference
 
     private function channels(): void
     {
-        foreach (NotificationChannelEnum::cases() as $channel) {
-            NotificationChannel::query()->firstOrCreate(
-                ['account_id' => $this->account->id, 'channel' => $channel->value],
-                ['is_enabled' => ! $channel->needsDestination()],
-            );
-        }
+        $existing = NotificationChannel::query()
+            ->where('account_id', $this->account->id)
+            ->pluck('channel')
+            ->map(fn (NotificationChannelEnum $channel): string => $channel->value)
+            ->all();
+
+        $now = now();
+
+        $missing = array_filter(
+            NotificationChannelEnum::cases(),
+            fn (NotificationChannelEnum $channel): bool => ! in_array($channel->value, $existing, true),
+        );
+
+        NotificationChannel::query()->insert(array_map(fn (NotificationChannelEnum $channel): array => [
+            'account_id' => $this->account->id,
+            'channel' => $channel->value,
+            'is_enabled' => ! $channel->needsDestination(),
+            'created_at' => $now,
+            'updated_at' => $now,
+        ], array_values($missing)));
     }
 
     private function zone(): string
