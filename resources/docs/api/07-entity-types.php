@@ -230,7 +230,7 @@ return [
             'body' => [
                 'This writes down the noun and nothing else. What one of its records holds is described separately, by a template, so a type can exist for a while with nothing to show. The type goes at the end of your navigation.',
                 'Both names are asked for rather than one being made from the other, because a plural derived in English is wrong in most other languages.',
-                'The slug is settled here and never rebuilt afterwards. Choose it, and what you send is cleaned the same way a derived one is, so nothing can put a space or an accent in an address. Say nothing, and it is made from the singular name. A slug already taken in your account is refused, and a type you deleted does not release the one it had, so a link that went out cannot later land on something else.',
+                'The slug is settled here and never rebuilt afterwards. Choose it, and what you send is cleaned the same way a derived one is, so nothing can put a space or an accent in an address. Say nothing, and it is made from the singular name. A slug already taken in your account is refused. A type you deleted keeps its slug until you ask for that slug by name: the new type then takes it, and a slug made from the name still passes over it.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'bodyParams' => [
@@ -280,7 +280,7 @@ return [
                     'name' => 'slug',
                     'type' => 'string',
                     'required' => false,
-                    'description' => 'How the type is addressed in the application itself: lower case letters, numbers and single dashes, up to 64 characters. Absent means one made from the singular name. A slug already taken in your account is refused, and that counts the slugs of types you have deleted.',
+                    'description' => 'How the type is addressed in the application itself: lower case letters, numbers and single dashes, up to 64 characters. Absent means one made from the singular name. A slug already taken in your account is refused. The slug of a type you have deleted is given to the new type when you send it here.',
                     'example' => 'animal',
                 ],
             ],

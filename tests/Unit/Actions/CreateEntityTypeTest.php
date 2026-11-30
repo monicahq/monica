@@ -147,6 +147,29 @@ class CreateEntityTypeTest extends TestCase
     }
 
     #[Test]
+    public function it_takes_the_slug_of_a_deleted_type_when_asked_for_it_by_name(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $deletedEntityType = EntityType::factory()->create(['account_id' => $user->account_id, 'slug' => 'gift']);
+        $deletedEntityType->delete();
+
+        $entityType = new CreateEntityType(
+            user: $user,
+            nameSingular: 'Gift',
+            namePlural: 'Gifts',
+            slug: 'gift',
+        )->execute();
+
+        $this->assertEquals('gift', $entityType->slug);
+        $this->assertSoftDeleted('entity_types', [
+            'id' => $deletedEntityType->id,
+            'slug' => "deleted-{$deletedEntityType->uuid}",
+        ]);
+    }
+
+    #[Test]
     public function it_strips_html_out_of_what_it_is_given(): void
     {
         Queue::fake();

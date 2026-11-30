@@ -100,6 +100,29 @@ class EntityTypeControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_accepts_the_slug_of_a_deleted_type(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        EntityType::factory()->create(['account_id' => $user->account_id, 'slug' => 'cellar'])->delete();
+
+        $this->actingAs($user)->post(route('settings.entityTypes.create'), [
+            'name_singular' => 'Wine bottle',
+            'name_plural' => 'Wine bottles',
+            'slug' => 'cellar',
+            'icon' => 'device',
+            'colour' => '#4f8a49',
+        ])->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('entity_types', [
+            'account_id' => $user->account_id,
+            'slug' => 'cellar',
+            'deleted_at' => null,
+        ]);
+    }
+
+    #[Test]
     public function it_lets_another_account_use_the_same_slug(): void
     {
         Queue::fake();

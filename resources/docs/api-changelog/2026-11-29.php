@@ -30,5 +30,17 @@ return [
                 ['field' => 'data.attributes.user_was_there', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/life-events', 'GET /vaults/{vault}/life-events/{lifeEvent}', 'GET /vaults/{vault}/groups/{group}/life-events']],
             ],
         ],
+        [
+            'id' => 'entity-type-deleted-slug-reuse',
+            'kind' => 'Changed',
+            'group' => 'Kinds of record',
+            'title' => 'The slug of a deleted kind of record can be used again',
+            'summary' => 'Creating a kind of record with the slug of one you deleted now succeeds, and the new kind takes that slug. Until now it was refused with a 422, because a deleted kind kept its slug for good. A slug made from the singular name, when you send none, still passes over the slugs of deleted kinds.',
+            'why' => 'A slug, once used, could never be used again in the account, even after the kind that held it was gone.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'slug', 'change' => 'Changed', 'endpoints' => ['POST /entity-types']],
+            ],
+        ],
     ],
 ];
