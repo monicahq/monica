@@ -853,14 +853,17 @@ trait MirrorsAnApiCapability
     {
         $user = $request->user();
 
-        if (! $user instanceof User || ! $user->isAdministrator()) {
+        if (! $user instanceof User) {
             return false;
         }
 
         $token = $user->currentAccessToken();
 
-        return $token instanceof PersonalAccessToken
-            && in_array(ApiKeyScopeEnum::Administration->value, $token->abilities ?? [], true);
+        if (! $token instanceof PersonalAccessToken || ! in_array(ApiKeyScopeEnum::Administration->value, $token->abilities ?? [], true)) {
+            return false;
+        }
+
+        return $user->isAdministrator();
     }
 
     /**

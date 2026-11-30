@@ -159,7 +159,7 @@ class VaultSettingsViewModel
                 'versions' => $template->versions
                     ->map(fn (StructureVersion $version): array => [
                         'id' => $version->id,
-                        'label' => $version->is($template->structure->publishedVersion)
+                        'label' => $version->is($template->publishedVersion)
                             ? __('Version :number (latest)', ['number' => $version->version_number])
                             : __('Version :number', ['number' => $version->version_number]),
                     ])
@@ -207,10 +207,11 @@ class VaultSettingsViewModel
 
     private function contactDefault(): ?VaultDefaultTemplate
     {
-        return VaultDefaultTemplate::query()
+        return once(fn (): ?VaultDefaultTemplate => VaultDefaultTemplate::query()
             ->where('vault_id', $this->vault->id)
             ->where('applies_to', StructureAppliesToEnum::Contact)
-            ->first();
+            ->with('structureVersion.structure.owner')
+            ->first());
     }
 
     /** @return Collection<int, Template> */

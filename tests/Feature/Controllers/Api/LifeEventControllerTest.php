@@ -289,6 +289,47 @@ class LifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_finds_each_participant_by_either_address_in_the_order_sent(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim, $pam] = $this->office();
+        $meal = $this->lifeEventTypeAsking($user, 'Meal', []);
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [
+            'life_event_type' => $meal->uuid,
+            'happened_on' => '2026-10-09',
+            'participants' => [$pam->slug, $jim->uuid],
+        ])
+            ->assertCreated()
+            ->assertJsonPath('data.attributes.participants.0.name', $pam->name)
+            ->assertJsonPath('data.attributes.participants.1.name', $jim->name);
+    }
+
+    #[Test]
+    public function it_does_not_find_a_participant_of_another_vault(): void
+    {
+        [$user, $vault, $jim] = $this->office();
+        $meal = $this->lifeEventTypeAsking($user, 'Meal', []);
+        $toby = Contact::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id,
+            'first_name' => 'Toby',
+        ]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [
+            'life_event_type' => $meal->uuid,
+            'happened_on' => '2026-10-09',
+            'participants' => [$jim->uuid, $toby->uuid],
+        ])->assertNotFound();
+
+        $this->assertDatabaseMissing('life_events', ['vault_id' => $vault->id]);
+    }
+
+    #[Test]
     public function it_validates_what_a_life_event_needs(): void
     {
         [$user, $vault] = $this->office();

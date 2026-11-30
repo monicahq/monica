@@ -53,6 +53,19 @@ class CreateNotificationPreferenceTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_a_channel_the_account_already_has(): void
+    {
+        $account = Account::factory()->create();
+        NotificationChannel::query()->where('account_id', $account->id)->where('channel', '!=', 'email')->delete();
+        NotificationChannel::query()->updateOrCreate(['account_id' => $account->id, 'channel' => 'email'], ['is_enabled' => false]);
+
+        new CreateNotificationPreference(account: $account)->execute();
+
+        $this->assertDatabaseHas('notification_channels', ['account_id' => $account->id, 'channel' => 'email', 'is_enabled' => false]);
+        $this->assertSame(4, NotificationChannel::query()->where('account_id', $account->id)->count());
+    }
+
+    #[Test]
     public function it_falls_back_to_utc_when_the_account_holds_nobody(): void
     {
         $account = Account::factory()->create();

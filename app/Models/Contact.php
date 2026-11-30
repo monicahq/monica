@@ -22,6 +22,7 @@ use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInVault;
 use App\Models\Concerns\SearchesRecords;
 use Carbon\CarbonImmutable;
+use Closure;
 use Database\Factories\ContactFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -658,7 +659,7 @@ class Contact extends Model
         }
     }
 
-    /** @return list<string> */
+    /** @return array<int|string, string|Closure> */
     public function searchableRelations(): array
     {
         return ['nameRepresentations'];

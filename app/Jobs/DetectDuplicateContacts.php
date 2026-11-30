@@ -101,9 +101,7 @@ class DetectDuplicateContacts implements ShouldBeUnique, ShouldQueue
             $this->compareWithin($block, $found);
         }
 
-        foreach ($this->sharedValues($vault) as $sharing) {
-            $this->recordSharedValue($sharing, $found);
-        }
+        $this->recordSharedValues($this->sharedValues($vault), $found);
 
         return $found;
     }
@@ -126,9 +124,7 @@ class DetectDuplicateContacts implements ShouldBeUnique, ShouldQueue
             $this->compareWithin($block, $found, $contact->id);
         }
 
-        foreach ($this->sharedValues($contact->vault, $contact) as $sharing) {
-            $this->recordSharedValue($sharing, $found);
-        }
+        $this->recordSharedValues($this->sharedValues($contact->vault, $contact), $found);
 
         return $found;
     }
@@ -316,20 +312,32 @@ class DetectDuplicateContacts implements ShouldBeUnique, ShouldQueue
     }
 
     /**
-     * @param  array{vault_id: int, field_key: string, value: string, ids: list<int>}  $sharing
+     * @param  list<array{vault_id: int, field_key: string, value: string, ids: list<int>}>  $sharings
      * @param  array<string, array<string, mixed>>  $found
      */
-    private function recordSharedValue(array $sharing, array &$found): void
+    private function recordSharedValues(array $sharings, array &$found): void
     {
-        $contacts = Contact::query()->whereIn('id', $sharing['ids'])->where('is_me', false)->get()->values();
+        if ($sharings === []) {
+            return;
+        }
 
-        foreach ($contacts as $index => $one) {
-            foreach ($contacts->slice($index + 1) as $two) {
-                $this->add($found, $one, $two, self::VALUE_SCORE, [
-                    'kind' => 'field',
-                    'field_key' => $sharing['field_key'],
-                    'value' => $sharing['value'],
-                ]);
+        $everybody = Contact::query()
+            ->whereIn('id', array_merge(...array_column($sharings, 'ids')))
+            ->where('is_me', false)
+            ->orderBy('id')
+            ->get();
+
+        foreach ($sharings as $sharing) {
+            $contacts = $everybody->whereIn('id', $sharing['ids'])->values();
+
+            foreach ($contacts as $index => $one) {
+                foreach ($contacts->slice($index + 1) as $two) {
+                    $this->add($found, $one, $two, self::VALUE_SCORE, [
+                        'kind' => 'field',
+                        'field_key' => $sharing['field_key'],
+                        'value' => $sharing['value'],
+                    ]);
+                }
             }
         }
     }
@@ -389,19 +397,21 @@ class DetectDuplicateContacts implements ShouldBeUnique, ShouldQueue
     private function write(array $found): void
     {
         DB::transaction(function () use ($found): void {
-            foreach ($found as $pair) {
-                ContactDuplicateCandidate::query()->updateOrCreate(
-                    [
+            $now = now();
+
+            foreach (array_chunk($found, 500) as $pairs) {
+                ContactDuplicateCandidate::query()->upsert(
+                    array_map(fn (array $pair): array => [
                         'contact_id' => $pair['contact_id'],
                         'other_contact_id' => $pair['other_contact_id'],
-                    ],
-                    [
                         'account_id' => $pair['account_id'],
                         'vault_id' => $pair['vault_id'],
                         'score' => $pair['score'],
-                        'reasons' => $pair['reasons'],
-                        'computed_at' => now(),
-                    ],
+                        'reasons' => json_encode($pair['reasons'], JSON_THROW_ON_ERROR),
+                        'computed_at' => $now,
+                    ], $pairs),
+                    ['contact_id', 'other_contact_id'],
+                    ['account_id', 'vault_id', 'score', 'reasons', 'computed_at'],
                 );
             }
 
