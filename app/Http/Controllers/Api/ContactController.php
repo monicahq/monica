@@ -73,6 +73,8 @@ class ContactController extends Controller
             ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'nameRepresentations', 'birthday.field'])
             ->paginate($perPage);
 
+        $categories = Contact::heldCategoriesOf($contacts->getCollection(), $this->reachesSensitiveFields($request->user()));
+
         $columns = new ContactListCatalogue($vault->account)->shownColumnsOf($vault);
         $cells = new ContactListCells(
             user: $request->user(),
@@ -83,7 +85,7 @@ class ContactController extends Controller
 
         return response()->json([
             'data' => array_map(fn (Contact $contact): array => [
-                ...ContactResource::make($contact)->resolve(),
+                ...new ContactResource($contact, categories: $categories[$contact->id])->resolve(),
                 'columns' => array_map(fn (ContactListColumn $column, array $values): array => [
                     'source' => $column->source->value,
                     'section' => $column->section?->uuid,
