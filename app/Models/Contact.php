@@ -758,28 +758,61 @@ class Contact extends Model
      */
     public function heldCategories(bool $reachesSensitiveFields): Collection
     {
+        return self::heldCategoriesOf(new Collection([$this]), $reachesSensitiveFields)[$this->id];
+    }
+
+    /**
+     * Get the categories each of the given contacts holds, keyed by contact id, in the order of
+     * the account's list. {@see heldCategories()} says what counts as held.
+     *
+     * A list of contacts shows the categories of every row, and asking each contact on its own
+     * costs two queries per row. This asks for all of them at once, in two queries whatever the
+     * number of contacts. A contact holding nothing gets an empty collection.
+     *
+     * @param  Collection<int, covariant Contact>  $contacts
+     * @return array<int, Collection<int, ValueListItem>>
+     */
+    public static function heldCategoriesOf(Collection $contacts, bool $reachesSensitiveFields): array
+    {
+        if ($contacts->isEmpty()) {
+            return [];
+        }
+
         $categories = ValueList::query()
-            ->where('account_id', $this->account_id)
+            ->whereIn('account_id', $contacts->pluck('account_id')->unique())
             ->where('key', ValueListEnum::ContactCategories->value)
             ->select('id');
 
-        $itemIds = FieldValue::query()
-            ->where('valuable_type', $this->getMorphClass())
-            ->where('valuable_id', $this->id)
+        $itemIdsByContact = FieldValue::query()
+            ->where('valuable_type', new self()->getMorphClass())
+            ->whereIn('valuable_id', $contacts->modelKeys())
             ->where('is_detached', false)
             ->whereIn('field_id', Field::query()
                 ->whereIn('value_list_id', $categories)
                 ->when(! $reachesSensitiveFields, fn (Builder $fields): Builder => $fields->where('is_sensitive', false))
                 ->select('id'))
-            ->pluck('value_list_item_ids')
-            ->flatten()
-            ->map(intval(...))
-            ->unique();
+            ->get(['valuable_id', 'value_list_item_ids'])
+            ->groupBy('valuable_id')
+            ->map(fn (Collection $values): array => $values
+                ->flatMap(fn (FieldValue $value): array => array_map(intval(...), $value->value_list_item_ids ?? []))
+                ->unique()
+                ->values()
+                ->all());
 
-        return ValueListItem::query()
-            ->whereIn('id', $itemIds)
-            ->orderBy('position')
-            ->get();
+        $itemIds = $itemIdsByContact->flatten()->unique()->values();
+
+        $items = $itemIds->isEmpty()
+            ? new Collection
+            : ValueListItem::query()
+                ->whereIn('id', $itemIds)
+                ->orderBy('position')
+                ->get();
+
+        return $contacts
+            ->mapWithKeys(fn (Contact $contact): array => [
+                $contact->id => $items->whereIn('id', $itemIdsByContact->get($contact->id, []))->values(),
+            ])
+            ->all();
     }
 
     /**
