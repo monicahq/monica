@@ -1102,6 +1102,25 @@ class ContactTest extends TestCase
     }
 
     #[Test]
+    public function it_loads_the_choices_of_a_batch_of_search_results_at_once(): void
+    {
+        $vault = Vault::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $vault->account_id]);
+        $beets = ValueListItem::factory()->create(['account_id' => $vault->account_id, 'value_list_id' => $list->id]);
+        $field = Field::factory()->create(['account_id' => $vault->account_id, 'type' => FieldTypeEnum::Multiselect, 'value_list_id' => $list->id]);
+        $dwight = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id]);
+        $mose = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id]);
+        $this->hold($dwight, $field, [$beets->id]);
+        $this->hold($mose, $field, [$beets->id]);
+
+        $results = $dwight->makeSearchableUsing(new Collection([$dwight, $mose]));
+
+        foreach ($results as $contact) {
+            $this->assertSame([$beets->id], $contact->fieldValues->first()->getRelation('chosenItems')->pluck('id')->all());
+        }
+    }
+
+    #[Test]
     public function it_sends_itself_to_search_again_when_a_value_is_written_on_it(): void
     {
         $engine = $this->useRecordingSearchEngine();

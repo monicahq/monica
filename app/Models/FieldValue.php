@@ -9,12 +9,14 @@ use Database\Factories\FieldValueFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\Relation;
+use Illuminate\Support\Collection;
 use Override;
 
 /**
@@ -285,6 +287,36 @@ class FieldValue extends Model
     public function scopeAttached(Builder $query): void
     {
         $query->where('is_detached', false);
+    }
+
+    /**
+     * Load the items each multiple choice value holds, in the order of their
+     * list, into its `chosenItems` relation. A page of values otherwise asks
+     * for the items of each value on its own, which is one query per value;
+     * this is one query whatever the number of values.
+     *
+     * @param  Collection<array-key, FieldValue>  $values
+     */
+    public static function loadChosenItems(Collection $values): void
+    {
+        $itemIds = $values
+            ->flatMap(fn (FieldValue $value): array => $value->value_list_item_ids ?? [])
+            ->map(intval(...))
+            ->unique()
+            ->values();
+
+        $items = $itemIds->isEmpty()
+            ? new EloquentCollection
+            : ValueListItem::query()
+                ->whereIn('id', $itemIds)
+                ->orderBy('position')
+                ->get();
+
+        foreach ($values as $value) {
+            $held = array_map(intval(...), $value->value_list_item_ids ?? []);
+
+            $value->setRelation('chosenItems', $items->whereIn('id', $held)->values());
+        }
     }
 
     /**

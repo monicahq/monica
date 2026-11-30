@@ -144,7 +144,7 @@ trait SearchesRecords
      */
     public function makeSearchableUsing(Collection $models): Collection
     {
-        return $models->load([
+        $models->load([
             'account.userIncludingDeleted',
             'fieldValues.field',
             'fieldValues.valueListItem',
@@ -153,6 +153,10 @@ trait SearchesRecords
             'fieldValues.relatedEntity',
             ...$this->searchableRelations(),
         ]);
+
+        FieldValue::loadChosenItems($models->flatMap(fn (self $model): Collection => $model->fieldValues));
+
+        return $models;
     }
 
     /**
