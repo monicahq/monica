@@ -7,21 +7,18 @@ use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 
 /*
- * Every phone connection recorded so far carries the API scope. Each assistant connected before
- * connections were recorded becomes one earlier connection per person, standing for every live
- * token it holds. Running it twice changes nothing more.
+ * Every phone connection recorded so far carries the API scope. Each app holding live tokens that
+ * no connection follows becomes one earlier connection per person, standing for every one of those
+ * tokens. Running it twice changes nothing more.
  */
 return new class extends Migration
 {
-    private const string MOBILE_CLIENT_ID = '0198f6a4-7c2e-7d3b-9a61-5e0b4c8d2f17';
-
     public function up(): void
     {
         DB::table('oauth_connections')->whereNull('scopes')->update(['scopes' => json_encode(['api'])]);
 
         $tokens = DB::table('oauth_access_tokens')
             ->whereNotNull('user_id')
-            ->where('client_id', '!=', self::MOBILE_CLIENT_ID)
             ->where('revoked', false)
             ->whereNotIn('id', DB::table('oauth_connections')->whereNotNull('access_token_id')->select('access_token_id'))
             ->where(fn (Builder $query) => $query

@@ -8,7 +8,6 @@ use App\Models\OAuthConnection;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laravel\Passport\Client;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -47,10 +46,9 @@ class BackfillOAuthConnectionsTest extends TestCase
     }
 
     #[Test]
-    public function it_leaves_out_the_mobile_app_and_the_tokens_a_connection_already_follows(): void
+    public function it_leaves_out_the_tokens_a_connection_already_follows(): void
     {
         $jim = User::factory()->create();
-        $this->oauthTokenFor(user: $jim, client: Client::query()->findOrFail(OAuthConnection::MOBILE_CLIENT_ID));
         $followed = $this->oauthTokenFor(user: $jim);
         OAuthConnection::factory()->create(['user_id' => $jim->id, 'client_id' => $followed->client_id, 'access_token_id' => $followed->id]);
 
