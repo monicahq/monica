@@ -232,6 +232,9 @@ class ReminderOccurrence extends Model
      * Scope the query to what is still waiting on an answer up to a day, in whichever vaults the
      * caller narrows it to. {@see scopeAwaitingAnswerInVault()} says why it reads this way.
      *
+     * It carries no ordering so a vault can count it in a subquery, which PostgreSQL refuses when
+     * the subquery is ordered.
+     *
      * @param  Builder<$this>  $query
      */
     public function scopeAwaitingAnswer(Builder $query, CarbonImmutable $untilDay): void

@@ -5,17 +5,11 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Models\Contact;
-use App\Models\ReminderOccurrence;
 use App\Models\User;
 use App\Models\Vault;
-use Carbon\CarbonImmutable;
-use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class VaultsViewModel
 {
-    private const int FACES_SHOWN = 4;
-
     public function __construct(
         private readonly User $user,
     ) {}
@@ -48,17 +42,9 @@ class VaultsViewModel
     {
         $vaults = Vault::query()
             ->where('account_id', $this->user->account_id)
-            ->orderByRaw('last_visited_at is null')
-            ->orderByDesc('last_visited_at')
-            ->orderBy('position')
-            ->with(['contacts' => fn (HasMany $query): HasMany => $query
-                ->listed()
-                ->with('avatar')
-                ->orderByDesc('created_at')
-                ->limit(self::FACES_SHOWN)])
+            ->withCardValues($this->user)
+            ->orderedByRecentVisit()
             ->get();
-
-        $dateCounts = $this->dateCounts($vaults);
 
         return $vaults
             ->map(fn (Vault $vault): array => [
@@ -70,7 +56,7 @@ class VaultsViewModel
                 'faces' => $this->faces($vault),
                 'moreFaces' => $this->moreFaces($vault),
                 'openTaskCount' => $this->openTaskCount(),
-                'dateCount' => (int) ($dateCounts[$vault->id] ?? 0),
+                'dateCount' => $this->dateCount($vault),
                 'isDefault' => $vault->is_default,
                 'url' => route('vaults.show', $vault),
             ])
@@ -91,7 +77,7 @@ class VaultsViewModel
     /** @return array<int, array{name: string, avatarUrl: string|null}> */
     private function faces(Vault $vault): array
     {
-        return $vault->contacts
+        return $vault->faces
             ->map(fn (Contact $contact): array => [
                 'name' => $contact->name,
                 'avatarUrl' => $contact->avatar === null
@@ -103,7 +89,7 @@ class VaultsViewModel
 
     private function moreFaces(Vault $vault): ?string
     {
-        $remaining = $vault->contact_count - self::FACES_SHOWN;
+        $remaining = $vault->contact_count - Vault::FACES_SHOWN;
 
         if ($remaining <= 0) {
             return null;
@@ -125,20 +111,9 @@ class VaultsViewModel
      * What the vault has to be told about before the month is out. Anything actionable and still
      * undealt with counts, overdue included, which is the set the reminders screen calls upcoming.
      */
-    /**
-     * @param  Collection<int, Vault>  $vaults
-     * @return array<int, int>
-     */
-    private function dateCounts(Collection $vaults): array
+    private function dateCount(Vault $vault): int
     {
-        return ReminderOccurrence::query()
-            ->where('account_id', $this->user->account_id)
-            ->whereIn('vault_id', $vaults->modelKeys())
-            ->awaitingAnswer(CarbonImmutable::now($this->user->timezone)->endOfMonth())
-            ->groupBy('vault_id')
-            ->selectRaw('vault_id, count(*) as total')
-            ->pluck('total', 'vault_id')
-            ->all();
+        return (int) $vault->upcoming_reminder_count;
     }
 
     public function user(): User
