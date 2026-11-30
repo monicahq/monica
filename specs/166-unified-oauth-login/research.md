@@ -21,7 +21,8 @@ while the connection is still renewable; deriving them from the client, which is
 
 **R5. Assistants connected before this change (FR-013).** A backfill migration of its own, idempotent
 so a test can seed tokens and run it, inserts one row per person and
-client holding a live access or refresh token, with no fingerprints and no current token: the three
+client holding a live access or refresh token that no connection follows, whichever the client, with
+no fingerprints and no current token: the three
 hash columns and `access_token_id` become nullable, and a row without a code fingerprint is an
 "earlier" connection.
 - A renewal whose refresh token matches no connection, made by a person and client holding an earlier

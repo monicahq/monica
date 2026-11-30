@@ -87,7 +87,7 @@ name except the migration, the partial and the changelog entry.
 | --- | --- |
 | `tests/Unit/Actions/*OAuthConnectionTest` (renamed) | every client gets a connection; replay ends it; an earlier connection is renewed and ended as a whole (R5); the log entries |
 | `tests/Unit/Models/OAuthConnectionTest` | `active`, `prunable`, `name()` |
-| `tests/Feature/OAuthConnectionBackfillTest` | seeds tokens, runs the backfill's `up()` twice: phone rows get `["api"]`, one earlier connection per person and assistant |
+| `tests/Feature/OAuthConnectionBackfillTest` | seeds tokens, runs the backfill's `up()` twice: phone rows get `["api"]`, one earlier connection per person and client whose live tokens no connection follows |
 | `tests/Feature/BindOAuthScopesTest` | consent forced for an assistant; `none` dropped; the scope rule unchanged |
 | `tests/Feature/OAuth/*` (renamed from `Mobile…`) | the same sign-in, renewal, replay and revocation run once as the mobile client and once as an assistant (SC-001) |
 | `tests/Unit/ViewModels/…` | one consent wording; `connections()` lists phones and assistants; the notice |

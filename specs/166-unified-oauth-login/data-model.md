@@ -16,9 +16,11 @@ Columns of `specs/165-mobile-app-sign-in/data-model.md`, with these changes:
 | `refresh_token_hash` | becomes nullable, stays unique |
 | `authorization_code_hash` | becomes nullable, stays unique; null marks an earlier connection (R5) |
 
-The backfill then inserts the earlier connections of assistants, one per `user_id` and `client_id`
-that has none yet, found in `oauth_access_tokens` where the client is not the mobile one and the token, or
-its refresh token, is neither revoked nor expired.
+The backfill then inserts the earlier connections, one per `user_id` and `client_id` that has none
+yet, found in `oauth_access_tokens` where no connection follows the token and the token, or its
+refresh token, is neither revoked nor expired. That is every assistant connected before this change.
+The migration names no client: a phone token is left out because its connection follows it, and one
+that no session recorded becomes an earlier connection like any other.
 
 | Column | Value for an earlier connection |
 | --- | --- |
