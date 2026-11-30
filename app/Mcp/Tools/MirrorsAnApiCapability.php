@@ -863,6 +863,8 @@ trait MirrorsAnApiCapability
             return false;
         }
 
+        $user->loadMissing('administrator');
+
         return $user->isAdministrator();
     }
 
