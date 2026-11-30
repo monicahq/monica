@@ -157,7 +157,7 @@ class FieldValueRules
             FieldTypeEnum::Textarea => ['string', 'max:65535'],
             FieldTypeEnum::Url => ['string', 'url', 'max:1024'],
             FieldTypeEnum::Email => ['string', 'email', 'max:1024'],
-            FieldTypeEnum::Number => ['numeric', 'min:-'.FieldValue::LARGEST_NUMBER, 'max:'.FieldValue::LARGEST_NUMBER],
+            FieldTypeEnum::Number => self::forNumber($field),
             FieldTypeEnum::Duration => ['integer', 'min:1', 'max:'.Duration::LONGEST_IN_MINUTES],
             FieldTypeEnum::Boolean => ['boolean'],
             FieldTypeEnum::Date, FieldTypeEnum::RecurringDate => ['date'],
@@ -167,6 +167,45 @@ class FieldValueRules
             FieldTypeEnum::Relation => self::relationRules($field, $vault),
             default => [],
         });
+    }
+
+    /**
+     * The rules of a number, bounded by what the field itself asks for where it
+     * does, and by what the column holds where it does not.
+     *
+     * @return array<int, string>
+     */
+    public static function forNumber(Field $field): array
+    {
+        $minimum = -FieldValue::LARGEST_NUMBER;
+        $maximum = FieldValue::LARGEST_NUMBER;
+        $configuredMinimum = self::numberOption($field, 'min');
+        $configuredMaximum = self::numberOption($field, 'max');
+
+        if ($configuredMinimum !== null && (float) $configuredMinimum > $minimum) {
+            $minimum = $configuredMinimum;
+        }
+
+        if ($configuredMaximum !== null && (float) $configuredMaximum < $maximum) {
+            $maximum = $configuredMaximum;
+        }
+
+        return [
+            'numeric',
+            'min:'.$minimum,
+            'max:'.$maximum,
+        ];
+    }
+
+    private static function numberOption(Field $field, string $key): ?string
+    {
+        $value = $field->options[$key] ?? null;
+
+        if ((is_int($value) || is_float($value) || is_string($value)) && is_numeric($value)) {
+            return (string) $value;
+        }
+
+        return null;
     }
 
     /**

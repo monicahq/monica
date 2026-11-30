@@ -10,6 +10,7 @@ use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Helpers\CountryCodes;
+use App\Helpers\FieldValueRules;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -26,6 +27,7 @@ use DateTimeImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use InvalidArgumentException;
 
 /**
@@ -94,6 +96,7 @@ class SetFieldValue
         $this->validateTheChoices();
         $this->validateTheRelation();
         $this->validateTheFile();
+        $this->validateTheNumber();
     }
 
     private function validateTheRow(): void
@@ -192,6 +195,22 @@ class SetFieldValue
         if ($this->file->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This file is in another account.');
         }
+    }
+
+    private function validateTheNumber(): void
+    {
+        if ($this->field->type !== FieldTypeEnum::Number || $this->value === null) {
+            return;
+        }
+
+        $key = "fields.{$this->field->id}";
+
+        Validator::make(
+            ['fields' => [$this->field->id => $this->value]],
+            [$key => FieldValueRules::forNumber($this->field)],
+            [],
+            [$key => mb_strtolower($this->field->label)],
+        )->validate();
     }
 
     private function validateTheLabel(): void
