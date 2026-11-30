@@ -9,6 +9,8 @@ use App\Models\ReminderOccurrence;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class VaultsViewModel
 {
@@ -49,7 +51,14 @@ class VaultsViewModel
             ->orderByRaw('last_visited_at is null')
             ->orderByDesc('last_visited_at')
             ->orderBy('position')
+            ->with(['contacts' => fn (HasMany $query): HasMany => $query
+                ->listed()
+                ->with('avatar')
+                ->orderByDesc('created_at')
+                ->limit(self::FACES_SHOWN)])
             ->get();
+
+        $dateCounts = $this->dateCounts($vaults);
 
         return $vaults
             ->map(fn (Vault $vault): array => [
@@ -61,7 +70,7 @@ class VaultsViewModel
                 'faces' => $this->faces($vault),
                 'moreFaces' => $this->moreFaces($vault),
                 'openTaskCount' => $this->openTaskCount(),
-                'dateCount' => $this->dateCount($vault),
+                'dateCount' => (int) ($dateCounts[$vault->id] ?? 0),
                 'isDefault' => $vault->is_default,
                 'url' => route('vaults.show', $vault),
             ])
@@ -82,13 +91,7 @@ class VaultsViewModel
     /** @return array<int, array{name: string, avatarUrl: string|null}> */
     private function faces(Vault $vault): array
     {
-        return $vault
-            ->contacts()
-            ->listed()
-            ->with('avatar')
-            ->orderByDesc('created_at')
-            ->limit(self::FACES_SHOWN)
-            ->get()
+        return $vault->contacts
             ->map(fn (Contact $contact): array => [
                 'name' => $contact->name,
                 'avatarUrl' => $contact->avatar === null
@@ -122,14 +125,20 @@ class VaultsViewModel
      * What the vault has to be told about before the month is out. Anything actionable and still
      * undealt with counts, overdue included, which is the set the reminders screen calls upcoming.
      */
-    private function dateCount(Vault $vault): int
+    /**
+     * @param  Collection<int, Vault>  $vaults
+     * @return array<int, int>
+     */
+    private function dateCounts(Collection $vaults): array
     {
         return ReminderOccurrence::query()
-            ->awaitingAnswerInVault(
-                vault: $vault,
-                untilDay: CarbonImmutable::now($this->user->timezone)->endOfMonth(),
-            )
-            ->count();
+            ->where('account_id', $this->user->account_id)
+            ->whereIn('vault_id', $vaults->modelKeys())
+            ->awaitingAnswer(CarbonImmutable::now($this->user->timezone)->endOfMonth())
+            ->groupBy('vault_id')
+            ->selectRaw('vault_id, count(*) as total')
+            ->pluck('total', 'vault_id')
+            ->all();
     }
 
     public function user(): User
