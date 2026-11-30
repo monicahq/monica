@@ -24,6 +24,7 @@ use App\Models\Vault;
 use App\Models\VaultDefaultTemplate;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
@@ -308,6 +309,42 @@ class ContactControllerTest extends TestCase
         $response->assertJsonCount(1, 'data');
         $response->assertJsonPath('data.0.attributes.first_name', 'Jim');
         $response->assertJsonPath('data.0.attributes.categories', [['id' => $sales->id, 'label' => 'Sales']]);
+    }
+
+    #[Test]
+    public function it_lists_the_categories_of_every_person_without_a_query_per_person(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $list = ValueList::factory()->supplied(ValueListEnum::ContactCategories)->create(['account_id' => $user->account_id]);
+        $sales = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id]);
+        $field = Field::factory()->create(['type' => FieldTypeEnum::Multiselect, 'value_list_id' => $list->id]);
+
+        Sanctum::actingAs($user);
+
+        $queriesFor = function (int $headcount) use ($user, $vault, $sales, $field): int {
+            Contact::query()->where('vault_id', $vault->id)->delete();
+
+            Contact::factory()->count($headcount)->create(['vault_id' => $vault->id, 'account_id' => $user->account_id])
+                ->each(fn (Contact $contact): FieldValue => FieldValue::factory()->create([
+                    'valuable_id' => $contact->id,
+                    'field_id' => $field->id,
+                    'value_string' => null,
+                    'value_list_item_ids' => [$sales->id],
+                ]));
+
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts")->assertOk()->assertJsonCount($headcount, 'data');
+            $count = count(DB::getQueryLog());
+            DB::disableQueryLog();
+
+            return $count;
+        };
+
+        $queriesFor(1);
+
+        $this->assertSame($queriesFor(3), $queriesFor(12));
     }
 
     #[Test]

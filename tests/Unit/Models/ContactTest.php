@@ -30,6 +30,7 @@ use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -1357,6 +1358,35 @@ class ContactTest extends TestCase
 
         $this->assertSame([$sales->id], $michael->heldCategories(false)->pluck('id')->all());
         $this->assertSame([$sales->id, $therapy->id], $michael->heldCategories(true)->pluck('id')->all());
+    }
+
+    #[Test]
+    public function it_gets_the_categories_each_contact_holds_in_the_order_of_the_list(): void
+    {
+        $vault = Vault::factory()->create();
+        $list = ValueList::factory()->supplied(ValueListEnum::ContactCategories)->create(['account_id' => $vault->account_id]);
+        $sales = ValueListItem::factory()->create(['account_id' => $vault->account_id, 'value_list_id' => $list->id, 'position' => 1]);
+        $management = ValueListItem::factory()->create(['account_id' => $vault->account_id, 'value_list_id' => $list->id, 'position' => 2]);
+        $therapy = ValueListItem::factory()->create(['account_id' => $vault->account_id, 'value_list_id' => $list->id, 'position' => 3]);
+        $field = Field::factory()->create(['type' => FieldTypeEnum::Multiselect, 'value_list_id' => $list->id]);
+        $sensitiveField = Field::factory()->create(['type' => FieldTypeEnum::Multiselect, 'value_list_id' => $list->id, 'is_sensitive' => true]);
+
+        $michael = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+        $jim = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+        $toby = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+        $this->hold($michael, $field, [$management->id, $sales->id]);
+        $this->hold($michael, $sensitiveField, [$therapy->id]);
+        $this->hold($jim, $field, [$sales->id]);
+
+        $held = Contact::heldCategoriesOf(new Collection([$michael, $jim, $toby]), reachesSensitiveFields: false);
+
+        $this->assertSame([$sales->id, $management->id], $held[$michael->id]->pluck('id')->all());
+        $this->assertSame([$sales->id], $held[$jim->id]->pluck('id')->all());
+        $this->assertSame([], $held[$toby->id]->all());
+
+        $held = Contact::heldCategoriesOf(new Collection([$michael]), reachesSensitiveFields: true);
+
+        $this->assertSame([$sales->id, $management->id, $therapy->id], $held[$michael->id]->pluck('id')->all());
     }
 
     #[Test]

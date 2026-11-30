@@ -9,6 +9,7 @@ use App\Helpers\Birthday;
 use App\Models\Contact;
 use App\Models\ValueListItem;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Laravel\Sanctum\PersonalAccessToken;
@@ -17,6 +18,14 @@ use Override;
 /** @mixin Contact */
 class ContactResource extends JsonResource
 {
+    /** @param  Collection<int, ValueListItem>|null  $categories */
+    public function __construct(
+        Contact $resource,
+        private readonly ?Collection $categories = null,
+    ) {
+        parent::__construct($resource);
+    }
+
     /** @return array<string, mixed> */
     #[Override]
     public function toArray(Request $request): array
@@ -50,7 +59,7 @@ class ContactResource extends JsonResource
                 'next_birthday_on' => $birthday?->next()?->format('Y-m-d'),
                 'structure_version_id' => $this->structure_version_id,
                 'template_name' => $this->structureVersion->structure->owner->name,
-                'categories' => $this->resource->heldCategories($this->reachesSensitiveFields($request))
+                'categories' => ($this->categories ?? $this->resource->heldCategories($this->reachesSensitiveFields($request)))
                     ->map(fn (ValueListItem $item): array => ['id' => $item->id, 'label' => $item->label])
                     ->values()
                     ->all(),
