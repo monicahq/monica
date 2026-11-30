@@ -359,9 +359,9 @@ class CalendarBackend implements BackendInterface, SyncSupport
     /** @return Collection<int, Vault> */
     private function vaults(): Collection
     {
-        return Vault::query()
+        return once(fn (): Collection => Vault::query()
             ->where('account_id', $this->user->account_id)
             ->orderBy('name')
-            ->get();
+            ->get());
     }
 }
