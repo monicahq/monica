@@ -42,6 +42,25 @@ class WriteDefaultValuesTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_a_default_outside_the_range_a_number_field_configures(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOn($contact, [
+            'type' => FieldTypeEnum::Number,
+            'default_value' => 9,
+            'options' => ['min' => 0, 'max' => 5],
+        ]);
+
+        $written = new WriteDefaultValues(user: $user, record: $contact)->execute();
+
+        $this->assertSame(1, $written);
+        $this->assertDatabaseHas('field_values', ['field_id' => $field->id, 'value_number' => 9]);
+    }
+
+    #[Test]
     public function it_writes_nothing_for_a_field_with_no_default(): void
     {
         Queue::fake();

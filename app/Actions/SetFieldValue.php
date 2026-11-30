@@ -59,6 +59,7 @@ class SetFieldValue
         private readonly bool $yearIsUnknown = false,
         private readonly bool $monthIsUnknown = false,
         private readonly bool $writesToTheJournal = true,
+        private readonly bool $validateNumberRange = false,
     ) {}
 
     public function execute(): FieldValue
@@ -199,7 +200,7 @@ class SetFieldValue
 
     private function validateTheNumber(): void
     {
-        if ($this->field->type !== FieldTypeEnum::Number || $this->value === null) {
+        if (! $this->validateNumberRange || $this->field->type !== FieldTypeEnum::Number || $this->value === null) {
             return;
         }
 

@@ -358,6 +358,7 @@ class SetFieldValues
             yearIsUnknown: $yearIsUnknown ?? (bool) ($this->yearIsUnknown[$field->id] ?? false),
             monthIsUnknown: (bool) ($this->monthIsUnknown[$field->id] ?? false),
             writesToTheJournal: false,
+            validateNumberRange: true,
         )->execute();
 
         $this->changed = $this->changed || $value->wasRecentlyCreated || $value->wasChanged();
