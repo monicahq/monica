@@ -96,6 +96,37 @@ class VaultsViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_shows_on_each_card_the_faces_and_the_dates_of_that_vault_only(): void
+    {
+        $user = User::factory()->create(['timezone' => 'UTC']);
+        $scranton = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Scranton', 'position' => 1]);
+        $stamford = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Stamford', 'position' => 2]);
+
+        Contact::factory()->count(5)->create(['vault_id' => $scranton->id, 'first_name' => 'Dwight']);
+        Contact::factory()->count(5)->create(['vault_id' => $stamford->id, 'first_name' => 'Andy']);
+
+        $reminder = Reminder::factory()->create(['account_id' => $user->account_id, 'vault_id' => $scranton->id, 'is_active' => true]);
+        $when = CarbonImmutable::now()->startOfMonth();
+
+        ReminderOccurrence::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $scranton->id,
+            'reminder_id' => $reminder->id,
+            'scheduled_for' => $when,
+            'local_date' => $when->toDateString(),
+        ]);
+
+        $cards = collect(new VaultsViewModel(user: $user)->vaults())->keyBy('name');
+
+        $this->assertCount(4, $cards['Scranton']['faces']);
+        $this->assertCount(4, $cards['Stamford']['faces']);
+        $this->assertStringStartsWith('Dwight', $cards['Scranton']['faces'][0]['name']);
+        $this->assertStringStartsWith('Andy', $cards['Stamford']['faces'][0]['name']);
+        $this->assertSame(1, $cards['Scranton']['dateCount']);
+        $this->assertSame(0, $cards['Stamford']['dateCount']);
+    }
+
+    #[Test]
     public function it_leaves_nobody_out_when_the_vault_holds_no_more_than_four(): void
     {
         $user = User::factory()->create();

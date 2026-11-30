@@ -30,6 +30,7 @@ $lifeEvent = [
         'duration_in_minutes' => 90,
         'narrative' => 'Angela went through every receipt twice.',
         'location' => 'Conference room',
+        'user_was_there' => true,
         'participants' => [
             ['id' => '0d3f9b2e-6a41-4c7d-9e58-2b1a7c4e6f90', 'name' => 'Angela Martin', 'position' => 0, 'role' => null, 'notes' => null],
             ['id' => 'e5a8c1f3-7b29-4d06-8a4e-5c2d9f1b3a67', 'name' => 'Phyllis Vance', 'position' => 1, 'role' => null, 'notes' => null],
@@ -73,6 +74,7 @@ $lifeEventAttributes = [
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'description' => 'How long it lasted, in minutes, or null.'],
     ['name' => 'narrative', 'type' => 'string', 'description' => 'What was written about it, or null.'],
     ['name' => 'location', 'type' => 'string', 'description' => 'Where it happened, or null.'],
+    ['name' => 'user_was_there', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to was there. A life event recorded on a group starts as true, and the life events endpoints can change it.'],
     ['name' => 'participants', 'type' => 'array', 'description' => 'The contacts who were there, in order. The first is the person the life event is recorded for.'],
     ['name' => 'participants[]', 'type' => 'object', 'description' => 'One contact who was there.'],
     ['name' => 'participants[].id', 'type' => 'uuid', 'description' => 'The id of the contact.'],

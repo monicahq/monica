@@ -52,6 +52,28 @@ class UpdateLifeEventTest extends TestCase
     }
 
     #[Test]
+    public function it_takes_last_in_touch_back_when_the_user_was_not_there_after_all(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim, $pam] = $this->office();
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $lifeEvent = $this->record($user, $vault, $jim, $lunch, participants: [$pam]);
+
+        $this->update($user, $vault, $jim, $lifeEvent, $lunch, '2026-06-01', participants: [$pam], userWasThere: false);
+
+        $this->assertFalse($lifeEvent->refresh()->user_was_there);
+        $this->assertNull($jim->refresh()->last_interaction_at);
+        $this->assertNull($pam->refresh()->last_interaction_at);
+
+        $this->update($user, $vault, $jim, $lifeEvent, $lunch, '2026-06-01', participants: [$pam]);
+
+        $this->assertTrue($lifeEvent->refresh()->user_was_there);
+        $this->assertEquals('2026-06-01', $jim->refresh()->last_interaction_at?->toDateString());
+        $this->assertEquals('2026-06-01', $pam->refresh()->last_interaction_at?->toDateString());
+    }
+
+    #[Test]
     public function it_recounts_everybody_added_or_taken_off(): void
     {
         Queue::fake();
@@ -303,7 +325,7 @@ class UpdateLifeEventTest extends TestCase
      * @param  array<int, int>  $removedFieldIds
      * @param  array<int, int>  $keptFieldIds
      */
-    private function update(User $user, Vault $vault, Contact $contact, LifeEvent $lifeEvent, LifeEventType $type, string $on, ?string $title = null, array $participants = [], ?array $values = [], array $removedFieldIds = [], array $keptFieldIds = []): LifeEvent
+    private function update(User $user, Vault $vault, Contact $contact, LifeEvent $lifeEvent, LifeEventType $type, string $on, ?string $title = null, array $participants = [], ?array $values = [], array $removedFieldIds = [], array $keptFieldIds = [], bool $userWasThere = true): LifeEvent
     {
         return new UpdateLifeEvent(
             user: $user,
@@ -312,6 +334,7 @@ class UpdateLifeEventTest extends TestCase
             lifeEvent: $lifeEvent,
             lifeEventType: $type,
             happenedOn: CarbonImmutable::parse($on),
+            userWasThere: $userWasThere,
             title: $title,
             participants: $participants,
             values: $values,

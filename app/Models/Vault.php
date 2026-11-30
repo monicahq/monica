@@ -241,7 +241,7 @@ class Vault extends Model
                 'upcoming_reminder_count' => ReminderOccurrence::query()
                     ->selectRaw('count(*)')
                     ->whereColumn('reminder_occurrences.vault_id', 'vaults.id')
-                    ->awaitingAnswerUntil($endOfMonth),
+                    ->awaitingAnswer($endOfMonth),
             ]);
     }
 

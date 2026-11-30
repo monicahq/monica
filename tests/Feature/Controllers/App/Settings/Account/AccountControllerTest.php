@@ -4,9 +4,13 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Settings\Account;
 
+use App\Models\Account;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Exceptions;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\TestCase;
 
 class AccountControllerTest extends TestCase
@@ -74,6 +78,24 @@ class AccountControllerTest extends TestCase
         $response->assertRedirect(route('settings.profile.index'));
         $response->assertSessionHasErrors('confirm_email');
         $this->assertModelExists($michael);
+        $this->assertModelExists($michael->account);
+    }
+
+    #[Test]
+    public function it_tells_the_person_nothing_was_deleted_when_the_database_refuses(): void
+    {
+        Exceptions::fake();
+
+        $michael = User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
+        Event::listen('eloquent.deleting: '.Account::class, fn () => throw new RuntimeException('The database went away.'));
+
+        $response = $this->withConfirmedPassword()->actingAs($michael)
+            ->from(route('settings.profile.index'))
+            ->delete(route('settings.account.destroy'), ['confirm_email' => 'michael.scott@dundermifflin.com']);
+
+        $response->assertRedirect(route('settings.profile.index'));
+        $response->assertSessionHasErrors(['confirm_email' => 'Something went wrong, so nothing was deleted. Please try again in a moment.']);
+        $this->assertAuthenticated();
         $this->assertModelExists($michael->account);
     }
 }

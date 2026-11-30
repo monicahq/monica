@@ -30,10 +30,13 @@ use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -121,6 +124,7 @@ class LifeEventController extends Controller
                 participants: array_slice($people, 1),
                 values: $values ?? [],
                 createdFrom: request()->attributes->get('log_source') === LogSourceEnum::Mcp ? LifeEventSourceEnum::Mcp : LifeEventSourceEnum::Api,
+                userWasThere: (bool) ($validated['user_was_there'] ?? true),
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
@@ -177,6 +181,7 @@ class LifeEventController extends Controller
                 lifeEvent: $lifeEvent,
                 lifeEventType: $lifeEventType,
                 happenedOn: isset($validated['happened_on']) ? CarbonImmutable::parse($validated['happened_on']) : $lifeEvent->happened_on,
+                userWasThere: array_key_exists('user_was_there', $validated) ? (bool) $validated['user_was_there'] : $lifeEvent->user_was_there,
                 title: array_key_exists('title', $validated) ? $validated['title'] : $lifeEvent->title,
                 narrative: array_key_exists('narrative', $validated) ? $validated['narrative'] : $lifeEvent->narrative,
                 location: array_key_exists('location', $validated) ? $validated['location'] : $lifeEvent->location,
@@ -247,6 +252,7 @@ class LifeEventController extends Controller
             'narrative' => [...$sometimes, 'nullable', 'string', 'max:65535'],
             'location' => [...$sometimes, 'nullable', 'string', 'max:255'],
             'duration_in_minutes' => [...$sometimes, 'nullable', 'integer', 'min:1', 'max:'.Duration::LONGEST_IN_MINUTES],
+            'user_was_there' => [...$sometimes, 'boolean'],
             'fields' => ['nullable', 'array'],
         ];
     }
@@ -264,8 +270,17 @@ class LifeEventController extends Controller
      */
     private function participants(Vault $vault, array $addresses): array
     {
+        $uuids = array_values(array_filter($addresses, fn (string $address): bool => Str::isUuid($address)));
+
+        $contacts = Contact::query()
+            ->where('vault_id', $vault->id)
+            ->where(fn (Builder $query): Builder => $query->whereIn('slug', $addresses)->orWhereIn('uuid', $uuids))
+            ->get();
+
         return array_values(array_map(
-            fn (string $address): Contact => Contact::query()->where('vault_id', $vault->id)->addressedBy($address)->firstOrFail(),
+            fn (string $address): Contact => $contacts->firstWhere('slug', $address)
+                ?? $contacts->firstWhere('uuid', $address)
+                ?? throw new ModelNotFoundException()->setModel(Contact::class),
             $addresses,
         ));
     }

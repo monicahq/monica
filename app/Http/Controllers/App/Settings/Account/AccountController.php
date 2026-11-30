@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\App\Settings\Account;
 
 use App\Actions\DestroyAccount;
+use App\Exceptions\AccountDeletionFailed;
 use App\Exceptions\ProviderUnreachable;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
@@ -28,7 +29,7 @@ class AccountController extends Controller
 
         try {
             new DestroyAccount(account: $user->account)->execute();
-        } catch (ProviderUnreachable $e) {
+        } catch (AccountDeletionFailed|ProviderUnreachable $e) {
             return back()->withErrors(['confirm_email' => $e->getMessage()]);
         }
 

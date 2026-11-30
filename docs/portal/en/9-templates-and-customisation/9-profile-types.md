@@ -38,7 +38,7 @@ Leave **New records of this type can be created** on, and choose **Create type**
 Monica says **The type is created**.
 
 :::note
-A new kind of profile appears in a vault’s sidebar only once that vault has a published template for it, and there is no screen yet to give a vault that template. Today, only **Animals** is set up in every vault, with the **Basic animal** template, and **Animal** to pick instead.
+A new kind of profile appears in the sidebar of every vault once one of its templates is published. Until then, there is nothing for a new profile to start from, so the kind stays out of sight.
 :::
 
 Once saved, a profile appears in its list and opens on a page of its own, where you can read and correct it. @doc(profiles.add) shows how.

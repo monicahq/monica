@@ -377,6 +377,40 @@ class CreateLifeEventTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_last_in_touch_alone_when_the_user_was_not_there(): void
+    {
+        Queue::fake();
+        $this->travelTo(CarbonImmutable::parse('2026-11-20'));
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = $this->contactOn($vault, 'Jim');
+        $dwight = $this->contactOn($vault, 'Dwight');
+
+        $lifeEvent = new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $this->lifeEventTypeAsking($user, 'Argument'),
+            happenedOn: CarbonImmutable::parse('2026-11-11'),
+            participants: [$dwight],
+            userWasThere: false,
+        )->execute();
+
+        $this->assertDatabaseHas('life_events', [
+            'id' => $lifeEvent->id,
+            'user_was_there' => false,
+        ]);
+
+        foreach ([$jim, $dwight] as $person) {
+            $person->refresh();
+
+            $this->assertNull($person->last_interaction_at);
+            $this->assertEquals('2026-11-11', $person->last_life_event_at?->toDateString());
+        }
+    }
+
+    #[Test]
     public function it_leaves_last_in_touch_alone_for_a_life_event_still_to_come(): void
     {
         Queue::fake();

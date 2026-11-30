@@ -223,21 +223,21 @@ class ReminderOccurrence extends Model
         $query
             ->where('vault_id', $vault->id)
             ->where('account_id', $vault->account_id)
-            ->awaitingAnswerUntil($untilDay)
+            ->awaitingAnswer($untilDay)
             ->orderBy('local_date')
             ->orderBy('scheduled_for');
     }
 
     /**
-     * Scope the query to what is still waiting on an answer up to a day, overdue
-     * included, in no particular order.
+     * Scope the query to what is still waiting on an answer up to a day, in whichever vaults the
+     * caller narrows it to. {@see scopeAwaitingAnswerInVault()} says why it reads this way.
      *
-     * It carries no ordering so a vault can count it in a subquery, which
-     * PostgreSQL refuses when the subquery is ordered.
+     * It carries no ordering so a vault can count it in a subquery, which PostgreSQL refuses when
+     * the subquery is ordered.
      *
      * @param  Builder<$this>  $query
      */
-    public function scopeAwaitingAnswerUntil(Builder $query, CarbonImmutable $untilDay): void
+    public function scopeAwaitingAnswer(Builder $query, CarbonImmutable $untilDay): void
     {
         $query
             ->active()

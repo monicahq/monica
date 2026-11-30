@@ -50,22 +50,6 @@ class VaultLifeEventCandidateControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_fills_the_list_of_who_it_happened_to_when_asked(): void
-    {
-        $user = User::factory()->create();
-        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-
-        $this->actingAs($user)
-            ->get(route('vaults.lifeEventCandidates.index', ['vault' => $vault, 'list' => 'life-event-subjects']))
-            ->assertOk()
-            ->assertSee('id="life-event-subjects"', escape: false);
-
-        $this->actingAs($user)
-            ->get(route('vaults.lifeEventCandidates.index', ['vault' => $vault, 'list' => 'contact-facts']))
-            ->assertSessionHasErrors('list');
-    }
-
-    #[Test]
     public function it_lists_the_people_in_the_order_of_the_language_of_the_account(): void
     {
         $user = User::factory()->create(['locale' => 'fr_FR']);

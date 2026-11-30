@@ -1,0 +1,82 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Feature\Views\Vaults;
+
+use App\Actions\CreateLifeEvent;
+use App\Actions\ReplaceLifeEventTypeFields;
+use App\Enums\FieldTypeEnum;
+use App\Models\Contact;
+use App\Models\User;
+use App\Models\Vault;
+use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\Test;
+use Tests\TestCase;
+
+class LifeEventPanelTest extends TestCase
+{
+    use RefreshDatabase;
+
+    #[Test]
+    public function it_names_the_switch_and_each_choice_of_the_details_step(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+
+        new ReplaceLifeEventTypeFields(
+            user: $user,
+            lifeEventType: $meal,
+            groups: [],
+            fields: [[
+                'key' => null,
+                'group' => '',
+                'label' => 'Occasion',
+                'type' => FieldTypeEnum::Radio->value,
+                'is_required' => false,
+                'help_text' => null,
+                'settings' => [],
+                'choices' => ['Birthday', 'Catch-up'],
+            ]],
+        )->execute();
+
+        $occasion = $meal->refresh()->structure->publishedVersion->inputFields()->firstOrFail();
+
+        $lifeEvent = new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $meal,
+            happenedOn: CarbonImmutable::parse('2026-11-11'),
+        )->execute();
+
+        $response = $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.edit', ['vault' => $vault, 'contact' => $jim, 'lifeEvent' => $lifeEvent]))
+            ->assertOk();
+
+        $response->assertSee('for="user-was-there"', escape: false);
+        $response->assertSee('role="switch"', escape: false);
+        $response->assertSee('name="user_was_there"', escape: false);
+        $response->assertSee('I was there');
+        $response->assertSee('Who else was there');
+        $response->assertSee('name="duration_in_minutes"', escape: false);
+        $response->assertSee('role="radiogroup"', escape: false);
+        $response->assertSee('aria-labelledby="life-event-field-'.$occasion->id.'-label"', escape: false);
+        $response->assertSee('Not recorded');
+        $response->assertSee('Catch-up');
+    }
+
+    /** @return array{0: User, 1: Vault, 2: Contact} */
+    private function jim(): array
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Jim']);
+
+        return [$user, $vault, $jim];
+    }
+}

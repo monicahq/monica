@@ -122,7 +122,7 @@ class EntityTypeController extends Controller
             'string',
             'max:'.EntityType::SLUG_LENGTH,
             'regex:/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
-            Rule::unique('entity_types', 'slug')->where('account_id', $request->user()->account_id),
+            Rule::unique('entity_types', 'slug')->where('account_id', $request->user()->account_id)->withoutTrashed(),
         ];
     }
 

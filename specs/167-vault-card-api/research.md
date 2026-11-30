@@ -25,7 +25,7 @@
 - **Decision**: split `ReminderOccurrence::scopeAwaitingAnswerInVault()` into a new
   `scopeAwaitingAnswerUntil(CarbonImmutable $untilDay)` (active, not after the day, rule switched on)
   and the vault and ordering it already adds. Count with an `addSelect` subquery built on
-  `ReminderOccurrence::query()->awaitingAnswerUntil()`, correlated on `vault_id`.
+  `ReminderOccurrence::query()->awaitingAnswer()`, correlated on `vault_id`.
 - **Rationale**: one correlated subquery for the page. The new scope carries no `orderBy`, because
   PostgreSQL refuses an ORDER BY inside a `count(*)` subquery. The reminders screen keeps calling
   `awaitingAnswerInVault()`, which now calls the new scope, so the rule is written once.

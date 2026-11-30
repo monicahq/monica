@@ -40,7 +40,26 @@ class ContactLifeEventControllerTest extends TestCase
             ->assertSessionHas('status')
             ->assertSessionHas('lifeEventJustAdded', LifeEvent::query()->sole()->id);
 
-        $this->assertDatabaseHas('life_events', ['title' => 'Moved to a house near the office', 'participant_count' => 2]);
+        $this->assertDatabaseHas('life_events', ['title' => 'Moved to a house near the office', 'participant_count' => 2, 'user_was_there' => false]);
+    }
+
+    #[Test]
+    public function it_records_that_the_user_was_there(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+
+        $this->actingAs($user)
+            ->post($this->url($vault, $jim), [
+                'life_event_type_id' => $lunch->id,
+                'happened_on' => '2026-07-03',
+                'user_was_there' => '1',
+            ])
+            ->assertRedirect(route('contacts.show', ['vault' => $vault, 'contact' => $jim]));
+
+        $this->assertDatabaseHas('life_events', ['life_event_type_id' => $lunch->id, 'user_was_there' => true]);
     }
 
     #[Test]
@@ -172,6 +191,7 @@ class ContactLifeEventControllerTest extends TestCase
             ->assertSessionHas('lifeEventEdited', $lifeEvent->id);
 
         $this->assertEquals('Call about the move', $lifeEvent->refresh()->title);
+        $this->assertFalse($lifeEvent->user_was_there);
     }
 
     #[Test]
