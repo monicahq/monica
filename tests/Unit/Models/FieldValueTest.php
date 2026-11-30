@@ -8,14 +8,39 @@ use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\ValueList;
+use App\Models\ValueListItem;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class FieldValueTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_loads_the_items_every_multiple_choice_value_holds_in_one_query(): void
+    {
+        $list = ValueList::factory()->create();
+        $beets = ValueListItem::factory()->create(['account_id' => $list->account_id, 'value_list_id' => $list->id, 'position' => 1]);
+        $karate = ValueListItem::factory()->create(['account_id' => $list->account_id, 'value_list_id' => $list->id, 'position' => 2]);
+        $field = Field::factory()->create(['account_id' => $list->account_id, 'type' => FieldTypeEnum::Multiselect, 'value_list_id' => $list->id]);
+        $dwight = FieldValue::factory()->create(['field_id' => $field->id, 'value_string' => null, 'value_list_item_ids' => [$karate->id, $beets->id]]);
+        $mose = FieldValue::factory()->create(['field_id' => $field->id, 'value_string' => null, 'value_list_item_ids' => [$beets->id]]);
+        $toby = FieldValue::factory()->create(['field_id' => $field->id, 'value_string' => null, 'value_list_item_ids' => null]);
+
+        DB::enableQueryLog();
+
+        FieldValue::loadChosenItems(new Collection([$dwight, $mose, $toby]));
+
+        $this->assertCount(1, DB::getQueryLog());
+        $this->assertSame([$beets->id, $karate->id], $dwight->getRelation('chosenItems')->pluck('id')->all());
+        $this->assertSame([$beets->id], $mose->getRelation('chosenItems')->pluck('id')->all());
+        $this->assertSame([], $toby->getRelation('chosenItems')->all());
+    }
 
     #[Test]
     public function it_reads_the_value_out_of_the_column_the_type_of_the_field_points_at(): void

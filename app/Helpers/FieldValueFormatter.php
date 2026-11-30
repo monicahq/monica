@@ -322,11 +322,14 @@ class FieldValueFormatter
             return null;
         }
 
-        $labels = ValueListItem::query()
-            ->whereIn('id', $ids)
-            ->orderBy('position')
-            ->get()
-            ->map(fn (ValueListItem $item): string => $item->label);
+        $items = $value->relationLoaded('chosenItems')
+            ? $value->getRelation('chosenItems')
+            : ValueListItem::query()
+                ->whereIn('id', $ids)
+                ->orderBy('position')
+                ->get();
+
+        $labels = $items->map(fn (ValueListItem $item): string => $item->label);
 
         return $labels->isEmpty() ? null : $labels->implode(__(', '));
     }
