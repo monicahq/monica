@@ -240,6 +240,24 @@ class CollectionChangesTest extends TestCase
         $this->assertEquals('0', $this->changesIn($vault)->token());
     }
 
+    #[Test]
+    public function it_reads_the_token_of_several_vaults_each_from_its_own_changes(): void
+    {
+        $scranton = $this->vault();
+        $stamford = $this->vault();
+        $nashua = $this->vault();
+        Contact::factory()->create($this->inVault($scranton));
+
+        $this->travel(5)->seconds();
+        $group = Group::factory()->create(['vault_id' => $stamford->id]);
+
+        $tokens = CollectionChanges::tokensOf([$scranton->id, $stamford->id, $nashua->id], withGroups: true);
+
+        $this->assertSame($this->changesWithGroupsIn($scranton)->token(), $tokens[$scranton->id]);
+        $this->assertSame((string) $group->updated_at->getTimestamp(), $tokens[$stamford->id]);
+        $this->assertSame('0', $tokens[$nashua->id]);
+    }
+
     private function changesWithGroupsIn(Vault $vault): CollectionChanges
     {
         return new CollectionChanges($vault, fn (Contact $contact): array => [$contact->uuid], fn (Group $group): string => $group->uuid);

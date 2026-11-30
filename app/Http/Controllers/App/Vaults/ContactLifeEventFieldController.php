@@ -31,6 +31,7 @@ class ContactLifeEventFieldController extends Controller
             'lifeEventType' => $lifeEventType,
             'fields' => $form->fieldsOf($lifeEventType),
             'vault' => $vault,
+            'pieces' => $form->pieces(),
         ]);
     }
 }

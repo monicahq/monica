@@ -27,17 +27,35 @@ class CollectionChanges
 
     public function token(): string
     {
-        $written = $this->timestamp(Contact::query()->withTrashed(), 'updated_at');
-        $removed = $this->timestamp(Contact::query()->onlyTrashed(), 'deleted_at');
+        return self::tokensOf([$this->vault->id], $this->groupUriFor !== null)[$this->vault->id];
+    }
 
-        if ($this->groupUriFor === null) {
-            return (string) max($written, $removed);
+    /**
+     * The token of every vault given, read with one query per timestamp rather than one per vault,
+     * since a device listing its collections asks for all of them at once.
+     *
+     * @param  array<int, int>  $vaultIds
+     * @return array<int, string>
+     */
+    public static function tokensOf(array $vaultIds, bool $withGroups): array
+    {
+        $timestamps = [
+            self::latestPerVault(Contact::query()->withTrashed(), 'updated_at', $vaultIds),
+            self::latestPerVault(Contact::query()->onlyTrashed(), 'deleted_at', $vaultIds),
+        ];
+
+        if ($withGroups) {
+            $timestamps[] = self::latestPerVault(Group::query()->withTrashed(), 'updated_at', $vaultIds);
+            $timestamps[] = self::latestPerVault(Group::query()->onlyTrashed(), 'deleted_at', $vaultIds);
         }
 
-        $groupWritten = $this->timestamp(Group::query()->withTrashed(), 'updated_at');
-        $groupRemoved = $this->timestamp(Group::query()->onlyTrashed(), 'deleted_at');
+        $tokens = [];
 
-        return (string) max($written, $removed, $groupWritten, $groupRemoved);
+        foreach ($vaultIds as $vaultId) {
+            $tokens[$vaultId] = (string) max(array_map(fn (array $latest): int => $latest[$vaultId] ?? 0, $timestamps));
+        }
+
+        return $tokens;
     }
 
     /** @return Collection<int, Contact> */
@@ -176,11 +194,21 @@ class CollectionChanges
             ->all();
     }
 
-    /** @param  Builder<Contact>|Builder<Group>  $query */
-    private function timestamp(Builder $query, string $column): int
+    /**
+     * @param  Builder<Contact>|Builder<Group>  $query
+     * @param  array<int, int>  $vaultIds
+     * @return array<int, int>
+     */
+    private static function latestPerVault(Builder $query, string $column, array $vaultIds): array
     {
-        $latest = $query->where('vault_id', $this->vault->id)->max($column);
-
-        return $latest === null ? 0 : CarbonImmutable::parse($latest)->getTimestamp();
+        return $query
+            ->whereIn('vault_id', $vaultIds)
+            ->groupBy('vault_id')
+            ->selectRaw("vault_id, max({$column}) as latest")
+            ->toBase()
+            ->get()
+            ->filter(fn (object $row): bool => $row->latest !== null)
+            ->mapWithKeys(fn (object $row): array => [(int) $row->vault_id => CarbonImmutable::parse($row->latest)->getTimestamp()])
+            ->all();
     }
 }

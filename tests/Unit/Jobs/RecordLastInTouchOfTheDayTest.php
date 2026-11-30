@@ -47,4 +47,30 @@ class RecordLastInTouchOfTheDayTest extends TestCase
 
         $this->assertEquals('2026-11-21', $jim->refresh()->last_interaction_at?->toDateString());
     }
+
+    #[Test]
+    public function it_leaves_a_life_event_the_user_was_not_there_for(): void
+    {
+        Queue::fake();
+        $this->travelTo(CarbonImmutable::parse('2026-11-20'));
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'last_interaction_at' => null]);
+
+        new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $this->lifeEventTypeAsking($user, 'Meal'),
+            happenedOn: CarbonImmutable::parse('2026-11-21'),
+            userWasThere: false,
+        )->execute();
+
+        $this->travelTo(CarbonImmutable::parse('2026-11-21 02:15'));
+
+        new RecordLastInTouchOfTheDay()->handle();
+
+        $this->assertNull($jim->refresh()->last_interaction_at);
+    }
 }

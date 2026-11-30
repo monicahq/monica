@@ -6,14 +6,19 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\DestroyAccountAsAdministrator;
 use App\Enums\AdministratorActionEnum;
+use App\Exceptions\AccountDeletionFailed;
 use App\Exceptions\AdministratorCannotLockThemselvesOut;
 use App\Exceptions\ProviderUnreachable;
 use App\Jobs\LogAdministratorAction;
+use App\Models\Account;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\TestCase;
 
 class DestroyAccountAsAdministratorTest extends TestCase
@@ -83,6 +88,30 @@ class DestroyAccountAsAdministratorTest extends TestCase
         }
 
         $this->assertTrue($refused);
+        $this->assertModelExists($dwight->account);
+        Queue::assertNothingPushed();
+    }
+
+    #[Test]
+    public function it_deletes_nothing_and_records_nothing_when_the_database_refuses(): void
+    {
+        Queue::fake();
+        Exceptions::fake();
+
+        $michael = User::factory()->create();
+        $dwight = User::factory()->create();
+        Event::listen('eloquent.deleting: '.Account::class, fn () => throw new RuntimeException('The database went away.'));
+
+        $failure = null;
+
+        try {
+            new DestroyAccountAsAdministrator(account: $dwight->account, administrator: $michael)->execute();
+        } catch (AccountDeletionFailed $exception) {
+            $failure = $exception;
+        }
+
+        $this->assertInstanceOf(AccountDeletionFailed::class, $failure);
+        $this->assertSame('Something went wrong, so nothing was deleted. Please try again in a moment.', $failure->getMessage());
         $this->assertModelExists($dwight->account);
         Queue::assertNothingPushed();
     }

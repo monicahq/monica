@@ -118,17 +118,6 @@ class EntityControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_answers_not_found_for_the_form_through_the_wrong_vault(): void
-    {
-        [$user, $vault, $type] = $this->vaultWithType();
-        $this->entityDefaultCarrying($vault, $type, ['Animal details' => ['species' => FieldTypeEnum::Text]]);
-        $stamford = Vault::factory()->create(['account_id' => $user->account_id]);
-
-        $this->actingAs($user)->get(route('entities.new', ['vault' => $stamford, 'entityType' => $type]))
-            ->assertNotFound();
-    }
-
-    #[Test]
     public function it_answers_not_found_for_the_form_of_a_turned_off_type(): void
     {
         [$user, $vault, $type] = $this->vaultWithType();

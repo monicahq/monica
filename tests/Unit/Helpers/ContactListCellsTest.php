@@ -18,8 +18,11 @@ use App\Models\StructureVersion;
 use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
+use App\Models\ValueList;
+use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -125,6 +128,50 @@ class ContactListCellsTest extends TestCase
         ], [$kevin]);
 
         $this->assertSame([['Kev'], ['Basic contact'], [], ['Mar 2, 2019']], $cells->for($kevin));
+    }
+
+    #[Test]
+    public function it_reads_the_choices_of_every_person_on_the_page_in_one_query(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->templateVersion($user, 'Basic contact');
+        $hobbies = $this->field($user, $version, 'About', 'hobbies', FieldTypeEnum::Multiselect);
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $beets = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Beets', 'position' => 1]);
+        $karate = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Karate', 'position' => 2]);
+        $dwight = $this->contact($vault, $version, 'Dwight');
+        $mose = $this->contact($vault, $version, 'Mose');
+        $angela = $this->contact($vault, $version, 'Angela');
+
+        foreach ([[$dwight, [$karate->id, $beets->id]], [$mose, [$beets->id]], [$angela, [$karate->id]]] as [$contact, $itemIds]) {
+            FieldValue::factory()->create([
+                'valuable_id' => $contact->id,
+                'field_id' => $hobbies->id,
+                'value_string' => null,
+                'value_list_item_ids' => $itemIds,
+            ]);
+        }
+
+        $column = new ContactListColumn([
+            'source' => ContactListColumnSourceEnum::Field,
+            'section_id' => $hobbies->sectionVersion->section_id,
+            'field_key' => 'hobbies',
+        ]);
+        $cells = new ContactListCells(user: $user, vault: $vault, columns: [$column], contacts: [$dwight, $mose, $angela]);
+
+        DB::enableQueryLog();
+
+        $this->assertSame([['Beets, Karate']], $cells->for($dwight));
+        $this->assertSame([['Beets']], $cells->for($mose));
+        $this->assertSame([['Karate']], $cells->for($angela));
+
+        $choiceQueries = array_filter(
+            array_column(DB::getQueryLog(), 'query'),
+            fn (string $query): bool => preg_match('/from [`"]value_list_items[`"] where [`"]id[`"] in/', $query) === 1,
+        );
+
+        $this->assertCount(1, $choiceQueries);
     }
 
     /**

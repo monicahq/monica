@@ -265,3 +265,8 @@ A chronological list of every feature and improvement shipped during development
 * Field values: A field that is not in the section, or a repeated row carrying a key it does not know, is refused instead of silently ignored, and the row shape is documented for the API and the MCP server.
 * Field values: "I do not know the year" is kept on a date inside a repeated field.
 * Durations: A duration field and the duration of a life event go up to a year, and read in weeks, days, hours and minutes.
+* Account settings: Deleting an account now works whatever it holds, including contacts linked to one another, a template chosen as the default of a vault and a listing somebody else installed.
+* Account settings: A deletion that cannot be completed now changes nothing and tells the person nothing was deleted, for the owner and for an administrator.
+* Account settings: The files of a deleted account are removed from the disk only once the account itself is gone, and a file that stays behind is reported.
+* Life events: A life event records whether you were there, through an "I was there" switch that starts off, and only one you were there for moves Last in touch, in the panel, the API and the MCP server.
+* Life events: The details of the life event panel are laid out one per line, with a duration in minutes or hours and short choice lists as buttons, and the other people are added under Who else was there, with nobody chosen in advance on the dashboard.

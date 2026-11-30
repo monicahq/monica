@@ -24,7 +24,7 @@ A profile differs from a contact in two ways:
 
 ## Add a pet
 
-Each kind of profile has its own entry in the vault’s sidebar, under **Your relationships**, after **People**. A kind appears only in a vault that is set up for it: the kind is turned on, and the vault has a published template for it.
+Each kind of profile has its own entry in the vault’s sidebar, under **Your relationships**, after **People**. A kind appears in every vault once it is turned on and one of its templates is published.
 
 ::::steps
 :::step title="Open the list of animals"
@@ -87,14 +87,14 @@ You cannot delete a profile from the web yet.
 
 ## When a kind of profile is missing from the sidebar
 
-The kind is turned off in your account settings, or the vault has no published template for it. Turn it on again under **Kinds of profile**, and check that its template, **Basic animal** for animals, is published and turned on. Profiles already written down are kept either way, and search still finds them.
+The kind is turned off in your account settings, or none of its templates is published. Turn it on again under **Kinds of profile**, and check that its template, **Basic animal** for animals, is published and turned on. Profiles already written down are kept either way, and search still finds them.
 
 ## When Add is unavailable
 
 The list of a kind of profile says why when you cannot add to it:
 
 - **This type is turned off.** The kind of profile is switched off in your account settings. Turn it on again under **Kinds of profile**.
-- **Nothing can be added until this vault has a published template.** The vault has no published template for this kind of profile. In your account settings, check that the template, **Basic animal** for animals, is published and turned on.
+- **Nothing can be added until a template is published.** No template of this kind of profile is published and turned on. In your account settings, check that the template, **Basic animal** for animals, is published and turned on.
 
 ## Next steps
 

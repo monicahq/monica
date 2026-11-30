@@ -58,7 +58,6 @@ class UpdateKnowledgeListItem
     {
         DB::transaction(function (): void {
             KnowledgeListCells::write($this->item, $this->values);
-            $this->item->touch();
         });
     }
 

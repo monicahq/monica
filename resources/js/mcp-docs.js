@@ -30,7 +30,11 @@ export default ({ instance, server, tabs, sections, endpoint = '/mcp' }) => ({
     },
 
     get serverAddress() {
-        const typed = this.address.trim().replace(/\/+$/, '');
+        let typed = this.address.trim();
+
+        while (typed.endsWith('/')) {
+            typed = typed.slice(0, -1);
+        }
 
         return `${typed === '' ? instance : typed}${endpoint}`;
     },

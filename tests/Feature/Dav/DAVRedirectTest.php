@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace Tests\Feature\Dav;
 
 use App\Models\User;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Fixtures\Http\Middleware\PreventRequestForgeryDuringTests;
 use Tests\TestCase;
 
 class DAVRedirectTest extends TestCase
@@ -15,14 +18,26 @@ class DAVRedirectTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
-    public function it_redirects_well_known_carddav_and_caldav_using_propfind(): void
+    #[DataProvider('wellKnownUrls')]
+    public function it_redirects_well_known_carddav_and_caldav_using_propfind_without_a_csrf_token(string $url): void
     {
-        $response = $this->call('PROPFIND', '/.well-known/carddav', server: [
+        $this->app->bind(PreventRequestForgery::class, PreventRequestForgeryDuringTests::class);
+
+        $response = $this->call('PROPFIND', $url, server: [
             'HTTP_DEPTH' => '0',
         ]);
 
         $response->assertStatus(301);
         $response->assertHeader('Location', route('sabre.dav'));
+    }
+
+    /** @return array<string, array{string}> */
+    public static function wellKnownUrls(): array
+    {
+        return [
+            'carddav' => ['/.well-known/carddav'],
+            'caldav' => ['/.well-known/caldav'],
+        ];
     }
 
     #[Test]

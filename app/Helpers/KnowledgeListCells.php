@@ -50,21 +50,31 @@ class KnowledgeListCells
     /** @param  array<int, string|null>  $values */
     public static function write(KnowledgeListItem $item, array $values): void
     {
-        foreach ($values as $columnId => $value) {
-            if ($value === null) {
-                KnowledgeListCell::query()
-                    ->where('knowledge_list_item_id', $item->id)
-                    ->where('knowledge_list_column_id', $columnId)
-                    ->delete();
+        $emptied = array_keys(array_filter($values, fn (?string $value): bool => $value === null));
+        $written = array_filter($values, fn (?string $value): bool => $value !== null);
 
-                continue;
-            }
+        if ($emptied !== []) {
+            KnowledgeListCell::query()
+                ->where('knowledge_list_item_id', $item->id)
+                ->whereIn('knowledge_list_column_id', $emptied)
+                ->delete();
+        }
 
-            KnowledgeListCell::query()->updateOrCreate(
-                ['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $columnId],
-                ['account_id' => $item->account_id, 'vault_id' => $item->vault_id, 'value' => $value],
+        if ($written !== []) {
+            KnowledgeListCell::query()->upsert(
+                array_map(fn (int $columnId, string $value): array => [
+                    'account_id' => $item->account_id,
+                    'vault_id' => $item->vault_id,
+                    'knowledge_list_item_id' => $item->id,
+                    'knowledge_list_column_id' => $columnId,
+                    'value' => $value,
+                ], array_keys($written), $written),
+                ['knowledge_list_item_id', 'knowledge_list_column_id'],
+                ['value'],
             );
         }
+
+        $item->touch();
     }
 
     /** @param  array<int, string|null>  $values */

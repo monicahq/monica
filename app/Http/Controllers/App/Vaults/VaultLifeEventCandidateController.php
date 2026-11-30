@@ -18,12 +18,8 @@ class VaultLifeEventCandidateController extends Controller
     {
         $except = array_filter((array) $request->input('except', []), is_numeric(...));
 
-        $validated = $request->validate([
-            'list' => ['nullable', 'string', 'in:life-event-candidates,life-event-subjects'],
-        ]);
-
         return view('app.vaults.contacts._life-event-candidates', [
-            'listId' => $validated['list'] ?? 'life-event-candidates',
+            'listId' => 'life-event-candidates',
             'candidates' => Contact::query()
                 ->where('vault_id', $vault->id)
                 ->whereKeyNot($except)

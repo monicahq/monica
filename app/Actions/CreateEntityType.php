@@ -13,7 +13,8 @@ use App\Models\User;
 
 /**
  * Declare a kind of object the account wants to keep, when nothing the product ships with fits:
- * Animal, Company, Recipe, Wine bottle.
+ * Animal, Company, Recipe, Wine bottle. A deleted type keeps its slug, which is how the supplied
+ * templates know it was removed, until somebody asks for that slug by name.
  */
 class CreateEntityType
 {
@@ -55,11 +56,15 @@ class CreateEntityType
             ->where('account_id', $this->user->account_id)
             ->pluck('position');
 
+        $slug = $this->slug();
+
+        $this->releaseSlug($slug);
+
         $this->entityType = EntityType::query()->create([
             'account_id' => $this->user->account_id,
             'name_singular' => $this->nameSingular,
             'name_plural' => $this->namePlural,
-            'slug' => $this->slug(),
+            'slug' => $slug,
             'description' => $this->description,
             'icon' => $this->icon,
             'colour' => $this->colour,
@@ -77,11 +82,26 @@ class CreateEntityType
             maxLength: EntityType::SLUG_LENGTH,
             whenEmpty: 'type',
             isTaken: fn (string $slug): bool => EntityType::query()
-                ->withTrashed()
+                ->withTrashed($this->slug === null)
                 ->where('account_id', $this->user->account_id)
                 ->where('slug', $slug)
                 ->exists(),
         );
+    }
+
+    private function releaseSlug(string $slug): void
+    {
+        $deletedEntityType = EntityType::query()
+            ->onlyTrashed()
+            ->where('account_id', $this->user->account_id)
+            ->where('slug', $slug)
+            ->first();
+
+        if ($deletedEntityType === null) {
+            return;
+        }
+
+        $deletedEntityType->update(['slug' => "deleted-{$deletedEntityType->uuid}"]);
     }
 
     private function log(): void
