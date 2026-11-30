@@ -13,6 +13,7 @@ use App\Enums\RelationTargetEnum;
 use App\Enums\RepetitionOrderEnum;
 use App\Exceptions\AcceptedFileKindIsNotValid;
 use App\Exceptions\CannotNestARepeater;
+use App\Exceptions\NumberRangeIsNotValid;
 use App\Exceptions\PublishedVersionIsFrozen;
 use App\Helpers\FieldSettingsCatalogue;
 use App\Http\Controllers\Controller;
@@ -170,6 +171,8 @@ class FieldController extends Controller
             )->execute();
         } catch (PublishedVersionIsFrozen) {
             return $this->refuse($template);
+        } catch (NumberRangeIsNotValid $e) {
+            return back()->withInput()->with('error', $e->getMessage());
         } catch (AcceptedFileKindIsNotValid $e) {
             return back()->withInput()->withErrors(['accepted_mime_types' => $e->getMessage()]);
         }

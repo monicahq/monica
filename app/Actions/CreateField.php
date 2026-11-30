@@ -9,6 +9,8 @@ use App\Enums\RelationTargetEnum;
 use App\Enums\RepetitionOrderEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\CannotNestARepeater;
+use App\Exceptions\NumberRangeIsNotValid;
+use App\Helpers\FieldSettingsCatalogue;
 use App\Helpers\SlugBuilder;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
@@ -85,6 +87,10 @@ class CreateField
         }
 
         Field::refuseKindsItCannotTake($this->type, $this->options);
+
+        if ($this->type === FieldTypeEnum::Number && FieldSettingsCatalogue::numberRangeIsInverted($this->options)) {
+            throw NumberRangeIsNotValid::inverted($this->options);
+        }
 
         $this->validateParent();
 

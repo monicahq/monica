@@ -123,6 +123,19 @@ class FieldSettingsCatalogue
     }
 
     /**
+     * Whether the two ends a number field was given contradict each other.
+     *
+     * @param  array<string, mixed>|null  $options
+     */
+    public static function numberRangeIsInverted(?array $options): bool
+    {
+        $minimum = $options['min'] ?? null;
+        $maximum = $options['max'] ?? null;
+
+        return is_numeric($minimum) && is_numeric($maximum) && (float) $minimum > (float) $maximum;
+    }
+
+    /**
      * Read what a relation points at out of the value a screen sent for it:
      * `contact`, or `entity:` followed by the number of an entity type. The
      * number is not looked up here, since only the caller knows whose it is.

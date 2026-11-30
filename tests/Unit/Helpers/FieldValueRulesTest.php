@@ -92,6 +92,18 @@ class FieldValueRulesTest extends TestCase
     }
 
     #[Test]
+    public function it_uses_the_column_bounds_when_a_number_range_contradicts_itself(): void
+    {
+        $number = Field::factory()->create([
+            'type' => FieldTypeEnum::Number,
+            'options' => ['min' => 10, 'max' => 5],
+        ]);
+        $rules = FieldValueRules::for(collect([$number]));
+
+        $this->assertTrue(Validator::make(['fields' => [$number->id => 9]], $rules)->passes());
+    }
+
+    #[Test]
     public function it_asks_for_an_answer_only_where_the_field_says_it_is_required(): void
     {
         $required = Field::factory()->create(['is_required' => true]);

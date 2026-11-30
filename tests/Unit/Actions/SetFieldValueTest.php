@@ -176,6 +176,28 @@ class SetFieldValueTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_a_number_outside_the_range_when_validation_is_not_asked_for(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOf($user, [
+            'type' => FieldTypeEnum::Number,
+            'options' => ['min' => 0, 'max' => 5],
+        ]);
+
+        $number = new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            value: 9,
+        )->execute();
+
+        $this->assertEquals('9.000000', $number->value_number);
+    }
+
+    #[Test]
     public function it_writes_an_address_as_the_seven_parts_a_card_carries_in_the_order_a_card_writes_them(): void
     {
         Queue::fake();

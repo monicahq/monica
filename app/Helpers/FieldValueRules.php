@@ -182,12 +182,14 @@ class FieldValueRules
         $configuredMinimum = self::numberOption($field, 'min');
         $configuredMaximum = self::numberOption($field, 'max');
 
-        if ($configuredMinimum !== null && (float) $configuredMinimum > $minimum) {
-            $minimum = $configuredMinimum;
-        }
+        if (! FieldSettingsCatalogue::numberRangeIsInverted($field->options)) {
+            if ($configuredMinimum !== null && (float) $configuredMinimum > $minimum) {
+                $minimum = $configuredMinimum;
+            }
 
-        if ($configuredMaximum !== null && (float) $configuredMaximum < $maximum) {
-            $maximum = $configuredMaximum;
+            if ($configuredMaximum !== null && (float) $configuredMaximum < $maximum) {
+                $maximum = $configuredMaximum;
+            }
         }
 
         return [
