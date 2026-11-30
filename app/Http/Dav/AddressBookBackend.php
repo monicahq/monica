@@ -39,14 +39,17 @@ class AddressBookBackend implements BackendInterface, SyncSupport
     #[Override]
     public function getAddressBooksForUser($principalUri): array
     {
-        return $this->vaults()
+        $vaults = $this->vaults();
+        $tokens = CollectionChanges::tokensOf($vaults->pluck('id')->all(), $this->servesGroups());
+
+        return $vaults
             ->map(fn (Vault $vault): array => [
                 'id' => $vault->id,
                 'uri' => $vault->uuid,
                 'principaluri' => $principalUri,
                 '{DAV:}displayname' => $vault->name,
-                '{http://calendarserver.org/ns/}getctag' => $this->changesIn($vault)->token(),
-                '{http://sabredav.org/ns}sync-token' => $this->changesIn($vault)->token(),
+                '{http://calendarserver.org/ns/}getctag' => $tokens[$vault->id],
+                '{http://sabredav.org/ns}sync-token' => $tokens[$vault->id],
             ])
             ->all();
     }
