@@ -340,7 +340,15 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
      */
     public function isAdministrator(): bool
     {
-        return $this->is_active && $this->administrator()->exists();
+        if (! $this->is_active) {
+            return false;
+        }
+
+        if ($this->relationLoaded('administrator')) {
+            return $this->administrator !== null;
+        }
+
+        return $this->administrator()->exists();
     }
 
     /**

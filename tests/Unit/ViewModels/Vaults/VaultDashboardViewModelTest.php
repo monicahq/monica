@@ -67,17 +67,17 @@ class VaultDashboardViewModelTest extends TestCase
     }
 
     #[Test]
-    public function it_offers_to_write_down_a_life_event_for_the_signed_in_person(): void
+    public function it_offers_to_write_down_a_life_event_without_choosing_the_person(): void
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-        $michael = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael', 'is_me' => true]);
+        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael', 'is_me' => true]);
 
         $form = new VaultDashboardViewModel(user: $user, vault: $vault)->lifeEventForm();
 
         $this->assertNotNull($form);
         $this->assertTrue($form->choosesSubject());
-        $this->assertEquals(['id' => $michael->id, 'name' => 'Michael'], $form->projection()['subject']);
+        $this->assertNull($form->projection()['subject']);
     }
 
     #[Test]

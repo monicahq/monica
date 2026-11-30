@@ -19,7 +19,7 @@ export default (config) => {
             }
 
             if (this.supported && config.openOnLoad) {
-                this.secondFactor(true);
+                void this.secondFactor(true);
             }
         },
 

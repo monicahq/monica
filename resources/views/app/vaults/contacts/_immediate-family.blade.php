@@ -1,7 +1,8 @@
-{{-- The people closest to somebody: the children written down for them, and whoever they are with now. --}}
+{{-- The people closest to somebody: their parents and children written down, and whoever they are with now. --}}
 {{-- @var \App\ViewModels\Vaults\ImmediateFamilyBlock $family --}}
 @php
   $lists = [
+    ['label' => __('Parents'), 'people' => $family->parents(), 'count' => $family->parentCount(), 'empty' => $family->noParentsLine()],
     ['label' => __('Children'), 'people' => $family->children(), 'count' => $family->childCount(), 'empty' => $family->noChildrenLine()],
     ['label' => __('Current partner'), 'people' => $family->currentPartners(), 'count' => $family->currentPartnerCount(), 'empty' => $family->noPartnerLine()],
   ];
@@ -37,7 +38,7 @@
           <span class="text-xs font-medium text-[#7f571d] dark:text-[#d9a441]">{{ __('Parent') }}</span>
         </a>
 
-        <span class="col-start-2 row-start-2 h-full border-l-[1.5px] border-dashed border-[#9a6a24]/50" aria-hidden="true"></span>
+        <span class="col-start-2 row-start-2 h-full border-s-[1.5px] border-dashed border-[#9a6a24]/50" aria-hidden="true"></span>
 
         <a
           href="{{ $family->addPartnerUrl() }}"
@@ -63,7 +64,7 @@
           <span class="max-w-full truncate text-xs font-semibold text-ink">{{ $family->contactName() }}</span>
         </div>
 
-        <span class="col-start-2 row-start-4 h-full border-l-[1.5px] border-dashed border-[#2f7f86]/50" aria-hidden="true"></span>
+        <span class="col-start-2 row-start-4 h-full border-s-[1.5px] border-dashed border-[#2f7f86]/50" aria-hidden="true"></span>
 
         <a
           href="{{ $family->addChildUrl() }}"

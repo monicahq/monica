@@ -213,6 +213,24 @@ class EntityTypeControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_accepts_the_slug_of_a_deleted_type(): void
+    {
+        $user = User::factory()->create();
+        EntityType::factory()->create(['account_id' => $user->account_id, 'slug' => 'animal'])->delete();
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('POST', '/api/v1/entity-types', [
+            'name_singular' => 'Animal',
+            'name_plural' => 'Animals',
+            'slug' => 'animal',
+        ]);
+
+        $response->assertCreated();
+        $response->assertJsonPath('data.attributes.slug', 'animal');
+    }
+
+    #[Test]
     public function it_updates_the_wording_of_an_entity_type_and_leaves_everything_else_alone(): void
     {
         Queue::fake();

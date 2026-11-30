@@ -72,6 +72,7 @@ class ContactLifeEventController extends Controller
                 durationInMinutes: isset($validated['duration_in_minutes']) ? (int) $validated['duration_in_minutes'] : null,
                 participants: $request->participants($contact)->all(),
                 values: $values,
+                userWasThere: $request->boolean('user_was_there'),
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
@@ -136,6 +137,7 @@ class ContactLifeEventController extends Controller
                 lifeEvent: $lifeEvent,
                 lifeEventType: $lifeEventType,
                 happenedOn: CarbonImmutable::parse($validated['happened_on']),
+                userWasThere: $request->boolean('user_was_there'),
                 title: $validated['title'] ?? null,
                 narrative: $validated['narrative'] ?? null,
                 location: $validated['location'] ?? null,

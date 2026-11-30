@@ -86,9 +86,8 @@ class CreateStructureVersionDraft
             $pages = $this->copyThePages();
 
             $this->structureVersion->assembly->each(function (StructureVersionSection $row) use ($pages): void {
-                StructureVersionSection::query()->create([
+                $this->draft->assembly()->create([
                     'account_id' => $row->account_id,
-                    'structure_version_id' => $this->draft->id,
                     'structure_version_page_id' => $pages[$row->structure_version_page_id],
                     'section_version_id' => $row->section_version_id,
                     'position' => $row->position,
@@ -108,9 +107,8 @@ class CreateStructureVersionDraft
         $pages = [];
 
         $this->structureVersion->pages->each(function (StructureVersionPage $page) use (&$pages): void {
-            $copy = StructureVersionPage::query()->create([
+            $copy = $this->draft->pages()->create([
                 'account_id' => $page->account_id,
-                'structure_version_id' => $this->draft->id,
                 'key' => $page->key,
                 'label' => $page->getRawOriginal('label'),
                 'label_translation_key' => $page->label_translation_key,

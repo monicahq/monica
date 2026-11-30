@@ -51,6 +51,7 @@ class CreateLifeEvent
         private readonly array $values = [],
         private readonly LifeEventSourceEnum $createdFrom = LifeEventSourceEnum::Contact,
         private readonly ?Group $group = null,
+        private readonly bool $userWasThere = true,
     ) {}
 
     public function execute(): LifeEvent
@@ -70,9 +71,9 @@ class CreateLifeEvent
                     'participant_id' => $person->id,
                     'position' => $position,
                 ]);
-
-                $this->countOn($person);
             }
+
+            $this->countOn($people->pluck('id')->all());
 
             $this->version->increment('record_count');
 
@@ -145,25 +146,28 @@ class CreateLifeEvent
             'created_from' => $this->createdFrom,
             'created_by_user_id' => $this->user->id,
             'participant_count' => $participantCount,
+            'user_was_there' => $this->userWasThere,
         ]);
     }
 
-    private function countOn(Contact $person): void
+    /** @param  array<int, int>  $contactIds */
+    private function countOn(array $contactIds): void
     {
         $day = $this->happenedOn->startOfDay();
 
-        Contact::query()->whereKey($person->id)->increment('life_event_count');
+        Contact::query()->whereKey($contactIds)->increment('life_event_count');
 
         Contact::query()
-            ->whereKey($person->id)
+            ->whereKey($contactIds)
             ->where(fn (Builder $query): Builder => $query->whereNull('last_life_event_at')->orWhere('last_life_event_at', '<', $day))
             ->update(['last_life_event_at' => $day]);
-        if (! $this->lifeEventType->updates_last_in_touch || $day->isFuture()) {
+
+        if (! $this->userWasThere || ! $this->lifeEventType->updates_last_in_touch || $day->isFuture()) {
             return;
         }
 
         Contact::query()
-            ->whereKey($person->id)
+            ->whereKey($contactIds)
             ->where(fn (Builder $query): Builder => $query->whereNull('last_interaction_at')->orWhere('last_interaction_at', '<', $day))
             ->update(['last_interaction_at' => $day]);
     }

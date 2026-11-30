@@ -47,6 +47,7 @@ class LifeEventControllerTest extends TestCase
             'duration_in_minutes',
             'narrative',
             'location',
+            'user_was_there',
             'participants',
             'entity_participants',
             'fields',
@@ -281,9 +282,51 @@ class LifeEventControllerTest extends TestCase
         $response->assertCreated();
         $response->assertJsonStructure(['data' => $this->jsonStructure]);
         $response->assertJsonPath('data.attributes.created_from', 'api');
+        $response->assertJsonPath('data.attributes.user_was_there', true);
         $response->assertJsonPath('data.attributes.participants.0.name', $pam->name);
         $response->assertJsonPath('data.attributes.fields.0.value', 'Chicken parm');
         $this->assertDatabaseHas('life_events', ['vault_id' => $vault->id, 'title' => 'Lunch at Cugino’s', 'created_from' => 'api', 'participant_count' => 2]);
+    }
+
+    #[Test]
+    public function it_finds_each_participant_by_either_address_in_the_order_sent(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim, $pam] = $this->office();
+        $meal = $this->lifeEventTypeAsking($user, 'Meal', []);
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [
+            'life_event_type' => $meal->uuid,
+            'happened_on' => '2026-10-09',
+            'participants' => [$pam->slug, $jim->uuid],
+        ])
+            ->assertCreated()
+            ->assertJsonPath('data.attributes.participants.0.name', $pam->name)
+            ->assertJsonPath('data.attributes.participants.1.name', $jim->name);
+    }
+
+    #[Test]
+    public function it_does_not_find_a_participant_of_another_vault(): void
+    {
+        [$user, $vault, $jim] = $this->office();
+        $meal = $this->lifeEventTypeAsking($user, 'Meal', []);
+        $toby = Contact::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id,
+            'first_name' => 'Toby',
+        ]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [
+            'life_event_type' => $meal->uuid,
+            'happened_on' => '2026-10-09',
+            'participants' => [$jim->uuid, $toby->uuid],
+        ])->assertNotFound();
+
+        $this->assertDatabaseMissing('life_events', ['vault_id' => $vault->id]);
     }
 
     #[Test]
@@ -293,9 +336,9 @@ class LifeEventControllerTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", ['participants' => []])
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", ['participants' => [], 'user_was_there' => 'perhaps'])
             ->assertUnprocessable()
-            ->assertJsonValidationErrors(['life_event_type', 'happened_on', 'participants']);
+            ->assertJsonValidationErrors(['life_event_type', 'happened_on', 'participants', 'user_was_there']);
     }
 
     #[Test]
@@ -371,6 +414,7 @@ class LifeEventControllerTest extends TestCase
             'title' => 'Lunch at Cugino’s',
             'location' => 'Scranton',
             'duration_in_minutes' => 90,
+            'user_was_there' => false,
         ])->json('data.id');
 
         $response = $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/life-events/{$uuid}", [
@@ -381,6 +425,7 @@ class LifeEventControllerTest extends TestCase
         $response->assertJsonPath('data.attributes.life_event_type.id', $meal->uuid);
         $response->assertJsonPath('data.attributes.happened_on', '2026-10-09');
         $response->assertJsonPath('data.attributes.participants.1.name', $pam->name);
+        $response->assertJsonPath('data.attributes.user_was_there', false);
         $this->assertDatabaseHas('life_events', [
             'uuid' => $uuid,
             'title' => 'Lunch at Cugino’s',
@@ -388,6 +433,7 @@ class LifeEventControllerTest extends TestCase
             'location' => 'Scranton',
             'duration_in_minutes' => 90,
             'participant_count' => 2,
+            'user_was_there' => false,
         ]);
     }
 

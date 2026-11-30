@@ -78,6 +78,7 @@ class CreateSectionVersionDraft
         foreach ($fields as $field) {
             $copy = $field->replicate(['section_version_id', 'parent_field_id']);
             $copy->section_version_id = $this->draft->id;
+            $copy->setRelation('sectionVersion', $this->draft);
             $copy->parent_field_id = $field->parent_field_id === null ? null : $newIds[$field->parent_field_id];
             $copy->save();
 

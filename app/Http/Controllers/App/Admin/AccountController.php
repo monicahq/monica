@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\App\Admin;
 
 use App\Actions\DestroyAccountAsAdministrator;
+use App\Exceptions\AccountDeletionFailed;
 use App\Exceptions\AdministratorCannotLockThemselvesOut;
 use App\Exceptions\ProviderUnreachable;
 use App\Helpers\PageSize;
@@ -62,7 +63,7 @@ class AccountController extends Controller
             )->execute();
         } catch (AdministratorCannotLockThemselvesOut $exception) {
             return back()->withErrors(['deletion' => $exception->getMessage()]);
-        } catch (ProviderUnreachable $exception) {
+        } catch (AccountDeletionFailed|ProviderUnreachable $exception) {
             return back()->withErrors(['confirmation' => $exception->getMessage()]);
         }
 

@@ -30,7 +30,11 @@ export default ({ instance, server, tabs, sections, endpoint = '/mcp' }) => ({
     },
 
     get serverAddress() {
-        const typed = this.address.trim().replace(/\/+$/, '');
+        let typed = this.address.trim();
+
+        while (typed.endsWith('/')) {
+            typed = typed.slice(0, -1);
+        }
 
         return `${typed === '' ? instance : typed}${endpoint}`;
     },
@@ -68,9 +72,11 @@ export default ({ instance, server, tabs, sections, endpoint = '/mcp' }) => ({
 
     move(event) {
         const index = tabs.indexOf(this.tab);
+        const forward = document.documentElement.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
+        const backward = forward === 'ArrowRight' ? 'ArrowLeft' : 'ArrowRight';
         const targets = {
-            ArrowRight: (index + 1) % tabs.length,
-            ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+            [forward]: (index + 1) % tabs.length,
+            [backward]: (index - 1 + tabs.length) % tabs.length,
             Home: 0,
             End: tabs.length - 1,
         };

@@ -48,24 +48,7 @@
   ];
 @endphp
 
-<aside
-  id="main-nav"
-  :class="navOpen && 'max-lg:translate-x-0!'"
-  class="fixed print:hidden inset-y-0 left-0 z-40 flex w-62 flex-col border-r border-hairline bg-card transition-transform duration-(--duration-slow) ease-out max-lg:-translate-x-full lg:static lg:h-full lg:w-auto lg:translate-x-0"
->
-  <div class="flex items-center gap-2.5 px-4 pt-3.5 pb-2.5">
-    <x-product-link />
-
-    <button
-      type="button"
-      @click="navOpen = false"
-      aria-label="{{ __('Close the menu') }}"
-      class="-mr-1 ml-auto flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted transition-colors duration-(--duration-fast) ease-out hover:bg-hover hover:text-ink focus-ring lg:hidden"
-    >
-      <x-icon name="close" :size="15" :stroke-width="1.5" />
-    </button>
-  </div>
-
+<x-nav-drawer.container tag="aside">
   <div class="mx-2 mb-1.5">
     <a
       href="{{ $searchShortcut['url'] }}"
@@ -74,7 +57,7 @@
       @keydown.window="open($event)"
       aria-keyshortcuts="{{ $searchShortcut['keys'] }}"
       @if ($current === 'search') aria-current="page" @endif
-      class="flex h-8.5 items-center gap-2 rounded-md border border-hairline-strong bg-canvas pr-2 pl-2.5 text-sm text-muted no-underline shadow-panel transition-colors duration-(--duration-fast) ease-out hover:text-ink focus-ring aria-[current=page]:text-ink"
+      class="flex h-8.5 items-center gap-2 rounded-md border border-hairline-strong bg-canvas pe-2 ps-2.5 text-sm text-muted no-underline shadow-panel transition-colors duration-(--duration-fast) ease-out hover:text-ink focus-ring aria-[current=page]:text-ink"
     >
       <x-icon name="search" :size="15" :stroke-width="1.5" />
       <span class="flex-1">{{ __('Search') }}</span>
@@ -105,11 +88,11 @@
             <span class="min-w-0 truncate leading-normal">{{ $link['label'] }}</span>
 
             @if ($link['badge'])
-              <span class="ml-auto text-xs text-muted">{{ $link['badge'] }}</span>
+              <span class="ms-auto text-xs text-muted">{{ $link['badge'] }}</span>
             @endif
           </a>
         @endforeach
       </div>
     @endforeach
   </nav>
-</aside>
+</x-nav-drawer.container>

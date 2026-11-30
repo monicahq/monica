@@ -19,7 +19,9 @@ use App\Models\PossessionFieldValue;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -207,6 +209,26 @@ class FieldValueFormatterTest extends TestCase
                 'value_list_item_ids' => [$second->id, $first->id],
             ]),
         ));
+    }
+
+    #[Test]
+    public function it_reads_the_choices_already_loaded_without_asking_for_them_again(): void
+    {
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $item = ValueListItem::factory()->create([
+            'account_id' => $user->account_id,
+            'value_list_id' => $list->id,
+            'label' => 'Beets',
+        ]);
+        $value = $this->value($user, FieldTypeEnum::Multiselect, ['value_list_item_ids' => [$item->id]]);
+        $value->load('field');
+
+        FieldValue::loadChosenItems(new Collection([$value]));
+        DB::enableQueryLog();
+
+        $this->assertEquals('Beets', new FieldValueFormatter($user)->format($value));
+        $this->assertSame([], DB::getQueryLog());
     }
 
     #[Test]

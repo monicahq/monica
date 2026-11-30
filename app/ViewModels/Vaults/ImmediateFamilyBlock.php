@@ -18,6 +18,12 @@ class ImmediateFamilyBlock
     ) {}
 
     /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null}> */
+    public function parents(): array
+    {
+        return once(fn (): array => $this->rows($this->parentContacts()));
+    }
+
+    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null}> */
     public function children(): array
     {
         return once(fn (): array => $this->rows($this->childContacts()));
@@ -27,6 +33,11 @@ class ImmediateFamilyBlock
     public function currentPartners(): array
     {
         return once(fn (): array => $this->rows($this->partnerContacts()));
+    }
+
+    public function parentCount(): int
+    {
+        return count($this->parents());
     }
 
     public function childCount(): int
@@ -41,7 +52,7 @@ class ImmediateFamilyBlock
 
     public function holdsNothing(): bool
     {
-        return $this->children() === [] && $this->currentPartners() === [];
+        return $this->parents() === [] && $this->children() === [] && $this->currentPartners() === [];
     }
 
     public function contactName(): string
@@ -76,6 +87,11 @@ class ImmediateFamilyBlock
     public function addParentUrl(): string
     {
         return $this->addRelationshipUrlFor(RelationshipBehaviorEnum::GenealogyParentage, swapped: true);
+    }
+
+    public function noParentsLine(): string
+    {
+        return __('No parents recorded');
     }
 
     public function noChildrenLine(): string
@@ -148,6 +164,12 @@ class ImmediateFamilyBlock
     }
 
     /** @return Collection<int, Contact> */
+    private function parentContacts(): Collection
+    {
+        return once(fn (): Collection => Contact::query()->parentsOf($this->contact)->with('avatar')->orderBy('sort_key')->get());
+    }
+
+    /** @return Collection<int, Contact> */
     private function childContacts(): Collection
     {
         return once(fn (): Collection => Contact::query()->childrenOf($this->contact)->with('avatar')->orderBy('sort_key')->get());
@@ -163,6 +185,7 @@ class ImmediateFamilyBlock
     private function ages(): array
     {
         return once(fn (): array => ContactAges::of([
+            ...$this->parentContacts()->modelKeys(),
             ...$this->childContacts()->modelKeys(),
             ...$this->partnerContacts()->modelKeys(),
         ]));

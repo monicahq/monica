@@ -4,7 +4,7 @@ title: Record something that happened
 description: Add something that happened on a date, such as a wedding or a move, and list who took part so it shows on each page.
 slug: record-a-life-event
 section: relationships-and-life-events
-last_updated: 2026-09-29
+last_updated: 2026-11-29
 ---
 
 # Record something that happened
@@ -27,15 +27,21 @@ The panel says **Step 1 of 2 · Choose what happened**. Pick a category, then **
 :::
 
 :::step title="Enter the date"
-The panel moves to **Step 2 of 2 · Fill in the details**. In **When did it happen**, enter 17 May 2001.
+The panel moves to the details of the marriage, under its type and its category. In **When**, enter 17 May 2001.
+:::
+
+:::step title="Say whether you were there"
+**I was there** starts off, and reads **No, someone told me about it**. Turn it on if you took part: it reads **Yes, I took part in this marriage**. Leave it off for something you only heard about. Say Pam tells you that Jim and Dwight had an argument: you record it with both of them, and leave **I was there** off.
+
+Only a life event you were there for moves **Last in touch** on the pages of the people in it, and only when its type says so. @doc(customise.life-event-types, "Life event types") explains the rule.
 :::
 
 :::step title="Say who was there"
-Under **Who was there**, Chandler is already listed, because the event is on his page. Choose **Add someone**, search for Monica Geller, and pick her. Add the others the same way.
+Under **Who else was there**, Chandler is already listed, because the event is on his page. Choose **Add someone**, search for Monica Geller, and pick her. Add the others the same way. You are not listed here: **I was there** says whether you took part. The event shows on the timeline of everyone listed.
 :::
 
 :::step title="Add the details you want to keep"
-Under **Details**, fill in **Summary**, the line the timeline shows, and any other piece you want: **Description**, **Place**, **Duration**, and the fields of the type, such as **Kind of ceremony** for a marriage. Choose a piece to add it, and **Remove** to take it away. Everything here is optional.
+Under **Add a detail**, choose what you want to keep: **Summary**, the title the timeline shows, **Description**, **Place**, **Duration**, and the fields of the type, such as **Kind of ceremony** for a marriage. Each one opens on a line of its own, and the cross at the end of the line takes it away. **Duration** takes a number in minutes or in hours. A field that offers a few choices shows them side by side: pick one, and pick it again to clear it. Everything here is optional.
 
 ::screenshot{label="The life event panel for Monica and Chandler’s wedding, with the Marriage type, the date, the guests under Who was there, and the Summary, Description and Place details" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -47,9 +53,13 @@ Choose **Add to the timeline**.
 
 Monica confirms that the marriage is on the timeline of everybody you listed, and marks the new entry **Just added**.
 
+## Add a life event from the dashboard
+
+The dashboard of a vault has **Add a life event** too. Choose what happened as on a page, then fill in **Who else was there**: nobody is listed yet. Choose **Add someone** for each person. The first person you add is the one the event is recorded for.
+
 ## Change a life event
 
-On the timeline, choose **Edit** on the entry. The panel opens with everything you wrote, and **Save changes** writes your changes to every timeline the event is on. The entry is then marked **Edited**.
+On the timeline, choose **Edit** on the entry. The panel opens with everything you wrote, **I was there** included, and **Save changes** writes your changes to every timeline the event is on. The entry is then marked **Edited**.
 
 To pick another type, choose **Change type**. The date and the people stay as they are. The fields that belong to the old type may not:
 
