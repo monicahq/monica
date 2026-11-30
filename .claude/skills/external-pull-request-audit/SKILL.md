@@ -77,23 +77,27 @@ gh pr checks <number>
 Review threads, with whether each is resolved and outdated, come only from GraphQL:
 
 ```bash
-gh api graphql -f query='
-query($number: Int!) {
+gh api graphql --paginate -f query='
+query($number: Int!, $endCursor: String) {
   repository(owner: "monicahq", name: "monica") {
     pullRequest(number: $number) {
-      reviewThreads(first: 100) {
+      reviewThreads(first: 100, after: $endCursor) {
+        pageInfo { hasNextPage endCursor }
         nodes {
           isResolved
           isOutdated
           path
           line
-          comments(first: 50) { nodes { author { login } body createdAt } }
+          comments(first: 100) { totalCount nodes { author { login } body createdAt } }
         }
       }
     }
   }
 }' -F number=<number>
 ```
+
+`--paginate` walks every thread. The replies inside one thread are not paged: when a thread's
+`totalCount` is above 100, read that thread in full on GitHub before you call the discussion read.
 
 - A resolved thread says somebody clicked a button. Check the code at `headRefOid` to see whether
   the concern is actually gone.
@@ -238,7 +242,8 @@ Only after step 4 found nothing that stops you.
   `vendor/bin/phpstan analyse --no-progress`, `vendor/bin/pint --test --format agent` and
   `php artisan monica:localize --check`. Pint in `--test` mode here, because the audit changes no
   file.
-- Return to the branch you came from when you are done, and delete the audit branch.
+- Return to the branch you came from when you are done. Keep the audit branch until the user has
+  said whether corrections follow (step 10), and delete it only then.
 
 ## 8. Validate the tests
 
@@ -305,9 +310,15 @@ Only once the user authorizes it, and only the act they authorize.
 
 - **Posting the review**: the user says whether it goes on GitHub, and in what form. Post the
   findings and the plan, never a GitHub approval. Never mention Claude Code.
-- **Correcting the pull request**: work on the checked out branch. Fix the blocking findings first,
-  add a regression test for each, and run the `definition-of-done` skill. Pushing to the
-  contributor's fork needs `maintainerCanModify` and the user's explicit go ahead. Commit messages
-  follow the `pull-requests` skill.
+- **Correcting the pull request**: switch to the audit branch, or check the pull request out again
+  with the command of step 7 if it is gone. Fix the blocking findings first, add a regression test
+  for each, and run the `definition-of-done` skill. Commit messages follow the `pull-requests`
+  skill. Pushing to the contributor's fork needs `maintainerCanModify` and the user's explicit go
+  ahead. The local branch name differs from the contributor's, so a plain `git push` does not reach
+  it: name the remote `gh pr checkout` configured and the head branch explicitly.
+
+  ```bash
+  git push "$(git config branch.<audit-branch>.remote)" HEAD:<headRefName>
+  ```
 - **Then audit again**, from step 3, against the new head commit. Recommend approval only after
   that second pass.
