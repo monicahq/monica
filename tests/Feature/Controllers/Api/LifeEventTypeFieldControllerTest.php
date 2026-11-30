@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api;
 
+use App\Models\Field;
 use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
@@ -161,6 +163,56 @@ class LifeEventTypeFieldControllerTest extends TestCase
             ->json('data.0.attributes.fields.0.attributes.label');
 
         $this->assertSame('Venue', $labels);
+    }
+
+    #[Test]
+    public function it_refuses_an_inverted_number_range(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $type = $this->lifeEventType($user);
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('PUT', "/api/v1/life-event-types/{$type->uuid}/fields", [
+            'fields' => [[
+                'label' => 'Pain',
+                'type' => 'number',
+                'settings' => ['min' => '10', 'max' => '5'],
+            ]],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['fields.0.settings']);
+
+        $this->assertSame('The largest field must be greater than or equal to 10.', $response->json('errors')['fields.0.settings'][0]);
+        $this->assertDatabaseMissing('fields', ['label' => 'Pain']);
+    }
+
+    #[Test]
+    public function it_refuses_to_save_a_stored_layout_with_an_inverted_number_range(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $type = $this->lifeEventType($user);
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', "/api/v1/life-event-types/{$type->uuid}/fields", [
+            'fields' => [[
+                'label' => 'Pain',
+                'type' => 'number',
+                'settings' => ['min' => '0', 'max' => '5'],
+            ]],
+        ])->assertOk();
+
+        $field = Field::query()->where('label', 'Pain')->sole();
+        DB::table('fields')->where('id', $field->id)->update(['options' => json_encode(['min' => 10, 'max' => 5])]);
+
+        $this->json('PUT', "/api/v1/life-event-types/{$type->uuid}/fields", ['groups' => []])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['fields']);
     }
 
     #[Test]
