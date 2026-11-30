@@ -19,11 +19,11 @@
 ])
 
 @php
-  $base = 'relative block shrink-0 rounded-full transition-colors duration-(--duration-fast) after:absolute after:top-0.5 after:left-0.5 after:rounded-full after:shadow-control after:transition-transform after:duration-(--duration-fast) peer-focus-visible:ring-[3px] peer-focus-visible:ring-focus-ring/45 peer-disabled:opacity-50';
+  $base = 'relative block shrink-0 rounded-full transition-colors duration-(--duration-fast) after:absolute after:top-0.5 after:start-0.5 after:rounded-full after:shadow-control after:transition-transform after:duration-(--duration-fast) peer-focus-visible:ring-[3px] peer-focus-visible:ring-focus-ring/45 peer-disabled:opacity-50';
 
   $dimensions = match ($size) {
-      'small' => 'h-5 w-9 border-0 after:size-4 peer-checked:after:translate-x-4',
-      default => 'h-6 w-10 border after:size-4.5 peer-checked:after:translate-x-4',
+      'small' => 'h-5 w-9 border-0 after:size-4 peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4',
+      default => 'h-6 w-10 border after:size-4.5 peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4',
   };
 
   $colours = match ($tone) {

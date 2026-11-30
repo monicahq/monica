@@ -2,7 +2,7 @@
 {{-- @var \App\ViewModels\Vaults\LifeEventFormBlock $form --}}
 @php
   $oldType = $form->oldType();
-  $row = 'focus-ring-inset flex w-full items-center gap-3 border-b border-hairline px-5 py-2.5 text-left last:border-b-0 hover:bg-hover';
+  $row = 'focus-ring-inset flex w-full items-center gap-3 border-b border-hairline px-5 py-2.5 text-start last:border-b-0 hover:bg-hover';
   $line = 'grid gap-2 border-b border-hairline-soft px-4 py-3.5 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-4';
   $label = 'text-[13px] font-medium text-ink';
   $person = 'inline-flex h-7.5 items-center gap-1.5 rounded-full border border-hairline text-[13px] font-medium text-ink';
@@ -23,7 +23,7 @@
         <p class="text-xs text-muted" x-show="step === 'details'" x-cloak>{{ $form->captions()['details'] }}</p>
       </div>
 
-      <div class="ml-auto w-60 max-w-full" x-show="step === 'pick'">
+      <div class="ms-auto w-60 max-w-full" x-show="step === 'pick'">
         <x-input
           type="search"
           id="life-event-type-search"
@@ -36,7 +36,7 @@
         />
       </div>
 
-      <button type="button" x-on:click="cancel($el)" class="focus-ring ml-auto flex size-8 items-center justify-center rounded-md text-muted hover:bg-hover hover:text-ink" aria-label="{{ __('Close') }}">
+      <button type="button" x-on:click="cancel($el)" class="focus-ring ms-auto flex size-8 items-center justify-center rounded-md text-muted hover:bg-hover hover:text-ink" aria-label="{{ __('Close') }}">
         <x-icon name="close" :size="16" />
       </button>
     </div>
@@ -54,7 +54,7 @@
         </p>
       @else
         <div x-show="! searching" class="flex flex-wrap items-stretch">
-          <div class="flex flex-[1_1_11rem] flex-col gap-0.5 border-r border-hairline bg-card px-3 py-5">
+          <div class="flex flex-[1_1_11rem] flex-col gap-0.5 border-e border-hairline bg-card px-3 py-5">
             <x-caption class="px-2 pb-2">{{ __('Categories') }}</x-caption>
 
             @foreach ($form->categories() as $category)
@@ -62,7 +62,7 @@
                 type="button"
                 x-on:click="category = {{ $category['id'] }}"
                 x-bind:aria-current="category === {{ $category['id'] }} ? 'true' : null"
-                class="focus-ring flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm text-body hover:bg-hover aria-current:bg-hover aria-current:font-medium aria-current:text-ink"
+                class="focus-ring flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm text-body hover:bg-hover aria-current:bg-hover aria-current:font-medium aria-current:text-ink"
               >
                 <span class="min-w-0 flex-1">{{ $category['name'] }}</span>
                 <span class="text-xs text-muted tabular-nums">{{ $category['typeCount'] }}</span>
@@ -201,7 +201,7 @@
 
           <div class="flex flex-col gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="{{ $person }} pl-1 {{ $form->choosesSubject() ? 'pr-1' : 'pr-2.5' }}" x-show="subject">
+              <span class="{{ $person }} ps-1 {{ $form->choosesSubject() ? 'pe-1' : 'pe-2.5' }}" x-show="subject">
                 <span class="flex size-5.5 items-center justify-center rounded-full bg-hover text-[11px] font-semibold text-ink" aria-hidden="true" x-text="subject ? subject.name.charAt(0) : ''">{{ mb_substr($form->contactName(), 0, 1) }}</span>
                 <span x-text="subject ? subject.name : ''">{{ $form->contactName() }}</span>
 
@@ -213,7 +213,7 @@
               </span>
 
               <template x-for="person in people" x-bind:key="person.id">
-                <span class="{{ $person }} pr-1 pl-2.5">
+                <span class="{{ $person }} pe-1 ps-2.5">
                   <input type="hidden" name="participants[]" x-bind:value="person.id" />
                   <span x-text="person.name"></span>
                   <button type="button" x-on:click="remove(person.id)" x-bind:aria-label="copy.remove.replace(':name', person.name)" class="focus-ring flex size-6 items-center justify-center rounded-full text-muted hover:bg-hover hover:text-ink">
