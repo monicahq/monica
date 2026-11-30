@@ -9,7 +9,9 @@ use App\Mcp\Tools\MirrorsAnApiCapability;
 use App\Models\Administrator;
 use App\Models\User;
 use App\ViewModels\Docs\McpDocsViewModel;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Laravel\Mcp\Server\Tool;
 use Laravel\Sanctum\PersonalAccessToken;
@@ -77,6 +79,29 @@ class McpCatalogueTest extends TestCase
                 $this->assertIsBool($tool['annotations'][$hint] ?? null, "{$tool['name']} must declare {$hint}");
             }
         }
+    }
+
+    #[Test]
+    public function it_asks_once_whether_the_key_belongs_to_an_administrator(): void
+    {
+        $user = User::factory()->create();
+        Administrator::factory()->create(['user_id' => $user->id]);
+        $key = $user->createToken('Every scope', ['*', 'administration']);
+
+        $lookupsOfTheUser = 0;
+        DB::listen(function (QueryExecuted $query) use (&$lookupsOfTheUser): void {
+            if (str_contains(str_replace(['"', '`'], '', $query->sql), 'from administrators where administrators.user_id')) {
+                $lookupsOfTheUser++;
+            }
+        });
+
+        $this->withToken($key->plainTextToken)->postJson('/mcp', [
+            'jsonrpc' => '2.0',
+            'id' => 1,
+            'method' => 'tools/list',
+        ])->assertOk();
+
+        $this->assertSame(1, $lookupsOfTheUser);
     }
 
     #[Test]
