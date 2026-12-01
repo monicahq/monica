@@ -48,15 +48,13 @@ jobs:
           php-version: ${{ env.php-version }}
           option: '--no-dev'
 
+      # temp
+      - run: composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader --no-dev
+
       - name: Setup JS environment
         uses: ./.github/actions/js
         with:
           node-version: ${{ env.node-version }}
-
-      - name: Import key
-        run: echo -e "$GPG_KEY" | gpg --batch --yes --import -
-        env:
-          GPG_KEY: ${{ secrets.GPG_KEY }}
 
       - name: Create package
         id: package
@@ -72,8 +70,6 @@ jobs:
           echo -n -e "\nrelease: "
           echo -n ${release:-$RELEASE_VERSION} | tee $ROOT/config/.release
           echo ""
-
-          composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader --no-dev --working-dir=$ROOT
 
           # PACKAGE
           package=monica-$RELEASE_VERSION
@@ -118,9 +114,17 @@ jobs:
           tar chfj $package.tar.bz2 --exclude .gitignore --exclude .gitkeep $package
           sha512sum "$package.tar.bz2" > "$package.tar.bz2.sha512"
 
-          echo "package=$package.tar.bz2" >> $GITHUB_OUTPUT
+          echo "file=$package.tar.bz2" >> $GITHUB_OUTPUT
+          echo "base=$package" >> $GITHUB_OUTPUT
+        env:
+          # RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
+          RELEASE_VERSION: v6.0.0-preview.1
 
-          # ASSETS
+      - name: Create assets
+        id: assets
+        run: |
+          set -eo pipefail
+
           assets=monica-assets-$RELEASE_VERSION
           mkdir -p $assets/public
           mkdir -p $assets/bootstrap
@@ -129,47 +133,58 @@ jobs:
           tar chfj $assets.tar.bz2 --exclude .gitignore --exclude .gitkeep $assets
           sha512sum "$assets.tar.bz2" > "$assets.tar.bz2.sha512"
 
-          echo "assets=$assets.tar.bz2" >> $GITHUB_OUTPUT
+          echo "file=$assets.tar.bz2" >> $GITHUB_OUTPUT
+          echo "base=$assets" >> $GITHUB_OUTPUT
+        env:
+          # RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
+          RELEASE_VERSION: v6.0.0-preview.1
 
-          # SIGN
+      - name: Import GPG key
+        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+        with:
+          gpg_private_key: ${{ secrets.GPG_KEY }}
+          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+
+      - name: Sign files
+        run: |
+          set -eo pipefail
+
           if [ -n "${GPG_FINGERPRINT:-}" -a -n "${GPG_PASSPHRASE:-}" ]; then
-              for f in {$package,$assets}.tar.bz2{,.sha512}; do
+              for f in {${{ steps.package.outputs.base }},${{ steps.assets.outputs.base }}}.tar.bz2{,.sha512}; do
                   echo "Signing '$f'…"
                   echo "$GPG_PASSPHRASE" | gpg --batch --yes --passphrase-fd 0 --pinentry-mode=loopback --local-user $GPG_FINGERPRINT --sign --armor --detach-sig --output "$f.asc" "$f"
                   echo -e "\nSigned with key fingerprint $GPG_FINGERPRINT" >> "$f.asc"
               done
           fi
         env:
-          # RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
-          RELEASE_VERSION: v6.0.0-preview.1
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
           GPG_FINGERPRINT: ${{ secrets.GPG_FINGERPRINT }}
 
-      - name: Publish package
-        # run: |
-        #   for f in {${{ steps.package.outputs.package }},${{ steps.package.outputs.assets }}}{,.asc,.sha512,.sha512.asc}; do
-        #     echo "Uploading release file '$f'…"
-        #     gh release upload 'v${{ needs.semantic.outputs.new_release_version }}' "$f" --clobber
-        #   done
-        run: |
-          for f in {${{ steps.package.outputs.package }},${{ steps.package.outputs.assets }}}{,.asc,.sha512,.sha512.asc}; do
-            echo "Uploading release file '$f'…"
-            gh release upload 'v6.0.0-preview.1' "$f" --clobber
-          done
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # - name: Publish package
+      #   # run: |
+      #   #   for f in {${{ steps.package.outputs.package }},${{ steps.package.outputs.assets }}}{,.asc,.sha512,.sha512.asc}; do
+      #   #     echo "Uploading release file '$f'…"
+      #   #     gh release upload 'v${{ needs.semantic.outputs.new_release_version }}' "$f" --clobber
+      #   #   done
+      #   run: |
+      #     for f in {${{ steps.package.outputs.file }},${{ steps.assets.outputs.file }}}{,.asc,.sha512,.sha512.asc}; do
+      #       echo "Uploading release file '$f'…"
+      #       gh release upload 'v6.0.0-preview.1' "$f" --clobber
+      #     done
+      #   env:
+      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Store package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package
-          path: ${{ steps.package.outputs.package }}
+          path: ${{ steps.package.outputs.file }}
 
       - name: Store assets
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: assets
-          path: ${{ steps.package.outputs.assets }}
+          path: ${{ steps.assets.outputs.file }}
 
   # docker-workflow:
   #   needs: [semantic, package]
