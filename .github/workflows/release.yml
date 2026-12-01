@@ -52,7 +52,7 @@ jobs:
       - run: composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader --no-dev
 
       - name: Setup JS environment
-        uses: ./.github/actions/js
+        uses: $/.github/actions/js
         with:
           node-version: ${{ env.node-version }}
 
@@ -60,7 +60,6 @@ jobs:
         id: package
         run: |
           set -eo pipefail
-
           ROOT=$(pwd)
 
           echo -n "version: "
@@ -124,6 +123,7 @@ jobs:
         id: assets
         run: |
           set -eo pipefail
+          ROOT=$(pwd)
 
           assets=monica-assets-$RELEASE_VERSION
           mkdir -p $assets/public
