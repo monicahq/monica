@@ -80,7 +80,7 @@
 
                 @php
                   $contactsOfTheFile = $viewModel->contactsOfTheFile();
-                  $chosenMe = (string) old('me', $viewModel->meSourceUuid() ?? '');
+                  $chosenMe = $viewModel->chosenMe();
                   $meErrorId = $errors->has('me') ? 'me-error' : null;
                   $meDescribedBy = trim('me-help '.($meErrorId ?? ''));
                 @endphp

@@ -106,6 +106,22 @@ class AccountImportControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_shows_a_validation_error_when_the_contact_choice_is_an_array(): void
+    {
+        $import = $this->readImport();
+
+        $this->actingAs($this->michael)->withConfirmedPassword()
+            ->from(route('settings.accountImports.show', $import))
+            ->followingRedirects()
+            ->put(route('settings.accountImports.update', $import), [
+                'vault_name' => 'Dunder Mifflin',
+                'me' => ['10000000-0000-4000-8000-000000000001'],
+            ])
+            ->assertOk()
+            ->assertSee('The me field must be a string.');
+    }
+
+    #[Test]
     public function it_starts_writing_into_a_new_vault(): void
     {
         $import = $this->readImport();
