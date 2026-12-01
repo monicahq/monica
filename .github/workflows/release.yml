@@ -14,7 +14,7 @@ on:
 
 env:
   php-version: '8.5'
-  build-node-version: 24
+  node-version: 24
 
 jobs:
   ####################
@@ -40,49 +40,129 @@ jobs:
         with:
           ref: v${{ needs.semantic.outputs.new_release_version }}
 
-      - name: Setup PHP ${{ env.php-version }}
-        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: actions
+
+      - name: Setup PHP
+        uses: ./actions/.github/actions/php
         with:
           php-version: ${{ env.php-version }}
-          coverage: none
+          option: '--no-dev'
 
-      # Composer
-      - name: Get Composer Cache Directory
-        id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
-      - name: Cache composer files
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      - name: Setup JS environment
+        uses: ./actions/.github/actions/js
         with:
-          path: ${{ steps.composer-cache.outputs.dir }}
-          key: ${{ runner.os }}-composer-${{ env.php-version }}-${{ hashFiles('**/composer.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-composer-${{ env.php-version }}-${{ hashFiles('**/composer.lock') }}
-            ${{ runner.os }}-composer-${{ env.php-version }}
-            ${{ runner.os }}-composer-
-
-      # Yarn
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: ${{ env.build-node-version }}
-
-      - name: Import key
-        run: echo -e "$GPG_KEY" | gpg --batch --yes --import -
-        env:
-          GPG_KEY: ${{ secrets.GPG_KEY }}
+          node-version: ${{ env.node-version }}
 
       - name: Create package
         id: package
-        run: scripts/ci/package.sh 'v${{ needs.semantic.outputs.new_release_version }}' $GITHUB_SHA
+        run: |
+          set -eo pipefail
+          ROOT=$(pwd)
+
+          echo -n "version: "
+          echo -n "$RELEASE_VERSION" | tee $ROOT/config/.version
+          echo -n -e "\ncommit: "
+          echo -n $GITHUB_SHA | tee $ROOT/config/.commit
+          echo -n -e "\nrelease: "
+          echo -n ${release:-$RELEASE_VERSION} | tee $ROOT/config/.release
+          echo ""
+
+          # PACKAGE
+          package=monica-$RELEASE_VERSION
+          mkdir -p $package/database
+          ln -s $ROOT/.editorconfig $package/
+          ln -s $ROOT/.env.example $package/
+          ln -s $ROOT/.mcp.json $package/
+          ln -s $ROOT/.npmrc $package/
+          ln -s $ROOT/artisan $package/
+          ln -s $ROOT/boost.json $package/
+          ln -s $ROOT/bun.lock $package/
+          ln -s $ROOT/CODE_OF_CONDUCT.md $package/
+          ln -s $ROOT/composer.json $package/
+          ln -s $ROOT/composer.lock $package/
+          ln -s $ROOT/LICENSE.md $package/
+          ln -s $ROOT/package.json $package/
+          ln -s $ROOT/README.md $package/
+          ln -s $ROOT/SECURITY.md $package/
+          ln -s $ROOT/vite.config.js $package/
+          ln -s $ROOT/.devcontainer $package/
+          ln -s $ROOT/app $package/
+          ln -s $ROOT/bootstrap $package/
+          ln -s $ROOT/changelog $package/
+          ln -s $ROOT/config $package/
+          ln -s $ROOT/lang $package/
+          ln -s $ROOT/public $package/
+          ln -s $ROOT/resources $package/
+          ln -s $ROOT/routes $package/
+          ln -s $ROOT/vendor $package/
+
+          ln -s $ROOT/database/factories $package/database/
+          ln -s $ROOT/database/migrations $package/database/
+          ln -s $ROOT/database/seeders $package/database/
+
+          mkdir -p $package/storage/app/private
+          mkdir -p $package/storage/app/public
+          mkdir -p $package/storage/logs
+          mkdir -p $package/storage/framework/cache
+          mkdir -p $package/storage/framework/views
+          mkdir -p $package/storage/framework/sessions
+
+          tar chfj $package.tar.bz2 --exclude .gitignore --exclude .gitkeep $package
+          sha512sum "$package.tar.bz2" > "$package.tar.bz2.sha512"
+
+          echo "file=$package.tar.bz2" >> $GITHUB_OUTPUT
+          echo "base=$package" >> $GITHUB_OUTPUT
+        env:
+          RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
+
+      - name: Create assets
+        id: assets
+        run: |
+          set -eo pipefail
+          ROOT=$(pwd)
+
+          assets=monica-assets-$RELEASE_VERSION
+          mkdir -p $assets/public
+          mkdir -p $assets/bootstrap
+          ln -s $ROOT/public/build $assets/public/
+
+          tar chfj $assets.tar.bz2 --exclude .gitignore --exclude .gitkeep $assets
+          sha512sum "$assets.tar.bz2" > "$assets.tar.bz2.sha512"
+
+          echo "file=$assets.tar.bz2" >> $GITHUB_OUTPUT
+          echo "base=$assets" >> $GITHUB_OUTPUT
+        env:
+          RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
+
+      - name: Import GPG key
+        id: import-gpg
+        uses: ./actions/.github/actions/gpg
+        with:
+          GPG_KEY: ${{ secrets.GPG_KEY }}
+
+      - name: Sign files
+        run: |
+          set -eo pipefail
+
+          if [ -n "${GPG_FINGERPRINT:-}" -a -n "${GPG_PASSPHRASE:-}" ]; then
+              for f in {${{ steps.package.outputs.base }},${{ steps.assets.outputs.base }}}.tar.bz2{,.sha512}; do
+                  echo "Signing '$f'…"
+                  echo "$GPG_PASSPHRASE" | gpg --batch --yes --passphrase-fd 0 --pinentry-mode=loopback --local-user $GPG_FINGERPRINT --sign --armor --detach-sig --output "$f.asc" "$f"
+                  echo -e "\nSigned with key fingerprint $GPG_FINGERPRINT" >> "$f.asc"
+              done
+          fi
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-          GPG_FINGERPRINT: ${{ secrets.GPG_FINGERPRINT }}
+          GPG_FINGERPRINT: ${{ steps.import-gpg.outputs.fingerprint }}
 
       - name: Publish package
         run: |
-          for f in {${{ steps.package.outputs.package }},${{ steps.package.outputs.assets }}}{,.asc,.sha512,.sha512.asc}; do
+          for f in {${{ steps.package.outputs.file }},${{ steps.assets.outputs.file }}}{,.asc,.sha512,.sha512.asc}; do
             echo "Uploading release file '$f'…"
-            gh release upload 'v${{ needs.semantic.outputs.new_release_version }}' "$f" --clobber
+            gh release upload "v${{ needs.semantic.outputs.new_release_version }}" "$f" --clobber
           done
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -91,13 +171,13 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package
-          path: ${{ steps.package.outputs.package }}
+          path: ${{ steps.package.outputs.file }}
 
       - name: Store assets
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: assets
-          path: ${{ steps.package.outputs.assets }}
+          path: ${{ steps.assets.outputs.file }}
 
   docker-workflow:
     needs: [semantic, package]
