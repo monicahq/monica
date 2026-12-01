@@ -262,10 +262,14 @@ class ChangelogEntriesTest extends TestCase
 
     private function baseCommit(): ?string
     {
-        foreach (['origin/main', 'HEAD^2'] as $reference) {
-            if ($this->git('rev-parse', '--verify', '--quiet', "{$reference}^{commit}") !== []) {
-                return $reference === 'HEAD^2' ? 'HEAD^1' : $reference;
-            }
+        $mains = $this->git('for-each-ref', '--format=%(refname)', 'refs/heads/main', 'refs/remotes/*/main');
+
+        if ($mains !== []) {
+            return $this->git('merge-base', 'HEAD', ...$mains)[0] ?? null;
+        }
+
+        if ($this->git('rev-parse', '--verify', '--quiet', 'HEAD^2^{commit}') !== []) {
+            return 'HEAD^1';
         }
 
         return null;

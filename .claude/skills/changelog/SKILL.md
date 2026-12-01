@@ -86,7 +86,7 @@ Check both before every commit and before you open or update the pull request. W
 2. Set `published_at` to the current time: `date -u +%Y-%m-%dT%H:%M:%SZ`.
 3. Leave the `id`, the title and the body alone. The screenshots are named after the `id`, and the translations are keyed on the text, so neither moves.
 
-`ChangelogEntriesTest` enforces this. It lists the entries that are not in `main` yet, the ones `git` reports as added since `origin/main` and the ones not committed at all, and fails when the file name or `published_at` of one of them is not dated today. So a pull request left open overnight fails the next time its suite runs, until its entry is renamed. The suite does not run again on its own: before you merge a pull request that was last pushed on an earlier day, check the two dates yourself. An entry already in `main` is never renamed and never redated.
+`ChangelogEntriesTest` enforces this. It lists the entries that are not in `main` yet, the ones `git` reports as added since the branch left `main` (the local one or any remote's, whichever is newest) and the ones not committed at all, and fails when the file name or `published_at` of one of them is not dated today. So a pull request left open overnight fails the next time its suite runs, until its entry is renamed. The suite does not run again on its own: before you merge a pull request that was last pushed on an earlier day, check the two dates yourself. An entry already in `main` is never renamed and never redated.
 
 ## Screenshots
 
