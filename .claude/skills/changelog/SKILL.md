@@ -36,7 +36,7 @@ Write one entry per meaningful change, not one per commit and not one per pull r
 ## How to write one
 
 1. Generate a new ULID: `php artisan tinker --execute 'echo Str::ulid();'`. Check with `grep -r "<the ulid>" changelog/` that it has never been used.
-2. Create `changelog/<date>-<ulid>-<short-slug>.md`, the date being the day of `published_at` in UTC: `changelog/2026-11-17-01KB1J7XY8M4NPQ2RST6VW9ABC-birthday-age.md`. The application reads nothing from the file name, but the date keeps the folder in the order things shipped.
+2. Create `changelog/<date>-<ulid>-<short-slug>.md`, the date being the day of `published_at` in UTC: `changelog/2026-11-17-01KB1J7XY8M4NPQ2RST6VW9ABC-birthday-age.md`. The application reads nothing from the file name, but the date keeps the folder in the order things shipped. That date is today, in UTC, and it stays today until the entry is merged: see [The date is the day of the change](#the-date-is-the-day-of-the-change).
 3. Write the front matter and the description:
 
 ```markdown
@@ -58,7 +58,7 @@ reminder email mentions it too.
 | `id` | Required. The ULID from step 1. Never change it once the entry is merged. |
 | `title` | Required. One line, in English, naming what the reader now gets. See [How to word it](#how-to-word-it). |
 | `type` | Required. `feature`, `improvement` or `fix`. |
-| `published_at` | Required. The current time in UTC, ending in `Z`: `date -u +%Y-%m-%dT%H:%M:%SZ`. |
+| `published_at` | Required. The current time in UTC, ending in `Z`: `date -u +%Y-%m-%dT%H:%M:%SZ`. Its day is the date in the file name. |
 | `area` | Optional. The part of Monica it touches, as the reader names it: `Contacts`, `Vault`, `Reminders`, `Account settings`. |
 | `link` | Optional. A path inside the application, starting with a single `/`. Never a full URL. |
 | `screenshot_1` to `screenshot_6` | Optional. One line, in English, saying what the screenshot shows. See [Screenshots](#screenshots). |
@@ -68,8 +68,25 @@ Every front matter value fits on one line. Only the body may span several.
 
 4. When the change can be seen, add its screenshots as [Screenshots](#screenshots) says.
 5. Run `php artisan monica:localize`, then translate what it reports as missing in every locale, following the [translations skill](../translations/SKILL.md). The title, the area, the body and the screenshot descriptions are translation keys like any other string, so the subagents doing the translation are Sonnet ones, as always. `php artisan monica:localize --check` fails until every locale has them.
-6. Run `php artisan test --compact tests/Unit/Helpers/ChangelogEntriesTest.php`. It refuses a missing field, an invalid or duplicate ULID, an unknown type, a malformed date, a link that leaves the application, and every screenshot defect listed below.
+6. Run `php artisan test --compact tests/Unit/Helpers/ChangelogEntriesTest.php`. It refuses a missing field, an invalid or duplicate ULID, an unknown type, a malformed date, a link that leaves the application, every screenshot defect listed below, and an entry not yet in `main` whose file name or `published_at` is not dated today.
 7. Commit the entry, its screenshots and its translations in the same pull request as the change it describes.
+
+## The date is the day of the change
+
+What's new is read day by day, so an entry MUST carry the day its change reaches `main`, never the day the work started. An entry written on Monday and merged on Thursday is dated Thursday.
+
+Until the entry is in `main`, both of its dates MUST be today, in UTC (`date -u +%Y-%m-%d`):
+
+- the date at the start of the file name;
+- the day of `published_at`.
+
+Check both before every commit and before you open or update the pull request. When the day has changed since the entry was written:
+
+1. Rename the file with `git mv`, changing the date and nothing else: `git mv changelog/2026-11-17-<ulid>-<slug>.md changelog/2026-11-20-<ulid>-<slug>.md`.
+2. Set `published_at` to the current time: `date -u +%Y-%m-%dT%H:%M:%SZ`.
+3. Leave the `id`, the title and the body alone. The screenshots are named after the `id`, and the translations are keyed on the text, so neither moves.
+
+`ChangelogEntriesTest` enforces this. It lists the entries that are not in `main` yet, the ones `git` reports as added since the branch left `main` (the local one or any remote's, whichever is newest) and the ones not committed at all, and fails when the file name or `published_at` of one of them is not dated today. So a pull request left open overnight fails the next time its suite runs, until its entry is renamed. The suite does not run again on its own: before you merge a pull request that was last pushed on an earlier day, check the two dates yourself. An entry already in `main` is never renamed and never redated.
 
 ## Screenshots
 
