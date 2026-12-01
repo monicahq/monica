@@ -42,19 +42,19 @@ jobs:
           # ref: v${{ needs.semantic.outputs.new_release_version }}
           ref: v6.0.0-preview.1
 
-      - name: Setup JS environment
-        uses: $/.github/actions/js
-        with:
-          node-version: ${{ env.node-version }}
-
       - name: Setup PHP
-        uses: $/.github/actions/php
+        uses: ./.github/actions/php
         with:
           php-version: ${{ env.php-version }}
           option: '--no-dev'
 
       # temp
       - run: composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader --no-dev
+
+      - name: Setup JS environment
+        uses: ./.github/actions/js
+        with:
+          node-version: ${{ env.node-version }}
 
       - name: Create package
         id: package
