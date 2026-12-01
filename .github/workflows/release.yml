@@ -133,7 +133,7 @@ jobs:
 
           # SIGN
           if [ -n "${GPG_FINGERPRINT:-}" -a -n "${GPG_PASSPHRASE:-}" ]; then
-              for f in $package.tar.bz2{,.sha512}; do
+              for f in {$package,$assets}.tar.bz2{,.sha512}; do
                   echo "Signing '$f'…"
                   echo "$GPG_PASSPHRASE" | gpg --batch --yes --passphrase-fd 0 --pinentry-mode=loopback --local-user $GPG_FINGERPRINT --sign --armor --detach-sig --output "$f.asc" "$f"
                   echo -e "\nSigned with key fingerprint $GPG_FINGERPRINT" >> "$f.asc"
