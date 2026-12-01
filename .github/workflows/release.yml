@@ -39,11 +39,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          path: actions
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
           # ref: v${{ needs.semantic.outputs.new_release_version }}
           ref: v6.0.0-preview.1
 
       - name: Setup PHP
-        uses: ./.github/actions/php
+        uses: ./actions/.github/actions/php
         with:
           php-version: ${{ env.php-version }}
           option: '--no-dev'
@@ -52,7 +57,7 @@ jobs:
       - run: composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader --no-dev
 
       - name: Setup JS environment
-        uses: ./.github/actions/js
+        uses: ./actions/.github/actions/js
         with:
           node-version: ${{ env.node-version }}
 
@@ -141,7 +146,7 @@ jobs:
 
       - name: Import GPG key
         id: import-gpg
-        uses: ./.github/actions/gpg@be72866e249c1c1a5876b9ae3dd15ce041a6461b
+        uses: ./actions/.github/actions/gpg
         with:
           GPG_KEY: ${{ secrets.GPG_KEY }}
 
