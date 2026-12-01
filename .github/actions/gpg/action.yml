@@ -33,6 +33,7 @@ runs:
       with:
         post: |
           # Delete imported GPG key
+          echo "Remove $GPG_FINGERPRINT from keyring"
           gpg --batch --yes --delete-secret-keys "$GPG_FINGERPRINT"
           gpg --batch --yes --delete-keys "$GPG_FINGERPRINT"
       env:

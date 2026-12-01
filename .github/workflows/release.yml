@@ -2,8 +2,7 @@ name: Release
 
 on:
   pull_request:
-    types: [opened, edited, synchronize]
-    # branches-ignore: ['*']
+    branches-ignore: ['*']
   push:
     branches:
       - next
@@ -21,26 +20,25 @@ jobs:
   ####################
   # Semantic release
   ####################
-  # semantic:
-  #   if: github.event_name != 'pull_request'
-  #   uses: monicahq/workflows/.github/workflows/release.yml@v2
-  #   with:
-  #     semantic_version: 26
-  #   secrets:
-  #     GH_TOKEN_RELEASE: ${{ secrets.GH_TOKEN_RELEASE }}
+  semantic:
+    if: github.event_name != 'pull_request'
+    uses: monicahq/workflows/.github/workflows/release.yml@v2
+    with:
+      semantic_version: 26
+    secrets:
+      GH_TOKEN_RELEASE: ${{ secrets.GH_TOKEN_RELEASE }}
 
   package:
-    # needs: semantic
+    needs: semantic
     runs-on: ubuntu-latest
     name: Package release
-    # if: needs.semantic.outputs.new_release_published == 'true'
+    if: needs.semantic.outputs.new_release_published == 'true'
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # ref: v${{ needs.semantic.outputs.new_release_version }}
-          ref: v6.0.0-preview.1
+          ref: v${{ needs.semantic.outputs.new_release_version }}
 
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -52,9 +50,6 @@ jobs:
         with:
           php-version: ${{ env.php-version }}
           option: '--no-dev'
-
-      # temp
-      - run: composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader --no-dev
 
       - name: Setup JS environment
         uses: ./actions/.github/actions/js
@@ -121,8 +116,7 @@ jobs:
           echo "file=$package.tar.bz2" >> $GITHUB_OUTPUT
           echo "base=$package" >> $GITHUB_OUTPUT
         env:
-          # RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
-          RELEASE_VERSION: v6.0.0-preview.1
+          RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
 
       - name: Create assets
         id: assets
@@ -141,8 +135,7 @@ jobs:
           echo "file=$assets.tar.bz2" >> $GITHUB_OUTPUT
           echo "base=$assets" >> $GITHUB_OUTPUT
         env:
-          # RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
-          RELEASE_VERSION: v6.0.0-preview.1
+          RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
 
       - name: Import GPG key
         id: import-gpg
@@ -165,19 +158,14 @@ jobs:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
           GPG_FINGERPRINT: ${{ steps.import-gpg.outputs.fingerprint }}
 
-      # - name: Publish package
-      #   # run: |
-      #   #   for f in {${{ steps.package.outputs.package }},${{ steps.package.outputs.assets }}}{,.asc,.sha512,.sha512.asc}; do
-      #   #     echo "Uploading release file '$f'…"
-      #   #     gh release upload 'v${{ needs.semantic.outputs.new_release_version }}' "$f" --clobber
-      #   #   done
-      #   run: |
-      #     for f in {${{ steps.package.outputs.file }},${{ steps.assets.outputs.file }}}{,.asc,.sha512,.sha512.asc}; do
-      #       echo "Uploading release file '$f'…"
-      #       gh release upload 'v6.0.0-preview.1' "$f" --clobber
-      #     done
-      #   env:
-      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish package
+        run: |
+          for f in {${{ steps.package.outputs.file }},${{ steps.assets.outputs.file }}}{,.asc,.sha512,.sha512.asc}; do
+            echo "Uploading release file '$f'…"
+            gh release upload "v${{ needs.semantic.outputs.new_release_version }}" "$f" --clobber
+          done
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Store package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -191,17 +179,17 @@ jobs:
           name: assets
           path: ${{ steps.assets.outputs.file }}
 
-  # docker-workflow:
-  #   needs: [semantic, package]
-  #   runs-on: ubuntu-latest
-  #   name: Docker release create
-  #   if: needs.semantic.outputs.new_release_published == 'true'
+  docker-workflow:
+    needs: [semantic, package]
+    runs-on: ubuntu-latest
+    name: Docker release create
+    if: needs.semantic.outputs.new_release_published == 'true'
 
-  #   steps:
-  #     - name: Dispatch docker release
-  #       run: |
-  #         gh workflow run "Release update" \
-  #           --repo monicahq/docker \
-  #           --ref main
-  #       env:
-  #         GH_TOKEN: ${{ secrets.DOCKER_GITHUB_TOKEN }}
+    steps:
+      - name: Dispatch docker release
+        run: |
+          gh workflow run "Release update" \
+            --repo monicahq/docker \
+            --ref main
+        env:
+          GH_TOKEN: ${{ secrets.DOCKER_GITHUB_TOKEN }}
