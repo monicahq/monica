@@ -39,13 +39,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: actions
+          # ref: v${{ needs.semantic.outputs.new_release_version }}
+          ref: v6.0.0-preview.1
 
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # ref: v${{ needs.semantic.outputs.new_release_version }}
-          ref: v6.0.0-preview.1
+          path: actions
 
       - name: Setup PHP
         uses: ./actions/.github/actions/php
