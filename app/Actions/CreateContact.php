@@ -16,6 +16,7 @@ use App\Jobs\DetectDuplicateContacts;
 use App\Jobs\LogUserAction;
 use App\Models\Account;
 use App\Models\Contact;
+use App\Models\ContactNameRepresentation;
 use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
@@ -148,7 +149,7 @@ class CreateContact
         DB::transaction(function (): void {
             $this->refuseAboveTheCeiling();
 
-            $this->contact = Contact::query()->create([
+            $this->contact = new Contact([
                 'account_id' => $this->user->account_id,
                 'vault_id' => $this->vault->id,
                 'structure_version_id' => $this->version->id,
@@ -159,6 +160,9 @@ class CreateContact
                 'is_favourite' => $this->isFavourite,
                 'avatar_colour' => Arr::random(Contact::AVATAR_COLOURS),
             ]);
+
+            $this->contact->copyDisplayName($this->displayedName());
+            $this->contact->save();
 
             $this->writeTheName();
 
@@ -186,6 +190,29 @@ class CreateContact
             maidenName: $this->maidenName,
             logsAndLooksForDuplicates: false,
         )->execute();
+    }
+
+    private function displayedName(): ?ContactNameRepresentation
+    {
+        $display = $this->nameRepresentations === null ? 0 : $this->display;
+        $row = ($this->nameRepresentations ?? $this->nameFromTheParts())[$display] ?? null;
+
+        if ($row === null) {
+            return null;
+        }
+
+        $nameOrder = $row['name_order'] ?? null;
+        $text = fn (string $key): ?string => is_string($row[$key] ?? null) ? TextSanitizer::nullablePlainText($row[$key]) : null;
+
+        return new ContactNameRepresentation([
+            'formatted_name' => $text('formatted_name'),
+            'prefix' => $text('prefix'),
+            'given_name' => $text('given_name'),
+            'additional_name' => $text('additional_name'),
+            'family_name' => $text('family_name'),
+            'suffix' => $text('suffix'),
+            'name_order' => $nameOrder instanceof NameOrderEnum ? $nameOrder : NameOrderEnum::tryFrom((string) $nameOrder),
+        ]);
     }
 
     /** @return list<array<string, mixed>> */
