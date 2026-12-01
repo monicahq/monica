@@ -43,7 +43,7 @@ jobs:
           ref: v6.0.0-preview.1
 
       - name: Setup PHP
-        uses: ./.github/actions/php
+        uses: $/.github/actions/php
         with:
           php-version: ${{ env.php-version }}
           option: '--no-dev'
@@ -140,10 +140,10 @@ jobs:
           RELEASE_VERSION: v6.0.0-preview.1
 
       - name: Import GPG key
-        uses: crazy-max/ghaction-import-gpg@2dc316deee8e90f13e1a351ab510b4d5bc0c82cd # v7.0.0
+        id: import-gpg
+        uses: $/.github/actions/gpg
         with:
-          gpg_private_key: ${{ secrets.GPG_KEY }}
-          passphrase: ${{ secrets.GPG_PASSPHRASE }}
+          GPG_KEY: ${{ secrets.GPG_KEY }}
 
       - name: Sign files
         run: |
@@ -158,7 +158,7 @@ jobs:
           fi
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
-          GPG_FINGERPRINT: ${{ secrets.GPG_FINGERPRINT }}
+          GPG_FINGERPRINT: ${{ steps.import-gpg.outputs.fingerprint }}
 
       # - name: Publish package
       #   # run: |
