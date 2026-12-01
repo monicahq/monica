@@ -16,6 +16,7 @@ use App\Jobs\LogUserAction;
 use App\Models\Account;
 use App\Models\AccountImport;
 use App\Models\Contact;
+use App\Models\ContactSlugReservation;
 use App\Models\StructureVersion;
 use App\Models\Template;
 use App\Models\User;
@@ -522,6 +523,27 @@ class CreateContactTest extends TestCase
         ]);
         $this->assertSame($contact->nameRepresentations()->sole()->id, $contact->display_name_representation_id);
         $this->assertSame('Jim Halpert', $contact->name);
+    }
+
+    #[Test]
+    public function it_reserves_only_the_address_built_from_the_name(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->publishedContactVersion($user->account);
+
+        $contact = new CreateContact(
+            user: $user,
+            vault: $vault,
+            structureVersion: $version,
+            firstName: 'Jim',
+            lastName: 'Halpert',
+        )->execute();
+
+        $this->assertSame('jim-halpert', $contact->slug);
+        $this->assertSame(['jim-halpert'], ContactSlugReservation::query()->where('contact_id', $contact->id)->pluck('slug')->all());
     }
 
     #[Test]
