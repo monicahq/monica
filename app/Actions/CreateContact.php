@@ -162,6 +162,9 @@ class CreateContact
 
             $this->writeTheName();
 
+            // Nobody could reach the nameless slug yet, and keeping it makes concurrent creations race for it.
+            $this->contact->slugReservations()->where('slug', '!=', $this->contact->slug)->delete();
+
             $this->vault->increment('contact_count');
             $this->version->increment('record_count');
 

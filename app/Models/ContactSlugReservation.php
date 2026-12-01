@@ -19,8 +19,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * A contact's slug follows the name they are shown under, so correcting a name releases the slug it
  * built. Handing that slug to somebody else is how an address saved last month would open the wrong
  * person, which is the one thing the readable address must never do. A row is written here the
- * first time a contact answers to a slug and is never deleted, so the slug stays spent through a
- * rename, a deletion and a merge alike.
+ * first time a contact answers to a slug and is never deleted once the contact is created, so the
+ * slug stays spent through a rename, a deletion and a merge alike. Only the placeholder slug a
+ * contact holds while it is being created is dropped.
  *
  * Nothing resolves through this table. An address naming a released slug is not found, which is
  * what it should be: the reservation exists to withhold the name, not to forward it. A contact an
