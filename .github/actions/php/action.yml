@@ -35,8 +35,8 @@ runs:
       with:
         php-version: ${{ inputs.php-version }}
         extensions: mbstring, dom, fileinfo, ${{ inputs.connection }}
-        coverage: ${{ case(inputs.coverage == true, 'pcov', 'none') }}
-        ini-values: ${{ case(inputs.coverage == true, format('pcov.directory={0}, pcov.exclude="~vendor~"', github.workspace), '') }}
+        coverage: ${{ case(inputs.coverage == 'true', 'pcov', 'none') }}
+        ini-values: ${{ case(inputs.coverage == 'true', format('pcov.directory={0}, pcov.exclude="~vendor~"', github.workspace), '') }}
 
     - name: Check PHP Version
       shell: bash

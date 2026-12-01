@@ -73,6 +73,8 @@ jobs:
           echo -n ${release:-$RELEASE_VERSION} | tee $ROOT/config/.release
           echo ""
 
+          composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader --no-dev --working-dir=$ROOT
+
           # PACKAGE
           package=monica-$RELEASE_VERSION
           mkdir -p $package/database
@@ -143,19 +145,19 @@ jobs:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
           GPG_FINGERPRINT: ${{ secrets.GPG_FINGERPRINT }}
 
-      # - name: Publish package
-      #   # run: |
-      #   #   for f in {${{ steps.package.outputs.package }},${{ steps.package.outputs.assets }}}{,.asc,.sha512,.sha512.asc}; do
-      #   #     echo "Uploading release file '$f'…"
-      #   #     gh release upload 'v${{ needs.semantic.outputs.new_release_version }}' "$f" --clobber
-      #   #   done
-      #   run: |
-      #     for f in {${{ steps.package.outputs.package }},${{ steps.package.outputs.assets }}}{,.asc,.sha512,.sha512.asc}; do
-      #       echo "Uploading release file '$f'…"
-      #       gh release upload 'v6.0.0-preview.1' "$f" --clobber
-      #     done
-      #   env:
-      #     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Publish package
+        # run: |
+        #   for f in {${{ steps.package.outputs.package }},${{ steps.package.outputs.assets }}}{,.asc,.sha512,.sha512.asc}; do
+        #     echo "Uploading release file '$f'…"
+        #     gh release upload 'v${{ needs.semantic.outputs.new_release_version }}' "$f" --clobber
+        #   done
+        run: |
+          for f in {${{ steps.package.outputs.package }},${{ steps.package.outputs.assets }}}{,.asc,.sha512,.sha512.asc}; do
+            echo "Uploading release file '$f'…"
+            gh release upload 'v6.0.0-preview.1' "$f" --clobber
+          done
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Store package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
