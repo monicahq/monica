@@ -11,6 +11,7 @@ use App\Helpers\RecordStatistics;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
+use Illuminate\Support\Arr;
 
 class RecordStatisticsViewModel
 {
@@ -296,7 +297,7 @@ class RecordStatisticsViewModel
 
     private function completionTemplateModel(): ?Template
     {
-        $rows = collect($this->statistics()['templates']);
+        $rows = collect(Arr::array($this->statistics(), 'templates'));
 
         $chosen = $rows->first(fn (array $row): bool => $row['template']->uuid === $this->completionTemplate)
             ?? $rows->first(fn (array $row): bool => $row['isDefault'] && $row['records'] > 0)

@@ -19,6 +19,11 @@ use InvalidArgumentException;
  */
 class UpdateField
 {
+    /**
+     * @param  array<array-key, mixed>|null  $defaultValue
+     * @param  array<string, mixed>|null  $options
+     * @param  array<string, mixed>|null  $validation
+     */
     public function __construct(
         private readonly User $user,
         private readonly Field $field,
