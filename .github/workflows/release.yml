@@ -141,7 +141,7 @@ jobs:
 
       - name: Import GPG key
         id: import-gpg
-        uses: $/.github/actions/gpg
+        uses: ./.github/actions/gpg@be72866e249c1c1a5876b9ae3dd15ce041a6461b
         with:
           GPG_KEY: ${{ secrets.GPG_KEY }}
 
