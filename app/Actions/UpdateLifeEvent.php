@@ -194,7 +194,7 @@ class UpdateLifeEvent
             ->where('life_event_id', $this->lifeEvent->id)
             ->where('participant_type', Contact::class)
             ->whereNotIn('participant_id', $people->pluck('id'))
-            ->whereIn('participant_id', Contact::query()->select('id'))
+            ->whereIn('participant_id', Contact::query()->where('vault_id', $this->vault->id)->select('id'))
             ->delete();
 
         foreach ($people as $position => $person) {
