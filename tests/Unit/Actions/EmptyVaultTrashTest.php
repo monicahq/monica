@@ -10,6 +10,8 @@ use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\Group;
 use App\Models\GroupNote;
+use App\Models\LifeEvent;
+use App\Models\LifeEventParticipant;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -41,5 +43,25 @@ class EmptyVaultTrashTest extends TestCase
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TrashEmptied);
         Queue::assertNotPushed(LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TrashItemDestruction);
+    }
+
+    #[Test]
+    public function it_carries_on_past_an_item_that_went_with_one_deleted_before_it(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jan = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'deleted_at' => now()->subDays(2)]);
+        $lifeEvent = LifeEvent::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $jan->id]);
+        $lifeEvent->delete();
+        $toby = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'deleted_at' => now()]);
+
+        new EmptyVaultTrash(user: $user, vault: $vault)->execute();
+
+        $this->assertModelMissing($jan);
+        $this->assertModelMissing($lifeEvent);
+        $this->assertModelMissing($toby);
     }
 }

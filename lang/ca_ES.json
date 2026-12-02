@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Una relació d’aquest fitxer apunta a :word, que no és una cosa a la qual un registre pugui apuntar.",
     "A relation in this file points at a kind of record without saying which one.": "Una relació d’aquest fitxer apunta a un tipus de registre sense dir quin.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Una relació designa algú de la caixa forta, o un registre d’un dels teus tipus de registre. Queda fixat un cop afegit el camp.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Una relació que espera a la paperera d’una caixa forta fa servir aquest tipus, així que no es pot esborrar fins que aquesta relació es restauri o s’esborri definitivament.",
     "A reminder": "Un recordatori",
     "A reminder cannot come back that many times over.": "Un recordatori no pot tornar tantes vegades.",
     "A reminder cannot start in the past.": "Un recordatori no pot començar en el passat.",

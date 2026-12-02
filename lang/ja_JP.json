@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "このファイルの関係が:wordを指していますが、レコードが指せる対象ではありません。",
     "A relation in this file points at a kind of record without saying which one.": "このファイルの関係が、どのレコードの種類を指すか示していません。",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "リンクは保管庫の誰か、またはご自身のレコードの種類のいずれかのレコードを指します。フィールドを追加すると変更できません。",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "保管庫のゴミ箱にある関係がこの種類を使っているため、その関係を復元するか完全に削除するまで、この種類は削除できません。",
     "A reminder": "リマインダー",
     "A reminder cannot come back that many times over.": "リマインダーをその回数だけ繰り返すことはできません。",
     "A reminder cannot start in the past.": "リマインダーを過去の日付から始めることはできません。",

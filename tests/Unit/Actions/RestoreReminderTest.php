@@ -6,6 +6,7 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\RestoreReminder;
 use App\Enums\UserActionEnum;
+use App\Exceptions\CannotRestoreFromTheTrash;
 use App\Jobs\LogUserAction;
 use App\Models\Group;
 use App\Models\Reminder;
@@ -49,5 +50,23 @@ class RestoreReminderTest extends TestCase
         $this->expectException(ModelNotFoundException::class);
 
         new RestoreReminder(user: $user, vault: $vault, reminder: $reminder)->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_reminder_on_a_date_that_was_given_another_one(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $reminder = Reminder::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'deleted_at' => now()]);
+        Reminder::factory()->create(['field_value_id' => $reminder->field_value_id, 'account_id' => $user->account_id, 'vault_id' => $vault->id]);
+
+        try {
+            new RestoreReminder(user: $user, vault: $vault, reminder: $reminder)->execute();
+            $this->fail('A second reminder was restored on the same date.');
+        } catch (CannotRestoreFromTheTrash $e) {
+            $this->assertSame('There is already a reminder on this date.', $e->getMessage());
+        }
+
+        $this->assertSoftDeleted($reminder);
     }
 }

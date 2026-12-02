@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Díríonn gaol sa chomhad seo ar :word, agus ní cineál ruda é ar a bhféadfadh taifead díriú.",
     "A relation in this file points at a kind of record without saying which one.": "Díríonn gaol sa chomhad seo ar chineál taifid gan a rá cé acu ceann.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Ainmníonn gaol duine éigin sa taisceadán, nó taifead de cheann de do chineálacha taifid. Tá sé seo socraithe nuair a chuirtear an réimse leis.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Úsáideann gaol atá ag fanacht i mbruscar taisceadáin an cineál seo, mar sin ní féidir é a scriosadh go dtí go n-athchóireofar an gaol sin nó go scriosfar go buan é.",
     "A reminder": "Meabhrúchán",
     "A reminder cannot come back that many times over.": "Ní féidir le meabhrúchán filleadh an oiread sin uaireanta.",
     "A reminder cannot start in the past.": "Ní féidir le meabhrúchán tosú san am atá thart.",

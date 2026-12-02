@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Tiedostossa on suhde, joka osoittaa kohteeseen :word, johon tietue ei voi osoittaa.",
     "A relation in this file points at a kind of record without saying which one.": "Tiedostossa on suhde, joka osoittaa tietuetyyppiin kertomatta mihin.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Suhde viittaa johonkuhun holvissa tai tietueeseen jostakin tietuetyypeistäsi. Tätä ei voi muuttaa, kun kenttä on lisätty.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Holvin roskakorissa odottava suhde käyttää tätä tyyppiä, joten sitä ei voi poistaa ennen kuin suhde on palautettu tai poistettu pysyvästi.",
     "A reminder": "Muistutus",
     "A reminder cannot come back that many times over.": "Muistutus ei voi toistua niin monta kertaa.",
     "A reminder cannot start in the past.": "Muistutus ei voi alkaa menneisyydessä.",

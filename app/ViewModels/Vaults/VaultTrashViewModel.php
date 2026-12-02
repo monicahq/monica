@@ -71,7 +71,8 @@ class VaultTrashViewModel
     public function items(): LengthAwarePaginator
     {
         return once(function (): LengthAwarePaginator {
-            $perPage = $this->size === PageSize::ALL ? max($this->trashCount(), 1) : (int) $this->size;
+            $listed = $this->kind === null ? $this->trashCount() : ($this->counts()['kinds'][$this->kind->value] ?? 0);
+            $perPage = $this->size === PageSize::ALL ? max($listed, 1) : (int) $this->size;
 
             return $this->trash()
                 ->paginate(kind: $this->kind, perPage: $perPage, page: $this->page)

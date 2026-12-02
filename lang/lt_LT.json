@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Šio failo ryšys rodo į :word, o į tai įrašas rodyti negali.",
     "A relation in this file points at a kind of record without saying which one.": "Šio failo ryšys rodo į įrašo tipą nenurodydamas, į kurį.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Ryšys nurodo ką nors seife arba vieno iš jūsų įrašų tipų įrašą. Pridėjus lauką, to pakeisti nebegalima.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Seifo šiukšlinėje laukiantis ryšys naudoja šį tipą, todėl jo ištrinti negalima, kol tas ryšys nebus atkurtas arba ištrintas visam laikui.",
     "A reminder": "Priminimas",
     "A reminder cannot come back that many times over.": "Priminimas negali sugrįžti tiek kartų.",
     "A reminder cannot start in the past.": "Priminimas negali prasidėti praeityje.",

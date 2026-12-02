@@ -10,6 +10,7 @@ use App\Enums\TrashItemKindEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
+use App\Models\ContactMerge;
 use App\Models\FieldValue;
 use App\Models\File;
 use App\Models\Group;
@@ -118,5 +119,48 @@ class DestroyTrashItemTest extends TestCase
         new DestroyTrashItem(user: $user, vault: $vault, kind: TrashItemKindEnum::Contact, uuid: $jan->uuid)->execute();
 
         $this->assertSoftDeleted($lifeEvent);
+    }
+
+    #[Test]
+    public function it_deletes_for_good_a_life_event_still_on_the_timeline_once_nobody_is_left_in_it(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jan = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $michael = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $lifeEvent = LifeEvent::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $jan->id]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $michael->id]);
+        new DestroyContact(user: $user, contact: $jan)->execute();
+        new DestroyContact(user: $user, contact: $michael)->execute();
+
+        new DestroyTrashItem(user: $user, vault: $vault, kind: TrashItemKindEnum::Contact, uuid: $jan->uuid)->execute();
+
+        $this->assertNotSoftDeleted($lifeEvent);
+
+        new DestroyTrashItem(user: $user, vault: $vault, kind: TrashItemKindEnum::Contact, uuid: $michael->uuid)->execute();
+
+        $this->assertModelMissing($lifeEvent);
+    }
+
+    #[Test]
+    public function it_deletes_for_good_the_person_merged_into_the_one_deleted(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $merge = ContactMerge::factory()->create(['kept_contact_id' => $jim->id]);
+        $ryan = Contact::query()->findOrFail($merge->merged_contact_id);
+        $ryan->delete();
+        new DestroyContact(user: $user, contact: $jim)->execute();
+
+        new DestroyTrashItem(user: $user, vault: $vault, kind: TrashItemKindEnum::Contact, uuid: $jim->uuid)->execute();
+
+        $this->assertModelMissing($jim);
+        $this->assertModelMissing($ryan);
     }
 }

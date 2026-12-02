@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "En relation i filen pekar på :word, som inte är något en post kan peka på.",
     "A relation in this file points at a kind of record without saying which one.": "En relation i filen pekar på en sorts post utan att ange vilken.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "En relation pekar på någon i valvet eller på en post av en av dina sorters post. Det ligger fast när fältet väl är tillagt.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "En relation som väntar i papperskorgen i ett valv använder den här typen, så den går inte att radera förrän relationen har återställts eller raderats permanent.",
     "A reminder": "En påminnelse",
     "A reminder cannot come back that many times over.": "En påminnelse kan inte återkomma så många gånger.",
     "A reminder cannot start in the past.": "En påminnelse kan inte börja i det förflutna.",

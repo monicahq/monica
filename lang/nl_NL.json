@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Een relatie in dit bestand wijst naar :word, en daar kan een record niet naar wijzen.",
     "A relation in this file points at a kind of record without saying which one.": "Een relatie in dit bestand wijst naar een recordsoort zonder te zeggen welke.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Een relatie noemt iemand in de kluis, of een record van een van uw recordsoorten. Dit ligt vast zodra het veld is toegevoegd.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Een relatie die in de prullenbak van een kluis wacht, gebruikt deze soort. Hij kan dus niet worden verwijderd totdat die relatie is hersteld of definitief is verwijderd.",
     "A reminder": "Een herinnering",
     "A reminder cannot come back that many times over.": "Een herinnering kan niet zo ver uit elkaar terugkomen.",
     "A reminder cannot start in the past.": "Een herinnering kan niet in het verleden beginnen.",

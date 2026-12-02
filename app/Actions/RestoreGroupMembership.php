@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\UserActionEnum;
+use App\Exceptions\CannotRestoreFromTheTrash;
 use App\Jobs\LogUserAction;
 use App\Models\GroupMember;
 use App\Models\User;
@@ -45,6 +46,20 @@ class RestoreGroupMembership
 
         if (! $this->membership->trashed()) {
             throw new ModelNotFoundException('This record is not deleted.');
+        }
+
+        if ($this->membership->left_on !== null) {
+            return;
+        }
+
+        $isAlreadyIn = GroupMember::query()
+            ->where('group_id', $this->membership->group_id)
+            ->where('contact_id', $this->membership->contact_id)
+            ->whereNull('left_on')
+            ->exists();
+
+        if ($isAlreadyIn) {
+            throw new CannotRestoreFromTheTrash(__(':name is already in this group.', ['name' => $this->membership->contact->name]));
         }
     }
 

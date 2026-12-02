@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "علاقة في هذا الملف تشير إلى :word، وهو ليس نوعًا يمكن أن يشير إليه سجل.",
     "A relation in this file points at a kind of record without saying which one.": "علاقة في هذا الملف تشير إلى نوع من السجلات دون أن تحدد أيّها.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "تسمّي العلاقة شخصًا في الخزنة، أو سجلًا من أحد أنواع السجلات لديك. يتحدد هذا ولا يتغير بعد إضافة الحقل.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "تنتظر علاقة في سلة المهملات لإحدى الخزنات، وهي تستخدم هذا النوع، لذا لا يمكن حذفه إلى أن تُستعاد تلك العلاقة أو تُحذف نهائيًا.",
     "A reminder": "تذكير",
     "A reminder cannot come back that many times over.": "لا يمكن أن يتكرر التذكير هذا العدد من المرات.",
     "A reminder cannot start in the past.": "لا يمكن أن يبدأ التذكير في الماضي.",

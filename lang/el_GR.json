@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Μια σχέση σε αυτό το αρχείο δείχνει σε :word, που δεν είναι κάτι στο οποίο μπορεί να δείχνει μια εγγραφή.",
     "A relation in this file points at a kind of record without saying which one.": "Μια σχέση σε αυτό το αρχείο δείχνει σε έναν τύπο εγγραφής χωρίς να λέει σε ποιον.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Μια σχέση δείχνει κάποιον στο θησαυροφυλάκιο ή μια εγγραφή από έναν από τους τύπους εγγραφής σας. Αυτό δεν αλλάζει μόλις προστεθεί το πεδίο.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Μια σχέση που περιμένει στον κάδο ενός θησαυροφυλακίου χρησιμοποιεί αυτόν τον τύπο, άρα δεν μπορεί να διαγραφεί μέχρι η σχέση αυτή να επαναφερθεί ή να διαγραφεί οριστικά.",
     "A reminder": "Μια υπενθύμιση",
     "A reminder cannot come back that many times over.": "Μια υπενθύμιση δεν μπορεί να επανέρχεται τόσες φορές.",
     "A reminder cannot start in the past.": "Μια υπενθύμιση δεν μπορεί να ξεκινά στο παρελθόν.",

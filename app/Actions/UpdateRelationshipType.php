@@ -75,7 +75,7 @@ class UpdateRelationshipType
 
     private function directionIsFrozen(): bool
     {
-        return $this->relationshipType->is_system || $this->relationshipType->relationshipCount() > 0;
+        return $this->relationshipType->is_system || $this->relationshipType->isInUse();
     }
 
     private function update(): void

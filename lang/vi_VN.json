@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Một quan hệ trong tệp này trỏ tới :word, không phải thứ mà một bản ghi có thể trỏ tới.",
     "A relation in this file points at a kind of record without saying which one.": "Một quan hệ trong tệp này trỏ tới một loại bản ghi mà không nói là loại nào.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Một quan hệ trỏ tới ai đó trong kho, hoặc một bản ghi thuộc một trong các loại bản ghi của bạn. Điều này cố định khi trường đã được thêm.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Một quan hệ đang chờ trong thùng rác của kho dùng loại này, nên không xóa được loại này cho đến khi quan hệ đó được khôi phục hoặc xóa vĩnh viễn.",
     "A reminder": "Một lời nhắc",
     "A reminder cannot come back that many times over.": "Một lời nhắc không thể trở lại nhiều lần đến vậy.",
     "A reminder cannot start in the past.": "Lời nhắc không thể bắt đầu trong quá khứ.",

@@ -6,6 +6,7 @@ namespace App\Actions;
 
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Enums\UserActionEnum;
+use App\Exceptions\CannotRestoreFromTheTrash;
 use App\Jobs\LogUserAction;
 use App\Models\Reminder;
 use App\Models\User;
@@ -43,6 +44,18 @@ class RestoreReminder
 
         if (! $this->reminder->trashed()) {
             throw new ModelNotFoundException('This reminder is not deleted.');
+        }
+
+        if ($this->reminder->field_value_id === null) {
+            return;
+        }
+
+        $dateAlreadyHasOne = Reminder::query()
+            ->where('field_value_id', $this->reminder->field_value_id)
+            ->exists();
+
+        if ($dateAlreadyHasOne) {
+            throw new CannotRestoreFromTheTrash(__('There is already a reminder on this date.'));
         }
     }
 

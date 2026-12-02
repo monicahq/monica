@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "이 파일의 어떤 관계가 :word을(를) 가리키는데, 그것은 기록이 가리킬 수 있는 종류가 아닙니다.",
     "A relation in this file points at a kind of record without saying which one.": "이 파일의 어떤 관계가 어떤 기록 종류인지 밝히지 않고 기록 종류를 가리킵니다.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "관계는 보관함의 누군가 또는 직접 만든 기록 종류 중 하나의 기록을 가리킵니다. 필드를 추가하면 바꿀 수 없습니다.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "보관함의 휴지통에 있는 관계가 이 유형을 쓰고 있어, 그 관계를 복원하거나 영구 삭제하기 전까지는 삭제할 수 없습니다.",
     "A reminder": "리마인더",
     "A reminder cannot come back that many times over.": "리마인더는 그렇게 여러 번 되풀이될 수 없습니다.",
     "A reminder cannot start in the past.": "리마인더는 과거 날짜에 시작할 수 없습니다.",

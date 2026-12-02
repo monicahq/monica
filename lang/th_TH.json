@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "ความสัมพันธ์หนึ่งในไฟล์นี้ชี้ไปที่ :word ซึ่งไม่ใช่สิ่งที่ระเบียนชี้ไปได้",
     "A relation in this file points at a kind of record without saying which one.": "ความสัมพันธ์หนึ่งในไฟล์นี้ชี้ไปที่ประเภทระเบียนโดยไม่บอกว่าประเภทใด",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "ความสัมพันธ์ชี้ไปยังใครสักคนในห้องนิรภัย หรือระเบียนของประเภทระเบียนหนึ่งของคุณ สิ่งนี้จะคงที่เมื่อเพิ่มฟิลด์แล้ว",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "ความสัมพันธ์ที่รออยู่ในถังขยะของห้องนิรภัยใช้ประเภทนี้อยู่ จึงลบไม่ได้จนกว่าจะเรียกคืนหรือลบความสัมพันธ์นั้นถาวร",
     "A reminder": "การเตือนหนึ่งรายการ",
     "A reminder cannot come back that many times over.": "การเตือนกลับมาซ้ำมากถึงเท่านั้นไม่ได้",
     "A reminder cannot start in the past.": "การเตือนไม่สามารถเริ่มในอดีตได้",

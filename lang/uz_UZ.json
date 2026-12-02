@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Bu fayldagi munosabat :word ga ishora qiladi, bu yozuv ishora qila oladigan narsa turi emas.",
     "A relation in this file points at a kind of record without saying which one.": "Bu fayldagi munosabat qaysi biri ekanini aytmasdan yozuv turiga ishora qiladi.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Munosabat seyfdagi kimnidir yoki yozuv turlaringizdan biridagi yozuvni koʻrsatadi. Maydon qoʻshilgach, bu oʻzgarmaydi.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Seyfning chiqindi qutisida kutayotgan munosabat bu turdan foydalanadi, shuning uchun u munosabat qayta tiklanmaguncha yoki butunlay oʻchirilmaguncha bu turni oʻchirib boʻlmaydi.",
     "A reminder": "Eslatma",
     "A reminder cannot come back that many times over.": "Eslatma shuncha marta qaytib kela olmaydi.",
     "A reminder cannot start in the past.": "Eslatma oʻtmishda boshlanishi mumkin emas.",

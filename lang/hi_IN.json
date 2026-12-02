@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "इस फ़ाइल का एक संबंध :word की ओर इशारा करता है, जो ऐसी चीज़ नहीं है जिसकी ओर कोई रिकॉर्ड इशारा कर सके।",
     "A relation in this file points at a kind of record without saying which one.": "इस फ़ाइल का एक संबंध एक रिकॉर्ड प्रकार की ओर इशारा करता है, पर यह नहीं बताता कि कौन-सा।",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "संबंध तिजोरी में किसी व्यक्ति को, या आपके किसी रिकॉर्ड प्रकार के एक रिकॉर्ड को दर्शाता है। फ़ील्ड जोड़ने के बाद यह तय हो जाता है।",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "किसी तिजोरी के ट्रैश में प्रतीक्षा कर रहा एक संबंध इस प्रकार का उपयोग करता है, इसलिए जब तक वह संबंध पुनर्स्थापित नहीं किया जाता या हमेशा के लिए हटा नहीं दिया जाता, इसे हटाया नहीं जा सकता।",
     "A reminder": "एक अनुस्मारक",
     "A reminder cannot come back that many times over.": "कोई अनुस्मारक उतनी बार नहीं लौट सकता।",
     "A reminder cannot start in the past.": "अनुस्मारक अतीत में शुरू नहीं हो सकता।",

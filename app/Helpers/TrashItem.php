@@ -140,6 +140,10 @@ class TrashItem
                 : null;
         }
 
+        if ($record instanceof Relationship && $record->relationshipType->trashed()) {
+            return __('Its kind, :name, was deleted from the account settings.', ['name' => $record->relationshipType->name]);
+        }
+
         $ends = match (true) {
             $record instanceof Relationship => [$record->contactA, $record->contactB],
             $record instanceof GroupMember => [$record->contact, $record->group],

@@ -28,13 +28,19 @@ class EmptyVaultTrash
 
         new VaultTrash(vault: $this->vault)
             ->everything()
-            ->each(fn (TrashItem $item) => new DestroyTrashItem(
-                user: $this->user,
-                vault: $this->vault,
-                kind: $item->kind,
-                uuid: $item->uuid(),
-                writesToLog: false,
-            )->execute());
+            ->each(function (TrashItem $item): void {
+                try {
+                    new DestroyTrashItem(
+                        user: $this->user,
+                        vault: $this->vault,
+                        kind: $item->kind,
+                        uuid: $item->uuid(),
+                        writesToLog: false,
+                    )->execute();
+                } catch (ModelNotFoundException) {
+                    return;
+                }
+            });
 
         $this->log();
     }

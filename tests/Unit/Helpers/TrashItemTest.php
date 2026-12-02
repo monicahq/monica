@@ -16,6 +16,7 @@ use App\Models\GroupNote;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\Relationship;
+use App\Models\RelationshipType;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
@@ -118,5 +119,18 @@ class TrashItemTest extends TestCase
         $item = new VaultTrash(vault: $vault)->find(TrashItemKindEnum::LifeEvent, $wedding->uuid);
 
         $this->assertSame('About Janice Litman-Goralnik · 1999', $item->context());
+    }
+
+    #[Test]
+    public function a_relationship_waits_for_its_type_when_the_type_was_deleted(): void
+    {
+        $vault = Vault::factory()->create();
+        $type = RelationshipType::factory()->create(['account_id' => $vault->account_id, 'name' => 'Mentor']);
+        $relationship = Relationship::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'relationship_type_id' => $type->id, 'deleted_at' => now()]);
+        $type->delete();
+
+        $item = new VaultTrash(vault: $vault)->find(TrashItemKindEnum::Relationship, $relationship->uuid);
+
+        $this->assertSame('Its kind, Mentor, was deleted from the account settings.', $item->obstacle());
     }
 }

@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Bu dosyadaki bir ilişki :word öğesini gösteriyor, oysa bir kayıt böyle bir şeyi gösteremez.",
     "A relation in this file points at a kind of record without saying which one.": "Bu dosyadaki bir ilişki, hangisi olduğunu söylemeden bir kayıt türünü gösteriyor.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Bir ilişki kasadaki birini ya da kayıt türlerinizden birine ait bir kaydı gösterir. Alan eklendikten sonra bu değiştirilemez.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Bir kasanın çöp kutusunda bekleyen bir ilişki bu türü kullanıyor, bu yüzden o ilişki geri getirilene veya kalıcı olarak silinene kadar bu tür silinemez.",
     "A reminder": "Bir hatırlatıcı",
     "A reminder cannot come back that many times over.": "Bir hatırlatma bu kadar seyrek geri gelemez.",
     "A reminder cannot start in the past.": "Bir hatırlatıcı geçmişte başlayamaz.",

@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Tengsl í skránni vísa á :word, sem er ekki eitthvað sem færsla getur vísað á.",
     "A relation in this file points at a kind of record without saying which one.": "Tengsl í skránni vísa á færslutegund án þess að segja hvaða.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Tengsl vísa á einhvern í hvelfingunni eða á færslu af einni af færslutegundunum þínum. Þessu verður ekki breytt eftir að reitnum hefur verið bætt við.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Tengsl sem bíða í ruslafötu hvelfingar nota þessa tegund, svo ekki er hægt að eyða henni fyrr en þau tengsl hafa verið endurheimt eða þeim eytt endanlega.",
     "A reminder": "Áminning",
     "A reminder cannot come back that many times over.": "Áminning getur ekki endurtekið sig svo oft.",
     "A reminder cannot start in the past.": "Áminning getur ekki byrjað í fortíðinni.",

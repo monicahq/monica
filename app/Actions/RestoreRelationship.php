@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\RelationshipStatusEnum;
 use App\Enums\UserActionEnum;
+use App\Exceptions\CannotRestoreFromTheTrash;
+use App\Exceptions\RelationshipIsAlreadyRecorded;
 use App\Jobs\LogUserAction;
 use App\Models\Relationship;
 use App\Models\User;
@@ -12,10 +15,13 @@ use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 /**
- * Bring a relationship back from the vault's trash.
+ * Bring a relationship back from the vault's trash, unless the same two people have been linked the
+ * same way again in the meantime.
  */
 class RestoreRelationship
 {
+    use RefusesADuplicateRelationship;
+
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,
@@ -43,6 +49,22 @@ class RestoreRelationship
 
         if (! $this->relationship->trashed()) {
             throw new ModelNotFoundException('This record is not deleted.');
+        }
+
+        if ($this->relationship->status !== RelationshipStatusEnum::Current) {
+            return;
+        }
+
+        try {
+            $this->refuseADuplicateRelationship(
+                relationshipType: $this->relationship->relationshipType()->withTrashed()->firstOrFail(),
+                sideA: $this->relationship->contactA,
+                sideB: $this->relationship->contactB,
+                vaultId: $this->relationship->vault_id,
+                ignoring: $this->relationship->id,
+            );
+        } catch (RelationshipIsAlreadyRecorded $e) {
+            throw new CannotRestoreFromTheTrash($e->getMessage());
         }
     }
 

@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Une relation de ce fichier désigne :word, qui n’est pas un type de chose qu’un enregistrement peut désigner.",
     "A relation in this file points at a kind of record without saying which one.": "Une relation de ce fichier désigne un type d’enregistrement sans dire lequel.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Une relation désigne quelqu’un dans le coffre, ou un enregistrement de l’un de vos types d’enregistrement. Ce choix est fixé une fois le champ ajouté.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Une relation en attente dans la corbeille d’un coffre utilise ce type, il ne peut donc pas être supprimé tant que cette relation n’est pas restaurée ou supprimée définitivement.",
     "A reminder": "Un rappel",
     "A reminder cannot come back that many times over.": "Un rappel ne peut pas revenir aussi espacé.",
     "A reminder cannot start in the past.": "Un rappel ne peut pas commencer dans le passé.",

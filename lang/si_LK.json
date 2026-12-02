@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "මෙම ගොනුවේ බැඳීමක් :word වෙත යොමු වේ, එය වාර්තාවක් යොමු විය හැකි වර්ගයක් නොවේ.",
     "A relation in this file points at a kind of record without saying which one.": "මෙම ගොනුවේ බැඳීමක්, කුමක්ද නොකියා වාර්තා වර්ගයක් වෙත යොමු වේ.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "බැඳීමක් සුරක්ෂිතාගාරයේ කෙනෙකු, හෝ ඔබේ වාර්තා වර්ගවලින් එකක වාර්තාවක් දක්වයි. ක්ෂේත්‍රය එකතු කළ පසු මෙය වෙනස් කළ නොහැක.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "සුරක්ෂිතාගාරයක කුණු කූඩයේ රැඳී සිටින බැඳීමක් මෙම වර්ගය භාවිත කරයි, එබැවින් එම බැඳීම නැවත ස්ථාපනය කරන තෙක් හෝ සදහටම මකන තෙක් එය මැකිය නොහැක.",
     "A reminder": "සිහිකැඳවීමක්",
     "A reminder cannot come back that many times over.": "සිහිකැඳවීමක් එතරම් වාර ගණනක් නැවත පැමිණිය නොහැක.",
     "A reminder cannot start in the past.": "සිහිකැඳවීමක් අතීතයේ ආරම්භ කළ නොහැක.",

@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "此文件中的关系指向 :word，记录无法指向这类对象。",
     "A relation in this file points at a kind of record without saying which one.": "此文件中的关系指向某种记录，但未说明是哪一种。",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "链接指向保险库中的某人，或你的某种记录类型中的一条记录。字段添加后便无法更改。",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "保险库回收站中有一个关系正在使用此类型，因此在该关系被恢复或永久删除之前，无法删除此类型。",
     "A reminder": "提醒",
     "A reminder cannot come back that many times over.": "提醒无法重复这么多次。",
     "A reminder cannot start in the past.": "提醒不能从过去的日期开始。",

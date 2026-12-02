@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "இந்தக் கோப்பில் ஒரு உறவு :word ஐச் சுட்டுகிறது, அது ஒரு பதிவேடு சுட்டக்கூடிய வகையல்ல.",
     "A relation in this file points at a kind of record without saying which one.": "இந்தக் கோப்பில் ஒரு உறவு, எது என்று சொல்லாமல் ஒரு பதிவேட்டு வகையைச் சுட்டுகிறது.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "ஒரு உறவு பெட்டகத்தில் உள்ள ஒருவரை, அல்லது உங்கள் பதிவேட்டு வகைகளில் ஒன்றின் ஒரு பதிவேட்டைக் குறிக்கிறது. புலம் சேர்க்கப்பட்டவுடன் இது நிலையாகிவிடும்.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "ஒரு பெட்டகத்தின் குப்பைத்தொட்டியில் காத்திருக்கும் உறவு இந்த வகையைப் பயன்படுத்துகிறது, எனவே அந்த உறவு மீட்டமைக்கப்படும் வரை அல்லது நிரந்தரமாக நீக்கப்படும் வரை இதை நீக்க முடியாது.",
     "A reminder": "ஒரு நினைவூட்டல்",
     "A reminder cannot come back that many times over.": "ஒரு நினைவூட்டல் அத்தனை முறை திரும்ப முடியாது.",
     "A reminder cannot start in the past.": "நினைவூட்டல் கடந்த காலத்தில் தொடங்க முடியாது.",

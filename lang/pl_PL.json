@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Relacja w tym pliku wskazuje :word, a to nie jest coś, na co rekord może wskazywać.",
     "A relation in this file points at a kind of record without saying which one.": "Relacja w tym pliku wskazuje rodzaj rekordu, nie mówiąc, który.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Relacja wskazuje kogoś w sejfie albo rekord jednego z twoich rodzajów rekordu. Jest to ustalone po dodaniu pola.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Relacja czekająca w koszu sejfu używa tego typu, więc nie można go usunąć, dopóki ta relacja nie zostanie przywrócona lub usunięta na stałe.",
     "A reminder": "Przypomnienie",
     "A reminder cannot come back that many times over.": "Przypomnienie nie może wracać tyle razy.",
     "A reminder cannot start in the past.": "Przypomnienie nie może zaczynać się w przeszłości.",

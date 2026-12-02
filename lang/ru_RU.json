@@ -484,6 +484,7 @@
     "A relation in this file points at :word, which is not a kind of thing a record can point at.": "Одна из связей в этом файле указывает на :word, а на такое запись указывать не может.",
     "A relation in this file points at a kind of record without saying which one.": "Одна из связей в этом файле указывает на вид записей, но не говорит, на какой.",
     "A relation names somebody in the vault, or a record of one of your kinds of record. This is fixed once the field is added.": "Связь указывает на человека в хранилище или на запись одного из ваших видов записей. После добавления поля это нельзя изменить.",
+    "A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.": "Связь, ожидающая в корзине хранилища, использует этот тип, поэтому его нельзя удалить, пока эта связь не будет восстановлена или удалена навсегда.",
     "A reminder": "Напоминание",
     "A reminder cannot come back that many times over.": "Напоминание не может повторяться так много раз.",
     "A reminder cannot start in the past.": "Напоминание не может начинаться в прошлом.",

@@ -10,6 +10,7 @@ use App\Helpers\TrashItem;
 use App\Helpers\VaultTrash;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
+use App\Models\ContactMerge;
 use App\Models\Entity;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
@@ -24,6 +25,7 @@ use App\Models\RecordSnapshot;
 use App\Models\Relationship;
 use App\Models\Reminder;
 use App\Models\ShareLink;
+use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\ValueListItem;
 use App\Models\Vault;
@@ -66,7 +68,21 @@ class DestroyTrashItem
 
     private function destroy(): void
     {
-        DB::transaction(fn () => $this->erase($this->item->record));
+        DB::transaction(function (): void {
+            $record = $this->item->record;
+
+            $isStillTrashed = $record::query()
+                ->onlyTrashed()
+                ->whereKey($record->getKey())
+                ->lockForUpdate()
+                ->value('id') !== null;
+
+            if (! $isStillTrashed) {
+                throw new ModelNotFoundException('This item is no longer in the trash.');
+            }
+
+            $this->erase($record);
+        });
     }
 
     private function erase(Model $record): void
@@ -75,6 +91,10 @@ class DestroyTrashItem
             foreach ([Relationship::class, GroupMember::class, Reminder::class, LifeEvent::class, GroupNote::class, GroupFile::class] as $dependent) {
                 $dependent::query()->deletedWithOwner($record)->get()->each(fn (Model $item) => $this->erase($item));
             }
+        }
+
+        if ($record instanceof Contact) {
+            $this->eraseWhatWasMergedInto($record);
         }
 
         match (true) {
@@ -105,11 +125,20 @@ class DestroyTrashItem
             ]);
         }
 
-        LifeEvent::onlyTrashed()
+        LifeEvent::withTrashed()
             ->whereKey($lifeEventIds)
             ->whereDoesntHave('participants', fn (Builder $participants): Builder => $participants->where('participant_type', new Contact()->getMorphClass()))
             ->get()
-            ->each(fn (LifeEvent $lifeEvent) => $this->eraseLifeEvent($lifeEvent));
+            ->each(function (LifeEvent $lifeEvent): void {
+                if (! $lifeEvent->trashed()) {
+                    StructureVersion::query()
+                        ->whereKey($lifeEvent->structure_version_id)
+                        ->where('record_count', '>', 0)
+                        ->decrement('record_count');
+                }
+
+                $this->eraseLifeEvent($lifeEvent);
+            });
 
         $pointingAtIt = FieldValue::query()->where($pointingColumn, $record->id);
         $this->releaseTheChoicesOf($pointingAtIt->clone());
@@ -122,6 +151,21 @@ class DestroyTrashItem
         }
 
         $record->forceDelete();
+    }
+
+    private function eraseWhatWasMergedInto(Contact $kept): void
+    {
+        ContactMerge::query()
+            ->where('kept_contact_id', $kept->id)
+            ->whereNull('undone_at')
+            ->get()
+            ->each(function (ContactMerge $merge): void {
+                $absorbed = Contact::onlyTrashed()->find($merge->merged_contact_id);
+
+                if ($absorbed !== null) {
+                    $this->erase($absorbed);
+                }
+            });
     }
 
     private function eraseGroup(Group $group): void
