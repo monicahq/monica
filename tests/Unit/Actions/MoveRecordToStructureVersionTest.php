@@ -32,9 +32,11 @@ use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\DeadlockException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\Events\TransactionBeginning;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Queue;
 use InvalidArgumentException;
@@ -655,6 +657,46 @@ class MoveRecordToStructureVersionTest extends TestCase
         $this->assertDatabaseHas('field_value_rows', ['id' => $row->id, 'field_id' => $this->fieldOf(DefaultTemplateEnum::Animal, DefaultFieldEnum::Caregivers)->id]);
         $this->assertDatabaseHas('field_values', ['id' => $role->id, 'field_id' => $this->fieldOf(DefaultTemplateEnum::Animal, DefaultFieldEnum::CaregiverRole)->id, 'is_detached' => false]);
         $this->assertDatabaseHas('field_values', ['id' => $care->id, 'is_detached' => true]);
+    }
+
+    #[Test]
+    public function it_moves_every_carried_field_with_one_update_per_table(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        new CreateDefaultValueLists(user: $user)->execute();
+        new CreateDefaultTemplate(user: $user, supplied: DefaultTemplateEnum::BasicAnimal)->handle();
+        new CreateDefaultTemplate(user: $user, supplied: DefaultTemplateEnum::Animal)->handle();
+
+        $sprinkles = Entity::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id,
+            'entity_type_id' => EntityType::query()->where('account_id', $user->account_id)->sole()->id,
+            'structure_version_id' => $this->versionOf(DefaultTemplateEnum::BasicAnimal)->id,
+            'name' => 'Sprinkles',
+        ]);
+
+        $this->valueOnEntity($sprinkles, $this->fieldOf(DefaultTemplateEnum::BasicAnimal, DefaultFieldEnum::Species), ['value_string' => 'Cat']);
+        $this->valueOnEntity($sprinkles, $this->fieldOf(DefaultTemplateEnum::BasicAnimal, DefaultFieldEnum::Breed), ['value_string' => 'Persian']);
+        $birthday = $this->valueOnEntity($sprinkles, $this->fieldOf(DefaultTemplateEnum::BasicAnimal, DefaultFieldEnum::Birthday), ['value_date' => '2001-04-01']);
+        $reminder = Reminder::factory()->for($birthday, 'fieldValue')->create();
+
+        $updates = [];
+        DB::listen(function (QueryExecuted $query) use (&$updates): void {
+            $sql = str_replace(['"', '`'], '', $query->sql);
+
+            foreach (['reminders', 'field_values', 'field_value_rows'] as $table) {
+                if (str_starts_with($sql, "update {$table} set field_id")) {
+                    $updates[$table] = ($updates[$table] ?? 0) + 1;
+                }
+            }
+        });
+
+        new MoveRecordToStructureVersion(user: $user, record: $sprinkles, structureVersion: $this->versionOf(DefaultTemplateEnum::Animal))->execute();
+
+        $this->assertSame(['reminders' => 1, 'field_values' => 1, 'field_value_rows' => 1], $updates);
+        $this->assertDatabaseHas('reminders', ['id' => $reminder->id, 'field_id' => $this->fieldOf(DefaultTemplateEnum::Animal, DefaultFieldEnum::Birthday)->id]);
     }
 
     /** @param  array<string, mixed>  $attributes */
