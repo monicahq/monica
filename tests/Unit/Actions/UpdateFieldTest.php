@@ -260,6 +260,30 @@ class UpdateFieldTest extends TestCase
     }
 
     #[Test]
+    public function it_saves_a_field_whose_stored_range_is_already_inverted_when_the_range_is_left_alone(): void
+    {
+        $user = User::factory()->create();
+        $field = Field::factory()->create([
+            'account_id' => $user->account_id,
+            'type' => FieldTypeEnum::Number,
+            'label' => 'Sales calls',
+            'options' => ['min' => 10, 'max' => 5],
+        ]);
+
+        new UpdateField(
+            user: $user,
+            field: $field,
+            label: 'Sales calls per week',
+            options: ['min' => 10, 'max' => 5],
+        )->execute();
+
+        $this->assertDatabaseHas('fields', [
+            'id' => $field->id,
+            'label' => 'Sales calls per week',
+        ]);
+    }
+
+    #[Test]
     public function it_refuses_a_kind_of_file_that_is_not_a_mime_type(): void
     {
         $user = User::factory()->create();

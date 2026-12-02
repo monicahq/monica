@@ -129,29 +129,6 @@ class FieldControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_refuses_to_save_a_number_field_already_carrying_an_inverted_range(): void
-    {
-        Queue::fake();
-        [$user, $template, $row] = $this->placement();
-        $field = Field::factory()->create([
-            'section_version_id' => $row->section_version_id,
-            'type' => FieldTypeEnum::Number,
-            'position' => 1,
-            'options' => ['min' => 10, 'max' => 5],
-        ]);
-
-        Sanctum::actingAs($user);
-
-        $this->json('PUT', $this->url($template, $row)."/fields/{$field->id}", [
-            'label' => 'Rating',
-        ])
-            ->assertUnprocessable()
-            ->assertJsonValidationErrors(['options.max']);
-
-        $this->assertNotSame('Rating', $field->refresh()->label);
-    }
-
-    #[Test]
     public function it_keeps_what_is_left_out_of_an_update(): void
     {
         Queue::fake();

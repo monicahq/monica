@@ -71,7 +71,10 @@ class UpdateField
 
         Field::refuseKindsItCannotTake($this->field->type, $this->options);
 
-        if ($this->field->type === FieldTypeEnum::Number && FieldSettingsCatalogue::numberRangeIsInverted($this->options)) {
+        $storedRange = [$this->field->options['min'] ?? null, $this->field->options['max'] ?? null];
+        $givenRange = [$this->options['min'] ?? null, $this->options['max'] ?? null];
+
+        if ($this->field->type === FieldTypeEnum::Number && $givenRange !== $storedRange && FieldSettingsCatalogue::numberRangeIsInverted($this->options)) {
             throw NumberRangeIsNotValid::inverted($this->options);
         }
 
