@@ -174,7 +174,7 @@ $listParams = [
         'name' => 'sort',
         'type' => 'string',
         'required' => false,
-        'description' => 'Which order to answer in: name, nickname, last-spoke or added. Name follows the way the language of your account files people: by family name or by given name, after a particle such as van or de where that language skips it, and by the pronunciation written in kana where it orders by one. A contact the order knows nothing about, somebody with no nickname when sorting by nickname, is at the end whichever direction is asked for.',
+        'description' => 'Which order to answer in: name, nickname, last-spoke, added or last-viewed. Last-viewed orders by when you last opened the contact’s page, as the Recently viewed block of a vault does. Name follows the way the language of your account files people: by family name or by given name, after a particle such as van or de where that language skips it, and by the pronunciation written in kana where it orders by one. A contact the order knows nothing about, somebody with no nickname when sorting by nickname or never opened when sorting by last-viewed, is at the end whichever direction is asked for.',
         'default' => 'name',
         'example' => 'added',
     ],

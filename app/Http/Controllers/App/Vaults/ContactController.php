@@ -41,7 +41,7 @@ class ContactController extends Controller
     {
         $user = $request->user();
         $grouping = ContactGroupingEnum::fromValueOrEveryone($filter ?? $user->contact_list_grouping);
-        $sort = ContactSortEnum::fromValueOrName($request->string('sort')->toString() ?: $user->contact_list_sort);
+        $sort = ContactSortEnum::forTheList($request->string('sort')->toString() ?: $user->contact_list_sort);
         $direction = SortDirectionEnum::fromValueOrAscending($request->string('direction')->toString() ?: $user->contact_list_direction);
 
         if ($filter === null) {

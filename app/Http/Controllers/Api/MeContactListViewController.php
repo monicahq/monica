@@ -19,7 +19,7 @@ class MeContactListViewController extends Controller
     {
         $validated = $request->validate([
             'grouping' => ['sometimes', 'required', 'string', Rule::enum(ContactGroupingEnum::class)],
-            'sort' => ['sometimes', 'required', 'string', Rule::enum(ContactSortEnum::class)],
+            'sort' => ['sometimes', 'required', 'string', Rule::in(ContactSortEnum::listValues())],
             'direction' => ['sometimes', 'required', 'string', Rule::enum(SortDirectionEnum::class)],
         ]);
 

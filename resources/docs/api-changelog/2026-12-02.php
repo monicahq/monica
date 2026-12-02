@@ -18,5 +18,17 @@ return [
                 ['field' => 'entity_deletion', 'change' => 'Added', 'endpoints' => ['DELETE /vaults/{vault}/entities/{entity}']],
             ],
         ],
+        [
+            'id' => 'contacts-sort-last-viewed',
+            'kind' => 'Added',
+            'group' => 'Contacts',
+            'title' => 'Contacts can be ordered by when their page was last viewed',
+            'summary' => 'sort=last-viewed orders the contacts of a vault by when you last opened their page, the date the Recently viewed block of a vault reads. With direction=desc the contact you opened last comes first. A contact whose page was never opened is at the end whichever direction is asked for.',
+            'why' => 'An application could not list the people you looked at last, which the vault dashboard of the web application already shows.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'sort=last-viewed', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts']],
+            ],
+        ],
     ],
 ];
