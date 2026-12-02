@@ -88,6 +88,7 @@ class MeContactListViewControllerTest extends TestCase
             'a grouping nobody offers' => ['grouping', 'beets'],
             'a grouping no longer offered' => ['grouping', 'archived'],
             'a column nobody sorts on' => ['sort', 'shoe-size'],
+            'an order the web list has no heading for' => ['sort', 'last-viewed'],
             'a direction nothing runs in' => ['direction', 'sideways'],
         ];
     }
