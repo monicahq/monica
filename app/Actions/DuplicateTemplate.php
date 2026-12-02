@@ -111,9 +111,8 @@ class DuplicateTemplate
             $pages = $this->copyThePages($version);
 
             $this->source->assembly->each(function (StructureVersionSection $row) use ($version, $pages): void {
-                StructureVersionSection::query()->create([
+                $version->assembly()->create([
                     'account_id' => $version->account_id,
-                    'structure_version_id' => $version->id,
                     'structure_version_page_id' => $pages[$row->structure_version_page_id],
                     'section_version_id' => $row->section_version_id,
                     'position' => $row->position,
@@ -133,9 +132,8 @@ class DuplicateTemplate
         $pages = [];
 
         $this->source->pages->each(function (StructureVersionPage $page) use ($version, &$pages): void {
-            $copy = StructureVersionPage::query()->create([
+            $copy = $version->pages()->create([
                 'account_id' => $version->account_id,
-                'structure_version_id' => $version->id,
                 'key' => $page->key,
                 'label' => $page->getRawOriginal('label'),
                 'label_translation_key' => $page->label_translation_key,
