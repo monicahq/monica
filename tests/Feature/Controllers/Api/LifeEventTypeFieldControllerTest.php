@@ -164,6 +164,30 @@ class LifeEventTypeFieldControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_an_inverted_number_range(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $type = $this->lifeEventType($user);
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('PUT', "/api/v1/life-event-types/{$type->uuid}/fields", [
+            'fields' => [[
+                'label' => 'Pain',
+                'type' => 'number',
+                'settings' => ['min' => '10', 'max' => '5'],
+            ]],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['fields.0.settings']);
+
+        $this->assertSame('The largest field must be greater than or equal to 10.', $response->json('errors')['fields.0.settings'][0]);
+        $this->assertDatabaseMissing('fields', ['label' => 'Pain']);
+    }
+
+    #[Test]
     public function it_returns_not_found_when_reading_the_fields_of_a_type_from_another_account(): void
     {
         $user = User::factory()->create();

@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\ReplaceLifeEventTypeFields;
 use App\Exceptions\AcceptedFileKindIsNotValid;
+use App\Exceptions\NumberRangeIsNotValid;
 use App\Helpers\FieldSettingsCatalogue;
 use App\Helpers\LifeEventTypeFieldLayout;
 use App\Http\Controllers\Controller;
@@ -48,7 +49,7 @@ class LifeEventTypeFieldController extends Controller
                 groups: LifeEventTypeFieldLayout::groups($groups),
                 fields: LifeEventTypeFieldLayout::fields($groups, $fields),
             )->execute();
-        } catch (ModelNotFoundException|AcceptedFileKindIsNotValid $e) {
+        } catch (ModelNotFoundException|AcceptedFileKindIsNotValid|NumberRangeIsNotValid $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
 

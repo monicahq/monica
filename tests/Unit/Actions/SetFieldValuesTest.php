@@ -44,6 +44,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -72,6 +73,38 @@ class SetFieldValuesTest extends TestCase
         $this->assertSame(2, $written);
         $this->assertDatabaseHas('field_values', ['field_id' => $city->id, 'value_string' => 'Scranton']);
         $this->assertDatabaseHas('field_values', ['field_id' => $notes->id, 'value_text' => 'Sells paper.']);
+    }
+
+    #[Test]
+    public function it_refuses_a_number_outside_the_range_the_field_configures(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $rating = $this->fieldOn($contact, [
+            'type' => FieldTypeEnum::Number,
+            'label' => 'Rating',
+            'options' => ['min' => 0, 'max' => 5],
+        ]);
+
+        try {
+            new SetFieldValues(
+                user: $user,
+                record: $contact,
+                section: $this->sectionOf($rating),
+                values: [$rating->id => 9],
+            )->execute();
+
+            $this->fail('The out-of-range number was accepted.');
+        } catch (ValidationException $exception) {
+            $this->assertSame(
+                'The rating field must not be greater than 5.',
+                $exception->errors()["fields.{$rating->id}"][0],
+            );
+        }
+
+        $this->assertDatabaseMissing('field_values', ['field_id' => $rating->id]);
     }
 
     #[Test]

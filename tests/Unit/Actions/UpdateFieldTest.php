@@ -9,6 +9,7 @@ use App\Enums\FieldTypeEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
 use App\Exceptions\AcceptedFileKindIsNotValid;
+use App\Exceptions\NumberRangeIsNotValid;
 use App\Exceptions\PublishedVersionIsFrozen;
 use App\Jobs\LogUserAction;
 use App\Models\Field;
@@ -236,6 +237,50 @@ class UpdateFieldTest extends TestCase
         )->execute();
 
         $this->assertEquals(['accepted_mime_types' => ['application/pdf', 'image/png']], $field->refresh()->options);
+    }
+
+    #[Test]
+    public function it_refuses_an_inverted_number_range(): void
+    {
+        $user = User::factory()->create();
+        $field = Field::factory()->create([
+            'account_id' => $user->account_id,
+            'type' => FieldTypeEnum::Number,
+            'label' => 'Rating',
+        ]);
+
+        $this->expectException(NumberRangeIsNotValid::class);
+
+        new UpdateField(
+            user: $user,
+            field: $field,
+            label: 'Rating',
+            options: ['min' => 10, 'max' => 5],
+        )->execute();
+    }
+
+    #[Test]
+    public function it_saves_a_field_whose_stored_range_is_already_inverted_when_the_range_is_left_alone(): void
+    {
+        $user = User::factory()->create();
+        $field = Field::factory()->create([
+            'account_id' => $user->account_id,
+            'type' => FieldTypeEnum::Number,
+            'label' => 'Sales calls',
+            'options' => ['min' => 10, 'max' => 5],
+        ]);
+
+        new UpdateField(
+            user: $user,
+            field: $field,
+            label: 'Sales calls per week',
+            options: ['min' => 10, 'max' => 5],
+        )->execute();
+
+        $this->assertDatabaseHas('fields', [
+            'id' => $field->id,
+            'label' => 'Sales calls per week',
+        ]);
     }
 
     #[Test]

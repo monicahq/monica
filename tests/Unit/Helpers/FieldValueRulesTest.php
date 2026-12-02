@@ -74,6 +74,36 @@ class FieldValueRulesTest extends TestCase
     }
 
     #[Test]
+    public function it_enforces_the_range_a_number_field_configures(): void
+    {
+        $number = Field::factory()->create([
+            'type' => FieldTypeEnum::Number,
+            'options' => ['min' => 0, 'max' => 5],
+        ]);
+        $rules = FieldValueRules::for(collect([$number]));
+
+        foreach ([0, 2.5, 5] as $accepted) {
+            $this->assertTrue(Validator::make(['fields' => [$number->id => $accepted]], $rules)->passes());
+        }
+
+        foreach ([-1, 6] as $refused) {
+            $this->assertTrue(Validator::make(['fields' => [$number->id => $refused]], $rules)->fails());
+        }
+    }
+
+    #[Test]
+    public function it_uses_the_column_bounds_when_a_number_range_contradicts_itself(): void
+    {
+        $number = Field::factory()->create([
+            'type' => FieldTypeEnum::Number,
+            'options' => ['min' => 10, 'max' => 5],
+        ]);
+        $rules = FieldValueRules::for(collect([$number]));
+
+        $this->assertTrue(Validator::make(['fields' => [$number->id => 9]], $rules)->passes());
+    }
+
+    #[Test]
     public function it_asks_for_an_answer_only_where_the_field_says_it_is_required(): void
     {
         $required = Field::factory()->create(['is_required' => true]);

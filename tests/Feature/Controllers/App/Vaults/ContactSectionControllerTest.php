@@ -110,6 +110,58 @@ class ContactSectionControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_saves_a_number_inside_the_range_the_field_configures(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $michael = $this->contact($vault, 'Michael', 'Scott');
+
+        $version = $this->versionWithSections($user, 'Health', ['Ongoing' => 'Rating']);
+        $michael->update(['structure_version_id' => $version->id]);
+        $rating = $this->numberField(Field::query()->where('label', 'Rating')->firstOrFail(), ['min' => 0, 'max' => 5]);
+
+        $this->actingAs($user)
+            ->put(
+                route('contacts.sections.update', [
+                    'vault' => $vault,
+                    'contact' => $michael,
+                    'structureVersionSection' => $this->sectionNamed($version, 'Ongoing'),
+                ]),
+                ['fields' => [$rating->id => 5]],
+            )
+            ->assertSessionHasNoErrors();
+
+        $this->assertEquals('5.000000', FieldValue::query()->where('field_id', $rating->id)->sole()->value_number);
+    }
+
+    #[Test]
+    public function it_refuses_a_number_outside_the_range_the_field_configures(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $michael = $this->contact($vault, 'Michael', 'Scott');
+
+        $version = $this->versionWithSections($user, 'Health', ['Ongoing' => 'Rating']);
+        $michael->update(['structure_version_id' => $version->id]);
+        $rating = $this->numberField(Field::query()->where('label', 'Rating')->firstOrFail(), ['min' => 0, 'max' => 5]);
+        $section = $this->sectionNamed($version, 'Ongoing');
+
+        $this->actingAs($user)
+            ->put(
+                route('contacts.sections.update', ['vault' => $vault, 'contact' => $michael, 'structureVersionSection' => $section]),
+                ['fields' => [$rating->id => 9]],
+            )
+            ->assertRedirect(route('contacts.sections.edit', ['vault' => $vault, 'contact' => $michael, 'structureVersionSection' => $section]))
+            ->assertSessionHasErrors('fields.'.$rating->id);
+
+        $this->assertSame(0, FieldValue::query()->count());
+    }
+
+    #[Test]
     public function it_keeps_every_note_when_a_section_holding_more_than_a_page_is_saved_unchanged(): void
     {
         Queue::fake();
@@ -539,6 +591,16 @@ class ContactSectionControllerTest extends TestCase
         $sectionVersion->update(['status' => VersionStatusEnum::Published]);
 
         return $child;
+    }
+
+    /** @param  array<string, int>  $options */
+    private function numberField(Field $field, array $options): Field
+    {
+        $field->sectionVersion->update(['status' => VersionStatusEnum::Draft]);
+        $field->update(['type' => FieldTypeEnum::Number, 'options' => $options]);
+        $field->sectionVersion->update(['status' => VersionStatusEnum::Published]);
+
+        return $field->refresh();
     }
 
     /** @param  array<string, string>  $sections  the field label, keyed by the section name */

@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\FieldTypeEnum;
 use App\Enums\RepetitionOrderEnum;
 use App\Enums\UserActionEnum;
+use App\Exceptions\NumberRangeIsNotValid;
+use App\Helpers\FieldSettingsCatalogue;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
 use App\Models\Field;
@@ -72,6 +75,13 @@ class UpdateField
         }
 
         Field::refuseKindsItCannotTake($this->field->type, $this->options);
+
+        $storedRange = [$this->field->options['min'] ?? null, $this->field->options['max'] ?? null];
+        $givenRange = [$this->options['min'] ?? null, $this->options['max'] ?? null];
+
+        if ($this->field->type === FieldTypeEnum::Number && $givenRange !== $storedRange && FieldSettingsCatalogue::numberRangeIsInverted($this->options)) {
+            throw NumberRangeIsNotValid::inverted($this->options);
+        }
 
         if ($this->field->type->usesValueList() && $this->valueList === null) {
             throw new InvalidArgumentException('A field that offers choices has to say which list they come from.');

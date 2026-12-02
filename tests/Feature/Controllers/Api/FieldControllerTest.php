@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api;
 
+use App\Enums\FieldTypeEnum;
 use App\Enums\VersionStatusEnum;
 use App\Models\EntityType;
 use App\Models\Field;
@@ -102,6 +103,29 @@ class FieldControllerTest extends TestCase
         $response->assertJsonPath('data.attributes.is_sensitive', true);
         $response->assertJsonPath('data.attributes.is_unique', true);
         $response->assertJsonPath('data.attributes.validation.max', 120);
+    }
+
+    #[Test]
+    public function it_refuses_an_inverted_number_range(): void
+    {
+        Queue::fake();
+        [$user, $template, $row] = $this->placement();
+        $field = Field::factory()->create([
+            'section_version_id' => $row->section_version_id,
+            'type' => FieldTypeEnum::Number,
+            'position' => 1,
+        ]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', $this->url($template, $row)."/fields/{$field->id}", [
+            'options' => ['min' => 10, 'max' => 5],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['options'])
+            ->assertJsonPath('errors.options.0', 'The largest field must be greater than or equal to 10.');
+
+        $this->assertNull($field->refresh()->options);
     }
 
     #[Test]
