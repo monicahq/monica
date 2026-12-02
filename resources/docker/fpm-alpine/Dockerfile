@@ -16,7 +16,8 @@ RUN set -ex; \
         coreutils \
         shadow \
         libstdc++ \
-        libgcc
+        libgcc \
+        libatomic
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY --from=node:26-alpine /usr/local/bin/node /usr/local/bin/node
