@@ -38,6 +38,7 @@ RUN set -ex; \
         libwebp-dev \
         libxml2-dev \
         libzip-dev \
+        lz4-dev \
     ; \
     \
     docker-php-ext-configure intl; \
