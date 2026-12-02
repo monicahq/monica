@@ -124,7 +124,7 @@ class RelationshipTypeController extends Controller
      */
     private function wantedDirection(Request $request, RelationshipType $relationshipType): bool
     {
-        if ($relationshipType->is_system || $relationshipType->relationshipCount() > 0) {
+        if ($relationshipType->is_system || $relationshipType->isInUse()) {
             return $relationshipType->is_symmetric;
         }
 

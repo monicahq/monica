@@ -16,7 +16,7 @@ class RelationshipTypePolicy
             return Response::deny(__('The type came with your account and stays.'));
         }
 
-        if ($relationshipType->relationshipCount() > 0) {
+        if ($relationshipType->isInUse()) {
             return Response::deny(__('Relationships are written with this type, so it stays.'));
         }
 

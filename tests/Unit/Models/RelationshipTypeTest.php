@@ -6,6 +6,7 @@ namespace Tests\Unit\Models;
 
 use App\Enums\RelationshipTypeEnum;
 use App\Models\Account;
+use App\Models\ContactMerge;
 use App\Models\Relationship;
 use App\Models\RelationshipType;
 use App\Models\Vault;
@@ -81,5 +82,24 @@ class RelationshipTypeTest extends TestCase
 
         $this->assertCount(1, $picked);
         $this->assertTrue($offered->is($picked->first()));
+    }
+
+    #[Test]
+    public function a_relationship_in_the_trash_keeps_the_type_in_use_unless_a_merge_dropped_it(): void
+    {
+        $type = RelationshipType::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $type->account_id]);
+        $relationship = Relationship::factory()->create([
+            'account_id' => $type->account_id,
+            'vault_id' => $vault->id,
+            'relationship_type_id' => $type->id,
+            'deleted_at' => now(),
+        ]);
+
+        $this->assertTrue($type->isInUse());
+
+        $relationship->forceFill(['deleted_with_type' => ContactMerge::class, 'deleted_with_id' => 1])->save();
+
+        $this->assertFalse($type->isInUse());
     }
 }
