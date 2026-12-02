@@ -39,7 +39,6 @@
   use App\Helpers\FieldValueFormatter;
   use App\Helpers\FlagState;
   use App\Models\FieldValue;
-  use App\Models\ValueList;
 
   $name ??= "fields[{$field->id}]";
   $id ??= "field-{$field->id}";
@@ -64,11 +63,9 @@
   $chosenCountry = '';
 
   if ($type === FieldTypeEnum::Address) {
-      $favourites = ValueList::query()
-          ->where('account_id', $field->account_id)
-          ->where('key', ValueListEnum::Countries->value)
-          ->first()
-          ?->items
+      $account = $vault?->account ?? $field->account;
+
+      $favourites = $account->countryList?->items
           ->where('is_active', true)
           ->sortBy('position')
           ->values() ?? collect();

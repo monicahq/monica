@@ -6,6 +6,7 @@ namespace App\Models;
 
 use App\Enums\AccessKindEnum;
 use App\Enums\OfferKindEnum;
+use App\Enums\ValueListEnum;
 use App\Enums\VaultColourEnum;
 use App\Helpers\StripeCatalogue;
 use Carbon\CarbonImmutable;
@@ -303,6 +304,17 @@ class Account extends Model
     public function valueLists(): HasMany
     {
         return $this->hasMany(ValueList::class);
+    }
+
+    /**
+     * Get the list of countries every address field offers. Loaded once, it stays on the account,
+     * so a form drawing several addresses reads it a single time.
+     *
+     * @return HasOne<ValueList, $this>
+     */
+    public function countryList(): HasOne
+    {
+        return $this->hasOne(ValueList::class)->where('key', ValueListEnum::Countries->value);
     }
 
     /**

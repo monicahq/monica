@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Vaults;
 
+use App\Enums\CountryEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\NameOrderEnum;
 use App\Enums\ValueListEnum;
@@ -749,6 +750,32 @@ class ContactControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_fills_a_section_in_in_the_same_number_of_queries_however_many_addresses_it_asks_for(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $user->account->features()->active('marketplace');
+        $user->account->features()->active('vcard-export');
+        $user->account->features()->active('groups');
+        $user->account->hasFullAccess();
+
+        $countries = ValueList::factory()->supplied(ValueListEnum::Countries)->create(['account_id' => $user->account_id]);
+        ValueListItem::factory()->supplied(CountryEnum::Canada)->create([
+            'account_id' => $user->account_id,
+            'value_list_id' => $countries->id,
+        ]);
+
+        $few = $this->contactOnAVersionOf($user, $vault, sections: 1, addressFields: 1);
+        $many = $this->contactOnAVersionOf($user, $vault, sections: 1, addressFields: 5);
+
+        $this->assertSame(
+            $this->queriesEditing($user, $vault, $few),
+            $this->queriesEditing($user, $vault, $many),
+            'Offering the countries must not cost a query per address.',
+        );
+    }
+
+    #[Test]
     public function it_reads_a_record_in_the_same_number_of_queries_whatever_its_structure_holds(): void
     {
         Queue::fake();
@@ -812,7 +839,7 @@ class ContactControllerTest extends TestCase
             ->assertSee(route('contacts.partial.update', ['vault' => $vault, 'contact' => $holly]));
     }
 
-    private function contactOnAVersionOf(User $user, Vault $vault, int $sections, int $choiceFields = 0): Contact
+    private function contactOnAVersionOf(User $user, Vault $vault, int $sections, int $choiceFields = 0, int $addressFields = 0): Contact
     {
         $template = Template::factory()->create(['account_id' => $user->account_id]);
         $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
@@ -842,6 +869,14 @@ class ContactControllerTest extends TestCase
                     'type' => FieldTypeEnum::Select,
                     'value_list_id' => $list->id,
                     'position' => $choice + 3,
+                ]);
+            }
+
+            for ($address = 1; $address <= $addressFields; $address++) {
+                Field::factory()->create([
+                    'section_version_id' => $sectionVersion->id,
+                    'type' => FieldTypeEnum::Address,
+                    'position' => $choiceFields + $address + 3,
                 ]);
             }
 
