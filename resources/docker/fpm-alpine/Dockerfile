@@ -20,6 +20,7 @@ RUN set -ex; \
     \
     apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
+        autoconf \
         freetype-dev \
         gmp-dev \
         icu-dev \
@@ -30,6 +31,8 @@ RUN set -ex; \
         libwebp-dev \
         libxml2-dev \
         libzip-dev \
+        lz4-dev \
+        postgresql-dev \
     ; \
     \
     docker-php-ext-configure intl; \
