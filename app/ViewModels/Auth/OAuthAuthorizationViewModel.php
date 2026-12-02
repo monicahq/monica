@@ -12,6 +12,7 @@ use Laravel\Passport\Scope;
 
 class OAuthAuthorizationViewModel extends GuestViewModel
 {
+    /** @param  array<int, Scope>  $scopes */
     public function __construct(
         private readonly Client $client,
         private readonly string $authToken,

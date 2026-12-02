@@ -18,6 +18,7 @@ use App\ViewModels\Vaults\GroupFormViewModel;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -43,7 +44,7 @@ class ContactGroupController extends Controller
             'groups.*' => ['string'],
         ]);
 
-        $uuids = collect($validated['groups'] ?? [])->filter(fn (string $uuid): bool => Str::isUuid($uuid))->all();
+        $uuids = collect(Arr::wrap($validated['groups'] ?? []))->filter(fn (string $uuid): bool => Str::isUuid($uuid))->all();
 
         try {
             new UpdateContactGroups(

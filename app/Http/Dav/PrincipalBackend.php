@@ -51,7 +51,10 @@ class PrincipalBackend implements BackendInterface
         $propPatch->handleRemaining(fn (): bool => false);
     }
 
-    /** @return array<int, string> */
+    /**
+     * @param  array<string, string>  $searchProperties
+     * @return array<int, string>
+     */
     #[Override]
     public function searchPrincipals($prefixPath, array $searchProperties, $test = 'allof'): array
     {
@@ -82,6 +85,7 @@ class PrincipalBackend implements BackendInterface
         return [];
     }
 
+    /** @param  array<int, string>  $members */
     #[Override]
     public function setGroupMemberSet($principal, array $members): void
     {

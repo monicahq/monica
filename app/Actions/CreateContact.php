@@ -36,6 +36,7 @@ class CreateContact
 
     private StructureVersion $version;
 
+    /** @param  array<int, array<string, mixed>>|null  $nameRepresentations */
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,

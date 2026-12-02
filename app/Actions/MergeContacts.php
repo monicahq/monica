@@ -106,6 +106,7 @@ class MergeContacts
         return $this->merge;
     }
 
+    /** @param  array{fingerprint: string}  $preview */
     private function guardTheState(array $preview): void
     {
         if ($this->fingerprint === null) {
@@ -117,7 +118,10 @@ class MergeContacts
         }
     }
 
-    /** @return array<string, string> */
+    /**
+     * @param  array{conflicts: list<array{field_key: string, row: int|null}>, collisions: list<array{field_key: string, row: int}>}  $preview
+     * @return array<string, string>
+     */
     private function decisions(array $preview): array
     {
         $asked = [];
@@ -168,6 +172,7 @@ class MergeContacts
         return $given;
     }
 
+    /** @param  array<string, string>  $decisions */
     private function takeTheAvatar(array $decisions): void
     {
         $wanted = $decisions[$this->key(PreviewContactMerge::AVATAR_KEY, null)] ?? null;
@@ -221,6 +226,7 @@ class MergeContacts
         $this->kept->save();
     }
 
+    /** @param  array<string, string>  $decisions */
     private function takeTheValues(array $decisions): void
     {
         $carried = $this->fieldsTheSurvivorCarries();
@@ -263,6 +269,7 @@ class MergeContacts
         }
     }
 
+    /** @param  array<string, string>  $decisions */
     private function takeTheRows(array $decisions): void
     {
         $moving = $this->absorbed->fieldValueRows()

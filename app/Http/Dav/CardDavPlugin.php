@@ -50,7 +50,7 @@ class CardDavPlugin extends Plugin
      * @param  bool  $modified
      */
     #[Override]
-    protected function validateVCard(&$data, &$modified)
+    protected function validateVCard(&$data, &$modified): void
     {
         if (is_resource($data)) {
             $data = (string) stream_get_contents($data);

@@ -60,6 +60,7 @@ class AddressBookBackend implements BackendInterface, SyncSupport
         $propPatch->handleRemaining(fn (): bool => false);
     }
 
+    /** @param  array<string, mixed>  $properties */
     #[Override]
     public function createAddressBook($principalUri, $url, array $properties): void
     {
@@ -104,7 +105,10 @@ class AddressBookBackend implements BackendInterface, SyncSupport
         return $this->groupRow($group, withCard: true);
     }
 
-    /** @return array<int, array<string, mixed>> */
+    /**
+     * @param  array<int, string>  $uris
+     * @return array<int, array<string, mixed>>
+     */
     #[Override]
     public function getMultipleCards($addressBookId, array $uris): array
     {
