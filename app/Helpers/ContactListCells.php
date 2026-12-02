@@ -91,6 +91,8 @@ class ContactListCells
                 fn (FieldValue $a, FieldValue $b): int => $a->id <=> $b->id,
             ]);
 
+        FieldValue::loadChosenItems($fieldValues);
+
         foreach ($fieldValues as $value) {
             $written = $formatter->format($value);
 

@@ -4,49 +4,74 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Exceptions\AccountDeletionFailed;
 use App\Exceptions\ProviderUnreachable;
 use App\Models\Account;
 use App\Models\AccountExport;
 use App\Models\AccountImport;
+use App\Models\File;
 use App\Models\SupportAttachment;
 use App\Models\User;
 use Exception;
 use Illuminate\Contracts\Filesystem\Filesystem;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
+use RuntimeException;
+use Stripe\Subscription as StripeSubscription;
+use Throwable;
 
 /**
- * Delete an account and everything under it, the export and import files on disk included.
+ * Delete an account and everything under it, every file it wrote on any disk included. The person
+ * owning it, and an administrator, both delete through here, so neither leaves behind what the other
+ * removes.
  *
- * A subscription is stopped at Stripe first, and the deletion is refused outright when Stripe does
- * not answer: deleting anyway would leave somebody being charged with no account to show them what
- * for. The period already paid for is not refunded, and the deletion warning says so.
+ * Every subscription Stripe still holds open is stopped there first, an unpaid or incomplete one
+ * included, and the deletion is refused outright when Stripe does not answer: deleting anyway would
+ * leave somebody being charged with no account to show them what for. The period already paid for is
+ * not refunded, and the deletion warning says so. Stripe cannot be rolled back, so a subscription
+ * stopped before a failed deletion stays stopped, and the next attempt finds it so.
+ *
+ * Everything in the database goes in one transaction, and the files on disk only after it has
+ * committed, so a failed deletion changes nothing. The records that point at a template version, a
+ * contact, an entity or a published listing version, and that the database refuses to orphan, are
+ * removed first and in this order, because the cascade from the account removes both sides of those
+ * links in an order MySQL does not promise.
  */
 class DestroyAccount
 {
+    private ?User $user;
+
     public function __construct(
-        private readonly User $user,
         private readonly Account $account,
     ) {}
 
     public function execute(): void
     {
-        $this->validate();
+        $this->user = $this->account->userIncludingDeleted;
+
         $this->stopTheSubscription();
-        $this->destroyPhoto();
-        $this->destroyApiKeys();
-        $this->forgetFlags();
-        $this->destroyTransferFiles();
-        $this->destroySupportFiles();
+
+        $directories = $this->directoriesHoldingFiles();
+
         $this->destroy();
+
+        $this->removeFiles($directories);
     }
 
     private function stopTheSubscription(): void
     {
         $subscription = $this->account->subscription();
 
-        if ($subscription?->valid() !== true) {
+        if ($subscription === null) {
+            return;
+        }
+
+        if ($subscription->ended()) {
+            return;
+        }
+
+        if (in_array($subscription->stripe_status, [StripeSubscription::STATUS_CANCELED, StripeSubscription::STATUS_INCOMPLETE_EXPIRED], true)) {
             return;
         }
 
@@ -57,62 +82,88 @@ class DestroyAccount
         }
     }
 
-    private function validate(): void
+    /** @return list<array{disk: string, directory: string}> */
+    private function directoriesHoldingFiles(): array
     {
-        if ($this->user->account_id !== $this->account->id) {
-            throw new ModelNotFoundException('Account not found');
-        }
-    }
-
-    private function destroyPhoto(): void
-    {
-        if (! $this->user->hasPhoto()) {
-            return;
-        }
-
-        foreach (User::photoPixelSizes() as $pixels) {
-            $this->disk()->delete($this->user->photoVariantPath($pixels));
-        }
-    }
-
-    private function destroyApiKeys(): void
-    {
-        $this->user->tokens()->delete();
-    }
-
-    private function forgetFlags(): void
-    {
-        Feature::for($this->account)->forget(Feature::stored());
-    }
-
-    private function destroyTransferFiles(): void
-    {
-        $disks = AccountExport::query()
+        $accountDisks = File::query()
             ->where('account_id', $this->account->id)
             ->pluck('disk')
+            ->merge(AccountExport::query()->where('account_id', $this->account->id)->pluck('disk'))
             ->merge(AccountImport::query()->where('account_id', $this->account->id)->pluck('disk'))
             ->unique();
 
-        foreach ($disks as $disk) {
-            Storage::disk($disk)->deleteDirectory($this->account->transfersDirectory());
-        }
-    }
-
-    private function destroySupportFiles(): void
-    {
-        $disks = SupportAttachment::query()
+        $supportDisks = SupportAttachment::query()
             ->where('account_id', $this->account->id)
             ->distinct()
             ->pluck('disk');
 
-        foreach ($disks as $disk) {
-            Storage::disk($disk)->deleteDirectory(SupportAttachment::directoryFor($this->account->id));
+        $directories = [];
+
+        foreach ($accountDisks as $disk) {
+            $directories[] = ['disk' => (string) $disk, 'directory' => File::directoryFor($this->account->id, null)];
         }
+
+        foreach ($supportDisks as $disk) {
+            $directories[] = ['disk' => (string) $disk, 'directory' => SupportAttachment::directoryFor($this->account->id)];
+        }
+
+        return $directories;
     }
 
     private function destroy(): void
     {
-        $this->account->delete();
+        try {
+            DB::transaction(function (): void {
+                DB::table('marketplace_installations')
+                    ->whereIn('marketplace_listing_id', DB::table('marketplace_listings')->where('account_id', $this->account->id)->select('id'))
+                    ->delete();
+
+                foreach (['field_values', 'vault_default_templates', 'record_snapshots', 'contacts', 'entities'] as $table) {
+                    DB::table($table)->where('account_id', $this->account->id)->delete();
+                }
+
+                $this->user?->tokens()->delete();
+                $this->destroySessions();
+                Feature::for($this->account)->forget(Feature::stored());
+
+                $this->account->delete();
+            });
+        } catch (Throwable $exception) {
+            report($exception);
+
+            throw new AccountDeletionFailed(__('Something went wrong, so nothing was deleted. Please try again in a moment.'), 0, $exception);
+        }
+    }
+
+    private function destroySessions(): void
+    {
+        if ($this->user === null || config('session.driver') !== 'database') {
+            return;
+        }
+
+        DB::table((string) config('session.table'))->where('user_id', $this->user->id)->delete();
+    }
+
+    /** @param  list<array{disk: string, directory: string}>  $directories */
+    private function removeFiles(array $directories): void
+    {
+        try {
+            if ($this->user?->hasPhoto() === true) {
+                foreach (User::photoPixelSizes() as $pixels) {
+                    $this->disk()->delete($this->user->photoVariantPath($pixels));
+                }
+            }
+        } catch (Throwable $exception) {
+            report(new RuntimeException("The photo of the deleted account {$this->account->id} could not be removed from the disk.", 0, $exception));
+        }
+
+        foreach ($directories as $directory) {
+            try {
+                Storage::disk($directory['disk'])->deleteDirectory($directory['directory']);
+            } catch (Throwable $exception) {
+                report(new RuntimeException("The files of the deleted account {$this->account->id} could not be removed from the disk {$directory['disk']}.", 0, $exception));
+            }
+        }
     }
 
     private function disk(): Filesystem

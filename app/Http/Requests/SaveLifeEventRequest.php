@@ -36,6 +36,7 @@ class SaveLifeEventRequest extends FormRequest
             'narrative' => ['nullable', 'string', 'max:65535'],
             'location' => ['nullable', 'string', 'max:255'],
             'duration_in_minutes' => ['nullable', 'integer', 'min:1', 'max:'.Duration::LONGEST_IN_MINUTES],
+            'user_was_there' => ['nullable', 'boolean'],
         ];
 
         if (! $this->route('lifeEvent') instanceof LifeEvent) {

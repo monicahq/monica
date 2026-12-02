@@ -66,6 +66,7 @@ use App\Models\McpCall;
 use App\Models\Notification;
 use App\Models\NotificationChannel;
 use App\Models\NotificationPreference;
+use App\Models\OAuthConnection;
 use App\Models\Payment;
 use App\Models\Possession;
 use App\Models\PossessionCondition;
@@ -113,6 +114,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
 use Laravel\Sanctum\Sanctum;
 use Laravel\Scout\EngineManager;
@@ -622,6 +624,24 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('DELETE', "/api/v1/api-keys/{$key->accessToken->id}");
             }),
 
+            'oauth-connections-index' => $this->asSomebody(function (User $user): TestResponse {
+                OAuthConnection::factory()->create(['user_id' => $user->id]);
+
+                return $this->json('GET', '/api/v1/oauth-connections');
+            }),
+
+            'oauth-connections-show' => $this->asSomebody(function (User $user): TestResponse {
+                $connection = OAuthConnection::factory()->create(['user_id' => $user->id]);
+
+                return $this->json('GET', "/api/v1/oauth-connections/{$connection->id}");
+            }),
+
+            'oauth-connections-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $connection = OAuthConnection::factory()->create(['user_id' => $user->id]);
+
+                return $this->json('DELETE', "/api/v1/oauth-connections/{$connection->id}");
+            }),
+
             'logs-index' => $this->asSomebody(function (User $user): TestResponse {
                 $this->aLog($user);
 
@@ -739,13 +759,14 @@ class ApiDocsReturnFieldsTest extends TestCase
             }),
 
             'vaults-index' => $this->asSomebody(function (User $user): TestResponse {
-                Vault::factory()->create(['account_id' => $user->account_id]);
+                $this->aFaceWithAPicture(Vault::factory()->create(['account_id' => $user->account_id]));
 
                 return $this->json('GET', '/api/v1/vaults');
             }),
 
             'vaults-show' => $this->asSomebody(function (User $user): TestResponse {
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $this->aFaceWithAPicture($vault);
 
                 return $this->json('GET', "/api/v1/vaults/{$vault->uuid}");
             }),
@@ -760,6 +781,7 @@ class ApiDocsReturnFieldsTest extends TestCase
 
             'vaults-update' => $this->asSomebody(function (User $user): TestResponse {
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $this->aFaceWithAPicture($vault);
 
                 return $this->json('PUT', "/api/v1/vaults/{$vault->uuid}", [
                     'name' => 'Scranton',
@@ -2212,7 +2234,7 @@ class ApiDocsReturnFieldsTest extends TestCase
                 $me = Contact::factory()->me()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
                 $todd = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
 
-                return $this->json('DELETE', "/api/v1/vaults/{$vault->uuid}/contacts", ['contacts' => [$todd->uuid, $me->uuid]]);
+                return $this->json('DELETE', "/api/v1/vaults/{$vault->uuid}/contacts", ['contacts' => [$todd->uuid, $me->uuid, (string) Str::uuid()]]);
             }),
 
             'contact-list-columns-show' => $this->asSomebody(function (User $user): TestResponse {
@@ -3432,6 +3454,17 @@ class ApiDocsReturnFieldsTest extends TestCase
         $field->update(['value_list_id' => $list->id]);
 
         return [$version, $field->refresh()];
+    }
+
+    private function aFaceWithAPicture(Vault $vault): void
+    {
+        Contact::factory()->create([
+            'vault_id' => $vault->id,
+            'avatar_file_id' => File::factory()->image()->used()->create([
+                'account_id' => $vault->account_id,
+                'vault_id' => $vault->id,
+            ])->id,
+        ]);
     }
 
     private function asSomebody(callable $call): TestResponse

@@ -90,6 +90,7 @@ class MaterializedDatabaseEngine extends DatabaseEngine
      * sensitive value is kept out of reach of a caller who may not read it.
      *
      * @param  EloquentBuilder<Contact|Entity|LifeEvent>  $query
+     * @param  Builder<Contact|Entity|LifeEvent>  $builder
      * @param  array<int, string>  $columns
      * @param  array<int, string>  $prefixColumns
      * @param  array<int, string>  $fullTextColumns

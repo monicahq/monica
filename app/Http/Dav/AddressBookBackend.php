@@ -39,14 +39,17 @@ class AddressBookBackend implements BackendInterface, SyncSupport
     #[Override]
     public function getAddressBooksForUser($principalUri): array
     {
-        return $this->vaults()
+        $vaults = $this->vaults();
+        $tokens = CollectionChanges::tokensOf($vaults->pluck('id')->all(), $this->servesGroups());
+
+        return $vaults
             ->map(fn (Vault $vault): array => [
                 'id' => $vault->id,
                 'uri' => $vault->uuid,
                 'principaluri' => $principalUri,
                 '{DAV:}displayname' => $vault->name,
-                '{http://calendarserver.org/ns/}getctag' => $this->changesIn($vault)->token(),
-                '{http://sabredav.org/ns}sync-token' => $this->changesIn($vault)->token(),
+                '{http://calendarserver.org/ns/}getctag' => $tokens[$vault->id],
+                '{http://sabredav.org/ns}sync-token' => $tokens[$vault->id],
             ])
             ->all();
     }
@@ -57,6 +60,7 @@ class AddressBookBackend implements BackendInterface, SyncSupport
         $propPatch->handleRemaining(fn (): bool => false);
     }
 
+    /** @param  array<string, mixed>  $properties */
     #[Override]
     public function createAddressBook($principalUri, $url, array $properties): void
     {
@@ -101,7 +105,10 @@ class AddressBookBackend implements BackendInterface, SyncSupport
         return $this->groupRow($group, withCard: true);
     }
 
-    /** @return array<int, array<string, mixed>> */
+    /**
+     * @param  array<int, string>  $uris
+     * @return array<int, array<string, mixed>>
+     */
     #[Override]
     public function getMultipleCards($addressBookId, array $uris): array
     {
@@ -320,7 +327,7 @@ class AddressBookBackend implements BackendInterface, SyncSupport
             'id' => $group->id,
             'uri' => $this->uriOfGroup($group),
             'lastmodified' => $group->updated_at?->getTimestamp(),
-            'etag' => '"'.md5($card).'"',
+            'etag' => '"'.hash('sha256', $card).'"',
         ];
 
         if ($withCard) {
@@ -351,7 +358,7 @@ class AddressBookBackend implements BackendInterface, SyncSupport
 
     private function etagOf(Contact $contact): string
     {
-        return '"'.md5(implode('|', [
+        return '"'.hash('sha256', implode('|', [
             (string) $contact->updated_at?->getTimestamp(),
             app()->getLocale(),
             $this->reachesSensitiveFields ? 'sensitive' : 'plain',

@@ -11,7 +11,7 @@
   @var \Illuminate\View\ComponentSlot|null $footer
 --}}
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Helpers\AvailableLocales::direction(app()->getLocale()) }}">
   <head>
     @include('partials.meta', ['title' => $title ?? null])
 
@@ -21,8 +21,7 @@
   <body class="bg-page font-sans text-body antialiased">
     <div
       x-data="{ navOpen: false }"
-      @keydown.escape.window="navOpen = false"
-      @class(['grid h-dvh grid-cols-1 overflow-hidden print:block print:h-auto print:overflow-visible', 'lg:grid-cols-[248px_minmax(0,1fr)]' => isset($sidebar)])
+      @class(['grid h-dvh grid-cols-1 grid-rows-1 overflow-hidden print:block print:h-auto print:overflow-visible', 'lg:grid-cols-[248px_minmax(0,1fr)]' => isset($sidebar)])
     >
       @isset($sidebar)
         {{ $sidebar }}
@@ -34,16 +33,16 @@
         x-bind:class="navOpen && 'max-lg:overflow-hidden'"
         @class(['relative min-w-0 overflow-y-auto print:overflow-visible', 'flex flex-col' => isset($footer)])
       >
-        <header class="flex h-14 shrink-0 items-center gap-2 sm:gap-3.5 border-b border-topbar-hairline bg-topbar px-4 sm:px-6 print:hidden">
+        <header class="flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-x-3.5 border-b border-topbar-hairline bg-topbar px-4 pt-2.5 pb-3 sm:px-6 lg:h-14 lg:flex-nowrap lg:py-0 print:hidden">
           <x-menu-button />
 
           @isset($breadcrumb)
-            <div class="-m-1 min-w-0 overflow-hidden p-1">
+            <div class="-m-1 min-w-0 overflow-hidden p-1 max-lg:order-last max-lg:basis-full">
               {{ $breadcrumb }}
             </div>
           @endisset
 
-          <div class="ml-auto flex shrink-0 items-center gap-1 sm:gap-2.5">
+          <div class="ms-auto flex shrink-0 items-center gap-1 sm:gap-2.5">
             @if ($searchVault !== null)
               <form method="get" action="{{ route('search.index', $searchVault) }}" role="search" class="hidden md:block">
                 <label for="shell-search" class="sr-only">{{ __('Search this vault') }}</label>
@@ -57,7 +56,7 @@
               </form>
 
               <a
-                href="{{ route('search.index', $searchVault) }}"
+                href="{{ route('search.index', $searchVault) }}#query"
                 data-turbo="true"
                 aria-label="{{ __('Search this vault') }}"
                 class="flex size-9 items-center justify-center rounded-md text-muted hover:bg-hover hover:text-ink focus-ring md:hidden"

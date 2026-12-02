@@ -1,0 +1,40 @@
+name: Import gpg key
+description: Import GPG key for signing releases
+
+inputs:
+  GPG_KEY:
+    description: GPG key to import
+    required: true
+    type: string
+
+outputs:
+  fingerprint:
+    description: The fingerprint of the imported GPG key
+    value: ${{ steps.get-fingerprint.outputs.result }}
+
+runs:
+  using: composite
+  steps:
+    - name: Import key
+      run: echo -e "$GPG_KEY" | gpg --batch --yes --import -
+      shell: bash
+      env:
+        GPG_KEY: ${{ inputs.GPG_KEY }}
+
+    - name: Get fingerprint of imported key
+      shell: bash
+      id: get-fingerprint
+      run: |
+        # get fingerprint of imported key
+        GPG_FINGERPRINT=$(gpg --list-keys --with-colons | awk -F: '/^fpr:/ {print $10; exit}')
+        echo "result=$GPG_FINGERPRINT" | tee -a $GITHUB_OUTPUT
+
+    - uses: xeger/post-step-action@dd56ca8a8e44c9f4e07d6ba4d2f7c00c4156eb79 # v1.0.0
+      with:
+        post: |
+          # Delete imported GPG key
+          echo "Remove $GPG_FINGERPRINT from keyring"
+          gpg --batch --yes --delete-secret-keys "$GPG_FINGERPRINT"
+          gpg --batch --yes --delete-keys "$GPG_FINGERPRINT"
+      env:
+        GPG_FINGERPRINT: ${{ steps.get-fingerprint.outputs.result }}

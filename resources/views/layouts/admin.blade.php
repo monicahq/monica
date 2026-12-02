@@ -61,7 +61,7 @@
   }
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Helpers\AvailableLocales::direction(app()->getLocale()) }}">
   <head>
     @include('partials.meta', ['title' => $title ?? null])
 
@@ -69,10 +69,7 @@
   </head>
 
   <body class="bg-page font-sans text-body antialiased">
-    <div
-      x-data="{ navOpen: false }"
-      @keydown.escape.window="navOpen = false"
-    >
+    <div x-data="{ navOpen: false }">
       <header class="print:hidden bg-admin-bar text-on-admin-bar">
         <div aria-hidden="true" class="h-2 bg-[repeating-linear-gradient(-45deg,var(--admin-signal)_0_10px,var(--admin-bar)_10px_20px)]"></div>
 
@@ -90,7 +87,7 @@
             <x-badge tone="signal" class="shrink-0 tracking-caption uppercase max-sm:hidden">{{ __('Instance') }}</x-badge>
           </div>
 
-          <div class="ml-auto flex items-center gap-2">
+          <div class="ms-auto flex items-center gap-2">
             <a
               href="{{ route('home.index') }}"
               data-turbo="true"

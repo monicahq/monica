@@ -64,7 +64,7 @@ resources/views/app/vaults/settings.blade.php         + tabs; settings/_tabs, se
 resources/views/... delete confirmations of the nine kinds   copy names the trash (FR-014)
 resources/docs/api/43-trash.php                       new; entity deletion added to its page
 config/monica.php                                     trash_retention_in_days
-database/migrations/                                  2026_11_25_000004 to 000010, one table per migration (data-model.md)
+database/migrations/                                  2026_12_02_000000 to 000006, one table per migration (data-model.md)
 tests/ mirroring each of the above
 ```
 

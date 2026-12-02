@@ -3,6 +3,7 @@
   @var string|null $title
   @var string|null $description
   @var string|null $confirm
+  @var string $confirmVariant
   @var string|null $cancel
   @var string $method
   @var string $action
@@ -12,18 +13,19 @@
   'title' => null,
   'description' => null,
   'confirm' => null,
+  'confirmVariant' => 'primary',
   'cancel' => null,
   'method' => 'post',
   'action' => '',
   'open' => false,
 ])
 
-<div x-data="{ open: {{ $open ? 'true' : 'false' }} }" @keydown.escape.window="open = false" class="contents">
+<div x-data="{ open: {{ $open ? 'true' : 'false' }} }" class="contents">
   {{ $trigger }}
 
   <template x-teleport="body">
     <div x-cloak x-show="open" class="fixed print:hidden inset-0 z-70 flex items-end justify-center p-4 sm:items-center">
-      <div x-show="open" x-transition.opacity.duration.170ms @click="open = false" class="absolute inset-0 bg-scrim" aria-hidden="true"></div>
+      <div x-show="open" x-transition.opacity.duration.170ms @click="open = false" @keydown.escape.window="open = false" class="absolute inset-0 bg-scrim" aria-hidden="true"></div>
 
       <div
         x-show="open"
@@ -57,7 +59,7 @@
           <div class="flex flex-col-reverse gap-3 border-t border-hairline bg-sunken px-5 py-3.5 sm:flex-row sm:justify-end">
             <x-button.secondary size="small" type="button" @click="open = false">{{ $cancel ?? __('Cancel') }}</x-button.secondary>
 
-            <x-button size="small">{{ $confirm ?? __('Save') }}</x-button>
+            <x-button size="small" :variant="$confirmVariant">{{ $confirm ?? __('Save') }}</x-button>
           </div>
         </x-form>
       </div>

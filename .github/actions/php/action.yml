@@ -3,12 +3,12 @@ description: Install PHP and dependencies with Composer
 
 inputs:
   php-version:
-    description: 'PHP version to setup'
+    description: PHP version to setup
     required: true
     type: string
     default: '8.5'
   connection:
-    description: 'Database connection to setup'
+    description: Database connection to setup
     required: false
     type: string
     default: 'sqlite'
@@ -17,10 +17,15 @@ inputs:
       - mysql
       - pgsql
   coverage:
-    description: 'Enable code coverage'
+    description: Enable code coverage
     required: false
     type: boolean
     default: false
+  option:
+    description: Option to pass to composer install command
+    required: false
+    type: string
+    default: ''
 
 runs:
   using: composite
@@ -30,8 +35,8 @@ runs:
       with:
         php-version: ${{ inputs.php-version }}
         extensions: mbstring, dom, fileinfo, ${{ inputs.connection }}
-        coverage: ${{ inputs.coverage && 'pcov' || 'none' }}
-        ini-values: ${{ inputs.coverage && format('pcov.directory={0}, pcov.exclude="~vendor~"', github.workspace) || '' }}
+        coverage: ${{ case(inputs.coverage == 'true', 'pcov', 'none') }}
+        ini-values: ${{ case(inputs.coverage == 'true', format('pcov.directory={0}, pcov.exclude="~vendor~"', github.workspace), '') }}
 
     - name: Check PHP Version
       shell: bash
@@ -70,5 +75,4 @@ runs:
 
     - name: Install composer dependencies
       shell: bash
-      run: composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader
-
+      run: composer install --no-progress --no-interaction --prefer-dist --optimize-autoloader ${{ inputs.option }}

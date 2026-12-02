@@ -10,6 +10,7 @@ use App\Models\StructureVersionPage;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\ValueList;
+use Illuminate\Support\Arr;
 
 class ImportFileViewModel
 {
@@ -228,7 +229,7 @@ class ImportFileViewModel
         }
 
         $sections = $this->checked['format'] === 'template'
-            ? collect($this->checked['template']['pages'])->flatMap(fn (array $page): array => array_column($page['sections'], 'section'))->all()
+            ? collect(Arr::array($this->checked, 'template.pages'))->flatMap(fn (array $page): array => array_column($page['sections'], 'section'))->all()
             : [$this->checked['section']];
 
         foreach ($sections as $section) {

@@ -41,6 +41,7 @@ class LifeEventFactory extends Factory
             'created_from' => LifeEventSourceEnum::Contact,
             'created_by_user_id' => null,
             'participant_count' => 0,
+            'user_was_there' => true,
         ];
     }
 }

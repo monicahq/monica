@@ -27,6 +27,11 @@ class CreateField
 {
     private Field $field;
 
+    /**
+     * @param  array<array-key, mixed>|null  $defaultValue
+     * @param  array<string, mixed>|null  $options
+     * @param  array<string, mixed>|null  $validation
+     */
     public function __construct(
         private readonly User $user,
         private readonly SectionVersion $sectionVersion,
@@ -123,9 +128,8 @@ class CreateField
             ->where('parent_field_id', $this->parent?->id)
             ->pluck('position');
 
-        $this->field = Field::query()->create([
+        $this->field = $this->sectionVersion->fields()->create([
             'account_id' => $this->sectionVersion->account_id,
-            'section_version_id' => $this->sectionVersion->id,
             'type' => $this->type,
             'key' => $this->key(),
             'label' => $this->label,

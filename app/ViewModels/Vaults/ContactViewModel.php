@@ -816,7 +816,21 @@ class ContactViewModel
             vault: $this->vault,
             contact: $this->contact,
             field: $field,
+            total: $this->rowCounts()[$field->id] ?? 0,
         );
+    }
+
+    /** @return array<int, int> */
+    private function rowCounts(): array
+    {
+        return once(fn (): array => $this->contact
+            ->fieldValueRows()
+            ->toBase()
+            ->groupBy('field_id')
+            ->selectRaw('field_id, count(*) as total')
+            ->pluck('total', 'field_id')
+            ->map(fn (mixed $total): int => (int) $total)
+            ->all());
     }
 
     private function reminderFor(Field $field): ?ContactReminderBlock

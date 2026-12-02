@@ -50,6 +50,7 @@ class UpdateLifeEvent extends Tool
             'narrative' => $schema->string()->nullable()->description('What happened.'),
             'location' => $schema->string()->nullable()->description('Where it happened.'),
             'duration_in_minutes' => $schema->integer()->nullable()->description('How long it lasted, in minutes.'),
+            'user_was_there' => $schema->boolean()->description('Whether the person you are working for was there. A life event counts towards Last in touch only when they were and its type says so.'),
             'fields' => $schema->object()->nullable()->description('Custom field values, keyed by the field id get-life-event gives. A repeating group takes a list of repetitions, each as {id, values}: the id is the row get-life-event gives, and the values are keyed by the ids of the fields inside the group.'),
         ];
     }

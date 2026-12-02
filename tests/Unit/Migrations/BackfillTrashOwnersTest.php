@@ -49,6 +49,6 @@ class BackfillTrashOwnersTest extends TestCase
 
     private function migration(): Migration
     {
-        return require database_path('migrations/2026_11_25_000010_backfill_trash_owners.php');
+        return require database_path('migrations/2026_12_02_000006_backfill_trash_owners.php');
     }
 }

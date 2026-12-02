@@ -15,6 +15,7 @@ use App\Models\Contact;
 use App\Models\ContactMerge;
 use App\Models\ContactNameRepresentation;
 use App\Models\FieldValue;
+use App\Models\FieldValueRow;
 use App\Models\Group;
 use App\Models\GroupMember;
 use App\Models\LifeEventParticipant;
@@ -105,6 +106,7 @@ class MergeContacts
         return $this->merge;
     }
 
+    /** @param  array{fingerprint: string}  $preview */
     private function guardTheState(array $preview): void
     {
         if ($this->fingerprint === null) {
@@ -116,7 +118,10 @@ class MergeContacts
         }
     }
 
-    /** @return array<string, string> */
+    /**
+     * @param  array{conflicts: list<array{field_key: string, row: int|null}>, collisions: list<array{field_key: string, row: int}>}  $preview
+     * @return array<string, string>
+     */
     private function decisions(array $preview): array
     {
         $asked = [];
@@ -167,6 +172,7 @@ class MergeContacts
         return $given;
     }
 
+    /** @param  array<string, string>  $decisions */
     private function takeTheAvatar(array $decisions): void
     {
         $wanted = $decisions[$this->key(PreviewContactMerge::AVATAR_KEY, null)] ?? null;
@@ -220,6 +226,7 @@ class MergeContacts
         $this->kept->save();
     }
 
+    /** @param  array<string, string>  $decisions */
     private function takeTheValues(array $decisions): void
     {
         $carried = $this->fieldsTheSurvivorCarries();
@@ -262,22 +269,23 @@ class MergeContacts
         }
     }
 
+    /** @param  array<string, string>  $decisions */
     private function takeTheRows(array $decisions): void
     {
-        $rows = $this->absorbed->fieldValueRows()->with('field')->get();
+        $moving = $this->absorbed->fieldValueRows()
+            ->with('field')
+            ->get()
+            ->reject(fn (FieldValueRow $row): bool => ($decisions[$this->key($row->field->key, $row->id)] ?? 'both') === 'kept');
 
-        foreach ($rows as $row) {
-            if (($decisions[$this->key($row->field->key, $row->id)] ?? 'both') === 'kept') {
-                continue;
-            }
+        if ($moving->isEmpty()) {
+            return;
+        }
 
-            $row->valuable_id = $this->kept->id;
-            $row->save();
+        FieldValueRow::query()->whereKey($moving->modelKeys())->update(['valuable_id' => $this->kept->id]);
+        FieldValue::query()->whereIn('field_value_row_id', $moving->modelKeys())->update(['valuable_id' => $this->kept->id]);
+        $this->kept->touch();
 
-            FieldValue::query()
-                ->where('field_value_row_id', $row->id)
-                ->update(['valuable_id' => $this->kept->id]);
-
+        foreach ($moving as $row) {
             $this->ledger[] = ['kind' => 'row_moved', 'id' => $row->id, 'from' => $this->absorbed->id];
         }
     }

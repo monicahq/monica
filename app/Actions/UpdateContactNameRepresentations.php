@@ -35,6 +35,7 @@ class UpdateContactNameRepresentations
     /** @var array<string, array<string, string|null>> */
     private array $changes = [];
 
+    /** @param  array<int, array<string, mixed>>  $nameRepresentations */
     public function __construct(
         private readonly User $user,
         private readonly Contact $contact,

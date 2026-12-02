@@ -6,7 +6,7 @@
 @foreach ($viewModel->groups() as $group)
   @if ($group['label'] !== null)
     <tr>
-      <th scope="colgroup" colspan="{{ $width }}" class="px-4 pt-4 pb-1.5 text-left font-normal">
+      <th scope="colgroup" colspan="{{ $width }}" class="px-4 pt-4 pb-1.5 text-start font-normal">
         <span class="flex items-center gap-2">
           <x-caption>{{ $group['label'] }}</x-caption>
           <span class="text-xs text-muted">{{ $group['count'] }}</span>
@@ -17,11 +17,11 @@
 
   @foreach ($group['people'] as $person)
     <tr
-      class="relative border-t border-hairline transition-colors duration-(--duration-fast) ease-out hover:bg-hover"
+      class="cursor-pointer border-t border-hairline transition-colors duration-(--duration-fast) ease-out hover:bg-hover"
       :class="isSelected('{{ $person['uuid'] }}') && 'bg-hover'"
       @click="rowClick($event, '{{ $person['uuid'] }}')"
     >
-      <td class="w-11 py-2.75 pl-4">
+      <td class="w-11 py-2.75 ps-4">
         <x-selection-checkbox
           :label="__('Select :name', ['name' => $person['name']])"
           data-contact-uuid="{{ $person['uuid'] }}"
@@ -34,7 +34,7 @@
         <span class="flex min-w-0 items-center gap-3">
           <x-contact-avatar :name="$person['name']" :url="$person['avatarUrl']" :size="32" />
 
-          <a href="{{ $person['url'] }}" data-turbo="true" class="truncate text-base font-semibold text-ink no-underline after:absolute after:inset-0 focus-ring-inset">{{ $person['name'] }}</a>
+          <a href="{{ $person['url'] }}" data-turbo="true" class="truncate text-base font-semibold text-ink no-underline focus-ring-inset" dir="auto">{{ $person['name'] }}</a>
 
           @if ($person['showsStar'])
             <span class="flex shrink-0 text-ink-soft">
@@ -55,7 +55,7 @@
           @else
             <div x-data="{ open: false }" class="flex min-w-0 flex-col gap-1">
               <span class="flex min-w-0 items-center gap-1.5">
-                <span class="truncate text-body">{{ $cell['values'][0] }}</span>
+                <span class="truncate text-body" dir="{{ preg_match('/^[+\d(]/', $cell['values'][0]) === 1 ? 'ltr' : 'auto' }}">{{ $cell['values'][0] }}</span>
 
                 @if ($cell['moreLabel'] !== null)
                   <button
@@ -64,7 +64,7 @@
                     :aria-expanded="open.toString()"
                     aria-expanded="false"
                     aria-label="{{ $cell['moreLabel'] }}"
-                    class="relative z-10 flex-none cursor-pointer rounded-xs bg-card px-1.5 text-xs text-body focus-ring"
+                    class="flex-none cursor-pointer rounded-xs bg-card px-1.5 text-xs text-body focus-ring"
                   >+{{ count($cell['values']) - 1 }}</button>
                 @endif
               </span>
@@ -72,7 +72,7 @@
               @if ($cell['moreLabel'] !== null)
                 <span x-show="open" x-cloak class="flex flex-col gap-1">
                   @foreach (array_slice($cell['values'], 1) as $value)
-                    <span class="truncate text-body">{{ $value }}</span>
+                    <span class="truncate text-body" dir="{{ preg_match('/^[+\d(]/', $value) === 1 ? 'ltr' : 'auto' }}">{{ $value }}</span>
                   @endforeach
                 </span>
               @endif

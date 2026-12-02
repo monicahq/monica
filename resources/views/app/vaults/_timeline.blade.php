@@ -26,7 +26,7 @@
         x-on:record-chosen="$nextTick(() => $el.requestSubmit())"
         class="flex flex-col gap-2"
       >
-        <div class="grid grid-cols-[repeat(auto-fit,minmax(11.25rem,1fr))] gap-2">
+        <div class="grid gap-2 sm:grid-cols-3">
           <x-select
             id="dashboard-timeline-period"
             name="slice"
@@ -121,7 +121,7 @@
                   >
                     <span class="flex text-muted" aria-hidden="true">
                       <x-icon name="chevron-down" :size="14" x-show="open" />
-                      <x-icon name="chevron-right" :size="14" x-show="! open" x-cloak class="rtl:-scale-x-100" />
+                      <x-icon name="chevron-right" :size="14" x-show="! open" x-cloak />
                     </span>
                     <x-caption tone="muted">{{ $month['label'] }}</x-caption>
                     <span class="text-xs text-muted tabular-nums" aria-hidden="true">({{ count($month['entries']) }})</span>

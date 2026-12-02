@@ -75,6 +75,23 @@ class DestroyLifeEventTest extends TestCase
     }
 
     #[Test]
+    public function it_falls_back_past_a_life_event_the_user_was_not_there_for(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jimAndPam();
+        $prank = $this->lifeEventTypeAsking($user, 'Prank');
+        $this->record($user, $vault, $jim, $prank, '2026-02-14');
+        $this->record($user, $vault, $jim, $prank, '2026-04-01', userWasThere: false);
+        $latest = $this->record($user, $vault, $jim, $prank, '2026-06-01');
+
+        new DestroyLifeEvent(user: $user, vault: $vault, contact: $jim, lifeEvent: $latest)->execute();
+
+        $this->assertEquals('2026-04-01', $jim->refresh()->last_life_event_at?->toDateString());
+        $this->assertEquals('2026-02-14', $jim->last_interaction_at?->toDateString());
+    }
+
+    #[Test]
     public function it_refuses_a_contact_who_did_not_take_part(): void
     {
         Queue::fake();
@@ -123,7 +140,7 @@ class DestroyLifeEventTest extends TestCase
      * @param  list<Contact>  $participants
      * @param  array<int, mixed>  $values
      */
-    private function record(User $user, Vault $vault, Contact $contact, LifeEventType $type, string $on, array $participants = [], array $values = []): LifeEvent
+    private function record(User $user, Vault $vault, Contact $contact, LifeEventType $type, string $on, array $participants = [], array $values = [], bool $userWasThere = true): LifeEvent
     {
         return new CreateLifeEvent(
             user: $user,
@@ -133,6 +150,7 @@ class DestroyLifeEventTest extends TestCase
             happenedOn: CarbonImmutable::parse($on),
             participants: $participants,
             values: $values,
+            userWasThere: $userWasThere,
         )->execute();
     }
 }

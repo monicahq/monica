@@ -101,6 +101,7 @@ use App\Http\Controllers\Api\NotificationChannelController as ApiNotificationCha
 use App\Http\Controllers\Api\NotificationController as ApiNotificationController;
 use App\Http\Controllers\Api\NotificationPreferenceController as ApiNotificationPreferenceController;
 use App\Http\Controllers\Api\NotificationReadController as ApiNotificationReadController;
+use App\Http\Controllers\Api\OAuthConnectionController;
 use App\Http\Controllers\Api\PaymentController;
 use App\Http\Controllers\Api\PortalSessionController;
 use App\Http\Controllers\Api\PossessionConditions\PossessionConditionController;
@@ -175,7 +176,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::post('register', [RegistrationController::class, 'store'])->middleware(['registration', 'throttle:6,1'])->name('register');
     Route::post('login', [LoginController::class, 'store'])->middleware('throttle:6,1')->name('login');
 
-    Route::middleware(['auth:sanctum', 'query.body'])->group(function (): void {
+    Route::middleware(['auth:sanctum,api', 'api.token', 'query.body'])->group(function (): void {
         Route::delete('logout', [LoginController::class, 'destroy'])->name('logout');
 
         Route::match(['GET', 'QUERY'], 'me', [MeController::class, 'show'])->name('me');
@@ -235,6 +236,10 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'api-keys/{apiKey}', [ApiKeyController::class, 'show'])->where('apiKey', '[1-9][0-9]*')->name('apiKeys.show');
         Route::post('api-keys', [ApiKeyController::class, 'create'])->name('apiKeys.create');
         Route::delete('api-keys/{apiKey}', [ApiKeyController::class, 'destroy'])->where('apiKey', '[1-9][0-9]*')->name('apiKeys.destroy');
+
+        Route::match(['GET', 'QUERY'], 'oauth-connections', [OAuthConnectionController::class, 'index'])->name('oauthConnections');
+        Route::match(['GET', 'QUERY'], 'oauth-connections/{oauthConnection}', [OAuthConnectionController::class, 'show'])->where('oauthConnection', '[1-9][0-9]*')->name('oauthConnections.show');
+        Route::delete('oauth-connections/{oauthConnection}', [OAuthConnectionController::class, 'destroy'])->where('oauthConnection', '[1-9][0-9]*')->name('oauthConnections.destroy');
 
         Route::match(['GET', 'QUERY'], 'notifications', [ApiNotificationController::class, 'index'])->name('notifications');
         Route::put('notifications/read', [ApiNotificationReadController::class, 'updateAll'])->name('notifications.readAll.update');
@@ -503,6 +508,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
         Route::put('vaults/{vault}/contacts/{contact}/favourite', [ContactFavouriteController::class, 'update'])->name('contacts.favourite.update');
         Route::put('vaults/{vault}/contacts/{contact}/partial', [ContactPartialController::class, 'update'])->name('contacts.partial.update');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/avatar', [ContactAvatarController::class, 'show'])->name('contacts.avatar.show');
         Route::post('vaults/{vault}/contacts/{contact}/avatar', [ContactAvatarController::class, 'update'])->middleware('flag:file-upload')->name('contacts.avatar.update');
         Route::delete('vaults/{vault}/contacts/{contact}/avatar', [ContactAvatarController::class, 'destroy'])->name('contacts.avatar.destroy');
         Route::put('vaults/{vault}/contacts/{contact}/template-version', [ContactStructureVersionController::class, 'update'])->name('contacts.templateVersion.update');

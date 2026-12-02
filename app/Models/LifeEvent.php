@@ -13,6 +13,7 @@ use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInVault;
 use App\Models\Concerns\SearchesRecords;
 use Carbon\CarbonImmutable;
+use Closure;
 use Database\Factories\LifeEventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -24,6 +25,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
@@ -46,6 +48,10 @@ use Override;
  *
  * A life event recorded on a group page belongs to that group as well, which is what puts it in the
  * group's shared history. Its participants are still the people who were there.
+ *
+ * It also records whether the user was there. Being told about an argument between two contacts is
+ * not seeing them, so a life event counts towards their Last in touch only when the user was there
+ * and its type updates Last in touch.
  *
  * @property int $id
  * @property string $uuid
@@ -70,6 +76,7 @@ use Override;
  * @property LifeEventSourceEnum $created_from
  * @property int|null $created_by_user_id
  * @property int $participant_count
+ * @property bool $user_was_there
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property CarbonImmutable|null $deleted_at
@@ -109,6 +116,7 @@ use Override;
     'created_from',
     'created_by_user_id',
     'participant_count',
+    'user_was_there',
 ])]
 #[Hidden([
     'search_name',
@@ -143,6 +151,7 @@ class LifeEvent extends Model
             'created_from' => LifeEventSourceEnum::class,
             'is_shareable' => 'boolean',
             'narrative_is_shareable' => 'boolean',
+            'user_was_there' => 'boolean',
         ];
     }
 
@@ -307,13 +316,17 @@ class LifeEvent extends Model
     }
 
     /**
-     * The type that names an untitled life event, and who took part.
+     * The type that names an untitled life event, and who took part, with every name a contact
+     * among them is found under.
      *
-     * @return list<string>
+     * @return array<int|string, string|Closure>
      */
     public function searchableRelations(): array
     {
-        return ['lifeEventType', 'participants.participant'];
+        return [
+            'lifeEventType',
+            'participants.participant' => fn (MorphTo $participant): MorphTo => $participant->morphWith([Contact::class => ['nameRepresentations']]),
+        ];
     }
 
     /**

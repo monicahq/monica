@@ -221,6 +221,16 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     }
 
     /**
+     * Get the apps connected to the account of the user through OAuth.
+     *
+     * @return HasMany<OAuthConnection, $this>
+     */
+    public function oauthConnections(): HasMany
+    {
+        return $this->hasMany(OAuthConnection::class);
+    }
+
+    /**
      * Get the emails the application sent to the user.
      *
      * @return HasMany<EmailSent, $this>
@@ -330,7 +340,15 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
      */
     public function isAdministrator(): bool
     {
-        return $this->is_active && $this->administrator()->exists();
+        if (! $this->is_active) {
+            return false;
+        }
+
+        if ($this->relationLoaded('administrator')) {
+            return $this->administrator !== null;
+        }
+
+        return $this->administrator()->exists();
     }
 
     /**

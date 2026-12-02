@@ -318,6 +318,47 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_out_a_relationship_the_vault_already_holds(): void
+    {
+        Queue::fake();
+        Exceptions::fake();
+
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $pam = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Pam', lastName: 'Beesly')->execute();
+        new CreateRelationship(
+            user: $this->michael,
+            vault: $scranton,
+            contact: $jim,
+            relationshipType: RelationshipType::query()->where('account_id', $this->michael->account_id)->where('key', RelationshipTypeEnum::Spouse->value)->firstOrFail(),
+            otherContact: $pam,
+        )->execute();
+
+        $holder = $this->accountHolder('Pam', 'Beesly');
+        $import = $this->readMonicaImport($holder, $this->exported($scranton));
+        $marriage = $import->items()->where('kind', 'relationship')->sole();
+        $repeated = $marriage->replicate();
+        $repeated->source_uuid = '50000000-0000-4000-8000-000000000002';
+        $repeated->payload = [
+            ...$marriage->payload,
+            'uuid' => '50000000-0000-4000-8000-000000000002',
+            'contact' => $marriage->payload['other_contact'],
+            'other_contact' => $marriage->payload['contact'],
+        ];
+        $repeated->save();
+        new StartAccountImport(user: $holder, import: $import, vaultName: 'Scranton')->execute();
+
+        $this->writeEveryItem($import);
+
+        $repeated->refresh();
+
+        $this->assertSame(AccountImportOutcomeEnum::LeftOut, $repeated->outcome);
+        $this->assertSame(AccountImportReasonEnum::RelationshipAlreadyRecorded->value, $repeated->reason);
+        $this->assertSame(1, Relationship::query()->where('vault_id', $import->refresh()->vault_id)->count());
+        Exceptions::assertNothingReported();
+    }
+
+    #[Test]
     public function it_leaves_out_a_relationship_that_would_make_somebody_their_own_ancestor(): void
     {
         Queue::fake();
@@ -391,6 +432,56 @@ class WriteAccountImportItemTest extends TestCase
 
         $this->assertInstanceOf(LifeEvent::class, $lifeEvent);
         $this->assertSame(DatePrecisionEnum::Year, $lifeEvent->date_precision);
+    }
+
+    #[Test]
+    public function it_leaves_out_a_monica_4_item_whose_date_is_not_a_calendar_date(): void
+    {
+        Exceptions::fake();
+
+        $import = $this->started();
+        $dates = [
+            'life_event' => 'happened_at',
+            'call' => 'called_at',
+            'conversation' => 'happened_at',
+            'activity' => 'happened_at',
+            'journal_entry' => 'date',
+        ];
+
+        foreach ($dates as $kind => $key) {
+            $item = $import->items()->where('kind', $kind)->firstOrFail();
+            $item->update(['payload' => [...$item->payload, $key => '0000-00-00 00:00:00']]);
+        }
+
+        $this->writeEveryItem($import);
+
+        foreach ($dates as $kind => $key) {
+            $item = $import->items()->where('kind', $kind)->firstOrFail();
+
+            $this->assertSame(AccountImportOutcomeEnum::LeftOut, $item->outcome, $kind);
+            $this->assertSame(AccountImportReasonEnum::DateNotValid->value, $item->reason, $kind);
+        }
+
+        Exceptions::assertNothingReported();
+    }
+
+    #[Test]
+    public function it_writes_a_monica_4_contact_without_a_birthdate_that_is_not_a_calendar_date(): void
+    {
+        $import = $this->started();
+        $dwight = $this->itemOfDwight($import);
+        $dwight->update(['payload' => [...$dwight->payload, 'properties' => [
+            ...$dwight->payload['properties'],
+            'birthdate' => ['is_age_based' => false, 'is_year_unknown' => false, 'date' => '0000-00-00 00:00:00'],
+        ]]]);
+
+        $this->writeEveryItem($import);
+
+        $contact = $this->contactCalled($import, 'Dwight');
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $dwight->refresh()->outcome);
+        $this->assertDatabaseMissing('field_values', ['valuable_id' => $contact->id, 'field_key' => 'birthday']);
+        $this->assertStringNotContainsString('-0001', implode("\n", $this->notesOf($contact)));
     }
 
     #[Test]

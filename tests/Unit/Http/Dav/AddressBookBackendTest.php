@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Models\Vault;
 use Closure;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -38,6 +39,28 @@ class AddressBookBackendTest extends TestCase
         $this->assertEquals($scranton->uuid, $books[0]['uri']);
         $this->assertEquals('Scranton', $books[0]['{DAV:}displayname']);
         $this->assertArrayHasKey('{http://calendarserver.org/ns/}getctag', $books[0]);
+    }
+
+    #[Test]
+    public function it_lists_the_address_books_with_as_many_queries_whatever_the_number_of_vaults(): void
+    {
+        $user = User::factory()->create();
+
+        $queriesFor = function (int $vaultCount) use ($user): int {
+            Vault::factory()->count($vaultCount)->create(['account_id' => $user->account_id]);
+
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            new AddressBookBackend($user)->getAddressBooksForUser('principals/'.$user->email);
+            $count = count(DB::getQueryLog());
+            DB::disableQueryLog();
+
+            return $count;
+        };
+
+        $queriesFor(1);
+
+        $this->assertSame($queriesFor(1), $queriesFor(5));
     }
 
     #[Test]

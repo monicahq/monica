@@ -48,15 +48,6 @@ class ApiDocsControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_keeps_where_the_reader_had_scrolled_the_menu_to(): void
-    {
-        $response = $this->get(route('docs.api.show', ['section' => 'vaults-index']));
-
-        $response->assertSee('x-data="apiDocsSidebarScroll"', escape: false);
-        $response->assertSee('@click="remember()"', escape: false);
-    }
-
-    #[Test]
     public function every_section_of_the_reference_is_reachable(): void
     {
         $ids = array_map(
@@ -64,7 +55,7 @@ class ApiDocsControllerTest extends TestCase
             new ApiDocsViewModel()->sections(),
         );
 
-        $this->assertCount(355, $ids);
+        $this->assertCount(359, $ids);
 
         $this->get(route('docs.api.show', ['section' => 'knowledge-folders-index']))
             ->assertSee('Knowledge folders')
@@ -136,6 +127,6 @@ class ApiDocsControllerTest extends TestCase
         $response->assertSee(route('docs.api.changelog.index'), escape: false);
         $response->assertSee('Read the changelog');
         $response->assertSee(route('support.requests.new'), escape: false);
-        $response->assertSee('datetime="2026-11-25"', escape: false);
+        $response->assertSee('datetime="2026-12-02"', escape: false);
     }
 }

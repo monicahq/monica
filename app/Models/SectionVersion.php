@@ -167,7 +167,7 @@ class SectionVersion extends Model
      */
     public function fields(): HasMany
     {
-        return $this->hasMany(Field::class)->orderBy('position');
+        return $this->hasMany(Field::class)->chaperone('sectionVersion')->orderBy('position');
     }
 
     /**

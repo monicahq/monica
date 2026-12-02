@@ -83,9 +83,46 @@ $keyAttributes = [
     ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When the row last changed, as a count of seconds, or null. Using a key changes it, so in practice it tracks last_used_at.'],
 ];
 
+$oauthConnection = [
+    'type' => 'oauth_connection',
+    'id' => '12',
+    'attributes' => [
+        'client_name' => 'Monica for mobile',
+        'label' => 'Pixel 9',
+        'scopes' => ['api'],
+        'is_current' => true,
+        'last_used_at' => 1756339200,
+        'created_at' => 1756252800,
+        'updated_at' => 1756339200,
+    ],
+    'links' => [
+        'self' => $base.'/oauth-connections/12',
+    ],
+];
+
+$connectionIdentifier = [
+    [
+        'name' => 'oauthConnection',
+        'type' => 'integer',
+        'required' => true,
+        'description' => 'The id of the connection.',
+    ],
+];
+
+$connectionAttributes = [
+    ['name' => 'client_name', 'type' => 'string', 'description' => 'The name of the app, as it registered itself: Monica for mobile, or the name an assistant gave.'],
+    ['name' => 'label', 'type' => 'string', 'description' => 'The name the app gave itself when it signed in, such as the model of a phone, or null when it gave none.'],
+    ['name' => 'scopes', 'type' => 'array', 'description' => 'What the connection reaches: `api` for the whole API, `mcp:use` for the MCP server. An assistant connected before connections were recorded may list what its newest token carried.'],
+    ['name' => 'scopes[]', 'type' => 'string', 'description' => 'One scope.'],
+    ['name' => 'is_current', 'type' => 'boolean', 'description' => 'Whether this is the connection making the request. Always false when you call with an API key.'],
+    ['name' => 'last_used_at', 'type' => 'timestamp', 'description' => 'When the app connected or last renewed its access, as a count of seconds. An app renews at least once an hour while it is used.'],
+    ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the app connected, as a count of seconds since 1970.'],
+    ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When the row last changed, as a count of seconds, or null.'],
+];
+
 return [
     'name' => 'API keys',
-    'description' => 'The tokens that reach this API. Create one, look at what you hold, and revoke what you no longer use.',
+    'description' => 'The tokens that reach this API. Create one, look at what you hold, and revoke what you no longer use, including the apps connected through OAuth.',
     'sections' => [
         [
             'id' => 'api-keys-index',
@@ -138,6 +175,7 @@ return [
             'body' => [
                 'The readable value comes back in the token field, beside the object describing the key. This is the only time it exists in that form. Copy it now: it is not shown again, and a key you fail to copy is replaced rather than recovered.',
                 'Calling this with a key is deliberate, and it is how a key is rotated without opening the application. Every creation is written to your account log, so a key that mints other keys is visible afterwards.',
+                'The mobile app cannot create a key and gets 403: a key would keep working after the phone is signed out.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'bodyParams' => [
@@ -208,6 +246,59 @@ return [
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $identifier,
             'returns' => 'Nothing at all. A key belonging to somebody else answers 404, and keeps working.',
+            'responseStatus' => 204,
+        ],
+        [
+            'id' => 'oauth-connections-index',
+            'returnFields' => ApiDocsFields::page('oauth_connection', 'connection', 'connections', $connectionAttributes),
+            'title' => 'List connected apps',
+            'label' => 'List connected apps',
+            'method' => 'GET',
+            'path' => '/oauth-connections',
+            'description' => 'List the apps connected to your account through OAuth, the Monica app on a phone and assistants alike, newest first.',
+            'body' => [
+                'Every app signs in the same way, through OAuth in a browser, and each sign-in is a connection of its own. A connection ended, or unused for 30 days, is no longer listed.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'queryParams' => $pageParams,
+            'returns' => 'A page of connection objects, and how many there are in all.',
+            'response' => [
+                'data' => [$oauthConnection],
+                'meta' => [
+                    'page' => 1,
+                    'per_page' => 25,
+                    'total' => 1,
+                ],
+            ],
+        ],
+        [
+            'id' => 'oauth-connections-show',
+            'returnFields' => ApiDocsFields::one('oauth_connection', 'connection', $connectionAttributes),
+            'title' => 'Get a connected app',
+            'label' => 'Get a connected app',
+            'method' => 'GET',
+            'path' => '/oauth-connections/{oauthConnection}',
+            'examplePath' => '/oauth-connections/12',
+            'description' => 'Retrieve one app connected through OAuth.',
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => $connectionIdentifier,
+            'returns' => 'A connection object. A connection of somebody else, or one already ended, answers 404.',
+            'response' => ['data' => $oauthConnection],
+        ],
+        [
+            'id' => 'oauth-connections-destroy',
+            'title' => 'Disconnect an app',
+            'label' => 'Disconnect an app',
+            'method' => 'DELETE',
+            'path' => '/oauth-connections/{oauthConnection}',
+            'examplePath' => '/oauth-connections/12',
+            'description' => 'Disconnect one app, for example a phone you lost or an assistant you no longer use.',
+            'body' => [
+                'The app stops reaching your account the moment this answers, and cannot renew its access. Your other connections and your API keys are untouched.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => $connectionIdentifier,
+            'returns' => 'Nothing at all. A connection of somebody else, or one already ended, answers 404.',
             'responseStatus' => 204,
         ],
     ],
