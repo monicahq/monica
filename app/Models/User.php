@@ -221,13 +221,13 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     }
 
     /**
-     * Get the phones the user signed in on through a mobile app.
+     * Get the apps connected to the account of the user through OAuth.
      *
-     * @return HasMany<MobileSession, $this>
+     * @return HasMany<OAuthConnection, $this>
      */
-    public function mobileSessions(): HasMany
+    public function oauthConnections(): HasMany
     {
-        return $this->hasMany(MobileSession::class);
+        return $this->hasMany(OAuthConnection::class);
     }
 
     /**
@@ -340,7 +340,15 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
      */
     public function isAdministrator(): bool
     {
-        return $this->is_active && $this->administrator()->exists();
+        if (! $this->is_active) {
+            return false;
+        }
+
+        if ($this->relationLoaded('administrator')) {
+            return $this->administrator !== null;
+        }
+
+        return $this->administrator()->exists();
     }
 
     /**

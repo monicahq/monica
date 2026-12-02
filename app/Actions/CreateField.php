@@ -129,9 +129,8 @@ class CreateField
             ->where('parent_field_id', $this->parent?->id)
             ->pluck('position');
 
-        $this->field = Field::query()->create([
+        $this->field = $this->sectionVersion->fields()->create([
             'account_id' => $this->sectionVersion->account_id,
-            'section_version_id' => $this->sectionVersion->id,
             'type' => $this->type,
             'key' => $this->key(),
             'label' => $this->label,

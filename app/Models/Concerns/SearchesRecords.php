@@ -10,6 +10,7 @@ use App\Helpers\MaterializedDatabaseEngine;
 use App\Helpers\SearchWords;
 use App\Models\Account;
 use App\Models\FieldValue;
+use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\App;
@@ -67,7 +68,7 @@ trait SearchesRecords
     /**
      * The relations the document reads, beyond the values, loaded at once for a batch.
      *
-     * @return list<string>
+     * @return array<int|string, string|Closure>
      */
     public function searchableRelations(): array
     {
@@ -144,7 +145,7 @@ trait SearchesRecords
      */
     public function makeSearchableUsing(Collection $models): Collection
     {
-        return $models->load([
+        $models->load([
             'account.userIncludingDeleted',
             'fieldValues.field',
             'fieldValues.valueListItem',
@@ -153,6 +154,10 @@ trait SearchesRecords
             'fieldValues.relatedEntity',
             ...$this->searchableRelations(),
         ]);
+
+        FieldValue::loadChosenItems($models->flatMap(fn (self $model): Collection => $model->fieldValues));
+
+        return $models;
     }
 
     /**

@@ -120,7 +120,7 @@ class Account extends Model
      */
     public function locale(): string
     {
-        return $this->userIncludingDeleted()->value('locale')
+        return $this->userIncludingDeleted->locale
             ?? config('app.locale');
     }
 

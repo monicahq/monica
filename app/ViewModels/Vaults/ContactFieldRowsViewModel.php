@@ -29,6 +29,7 @@ class ContactFieldRowsViewModel
         private readonly Contact $contact,
         private readonly Field $field,
         private readonly int $page = 1,
+        private readonly ?int $total = null,
     ) {}
 
     public function field(): Field
@@ -69,7 +70,7 @@ class ContactFieldRowsViewModel
             : $query->orderBy('position')->orderBy('id');
 
         return $this->rows = $query
-            ->paginate(self::PER_PAGE, ['*'], 'page', $this->page)
+            ->paginate(self::PER_PAGE, ['*'], 'page', $this->page, $this->total)
             ->withPath(route('contacts.fieldRows.index', [
                 'vault' => $this->vault,
                 'contact' => $this->contact,

@@ -17,8 +17,6 @@ use App\Models\Section;
 use App\Models\SectionVersion;
 use App\Models\Structure;
 use App\Models\StructureVersion;
-use App\Models\StructureVersionPage;
-use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\ValueList;
@@ -171,9 +169,8 @@ class CreateDefaultTemplate implements ShouldQueue
         $pagePosition = 1;
 
         foreach ($this->supplied->pages() as $pageCase) {
-            $page = StructureVersionPage::query()->create([
+            $page = $this->version->pages()->create([
                 'account_id' => $this->user->account_id,
-                'structure_version_id' => $this->version->id,
                 'key' => $pageCase->key(),
                 'label' => null,
                 'label_translation_key' => $pageCase->label(),
@@ -185,9 +182,8 @@ class CreateDefaultTemplate implements ShouldQueue
             foreach ($pageCase->sections() as $case) {
                 $sectionVersion = $this->createSection($case);
 
-                StructureVersionSection::query()->create([
+                $this->version->assembly()->create([
                     'account_id' => $this->user->account_id,
-                    'structure_version_id' => $this->version->id,
                     'structure_version_page_id' => $page->id,
                     'section_version_id' => $sectionVersion->id,
                     'position' => $sectionPosition,

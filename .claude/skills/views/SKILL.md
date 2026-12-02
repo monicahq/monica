@@ -50,6 +50,51 @@ description: Conventions for defining views. Use when the user wants to create o
 
 - Instead of using margin and padding between elements, you MUST use `space-x` or `space-y` in div to create consistent spacing between child elements.
 
+### Right to left
+
+Arabic (`ar_SA`) is written right to left, and every layout sets `dir` on `<html>` from
+`AvailableLocales::direction()`. A class that names a physical side stays on that side when the page
+is mirrored, so the screen is wrong for an Arabic reader and nothing fails. Every class you write
+MUST therefore hold in both directions. This applies to Blade, to a class string built in a `@php`
+block or in `resources/js`, and to `resources/css/app.css`.
+
+You MUST write the logical utility, never the physical one:
+
+| Never | Always |
+| --- | --- |
+| `ml-*`, `mr-*` | `ms-*`, `me-*` |
+| `pl-*`, `pr-*` | `ps-*`, `pe-*` |
+| `left-*`, `right-*` | `start-*`, `end-*` |
+| `text-left`, `text-right` | `text-start`, `text-end` |
+| `border-l*`, `border-r*` | `border-s*`, `border-e*` |
+| `rounded-l*`, `rounded-r*`, `rounded-tl*`, `rounded-tr*`, `rounded-bl*`, `rounded-br*` | `rounded-s*`, `rounded-e*`, `rounded-ss*`, `rounded-se*`, `rounded-es*`, `rounded-ee*` |
+| `scroll-ml-*`, `scroll-mr-*`, `scroll-pl-*`, `scroll-pr-*` | `scroll-ms-*`, `scroll-me-*`, `scroll-ps-*`, `scroll-pe-*` |
+| `float-left`, `float-right`, `clear-left`, `clear-right` | `float-start`, `float-end`, `clear-start`, `clear-end` |
+| `text-left rtl:text-right` | `text-start` |
+
+In `app.css`, the same rule reads `margin-inline-start`, `padding-inline-end`, `inset-inline-start`
+and `border-start-start-radius`, never `margin-left`, `right` or `border-top-left-radius`.
+
+- `mx-*`, `px-*`, `inset-x-*`, `space-x-*`, `divide-x`, `gap-*`, `justify-*` and `items-*` already
+  follow the direction of the page. Write them as they are.
+- A transform does not follow the direction. `translate-x-*`, `-translate-x-*`, `rotate-*`,
+  `origin-left` and `origin-right` MUST come with their `rtl:` counterpart whenever they move or
+  point something to one side: `peer-checked:after:translate-x-4 rtl:peer-checked:after:-translate-x-4`.
+- An icon that points along the reading direction (a chevron, a back arrow, a "next" arrow) MUST be
+  mirrored with `rtl:rotate-180` or `rtl:-scale-x-100`. An icon that points nowhere (a check, a
+  bin, a clock) is left alone.
+- One exception: centring. `left-1/2 -translate-x-1/2` puts the middle of an element on the middle
+  of its parent, which is the same place in both directions, so it stays as it is.
+- JavaScript that computes an offset or reads an arrow key is the same defect in another place. Read
+  the direction from `document.documentElement.dir` before you decide, as `x-screenshot-gallery`
+  and `resources/js/mcp-docs.js` do.
+- Never set `dir` on an element to repair a layout. It is for content: `dir="ltr"` on a phone
+  number, `dir="auto"` on a line somebody wrote. Running text keeps its own direction through the
+  `unicode-bidi: plaintext` rule in `app.css`.
+
+Before you call a screen done, read every class you added against the table above, then open the
+screen in Arabic and look at it. Nothing else catches a physical class.
+
 ## Blade components
 
 - Components are anonymous. You MUST write the blade file in `resources/views/components`, declare

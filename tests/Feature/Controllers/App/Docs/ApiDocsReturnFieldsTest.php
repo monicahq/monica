@@ -62,10 +62,10 @@ use App\Models\LifeEventType;
 use App\Models\Location;
 use App\Models\Log;
 use App\Models\McpCall;
-use App\Models\MobileSession;
 use App\Models\Notification;
 use App\Models\NotificationChannel;
 use App\Models\NotificationPreference;
+use App\Models\OAuthConnection;
 use App\Models\Payment;
 use App\Models\Possession;
 use App\Models\PossessionCondition;
@@ -623,22 +623,22 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('DELETE', "/api/v1/api-keys/{$key->accessToken->id}");
             }),
 
-            'mobile-sessions-index' => $this->asSomebody(function (User $user): TestResponse {
-                MobileSession::factory()->create(['user_id' => $user->id]);
+            'oauth-connections-index' => $this->asSomebody(function (User $user): TestResponse {
+                OAuthConnection::factory()->create(['user_id' => $user->id]);
 
-                return $this->json('GET', '/api/v1/mobile-sessions');
+                return $this->json('GET', '/api/v1/oauth-connections');
             }),
 
-            'mobile-sessions-show' => $this->asSomebody(function (User $user): TestResponse {
-                $session = MobileSession::factory()->create(['user_id' => $user->id]);
+            'oauth-connections-show' => $this->asSomebody(function (User $user): TestResponse {
+                $connection = OAuthConnection::factory()->create(['user_id' => $user->id]);
 
-                return $this->json('GET', "/api/v1/mobile-sessions/{$session->id}");
+                return $this->json('GET', "/api/v1/oauth-connections/{$connection->id}");
             }),
 
-            'mobile-sessions-destroy' => $this->asSomebody(function (User $user): TestResponse {
-                $session = MobileSession::factory()->create(['user_id' => $user->id]);
+            'oauth-connections-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $connection = OAuthConnection::factory()->create(['user_id' => $user->id]);
 
-                return $this->json('DELETE', "/api/v1/mobile-sessions/{$session->id}");
+                return $this->json('DELETE', "/api/v1/oauth-connections/{$connection->id}");
             }),
 
             'logs-index' => $this->asSomebody(function (User $user): TestResponse {
@@ -758,13 +758,14 @@ class ApiDocsReturnFieldsTest extends TestCase
             }),
 
             'vaults-index' => $this->asSomebody(function (User $user): TestResponse {
-                Vault::factory()->create(['account_id' => $user->account_id]);
+                $this->aFaceWithAPicture(Vault::factory()->create(['account_id' => $user->account_id]));
 
                 return $this->json('GET', '/api/v1/vaults');
             }),
 
             'vaults-show' => $this->asSomebody(function (User $user): TestResponse {
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $this->aFaceWithAPicture($vault);
 
                 return $this->json('GET', "/api/v1/vaults/{$vault->uuid}");
             }),
@@ -779,6 +780,7 @@ class ApiDocsReturnFieldsTest extends TestCase
 
             'vaults-update' => $this->asSomebody(function (User $user): TestResponse {
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $this->aFaceWithAPicture($vault);
 
                 return $this->json('PUT', "/api/v1/vaults/{$vault->uuid}", [
                     'name' => 'Scranton',
@@ -3413,6 +3415,17 @@ class ApiDocsReturnFieldsTest extends TestCase
         $field->update(['value_list_id' => $list->id]);
 
         return [$version, $field->refresh()];
+    }
+
+    private function aFaceWithAPicture(Vault $vault): void
+    {
+        Contact::factory()->create([
+            'vault_id' => $vault->id,
+            'avatar_file_id' => File::factory()->image()->used()->create([
+                'account_id' => $vault->account_id,
+                'vault_id' => $vault->id,
+            ])->id,
+        ]);
     }
 
     private function asSomebody(callable $call): TestResponse

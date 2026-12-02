@@ -12,6 +12,7 @@ use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInVault;
 use App\Models\Concerns\SearchesRecords;
 use Carbon\CarbonImmutable;
+use Closure;
 use Database\Factories\LifeEventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -23,6 +24,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
@@ -309,13 +311,17 @@ class LifeEvent extends Model
     }
 
     /**
-     * The type that names an untitled life event, and who took part.
+     * The type that names an untitled life event, and who took part, with every name a contact
+     * among them is found under.
      *
-     * @return list<string>
+     * @return array<int|string, string|Closure>
      */
     public function searchableRelations(): array
     {
-        return ['lifeEventType', 'participants.participant'];
+        return [
+            'lifeEventType',
+            'participants.participant' => fn (MorphTo $participant): MorphTo => $participant->morphWith([Contact::class => ['nameRepresentations']]),
+        ];
     }
 
     /**
