@@ -13,7 +13,15 @@ RUN set -ex; \
     \
     apk add --no-cache \
         bash \
-        coreutils
+        coreutils \
+        shadow \
+        libstdc++ \
+        libgcc
+
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=node:26-alpine /usr/local/bin/node /usr/local/bin/node
+COPY --from=oven/bun:1.4.5-alpine /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s bun /usr/local/bin/bunx
 
 # Install required PHP extensions
 RUN set -ex; \

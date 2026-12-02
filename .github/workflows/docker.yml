@@ -69,11 +69,11 @@ jobs:
             type=semver,pattern={{major}}.{{minor}}
             type=semver,pattern={{major}}
           labels: |
-            org.opencontainers.image.description="This is MonicaHQ, your personal memory! MonicaHQ is like a CRM but for the friends, family, and acquaintances around you."
-            org.opencontainers.image.title="MonicaHQ, the Personal Relationship Manager"
-            org.opencontainers.image.vendor="Monica"
-            org.opencontainers.image.url="https://github.com/${{ github.repository_owner }}/${{ github.repository }}"
-            org.opencontainers.image.source="https://github.com/${{ github.repository_owner }}/${{ github.repository }}"
+            org.opencontainers.image.description=This is MonicaHQ, your personal memory! MonicaHQ is like a CRM but for the friends, family, and acquaintances around you.
+            org.opencontainers.image.title=MonicaHQ, the Personal Relationship Manager
+            org.opencontainers.image.vendor=Monica
+            org.opencontainers.image.url=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           flavor: |
             latest=${{ matrix.flavor.tag == 'main' && 'auto' || 'false' }}
             suffix=${{ matrix.flavor.suffix }}
@@ -106,15 +106,15 @@ jobs:
         id: docker_build
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
-          push: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+          push: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) }}
           annotations: ${{ steps.docker_meta.outputs.annotations }}
           sbom: ${{ github.event_name != 'pull_request' }}
           provenance: ${{ github.event_name != 'pull_request' }}
           load: ${{ github.event_name == 'pull_request' }}
           tags: ${{ steps.docker_meta.outputs.tags }}
           labels: ${{ steps.docker_meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=${{ matrix.flavor.name }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.flavor.name }}
           file: ${{ matrix.flavor.file }}
           context: .
 
