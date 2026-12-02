@@ -13,7 +13,18 @@ RUN set -ex; \
     \
     apk add --no-cache \
         bash \
-        coreutils
+        coreutils \
+        libatomic \
+        libgcc \
+        libstdc++ \
+        shadow \
+    ; \
+    rm -rf /etc/apk/cache/*
+
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY --from=node:26-alpine /usr/local/bin/node /usr/local/bin/node
+COPY --from=oven/bun:1.4.5-alpine /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s bun /usr/local/bin/bunx
 
 # Install required PHP extensions
 RUN set -ex; \
@@ -69,7 +80,8 @@ RUN set -ex; \
             | awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' \
     )"; \
     apk add --no-network --virtual .monica-phpext-rundeps $runDeps; \
-    apk del --no-network .build-deps
+    apk del --no-network .build-deps; \
+    rm -rf /etc/apk/cache/*
 
 # Set crontab for schedules
 RUN set -ex; \
