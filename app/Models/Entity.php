@@ -242,6 +242,17 @@ class Entity extends Model
     }
 
     /**
+     * Get every reminder rule about this record, quiet ones included. A rule
+     * that has gone quiet stays here and says why, rather than disappearing.
+     *
+     * @return MorphMany<Reminder, $this>
+     */
+    public function reminders(): MorphMany
+    {
+        return $this->morphMany(Reminder::class, 'remindable');
+    }
+
+    /**
      * The name the record is found and listed under.
      */
     #[Override]

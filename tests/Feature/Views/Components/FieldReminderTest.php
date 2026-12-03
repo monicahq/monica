@@ -10,7 +10,7 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\User;
-use App\ViewModels\Vaults\ContactReminderBlock;
+use App\ViewModels\Vaults\FieldReminderBlock;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
@@ -101,9 +101,9 @@ class FieldReminderTest extends TestCase
 
     private function panel(User $user, FieldValue $value, ?Reminder $reminder): TestView
     {
-        $block = new ContactReminderBlock(
+        $block = new FieldReminderBlock(
             user: $user,
-            contact: $value->valuable,
+            record: $value->valuable,
             field: $value->field,
             reminder: $reminder,
         );

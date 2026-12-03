@@ -14,7 +14,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Correct a record of an entity type, such as an animal: its name and the values of its template. The record stays on the template version it uses. The change is written to the account log.')]
+#[Description('Correct a record of an entity type, such as an animal: its name, the values of its template and the reminders its dates carry. The record stays on the template version it uses. The change is written to the account log.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,6 +45,7 @@ class UpdateEntity extends Tool
             'entity' => $schema->string()->description('The id of the record, as list-entities gives it.')->required(),
             'name' => $schema->string()->description('What the record is called.'),
             'fields' => $schema->object()->description('Values keyed by the field id get-entity gives. A repeating group takes a list of repetitions, each as {id, values}: the id is the row get-entity gives, and the values are keyed by the ids of the fields inside the group.'),
+            'reminders' => $schema->object()->description('For a date, such as a date of birth, the reminder it carries, keyed by the id of the field, or null to take it away. The object takes cadence (once, weekly, monthly or yearly, yearly when left out), interval, time (HH:MM, 09:00 when left out), timezone and name. An empty object turns on a yearly reminder. The date need not be sent again in fields, and a date left out of reminders keeps its reminder.'),
         ];
     }
 }

@@ -6,6 +6,8 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\DefaultFieldEnum;
 use App\Models\Contact;
+use App\Models\Entity;
+use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\Reminder;
@@ -27,7 +29,7 @@ class VaultReminderOccurrenceControllerTest extends TestCase
             '*' => [
                 'type',
                 'id',
-                'attributes' => ['reminder', 'name', 'group', 'date', 'scheduled_for', 'category', 'answer', 'answered_at', 'cancelled_reason', 'subject' => ['type', 'id', 'name'], 'age'],
+                'attributes' => ['reminder', 'name', 'group', 'entity', 'date', 'scheduled_for', 'category', 'answer', 'answered_at', 'cancelled_reason', 'subject' => ['type', 'id', 'name'], 'age'],
                 'links' => ['reminder', 'answer'],
             ],
         ],
@@ -51,6 +53,30 @@ class VaultReminderOccurrenceControllerTest extends TestCase
         $response->assertJsonPath('data.0.attributes.category', 'overdue');
         $response->assertJsonPath('data.0.attributes.subject.name', 'Pam Beesly');
         $response->assertJsonPath('data.0.links.answer', route('api.v1.contacts.reminderOccurrences.answer.update', [$vault, $pam, $overdue->uuid]));
+    }
+
+    #[Test]
+    public function it_names_the_record_a_date_is_about(): void
+    {
+        [$user, $vault, $pam] = $this->pamWithAVault();
+        $animals = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $goat = Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $animals->id, 'name' => 'Mose Junior']);
+        $reminder = Reminder::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $vault->id,
+            'remindable_type' => $goat->getMorphClass(),
+            'remindable_id' => $goat->id,
+            'timezone' => 'UTC',
+        ]);
+        ReminderOccurrence::factory()->past()->create(['reminder_id' => $reminder->id]);
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('GET', "/api/v1/vaults/{$vault->uuid}/reminder-occurrences");
+
+        $response->assertOk();
+        $response->assertJsonPath('data.0.attributes.entity', ['id' => $goat->uuid, 'name' => 'Mose Junior']);
+        $response->assertJsonPath('data.0.attributes.group', null);
     }
 
     #[Test]

@@ -6,6 +6,7 @@ namespace App\Http\Resources;
 
 use App\Enums\ReminderOccurrenceCategoryEnum;
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\Group;
 use App\Models\ReminderOccurrence;
 use Carbon\CarbonImmutable;
@@ -30,6 +31,10 @@ class ReminderOccurrenceResource extends JsonResource
                 'reminder' => $rule?->uuid,
                 'name' => $rule?->name,
                 'group' => $record instanceof Group ? [
+                    'id' => $record->uuid,
+                    'name' => $record->name,
+                ] : null,
+                'entity' => $record instanceof Entity ? [
                     'id' => $record->uuid,
                     'name' => $record->name,
                 ] : null,

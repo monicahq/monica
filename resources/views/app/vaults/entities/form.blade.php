@@ -70,7 +70,7 @@
                     :value="$field['rawValue']"
                     :formatted="$field['formatted']"
                     :rows="$field['rows']"
-                    :reminder="null"
+                    :reminder="$field['reminder']"
                     :messages="$errors"
                     :error="$errors->get('fields.'.$field['id'])"
                     :vault="$viewModel->vault()"

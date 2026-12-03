@@ -857,15 +857,15 @@ class ContactViewModel
             ->all());
     }
 
-    private function reminderFor(Field $field): ?ContactReminderBlock
+    private function reminderFor(Field $field): ?FieldReminderBlock
     {
         if (! $field->type->canDriveAReminder()) {
             return null;
         }
 
-        return new ContactReminderBlock(
+        return new FieldReminderBlock(
             user: $this->user,
-            contact: $this->contact,
+            record: $this->contact,
             field: $field,
             reminder: $this->reminders()->get($field->id),
         );
@@ -877,9 +877,9 @@ class ContactViewModel
             return null;
         }
 
-        return new ContactReminderBlock(
+        return new FieldReminderBlock(
             user: $this->user,
-            contact: $this->contact,
+            record: $this->contact,
             field: $field,
             reminder: $this->reminders()->get($field->id),
         )->mark();

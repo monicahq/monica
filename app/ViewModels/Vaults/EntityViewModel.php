@@ -11,6 +11,7 @@ use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
+use App\Models\Reminder;
 use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
 use App\Models\Template;
@@ -143,7 +144,7 @@ class EntityViewModel
         });
     }
 
-    /** @return array<int, array{id: int, name: string, fields: array<int, array{id: int, label: string, field: Field, rawValue: FieldValue|null, value: string|null, rows: array<int, array{id: int, fields: array<int, array<string, mixed>>}>}>}> */
+    /** @return array<int, array{id: int, name: string, fields: array<int, array{id: int, label: string, field: Field, rawValue: FieldValue|null, value: string|null, rows: array<int, array{id: int, fields: array<int, array<string, mixed>>}>, reminderMark: string|null}>}> */
     public function sections(): array
     {
         $page = $this->selectedPage();
@@ -166,6 +167,7 @@ class EntityViewModel
                         'rawValue' => $this->values()->get($field->id),
                         'value' => $this->formatted($this->values()->get($field->id)),
                         'rows' => $this->rowsOf($field),
+                        'reminderMark' => $this->reminderMarkOn($field),
                     ])
                     ->values()
                     ->all(),
@@ -211,6 +213,33 @@ class EntityViewModel
         return $fields
             ->whereNull('parent_field_id')
             ->filter(fn (Field $field): bool => $field->type->storesValue());
+    }
+
+    private function reminderMarkOn(Field $field): ?string
+    {
+        if (! $field->type->canDriveAReminder()) {
+            return null;
+        }
+
+        return new FieldReminderBlock(
+            user: $this->user,
+            record: $this->entity,
+            field: $field,
+            reminder: $this->reminders()->get($field->id),
+        )->mark();
+    }
+
+    /** @return Collection<int, Reminder> */
+    private function reminders(): Collection
+    {
+        return once(fn (): Collection => $this->entity
+            ->reminders()
+            ->whereNotNull('field_id')
+            ->orderBy('is_active')
+            ->orderBy('id')
+            ->get()
+            ->keyBy('field_id')
+            ->toBase());
     }
 
     /** @return Collection<int, FieldValue> */

@@ -55,6 +55,34 @@ class EntityViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_marks_a_date_that_carries_a_reminder(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $type = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => [
+            'born_on' => FieldTypeEnum::RecurringDate,
+            'adopted_on' => FieldTypeEnum::Date,
+        ]]);
+        [$bornOn, $adoptedOn] = $version->inputFields()->values()->all();
+        $entity = new CreateEntity(
+            user: $user,
+            vault: $vault,
+            entityType: $type,
+            name: 'Mose Junior',
+            values: [$bornOn->id => '2019-05-12', $adoptedOn->id => '2019-08-01'],
+            reminders: [$bornOn->id => ['on' => '1', 'recurs' => '1', 'cadence' => 'yearly']],
+        )->execute();
+
+        $fields = collect(new EntityViewModel(user: $user, vault: $vault, entity: $entity)->sections()[0]['fields'])->keyBy('id');
+
+        $this->assertNotNull($fields[$bornOn->id]['reminderMark']);
+        $this->assertNull($fields[$adoptedOn->id]['reminderMark']);
+    }
+
+    #[Test]
     public function it_keeps_an_empty_field_on_its_line(): void
     {
         [$user, $vault, $entity] = $this->goat();

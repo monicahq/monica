@@ -96,6 +96,7 @@
                       :value="$field['rawValue']"
                       :formatted="$field['value']"
                       :rows="$field['rows']"
+                      :reminder="$field['reminderMark']"
                     />
                   </x-detail-list.row>
                 @endforeach
