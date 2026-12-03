@@ -101,9 +101,7 @@ jobs:
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           push: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')) }}
-          annotations: |
-            ${{ steps.docker_meta.outputs.annotations }}
-            index:org.opencontainers.image.description=${{ env.description }}
+          annotations: ${{ steps.docker_meta.outputs.annotations }}
           sbom: ${{ github.event_name != 'pull_request' }}
           provenance: ${{ github.event_name != 'pull_request' }}
           load: ${{ github.event_name == 'pull_request' }}
