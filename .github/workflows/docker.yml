@@ -112,7 +112,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.flavor }}
           file: resources/docker/${{ matrix.flavor }}/Dockerfile
           context: .
-          outputs: type=image,name=target,annotation-index.org.opencontainers.image.description=${{ env.description }}
+          outputs: type=image,name=target,"annotation-index.org.opencontainers.image.description=${{ env.description }}"
 
       - name: Attest
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
