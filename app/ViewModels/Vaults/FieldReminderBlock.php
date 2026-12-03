@@ -9,12 +9,13 @@ use App\Enums\ReminderInactiveReasonEnum;
 use App\Helpers\ReminderSchedule;
 use App\Helpers\TimezoneCatalogue;
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\Field;
 use App\Models\Reminder;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 
-class ContactReminderBlock
+class FieldReminderBlock
 {
     public const string ONCE = 'once';
 
@@ -23,7 +24,7 @@ class ContactReminderBlock
 
     public function __construct(
         private readonly User $user,
-        private readonly Contact $contact,
+        private readonly Contact|Entity|null $record,
         private readonly Field $field,
         private readonly ?Reminder $reminder,
     ) {}
@@ -114,7 +115,11 @@ class ContactReminderBlock
 
     public function placeholder(): string
     {
-        return __(':label — :name', ['label' => $this->field->label, 'name' => $this->contact->name]);
+        if ($this->record === null) {
+            return $this->field->label;
+        }
+
+        return __(':label — :name', ['label' => $this->field->label, 'name' => $this->record->name]);
     }
 
     public function timezone(): string

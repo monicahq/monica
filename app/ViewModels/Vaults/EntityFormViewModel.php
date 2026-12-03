@@ -11,6 +11,7 @@ use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
+use App\Models\Reminder;
 use App\Models\StructureVersion;
 use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
@@ -142,7 +143,7 @@ class EntityFormViewModel
      * its template gives it. A value refused a moment ago is written back into its field instead; a
      * file cannot be, so it has to be chosen again.
      *
-     * @return list<array{name: string, sections: list<array{name: string, fields: list<array{id: int, field: Field, rawValue: FieldValue|null, formatted: string|null, rows: array<int, array{id: int, fields: array<int, array<string, mixed>>}>}>}>}>
+     * @return list<array{name: string, sections: list<array{name: string, fields: list<array{id: int, field: Field, rawValue: FieldValue|null, formatted: string|null, rows: array<int, array{id: int, fields: array<int, array<string, mixed>>}>, reminder: FieldReminderBlock|null}>}>}>
      */
     public function pages(): array
     {
@@ -164,6 +165,7 @@ class EntityFormViewModel
                                 'rawValue' => $this->startingValueFor($field),
                                 'formatted' => $this->formatted($this->startingValueFor($field)),
                                 'rows' => $this->rowsOf($field),
+                                'reminder' => $this->reminderFor($field),
                             ])
                             ->values()
                             ->all(),
@@ -175,6 +177,33 @@ class EntityFormViewModel
             ->filter(fn (array $page): bool => $page['sections'] !== [])
             ->values()
             ->all();
+    }
+
+    private function reminderFor(Field $field): ?FieldReminderBlock
+    {
+        if (! $field->type->canDriveAReminder()) {
+            return null;
+        }
+
+        return new FieldReminderBlock(
+            user: $this->user,
+            record: $this->entity,
+            field: $field,
+            reminder: $this->reminders()->get($field->id),
+        );
+    }
+
+    /** @return Collection<int, Reminder> */
+    private function reminders(): Collection
+    {
+        return once(fn (): Collection => $this->entity === null ? collect() : $this->entity
+            ->reminders()
+            ->whereNotNull('field_id')
+            ->orderBy('is_active')
+            ->orderBy('id')
+            ->get()
+            ->keyBy('field_id')
+            ->toBase());
     }
 
     private function startingValueFor(Field $field): ?FieldValue

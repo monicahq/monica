@@ -8,6 +8,7 @@ use App\Helpers\FlagState;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ReminderResource;
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\Group;
 use App\Models\Reminder;
 use Illuminate\Http\JsonResponse;
@@ -23,13 +24,14 @@ class VaultReminderController extends Controller
             ->firstOrFail();
 
         $validated = $request->validate([
-            'about' => ['nullable', 'string', Rule::in(['contact', 'group'])],
+            'about' => ['nullable', 'string', Rule::in(['contact', 'entity', 'group'])],
         ]);
 
         $about = match ($validated['about'] ?? null) {
             'contact' => [new Contact()->getMorphClass()],
+            'entity' => [new Entity()->getMorphClass()],
             'group' => [new Group()->getMorphClass()],
-            default => [new Contact()->getMorphClass(), new Group()->getMorphClass()],
+            default => [new Contact()->getMorphClass(), new Entity()->getMorphClass(), new Group()->getMorphClass()],
         };
 
         if (! FlagState::isOn('groups', $request->user()->account)) {

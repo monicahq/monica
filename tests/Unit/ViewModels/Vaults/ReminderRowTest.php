@@ -10,6 +10,8 @@ use App\Enums\ReminderAnswerEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\TimeFormatEnum;
 use App\Models\Contact;
+use App\Models\Entity;
+use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\Notification;
 use App\Models\Reminder;
@@ -47,6 +49,28 @@ class ReminderRowTest extends TestCase
         $this->assertSame(route('contacts.show', ['vault' => $vault, 'contact' => $contact]), $row->recordUrl());
         $this->assertNull($row->avatarUrl());
         $this->assertFalse($row->isLate());
+    }
+
+    #[Test]
+    public function it_names_and_links_the_record_a_reminder_is_about(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $animals = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $goat = Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $animals->id, 'name' => 'Mose Junior']);
+        $rule = Reminder::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $vault->id,
+            'remindable_type' => $goat->getMorphClass(),
+            'remindable_id' => $goat->id,
+        ]);
+
+        $row = $this->rowFor($user, $rule, '2027-05-12 07:00:00');
+
+        $this->assertSame('Mose Junior', $row->recordName());
+        $this->assertSame(route('entities.show', ['vault' => $vault, 'entityType' => $animals, 'entity' => $goat]), $row->recordUrl());
+        $this->assertSame(route('reminders.destroy', ['vault' => $vault, 'reminder' => $rule]), $row->deleteUrl());
+        $this->assertNull($row->avatarUrl());
     }
 
     #[Test]

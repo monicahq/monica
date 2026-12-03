@@ -117,7 +117,7 @@ class VaultRemindersSentViewModel
 
         $rules = Reminder::withTrashed()
             ->whereIn('id', collect($page->items())->pluck('reminder_id')->unique())
-            ->with(['remindable' => fn (MorphTo $record): MorphTo => $record->morphWith([Contact::class => ['avatar'], Entity::class => ['avatar']]), 'field'])
+            ->with(['remindable' => fn (MorphTo $record): MorphTo => $record->morphWith([Contact::class => ['avatar'], Entity::class => ['avatar', 'entityType']]), 'field'])
             ->get()
             ->keyBy('id');
 

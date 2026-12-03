@@ -13,6 +13,7 @@ use App\Enums\ReminderOccurrenceCategoryEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Helpers\AvailableLocales;
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\Group;
 use App\Models\ReminderOccurrence;
 use App\Models\User;
@@ -205,6 +206,10 @@ class ReminderRow
             return route('groups.reminders.destroy', ['vault' => $this->occurrence->vault, 'group' => $record, 'reminder' => $rule]);
         }
 
+        if ($record instanceof Entity) {
+            return route('reminders.destroy', ['vault' => $this->occurrence->vault, 'reminder' => $rule]);
+        }
+
         return route('contacts.reminders.destroy', ['vault' => $this->occurrence->vault, 'contact' => $record, 'reminder' => $rule]);
     }
 
@@ -268,19 +273,19 @@ class ReminderRow
     }
 
     /**
-     * The name of whoever or whatever the reminder is about: a contact or a group.
+     * The name of whoever or whatever the reminder is about: a contact, a record or a group.
      */
     public function recordName(): ?string
     {
         return $this->record()?->name;
     }
 
-    private function record(): Contact|Group|null
+    private function record(): Contact|Entity|Group|null
     {
-        return once(function (): Contact|Group|null {
+        return once(function (): Contact|Entity|Group|null {
             $record = $this->occurrence->reminder?->remindable;
 
-            return $record instanceof Contact || $record instanceof Group ? $record : null;
+            return $record instanceof Contact || $record instanceof Entity || $record instanceof Group ? $record : null;
         });
     }
 
@@ -297,6 +302,10 @@ class ReminderRow
 
         if ($record instanceof Group) {
             return route('groups.show', ['vault' => $this->occurrence->vault, 'group' => $record]);
+        }
+
+        if ($record instanceof Entity) {
+            return route('entities.show', ['vault' => $this->occurrence->vault, 'entityType' => $record->entityType, 'entity' => $record]);
         }
 
         if ($record === null) {

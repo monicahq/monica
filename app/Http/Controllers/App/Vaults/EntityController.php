@@ -7,6 +7,7 @@ namespace App\Http\Controllers\App\Vaults;
 use App\Actions\CreateEntity;
 use App\Actions\DestroyEntity;
 use App\Actions\UpdateEntity;
+use App\Enums\ReminderCadenceEnum;
 use App\Exceptions\EntityNeedsAName;
 use App\Exceptions\EntityTemplateChanged;
 use App\Exceptions\EntityTemplateNotOffered;
@@ -14,7 +15,10 @@ use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
+use App\Exceptions\ReminderIsNotValid;
+use App\Exceptions\ReminderNeedsADate;
 use App\Exceptions\TooManyRepetitions;
+use App\Exceptions\ValueAlreadyHasAReminder;
 use App\Helpers\FieldValueRules;
 use App\Helpers\PageSize;
 use App\Helpers\RecordKind;
@@ -23,6 +27,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Field;
+use App\Models\Reminder;
 use App\Models\StructureVersion;
 use App\Models\Vault;
 use App\ViewModels\Vaults\EntitiesViewModel;
@@ -32,6 +37,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class EntityController extends Controller
@@ -96,6 +102,8 @@ class EntityController extends Controller
 
         $fields = $version->inputFields()->filter(fn (Field $field): bool => $field->canBeFilledIn());
 
+        $this->splitRepeatOfReminders($request);
+
         $validated = $request->validate(
             array_merge([
                 'name' => ['required', 'string', 'max:255'],
@@ -104,6 +112,7 @@ class EntityController extends Controller
                 'label_wordings' => ['array'],
                 'year_is_unknown' => ['array'],
                 'month_is_unknown' => ['array'],
+                ...$this->reminderRules(),
             ], FieldValueRules::for($fields, $vault)),
             [],
             $fields->mapWithKeys(fn (Field $field): array => ["fields.{$field->id}" => mb_strtolower($field->label)])->all(),
@@ -121,12 +130,13 @@ class EntityController extends Controller
                 labelWordings: $validated['label_wordings'] ?? [],
                 yearIsUnknown: $validated['year_is_unknown'] ?? [],
                 monthIsUnknown: $validated['month_is_unknown'] ?? [],
+                reminders: $validated['reminders'] ?? [],
             )->execute();
         } catch (AuthorizationException) {
             return redirect()->route('entities.index', ['vault' => $vault, 'entityType' => $entityType]);
         } catch (EntityNeedsAName|EntityTemplateChanged|EntityTemplateNotOffered $e) {
             return back()->withInput()->withErrors(['name' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
+        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder $e) {
             return back()->withInput()->withErrors(['fields' => $e->getMessage()]);
         }
 
@@ -190,6 +200,8 @@ class EntityController extends Controller
             );
         }
 
+        $this->splitRepeatOfReminders($request);
+
         $validated = $request->validate(
             array_merge([
                 'name' => ['required', 'string', 'max:255'],
@@ -197,6 +209,7 @@ class EntityController extends Controller
                 'label_wordings' => ['array'],
                 'year_is_unknown' => ['array'],
                 'month_is_unknown' => ['array'],
+                ...$this->reminderRules(),
             ], $fieldRules),
             [],
             $fields->mapWithKeys(fn (Field $field): array => ["fields.{$field->id}" => mb_strtolower($field->label)])->all(),
@@ -215,6 +228,7 @@ class EntityController extends Controller
                 labelWordings: $validated['label_wordings'] ?? [],
                 yearIsUnknown: $validated['year_is_unknown'] ?? [],
                 monthIsUnknown: $validated['month_is_unknown'] ?? [],
+                reminders: $validated['reminders'] ?? [],
                 keptFieldIds: array_values(array_filter(
                     $heldFileFieldIds,
                     fn (int $fieldId): bool => ! ($values[$fieldId] ?? null) instanceof UploadedFile,
@@ -222,7 +236,7 @@ class EntityController extends Controller
             )->execute();
         } catch (EntityNeedsAName $e) {
             return back()->withInput()->withErrors(['name' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
+        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder $e) {
             return back()->withInput()->withErrors(['fields' => $e->getMessage()]);
         }
 
@@ -259,5 +273,54 @@ class EntityController extends Controller
             EntityType::query()->whereKey($entityType->id)->visibleInVault($vault)->exists(),
             404,
         );
+    }
+
+    /** @return array<string, mixed> */
+    private function reminderRules(): array
+    {
+        return [
+            'reminders' => ['array'],
+            'reminders.*.on' => ['nullable', 'boolean'],
+            'reminders.*.name' => ['nullable', 'string', 'max:255'],
+            'reminders.*.recurs' => ['nullable', 'boolean'],
+            'reminders.*.cadence' => ['nullable', Rule::in(ReminderCadenceEnum::values())],
+            'reminders.*.interval' => ['nullable', 'integer', 'min:1', 'max:'.Reminder::MAXIMUM_INTERVAL],
+            'reminders.*.time' => ['nullable', 'date_format:H:i'],
+            'reminders.*.timezone' => ['nullable', 'string', 'timezone'],
+        ];
+    }
+
+    /**
+     * The date panel asks how often in one list, `once` or a cadence and its interval such as
+     * `yearly:2`, and the action reads them as three answers. A value that is neither is left as it
+     * is, so the rule on `recurs` refuses it.
+     */
+    private function splitRepeatOfReminders(Request $request): void
+    {
+        $reminders = $request->input('reminders');
+
+        if (! is_array($reminders)) {
+            return;
+        }
+
+        foreach ($reminders as $fieldId => $reminder) {
+            $repeat = is_array($reminder) ? ($reminder['repeat'] ?? null) : null;
+
+            if (! is_string($repeat)) {
+                continue;
+            }
+
+            if ($repeat === 'once') {
+                $reminders[$fieldId] = [...$reminder, 'recurs' => '0'];
+
+                continue;
+            }
+
+            [$cadence, $interval] = array_pad(explode(':', $repeat, 2), 2, null);
+
+            $reminders[$fieldId] = [...$reminder, 'recurs' => '1', 'cadence' => $cadence, 'interval' => $interval];
+        }
+
+        $request->merge(['reminders' => $reminders]);
     }
 }

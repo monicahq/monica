@@ -6,15 +6,16 @@ namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Enums\ReminderCadenceEnum;
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\Field;
 use App\Models\Reminder;
 use App\Models\User;
-use App\ViewModels\Vaults\ContactReminderBlock;
+use App\ViewModels\Vaults\FieldReminderBlock;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactReminderBlockTest extends TestCase
+class FieldReminderBlockTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -73,13 +74,27 @@ class ContactReminderBlockTest extends TestCase
         $this->assertStringContainsString('2027', (string) $this->block($reminder)->nextLine());
     }
 
-    private function block(?Reminder $reminder = null): ContactReminderBlock
+    #[Test]
+    public function it_suggests_a_wording_naming_the_record_or_only_the_field_when_there_is_none_yet(): void
+    {
+        $user = User::factory()->create();
+        $field = Field::factory()->create(['account_id' => $user->account_id, 'label' => 'Birthday']);
+        $entity = Entity::factory()->create(['name' => 'Mose Junior']);
+
+        $forEntity = new FieldReminderBlock(user: $user, record: $entity, field: $field, reminder: null);
+        $forNewRecord = new FieldReminderBlock(user: $user, record: null, field: $field, reminder: null);
+
+        $this->assertSame('Birthday — Mose Junior', $forEntity->placeholder());
+        $this->assertSame('Birthday', $forNewRecord->placeholder());
+    }
+
+    private function block(?Reminder $reminder = null): FieldReminderBlock
     {
         $user = User::factory()->create();
 
-        return new ContactReminderBlock(
+        return new FieldReminderBlock(
             user: $user,
-            contact: Contact::factory()->create(['account_id' => $user->account_id]),
+            record: Contact::factory()->create(['account_id' => $user->account_id]),
             field: Field::factory()->create(['account_id' => $user->account_id]),
             reminder: $reminder,
         );
