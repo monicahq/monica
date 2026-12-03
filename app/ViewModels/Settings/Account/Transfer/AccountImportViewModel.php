@@ -172,6 +172,13 @@ class AccountImportViewModel
         return $this->import->me_source_uuid;
     }
 
+    public function chosenMe(): string
+    {
+        $me = old('me', $this->meSourceUuid() ?? '');
+
+        return is_scalar($me) ? (string) $me : '';
+    }
+
     /** @return list<array{uuid: string, name: string}> */
     public function contactsOfTheFile(): array
     {

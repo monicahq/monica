@@ -87,8 +87,38 @@ class AccountImportControllerTest extends TestCase
             ->assertOk()
             ->assertSee('What the file holds')
             ->assertSee('Dwight Schrute')
+            ->assertSee('x-data="importContactPicker(', false)
             ->assertSee('name="vault"', false)
             ->assertSee('name="me"', false);
+    }
+
+    #[Test]
+    public function it_preselects_none_when_the_file_does_not_identify_the_user(): void
+    {
+        $import = $this->readImport();
+        $import->update(['me_source_uuid' => null]);
+
+        $this->actingAs($this->michael)->withConfirmedPassword()
+            ->get(route('settings.accountImports.show', $import))
+            ->assertOk()
+            ->assertSee("value: '',", false)
+            ->assertSee('<option value="" selected>None of them is me</option>', false);
+    }
+
+    #[Test]
+    public function it_shows_a_validation_error_when_the_contact_choice_is_an_array(): void
+    {
+        $import = $this->readImport();
+
+        $this->actingAs($this->michael)->withConfirmedPassword()
+            ->from(route('settings.accountImports.show', $import))
+            ->followingRedirects()
+            ->put(route('settings.accountImports.update', $import), [
+                'vault_name' => 'Dunder Mifflin',
+                'me' => ['10000000-0000-4000-8000-000000000001'],
+            ])
+            ->assertOk()
+            ->assertSee('The me field must be a string.');
     }
 
     #[Test]
@@ -105,6 +135,12 @@ class AccountImportControllerTest extends TestCase
             ->assertSessionHas('status');
 
         $this->assertSame(AccountImportStatusEnum::Writing, $import->refresh()->status);
+        $this->assertSame('10000000-0000-4000-8000-000000000001', $import->me_source_uuid);
+        $this->assertDatabaseHas('account_import_items', [
+            'account_import_id' => $import->id,
+            'kind' => 'me',
+            'source_uuid' => '10000000-0000-4000-8000-000000000001',
+        ]);
         Queue::assertPushed(WriteAccountImportBatch::class);
     }
 
