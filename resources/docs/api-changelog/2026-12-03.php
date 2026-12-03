@@ -17,5 +17,19 @@ return [
                 ['field' => 'contact_pages', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/pages']],
             ],
         ],
+        [
+            'id' => 'support-issue-links',
+            'kind' => 'Added',
+            'group' => 'Support administration',
+            'title' => 'Link a support request to the GitHub issues it waits on',
+            'summary' => 'An administrator links a support request to one or more GitHub issues or pull requests, and unlinks them. Reading a request returns its issue_links, and the queue can be filtered on linked=yes or linked=no.',
+            'why' => 'Many requests wait on work tracked in GitHub, and nothing said which issue, so nobody knew whom to write back to when it shipped.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'issue_links', 'change' => 'Added', 'endpoints' => ['GET /admin/support-requests/{supportRequest}']],
+                ['field' => 'linked', 'change' => 'Added', 'endpoints' => ['GET /admin/support-requests']],
+                ['field' => 'support_issue_link', 'change' => 'Added', 'endpoints' => ['POST /admin/support-requests/{supportRequest}/issue-links', 'DELETE /admin/support-requests/{supportRequest}/issue-links/{issueLink}']],
+            ],
+        ],
     ],
 ];

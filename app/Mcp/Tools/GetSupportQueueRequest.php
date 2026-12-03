@@ -14,7 +14,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: read one support request of any account with its whole thread, internal notes included, a few facts about the account, and how its status moved.')]
+#[Description('For an administrator of the instance: read one support request of any account with its whole thread, internal notes included, a few facts about the account, how its status moved, and the GitHub issues it waits on.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

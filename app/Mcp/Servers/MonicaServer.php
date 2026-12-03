@@ -138,6 +138,7 @@ use App\Mcp\Tools\GetTemplate;
 use App\Mcp\Tools\GetTemplateChange;
 use App\Mcp\Tools\GetTemplateVersion;
 use App\Mcp\Tools\ImportPossessionType;
+use App\Mcp\Tools\LinkSupportIssue;
 use App\Mcp\Tools\ListAgentFeedback;
 use App\Mcp\Tools\ListContactCategories;
 use App\Mcp\Tools\ListContactEntities;
@@ -232,6 +233,7 @@ use App\Mcp\Tools\SetValueListItemActivation;
 use App\Mcp\Tools\SetValueListItemPosition;
 use App\Mcp\Tools\SolveSupportRequest;
 use App\Mcp\Tools\SubmitFeedback;
+use App\Mcp\Tools\UnlinkSupportIssue;
 use App\Mcp\Tools\UpdateContactName;
 use App\Mcp\Tools\UpdateContactNameRepresentations;
 use App\Mcp\Tools\UpdateContactRelationship;
@@ -638,6 +640,8 @@ class MonicaServer extends Server
         SendSupportReply::class,
         AddSupportNote::class,
         ChangeSupportRequestStatus::class,
+        LinkSupportIssue::class,
+        UnlinkSupportIssue::class,
         SubmitFeedback::class,
         ListAgentFeedback::class,
         GetAgentFeedback::class,

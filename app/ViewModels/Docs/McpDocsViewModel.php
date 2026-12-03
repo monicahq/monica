@@ -267,7 +267,7 @@ class McpDocsViewModel
         'Knowledge' => ['list-knowledge', 'search-knowledge', 'get-knowledge-note', 'get-knowledge-list', 'create-knowledge-folder', 'update-knowledge-folder', 'delete-knowledge-folder', 'create-knowledge-note', 'update-knowledge-note', 'delete-knowledge-note', 'create-knowledge-list', 'update-knowledge-list', 'delete-knowledge-list', 'create-knowledge-list-column', 'update-knowledge-list-column', 'delete-knowledge-list-column', 'create-knowledge-list-item', 'update-knowledge-list-item', 'delete-knowledge-list-item'],
         'Account logs' => ['list-logs', 'get-log', 'list-emails-sent', 'get-email-sent'],
         'Support' => ['list-support-requests', 'get-support-request', 'create-support-request', 'add-support-message', 'solve-support-request'],
-        'Support queue' => ['list-support-queue', 'get-support-queue-request', 'send-support-reply', 'add-support-note', 'change-support-request-status'],
+        'Support queue' => ['list-support-queue', 'get-support-queue-request', 'send-support-reply', 'add-support-note', 'change-support-request-status', 'link-support-issue', 'unlink-support-issue'],
         'Feedback' => ['submit-feedback'],
         'Agent feedback queue' => ['list-agent-feedback', 'get-agent-feedback', 'add-agent-feedback-note', 'change-agent-feedback-status'],
     ];

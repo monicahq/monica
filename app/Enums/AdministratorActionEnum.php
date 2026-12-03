@@ -29,6 +29,8 @@ enum AdministratorActionEnum: string implements Translatable
     case SupportReplySent = 'support_reply_sent';
     case SupportNoteAdded = 'support_note_added';
     case SupportRequestStatusChanged = 'support_request_status_changed';
+    case SupportIssueLinked = 'support_issue_linked';
+    case SupportIssueUnlinked = 'support_issue_unlinked';
     case SearchIndexRebuildStarted = 'search_index_rebuild_started';
     case StripeCatalogueReloaded = 'stripe_catalogue_reloaded';
     case PreviewListEntryAdmitted = 'preview_list_entry_admitted';
@@ -63,6 +65,8 @@ enum AdministratorActionEnum: string implements Translatable
             self::SupportReplySent => 'Replied to the support request :reference of :name',
             self::SupportNoteAdded => 'Left an internal note on the support request :reference of :name',
             self::SupportRequestStatusChanged => 'Moved the support request :reference of :name to :status',
+            self::SupportIssueLinked => 'Linked :issue to the support request :reference of :name',
+            self::SupportIssueUnlinked => 'Unlinked :issue from the support request :reference of :name',
             self::SearchIndexRebuildStarted => 'Started the rebuild of the search index :index',
             self::StripeCatalogueReloaded => 'Read the Stripe catalogue again',
             self::PreviewListEntryAdmitted => 'Admitted :email from the waiting list',
@@ -87,7 +91,7 @@ enum AdministratorActionEnum: string implements Translatable
             self::AdministratorAccessGranted, self::AdministratorAccessWithdrawn => 'key',
             self::InstanceSettingUpdated, self::InstanceSettingReverted, self::TelegramWebhookRegistered => 'settings',
             self::FlagActivated, self::FlagDeactivated, self::FlagActivatedForEveryAccount, self::FlagDeactivatedForEveryAccount => 'tag',
-            self::SupportReplySent, self::SupportNoteAdded, self::SupportRequestStatusChanged => 'mail',
+            self::SupportReplySent, self::SupportNoteAdded, self::SupportRequestStatusChanged, self::SupportIssueLinked, self::SupportIssueUnlinked => 'mail',
             self::SearchIndexRebuildStarted => 'search',
             self::StripeCatalogueReloaded => 'credit-card',
             self::PreviewListEntryAdmitted, self::PreviewListEntryRemoved => 'profile',
@@ -111,6 +115,8 @@ enum AdministratorActionEnum: string implements Translatable
             self::SupportReplySent,
             self::SupportNoteAdded,
             self::SupportRequestStatusChanged,
+            self::SupportIssueLinked,
+            self::SupportIssueUnlinked,
             self::ChangelogCommentReviewed,
             self::ChangelogCommentHidden,
             self::ChangelogCommentShown,

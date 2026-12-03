@@ -14,7 +14,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: list the support requests of every account, oldest first, in one view (to_handle by default, waiting_on_user, solved or all), with the count of each view. Filter by text, category, user id or age (day, week, old).')]
+#[Description('For an administrator of the instance: list the support requests of every account, oldest first, in one view (to_handle by default, waiting_on_user, solved or all), with the count of each view. Filter by text, category, user id, age (day, week, old) or whether it is linked to a GitHub issue.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -50,6 +50,7 @@ class ListSupportQueue extends Tool
             'category' => $schema->string()->enum(['feature', 'billing', 'email', 'question', 'technical'])->description('Only this category.'),
             'user' => $schema->integer()->description('Only the requests of this user id.'),
             'age' => $schema->string()->enum(['day', 'week', 'old'])->description('Opened in the last day, between one and seven days ago, or longer ago.'),
+            'linked' => $schema->string()->enum(['yes', 'no'])->description('Only the requests linked to a GitHub issue, or only those linked to none.'),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),
             'per_page' => $schema->integer()->description("How many requests a page holds: {$default} unless asked, {$maximum} at most."),
         ];

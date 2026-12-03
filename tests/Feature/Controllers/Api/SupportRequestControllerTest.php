@@ -6,6 +6,7 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Models\Administrator;
 use App\Models\SupportAttachment;
+use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
 use App\Models\SupportRequest;
 use App\Models\User;
@@ -56,12 +57,13 @@ class SupportRequestControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_shows_a_request_without_its_internal_notes(): void
+    public function it_shows_a_request_without_its_internal_notes_nor_its_github_issues(): void
     {
         $user = User::factory()->create();
         $supportRequest = SupportRequest::factory()->create(['account_id' => $user->account_id]);
         SupportMessage::factory()->create(['support_request_id' => $supportRequest->id, 'body' => 'Jan’s reminder came on the 4th.']);
         SupportMessage::factory()->note()->create(['support_request_id' => $supportRequest->id, 'body' => 'Toby set the time zone wrong again.']);
+        SupportIssueLink::factory()->create(['support_request_id' => $supportRequest->id]);
 
         Sanctum::actingAs($user);
 
@@ -71,6 +73,7 @@ class SupportRequestControllerTest extends TestCase
         $response->assertJsonStructure(['data' => $this->jsonStructure]);
         $response->assertJsonCount(1, 'data.attributes.messages');
         $response->assertJsonMissing(['body' => 'Toby set the time zone wrong again.']);
+        $response->assertJsonMissingPath('data.attributes.issue_links');
     }
 
     #[Test]

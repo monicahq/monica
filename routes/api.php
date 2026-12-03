@@ -10,6 +10,7 @@ use App\Http\Controllers\Api\AccountImportReportController;
 use App\Http\Controllers\Api\Admin\AgentFeedbackController as AdminAgentFeedbackController;
 use App\Http\Controllers\Api\Admin\AgentFeedbackNoteController as AdminAgentFeedbackNoteController;
 use App\Http\Controllers\Api\Admin\AgentFeedbackStatusController as AdminAgentFeedbackStatusController;
+use App\Http\Controllers\Api\Admin\SupportIssueLinkController as AdminSupportIssueLinkController;
 use App\Http\Controllers\Api\Admin\SupportNoteController as AdminSupportNoteController;
 use App\Http\Controllers\Api\Admin\SupportReplyController as AdminSupportReplyController;
 use App\Http\Controllers\Api\Admin\SupportRequestController as AdminSupportRequestController;
@@ -222,6 +223,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::post('admin/support-requests/{supportRequest}/replies', [AdminSupportReplyController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.replies.create');
             Route::post('admin/support-requests/{supportRequest}/notes', [AdminSupportNoteController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.notes.create');
             Route::put('admin/support-requests/{supportRequest}/status', [AdminSupportStatusController::class, 'update'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.status.update');
+            Route::post('admin/support-requests/{supportRequest}/issue-links', [AdminSupportIssueLinkController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.issueLinks.create');
+            Route::delete('admin/support-requests/{supportRequest}/issue-links/{issueLink}', [AdminSupportIssueLinkController::class, 'destroy'])->where(['supportRequest' => '[0-9a-fA-F-]{36}', 'issueLink' => '[0-9a-fA-F-]{36}'])->name('admin.supportRequests.issueLinks.destroy');
         });
 
         Route::post('agent-feedback', [AgentFeedbackController::class, 'create'])->middleware('throttle:10,1')->name('agentFeedback.create');

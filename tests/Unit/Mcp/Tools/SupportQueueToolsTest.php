@@ -8,8 +8,10 @@ use App\Mcp\Servers\MonicaServer;
 use App\Mcp\Tools\AddSupportNote;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
 use App\Mcp\Tools\GetSupportQueueRequest;
+use App\Mcp\Tools\LinkSupportIssue;
 use App\Mcp\Tools\ListSupportQueue;
 use App\Mcp\Tools\SendSupportReply;
+use App\Mcp\Tools\UnlinkSupportIssue;
 use App\Models\Administrator;
 use App\Models\SupportMessage;
 use App\Models\SupportRequest;
@@ -41,6 +43,26 @@ class SupportQueueToolsTest extends TestCase
         MonicaServer::actingAs($administrator)->tool(ChangeSupportRequestStatus::class, ['support_request' => $supportRequest->uuid, 'status' => 'solved'])->assertOk();
 
         $this->assertEquals('solved', $supportRequest->refresh()->status->value);
+    }
+
+    #[Test]
+    public function it_lets_an_administrator_key_link_and_unlink_a_github_issue(): void
+    {
+        Queue::fake();
+        $supportRequest = SupportRequest::factory()->create();
+        $administrator = $this->holding(['*', 'administration'], administrator: true);
+
+        MonicaServer::actingAs($administrator)->tool(LinkSupportIssue::class, ['support_request' => $supportRequest->uuid, 'reference' => 'monicahq/erica#1287'])
+            ->assertOk()
+            ->assertSee('monicahq/erica#1287');
+        $issueLink = $supportRequest->activeIssueLinks()->sole();
+        MonicaServer::actingAs($administrator)->tool(UnlinkSupportIssue::class, ['support_request' => $supportRequest->uuid, 'issue_link' => $issueLink->uuid])
+            ->assertOk()
+            ->assertSee('Issue unlinked.');
+        MonicaServer::actingAs($administrator)->tool(UnlinkSupportIssue::class, ['support_request' => $supportRequest->uuid, 'issue_link' => $issueLink->uuid])
+            ->assertHasErrors(['That linked issue does not exist.']);
+
+        $this->assertNotNull($issueLink->refresh()->unlinked_at);
     }
 
     #[Test]

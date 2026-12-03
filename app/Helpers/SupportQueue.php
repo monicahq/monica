@@ -28,23 +28,27 @@ class SupportQueue
 
     public readonly string $age;
 
+    public readonly string $linked;
+
     public function __construct(
         string $view = '',
         string $search = '',
         string $category = '',
         string $user = '',
         string $age = '',
+        string $linked = '',
     ) {
         $this->view = in_array($view, [...SupportRequestStatusEnum::values(), self::ALL], true) ? $view : SupportRequestStatusEnum::ToHandle->value;
         $this->search = mb_trim($search);
         $this->category = in_array($category, SupportCategoryEnum::values(), true) ? $category : '';
         $this->user = ctype_digit($user) ? $user : '';
         $this->age = in_array($age, ['day', 'week', 'old'], true) ? $age : '';
+        $this->linked = in_array($linked, ['yes', 'no'], true) ? $linked : '';
     }
 
     public function hasFilters(): bool
     {
-        return $this->search !== '' || $this->category !== '' || $this->user !== '' || $this->age !== '';
+        return $this->search !== '' || $this->category !== '' || $this->user !== '' || $this->age !== '' || $this->linked !== '';
     }
 
     /** @return array<string, string> */
@@ -56,6 +60,7 @@ class SupportQueue
             'category' => $this->category,
             'user' => $this->user,
             'age' => $this->age,
+            'linked' => $this->linked,
         ], fn (string $value): bool => $value !== '');
     }
 
@@ -93,6 +98,8 @@ class SupportQueue
             ->when($this->age === 'day', fn (Builder $query): Builder => $query->where('created_at', '>=', now()->subDay()))
             ->when($this->age === 'week', fn (Builder $query): Builder => $query->whereBetween('created_at', [now()->subDays(7), now()->subDay()]))
             ->when($this->age === 'old', fn (Builder $query): Builder => $query->where('created_at', '<', now()->subDays(7)))
+            ->when($this->linked === 'yes', fn (Builder $query): Builder => $query->whereHas('activeIssueLinks'))
+            ->when($this->linked === 'no', fn (Builder $query): Builder => $query->whereDoesntHave('activeIssueLinks'))
             ->when($search !== '', fn (Builder $query): Builder => $query->where(function (Builder $query) use ($search): void {
                 $number = (int) preg_replace('/\D/', '', $search);
 
