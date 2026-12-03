@@ -1,4 +1,4 @@
-FROM php:8.5-apache
+FROM php:8.5-apache AS runtime
 
 # opencontainers annotations https://github.com/opencontainers/image-spec/blob/master/annotations.md
 LABEL org.opencontainers.image.authors="Alexis Saettler <alexis@saettler.org>" \
@@ -84,14 +84,6 @@ RUN set -ex; \
     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \
     rm -rf /var/lib/apt/lists/*
 
-# bun is the package manager and task runner the project declares, at the version package.json
-# pins. The Vite binary carries a node shebang, so node is what runs the asset build, at the
-# version .github/actions/js/action.yml pins as its node-version default.
-COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
-COPY --from=node:26-trixie-slim /usr/local/bin/node /usr/local/bin/node
-COPY --from=oven/bun:1.4.5-debian /usr/local/bin/bun /usr/local/bin/bun
-RUN ln --symbolic bun /usr/local/bin/bunx
-
 # Set crontab for schedules
 RUN set -ex; \
     \
@@ -129,10 +121,6 @@ RUN set -ex; \
         echo 'post_max_size=${PHP_UPLOAD_LIMIT}'; \
     } > ${PHP_INI_DIR}/conf.d/limits.ini;
 
-# Development mounts the checkout over the application, so the container writes vendor,
-# node_modules, storage and .env into it. Matching the identifiers of the user outside leaves
-# those files theirs. A group already carrying the identifier is left as it is, since all the
-# user needs is to belong to it.
 ARG UID=1000
 ARG GID=1000
 RUN set -ex; \
@@ -184,31 +172,34 @@ RUN set -ex; \
 ENV APACHE_RUN_USER=monica
 ENV APACHE_RUN_GROUP=monica
 
-COPY resources/docker/*.sh \
-    /usr/local/bin/
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+COPY resources/docker/*.sh /usr/local/bin/
 
 WORKDIR /var/www/html
 USER monica
 
-# Each manifest and its lock file on their own first, so editing the application does not
-# reinstall its dependencies on the next build. The autoloader is left for below, because the
-# scripts that generate it read the application. The image carries what the application needs to
-# serve and nothing else, so the test suite and the tooling are not in it: docker-entrypoint.sh
-# adds them where a development checkout asks for them.
-COPY --chown=monica:monica composer.json composer.lock ./
-RUN composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader
-
-COPY --chown=monica:monica package.json bun.lock ./
-RUN bun install --ignore-scripts --frozen-lockfile --silent
-
 # The application, then the environment it runs on when nothing supplies one.
 COPY --chown=monica:monica . .
-RUN cp resources/docker/.env.docker .env
+COPY --chown=monica:monica resources/docker/.env.docker .env
 
 RUN set -ex; \
     \
+    composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader; \
     composer dump-autoload --no-dev --no-interaction; \
+    composer clear-cache
+RUN php artisan view:cache
+
+FROM runtime AS assets
+
+COPY --from=oven/bun:1.4.5-debian /usr/local/bin/bun /usr/local/bin/bun
+RUN set -ex; \
+    \
+    bun install --ignore-scripts --frozen-lockfile --silent; \
     bun run build
+
+FROM runtime AS final
+
+COPY --from=assets /var/www/html/public/build /var/www/html/public/build
 
 ENTRYPOINT ["entrypoint.sh"]
 CMD ["apache2-foreground"]
