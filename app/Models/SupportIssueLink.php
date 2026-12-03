@@ -27,7 +27,7 @@ use Override;
  * linking the same issue again writes a new row. The names of both administrators are written down
  * with it, so the history still reads after they have gone.
  *
- * Only administrators see links for now.
+ * The person who asked sees the active links on their request, never who linked them.
  *
  * @property int $id
  * @property string $uuid

@@ -2937,6 +2937,7 @@ class ApiDocsReturnFieldsTest extends TestCase
 
             'support-requests-show' => $this->asSomebody(function (User $user): TestResponse {
                 $supportRequest = $this->aSupportRequest($user);
+                SupportIssueLink::factory()->create(['support_request_id' => $supportRequest->id]);
 
                 return $this->json('GET', "/api/v1/support-requests/{$supportRequest->uuid}");
             }),

@@ -57,13 +57,14 @@ class SupportRequestControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_shows_a_request_without_its_internal_notes_nor_its_github_issues(): void
+    public function it_shows_a_request_with_its_github_issues_and_without_its_internal_notes(): void
     {
         $user = User::factory()->create();
         $supportRequest = SupportRequest::factory()->create(['account_id' => $user->account_id]);
         SupportMessage::factory()->create(['support_request_id' => $supportRequest->id, 'body' => 'Jan’s reminder came on the 4th.']);
         SupportMessage::factory()->note()->create(['support_request_id' => $supportRequest->id, 'body' => 'Toby set the time zone wrong again.']);
-        SupportIssueLink::factory()->create(['support_request_id' => $supportRequest->id]);
+        SupportIssueLink::factory()->create(['support_request_id' => $supportRequest->id, 'repository' => 'erica', 'number' => 1287, 'user_name' => 'Michael Scott']);
+        SupportIssueLink::factory()->unlinked()->create(['support_request_id' => $supportRequest->id, 'number' => 12]);
 
         Sanctum::actingAs($user);
 
@@ -73,7 +74,11 @@ class SupportRequestControllerTest extends TestCase
         $response->assertJsonStructure(['data' => $this->jsonStructure]);
         $response->assertJsonCount(1, 'data.attributes.messages');
         $response->assertJsonMissing(['body' => 'Toby set the time zone wrong again.']);
-        $response->assertJsonMissingPath('data.attributes.issue_links');
+        $response->assertJsonCount(1, 'data.attributes.issue_links');
+        $response->assertJsonPath('data.attributes.issue_links.0.attributes.reference', 'monicahq/erica#1287');
+        $response->assertJsonPath('data.attributes.issue_links.0.attributes.url', 'https://github.com/monicahq/erica/issues/1287');
+        $response->assertJsonStructure(['data' => ['attributes' => ['issue_links' => [['type', 'id', 'attributes' => ['reference', 'url', 'linked_at']]]]]]);
+        $response->assertJsonMissing(['linked_by' => 'Michael Scott']);
     }
 
     #[Test]

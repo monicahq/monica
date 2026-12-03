@@ -186,7 +186,7 @@ $issueLinkAttributes = [
 ];
 
 $issueLinksAttributes = [
-    ['name' => 'issue_links', 'type' => 'array', 'description' => 'The GitHub issues the request waits on now, the oldest first. Unlinked ones are left out. The person who asked never sees them.'],
+    ['name' => 'issue_links', 'type' => 'array', 'description' => 'The GitHub issues the request waits on now, the oldest first. Unlinked ones are left out. The person who asked sees them too, without who linked them.'],
     ['name' => 'issue_links[]', 'type' => 'object', 'description' => 'One linked issue.'],
     ['name' => 'issue_links[].type', 'type' => 'string', 'description' => 'Always support_issue_link.'],
     ['name' => 'issue_links[].id', 'type' => 'string', 'description' => 'The id of the link, to unlink it.'],

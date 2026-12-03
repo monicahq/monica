@@ -54,7 +54,7 @@ class SupportRequestController extends Controller
     {
         $supportRequest = $this->supportRequest($request, $supportRequest);
 
-        return new SupportRequestResource($supportRequest->load('visibleMessages.attachments'))->response()->setStatusCode(200);
+        return new SupportRequestResource($supportRequest->load(['visibleMessages.attachments', 'activeIssueLinks']))->response()->setStatusCode(200);
     }
 
     public function create(Request $request): JsonResponse
@@ -77,7 +77,7 @@ class SupportRequestController extends Controller
             files: array_values($request->file('files', [])),
         )->execute();
 
-        return new SupportRequestResource($supportRequest->load('visibleMessages.attachments'))->response()->setStatusCode(201);
+        return new SupportRequestResource($supportRequest->load(['visibleMessages.attachments', 'activeIssueLinks']))->response()->setStatusCode(201);
     }
 
     private function supportRequest(Request $request, string $address): SupportRequest
