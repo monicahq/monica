@@ -358,6 +358,109 @@ $columnParams = [
     ['name' => 'columns.*.is_visible', 'type' => 'boolean', 'required' => true, 'description' => 'Whether the screen shows the column.'],
 ];
 
+$contactPagesAttributes = [
+    ['name' => 'structure_version_id', 'type' => 'integer', 'description' => 'The template version the pages come from, the one the contact renders from.'],
+    ['name' => 'pages', 'type' => 'array', 'description' => 'The pages of the template, in the order the contact page shows them as tabs. The Overview and Relationships tabs are not pages of a template and are not here.'],
+    ['name' => 'pages[]', 'type' => 'object', 'description' => 'One page.'],
+    ['name' => 'pages[].id', 'type' => 'uuid', 'description' => 'The id of the page in the template version.'],
+    ['name' => 'pages[].key', 'type' => 'string', 'description' => 'The key of the page, which the address of its tab carries.'],
+    ['name' => 'pages[].label', 'type' => 'string', 'description' => 'What the tab is called.'],
+    ['name' => 'pages[].position', 'type' => 'integer', 'description' => 'Where the page sits, counting from 1.'],
+    ['name' => 'pages[].sections', 'type' => 'array', 'description' => 'Its sections, in the order the page shows them. Empty when the page holds none.'],
+    ['name' => 'pages[].sections[]', 'type' => 'object', 'description' => 'One section.'],
+    ['name' => 'pages[].sections[].id', 'type' => 'string', 'description' => 'The id of the section, the one Save a section of a contact takes.'],
+    ['name' => 'pages[].sections[].title', 'type' => 'string', 'description' => 'What the section is called on this template, which may be a name given to it for this template only.'],
+    ['name' => 'pages[].sections[].position', 'type' => 'integer', 'description' => 'Where the section sits on its page.'],
+    ['name' => 'pages[].sections[].fields', 'type' => 'array', 'description' => 'Its fields, in order. A divider, a heading and a help text hold no value and are left out.'],
+    ['name' => 'pages[].sections[].fields[]', 'type' => 'object', 'description' => 'One field.'],
+    ['name' => 'pages[].sections[].fields[].id', 'type' => 'string', 'description' => 'The id of the field, the key a value is sent under when the section is saved.'],
+    ['name' => 'pages[].sections[].fields[].key', 'type' => 'string', 'description' => 'The key of the field inside its section.'],
+    ['name' => 'pages[].sections[].fields[].label', 'type' => 'string', 'description' => 'What the field is called.'],
+    ['name' => 'pages[].sections[].fields[].type', 'type' => 'string', 'description' => 'The kind of field: text, textarea, number, boolean, url, email, phone, select, multiselect, radio, date, recurring_date, duration, relation, file, image, avatar, address or repeater.'],
+    ['name' => 'pages[].sections[].fields[].is_required', 'type' => 'boolean', 'description' => 'Whether the field has to hold a value.'],
+    ['name' => 'pages[].sections[].fields[].is_sensitive', 'type' => 'boolean', 'description' => 'Whether the field is marked sensitive.'],
+    ['name' => 'pages[].sections[].fields[].is_hidden', 'type' => 'boolean', 'description' => 'True when the field is sensitive and the token presented does not carry the sensitive fields scope. Its value, input, file and rows are then null.'],
+    ['name' => 'pages[].sections[].fields[].value', 'type' => 'string', 'description' => 'The value as the contact page shows it, in the formats of the person asking, or null when the field holds nothing.'],
+    ['name' => 'pages[].sections[].fields[].input', 'type' => 'object', 'description' => 'The value as Save a section of a contact takes it back, or null when the field holds nothing, holds a file or is a repeating field. It holds value (sent in fields), label_id and label_wording (sent in labels and label_wordings, set for an email, a phone or an address only), and year_is_unknown and month_is_unknown (sent under the same keys). What value holds depends on the type of the field, as described above.', 'opaque' => true],
+    ['name' => 'pages[].sections[].fields[].file', 'type' => 'object', 'description' => 'For a file, an image or an avatar, the file it holds: its id, its name and the url it downloads from. Null otherwise.', 'opaque' => true],
+    ['name' => 'pages[].sections[].fields[].rows', 'type' => 'array', 'description' => 'For a repeating field, its rows in the order they are stored, each with its id, its position and fields, the fields of the row shaped like this one. Null for any other field.', 'opaque' => true],
+];
+
+$contactPages = [
+    'type' => 'contact_pages',
+    'id' => $contactId,
+    'attributes' => [
+        'structure_version_id' => 41,
+        'pages' => [
+            [
+                'id' => 'f2b8d6a4-1c3e-4a59-9b07-5e8d2c4a6f13',
+                'key' => 'contact',
+                'label' => 'Contact',
+                'position' => 1,
+                'sections' => [
+                    [
+                        'id' => '31',
+                        'title' => 'Ways to reach',
+                        'position' => 1,
+                        'fields' => [
+                            [
+                                'id' => '118',
+                                'key' => 'nickname',
+                                'label' => 'Nickname',
+                                'type' => 'text',
+                                'is_required' => false,
+                                'is_sensitive' => false,
+                                'is_hidden' => false,
+                                'value' => 'Pammy',
+                                'input' => ['value' => 'Pammy', 'label_id' => null, 'label_wording' => null, 'year_is_unknown' => false, 'month_is_unknown' => false],
+                                'file' => null,
+                                'rows' => null,
+                            ],
+                            [
+                                'id' => '119',
+                                'key' => 'phone_numbers',
+                                'label' => 'Phone numbers',
+                                'type' => 'repeater',
+                                'is_required' => false,
+                                'is_sensitive' => false,
+                                'is_hidden' => false,
+                                'value' => null,
+                                'input' => null,
+                                'file' => null,
+                                'rows' => [
+                                    [
+                                        'id' => 77,
+                                        'position' => 1,
+                                        'fields' => [
+                                            [
+                                                'id' => '120',
+                                                'key' => 'number',
+                                                'label' => 'Number',
+                                                'type' => 'phone',
+                                                'is_required' => false,
+                                                'is_sensitive' => false,
+                                                'is_hidden' => false,
+                                                'value' => '+1 570 555 0100',
+                                                'input' => ['value' => '+1 570 555 0100', 'label_id' => 4, 'label_wording' => null, 'year_is_unknown' => false, 'month_is_unknown' => false],
+                                                'file' => null,
+                                                'rows' => null,
+                                            ],
+                                        ],
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ],
+    ],
+    'links' => [
+        'self' => $base.'/vaults/'.$vaultId.'/contacts/'.$contactId.'/pages',
+        'web' => $application.'/vaults/'.$vaultSlug.'/contacts/pam-beesly',
+    ],
+];
+
 return [
     'name' => 'Contacts',
     'description' => 'The people a vault holds, their names, their pictures and the template version each one is read through.',
@@ -504,6 +607,27 @@ return [
             'pathParams' => $identifier,
             'returns' => 'The document, as text. A contact belonging to somebody else answers 404, and so does one of your own addressed through the wrong vault.',
             'responseMediaType' => 'text/markdown',
+        ],
+        [
+            'id' => 'contacts-pages-show',
+            'returnFields' => ApiDocsFields::one('contact_pages', 'pages of the contact', $contactPagesAttributes, webLink: $webLink),
+            'title' => 'Get the pages of a contact',
+            'label' => 'Get the pages of a contact',
+            'method' => 'GET',
+            'path' => '/vaults/{vault}/contacts/{contact}/pages',
+            'examplePath' => '/vaults/'.$vaultId.'/contacts/'.$contactId.'/pages',
+            'description' => 'Retrieve what is written on a contact, organised as their page shows it: every page of their template, its sections, and each field with its value.',
+            'body' => [
+                'Each field gives its value twice. value is the wording the contact page shows. input is the same value in the shape Save a section of a contact takes, so what you read can be changed and sent back: input.value goes in fields, input.label_id in labels, input.label_wording in label_wordings, and input.year_is_unknown and input.month_is_unknown under the same keys, each keyed by the id of the field. A field left empty is listed with all three null, so you know it can be filled.',
+                'What input.value holds depends on the type of the field. A text, a long text, an url, an email and a phone give a string. A number gives a number, and a duration a number of minutes. A yes or no gives true or false. A date gives YYYY-MM-DD: when year_is_unknown is true, the year is a placeholder and only the day and the month are known. A single choice gives the id of the item picked, and a multiple choice an array of ids. An address gives an object of po_box, extended, street, city, region, postal_code and country, where country is the two letter code, or an empty country and a country_name for a place that is not on the list. A relation gives the id of the contact or the entity it names.',
+                'A repeating field, such as phone numbers, gives its rows in the order they are stored, each with its id and the fields of the row shaped like any other field. Send them back in the same order, each with its id, to keep them as they are. A file, an image or an avatar gives the file it holds in file, and no input, since a file cannot be sent through the API.',
+                'Values of fields marked sensitive are withheld unless the token presented carries the sensitive fields scope: the field is listed with is_hidden set to true, and value, input, file and rows set to null.',
+                'Reading the pages is not written to your account log, and it does not count as somebody having consulted the record.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => $identifier,
+            'returns' => 'The pages of the contact. A contact belonging to somebody else answers 404, and so does one of your own addressed through the wrong vault.',
+            'response' => ['data' => $contactPages],
         ],
         [
             'id' => 'contacts-me',

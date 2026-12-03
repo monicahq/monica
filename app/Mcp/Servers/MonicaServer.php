@@ -99,6 +99,7 @@ use App\Mcp\Tools\GetAgentFeedback;
 use App\Mcp\Tools\GetContact;
 use App\Mcp\Tools\GetContactListColumns;
 use App\Mcp\Tools\GetContactMarkdown;
+use App\Mcp\Tools\GetContactPages;
 use App\Mcp\Tools\GetContactRelationship;
 use App\Mcp\Tools\GetContactReminder;
 use App\Mcp\Tools\GetEmailSent;
@@ -376,6 +377,7 @@ class MonicaServer extends Server
     protected array $tools = [
         GetContact::class,
         GetContactMarkdown::class,
+        GetContactPages::class,
         ListContactNameRepresentations::class,
         GetMeContact::class,
         ListLifeEventCategories::class,
