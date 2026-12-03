@@ -6,6 +6,7 @@ namespace App\Http\Resources\Admin;
 
 use App\Helpers\SupportRequestFacts;
 use App\Http\Resources\SupportMessageResource;
+use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
 use App\Models\SupportRequest;
 use App\Models\SupportStatusChange;
@@ -15,7 +16,7 @@ use Override;
 
 /**
  * A support request as the administrators reach it: the whole thread with the internal notes, who
- * asked, a few facts about their account, and how its status moved.
+ * asked, a few facts about their account, how its status moved, and the GitHub issues it waits on.
  *
  * @mixin SupportRequest
  */
@@ -56,6 +57,10 @@ class SupportRequestResource extends JsonResource
                         'by' => $change->user_name,
                         'at' => $change->created_at->timestamp,
                     ])
+                    ->values()
+                    ->all()),
+                'issue_links' => $this->whenLoaded('activeIssueLinks', fn (): array => $this->activeIssueLinks
+                    ->map(fn (SupportIssueLink $issueLink): array => new SupportIssueLinkResource($issueLink)->resolve($request))
                     ->values()
                     ->all()),
             ],

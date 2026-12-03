@@ -57,6 +57,8 @@ use Override;
  * @property-read Collection<int, SupportMessage> $messages
  * @property-read Collection<int, SupportMessage> $visibleMessages
  * @property-read Collection<int, SupportStatusChange> $statusChanges
+ * @property-read Collection<int, SupportIssueLink> $issueLinks
+ * @property-read Collection<int, SupportIssueLink> $activeIssueLinks
  */
 #[RouteKey('uuid')]
 #[Fillable([
@@ -127,6 +129,26 @@ class SupportRequest extends Model
     public function statusChanges(): HasMany
     {
         return $this->hasMany(SupportStatusChange::class)->orderBy('created_at')->orderBy('id');
+    }
+
+    /**
+     * Get every GitHub issue it was ever linked to, unlinked ones included, oldest first.
+     *
+     * @return HasMany<SupportIssueLink, $this>
+     */
+    public function issueLinks(): HasMany
+    {
+        return $this->hasMany(SupportIssueLink::class)->orderBy('created_at')->orderBy('id');
+    }
+
+    /**
+     * Get the GitHub issues it waits on now, oldest first.
+     *
+     * @return HasMany<SupportIssueLink, $this>
+     */
+    public function activeIssueLinks(): HasMany
+    {
+        return $this->hasMany(SupportIssueLink::class)->whereNull('unlinked_at')->orderBy('created_at')->orderBy('id');
     }
 
     /**

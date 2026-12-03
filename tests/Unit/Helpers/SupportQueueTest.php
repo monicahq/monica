@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Helpers;
 
 use App\Helpers\SupportQueue;
+use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
 use App\Models\SupportRequest;
 use App\Models\User;
@@ -51,9 +52,29 @@ class SupportQueueTest extends TestCase
     #[Test]
     public function it_ignores_a_filter_it_does_not_know(): void
     {
-        $queue = new SupportQueue(category: 'paper', user: 'Dwight', age: 'forever');
+        $queue = new SupportQueue(category: 'paper', user: 'Dwight', age: 'forever', linked: 'maybe');
 
         $this->assertFalse($queue->hasFilters());
         $this->assertEquals(['view' => 'to_handle'], $queue->parameters());
+    }
+
+    #[Test]
+    public function it_filters_by_whether_a_request_waits_on_a_github_issue(): void
+    {
+        $birthdays = SupportRequest::factory()->toHandle()->create(['subject' => 'Dundie award reminders']);
+        SupportIssueLink::factory()->create(['support_request_id' => $birthdays->id]);
+        $deceased = SupportRequest::factory()->toHandle()->create(['subject' => 'Pretzel day calendar']);
+        SupportIssueLink::factory()->unlinked()->create(['support_request_id' => $deceased->id]);
+        SupportRequest::factory()->solved()->create(['subject' => 'Scranton branch import']);
+
+        $linked = new SupportQueue(linked: 'yes');
+        $notLinked = new SupportQueue(linked: 'no');
+
+        $this->assertEquals(['Dundie award reminders'], $linked->query()->pluck('subject')->all());
+        $this->assertEquals(['to_handle' => 1, 'waiting_on_user' => 0, 'solved' => 0, 'all' => 1], $linked->counts());
+        $this->assertEquals(['Pretzel day calendar'], $notLinked->query()->pluck('subject')->all());
+        $this->assertEquals(['to_handle' => 1, 'waiting_on_user' => 0, 'solved' => 1, 'all' => 2], $notLinked->counts());
+        $this->assertTrue($linked->hasFilters());
+        $this->assertEquals(['view' => 'to_handle', 'linked' => 'yes'], $linked->parameters());
     }
 }

@@ -24,7 +24,7 @@ class SupportSwitchTest extends TestCase
         $supportRoutes = collect(Route::getRoutes()->getRoutes())
             ->filter(fn (RoutingRoute $route): bool => str_contains($route->uri(), 'support'));
 
-        $this->assertCount(25, $supportRoutes);
+        $this->assertCount(29, $supportRoutes);
 
         foreach ($supportRoutes as $route) {
             $this->assertContains(

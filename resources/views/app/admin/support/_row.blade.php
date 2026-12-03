@@ -1,22 +1,26 @@
-{{-- One request in the administrators' list: what it is about, who asked, and the last word written. --}}
-{{-- @var array{uuid: string, url: string, current: bool, subject: string, name: string, categoryLabel: string, age: string, lastLine: string} $row --}}
+{{-- One request in the administrators' list: what it is about, who asked, and when it was opened. --}}
+{{-- @var array{uuid: string, url: string, reference: string, subject: string, categoryLabel: string, lastLine: string, name: string, access: string, age: string} $row --}}
 <a
   href="{{ $row['url'] }}"
   data-turbo="true"
-  @if ($row['current']) aria-current="true" @endif
-  @class([
-    'flex gap-3 border-b border-hairline-soft px-4 py-3.5 no-underline last:border-b-0 hover:bg-hover focus-ring-inset',
-    'bg-hover shadow-[inset_2px_0_0_var(--color-ink)]' => $row['current'],
-  ])
+  class="flex flex-col gap-3 border-b border-hairline-soft px-4 py-3 no-underline last:border-b-0 hover:bg-hover focus-ring-inset sm:grid sm:grid-cols-[minmax(0,1fr)_13rem_7rem] sm:items-center sm:gap-4"
 >
-  <x-avatar-initials :name="$row['name']" :size="28" />
-
-  <span class="flex min-w-0 flex-1 flex-col gap-0.75">
-    <span class="flex items-baseline gap-2">
-      <span class="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{{ $row['subject'] }}</span>
-      <span @class(['shrink-0 text-xs', 'text-body' => $row['current'], 'text-muted' => ! $row['current']])>{{ $row['age'] }}</span>
+  <span class="flex min-w-0 flex-col gap-0.5">
+    <span class="flex min-w-0 items-center gap-2">
+      <span class="min-w-0 truncate text-sm font-semibold text-ink">{{ $row['subject'] }}</span>
+      <span class="shrink-0 font-mono text-xs text-muted">{{ $row['reference'] }}</span>
+      <x-badge tone="neutral" class="shrink-0">{{ $row['categoryLabel'] }}</x-badge>
     </span>
-    <span class="truncate text-xs text-body">{{ $row['name'] }} · {{ $row['categoryLabel'] }}</span>
-    <span @class(['truncate text-xs', 'text-body' => $row['current'], 'text-muted' => ! $row['current']])>{{ $row['lastLine'] }}</span>
+    <span class="truncate text-sm text-muted">{{ $row['lastLine'] }}</span>
   </span>
+
+  <span class="flex min-w-0 items-center gap-2.5">
+    <x-avatar-initials :name="$row['name']" :size="28" />
+    <span class="flex min-w-0 flex-col">
+      <span class="truncate text-sm font-medium text-ink">{{ $row['name'] }}</span>
+      <span class="truncate text-xs text-muted">{{ $row['access'] }}</span>
+    </span>
+  </span>
+
+  <span class="text-sm text-body sm:text-end">{{ $row['age'] }}</span>
 </a>

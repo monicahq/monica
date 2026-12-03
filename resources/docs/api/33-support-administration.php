@@ -11,6 +11,18 @@ $requestId = '7c1e4a92-5b3d-4f08-a6e1-93d2c8b05f17';
 $messageId = 'e5a90b36-1c7d-4284-b9f3-0d6a82c471e9';
 $replyId = '2f8d6c14-a093-4b75-8e21-c5b7094d3a68';
 $noteId = '8a41c7e5-d209-4b3f-b6a8-5e90f13d7c24';
+$issueLinkId = '4d2b9e71-8c3a-4f56-a0e7-61f5c9b28d03';
+
+$issueLink = [
+    'type' => 'support_issue_link',
+    'id' => $issueLinkId,
+    'attributes' => [
+        'reference' => 'monicahq/monica#1287',
+        'url' => 'https://github.com/monicahq/monica/issues/1287',
+        'linked_by' => 'Jim Halpert',
+        'linked_at' => 1791551700,
+    ],
+];
 
 $attachment = [
     'id' => 'b36f0d8e-47a1-4c92-95e8-1a2d7c63f0b4',
@@ -99,6 +111,7 @@ $adminRequestWhole = [
             ['from' => null, 'to' => 'to_handle', 'by' => 'Michael Scott', 'at' => 1791547200],
             ['from' => 'to_handle', 'to' => 'waiting_on_user', 'by' => 'Jim Halpert', 'at' => 1791550800],
         ],
+        'issue_links' => [$issueLink],
     ],
 ];
 
@@ -165,6 +178,27 @@ $historyAttributes = [
     ['name' => 'status_changes[].at', 'type' => 'timestamp', 'description' => 'When, as a count of seconds since 1970.'],
 ];
 
+$issueLinkAttributes = [
+    ['name' => 'reference', 'type' => 'string', 'description' => 'The issue as GitHub writes it, owner/repository#number.'],
+    ['name' => 'url', 'type' => 'string', 'description' => 'The address of the issue on GitHub. GitHub sends an issue number that is a pull request on to the pull request.'],
+    ['name' => 'linked_by', 'type' => 'string', 'description' => 'The name of the administrator who linked it.'],
+    ['name' => 'linked_at', 'type' => 'timestamp', 'description' => 'When it was linked, as a count of seconds since 1970.'],
+];
+
+$issueLinksAttributes = [
+    ['name' => 'issue_links', 'type' => 'array', 'description' => 'The GitHub issues the request waits on now, the oldest first. Unlinked ones are left out. The person who asked never sees them.'],
+    ['name' => 'issue_links[]', 'type' => 'object', 'description' => 'One linked issue.'],
+    ['name' => 'issue_links[].type', 'type' => 'string', 'description' => 'Always support_issue_link.'],
+    ['name' => 'issue_links[].id', 'type' => 'string', 'description' => 'The id of the link, to unlink it.'],
+    ['name' => 'issue_links[].attributes', 'type' => 'object', 'description' => 'Everything the link holds.'],
+    ...$withPrefix('issue_links[].attributes.', $issueLinkAttributes),
+];
+
+$issueLinkIdentifier = [
+    ...$requestIdentifier,
+    ['name' => 'issueLink', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the link, as issue_links gives it.'],
+];
+
 $messageResponseFields = [
     ['name' => 'data', 'type' => 'object', 'description' => 'The message.'],
     ['name' => 'data.type', 'type' => 'string', 'description' => 'Always support_message.'],
@@ -175,7 +209,7 @@ $messageResponseFields = [
 
 return [
     'name' => 'Support administration',
-    'description' => 'Work through the support queue of the whole instance: read the requests of every account, answer them, leave notes for the team and move them between statuses. '.$administrationNote,
+    'description' => 'Work through the support queue of the whole instance: read the requests of every account, answer them, leave notes for the team, move them between statuses and link them to the GitHub issues they wait on. '.$administrationNote,
     'sections' => [
         [
             'id' => 'admin-support-requests-index',
@@ -201,6 +235,7 @@ return [
                 ['name' => 'category', 'type' => 'string', 'required' => false, 'description' => 'Keep only one category: feature, billing, email, question or technical.', 'example' => 'billing'],
                 ['name' => 'user', 'type' => 'integer', 'required' => false, 'description' => 'Keep only the requests of the user with this id.'],
                 ['name' => 'age', 'type' => 'string', 'required' => false, 'description' => 'Keep only the requests of one age: day for under 24 hours, week for 1 to 7 days, old for older than 7 days.', 'example' => 'week'],
+                ['name' => 'linked', 'type' => 'string', 'required' => false, 'description' => 'yes keeps only the requests linked to a GitHub issue, no only those linked to none. Any other value is ignored.', 'example' => 'yes'],
                 ['name' => 'page', 'type' => 'integer', 'required' => false, 'description' => 'Which page to answer with.', 'default' => '1', 'example' => 2],
             ],
             'returns' => 'A page of support request objects, how many there are in all, and in meta.counts how many each view holds.',
@@ -217,13 +252,13 @@ return [
         [
             'id' => 'admin-support-requests-show',
             'support' => true,
-            'returnFields' => ApiDocsFields::one('support_request', 'support request', [...$requestAttributes, ...$threadAttributes, ...$historyAttributes]),
+            'returnFields' => ApiDocsFields::one('support_request', 'support request', [...$requestAttributes, ...$threadAttributes, ...$historyAttributes, ...$issueLinksAttributes]),
             'title' => 'Get a support request of the instance',
             'label' => 'Get a request',
             'method' => 'GET',
             'path' => '/admin/support-requests/{supportRequest}',
             'examplePath' => '/admin/support-requests/'.$requestId,
-            'description' => 'Return one support request of any account, with the whole thread including the internal notes, a few facts about the account, and how the status moved.',
+            'description' => 'Return one support request of any account, with the whole thread including the internal notes, a few facts about the account, how the status moved, and the GitHub issues it waits on.',
             'body' => [$administrationNote],
             'rateLimit' => $rateLimit,
             'pathParams' => $requestIdentifier,
@@ -298,6 +333,47 @@ return [
                     'last_activity_at' => 1791554400,
                 ],
             ]],
+        ],
+        [
+            'id' => 'admin-support-request-issue-links-create',
+            'support' => true,
+            'returnFields' => [
+                ['name' => 'data', 'type' => 'object', 'description' => 'The linked issue.'],
+                ['name' => 'data.type', 'type' => 'string', 'description' => 'Always support_issue_link.'],
+                ['name' => 'data.id', 'type' => 'string', 'description' => 'The id of the link, to unlink it.'],
+                ['name' => 'data.attributes', 'type' => 'object', 'description' => 'Everything the link holds.'],
+                ...$withPrefix('data.attributes.', $issueLinkAttributes),
+            ],
+            'title' => 'Link a support request to a GitHub issue',
+            'label' => 'Link an issue',
+            'method' => 'POST',
+            'path' => '/admin/support-requests/{supportRequest}/issue-links',
+            'examplePath' => '/admin/support-requests/'.$requestId.'/issue-links',
+            'description' => 'Link a request to a GitHub issue or pull request it waits on, so the team knows whom to write back to when it ships. A request can wait on several. The status does not change, and the person who asked does not see the link.',
+            'body' => [$administrationNote, 'Monica keeps the reference only and never asks GitHub anything about the issue.'],
+            'rateLimit' => $rateLimit,
+            'pathParams' => $requestIdentifier,
+            'bodyParams' => [
+                ['name' => 'reference', 'type' => 'string', 'required' => true, 'description' => 'The issue as owner/repository#number, or its address on GitHub (an issues or a pull address). Anything else answers 422 with “Write the issue as owner/repository#number, or paste its address on GitHub.”, and an issue the request is already linked to, whatever its letter case, answers 422 with “This issue is already linked to this request.”', 'example' => 'monicahq/monica#1287'],
+            ],
+            'returns' => 'The link that was written.',
+            'responseStatus' => 201,
+            'response' => ['data' => $issueLink],
+        ],
+        [
+            'id' => 'admin-support-request-issue-links-destroy',
+            'support' => true,
+            'title' => 'Unlink a GitHub issue from a support request',
+            'label' => 'Unlink an issue',
+            'method' => 'DELETE',
+            'path' => '/admin/support-requests/{supportRequest}/issue-links/{issueLink}',
+            'examplePath' => '/admin/support-requests/'.$requestId.'/issue-links/'.$issueLinkId,
+            'description' => 'Remove the link between a request and a GitHub issue. The administrators’ history of the request keeps that it was linked, and the issue can be linked again.',
+            'body' => [$administrationNote],
+            'rateLimit' => $rateLimit,
+            'pathParams' => $issueLinkIdentifier,
+            'returns' => 'Nothing. A link already unlinked, or one of another request, answers 404.',
+            'responseStatus' => 204,
         ],
     ],
 ];

@@ -56,6 +56,7 @@ use App\Models\SectionVersion;
 use App\Models\StructureVersion;
 use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
+use App\Models\SupportIssueLink;
 use App\Models\SupportRequest;
 use App\Models\Template;
 use App\Models\TemplateChange;
@@ -845,6 +846,17 @@ trait MirrorsAnApiCapability
         }
 
         return $this->found($supportRequest);
+    }
+
+    protected function supportIssueLink(SupportRequest $supportRequest, string $address): SupportIssueLink
+    {
+        $issueLink = Str::isUuid($address) ? $supportRequest->activeIssueLinks()->where('uuid', $address)->first() : null;
+
+        if ($issueLink === null) {
+            throw $this->doesNotExist(__('That linked issue does not exist.'));
+        }
+
+        return $this->found($issueLink);
     }
 
     protected function agentFeedbackReport(string $address): AgentFeedbackReport
