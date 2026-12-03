@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Mcp\Tools;
+
+use Illuminate\Contracts\JsonSchema\JsonSchema;
+use Illuminate\JsonSchema\Types\Type;
+use Laravel\Mcp\Request;
+use Laravel\Mcp\Response;
+use Laravel\Mcp\Server\Attributes\Description;
+use Laravel\Mcp\Server\Tool;
+use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
+use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
+use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
+
+#[Description('Read the pages of one contact as its template shapes them: every page, its sections, and each field with its value. A field gives value, the wording the contact page shows, and input, the value as update-contact-section takes it back (input.value in fields, input.label_id in labels, input.label_wording in label_wordings, input.year_is_unknown and input.month_is_unknown under the same keys, all keyed by the id of the field). A repeating field lists its rows, each with the values of its own fields. The values of sensitive fields are given only to a key holding the sensitive fields scope. The id of a section is the one update-contact-section takes.')]
+#[IsReadOnly]
+#[IsDestructive(false)]
+#[IsOpenWorld(false)]
+class GetContactPages extends Tool
+{
+    use MirrorsAnApiCapability;
+
+    protected string $mirrors = 'api.v1.contacts.pages.show';
+
+    public function handle(Request $request): Response
+    {
+        $validated = $request->validate([
+            'vault' => ['required', 'string'],
+            'contact' => ['required', 'string'],
+        ]);
+
+        $vault = $this->vault($request, $validated['vault']);
+        $contact = $this->contact($vault, $validated['contact']);
+
+        return $this->answerThroughApi($request, $vault->uuid, $contact->uuid);
+    }
+
+    /** @return array<string, Type> */
+    public function schema(JsonSchema $schema): array
+    {
+        return [
+            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
+        ];
+    }
+}
