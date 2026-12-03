@@ -13,8 +13,22 @@
 /public/storage
 /storage/debugbar/*.json
 /storage/framework/views/*.php
+/storage/framework/testing
+/storage/framework/sessions
 /storage/logs/*.log
 /storage/pail/*.pail
+/storage/*.key
 
 # Large, and nothing in the build reads it.
 /.git
+
+# Ignored in the release
+/.claude
+/.github
+/.specify
+/.vscode
+/.devcontainer
+/tests
+.gitattributes
+.gitignore
+.mcp.json

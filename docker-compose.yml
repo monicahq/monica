@@ -1,3 +1,5 @@
+# This file is used for development, with laravel sail.
+
 services:
   laravel.test: &app
     build:

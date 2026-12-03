@@ -11,6 +11,7 @@ services:
     image: monica:latest
     build:
       context: .
+      dockerfile: resources/docker/apache/Dockerfile
       args:
         # Set these where the user outside the container is not 1000:1000, so the files
         # the container writes into the checkout stay theirs. They are not named UID and
