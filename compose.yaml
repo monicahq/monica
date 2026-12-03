@@ -8,7 +8,7 @@ services:
   # something else: its log files are symbolic links to /dev/stderr, and a process whose standard
   # error is a pipe cannot open that. Running it under a supervisor fails with AH00015 at startup.
   app: &app
-    image: monica:latest
+    image: ghcr.io/monicahq/monica:main-apache
     build:
       context: .
       dockerfile: resources/docker/apache/Dockerfile
@@ -22,7 +22,7 @@ services:
     volumes:
       - monica_storage:/var/www/html/storage
     ports:
-      - 8000:80
+      - '${APP_PORT:-8000}:80'
     environment:
       # Application key for Laravel, generated outside the container with `echo -n "base64:"; openssl rand -base64 32`
       APP_KEY: ${APP_KEY}
@@ -32,10 +32,11 @@ services:
       DB_USERNAME: monica
       DB_PASSWORD: secret
       QUEUE_CONNECTION: database
+    env_file: .env
     healthcheck:
       # The health route answers only once the database answers, which is what the listener on
       # DiagnosingHealth checks. The first start installs the dependencies, hence the long grace.
-      test: ['CMD', 'php', '-r', "exit((int) ! @file_get_contents('http://127.0.0.1:8000/up'));"]
+      test: ['CMD', 'php', '-r', "exit((int) ! @file_get_contents('http://127.0.0.1/up'));"]
       interval: 10s
       timeout: 5s
       retries: 6
@@ -49,7 +50,7 @@ services:
   # so that only one container prepares anything.
   queue:
     <<: *app
-    command: ['php', 'artisan', 'queue:work', '--sleep=10', '--timeout=0', '--tries=3', '--queue=high,default,low', '>/proc/1/fd/1', '2>/proc/1/fd/2']
+    command: ['queue.sh']
     ports: []
     depends_on:
       app:
@@ -62,7 +63,7 @@ services:
   # are ready.
   cron:
     <<: *app
-    command: ['busybox', 'crond', '-f', '-l', '0', '-L', '/proc/1/fd/1']
+    command: ['cron.sh']
     ports: []
     depends_on:
       app:

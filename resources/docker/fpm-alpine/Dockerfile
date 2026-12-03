@@ -1,22 +1,10 @@
 FROM php:8.5-fpm-alpine AS runtime
 
-# opencontainers annotations https://github.com/opencontainers/image-spec/blob/master/annotations.md
-LABEL org.opencontainers.image.authors="Alexis Saettler <alexis@saettler.org>" \
-      org.opencontainers.image.title="MonicaHQ, the Personal Relationship Manager" \
-      org.opencontainers.image.description="This is MonicaHQ, your personal memory! MonicaHQ is like a CRM but for the friends, family, and acquaintances around you." \
-      org.opencontainers.image.url="https://monicahq.com" \
-      org.opencontainers.image.source="https://github.com/monicahq/docker" \
-      org.opencontainers.image.vendor="Monica"
-
 # entrypoint.sh dependencies
 RUN set -ex; \
     \
     apk add --no-cache \
         bash \
-        coreutils \
-        libatomic \
-        libgcc \
-        libstdc++ \
         shadow \
     ; \
     rm -rf /etc/apk/cache/*
@@ -78,13 +66,6 @@ RUN set -ex; \
     apk del --no-network .build-deps; \
     rm -rf /etc/apk/cache/*
 
-# Set crontab for schedules
-RUN set -ex; \
-    \
-    mkdir -p /var/spool/cron/crontabs; \
-    rm -f /var/spool/cron/crontabs/root; \
-    echo '* * * * * php /var/www/html/artisan schedule:run -v' > /var/spool/cron/crontabs/www-data
-
 # Opcache
 ENV PHP_OPCACHE_VALIDATE_TIMESTAMPS="0" \
     PHP_OPCACHE_MAX_ACCELERATED_FILES="20000" \
@@ -124,6 +105,13 @@ RUN set -ex; \
     mkdir -p /var/www/html; \
     chown monica:monica /var/www/html;
 ENV HOME=/home/monica
+
+# Set crontab for schedules
+RUN set -ex; \
+    \
+    mkdir -p /var/spool/cron/crontabs; \
+    rm -f /var/spool/cron/crontabs/root; \
+    echo '* * * * * php /var/www/html/artisan schedule:run -v' > /var/spool/cron/crontabs/monica
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY resources/docker/*.sh \
