@@ -4,8 +4,12 @@ on:
   push:
     branches:
       - main
+
   pull_request:
     types: [opened, synchronize, reopened]
+    paths:
+      - resources/docker/**
+
   release:
     types: [published]
 
@@ -18,28 +22,17 @@ concurrency:
 env:
   image-name: monica
   registry: ghcr.io
+  default-flavor: apache
 
 jobs:
   docker-run:
     runs-on: ubuntu-latest
-    name: Build monica image ${{ matrix.flavor.name }}
+    name: Build monica image ${{ matrix.flavor }}
 
     strategy:
       fail-fast: false
       matrix:
-        flavor:
-          - name: apache
-            file: resources/docker/apache/Dockerfile
-            tag: main
-            suffix: -apache
-          - name: fpm
-            file: resources/docker/fpm/Dockerfile
-            tag: main-fpm
-            suffix: -fpm
-          - name: fpm-alpine
-            file: resources/docker/fpm-alpine/Dockerfile
-            tag: main-fpm-alpine
-            suffix: -fpm-alpine
+        flavor: [apache, fpm, fpm-alpine]
 
     permissions:
       contents: read
@@ -75,8 +68,8 @@ jobs:
             org.opencontainers.image.url=${{ github.server_url }}/${{ github.repository }}
             org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           flavor: |
-            latest=${{ matrix.flavor.tag == 'main' && 'auto' || 'false' }}
-            suffix=${{ matrix.flavor.suffix }}
+            latest=${{ case(matrix.flavor == env.default-flavor, 'auto', 'false') }}
+            suffix=-${{ matrix.flavor }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -113,9 +106,9 @@ jobs:
           load: ${{ github.event_name == 'pull_request' }}
           tags: ${{ steps.docker_meta.outputs.tags }}
           labels: ${{ steps.docker_meta.outputs.labels }}
-          cache-from: type=gha,scope=${{ matrix.flavor.name }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.flavor.name }}
-          file: ${{ matrix.flavor.file }}
+          cache-from: type=gha,scope=${{ matrix.flavor }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.flavor }}
+          file: resources/docker/${{ matrix.flavor }}/Dockerfile
           context: .
 
       - name: Attest
