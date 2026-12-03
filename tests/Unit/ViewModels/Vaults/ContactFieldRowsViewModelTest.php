@@ -82,6 +82,42 @@ class ContactFieldRowsViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_orders_the_rows_it_is_handed_as_it_would_have_read_them(): void
+    {
+        $user = User::factory()->create();
+        $phones = $this->repeater($user, 'Phones', [FieldTypeEnum::Text]);
+        $notes = $this->repeater($user, 'Notes', [FieldTypeEnum::Textarea]);
+        $contact = $this->contact($user, $phones);
+
+        foreach (range(1, 12) as $number) {
+            $this->writeRow($contact, $phones, "555-01{$number}", CarbonImmutable::parse('2026-01-01')->subDays($number));
+            $this->writeRow($contact, $notes, "Note {$number}", CarbonImmutable::parse('2026-01-01')->addDays($number));
+        }
+
+        $handed = fn (Field $field): ContactFieldRowsViewModel => new ContactFieldRowsViewModel(
+            user: $user,
+            vault: $contact->vault,
+            contact: $contact,
+            field: $field,
+            total: 12,
+            preloadedRows: $contact->fieldValueRows()->where('field_id', $field->id)->with('values')->get()->shuffle(),
+        );
+
+        $read = fn (Field $field): ContactFieldRowsViewModel => new ContactFieldRowsViewModel(
+            user: $user,
+            vault: $contact->vault,
+            contact: $contact,
+            field: $field,
+        );
+
+        $this->assertSame(array_column($read($phones)->shapedRows(), 'id'), array_column($handed($phones)->shapedRows(), 'id'));
+        $this->assertSame(array_column($read($notes)->noteEntries(), 'id'), array_column($handed($notes)->noteEntries(), 'id'));
+        $this->assertCount(10, $handed($notes)->noteEntries());
+        $this->assertSame(12, $handed($phones)->rows()->total());
+        $this->assertSame($read($phones)->nextPageUrl(), $handed($phones)->nextPageUrl());
+    }
+
+    #[Test]
     public function it_leaves_out_the_rows_of_another_contact(): void
     {
         $user = User::factory()->create();

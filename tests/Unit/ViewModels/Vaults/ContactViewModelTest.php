@@ -30,6 +30,7 @@ use App\ViewModels\Vaults\ContactViewModel;
 use App\ViewModels\Vaults\FamilyTreeBlock;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
@@ -1126,6 +1127,38 @@ class ContactViewModelTest extends TestCase
         $this->assertNotNull($read($contact)['nextPageUrl']);
         $this->assertSame(1, $read($other)['count']);
         $this->assertNull($read($other)['nextPageUrl']);
+    }
+
+    #[Test]
+    public function it_reads_the_rows_of_every_repeater_on_a_page_in_the_same_number_of_queries(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, [
+            'General' => ['Notes' => ['Notes']],
+            'Family' => ['Children' => ['Children'], 'Pets' => ['Pets'], 'Gifts' => ['Gift ideas']],
+        ]);
+        $contact = $this->contact($user, $version);
+
+        foreach (['Notes', 'Children', 'Pets', 'Gift ideas'] as $label) {
+            $repeater = $this->noteRepeater($version, $label);
+
+            foreach (range(1, 3) as $number) {
+                $this->writeNote($contact, $repeater, "{$label} {$number}");
+            }
+        }
+
+        $this->sectionsOn($user, $contact, 'general');
+
+        $queriesOn = function (string $pageKey) use ($user, $contact): int {
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $this->sectionsOn($user, $contact, $pageKey);
+            DB::disableQueryLog();
+
+            return count(DB::getQueryLog());
+        };
+
+        $this->assertSame($queriesOn('general'), $queriesOn('family'));
     }
 
     #[Test]

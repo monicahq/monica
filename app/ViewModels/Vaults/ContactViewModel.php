@@ -817,7 +817,31 @@ class ContactViewModel
             contact: $this->contact,
             field: $field,
             total: $this->rowCounts()[$field->id] ?? 0,
+            preloadedRows: $this->firstPages()->get($field->id, new EloquentCollection),
         );
+    }
+
+    /** @return Collection<int|string, EloquentCollection<int, FieldValueRow>> */
+    private function firstPages(): Collection
+    {
+        return once(function (): Collection {
+            $ranked = $this->contact
+                ->fieldValueRows()
+                ->select('*')
+                ->selectRaw('row_number() over (partition by field_id order by position, id) as position_rank')
+                ->selectRaw('row_number() over (partition by field_id order by created_at desc, id desc) as recency_rank')
+                ->getQuery();
+
+            return FieldValueRow::query()
+                ->fromSub($ranked, 'field_value_rows')
+                ->where(fn ($query) => $query
+                    ->where('position_rank', '<=', ContactFieldRowsViewModel::PER_PAGE)
+                    ->orWhere('recency_rank', '<=', ContactFieldRowsViewModel::PER_PAGE))
+                ->with(['values' => fn ($query) => $query->attached()->with(['field', 'valueListItem', 'file.vault', 'relatedContact.vault', 'relatedEntity.vault', 'relatedEntity.entityType'])])
+                ->get()
+                ->groupBy('field_id')
+                ->toBase();
+        });
     }
 
     /** @return array<int, int> */
