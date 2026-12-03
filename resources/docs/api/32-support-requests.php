@@ -63,11 +63,22 @@ $supportRequest = [
     ],
 ];
 
+$issueLink = [
+    'type' => 'support_issue_link',
+    'id' => '7c2e4a91-3b5d-4f60-9a18-2d6e8b0f4c35',
+    'attributes' => [
+        'reference' => 'monicahq/monica#1287',
+        'url' => 'https://github.com/monicahq/monica/issues/1287',
+        'linked_at' => 1791550500,
+    ],
+];
+
 $supportRequestWithMessages = [
     ...$supportRequest,
     'attributes' => [
         ...$supportRequest['attributes'],
         'messages' => [$firstMessage, $reply],
+        'issue_links' => [$issueLink],
     ],
 ];
 
@@ -108,7 +119,17 @@ $requestWithMessagesAttributes = [
     ['name' => 'messages[].id', 'type' => 'string', 'description' => 'The id of the message.'],
     ['name' => 'messages[].attributes', 'type' => 'object', 'description' => 'Everything the message holds.'],
     ...array_map(fn (array $field): array => [...$field, 'name' => 'messages[].attributes.'.$field['name']], $messageAttributes),
+    ['name' => 'issue_links', 'type' => 'array', 'description' => 'The GitHub issues the support team linked the request to, because it waits on them, the oldest first. An empty list when there are none.'],
+    ['name' => 'issue_links[]', 'type' => 'object', 'description' => 'One linked issue.'],
+    ['name' => 'issue_links[].type', 'type' => 'string', 'description' => 'Always support_issue_link.'],
+    ['name' => 'issue_links[].id', 'type' => 'string', 'description' => 'The id of the link.'],
+    ['name' => 'issue_links[].attributes', 'type' => 'object', 'description' => 'Everything the link holds.'],
+    ['name' => 'issue_links[].attributes.reference', 'type' => 'string', 'description' => 'The issue as GitHub writes it, such as monicahq/monica#1287.'],
+    ['name' => 'issue_links[].attributes.url', 'type' => 'string', 'description' => 'The address of the issue on GitHub.'],
+    ['name' => 'issue_links[].attributes.linked_at', 'type' => 'timestamp', 'description' => 'When it was linked, as a count of seconds since 1970.'],
 ];
+
+$openedRequestAttributes = array_values(array_filter($requestWithMessagesAttributes, fn (array $field): bool => ! str_starts_with($field['name'], 'issue_links[')));
 
 $messageFields = fn (string $prefix): array => array_map(fn (array $field): array => [...$field, 'name' => $prefix.$field['name']], $messageAttributes);
 
@@ -161,13 +182,13 @@ return [
             'description' => 'Return one support request with its whole thread, the oldest message first. The internal notes of the support team are never part of it.',
             'rateLimit' => $rateLimit,
             'pathParams' => $requestIdentifier,
-            'returns' => 'The support request object, with its messages. A request of another account answers 404.',
+            'returns' => 'The support request object, with its messages and the GitHub issues it waits on. A request of another account answers 404.',
             'response' => ['data' => $supportRequestWithMessages],
         ],
         [
             'id' => 'support-requests-create',
             'support' => true,
-            'returnFields' => ApiDocsFields::one('support_request', 'support request', $requestWithMessagesAttributes),
+            'returnFields' => ApiDocsFields::one('support_request', 'support request', $openedRequestAttributes),
             'title' => 'Open a support request',
             'label' => 'Open a request',
             'method' => 'POST',
@@ -194,6 +215,7 @@ return [
                     'status_label' => 'Waiting for support',
                     'last_activity_at' => 1791547200,
                     'messages' => [$firstMessage],
+                    'issue_links' => [],
                 ],
             ]],
         ],

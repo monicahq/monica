@@ -31,5 +31,17 @@ return [
                 ['field' => 'support_issue_link', 'change' => 'Added', 'endpoints' => ['POST /admin/support-requests/{supportRequest}/issue-links', 'DELETE /admin/support-requests/{supportRequest}/issue-links/{issueLink}']],
             ],
         ],
+        [
+            'id' => 'support-request-issue-links',
+            'kind' => 'Added',
+            'group' => 'Support requests',
+            'title' => 'See the GitHub issues your support request waits on',
+            'summary' => 'Reading or opening one of your support requests returns its issue_links: each GitHub issue the support team linked it to, with its reference, its address and when it was linked. Unlinked issues and who linked them are left out.',
+            'why' => 'The support team could link a request to the work it waits on, but the person who asked could not see it.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'issue_links', 'change' => 'Added', 'endpoints' => ['GET /support-requests/{supportRequest}', 'POST /support-requests']],
+            ],
+        ],
     ],
 ];

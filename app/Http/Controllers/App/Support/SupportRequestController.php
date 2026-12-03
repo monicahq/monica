@@ -70,7 +70,7 @@ class SupportRequestController extends Controller
         return view('app.support.show', [
             'viewModel' => new SupportRequestViewModel(
                 user: $request->user(),
-                supportRequest: $supportRequest,
+                supportRequest: $supportRequest->load(['activeIssueLinks', 'issueLinks']),
             ),
         ]);
     }
