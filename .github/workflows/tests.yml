@@ -301,7 +301,7 @@ jobs:
             -Dsonar.php.coverage.reportPaths=${{ steps.coverage.outputs.list }}
 
       - name: SonarQube Quality Gate check
-        if: env.ANALYSE == 'true' && needs.changes.outputs.code == 'true'
+        if: env.ANALYSE == 'true' && needs.changes.outputs.code == 'true' && github.event_name == 'pull_request'
         uses: sonarsource/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa # v1.2.1
         with:
           pollingTimeoutSec: 600
