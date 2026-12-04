@@ -36,6 +36,7 @@ use App\Http\Controllers\Api\ContactDuplicateController;
 use App\Http\Controllers\Api\ContactDuplicateDismissalController;
 use App\Http\Controllers\Api\ContactEntityController;
 use App\Http\Controllers\Api\ContactFavouriteController;
+use App\Http\Controllers\Api\ContactFileContentController;
 use App\Http\Controllers\Api\ContactGroupController;
 use App\Http\Controllers\Api\ContactListColumnController;
 use App\Http\Controllers\Api\ContactMarkdownController;
@@ -499,6 +500,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/vcard', [ContactVCardController::class, 'show'])->middleware('flag:vcard-export')->name('contacts.vcard.show');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/markdown', [ContactMarkdownController::class, 'show'])->name('contacts.markdown.show');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/pages', [ContactPagesController::class, 'show'])->name('contacts.pages.show');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/files/{file}/content', [ContactFileContentController::class, 'show'])->middleware('flag:file-upload')->where('file', '[0-9a-fA-F-]{36}')->name('contacts.files.content.show');
         Route::post('vaults/{vault}/contacts', [ContactController::class, 'create'])->name('contacts.create');
         Route::delete('vaults/{vault}/contacts', [ContactDeletionController::class, 'destroy'])->name('contacts.deletion.destroy');
         Route::put('vaults/{vault}/contacts/categories', [ContactCategoryController::class, 'update'])->name('contacts.categories.update');

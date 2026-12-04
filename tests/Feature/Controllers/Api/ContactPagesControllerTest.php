@@ -6,9 +6,13 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\Entity;
+use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
+use App\Models\File;
+use App\Models\Reminder;
 use App\Models\Section;
 use App\Models\SectionVersion;
 use App\Models\StructureVersion;
@@ -49,7 +53,7 @@ class ContactPagesControllerTest extends TestCase
                                 'title',
                                 'position',
                                 'fields' => [
-                                    '*' => ['id', 'key', 'label', 'type', 'is_required', 'is_sensitive', 'is_hidden', 'value', 'input', 'file', 'rows'],
+                                    '*' => ['id', 'key', 'label', 'type', 'is_required', 'is_sensitive', 'is_hidden', 'stores_value', 'help_text', 'value', 'input', 'choices', 'address_lines', 'reminder', 'record', 'file', 'rows'],
                                 ],
                             ],
                         ],
@@ -86,7 +90,7 @@ class ContactPagesControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_lists_an_empty_field_and_leaves_out_what_holds_no_value(): void
+    public function it_lists_an_empty_field_and_the_fields_that_hold_no_value_in_their_place(): void
     {
         [$user, $vault, $dwight] = $this->dwight();
 
@@ -95,11 +99,16 @@ class ContactPagesControllerTest extends TestCase
         $response = $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/pages");
 
         $response->assertOk();
-        $response->assertJsonCount(3, 'data.attributes.pages.0.sections.0.fields');
+        $response->assertJsonCount(4, 'data.attributes.pages.0.sections.0.fields');
         $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.0.value', null);
         $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.0.input', null);
-        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.1.type', 'repeater');
-        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.1.rows', []);
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.0.stores_value', true);
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.1.type', 'divider');
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.1.stores_value', false);
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.1.value', null);
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.1.rows', null);
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.2.type', 'repeater');
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.2.rows', []);
     }
 
     #[Test]
@@ -116,7 +125,7 @@ class ContactPagesControllerTest extends TestCase
 
         $response = $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/pages");
 
-        $rows = $response->assertOk()->json('data.attributes.pages.0.sections.0.fields.1.rows');
+        $rows = $response->assertOk()->json('data.attributes.pages.0.sections.0.fields.2.rows');
 
         $this->assertSame([1, 2, 3], array_column($rows, 'position'));
         $this->assertSame(
@@ -136,9 +145,9 @@ class ContactPagesControllerTest extends TestCase
             ->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/pages");
 
         $response->assertOk();
-        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.2.is_hidden', true);
-        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.2.value', null);
-        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.2.input', null);
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.3.is_hidden', true);
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.3.value', null);
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.3.input', null);
         $this->assertStringNotContainsString('Under the desk', $response->getContent());
     }
 
@@ -153,8 +162,201 @@ class ContactPagesControllerTest extends TestCase
             ->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/pages");
 
         $response->assertOk();
-        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.2.is_hidden', false);
-        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.2.value', 'Under the desk');
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.3.is_hidden', false);
+        $response->assertJsonPath('data.attributes.pages.0.sections.0.fields.3.value', 'Under the desk');
+    }
+
+    #[Test]
+    public function it_gives_the_chosen_labels_of_a_multiple_choice_in_the_order_of_the_list(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $karate = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Karate', 'position' => 2]);
+        $beets = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Beets, bears', 'position' => 1]);
+        $fields['hobbies']->update(['value_list_id' => $list->id]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['hobbies']->id, 'value_list_item_ids' => [$karate->id, $beets->id]]);
+
+        Sanctum::actingAs($user);
+
+        $field = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['hobbies']);
+
+        $this->assertSame(['Beets, bears', 'Karate'], $field['choices']);
+        $this->assertNull($field['address_lines']);
+    }
+
+    #[Test]
+    public function it_gives_the_lines_of_an_address(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['farm']->id, 'value_json' => ['street' => 'Schrute Farms', 'city' => 'Honesdale']]);
+
+        Sanctum::actingAs($user);
+
+        $field = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['farm']);
+
+        $this->assertSame(['Schrute Farms', 'Honesdale'], $field['address_lines']);
+        $this->assertNull($field['choices']);
+    }
+
+    #[Test]
+    public function it_says_what_the_reminder_on_a_date_does_only_while_it_is_active(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        $birthday = FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['birthday']->id, 'value_date' => '1970-01-20']);
+        $reminder = Reminder::factory()->create(['field_value_id' => $birthday->id]);
+
+        Sanctum::actingAs($user);
+
+        $reminded = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['birthday']);
+        $this->assertStringStartsWith('You will be reminded on the day', (string) $reminded['reminder']);
+
+        $reminder->update(['is_active' => false, 'deactivated_at' => now()]);
+
+        $this->assertNull($this->fieldOf($this->pagesOf($vault, $dwight), $fields['birthday'])['reminder']);
+    }
+
+    #[Test]
+    public function it_gives_no_reminder_for_a_date_nobody_is_reminded_of(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['birthday']->id, 'value_date' => '1970-01-20']);
+
+        Sanctum::actingAs($user);
+
+        $this->assertNull($this->fieldOf($this->pagesOf($vault, $dwight), $fields['birthday'])['reminder']);
+    }
+
+    #[Test]
+    public function it_names_the_contact_a_relation_points_to(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        $mose = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'first_name' => 'Mose', 'last_name' => 'Schrute']);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['cousin']->id, 'related_contact_id' => $mose->id]);
+
+        Sanctum::actingAs($user);
+
+        $record = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['cousin'])['record'];
+
+        $this->assertSame('contact', $record['type']);
+        $this->assertSame($mose->uuid, $record['id']);
+        $this->assertSame($mose->name, $record['name']);
+        $this->assertSame($mose->initials, $record['initials']);
+        $this->assertSame($mose->avatar_colour, $record['avatar_colour']);
+        $this->assertFalse($record['is_partial']);
+        $this->assertNull($record['entity_type']);
+    }
+
+    #[Test]
+    public function it_says_when_the_contact_a_relation_points_to_is_partial(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        $mose = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'is_partial' => true]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['cousin']->id, 'related_contact_id' => $mose->id]);
+
+        Sanctum::actingAs($user);
+
+        $this->assertTrue($this->fieldOf($this->pagesOf($vault, $dwight), $fields['cousin'])['record']['is_partial']);
+    }
+
+    #[Test]
+    public function it_names_the_record_a_relation_points_to_and_its_kind(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        $kind = EntityType::factory()->create(['account_id' => $user->account_id, 'name_singular' => 'Organization', 'name_plural' => 'Organizations']);
+        $paper = Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $kind->id, 'name' => 'Dunder Mifflin']);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['employer']->id, 'related_entity_id' => $paper->id]);
+
+        Sanctum::actingAs($user);
+
+        $record = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['employer'])['record'];
+
+        $this->assertSame(['type' => 'entity', 'id' => $paper->uuid, 'name' => 'Dunder Mifflin', 'initials' => null, 'avatar_colour' => null, 'is_partial' => null, 'entity_type' => 'Organization'], $record);
+    }
+
+    #[Test]
+    public function it_gives_the_type_the_size_and_the_api_address_of_a_file(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        $ledger = File::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'original_name' => 'beet-ledger.pdf', 'mime_type' => 'application/pdf', 'size_in_bytes' => 245760]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['ledger']->id, 'value_file_id' => $ledger->id]);
+
+        Sanctum::actingAs($user);
+
+        $file = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['ledger'])['file'];
+
+        $this->assertSame('beet-ledger.pdf', $file['name']);
+        $this->assertSame('application/pdf', $file['mime_type']);
+        $this->assertSame(245760, $file['size']);
+        $this->assertSame(route('api.v1.contacts.files.content.show', [$vault, $dwight, $ledger->uuid]), $file['content']);
+    }
+
+    #[Test]
+    public function it_lists_a_heading_and_a_help_text_with_their_words_and_no_value(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        $fields['help']->update(['help_text' => 'Tap a number to call.']);
+
+        Sanctum::actingAs($user);
+
+        $pages = $this->pagesOf($vault, $dwight);
+        $heading = $this->fieldOf($pages, $fields['heading']);
+        $help = $this->fieldOf($pages, $fields['help']);
+
+        $this->assertSame(['heading', 'Identity', false], [$heading['type'], $heading['label'], $heading['stores_value']]);
+        $this->assertSame(['help', 'Tap a number to call.', false], [$help['type'], $help['help_text'], $help['stores_value']]);
+
+        foreach (['value', 'input', 'choices', 'address_lines', 'reminder', 'record', 'file', 'rows'] as $key) {
+            $this->assertNull($heading[$key], $key);
+            $this->assertNull($help[$key], $key);
+        }
+
+        $types = array_column($pages['pages'][0]['sections'][0]['fields'], 'type');
+        $this->assertSame(0, array_search('heading', $types, true));
+    }
+
+    #[Test]
+    public function it_lists_the_fields_holding_no_value_inside_a_row(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        $row = FieldValueRow::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['vaccines']->id, 'position' => 1]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['dose']->id, 'field_value_row_id' => $row->id, 'value_string' => 'Flu']);
+
+        Sanctum::actingAs($user);
+
+        $rows = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['vaccines'])['rows'];
+
+        $this->assertSame(['text', 'divider'], array_column($rows[0]['fields'], 'type'));
+        $this->assertSame([true, false], array_column($rows[0]['fields'], 'stores_value'));
+    }
+
+    #[Test]
+    public function it_gives_nothing_new_about_a_sensitive_field_to_a_key_without_the_scope(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        $fields['cousin']->update(['is_sensitive' => true]);
+        $mose = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'first_name' => 'Mose']);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['cousin']->id, 'related_contact_id' => $mose->id]);
+
+        $response = $this->withToken($user->createToken('Plain')->plainTextToken)
+            ->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/pages")
+            ->assertOk();
+
+        $field = $this->fieldOf($response->json('data.attributes'), $fields['cousin']);
+
+        $this->assertTrue($field['is_hidden']);
+        $this->assertNull($field['record']);
+        $this->assertStringNotContainsString($mose->uuid, $response->getContent());
     }
 
     #[Test]
@@ -287,6 +489,58 @@ class ContactPagesControllerTest extends TestCase
             ->orderBy('id')
             ->get(['id', 'field_id', 'field_value_row_id', 'value_string', 'value_date', 'value_json', 'value_list_item_id', 'value_list_item_ids', 'label_wording', 'year_is_unknown', 'month_is_unknown'])
             ->toArray();
+    }
+
+    /** @return array<string, mixed> */
+    private function pagesOf(Vault $vault, Contact $contact): array
+    {
+        return $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/pages")
+            ->assertOk()
+            ->assertJsonStructure($this->jsonStructure)
+            ->json('data.attributes');
+    }
+
+    /**
+     * @param  array<string, mixed>  $attributes
+     * @return array<string, mixed>
+     */
+    private function fieldOf(array $attributes, Field $field): array
+    {
+        $found = collect($attributes['pages'][0]['sections'][0]['fields'])->firstWhere('id', (string) $field->id);
+
+        $this->assertIsArray($found, "{$field->label} is not listed.");
+
+        return $found;
+    }
+
+    /** @return array{0: User, 1: Vault, 2: Contact, 3: array<string, Field>} */
+    private function everyKind(): array
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $version = Structure::withFields($user, [
+            ['type' => FieldTypeEnum::Heading, 'label' => 'Identity'],
+            ['type' => FieldTypeEnum::Help, 'label' => 'Help'],
+            ['type' => FieldTypeEnum::Multiselect, 'label' => 'Hobbies'],
+            ['type' => FieldTypeEnum::Address, 'label' => 'Farm'],
+            ['type' => FieldTypeEnum::RecurringDate, 'label' => 'Birthday'],
+            ['type' => FieldTypeEnum::Relation, 'label' => 'Cousin'],
+            ['type' => FieldTypeEnum::Relation, 'label' => 'Employer'],
+            ['type' => FieldTypeEnum::File, 'label' => 'Beet ledger'],
+            ['type' => FieldTypeEnum::Repeater, 'label' => 'Vaccines'],
+        ]);
+        $section = StructureVersionSection::query()->where('structure_version_id', $version->id)->sole();
+        [$heading, $help, $hobbies, $farm, $birthday, $cousin, $employer, $ledger, $vaccines] = $section->sectionVersion->fields->sortBy('position')->values()->all();
+        $dose = Field::factory()->create(['account_id' => $user->account_id, 'section_version_id' => $section->section_version_id, 'parent_field_id' => $vaccines->id, 'type' => FieldTypeEnum::Text, 'label' => 'Vaccine', 'position' => 1]);
+        Field::factory()->create(['account_id' => $user->account_id, 'section_version_id' => $section->section_version_id, 'parent_field_id' => $vaccines->id, 'type' => FieldTypeEnum::Divider, 'label' => 'Divider', 'position' => 2]);
+        $vaccines->update(['is_repeatable' => true]);
+
+        $dwight = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'structure_version_id' => $version->id]);
+
+        return [$user, $vault, $dwight, [
+            'heading' => $heading, 'help' => $help, 'hobbies' => $hobbies, 'farm' => $farm, 'birthday' => $birthday,
+            'cousin' => $cousin, 'employer' => $employer, 'ledger' => $ledger, 'vaccines' => $vaccines, 'dose' => $dose,
+        ]];
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact, 3: array<string, Field>} */
