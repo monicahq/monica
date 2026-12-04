@@ -3,11 +3,6 @@ name: routes
 description: Conventions for defining routes. Use when the user wants to create or modify routes, including route groups, middleware, and naming conventions.
 ---
 
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # Routes
 
 - You MUST NOT use `Route::resource()` or `Route::apiResource()`. You MUST define each route individually, and name it explicitly.

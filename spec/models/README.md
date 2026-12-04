@@ -1,8 +1,3 @@
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # Models
 
 One file per model. The number in the file name is the order the model must be implemented in, and that order is a dependency order: a model never depends on a model numbered after it, except where a file says otherwise and explains why.

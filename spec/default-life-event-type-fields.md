@@ -1,8 +1,3 @@
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # Champs proposés pour les types d’activité fournis
 
 **Statut : proposition de contenu, sans création automatique dans les comptes.** Les 40 types et leurs catégories suivent le [catalogue spécifié](models/035-life-event-type-in-progress.md#supplied-types). Ce document décrit les champs que je fournirais avec chacun d’eux.

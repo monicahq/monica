@@ -3,11 +3,6 @@ name: definition-of-done
 description: The checklist a change passes before it is committed or put in a pull request. Tests, translations, PHPStan, Pint, the changelog entry, and when the change reaches something a person can do, its API endpoint, API documentation, MCP tool and product documentation. Use before every commit, before every pull request, and when asked whether a change is finished.
 ---
 
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # Definition of done
 
 A change is done when every item below is either done or skipped for a stated reason. CI runs the

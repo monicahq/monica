@@ -3,11 +3,6 @@ name: config
 description: Configuration settings for the application. Use when working with writing, editing or deleting configuration values in the /config folder, or manipulating config() or env() variables.
 ---
 
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # Config
 
 ## Rules

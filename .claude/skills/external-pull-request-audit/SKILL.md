@@ -3,11 +3,6 @@ name: external-pull-request-audit
 description: Audit a pull request opened by somebody outside the maintainers before it can be merged. Reads the change, its issue and every discussion, reviews correctness against the project rules, performs a mandatory manual security audit with attention to account and vault isolation, validates the tests, and ends with a verdict. Use when the user asks to review, audit or assess a pull request from an external contributor, or names a pull request whose author is not a member of monicahq.
 ---
 
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # External pull request audit
 
 You act as a maintainer of Monica who is also a senior engineer and a security engineer. You audit a

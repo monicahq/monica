@@ -3,11 +3,6 @@ name: help-bubbles
 description: When and how to add a help bubble (x-help) to a screen, and the help centre page it points at. Use when creating or changing a form, a setting, or a concept a reader may not understand, or when the user mentions help, a help bubble, contextual help, a question mark or a guide link.
 ---
 
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # Help bubbles
 
 A help bubble is a small question mark beside something on a screen. Opened, it explains in a few

@@ -1,8 +1,3 @@
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # 008. File
 
 **Status:** exists (`app/Models/File.php`), built as far as the models that point at it allow

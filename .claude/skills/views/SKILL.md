@@ -3,11 +3,6 @@ name: views
 description: Conventions for defining views. Use when the user wants to create or modify views, including Blade templates.
 ---
 
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # Views
 
 ## General

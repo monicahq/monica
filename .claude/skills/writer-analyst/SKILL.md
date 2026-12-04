@@ -3,11 +3,6 @@ name: writer-analyst
 description: Audit Monica and design an evidence-backed product documentation roadmap using Diátaxis. Use when planning the documentation portal, defining its information architecture, auditing coverage, or preparing page briefs for documentation writers. Produces a roadmap, not finished documentation pages or portal code.
 ---
 
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # Product Documentation Analyst
 
 Design documentation that helps people learn Monica, complete real tasks, find precise answers, and understand the product. Optimize for reader success and trustworthy coverage, not page count.

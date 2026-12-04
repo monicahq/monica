@@ -13,15 +13,22 @@ path = [
     "**/*.ico",
     "**/.gitignore",
     "**/.gitkeep",
-    ".specify/extensions/.registry",
-    ".releaserc",
-    ".claude/workflows/*.js",
-    ".specify/extensions.yml",
+    "*",
+    ".claude/**",
+    ".github/**",
+    ".specify/**",
     "changelog/**",
     "docs/portal/**",
+    "spec/**",
     "specs/**",
     "tests/Fixtures/**",
 ]
+SPDX-FileCopyrightText = "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+[[annotations]]
+path = "README.md"
+precedence = "aggregate"
 SPDX-FileCopyrightText = "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 

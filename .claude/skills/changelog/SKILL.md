@@ -3,11 +3,6 @@ name: changelog
 description: Write an entry of What's new, the product changelog, for every meaningful user facing change. Use whenever you implement a feature, an improvement, a change of behaviour or a fix that people using Monica will notice, and before you open the pull request that carries it.
 ---
 
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # Changelog
 
 What's new (`/changelog`) tells people what changed in Monica, day by day. Every entry is one Markdown file in `changelog/`, read straight from the folder: publishing an entry needs no migration and no command. Comments, votes and seen marks are attached to the entry's `id`, never to its file name.

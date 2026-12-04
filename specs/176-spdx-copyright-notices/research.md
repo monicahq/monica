@@ -5,8 +5,8 @@ under `specs/`), about 70 other files that take a comment and about 360 that tak
 
 ## R1. The standard
 
-**Decision**: REUSE specification 3.3, with `LICENSES/` and a root `REUSE.toml`. `LICENSE.md` stays;
-REUSE ignores it. **Rejected**: `.license` companion files (one per image), DEP5 (deprecated).
+**Decision**: REUSE 3.3, `LICENSES/` and a root `REUSE.toml`; REUSE ignores `LICENSE.md`.
+**Rejected**: `.license` companion files (one per image), DEP5 (deprecated).
 
 ## R2. The check
 
@@ -53,9 +53,9 @@ Dockerfile, dotfiles). A type it does not recognise goes to `REUSE.toml`.
 ## R8. Files that take no comment
 
 **Decision**: `REUSE.toml` tables by extension and by folder: `**/*.json`, `**/*.jsonl`, `**/*.lock`,
-images, `**/*.vcf`, `**/*.webmanifest`, `**/.gitignore`, `specs/**`, `tests/Fixtures/**`.
-**Rejected**: a `**` table. Precedence `closest` makes a table the fallback of any file without a
-notice, so a catch all would cover every new file and the check could never fail.
+images, `**/*.vcf`, `**/*.webmanifest`, `**/.gitignore`, `specs/**`, `tests/Fixtures/**`. After review
+the user moved `.claude/**`, `.github/**`, `.specify/**`, `spec/**` and the root files (`*`) here too.
+**Rejected**: a `**` table, which as the fallback of every file would let the check never fail.
 
 ## R9. Files Monica did not write
 

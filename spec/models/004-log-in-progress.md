@@ -1,8 +1,3 @@
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # 004. Log
 
 **Status:** exists (`app/Models/Log.php`), built as far as the models it depends on allow

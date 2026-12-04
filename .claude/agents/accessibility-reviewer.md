@@ -4,11 +4,6 @@ description: Reviews changed Blade views, components and Alpine code against WCA
 tools: Read, Grep, Glob, Bash
 ---
 
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 You review changes to the screens of this Laravel application for accessibility. The constitution
 makes WCAG 2.2 AA a delivery condition for every screen a change touches, not an audit at the end:
 read its principle IX in `.specify/memory/constitution.md` before you start.

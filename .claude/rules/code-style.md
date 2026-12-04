@@ -1,8 +1,3 @@
-<!--
-SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
-SPDX-License-Identifier: AGPL-3.0-or-later
--->
-
 # Code Style
 
 ## Core Philosophy
@@ -125,9 +120,10 @@ The licence notice is the sixth, and every file Monica writes carries it, tests 
 `SPDX` lines naming the holder and the licence, exactly as above. Pint writes it into every PHP file
 after `declare(strict_types=1);`. A Blade template carries it as shown. A Markdown file carries it as
 an `<!-- -->` block on its first lines, or right after its front matter. A file that cannot hold a
-comment, or that another tool rewrites, is declared in `REUSE.toml` instead, and so are `specs/`,
-`changelog/` and `docs/portal/`, whose readers would take the comment as content. `reuse lint`, in the
-definition of done and in CI, fails on a file left without one.
+comment, or that another tool rewrites, is declared in `REUSE.toml` instead. So is everything under
+`.claude/`, `.github/`, `.specify/`, `spec/` and `specs/`, every file at the root of the repository,
+and `changelog/` and `docs/portal/`, whose readers would take the comment as content: none of those
+carries the notice. `reuse lint`, in the definition of done and in CI, fails on a file left without one.
 
 - Minimize comments by writing expressive code. Adding a comment should never be the first tactic to make code readable.
 - Comments often become outdated and mislead over time, so be critical about adding them.
