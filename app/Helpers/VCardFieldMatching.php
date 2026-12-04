@@ -82,6 +82,21 @@ class VCardFieldMatching
             $pairs[] = ['field' => $entry['field'], 'value' => $entry['value'], 'line' => $line];
         }
 
+        if (! $fillsEmptyFields && $fillableLines !== []) {
+            $fillable = [];
+            $held = [];
+
+            foreach ($free as $index) {
+                if (in_array($lines[$index], $fillableLines, true)) {
+                    $fillable[] = $index;
+                } else {
+                    $held[] = $index;
+                }
+            }
+
+            $free = [...$fillable, ...$held];
+        }
+
         foreach ($unpaired as $entry) {
             if ($this->withholds($entry['field'])) {
                 continue;
