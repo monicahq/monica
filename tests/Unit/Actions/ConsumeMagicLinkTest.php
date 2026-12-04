@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\ConsumeMagicLink;
+use App\Enums\MeasurementEnum;
 use App\Enums\SignInMethodEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CheckLastLogin;
 use App\Models\MagicLink;
 use App\Models\User;
@@ -47,6 +49,7 @@ class ConsumeMagicLinkTest extends TestCase
         $this->assertInstanceOf(User::class, $result);
         $this->assertEquals($user->id, $result->id);
         $this->assertNotNull($user->refresh()->last_login_at);
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'email_link', 'outcome' => 'accepted']]], Measurement::counted(MeasurementEnum::SignIn));
 
         Queue::assertPushedOn(
             queue: 'low',
@@ -93,6 +96,7 @@ class ConsumeMagicLinkTest extends TestCase
         )->execute();
 
         Notification::assertNothingSent();
+        $this->assertSame([], Measurement::counted(MeasurementEnum::SignIn));
     }
 
     #[Test]
@@ -122,6 +126,19 @@ class ConsumeMagicLinkTest extends TestCase
         $this->expectException(ModelNotFoundException::class);
 
         new ConsumeMagicLink(token: self::TOKEN)->execute();
+    }
+
+    #[Test]
+    public function it_counts_a_refused_link(): void
+    {
+        Queue::fake();
+
+        try {
+            new ConsumeMagicLink(token: self::TOKEN)->execute();
+        } catch (ModelNotFoundException) {
+        }
+
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'email_link', 'outcome' => 'refused']]], Measurement::counted(MeasurementEnum::SignIn));
     }
 
     #[Test]

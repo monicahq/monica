@@ -11,6 +11,7 @@ use App\Actions\ReplaceLifeEventTypeFields;
 use App\Enums\FieldTypeEnum;
 use App\Enums\SsoProviderEnum;
 use App\Enums\VersionStatusEnum;
+use App\Helpers\Measurement;
 use App\Models\Account;
 use App\Models\Contact;
 use App\Models\EntityType;
@@ -75,6 +76,10 @@ abstract class TestCase extends BaseTestCase
         // Support and What's new ship switched off. The suite exercises them switched on; a test of each switch turns it off.
         config(['monica.support_enabled' => true]);
         config(['monica.changelog_enabled' => true]);
+
+        // Measurements are collected rather than sent. The address only lets them through the helper's own check.
+        Measurement::fake();
+        config(['sentry.dsn' => 'https://public@sentry.invalid/1']);
     }
 
     #[Override]

@@ -6,7 +6,9 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\ExportContactVCard;
 use App\Enums\FieldTypeEnum;
+use App\Enums\MeasurementEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\Field;
@@ -45,6 +47,7 @@ class ExportContactVCardTest extends TestCase
         $this->assertStringContainsString('VERSION:4.0', $card);
         $this->assertStringContainsString('N:Schrute;Dwight;;;', $card);
         $this->assertStringContainsString('UID:'.$contact->uuid, $card);
+        $this->assertSame([['measurement' => MeasurementEnum::DataTransferred, 'attributes' => ['kind' => 'vcard_export', 'outcome' => 'succeeded']]], Measurement::counted(MeasurementEnum::DataTransferred));
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::ContactExported);
     }

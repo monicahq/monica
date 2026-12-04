@@ -8,7 +8,9 @@ use App\Actions\WriteAccountImportItem;
 use App\Enums\AccountImportOutcomeEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Enums\LogSourceEnum;
+use App\Enums\MeasurementEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
 use App\Models\Vault;
@@ -101,6 +103,8 @@ class WriteAccountImportBatch implements ShouldQueue
             return;
         }
 
+        Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'account_import', 'outcome' => 'failed']);
+
         RollBackAccountImportBatch::dispatch($this->import);
     }
 
@@ -186,6 +190,8 @@ class WriteAccountImportBatch implements ShouldQueue
         if (! $hasCompleted) {
             return;
         }
+
+        Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'account_import', 'outcome' => 'succeeded']);
 
         $this->import->refresh();
 

@@ -270,3 +270,6 @@ A chronological list of every feature and improvement shipped during development
 * Account settings: The files of a deleted account are removed from the disk only once the account itself is gone, and a file that stays behind is reported.
 * Life events: A life event records whether you were there, through an "I was there" switch that starts off, and only one you were there for moves Last in touch, in the panel, the API and the MCP server.
 * Life events: The details of the life event panel are laid out one per line, with a duration in minutes or hours and short choice lists as buttons, and the other people are added under Who else was there, with nobody chosen in advance on the dashboard.
+* Hosting: An instance connected to Sentry counts accounts created and deleted, sign-ins accepted and refused, emails sent, assistant tool calls, and account imports, account exports and vCard exports, without sending anything personal.
+* Hosting: The Docker image includes the Excimer extension, so setting a profiling share in Sentry shows where a slow request or job spends its time.
+* Hosting: The example environment file lists the Sentry settings, and a monitoring page explains what is measured and how to turn on profiling.

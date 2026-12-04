@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\RefusePasskeyLogin;
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
@@ -44,6 +46,24 @@ class RefusePasskeyLoginTest extends TestCase
         $this->expectException(ValidationException::class);
 
         new RefusePasskeyLogin(candidate: $user)->execute();
+    }
+
+    #[Test]
+    public function it_counts_a_refused_sign_in_but_not_a_refused_confirmation(): void
+    {
+        try {
+            RefusePasskeyLogin::refuse();
+        } catch (ValidationException) {
+        }
+
+        $this->actingAs(User::factory()->create());
+
+        try {
+            RefusePasskeyLogin::refuse();
+        } catch (ValidationException) {
+        }
+
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'passkey', 'outcome' => 'refused']]], Measurement::counted(MeasurementEnum::SignIn));
     }
 
     #[Test]

@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\AttemptLogin;
+use App\Enums\MeasurementEnum;
 use App\Enums\SsoProviderEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CheckLastLogin;
 use App\Jobs\LogUserAction;
 use App\Models\ProviderConnection;
@@ -44,6 +46,7 @@ class AttemptLoginTest extends TestCase
         $this->assertEquals($user->id, $result->id);
         $this->assertAuthenticatedAs($user);
         $this->assertNotNull($user->refresh()->last_login_at);
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'password', 'outcome' => 'accepted']]], Measurement::counted(MeasurementEnum::SignIn));
 
         Queue::assertPushedOn(
             queue: 'low',
@@ -94,6 +97,7 @@ class AttemptLoginTest extends TestCase
         }
 
         $this->assertGuest();
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'password', 'outcome' => 'refused']]], Measurement::counted(MeasurementEnum::SignIn));
 
         Notification::assertSentTo(
             $user,
@@ -193,6 +197,23 @@ class AttemptLoginTest extends TestCase
         }
 
         $this->assertGuest();
+        $this->assertSame(array_fill(0, 6, ['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'password', 'outcome' => 'refused']]), Measurement::counted(MeasurementEnum::SignIn));
+    }
+
+    #[Test]
+    public function it_leaves_the_count_of_a_sign_in_to_the_second_factor(): void
+    {
+        Queue::fake();
+        Notification::fake();
+
+        User::factory()->twoFactor()->create(['email' => 'michael.scott@dundermifflin.com']);
+
+        new AttemptLogin(
+            email: 'michael.scott@dundermifflin.com',
+            password: 'password',
+        )->execute();
+
+        $this->assertSame([], Measurement::counted(MeasurementEnum::SignIn));
     }
 
     #[Test]

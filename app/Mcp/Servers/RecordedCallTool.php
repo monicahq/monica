@@ -6,7 +6,9 @@ namespace App\Mcp\Servers;
 
 use App\Enums\McpCallResultEnum;
 use App\Enums\McpOperationEnum;
+use App\Enums\MeasurementEnum;
 use App\Helpers\McpPayload;
+use App\Helpers\Measurement;
 use App\Models\McpCall;
 use App\Models\User;
 use App\Models\Vault;
@@ -61,6 +63,8 @@ class RecordedCallTool implements Errable, Method
         if ($tool === null) {
             $message = is_null($name) ? 'Missing [name] parameter.' : "Tool [{$name}] not found.";
 
+            Measurement::count(MeasurementEnum::McpToolCalled, ['tool' => 'unknown', 'outcome' => McpCallResultEnum::InvalidParameters]);
+
             $call?->update([
                 'result' => McpCallResultEnum::InvalidParameters,
                 'error_code' => -32602,
@@ -74,12 +78,12 @@ class RecordedCallTool implements Errable, Method
         $response = $this->callHandler(fn (): mixed => Container::getInstance()->call([$tool, 'handle']), $request);
 
         if (is_iterable($response)) {
-            return $this->streamAndClose($call, $startedAt, $this->toJsonRpcStreamedResponse($request, $response, $this->serializable($tool)));
+            return $this->streamAndClose($tool->name(), $call, $startedAt, $this->toJsonRpcStreamedResponse($request, $response, $this->serializable($tool)));
         }
 
         $answer = $this->toJsonRpcResponse($request, $response, $this->serializable($tool));
 
-        $this->close($call, $startedAt, $answer);
+        $this->close($tool->name(), $call, $startedAt, $answer);
 
         return $answer;
     }
@@ -149,7 +153,7 @@ class RecordedCallTool implements Errable, Method
      * @param  Generator<JsonRpcResponse>  $messages
      * @return Generator<JsonRpcResponse>
      */
-    private function streamAndClose(?McpCall $call, int|float $startedAt, Generator $messages): Generator
+    private function streamAndClose(string $name, ?McpCall $call, int|float $startedAt, Generator $messages): Generator
     {
         $last = null;
 
@@ -160,19 +164,22 @@ class RecordedCallTool implements Errable, Method
         }
 
         if ($last !== null) {
-            $this->close($call, $startedAt, $last);
+            $this->close($name, $call, $startedAt, $last);
         }
     }
 
-    private function close(?McpCall $call, int|float $startedAt, JsonRpcResponse $answer): void
+    private function close(string $name, ?McpCall $call, int|float $startedAt, JsonRpcResponse $answer): void
     {
+        /** @var array{content?: list<array<string, mixed>>, isError?: bool} $result */
+        $result = $answer->content['result'] ?? [];
+        $isError = $result['isError'] ?? false;
+
+        Measurement::count(MeasurementEnum::McpToolCalled, ['tool' => $name, 'outcome' => $this->result($isError)]);
+
         if ($call === null) {
             return;
         }
 
-        /** @var array{content?: list<array<string, mixed>>, isError?: bool} $result */
-        $result = $answer->content['result'] ?? [];
-        $isError = $result['isError'] ?? false;
         $response = McpPayload::encode(McpPayload::mask($result, $call->account, $call->tool));
         $vault = request()->attributes->get('mcp_vault');
         $subject = request()->attributes->get('mcp_subject');

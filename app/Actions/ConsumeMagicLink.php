@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\MeasurementEnum;
 use App\Enums\SignInMethodEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CheckLastLogin;
 use App\Jobs\LogUserAction;
 use App\Models\MagicLink;
@@ -44,11 +46,14 @@ class ConsumeMagicLink
         $magicLink = MagicLink::query()
             ->with('user')
             ->where('token', hash('sha256', $this->token))
-            ->firstOrFail();
+            ->first();
 
-        if (! $magicLink->isUsable()
+        if ($magicLink === null
+            || ! $magicLink->isUsable()
             || ! $magicLink->user->is_active
             || ! hash_equals($magicLink->token, hash('sha256', $this->token))) {
+            Measurement::count(MeasurementEnum::SignIn, ['method' => 'email_link', 'outcome' => 'refused']);
+
             throw new ModelNotFoundException('Magic link not found');
         }
 
@@ -64,6 +69,8 @@ class ConsumeMagicLink
             ->update(['used_at' => now()]);
 
         if ($burned !== 1) {
+            Measurement::count(MeasurementEnum::SignIn, ['method' => 'email_link', 'outcome' => 'refused']);
+
             throw new ModelNotFoundException('Magic link not found');
         }
     }
@@ -84,6 +91,8 @@ class ConsumeMagicLink
         if ($this->user->usesTwoFactorAuthentication()) {
             return;
         }
+
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'email_link', 'outcome' => 'accepted']);
 
         $this->user->notify(new NewLoginDetected(
             ip: $this->ip ?? '',

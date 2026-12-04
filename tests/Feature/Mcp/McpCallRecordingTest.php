@@ -7,7 +7,9 @@ namespace Tests\Feature\Mcp;
 use App\Enums\McpCallResultEnum;
 use App\Enums\McpConnectionTypeEnum;
 use App\Enums\McpOperationEnum;
+use App\Enums\MeasurementEnum;
 use App\Helpers\McpPayload;
+use App\Helpers\Measurement;
 use App\Http\Middleware\SetMcpLogSource;
 use App\Models\Contact;
 use App\Models\Field;
@@ -96,6 +98,7 @@ class McpCallRecordingTest extends TestCase
         $this->assertSame(McpOperationEnum::Update, $call->operation);
         $this->assertSame(McpCallResultEnum::Succeeded, $call->result);
         $this->assertSame($this->contact->id, $call->subject_id);
+        $this->assertSame([['measurement' => MeasurementEnum::McpToolCalled, 'attributes' => ['tool' => 'update-contact-name', 'outcome' => 'succeeded']]], Measurement::counted(MeasurementEnum::McpToolCalled));
     }
 
     #[Test]
@@ -118,6 +121,7 @@ class McpCallRecordingTest extends TestCase
         $this->assertNull($call->vault_name);
         $this->assertNull($call->subject_id);
         $this->assertNull($call->subject_label);
+        $this->assertSame([['measurement' => MeasurementEnum::McpToolCalled, 'attributes' => ['tool' => 'get-contact', 'outcome' => 'refused']]], Measurement::counted(MeasurementEnum::McpToolCalled));
     }
 
     #[Test]
@@ -146,6 +150,7 @@ class McpCallRecordingTest extends TestCase
         $this->assertNull($call->operation);
         $this->assertSame(McpCallResultEnum::InvalidParameters, $call->result);
         $this->assertSame(-32602, $call->error_code);
+        $this->assertSame([['measurement' => MeasurementEnum::McpToolCalled, 'attributes' => ['tool' => 'unknown', 'outcome' => 'invalid_parameters']]], Measurement::counted(MeasurementEnum::McpToolCalled));
     }
 
     #[Test]

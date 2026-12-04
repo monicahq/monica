@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\DefaultTemplateEnum;
+use App\Enums\MeasurementEnum;
 use App\Enums\SsoProviderEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\LogUserAction;
@@ -62,6 +64,7 @@ class CreateAccount
 
         $this->seedTheAccount();
         $this->log();
+        $this->measure();
 
         return $this->user;
     }
@@ -142,5 +145,16 @@ class CreateAccount
             user: $this->user,
             action: UserActionEnum::AccountCreation,
         );
+    }
+
+    private function measure(): void
+    {
+        $method = match (true) {
+            $this->ssoProvider !== null => 'provider',
+            $this->password !== null => 'password',
+            default => 'passkey',
+        };
+
+        Measurement::count(MeasurementEnum::AccountCreated, ['method' => $method]);
     }
 }

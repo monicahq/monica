@@ -39,7 +39,7 @@ class DestroyAccountAsAdministrator
     private function destroy(): void
     {
         try {
-            new DestroyAccount(account: $this->account)->execute();
+            new DestroyAccount(account: $this->account, byAdministrator: true)->execute();
         } catch (ProviderUnreachable $exception) {
             throw new ProviderUnreachable(__('We could not reach Stripe to stop their subscription, so nothing was deleted. Please try again in a moment.'), 0, $exception);
         }

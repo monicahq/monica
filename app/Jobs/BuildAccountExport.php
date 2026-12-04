@@ -6,6 +6,8 @@ namespace App\Jobs;
 
 use App\Actions\WriteAccountExport;
 use App\Enums\AccountExportStatusEnum;
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Models\AccountExport;
 use App\Notifications\AccountExportFailed;
 use App\Notifications\AccountExportReady;
@@ -101,6 +103,8 @@ class BuildAccountExport implements ShouldQueue
             return;
         }
 
+        Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'account_export', 'outcome' => 'succeeded']);
+
         $this->export->user->notify(new AccountExportReady(
             url: route('settings.accountImports.index'),
         ));
@@ -116,6 +120,8 @@ class BuildAccountExport implements ShouldQueue
         if (! $isMarkedFailed) {
             return;
         }
+
+        Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'account_export', 'outcome' => 'failed']);
 
         Storage::disk($this->export->disk)->deleteDirectory($this->export->directory());
 
