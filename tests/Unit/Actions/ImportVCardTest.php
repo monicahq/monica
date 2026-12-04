@@ -426,6 +426,41 @@ class ImportVCardTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_a_phone_number_a_device_adds_to_a_contact_it_already_holds(): void
+    {
+        new CreateDefaultTemplate(user: $this->user)->handle();
+        $contact = $this->importCarrying("TEL:+15705551212\r\n");
+
+        $this->importCarrying("TEL:+15705551212\r\nTEL:+15705550100\r\n", $contact);
+
+        $this->assertSame(['+15705551212', '+15705550100'], $this->writtenIn($contact, 'phone')->pluck('value')->all());
+    }
+
+    #[Test]
+    public function it_writes_the_first_email_address_a_device_adds_to_a_contact_it_already_holds(): void
+    {
+        new CreateDefaultTemplate(user: $this->user)->handle();
+        $contact = $this->importCarrying('');
+
+        $this->importCarrying("EMAIL:dwight@dundermifflin.test\r\n", $contact);
+
+        $this->assertSame(['dwight@dundermifflin.test'], $this->writtenIn($contact, 'email')->pluck('value')->all());
+    }
+
+    #[Test]
+    public function it_does_not_write_back_a_value_deleted_since_a_device_saved_it(): void
+    {
+        new CreateDefaultTemplate(user: $this->user)->handle();
+        $contact = $this->importCarrying("EMAIL:dwight@dundermifflin.test\r\n");
+        $contact->fieldValues()->delete();
+
+        $this->importCarrying("EMAIL:dwight@dundermifflin.test\r\n", $contact);
+
+        $this->assertCount(0, $this->writtenIn($contact, 'email'));
+        $this->assertStringNotContainsString('dwight@dundermifflin.test', (string) $contact->vcard);
+    }
+
+    #[Test]
     public function it_writes_every_email_address_phone_number_and_address_in_the_order_of_the_card(): void
     {
         new CreateDefaultValueLists(user: $this->user)->execute();
