@@ -1,4 +1,8 @@
 {{-- The column of folders beside every Knowledge screen, and the way to add a note, a list or a folder. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\KnowledgeFolderTreeBlock $tree --}}
 @php
   $folders = $tree->folders();

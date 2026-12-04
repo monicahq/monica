@@ -1,4 +1,8 @@
 {{-- Records that the person on screen is connected to somebody else, asking for one thing at a time. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\RelationshipFormViewModel $viewModel --}}
 @php
   $values = $viewModel->values();

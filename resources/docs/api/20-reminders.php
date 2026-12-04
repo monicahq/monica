@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\ViewModels\Docs\ApiDocsFields;
 use App\ViewModels\Docs\ApiDocsViewModel;
 
@@ -22,6 +27,7 @@ $reminder = [
         'starts_on' => '2026-10-14',
         'field' => null,
         'contact' => ['id' => $contactId, 'name' => 'Pam Beesly'],
+        'entity' => null,
         'group' => null,
         'cadence' => 'monthly',
         'interval' => 1,
@@ -44,6 +50,7 @@ $occurrence = [
         'reminder' => $reminderId,
         'name' => 'Ask how the art school application went',
         'group' => null,
+        'entity' => null,
         'date' => '2026-09-14',
         'scheduled_for' => 1789390800,
         'category' => null,
@@ -97,6 +104,7 @@ $reminderAttributes = [
     ['name' => 'contact.id', 'type' => 'uuid', 'description' => 'The id of the contact.'],
     ['name' => 'contact.name', 'type' => 'string', 'description' => 'The name of the contact.'],
     ['name' => 'group', 'type' => 'object', 'description' => 'The group the reminder is about, as an object holding id and name. Always null here, since these reminders are about a contact. A reminder about a group is read from the group reminders endpoints.'],
+    ['name' => 'entity', 'type' => 'object', 'description' => 'The record the reminder is about, as an object holding id and name. Always null here, since these reminders are about a contact.'],
     ['name' => 'cadence', 'type' => 'string', 'description' => 'How often it comes back: once, weekly, monthly or yearly.'],
     ['name' => 'interval', 'type' => 'integer', 'description' => 'How many of those between two dates. Every 3 months is monthly with an interval of 3.'],
     ['name' => 'time', 'type' => 'string', 'description' => 'The local hour it is told at, on the day itself.'],
@@ -111,6 +119,7 @@ $occurrenceAttributes = [
     ['name' => 'reminder', 'type' => 'uuid', 'description' => 'The reminder this date belongs to.'],
     ['name' => 'name', 'type' => 'string', 'description' => 'What the reminder says.'],
     ['name' => 'group', 'type' => 'object', 'description' => 'The group the reminder is about, as an object holding id and name. Always null here, since these dates belong to reminders about a contact.'],
+    ['name' => 'entity', 'type' => 'object', 'description' => 'The record the reminder is about, as an object holding id and name. Always null here, since these dates belong to reminders about a contact.'],
     ['name' => 'date', 'type' => 'string', 'description' => 'The day it falls on, written as a year, a month and a day, in the reminder\'s time zone.'],
     ['name' => 'scheduled_for', 'type' => 'timestamp', 'description' => 'The instant it is told at, as a count of seconds since 1970.'],
     ['name' => 'category', 'type' => 'string', 'description' => 'Where it stands while it waits for an answer, read against today in your time zone: upcoming before its day, today on its day, overdue from the day after. Null once it is answered or cancelled.'],
@@ -294,9 +303,10 @@ return [
         [
             'id' => 'vault-reminders-index',
             'returnFields' => ApiDocsFields::page('reminder', 'reminder', 'reminders', array_map(fn (array $field): array => match ($field['name']) {
-                'contact' => [...$field, 'description' => 'The contact the reminder is about, or null for a reminder about a group.'],
-                'group' => [...$field, 'description' => 'The group the reminder is about, as an object holding id and name, or null for a reminder about a contact.'],
-                'field' => [...$field, 'description' => 'The date on the contact the reminder reads, as an object holding key and label. Null for a manual reminder, and always null for a group.'],
+                'contact' => [...$field, 'description' => 'The contact the reminder is about, or null for a reminder about anything else.'],
+                'entity' => [...$field, 'description' => 'The record the reminder is about, as an object holding id and name, or null for a reminder about anything else. Its links.self is null: such a reminder is changed through the record\'s update.'],
+                'group' => [...$field, 'description' => 'The group the reminder is about, as an object holding id and name, or null for a reminder about anything else.'],
+                'field' => [...$field, 'description' => 'The date the reminder reads, as an object holding key and label. Null for a manual reminder, and always null for a group.'],
                 default => $field,
             }, $reminderAttributes)),
             'title' => 'List a vault\'s reminders',
@@ -304,9 +314,9 @@ return [
             'method' => 'GET',
             'path' => '/vaults/{vault}/reminders',
             'examplePath' => '/vaults/'.$vaultSlug.'/reminders',
-            'description' => 'List every reminder of a vault about a contact or a group, whatever its date: the ones still producing dates, the ones that stopped, and the ones whose next date is far off.',
+            'description' => 'List every reminder of a vault about a contact, a record or a group, whatever its date: the ones still producing dates, the ones that stopped, and the ones whose next date is far off.',
             'body' => [
-                'Each reminder names who it is about: contact holds the contact, group holds the group, and the other one is null. The reminders are listed in the order they were made.',
+                'Each reminder names who or what it is about: contact holds the contact, entity the record, group the group, and the other two are null. The reminders are listed in the order they were made.',
                 'Deleted reminders are left out. While groups are not available to your account, the reminders about a group are left out too.',
                 'This lists the reminders themselves. The dates they produce, and what was answered for each, are read from the vault\'s dates endpoint.',
             ],
@@ -315,7 +325,7 @@ return [
                 ['name' => 'vault', 'type' => 'string', 'required' => true, 'description' => 'The vault, named either by the readable name it reports as slug or by its id. A vault of another account answers 404.'],
             ],
             'queryParams' => [
-                ['name' => 'about', 'type' => 'string', 'required' => false, 'description' => 'contact keeps the reminders about a contact, group the reminders about a group. Left out, both are listed. Anything else answers 422.', 'example' => 'contact'],
+                ['name' => 'about', 'type' => 'string', 'required' => false, 'description' => 'contact keeps the reminders about a contact, entity the reminders about a record, group the reminders about a group. Left out, all three are listed. Anything else answers 422.', 'example' => 'contact'],
                 ...$pageParams,
             ],
             'returns' => 'A page of reminder objects, and how many there are in all. A vault of another account answers 404.',
@@ -328,7 +338,11 @@ return [
             'id' => 'vault-reminder-occurrences-index',
             'returnFields' => [
                 ...ApiDocsFields::page('reminder_occurrence', 'date', 'dates', [
-                    ...array_map(fn (array $field): array => $field['name'] === 'group' ? [...$field, 'description' => 'The group the reminder is about, as an object holding id and name, or null for a reminder about anything else.'] : $field, $occurrenceAttributes),
+                    ...array_map(fn (array $field): array => match ($field['name']) {
+                        'group' => [...$field, 'description' => 'The group the reminder is about, as an object holding id and name, or null for a reminder about anything else.'],
+                        'entity' => [...$field, 'description' => 'The record the reminder is about, as an object holding id and name, or null for a reminder about anything else.'],
+                        default => $field,
+                    }, $occurrenceAttributes),
                     ['name' => 'subject', 'type' => 'object', 'description' => 'Who or what the date is about, or null once that record is gone.'],
                     ['name' => 'subject.type', 'type' => 'string', 'description' => 'contact, group or entity, an entity being a record of a type you invented.'],
                     ['name' => 'subject.id', 'type' => 'uuid', 'description' => 'Its id.'],

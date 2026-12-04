@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Helpers;
 
 use App\Enums\CountryEnum;
@@ -71,6 +76,36 @@ class FieldValueRulesTest extends TestCase
         foreach ([1000000000000000, -1000000000000000, FieldValue::LARGEST_NUMBER + 1, '1e400'] as $refused) {
             $this->assertTrue(Validator::make(['fields' => [$number->id => $refused]], $rules)->fails());
         }
+    }
+
+    #[Test]
+    public function it_enforces_the_range_a_number_field_configures(): void
+    {
+        $number = Field::factory()->create([
+            'type' => FieldTypeEnum::Number,
+            'options' => ['min' => 0, 'max' => 5],
+        ]);
+        $rules = FieldValueRules::for(collect([$number]));
+
+        foreach ([0, 2.5, 5] as $accepted) {
+            $this->assertTrue(Validator::make(['fields' => [$number->id => $accepted]], $rules)->passes());
+        }
+
+        foreach ([-1, 6] as $refused) {
+            $this->assertTrue(Validator::make(['fields' => [$number->id => $refused]], $rules)->fails());
+        }
+    }
+
+    #[Test]
+    public function it_uses_the_column_bounds_when_a_number_range_contradicts_itself(): void
+    {
+        $number = Field::factory()->create([
+            'type' => FieldTypeEnum::Number,
+            'options' => ['min' => 10, 'max' => 5],
+        ]);
+        $rules = FieldValueRules::for(collect([$number]));
+
+        $this->assertTrue(Validator::make(['fields' => [$number->id => 9]], $rules)->passes());
     }
 
     #[Test]

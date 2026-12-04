@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\MergeContacts;
@@ -758,6 +763,7 @@ class MergeContactsTest extends TestCase
         $this->assertSoftDeleted($between);
         $this->assertContains(['kind' => 'relationship_dropped', 'id' => $twin->id], $merge->ledger);
         $this->assertContains(['kind' => 'relationship_dropped', 'id' => $between->id], $merge->ledger);
+        $this->assertSoftDeleted('relationships', ['id' => $twin->id, 'deleted_with_type' => ContactMerge::class, 'deleted_with_id' => $merge->id]);
     }
 
     #[Test]

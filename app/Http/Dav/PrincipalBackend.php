@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Dav;
 
 use App\Models\User;
@@ -51,7 +56,10 @@ class PrincipalBackend implements BackendInterface
         $propPatch->handleRemaining(fn (): bool => false);
     }
 
-    /** @return array<int, string> */
+    /**
+     * @param  array<string, string>  $searchProperties
+     * @return array<int, string>
+     */
     #[Override]
     public function searchPrincipals($prefixPath, array $searchProperties, $test = 'allof'): array
     {
@@ -82,6 +90,7 @@ class PrincipalBackend implements BackendInterface
         return [];
     }
 
+    /** @param  array<int, string>  $members */
     #[Override]
     public function setGroupMemberSet($principal, array $members): void
     {

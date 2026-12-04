@@ -1,5 +1,9 @@
 {{-- The people of the vault who could be added to a life event, narrowed as somebody types. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array<int, array{id: int, name: string}> $candidates
   @var string $listId
 --}}

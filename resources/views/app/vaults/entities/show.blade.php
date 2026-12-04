@@ -1,4 +1,8 @@
 {{-- One record of an entity type: its pages in a column, each section a panel of labelled values. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\EntityViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();
@@ -96,6 +100,7 @@
                       :value="$field['rawValue']"
                       :formatted="$field['value']"
                       :rows="$field['rows']"
+                      :reminder="$field['reminderMark']"
                     />
                   </x-detail-list.row>
                 @endforeach

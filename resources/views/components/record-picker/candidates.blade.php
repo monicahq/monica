@@ -1,5 +1,9 @@
 {{-- The records a picker offers for what was typed, each one a button that chooses it. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $id
   @var list<array{uuid: string, name: string}> $candidates
   @var string|null $emptyLine

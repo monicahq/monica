@@ -1,4 +1,8 @@
 {{-- The form that writes down or corrects a record of an entity type, drawn from its template. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\EntityFormViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();
@@ -70,7 +74,7 @@
                     :value="$field['rawValue']"
                     :formatted="$field['formatted']"
                     :rows="$field['rows']"
-                    :reminder="null"
+                    :reminder="$field['reminder']"
                     :messages="$errors"
                     :error="$errors->get('fields.'.$field['id'])"
                     :vault="$viewModel->vault()"
@@ -88,5 +92,9 @@
 
       <x-button form="entity-form">{{ __('Save') }}</x-button>
     </div>
+
+    @if ($viewModel->isEditing())
+      @include('app.vaults.entities._delete', ['viewModel' => $viewModel])
+    @endif
   </div>
 </x-shell>

@@ -1,4 +1,8 @@
 {{-- What merging one contact into another would do, decided difference by difference before it runs. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactMergeViewModel $viewModel --}}
 @php
   $preview = $viewModel->preview();

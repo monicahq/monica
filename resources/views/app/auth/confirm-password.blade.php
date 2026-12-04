@@ -1,4 +1,8 @@
 {{-- The wall a sensitive action meets when the session has not lately proved whose it is. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Auth\ConfirmPasswordViewModel $viewModel --}}
 <x-guest-layout :title="__('Confirm it is you')">
   <div class="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-6 py-10">

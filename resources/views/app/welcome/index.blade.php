@@ -1,4 +1,8 @@
 {{-- The letter a new account reads once, before anything else. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Welcome\WelcomeViewModel $viewModel --}}
 <x-guest-layout :title="$viewModel->greeting()">
   <main class="flex min-h-screen justify-center px-4 pt-16 pb-12 sm:px-6 sm:pt-22 sm:pb-16">

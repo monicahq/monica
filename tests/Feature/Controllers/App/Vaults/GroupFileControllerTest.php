@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Models\Group;
@@ -79,7 +84,7 @@ class GroupFileControllerTest extends TestCase
         $this->actingAs($user)->delete(route('groups.files.destroy', ['vault' => $vault, 'group' => $group, 'groupFile' => $attachment]))
             ->assertRedirect(route('groups.files.index', ['vault' => $vault, 'group' => $group]));
 
-        $this->assertModelMissing($attachment);
+        $this->assertSoftDeleted($attachment);
     }
 
     #[Test]

@@ -1,4 +1,8 @@
 {{-- Where somebody who followed a reset link chooses a new password. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Auth\NewPasswordViewModel $viewModel --}}
 <x-auth-page
   :title="__('Choose a new password')"

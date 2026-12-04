@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateContact;
@@ -488,6 +493,27 @@ class CreateContactTest extends TestCase
         $dwight = new CreateContact(user: $user, vault: $scranton, structureVersion: $this->publishedContactVersion($user->account), firstName: 'Dwight', lastName: 'Schrute')->execute();
 
         Queue::assertPushedOn('low', DetectDuplicateContacts::class, fn (DetectDuplicateContacts $job): bool => $job->uniqueId() === $dwight->getMorphClass().':'.$dwight->id);
+    }
+
+    #[Test]
+    public function it_reserves_only_the_slug_built_from_the_name(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->publishedContactVersion($user->account);
+
+        $contact = new CreateContact(
+            user: $user,
+            vault: $vault,
+            structureVersion: $version,
+            firstName: 'Creed',
+            lastName: 'Bratton',
+        )->execute();
+
+        $this->assertSame('creed-bratton', $contact->slug);
+        $this->assertSame(['creed-bratton'], $contact->slugReservations()->pluck('slug')->all());
     }
 
     private function publishedContactVersion(Account $account): StructureVersion

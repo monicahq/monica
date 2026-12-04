@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Actions\DeactivateReminders;
@@ -9,6 +14,9 @@ use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderOccurrenceCategoryEnum;
 use App\Enums\UserActionEnum;
 use App\Models\Contact;
+use App\Models\Entity;
+use App\Models\EntityType;
+use App\Models\FieldValue;
 use App\Models\Log;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
@@ -38,6 +46,34 @@ class ReminderViewModelTest extends TestCase
         $this->assertSame('Dwight Schrute', $viewModel->contact()['name']);
         $this->assertSame(route('contacts.show', ['vault' => $reminder->vault, 'contact' => $contact]), $viewModel->contact()['url']);
         $this->assertSame(route('contacts.reminders.index', ['vault' => $reminder->vault, 'contact' => $contact]), $viewModel->contactRemindersUrl());
+    }
+
+    #[Test]
+    public function it_names_the_record_the_reminder_is_about_and_sends_its_date_to_the_record_form(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $animals = EntityType::factory()->create(['account_id' => $user->account_id, 'name_plural' => 'Animals']);
+        $goat = Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $animals->id, 'name' => 'Mose Junior']);
+        $value = FieldValue::factory()->recurringDate()->create([
+            'valuable_type' => $goat->getMorphClass(),
+            'valuable_id' => $goat->id,
+            'account_id' => $user->account_id,
+            'vault_id' => $vault->id,
+        ]);
+        $reminder = Reminder::factory()->for($value, 'fieldValue')->create([
+            'remindable_type' => $goat->getMorphClass(),
+            'remindable_id' => $goat->id,
+        ]);
+
+        $viewModel = $this->viewModel($user, $reminder);
+
+        $this->assertNull($viewModel->contact());
+        $this->assertSame('Mose Junior', $viewModel->entity()['name']);
+        $this->assertSame('Animals', $viewModel->entity()['typeName']);
+        $this->assertSame(route('entities.show', ['vault' => $vault, 'entityType' => $animals, 'entity' => $goat]), $viewModel->entity()['url']);
+        $this->assertSame(route('entities.index', ['vault' => $vault, 'entityType' => $animals]), $viewModel->entity()['indexUrl']);
+        $this->assertSame(route('entities.edit', ['vault' => $vault, 'entityType' => $animals, 'entity' => $goat]), $viewModel->editDateUrl());
     }
 
     #[Test]

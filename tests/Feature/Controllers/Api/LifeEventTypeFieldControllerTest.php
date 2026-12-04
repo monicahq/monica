@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api;
 
 use App\Models\LifeEventCategory;
@@ -161,6 +166,30 @@ class LifeEventTypeFieldControllerTest extends TestCase
             ->json('data.0.attributes.fields.0.attributes.label');
 
         $this->assertSame('Venue', $labels);
+    }
+
+    #[Test]
+    public function it_refuses_an_inverted_number_range(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $type = $this->lifeEventType($user);
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('PUT', "/api/v1/life-event-types/{$type->uuid}/fields", [
+            'fields' => [[
+                'label' => 'Pain',
+                'type' => 'number',
+                'settings' => ['min' => '10', 'max' => '5'],
+            ]],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['fields.0.settings']);
+
+        $this->assertSame('The largest field must be greater than or equal to 10.', $response->json('errors')['fields.0.settings'][0]);
+        $this->assertDatabaseMissing('fields', ['label' => 'Pain']);
     }
 
     #[Test]

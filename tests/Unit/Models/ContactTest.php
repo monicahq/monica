@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Models;
 
 use App\Enums\ContactGroupingEnum;
@@ -287,6 +292,21 @@ class ContactTest extends TestCase
 
         $ascending = Contact::query()->sortedBy(ContactSortEnum::LastSpoke, SortDirectionEnum::Ascending)->pluck('last_name')->all();
         $descending = Contact::query()->sortedBy(ContactSortEnum::LastSpoke, SortDirectionEnum::Descending)->pluck('last_name')->all();
+
+        $this->assertEquals(['Scott', 'Schrute', 'Beesly'], $ascending);
+        $this->assertEquals(['Schrute', 'Scott', 'Beesly'], $descending);
+    }
+
+    #[Test]
+    public function it_sorts_by_when_the_page_was_last_viewed_with_the_never_viewed_at_the_end(): void
+    {
+        $vault = Vault::factory()->create();
+        Contact::factory()->create(['vault_id' => $vault->id, 'last_name' => 'Beesly', 'last_consulted_at' => null]);
+        Contact::factory()->create(['vault_id' => $vault->id, 'last_name' => 'Schrute', 'last_consulted_at' => CarbonImmutable::parse('2026-01-02')]);
+        Contact::factory()->create(['vault_id' => $vault->id, 'last_name' => 'Scott', 'last_consulted_at' => CarbonImmutable::parse('2026-01-01')]);
+
+        $ascending = Contact::query()->sortedBy(ContactSortEnum::LastViewed, SortDirectionEnum::Ascending)->pluck('last_name')->all();
+        $descending = Contact::query()->sortedBy(ContactSortEnum::LastViewed, SortDirectionEnum::Descending)->pluck('last_name')->all();
 
         $this->assertEquals(['Scott', 'Schrute', 'Beesly'], $ascending);
         $this->assertEquals(['Schrute', 'Scott', 'Beesly'], $descending);

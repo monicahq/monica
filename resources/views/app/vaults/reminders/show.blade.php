@@ -1,8 +1,13 @@
 {{-- One reminder: who it is about, when it fires, the dates waiting for an answer, and what was answered. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ReminderViewModel $viewModel --}}
 @php
   $contact = $viewModel->contact();
   $group = $viewModel->group();
+  $entity = $viewModel->entity();
   $problem = $viewModel->problem();
   $awaiting = $viewModel->awaiting();
   $history = $viewModel->history();
@@ -12,6 +17,10 @@
     $group !== null => [
       ['label' => __('Groups'), 'url' => $group['indexUrl']],
       ['label' => $group['name'], 'url' => $group['url']],
+    ],
+    $entity !== null => [
+      ['label' => $entity['typeName'], 'url' => $entity['indexUrl']],
+      ['label' => $entity['name'], 'url' => $entity['url']],
     ],
     $contact === null => [['label' => __('Reminders'), 'url' => $viewModel->remindersUrl()]],
     default => [
@@ -32,7 +41,7 @@
   </x-slot:breadcrumb>
 
   <x-slot:sidebar>
-    <x-vault.sidebar :user="$viewModel->user()" :vault="$viewModel->vault()" :current="$group !== null ? 'groups' : ($contact === null ? 'reminders' : 'contacts')" />
+    <x-vault.sidebar :user="$viewModel->user()" :vault="$viewModel->vault()" :current="match (true) { $group !== null => 'groups', $entity !== null => $entity['sidebarKey'], $contact !== null => 'contacts', default => 'reminders' }" />
   </x-slot:sidebar>
 
   <div class="flex flex-col gap-8">
@@ -46,6 +55,14 @@
               <span class="text-muted" aria-hidden="true"><x-icon name="people" :size="16" /></span>
 
               <a href="{{ $group['url'] }}" data-turbo="true" class="rounded-xs font-medium focus-ring text-ink underline decoration-hairline-strong underline-offset-2 hover:decoration-ink">{{ $group['name'] }}</a>
+            </span>
+          @endif
+
+          @if ($entity !== null)
+            <span class="flex items-center gap-2">
+              <span class="text-muted" aria-hidden="true"><x-entity-icon :name="$entity['icon']" :size="16" /></span>
+
+              <a href="{{ $entity['url'] }}" data-turbo="true" class="rounded-xs font-medium focus-ring text-ink underline decoration-hairline-strong underline-offset-2 hover:decoration-ink">{{ $entity['name'] }}</a>
             </span>
           @endif
 
@@ -99,7 +116,9 @@
               >{{ __('Delete reminder') }}</button>
             </x-slot:trigger>
 
-            {{ $viewModel->deleteLine() }}
+            <p>{{ $viewModel->deleteLine() }}</p>
+
+            <p>{{ __('It waits 30 days in the trash of this vault, where it can be restored.') }}</p>
           </x-modal.warning>
         </x-actions-menu>
       </div>

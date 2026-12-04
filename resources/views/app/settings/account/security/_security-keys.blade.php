@@ -1,4 +1,8 @@
 {{-- The security keys that answer the second step of signing in, and the way to add one. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Security\SecurityViewModel $viewModel --}}
 <div id="security-keys">
   @if ($viewModel->passkeysAreAvailable())

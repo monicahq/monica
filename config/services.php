@@ -1,6 +1,12 @@
 <?php
 
 declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use Illuminate\Notifications\Messages\VonageMessage;
 use NotificationChannels\Telegram\TelegramMessage;
 
@@ -92,6 +98,15 @@ return [
 
     'vonage' => [
         'installed' => class_exists(VonageMessage::class),
+    ],
+
+    /*
+    | The token OpenAI asks for to prove this instance owns the domain of its MCP
+    | server. It belongs to one instance, so it is left empty everywhere else.
+    */
+
+    'openai' => [
+        'apps_challenge_token' => env('OPENAI_APPS_CHALLENGE_TOKEN'),
     ],
 
 ];

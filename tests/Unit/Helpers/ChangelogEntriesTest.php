@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Helpers;
 
 use App\Enums\ChangelogEntryTypeEnum;
@@ -14,6 +19,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Process;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -220,6 +226,66 @@ class ChangelogEntriesTest extends TestCase
     public function it_finds_no_problem_in_the_shipped_entries(): void
     {
         $this->assertSame([], new ChangelogEntries()->problems());
+    }
+
+    #[Test]
+    public function it_dates_an_entry_not_yet_in_main_on_the_current_day(): void
+    {
+        $base = $this->baseCommit();
+
+        if ($base === null) {
+            $this->markTestSkipped('Neither origin/main nor the base of a merge commit is available to compare with.');
+        }
+
+        $added = [
+            ...$this->git('diff', '--name-only', '--diff-filter=A', '--no-renames', $base, '--', 'changelog'),
+            ...$this->git('ls-files', '--others', '--exclude-standard', '--', 'changelog'),
+        ];
+        $today = gmdate('Y-m-d');
+        $days = [];
+
+        foreach (new ChangelogEntries()->all() as $entry) {
+            $days[$entry->file] = $entry->day();
+        }
+
+        $misdated = [];
+
+        foreach ($added as $path) {
+            $name = basename($path);
+
+            if (! str_starts_with($name, "{$today}-")) {
+                $misdated[] = "{$name}: the file name must start with {$today}.";
+            }
+
+            if (($days[$name] ?? $today) !== $today) {
+                $misdated[] = "{$name}: published_at must be dated {$today}, not {$days[$name]}.";
+            }
+        }
+
+        $this->assertSame([], $misdated);
+    }
+
+    private function baseCommit(): ?string
+    {
+        $mains = $this->git('for-each-ref', '--format=%(refname)', 'refs/heads/main', 'refs/remotes/*/main');
+
+        if ($mains !== []) {
+            return $this->git('merge-base', 'HEAD', ...$mains)[0] ?? null;
+        }
+
+        if ($this->git('rev-parse', '--verify', '--quiet', 'HEAD^2^{commit}') !== []) {
+            return 'HEAD^1';
+        }
+
+        return null;
+    }
+
+    /** @return list<string> */
+    private function git(string ...$arguments): array
+    {
+        $result = Process::path(base_path())->run(['git', ...$arguments]);
+
+        return $result->successful() ? array_values(array_filter(explode("\n", trim($result->output())))) : [];
     }
 
     private function invalid(): ChangelogEntries

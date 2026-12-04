@@ -1,4 +1,8 @@
 {{-- What a new possession would cost to replace today, and the currency of that value. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionFormViewModel $viewModel --}}
 <x-page-section :title="__('What it is worth')" :description="__('Useful for insurance. How you got it is recorded in its transactions, once it is added.')">
   <div class="grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4">

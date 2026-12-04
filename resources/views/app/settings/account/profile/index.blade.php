@@ -1,4 +1,8 @@
 {{-- Where somebody edits their own profile: their name, their address and their photo. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Profile\ProfileViewModel $viewModel --}}
 <x-settings.page
   :title="__('Profile')"

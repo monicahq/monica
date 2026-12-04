@@ -1,4 +1,8 @@
 {{-- The top of every tab of a group: its name, who belongs to it, since when, and what may be done. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\GroupViewModel $viewModel --}}
 @php
   $avatars = $viewModel->avatarNames();

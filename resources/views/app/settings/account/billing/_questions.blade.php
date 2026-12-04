@@ -1,4 +1,8 @@
 {{-- The questions people ask before paying, each answered in a disclosure, the first one open. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Billing\BillingViewModel $viewModel --}}
 @php
   $questions = [

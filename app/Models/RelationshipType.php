@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Models;
 
 use App\Enums\RelationshipBehaviorEnum;
@@ -110,15 +115,31 @@ class RelationshipType extends Model
     }
 
     /**
-     * How many relationships are written with this type.
-     *
-     * It is asked for here rather than at each call site because two rules turn
-     * on it: a type in use keeps its direction, and a type in use cannot be
-     * deleted. A soft deleted relationship is not in use.
+     * How many relationships are written with this type. A relationship in the
+     * trash is left out.
      */
     public function relationshipCount(): int
     {
         return $this->relationships()->count();
+    }
+
+    /**
+     * Whether a relationship is written with this type, or waits in the trash
+     * of a vault and can still come back.
+     *
+     * It is asked for here rather than at each call site because two rules turn
+     * on it: a type in use keeps its direction, and a type in use cannot be
+     * deleted. A relationship dropped by a merge is left out: it never shows in
+     * the trash, so nothing could ever release the type from it.
+     */
+    public function isInUse(): bool
+    {
+        return $this->relationships()
+            ->withTrashed()
+            ->where(fn (Builder $query): Builder => $query
+                ->whereNull('deleted_with_type')
+                ->orWhere('deleted_with_type', '!=', ContactMerge::class))
+            ->exists();
     }
 
     /**

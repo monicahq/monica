@@ -1,5 +1,9 @@
 {{-- The row of tabs a record is read in, and what can be done to the tab that is open. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Settings\Account\Templates\TemplateBuilderViewModel $viewModel
   @var \App\Models\Template $template
   @var bool $isEditable

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Settings\Account\RelationshipTypes;
 
 use App\Actions\CreateRelationshipType;
@@ -124,7 +129,7 @@ class RelationshipTypeController extends Controller
      */
     private function wantedDirection(Request $request, RelationshipType $relationshipType): bool
     {
-        if ($relationshipType->is_system || $relationshipType->relationshipCount() > 0) {
+        if ($relationshipType->is_system || $relationshipType->isInUse()) {
             return $relationshipType->is_symmetric;
         }
 

@@ -1,5 +1,9 @@
 {{-- A bar showing how much of a whole is reached, with its value given to assistive technologies. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var int $value
   @var string $label
   @var string $role

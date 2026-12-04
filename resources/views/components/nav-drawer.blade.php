@@ -1,5 +1,9 @@
 {{-- The column of links beside a group of screens, which slides in as a drawer on a narrow window. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var list<array{title?: string, entries: list<array{key: string, label: string, icon: string, url: string, currentIsDescendant?: bool, count?: int, countLabel?: string}>}> $groups
   @var string $current
   @var string|null $leaveUrl

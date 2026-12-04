@@ -1,4 +1,8 @@
 {{-- Where somebody who already has an account signs back in. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Auth\LoginViewModel $viewModel --}}
 <x-auth-page
   :title="__('Welcome back')"

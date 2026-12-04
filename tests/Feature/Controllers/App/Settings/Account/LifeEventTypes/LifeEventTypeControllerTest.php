@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\LifeEventTypes;
 
 use App\Models\LifeEventCategory;
@@ -184,6 +189,34 @@ class LifeEventTypeControllerTest extends TestCase
                 'fields' => ['f1' => ['group' => '', 'position' => 1, 'label' => '', 'type' => 'text']],
             ])
             ->assertSessionHasErrors('fields.f1.label');
+
+        $this->assertDatabaseCount('life_event_types', 0);
+    }
+
+    #[Test]
+    public function it_refuses_an_inverted_number_range(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+
+        $this->actingAs($user)
+            ->post(route('settings.lifeEventTypes.create'), [
+                'name' => 'Medical appointment',
+                'life_event_category_id' => $category->id,
+                'is_active' => '1',
+                'fields' => [
+                    'f1' => [
+                        'group' => '',
+                        'position' => 1,
+                        'label' => 'Pain',
+                        'type' => 'number',
+                        'settings' => ['min' => '10', 'max' => '5'],
+                    ],
+                ],
+            ])
+            ->assertSessionHasErrors('fields.f1.settings');
 
         $this->assertDatabaseCount('life_event_types', 0);
     }

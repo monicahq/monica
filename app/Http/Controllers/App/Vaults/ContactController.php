@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreateContact;
@@ -41,7 +46,7 @@ class ContactController extends Controller
     {
         $user = $request->user();
         $grouping = ContactGroupingEnum::fromValueOrEveryone($filter ?? $user->contact_list_grouping);
-        $sort = ContactSortEnum::fromValueOrName($request->string('sort')->toString() ?: $user->contact_list_sort);
+        $sort = ContactSortEnum::forTheList($request->string('sort')->toString() ?: $user->contact_list_sort);
         $direction = SortDirectionEnum::fromValueOrAscending($request->string('direction')->toString() ?: $user->contact_list_direction);
 
         if ($filter === null) {

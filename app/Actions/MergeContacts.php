@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\ReminderInactiveReasonEnum;
@@ -106,6 +111,7 @@ class MergeContacts
         return $this->merge;
     }
 
+    /** @param  array{fingerprint: string}  $preview */
     private function guardTheState(array $preview): void
     {
         if ($this->fingerprint === null) {
@@ -117,7 +123,10 @@ class MergeContacts
         }
     }
 
-    /** @return array<string, string> */
+    /**
+     * @param  array{conflicts: list<array{field_key: string, row: int|null}>, collisions: list<array{field_key: string, row: int}>}  $preview
+     * @return array<string, string>
+     */
     private function decisions(array $preview): array
     {
         $asked = [];
@@ -168,6 +177,7 @@ class MergeContacts
         return $given;
     }
 
+    /** @param  array<string, string>  $decisions */
     private function takeTheAvatar(array $decisions): void
     {
         $wanted = $decisions[$this->key(PreviewContactMerge::AVATAR_KEY, null)] ?? null;
@@ -221,6 +231,7 @@ class MergeContacts
         $this->kept->save();
     }
 
+    /** @param  array<string, string>  $decisions */
     private function takeTheValues(array $decisions): void
     {
         $carried = $this->fieldsTheSurvivorCarries();
@@ -263,6 +274,7 @@ class MergeContacts
         }
     }
 
+    /** @param  array<string, string>  $decisions */
     private function takeTheRows(array $decisions): void
     {
         $moving = $this->absorbed->fieldValueRows()
@@ -560,6 +572,22 @@ class MergeContacts
             'snapshot_id' => $this->snapshot->id,
             'merged_by_user_id' => $this->user->id,
         ]);
+
+        $heldByTheMerge = [
+            'deleted_with_type' => $this->merge->getMorphClass(),
+            'deleted_with_id' => $this->merge->id,
+        ];
+        $ledger = collect($this->ledger);
+
+        Relationship::query()
+            ->onlyTrashed()
+            ->whereKey($ledger->where('kind', 'relationship_dropped')->pluck('id')->all())
+            ->update($heldByTheMerge);
+
+        GroupMember::query()
+            ->onlyTrashed()
+            ->whereKey($ledger->where('kind', 'membership_folded')->pluck('dropped')->all())
+            ->update($heldByTheMerge);
     }
 
     private function log(): void

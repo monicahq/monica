@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Models\Contact;
@@ -117,7 +122,7 @@ class VaultRemindersHistoryViewModel
 
         $rules = Reminder::withTrashed()
             ->whereIn('id', collect($page->items())->pluck('reminder_id')->unique())
-            ->with(['remindable' => fn (MorphTo $record): MorphTo => $record->morphWith([Contact::class => ['avatar'], Entity::class => ['avatar']]), 'field'])
+            ->with(['remindable' => fn (MorphTo $record): MorphTo => $record->morphWith([Contact::class => ['avatar'], Entity::class => ['avatar', 'entityType']]), 'field'])
             ->get()
             ->keyBy('id');
 

@@ -1,4 +1,8 @@
 {{-- The notifications listed in the bar's panel, fetched when the panel is first opened, a page at a time. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\NotificationBarViewModel $viewModel --}}
 @php($notifications = $viewModel->notifications())
 

@@ -1,5 +1,9 @@
 {{-- One possession condition in the account's order, moved in place or turned into its own form. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array{uuid: string, name: string, colour: string, tint: string, colourName: string, icon: string|null, position: int, isFirst: bool, isLast: bool, updateAction: string, positionAction: string, destroyAction: string} $condition
   @var array<int, string> $glyphs
   @var list<array{value: string, label: string, tint: string, swatch: string}> $colours

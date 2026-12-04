@@ -66,13 +66,24 @@ vendor/bin/phpstan analyse --no-progress
 
 It must report nothing. Fix the code, never the baseline, unless the user asks.
 
-## 6. Pint
+## 6. Pint and the licence notices
 
 ```bash
 vendor/bin/pint --dirty --format agent
 ```
 
-It must leave nothing to fix. If it changed a file, run step 2 again for that file.
+It must leave nothing to fix. If it changed a file, run step 2 again for that file. Pint also writes
+the licence notice into a new PHP file.
+
+```bash
+uvx reuse lint
+```
+
+It must report the project compliant. A file it names lacks the notice described in
+[code-style.md](../../rules/code-style.md): add it, or, for a file that cannot hold a comment, add its
+path to `REUSE.toml`. In the sandbox, point `UV_CACHE_DIR`, `UV_TOOL_DIR` and
+`UV_PYTHON_INSTALL_DIR` into `$TMPDIR`, and ignore the read errors on the sandbox's own placeholder
+files in the root of the checkout.
 
 ## 7. The changelog entry
 

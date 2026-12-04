@@ -2,11 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Enums\StructureAppliesToEnum;
 use App\Enums\VaultColourEnum;
 use App\Enums\VersionStatusEnum;
+use App\Helpers\VaultTrash;
 use App\Models\AccountExport;
 use App\Models\StructureVersion;
 use App\Models\Template;
@@ -40,6 +46,11 @@ class VaultSettingsViewModel
     public function title(): string
     {
         return __('Vault settings');
+    }
+
+    public function trashCount(): int
+    {
+        return new VaultTrash(vault: $this->vault)->counts()['total'];
     }
 
     public function description(): string

@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
 use App\Enums\FieldTypeEnum;
+use App\Rules\OrderedNumberRange;
 use Illuminate\Validation\Rule;
 
 class LifeEventTypeFieldLayout
@@ -36,7 +42,7 @@ class LifeEventTypeFieldLayout
             $rules["{$path}.type"] = ['required', Rule::enum(FieldTypeEnum::class)];
             $rules["{$path}.is_required"] = ['nullable', 'boolean'];
             $rules["{$path}.help_text"] = ['nullable', 'string', 'max:255'];
-            $rules["{$path}.settings"] = ['nullable', 'array'];
+            $rules["{$path}.settings"] = ['nullable', 'array', new OrderedNumberRange];
             $rules["{$path}.settings.*"] = ['nullable', 'string', 'max:255'];
             $rules["{$path}.choices"] = ['nullable', 'array'];
             $rules["{$path}.choices.*"] = ['nullable', 'string', 'max:255'];

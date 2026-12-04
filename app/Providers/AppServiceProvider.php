@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Providers;
 
 use App\Actions\VerifyPasskey;
@@ -31,6 +36,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Log\Context\Repository;
 use Illuminate\Mail\Markdown;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Context;
@@ -273,7 +279,7 @@ class AppServiceProvider extends ServiceProvider
         Passport::refreshTokensExpireIn(CarbonInterval::days(OAuthConnection::LIFETIME_IN_DAYS));
 
         Passport::authorizationView(function (array $parameters): Response {
-            $asksForTheMcpServer = collect($parameters['scopes'])->contains(fn (Scope $scope): bool => $scope->id === Registrar::OAUTH_SCOPE);
+            $asksForTheMcpServer = collect(Arr::array($parameters, 'scopes'))->contains(fn (Scope $scope): bool => $scope->id === Registrar::OAUTH_SCOPE);
             abort_if($asksForTheMcpServer && ! FlagState::isOn('mcp-server', $parameters['user']->account), 404);
 
             return response()->view('app.auth.oauth-authorize', [

@@ -1,4 +1,8 @@
 {{-- The people closest to somebody: their parents and children written down, and whoever they are with now. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ImmediateFamilyBlock $family --}}
 @php
   $lists = [

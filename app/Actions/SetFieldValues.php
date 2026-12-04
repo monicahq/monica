@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\FieldTypeEnum;
@@ -358,6 +363,7 @@ class SetFieldValues
             yearIsUnknown: $yearIsUnknown ?? (bool) ($this->yearIsUnknown[$field->id] ?? false),
             monthIsUnknown: (bool) ($this->monthIsUnknown[$field->id] ?? false),
             writesToTheJournal: false,
+            validateNumberRange: true,
         )->execute();
 
         $this->changed = $this->changed || $value->wasRecentlyCreated || $value->wasChanged();

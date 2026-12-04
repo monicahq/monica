@@ -1,4 +1,8 @@
 {{-- The form that adds a location or changes one, opened above the tree. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Locations\LocationsViewModel $viewModel --}}
 @php
   $values = $viewModel->values();

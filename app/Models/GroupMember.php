@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Models;
 
 use App\Enums\DatePrecisionEnum;
+use App\Models\Concerns\GoesToTheTrashWithItsOwner;
 use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInAccount;
 use Carbon\CarbonImmutable;
@@ -40,6 +46,8 @@ use Override;
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property CarbonImmutable|null $deleted_at
+ * @property string|null $deleted_with_type
+ * @property int|null $deleted_with_id
  * @property-read Account $account
  * @property-read Group $group
  * @property-read Contact $contact
@@ -57,6 +65,8 @@ use Override;
 ])]
 class GroupMember extends Model
 {
+    use GoesToTheTrashWithItsOwner;
+
     /** @use HasFactory<GroupMemberFactory> */
     use HasFactory;
 

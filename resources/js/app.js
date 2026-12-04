@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'instant.page';
 
 import * as Turbo from '@hotwired/turbo';
@@ -18,6 +22,7 @@ import dashboardTabs from './dashboard-tabs';
 import docsPageActions from './docs-page-actions';
 import fieldReminder from './field-reminder';
 import headerMenu from './header-menu';
+import importContactPicker from './import-contact-picker';
 import knowledgeNoteEditor from './knowledge-note-editor';
 import lifeEventPanel from './life-event-panel';
 import lifeEventTypeFields from './life-event-type-fields';
@@ -67,6 +72,7 @@ Alpine.data('contactMarkdownCopy', contactMarkdownCopy);
 Alpine.data('docsPageActions', docsPageActions);
 Alpine.data('fieldReminder', fieldReminder);
 Alpine.data('headerMenu', headerMenu);
+Alpine.data('importContactPicker', importContactPicker);
 Alpine.data('knowledgeNoteEditor', knowledgeNoteEditor);
 Alpine.data('lifeEventPanel', lifeEventPanel);
 Alpine.data('lifeEventTypeFields', lifeEventTypeFields);

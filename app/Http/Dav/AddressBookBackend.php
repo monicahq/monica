@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Dav;
 
 use App\Actions\DestroyContact;
@@ -60,6 +65,7 @@ class AddressBookBackend implements BackendInterface, SyncSupport
         $propPatch->handleRemaining(fn (): bool => false);
     }
 
+    /** @param  array<string, mixed>  $properties */
     #[Override]
     public function createAddressBook($principalUri, $url, array $properties): void
     {
@@ -104,7 +110,10 @@ class AddressBookBackend implements BackendInterface, SyncSupport
         return $this->groupRow($group, withCard: true);
     }
 
-    /** @return array<int, array<string, mixed>> */
+    /**
+     * @param  array<int, string>  $uris
+     * @return array<int, array<string, mixed>>
+     */
     #[Override]
     public function getMultipleCards($addressBookId, array $uris): array
     {

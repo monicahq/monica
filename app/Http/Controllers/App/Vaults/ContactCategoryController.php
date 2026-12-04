@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\ChangeContactCategories;
@@ -11,6 +16,7 @@ use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use InvalidArgumentException;
 
 class ContactCategoryController extends Controller
@@ -34,7 +40,7 @@ class ContactCategoryController extends Controller
 
         abort_unless($contacts->count() === count($uuids), 404);
 
-        $itemIds = collect($validated['contacts'])->pluck('categories')->flatten()->filter()->map(fn (int|string $id): int => (int) $id)->unique()->values();
+        $itemIds = collect(Arr::array($validated, 'contacts'))->pluck('categories')->flatten()->filter()->map(fn (int|string $id): int => (int) $id)->unique()->values();
         $items = ValueListItem::query()
             ->where('account_id', $request->user()->account_id)
             ->whereIn('id', $itemIds)

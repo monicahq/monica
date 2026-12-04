@@ -1,4 +1,8 @@
 {{-- Step one of a change of template: which records leave which template, and where they go. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\TemplateChangeFormViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
 use App\Enums\FieldTypeEnum;
@@ -120,6 +125,19 @@ class FieldSettingsCatalogue
         }
 
         return $value === null ? '' : (string) $value;
+    }
+
+    /**
+     * Whether the two ends a number field was given contradict each other.
+     *
+     * @param  array<string, mixed>|null  $options
+     */
+    public static function numberRangeIsInverted(?array $options): bool
+    {
+        $minimum = $options['min'] ?? null;
+        $maximum = $options['max'] ?? null;
+
+        return is_numeric($minimum) && is_numeric($maximum) && (float) $minimum > (float) $maximum;
     }
 
     /**

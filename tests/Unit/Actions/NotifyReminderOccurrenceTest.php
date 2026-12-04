@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\NotifyReminderOccurrence;
@@ -9,6 +14,7 @@ use App\Enums\NotificationChannelEnum;
 use App\Enums\NotificationTypeEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\Notification;
 use App\Models\NotificationChannel;
 use App\Models\NotificationPreference;
@@ -43,6 +49,20 @@ class NotifyReminderOccurrenceTest extends TestCase
             'notifiable_id' => $occurrence->id,
             'channel' => NotificationChannelEnum::Email->value,
         ]);
+    }
+
+    #[Test]
+    public function it_names_the_record_the_reminder_is_about(): void
+    {
+        $occurrence = $this->dueOccurrence();
+        $goat = Entity::factory()->create(['vault_id' => $occurrence->vault_id, 'name' => 'Mose Junior']);
+        $occurrence->reminder->update(['remindable_type' => $goat->getMorphClass(), 'remindable_id' => $goat->id]);
+
+        new NotifyReminderOccurrence(occurrence: $occurrence->refresh())->execute();
+
+        $notification = Notification::query()->where('notifiable_id', $occurrence->id)->firstOrFail();
+
+        $this->assertSame('Mose Junior', $notification->payload['record_name']);
     }
 
     #[Test]

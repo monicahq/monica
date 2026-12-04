@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature;
 
 use App\Http\Middleware\EnsureSupportIsEnabled;
@@ -24,7 +29,7 @@ class SupportSwitchTest extends TestCase
         $supportRoutes = collect(Route::getRoutes()->getRoutes())
             ->filter(fn (RoutingRoute $route): bool => str_contains($route->uri(), 'support'));
 
-        $this->assertCount(25, $supportRoutes);
+        $this->assertCount(29, $supportRoutes);
 
         foreach ($supportRoutes as $route) {
             $this->assertContains(

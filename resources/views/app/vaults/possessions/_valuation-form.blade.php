@@ -1,4 +1,8 @@
 {{-- The form recording a valuation of a possession, saying as the amount is typed what it changes. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionValuationViewModel $viewModel --}}
 @php
   $value = fn (string $key, string $default = ''): string => (string) old($key, $default);

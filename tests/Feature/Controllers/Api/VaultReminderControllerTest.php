@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api;
 
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\Group;
 use App\Models\Reminder;
 use App\Models\User;
@@ -23,7 +29,7 @@ class VaultReminderControllerTest extends TestCase
     private array $jsonStructure = [
         'type',
         'id',
-        'attributes' => ['name', 'contact', 'group', 'next_date'],
+        'attributes' => ['name', 'contact', 'entity', 'group', 'next_date'],
         'links' => ['self'],
     ];
 
@@ -88,6 +94,34 @@ class VaultReminderControllerTest extends TestCase
             ->assertOk()
             ->assertJsonPath('meta.total', 2)
             ->assertDontSee('Toby leaves for Costa Rica');
+    }
+
+    #[Test]
+    public function it_lists_the_reminders_about_a_record_and_names_the_record(): void
+    {
+        [$user, $vault] = $this->dunderMifflin();
+        $goat = Entity::factory()->create(['vault_id' => $vault->id, 'name' => 'Mose Junior']);
+        Reminder::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $vault->id,
+            'remindable_type' => $goat->getMorphClass(),
+            'remindable_id' => $goat->id,
+            'name' => 'Goat cake',
+        ]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/reminders")
+            ->assertOk()
+            ->assertJsonPath('meta.total', 3);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/reminders", ['about' => 'entity'])
+            ->assertOk()
+            ->assertJsonPath('meta.total', 1)
+            ->assertJsonPath('data.0.attributes.entity.id', $goat->uuid)
+            ->assertJsonPath('data.0.attributes.entity.name', 'Mose Junior')
+            ->assertJsonPath('data.0.attributes.contact', null)
+            ->assertJsonPath('data.0.links.self', null);
     }
 
     #[Test]

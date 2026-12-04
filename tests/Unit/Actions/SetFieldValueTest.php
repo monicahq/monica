@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\SetFieldValue;
@@ -173,6 +178,28 @@ class SetFieldValueTest extends TestCase
         $this->assertEquals('2005-03-24', $date->value_date->format('Y-m-d'));
         $this->assertEquals('1725 Slough Avenue', $address->value_json['street']);
         $this->assertEquals('Scranton', $address->value_json['city']);
+    }
+
+    #[Test]
+    public function it_writes_a_number_outside_the_range_when_validation_is_not_asked_for(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOf($user, [
+            'type' => FieldTypeEnum::Number,
+            'options' => ['min' => 0, 'max' => 5],
+        ]);
+
+        $number = new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            value: 9,
+        )->execute();
+
+        $this->assertEquals('9.000000', $number->value_number);
     }
 
     #[Test]

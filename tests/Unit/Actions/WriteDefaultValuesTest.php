@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\WriteDefaultValues;
@@ -39,6 +44,25 @@ class WriteDefaultValuesTest extends TestCase
 
         $this->assertSame(1, $written);
         $this->assertDatabaseHas('field_values', ['field_id' => $field->id, 'value_string' => 'Scranton']);
+    }
+
+    #[Test]
+    public function it_writes_a_default_outside_the_range_a_number_field_configures(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOn($contact, [
+            'type' => FieldTypeEnum::Number,
+            'default_value' => 9,
+            'options' => ['min' => 0, 'max' => 5],
+        ]);
+
+        $written = new WriteDefaultValues(user: $user, record: $contact)->execute();
+
+        $this->assertSame(1, $written);
+        $this->assertDatabaseHas('field_values', ['field_id' => $field->id, 'value_number' => 9]);
     }
 
     #[Test]

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Models;
 
 use App\Casts\CollationKey;
@@ -239,6 +244,17 @@ class Entity extends Model
     public function snapshots(): MorphMany
     {
         return $this->morphMany(RecordSnapshot::class, 'snapshotable')->latest();
+    }
+
+    /**
+     * Get every reminder rule about this record, quiet ones included. A rule
+     * that has gone quiet stays here and says why, rather than disappearing.
+     *
+     * @return MorphMany<Reminder, $this>
+     */
+    public function reminders(): MorphMany
+    {
+        return $this->morphMany(Reminder::class, 'remindable');
     }
 
     /**

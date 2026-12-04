@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Dav;
 
 use App\Actions\CreateDefaultValueLists;
@@ -884,7 +889,7 @@ class AddressBookTest extends TestCase
 
         $this->assertSoftDeleted($group);
         $this->assertNotSoftDeleted($jim);
-        $this->assertSame(1, GroupMember::query()->where('group_id', $group->id)->count());
+        $this->assertSame(1, GroupMember::query()->onlyTrashed()->where('group_id', $group->id)->where('deleted_with_type', Group::class)->count());
     }
 
     #[Test]

@@ -2,12 +2,19 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Settings\Account\RelationshipTypes;
 
 use App\Enums\RelationshipTypeEnum;
+use App\Models\Relationship;
 use App\Models\RelationshipCategory;
 use App\Models\RelationshipType;
 use App\Models\User;
+use App\Models\Vault;
 use App\ViewModels\Settings\Account\RelationshipTypes\RelationshipTypeFormViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
@@ -110,5 +117,20 @@ class RelationshipTypeFormViewModelTest extends TestCase
         $this->assertEquals(['Family', 'Romantic'], array_column($options, 'label'));
         $this->assertTrue($options[0]['selected']);
         $this->assertFalse($options[1]['selected']);
+    }
+
+    #[Test]
+    public function a_type_used_only_in_the_trash_cannot_be_deleted_and_says_why(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $type = RelationshipType::factory()->create(['account_id' => $user->account_id]);
+        Relationship::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'relationship_type_id' => $type->id, 'deleted_at' => now()]);
+
+        $viewModel = new RelationshipTypeFormViewModel(user: $user, relationshipType: $type);
+
+        $this->assertFalse($viewModel->canBeDeleted());
+        $this->assertFalse($viewModel->directionIsEditable());
+        $this->assertSame('A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.', $viewModel->deleteBlockedReason());
     }
 }

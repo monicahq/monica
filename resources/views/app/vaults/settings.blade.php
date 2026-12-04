@@ -1,4 +1,8 @@
 {{-- The settings of one vault. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\VaultSettingsViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();
@@ -20,6 +24,8 @@
   />
 
   <x-page-header :title="$viewModel->title()" :description="$viewModel->description()" />
+
+  @include('app.vaults.settings._tabs', ['vault' => $vault, 'current' => 'general', 'trashCount' => $viewModel->trashCount()])
 
   <div
     x-data="{

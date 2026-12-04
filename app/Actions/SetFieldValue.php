@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\FieldTypeEnum;
@@ -10,6 +15,7 @@ use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Helpers\CountryCodes;
+use App\Helpers\FieldValueRules;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -26,6 +32,7 @@ use DateTimeImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use InvalidArgumentException;
 
 /**
@@ -57,6 +64,7 @@ class SetFieldValue
         private readonly bool $yearIsUnknown = false,
         private readonly bool $monthIsUnknown = false,
         private readonly bool $writesToTheJournal = true,
+        private readonly bool $validateNumberRange = false,
     ) {}
 
     public function execute(): FieldValue
@@ -94,6 +102,7 @@ class SetFieldValue
         $this->validateTheChoices();
         $this->validateTheRelation();
         $this->validateTheFile();
+        $this->validateTheNumber();
     }
 
     private function validateTheRow(): void
@@ -192,6 +201,22 @@ class SetFieldValue
         if ($this->file->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This file is in another account.');
         }
+    }
+
+    private function validateTheNumber(): void
+    {
+        if (! $this->validateNumberRange || $this->field->type !== FieldTypeEnum::Number || $this->value === null) {
+            return;
+        }
+
+        $key = "fields.{$this->field->id}";
+
+        Validator::make(
+            ['fields' => [$this->field->id => $this->value]],
+            [$key => FieldValueRules::forNumber($this->field)],
+            [],
+            [$key => mb_strtolower($this->field->label)],
+        )->validate();
     }
 
     private function validateTheLabel(): void

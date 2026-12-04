@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Enums\DateFormatEnum;
@@ -13,6 +18,7 @@ use App\Models\Field;
 use App\Models\FieldValueRow;
 use App\Models\User;
 use App\Models\Vault;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
@@ -23,6 +29,7 @@ class ContactFieldRowsViewModel
     /** @var LengthAwarePaginator<int, FieldValueRow>|null */
     private ?LengthAwarePaginator $rows = null;
 
+    /** @param  EloquentCollection<int, FieldValueRow>|null  $preloadedRows */
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,
@@ -30,6 +37,7 @@ class ContactFieldRowsViewModel
         private readonly Field $field,
         private readonly int $page = 1,
         private readonly ?int $total = null,
+        private readonly ?EloquentCollection $preloadedRows = null,
     ) {}
 
     public function field(): Field
@@ -60,6 +68,26 @@ class ContactFieldRowsViewModel
             return $this->rows;
         }
 
+        $path = route('contacts.fieldRows.index', [
+            'vault' => $this->vault,
+            'contact' => $this->contact,
+            'field' => $this->field,
+        ]);
+
+        if ($this->preloadedRows !== null) {
+            $ordered = $this->readsAsNotes()
+                ? $this->preloadedRows->sortBy([['created_at', 'desc'], ['id', 'desc']])
+                : $this->preloadedRows->sortBy([['position', 'asc'], ['id', 'asc']]);
+
+            return $this->rows = new LengthAwarePaginator(
+                $ordered->take(self::PER_PAGE)->values(),
+                $this->total ?? $this->preloadedRows->count(),
+                self::PER_PAGE,
+                1,
+                ['path' => $path, 'pageName' => 'page'],
+            );
+        }
+
         $query = $this->contact
             ->fieldValueRows()
             ->where('field_id', $this->field->id)
@@ -71,11 +99,7 @@ class ContactFieldRowsViewModel
 
         return $this->rows = $query
             ->paginate(self::PER_PAGE, ['*'], 'page', $this->page, $this->total)
-            ->withPath(route('contacts.fieldRows.index', [
-                'vault' => $this->vault,
-                'contact' => $this->contact,
-                'field' => $this->field,
-            ]));
+            ->withPath($path);
     }
 
     /** @return array<int, array{id: int, fields: array<int, array<string, mixed>>}> */

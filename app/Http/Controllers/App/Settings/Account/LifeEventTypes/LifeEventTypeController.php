@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Settings\Account\LifeEventTypes;
 
 use App\Actions\ActivateLifeEventType;
@@ -17,6 +22,7 @@ use App\Http\Controllers\Controller;
 use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
 use App\Models\Section;
+use App\Rules\OrderedNumberRange;
 use App\ViewModels\Settings\Account\LifeEventTypes\LifeEventTypeFormViewModel;
 use App\ViewModels\Settings\Account\LifeEventTypes\LifeEventTypesViewModel;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -292,7 +298,7 @@ class LifeEventTypeController extends Controller
             'fields.*.type' => ['required', Rule::enum(FieldTypeEnum::class)],
             'fields.*.is_required' => ['nullable', 'boolean'],
             'fields.*.help_text' => ['nullable', 'string', 'max:255'],
-            'fields.*.settings' => ['nullable', 'array'],
+            'fields.*.settings' => ['nullable', 'array', new OrderedNumberRange],
             'fields.*.settings.*' => ['nullable', 'string', 'max:255'],
             'fields.*.choices' => ['nullable', 'array'],
             'fields.*.choices.*' => ['nullable', 'string', 'max:255'],

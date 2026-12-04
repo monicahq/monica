@@ -1,5 +1,9 @@
 {{-- The block above the contents of a documentation page: when it changed, and where to fix or question it. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \Carbon\CarbonInterface|null $updated
   @var string $editUrl
   @var string $issueUrl

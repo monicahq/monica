@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\UserActionEnum;
@@ -75,7 +80,7 @@ class UpdateRelationshipType
 
     private function directionIsFrozen(): bool
     {
-        return $this->relationshipType->is_system || $this->relationshipType->relationshipCount() > 0;
+        return $this->relationshipType->is_system || $this->relationshipType->isInUse();
     }
 
     private function update(): void

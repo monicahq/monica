@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api;
 
 use App\Actions\CreateEntity;
@@ -256,6 +261,21 @@ class EntityControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_sends_an_entity_to_the_trash(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, , , $entity] = $this->goat();
+
+        Sanctum::actingAs($user);
+
+        $this->json('DELETE', "/api/v1/vaults/{$vault->uuid}/entities/{$entity->uuid}")
+            ->assertNoContent();
+
+        $this->assertSoftDeleted($entity);
+    }
+
+    #[Test]
     public function it_renames_an_entity_and_keeps_every_value_left_out(): void
     {
         [$user, $vault, , $version, $entity] = $this->goat();
@@ -299,6 +319,44 @@ class EntityControllerTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.attributes.name', 'Mose’s goat')
             ->assertJsonCount(0, 'data.attributes.fields');
+    }
+
+    #[Test]
+    public function it_sets_keeps_and_takes_away_the_reminder_of_a_date(): void
+    {
+        [$user, $vault, , $version, $entity] = $this->goat();
+        $bornOn = $version->inputFields()->firstOrFail(fn (Field $field): bool => $field->key === 'born_on');
+        $url = "/api/v1/vaults/{$vault->uuid}/entities/{$entity->uuid}";
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', $url, [
+            'fields' => [$bornOn->id => '2019-05-12'],
+            'reminders' => [$bornOn->id => ['cadence' => 'yearly', 'interval' => 2]],
+        ])->assertOk();
+
+        $this->assertDatabaseHas('reminders', ['remindable_type' => Entity::class, 'remindable_id' => $entity->id, 'field_id' => $bornOn->id, 'frequency_interval' => 2]);
+
+        $this->json('PUT', $url, ['name' => 'Mose Junior', 'fields' => [$bornOn->id => '2019-06-01']])->assertOk();
+
+        $this->assertSame(1, $entity->reminders()->count());
+
+        $this->json('PUT', $url, ['reminders' => [$bornOn->id => null]])->assertOk();
+
+        $this->assertSame(0, $entity->reminders()->count());
+    }
+
+    #[Test]
+    public function it_refuses_a_reminder_on_a_field_that_is_not_a_date(): void
+    {
+        [$user, $vault, , $version, $entity] = $this->goat();
+        $species = $version->inputFields()->firstOrFail();
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/entities/{$entity->uuid}", ['reminders' => [$species->id => []]])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('reminders');
     }
 
     #[Test]
@@ -351,7 +409,7 @@ class EntityControllerTest extends TestCase
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Schrute Farms']);
         $type = EntityType::factory()->create(['account_id' => $user->account_id]);
-        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => ['species' => FieldTypeEnum::Text]]);
+        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => ['species' => FieldTypeEnum::Text, 'born_on' => FieldTypeEnum::RecurringDate]]);
 
         return [$user, $vault, $type, $version];
     }

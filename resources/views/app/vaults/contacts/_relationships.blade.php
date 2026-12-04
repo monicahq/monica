@@ -1,5 +1,9 @@
 {{-- Everybody one person is connected to, gathered under the kind of connection it is. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Vaults\RelationshipsBlock $relationships
   @var \App\ViewModels\Vaults\FamilyTreeBlock $tree
 --}}
@@ -124,9 +128,12 @@
                         :confirm="__('Remove it')"
                         :action="$row['destroyUrl']"
                         :label="__('Delete')"
+                        :irreversible="false"
                         size="small"
                       >
                         <p>{{ __('The link with :name is taken off both records. Neither person is deleted.', ['name' => $row['name']]) }}</p>
+
+                        <p>{{ __('It waits 30 days in the trash of this vault, where it can be restored.') }}</p>
                       </x-delete-action>
                     </span>
                   </li>

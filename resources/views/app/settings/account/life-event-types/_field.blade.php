@@ -1,5 +1,9 @@
 {{-- One thing a life event of this nature is asked for: what it is called, what kind of answer it takes, and how it is checked. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array<string, mixed> $field
   @var array<int, array{name: string, types: array<int, array{key: string, label: string}>}> $families
   @var array<string, string> $marks

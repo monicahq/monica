@@ -1,5 +1,9 @@
 {{-- One person in the family tree: their face, their name, and whether they lead anywhere. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool} $node
   @var int $size
   @var bool $isSubject

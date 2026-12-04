@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Settings\Account\Transfer;
 
 use App\Enums\AccountImportOutcomeEnum;
@@ -170,6 +175,13 @@ class AccountImportViewModel
     public function meSourceUuid(): ?string
     {
         return $this->import->me_source_uuid;
+    }
+
+    public function chosenMe(): string
+    {
+        $me = old('me', $this->meSourceUuid() ?? '');
+
+        return is_scalar($me) ? (string) $me : '';
     }
 
     /** @return list<array{uuid: string, name: string}> */

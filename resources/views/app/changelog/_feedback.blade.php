@@ -1,4 +1,8 @@
 {{-- The link, the votes and the comments of one change of What’s new. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array<string, mixed> $entry --}}
 <div x-data="{ open: false, loaded: false }" class="flex flex-col gap-2">
   <div class="mt-1 flex flex-wrap items-center gap-4">

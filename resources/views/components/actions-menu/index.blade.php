@@ -1,5 +1,9 @@
 {{-- The button that unfolds the rest of what may be done here, and the menu it unfolds. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $label
   @var string|null $text
   @var string $width
@@ -64,7 +68,9 @@
       @keydown.escape.window="if (menuOpen) { menuOpen = false; $refs.menuTrigger.focus() }"
       ::aria-expanded="menuOpen ? 'true' : 'false'"
       aria-haspopup="menu"
-      :aria-label="$text === null ? $label : null"
+      :id="$triggerId"
+      :aria-labelledby="$labelledby"
+      :aria-label="$text === null && $labelledby === null ? $label : null"
     >
       @isset($glyph)
         {{ $glyph }}

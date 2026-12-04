@@ -1,4 +1,8 @@
 {{-- The control one field of a possession type is filled in with, chosen by the kind of the field. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array{uuid: string, id: string, name: string, kind: \App\Enums\PossessionFieldKindEnum, options: list<string>, inputName: string, errorKey: string, old: string} $field --}}
 @php
   $error = $errors->get($field['errorKey']);

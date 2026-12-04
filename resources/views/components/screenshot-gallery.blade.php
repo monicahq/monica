@@ -1,5 +1,9 @@
 {{-- The screenshots of one change, and the view that shows one of them full screen. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var list<array{url: string, description: string, width: int, height: int}> $screenshots
   @var string $id
   @var string $title

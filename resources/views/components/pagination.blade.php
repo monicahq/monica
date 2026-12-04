@@ -1,5 +1,9 @@
 {{-- The way through a list shown in numbered pages: where you are, the pages around you, and how many rows a page holds. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \Illuminate\Pagination\LengthAwarePaginator $paginator
   @var int|string $size
   @var int $default

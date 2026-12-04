@@ -1,4 +1,8 @@
 {{-- The logo and the name of the application, leading back to the list of vaults. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var int $size --}}
 @props([
   'size' => 26,

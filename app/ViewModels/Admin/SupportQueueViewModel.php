@@ -2,20 +2,21 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Admin;
 
 use App\Enums\SupportCategoryEnum;
 use App\Enums\SupportMessageKindEnum;
 use App\Enums\SupportRequestStatusEnum;
 use App\Helpers\PageSize;
-use App\Helpers\StorageSize;
 use App\Helpers\SupportMarkdown;
 use App\Helpers\SupportQueue;
-use App\Models\SupportAttachment;
 use App\Models\SupportMessage;
 use App\Models\SupportRequest;
-use App\Models\SupportStatusChange;
-use App\Models\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class SupportQueueViewModel
@@ -23,10 +24,8 @@ class SupportQueueViewModel
     public const int PER_PAGE = 50;
 
     public function __construct(
-        private readonly User $administrator,
         private readonly SupportQueue $queue,
         private readonly int|string $size = self::PER_PAGE,
-        private readonly ?SupportRequest $selected = null,
     ) {}
 
     public function queue(): SupportQueue
@@ -80,17 +79,13 @@ class SupportQueueViewModel
     }
 
     /** @return list<array{value: string, label: string}> */
-    public function userOptions(): array
+    public function linkedOptions(): array
     {
-        $users = User::query()
-            ->whereIn('id', SupportRequest::query()->whereNotNull('user_id')->select('user_id'))
-            ->orderBy('first_name')
-            ->orderBy('last_name')
-            ->get()
-            ->map(fn (User $user): array => ['value' => (string) $user->id, 'label' => $user->name])
-            ->all();
-
-        return [['value' => '', 'label' => __('All users')], ...$users];
+        return [
+            ['value' => '', 'label' => __('Linked or not')],
+            ['value' => 'yes', 'label' => __('Linked to an issue')],
+            ['value' => 'no', 'label' => __('Not linked yet')],
+        ];
     }
 
     /** @return list<array{value: string, label: string}> */
@@ -108,18 +103,16 @@ class SupportQueueViewModel
     public function requests(): LengthAwarePaginator
     {
         return once(fn (): LengthAwarePaginator => PageSize::paginate(
-            $this->queue->query()->with(['user', 'messages']),
+            $this->queue->query()->with(['user', 'account', 'messages']),
             $this->size,
         )->withQueryString());
     }
 
-    /** @return list<array{uuid: string, url: string, current: bool, subject: string, name: string, categoryLabel: string, age: string, lastLine: string}> */
+    /** @return list<array{uuid: string, url: string, reference: string, subject: string, categoryLabel: string, lastLine: string, name: string, access: string, age: string}> */
     public function rows(): array
     {
-        $current = $this->current();
-
         return collect($this->requests()->items())
-            ->map(function (SupportRequest $supportRequest) use ($current): array {
+            ->map(function (SupportRequest $supportRequest): array {
                 $last = $supportRequest->messages->last(fn (SupportMessage $message): bool => $message->kind !== SupportMessageKindEnum::Note);
                 $lastLine = match (true) {
                     $last === null => '',
@@ -130,12 +123,13 @@ class SupportQueueViewModel
                 return [
                     'uuid' => $supportRequest->uuid,
                     'url' => route('admin.support.show', [...$this->queue->parameters(), 'supportRequest' => $supportRequest->uuid]),
-                    'current' => $current?->id === $supportRequest->id,
+                    'reference' => $supportRequest->reference,
                     'subject' => $supportRequest->subject,
-                    'name' => $supportRequest->user->name ?? __('Deleted user'),
                     'categoryLabel' => __($supportRequest->category->shortLabel()),
-                    'age' => $supportRequest->created_at->diffForHumans(),
                     'lastLine' => $lastLine,
+                    'name' => $supportRequest->user->name ?? __('Deleted user'),
+                    'access' => __($supportRequest->account->accessKind()?->label() ?? 'Free plan'),
+                    'age' => $supportRequest->created_at->diffForHumans(),
                 ];
             })
             ->values()
@@ -165,102 +159,5 @@ class SupportQueueViewModel
         return $this->queue->view === SupportRequestStatusEnum::ToHandle->value
             ? __('New requests, and replies from people you were waiting on, land here.')
             : __('Requests move here when their status changes.');
-    }
-
-    public function current(): ?SupportRequest
-    {
-        return once(fn (): ?SupportRequest => $this->selected ?? $this->requests()->items()[0] ?? null);
-    }
-
-    public function context(): ?SupportRequestContext
-    {
-        $current = $this->current();
-
-        return $current === null ? null : new SupportRequestContext($current);
-    }
-
-    /** @return array{uuid: string, reference: string, subject: string, status: string, statusLabel: string, statusTone: string, statusIcon: string, categoryLabel: string, opened: string, firstName: string, email: string}|null */
-    public function currentSummary(): ?array
-    {
-        $current = $this->current();
-
-        if ($current === null) {
-            return null;
-        }
-
-        return [
-            'uuid' => $current->uuid,
-            'reference' => $current->reference,
-            'subject' => $current->subject,
-            'status' => $current->status->value,
-            'statusLabel' => __($current->status->administratorLabel()),
-            'statusTone' => $current->status->administratorTone(),
-            'statusIcon' => $current->status->icon(),
-            'categoryLabel' => __($current->category->shortLabel()),
-            'opened' => $current->created_at->diffForHumans(),
-            'firstName' => $current->user->first_name ?? __('the user'),
-            'email' => $current->user->email ?? '',
-        ];
-    }
-
-    /** @return list<array{value: string, label: string}> */
-    public function statusOptions(): array
-    {
-        return array_map(fn (SupportRequestStatusEnum $status): array => [
-            'value' => $status->value,
-            'label' => __($status->administratorLabel()),
-        ], SupportRequestStatusEnum::cases());
-    }
-
-    /** @return list<array{id: string, author: string, kind: string, when: string, body: string, files: list<array{name: string, size: string, url: string}>}>
-     */
-    public function thread(): array
-    {
-        $current = $this->current();
-
-        if ($current === null) {
-            return [];
-        }
-
-        return $current->messages()
-            ->with('attachments')
-            ->get()
-            ->map(fn (SupportMessage $message): array => [
-                'id' => $message->uuid,
-                'author' => $message->author_name,
-                'kind' => $message->kind->value,
-                'when' => $message->created_at->setTimezone($this->administrator->timezone)->isoFormat('LLL'),
-                'body' => $message->body,
-                'files' => $message->attachments->map(fn (SupportAttachment $attachment): array => [
-                    'name' => $attachment->original_name,
-                    'size' => StorageSize::readable($attachment->size_in_bytes),
-                    'url' => route('admin.support.attachments.show', ['supportAttachment' => $attachment->uuid]),
-                ])->values()->all(),
-            ])
-            ->values()
-            ->all();
-    }
-
-    /** @return list<array{line: string, by: string, when: string, tone: string}>
-     */
-    public function history(): array
-    {
-        $current = $this->current();
-
-        if ($current === null) {
-            return [];
-        }
-
-        return $current->statusChanges()
-            ->get()
-            ->reverse()
-            ->map(fn (SupportStatusChange $change): array => [
-                'line' => $change->from_status === null ? __('Opened') : __('Moved to :status', ['status' => __($change->to_status->administratorLabel())]),
-                'by' => $change->user_name,
-                'when' => $change->created_at->setTimezone($this->administrator->timezone)->isoFormat('LLL'),
-                'tone' => $change->to_status->administratorTone(),
-            ])
-            ->values()
-            ->all();
     }
 }
