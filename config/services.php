@@ -100,4 +100,13 @@ return [
         'installed' => class_exists(VonageMessage::class),
     ],
 
+    /*
+    | The token OpenAI asks for to prove this instance owns the domain of its MCP
+    | server. It belongs to one instance, so it is left empty everywhere else.
+    */
+
+    'openai' => [
+        'apps_challenge_token' => env('OPENAI_APPS_CHALLENGE_TOKEN'),
+    ],
+
 ];
