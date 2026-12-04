@@ -112,6 +112,15 @@ jobs:
           file: resources/docker/${{ matrix.flavor }}/Dockerfile
           context: .
 
+      - name: Check scheduler command
+        if: ${{ github.event_name == 'pull_request' }}
+        run: |
+          image="${{ steps.docker_build.outputs.imageid }}"
+          container="$(docker run --detach "$image" cron.sh)"
+          trap 'docker rm --force "$container" > /dev/null 2>&1 || true' EXIT
+          sleep 2
+          docker top "$container" | grep --fixed-strings 'artisan schedule:work'
+
       - name: Attest
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         id: attest
