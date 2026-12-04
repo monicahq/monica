@@ -1,5 +1,9 @@
 {{-- The ways of reading this vault's reminders: what is coming, what has gone out, what was answered. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $activeUrl
   @var string $sentUrl
   @var int $activeCount

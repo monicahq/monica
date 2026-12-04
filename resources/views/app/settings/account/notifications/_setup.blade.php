@@ -1,4 +1,8 @@
 {{-- What a channel still asks for before it may be switched on: a conversation, a number, or a code typed back. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array $channel --}}
 @if ($channel['discovers_destination'] && ! $channel['is_connected'])
   <x-form method="post" :action="$channel['connection_url']" data-turbo="false">

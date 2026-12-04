@@ -1,4 +1,8 @@
 {{-- One passkey, with the two things somebody can do to it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array{id: int, name: string, addedAt: string, lastUsedAt: ?string} $passkey --}}
 @php($renameErrors = $errors->getBag('passkey'.$passkey['id']))
 

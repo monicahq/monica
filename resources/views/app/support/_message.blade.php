@@ -1,4 +1,8 @@
 {{-- One message of a support thread as its author reads it, theirs and the team's facing each other. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array{id: string, author: string, isSupportTeam: bool, when: string, body: string, files: list<array{name: string, size: string, url: string}>} $message --}}
 <li @class(['flex gap-3', 'justify-end' => ! $message['isSupportTeam']])>
   @if ($message['isSupportTeam'])

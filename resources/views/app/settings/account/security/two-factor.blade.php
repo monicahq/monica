@@ -1,4 +1,8 @@
 {{-- Setting two factor up: pair an authenticator app, then type back what it is showing. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Security\TwoFactorEnrolmentViewModel $viewModel --}}
 <x-settings.page
   :title="__('Two-factor authentication')"

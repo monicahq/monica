@@ -1,4 +1,8 @@
 {{-- The timeline of somebody, the way to add a life event to it, and the offer to undo a deletion. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactViewModel $viewModel --}}
 <section
   id="contact-timeline"

@@ -1,5 +1,9 @@
 {{-- The categories the vocabulary is filed under, and how many natures each one holds. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array<int, array> $rail
   @var bool $showsEveryType
   @var int $totalCount

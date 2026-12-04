@@ -1,5 +1,9 @@
 {{-- The cards at the end of a documentation page leading to the previous and the next page. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array{url: string, label: string}|null $previous
   @var array{url: string, label: string}|null $next
 --}}

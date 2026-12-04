@@ -1,5 +1,9 @@
 {{-- The overdue, due today and coming dates of a vault, or the line saying there is none. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Vaults\VaultDashboardAttention $attention
   @var bool $showsAllReminders
 --}}

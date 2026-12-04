@@ -1,4 +1,8 @@
 {{-- The picker of the type of a new possession, a searchable list, and the fields that type brings. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionFormViewModel $viewModel --}}
 @php
   $types = $viewModel->types();

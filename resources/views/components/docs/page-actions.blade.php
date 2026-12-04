@@ -1,5 +1,9 @@
 {{-- The row under a documentation page's title: copy it for an assistant, read it as Markdown, open it in one. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $markdown
   @var string $markdownUrl
   @var array{claude: string, chatgpt: string}|null $assistants

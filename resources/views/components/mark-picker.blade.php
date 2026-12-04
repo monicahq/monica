@@ -1,5 +1,9 @@
 {{-- The glyph and the colour something is marked with: behind one tile that opens both, or as a picker each. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $id
   @var array<int, string> $glyphs
   @var array<int, array{value: string|null, label: string, tint: string, swatch: string|null}> $colours

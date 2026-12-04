@@ -1,4 +1,8 @@
 {{-- The bar in the top of every signed in screen: what the application has told you, newest first. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\NotificationBarViewModel|null $viewModel --}}
 @php
   $unread = $viewModel?->unreadCount() ?? 0;

@@ -1,4 +1,8 @@
 {{-- One call of the MCP history: a line saying what was asked, unfolding into everything recorded. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array<string, mixed> $row --}}
 <details class="group border-b border-hairline last:border-b-0">
   <summary class="focus-ring-inset grid cursor-pointer list-none grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-x-3.5 gap-y-2 px-4 py-3 hover:bg-hover sm:grid-cols-[4.5rem_minmax(0,1fr)_auto] [&::-webkit-details-marker]:hidden">

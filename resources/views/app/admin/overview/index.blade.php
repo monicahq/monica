@@ -1,4 +1,8 @@
 {{-- How the instance is doing, and the first thing an administrator sees. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\OverviewViewModel $viewModel --}}
 @use('App\Enums\EmailDeliveryStatusEnum')
 <x-admin-layout :title="__('Overview')">

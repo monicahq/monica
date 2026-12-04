@@ -1,4 +1,8 @@
 {{-- The tags under a possession's name, and the panel that puts them on, creates them and takes them off. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionViewModel $page --}}
 @php
   $tags = $page->header()['tags'];

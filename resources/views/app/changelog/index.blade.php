@@ -1,4 +1,8 @@
 {{-- What changed in Monica, day by day, with a way to say which changes help and which do not. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\ChangelogViewModel $viewModel --}}
 @php
   $figures = $viewModel->figures();

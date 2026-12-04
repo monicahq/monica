@@ -1,4 +1,8 @@
 {{-- What is due about somebody: the deadlines waiting for an answer and the next date of each reminder. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactDeadlinesBlock $deadlines --}}
 @php
   $form = $deadlines->form();

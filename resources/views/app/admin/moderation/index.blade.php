@@ -1,4 +1,8 @@
 {{-- Every marketplace submission waiting for a decision, oldest first. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\ModerationQueueViewModel $viewModel --}}
 <x-admin-layout :title="__('Marketplace review')">
   <header class="flex flex-col gap-2">

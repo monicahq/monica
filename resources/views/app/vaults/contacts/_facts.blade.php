@@ -1,4 +1,8 @@
 {{-- The few facts under the name of somebody, each with its reminder when it has one. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactViewModel $viewModel --}}
 <div id="contact-facts" x-merge="replace">
   @php

@@ -1,4 +1,8 @@
 {{-- The way to sign every device but this one out at once, behind the account password. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 <div class="flex flex-wrap items-center gap-3">
   <p class="min-w-0 flex-1 text-xs text-pretty text-muted">{{ __('Signed in somewhere you do not recognise? Sign out everywhere else at once.') }}</p>
 

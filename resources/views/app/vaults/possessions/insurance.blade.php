@@ -1,4 +1,8 @@
 {{-- The Insurance section of a possession: what it is insured for, against its value, and every record. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionInsuranceViewModel $viewModel --}}
 @php
   $page = $viewModel->page();
