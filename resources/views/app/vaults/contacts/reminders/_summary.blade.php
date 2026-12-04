@@ -1,4 +1,8 @@
 {{-- How often the dates about this contact were remembered over the last twelve months. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ReminderAnswerSummary $summary --}}
 @php
   $remembered = $summary->rememberedPercentage();

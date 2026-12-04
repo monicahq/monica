@@ -1,4 +1,9 @@
 {{-- The quiet line under the card: a small mark and the copyright. --}}
+{{--
+  SPDX-FileCopyrightText: Taylor Otwell
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: MIT AND AGPL-3.0-or-later
+--}}
 <tr>
 <td class="email-footer">
 <table cellpadding="0" cellspacing="0" role="presentation">

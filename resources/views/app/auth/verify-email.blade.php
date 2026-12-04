@@ -1,4 +1,8 @@
 {{-- The step right after signing up: go and click the link we just sent. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Auth\VerifyEmailViewModel $viewModel --}}
 <x-auth-page
   :title="__('Confirm your email address')"

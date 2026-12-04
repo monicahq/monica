@@ -1,4 +1,8 @@
 {{-- Every way this account can be reached, what each one carries, and whether it is switched on. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Notifications\NotificationChannelsViewModel $viewModel --}}
 @php
   $channels = $viewModel->channels();

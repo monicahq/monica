@@ -1,4 +1,8 @@
 {{-- Somebody's page as whoever holds a link to it sees it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Shared\SharedContactViewModel $viewModel --}}
 @php
   $tabs = $viewModel->tabs();

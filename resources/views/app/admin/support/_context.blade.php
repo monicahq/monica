@@ -1,4 +1,8 @@
 {{-- Who is behind the open request, and a few facts about their account. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\SupportRequestContext $context --}}
 <x-panel :flush="true" aria-labelledby="context-name">
   <div class="flex items-center gap-3 border-b border-hairline px-4 py-3">

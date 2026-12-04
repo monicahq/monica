@@ -1,4 +1,8 @@
 {{-- One import: what the file holds, where it goes, how far it is, and what became of each thing. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Transfer\AccountImportViewModel $viewModel --}}
 <x-settings.page :title="$viewModel->title()" :user="$viewModel->user()" current="transfer" :crumbs="$viewModel->breadcrumb()">
   <div id="import" class="flex flex-col gap-7">

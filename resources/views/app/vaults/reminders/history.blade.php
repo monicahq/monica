@@ -1,4 +1,8 @@
 {{-- What was answered in this vault, the latest answer first. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\VaultRemindersHistoryViewModel $viewModel --}}
 @php
   $rows = $viewModel->rows();

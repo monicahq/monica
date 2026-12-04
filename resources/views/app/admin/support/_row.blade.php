@@ -1,4 +1,8 @@
 {{-- One request in the administrators' list: what it is about, who asked, and when it was opened. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array{uuid: string, url: string, reference: string, subject: string, categoryLabel: string, lastLine: string, name: string, access: string, age: string} $row --}}
 <a
   href="{{ $row['url'] }}"

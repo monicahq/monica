@@ -1,4 +1,3 @@
-
 ---
 name: pull-requests
 description: Conventions for writing clear, human-friendly pull requests, including Conventional Commits titles, descriptions, scopes, and screenshots. Use when the user wants to create or open a pull request, or write a PR title or description. Trigger whenever a pull request, PR, or merge request is mentioned.

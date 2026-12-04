@@ -1,4 +1,8 @@
 {{-- What full access gives: unlimited contacts and vaults, and room for files and photos. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Billing\BillingViewModel $viewModel --}}
 <section aria-labelledby="billing-benefits" class="flex flex-col gap-6 pt-4">
   <h2 id="billing-benefits" class="text-[22px] font-semibold tracking-[-0.02em] text-ink">{{ $viewModel->hasFullAccess() ? __('What you have') : __('What changes') }}</h2>

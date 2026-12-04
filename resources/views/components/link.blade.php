@@ -1,4 +1,8 @@
 {{-- An inline link, underlined the way the rest of the running text is. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var bool $turbo --}}
 @props([
   'turbo' => true,

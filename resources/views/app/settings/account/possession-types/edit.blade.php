@@ -1,4 +1,8 @@
 {{-- One possession type: its name, colour and icon, and the groups and fields its things carry. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\PossessionTypes\PossessionTypeViewModel $viewModel --}}
 @php
   $kinds = $viewModel->kinds();

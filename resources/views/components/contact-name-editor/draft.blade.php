@@ -1,5 +1,9 @@
 {{-- The editor for one way of writing a contact's name, opened from the name editor's list. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Vaults\ContactNameEditorBlock $block
   @var bool $isNew
 --}}

@@ -1,4 +1,8 @@
 {{-- Which fields of one template are filled in, field by field, for the records using it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\RecordStatisticsViewModel $viewModel --}}
 <x-page-section :title="__('Field completion')" id="field-completion">
   <form method="get" action="{{ $viewModel->completionUrl() }}" x-target="field-completion-results" class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end">

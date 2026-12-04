@@ -1,4 +1,8 @@
 {{-- Shown after asking for a sign-in link, whether or not the address had an account behind it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Auth\MagicLinkViewModel $viewModel --}}
 <x-auth-page
   :title="__('Check your inbox')"

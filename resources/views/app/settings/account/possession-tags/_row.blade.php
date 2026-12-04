@@ -1,5 +1,9 @@
 {{-- One possession tag on the list, which turns into its own form to be renamed or recoloured. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array{uuid: string, name: string, colour: string, colourName: string, deleteConsequence: string, updateAction: string, destroyAction: string} $tag
   @var list<array{value: string, label: string, isDefault: bool}> $colours
 --}}

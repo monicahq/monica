@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * One menu of the documentation header, a native <details> that already opens and closes on a
  * click, a tap and the keyboard. This adds what a menu is expected to do beyond that: Escape and a

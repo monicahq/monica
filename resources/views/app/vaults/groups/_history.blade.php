@@ -1,4 +1,8 @@
 {{-- The shared history of a group: what it did together and what was noted about it, newest first. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\GroupHistoryBlock $history --}}
 <section aria-labelledby="group-history-title" class="flex flex-col gap-3.5">
   <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">

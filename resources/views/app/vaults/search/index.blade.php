@@ -1,4 +1,8 @@
 {{-- Everything written in a vault, or in every vault, that holds the words somebody typed. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\SearchViewModel $viewModel --}}
 @php
   $status = $viewModel->status();

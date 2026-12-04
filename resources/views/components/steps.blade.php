@@ -1,5 +1,9 @@
 {{-- The steps of a flow, with the one somebody is on marked as current. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var list<string> $steps
   @var int $current  one past the last step when every step is done
   @var list<string> $details  a short line under each step, track variant only

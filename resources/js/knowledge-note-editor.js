@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The editor of a Knowledge note. "Add a link", or Control K (Command K on an Apple device), opens a
  * small form taking a text and a web address, then writes `[text](address)` where the caret was,

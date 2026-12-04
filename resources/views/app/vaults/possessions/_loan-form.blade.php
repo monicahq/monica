@@ -1,4 +1,8 @@
 {{-- The form recording a loan of a possession, editing one, or marking one as returned. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionLoansViewModel $viewModel --}}
 @php
   $form = $viewModel->form();

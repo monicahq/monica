@@ -1,7 +1,16 @@
 {
     "preset": "laravel",
+    "exclude": [
+        "lang"
+    ],
     "rules": {
         "declare_strict_types": true,
+        "header_comment": {
+            "header": "SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>\nSPDX-License-Identifier: AGPL-3.0-or-later",
+            "comment_type": "comment",
+            "location": "after_declare_strict",
+            "separate": "both"
+        },
         "nullable_type_declaration": {
             "syntax": "question_mark"
         },

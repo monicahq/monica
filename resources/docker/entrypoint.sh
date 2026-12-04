@@ -1,4 +1,9 @@
 #!/bin/bash
+
+# SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 #
 # Brings the application to a state it can serve from, then starts whatever the container was
 # asked to run. Every step is safe to repeat, so this runs on every start.

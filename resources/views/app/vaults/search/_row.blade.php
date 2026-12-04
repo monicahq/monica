@@ -1,4 +1,8 @@
 {{-- One record a search found: its name, where it lives, and what the words were found in. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array{name: string, markedName: \Illuminate\Support\HtmlString, url: ?string, avatarUrl: ?string, isLifeEvent: bool, vault: ?string, isArchived: bool, date: ?string, matchedLabel: ?string, matchedExcerpt: ?\Illuminate\Support\HtmlString} $row --}}
 @php
   $tag = $row['url'] !== null ? 'a' : 'div';

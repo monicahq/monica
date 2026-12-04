@@ -1,5 +1,9 @@
 {{-- A list of boxes to tick that unfolds under a button, the ticked ones shown beside it. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \Illuminate\Support\Collection<int, \App\Models\ValueListItem> $items
   @var string $id
   @var string $name

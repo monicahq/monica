@@ -1,4 +1,8 @@
 {{-- One submission, with everything its author sent in. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\ModerationSubmissionViewModel $viewModel --}}
 <x-admin-layout :title="$viewModel->title()">
   <header class="flex flex-col gap-2">

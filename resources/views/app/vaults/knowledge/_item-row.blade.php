@@ -1,5 +1,9 @@
 {{-- One item of a Knowledge list: its cells, or the fields changing them, and what may be done with it. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array{id: string, isEditing: bool, cells: list<array{column: string, columnId: string, html: string, value: string, isBlank: bool}>, editUrl: string, updateUrl: string, destroyUrl: string, cancelUrl: string, deleteTitle: string} $item
   @var string $inline
 --}}

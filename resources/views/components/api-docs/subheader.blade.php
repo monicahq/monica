@@ -1,4 +1,8 @@
 {{-- The bar that says which reference this is, and lets somebody search it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 <div class="print:hidden border-b border-hairline bg-canvas">
   <div class="mx-auto flex h-14 max-w-390 items-center gap-5 px-4 sm:px-7">
     <a href="{{ route('docs.api.index') }}" class="flex shrink-0 items-center gap-2.25 text-ink rounded-md focus-ring">

@@ -1,4 +1,8 @@
 {{-- The form recording a transaction of a possession, with its total worked out as figures are typed. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionTransactionsViewModel $viewModel --}}
 @php
   $form = $viewModel->form();

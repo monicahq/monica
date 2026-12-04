@@ -1,5 +1,9 @@
 {{-- A button unfolding a searchable list in named groups, run by a picker built on searchable-list.js. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $id
   @var string $labelId
   @var string $searchLabel

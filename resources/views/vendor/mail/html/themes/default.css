@@ -1,4 +1,9 @@
 /* The light palette, written onto each element when the email is built. The dark one is in layout.blade.php, since this file loses its media queries. */
+/*
+ * SPDX-FileCopyrightText: Taylor Otwell
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: MIT AND AGPL-3.0-or-later
+ */
 
 body {
     -webkit-text-size-adjust: none;

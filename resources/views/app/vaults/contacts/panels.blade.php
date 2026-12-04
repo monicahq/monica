@@ -1,5 +1,9 @@
 {{-- The panels of one person an Alpine Ajax request targets, without the page around them. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Vaults\ContactViewModel $viewModel
   @var list<string> $targets
 --}}

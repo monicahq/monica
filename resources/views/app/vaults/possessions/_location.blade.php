@@ -1,4 +1,8 @@
 {{-- Where a new possession is kept, and the address that spot takes from the place it is part of. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionFormViewModel $viewModel --}}
 @php
   $locations = $viewModel->locations();

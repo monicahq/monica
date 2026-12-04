@@ -1,4 +1,8 @@
 {{-- The figures at the top of the statistics of one kind of record, and what stands there when there is none. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\RecordStatisticsViewModel $viewModel --}}
 <x-page-section :title="__('Overview')">
   <dl class="grid grid-cols-1 divide-y divide-hairline rounded-lg border border-hairline bg-card sm:grid-cols-2 sm:divide-y-0 lg:grid-flow-col lg:grid-cols-none lg:auto-cols-fr lg:divide-x">

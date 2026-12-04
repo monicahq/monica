@@ -1,4 +1,8 @@
 {{-- One agent feedback report: what went wrong, what the agent tried, the fix it suggests, and notes. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\AgentFeedbackReportViewModel $viewModel --}}
 @php
   $report = $viewModel->report();

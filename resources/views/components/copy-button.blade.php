@@ -1,5 +1,9 @@
 {{-- The button that puts a value on the clipboard, and the line that says whether it got there. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $text
   @var string $label
   @var string $failure

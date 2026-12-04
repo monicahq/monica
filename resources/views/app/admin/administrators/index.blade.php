@@ -1,4 +1,8 @@
 {{-- Who runs this instance. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\AdministratorsViewModel $viewModel --}}
 <x-admin-layout :title="__('Administrators')">
   <x-page-header :title="__('Administrators')" :description="__('Everybody who can reach this area. Nobody can give themselves this access, and nobody can take it away from themselves.')" />

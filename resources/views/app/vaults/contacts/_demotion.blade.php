@@ -1,4 +1,8 @@
 {{-- The panel on a full contact's edit page offering to make them a partial contact. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array{title: string, lead: string, lines: list<array{icon: string, text: string}>, url: string, confirmTitle: string, confirmBody: string, reachabilityLine: string|null, refusal: string|null} $demotion --}}
 <x-panel :title="$demotion['title']" :subtitle="$demotion['lead']" icon="profile">
   <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
