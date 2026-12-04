@@ -3,6 +3,11 @@ name: models
 description: Adds a new model to the Laravel application. Use when the user wants to create a new Eloquent model, including its migration, factory, and seeder. Triggers on model creation, migration generation, and related tasks.
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Models
 
 ## Migration

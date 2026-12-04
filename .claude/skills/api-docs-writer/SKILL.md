@@ -3,6 +3,11 @@ name: api-docs-writer
 description: Write or update the public-facing API reference for API methods. Use when a new API controller is created, API routes are added or changed, or when the docs portal at /docs/api is out of sync with the codebase.
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # API docs writer
 
 The API reference is a portal served at `/docs/api`. It is built from the PHP definition files in `resources/docs/api` and rendered with the Blade components in `resources/views/components/api-docs`. There are no markdown files to write, and no controller or route to add for a new page.

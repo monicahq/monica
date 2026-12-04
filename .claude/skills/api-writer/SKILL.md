@@ -3,6 +3,11 @@ name: api-writer
 description: Build a complete API surface for a given model or concept. Use when the user asks to add API methods, expose a resource via API, or mirror a web controller as an API. Activates when user mentions API methods, API controller, API routes, or wants to expose an existing web resource via API.
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # API writer
 
 The API mirrors the web controllers under `Api`, returns Eloquent Resources, and reuses the same Actions. Use the `contacts` API as the reference implementation: `Api/ContactController`, `ContactResource`, its routes in `routes/api.php`, `ContactControllerTest` and `resources/docs/api/06-contacts.php`.

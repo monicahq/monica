@@ -3,6 +3,11 @@ name: feature-documentator
 description: Create and maintain a single Markdown file that contains a chronological list of every feature and improvement implemented during development. Use after every feature.
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Skill: Feature Bullet List
 
 Maintain `docs/FEATURES.md`, the chronological list of every feature and improvement implemented during development.

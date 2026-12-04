@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 export default (config) => {
     // The client library is fetched only on screens that offer a passkey. It is requested as soon as the
     // component starts rather than on click, because Safari refuses a WebAuthn call made after the click

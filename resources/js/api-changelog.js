@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The filters of the API changelog: a search, a kind and breaking changes only. Rows, groups and
  * releases that hold nothing matching are hidden, without asking the server again.

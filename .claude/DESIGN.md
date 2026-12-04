@@ -266,6 +266,11 @@ components:
     textColor: "{colors.on-primary}"
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Monica: design system
 
 Every value below lives in `@resources/css/app.css`. The `@theme` block names the tokens Blade can reach; the `:root` and `.dark` blocks are the only place a hex is written. A feature view uses semantic utilities only: never a raw hex, a pixel radius or a pixel font size.

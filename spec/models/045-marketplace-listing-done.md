@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # 045. MarketplaceListing
 
 **Status:** exists (`app/Models/MarketplaceListing.php`), built as far as the author path goes; the installer path is not written yet

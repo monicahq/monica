@@ -3,6 +3,11 @@ name: sentry-issues
 description: How to investigate and fix an issue that Sentry reported, from reading it to the pull request that fixes it. Use when the user names a Sentry issue, gives a Sentry issue ID or pastes a sentry.io link, or asks to fix an error that Sentry detected.
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Sentry issues
 
 Sentry reports the errors that happen in production. The Sentry MCP server reads and updates its

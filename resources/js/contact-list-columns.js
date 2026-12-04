@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The editor for the columns of the list of people: which ones show, what
  * they are called and in what order. Nothing is saved until the form is sent.

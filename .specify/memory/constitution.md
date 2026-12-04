@@ -1,4 +1,9 @@
 <!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
+<!--
 Sync Impact Report
 Version change: 2.19.0 -> 2.20.0
 Rationale: a possession now holds loans (specs/118-possession-loans), the periods it is out of or into

@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Monica: product specification
 
 > This document describes what the product does and why, without going into the technical side. It reads from the most general to the most detailed: the first sections are enough to understand the intent, the ones that follow specify each feature.

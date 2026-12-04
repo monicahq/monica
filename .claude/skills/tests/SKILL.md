@@ -3,6 +3,11 @@ name: tests
 description: Conventions for defining tests. Use when the user wants to create or modify tests, including test structure, naming conventions, and best practices.
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Tests
 
 - You MUST read and follow the testing rules in `.claude/rules/testing.md`.

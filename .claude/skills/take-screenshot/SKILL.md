@@ -3,6 +3,11 @@ name: take-screenshot
 description: Use this skill whenever the task requires taking, inspecting, or validating screenshots of a website or web application. Screenshots must be taken with Iris.
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Screenshot skill instructions
 
 Use [Iris](https://github.com/brijr/iris) for all website screenshots and visual

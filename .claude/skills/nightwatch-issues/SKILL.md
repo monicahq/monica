@@ -3,6 +3,11 @@ name: nightwatch-issues
 description: How to work on an issue that Laravel Nightwatch reported, from reading it to closing it. Use when the user names a Nightwatch issue, pastes a nightwatch.laravel.com link, or asks to fix an exception, a slow route, a slow job or a slow command that Nightwatch detected.
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Nightwatch issues
 
 Nightwatch reports what goes wrong in production: exceptions, slow routes, slow jobs, slow commands

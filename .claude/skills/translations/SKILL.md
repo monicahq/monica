@@ -3,6 +3,11 @@ name: translations
 description: Keep the lang/*.json files in step with the code using the monica:localize command. Use when UI copy changes, new strings are added, or locale files are out of sync. Trigger whenever translation keys, lang files, i18n, or __() / @lang() strings are mentioned. Every translation MUST be written by subagents launched with model sonnet.
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Translations
 
 **You MUST always use subagents running on Sonnet (`model: "sonnet"`) to translate.** Never write a translated value yourself, not even one string. See [Who writes the translation](#who-writes-the-translation).

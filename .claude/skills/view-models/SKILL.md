@@ -3,6 +3,11 @@ name: view-models
 description: Conventions for defining view models. Use when the user wants to create or modify view models, including their structure, relationships, and naming conventions.
 ---
 
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # View models
 
 - View models are classes responsible for preparing data for the view. They MUST NOT contain any business logic, but they MAY contain presentation logic.

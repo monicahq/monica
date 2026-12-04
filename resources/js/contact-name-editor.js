@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 const PART_KEYS = ['prefix', 'given_name', 'additional_name', 'family_name', 'suffix'];
 
 const TEXT_KEYS = ['formatted_name', ...PART_KEYS];
