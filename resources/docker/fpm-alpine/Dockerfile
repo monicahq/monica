@@ -106,13 +106,6 @@ RUN set -ex; \
     chown monica:monica /var/www/html;
 ENV HOME=/home/monica
 
-# Set crontab for schedules
-RUN set -ex; \
-    \
-    mkdir -p /var/spool/cron/crontabs; \
-    rm -f /var/spool/cron/crontabs/root; \
-    echo '* * * * * php /var/www/html/artisan schedule:run -v' > /var/spool/cron/crontabs/monica
-
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY resources/docker/*.sh \
     /usr/local/bin/

@@ -1398,7 +1398,7 @@ The same person is usually the instance administrator.
 - **Scope:** what depends on it (every email, logs, account seeding, reminders, duplicate detection, file
   purging); the scheduled jobs and their times; a process supervisor; symptoms when missing.
 - **Applicability:** any non sync queue. **Links:** related `troubleshoot.no-email`.
-- **Evidence:** `routes/console.php`, `onQueue` usages, `Dockerfile` `queue.sh` and crontab. **Examples:** a supervisor config.
+- **Evidence:** `routes/console.php`, `onQueue` usages, `Dockerfile` `queue.sh` and `cron.sh`. **Examples:** a supervisor config.
 - **Acceptance:** notes that `composer dev` does not serve `high` and `low` (D25). **Delivery:** P1, ready.
 
 #### `hosting.configuration` Configuration reference
