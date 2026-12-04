@@ -46,9 +46,7 @@ class ExportGroupVCard
 
         $this->log();
 
-        foreach ($cards as $card) {
-            Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'vcard_export', 'outcome' => 'succeeded']);
-        }
+        $cards->each(fn () => Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'vcard_export', 'outcome' => 'succeeded']));
 
         return $cards->implode('');
     }
