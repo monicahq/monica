@@ -69,9 +69,9 @@ class VCardMerger
         return $card->serialize();
     }
 
-    public function forKeeping(string $card): string
+    public function forKeeping(string|VCard $card): string
     {
-        $document = $this->read($card);
+        $document = is_string($card) ? $this->read($card) : $card;
 
         foreach ($document->select('PHOTO') as $photo) {
             $document->remove($photo);
@@ -253,12 +253,19 @@ class VCardMerger
     {
         $matching = new VCardFieldMatching($contact, $this->reachesSensitiveFields, $this->preloaded);
         $values = $this->valuesOf($contact);
+        $previouslyHeld = $contact->vcard_owned_values;
 
         foreach ($matching->properties() as $property) {
             $matched = $matching->match($property, array_values(iterator_to_array($card->select($property), false)), $values);
 
             foreach ($matched['withheld'] as $line) {
                 $card->remove($line);
+            }
+
+            foreach ($matched['unclaimed'] as $line) {
+                if ($previouslyHeld !== null && in_array(VCardFieldMatching::comparableOfLine($property, $line), $previouslyHeld[$property] ?? [], true)) {
+                    $card->remove($line);
+                }
             }
 
             foreach ($matched['pairs'] as $pair) {
