@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Actions\ChangeContactTemplate;
@@ -334,7 +339,7 @@ class ContactEditViewModel
 
         return $response->denied()
             ? (string) $response->message()
-            : __('Taking them off the list can be undone.');
+            : __('They wait 30 days in the trash of this vault, where they can be restored.');
     }
 
     /** @return array{title: string, lead: string, lines: list<array{icon: string, text: string}>, url: string, confirmTitle: string, confirmBody: string, reachabilityLine: string|null, refusal: string|null}|null */

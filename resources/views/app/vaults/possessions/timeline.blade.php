@@ -1,4 +1,8 @@
 {{-- The Timeline section of a possession: everything that happened to it, read from its sections. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionTimelineViewModel $viewModel --}}
 @php
   $page = $viewModel->page();

@@ -1,4 +1,8 @@
 {{-- One numbered step inside x-docs.steps: the number in a circle, a line down to the next circle, and the content. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 <li {{ $attributes->class('group relative flex items-start gap-4 rounded-lg p-3 transition-colors duration-150 ease-out hover:bg-card [counter-increment:step]') }}>
   <span aria-hidden="true" class="absolute top-11 -bottom-3 start-6.75 z-1 w-px bg-hairline-strong transition-colors duration-150 ease-out group-hover:bg-ink in-[li:last-child]:hidden"></span>
 

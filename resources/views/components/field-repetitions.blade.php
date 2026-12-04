@@ -1,5 +1,9 @@
 {{-- The control for a field the template says there may be several of. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\Models\Field $field
   @var array<int, array{id: int, fields: array<int, array<string, mixed>>}> $rows
   @var string|array<int, string>|null $error

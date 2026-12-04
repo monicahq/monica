@@ -1,4 +1,8 @@
 {{-- The editor of a Knowledge note: its title, its folder and its Markdown text. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\KnowledgeNoteViewModel $viewModel --}}
 <x-form method="put" :action="$viewModel->updateUrl()" x-data="knowledgeNoteEditor()" class="flex flex-col gap-4">
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">

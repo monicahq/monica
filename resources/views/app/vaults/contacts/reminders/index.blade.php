@@ -1,4 +1,8 @@
 {{-- Every reminder about one contact: what is waiting for an answer, what is coming, what was answered. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactRemindersViewModel $viewModel --}}
 @php
   $groups = $viewModel->groups();

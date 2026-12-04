@@ -2,11 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\DestroyReminder;
 use App\Http\Controllers\Controller;
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\Group;
 use App\Models\Reminder;
 use App\Models\Vault;
@@ -42,6 +48,7 @@ class ReminderController extends Controller
         $destination = match (true) {
             $record instanceof Contact => route('contacts.reminders.index', ['vault' => $vault, 'contact' => $record]),
             $record instanceof Group => route('groups.show', ['vault' => $vault, 'group' => $record]),
+            $record instanceof Entity => route('entities.show', ['vault' => $vault, 'entityType' => $record->entityType, 'entity' => $record]),
             default => route('reminders.index', $vault),
         };
 

@@ -1,4 +1,8 @@
 {{-- Deleting a kind of record. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\EntityTypes\EntityTypeFormViewModel $viewModel --}}
 <x-delete-section :title="__('Delete this type')">
   @unless ($viewModel->canBeDeleted())

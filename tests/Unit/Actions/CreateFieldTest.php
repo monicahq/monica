@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateField;
@@ -11,6 +16,7 @@ use App\Enums\RepetitionOrderEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\AcceptedFileKindIsNotValid;
 use App\Exceptions\CannotNestARepeater;
+use App\Exceptions\NumberRangeIsNotValid;
 use App\Exceptions\PublishedVersionIsFrozen;
 use App\Jobs\LogUserAction;
 use App\Models\EntityType;
@@ -436,6 +442,23 @@ class CreateFieldTest extends TestCase
         )->execute();
 
         $this->assertEquals($entityType->id, $field->relation_entity_type_id);
+    }
+
+    #[Test]
+    public function it_refuses_an_inverted_number_range(): void
+    {
+        $user = User::factory()->create();
+        $version = SectionVersion::factory()->create(['account_id' => $user->account_id]);
+
+        $this->expectException(NumberRangeIsNotValid::class);
+
+        new CreateField(
+            user: $user,
+            sectionVersion: $version,
+            type: FieldTypeEnum::Number,
+            label: 'Rating',
+            options: ['min' => 10, 'max' => 5],
+        )->execute();
     }
 
     #[Test]

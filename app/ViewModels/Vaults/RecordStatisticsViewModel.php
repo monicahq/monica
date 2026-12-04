@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Actions\CreateTemplateChange;
@@ -11,6 +16,7 @@ use App\Helpers\RecordStatistics;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
+use Illuminate\Support\Arr;
 
 class RecordStatisticsViewModel
 {
@@ -296,7 +302,7 @@ class RecordStatisticsViewModel
 
     private function completionTemplateModel(): ?Template
     {
-        $rows = collect($this->statistics()['templates']);
+        $rows = collect(Arr::array($this->statistics(), 'templates'));
 
         $chosen = $rows->first(fn (array $row): bool => $row['template']->uuid === $this->completionTemplate)
             ?? $rows->first(fn (array $row): bool => $row['isDefault'] && $row['records'] > 0)

@@ -1,4 +1,9 @@
 {{-- The frame every email is drawn in: the page, the card, and the colours for a dark reader. --}}
+{{--
+  SPDX-FileCopyrightText: Taylor Otwell
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: MIT AND AGPL-3.0-or-later
+--}}
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Helpers\AvailableLocales::direction(app()->getLocale()) }}">
 <head>

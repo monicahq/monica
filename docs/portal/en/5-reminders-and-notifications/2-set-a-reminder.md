@@ -4,7 +4,7 @@ title: Set a reminder
 description: Ask Monica to tell you about a person on a day and time you choose, once or on a repeating schedule.
 slug: set-a-reminder
 section: reminders-and-notifications
-last_updated: 2026-09-29
+last_updated: 2026-12-03
 ---
 
 # Set a reminder
@@ -13,11 +13,11 @@ Ask Monica to tell you about something to do with a person, on a day you choose,
 
 Say Joey has an audition next week, and you want to remember to ask him how it went. You add a reminder on Joey’s page, and Monica tells you on the day.
 
-A reminder always belongs to a contact. Monica tells you on the day itself, at the time you choose, once on each channel you switched on. It never sends anything ahead of the day.
+A reminder you add here belongs to a contact. Monica tells you on the day itself, at the time you choose, once on each channel you switched on. It never sends anything ahead of the day.
 
 ## Birthdays and other dates
 
-You do not need this page for a birthday. When you write a date in a contact’s section, such as **Birthday**, tick **Remind me about this date**, and Monica builds the reminder from the date itself. @doc(start.first-contact) shows how. A reminder built this way follows the date: change the birthday, and the reminder moves with it.
+You do not need this page for a birthday. When you write a date in a contact’s section, such as **Birthday**, tick **Remind me about this date**, and Monica builds the reminder from the date itself. @doc(start.first-contact) shows how. A reminder built this way follows the date: change the birthday, and the reminder moves with it. The same box sits under every date of a profile, such as a pet’s birthday: @doc(profiles.add) shows where.
 
 Use the steps below for everything else.
 

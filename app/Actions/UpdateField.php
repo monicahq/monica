@@ -2,10 +2,18 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
+use App\Enums\FieldTypeEnum;
 use App\Enums\RepetitionOrderEnum;
 use App\Enums\UserActionEnum;
+use App\Exceptions\NumberRangeIsNotValid;
+use App\Helpers\FieldSettingsCatalogue;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
 use App\Models\Field;
@@ -19,6 +27,11 @@ use InvalidArgumentException;
  */
 class UpdateField
 {
+    /**
+     * @param  array<array-key, mixed>|null  $defaultValue
+     * @param  array<string, mixed>|null  $options
+     * @param  array<string, mixed>|null  $validation
+     */
     public function __construct(
         private readonly User $user,
         private readonly Field $field,
@@ -67,6 +80,13 @@ class UpdateField
         }
 
         Field::refuseKindsItCannotTake($this->field->type, $this->options);
+
+        $storedRange = [$this->field->options['min'] ?? null, $this->field->options['max'] ?? null];
+        $givenRange = [$this->options['min'] ?? null, $this->options['max'] ?? null];
+
+        if ($this->field->type === FieldTypeEnum::Number && $givenRange !== $storedRange && FieldSettingsCatalogue::numberRangeIsInverted($this->options)) {
+            throw NumberRangeIsNotValid::inverted($this->options);
+        }
 
         if ($this->field->type->usesValueList() && $this->valueList === null) {
             throw new InvalidArgumentException('A field that offers choices has to say which list they come from.');

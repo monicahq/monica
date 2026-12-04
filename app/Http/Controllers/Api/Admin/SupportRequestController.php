@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api\Admin;
 
 use App\Helpers\SupportQueue;
@@ -21,6 +26,7 @@ class SupportRequestController extends Controller
             category: (string) $request->string('category'),
             user: (string) $request->string('user'),
             age: (string) $request->string('age'),
+            linked: (string) $request->string('linked'),
         );
 
         $perPage = max(1, min(
@@ -48,7 +54,7 @@ class SupportRequestController extends Controller
     {
         $supportRequest = SupportRequest::query()
             ->where('uuid', $supportRequest)
-            ->with(['user', 'messages.attachments', 'statusChanges'])
+            ->with(['user', 'messages.attachments', 'statusChanges', 'activeIssueLinks'])
             ->firstOrFail();
 
         return new SupportRequestResource($supportRequest)->response()->setStatusCode(200);

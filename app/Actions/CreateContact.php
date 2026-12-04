@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\ContactNameKindEnum;
@@ -36,6 +41,7 @@ class CreateContact
 
     private StructureVersion $version;
 
+    /** @param  array<int, array<string, mixed>>|null  $nameRepresentations */
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,

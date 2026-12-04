@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\ViewModels\Docs\ApiDocsFields;
 use App\ViewModels\Docs\ApiDocsViewModel;
 
@@ -505,7 +510,7 @@ return [
             'method' => 'POST',
             'path' => '/vaults/{vault}/entity-types/{entityType}/entities',
             'examplePath' => '/vaults/schrute-farms/entity-types/4c2b9f10-5e37-4a6d-8b91-0f7c3d2a8e64/entities',
-            'description' => 'Write down a record of one kind in one vault, with what its template asks.',
+            'description' => 'Write down a record of one kind in one vault, with what its template asks and the reminders its dates carry.',
             'body' => [
                 'The record is written on the published version of the template the vault uses for this kind, or on the one you name in structure_version_id. Everything is written together or nothing is: a value refused in any section leaves no record behind.',
                 'A field you leave out starts with the default its template gives it, as it would on a new contact. Send it empty to leave it empty.',
@@ -560,6 +565,13 @@ return [
                     'required' => false,
                     'description' => 'True for a recurring date whose month nobody knows, keyed by field id.',
                 ],
+                [
+                    'name' => 'reminders',
+                    'type' => 'object',
+                    'required' => false,
+                    'description' => 'For a date, the reminder it carries, keyed by field. The object takes cadence (once, weekly, monthly or yearly, yearly when left out), interval (how many of those between two reminders, 1 when left out), time (HH:MM, 09:00 when left out), timezone (the timezone of the user when left out) and name, up to 255 characters (the label of the field and the name of the record when left out). An empty object turns on a yearly reminder at 09:00. A key that is not a date of the template answers 422 on reminders, and a reminder on a date sent empty answers 422 on fields.',
+                    'example' => ['412' => ['cadence' => 'yearly', 'time' => '08:30']],
+                ],
             ],
             'returns' => 'The entity object that was written down. A vault or a type belonging to somebody else answers 404.',
             'responseStatus' => 201,
@@ -573,7 +585,7 @@ return [
             'method' => 'PUT',
             'path' => '/vaults/{vault}/entities/{entity}',
             'examplePath' => '/vaults/schrute-farms/entities/9b1e6c42-7a35-4f08-b2d9-5c8e41a7f031',
-            'description' => 'Correct the name of a record and the values its template holds.',
+            'description' => 'Correct the name of a record, the values its template holds and the reminders its dates carry.',
             'body' => [
                 'What you leave out is kept: a name not sent stays as it is, and so does every field not named in fields. A field sent as null is emptied.',
                 'The record stays on the template version it was written on. Only the fields of that version can be written, and each value is checked against what its field accepts.',
@@ -620,9 +632,29 @@ return [
                     'required' => false,
                     'description' => 'True for a recurring date whose month nobody knows, keyed by field id.',
                 ],
+                [
+                    'name' => 'reminders',
+                    'type' => 'object',
+                    'required' => false,
+                    'description' => 'For a date, the reminder it carries, keyed by field, or null to take it away. A date left out keeps its reminder, even when its value changes. The object takes cadence (once, weekly, monthly or yearly, yearly when left out), interval (how many of those between two reminders, 1 when left out), time (HH:MM, 09:00 when left out), timezone (the timezone of the user when left out) and name, up to 255 characters (the label of the field and the name of the record when left out). An empty object turns on a yearly reminder at 09:00. A key that is not a date of the template answers 422 on reminders, and a reminder on a date sent empty answers 422 on fields.',
+                    'example' => ['412' => ['cadence' => 'yearly', 'time' => '08:30']],
+                ],
             ],
             'returns' => 'The entity object as it now reads. A record in another vault, or belonging to somebody else, answers 404.',
             'response' => ['data' => $entity],
+        ],
+        [
+            'id' => 'entities-destroy',
+            'title' => 'Delete a record',
+            'label' => 'Delete a record',
+            'method' => 'DELETE',
+            'path' => '/vaults/{vault}/entities/{entity}',
+            'examplePath' => '/vaults/schrute-farms/entities/9b1e6c42-7a35-4f08-b2d9-5c8e41a7f031',
+            'description' => 'Delete a record. It goes to the trash of the vault, where it can be restored for 30 days.',
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => $recordPathParams,
+            'returns' => 'Nothing at all. A record in another vault, or belonging to somebody else, answers 404.',
+            'responseStatus' => 204,
         ],
     ],
 ];

@@ -1,4 +1,8 @@
 {{-- The Knowledge of a vault: what it is for while it holds nothing, else every folder, note and list. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\KnowledgeViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();

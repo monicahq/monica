@@ -1,4 +1,8 @@
 {{-- One vault, opened: what happened lately, what needs doing, and the people who matter, one tab each. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\VaultDashboardViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();

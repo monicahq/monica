@@ -1,4 +1,8 @@
 {{-- The form that puts somebody in a group, or changes their role and when they joined and left. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\GroupMemberFormViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();
@@ -82,7 +86,7 @@
             <x-button.danger type="button" @click="open = true">{{ __('Delete this membership') }}</x-button.danger>
           </x-slot:trigger>
 
-          <p>{{ __('This cannot be undone.') }}</p>
+          <p>{{ __('It waits 30 days in the trash of this vault, where it can be restored.') }}</p>
         </x-modal.warning>
       </x-slot:trigger>
     </x-delete-section>

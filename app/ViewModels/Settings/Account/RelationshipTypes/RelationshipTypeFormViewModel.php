@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Settings\Account\RelationshipTypes;
 
 use App\Enums\RelationshipBehaviorEnum;
@@ -113,7 +118,7 @@ class RelationshipTypeFormViewModel
             return true;
         }
 
-        return ! $this->relationshipType->is_system && $this->relationshipType->relationshipCount() === 0;
+        return ! $this->relationshipType->is_system && ! $this->relationshipType->isInUse();
     }
 
     public function lockedDirectionLabel(): string
@@ -178,6 +183,10 @@ class RelationshipTypeFormViewModel
 
         if ($this->relationshipType->is_system) {
             return __('Supplied types cannot be deleted. If you never use this one, turn off “Offer this type for new relationships” above.');
+        }
+
+        if ($this->relationshipType->relationshipCount() === 0) {
+            return __('A relationship waiting in the trash of a vault uses this type, so it cannot be deleted until that relationship is restored or deleted for good.');
         }
 
         return trans_choice(

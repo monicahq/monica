@@ -1,4 +1,8 @@
 {{-- What somebody sees when the address they were sent does not open anything. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var string|null $line --}}
 <x-guest-layout :title="__('This link no longer works')">
   <main class="flex min-h-screen flex-col items-center justify-center gap-6 px-6 py-10">

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Actions\CreateEntity;
@@ -52,6 +57,34 @@ class EntityViewModelTest extends TestCase
         $this->assertSame(['Species', 'Breed'], array_column($first[0]['fields'], 'label'));
         $this->assertSame('Goat', $first[0]['fields'][0]['value']);
         $this->assertSame(['Care'], array_column($second, 'name'));
+    }
+
+    #[Test]
+    public function it_marks_a_date_that_carries_a_reminder(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $type = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => [
+            'born_on' => FieldTypeEnum::RecurringDate,
+            'adopted_on' => FieldTypeEnum::Date,
+        ]]);
+        [$bornOn, $adoptedOn] = $version->inputFields()->values()->all();
+        $entity = new CreateEntity(
+            user: $user,
+            vault: $vault,
+            entityType: $type,
+            name: 'Mose Junior',
+            values: [$bornOn->id => '2019-05-12', $adoptedOn->id => '2019-08-01'],
+            reminders: [$bornOn->id => ['on' => '1', 'recurs' => '1', 'cadence' => 'yearly']],
+        )->execute();
+
+        $fields = collect(new EntityViewModel(user: $user, vault: $vault, entity: $entity)->sections()[0]['fields'])->keyBy('id');
+
+        $this->assertNotNull($fields[$bornOn->id]['reminderMark']);
+        $this->assertNull($fields[$adoptedOn->id]['reminderMark']);
     }
 
     #[Test]

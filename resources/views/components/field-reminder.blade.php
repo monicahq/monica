@@ -1,7 +1,11 @@
 {{-- The reminder a date field may carry, asked for under the date itself. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\Models\Field $field
-  @var \App\ViewModels\Vaults\ContactReminderBlock $reminder  the panel for this date
+  @var \App\ViewModels\Vaults\FieldReminderBlock $reminder  the panel for this date
   @var string $name  the prefix the inputs are named by, which says which date they belong to
   @var string $id
   @var string $dateId  the date input the next reminder is worked out from

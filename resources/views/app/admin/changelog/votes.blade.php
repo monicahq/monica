@@ -1,4 +1,8 @@
 {{-- The votes people cast on the changes of What’s new over the last 30 days, change by change. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\ChangelogVotesViewModel $viewModel --}}
 @php
   $rows = $viewModel->rows();

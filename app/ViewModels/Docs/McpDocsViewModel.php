@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Docs;
 
 use App\Helpers\FlagState;
@@ -249,7 +254,7 @@ class McpDocsViewModel
     public const array FAMILIES = [
         'Vaults' => ['list-vaults'],
         'Search' => ['search-records'],
-        'Contacts' => ['list-contacts', 'list-contact-summaries', 'list-contact-categories', 'get-contact', 'get-contact-markdown', 'get-me-contact', 'list-contact-name-representations', 'create-contact', 'update-contact-name', 'update-contact-name-representations', 'update-contact-section', 'preview-contact-template-change', 'change-contact-template', 'set-contact-favourite', 'delete-contact', 'get-contact-list-columns', 'set-contact-list-columns'],
+        'Contacts' => ['list-contacts', 'list-contact-summaries', 'list-contact-categories', 'get-contact', 'get-contact-markdown', 'get-contact-pages', 'get-me-contact', 'list-contact-name-representations', 'create-contact', 'update-contact-name', 'update-contact-name-representations', 'update-contact-section', 'preview-contact-template-change', 'change-contact-template', 'set-contact-favourite', 'delete-contact', 'get-contact-list-columns', 'set-contact-list-columns'],
         'Reminders' => ['list-vault-reminders', 'list-vault-reminder-occurrences', 'list-contact-reminders', 'get-contact-reminder', 'list-contact-reminder-occurrences', 'list-group-reminders', 'get-group-reminder', 'list-group-reminder-occurrences', 'create-contact-reminder', 'update-contact-reminder', 'delete-contact-reminder', 'answer-reminder-occurrence', 'create-group-reminder', 'update-group-reminder', 'delete-group-reminder', 'answer-group-reminder-occurrence'],
         'Relationships' => ['list-contact-relationships', 'get-contact-relationship', 'create-contact-relationship', 'update-contact-relationship', 'delete-contact-relationship'],
         'Life events' => ['list-life-events', 'list-life-event-slices', 'get-life-event', 'create-life-event', 'update-life-event', 'delete-life-event', 'restore-life-event'],
@@ -267,7 +272,7 @@ class McpDocsViewModel
         'Knowledge' => ['list-knowledge', 'search-knowledge', 'get-knowledge-note', 'get-knowledge-list', 'create-knowledge-folder', 'update-knowledge-folder', 'delete-knowledge-folder', 'create-knowledge-note', 'update-knowledge-note', 'delete-knowledge-note', 'create-knowledge-list', 'update-knowledge-list', 'delete-knowledge-list', 'create-knowledge-list-column', 'update-knowledge-list-column', 'delete-knowledge-list-column', 'create-knowledge-list-item', 'update-knowledge-list-item', 'delete-knowledge-list-item'],
         'Account logs' => ['list-logs', 'get-log', 'list-emails-sent', 'get-email-sent'],
         'Support' => ['list-support-requests', 'get-support-request', 'create-support-request', 'add-support-message', 'solve-support-request'],
-        'Support queue' => ['list-support-queue', 'get-support-queue-request', 'send-support-reply', 'add-support-note', 'change-support-request-status'],
+        'Support queue' => ['list-support-queue', 'get-support-queue-request', 'send-support-reply', 'add-support-note', 'change-support-request-status', 'link-support-issue', 'unlink-support-issue'],
         'Feedback' => ['submit-feedback'],
         'Agent feedback queue' => ['list-agent-feedback', 'get-agent-feedback', 'add-agent-feedback-note', 'change-agent-feedback-status'],
     ];

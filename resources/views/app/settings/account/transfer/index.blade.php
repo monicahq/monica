@@ -1,4 +1,8 @@
 {{-- Taking an account's data out, and bringing data in from an export. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Transfer\AccountTransferViewModel $viewModel --}}
 <x-settings.page :title="__('Export and import')" :user="$viewModel->user()" current="transfer">
   <x-modal.confirm-password

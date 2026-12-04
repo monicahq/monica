@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\UserActionEnum;
@@ -194,7 +199,7 @@ class UpdateLifeEvent
             ->where('life_event_id', $this->lifeEvent->id)
             ->where('participant_type', Contact::class)
             ->whereNotIn('participant_id', $people->pluck('id'))
-            ->whereIn('participant_id', Contact::query()->select('id'))
+            ->whereIn('participant_id', Contact::query()->where('vault_id', $this->vault->id)->select('id'))
             ->delete();
 
         foreach ($people as $position => $person) {

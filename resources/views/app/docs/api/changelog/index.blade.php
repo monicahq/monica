@@ -1,5 +1,9 @@
 {{-- The API changelog at /docs/api/changelog: every change, grouped by the date it shipped. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array $navigation
   @var list<array{date: \Carbon\CarbonImmutable, note: string|null, latest: bool, count: int, countLabel: string, groups: list<array{name: string, entries: list<\App\ViewModels\Docs\ApiChangelogEntry>}>}> $releases
   @var string $totalLabel

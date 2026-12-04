@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\Enums\ContactGroupingEnum;
 use App\Enums\PossessionTimelineSectionEnum;
 use App\Enums\SsoProviderEnum;
@@ -210,6 +215,9 @@ use App\Http\Controllers\App\Vaults\VaultReminderController;
 use App\Http\Controllers\App\Vaults\VaultSectionVisibilityController;
 use App\Http\Controllers\App\Vaults\VaultSettingsController;
 use App\Http\Controllers\App\Vaults\VaultTimelineContactCandidateController;
+use App\Http\Controllers\App\Vaults\VaultTrashController;
+use App\Http\Controllers\App\Vaults\VaultTrashItemController;
+use App\Http\Controllers\App\Vaults\VaultTrashRestorationController;
 use App\Http\Controllers\App\WelcomeController;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -323,6 +331,13 @@ Route::get('/.well-known/passkey-endpoints', fn () => response()->json([
 Route::get('/.well-known/webauthn', fn () => response()->json([
     'origins' => config('passkeys.allowed_origins'),
 ]));
+Route::get('/.well-known/openai-apps-challenge', function () {
+    $token = config('services.openai.apps_challenge_token');
+
+    abort_if(blank($token), 404);
+
+    return response($token, 200, ['Content-Type' => 'text/plain']);
+});
 Route::middleware(['flag:carddav'])->group(function (): void {
     Route::match(['GET', 'HEAD', 'PROPFIND', 'OPTIONS'], '/.well-known/carddav', fn () => redirect('/dav', 301));
     Route::match(['GET', 'HEAD', 'PROPFIND', 'OPTIONS'], '/.well-known/caldav', fn () => redirect('/dav', 301));
@@ -391,6 +406,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::post('vaults/{vault}/entities/{entityType}', [EntityController::class, 'create'])->name('entities.create');
     Route::get('vaults/{vault}/entities/{entityType}/{entity}/edit', [EntityController::class, 'edit'])->whereUuid('entity')->name('entities.edit');
     Route::put('vaults/{vault}/entities/{entityType}/{entity}', [EntityController::class, 'update'])->whereUuid('entity')->name('entities.update');
+    Route::delete('vaults/{vault}/entities/{entityType}/{entity}', [EntityController::class, 'destroy'])->whereUuid('entity')->name('entities.destroy');
     Route::get('vaults/{vault}/entities/{entityType}/{entity}/{page?}', [EntityController::class, 'show'])->whereUuid('entity')->name('entities.show');
 
     Route::middleware(['flag:groups'])->group(function () {
@@ -701,6 +717,10 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
         ->name('reminders.destroy');
 
     Route::get('vaults/{vault}/settings', [VaultSettingsController::class, 'index'])->name('vaults.settings.index');
+    Route::put('vaults/{vault}/settings/trash/{kind}/{item}/restoration', [VaultTrashRestorationController::class, 'update'])->where('kind', 'contact|entity|group|relationship|life-event|reminder|group-membership|group-note|group-file')->whereUuid('item')->name('vaults.trash.restoration.update');
+    Route::delete('vaults/{vault}/settings/trash/{kind}/{item}', [VaultTrashItemController::class, 'destroy'])->where('kind', 'contact|entity|group|relationship|life-event|reminder|group-membership|group-note|group-file')->whereUuid('item')->name('vaults.trash.destroy');
+    Route::delete('vaults/{vault}/settings/trash', [VaultTrashController::class, 'destroy'])->name('vaults.trash.empty');
+    Route::get('vaults/{vault}/settings/trash/{kind?}', [VaultTrashController::class, 'index'])->where('kind', 'contact|entity|group|relationship|life-event|reminder|group-membership|group-note|group-file')->name('vaults.trash.index');
     Route::put('vaults/{vault}/settings/default-template', [VaultDefaultTemplateController::class, 'update'])->name('vaults.defaultTemplate.update');
     Route::put('vaults/{vault}/settings/sections', [VaultSectionVisibilityController::class, 'update'])->name('vaults.sectionVisibility.update');
 

@@ -1,4 +1,8 @@
 {{-- One listing in the catalogue. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array<string, mixed> $listing --}}
 <article class="flex flex-col gap-2.25 rounded-lg border border-hairline bg-canvas p-4 ">
   <div class="flex min-w-0 items-center gap-2">

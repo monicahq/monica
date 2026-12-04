@@ -1,4 +1,8 @@
 {{-- The flag drawn beside a currency code, for the two currencies that have one; nothing for the rest. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var string $currency --}}
 @if ($currency === 'eur')
   <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">

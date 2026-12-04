@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+namespace App\Http\Controllers\Api;
+
+use App\Actions\DestroyTrashItem;
+use App\Enums\TrashItemKindEnum;
+use App\Http\Controllers\Controller;
+use App\Models\Vault;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+
+class TrashItemController extends Controller
+{
+    public function destroy(Request $request, string $vault, string $kind, string $item): Response
+    {
+        new DestroyTrashItem(
+            user: $request->user(),
+            vault: $this->vault($request, $vault),
+            kind: TrashItemKindEnum::from($kind),
+            uuid: $item,
+        )->execute();
+
+        return response()->noContent(204);
+    }
+
+    private function vault(Request $request, string $address): Vault
+    {
+        return $request->user()->account->vaults()
+            ->addressedBy($address)
+            ->firstOrFail();
+    }
+}

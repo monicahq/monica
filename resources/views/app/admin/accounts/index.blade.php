@@ -1,4 +1,8 @@
 {{-- Finding the account somebody is writing in about. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\AccountsViewModel $viewModel --}}
 <x-admin-layout :title="__('Accounts')">
   <x-page-header :title="__('Accounts')" :description="__('Look up an account by address or by name. You see what the account is, never what is inside its vaults.')" />

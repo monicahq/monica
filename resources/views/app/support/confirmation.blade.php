@@ -1,4 +1,8 @@
 {{-- What somebody sees once their request is sent: its number, what was sent, and what comes next. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Support\SupportConfirmationViewModel $viewModel --}}
 @php
   $supportRequest = $viewModel->supportRequest();

@@ -1,5 +1,9 @@
 {{-- A bounded unit of content, with a header that names it and an optional mark beside the name. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string|null $title
   @var string|null $titleId
   @var string|null $subtitle

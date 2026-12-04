@@ -1,5 +1,9 @@
 {{-- A field picking a country: the favourites first, then every country, filtered as you type. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $id
   @var string $name
   @var string $label

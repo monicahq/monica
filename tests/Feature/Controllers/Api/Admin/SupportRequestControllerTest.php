@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api\Admin;
 
 use App\Models\Administrator;
+use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
 use App\Models\SupportRequest;
 use App\Models\User;
@@ -42,6 +48,18 @@ class SupportRequestControllerTest extends TestCase
         $response->assertOk();
         $response->assertJsonStructure(['data' => ['attributes' => ['messages', 'context', 'status_changes', 'user' => ['name', 'email']]]]);
         $response->assertJsonPath('data.attributes.messages.0.attributes.kind', 'note');
+    }
+
+    #[Test]
+    public function it_shows_the_issues_a_request_waits_on(): void
+    {
+        $supportRequest = SupportRequest::factory()->create();
+        SupportIssueLink::factory()->create(['support_request_id' => $supportRequest->id, 'owner' => 'monicahq', 'repository' => 'erica', 'number' => 1287]);
+
+        $response = $this->withToken($this->administratorKey(['*', 'administration']))->json('GET', "/api/v1/admin/support-requests/{$supportRequest->uuid}");
+
+        $response->assertJsonCount(1, 'data.attributes.issue_links');
+        $response->assertJsonPath('data.attributes.issue_links.0.attributes.reference', 'monicahq/erica#1287');
     }
 
     #[Test]

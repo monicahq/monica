@@ -4,7 +4,7 @@ title: Keep a record of a pet or anything else
 description: Record a pet or anything else that is not a person as a profile, and see how it differs from a contact.
 slug: keep-a-record-of-a-pet
 section: people
-last_updated: 2026-11-19
+last_updated: 2026-12-03
 ---
 
 # Keep a record of a pet or anything else
@@ -43,6 +43,8 @@ Type `Marcel` in **Name**. It is the only required field.
 
 :::step title="Fill in the details"
 In **Animal details**, fill in what you know: **Species**, **Breed**, **Sex**, **Birthday**, **Adoption date** and **Microchip number**. If you know the day of a date but not the year, tick **I do not know the year**.
+
+To be told about Marcel’s birthday every year, tick **Remind me about this date** under **Birthday**, as you would on a contact. Every date of a profile offers it.
 :::
 
 :::step title="Name who looks after him"

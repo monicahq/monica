@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Models\Contact;
@@ -55,7 +60,7 @@ class ContactDeletionViewModel
 
     public function consequence(): string
     {
-        return __('Everything written on the record is deleted with them.');
+        return __('Their relationships, reminders and life events go with them to the trash of this vault, where they wait 30 days and can be restored.');
     }
 
     public function keptLine(): ?string

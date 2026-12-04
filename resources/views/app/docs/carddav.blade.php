@@ -1,4 +1,8 @@
 {{-- Connect a contacts or calendar app at /docs/carddav, open to anybody. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Docs\CarddavDocsViewModel $viewModel --}}
 @use('App\ViewModels\Docs\CarddavDocsViewModel')
 @use('Illuminate\Support\Str')

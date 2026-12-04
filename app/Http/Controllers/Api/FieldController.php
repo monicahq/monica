@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\CreateField;
@@ -13,12 +18,14 @@ use App\Enums\RelationTargetEnum;
 use App\Enums\RepetitionOrderEnum;
 use App\Exceptions\AcceptedFileKindIsNotValid;
 use App\Exceptions\CannotNestARepeater;
+use App\Exceptions\NumberRangeIsNotValid;
 use App\Exceptions\PublishedVersionIsFrozen;
 use App\Http\Resources\FieldResource;
 use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\SectionVersion;
 use App\Models\ValueList;
+use App\Rules\OrderedNumberRange;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -100,7 +107,7 @@ class FieldController extends TemplateScopedController
                 Rule::exists('value_lists', 'id')->where('account_id', $request->user()->account_id),
             ],
             'default_value' => ['sometimes', 'nullable', 'array'],
-            'options' => ['sometimes', 'nullable', 'array'],
+            'options' => ['sometimes', 'nullable', 'array', new OrderedNumberRange],
             'validation' => ['sometimes', 'nullable', 'array'],
             'repeat_min' => ['sometimes', 'nullable', 'integer', 'min:0'],
             'repeat_max' => ['sometimes', 'nullable', 'integer', 'min:1'],
@@ -135,6 +142,8 @@ class FieldController extends TemplateScopedController
                 repeatMax: array_key_exists('repeat_max', $validated) ? $validated['repeat_max'] : $field->repeat_max,
                 repetitionOrder: $repetitionOrder,
             )->execute();
+        } catch (NumberRangeIsNotValid $e) {
+            throw ValidationException::withMessages(['options.max' => $e->getMessage()]);
         } catch (InvalidArgumentException $e) {
             throw ValidationException::withMessages(['value_list_id' => $e->getMessage()]);
         } catch (AcceptedFileKindIsNotValid $e) {

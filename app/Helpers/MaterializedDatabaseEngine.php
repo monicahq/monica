@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
 use App\Models\Contact;
@@ -90,6 +95,7 @@ class MaterializedDatabaseEngine extends DatabaseEngine
      * sensitive value is kept out of reach of a caller who may not read it.
      *
      * @param  EloquentBuilder<Contact|Entity|LifeEvent>  $query
+     * @param  Builder<Contact|Entity|LifeEvent>  $builder
      * @param  array<int, string>  $columns
      * @param  array<int, string>  $prefixColumns
      * @param  array<int, string>  $fullTextColumns

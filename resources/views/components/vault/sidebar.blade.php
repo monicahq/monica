@@ -1,5 +1,9 @@
 {{-- The column beside the screens of one vault: what it holds. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\Models\User $user
   @var \App\Models\Vault $vault
   @var string $current

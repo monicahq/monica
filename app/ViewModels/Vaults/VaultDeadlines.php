@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Helpers\NextReminderDeadlines;
@@ -36,7 +41,7 @@ class VaultDeadlines
 
         $waiting = ReminderOccurrence::query()
             ->awaitingAnswerInVault(vault: $this->vault, untilDay: $today)
-            ->with(['reminder.remindable' => fn (MorphTo $record): MorphTo => $record->morphWith([Contact::class => ['avatar'], Entity::class => ['avatar']]), 'reminder.field'])
+            ->with(['reminder.remindable' => fn (MorphTo $record): MorphTo => $record->morphWith([Contact::class => ['avatar'], Entity::class => ['avatar', 'entityType']]), 'reminder.field'])
             ->get()
             ->each(fn (ReminderOccurrence $occurrence): ReminderOccurrence => $occurrence->setRelation('vault', $this->vault));
 
@@ -44,7 +49,7 @@ class VaultDeadlines
             ->where('vault_id', $this->vault->id)
             ->where('account_id', $this->vault->account_id)
             ->active()
-            ->with(['remindable' => fn (MorphTo $record): MorphTo => $record->morphWith([Contact::class => ['avatar'], Entity::class => ['avatar']]), 'field', 'fieldValue'])
+            ->with(['remindable' => fn (MorphTo $record): MorphTo => $record->morphWith([Contact::class => ['avatar'], Entity::class => ['avatar', 'entityType']]), 'field', 'fieldValue'])
             ->get()
             ->each(fn (Reminder $rule): Reminder => $rule->setRelation('vault', $this->vault));
 

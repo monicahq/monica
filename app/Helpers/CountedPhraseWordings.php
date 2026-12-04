@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
 use MessageFormatter;
@@ -31,7 +36,7 @@ use MessageFormatter;
  * That is the whole point: nothing here or in the browser compares a count to
  * one. Polish has three wordings and Turkish one, and `:count week` at 22 is
  * "22 tygodnie" and at 7 is "7 tygodni", which no pair of a singular and a
- * plural can reach. `ContactReminderBlock` sends these to
+ * plural can reach. `FieldReminderBlock` sends these to
  * `resources/js/field-reminder.js`, and they are the only reason that panel can
  * write a sentence in a language nobody hardcoded.
  *

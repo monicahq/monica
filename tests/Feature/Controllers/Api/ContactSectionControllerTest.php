@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\FieldTypeEnum;
@@ -82,6 +87,37 @@ class ContactSectionControllerTest extends TestCase
 
         $this->assertDatabaseHas('field_values', ['field_id' => $nickname->id, 'value_string' => 'Big Tuna']);
         $this->assertDatabaseMissing('field_values', ['field_id' => $motto->id]);
+    }
+
+    #[Test]
+    public function it_saves_numbers_inside_their_configured_range_and_without_one(): void
+    {
+        Queue::fake();
+
+        [$user, $url, $rating, $score] = $this->dwightWithNumbers();
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', $url, ['fields' => [$rating->id => 5, $score->id => 9]])->assertOk();
+
+        $this->assertEquals('5.000000', FieldValue::query()->where('field_id', $rating->id)->sole()->value_number);
+        $this->assertEquals('9.000000', FieldValue::query()->where('field_id', $score->id)->sole()->value_number);
+    }
+
+    #[Test]
+    public function it_refuses_a_number_outside_the_range_the_field_configures(): void
+    {
+        Queue::fake();
+
+        [$user, $url, $rating] = $this->dwightWithNumbers();
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', $url, ['fields' => [$rating->id => 9]])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('fields.'.$rating->id);
+
+        $this->assertSame(0, FieldValue::query()->count());
     }
 
     #[Test]
@@ -255,6 +291,24 @@ class ContactSectionControllerTest extends TestCase
         $this->json('PUT', $url, ['reminders' => [$birthday->id => []]])
             ->assertUnprocessable()
             ->assertJsonValidationErrors('fields');
+    }
+
+    /** @return array{0: User, 1: string, 2: Field, 3: Field} */
+    private function dwightWithNumbers(): array
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $version = Structure::withFields($user, [['type' => FieldTypeEnum::Number, 'label' => 'Rating'], ['type' => FieldTypeEnum::Number, 'label' => 'Score']]);
+        $section = StructureVersionSection::query()->where('structure_version_id', $version->id)->sole();
+        $dwight = Contact::factory()->create([
+            'vault_id' => $vault->id,
+            'account_id' => $user->account_id,
+            'structure_version_id' => $version->id,
+        ]);
+        [$rating, $score] = $section->sectionVersion->fields->sortBy('position')->values()->all();
+        $rating->update(['options' => ['min' => 0, 'max' => 5]]);
+
+        return [$user, "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/sections/{$section->id}", $rating->refresh(), $score];
     }
 
     /** @return array{0: User, 1: string, 2: Field, 3: Field} */

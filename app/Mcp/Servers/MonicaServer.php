@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Servers;
 
 use App\Mcp\Tools\AddAgentFeedbackNote;
@@ -57,6 +62,7 @@ use App\Mcp\Tools\DeleteContact;
 use App\Mcp\Tools\DeleteContactRelationship;
 use App\Mcp\Tools\DeleteContactReminder;
 use App\Mcp\Tools\DeleteContacts;
+use App\Mcp\Tools\DeleteEntity;
 use App\Mcp\Tools\DeleteEntityType;
 use App\Mcp\Tools\DeleteGroup;
 use App\Mcp\Tools\DeleteGroupNote;
@@ -88,14 +94,17 @@ use App\Mcp\Tools\DeleteRelationshipType;
 use App\Mcp\Tools\DeleteTemplate;
 use App\Mcp\Tools\DeleteTemplateDraft;
 use App\Mcp\Tools\DeleteTemplateField;
+use App\Mcp\Tools\DeleteTrashItem;
 use App\Mcp\Tools\DeleteValueList;
 use App\Mcp\Tools\DeleteValueListItem;
 use App\Mcp\Tools\DuplicateTemplate;
+use App\Mcp\Tools\EmptyTrash;
 use App\Mcp\Tools\ExportPossessionType;
 use App\Mcp\Tools\GetAgentFeedback;
 use App\Mcp\Tools\GetContact;
 use App\Mcp\Tools\GetContactListColumns;
 use App\Mcp\Tools\GetContactMarkdown;
+use App\Mcp\Tools\GetContactPages;
 use App\Mcp\Tools\GetContactRelationship;
 use App\Mcp\Tools\GetContactReminder;
 use App\Mcp\Tools\GetEmailSent;
@@ -134,6 +143,7 @@ use App\Mcp\Tools\GetTemplate;
 use App\Mcp\Tools\GetTemplateChange;
 use App\Mcp\Tools\GetTemplateVersion;
 use App\Mcp\Tools\ImportPossessionType;
+use App\Mcp\Tools\LinkSupportIssue;
 use App\Mcp\Tools\ListAgentFeedback;
 use App\Mcp\Tools\ListContactCategories;
 use App\Mcp\Tools\ListContactEntities;
@@ -182,6 +192,7 @@ use App\Mcp\Tools\ListSupportQueue;
 use App\Mcp\Tools\ListSupportRequests;
 use App\Mcp\Tools\ListTemplates;
 use App\Mcp\Tools\ListTemplateVersions;
+use App\Mcp\Tools\ListTrash;
 use App\Mcp\Tools\ListValueLists;
 use App\Mcp\Tools\ListVaultReminderOccurrences;
 use App\Mcp\Tools\ListVaultReminders;
@@ -196,6 +207,7 @@ use App\Mcp\Tools\RemoveTemplateSection;
 use App\Mcp\Tools\ReplaceLifeEventTypeFields;
 use App\Mcp\Tools\RestoreGroup;
 use App\Mcp\Tools\RestoreLifeEvent;
+use App\Mcp\Tools\RestoreTrashItem;
 use App\Mcp\Tools\SearchKnowledge;
 use App\Mcp\Tools\SearchRecords;
 use App\Mcp\Tools\SendSupportReply;
@@ -226,6 +238,7 @@ use App\Mcp\Tools\SetValueListItemActivation;
 use App\Mcp\Tools\SetValueListItemPosition;
 use App\Mcp\Tools\SolveSupportRequest;
 use App\Mcp\Tools\SubmitFeedback;
+use App\Mcp\Tools\UnlinkSupportIssue;
 use App\Mcp\Tools\UpdateContactName;
 use App\Mcp\Tools\UpdateContactNameRepresentations;
 use App\Mcp\Tools\UpdateContactRelationship;
@@ -371,6 +384,7 @@ class MonicaServer extends Server
     protected array $tools = [
         GetContact::class,
         GetContactMarkdown::class,
+        GetContactPages::class,
         ListContactNameRepresentations::class,
         GetMeContact::class,
         ListLifeEventCategories::class,
@@ -408,6 +422,7 @@ class MonicaServer extends Server
         GetEntity::class,
         CreateEntity::class,
         UpdateEntity::class,
+        DeleteEntity::class,
         ListRelationshipCategories::class,
         GetRelationshipCategory::class,
         ListRelationshipCategoryTypes::class,
@@ -584,6 +599,10 @@ class MonicaServer extends Server
         UpdateGroup::class,
         DeleteGroup::class,
         RestoreGroup::class,
+        ListTrash::class,
+        RestoreTrashItem::class,
+        DeleteTrashItem::class,
+        EmptyTrash::class,
         ListGroupMembers::class,
         AddGroupMember::class,
         UpdateGroupMember::class,
@@ -626,6 +645,8 @@ class MonicaServer extends Server
         SendSupportReply::class,
         AddSupportNote::class,
         ChangeSupportRequestStatus::class,
+        LinkSupportIssue::class,
+        UnlinkSupportIssue::class,
         SubmitFeedback::class,
         ListAgentFeedback::class,
         GetAgentFeedback::class,

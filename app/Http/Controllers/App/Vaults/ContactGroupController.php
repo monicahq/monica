@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreateGroup;
@@ -18,6 +23,7 @@ use App\ViewModels\Vaults\GroupFormViewModel;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -43,7 +49,7 @@ class ContactGroupController extends Controller
             'groups.*' => ['string'],
         ]);
 
-        $uuids = collect($validated['groups'] ?? [])->filter(fn (string $uuid): bool => Str::isUuid($uuid))->all();
+        $uuids = collect(Arr::wrap($validated['groups'] ?? []))->filter(fn (string $uuid): bool => Str::isUuid($uuid))->all();
 
         try {
             new UpdateContactGroups(

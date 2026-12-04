@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
 use App\Enums\DateFormatEnum;
@@ -199,6 +204,23 @@ class FieldValueFormatter
 
     private function labelled(FieldValue $value, bool $groupsThePhone = true): ?string
     {
+        ['value' => $written, 'label' => $label] = $this->labelledParts($value, $groupsThePhone);
+
+        if ($written === null || $label === null) {
+            return $written;
+        }
+
+        return __(':value (:label)', ['value' => $written, 'label' => $label]);
+    }
+
+    /**
+     * The two parts an email, a phone or an address is written with: the value, a phone grouped
+     * as the contact page shows it, and its label (the wording typed, else the item of the list).
+     *
+     * @return array{value: string|null, label: string|null}
+     */
+    public function labelledParts(FieldValue $value, bool $groupsThePhone = true): array
+    {
         $written = match ($value->field->type) {
             FieldTypeEnum::Address => self::addressLine(is_array($value->value_json) ? $value->value_json : null, $value->account_id),
             FieldTypeEnum::Phone => $groupsThePhone && $this->blankToNull($value->value_string) !== null
@@ -208,11 +230,7 @@ class FieldValueFormatter
         };
         $label = $this->blankToNull($value->label_wording) ?? $value->valueListItem?->label;
 
-        if ($written === null || $label === null) {
-            return $written;
-        }
-
-        return __(':value (:label)', ['value' => $written, 'label' => $label]);
+        return ['value' => $written, 'label' => $label];
     }
 
     /**

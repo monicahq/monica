@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateEntity;
@@ -280,6 +285,31 @@ class CreateEntityTest extends TestCase
         new CreateEntity(user: User::factory()->create(), vault: $vault, entityType: $type, name: 'Mose’s goat')->execute();
     }
 
+    #[Test]
+    public function it_creates_the_record_with_the_reminder_asked_for_on_a_date(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $type, $version] = $this->farmWithGoats();
+        $bornOn = $this->field($version, 'born_on');
+
+        $entity = new CreateEntity(
+            user: $user,
+            vault: $vault,
+            entityType: $type,
+            name: 'Mose Junior',
+            values: [$bornOn->id => '2019-05-12'],
+            reminders: [$bornOn->id => ['on' => '1', 'recurs' => '1', 'cadence' => 'yearly', 'interval' => '1', 'time' => '09:00', 'timezone' => 'UTC']],
+        )->execute();
+
+        $this->assertDatabaseHas('reminders', [
+            'remindable_type' => Entity::class,
+            'remindable_id' => $entity->id,
+            'field_id' => $bornOn->id,
+            'is_active' => true,
+        ]);
+    }
+
     /** @return array{0: User, 1: Vault, 2: EntityType, 3: StructureVersion} */
     private function farmWithGoats(): array
     {
@@ -287,7 +317,7 @@ class CreateEntityTest extends TestCase
         $vault = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Schrute Farms']);
         $type = EntityType::factory()->create(['account_id' => $user->account_id, 'name_plural' => 'Animals']);
         $version = $this->entityDefaultCarrying($vault, $type, [
-            'Animal details' => ['species' => FieldTypeEnum::Text],
+            'Animal details' => ['species' => FieldTypeEnum::Text, 'born_on' => FieldTypeEnum::RecurringDate],
             'Care' => ['food_and_routine' => FieldTypeEnum::Textarea],
         ]);
 

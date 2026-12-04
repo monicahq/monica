@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\Http\Controllers\App\Admin\AccountController;
 use App\Http\Controllers\App\Admin\AccountFlagActivationController;
 use App\Http\Controllers\App\Admin\AccountLifetimeAccessController;
@@ -32,6 +37,7 @@ use App\Http\Controllers\App\Admin\SearchIndexRebuildController;
 use App\Http\Controllers\App\Admin\StripeCatalogueReloadController;
 use App\Http\Controllers\App\Admin\SupportAttachmentController;
 use App\Http\Controllers\App\Admin\SupportController;
+use App\Http\Controllers\App\Admin\SupportIssueLinkController;
 use App\Http\Controllers\App\Admin\SupportNoteController;
 use App\Http\Controllers\App\Admin\SupportReplyController;
 use App\Http\Controllers\App\Admin\SupportStatusController;
@@ -59,6 +65,8 @@ Route::middleware(['administrator', Sample::always()])->group(function (): void 
         Route::post('admin/support/{supportRequest}/replies', [SupportReplyController::class, 'create'])->whereUuid('supportRequest')->name('admin.support.replies.create');
         Route::post('admin/support/{supportRequest}/notes', [SupportNoteController::class, 'create'])->whereUuid('supportRequest')->name('admin.support.notes.create');
         Route::put('admin/support/{supportRequest}/status', [SupportStatusController::class, 'update'])->whereUuid('supportRequest')->name('admin.support.status.update');
+        Route::post('admin/support/{supportRequest}/issue-links', [SupportIssueLinkController::class, 'create'])->whereUuid('supportRequest')->name('admin.support.issueLinks.create');
+        Route::delete('admin/support/{supportRequest}/issue-links/{issueLink}', [SupportIssueLinkController::class, 'destroy'])->whereUuid(['supportRequest', 'issueLink'])->name('admin.support.issueLinks.destroy');
     });
 
     // Comments and votes left on What's new, switched on per instance

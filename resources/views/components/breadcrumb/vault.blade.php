@@ -1,5 +1,9 @@
 {{-- The line that says where you are inside a vault, which always starts at the vault itself. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\Models\Vault $vault
   @var array<int, array{label: string, url?: string|null}> $items
   @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Vault> $vaults

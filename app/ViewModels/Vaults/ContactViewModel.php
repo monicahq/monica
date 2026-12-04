@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Actions\ChangeContactTemplate;
@@ -817,7 +822,31 @@ class ContactViewModel
             contact: $this->contact,
             field: $field,
             total: $this->rowCounts()[$field->id] ?? 0,
+            preloadedRows: $this->firstPages()->get($field->id, new EloquentCollection),
         );
+    }
+
+    /** @return Collection<int|string, EloquentCollection<int, FieldValueRow>> */
+    private function firstPages(): Collection
+    {
+        return once(function (): Collection {
+            $ranked = $this->contact
+                ->fieldValueRows()
+                ->select('*')
+                ->selectRaw('row_number() over (partition by field_id order by position, id) as position_rank')
+                ->selectRaw('row_number() over (partition by field_id order by created_at desc, id desc) as recency_rank')
+                ->getQuery();
+
+            return FieldValueRow::query()
+                ->fromSub($ranked, 'field_value_rows')
+                ->where(fn ($query) => $query
+                    ->where('position_rank', '<=', ContactFieldRowsViewModel::PER_PAGE)
+                    ->orWhere('recency_rank', '<=', ContactFieldRowsViewModel::PER_PAGE))
+                ->with(['values' => fn ($query) => $query->attached()->with(['field', 'valueListItem', 'file.vault', 'relatedContact.vault', 'relatedEntity.vault', 'relatedEntity.entityType'])])
+                ->get()
+                ->groupBy('field_id')
+                ->toBase();
+        });
     }
 
     /** @return array<int, int> */
@@ -833,15 +862,15 @@ class ContactViewModel
             ->all());
     }
 
-    private function reminderFor(Field $field): ?ContactReminderBlock
+    private function reminderFor(Field $field): ?FieldReminderBlock
     {
         if (! $field->type->canDriveAReminder()) {
             return null;
         }
 
-        return new ContactReminderBlock(
+        return new FieldReminderBlock(
             user: $this->user,
-            contact: $this->contact,
+            record: $this->contact,
             field: $field,
             reminder: $this->reminders()->get($field->id),
         );
@@ -853,9 +882,9 @@ class ContactViewModel
             return null;
         }
 
-        return new ContactReminderBlock(
+        return new FieldReminderBlock(
             user: $this->user,
-            contact: $this->contact,
+            record: $this->contact,
             field: $field,
             reminder: $this->reminders()->get($field->id),
         )->mark();

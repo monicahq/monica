@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Actions\CreateEntity;
@@ -158,6 +163,38 @@ class EntityFormViewModelTest extends TestCase
         $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => ['species' => FieldTypeEnum::Text]]);
 
         $this->assertFalse($this->viewModel($user, $vault, $type, $version)->showsTemplates());
+    }
+
+    #[Test]
+    public function it_offers_a_reminder_on_each_date_and_reads_back_the_one_saved(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $type] = $this->farm();
+        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => [
+            'species' => FieldTypeEnum::Text,
+            'born_on' => FieldTypeEnum::RecurringDate,
+            'adopted_on' => FieldTypeEnum::Date,
+        ]]);
+        [$species, $bornOn, $adoptedOn] = $version->inputFields()->values()->all();
+        $entity = new CreateEntity(
+            user: $user,
+            vault: $vault,
+            entityType: $type,
+            name: 'Mose Junior',
+            values: [$bornOn->id => '2019-05-12', $adoptedOn->id => '2019-08-01'],
+            reminders: [$bornOn->id => ['on' => '1', 'recurs' => '1', 'cadence' => 'yearly', 'interval' => '2']],
+        )->execute();
+
+        $saved = new EntityFormViewModel(user: $user, vault: $vault, entityType: $type, version: $version, entity: $entity);
+        $fields = collect($saved->pages()[0]['sections'][0]['fields'])->keyBy('id');
+        $blank = collect($this->viewModel($user, $vault, $type, $version)->pages()[0]['sections'][0]['fields'])->keyBy('id');
+
+        $this->assertNull($fields[$species->id]['reminder']);
+        $this->assertTrue($fields[$bornOn->id]['reminder']->isOn());
+        $this->assertSame('yearly:2', $fields[$bornOn->id]['reminder']->repeat());
+        $this->assertFalse($fields[$adoptedOn->id]['reminder']->isOn());
+        $this->assertFalse($blank[$bornOn->id]['reminder']->isOn());
     }
 
     private function otherTemplateOf(User $user, EntityType $type, string $name, int $position): StructureVersion

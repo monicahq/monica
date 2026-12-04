@@ -1,4 +1,8 @@
 {{-- What the template has no say over about a contact: their name, their picture, their existence. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactEditViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();
@@ -320,7 +324,7 @@
             </x-button.danger>
           </x-slot:trigger>
 
-          <p>{{ __('Everything written on the record is deleted with them.') }}</p>
+          <p>{{ __('Their relationships, reminders and life events go with them to the trash of this vault, where they wait 30 days and can be restored.') }}</p>
         </x-modal.warning>
       @else
         <x-button.danger

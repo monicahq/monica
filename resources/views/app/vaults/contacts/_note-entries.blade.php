@@ -1,4 +1,8 @@
 {{-- The notes of one field, each folded after two paragraphs. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array<int, array{id: int, shown: array<int, string>, hidden: array<int, string>, addedLine: string}> $entries --}}
 @php
   $prose = 'flex max-w-[68ch] flex-col gap-3 text-[14.5px]/[1.7] break-words text-pretty text-ink';

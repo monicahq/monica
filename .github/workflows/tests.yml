@@ -78,7 +78,7 @@ jobs:
       fail-fast: false
       matrix:
         php-version: ['8.5']
-        connection: [sqlite, mysql, pgsql]
+        connection: [sqlite, mysql, mariadb, pgsql]
         suite: [Actions, Unit, Feature]
 
     # Selects the database connection for every step, including the plain
@@ -101,6 +101,21 @@ jobs:
           MEILI_NO_ANALYTICS: true
         ports:
           - 7700:7700
+
+      # The runner ships MySQL but not MariaDB, so MariaDB runs as a container,
+      # started only for its own matrix entries.
+      mariadb:
+        image: ${{ case(needs.changes.outputs.code == 'true' && matrix.connection == 'mariadb', 'mariadb:11.8', '') }}
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: monica
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
 
     steps:
       - name: Checkout sources
@@ -284,3 +299,9 @@ jobs:
             -Dsonar.projectVersion=${{ steps.version.outputs.value }}
             -Dsonar.php.tests.reportPath=results/results.xml
             -Dsonar.php.coverage.reportPaths=${{ steps.coverage.outputs.list }}
+
+      - name: SonarQube Quality Gate check
+        if: env.ANALYSE == 'true' && needs.changes.outputs.code == 'true' && github.event_name == 'pull_request'
+        uses: sonarsource/sonarqube-quality-gate-action@7a5fffe8e523c40e0c740b6bc2712ab503e52efa # v1.2.1
+        with:
+          pollingTimeoutSec: 600

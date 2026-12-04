@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\Http\Controllers\Api\AccountExportController;
 use App\Http\Controllers\Api\AccountExportDownloadController;
 use App\Http\Controllers\Api\AccountImportContactController;
@@ -10,6 +15,7 @@ use App\Http\Controllers\Api\AccountImportReportController;
 use App\Http\Controllers\Api\Admin\AgentFeedbackController as AdminAgentFeedbackController;
 use App\Http\Controllers\Api\Admin\AgentFeedbackNoteController as AdminAgentFeedbackNoteController;
 use App\Http\Controllers\Api\Admin\AgentFeedbackStatusController as AdminAgentFeedbackStatusController;
+use App\Http\Controllers\Api\Admin\SupportIssueLinkController as AdminSupportIssueLinkController;
 use App\Http\Controllers\Api\Admin\SupportNoteController as AdminSupportNoteController;
 use App\Http\Controllers\Api\Admin\SupportReplyController as AdminSupportReplyController;
 use App\Http\Controllers\Api\Admin\SupportRequestController as AdminSupportRequestController;
@@ -35,6 +41,7 @@ use App\Http\Controllers\Api\ContactDuplicateController;
 use App\Http\Controllers\Api\ContactDuplicateDismissalController;
 use App\Http\Controllers\Api\ContactEntityController;
 use App\Http\Controllers\Api\ContactFavouriteController;
+use App\Http\Controllers\Api\ContactFileContentController;
 use App\Http\Controllers\Api\ContactGroupController;
 use App\Http\Controllers\Api\ContactListColumnController;
 use App\Http\Controllers\Api\ContactMarkdownController;
@@ -42,6 +49,7 @@ use App\Http\Controllers\Api\ContactMeController;
 use App\Http\Controllers\Api\ContactMergeController;
 use App\Http\Controllers\Api\ContactNameController;
 use App\Http\Controllers\Api\ContactNameRepresentationController;
+use App\Http\Controllers\Api\ContactPagesController;
 use App\Http\Controllers\Api\ContactPartialController;
 use App\Http\Controllers\Api\ContactRelationshipController;
 use App\Http\Controllers\Api\ContactReminderController;
@@ -157,6 +165,9 @@ use App\Http\Controllers\Api\TemplateChangePreviewController;
 use App\Http\Controllers\Api\TemplateController;
 use App\Http\Controllers\Api\TemplateDuplicateController;
 use App\Http\Controllers\Api\TemplatePositionController;
+use App\Http\Controllers\Api\TrashController;
+use App\Http\Controllers\Api\TrashItemController;
+use App\Http\Controllers\Api\TrashRestorationController;
 use App\Http\Controllers\Api\ValueListController;
 use App\Http\Controllers\Api\ValueListItemActivationController;
 use App\Http\Controllers\Api\ValueListItemController;
@@ -218,6 +229,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::post('admin/support-requests/{supportRequest}/replies', [AdminSupportReplyController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.replies.create');
             Route::post('admin/support-requests/{supportRequest}/notes', [AdminSupportNoteController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.notes.create');
             Route::put('admin/support-requests/{supportRequest}/status', [AdminSupportStatusController::class, 'update'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.status.update');
+            Route::post('admin/support-requests/{supportRequest}/issue-links', [AdminSupportIssueLinkController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.issueLinks.create');
+            Route::delete('admin/support-requests/{supportRequest}/issue-links/{issueLink}', [AdminSupportIssueLinkController::class, 'destroy'])->where(['supportRequest' => '[0-9a-fA-F-]{36}', 'issueLink' => '[0-9a-fA-F-]{36}'])->name('admin.supportRequests.issueLinks.destroy');
         });
 
         Route::post('agent-feedback', [AgentFeedbackController::class, 'create'])->middleware('throttle:10,1')->name('agentFeedback.create');
@@ -281,6 +294,12 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::post('vaults/{vault}/entity-types/{entityType}/entities', [EntityController::class, 'create'])->where('entityType', '[0-9a-fA-F-]{36}')->name('entities.create');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/entities/{entity}', [EntityController::class, 'show'])->where('entity', '[0-9a-fA-F-]{36}')->name('entities.show');
         Route::put('vaults/{vault}/entities/{entity}', [EntityController::class, 'update'])->where('entity', '[0-9a-fA-F-]{36}')->name('entities.update');
+        Route::delete('vaults/{vault}/entities/{entity}', [EntityController::class, 'destroy'])->where('entity', '[0-9a-fA-F-]{36}')->name('entities.destroy');
+
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/trash', [TrashController::class, 'index'])->name('trash');
+        Route::delete('vaults/{vault}/trash', [TrashController::class, 'destroy'])->name('trash.empty');
+        Route::delete('vaults/{vault}/trash/{kind}/{item}', [TrashItemController::class, 'destroy'])->where('kind', 'contact|entity|group|relationship|life-event|reminder|group-membership|group-note|group-file')->where('item', '[0-9a-fA-F-]{36}')->name('trash.destroy');
+        Route::put('vaults/{vault}/trash/{kind}/{item}/restoration', [TrashRestorationController::class, 'update'])->where('kind', 'contact|entity|group|relationship|life-event|reminder|group-membership|group-note|group-file')->where('item', '[0-9a-fA-F-]{36}')->name('trash.restoration.update');
 
         Route::match(['GET', 'QUERY'], 'life-event-categories', [LifeEventCategoryController::class, 'index'])->name('lifeEventCategories');
         Route::match(['GET', 'QUERY'], 'life-event-categories/{lifeEventCategory}', [LifeEventCategoryController::class, 'show'])->where('lifeEventCategory', '[0-9a-fA-F-]{36}')->name('lifeEventCategories.show');
@@ -485,6 +504,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}', [ContactController::class, 'show'])->name('contacts.show');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/vcard', [ContactVCardController::class, 'show'])->middleware('flag:vcard-export')->name('contacts.vcard.show');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/markdown', [ContactMarkdownController::class, 'show'])->name('contacts.markdown.show');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/pages', [ContactPagesController::class, 'show'])->name('contacts.pages.show');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/files/{file}/content', [ContactFileContentController::class, 'show'])->middleware('flag:file-upload')->where('file', '[0-9a-fA-F-]{36}')->name('contacts.files.content.show');
         Route::post('vaults/{vault}/contacts', [ContactController::class, 'create'])->name('contacts.create');
         Route::delete('vaults/{vault}/contacts', [ContactDeletionController::class, 'destroy'])->name('contacts.deletion.destroy');
         Route::put('vaults/{vault}/contacts/categories', [ContactCategoryController::class, 'update'])->name('contacts.categories.update');

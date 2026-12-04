@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Actions\CreateEntity;
@@ -340,6 +345,72 @@ class EntityControllerTest extends TestCase
 
         $this->assertSame('Mose’s sheep', $entity->refresh()->name);
         $this->assertDatabaseHas('field_values', ['valuable_type' => Entity::class, 'valuable_id' => $entity->id, 'field_id' => $species->id, 'value_string' => 'Sheep']);
+    }
+
+    #[Test]
+    public function it_saves_the_reminder_a_date_of_the_record_asks_for(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $type] = $this->vaultWithType();
+        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => ['species' => FieldTypeEnum::Text, 'born_on' => FieldTypeEnum::RecurringDate]]);
+        $entity = $this->goat($user, $vault, $type, $version, 'Goat');
+        $bornOn = $version->inputFields()->firstOrFail(fn (Field $field): bool => $field->key === 'born_on');
+
+        $this->actingAs($user)->get(route('entities.edit', ['vault' => $vault, 'entityType' => $type, 'entity' => $entity]))
+            ->assertSee('Remind me about this date');
+
+        $this->actingAs($user)->put(route('entities.update', ['vault' => $vault, 'entityType' => $type, 'entity' => $entity]), [
+            'name' => 'Mose Junior',
+            'fields' => [$bornOn->id => '2019-05-12'],
+            'reminders' => [$bornOn->id => ['on' => '1', 'repeat' => 'yearly:2', 'time' => '09:00', 'timezone' => 'UTC']],
+        ])
+            ->assertRedirect(route('entities.show', ['vault' => $vault, 'entityType' => $type, 'entity' => $entity]));
+
+        $this->assertDatabaseHas('reminders', [
+            'remindable_type' => Entity::class,
+            'remindable_id' => $entity->id,
+            'field_id' => $bornOn->id,
+            'frequency_interval' => 2,
+        ]);
+    }
+
+    #[Test]
+    public function it_refuses_a_reminder_on_a_date_left_empty(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $type] = $this->vaultWithType();
+        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => ['species' => FieldTypeEnum::Text, 'born_on' => FieldTypeEnum::RecurringDate]]);
+        $entity = $this->goat($user, $vault, $type, $version, 'Goat');
+        $bornOn = $version->inputFields()->firstOrFail(fn (Field $field): bool => $field->key === 'born_on');
+
+        $this->actingAs($user)->put(route('entities.update', ['vault' => $vault, 'entityType' => $type, 'entity' => $entity]), [
+            'name' => 'Mose Junior',
+            'reminders' => [$bornOn->id => ['on' => '1', 'repeat' => 'yearly:1']],
+        ])
+            ->assertSessionHasErrors('fields');
+
+        $this->assertSame(0, $entity->reminders()->count());
+    }
+
+    #[Test]
+    public function it_sends_a_record_to_the_trash_and_goes_back_to_the_list(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $type] = $this->vaultWithType();
+        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => ['species' => FieldTypeEnum::Text]]);
+        $entity = $this->goat($user, $vault, $type, $version, 'Goat');
+
+        $this->actingAs($user)->get(route('entities.edit', ['vault' => $vault, 'entityType' => $type, 'entity' => $entity]))
+            ->assertSee(route('entities.destroy', ['vault' => $vault, 'entityType' => $type, 'entity' => $entity]));
+
+        $this->actingAs($user)->delete(route('entities.destroy', ['vault' => $vault, 'entityType' => $type, 'entity' => $entity]))
+            ->assertRedirect(route('entities.index', ['vault' => $vault, 'entityType' => $type]))
+            ->assertSessionHas('status');
+
+        $this->assertSoftDeleted($entity);
     }
 
     #[Test]

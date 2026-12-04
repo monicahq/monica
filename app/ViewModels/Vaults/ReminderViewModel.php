@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Enums\DateFormatEnum;
@@ -12,6 +17,8 @@ use App\Enums\ReminderSourceEnum;
 use App\Helpers\AvailableLocales;
 use App\Helpers\NextReminderDeadlines;
 use App\Models\Contact;
+use App\Models\Entity;
+use App\Models\EntityType;
 use App\Models\Group;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
@@ -85,6 +92,25 @@ class ReminderViewModel
             'name' => $group->name,
             'url' => route('groups.show', ['vault' => $this->vault, 'group' => $group]),
             'indexUrl' => route('groups.index', $this->vault),
+        ];
+    }
+
+    /** @return array{name: string, url: string, icon: string, typeName: string, indexUrl: string, sidebarKey: string}|null */
+    public function entity(): ?array
+    {
+        $entity = $this->reminder->remindable;
+
+        if (! $entity instanceof Entity) {
+            return null;
+        }
+
+        return [
+            'name' => $entity->name,
+            'url' => route('entities.show', ['vault' => $this->vault, 'entityType' => $entity->entityType, 'entity' => $entity]),
+            'icon' => $entity->entityType->icon ?? EntityType::DEFAULT_ICON,
+            'typeName' => $entity->entityType->name_plural,
+            'indexUrl' => route('entities.index', ['vault' => $this->vault, 'entityType' => $entity->entityType]),
+            'sidebarKey' => "entity-type-{$entity->entityType->slug}",
         ];
     }
 
@@ -168,16 +194,24 @@ class ReminderViewModel
 
     public function editDateUrl(): ?string
     {
-        $contact = $this->reminder->remindable;
+        $record = $this->reminder->remindable;
 
-        if ($this->reminder->source === ReminderSourceEnum::Manual || ! $contact instanceof Contact) {
+        if ($this->reminder->source === ReminderSourceEnum::Manual) {
+            return null;
+        }
+
+        if ($record instanceof Entity) {
+            return route('entities.edit', ['vault' => $this->vault, 'entityType' => $record->entityType, 'entity' => $record]);
+        }
+
+        if (! $record instanceof Contact) {
             return null;
         }
 
         return route('contacts.show', array_filter([
             'vault' => $this->vault,
-            'contact' => $contact,
-            'page' => $this->pageCarryingTheField($contact),
+            'contact' => $record,
+            'page' => $this->pageCarryingTheField($record),
         ]));
     }
 

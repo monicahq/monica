@@ -1,4 +1,8 @@
 {{-- The files tab of a group: everything kept with it, and the way to add another. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\GroupFilesViewModel $viewModel --}}
 @php
   $header = $viewModel->header();
@@ -45,10 +49,13 @@
             :confirm="__('Remove the file')"
             :action="$file['destroyUrl']"
             :label="__('Remove')"
+            :irreversible="false"
             variant="ghost"
             size="small"
           >
             <p>{{ __(':name is no longer kept with the group. It stays wherever else it is used.', ['name' => $file['name']]) }}</p>
+
+            <p>{{ __('It waits 30 days in the trash of this vault, where it can be restored.') }}</p>
           </x-delete-action>
         </div>
       @endforeach

@@ -1,5 +1,9 @@
 {{-- A section that deletes what the screen is about: a red panel, what goes with it, and the button. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $title
   @var string $icon
   @var \Illuminate\View\ComponentSlot $trigger

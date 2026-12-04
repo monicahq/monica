@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Auth;
 
 use App\Models\OAuthConnection;
@@ -12,6 +17,7 @@ use Laravel\Passport\Scope;
 
 class OAuthAuthorizationViewModel extends GuestViewModel
 {
+    /** @param  array<int, Scope>  $scopes */
     public function __construct(
         private readonly Client $client,
         private readonly string $authToken,

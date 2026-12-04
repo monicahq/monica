@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\UserActionEnum;
@@ -35,7 +40,17 @@ class RestoreLifeEvent
         $this->validate();
 
         DB::transaction(function (): void {
-            $this->lifeEvent->restore();
+            $isStillTrashed = LifeEvent::query()
+                ->onlyTrashed()
+                ->whereKey($this->lifeEvent->id)
+                ->lockForUpdate()
+                ->value('id') !== null;
+
+            if (! $isStillTrashed) {
+                throw new ModelNotFoundException('This life event is not deleted.');
+            }
+
+            $this->lifeEvent->restoreFromTheTrash();
 
             StructureVersion::query()
                 ->whereKey($this->lifeEvent->structure_version_id)

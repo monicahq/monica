@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Policies;
 
 use App\Models\RelationshipType;
@@ -16,7 +21,7 @@ class RelationshipTypePolicy
             return Response::deny(__('The type came with your account and stays.'));
         }
 
-        if ($relationshipType->relationshipCount() > 0) {
+        if ($relationshipType->isInUse()) {
             return Response::deny(__('Relationships are written with this type, so it stays.'));
         }
 

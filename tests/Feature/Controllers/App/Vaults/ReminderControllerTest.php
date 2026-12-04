@@ -2,9 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Models\Contact;
+use App\Models\Entity;
+use App\Models\EntityType;
+use App\Models\FieldValue;
 use App\Models\Log;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
@@ -61,6 +69,38 @@ class ReminderControllerTest extends TestCase
 
         $this->assertSoftDeleted($rule);
         $this->assertDatabaseHas('field_values', ['id' => $value->id, 'value_date' => '1984-02-03 00:00:00']);
+    }
+
+    #[Test]
+    public function it_shows_a_reminder_about_a_record_and_returns_to_the_record_once_deleted(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $animals = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $goat = Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $animals->id, 'name' => 'Mose Junior']);
+        $value = FieldValue::factory()->recurringDate()->create([
+            'valuable_type' => $goat->getMorphClass(),
+            'valuable_id' => $goat->id,
+            'account_id' => $user->account_id,
+            'vault_id' => $vault->id,
+        ]);
+        $rule = Reminder::factory()->for($value, 'fieldValue')->create([
+            'remindable_type' => $goat->getMorphClass(),
+            'remindable_id' => $goat->id,
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('reminders.show', ['vault' => $vault, 'reminder' => $rule]))
+            ->assertStatus(200)
+            ->assertSee('Mose Junior')
+            ->assertSee(route('entities.show', ['vault' => $vault, 'entityType' => $animals, 'entity' => $goat]), escape: false)
+            ->assertSee(route('entities.edit', ['vault' => $vault, 'entityType' => $animals, 'entity' => $goat]), escape: false);
+
+        $this->actingAs($user)
+            ->delete(route('reminders.destroy', ['vault' => $vault, 'reminder' => $rule]))
+            ->assertRedirect(route('entities.show', ['vault' => $vault, 'entityType' => $animals, 'entity' => $goat]));
     }
 
     private function ruleAbout(User $user, Vault $vault, string $first = 'Stanley', string $last = 'Hudson'): Reminder

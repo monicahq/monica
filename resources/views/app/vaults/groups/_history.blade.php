@@ -1,4 +1,8 @@
 {{-- The shared history of a group: what it did together and what was noted about it, newest first. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\GroupHistoryBlock $history --}}
 <section aria-labelledby="group-history-title" class="flex flex-col gap-3.5">
   <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -76,10 +80,13 @@
                   :confirm="__('Delete the note')"
                   :action="$entry['destroyUrl']"
                   :label="__('Delete')"
+                  :irreversible="false"
                   variant="ghost"
                   size="small"
                 >
                   <p>{{ __('The note of :date is removed from the group. Nothing else changes.', ['date' => $entry['when']]) }}</p>
+
+                  <p>{{ __('It waits 30 days in the trash of this vault, where it can be restored.') }}</p>
                 </x-delete-action>
               @endif
             </div>

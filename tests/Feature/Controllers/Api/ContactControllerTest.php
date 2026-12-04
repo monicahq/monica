@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\ContactListColumnSourceEnum;
@@ -273,6 +278,25 @@ class ContactControllerTest extends TestCase
 
         $ascending->assertJsonPath('data.1.attributes.last_name', 'Beesly');
         $descending->assertJsonPath('data.1.attributes.last_name', 'Beesly');
+    }
+
+    #[Test]
+    public function it_lists_the_contacts_by_when_their_page_was_last_viewed(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'last_name' => 'Beesly', 'last_consulted_at' => null]);
+        Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'last_name' => 'Schrute', 'last_consulted_at' => CarbonImmutable::parse('2026-01-02')]);
+        Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'last_name' => 'Scott', 'last_consulted_at' => CarbonImmutable::parse('2026-01-01')]);
+
+        Sanctum::actingAs($user);
+
+        $ascending = $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts?sort=last-viewed&direction=asc");
+        $descending = $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts?sort=last-viewed&direction=desc");
+
+        $ascending->assertOk();
+        $this->assertSame(['Scott', 'Schrute', 'Beesly'], array_column(array_column($ascending->json('data'), 'attributes'), 'last_name'));
+        $this->assertSame(['Schrute', 'Scott', 'Beesly'], array_column(array_column($descending->json('data'), 'attributes'), 'last_name'));
     }
 
     #[Test]

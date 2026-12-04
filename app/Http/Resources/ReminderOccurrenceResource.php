@@ -2,10 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources;
 
 use App\Enums\ReminderOccurrenceCategoryEnum;
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\Group;
 use App\Models\ReminderOccurrence;
 use Carbon\CarbonImmutable;
@@ -30,6 +36,10 @@ class ReminderOccurrenceResource extends JsonResource
                 'reminder' => $rule?->uuid,
                 'name' => $rule?->name,
                 'group' => $record instanceof Group ? [
+                    'id' => $record->uuid,
+                    'name' => $record->name,
+                ] : null,
+                'entity' => $record instanceof Entity ? [
                     'id' => $record->uuid,
                     'name' => $record->name,
                 ] : null,

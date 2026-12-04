@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\ReminderInactiveReasonEnum;
@@ -13,6 +18,7 @@ use App\Helpers\FieldCorrespondence;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\Entity;
+use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\Reminder;
@@ -154,23 +160,37 @@ class MoveRecordToStructureVersion
 
     private function followTheFieldsIntoTheNewVersion(): void
     {
+        $counterparts = $this->correspondence()->counterpartsFor($this->record);
+
+        if ($counterparts === []) {
+            return;
+        }
+
+        $heldIds = array_keys($counterparts);
+
+        $cases = collect($counterparts)
+            ->map(fn (Field $counterpart, int $heldId): string => "when {$heldId} then {$counterpart->id}")
+            ->implode(' ');
+
+        $counterpartId = DB::raw("case field_id {$cases} end");
+
         $values = FieldValue::query()
             ->where('valuable_type', $this->record->getMorphClass())
-            ->where('valuable_id', $this->record->id);
+            ->where('valuable_id', $this->record->id)
+            ->whereIn('field_id', $heldIds);
 
-        $rows = FieldValueRow::query()
+        Reminder::query()
+            ->whereIn('field_value_id', $values->clone()->select('id'))
+            ->whereIn('field_id', $heldIds)
+            ->update(['field_id' => $counterpartId]);
+
+        $values->update(['field_id' => $counterpartId]);
+
+        FieldValueRow::query()
             ->where('valuable_type', $this->record->getMorphClass())
-            ->where('valuable_id', $this->record->id);
-
-        foreach ($this->correspondence()->counterpartsFor($this->record) as $heldId => $counterpart) {
-            Reminder::query()
-                ->whereIn('field_value_id', $values->clone()->where('field_id', $heldId)->select('id'))
-                ->where('field_id', $heldId)
-                ->update(['field_id' => $counterpart->id]);
-
-            $values->clone()->where('field_id', $heldId)->update(['field_id' => $counterpart->id]);
-            $rows->clone()->where('field_id', $heldId)->update(['field_id' => $counterpart->id]);
-        }
+            ->where('valuable_id', $this->record->id)
+            ->whereIn('field_id', $heldIds)
+            ->update(['field_id' => $counterpartId]);
     }
 
     private function setAsideWhatTheNewStructureDoesNotCarry(): void

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\FieldTypeEnum;
@@ -9,6 +14,8 @@ use App\Enums\RelationTargetEnum;
 use App\Enums\RepetitionOrderEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\CannotNestARepeater;
+use App\Exceptions\NumberRangeIsNotValid;
+use App\Helpers\FieldSettingsCatalogue;
 use App\Helpers\SlugBuilder;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
@@ -27,6 +34,11 @@ class CreateField
 {
     private Field $field;
 
+    /**
+     * @param  array<array-key, mixed>|null  $defaultValue
+     * @param  array<string, mixed>|null  $options
+     * @param  array<string, mixed>|null  $validation
+     */
     public function __construct(
         private readonly User $user,
         private readonly SectionVersion $sectionVersion,
@@ -85,6 +97,10 @@ class CreateField
         }
 
         Field::refuseKindsItCannotTake($this->type, $this->options);
+
+        if ($this->type === FieldTypeEnum::Number && FieldSettingsCatalogue::numberRangeIsInverted($this->options)) {
+            throw NumberRangeIsNotValid::inverted($this->options);
+        }
 
         $this->validateParent();
 

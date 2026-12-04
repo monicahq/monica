@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\UpdateContactListView;
@@ -19,7 +24,7 @@ class MeContactListViewController extends Controller
     {
         $validated = $request->validate([
             'grouping' => ['sometimes', 'required', 'string', Rule::enum(ContactGroupingEnum::class)],
-            'sort' => ['sometimes', 'required', 'string', Rule::enum(ContactSortEnum::class)],
+            'sort' => ['sometimes', 'required', 'string', Rule::in(ContactSortEnum::listValues())],
             'direction' => ['sometimes', 'required', 'string', Rule::enum(SortDirectionEnum::class)],
         ]);
 

@@ -1,5 +1,9 @@
 {{-- The card that asks for a credential before a sensitive change. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var bool $offersPassword
   @var bool $offersPasskey
   @var string|null $description

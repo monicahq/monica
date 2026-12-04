@@ -1,6 +1,12 @@
 <?php
 
 declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\Enums\SsoProviderEnum;
 use Illuminate\Support\Str;
 use Laravel\Socialite\SocialiteServiceProvider;
@@ -214,6 +220,20 @@ return [
     */
 
     'orphaned_file_grace_period_in_days' => env('MONICA_ORPHANED_FILE_GRACE_PERIOD_IN_DAYS', 30),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Trash
+    |--------------------------------------------------------------------------
+    |
+    | How many days something deleted from a vault waits in the vault's trash
+    | before it is deleted for good. It is fixed rather than read from the
+    | environment, since every screen promises 30 days in its own words, and it
+    | must not be longer than the grace period of orphaned files.
+    |
+    */
+
+    'trash_retention_in_days' => 30,
 
     /*
     |--------------------------------------------------------------------------

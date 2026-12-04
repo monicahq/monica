@@ -1,5 +1,9 @@
 {{-- The shell of every signed-in screen: the navigation column, and the screen beside it. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string|null $title
   @var bool $wide
   @var \App\Models\Vault|null $searchVault

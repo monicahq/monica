@@ -2,10 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\ReplaceLifeEventTypeFields;
 use App\Exceptions\AcceptedFileKindIsNotValid;
+use App\Exceptions\NumberRangeIsNotValid;
 use App\Helpers\FieldSettingsCatalogue;
 use App\Helpers\LifeEventTypeFieldLayout;
 use App\Http\Controllers\Controller;
@@ -48,7 +54,7 @@ class LifeEventTypeFieldController extends Controller
                 groups: LifeEventTypeFieldLayout::groups($groups),
                 fields: LifeEventTypeFieldLayout::fields($groups, $fields),
             )->execute();
-        } catch (ModelNotFoundException|AcceptedFileKindIsNotValid $e) {
+        } catch (ModelNotFoundException|AcceptedFileKindIsNotValid|NumberRangeIsNotValid $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
 

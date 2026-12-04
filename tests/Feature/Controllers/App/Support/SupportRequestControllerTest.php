@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Support;
 
 use App\Models\Administrator;
+use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
 use App\Models\SupportRequest;
 use App\Models\User;
@@ -141,6 +147,25 @@ class SupportRequestControllerTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Birthday reminders arrive a day late', escape: false)
             ->assertSee('Mark as solved', escape: false);
+    }
+
+    #[Test]
+    public function it_tells_the_author_whether_the_request_waits_on_github(): void
+    {
+        $user = User::factory()->create();
+        $tracked = SupportRequest::factory()->create(['account_id' => $user->account_id]);
+        $untracked = SupportRequest::factory()->create(['account_id' => $user->account_id]);
+        SupportIssueLink::factory()->create(['support_request_id' => $tracked->id]);
+
+        $this->actingAs($user)->get(route('support.requests.show', $tracked))
+            ->assertStatus(200)
+            ->assertSee('Tracked on GitHub', escape: false)
+            ->assertSee('Nothing needed from you.', escape: false);
+
+        $this->actingAs($user)->get(route('support.requests.show', $untracked))
+            ->assertStatus(200)
+            ->assertSee('Someone from the team will read this and answer here', escape: false)
+            ->assertSee('Forgot something?', escape: false);
     }
 
     #[Test]

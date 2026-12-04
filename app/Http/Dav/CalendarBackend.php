@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Dav;
 
 use App\Enums\ContactGroupingEnum;
@@ -45,6 +50,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
             ->all();
     }
 
+    /** @param  array<string, mixed>  $properties */
     #[Override]
     public function createCalendar($principalUri, $calendarUri, array $properties): void
     {
@@ -86,7 +92,10 @@ class CalendarBackend implements BackendInterface, SyncSupport
         return null;
     }
 
-    /** @return array<int, array<string, mixed>> */
+    /**
+     * @param  array<int, string>  $uris
+     * @return array<int, array<string, mixed>>
+     */
     #[Override]
     public function getMultipleCalendarObjects($calendarId, array $uris): array
     {
@@ -119,7 +128,10 @@ class CalendarBackend implements BackendInterface, SyncSupport
         throw new Forbidden('This calendar is read only. A reminder is answered in the application.');
     }
 
-    /** @return array<int, string> */
+    /**
+     * @param  array<string, mixed>  $filters
+     * @return array<int, string>
+     */
     #[Override]
     public function calendarQuery($calendarId, array $filters): array
     {
