@@ -170,6 +170,7 @@ class ContactPagesResource extends JsonResource
         $isHidden = $field->is_sensitive && ! $this->reachesSensitiveFields;
         $storesValue = $field->type->storesValue();
         $shown = $isHidden || ! $storesValue ? null : $value;
+        $labelled = $shown !== null && $field->type->usesALabelList() ? $this->formatter->labelledParts($shown) : null;
 
         return [
             'id' => (string) $field->id,
@@ -182,6 +183,8 @@ class ContactPagesResource extends JsonResource
             'stores_value' => $storesValue,
             'help_text' => $field->help_text,
             'value' => $shown === null ? null : $this->formatter->format($shown),
+            'value_label' => $labelled['label'] ?? null,
+            'unlabelled_value' => $labelled['value'] ?? null,
             'input' => $shown === null ? null : FieldValueInput::of($shown),
             'choices' => $this->choices($shown),
             'address_lines' => $this->addressLines($shown),

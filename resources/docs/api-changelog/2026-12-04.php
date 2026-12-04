@@ -36,5 +36,18 @@ return [
                 ['field' => 'content', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/files/{file}/content']],
             ],
         ],
+        [
+            'id' => 'contact-pages-value-labels',
+            'kind' => 'Changed',
+            'group' => 'Contacts',
+            'title' => 'Read the label of an email, a phone or an address apart from its value',
+            'summary' => 'Each email, phone and address field of the pages of a contact now gives value_label, its label (the wording typed, else the item picked in its list), and unlabelled_value, the value without that label: the address on one line, a phone grouped. value is unchanged and still ends with the label in brackets. Both are null for any other field, and when the field is hidden.',
+            'why' => 'value writes the label in brackets after the number, so an application that shows the label on its own line, or dials the number, had to cut the wording apart.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'value_label', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/pages']],
+                ['field' => 'unlabelled_value', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/pages']],
+            ],
+        ],
     ],
 ];

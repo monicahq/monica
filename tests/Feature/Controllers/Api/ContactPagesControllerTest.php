@@ -53,7 +53,7 @@ class ContactPagesControllerTest extends TestCase
                                 'title',
                                 'position',
                                 'fields' => [
-                                    '*' => ['id', 'key', 'label', 'type', 'is_required', 'is_sensitive', 'is_hidden', 'stores_value', 'help_text', 'value', 'input', 'choices', 'address_lines', 'reminder', 'record', 'file', 'rows'],
+                                    '*' => ['id', 'key', 'label', 'type', 'is_required', 'is_sensitive', 'is_hidden', 'stores_value', 'help_text', 'value', 'input', 'value_label', 'unlabelled_value', 'choices', 'address_lines', 'reminder', 'record', 'file', 'rows'],
                                 ],
                             ],
                         ],
@@ -201,6 +201,49 @@ class ContactPagesControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_gives_the_label_of_an_address_apart_from_the_address(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->everyKind();
+
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $home = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Home']);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['farm']->id, 'value_json' => ['street' => 'Schrute Farms', 'city' => 'Honesdale'], 'value_list_item_id' => $home->id]);
+
+        Sanctum::actingAs($user);
+
+        $pages = $this->pagesOf($vault, $dwight);
+        $farm = $this->fieldOf($pages, $fields['farm']);
+        $hobbies = $this->fieldOf($pages, $fields['hobbies']);
+
+        $this->assertSame('Home', $farm['value_label']);
+        $this->assertSame($farm['value'], __(':value (:label)', ['value' => $farm['unlabelled_value'], 'label' => 'Home']));
+        $this->assertNull($hobbies['value_label']);
+        $this->assertNull($hobbies['unlabelled_value']);
+    }
+
+    #[Test]
+    public function it_gives_the_wording_of_a_phone_in_a_row_apart_from_the_number(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->dwight();
+
+        $labelled = FieldValueRow::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['phones']->id, 'position' => 1]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['phone']->id, 'field_value_row_id' => $labelled->id, 'value_string' => '+1 570 555 0100', 'label_wording' => 'Beet farm']);
+        $unlabelled = FieldValueRow::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['phones']->id, 'position' => 2]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['phone']->id, 'field_value_row_id' => $unlabelled->id, 'value_string' => '+1 570 555 0101']);
+
+        Sanctum::actingAs($user);
+
+        $rows = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['phones'])['rows'];
+        $first = $rows[0]['fields'][0];
+        $second = $rows[1]['fields'][0];
+
+        $this->assertSame('Beet farm', $first['value_label']);
+        $this->assertSame($first['value'], __(':value (:label)', ['value' => $first['unlabelled_value'], 'label' => 'Beet farm']));
+        $this->assertNull($second['value_label']);
+        $this->assertSame($second['value'], $second['unlabelled_value']);
+    }
+
+    #[Test]
     public function it_says_what_the_reminder_on_a_date_does_only_while_it_is_active(): void
     {
         [$user, $vault, $dwight, $fields] = $this->everyKind();
@@ -314,7 +357,7 @@ class ContactPagesControllerTest extends TestCase
         $this->assertSame(['heading', 'Identity', false], [$heading['type'], $heading['label'], $heading['stores_value']]);
         $this->assertSame(['help', 'Tap a number to call.', false], [$help['type'], $help['help_text'], $help['stores_value']]);
 
-        foreach (['value', 'input', 'choices', 'address_lines', 'reminder', 'record', 'file', 'rows'] as $key) {
+        foreach (['value', 'value_label', 'unlabelled_value', 'input', 'choices', 'address_lines', 'reminder', 'record', 'file', 'rows'] as $key) {
             $this->assertNull($heading[$key], $key);
             $this->assertNull($help[$key], $key);
         }
