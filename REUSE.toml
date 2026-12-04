@@ -1,0 +1,115 @@
+version = 1
+
+[[annotations]]
+path = [
+    "**/*.json",
+    "**/*.jsonl",
+    "**/*.lock",
+    "**/*.vcf",
+    "**/*.webmanifest",
+    "**/*.webp",
+    "**/*.png",
+    "**/*.svg",
+    "**/*.ico",
+    "**/.gitignore",
+    "**/.gitkeep",
+    ".specify/extensions/.registry",
+    ".releaserc",
+    ".claude/workflows/*.js",
+    ".specify/extensions.yml",
+    "changelog/**",
+    "docs/portal/**",
+    "specs/**",
+    "tests/Fixtures/**",
+]
+SPDX-FileCopyrightText = "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+[[annotations]]
+path = [
+    ".specify/.gitignore",
+    ".specify/events.py",
+    ".specify/scripts/**",
+    ".specify/templates/**",
+    ".specify/workflows/**",
+    ".specify/extensions/assess/**",
+    ".specify/extensions/bug/**",
+    ".claude/skills/speckit-analyze/**",
+    ".claude/skills/speckit-assess-*/**",
+    ".claude/skills/speckit-bug-*/**",
+    ".claude/skills/speckit-checklist/**",
+    ".claude/skills/speckit-clarify/**",
+    ".claude/skills/speckit-constitution/**",
+    ".claude/skills/speckit-converge/**",
+    ".claude/skills/speckit-implement/**",
+    ".claude/skills/speckit-plan/**",
+    ".claude/skills/speckit-specify/**",
+    ".claude/skills/speckit-tasks/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "GitHub, Inc."
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+    ".specify/extensions/archive/**",
+    ".claude/skills/speckit-archive-run/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Stanislav Deviatov"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+    ".specify/extensions/companion/**",
+    ".claude/skills/speckit-companion-*/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2025 SpecKit Companion Contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = [
+    ".claude/skills/cashier-stripe-development/**",
+    ".claude/skills/configure-nightwatch/**",
+    ".claude/skills/infer-conventions/**",
+    ".claude/skills/laravel-best-practices/**",
+    ".claude/skills/mcp-development/**",
+    ".claude/skills/passport-development/**",
+    ".claude/skills/pennant-development/**",
+    ".claude/skills/scout-development/**",
+    ".claude/skills/socialite-development/**",
+    ".claude/skills/tailwindcss-development/**",
+    ".claude/skills/telescope-debugging/**",
+    ".claude/skills/testing-best-practices/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "Taylor Otwell"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "lang/**"
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "2013-2026 Laravel Lang Team",
+    "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>",
+]
+SPDX-License-Identifier = "MIT AND AGPL-3.0-or-later"
+
+[[annotations]]
+path = "resources/views/vendor/**"
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "Taylor Otwell",
+    "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>",
+]
+SPDX-License-Identifier = "MIT AND AGPL-3.0-or-later"
+
+[[annotations]]
+path = "CODE_OF_CONDUCT.md"
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "Contributor Covenant <https://www.contributor-covenant.org>",
+    "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
