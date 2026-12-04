@@ -1,8 +1,12 @@
-
 ---
 name: pull-requests
 description: Conventions for writing clear, human-friendly pull requests, including Conventional Commits titles, descriptions, scopes, and screenshots. Use when the user wants to create or open a pull request, or write a PR title or description. Trigger whenever a pull request, PR, or merge request is mentioned.
 ---
+
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
 
 # Create a pull request
 
