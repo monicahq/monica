@@ -118,7 +118,9 @@ but nothing to say about itself is still missing its first line.
 
 The licence notice is the sixth, and every file Monica writes carries it, tests included: two
 `SPDX` lines naming the holder and the licence, exactly as above. Pint writes it into every PHP file
-after `declare(strict_types=1);`. A Blade template carries it as shown. A Markdown file carries it as
+after `declare(strict_types=1);`. A Blade template carries it as shown. A view published from Laravel
+under `resources/views/vendor` names Taylor Otwell as a second holder and declares
+`MIT AND AGPL-3.0-or-later`, as its neighbours do. A Markdown file carries it as
 an `<!-- -->` block on its first lines, or right after its front matter. A file that cannot hold a
 comment, or that another tool rewrites, is declared in `REUSE.toml` instead. So is everything under
 `.claude/`, `.github/`, `.specify/`, `spec/` and `specs/`, every file at the root of the repository,

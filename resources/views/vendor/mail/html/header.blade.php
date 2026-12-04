@@ -1,4 +1,9 @@
 {{-- The bar across the top of the card: the mark and the name of the product. --}}
+{{--
+  SPDX-FileCopyrightText: Taylor Otwell
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: MIT AND AGPL-3.0-or-later
+--}}
 {{-- @var string $url --}}
 @props(['url'])
 <tr>
