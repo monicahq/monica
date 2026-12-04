@@ -331,6 +331,13 @@ Route::get('/.well-known/passkey-endpoints', fn () => response()->json([
 Route::get('/.well-known/webauthn', fn () => response()->json([
     'origins' => config('passkeys.allowed_origins'),
 ]));
+Route::get('/.well-known/openai-apps-challenge', function () {
+    $token = config('services.openai.apps_challenge_token');
+
+    abort_if(blank($token), 404);
+
+    return response($token, 200, ['Content-Type' => 'text/plain']);
+});
 Route::middleware(['flag:carddav'])->group(function (): void {
     Route::match(['GET', 'HEAD', 'PROPFIND', 'OPTIONS'], '/.well-known/carddav', fn () => redirect('/dav', 301));
     Route::match(['GET', 'HEAD', 'PROPFIND', 'OPTIONS'], '/.well-known/caldav', fn () => redirect('/dav', 301));
