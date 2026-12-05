@@ -125,6 +125,12 @@ jobs:
           image="${{ steps.docker_build.outputs.imageid }}"
           container="$(docker run --detach --env CACHE_STORE=array "$image" cron.sh)"
           trap 'docker rm --force "$container" > /dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 10); do
+            if docker top "$container" | grep --fixed-strings --quiet 'artisan schedule:work'; then
+              break
+            fi
+            sleep 0.5
+          done
           docker top "$container" | grep --fixed-strings 'artisan schedule:work'
 
           invocations=0
