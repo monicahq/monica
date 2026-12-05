@@ -11,6 +11,7 @@ namespace Tests\Unit\Models;
 
 use App\Enums\AccessKindEnum;
 use App\Enums\OfferKindEnum;
+use App\Enums\ValueListEnum;
 use App\Enums\VaultColourEnum;
 use App\Models\Account;
 use App\Models\Contact;
@@ -18,6 +19,7 @@ use App\Models\Payment;
 use App\Models\PossessionTag;
 use App\Models\StripeOrder;
 use App\Models\User;
+use App\Models\ValueList;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -474,5 +476,17 @@ class AccountTest extends TestCase
         PossessionTag::factory()->create(['account_id' => $account->id, 'colour' => VaultColourEnum::Slate->value]);
 
         $this->assertSame(VaultColourEnum::Blue, $account->nextPossessionTagColour());
+    }
+
+    #[Test]
+    public function it_reads_its_own_list_of_countries_and_no_other_list(): void
+    {
+        $dunderMifflin = Account::factory()->create();
+        $sabre = Account::factory()->create();
+        ValueList::factory()->supplied(ValueListEnum::PhoneLabels)->create(['account_id' => $dunderMifflin->id]);
+        $countries = ValueList::factory()->supplied(ValueListEnum::Countries)->create(['account_id' => $dunderMifflin->id]);
+        ValueList::factory()->supplied(ValueListEnum::Countries)->create(['account_id' => $sabre->id]);
+
+        $this->assertTrue($countries->is($dunderMifflin->countryList));
     }
 }
