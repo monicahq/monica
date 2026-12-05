@@ -142,6 +142,35 @@ class ShareLinkViewModelTest extends TestCase
     }
 
     #[Test]
+    public function a_link_opened_before_the_retention_says_how_far_back_its_visits_go(): void
+    {
+        config(['monica.share_link_visit_retention_in_days' => 30]);
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $link = ShareLink::factory()->for($contact, 'shareable')->create(['view_count' => 12]);
+
+        $viewModel = $this->viewModel($user, $contact, $link);
+
+        $this->assertSame([], $viewModel->visits()->items());
+        $this->assertSame('Nobody has opened this address in the last 30 days.', $viewModel->visitsEmptyLine());
+        $this->assertSame('Visits are kept for 30 days, then removed for good.', $viewModel->visitsRetention());
+    }
+
+    #[Test]
+    public function a_link_says_nothing_about_a_retention_the_instance_does_not_set(): void
+    {
+        config(['monica.share_link_visit_retention_in_days' => null]);
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $link = ShareLink::factory()->for($contact, 'shareable')->create(['view_count' => 12]);
+
+        $viewModel = $this->viewModel($user, $contact, $link);
+
+        $this->assertNull($viewModel->visitsRetention());
+        $this->assertStringStartsWith('Nothing has opened this address.', $viewModel->visitsEmptyLine());
+    }
+
+    #[Test]
     public function it_shows_twenty_visits_a_page_newest_first_and_still_counts_them_all(): void
     {
         $user = User::factory()->create();
