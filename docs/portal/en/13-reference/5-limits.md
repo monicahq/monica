@@ -4,7 +4,7 @@ title: Limits and defaults
 description: Look up every number Monica works with, such as password length, link lifetimes and storage, and who can change each one.
 slug: limits
 section: reference
-last_updated: 2026-09-29
+last_updated: 2026-12-05
 ---
 
 # Limits and defaults
@@ -42,6 +42,7 @@ An instance somebody runs on their own server has none of these limits.
 | --- | --- | --- |
 | One file | Up to 10 MB | Administrator |
 | A photo of a person, or your own | JPEG, PNG or WebP, up to 5 MB | Fixed |
+| A photo added to an image field | Scaled down to 2560 pixels on its longest side and saved as WebP | Administrator |
 | A file detached from its record | Kept 30 days before it is removed | Administrator |
 
 ## Reminders and notifications
