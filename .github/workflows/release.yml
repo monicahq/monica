@@ -16,18 +16,53 @@ on:
 env:
   php-version: '8.5'
   node-version: 24
+  semantic_version: 26
+  semantic_node_version: 24
 
 jobs:
-  ####################
-  # Semantic release
-  ####################
   semantic:
+    runs-on: ubuntu-latest
+    name: Semantic release
     if: github.event_name != 'pull_request'
-    uses: monicahq/workflows/.github/workflows/release.yml@v2
-    with:
-      semantic_version: 26
-    secrets:
-      GH_TOKEN_RELEASE: ${{ secrets.GH_TOKEN_RELEASE }}
+    outputs:
+      new_release_published: ${{ steps.semantic.outputs.new_release_published }}
+      new_release_version: ${{ steps.semantic.outputs.new_release_version }}
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # Get all tags
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.semantic_node_version }}
+
+      - name: Semantic Release
+        uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
+        id: semantic
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN_RELEASE: ${{ secrets.GH_TOKEN_RELEASE }}
+        with:
+          semantic_version: ${{ env.semantic_version }}
+          extra_plugins: |
+            conventional-changelog-conventionalcommits@10
+            @semantic-release/changelog@7
+
+      - name: New release published
+        if: steps.semantic.outputs.new_release_published == 'true'
+        run: echo "### Release ${{ steps.semantic.outputs.new_release_version }} created :rocket:" >> $GITHUB_STEP_SUMMARY
+
+      - name: Store changelog file
+        if: steps.semantic.outputs.new_release_published == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: changelog
+          path: CHANGELOG.md
+          overwrite: true
+          if-no-files-found: ignore
 
   package:
     needs: semantic
@@ -36,12 +71,12 @@ jobs:
     if: needs.semantic.outputs.new_release_published == 'true'
 
     steps:
-      - name: Checkout repository
+      - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: v${{ needs.semantic.outputs.new_release_version }}
 
-      - name: Checkout repository
+      - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           path: actions
@@ -85,6 +120,7 @@ jobs:
           ln -s $ROOT/composer.json $package/
           ln -s $ROOT/composer.lock $package/
           ln -s $ROOT/LICENSE.md $package/
+          ln -s $ROOT/LICENSES $package/
           ln -s $ROOT/package.json $package/
           ln -s $ROOT/README.md $package/
           ln -s $ROOT/SECURITY.md $package/
