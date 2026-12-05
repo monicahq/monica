@@ -20,9 +20,9 @@ use RuntimeException;
  */
 class ResizeImage
 {
-    private const int MAX_SIDE_IN_PIXELS = 8192;
+    public const int MAX_SIDE_IN_PIXELS = 8192;
 
-    private const int QUALITY = 80;
+    public const int QUALITY = 80;
 
     public function __construct(
         private readonly UploadedFile $file,
