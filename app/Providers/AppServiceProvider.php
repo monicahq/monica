@@ -19,6 +19,8 @@ use App\Helpers\MaterializedDatabaseEngine;
 use App\Http\Responses\PasskeyConfirmationResponse;
 use App\Http\Responses\PasskeyDeletedResponse;
 use App\Http\Responses\PasskeyLoginResponse;
+use App\Jobs\SendRecordsToSearch;
+use App\Jobs\WithdrawRecordsFromSearch;
 use App\Models\Account;
 use App\Models\OAuthConnection;
 use App\Models\Passkey;
@@ -74,8 +76,6 @@ use Laravel\Pennant\Feature;
 use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\Sanctum;
 use Laravel\Scout\EngineManager;
-use Laravel\Scout\Jobs\MakeSearchableUniquely;
-use Laravel\Scout\Jobs\RemoveFromSearchUniquely;
 use Laravel\Scout\Scout;
 use Monicahq\Cloudflare\Facades\CloudflareProxies;
 use Monicahq\Cloudflare\LaravelCloudflare;
@@ -230,13 +230,14 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * A contact saved five times in a minute is sent to the search engine once: a sync already
-     * waiting on the queue for the same records absorbs the next. The database engine searches
+     * waiting on the queue for the same records absorbs the next. Neither leaves before the
+     * transaction commits. The database engine searches
      * what a record says, written to its own columns, rather than its raw columns.
      */
     private function configureSearch(): void
     {
-        Scout::makeSearchableUsing(MakeSearchableUniquely::class);
-        Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
+        Scout::makeSearchableUsing(SendRecordsToSearch::class);
+        Scout::removeFromSearchUsing(WithdrawRecordsFromSearch::class);
 
         $this->app->make(EngineManager::class)->extend('database', fn (): MaterializedDatabaseEngine => new MaterializedDatabaseEngine);
     }
