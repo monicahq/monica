@@ -9,7 +9,6 @@ RUN set -ex; \
     \
     apk add --no-cache \
         bash \
-        shadow \
     ; \
     rm -rf /etc/apk/cache/*
 
@@ -106,10 +105,18 @@ ARG UID=1000
 ARG GID=1000
 RUN set -ex; \
     \
+    apk add --no-cache --virtual .create-user-deps \
+        shadow \
+    ; \
+    \
     groupadd --gid "${GID}" monica; \
     useradd --uid "${UID}" --gid "${GID}" --create-home monica; \
     mkdir -p /var/www/html; \
-    chown monica:monica /var/www/html;
+    chown monica:monica /var/www/html; \
+    \
+    apk del --no-network .create-user-deps; \
+    rm -rf /etc/apk/cache/*
+
 ENV HOME=/home/monica
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
