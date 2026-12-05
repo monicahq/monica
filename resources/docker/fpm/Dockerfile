@@ -10,7 +10,6 @@ RUN set -ex; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         bash \
-        busybox-static \
     ; \
     rm -rf /var/lib/apt/lists/*
 
@@ -121,13 +120,6 @@ RUN set -ex; \
     mkdir --parents /var/www/html; \
     chown monica:monica /var/www/html;
 ENV HOME=/home/monica
-
-# Set crontab for schedules
-RUN set -ex; \
-    \
-    mkdir -p /var/spool/cron/crontabs; \
-    rm -f /var/spool/cron/crontabs/root; \
-    echo '* * * * * php /var/www/html/artisan schedule:run -v' > /var/spool/cron/crontabs/monica
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY resources/docker/*.sh \

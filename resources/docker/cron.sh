@@ -6,4 +6,5 @@
 
 set -eu
 
-exec busybox crond -f -l 0 -L /proc/1/fd/1
+# schedule:work stays in the foreground and runs schedule:run every minute.
+exec php artisan schedule:work
