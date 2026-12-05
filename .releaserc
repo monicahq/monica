@@ -4,6 +4,7 @@
     "next",
     "next-major",
     {"name": "beta", "prerelease": true},
+    {"name": "preview", "prerelease": true},
     {"name": "alpha", "prerelease": true}
   ],
   "plugins": [
