@@ -251,7 +251,7 @@
             </div>
 
             <aside class="flex min-w-0 flex-[1_1_300px] flex-col border-hairline bg-card p-6 max-lg:border-t lg:border-s">
-              <a href="{{ $repository }}" class="{{ $card }} flex flex-1 flex-col gap-1.5">
+              <a href="{{ route('docs.portal.show', ['locale' => 'en', 'section' => 'run-your-own-instance']) }}" class="{{ $card }} flex flex-1 flex-col gap-1.5">
                 <span class="{{ $caption }}">{{ __('Start here') }}</span>
                 <span class="text-lede-sm leading-snug font-semibold tracking-[-0.015em] text-balance">{{ __('Install Monica on your own server') }}</span>
                 <span class="text-base text-pretty text-body">{{ __('Your data stays on a machine you control. One Docker command, about ten minutes.') }}</span>
