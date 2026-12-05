@@ -52,11 +52,13 @@ RUN set -ex; \
     pecl install memcached; \
     pecl install --configureoptions 'enable-redis-zstd="yes" enable-redis-lz4="yes"' \
         redis; \
+    pecl install excimer; \
     \
     docker-php-ext-enable \
         apcu \
         memcached \
         redis \
+        excimer \
     ; \
     rm -r /tmp/pear; \
     \

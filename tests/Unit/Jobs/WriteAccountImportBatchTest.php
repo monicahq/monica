@@ -13,6 +13,8 @@ use App\Enums\AccountImportOutcomeEnum;
 use App\Enums\AccountImportReasonEnum;
 use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Jobs\DetectDuplicateContacts;
 use App\Jobs\RollBackAccountImportBatch;
 use App\Jobs\WriteAccountImportBatch;
@@ -165,6 +167,7 @@ class WriteAccountImportBatchTest extends TestCase
 
         $this->assertSame(AccountImportStatusEnum::Completed, $import->refresh()->status);
         $this->assertSame([], Storage::disk('local')->allFiles($import->directory()));
+        $this->assertSame([['measurement' => MeasurementEnum::DataTransferred, 'attributes' => ['kind' => 'account_import', 'outcome' => 'succeeded']]], Measurement::counted(MeasurementEnum::DataTransferred));
     }
 
     #[Test]
@@ -194,6 +197,7 @@ class WriteAccountImportBatchTest extends TestCase
 
         $this->assertSame(AccountImportStatusEnum::RollingBack, $import->refresh()->status);
         Queue::assertPushed(RollBackAccountImportBatch::class);
+        $this->assertSame([['measurement' => MeasurementEnum::DataTransferred, 'attributes' => ['kind' => 'account_import', 'outcome' => 'failed']]], Measurement::counted(MeasurementEnum::DataTransferred));
     }
 
     #[Test]

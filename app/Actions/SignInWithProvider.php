@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\MeasurementEnum;
 use App\Enums\SignInMethodEnum;
 use App\Enums\SsoProviderEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CheckLastLogin;
 use App\Jobs\LogUserAction;
 use App\Models\User;
@@ -84,6 +86,8 @@ class SignInWithProvider
             return;
         }
 
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'provider', 'outcome' => 'refused']);
+
         throw ValidationException::withMessages([
             'provider' => __('These credentials do not match our records.'),
         ]);
@@ -95,6 +99,8 @@ class SignInWithProvider
             return;
         }
 
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'provider', 'outcome' => 'refused']);
+
         throw ValidationException::withMessages([
             'provider' => __('This instance does not accept new accounts.'),
         ]);
@@ -105,6 +111,8 @@ class SignInWithProvider
         if (filled($this->providerUser->getEmail())) {
             return;
         }
+
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'provider', 'outcome' => 'refused']);
 
         throw ValidationException::withMessages([
             'provider' => __(':provider did not give us an email address for you, so we cannot sign you in.', [
@@ -120,6 +128,8 @@ class SignInWithProvider
         if (! $taken) {
             return;
         }
+
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'provider', 'outcome' => 'refused']);
 
         throw ValidationException::withMessages([
             'provider' => __('An account already uses that email address. Sign in the way you usually do, then connect :provider from your security settings.', [
@@ -168,6 +178,8 @@ class SignInWithProvider
         if ($this->user->usesTwoFactorAuthentication()) {
             return;
         }
+
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'provider', 'outcome' => 'accepted']);
 
         $this->user->notify(new NewLoginDetected(
             ip: $this->ip ?? '',

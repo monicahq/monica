@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Tests\Unit\Listeners;
 
 use App\Enums\EmailType;
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Listeners\RecordEmailSent;
 use App\Models\Account;
 use App\Models\EmailSent;
@@ -50,6 +52,7 @@ class RecordEmailSentTest extends TestCase
         ]);
 
         $this->assertNotNull(EmailSent::query()->latest()->firstOrFail()->sent_at);
+        $this->assertSame([['measurement' => MeasurementEnum::EmailSent, 'attributes' => ['type' => EmailType::LoginFailed->value]]], Measurement::counted());
     }
 
     #[Test]
@@ -75,6 +78,7 @@ class RecordEmailSentTest extends TestCase
         $michael->notify(new UnrecordedEmail);
 
         $this->assertDatabaseCount('emails_sent', 0);
+        $this->assertSame([['measurement' => MeasurementEnum::EmailSent, 'attributes' => ['type' => 'other']]], Measurement::counted());
     }
 
     #[Test]
@@ -87,6 +91,7 @@ class RecordEmailSentTest extends TestCase
         );
 
         $this->assertDatabaseCount('emails_sent', 0);
+        $this->assertSame([], Measurement::counted());
     }
 
     #[Test]

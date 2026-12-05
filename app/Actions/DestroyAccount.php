@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\MeasurementEnum;
 use App\Exceptions\AccountDeletionFailed;
 use App\Exceptions\ProviderUnreachable;
+use App\Helpers\Measurement;
 use App\Models\Account;
 use App\Models\AccountExport;
 use App\Models\AccountImport;
@@ -49,6 +51,7 @@ class DestroyAccount
 
     public function __construct(
         private readonly Account $account,
+        private readonly bool $byAdministrator = false,
     ) {}
 
     public function execute(): void
@@ -60,6 +63,8 @@ class DestroyAccount
         $directories = $this->directoriesHoldingFiles();
 
         $this->destroy();
+
+        Measurement::count(MeasurementEnum::AccountDeleted, ['requested_by' => $this->byAdministrator ? 'administrator' : 'owner']);
 
         $this->removeFiles($directories);
     }

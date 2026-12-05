@@ -9,8 +9,11 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Models\User;
 use Illuminate\Contracts\Auth\Authenticatable;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -37,6 +40,10 @@ class RefusePasskeyLogin
 
     public static function refuse(): never
     {
+        if (! Auth::guard('web')->check()) {
+            Measurement::count(MeasurementEnum::SignIn, ['method' => 'passkey', 'outcome' => 'refused']);
+        }
+
         throw ValidationException::withMessages([
             'passkey' => __('These credentials do not match our records.'),
         ]);

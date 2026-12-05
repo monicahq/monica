@@ -11,6 +11,8 @@ namespace Tests\Unit\Jobs;
 
 use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Jobs\ReadAccountImport;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
@@ -107,6 +109,7 @@ class ReadAccountImportTest extends TestCase
         $this->assertSame(AccountImportStatusEnum::Refused, $import->status);
         $this->assertStringContainsString('not complete', (string) $import->refusal);
         $this->assertSame(0, $import->items()->count());
+        $this->assertSame([['measurement' => MeasurementEnum::DataTransferred, 'attributes' => ['kind' => 'account_import', 'outcome' => 'refused']]], Measurement::counted(MeasurementEnum::DataTransferred));
         Log::shouldHaveReceived('warning')->with('An import file could not be read.', Mockery::on(fn (array $context): bool => $context['import'] === $import->id));
     }
 

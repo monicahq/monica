@@ -10,7 +10,9 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\ExportGroupVCard;
+use App\Enums\MeasurementEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\Group;
@@ -47,6 +49,7 @@ class ExportGroupVCardTest extends TestCase
         $this->assertStringContainsString("MEMBER:urn:uuid:{$pam->uuid}", $cards);
         $this->assertStringContainsString("UID:{$pam->uuid}", $cards);
         $this->assertStringNotContainsString('Flenderson', $cards);
+        $this->assertSame(array_fill(0, 2, ['measurement' => MeasurementEnum::DataTransferred, 'attributes' => ['kind' => 'vcard_export', 'outcome' => 'succeeded']]), Measurement::counted(MeasurementEnum::DataTransferred));
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::GroupExported);
     }

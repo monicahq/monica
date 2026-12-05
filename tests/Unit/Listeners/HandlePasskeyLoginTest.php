@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Listeners;
 
+use App\Enums\MeasurementEnum;
 use App\Enums\SignInMethodEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CheckLastLogin;
 use App\Jobs\LogUserAction;
 use App\Listeners\HandlePasskeyLogin;
@@ -38,6 +40,7 @@ class HandlePasskeyLoginTest extends TestCase
         new HandlePasskeyLogin()->handle(new PasskeyVerified($user, Passkey::factory()->create(['user_id' => $user->id])));
 
         $this->assertNotNull($user->refresh()->last_login_at);
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'passkey', 'outcome' => 'accepted']]], Measurement::counted(MeasurementEnum::SignIn));
     }
 
     #[Test]
@@ -105,5 +108,6 @@ class HandlePasskeyLoginTest extends TestCase
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::PasskeyConfirmed);
         Queue::assertNotPushed(CheckLastLogin::class);
         Notification::assertNothingSent();
+        $this->assertSame([], Measurement::counted(MeasurementEnum::SignIn));
     }
 }

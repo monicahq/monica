@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Auth;
 
+use App\Enums\MeasurementEnum;
 use App\Enums\SignInMethodEnum;
 use App\Enums\SsoProviderEnum;
+use App\Helpers\Measurement;
 use App\Models\SecurityKey;
 use App\Models\User;
 use App\Notifications\NewLoginDetected;
@@ -62,6 +64,7 @@ class TwoFactorChallengeControllerTest extends TestCase
         $response->assertRedirect(route('home.index'));
         $this->assertAuthenticatedAs($user);
         $this->assertNull(session('twoFactor.user.id'));
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'password', 'outcome' => 'accepted']]], Measurement::counted(MeasurementEnum::SignIn));
     }
 
     #[Test]
@@ -171,6 +174,7 @@ class TwoFactorChallengeControllerTest extends TestCase
 
         $this->assertAuthenticatedAs($user);
         $response->assertCookie(Auth::guard('web')->getRecallerName());
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'email_link', 'outcome' => 'accepted']]], Measurement::counted(MeasurementEnum::SignIn));
     }
 
     #[Test]
@@ -253,5 +257,6 @@ class TwoFactorChallengeControllerTest extends TestCase
 
         $response->assertSessionHasErrors('code');
         $this->assertGuest();
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'password', 'outcome' => 'refused']]], Measurement::counted(MeasurementEnum::SignIn));
     }
 }

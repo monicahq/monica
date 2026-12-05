@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace App\Listeners;
 
+use App\Enums\MeasurementEnum;
 use App\Enums\SignInMethodEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CheckLastLogin;
 use App\Jobs\LogUserAction;
 use App\Models\Passkey;
@@ -61,6 +63,8 @@ class HandlePasskeyLogin
             ip: request()->ip() ?? '',
             method: SignInMethodEnum::Passkey,
         ));
+
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'passkey', 'outcome' => 'accepted']);
     }
 
     private function recordConfirmation(User $user, Passkey $passkey): void

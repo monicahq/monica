@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\MeasurementEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Http\Dav\GroupVCard;
 use App\Http\Dav\VCardMerger;
 use App\Jobs\LogUserAction;
@@ -43,6 +45,8 @@ class ExportGroupVCard
             ->prepend($groupCard->serialize());
 
         $this->log();
+
+        $cards->each(fn () => Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'vcard_export', 'outcome' => 'succeeded']));
 
         return $cards->implode('');
     }

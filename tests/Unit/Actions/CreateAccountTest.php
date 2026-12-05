@@ -11,8 +11,10 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\CreateAccount;
 use App\Enums\DefaultTemplateEnum;
+use App\Enums\MeasurementEnum;
 use App\Enums\StructureAppliesToEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\LogUserAction;
@@ -69,6 +71,7 @@ class CreateAccountTest extends TestCase
 
         $this->assertTrue(Hash::check('thatswhatshesaid', $user->password));
         $this->assertTrue($user->is($user->account->user));
+        $this->assertSame([['measurement' => MeasurementEnum::AccountCreated, 'attributes' => ['method' => 'password']]], Measurement::counted());
 
         Queue::assertPushedOn(
             queue: 'low',
@@ -288,6 +291,7 @@ class CreateAccountTest extends TestCase
         $this->assertTrue($user->usesPasswordlessSignIn());
         $this->assertFalse($user->usesSingleSignOn());
         $this->assertDatabaseHas('users', ['email' => 'michael.scott@dundermifflin.com', 'password' => null]);
+        $this->assertSame(['method' => 'passkey'], Measurement::counted(MeasurementEnum::AccountCreated)[0]['attributes']);
     }
 
     #[Test]

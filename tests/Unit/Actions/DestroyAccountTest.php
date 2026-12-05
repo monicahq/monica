@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\DestroyAccount;
+use App\Enums\MeasurementEnum;
 use App\Exceptions\AccountDeletionFailed;
 use App\Exceptions\ProviderUnreachable;
+use App\Helpers\Measurement;
 use App\Models\Account;
 use App\Models\AccountExport;
 use App\Models\AccountImport;
@@ -75,6 +77,7 @@ class DestroyAccountTest extends TestCase
         $this->assertModelMissing($emailSent);
         $this->assertModelMissing($magicLink);
         $this->assertModelMissing($apiKey);
+        $this->assertSame([['measurement' => MeasurementEnum::AccountDeleted, 'attributes' => ['requested_by' => 'owner']]], Measurement::counted());
     }
 
     #[Test]
@@ -463,6 +466,7 @@ class DestroyAccountTest extends TestCase
         }
 
         Exceptions::assertReported(fn (RuntimeException $exception): bool => $exception->getMessage() === 'The database went away.');
+        $this->assertSame([], Measurement::counted(MeasurementEnum::AccountDeleted));
     }
 
     #[Test]

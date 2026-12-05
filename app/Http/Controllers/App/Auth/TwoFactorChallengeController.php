@@ -11,8 +11,10 @@ namespace App\Http\Controllers\App\Auth;
 
 use App\Actions\VerifySecondFactorKey;
 use App\Actions\VerifyTwoFactorCode;
+use App\Enums\MeasurementEnum;
 use App\Enums\SignInMethodEnum;
 use App\Enums\SsoProviderEnum;
+use App\Helpers\Measurement;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use App\Notifications\NewLoginDetected;
@@ -64,6 +66,8 @@ class TwoFactorChallengeController extends Controller
         )->execute();
 
         if (! $verified) {
+            Measurement::count(MeasurementEnum::SignIn, ['method' => (string) $request->session()->get('twoFactor.signInMethod', 'password'), 'outcome' => 'refused']);
+
             return back()->withErrors(['code' => __('That code is not right.')]);
         }
 
@@ -99,6 +103,8 @@ class TwoFactorChallengeController extends Controller
                 options: $options,
             )->execute();
         } catch (ValidationException $e) {
+            Measurement::count(MeasurementEnum::SignIn, ['method' => (string) $request->session()->get('twoFactor.signInMethod', 'password'), 'outcome' => 'refused']);
+
             return response()->json([
                 'message' => $e->getMessage(),
                 'errors' => $e->errors(),
@@ -118,6 +124,8 @@ class TwoFactorChallengeController extends Controller
 
         $request->session()->forget(['twoFactor.user.id', 'twoFactor.keyOptions']);
         $request->session()->regenerate();
+
+        Measurement::count(MeasurementEnum::SignIn, ['method' => (string) $request->session()->get('twoFactor.signInMethod', 'password'), 'outcome' => 'accepted']);
 
         $method = SignInMethodEnum::tryFrom((string) $request->session()->pull('twoFactor.signInMethod'));
         $provider = SsoProviderEnum::tryFrom((string) $request->session()->pull('twoFactor.provider'));

@@ -14,7 +14,9 @@ use App\Actions\ReadMonicaFourFile;
 use App\Contracts\SourceFormatVisitor;
 use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
+use App\Enums\MeasurementEnum;
 use App\Exceptions\ImportFileIsNotReadable;
+use App\Helpers\Measurement;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
 use DateTimeInterface;
@@ -150,6 +152,10 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
                 'refusal' => $reason,
                 'ended_at' => now(),
             ]) === 1;
+
+        if ($isRefused) {
+            Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'account_import', 'outcome' => 'refused']);
+        }
 
         if (! $isRefused && AccountImport::query()->whereKey($this->import->id)->exists()) {
             return;

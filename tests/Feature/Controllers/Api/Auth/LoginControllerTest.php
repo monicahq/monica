@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api\Auth;
 
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Models\OAuthConnection;
 use App\Models\SecurityKey;
 use App\Models\User;
@@ -135,6 +137,7 @@ class LoginControllerTest extends TestCase
 
         $response->assertUnauthorized();
         $this->assertDatabaseCount('personal_access_tokens', 0);
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'password', 'outcome' => 'refused']]], Measurement::counted(MeasurementEnum::SignIn));
     }
 
     #[Test]
@@ -180,6 +183,7 @@ class LoginControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertJsonStructure(['token']);
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'password', 'outcome' => 'accepted']]], Measurement::counted(MeasurementEnum::SignIn));
     }
 
     #[Test]

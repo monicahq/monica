@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\SignInWithProvider;
+use App\Enums\MeasurementEnum;
 use App\Enums\SignInMethodEnum;
 use App\Enums\SsoProviderEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CheckLastLogin;
 use App\Jobs\LogUserAction;
 use App\Models\Account;
@@ -49,6 +51,7 @@ class SignInWithProviderTest extends TestCase
         $this->assertTrue($signedIn->is($user));
         $this->assertEquals(1, User::query()->count());
         Queue::assertPushedOn('low', LogUserAction::class);
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'provider', 'outcome' => 'accepted']]], Measurement::counted(MeasurementEnum::SignIn));
         Queue::assertPushedOn('low', CheckLastLogin::class);
         Notification::assertSentTo(
             $user,
@@ -72,6 +75,27 @@ class SignInWithProviderTest extends TestCase
         )->execute();
 
         Notification::assertNothingSent();
+        $this->assertSame([], Measurement::counted(MeasurementEnum::SignIn));
+    }
+
+    #[Test]
+    public function it_counts_a_refused_sign_in(): void
+    {
+        Queue::fake();
+
+        User::factory()->has(ProviderConnection::factory()->state(['provider' => SsoProviderEnum::GitHub, 'sso_id' => '108120124']))->create([
+            'is_active' => false,
+        ]);
+
+        try {
+            new SignInWithProvider(
+                provider: SsoProviderEnum::GitHub,
+                providerUser: $this->providerUser(),
+            )->execute();
+        } catch (ValidationException) {
+        }
+
+        $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'provider', 'outcome' => 'refused']]], Measurement::counted(MeasurementEnum::SignIn));
     }
 
     #[Test]
