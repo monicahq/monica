@@ -85,7 +85,7 @@
     --container-reading: 56ch;
 
     --breakpoint-xs: 35rem;
-    --breakpoint-topbar-labels: 96rem;
+    --breakpoint-topbar-labels: 80rem;
 
     --color-page: var(--page);
     --color-canvas: var(--canvas);
