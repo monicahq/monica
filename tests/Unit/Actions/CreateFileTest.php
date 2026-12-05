@@ -190,6 +190,7 @@ class CreateFileTest extends TestCase
     {
         Queue::fake();
         Storage::fake('local');
+        config(['monica.photo_max_side_in_pixels' => 190]);
 
         $image = imagecreatetruecolor(200, 200);
 
@@ -213,6 +214,26 @@ class CreateFileTest extends TestCase
         $this->assertSame($original, Storage::disk('local')->get($file->path));
         $this->assertSame('gradient.webp', $file->original_name);
         $this->assertSame(strlen($original), $file->size_in_bytes);
+    }
+
+    #[Test]
+    public function it_keeps_a_photo_within_the_limit_as_it_was(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        config(['monica.photo_max_side_in_pixels' => 2560]);
+
+        $upload = UploadedFile::fake()->image('desk.jpg', 1500, 1000);
+        $original = (string) file_get_contents($upload->getRealPath());
+
+        // A flat fake photo would be far smaller as WebP, so only the limit keeps it.
+        $file = new CreateFile(user: User::factory()->create(), upload: $upload, shrinkPhoto: true)->execute();
+
+        $this->assertSame($original, Storage::disk('local')->get($file->path));
+        $this->assertSame(hash('sha256', $original), $file->checksum);
+        $this->assertSame('desk.jpg', $file->original_name);
+        $this->assertSame('image/jpeg', $file->mime_type);
+        $this->assertSame(1500, $file->width);
     }
 
     #[Test]

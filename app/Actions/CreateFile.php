@@ -27,8 +27,9 @@ use Throwable;
 /**
  * Put an uploaded file where it belongs and write down that it is there.
  *
- * A photo, which the caller says by passing `shrinkPhoto`, is first scaled down and written as WebP,
- * unless that would not make it smaller. The checksum and the size describe the bytes that are kept.
+ * A photo, which the caller says by passing `shrinkPhoto`, is scaled down and written as WebP when it is
+ * larger than the configured limit, unless that would not make it smaller. The checksum and the size
+ * describe the bytes that are kept.
  */
 class CreateFile
 {
@@ -111,8 +112,9 @@ class CreateFile
 
     /**
      * The photo scaled down to the configured side and written as WebP, or null to keep the upload as it
-     * is: shrinking is off, the format is not JPEG, PNG or WebP, the image is too large to decode
-     * safely, it cannot be decoded, or the result is not smaller. Re-encoding drops the EXIF data.
+     * is: shrinking is off, the format is not JPEG, PNG or WebP, the photo is within the limit, the image
+     * is too large to decode safely, it cannot be decoded, or the result is not smaller. Re-encoding drops
+     * the EXIF data.
      */
     private function shrunk(): ?string
     {
@@ -124,7 +126,9 @@ class CreateFile
             return null;
         }
 
-        if (max($size[0], $size[1]) > ResizeImage::MAX_SIDE_IN_PIXELS) {
+        $longest = max($size[0], $size[1]);
+
+        if ($longest <= $limit || $longest > ResizeImage::MAX_SIDE_IN_PIXELS) {
             return null;
         }
 
@@ -132,7 +136,7 @@ class CreateFile
         // that at its peak. Running out of memory would kill the upload, so a photo that may not fit is kept as it is.
         $memory = ini_parse_quantity((string) ini_get('memory_limit'));
         $pixels = $size[0] * $size[1];
-        $scaled = $pixels * min(1, $limit / max($size[0], $size[1])) ** 2;
+        $scaled = $pixels * ($limit / $longest) ** 2;
 
         if ($memory > 0 && $memory - memory_get_usage() < ($pixels + $scaled) * 8 + 2 * (int) $this->upload->getSize()) {
             return null;

@@ -326,10 +326,11 @@ return [
     |--------------------------------------------------------------------------
     |
     | How many pixels the longest side of a photo may have once it is stored.
-    | A JPEG, PNG or WebP photo is scaled down to fit, never up, and written as
-    | WebP without its EXIF data, such as the place where it was taken. It is
-    | kept as it was uploaded when that would not make it smaller, when it is
-    | animated, or when it is another format. Documents are never touched.
+    | A JPEG, PNG or WebP photo larger than this is scaled down to fit and
+    | written as WebP without its EXIF data, such as the place where it was
+    | taken. A photo within the limit, an animated one, or one in another format
+    | is kept exactly as uploaded, and so is one that would not get smaller.
+    | Documents are never touched.
     |
     | Set it to 0 to keep every photo exactly as it was uploaded.
     |
