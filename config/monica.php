@@ -325,18 +325,17 @@ return [
     | The longest side of a photo
     |--------------------------------------------------------------------------
     |
-    | How many pixels the longest side of a photo may have once it is stored.
-    | A JPEG, PNG or WebP photo larger than this is scaled down to fit and
-    | written as WebP without its EXIF data, such as the place where it was
-    | taken. A photo within the limit, an animated one, or one in another format
-    | is kept exactly as uploaded, and so is one that would not get smaller.
-    | Documents are never touched.
-    |
-    | Set it to 0 to keep every photo exactly as it was uploaded.
+    | Photos are stored exactly as uploaded. Set a number of pixels, such as
+    | 2560, to have a JPEG, PNG or WebP photo added to an image field scaled
+    | down to fit it and written as WebP, without its EXIF data, such as the
+    | place where it was taken. The original is not kept. A photo within the
+    | limit, an animated one, or one in another format is kept exactly as
+    | uploaded, and so is one that would not get smaller. Documents are never
+    | touched. Leave it empty, or set it to 0, to keep every photo as uploaded.
     |
     */
 
-    'photo_max_side_in_pixels' => (int) env('MONICA_PHOTO_MAX_SIDE_IN_PIXELS', 2560),
+    'photo_max_side_in_pixels' => (int) env('MONICA_PHOTO_MAX_SIDE_IN_PIXELS'),
 
     /*
     |--------------------------------------------------------------------------

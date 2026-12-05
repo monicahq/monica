@@ -42,7 +42,7 @@ An instance somebody runs on their own server has none of these limits.
 | --- | --- | --- |
 | One file | Up to 10 MB | Administrator |
 | A photo of a person, or your own | JPEG, PNG or WebP, up to 5 MB | Fixed |
-| A photo added to an image field | Scaled down to 2560 pixels on its longest side and saved as WebP | Administrator |
+| A photo added to an image field | Kept as uploaded. An administrator can have it scaled down to a set size and saved as WebP | Administrator |
 | A file detached from its record | Kept 30 days before it is removed | Administrator |
 
 ## Reminders and notifications

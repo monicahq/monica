@@ -23,6 +23,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
@@ -254,11 +255,12 @@ class CreateFileTest extends TestCase
     }
 
     #[Test]
-    public function it_keeps_a_photo_as_it_was_when_the_limit_is_zero(): void
+    #[DataProvider('unsetLimits')]
+    public function it_keeps_a_photo_as_it_was_when_no_limit_is_set(mixed $limit): void
     {
         Queue::fake();
         Storage::fake('local');
-        config(['monica.photo_max_side_in_pixels' => 0]);
+        config(['monica.photo_max_side_in_pixels' => $limit]);
 
         $upload = UploadedFile::fake()->image('desk.jpg', 1500, 1000);
         $original = (string) file_get_contents($upload->getRealPath());
@@ -266,7 +268,34 @@ class CreateFileTest extends TestCase
         $file = new CreateFile(user: User::factory()->create(), upload: $upload, shrinkPhoto: true)->execute();
 
         $this->assertSame($original, Storage::disk('local')->get($file->path));
+        $this->assertSame(hash('sha256', $original), $file->checksum);
+        $this->assertSame(strlen($original), $file->size_in_bytes);
+        $this->assertSame('desk.jpg', $file->original_name);
         $this->assertSame('image/jpeg', $file->mime_type);
+    }
+
+    /** @return array<string, array{mixed}> */
+    public static function unsetLimits(): array
+    {
+        return ['zero' => [0], 'empty' => [''], 'unset' => [null]];
+    }
+
+    #[Test]
+    public function it_keeps_a_large_photo_as_it_was_on_an_instance_that_sets_nothing(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $this->assertSame(0, config('monica.photo_max_side_in_pixels'));
+
+        $upload = UploadedFile::fake()->image('desk.jpg', 3000, 2000);
+        $original = (string) file_get_contents($upload->getRealPath());
+
+        $file = new CreateFile(user: User::factory()->create(), upload: $upload, shrinkPhoto: true)->execute();
+
+        $this->assertSame($original, Storage::disk('local')->get($file->path));
+        $this->assertSame('image/jpeg', $file->mime_type);
+        $this->assertSame(3000, $file->width);
     }
 
     #[Test]

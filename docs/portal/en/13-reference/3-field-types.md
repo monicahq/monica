@@ -31,7 +31,7 @@ Every kind of field you can add to a template, by the name the builder shows. @d
 | **Recurring date** | A day that comes back every year, such as a birthday | The year may be unknown. Can drive a reminder |
 | **Record relation** | A pointer to another record, such as a pet’s caregiver | You choose what kind of record it may point at |
 | **File** | Any upload, limited to the file types you accept | Counts toward storage |
-| **Image** | An upload shown as an image on the record. A JPEG, PNG or WebP photo larger than 2560 pixels on its longest side is scaled down to that size and saved as WebP, without its EXIF data | Counts toward storage |
+| **Image** | An upload shown as an image on the record. It is kept as uploaded, unless whoever runs your Monica has set a size: a JPEG, PNG or WebP photo larger than that is then scaled down to it and saved as WebP, without its EXIF data | Counts toward storage |
 | **Profile photo** | The single photo shown at the top of the record | Counts toward storage |
 
 ## Fields that group or lay out
