@@ -12,7 +12,9 @@ namespace App\Models;
 use Carbon\CarbonImmutable;
 use Database\Factories\ShareLinkVisitFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
@@ -32,6 +34,12 @@ use Override;
  * created, so what is kept is coarse: roughly when, roughly from where, and
  * whether a password had to be given. A failed attempt is written down too,
  * since it is the only signal the owner has that a link may have leaked.
+ *
+ * The address and the browser are personal data about somebody who never
+ * agreed to anything. An instance that sets
+ * `monica.share_link_visit_retention_in_days` has the visits older than that
+ * pruned by the daily `model:prune`. Without it every visit is kept. The count
+ * of openings is a column of the link, which the pruning never touches.
  *
  * @property int $id
  * @property int $account_id
@@ -61,6 +69,8 @@ class ShareLinkVisit extends Model
 {
     /** @use HasFactory<ShareLinkVisitFactory> */
     use HasFactory;
+
+    use MassPrunable;
 
     /**
      * How much of the browser announcement is kept. Anything longer than this
@@ -102,5 +112,21 @@ class ShareLinkVisit extends Model
     public function shareLink(): BelongsTo
     {
         return $this->belongsTo(ShareLink::class);
+    }
+
+    /**
+     * The visits old enough to be removed under the retention policy.
+     *
+     * @return Builder<static>
+     */
+    public function prunable(): Builder
+    {
+        $days = (int) config('monica.share_link_visit_retention_in_days');
+
+        if ($days < 1) {
+            return static::query()->whereRaw('1 = 0');
+        }
+
+        return static::query()->where('viewed_at', '<', now()->subDays($days));
     }
 }
