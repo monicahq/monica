@@ -1585,6 +1585,41 @@ class SetFieldValuesTest extends TestCase
     }
 
     #[Test]
+    public function it_shrinks_a_photo_but_not_a_document(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        config(['monica.photo_max_side_in_pixels' => 500]);
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $photo = $this->fieldOn($contact, ['key' => 'photo', 'type' => FieldTypeEnum::Image]);
+        $scan = $this->fieldOn($contact, ['key' => 'scan', 'type' => FieldTypeEnum::File]);
+        $upload = UploadedFile::fake()->image('desk.jpg', 1500, 1000);
+        $original = (string) file_get_contents($upload->getRealPath());
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($photo),
+            values: [$photo->id => $upload],
+        )->execute();
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($scan),
+            values: [$scan->id => UploadedFile::fake()->createWithContent('desk.jpg', $original)],
+        )->execute();
+
+        $shrunk = File::query()->where('mime_type', 'image/webp')->sole();
+        $kept = File::query()->where('mime_type', 'image/jpeg')->sole();
+
+        $this->assertSame(500, $shrunk->width);
+        $this->assertSame($original, Storage::disk('local')->get($kept->path));
+    }
+
+    #[Test]
     public function it_leaves_a_file_alone_when_nothing_was_uploaded_over_it(): void
     {
         Queue::fake();

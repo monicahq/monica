@@ -322,6 +322,23 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | The longest side of a photo
+    |--------------------------------------------------------------------------
+    |
+    | How many pixels the longest side of a photo may have once it is stored.
+    | A JPEG, PNG or WebP photo is scaled down to fit, never up, and written as
+    | WebP without its EXIF data, such as the place where it was taken. It is
+    | kept as it was uploaded when that would not make it smaller, when it is
+    | animated, or when it is another format. Documents are never touched.
+    |
+    | Set it to 0 to keep every photo exactly as it was uploaded.
+    |
+    */
+
+    'photo_max_side_in_pixels' => (int) env('MONICA_PHOTO_MAX_SIDE_IN_PIXELS', 2560),
+
+    /*
+    |--------------------------------------------------------------------------
     | What this instance is, and which release it runs
     |--------------------------------------------------------------------------
     |

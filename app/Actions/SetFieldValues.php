@@ -402,6 +402,7 @@ class SetFieldValues
             user: $this->user,
             upload: $given,
             vault: $this->record->vault,
+            shrinkPhoto: $field->type === FieldTypeEnum::Image,
         )->execute();
 
         new SetFieldValue(

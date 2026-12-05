@@ -158,6 +158,114 @@ class CreateFileTest extends TestCase
     }
 
     #[Test]
+    public function it_shrinks_a_large_photo_into_a_smaller_webp(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        config(['monica.photo_max_side_in_pixels' => 500]);
+
+        $user = User::factory()->create();
+        $upload = UploadedFile::fake()->image('desk.jpg', 1500, 1000);
+        $original = (string) file_get_contents($upload->getRealPath());
+
+        $file = new CreateFile(user: $user, upload: $upload, shrinkPhoto: true)->execute();
+
+        $stored = Storage::disk('local')->get($file->path);
+        $size = getimagesizefromstring($stored);
+
+        $this->assertSame('image/webp', $file->mime_type);
+        $this->assertSame('desk.webp', $file->original_name);
+        $this->assertSame(IMAGETYPE_WEBP, $size[2]);
+        $this->assertSame(500, $size[0]);
+        $this->assertSame(500, $file->width);
+        $this->assertSame($size[1], $file->height);
+        $this->assertLessThan(strlen($original), strlen($stored));
+        $this->assertSame(strlen($stored), $file->size_in_bytes);
+        $this->assertSame(hash('sha256', $stored), $file->checksum);
+        $this->assertSame(strlen($stored), $user->account->fresh()->storage_used_in_bytes);
+    }
+
+    #[Test]
+    public function it_never_makes_a_photo_larger(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $image = imagecreatetruecolor(200, 200);
+
+        for ($x = 0; $x < 200; $x++) {
+            for ($y = 0; $y < 200; $y++) {
+                imagesetpixel($image, $x, $y, (int) imagecolorallocate($image, $x, $y, ($x * $y) % 256));
+            }
+        }
+
+        // A WebP saved at the lowest quality is smaller than anything saved again at a better one.
+        ob_start();
+        imagewebp($image, null, 1);
+        $original = (string) ob_get_clean();
+
+        $file = new CreateFile(
+            user: User::factory()->create(),
+            upload: UploadedFile::fake()->createWithContent('gradient.webp', $original),
+            shrinkPhoto: true,
+        )->execute();
+
+        $this->assertSame($original, Storage::disk('local')->get($file->path));
+        $this->assertSame('gradient.webp', $file->original_name);
+        $this->assertSame(strlen($original), $file->size_in_bytes);
+    }
+
+    #[Test]
+    public function it_keeps_the_bytes_of_anything_that_is_not_a_photo(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        config(['monica.photo_max_side_in_pixels' => 500]);
+
+        $upload = UploadedFile::fake()->image('desk.jpg', 1500, 1000);
+        $original = (string) file_get_contents($upload->getRealPath());
+
+        $file = new CreateFile(user: User::factory()->create(), upload: $upload)->execute();
+
+        $this->assertSame($original, Storage::disk('local')->get($file->path));
+        $this->assertSame('image/jpeg', $file->mime_type);
+        $this->assertSame(1500, $file->width);
+    }
+
+    #[Test]
+    public function it_keeps_a_photo_as_it_was_when_the_limit_is_zero(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        config(['monica.photo_max_side_in_pixels' => 0]);
+
+        $upload = UploadedFile::fake()->image('desk.jpg', 1500, 1000);
+        $original = (string) file_get_contents($upload->getRealPath());
+
+        $file = new CreateFile(user: User::factory()->create(), upload: $upload, shrinkPhoto: true)->execute();
+
+        $this->assertSame($original, Storage::disk('local')->get($file->path));
+        $this->assertSame('image/jpeg', $file->mime_type);
+    }
+
+    #[Test]
+    public function it_keeps_a_gif_as_it_was(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        config(['monica.photo_max_side_in_pixels' => 500]);
+
+        $upload = UploadedFile::fake()->image('dance.gif', 1200, 800);
+        $original = (string) file_get_contents($upload->getRealPath());
+
+        $file = new CreateFile(user: User::factory()->create(), upload: $upload, shrinkPhoto: true)->execute();
+
+        $this->assertSame($original, Storage::disk('local')->get($file->path));
+        $this->assertSame('image/gif', $file->mime_type);
+        $this->assertSame(1200, $file->width);
+    }
+
+    #[Test]
     public function it_refuses_a_file_the_account_has_no_room_for(): void
     {
         Queue::fake();

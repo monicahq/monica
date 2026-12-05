@@ -19,11 +19,16 @@ use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Image;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Throwable;
 
 /**
  * Put an uploaded file where it belongs and write down that it is there.
+ *
+ * A photo, which the caller says by passing `shrinkPhoto`, is first scaled down and written as WebP,
+ * unless that would not make it smaller. The checksum and the size describe the bytes that are kept.
  */
 class CreateFile
 {
@@ -35,6 +40,7 @@ class CreateFile
         private readonly User $user,
         private readonly UploadedFile $upload,
         private readonly ?Vault $vault = null,
+        private readonly bool $shrinkPhoto = false,
     ) {}
 
     public function execute(): File
@@ -59,12 +65,19 @@ class CreateFile
         $directory = File::directoryFor($this->user->account_id, $this->vault?->id);
         $name = Str::uuid()->toString();
 
-        $this->path = $this->upload->storeAs($directory, $name, ['disk' => $disk]);
+        $shrunk = $this->shrinkPhoto ? $this->shrunk() : null;
 
-        $size = (int) $this->upload->getSize();
-        $dimensions = $this->dimensions();
+        if ($shrunk === null) {
+            $this->path = $this->upload->storeAs($directory, $name, ['disk' => $disk]);
+        } else {
+            $this->path = "{$directory}/{$name}";
+            Storage::disk($disk)->put($this->path, $shrunk);
+        }
 
-        DB::transaction(function () use ($disk, $size, $dimensions): void {
+        $size = $shrunk === null ? (int) $this->upload->getSize() : strlen($shrunk);
+        $dimensions = $this->dimensions($shrunk);
+
+        DB::transaction(function () use ($disk, $size, $dimensions, $shrunk): void {
             DB::afterRollBack(fn (): bool => Storage::disk($disk)->delete($this->path));
 
             $account = Account::query()->lockForUpdate()->findOrFail($this->user->account_id);
@@ -78,10 +91,12 @@ class CreateFile
                 'vault_id' => $this->vault?->id,
                 'disk' => $disk,
                 'path' => $this->path,
-                'original_name' => $this->upload->getClientOriginalName(),
-                'mime_type' => (string) $this->upload->getMimeType(),
+                'original_name' => $shrunk === null
+                    ? $this->upload->getClientOriginalName()
+                    : pathinfo($this->upload->getClientOriginalName(), PATHINFO_FILENAME).'.webp',
+                'mime_type' => $shrunk === null ? (string) $this->upload->getMimeType() : 'image/webp',
                 'size_in_bytes' => $size,
-                'checksum' => (string) hash_file('sha256', $this->upload->getRealPath()),
+                'checksum' => $shrunk === null ? (string) hash_file('sha256', (string) $this->upload->getRealPath()) : hash('sha256', $shrunk),
                 'width' => $dimensions[0],
                 'height' => $dimensions[1],
                 'variants' => null,
@@ -94,14 +109,66 @@ class CreateFile
         });
     }
 
-    /** @return array{0: int|null, 1: int|null} */
-    private function dimensions(): array
+    /**
+     * The photo scaled down to the configured side and written as WebP, or null to keep the upload as it
+     * is: shrinking is off, the format is not JPEG, PNG or WebP, the image is too large to decode
+     * safely, it cannot be decoded, or the result is not smaller. Re-encoding drops the EXIF data.
+     */
+    private function shrunk(): ?string
     {
-        if (! str_starts_with((string) $this->upload->getMimeType(), 'image/')) {
+        $limit = (int) config('monica.photo_max_side_in_pixels');
+        $path = (string) $this->upload->getRealPath();
+        $size = @getimagesize($path);
+
+        if ($limit < 1 || $size === false || ! in_array($size[2], [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_WEBP], true)) {
+            return null;
+        }
+
+        if (max($size[0], $size[1]) > ResizeImage::MAX_SIDE_IN_PIXELS) {
+            return null;
+        }
+
+        // GD holds the decoded photo and its scaled copy at four bytes a pixel, and encoding the WebP about doubles
+        // that at its peak. Running out of memory would kill the upload, so a photo that may not fit is kept as it is.
+        $memory = ini_parse_quantity((string) ini_get('memory_limit'));
+        $pixels = $size[0] * $size[1];
+        $scaled = $pixels * min(1, $limit / max($size[0], $size[1])) ** 2;
+
+        if ($memory > 0 && $memory - memory_get_usage() < ($pixels + $scaled) * 8 + 2 * (int) $this->upload->getSize()) {
+            return null;
+        }
+
+        $original = (string) file_get_contents($path);
+
+        // GD keeps the first frame only, so an animated PNG or WebP is kept as it is.
+        if ($size[2] !== IMAGETYPE_JPEG && (str_contains($original, 'acTL') || str_contains($original, 'ANIM'))) {
+            return null;
+        }
+
+        try {
+            $webp = Image::fromBytes($original)
+                ->orient()
+                ->scale($limit, $limit)
+                ->toWebp()
+                ->quality(ResizeImage::QUALITY)
+                ->toBytes();
+        } catch (Throwable) {
+            return null;
+        }
+
+        return strlen($webp) < strlen($original) ? $webp : null;
+    }
+
+    /** @return array{0: int|null, 1: int|null} */
+    private function dimensions(?string $shrunk): array
+    {
+        if ($shrunk === null && ! str_starts_with((string) $this->upload->getMimeType(), 'image/')) {
             return [null, null];
         }
 
-        $size = @getimagesize((string) $this->upload->getRealPath());
+        $size = $shrunk === null
+            ? @getimagesize((string) $this->upload->getRealPath())
+            : @getimagesizefromstring($shrunk);
 
         return $size === false ? [null, null] : [$size[0], $size[1]];
     }
