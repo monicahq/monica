@@ -4,7 +4,7 @@ title: Configuration reference
 description: Look up every setting an instance reads from its environment, with its default, what it does, and whether the admin space can change it.
 slug: configuration-reference
 section: run-your-own-instance
-last_updated: 2026-12-04
+last_updated: 2026-12-06
 ---
 
 # Configuration reference
@@ -172,7 +172,6 @@ The `ses` mailer uses the `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` and `AWS_
 | Setting | Default | What it does | Admin space |
 | --- | --- | --- | --- |
 | `MONICA_REGISTRATION_ENABLED` | `true` | Whether somebody may create an account. People who already have one are not affected. | Yes |
-| `MONICA_PREVIEW_LIST_ENABLED` | `false` | Whether a visitor may leave an email address to wait for an account while registration is closed. | Yes |
 | `MONICA_MAGIC_LINK_ENABLED` | `true` | Whether somebody may sign in with a link emailed to them. | Yes |
 | `MONICA_MAGIC_LINK_DURATION_MINUTES` | `5` | How long a sign in link works. | Yes |
 | `MONICA_REMEMBER_DURATION_DAYS` | `400` | How long somebody who ticks “remember me” stays signed in. | Yes |

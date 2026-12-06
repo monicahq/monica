@@ -43,7 +43,7 @@
 - [x] T015 [P] [US3] Write `admin.accounts`: storage limit, lifetime access, deactivation and reactivation, deletion with its warning before the step (research finding 8), in 14/14-manage-accounts.md
 - [x] T016 [P] [US3] Write `admin.moderation` in 14/15-moderation.md
 - [x] T017 [P] [US3] Write `admin.flags` with the Flags screen, `monica:switch-flag` and `monica:list-flags`, in 14/19-flags.md
-- [x] T018 [P] [US3] Write `admin.other-areas`: support requests, assistant feedback, comments on What's new, the preview list and the billing status, hosted only ones named as such, in 14/21-other-admin-areas.md
+- [x] T018 [P] [US3] Write `admin.other-areas`: support requests, assistant feedback, comments on What's new and the billing status, hosted only ones named as such, in 14/21-other-admin-areas.md
 - [ ] T019 [US3] Compare the pages of T008 and T013 to T018 with routes/administrator.php and confirm no task of the admin space is left out (SC-006)
 
 ## Phase 6: User Story 4, install on a server without containers (P2)

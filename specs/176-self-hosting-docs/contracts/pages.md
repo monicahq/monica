@@ -44,7 +44,7 @@ a second Save, an index rebuild, notes and status moves.
 
 - `admin.flags`: the Flags screen and `monica:switch-flag`, `monica:list-flags`.
 - `hosting.search`: choosing a search engine, the admin screen and `monica:rebuild-search-index`.
-- `admin.other-areas`: support, assistant feedback, What's new comments, the preview list and billing.
+- `admin.other-areas`: support, assistant feedback, What's new comments and billing.
 - Granting and removing administrators goes in `admin.first-administrator`. The administrator log goes
   in `admin.overview`.
 

@@ -4,7 +4,7 @@ title: Run your own instance
 description: Learn what an instance of Monica is made of, what changes when you run your own, and which page to read for each job.
 slug: run-your-own-instance
 section: run-your-own-instance
-last_updated: 2026-12-05
+last_updated: 2026-12-06
 ---
 
 # Run your own instance
@@ -59,7 +59,7 @@ Monica is published under the GNU Affero General Public License, version 3 or la
 6. @doc(admin.accounts). Storage, access, deactivation and deletion.
 7. @doc(admin.moderation). Review what people submit to the marketplace.
 8. @doc(admin.flags). Decide who sees a capability that is still being built.
-9. @doc(admin.other-areas). Support requests, agent reports, changelog feedback, the waiting list and billing.
+9. @doc(admin.other-areas). Support requests, agent reports, changelog feedback and billing.
 
 :::note
 This section is still being written. It does not yet cover email, file storage, sign in options, search, backups, upgrades and monitoring.

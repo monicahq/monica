@@ -1,15 +1,15 @@
 ---
 id: admin.other-areas
 title: Other areas of the admin space
-description: Look up what the support, agent reports, changelog feedback, waiting list and billing areas are for, what switches each one on, and what you can do there.
+description: Look up what the support, agent reports, changelog feedback and billing areas are for, what switches each one on, and what you can do there.
 slug: other-admin-areas
 section: run-your-own-instance
-last_updated: 2026-12-05
+last_updated: 2026-12-06
 ---
 
 # Other areas of the admin space
 
-Five areas of the admin space matter only on some instances. For each one, this page says what it is for, what switches it on and what you can do there.
+Four areas of the admin space matter only on some instances. For each one, this page says what it is for, what switches it on and what you can do there.
 
 *For administrators of an instance.*
 
@@ -54,22 +54,6 @@ Five areas of the admin space matter only on some instances. For each one, this 
 - **Reply.** A reply to a public comment is shown under it for everyone, signed with your name and an **Administrator** badge. A reply to a private comment is emailed to its author, and nobody else sees it. Replying also marks the comment as reviewed.
 - **Hide.** **Hide from What’s new** takes a public comment off the page for everybody but its author. **Show it again** puts it back. Hiding a comment also marks it as reviewed. A private comment cannot be hidden, since nobody else sees it.
 - **Read the votes.** **Votes** lists the changes published in the last 30 days with how many people like or dislike each one.
-
-## Waiting list
-
-**For:** letting people in one at a time while registration is closed. A visitor leaves an email address, and you decide when that address may create an account.
-
-**Switched on by:** `MONICA_PREVIEW_LIST_ENABLED=true`, off by default, or the same setting under **Signing in** in **Instance settings**. It does something only while registration is closed: the address of the instance then shows a card that takes an email address. While registration is open it does nothing. The area itself is always shown, and entries already on the list can still be admitted while the waiting list is off. It serves any instance that keeps registration closed.
-
-**What you can do:**
-
-- **Admit one person.** Choose **Admit** next to an address such as `rachel.green@fortunata.example`. Monica emails a link, with a button named **Create my account**, that lets that person and nobody else create an account. The link works once, for 14 days. **Admit again** sends a new link, which replaces the earlier one.
-- **Admit the oldest.** Under **Admit the oldest**, enter **How many** (up to 100 at a time) and choose **Admit them**. The oldest waiting addresses are admitted first, and an address that already holds an account is skipped.
-- **Remove an entry.** Choose **Remove**.
-
-:::warning
-Removing an entry also ends the link already sent to that address. No account is touched.
-:::
 
 ## Billing
 
