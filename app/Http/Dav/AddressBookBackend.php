@@ -372,7 +372,7 @@ class AddressBookBackend implements BackendInterface, SyncSupport
             $known[$property] = array_values(array_unique([...$known[$property] ?? [], ...$comparables]));
         }
 
-        if ($known === $contact->vcard_owned_values) {
+        if ($known === ($contact->vcard_owned_values ?? [])) {
             return;
         }
 
