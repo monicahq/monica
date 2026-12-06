@@ -16,6 +16,7 @@ use App\Actions\WriteGroupCard;
 use App\Enums\ContactGroupingEnum;
 use App\Exceptions\VaultHasNoContactDefault;
 use App\Helpers\FlagState;
+use App\Helpers\VCardFieldMatching;
 use App\Models\Contact;
 use App\Models\Group;
 use App\Models\User;
@@ -23,6 +24,7 @@ use App\Models\Vault;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Override;
@@ -356,9 +358,33 @@ class AddressBookBackend implements BackendInterface, SyncSupport
         if ($withCard) {
             $row['carddata'] = new VCardMerger($this->reachesSensitiveFields, preloaded: true)->merge($contact);
             $row['size'] = strlen($row['carddata']);
+            $this->recordServedValues($contact);
         }
 
         return $row;
+    }
+
+    /**
+     * Remember every owned value this card read could have carried, without touching the
+     * record's timestamp: the timestamp is the card's version, and a read is not a new version.
+     */
+    private function recordServedValues(Contact $contact): void
+    {
+        $served = new VCardFieldMatching($contact, preloaded: true)->heldComparables($contact->fieldValues);
+        $known = $contact->vcard_owned_values ?? [];
+
+        foreach ($served as $property => $comparables) {
+            $known[$property] = array_values(array_unique([...$known[$property] ?? [], ...$comparables]));
+        }
+
+        if ($known === ($contact->vcard_owned_values ?? [])) {
+            return;
+        }
+
+        DB::table('contacts')
+            ->where('id', $contact->id)
+            ->update(['vcard_owned_values' => json_encode($known, JSON_THROW_ON_ERROR)]);
+        $contact->vcard_owned_values = $known;
     }
 
     private function etagOf(Contact $contact): string
