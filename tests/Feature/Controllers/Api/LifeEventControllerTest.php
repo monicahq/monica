@@ -26,7 +26,9 @@ use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -347,7 +349,7 @@ class LifeEventControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_refuses_a_value_for_a_file_field(): void
+    public function it_refuses_a_value_for_a_file_field_that_is_not_a_file(): void
     {
         [$user, $vault, $jim] = $this->office();
         $party = $this->lifeEventTypeAsking($user, 'Party', ['Invitation' => FieldTypeEnum::File]);
@@ -361,6 +363,78 @@ class LifeEventControllerTest extends TestCase
             'participants' => [$jim->uuid],
             'fields' => [$invitation->id => 'invitation.pdf'],
         ])->assertUnprocessable()->assertJsonValidationErrors(["fields.{$invitation->id}"]);
+    }
+
+    #[Test]
+    public function it_records_a_life_event_with_a_file_sent_as_multipart(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        [$user, $vault, $jim] = $this->office();
+        $party = $this->lifeEventTypeAsking($user, 'Party', ['Invitation' => FieldTypeEnum::File]);
+        $invitation = $party->structure->publishedVersion->inputFields()->firstOrFail();
+
+        Sanctum::actingAs($user);
+
+        $response = $this->post("/api/v1/vaults/{$vault->uuid}/life-events", [
+            'life_event_type' => $party->uuid,
+            'happened_on' => '2026-10-09',
+            'participants' => [$jim->uuid],
+            'fields' => [$invitation->id => UploadedFile::fake()->create('invitation.pdf', 4, 'application/pdf')],
+        ], ['Accept' => 'application/json']);
+
+        $lifeEvent = LifeEvent::query()->sole();
+        $file = FieldValue::query()->where('field_id', $invitation->id)->sole()->file;
+
+        $response->assertCreated();
+        $response->assertJsonPath('data.attributes.fields.0.file.name', 'invitation.pdf');
+        $response->assertJsonPath('data.attributes.fields.0.file.content', route('api.v1.lifeEvents.files.content.show', [$vault, $lifeEvent, $file->uuid]));
+    }
+
+    #[Test]
+    public function it_keeps_a_required_file_left_out_of_an_update_sent_as_a_post_that_declares_a_put(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        [$user, $vault, $jim] = $this->office();
+        $party = $this->lifeEventTypeAsking($user, 'Party', ['Invitation' => FieldTypeEnum::File, 'Theme' => FieldTypeEnum::Text]);
+        [$invitation, $theme] = $party->structure->publishedVersion->inputFields()->sortBy('position')->values()->all();
+        Field::query()->whereKey($invitation->id)->update(['is_required' => true]);
+        $lifeEvent = $this->recorded($user, $vault, $jim, $party, [$invitation->id => UploadedFile::fake()->create('invitation.pdf', 4, 'application/pdf')]);
+
+        Sanctum::actingAs($user);
+
+        $this->post("/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}", [
+            '_method' => 'PUT',
+            'title' => 'Dinner party',
+            'fields' => [$theme->id => 'Snip snap'],
+        ], ['Accept' => 'application/json'])->assertOk();
+
+        $this->assertDatabaseHas('life_events', ['id' => $lifeEvent->id, 'title' => 'Dinner party']);
+        $this->assertDatabaseHas('field_values', ['field_id' => $invitation->id, 'valuable_id' => $lifeEvent->id]);
+    }
+
+    #[Test]
+    public function it_removes_a_file_sent_empty_in_an_update(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        [$user, $vault, $jim] = $this->office();
+        $party = $this->lifeEventTypeAsking($user, 'Party', ['Invitation' => FieldTypeEnum::File]);
+        $invitation = $party->structure->publishedVersion->inputFields()->firstOrFail();
+        $lifeEvent = $this->recorded($user, $vault, $jim, $party, [$invitation->id => UploadedFile::fake()->create('invitation.pdf', 4, 'application/pdf')]);
+
+        Sanctum::actingAs($user);
+
+        $this->post("/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}", [
+            '_method' => 'PUT',
+            'fields' => [$invitation->id => ''],
+        ], ['Accept' => 'application/json'])->assertOk();
+
+        $this->assertDatabaseMissing('field_values', ['field_id' => $invitation->id, 'valuable_id' => $lifeEvent->id]);
     }
 
     #[Test]

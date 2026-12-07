@@ -107,6 +107,7 @@ class LifeEventResource extends JsonResource
                         'row' => $value->field_value_row_id,
                         'value' => $value->field->is_sensitive && ! $this->withSensitive ? null : $formatter->format($value),
                         'is_hidden' => $value->field->is_sensitive && ! $this->withSensitive,
+                        'file' => $value->field->is_sensitive && ! $this->withSensitive ? null : $this->file($value),
                     ])
                     ->values()
                     ->all(),
@@ -119,6 +120,25 @@ class LifeEventResource extends JsonResource
                 'self' => route('api.v1.lifeEvents.show', [$this->vault, $this->resource]),
                 'web' => $this->webLocation(),
             ],
+        ];
+    }
+
+    /** @return array{id: string, name: string, url: string, mime_type: string, size: int, content: string}|null */
+    private function file(FieldValue $value): ?array
+    {
+        $file = $value->file;
+
+        if ($file === null || ! $value->field->type->holdsAFile()) {
+            return null;
+        }
+
+        return [
+            'id' => $file->uuid,
+            'name' => $file->original_name,
+            'url' => route('files.show', ['vault' => $this->vault, 'file' => $file]),
+            'mime_type' => $file->mime_type,
+            'size' => $file->size_in_bytes,
+            'content' => route('api.v1.lifeEvents.files.content.show', [$this->vault, $this->resource, $file->uuid]),
         ];
     }
 

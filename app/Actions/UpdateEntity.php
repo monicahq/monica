@@ -34,6 +34,7 @@ class UpdateEntity
      * @param  array<int, array<string, mixed>>  $reminders  what was asked of each date, keyed by field id
      * @param  array<int, int>  $keptReminderFieldIds  the dates whose reminder is left exactly as it is, because the caller said nothing about it
      * @param  array<int, int>  $keptFieldIds  the fields to leave exactly as they are, such as those an API call left out
+     * @param  bool  $removesAFileSentEmpty  whether a file field sent empty loses its file, as the API asks
      */
     public function __construct(
         private readonly User $user,
@@ -48,6 +49,7 @@ class UpdateEntity
         private readonly array $reminders = [],
         private readonly array $keptReminderFieldIds = [],
         private readonly array $keptFieldIds = [],
+        private readonly bool $removesAFileSentEmpty = false,
     ) {}
 
     public function execute(): Entity
@@ -72,6 +74,7 @@ class UpdateEntity
                     reminders: $this->reminders,
                     keptReminderFieldIds: $this->keptReminderFieldIds,
                     keptFieldIds: $this->keptFieldIds,
+                    removesAFileSentEmpty: $this->removesAFileSentEmpty,
                 )->execute();
             }
         });

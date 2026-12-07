@@ -40,6 +40,7 @@ class UpdateLifeEvent
      * @param  array<int, mixed>|null  $values  the custom field values, keyed by field id, uploads included; null leaves every value as it is
      * @param  array<int, int>  $removedFieldIds  the file fields somebody removed, whose file goes with them
      * @param  array<int, int>  $keptFieldIds  the fields whose value stays as it is whatever $values says, such as the sensitive ones the caller cannot see
+     * @param  bool  $removesAFileSentEmpty  whether a file field sent empty loses its file and one left out keeps it, as the API asks
      */
     public function __construct(
         private readonly User $user,
@@ -57,6 +58,7 @@ class UpdateLifeEvent
         private readonly ?array $values = [],
         private readonly array $removedFieldIds = [],
         private readonly array $keptFieldIds = [],
+        private readonly bool $removesAFileSentEmpty = false,
     ) {}
 
     public function execute(): LifeEvent
@@ -98,6 +100,7 @@ class UpdateLifeEvent
                         section: $section,
                         values: $this->values ?? [],
                         keptFieldIds: $changesType ? [] : $this->keptFieldIds,
+                        removesAFileSentEmpty: ! $changesType && $this->removesAFileSentEmpty,
                     )->execute();
                 }
             }

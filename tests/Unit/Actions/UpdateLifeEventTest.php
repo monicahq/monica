@@ -232,6 +232,22 @@ class UpdateLifeEventTest extends TestCase
     }
 
     #[Test]
+    public function it_lets_a_file_sent_empty_go_when_asked(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        [$user, $vault, $jim] = $this->office();
+        $party = $this->lifeEventTypeAsking($user, 'Party', ['Invitation' => FieldTypeEnum::File]);
+        $invitation = $party->structure->publishedVersion->inputFields()->firstOrFail();
+        $lifeEvent = $this->record($user, $vault, $jim, $party, values: [$invitation->id => UploadedFile::fake()->create('invitation.pdf', 4, 'application/pdf')]);
+
+        $this->update($user, $vault, $jim, $lifeEvent, $party, '2026-07-03', values: [$invitation->id => null], removesAFileSentEmpty: true);
+
+        $this->assertDatabaseMissing('field_values', ['valuable_id' => $lifeEvent->id, 'field_id' => $invitation->id]);
+    }
+
+    #[Test]
     public function it_keeps_a_type_that_was_switched_off_since(): void
     {
         Queue::fake();
@@ -330,7 +346,7 @@ class UpdateLifeEventTest extends TestCase
      * @param  array<int, int>  $removedFieldIds
      * @param  array<int, int>  $keptFieldIds
      */
-    private function update(User $user, Vault $vault, Contact $contact, LifeEvent $lifeEvent, LifeEventType $type, string $on, ?string $title = null, array $participants = [], ?array $values = [], array $removedFieldIds = [], array $keptFieldIds = [], bool $userWasThere = true): LifeEvent
+    private function update(User $user, Vault $vault, Contact $contact, LifeEvent $lifeEvent, LifeEventType $type, string $on, ?string $title = null, array $participants = [], ?array $values = [], array $removedFieldIds = [], array $keptFieldIds = [], bool $userWasThere = true, bool $removesAFileSentEmpty = false): LifeEvent
     {
         return new UpdateLifeEvent(
             user: $user,
@@ -345,6 +361,7 @@ class UpdateLifeEventTest extends TestCase
             values: $values,
             removedFieldIds: $removedFieldIds,
             keptFieldIds: $keptFieldIds,
+            removesAFileSentEmpty: $removesAFileSentEmpty,
         )->execute();
     }
 }

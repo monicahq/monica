@@ -65,6 +65,7 @@ use App\Http\Controllers\Api\ContactVCardController;
 use App\Http\Controllers\Api\CountryController;
 use App\Http\Controllers\Api\EmailSentController;
 use App\Http\Controllers\Api\EntityController;
+use App\Http\Controllers\Api\EntityFileContentController;
 use App\Http\Controllers\Api\EntityTypeActivationController;
 use App\Http\Controllers\Api\EntityTypeController;
 use App\Http\Controllers\Api\EntityTypePositionController;
@@ -92,6 +93,7 @@ use App\Http\Controllers\Api\LifeEventCategoryController;
 use App\Http\Controllers\Api\LifeEventCategoryPositionController;
 use App\Http\Controllers\Api\LifeEventCategoryTypeController;
 use App\Http\Controllers\Api\LifeEventController;
+use App\Http\Controllers\Api\LifeEventFileContentController;
 use App\Http\Controllers\Api\LifeEventRestorationController;
 use App\Http\Controllers\Api\LifeEventSliceController;
 use App\Http\Controllers\Api\LifeEventTypeActivationController;
@@ -300,6 +302,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/entities/{entity}', [EntityController::class, 'show'])->where('entity', '[0-9a-fA-F-]{36}')->name('entities.show');
         Route::put('vaults/{vault}/entities/{entity}', [EntityController::class, 'update'])->where('entity', '[0-9a-fA-F-]{36}')->name('entities.update');
         Route::delete('vaults/{vault}/entities/{entity}', [EntityController::class, 'destroy'])->where('entity', '[0-9a-fA-F-]{36}')->name('entities.destroy');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/entities/{entity}/files/{file}/content', [EntityFileContentController::class, 'show'])->middleware('flag:file-upload')->where(['entity' => '[0-9a-fA-F-]{36}', 'file' => '[0-9a-fA-F-]{36}'])->name('entities.files.content.show');
 
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/trash', [TrashController::class, 'index'])->name('trash');
         Route::delete('vaults/{vault}/trash', [TrashController::class, 'destroy'])->name('trash.empty');
@@ -576,6 +579,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::post('vaults/{vault}/life-events', [LifeEventController::class, 'create'])->name('lifeEvents.create');
         Route::put('vaults/{vault}/life-events/{lifeEvent}', [LifeEventController::class, 'update'])->where('lifeEvent', '[0-9a-fA-F-]{36}')->name('lifeEvents.update');
         Route::delete('vaults/{vault}/life-events/{lifeEvent}', [LifeEventController::class, 'destroy'])->where('lifeEvent', '[0-9a-fA-F-]{36}')->name('lifeEvents.destroy');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/life-events/{lifeEvent}/files/{file}/content', [LifeEventFileContentController::class, 'show'])->middleware('flag:file-upload')->where(['lifeEvent' => '[0-9a-fA-F-]{36}', 'file' => '[0-9a-fA-F-]{36}'])->name('lifeEvents.files.content.show');
         Route::put('vaults/{vault}/life-events/{lifeEvent}/restoration', [LifeEventRestorationController::class, 'update'])->where('lifeEvent', '[0-9a-fA-F-]{36}')->name('lifeEvents.restoration.update');
 
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/groups', [GroupController::class, 'index'])->middleware('flag:groups')->name('groups');
