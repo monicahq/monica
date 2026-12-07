@@ -387,6 +387,95 @@ class FieldInputTest extends TestCase
         $rendered->assertDontSee('value="0" disabled', escape: false);
     }
 
+    #[Test]
+    public function a_yearly_date_offers_a_month_and_a_day_for_when_the_year_is_unknown(): void
+    {
+        $field = Field::factory()->create(['type' => FieldTypeEnum::RecurringDate, 'label' => 'Birthday', 'help_text' => 'The day Dwight was born']);
+
+        $rendered = $this->render($field);
+
+        $rendered->assertSee('x-data="dateWithoutYear(', escape: false);
+        $rendered->assertSee('for="field-'.$field->id.'-month"', escape: false);
+        $rendered->assertSee('for="field-'.$field->id.'-day"', escape: false);
+        $rendered->assertSee('name="year_is_unknown['.$field->id.']"', escape: false);
+        $rendered->assertSeeInOrder(['Month', 'January', 'December', 'Day', '31']);
+        $rendered->assertDontSee('name="field-'.$field->id.'-month"', escape: false);
+        $rendered->assertSee('aria-describedby="field-'.$field->id.'-parts-help"', escape: false);
+    }
+
+    #[Test]
+    public function a_date_recorded_without_a_year_opens_on_its_month_and_day(): void
+    {
+        $field = Field::factory()->create(['type' => FieldTypeEnum::RecurringDate, 'label' => 'Birthday']);
+        $value = FieldValue::factory()->make([
+            'field_id' => $field->id,
+            'value_date' => FieldValue::PLACEHOLDER_YEAR.'-01-20',
+            'year_is_unknown' => true,
+        ]);
+
+        $rendered = $this->render($field, $value);
+
+        $rendered->assertSee('value="'.$this->leapYear().'-01-20"', escape: false);
+        $rendered->assertDontSee((string) FieldValue::PLACEHOLDER_YEAR);
+        $rendered->assertSee('<option value="1" selected>January</option>', escape: false);
+        $rendered->assertSee('<option value="20" selected', escape: false);
+    }
+
+    #[Test]
+    public function a_29_february_recorded_without_a_year_opens_on_a_date_that_exists(): void
+    {
+        $field = Field::factory()->create(['type' => FieldTypeEnum::RecurringDate]);
+        $value = FieldValue::factory()->make([
+            'field_id' => $field->id,
+            'value_date' => FieldValue::PLACEHOLDER_YEAR.'-02-29',
+            'year_is_unknown' => true,
+        ]);
+
+        $this->render($field, $value)->assertSee('value="'.$this->leapYear().'-02-29"', escape: false);
+    }
+
+    #[Test]
+    public function a_required_date_stops_asking_for_a_year_once_the_year_is_unknown(): void
+    {
+        $field = Field::factory()->create(['type' => FieldTypeEnum::RecurringDate, 'is_required' => true]);
+        $value = FieldValue::factory()->make([
+            'field_id' => $field->id,
+            'value_date' => FieldValue::PLACEHOLDER_YEAR.'-01-20',
+            'year_is_unknown' => true,
+        ]);
+        $known = FieldValue::factory()->make(['field_id' => $field->id, 'value_date' => '1966-01-20', 'year_is_unknown' => false]);
+
+        $this->assertStringNotContainsString(' required', $this->dateInputOf($this->render($field, $value)));
+        $this->assertStringContainsString(' required', $this->dateInputOf($this->render($field, $known)));
+    }
+
+    #[Test]
+    public function a_date_inside_a_repetition_asks_for_its_month_and_day_under_its_own_names(): void
+    {
+        $field = Field::factory()->create(['type' => FieldTypeEnum::RecurringDate]);
+
+        $rendered = $this->blade(
+            '<x-field-input :field="$field" id="field-9-0-'.$field->id.'" name="fields[9][0][values]['.$field->id.']" year-name="fields[9][0][unknown_year]['.$field->id.']" />',
+            ['field' => $field->fresh()],
+        );
+
+        $rendered->assertSee('id="field-9-0-'.$field->id.'-month"', escape: false);
+        $rendered->assertSee('id="field-9-0-'.$field->id.'-day"', escape: false);
+        $rendered->assertSee('name="fields[9][0][unknown_year]['.$field->id.']"', escape: false);
+    }
+
+    private function leapYear(): int
+    {
+        return now()->year - now()->year % 4;
+    }
+
+    private function dateInputOf(TestView $rendered): string
+    {
+        preg_match('/<input\s[^>]*type="date"[^>]*>/s', (string) $rendered, $matches);
+
+        return $matches[0];
+    }
+
     private function phoneNaming(ValueList $list): Field
     {
         return Field::factory()->create([
