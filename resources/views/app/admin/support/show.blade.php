@@ -46,7 +46,7 @@
         @endforeach
       </div>
 
-      @include('app.admin.support._composer', ['current' => $current, 'statusOptions' => $viewModel->statusOptions()])
+      @include('app.admin.support._composer', ['current' => $current, 'statusOptions' => $viewModel->statusOptions(), 'draft' => $viewModel->draft()])
     </section>
 
     <aside aria-label="{{ __('About this request') }}" class="flex min-w-0 flex-[1_1_20rem] flex-col gap-6">

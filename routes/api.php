@@ -18,6 +18,8 @@ use App\Http\Controllers\Api\Admin\AgentFeedbackStatusController as AdminAgentFe
 use App\Http\Controllers\Api\Admin\SupportIssueLinkController as AdminSupportIssueLinkController;
 use App\Http\Controllers\Api\Admin\SupportNoteController as AdminSupportNoteController;
 use App\Http\Controllers\Api\Admin\SupportReplyController as AdminSupportReplyController;
+use App\Http\Controllers\Api\Admin\SupportReplyDraftController as AdminSupportReplyDraftController;
+use App\Http\Controllers\Api\Admin\SupportReplyDraftSendController as AdminSupportReplyDraftSendController;
 use App\Http\Controllers\Api\Admin\SupportRequestController as AdminSupportRequestController;
 use App\Http\Controllers\Api\Admin\SupportStatusController as AdminSupportStatusController;
 use App\Http\Controllers\Api\AgentFeedbackController;
@@ -227,6 +229,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::match(['GET', 'QUERY'], 'admin/support-requests', [AdminSupportRequestController::class, 'index'])->name('admin.supportRequests');
             Route::match(['GET', 'QUERY'], 'admin/support-requests/{supportRequest}', [AdminSupportRequestController::class, 'show'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.show');
             Route::post('admin/support-requests/{supportRequest}/replies', [AdminSupportReplyController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.replies.create');
+            Route::put('admin/support-requests/{supportRequest}/draft', [AdminSupportReplyDraftController::class, 'update'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.draft.update');
+            Route::delete('admin/support-requests/{supportRequest}/draft', [AdminSupportReplyDraftController::class, 'destroy'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.draft.destroy');
+            Route::post('admin/support-requests/{supportRequest}/draft/send', [AdminSupportReplyDraftSendController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.draft.send.create');
             Route::post('admin/support-requests/{supportRequest}/notes', [AdminSupportNoteController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.notes.create');
             Route::put('admin/support-requests/{supportRequest}/status', [AdminSupportStatusController::class, 'update'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.status.update');
             Route::post('admin/support-requests/{supportRequest}/issue-links', [AdminSupportIssueLinkController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.issueLinks.create');

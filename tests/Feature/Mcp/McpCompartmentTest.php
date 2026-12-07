@@ -13,6 +13,7 @@ use App\Mcp\Servers\MonicaServer;
 use App\Mcp\Tools\AddSupportNote;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
 use App\Mcp\Tools\CreateContact;
+use App\Mcp\Tools\DiscardSupportReplyDraft;
 use App\Mcp\Tools\GetContact;
 use App\Mcp\Tools\GetSupportQueueRequest;
 use App\Mcp\Tools\LinkSupportIssue;
@@ -21,7 +22,9 @@ use App\Mcp\Tools\ListSupportQueue;
 use App\Mcp\Tools\ListTemplateVersions;
 use App\Mcp\Tools\ListVaults;
 use App\Mcp\Tools\RemoveTemplateSection;
+use App\Mcp\Tools\SaveSupportReplyDraft;
 use App\Mcp\Tools\SendSupportReply;
+use App\Mcp\Tools\SendSupportReplyDraft;
 use App\Mcp\Tools\SetContactFavourite;
 use App\Mcp\Tools\UnlinkSupportIssue;
 use App\Models\Contact;
@@ -190,7 +193,7 @@ class McpCompartmentTest extends TestCase
     public static function registeredTools(): array
     {
         $tools = new ReflectionClass(MonicaServer::class)->getDefaultProperties()['tools'];
-        $administration = [GetSupportQueueRequest::class, SendSupportReply::class, AddSupportNote::class, ChangeSupportRequestStatus::class, ListSupportQueue::class, LinkSupportIssue::class, UnlinkSupportIssue::class];
+        $administration = [GetSupportQueueRequest::class, SendSupportReply::class, AddSupportNote::class, ChangeSupportRequestStatus::class, ListSupportQueue::class, LinkSupportIssue::class, UnlinkSupportIssue::class, SaveSupportReplyDraft::class, SendSupportReplyDraft::class, DiscardSupportReplyDraft::class];
 
         return collect($tools)
             ->reject(fn (string $tool): bool => in_array($tool, $administration, true))

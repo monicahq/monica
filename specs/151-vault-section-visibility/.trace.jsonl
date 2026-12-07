@@ -1,0 +1,12 @@
+{"at":"2026-11-24T13:44:00.873Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":502,"in_bytes":25,"ms":32}
+{"at":"2026-11-24T13:44:29.312Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":643,"in_bytes":25,"ms":21}
+{"at":"2026-11-24T13:44:31.840Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":643,"in_bytes":21,"ms":22}
+{"at":"2026-11-24T13:46:52.503Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":790,"in_bytes":22,"ms":23}
+{"at":"2026-11-24T13:47:12.890Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":937,"in_bytes":25,"ms":21}
+{"at":"2026-11-24T13:47:17.517Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":937,"in_bytes":22,"ms":24}
+{"at":"2026-11-24T13:47:49.019Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":1097,"in_bytes":23,"ms":21}
+{"at":"2026-11-24T13:51:35.751Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":1245,"in_bytes":25,"ms":22}
+{"at":"2026-11-24T13:51:40.392Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":1245,"in_bytes":26,"ms":22}
+{"at":"2026-11-24T14:07:20.055Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":6497,"in_bytes":27,"ms":22}
+{"at":"2026-11-24T14:37:22.275Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":6497,"in_bytes":25,"ms":13}
+{"at":"2026-11-24T14:37:34.897Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/151-vault-section-visibility","files":[".spec-context.json"],"bytes":6497,"in_bytes":24,"ms":13}

@@ -24,6 +24,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Override;
 
 /**
@@ -64,6 +65,8 @@ use Override;
  * @property-read Collection<int, SupportStatusChange> $statusChanges
  * @property-read Collection<int, SupportIssueLink> $issueLinks
  * @property-read Collection<int, SupportIssueLink> $activeIssueLinks
+ * @property-read SupportReplyDraft|null $replyDraft
+ * @property bool|null $reply_draft_exists
  */
 #[RouteKey('uuid')]
 #[Fillable([
@@ -154,6 +157,16 @@ class SupportRequest extends Model
     public function activeIssueLinks(): HasMany
     {
         return $this->hasMany(SupportIssueLink::class)->whereNull('unlinked_at')->orderBy('created_at')->orderBy('id');
+    }
+
+    /**
+     * Get the reply administrators are preparing and have not sent yet.
+     *
+     * @return HasOne<SupportReplyDraft, $this>
+     */
+    public function replyDraft(): HasOne
+    {
+        return $this->hasOne(SupportReplyDraft::class);
     }
 
     /**

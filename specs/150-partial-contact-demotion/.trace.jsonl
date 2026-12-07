@@ -1,0 +1,12 @@
+{"at":"2026-11-23T13:59:14.539Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":502,"in_bytes":25,"ms":28}
+{"at":"2026-11-23T14:22:49.872Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":643,"in_bytes":25,"ms":21}
+{"at":"2026-11-23T14:22:52.860Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":643,"in_bytes":21,"ms":21}
+{"at":"2026-11-23T14:24:34.119Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":790,"in_bytes":22,"ms":29}
+{"at":"2026-11-23T14:27:15.263Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":937,"in_bytes":25,"ms":21}
+{"at":"2026-11-23T14:27:18.424Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":937,"in_bytes":22,"ms":22}
+{"at":"2026-11-23T14:28:31.598Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":1097,"in_bytes":23,"ms":20}
+{"at":"2026-11-23T14:29:18.071Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":1245,"in_bytes":25,"ms":20}
+{"at":"2026-11-23T14:29:21.216Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":1245,"in_bytes":26,"ms":21}
+{"at":"2026-11-23T14:40:41.376Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":7372,"in_bytes":27,"ms":22}
+{"at":"2026-11-24T13:42:16.320Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":7372,"in_bytes":25,"ms":13}
+{"at":"2026-11-24T13:42:27.455Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/150-partial-contact-demotion","files":[".spec-context.json"],"bytes":7372,"in_bytes":24,"ms":14}

@@ -1,0 +1,13 @@
+{"at":"2026-11-18T21:34:56.153Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":512,"in_bytes":25,"ms":28}
+{"at":"2026-11-18T21:35:55.764Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":653,"in_bytes":25,"ms":20}
+{"at":"2026-11-18T21:36:00.364Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":653,"in_bytes":21,"ms":21}
+{"at":"2026-11-18T21:38:21.881Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":800,"in_bytes":22,"ms":22}
+{"at":"2026-11-18T21:38:41.704Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":947,"in_bytes":25,"ms":20}
+{"at":"2026-11-18T21:38:45.460Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":947,"in_bytes":22,"ms":21}
+{"at":"2026-11-18T21:39:02.210Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":1107,"in_bytes":23,"ms":20}
+{"at":"2026-11-18T21:42:17.810Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":1255,"in_bytes":25,"ms":20}
+{"at":"2026-11-18T21:42:20.849Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":1255,"in_bytes":26,"ms":22}
+{"at":"2026-11-18T21:47:13.219Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":4407,"in_bytes":27,"ms":23}
+{"at":"2026-11-18T21:47:17.534Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":4407,"in_bytes":27,"ms":22}
+{"at":"2026-11-19T14:03:27.722Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":4407,"in_bytes":25,"ms":13}
+{"at":"2026-11-19T14:03:38.616Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/133-duration-field-type","files":[".spec-context.json"],"bytes":4407,"in_bytes":24,"ms":13}

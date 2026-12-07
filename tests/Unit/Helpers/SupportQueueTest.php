@@ -12,6 +12,7 @@ namespace Tests\Unit\Helpers;
 use App\Helpers\SupportQueue;
 use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -61,6 +62,16 @@ class SupportQueueTest extends TestCase
 
         $this->assertFalse($queue->hasFilters());
         $this->assertEquals(['view' => 'to_handle'], $queue->parameters());
+    }
+
+    #[Test]
+    public function it_tells_which_requests_hold_a_draft_reply(): void
+    {
+        $drafted = SupportRequest::factory()->toHandle()->create(['subject' => 'Reminders not received', 'created_at' => now()->subDay()]);
+        SupportRequest::factory()->toHandle()->create(['subject' => 'vCard import stops at 50']);
+        SupportReplyDraft::factory()->create(['support_request_id' => $drafted->id]);
+
+        $this->assertEquals([true, false], new SupportQueue()->query()->pluck('reply_draft_exists')->map(fn (mixed $exists): bool => (bool) $exists)->all());
     }
 
     #[Test]

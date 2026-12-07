@@ -101,6 +101,7 @@ use App\Models\StructureVersionSection;
 use App\Models\SupportAttachment;
 use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\SupportStatusChange;
 use App\Models\Template;
@@ -2984,6 +2985,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             'admin-support-requests-show' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
                 $supportRequest = $this->aSupportRequest(User::factory()->create());
                 SupportIssueLink::factory()->create(['support_request_id' => $supportRequest->id]);
+                SupportReplyDraft::factory()->create(['support_request_id' => $supportRequest->id]);
 
                 return $this->withToken($token)->json('GET', "/api/v1/admin/support-requests/{$supportRequest->uuid}");
             }),
@@ -3025,6 +3027,28 @@ class ApiDocsReturnFieldsTest extends TestCase
                 $issueLink = SupportIssueLink::factory()->create(['support_request_id' => $supportRequest->id]);
 
                 return $this->withToken($token)->json('DELETE', "/api/v1/admin/support-requests/{$supportRequest->uuid}/issue-links/{$issueLink->uuid}");
+            }),
+
+            'admin-support-request-draft-update' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $supportRequest = $this->aSupportRequest(User::factory()->create());
+
+                return $this->withToken($token)->json('PUT', "/api/v1/admin/support-requests/{$supportRequest->uuid}/draft", [
+                    'body' => 'Hi Michael. Your reminders leave at the right hour now.',
+                ]);
+            }),
+
+            'admin-support-request-draft-send-create' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $supportRequest = $this->aSupportRequest(User::factory()->create());
+                SupportReplyDraft::factory()->create(['support_request_id' => $supportRequest->id]);
+
+                return $this->withToken($token)->json('POST', "/api/v1/admin/support-requests/{$supportRequest->uuid}/draft/send");
+            }),
+
+            'admin-support-request-draft-destroy' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $supportRequest = $this->aSupportRequest(User::factory()->create());
+                SupportReplyDraft::factory()->create(['support_request_id' => $supportRequest->id]);
+
+                return $this->withToken($token)->json('DELETE', "/api/v1/admin/support-requests/{$supportRequest->uuid}/draft");
             }),
 
             'admin-agent-feedback-index' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
