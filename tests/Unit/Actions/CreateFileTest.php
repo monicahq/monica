@@ -17,6 +17,7 @@ use App\Models\File;
 use App\Models\StripeOrder;
 use App\Models\User;
 use App\Models\Vault;
+use GdImage;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -187,6 +188,50 @@ class CreateFileTest extends TestCase
     }
 
     #[Test]
+    public function it_shrinks_a_photo_taken_sideways_and_turns_it_upright(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        config(['monica.photo_max_side_in_pixels' => 500]);
+
+        $file = new CreateFile(
+            user: User::factory()->create(),
+            upload: $this->photoTakenSideways(width: 1500, height: 750),
+            shrinkPhoto: true,
+        )->execute();
+
+        $webp = imagecreatefromstring((string) Storage::disk('local')->get($file->path));
+
+        $this->assertNotFalse($webp);
+        $this->assertSame(250, imagesx($webp));
+        $this->assertSame(500, imagesy($webp));
+        $this->assertSame(250, $file->width);
+        $this->assertSame(500, $file->height);
+        $this->assertSame('red', $this->colourAt($webp, 125, 20));
+        $this->assertSame('blue', $this->colourAt($webp, 125, 480));
+    }
+
+    #[Test]
+    public function it_shrinks_a_photo_taken_sideways_without_holding_two_copies_of_it_in_memory(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        config(['monica.photo_max_side_in_pixels' => 1000]);
+
+        $user = User::factory()->create();
+        $photo = $this->photoTakenSideways(width: 3000, height: 2000);
+
+        gc_collect_cycles();
+        memory_reset_peak_usage();
+        $before = memory_get_usage();
+
+        $file = new CreateFile(user: $user, upload: $photo, shrinkPhoto: true)->execute();
+
+        $this->assertLessThan(3000 * 2000 * 4 * 2, memory_get_peak_usage() - $before);
+        $this->assertSame('image/webp', $file->mime_type);
+    }
+
+    #[Test]
     public function it_never_makes_a_photo_larger(): void
     {
         Queue::fake();
@@ -201,7 +246,6 @@ class CreateFileTest extends TestCase
             }
         }
 
-        // A WebP saved at the lowest quality is smaller than anything saved again at a better one.
         ob_start();
         imagewebp($image, null, 1);
         $original = (string) ob_get_clean();
@@ -227,7 +271,6 @@ class CreateFileTest extends TestCase
         $upload = UploadedFile::fake()->image('desk.jpg', 1500, 1000);
         $original = (string) file_get_contents($upload->getRealPath());
 
-        // A flat fake photo would be far smaller as WebP, so only the limit keeps it.
         $file = new CreateFile(user: User::factory()->create(), upload: $upload, shrinkPhoto: true)->execute();
 
         $this->assertSame($original, Storage::disk('local')->get($file->path));
@@ -447,5 +490,32 @@ class CreateFileTest extends TestCase
         } catch (RuntimeException) {
             $this->assertSame([], Storage::disk('local')->allFiles());
         }
+    }
+
+    private function photoTakenSideways(int $width, int $height): UploadedFile
+    {
+        $image = imagecreatetruecolor($width, $height);
+        imagefilledrectangle($image, 0, 0, intdiv($width, 2) - 1, $height - 1, (int) imagecolorallocate($image, 255, 0, 0));
+        imagefilledrectangle($image, intdiv($width, 2), 0, $width - 1, $height - 1, (int) imagecolorallocate($image, 0, 0, 255));
+
+        ob_start();
+        imagejpeg($image, null, 95);
+        $jpeg = (string) ob_get_clean();
+
+        $tiff = "MM\x00\x2A\x00\x00\x00\x08\x00\x01\x01\x12\x00\x03\x00\x00\x00\x01".pack('n', 6)."\x00\x00\x00\x00\x00\x00";
+        $exif = "\xFF\xE1".pack('n', strlen($tiff) + 8)."Exif\x00\x00{$tiff}";
+
+        return UploadedFile::fake()->createWithContent('kelly.jpg', substr($jpeg, 0, 2).$exif.substr($jpeg, 2));
+    }
+
+    private function colourAt(GdImage $image, int $x, int $y): string
+    {
+        $rgb = imagecolorat($image, $x, $y);
+
+        return match (true) {
+            ($rgb >> 16 & 255) > 200 && ($rgb & 255) < 60 => 'red',
+            ($rgb & 255) > 200 && ($rgb >> 16 & 255) < 60 => 'blue',
+            default => 'neither',
+        };
     }
 }
