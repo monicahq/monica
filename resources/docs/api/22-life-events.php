@@ -78,7 +78,7 @@ $lifeEventAttributes = [
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'description' => 'How long it lasted, in minutes, or null.'],
     ['name' => 'narrative', 'type' => 'string', 'description' => 'What was written about it, or null.'],
     ['name' => 'location', 'type' => 'string', 'description' => 'Where it happened, or null.'],
-    ['name' => 'user_was_there', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to was there. A life event counts towards the Last in touch date of its participants only when they were and its type updates that date.'],
+    ['name' => 'user_was_there', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to was there. When it is true, the contact that represents them is one of the participants, and when it is false it is not. A life event counts towards the Last in touch date of its participants only when they were and its type updates that date.'],
     ['name' => 'participants', 'type' => 'array', 'description' => 'The contacts who were there, in order. The first is the person the life event is recorded for.'],
     ['name' => 'participants[]', 'type' => 'object', 'description' => 'One contact who was there.'],
     ['name' => 'participants[].id', 'type' => 'uuid', 'description' => 'The id of the contact.'],
@@ -111,7 +111,7 @@ $writeParams = [
     ['name' => 'narrative', 'type' => 'string', 'required' => false, 'description' => 'What happened, up to 65,535 characters.', 'example' => 'Michael insisted on paying, then asked for the receipt.'],
     ['name' => 'location', 'type' => 'string', 'required' => false, 'description' => 'Where it happened, up to 255 characters.', 'example' => 'Scranton'],
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'required' => false, 'description' => 'How long it lasted, from 1 to 525,600 minutes (one year).', 'example' => 60],
-    ['name' => 'user_was_there', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the person the key belongs to was there, rather than told about it. Left out of a new life event, it is true. A life event counts towards the Last in touch date of its participants only when it is true and its type updates that date.', 'example' => true],
+    ['name' => 'user_was_there', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the person the key belongs to was there, rather than told about it. True adds the contact that represents them to the participants, and false takes it out, even when it is among the participants sent. Left out of a new life event, it is true exactly when that contact is among the participants; left out of an update, it keeps what is stored. False on a life event recorded for that contact answers 422. A life event counts towards the Last in touch date of its participants only when it is true and its type updates that date.', 'example' => true],
     ['name' => 'fields', 'type' => 'object', 'required' => false, 'description' => 'The values of the custom fields its type asks for, keyed by field id. A text field takes a string, a select field the id of its choice, a multiple select field a list of them, a date a year, a month and a day. A repeating group takes a list of repetitions, each holding its id when it already exists and its values keyed by the ids of the fields inside the group. A file field takes a file, sent as multipart form data.', 'example' => ['412' => 'Chicken parm']],
 ];
 

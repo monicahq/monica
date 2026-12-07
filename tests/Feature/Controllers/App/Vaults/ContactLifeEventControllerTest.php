@@ -167,6 +167,23 @@ class ContactLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_says_so_when_the_user_says_they_missed_a_life_event_of_their_own(): void
+    {
+        [$user, $vault] = $this->jim();
+        $michael = $this->contactOn($vault, 'Michael');
+        $michael->update(['is_me' => true]);
+
+        $this->actingAs($user)
+            ->post($this->url($vault, $michael), [
+                'life_event_type_id' => $this->lifeEventTypeAsking($user, 'Reflection')->id,
+                'happened_on' => '2026-07-03',
+            ])
+            ->assertSessionHasErrors(['user_was_there' => 'This is the contact that represents you, so you were there.']);
+
+        $this->assertSame(0, LifeEvent::query()->count());
+    }
+
+    #[Test]
     public function it_does_not_find_a_participant_kept_in_another_vault(): void
     {
         [$user, $vault, $jim] = $this->jim();

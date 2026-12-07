@@ -42,6 +42,7 @@ class RecountLastInTouchOfTypeTest extends TestCase
             contact: $jim,
             lifeEventType: $move,
             happenedOn: CarbonImmutable::parse('2026-11-12'),
+            userWasThere: true,
         )->execute();
 
         $this->assertNull($jim->refresh()->last_interaction_at);

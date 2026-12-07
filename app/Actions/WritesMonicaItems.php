@@ -422,6 +422,7 @@ trait WritesMonicaItems
             durationInMinutes: is_int($duration) ? $duration : null,
             participants: $participants->slice(1)->values()->all(),
             createdFrom: LifeEventSourceEnum::Import,
+            userWasThere: is_bool($this->payload('user_was_there')) ? $this->payload('user_was_there') : null,
         )->execute();
 
         $lifeEvent->forceFill([

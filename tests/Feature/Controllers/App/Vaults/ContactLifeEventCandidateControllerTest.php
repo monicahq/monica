@@ -40,6 +40,22 @@ class ContactLifeEventCandidateControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_out_the_signed_in_person(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = $this->contactOn($vault, 'Jim', 'Halpert');
+        $this->contactOn($vault, 'Michael', 'Scott')->update(['is_me' => true]);
+        $this->contactOn($vault, 'Michael', 'Klump');
+
+        $this->actingAs($user)
+            ->get(route('contacts.lifeEventCandidates.index', ['vault' => $vault, 'contact' => $jim, 'query' => 'michael']))
+            ->assertOk()
+            ->assertSee('Michael Klump')
+            ->assertDontSee('Michael Scott');
+    }
+
+    #[Test]
     public function it_leaves_out_the_people_already_chosen(): void
     {
         $user = User::factory()->create();

@@ -28,6 +28,7 @@ use App\Models\LifeEventParticipant;
 use App\Models\Vault;
 use App\ViewModels\Vaults\ContactViewModel;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -81,6 +82,8 @@ class ContactLifeEventController extends Controller
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            return back()->withInput()->withErrors(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             return back()->withInput()->withErrors(['fields' => $e->getMessage()]);
         }
@@ -153,6 +156,8 @@ class ContactLifeEventController extends Controller
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             return redirect()->to($editUrl)->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            return redirect()->to($editUrl)->withInput()->withErrors(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             return redirect()->to($editUrl)->withInput()->withErrors(['fields' => $e->getMessage()]);
         }

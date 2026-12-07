@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\CreateContact;
 use App\Actions\CreateDefaultValueLists;
 use App\Actions\CreateFieldValueRow;
+use App\Actions\CreateLifeEvent;
 use App\Actions\CreateRelationship;
 use App\Actions\CreateStructureVersionDraft;
 use App\Actions\CreateVault;
@@ -58,6 +59,7 @@ use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
 use App\Notifications\AccountImportEnded;
+use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Exceptions;
@@ -402,6 +404,53 @@ class WriteAccountImportItemTest extends TestCase
         $this->assertSame(AccountImportReasonEnum::ParentageLoop->value, $reversed->reason);
         $this->assertSame(1, Relationship::query()->where('vault_id', $import->refresh()->vault_id)->count());
         Exceptions::assertNothingReported();
+    }
+
+    #[Test]
+    public function it_keeps_whether_the_user_was_there_through_an_export_and_back(): void
+    {
+        Queue::fake();
+
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $lunch = $this->lifeEventTypeAsking($this->michael, 'Lunch');
+
+        foreach (['Attended' => true, 'Heard about' => false] as $title => $userWasThere) {
+            new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $jim, lifeEventType: $lunch, happenedOn: CarbonImmutable::parse('2026-06-01'), title: $title, userWasThere: $userWasThere)->execute();
+        }
+
+        $pam = $this->accountHolder('Pam', 'Beesly');
+        $import = $this->readMonicaImport($pam, $this->exported($scranton));
+        new StartAccountImport(user: $pam, import: $import, vaultName: 'Scranton')->execute();
+
+        $this->writeEveryItem($import);
+
+        $vaultId = $import->refresh()->vault_id;
+        $this->assertTrue(LifeEvent::query()->where('vault_id', $vaultId)->where('title', 'Attended')->sole()->user_was_there);
+        $this->assertFalse(LifeEvent::query()->where('vault_id', $vaultId)->where('title', 'Heard about')->sole()->user_was_there);
+    }
+
+    #[Test]
+    public function it_takes_the_user_as_absent_from_a_life_event_of_an_older_export_that_does_not_list_them(): void
+    {
+        Queue::fake();
+
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $jim, lifeEventType: $this->lifeEventTypeAsking($this->michael, 'Lunch'), happenedOn: CarbonImmutable::parse('2026-06-01'), title: 'Lunch', userWasThere: true)->execute();
+
+        $pam = $this->accountHolder('Pam', 'Beesly');
+        $import = $this->readMonicaImport($pam, $this->exported($scranton));
+        $item = $import->items()->where('kind', 'life_event')->sole();
+        $payload = $item->payload;
+        unset($payload['user_was_there']);
+        $payload['participants'] = array_slice($payload['participants'], 0, 1);
+        $item->update(['payload' => $payload]);
+        new StartAccountImport(user: $pam, import: $import, vaultName: 'Scranton')->execute();
+
+        $this->writeEveryItem($import);
+
+        $this->assertFalse(LifeEvent::query()->where('vault_id', $import->refresh()->vault_id)->sole()->user_was_there);
     }
 
     #[Test]

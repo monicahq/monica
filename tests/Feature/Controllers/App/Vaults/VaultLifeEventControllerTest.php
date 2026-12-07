@@ -36,7 +36,7 @@ class VaultLifeEventControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_records_a_life_event_for_the_signed_in_person_from_the_dashboard(): void
+    public function it_records_a_life_event_on_the_signed_in_person_when_nobody_is_chosen_and_they_were_there(): void
     {
         Queue::fake();
 
@@ -45,15 +45,15 @@ class VaultLifeEventControllerTest extends TestCase
 
         $this->actingAs($user)
             ->post(route('vaults.lifeEvents.create', $vault), [
-                'contact_id' => $michael->id,
                 'life_event_type_id' => $promotion->id,
                 'happened_on' => '2026-10-11',
+                'user_was_there' => '1',
             ])
             ->assertRedirect(route('vaults.show', ['vault' => $vault, 'slice' => '2026']))
             ->assertSessionHas('status')
             ->assertSessionHas('lifeEventJustAdded', LifeEvent::query()->sole()->id);
 
-        $this->assertDatabaseHas('life_events', ['life_event_type_id' => $promotion->id, 'created_from' => 'dashboard']);
+        $this->assertDatabaseHas('life_events', ['life_event_type_id' => $promotion->id, 'created_from' => 'dashboard', 'user_was_there' => true]);
         $this->assertDatabaseHas('life_event_participants', ['participant_id' => $michael->id, 'position' => 0]);
     }
 
@@ -101,6 +101,7 @@ class VaultLifeEventControllerTest extends TestCase
         $this->actingAs($user)
             ->post(route('vaults.lifeEvents.create', $vault), [
                 'contact_id' => $michael->id,
+                'user_was_there' => '1',
                 'life_event_type_id' => $party->id,
                 'happened_on' => now()->addMonth()->toDateString(),
             ])
@@ -118,6 +119,7 @@ class VaultLifeEventControllerTest extends TestCase
             ->from(route('vaults.show', $vault))
             ->post(route('vaults.lifeEvents.create', $vault), [
                 'contact_id' => $michael->id,
+                'user_was_there' => '1',
                 'life_event_type_id' => $fax->id,
                 'happened_on' => '2026-10-11',
             ])

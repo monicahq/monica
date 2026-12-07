@@ -56,7 +56,7 @@ class ReadMonicaFile
 
     private const array LIFE_EVENT_KEYS = [
         'created_at', 'type', 'happened_on', 'ended_on', 'date_precision', 'happened_at_time', 'duration_in_minutes',
-        'timezone', 'title', 'narrative', 'location', 'latitude', 'longitude', 'is_shareable', 'narrative_is_shareable',
+        'timezone', 'title', 'narrative', 'location', 'user_was_there', 'latitude', 'longitude', 'is_shareable', 'narrative_is_shareable',
         'participants', 'structure',
     ];
 
