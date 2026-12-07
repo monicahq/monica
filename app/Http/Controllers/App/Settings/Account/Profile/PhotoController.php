@@ -16,6 +16,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class PhotoController extends Controller
@@ -26,10 +27,14 @@ class PhotoController extends Controller
             'photo' => ['required', 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120', 'dimensions:max_width=8192,max_height=8192'],
         ]);
 
-        new UpdateUserPhoto(
-            user: $request->user(),
-            file: $validated['photo'],
-        )->execute();
+        try {
+            new UpdateUserPhoto(
+                user: $request->user(),
+                file: $validated['photo'],
+            )->execute();
+        } catch (InvalidArgumentException $e) {
+            return back()->withErrors(['photo' => $e->getMessage()]);
+        }
 
         return redirect()->route('settings.profile.index')
             ->with('status', __('Your photo is saved.'))

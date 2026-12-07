@@ -288,4 +288,31 @@ class ContactAvatarControllerTest extends TestCase
             'avatar_file_id' => $file->id,
         ]);
     }
+
+    #[Test]
+    public function it_refuses_a_picture_too_large_to_process_in_the_memory_left(): void
+    {
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $contact = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+        $limit = (string) ini_get('memory_limit');
+
+        Sanctum::actingAs($user);
+
+        ini_set('memory_limit', (string) (memory_get_usage() + 64 * 1024 * 1024));
+
+        try {
+            $response = $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/avatar", [
+                'avatar' => UploadedFile::fake()->createWithContent('meredith.jpg', "\xFF\xD8\xFF\xC0\x00\x11\x08".pack('n', 8000).pack('n', 8000)."\x03\x01\x22\x00\x02\x11\x01\x03\x11\x01\xFF\xD9"),
+            ]);
+        } finally {
+            ini_set('memory_limit', $limit);
+        }
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['avatar' => 'This photo has too many pixels to be processed. Try a smaller one.']);
+        $this->assertNull($contact->refresh()->avatar_file_id);
+    }
 }
