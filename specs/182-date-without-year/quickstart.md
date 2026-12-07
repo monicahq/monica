@@ -13,7 +13,7 @@ Run `bun run build`, sign in, and open a contact whose template has a birthday.
 | 7 | Pick a month, leave the day empty, save | The browser asks for the day |
 | 8 | Make the field required, tick the box, give month and day, save | Saved |
 | 9 | Type 12/03/1980, tick the box | March and 12 chosen |
-| 10 | Untick | Empty date input; giving a full date saves it with its year |
+| 10 | Type 12/03/1980, tick, pick April, untick | 12/04/1980; on a date saved without a year, unticking leaves it empty |
 | 11 | Turn on a yearly reminder with the box ticked | The next date is announced in the coming year |
 | 12 | Repeat 1 to 4 on one row of a repeatable list of dates, an entity, a life event | Same |
 | 13 | Keyboard only, then a screen reader | Box, month and day reachable and announced with their labels |

@@ -83,7 +83,7 @@ The birthday field can carry a reminder, and the form already tells Michael when
 - **A month without a day, or a day without a month**: the form asks for the missing part before it is sent.
 - **Box ticked, nothing given, field optional**: the field is saved empty, as an empty date is today. A date that was there before is cleared, as when the full date control is emptied.
 - **Box ticked, nothing given, field required**: refused with the field’s usual required message.
-- **Unticking the box**: the full date control comes back empty, since it cannot hold a day and a month without a year; nothing is saved until a full date is given or the box is ticked again.
+- **Unticking the box**: the full date comes back with the year given before ticking and the month and day chosen since. A date that never had a year comes back empty, since a year would have to be invented.
 
 ## Requirements *(mandatory)*
 
@@ -95,7 +95,7 @@ The birthday field can carry a reminder, and the form already tells Michael when
 - **FR-004**: A required recurring date field MUST count as filled when the box is ticked and both a month and a day are given.
 - **FR-005**: A date recorded without a year MUST open in the form with the box ticked and its month and day shown, and with no year shown anywhere, including the current year.
 - **FR-006**: Saving the form unchanged MUST leave a date recorded without a year exactly as it was.
-- **FR-007**: Ticking the box MUST keep the month and the day of a full date already given.
+- **FR-007**: Ticking the box MUST keep the month and the day of a full date already given, and unticking it MUST give that date back with its year.
 - **FR-008**: A month without a day, a day without a month, or a day the month does not have MUST be refused before anything is saved. 29 February MUST be accepted.
 - **FR-009**: The month MUST be offered by its name in the reader’s language, and the month and day controls MUST each carry a label a screen reader announces.
 - **FR-010**: The next date a reminder will fall on, shown in the form, MUST be worked out from the month and the day when the box is ticked.

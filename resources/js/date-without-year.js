@@ -9,6 +9,7 @@
  */
 export default (config) => ({
     yearUnknown: false,
+    knownYear: '',
     month: '',
     day: '',
 
@@ -27,16 +28,17 @@ export default (config) => ({
             date.required = config.required && ! this.yearUnknown;
 
             if (this.yearUnknown) {
+                this.knownYear = date.value.split('-')[0] ?? '';
                 this.readFrom(date);
                 this.write(date);
 
                 return;
             }
 
+            date.value = this.dateIn(this.knownYear);
+            date.dispatchEvent(new Event('input'));
             this.month = '';
             this.day = '';
-            date.value = '';
-            date.dispatchEvent(new Event('input'));
         });
 
         this.$watch('month', () => {
@@ -65,17 +67,31 @@ export default (config) => ({
         this.day = day ? String(Number(day)) : '';
     },
 
+    /**
+     * The chosen month and day in the given year, or nothing when one of the three is missing or
+     * the year has no such day, since a date input silently empties itself on a date that does
+     * not exist.
+     */
+    dateIn(year) {
+        if (year === '' || this.month === '' || this.day === '') {
+            return '';
+        }
+
+        if (Number(this.day) > new Date(Number(year), Number(this.month), 0).getDate()) {
+            return '';
+        }
+
+        const pad = (part) => String(part).padStart(2, '0');
+
+        return `${year}-${pad(this.month)}-${pad(this.day)}`;
+    },
+
     write(date) {
         if (! this.yearUnknown || ! date) {
             return;
         }
 
-        const pad = (part) => String(part).padStart(2, '0');
-
-        date.value = this.month !== '' && this.day !== ''
-            ? `${config.leapYear}-${pad(this.month)}-${pad(this.day)}`
-            : '';
-
+        date.value = this.dateIn(String(config.leapYear));
         date.dispatchEvent(new Event('input'));
     },
 });
