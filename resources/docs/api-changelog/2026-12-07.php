@@ -66,5 +66,18 @@ return [
                 ]],
             ],
         ],
+        [
+            'id' => 'contact-pages-field-offers',
+            'kind' => 'Added',
+            'group' => 'Contacts',
+            'title' => 'Say what each field of a contact page takes',
+            'summary' => 'Every field of the pages of a contact now carries offer, what Save a section of a contact takes for it: the items of a choice and the labels of an email, a phone or an address, whether a multiple choice takes new choices, the bounds of a number, the files a file or an image accepts and whether uploads are available, what a relation points at, the least and most rows of a repeating field and its fields, whether a date takes a reminder and whether its year may be unknown. A date followed by an active reminder also carries reminder_input, its settings in the shape the reminders of the save take. A sensitive field hidden from the key carries neither.',
+            'why' => 'A client could read and send back the values of a contact, but not build the inputs of a field without reading the template and its lists, which are settings a key may not reach.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'pages[].sections[].fields[].offer', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/pages']],
+                ['field' => 'pages[].sections[].fields[].reminder_input', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/pages']],
+            ],
+        ],
     ],
 ];

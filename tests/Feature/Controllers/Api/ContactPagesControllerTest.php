@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\FieldTypeEnum;
+use App\Enums\RelationTargetEnum;
+use App\Enums\ReminderCadenceEnum;
 use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\EntityType;
@@ -58,7 +60,7 @@ class ContactPagesControllerTest extends TestCase
                                 'title',
                                 'position',
                                 'fields' => [
-                                    '*' => ['id', 'key', 'label', 'type', 'is_required', 'is_sensitive', 'is_hidden', 'stores_value', 'help_text', 'value', 'input', 'value_label', 'unlabelled_value', 'choices', 'address_lines', 'reminder', 'record', 'file', 'rows'],
+                                    '*' => ['id', 'key', 'label', 'type', 'is_required', 'is_sensitive', 'is_hidden', 'stores_value', 'help_text', 'value', 'input', 'value_label', 'unlabelled_value', 'choices', 'address_lines', 'reminder', 'record', 'file', 'rows', 'offer', 'reminder_input'],
                                 ],
                             ],
                         ],
@@ -408,6 +410,257 @@ class ContactPagesControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_offers_the_active_items_of_a_choice_in_the_order_of_its_list_and_a_switched_off_one_only_when_held(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $beets = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Beets', 'position' => 2]);
+        $karate = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Karate', 'position' => 1]);
+        $paintball = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Paintball', 'position' => 3, 'is_active' => false]);
+        ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Bears', 'position' => 4, 'is_active' => false]);
+        $fields['hobbies']->update(['value_list_id' => $list->id]);
+        $fields['rank']->update(['value_list_id' => $list->id]);
+        $fields['belt']->update(['value_list_id' => $list->id]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['hobbies']->id, 'value_list_item_ids' => [$paintball->id]]);
+
+        Sanctum::actingAs($user);
+
+        $pages = $this->pagesOf($vault, $dwight);
+        $hobbies = $this->fieldOf($pages, $fields['hobbies'])['offer'];
+        $rank = $this->fieldOf($pages, $fields['rank'])['offer'];
+        $belt = $this->fieldOf($pages, $fields['belt'])['offer'];
+
+        $this->assertSame([
+            ['id' => $karate->id, 'label' => 'Karate', 'is_active' => true, 'takes_wording' => false],
+            ['id' => $beets->id, 'label' => 'Beets', 'is_active' => true, 'takes_wording' => false],
+            ['id' => $paintball->id, 'label' => 'Paintball', 'is_active' => false, 'takes_wording' => false],
+        ], $hobbies['items']);
+        $this->assertTrue($hobbies['takes_new_choices']);
+        $this->assertSame(['Karate', 'Beets'], array_column($rank['items'], 'label'));
+        $this->assertFalse($rank['takes_new_choices']);
+        $this->assertSame(['Karate', 'Beets'], array_column($belt['items'], 'label'));
+    }
+
+    #[Test]
+    public function it_offers_the_labels_of_a_phone_and_says_which_one_takes_a_wording(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        $labels = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $mobile = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $labels->id, 'label' => 'Mobile', 'position' => 1]);
+        $other = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $labels->id, 'label' => 'Other', 'position' => 2, 'key' => ValueListItem::OPEN_KEY]);
+        $fields['phone']->update(['value_list_id' => $labels->id]);
+
+        Sanctum::actingAs($user);
+
+        $pages = $this->pagesOf($vault, $dwight);
+
+        $this->assertSame([
+            ['id' => $mobile->id, 'label' => 'Mobile', 'is_active' => true, 'takes_wording' => false],
+            ['id' => $other->id, 'label' => 'Other', 'is_active' => true, 'takes_wording' => true],
+        ], $this->fieldOf($pages, $fields['phone'])['offer']['items']);
+        $this->assertSame([], $this->fieldOf($pages, $fields['email'])['offer']['items']);
+        $this->assertFalse($this->fieldOf($pages, $fields['phone'])['offer']['takes_new_choices']);
+    }
+
+    #[Test]
+    public function it_gives_the_bounds_of_a_number_unless_they_are_inverted(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        $fields['beets']->update(['options' => ['min' => 0, 'max' => '1200.5']]);
+
+        Sanctum::actingAs($user);
+
+        $offer = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['beets'])['offer'];
+        $this->assertSame([0, 1200.5], [$offer['min'], $offer['max']]);
+
+        $fields['beets']->update(['options' => ['min' => 10, 'max' => 5]]);
+
+        $offer = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['beets'])['offer'];
+        $this->assertSame([null, null], [$offer['min'], $offer['max']]);
+        $this->assertSame([null, null], [$this->fieldOf($this->pagesOf($vault, $dwight), $fields['nickname'])['offer']['min'], $this->fieldOf($this->pagesOf($vault, $dwight), $fields['nickname'])['offer']['max']]);
+    }
+
+    #[Test]
+    public function it_gives_the_files_a_field_accepts_and_whether_uploads_are_available(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        config(['monica.max_file_size_in_kilobytes' => 2048]);
+        $fields['ledger']->update(['options' => ['accepted_mime_types' => ['application/pdf']]]);
+
+        Sanctum::actingAs($user);
+
+        $pages = $this->pagesOf($vault, $dwight);
+        $ledger = $this->fieldOf($pages, $fields['ledger'])['offer'];
+        $mugshot = $this->fieldOf($pages, $fields['mugshot'])['offer'];
+
+        $this->assertSame(['application/pdf'], $ledger['accepted_mime_types']);
+        $this->assertSame(2048 * 1024, $ledger['max_file_size']);
+        $this->assertTrue($ledger['uploads_available']);
+        $this->assertSame(['image/*'], $mugshot['accepted_mime_types']);
+        $this->assertSame([[], null, null], [$this->fieldOf($pages, $fields['nickname'])['offer']['accepted_mime_types'], $this->fieldOf($pages, $fields['nickname'])['offer']['max_file_size'], $this->fieldOf($pages, $fields['nickname'])['offer']['uploads_available']]);
+
+        $user->account->features()->deactivate('file-upload');
+
+        $this->assertFalse($this->fieldOf($this->pagesOf($vault, $dwight), $fields['ledger'])['offer']['uploads_available']);
+    }
+
+    #[Test]
+    public function it_says_what_a_relation_points_at(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        $kind = EntityType::factory()->create(['account_id' => $user->account_id, 'name_singular' => 'Organization']);
+        $fields['cousin']->update(['relation_target' => RelationTargetEnum::Contact]);
+        $fields['employer']->update(['relation_target' => RelationTargetEnum::Entity, 'relation_entity_type_id' => $kind->id]);
+        $fields['anything']->update(['relation_target' => RelationTargetEnum::Entity, 'relation_entity_type_id' => null]);
+
+        Sanctum::actingAs($user);
+
+        $pages = $this->pagesOf($vault, $dwight);
+
+        $this->assertSame(['target' => 'contact'], $this->fieldOf($pages, $fields['cousin'])['offer']['relation']);
+        $this->assertSame(['target' => 'entity', 'entity_type' => ['id' => $kind->uuid, 'name' => 'Organization']], $this->fieldOf($pages, $fields['employer'])['offer']['relation']);
+        $this->assertSame(['target' => 'entity', 'entity_type' => null], $this->fieldOf($pages, $fields['anything'])['offer']['relation']);
+        $this->assertNull($this->fieldOf($pages, $fields['nickname'])['offer']['relation']);
+    }
+
+    #[Test]
+    public function it_gives_the_bounds_of_a_repeating_field_and_its_fields_even_without_rows(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        $fields['visits']->update(['repeat_min' => 1, 'repeat_max' => 3]);
+
+        Sanctum::actingAs($user);
+
+        $visits = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['visits']);
+        $children = $visits['offer']['fields'];
+
+        $this->assertSame([], $visits['rows']);
+        $this->assertSame([1, 3], [$visits['offer']['rows_min'], $visits['offer']['rows_max']]);
+        $this->assertSame([(string) $fields['visitedOn']->id, (string) $fields['visitTopics']->id], array_column($children, 'id'));
+        $this->assertSame(['recurring_date', 'multiselect'], array_column($children, 'type'));
+        $this->assertTrue($children[0]['offer']['year_may_be_unknown']);
+        $this->assertFalse($children[0]['offer']['takes_reminder']);
+        $this->assertFalse($children[1]['offer']['takes_new_choices']);
+        $this->assertNull($this->fieldOf($this->pagesOf($vault, $dwight), $fields['nickname'])['offer']['fields']);
+
+        foreach (['value', 'value_label', 'unlabelled_value', 'input', 'choices', 'address_lines', 'reminder', 'record', 'file', 'rows', 'reminder_input'] as $key) {
+            $this->assertNull($children[0][$key], $key);
+        }
+    }
+
+    #[Test]
+    public function it_gives_the_offer_of_each_field_inside_a_row(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        $row = FieldValueRow::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['visits']->id, 'position' => 1]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['visitedOn']->id, 'field_value_row_id' => $row->id, 'value_date' => '2005-03-24']);
+
+        Sanctum::actingAs($user);
+
+        $inTheRow = $this->fieldOf($this->pagesOf($vault, $dwight), $fields['visits'])['rows'][0]['fields'][0];
+
+        $this->assertTrue($inTheRow['offer']['year_may_be_unknown']);
+        $this->assertFalse($inTheRow['offer']['takes_reminder']);
+        $this->assertNull($inTheRow['reminder_input']);
+    }
+
+    #[Test]
+    public function it_says_which_dates_take_a_reminder_and_which_may_lose_their_year(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        Sanctum::actingAs($user);
+
+        $pages = $this->pagesOf($vault, $dwight);
+        $birthday = $this->fieldOf($pages, $fields['birthday'])['offer'];
+        $hired = $this->fieldOf($pages, $fields['hired'])['offer'];
+        $nickname = $this->fieldOf($pages, $fields['nickname'])['offer'];
+
+        $this->assertSame([true, true], [$birthday['takes_reminder'], $birthday['year_may_be_unknown']]);
+        $this->assertSame([true, false], [$hired['takes_reminder'], $hired['year_may_be_unknown']]);
+        $this->assertSame([false, false], [$nickname['takes_reminder'], $nickname['year_may_be_unknown']]);
+    }
+
+    #[Test]
+    public function it_gives_the_settings_of_the_active_reminder_on_a_date_as_the_save_takes_them(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        $birthday = FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['birthday']->id, 'value_date' => '1970-01-20']);
+        $hired = FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['hired']->id, 'value_date' => '2001-04-01']);
+        Reminder::factory()->create(['field_value_id' => $birthday->id, 'name' => "Birthday — {$dwight->name}", 'cadence' => ReminderCadenceEnum::Yearly, 'frequency_interval' => 2, 'time_of_day' => '08:30:00', 'timezone' => 'America/New_York']);
+        Reminder::factory()->create(['field_value_id' => $hired->id, 'name' => 'Buy a cake for the office', 'cadence' => ReminderCadenceEnum::Once]);
+
+        Sanctum::actingAs($user);
+
+        $pages = $this->pagesOf($vault, $dwight);
+
+        $this->assertSame(['cadence' => 'yearly', 'interval' => 2, 'time' => '08:30', 'timezone' => 'America/New_York', 'name' => null], $this->fieldOf($pages, $fields['birthday'])['reminder_input']);
+        $this->assertSame('once', $this->fieldOf($pages, $fields['hired'])['reminder_input']['cadence']);
+        $this->assertSame('Buy a cake for the office', $this->fieldOf($pages, $fields['hired'])['reminder_input']['name']);
+        $this->assertNull($this->fieldOf($pages, $fields['nickname'])['reminder_input']);
+    }
+
+    #[Test]
+    public function it_gives_no_reminder_input_for_a_date_without_an_active_reminder(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        $birthday = FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['birthday']->id, 'value_date' => '1970-01-20']);
+        Reminder::factory()->create(['field_value_id' => $birthday->id, 'is_active' => false, 'deactivated_at' => now()]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['hired']->id, 'value_date' => '2001-04-01']);
+
+        Sanctum::actingAs($user);
+
+        $pages = $this->pagesOf($vault, $dwight);
+
+        $this->assertNull($this->fieldOf($pages, $fields['birthday'])['reminder_input']);
+        $this->assertNull($this->fieldOf($pages, $fields['hired'])['reminder_input']);
+    }
+
+    #[Test]
+    public function it_gives_neither_offer_nor_reminder_input_for_a_sensitive_field_to_a_key_without_the_scope(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        $fields['birthday']->update(['is_sensitive' => true]);
+        $birthday = FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $fields['birthday']->id, 'value_date' => '1970-01-20']);
+        Reminder::factory()->create(['field_value_id' => $birthday->id]);
+
+        $response = $this->withToken($user->createToken('Plain')->plainTextToken)
+            ->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/pages")
+            ->assertOk();
+
+        $field = $this->fieldOf($response->json('data.attributes'), $fields['birthday']);
+
+        $this->assertTrue($field['is_hidden']);
+        $this->assertNull($field['offer']);
+        $this->assertNull($field['reminder_input']);
+    }
+
+    #[Test]
+    public function it_gives_no_offer_for_a_field_without_an_input(): void
+    {
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+
+        Sanctum::actingAs($user);
+
+        $pages = $this->pagesOf($vault, $dwight);
+
+        foreach (['heading', 'divider', 'help', 'avatar'] as $key) {
+            $this->assertNull($this->fieldOf($pages, $fields[$key])['offer'], $key);
+            $this->assertNull($this->fieldOf($pages, $fields[$key])['reminder_input'], $key);
+        }
+    }
+
+    #[Test]
     public function it_returns_not_found_for_a_contact_reached_through_another_vault(): void
     {
         [$user, , $dwight] = $this->dwight();
@@ -529,6 +782,40 @@ class ContactPagesControllerTest extends TestCase
         $this->assertSame($before, $this->storedValues($dwight));
     }
 
+    #[Test]
+    public function it_takes_back_the_reminder_input_it_gives_unchanged(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $dwight, $fields] = $this->offerKinds();
+        $section = StructureVersionSection::query()->where('structure_version_id', $dwight->structure_version_id)->sole();
+        $url = "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/sections/{$section->id}";
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', $url, [
+            'fields' => [$fields['birthday']->id => '1970-01-20', $fields['hired']->id => now()->addYear()->toDateString()],
+            'reminders' => [
+                $fields['birthday']->id => ['cadence' => 'yearly', 'interval' => 2, 'time' => '08:30', 'timezone' => 'America/New_York'],
+                $fields['hired']->id => ['cadence' => 'once', 'time' => '10:00', 'timezone' => 'Europe/Paris', 'name' => 'Buy a cake for the office'],
+            ],
+        ])->assertOk();
+
+        $before = Reminder::query()->orderBy('id')->get(['id', 'name', 'cadence', 'frequency_interval', 'time_of_day', 'timezone', 'is_active'])->toArray();
+        $pages = $this->pagesOf($vault, $dwight);
+
+        $this->assertNull($this->fieldOf($pages, $fields['birthday'])['reminder_input']['name']);
+
+        $this->json('PUT', $url, [
+            'reminders' => [
+                $fields['birthday']->id => $this->fieldOf($pages, $fields['birthday'])['reminder_input'],
+                $fields['hired']->id => $this->fieldOf($pages, $fields['hired'])['reminder_input'],
+            ],
+        ])->assertOk();
+
+        $this->assertSame($before, Reminder::query()->orderBy('id')->get(['id', 'name', 'cadence', 'frequency_interval', 'time_of_day', 'timezone', 'is_active'])->toArray());
+    }
+
     /** @return list<array<string, mixed>> */
     private function storedValues(Contact $contact): array
     {
@@ -559,6 +846,33 @@ class ContactPagesControllerTest extends TestCase
         $this->assertIsArray($found, "{$field->label} is not listed.");
 
         return $found;
+    }
+
+    /** @return array{0: User, 1: Vault, 2: Contact, 3: array<string, Field>} */
+    private function offerKinds(): array
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $keys = [
+            'heading' => FieldTypeEnum::Heading, 'divider' => FieldTypeEnum::Divider, 'help' => FieldTypeEnum::Help,
+            'nickname' => FieldTypeEnum::Text, 'beets' => FieldTypeEnum::Number, 'hobbies' => FieldTypeEnum::Multiselect,
+            'rank' => FieldTypeEnum::Select, 'belt' => FieldTypeEnum::Radio, 'phone' => FieldTypeEnum::Phone,
+            'email' => FieldTypeEnum::Email, 'ledger' => FieldTypeEnum::File, 'mugshot' => FieldTypeEnum::Image,
+            'avatar' => FieldTypeEnum::Avatar, 'cousin' => FieldTypeEnum::Relation, 'employer' => FieldTypeEnum::Relation,
+            'anything' => FieldTypeEnum::Relation, 'birthday' => FieldTypeEnum::RecurringDate, 'hired' => FieldTypeEnum::Date,
+            'visits' => FieldTypeEnum::Repeater,
+        ];
+        $version = Structure::withFields($user, array_map(fn (FieldTypeEnum $type): array => ['type' => $type, 'label' => ucfirst($type->value)], array_values($keys)));
+        $section = StructureVersionSection::query()->where('structure_version_id', $version->id)->sole();
+        $fields = array_combine(array_keys($keys), $section->sectionVersion->fields->sortBy('position')->values()->all());
+        $fields['birthday']->update(['label' => 'Birthday']);
+        $fields['visitedOn'] = Field::factory()->create(['account_id' => $user->account_id, 'section_version_id' => $section->section_version_id, 'parent_field_id' => $fields['visits']->id, 'type' => FieldTypeEnum::RecurringDate, 'label' => 'Visited on', 'position' => 1]);
+        $fields['visitTopics'] = Field::factory()->create(['account_id' => $user->account_id, 'section_version_id' => $section->section_version_id, 'parent_field_id' => $fields['visits']->id, 'type' => FieldTypeEnum::Multiselect, 'label' => 'Topics', 'position' => 2, 'value_list_id' => ValueList::factory()->create(['account_id' => $user->account_id])->id]);
+        $fields['visits']->update(['is_repeatable' => true]);
+
+        $dwight = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'structure_version_id' => $version->id, 'first_name' => 'Dwight', 'last_name' => 'Schrute']);
+
+        return [$user, $vault, $dwight, $fields];
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact, 3: array<string, Field>} */
