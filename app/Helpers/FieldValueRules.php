@@ -178,7 +178,7 @@ class FieldValueRules
         ];
     }
 
-    private static function numberOption(Field $field, string $key): ?string
+    public static function numberOption(Field $field, string $key): ?string
     {
         $value = $field->options[$key] ?? null;
 

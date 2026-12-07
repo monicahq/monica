@@ -10,9 +10,14 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Enums\FieldTypeEnum;
+use App\Enums\RelationTargetEnum;
+use App\Helpers\FieldSettingsCatalogue;
 use App\Helpers\FieldValueFormatter;
 use App\Helpers\FieldValueInput;
+use App\Helpers\FieldValueRules;
+use App\Helpers\FlagState;
 use App\Models\Contact;
+use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
@@ -46,6 +51,11 @@ class ContactPagesResource extends JsonResource
     /** @var Collection<int, Collection<int, FieldValueRow>> */
     private Collection $rows;
 
+    /** @var Collection<int, EntityType> */
+    private Collection $entityTypes;
+
+    private ?bool $fileUploadIsOn = null;
+
     public function __construct(
         Contact $resource,
         private readonly bool $reachesSensitiveFields = false,
@@ -60,6 +70,7 @@ class ContactPagesResource extends JsonResource
         $this->user = $request->user();
         $this->formatter = new FieldValueFormatter($this->user);
         $this->loadValues();
+        $this->loadEntityTypes();
 
         return [
             'type' => 'contact_pages',
@@ -108,6 +119,20 @@ class ContactPagesResource extends JsonResource
             ->get()
             ->keyBy('field_id')
             ->toBase();
+    }
+
+    /** Loads, in one query, the kinds of record the relations of the template point at. */
+    private function loadEntityTypes(): void
+    {
+        $ids = $this->structureVersion->assembly
+            ->flatMap(fn (StructureVersionSection $section): Collection => $section->sectionVersion->fields->pluck('relation_entity_type_id'))
+            ->filter()
+            ->unique()
+            ->values();
+
+        $this->entityTypes = $ids->isEmpty()
+            ? collect()
+            : EntityType::query()->withTrashed()->whereIn('id', $ids)->get()->keyBy('id')->toBase();
     }
 
     /**
@@ -197,6 +222,141 @@ class ContactPagesResource extends JsonResource
             'record' => $this->record($shown),
             'file' => $this->file($shown),
             'rows' => $field->type->isRepeater() && ! $isHidden ? $this->rowsOf($field) : null,
+            'offer' => $isHidden || ! $field->type->hasAnInput() ? null : $this->offer($field, $shown, $inARow),
+            'reminder_input' => $isHidden || $inARow ? null : $this->reminderInput($field),
+        ];
+    }
+
+    /**
+     * What the field takes when the section is saved, so a client can build its input without
+     * reading the template: the items it offers, its bounds, the files it accepts, what a
+     * relation points at, how many rows a repeating field takes and its own fields.
+     *
+     * @return array<string, mixed>
+     */
+    private function offer(Field $field, ?FieldValue $value, bool $inARow): array
+    {
+        $type = $field->type;
+        $holdsAFile = $type->holdsAFile();
+        $isBounded = $type === FieldTypeEnum::Number && ! FieldSettingsCatalogue::numberRangeIsInverted($field->options);
+
+        return [
+            'items' => $this->items($field, $value),
+            'takes_new_choices' => $type === FieldTypeEnum::Multiselect && $field->value_list_id !== null && ! $inARow,
+            'min' => $isBounded ? $this->number(FieldValueRules::numberOption($field, 'min')) : null,
+            'max' => $isBounded ? $this->number(FieldValueRules::numberOption($field, 'max')) : null,
+            'accepted_mime_types' => $holdsAFile ? $this->acceptedMimeTypes($field) : [],
+            'max_file_size' => $holdsAFile ? (int) config('monica.max_file_size_in_kilobytes') * 1024 : null,
+            'uploads_available' => $holdsAFile ? $this->uploadsAreAvailable() : null,
+            'relation' => $type->isRelation() ? $this->relation($field) : null,
+            'rows_min' => $type->isRepeater() ? $field->repeat_min : null,
+            'rows_max' => $type->isRepeater() ? $field->repeat_max : null,
+            'takes_reminder' => $type->canDriveAReminder() && ! $inARow,
+            'year_may_be_unknown' => $type->mayHaveAnUnknownPart(),
+            'fields' => $type->isRepeater()
+                ? $field->children->map(fn (Field $child): array => $this->field($child, null, inARow: true))->values()->all()
+                : null,
+        ];
+    }
+
+    /**
+     * The items a choice offers, or the labels offered beside an email, a phone or an address: the
+     * active ones in the order of their list, and one switched off only when this value holds it.
+     *
+     * @return list<array{id: int, label: string, is_active: bool, takes_wording: bool}>
+     */
+    private function items(Field $field, ?FieldValue $value): array
+    {
+        $list = $field->valueList;
+
+        if ($list === null || (! $field->type->usesValueList() && ! $field->type->usesALabelList())) {
+            return [];
+        }
+
+        $held = array_map('intval', array_filter([$value?->value_list_item_id, ...($value->value_list_item_ids ?? [])]));
+
+        return $list->items
+            ->filter(fn (ValueListItem $item): bool => $item->is_active || in_array($item->id, $held, true))
+            ->sortBy([['position', 'asc'], ['id', 'asc']])
+            ->map(fn (ValueListItem $item): array => [
+                'id' => $item->id,
+                'label' => $item->label,
+                'is_active' => $item->is_active,
+                'takes_wording' => $item->takesATypedWording(),
+            ])
+            ->values()
+            ->all();
+    }
+
+    private function number(?string $bound): int|float|null
+    {
+        if ($bound === null) {
+            return null;
+        }
+
+        $number = (float) $bound;
+
+        return fmod($number, 1.0) === 0.0 && abs($number) <= PHP_INT_MAX ? (int) $number : $number;
+    }
+
+    /** @return list<string> */
+    private function acceptedMimeTypes(Field $field): array
+    {
+        $accepted = $field->acceptedMimeTypes();
+
+        if ($accepted === [] && $field->type === FieldTypeEnum::Image) {
+            return ['image/*'];
+        }
+
+        return $accepted;
+    }
+
+    private function uploadsAreAvailable(): bool
+    {
+        return $this->fileUploadIsOn ??= FlagState::isOn('file-upload', $this->vault->account);
+    }
+
+    /** @return array{target: string, entity_type?: array{id: string, name: string}|null} */
+    private function relation(Field $field): array
+    {
+        if ($field->relation_target === RelationTargetEnum::Contact) {
+            return ['target' => 'contact'];
+        }
+
+        $entityType = $field->relation_entity_type_id === null ? null : $this->entityTypes->get($field->relation_entity_type_id);
+
+        return [
+            'target' => 'entity',
+            'entity_type' => $entityType === null ? null : ['id' => $entityType->uuid, 'name' => $entityType->name_singular],
+        ];
+    }
+
+    /**
+     * The active reminder following a date, in the shape the reminders of Save a section of a
+     * contact take it back. The name is null while it is the one the reminder gets by default.
+     *
+     * @return array{cadence: string, interval: int, time: string, timezone: string, name: string|null}|null
+     */
+    private function reminderInput(Field $field): ?array
+    {
+        if (! $field->type->canDriveAReminder()) {
+            return null;
+        }
+
+        $reminder = $this->reminders->get($field->id);
+
+        if (! $reminder instanceof Reminder || ! $reminder->is_active) {
+            return null;
+        }
+
+        $defaultName = __(':label — :name', ['label' => $field->label, 'name' => $this->resource->name]);
+
+        return [
+            'cadence' => $reminder->cadence->value,
+            'interval' => $reminder->frequency_interval,
+            'time' => mb_substr((string) $reminder->time_of_day, 0, 5),
+            'timezone' => $reminder->timezone,
+            'name' => $reminder->name === $defaultName ? null : $reminder->name,
         ];
     }
 
