@@ -1,0 +1,12 @@
+{"at":"2026-11-19T18:42:01.224Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":511,"in_bytes":25,"ms":29}
+{"at":"2026-11-19T18:44:02.027Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":652,"in_bytes":25,"ms":21}
+{"at":"2026-11-19T18:44:08.436Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":652,"in_bytes":21,"ms":24}
+{"at":"2026-11-19T18:45:44.735Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":799,"in_bytes":22,"ms":25}
+{"at":"2026-11-19T18:45:56.900Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":946,"in_bytes":25,"ms":21}
+{"at":"2026-11-19T18:45:59.955Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":946,"in_bytes":22,"ms":26}
+{"at":"2026-11-19T18:46:25.258Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":1106,"in_bytes":23,"ms":22}
+{"at":"2026-11-19T18:48:47.452Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":1254,"in_bytes":25,"ms":20}
+{"at":"2026-11-19T18:48:51.502Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":1254,"in_bytes":26,"ms":22}
+{"at":"2026-11-19T19:04:01.597Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":5981,"in_bytes":27,"ms":26}
+{"at":"2026-11-20T15:12:18.545Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":5981,"in_bytes":25,"ms":12}
+{"at":"2026-11-20T15:12:28.446Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/139-entity-detail-page","files":[".spec-context.json"],"bytes":5981,"in_bytes":24,"ms":12}

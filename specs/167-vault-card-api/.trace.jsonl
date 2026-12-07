@@ -1,0 +1,12 @@
+{"at":"2026-11-27T19:05:37.001Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":486,"in_bytes":25,"ms":29}
+{"at":"2026-11-27T19:07:52.839Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":627,"in_bytes":25,"ms":21}
+{"at":"2026-11-27T19:07:56.472Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":627,"in_bytes":21,"ms":23}
+{"at":"2026-11-27T19:10:05.397Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":774,"in_bytes":22,"ms":21}
+{"at":"2026-11-27T19:18:18.174Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":921,"in_bytes":25,"ms":20}
+{"at":"2026-11-27T19:18:21.302Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":921,"in_bytes":22,"ms":22}
+{"at":"2026-11-27T19:18:42.956Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":1081,"in_bytes":23,"ms":21}
+{"at":"2026-11-27T19:19:12.174Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":1229,"in_bytes":25,"ms":21}
+{"at":"2026-11-27T19:19:15.167Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":1229,"in_bytes":26,"ms":22}
+{"at":"2026-11-27T19:31:00.566Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":5256,"in_bytes":27,"ms":21}
+{"at":"2026-12-03T12:46:39.353Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":5256,"in_bytes":25,"ms":13}
+{"at":"2026-12-03T12:46:51.072Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/167-vault-card-api","files":[".spec-context.json"],"bytes":5256,"in_bytes":24,"ms":13}

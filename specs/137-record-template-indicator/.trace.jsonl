@@ -1,0 +1,10 @@
+{"at":"2026-11-19T16:15:24.044Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/137-record-template-indicator","files":[".spec-context.json"],"bytes":513,"in_bytes":25,"ms":36}
+{"at":"2026-11-19T16:23:11.313Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/137-record-template-indicator","files":[".spec-context.json"],"bytes":654,"in_bytes":25,"ms":22}
+{"at":"2026-11-19T16:23:16.089Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/137-record-template-indicator","files":[".spec-context.json"],"bytes":654,"in_bytes":21,"ms":23}
+{"at":"2026-11-19T16:24:11.780Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/137-record-template-indicator","files":[".spec-context.json"],"bytes":801,"in_bytes":22,"ms":23}
+{"at":"2026-11-19T16:24:16.687Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/137-record-template-indicator","files":[".spec-context.json"],"bytes":948,"in_bytes":22,"ms":22}
+{"at":"2026-11-19T16:24:30.709Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/137-record-template-indicator","files":[".spec-context.json"],"bytes":1108,"in_bytes":23,"ms":20}
+{"at":"2026-11-19T16:24:36.043Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/137-record-template-indicator","files":[".spec-context.json"],"bytes":1256,"in_bytes":26,"ms":21}
+{"at":"2026-11-19T16:28:19.734Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/137-record-template-indicator","files":[".spec-context.json"],"bytes":2658,"in_bytes":27,"ms":21}
+{"at":"2026-11-19T17:40:16.011Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/137-record-template-indicator","files":[".spec-context.json"],"bytes":2658,"in_bytes":25,"ms":13}
+{"at":"2026-11-19T17:40:22.847Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/137-record-template-indicator","files":[".spec-context.json"],"bytes":2658,"in_bytes":24,"ms":12}

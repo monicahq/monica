@@ -19,7 +19,7 @@
   @endif
 
   @if ($viewModel->waitingCount() > 0)
-    <x-panel :title="__('Admit the oldest')" :subtitle="trans_choice('[0,*]:count addresses are waiting. The oldest are admitted first.', $viewModel->waitingCount())">
+    <x-panel :title="__('Admit the oldest')" :subtitle="trans_choice(':count address is waiting. The oldest are admitted first.|:count addresses are waiting. The oldest are admitted first.', $viewModel->waitingCount())">
       <x-form method="post" :action="route('admin.previewList.oldestAdmissions.create')" class="flex flex-col gap-3 sm:flex-row sm:items-end">
         <x-input
           type="number"

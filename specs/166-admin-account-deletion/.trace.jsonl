@@ -1,0 +1,12 @@
+{"at":"2026-11-27T16:10:07.421Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":503,"in_bytes":25,"ms":30}
+{"at":"2026-11-27T16:20:47.310Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":644,"in_bytes":25,"ms":20}
+{"at":"2026-11-27T16:20:49.918Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":644,"in_bytes":21,"ms":22}
+{"at":"2026-11-27T16:23:12.273Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":791,"in_bytes":22,"ms":23}
+{"at":"2026-11-27T17:36:06.909Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":938,"in_bytes":25,"ms":23}
+{"at":"2026-11-27T17:36:10.365Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":938,"in_bytes":22,"ms":21}
+{"at":"2026-11-27T17:36:39.676Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":1098,"in_bytes":23,"ms":20}
+{"at":"2026-11-27T17:57:37.640Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":1246,"in_bytes":25,"ms":20}
+{"at":"2026-11-27T17:57:41.689Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":1246,"in_bytes":26,"ms":21}
+{"at":"2026-11-27T18:07:09.427Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":5098,"in_bytes":27,"ms":21}
+{"at":"2026-11-27T19:04:23.028Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":5098,"in_bytes":25,"ms":13}
+{"at":"2026-11-27T19:04:31.657Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/166-admin-account-deletion","files":[".spec-context.json"],"bytes":5098,"in_bytes":24,"ms":14}

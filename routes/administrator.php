@@ -40,6 +40,7 @@ use App\Http\Controllers\App\Admin\SupportController;
 use App\Http\Controllers\App\Admin\SupportIssueLinkController;
 use App\Http\Controllers\App\Admin\SupportNoteController;
 use App\Http\Controllers\App\Admin\SupportReplyController;
+use App\Http\Controllers\App\Admin\SupportReplyDraftController;
 use App\Http\Controllers\App\Admin\SupportStatusController;
 use App\Http\Controllers\App\Admin\TelegramRegistrationCheckController;
 use App\Http\Controllers\App\Admin\TelegramRegistrationController;
@@ -63,6 +64,8 @@ Route::middleware(['administrator', Sample::always()])->group(function (): void 
         Route::get('admin/support/attachments/{supportAttachment}', [SupportAttachmentController::class, 'show'])->whereUuid('supportAttachment')->name('admin.support.attachments.show');
         Route::get('admin/support/{supportRequest}', [SupportController::class, 'show'])->whereUuid('supportRequest')->name('admin.support.show');
         Route::post('admin/support/{supportRequest}/replies', [SupportReplyController::class, 'create'])->whereUuid('supportRequest')->name('admin.support.replies.create');
+        Route::put('admin/support/{supportRequest}/draft', [SupportReplyDraftController::class, 'update'])->whereUuid('supportRequest')->name('admin.support.draft.update');
+        Route::delete('admin/support/{supportRequest}/draft', [SupportReplyDraftController::class, 'destroy'])->whereUuid('supportRequest')->name('admin.support.draft.destroy');
         Route::post('admin/support/{supportRequest}/notes', [SupportNoteController::class, 'create'])->whereUuid('supportRequest')->name('admin.support.notes.create');
         Route::put('admin/support/{supportRequest}/status', [SupportStatusController::class, 'update'])->whereUuid('supportRequest')->name('admin.support.status.update');
         Route::post('admin/support/{supportRequest}/issue-links', [SupportIssueLinkController::class, 'create'])->whereUuid('supportRequest')->name('admin.support.issueLinks.create');

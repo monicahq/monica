@@ -14,6 +14,7 @@ use App\Enums\AdministratorActionEnum;
 use App\Enums\SupportRequestStatusEnum;
 use App\Jobs\LogAdministratorAction;
 use App\Models\Administrator;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\User;
 use App\Notifications\SupportReplySent;
@@ -95,6 +96,99 @@ class SendSupportReplyTest extends TestCase
 
         $this->assertEquals(SupportRequestStatusEnum::Solved, $supportRequest->refresh()->status);
         $this->assertNotNull($supportRequest->solved_at);
+    }
+
+    #[Test]
+    public function it_deletes_the_draft_it_sends(): void
+    {
+        Queue::fake();
+        Notification::fake();
+        $draft = SupportReplyDraft::factory()->create(['body' => 'Your reminders leave at the right hour now.']);
+
+        new SendSupportReply(
+            administrator: $this->administrator('Jim', 'Halpert'),
+            supportRequest: $draft->supportRequest,
+            body: $draft->body,
+            draft: $draft,
+        )->execute();
+
+        $this->assertModelMissing($draft);
+    }
+
+    #[Test]
+    public function it_leaves_alone_a_draft_it_was_not_given(): void
+    {
+        Queue::fake();
+        Notification::fake();
+        $draft = SupportReplyDraft::factory()->create(['body' => 'Michael is still writing this one.']);
+
+        new SendSupportReply(
+            administrator: $this->administrator('Jim', 'Halpert'),
+            supportRequest: $draft->supportRequest,
+            body: 'A quick question first: which time zone are you in?',
+        )->execute();
+
+        $this->assertModelExists($draft);
+    }
+
+    #[Test]
+    public function it_sends_nothing_when_the_draft_was_sent_or_discarded_in_the_meantime(): void
+    {
+        Notification::fake();
+        $draft = SupportReplyDraft::factory()->create(['body' => 'Your reminders leave at the right hour now.']);
+        SupportReplyDraft::query()->whereKey($draft->id)->delete();
+
+        try {
+            new SendSupportReply(
+                administrator: $this->administrator('Jim', 'Halpert'),
+                supportRequest: $draft->supportRequest,
+                body: $draft->body,
+                draft: $draft,
+            )->execute();
+
+            $this->fail('A draft already gone was sent.');
+        } catch (ModelNotFoundException) {
+            $this->assertDatabaseMissing('support_messages', ['support_request_id' => $draft->support_request_id]);
+            Notification::assertNothingSent();
+        }
+    }
+
+    #[Test]
+    public function it_sends_nothing_when_the_draft_was_saved_again_since_it_was_read(): void
+    {
+        Notification::fake();
+        $draft = SupportReplyDraft::factory()->create(['body' => 'Your reminders leave at the right hour now.', 'updated_at' => now()->subMinute()]);
+        SupportReplyDraft::query()->whereKey($draft->id)->update(['body' => 'Dwight rewrote this one.', 'updated_at' => now()]);
+
+        try {
+            new SendSupportReply(
+                administrator: $this->administrator('Jim', 'Halpert'),
+                supportRequest: $draft->supportRequest,
+                body: $draft->body,
+                draft: $draft,
+            )->execute();
+
+            $this->fail('A draft saved again was overwritten.');
+        } catch (ModelNotFoundException) {
+            $this->assertDatabaseHas('support_reply_drafts', ['id' => $draft->id, 'body' => 'Dwight rewrote this one.']);
+            $this->assertDatabaseMissing('support_messages', ['support_request_id' => $draft->support_request_id]);
+            Notification::assertNothingSent();
+        }
+    }
+
+    #[Test]
+    public function it_refuses_the_draft_of_another_request(): void
+    {
+        $draft = SupportReplyDraft::factory()->create();
+
+        $this->expectException(ModelNotFoundException::class);
+
+        new SendSupportReply(
+            administrator: $this->administrator('Jim', 'Halpert'),
+            supportRequest: SupportRequest::factory()->create(),
+            body: $draft->body,
+            draft: $draft,
+        )->execute();
     }
 
     #[Test]

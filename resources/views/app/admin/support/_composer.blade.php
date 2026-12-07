@@ -6,6 +6,7 @@
 {{--
   @var array{uuid: string, firstName: string, email: string} $current
   @var list<array{value: string, label: string}> $statusOptions
+  @var array{body: string, author: string, when: string, savedAt: string}|null $draft
 --}}
 <section
   aria-labelledby="composer-title"
@@ -28,16 +29,24 @@
 
   <div x-show="mode === 'reply'">
     <x-form method="post" :action="route('admin.support.replies.create', ['supportRequest' => $current['uuid']])" class="space-y-3 p-4">
+      @if ($draft !== null)
+        <input type="hidden" name="draft_saved_at" value="{{ $draft['savedAt'] }}">
+
+        <p id="reply-body-draft" class="text-sm text-muted">
+          {{ __('Draft saved by :author, :when. :name sees nothing until it is sent.', ['author' => $draft['author'], 'when' => $draft['when'], 'name' => $current['firstName']]) }}
+        </p>
+      @endif
+
       <x-textarea
         id="reply-body"
         name="body"
         :label="__('Reply')"
         :rows="5"
-        :value="$errors->note->any() ? null : old('body')"
+        :value="$errors->note->any() ? null : old('body', $draft['body'] ?? null)"
         :help="__('Sent to :email and shown in their requests, signed with your name.', ['email' => $current['email']])"
         :error="$errors->get('body')"
         :placeholder="__('Write your reply…')"
-        described-by="reply-body-markdown"
+        :described-by="$draft !== null ? 'reply-body-draft reply-body-markdown' : 'reply-body-markdown'"
         required
       />
 
@@ -51,8 +60,29 @@
             <option value="{{ $option['value'] }}" @selected($option['value'] === 'waiting_on_user')>{{ $option['label'] }}</option>
           @endforeach
         </x-select>
+
+        <x-button
+          variant="secondary"
+          :formaction="route('admin.support.draft.update', ['supportRequest' => $current['uuid']])"
+          name="_method"
+          value="PUT"
+        >{{ __('Save draft') }}</x-button>
       </div>
     </x-form>
+
+    @if ($draft !== null)
+      <div class="px-4 pb-4">
+        <x-delete-action
+          :title="__('Discard this draft?')"
+          :confirm="__('Discard it')"
+          :label="__('Discard draft')"
+          :action="route('admin.support.draft.destroy', ['supportRequest' => $current['uuid']])"
+          size="small"
+        >
+          <p>{{ __('The text of the draft is lost for good. :name never saw it.', ['name' => $current['firstName']]) }}</p>
+        </x-delete-action>
+      </div>
+    @endif
   </div>
 
   <div x-show="mode === 'note'" x-cloak>

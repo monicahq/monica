@@ -1,0 +1,12 @@
+{"at":"2026-11-16T21:08:19.963Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":499,"in_bytes":25,"ms":35}
+{"at":"2026-11-16T21:09:17.844Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":640,"in_bytes":25,"ms":21}
+{"at":"2026-11-16T21:09:21.156Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":640,"in_bytes":21,"ms":23}
+{"at":"2026-11-16T21:14:02.116Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":787,"in_bytes":22,"ms":28}
+{"at":"2026-11-16T21:14:16.563Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":934,"in_bytes":25,"ms":23}
+{"at":"2026-11-16T21:14:19.851Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":934,"in_bytes":22,"ms":26}
+{"at":"2026-11-16T21:14:59.687Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":1094,"in_bytes":23,"ms":22}
+{"at":"2026-11-16T21:15:52.114Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":1242,"in_bytes":25,"ms":21}
+{"at":"2026-11-16T21:15:54.977Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":1242,"in_bytes":26,"ms":22}
+{"at":"2026-11-16T21:27:43.187Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":6319,"in_bytes":27,"ms":20}
+{"at":"2026-11-17T17:13:14.748Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":6319,"in_bytes":25,"ms":12}
+{"at":"2026-11-17T17:13:49.908Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/126-import-export-redesign","files":[".spec-context.json"],"bytes":6319,"in_bytes":24,"ms":13}
