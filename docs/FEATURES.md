@@ -279,3 +279,4 @@ A chronological list of every feature and improvement shipped during development
 * Hosting: The Docker image includes the Excimer extension, so setting a profiling share in Sentry shows where a slow request or job spends its time.
 * Hosting: The example environment file lists the Sentry settings, and a monitoring page explains what is measured and how to turn on profiling.
 * Admin/support: An administrator can keep a reply to a support request as a draft, shared by the administrators, then send it or discard it. The person who asked sees nothing and is not emailed until it is sent, and the queue marks the requests holding one. The API and the MCP server can save, send and discard a draft too.
+* Life events: A contact’s timeline and the vault timeline name you last in the list of people when you were there, as in With Dwight and you, without adding your own contact to the life event.

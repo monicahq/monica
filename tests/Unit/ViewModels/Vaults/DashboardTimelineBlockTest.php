@@ -230,6 +230,21 @@ class DashboardTimelineBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_says_whether_the_user_was_there_and_names_the_users_own_contact_only_when_not(): void
+    {
+        $michael = Contact::factory()->create(['account_id' => $this->user->account_id, 'vault_id' => $this->vault->id, 'first_name' => 'Michael', 'last_name' => 'Scott', 'is_me' => true]);
+        $this->lifeEvent('2025-05-01', 'Dundies', [$this->jim, $michael]);
+        $this->lifeEvent('2025-04-01', 'Argument', [$this->jim, $this->dwight, $michael])->update(['user_was_there' => false]);
+
+        $entries = $this->block(slice: '2025')->months();
+
+        $this->assertTrue($entries[0]['entries'][0]['userWasThere']);
+        $this->assertSame(['Jim Halpert'], array_column($entries[0]['entries'][0]['with'], 'name'));
+        $this->assertFalse($entries[1]['entries'][0]['userWasThere']);
+        $this->assertSame(['Jim Halpert', 'Dwight Schrute', 'Michael Scott'], array_column($entries[1]['entries'][0]['with'], 'name'));
+    }
+
+    #[Test]
     public function it_offers_the_details_of_every_entry_even_one_nobody_can_edit(): void
     {
         $golf = $this->lifeEvent('2025-05-01', 'Golf', [$this->jim]);

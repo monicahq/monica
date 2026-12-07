@@ -90,7 +90,7 @@ class DashboardTimelineBlock
         return trans_choice(':count entry|:count entries', $count);
     }
 
-    /** @return list<array{key: string, label: string, showsHeading: bool, entries: list<array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}>}> */
+    /** @return list<array{key: string, label: string, showsHeading: bool, entries: list<array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}>}> */
     public function months(): array
     {
         $months = [];
@@ -291,7 +291,7 @@ class DashboardTimelineBlock
 
         return once(fn (): Collection => $this->timeline()
             ->query($this->selectedSlice())
-            ->select(['life_events.id', 'life_events.uuid', 'life_events.life_event_type_id', 'life_events.title', 'life_events.happened_on', 'life_events.date_precision'])
+            ->select(['life_events.id', 'life_events.uuid', 'life_events.life_event_type_id', 'life_events.title', 'life_events.happened_on', 'life_events.date_precision', 'life_events.user_was_there'])
             ->offset(max(0, ($this->page - 1) * self::PER_PAGE - 1))
             ->limit(self::PER_PAGE + ($this->page > 1 ? 2 : 1))
             ->get());
@@ -328,12 +328,13 @@ class DashboardTimelineBlock
         });
     }
 
-    /** @return array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool} */
+    /** @return array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool} */
     private function entry(LifeEvent $lifeEvent): array
     {
         $type = $this->types()->firstWhere('id', $lifeEvent->life_event_type_id);
         $icon = $type?->icon;
         $people = $this->people()->get($lifeEvent->id, new Collection);
+        $others = $people->reject(fn (Contact $contact): bool => $lifeEvent->user_was_there && $contact->is_me);
         $editable = $people->first(fn (Contact $contact): bool => ! $contact->is_partial);
 
         return [
@@ -344,10 +345,11 @@ class DashboardTimelineBlock
             'typeName' => (string) $type?->name,
             'date' => $this->dateOf($lifeEvent),
             'relative' => $lifeEvent->date_precision === DatePrecisionEnum::Day ? $this->relative($lifeEvent->happened_on) : null,
-            'with' => $people->map(fn (Contact $contact): array => [
+            'with' => $others->map(fn (Contact $contact): array => [
                 'name' => $contact->name,
                 'url' => $contact->is_partial ? null : route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
             ])->values()->all(),
+            'userWasThere' => $lifeEvent->user_was_there,
             'editUrl' => $editable === null
                 ? null
                 : route('contacts.lifeEvents.edit', ['vault' => $this->vault, 'contact' => $editable, 'lifeEvent' => $lifeEvent]),

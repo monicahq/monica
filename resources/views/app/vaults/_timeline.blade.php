@@ -193,16 +193,22 @@
                           @endif
                         </p>
 
-                        @if ($entry['with'] !== [])
+                        @if ($entry['with'] !== [] || $entry['userWasThere'])
                           @php
                             $names = collect($entry['with'])
                               ->map(fn (array $person): string => $person['url'] === null
                                 ? e($person['name'])
                                 : '<a href="'.e($person['url']).'" data-turbo="true" class="rounded-xs font-medium focus-ring text-link underline decoration-hairline-strong underline-offset-3 hover:decoration-ink">'.e($person['name']).'</a>')
                               ->implode(e(__(', ')));
+
+                            $line = match (true) {
+                              $entry['with'] === [] => e(__('With you')),
+                              $entry['userWasThere'] => __('With :names and you', ['names' => $names]),
+                              default => __('With :names', ['names' => $names]),
+                            };
                           @endphp
 
-                          <p class="text-sm text-body">{!! __('With :names', ['names' => $names]) !!}</p>
+                          <p class="text-sm text-body">{!! $line !!}</p>
                         @endif
                       </div>
 

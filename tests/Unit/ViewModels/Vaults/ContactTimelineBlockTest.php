@@ -166,6 +166,46 @@ class ContactTimelineBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_says_whether_the_user_was_there(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $this->lifeEventWith($jim, '2026-06-01', 'Beach day');
+        $this->lifeEventWith($jim, '2026-05-01', 'Argument with Dwight')->update(['user_was_there' => false]);
+
+        $entries = $this->block($user, $vault, $jim)->years()[0]['entries'];
+
+        $this->assertTrue($entries[0]['userWasThere']);
+        $this->assertFalse($entries[1]['userWasThere']);
+    }
+
+    #[Test]
+    public function it_leaves_the_users_own_contact_out_of_the_people_when_the_user_was_there(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $michael = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael', 'is_me' => true]);
+        $attended = $this->lifeEventWith($jim, '2026-06-01', 'Beach day');
+        $heardOf = $this->lifeEventWith($jim, '2026-05-01', 'Argument with Dwight');
+        $heardOf->update(['user_was_there' => false]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $attended->id, 'participant_id' => $michael->id, 'position' => 1]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $heardOf->id, 'participant_id' => $michael->id, 'position' => 1]);
+
+        $entries = $this->block($user, $vault, $jim)->years()[0]['entries'];
+
+        $this->assertSame([], $entries[0]['with']);
+        $this->assertSame(['Michael'], array_column($entries[1]['with'], 'name'));
+    }
+
+    #[Test]
+    public function it_does_not_name_the_user_again_on_their_own_timeline(): void
+    {
+        [$user, $vault] = $this->jim();
+        $michael = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael', 'is_me' => true]);
+        $this->lifeEventWith($michael, '2026-06-01', 'Dundies');
+
+        $this->assertFalse($this->block($user, $vault, $michael)->years()[0]['entries'][0]['userWasThere']);
+    }
+
+    #[Test]
     public function it_lists_everything_else_written_about_the_life_event(): void
     {
         Queue::fake();

@@ -4,7 +4,7 @@ title: Record something that happened
 description: Add something that happened on a date, such as a wedding or a move, and list who took part so it shows on each page.
 slug: record-a-life-event
 section: relationships-and-life-events
-last_updated: 2026-11-29
+last_updated: 2026-12-07
 ---
 
 # Record something that happened
@@ -37,7 +37,7 @@ Only a life event you were there for moves **Last in touch** on the pages of the
 :::
 
 :::step title="Say who was there"
-Under **Who else was there**, Chandler is already listed, because the event is on his page. Choose **Add someone**, search for Monica Geller, and pick her. Add the others the same way. You are not listed here: **I was there** says whether you took part. The event shows on the timeline of everyone listed.
+Under **Who else was there**, Chandler is already listed, because the event is on his page. Choose **Add someone**, search for Monica Geller, and pick her. Add the others the same way. You are not listed here: **I was there** says whether you took part, and when it is on, the timeline names you after everybody else. The event shows on the timeline of everyone listed.
 :::
 
 :::step title="Add the details you want to keep"
