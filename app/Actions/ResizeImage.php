@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Helpers\ImageDecodingMemory;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Image\ImageException;
 use Illuminate\Support\Facades\Storage;
@@ -26,11 +27,9 @@ use Throwable;
  */
 class ResizeImage
 {
-    private const int MAX_SIDE_IN_PIXELS = 8192;
+    public const int MAX_SIDE_IN_PIXELS = 8192;
 
-    private const int QUALITY = 80;
-
-    private const int BYTES_PER_DECODED_PIXEL = 5;
+    public const int QUALITY = 80;
 
     public function __construct(
         private readonly UploadedFile $file,
@@ -64,20 +63,9 @@ class ResizeImage
             throw new InvalidArgumentException('The image must not be wider or taller than 8192 pixels');
         }
 
-        if (! $this->fitsInMemory($size[0] * $size[1])) {
+        if (! ImageDecodingMemory::isAvailableFor($size[0] * $size[1])) {
             throw new InvalidArgumentException(__('This photo has too many pixels to be processed. Try a smaller one.'));
         }
-    }
-
-    private function fitsInMemory(int $pixels): bool
-    {
-        $limit = ini_parse_quantity((string) ini_get('memory_limit'));
-
-        if ($limit < 1) {
-            return true;
-        }
-
-        return $limit - memory_get_usage() > $pixels * self::BYTES_PER_DECODED_PIXEL;
     }
 
     private function resize(): string
