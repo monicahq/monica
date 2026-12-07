@@ -4,7 +4,7 @@ title: How the timeline works
 description: Learn why one life event appears on the page of everybody who took part, how the timeline of a vault is organised, and in what order entries are shown.
 slug: the-timeline
 section: relationships-and-life-events
-last_updated: 2026-11-24
+last_updated: 2026-12-07
 ---
 
 # How the timeline works
@@ -21,7 +21,7 @@ This is deliberate. We think that recording a fact once should fill in both the 
 - A change you make from Chandler’s page shows on Rachel’s page too.
 - Deleting it from one page takes it off every page.
 
-The entry says who else was there. **With Monica, Ross, Rachel** lists the other people. Each name leads to that person’s page, except for a partial contact, who has no place in your list of people.
+The entry says who else was there. **With Monica, Ross, Rachel** lists the other people. Each name leads to that person’s page, except for a partial contact, who has no place in your list of people. When you took part, because **I was there** is on, you come last: **With Monica, Ross, Rachel and you**. A life event you only heard about leaves you out. The timeline of a group does not name you.
 
 ## Where the timeline is
 

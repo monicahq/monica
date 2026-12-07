@@ -68,6 +68,35 @@ class ContactLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_names_the_user_last_on_the_timeline_when_the_user_was_there(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $dwight = $this->contactOn($vault, 'Dwight');
+        $pam = $this->contactOn($vault, 'Pam');
+
+        foreach ([[$dwight, true], [$pam, false]] as [$participant, $userWasThere]) {
+            new CreateLifeEvent(
+                user: $user,
+                vault: $vault,
+                contact: $jim,
+                lifeEventType: $this->lifeEventTypeAsking($user, 'Lunch'),
+                happenedOn: CarbonImmutable::parse('2026-06-01'),
+                participants: [$participant],
+                userWasThere: $userWasThere,
+            )->execute();
+        }
+
+        $this->actingAs($user)
+            ->get(route('contacts.show', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->assertSeeText('With Dwight and you')
+            ->assertSeeText('With Pam')
+            ->assertDontSeeText('With Pam and you');
+    }
+
+    #[Test]
     public function it_refuses_a_life_event_with_no_date_or_a_duration_of_nothing(): void
     {
         [$user, $vault, $jim] = $this->jim();

@@ -45,7 +45,7 @@ class ContactTimelineBlock
         private readonly int $perPage = self::PER_PAGE,
     ) {}
 
-    /** @return array<int, array{year: int, countLabel: string, showsHeading: bool, entries: array<int, array{kind: string, id: int|string, icon: string, tint: string, title: string, date: string, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string|null, deleteLine: string|null}>}> */
+    /** @return array<int, array{year: int, countLabel: string, showsHeading: bool, entries: array<int, array{kind: string, id: int|string, icon: string, tint: string, title: string, date: string, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, userWasThere: bool, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string|null, deleteLine: string|null}>}> */
     public function years(): array
     {
         return once(function (): array {
@@ -169,14 +169,16 @@ class ContactTimelineBlock
             ?->happened_on->year;
     }
 
-    /** @return array{kind: string, id: int, icon: string, tint: string, title: string, date: string, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string, deleteLine: string} */
+    /** @return array{kind: string, id: int, icon: string, tint: string, title: string, date: string, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, userWasThere: bool, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string, deleteLine: string} */
     private function entry(LifeEvent $lifeEvent): array
     {
         $icon = $lifeEvent->lifeEventType->icon;
+        $userWasThere = $lifeEvent->user_was_there && ! $this->contact->is_me;
 
         $others = $lifeEvent->participants
             ->map(fn (LifeEventParticipant $participant): mixed => $participant->participant)
             ->filter(fn (mixed $participant): bool => $participant instanceof Contact && $participant->id !== $this->contact->id)
+            ->reject(fn (Contact $participant): bool => $userWasThere && $participant->is_me)
             ->map(fn (Contact $participant): array => [
                 'name' => $participant->first_name ?? $participant->name,
                 'url' => $participant->is_partial
@@ -196,6 +198,7 @@ class ContactTimelineBlock
             'details' => $this->detailsOf($lifeEvent),
             'narrative' => $lifeEvent->narrative,
             'with' => $others,
+            'userWasThere' => $userWasThere,
             'group' => $this->groupOf($lifeEvent),
             'isJustAdded' => $lifeEvent->id === $this->justAddedId,
             'isEditing' => $lifeEvent->id === $this->editingId,
