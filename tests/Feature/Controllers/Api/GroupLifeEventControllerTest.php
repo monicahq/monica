@@ -9,13 +9,17 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api;
 
+use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\LifeEvent;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -100,6 +104,28 @@ class GroupLifeEventControllerTest extends TestCase
         $response->assertJsonPath('data.attributes.participants.0.name', $angela->name);
         $response->assertJsonPath('data.attributes.participants.1.name', $phyllis->name);
         $this->assertDatabaseHas('life_events', ['vault_id' => $vault->id, 'group_id' => $group->id, 'title' => 'Budget review', 'created_from' => 'group', 'participant_count' => 2]);
+    }
+
+    #[Test]
+    public function it_records_an_activity_holding_a_file_sent_as_multipart(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Angela']);
+        $meeting = $this->lifeEventTypeAsking($user, 'Meeting', ['Agenda' => FieldTypeEnum::File]);
+        $agenda = $meeting->structure->publishedVersion->inputFields()->firstOrFail();
+
+        Sanctum::actingAs($user);
+
+        $this->post("/api/v1/vaults/{$vault->uuid}/groups/{$group->uuid}/life-events", [
+            'life_event_type' => $meeting->uuid,
+            'happened_on' => '2026-10-09',
+            'participants' => [$angela->uuid],
+            'fields' => [$agenda->id => UploadedFile::fake()->create('agenda.pdf', 4, 'application/pdf')],
+        ], ['Accept' => 'application/json'])->assertCreated();
+
+        $this->assertSame('agenda.pdf', FieldValue::query()->where('field_id', $agenda->id)->sole()->file->original_name);
     }
 
     #[Test]

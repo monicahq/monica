@@ -57,6 +57,7 @@ class SetFieldValues
      * @param  array<int, int>  $keptFieldIds  the fields to leave exactly as they are, such as the sensitive ones the caller cannot see
      * @param  array<int, array<int, string>>  $newChoices  the wordings typed beside a multiselect, keyed by field id, found or added to its list
      * @param  array<int, int>  $keptReminderFieldIds  the dates whose reminder is left exactly as it is, because the caller said nothing about it
+     * @param  bool  $removesAFileSentEmpty  whether a file field sent empty loses its file, as the API asks; a form's empty file input keeps it
      */
     public function __construct(
         private readonly User $user,
@@ -71,6 +72,7 @@ class SetFieldValues
         private readonly array $keptFieldIds = [],
         private readonly array $newChoices = [],
         private readonly array $keptReminderFieldIds = [],
+        private readonly bool $removesAFileSentEmpty = false,
     ) {}
 
     public function execute(): int
@@ -129,7 +131,9 @@ class SetFieldValues
     private function refuseAnEmptyRequiredField(Collection $fields): void
     {
         $missing = $fields->first(
-            fn (Field $field): bool => $field->is_required && $this->nothingWasGivenFor($field),
+            fn (Field $field): bool => $field->is_required
+                && ! $this->keepsTheFileLeftOut($field, $this->values)
+                && $this->nothingWasGivenFor($field),
         );
 
         if ($missing instanceof Field) {
@@ -152,8 +156,12 @@ class SetFieldValues
                     continue;
                 }
 
+                $isHeld = ($repetition['id'] ?? null) !== null && $repetition['id'] !== '';
+
                 $missing = $required->first(
-                    fn (Field $child): bool => $child->is_required && $this->isBlank($values[$child->id] ?? null),
+                    fn (Field $child): bool => $child->is_required
+                        && ! ($isHeld && $this->keepsTheFileLeftOut($child, $values))
+                        && $this->isBlank($values[$child->id] ?? null),
                 );
 
                 if ($missing instanceof Field) {
@@ -324,13 +332,14 @@ class SetFieldValues
             null,
             $this->labels[$field->id] ?? null,
             $this->labelWordings[$field->id] ?? null,
+            wasSent: array_key_exists($field->id, $this->values),
         );
     }
 
-    private function saveOne(Field $field, mixed $given, ?FieldValueRow $row, mixed $label = null, mixed $wording = null, ?bool $yearIsUnknown = null): void
+    private function saveOne(Field $field, mixed $given, ?FieldValueRow $row, mixed $label = null, mixed $wording = null, ?bool $yearIsUnknown = null, bool $wasSent = false): void
     {
         if ($field->type->holdsAFile()) {
-            $this->saveTheFile($field, $given, $row);
+            $this->saveTheFile($field, $given, $row, $wasSent);
 
             return;
         }
@@ -392,9 +401,13 @@ class SetFieldValues
         $this->written++;
     }
 
-    private function saveTheFile(Field $field, mixed $given, ?FieldValueRow $row): void
+    private function saveTheFile(Field $field, mixed $given, ?FieldValueRow $row, bool $wasSent): void
     {
         if (! $given instanceof UploadedFile) {
+            if ($this->removesAFileSentEmpty && $wasSent && $this->isBlank($given)) {
+                $this->clear($field, $row);
+            }
+
             return;
         }
 
@@ -455,7 +468,7 @@ class SetFieldValues
             $ordered[] = $row;
 
             foreach ($children as $child) {
-                $this->saveOne($child, $values[$child->id] ?? null, $row, $labels[$child->id] ?? null, $wordings[$child->id] ?? null, array_key_exists($child->id, $unknownYears) ? (bool) $unknownYears[$child->id] : null);
+                $this->saveOne($child, $values[$child->id] ?? null, $row, $labels[$child->id] ?? null, $wordings[$child->id] ?? null, array_key_exists($child->id, $unknownYears) ? (bool) $unknownYears[$child->id] : null, array_key_exists($child->id, $values));
             }
         }
 
@@ -560,6 +573,14 @@ class SetFieldValues
             ],
             loggable: $this->record,
         );
+    }
+
+    /** @param  array<int|string, mixed>  $values */
+    private function keepsTheFileLeftOut(Field $field, array $values): bool
+    {
+        return $this->removesAFileSentEmpty
+            && $field->type->holdsAFile()
+            && ! array_key_exists($field->id, $values);
     }
 
     private function given(Field $field): mixed

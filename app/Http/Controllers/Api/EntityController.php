@@ -208,6 +208,7 @@ class EntityController extends Controller
                     ->pluck('id')
                     ->values()
                     ->all(),
+                removesAFileSentEmpty: true,
             )->execute();
         } catch (EntityNeedsAName $e) {
             throw ValidationException::withMessages(['name' => $e->getMessage()]);

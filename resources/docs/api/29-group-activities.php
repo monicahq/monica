@@ -42,7 +42,7 @@ $lifeEvent = [
         ],
         'entity_participants' => [],
         'fields' => [
-            ['field_id' => '412', 'key' => 'agenda', 'label' => 'Agenda', 'type' => 'text', 'row' => null, 'value' => 'Party budget', 'is_hidden' => false],
+            ['field_id' => '412', 'key' => 'agenda', 'label' => 'Agenda', 'type' => 'text', 'row' => null, 'value' => 'Party budget', 'is_hidden' => false, 'file' => null],
         ],
         'created_from' => 'group',
         'deleted_at' => null,
@@ -97,6 +97,7 @@ $lifeEventAttributes = [
     ['name' => 'fields[].row', 'type' => 'integer', 'description' => 'For a field inside a repeating group, the id of the repetition it belongs to. Null otherwise.'],
     ['name' => 'fields[].value', 'type' => 'string', 'description' => 'The value, written as the contact page shows it. Null when hidden.'],
     ['name' => 'fields[].is_hidden', 'type' => 'boolean', 'description' => 'Whether the value was held back because the field is sensitive and the key does not hold the sensitive-fields scope.'],
+    ['name' => 'fields[].file', 'type' => 'object', 'description' => 'For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a life event\'s file answers at with a key. Null for any other field, and when hidden.', 'opaque' => true],
     ['name' => 'created_from', 'type' => 'string', 'description' => 'Where it was written from. A life event recorded here says group.'],
     ['name' => 'deleted_at', 'type' => 'timestamp', 'description' => 'When it was deleted, as a count of seconds since 1970, or null.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When it was written down, as a count of seconds since 1970.'],
@@ -111,7 +112,7 @@ $writeParams = [
     ['name' => 'narrative', 'type' => 'string', 'required' => false, 'description' => 'What happened, up to 65,535 characters.', 'example' => 'Angela went through every receipt twice.'],
     ['name' => 'location', 'type' => 'string', 'required' => false, 'description' => 'Where it happened, up to 255 characters.', 'example' => 'Conference room'],
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'required' => false, 'description' => 'How long it lasted, from 1 to 525,600 minutes (one year).', 'example' => 90],
-    ['name' => 'fields', 'type' => 'object', 'required' => false, 'description' => 'The values of the custom fields its type asks for, keyed by field id, in the same way as when a life event is recorded. A file field cannot be written here and answers 422.', 'example' => ['412' => 'Party budget']],
+    ['name' => 'fields', 'type' => 'object', 'required' => false, 'description' => 'The values of the custom fields its type asks for, keyed by field id, in the same way as when a life event is recorded. A file field takes a file, sent as multipart form data under fields[id]: a file while file upload is unavailable to your account, too large, of a kind the field does not accept, or one that does not fit in the storage left answers 422 on that field.', 'example' => ['412' => 'Party budget']],
 ];
 
 return [

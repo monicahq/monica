@@ -16,12 +16,14 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
@@ -322,6 +324,33 @@ class EntityControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_replaces_a_portrait_through_a_post_that_declares_a_put_then_removes_it(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        [$user, $vault, $entity, $portrait] = $this->goatWithAPortrait();
+        $url = "/api/v1/vaults/{$vault->uuid}/entities/{$entity->uuid}";
+
+        Sanctum::actingAs($user);
+
+        $response = $this->post($url, [
+            '_method' => 'PUT',
+            'fields' => [$portrait->id => UploadedFile::fake()->image('goat-in-the-sun.jpg')],
+        ], ['Accept' => 'application/json']);
+
+        $file = FieldValue::query()->where('field_id', $portrait->id)->sole()->file;
+
+        $response->assertOk();
+        $response->assertJsonPath('data.attributes.fields.0.file.name', 'goat-in-the-sun.jpg');
+        $response->assertJsonPath('data.attributes.fields.0.file.content', route('api.v1.entities.files.content.show', [$vault, $entity, $file->uuid]));
+
+        $this->post($url, ['_method' => 'PUT', 'fields' => [$portrait->id => '']], ['Accept' => 'application/json'])->assertOk();
+
+        $this->assertDatabaseMissing('field_values', ['field_id' => $portrait->id]);
+    }
+
+    #[Test]
     public function it_sets_keeps_and_takes_away_the_reminder_of_a_date(): void
     {
         [$user, $vault, , $version, $entity] = $this->goat();
@@ -387,6 +416,26 @@ class EntityControllerTest extends TestCase
         )->execute();
 
         return [$user, $vault, $type, $version, $entity];
+    }
+
+    /** @return array{0: User, 1: Vault, 2: Entity, 3: Field} */
+    private function goatWithAPortrait(): array
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Schrute Farms']);
+        $type = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => ['portrait' => FieldTypeEnum::Image]]);
+        $portrait = $version->inputFields()->firstOrFail();
+
+        $entity = new CreateEntity(
+            user: $user,
+            vault: $vault,
+            entityType: $type,
+            name: 'Mose’s goat',
+            values: [$portrait->id => UploadedFile::fake()->image('goat.jpg')],
+        )->execute();
+
+        return [$user, $vault, $entity, $portrait];
     }
 
     /** @return array{0: User, 1: Vault, 2: EntityType, 3: Field} */

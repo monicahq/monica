@@ -113,7 +113,7 @@ class LifeEventController extends Controller
 
         $lifeEventType = $this->lifeEventType($request, $validated['life_event_type']);
         $people = $this->participants($vault, $validated['participants']);
-        $values = $this->values($request, $vault, $lifeEventType->structure?->publishedVersion);
+        $values = $this->values($request, $vault, $lifeEventType->structure?->publishedVersion, keepsTheFilesLeftOut: false);
 
         try {
             $lifeEvent = new CreateLifeEvent(
@@ -165,7 +165,7 @@ class LifeEventController extends Controller
             ? $lifeEvent->structureVersion
             : $lifeEventType->structure?->publishedVersion;
 
-        $values = $this->values($request, $vault, $version);
+        $values = $this->values($request, $vault, $version, keepsTheFilesLeftOut: $version?->id === $lifeEvent->structure_version_id);
 
         $hiddenFieldIds = $this->reachesSensitiveFields($request->user()) ? [] : ($version?->inputFields() ?? new Collection)
             ->filter(fn (Field $field): bool => $field->is_sensitive && ! array_key_exists($field->id, $values ?? []))
@@ -194,6 +194,7 @@ class LifeEventController extends Controller
                 participants: array_slice($people, 1),
                 values: $values,
                 keptFieldIds: $hiddenFieldIds,
+                removesAFileSentEmpty: true,
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
@@ -304,16 +305,23 @@ class LifeEventController extends Controller
     }
 
     /** @return array<int, mixed>|null */
-    private function values(Request $request, Vault $vault, ?StructureVersion $version): ?array
+    private function values(Request $request, Vault $vault, ?StructureVersion $version, bool $keepsTheFilesLeftOut): ?array
     {
-        if ($request->input('fields') === null) {
+        if ($request->input('fields') === null && $request->file('fields') === null) {
             return null;
         }
 
         $fields = $version?->inputFields() ?? new Collection;
+        $rules = FieldValueRules::for($fields, $vault);
+
+        foreach ($keepsTheFilesLeftOut ? $fields : [] as $field) {
+            if ($field->type->holdsAFile()) {
+                $rules["fields.{$field->id}"] = ['sometimes', ...$rules["fields.{$field->id}"] ?? []];
+            }
+        }
 
         return $request->validate(
-            FieldValueRules::withoutFiles($fields, $vault),
+            $rules,
             [],
             $fields->mapWithKeys(fn (Field $field): array => ["fields.{$field->id}" => mb_strtolower($field->label)])->all(),
         )['fields'] ?? [];
