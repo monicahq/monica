@@ -17,6 +17,7 @@ use App\Models\Contact;
 use App\Models\Vault;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use InvalidArgumentException;
 
 class ContactAvatarController extends Controller
 {
@@ -35,7 +36,7 @@ class ContactAvatarController extends Controller
                 contact: $contact,
                 upload: $validated['avatar'],
             )->execute();
-        } catch (NotEnoughStorageLeft $e) {
+        } catch (NotEnoughStorageLeft|InvalidArgumentException $e) {
             return back()->withErrors(['avatar' => $e->getMessage()]);
         }
 
