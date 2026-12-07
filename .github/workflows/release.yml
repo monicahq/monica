@@ -220,13 +220,22 @@ jobs:
     needs: [semantic, package]
     runs-on: ubuntu-latest
     name: Docker release create
+    environment: monica-docker
     if: needs.semantic.outputs.new_release_published == 'true'
 
     steps:
+      - name: Generate GH token
+        id: generate_token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-actions: write
+
       - name: Dispatch docker release
         run: |
           gh workflow run "Release update" \
             --repo monicahq/docker \
             --ref main
         env:
-          GH_TOKEN: ${{ secrets.DOCKER_GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.generate_token.outputs.token }}
