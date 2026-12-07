@@ -36,7 +36,7 @@
 | --- | --- |
 | Box ticked | Date input hidden and not `required`; both selects `required` when the field is required, or when the other one holds a value |
 | Only one of month and day | The browser asks for the other one before sending |
-| Month changed to one without the chosen day | The day is kept; the server’s `date` rule refuses 31 April |
+| Month changed to one without the chosen day | The day is cleared, so the browser asks for it; a date input given `2024-04-31` empties itself, which would lose the date silently |
 | Box unticked | The date input comes back empty, since it cannot show a day and a month alone |
 | Year-less value opened | Date input holds the leap year and `MM-DD`, the box is ticked, the selects are preselected |
 

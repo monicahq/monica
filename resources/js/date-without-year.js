@@ -39,7 +39,13 @@ export default (config) => ({
             date.dispatchEvent(new Event('input'));
         });
 
-        this.$watch('month', () => this.write(date));
+        this.$watch('month', () => {
+            if (this.day !== '' && Number(this.day) > this.daysIn()) {
+                this.day = '';
+            }
+
+            this.write(date);
+        });
 
         this.$watch('day', () => this.write(date));
     },
