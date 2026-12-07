@@ -62,6 +62,7 @@ use App\Models\StructureVersion;
 use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
 use App\Models\SupportIssueLink;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\Template;
 use App\Models\TemplateChange;
@@ -862,6 +863,17 @@ trait MirrorsAnApiCapability
         }
 
         return $this->found($issueLink);
+    }
+
+    protected function supportReplyDraft(SupportRequest $supportRequest): SupportReplyDraft
+    {
+        $draft = $supportRequest->replyDraft()->first();
+
+        if ($draft === null) {
+            throw $this->doesNotExist(__('That support request holds no draft reply.'));
+        }
+
+        return $draft;
     }
 
     protected function agentFeedbackReport(string $address): AgentFeedbackReport

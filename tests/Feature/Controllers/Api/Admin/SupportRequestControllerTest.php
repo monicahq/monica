@@ -12,6 +12,7 @@ namespace Tests\Feature\Controllers\Api\Admin;
 use App\Models\Administrator;
 use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -35,6 +36,17 @@ class SupportRequestControllerTest extends TestCase
         $response->assertOk();
         $response->assertJsonCount(1, 'data');
         $response->assertJsonPath('meta.counts', ['to_handle' => 1, 'waiting_on_user' => 1, 'solved' => 0, 'all' => 2]);
+        $response->assertJsonPath('data.0.attributes.has_draft', false);
+    }
+
+    #[Test]
+    public function it_tells_in_the_queue_which_requests_hold_a_draft_reply(): void
+    {
+        $draft = SupportReplyDraft::factory()->create(['support_request_id' => SupportRequest::factory()->toHandle()->create()->id]);
+
+        $this->withToken($this->administratorKey(['*', 'administration']))->json('GET', '/api/v1/admin/support-requests')
+            ->assertJsonPath('data.0.id', $draft->supportRequest->uuid)
+            ->assertJsonPath('data.0.attributes.has_draft', true);
     }
 
     #[Test]
@@ -60,6 +72,27 @@ class SupportRequestControllerTest extends TestCase
 
         $response->assertJsonCount(1, 'data.attributes.issue_links');
         $response->assertJsonPath('data.attributes.issue_links.0.attributes.reference', 'monicahq/erica#1287');
+    }
+
+    #[Test]
+    public function it_shows_the_draft_reply_of_a_request(): void
+    {
+        $draft = SupportReplyDraft::factory()->create(['author_name' => 'Michael Scott', 'body' => 'Your reminders leave at the right hour now.']);
+
+        $response = $this->withToken($this->administratorKey(['*', 'administration']))->json('GET', "/api/v1/admin/support-requests/{$draft->supportRequest->uuid}");
+
+        $response->assertJsonStructure(['data' => ['attributes' => ['reply_draft' => ['type', 'id', 'attributes' => ['body', 'saved_by', 'saved_at']]]]]);
+        $response->assertJsonPath('data.attributes.reply_draft.attributes.body', 'Your reminders leave at the right hour now.');
+        $response->assertJsonPath('data.attributes.reply_draft.attributes.saved_by', 'Michael Scott');
+    }
+
+    #[Test]
+    public function it_shows_no_draft_when_nobody_saved_one(): void
+    {
+        $supportRequest = SupportRequest::factory()->create();
+
+        $this->withToken($this->administratorKey(['*', 'administration']))->json('GET', "/api/v1/admin/support-requests/{$supportRequest->uuid}")
+            ->assertJsonPath('data.attributes.reply_draft', null);
     }
 
     #[Test]

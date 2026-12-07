@@ -12,13 +12,17 @@ namespace Tests\Unit\Mcp\Tools;
 use App\Mcp\Servers\MonicaServer;
 use App\Mcp\Tools\AddSupportNote;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
+use App\Mcp\Tools\DiscardSupportReplyDraft;
 use App\Mcp\Tools\GetSupportQueueRequest;
 use App\Mcp\Tools\LinkSupportIssue;
 use App\Mcp\Tools\ListSupportQueue;
+use App\Mcp\Tools\SaveSupportReplyDraft;
 use App\Mcp\Tools\SendSupportReply;
+use App\Mcp\Tools\SendSupportReplyDraft;
 use App\Mcp\Tools\UnlinkSupportIssue;
 use App\Models\Administrator;
 use App\Models\SupportMessage;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -68,6 +72,35 @@ class SupportQueueToolsTest extends TestCase
             ->assertHasErrors(['That linked issue does not exist.']);
 
         $this->assertNotNull($issueLink->refresh()->unlinked_at);
+    }
+
+    #[Test]
+    public function it_lets_an_administrator_key_save_send_and_discard_a_draft_reply(): void
+    {
+        Queue::fake();
+        Notification::fake();
+        $supportRequest = SupportRequest::factory()->toHandle()->create();
+        $administrator = $this->holding(['*', 'administration'], administrator: true);
+
+        MonicaServer::actingAs($administrator)->tool(SaveSupportReplyDraft::class, ['support_request' => $supportRequest->uuid, 'body' => 'Your reminders leave at the right hour now.'])
+            ->assertOk()
+            ->assertSee('Your reminders leave at the right hour now.');
+        MonicaServer::actingAs($administrator)->tool(GetSupportQueueRequest::class, ['support_request' => $supportRequest->uuid])
+            ->assertOk()
+            ->assertSee('reply_draft');
+        MonicaServer::actingAs($administrator)->tool(SendSupportReplyDraft::class, ['support_request' => $supportRequest->uuid, 'status' => 'solved'])
+            ->assertOk();
+        MonicaServer::actingAs($administrator)->tool(SendSupportReplyDraft::class, ['support_request' => $supportRequest->uuid])
+            ->assertHasErrors(['That support request holds no draft reply.']);
+
+        SupportReplyDraft::factory()->create(['support_request_id' => $supportRequest->id]);
+        MonicaServer::actingAs($administrator)->tool(DiscardSupportReplyDraft::class, ['support_request' => $supportRequest->uuid])
+            ->assertOk()
+            ->assertSee('Draft discarded.');
+        MonicaServer::actingAs($administrator)->tool(DiscardSupportReplyDraft::class, ['support_request' => $supportRequest->uuid])
+            ->assertHasErrors(['That support request holds no draft reply.']);
+
+        $this->assertDatabaseCount('support_reply_drafts', 0);
     }
 
     #[Test]

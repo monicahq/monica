@@ -73,6 +73,7 @@ class SupportQueue
     public function query(): Builder
     {
         return $this->filtered()
+            ->withExists('replyDraft')
             ->when($this->view !== self::ALL, fn (Builder $query): Builder => $query->where('status', $this->view))
             ->orderBy('created_at')
             ->orderBy('id');

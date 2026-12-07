@@ -94,6 +94,22 @@ class SupportRequestViewModel
             ->all();
     }
 
+    /** @return array{body: string, author: string, when: string}|null */
+    public function draft(): ?array
+    {
+        $draft = $this->supportRequest->replyDraft;
+
+        if ($draft === null) {
+            return null;
+        }
+
+        return [
+            'body' => $draft->body,
+            'author' => $draft->author_name,
+            'when' => $this->moment($draft->updated_at),
+        ];
+    }
+
     /** @return list<array{reference: string, url: string, destroyUrl: string}> */
     public function issueLinks(): array
     {

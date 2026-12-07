@@ -12,6 +12,7 @@ namespace Tests\Unit\ViewModels\Admin;
 use App\Helpers\SupportQueue;
 use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\SupportStatusChange;
 use App\Models\User;
@@ -32,6 +33,30 @@ class SupportRequestViewModelTest extends TestCase
         SupportMessage::factory()->note()->create(['support_request_id' => $supportRequest->id, 'body' => 'Check the domain reputation first.']);
 
         $this->assertEquals(['message', 'note'], array_column($this->viewModel($supportRequest)->thread(), 'kind'));
+    }
+
+    #[Test]
+    public function it_gives_the_draft_reply_with_who_saved_it_last(): void
+    {
+        $supportRequest = SupportRequest::factory()->create();
+        SupportReplyDraft::factory()->create([
+            'support_request_id' => $supportRequest->id,
+            'author_name' => 'Michael Scott',
+            'body' => 'Your reminders leave at the right hour now.',
+            'updated_at' => '2026-12-05 08:30:00',
+        ]);
+
+        $draft = $this->viewModel($supportRequest)->draft();
+
+        $this->assertEquals('Your reminders leave at the right hour now.', $draft['body']);
+        $this->assertEquals('Michael Scott', $draft['author']);
+        $this->assertStringContainsString('2026', $draft['when']);
+    }
+
+    #[Test]
+    public function it_gives_no_draft_when_nobody_saved_one(): void
+    {
+        $this->assertNull($this->viewModel(SupportRequest::factory()->create())->draft());
     }
 
     #[Test]

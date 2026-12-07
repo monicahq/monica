@@ -17,6 +17,7 @@ $messageId = 'e5a90b36-1c7d-4284-b9f3-0d6a82c471e9';
 $replyId = '2f8d6c14-a093-4b75-8e21-c5b7094d3a68';
 $noteId = '8a41c7e5-d209-4b3f-b6a8-5e90f13d7c24';
 $issueLinkId = '4d2b9e71-8c3a-4f56-a0e7-61f5c9b28d03';
+$replyDraftId = '9b3e5f20-6d1a-4c87-b2e4-7a0c3d91f6e5';
 
 $issueLink = [
     'type' => 'support_issue_link',
@@ -106,6 +107,16 @@ $adminRequest = [
     ],
 ];
 
+$replyDraft = [
+    'type' => 'support_reply_draft',
+    'id' => $replyDraftId,
+    'attributes' => [
+        'body' => 'Hi Michael. The reminder was set for a time that had already passed, so it was skipped. We have moved it to tomorrow at nine.',
+        'saved_by' => 'Pam Beesly',
+        'saved_at' => 1791552300,
+    ],
+];
+
 $adminRequestWhole = [
     ...$adminRequest,
     'attributes' => [
@@ -117,6 +128,7 @@ $adminRequestWhole = [
             ['from' => 'to_handle', 'to' => 'waiting_on_user', 'by' => 'Jim Halpert', 'at' => 1791550800],
         ],
         'issue_links' => [$issueLink],
+        'reply_draft' => $replyDraft,
     ],
 ];
 
@@ -199,6 +211,20 @@ $issueLinksAttributes = [
     ...$withPrefix('issue_links[].attributes.', $issueLinkAttributes),
 ];
 
+$replyDraftAttributes = [
+    ['name' => 'body', 'type' => 'string', 'description' => 'The reply being prepared, in Markdown, exactly as it was saved.'],
+    ['name' => 'saved_by', 'type' => 'string', 'description' => 'The name of the administrator who saved it last.'],
+    ['name' => 'saved_at', 'type' => 'timestamp', 'description' => 'When it was saved last, as a count of seconds since 1970.'],
+];
+
+$replyDraftRequestAttributes = [
+    ['name' => 'reply_draft', 'type' => 'object', 'description' => 'The reply the administrators are preparing and have not sent, or null when there is none. The person who asked never sees it.'],
+    ['name' => 'reply_draft.type', 'type' => 'string', 'description' => 'Always support_reply_draft.'],
+    ['name' => 'reply_draft.id', 'type' => 'string', 'description' => 'The id of the draft.'],
+    ['name' => 'reply_draft.attributes', 'type' => 'object', 'description' => 'Everything the draft holds.'],
+    ...$withPrefix('reply_draft.attributes.', $replyDraftAttributes),
+];
+
 $issueLinkIdentifier = [
     ...$requestIdentifier,
     ['name' => 'issueLink', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the link, as issue_links gives it.'],
@@ -214,13 +240,14 @@ $messageResponseFields = [
 
 return [
     'name' => 'Support administration',
-    'description' => 'Work through the support queue of the whole instance: read the requests of every account, answer them, leave notes for the team, move them between statuses and link them to the GitHub issues they wait on. '.$administrationNote,
+    'description' => 'Work through the support queue of the whole instance: read the requests of every account, prepare an answer as a draft, answer them, leave notes for the team, move them between statuses and link them to the GitHub issues they wait on. '.$administrationNote,
     'sections' => [
         [
             'id' => 'admin-support-requests-index',
             'support' => true,
             'returnFields' => [
                 ...ApiDocsFields::page('support_request', 'support request', 'support requests', $requestAttributes),
+                ['name' => 'data[].attributes.has_draft', 'type' => 'boolean', 'description' => 'Whether the administrators have saved a draft reply to the request.'],
                 ['name' => 'meta.counts', 'type' => 'object', 'description' => 'How many requests each view holds under the filters you sent, apart from the view itself.'],
                 ['name' => 'meta.counts.to_handle', 'type' => 'integer', 'description' => 'Requests waiting for an answer.'],
                 ['name' => 'meta.counts.waiting_on_user', 'type' => 'integer', 'description' => 'Requests answered and waiting on the person.'],
@@ -245,7 +272,7 @@ return [
             ],
             'returns' => 'A page of support request objects, how many there are in all, and in meta.counts how many each view holds.',
             'response' => [
-                'data' => [$adminRequest],
+                'data' => [[...$adminRequest, 'attributes' => [...$adminRequest['attributes'], 'has_draft' => true]]],
                 'meta' => [
                     'page' => 1,
                     'per_page' => 50,
@@ -257,13 +284,13 @@ return [
         [
             'id' => 'admin-support-requests-show',
             'support' => true,
-            'returnFields' => ApiDocsFields::one('support_request', 'support request', [...$requestAttributes, ...$threadAttributes, ...$historyAttributes, ...$issueLinksAttributes]),
+            'returnFields' => ApiDocsFields::one('support_request', 'support request', [...$requestAttributes, ...$threadAttributes, ...$historyAttributes, ...$issueLinksAttributes, ...$replyDraftRequestAttributes]),
             'title' => 'Get a support request of the instance',
             'label' => 'Get a request',
             'method' => 'GET',
             'path' => '/admin/support-requests/{supportRequest}',
             'examplePath' => '/admin/support-requests/'.$requestId,
-            'description' => 'Return one support request of any account, with the whole thread including the internal notes, a few facts about the account, how the status moved, and the GitHub issues it waits on.',
+            'description' => 'Return one support request of any account, with the whole thread including the internal notes, a few facts about the account, how the status moved, the GitHub issues it waits on, and the draft reply when there is one.',
             'body' => [$administrationNote],
             'rateLimit' => $rateLimit,
             'pathParams' => $requestIdentifier,
@@ -290,6 +317,66 @@ return [
             'returns' => 'The message object that was written.',
             'responseStatus' => 201,
             'response' => ['data' => $reply],
+        ],
+        [
+            'id' => 'admin-support-request-draft-update',
+            'support' => true,
+            'returnFields' => [
+                ['name' => 'data', 'type' => 'object', 'description' => 'The draft.'],
+                ['name' => 'data.type', 'type' => 'string', 'description' => 'Always support_reply_draft.'],
+                ['name' => 'data.id', 'type' => 'string', 'description' => 'The id of the draft.'],
+                ['name' => 'data.attributes', 'type' => 'object', 'description' => 'Everything the draft holds.'],
+                ...$withPrefix('data.attributes.', $replyDraftAttributes),
+            ],
+            'title' => 'Save a draft reply to a support request',
+            'label' => 'Save a draft reply',
+            'method' => 'PUT',
+            'path' => '/admin/support-requests/{supportRequest}/draft',
+            'examplePath' => '/admin/support-requests/'.$requestId.'/draft',
+            'description' => 'Prepare an answer without sending it. Nobody is emailed or notified, the person who asked sees nothing, and the status does not change. A request holds one draft, shared by the administrators: saving again replaces its text and names you as the one who saved it last.',
+            'body' => [$administrationNote],
+            'rateLimit' => $rateLimit,
+            'pathParams' => $requestIdentifier,
+            'bodyParams' => [
+                ['name' => 'body', 'type' => 'string', 'required' => true, 'description' => 'The reply, in Markdown, up to 20,000 characters. A body left empty answers 422.', 'example' => 'Hi Michael. The reminder was set for a time that had already passed, so it was skipped. We have moved it to tomorrow at nine.'],
+            ],
+            'returns' => 'The draft as it is saved now.',
+            'response' => ['data' => $replyDraft],
+        ],
+        [
+            'id' => 'admin-support-request-draft-send-create',
+            'support' => true,
+            'returnFields' => $messageResponseFields,
+            'title' => 'Send the draft reply of a support request',
+            'label' => 'Send the draft reply',
+            'method' => 'POST',
+            'path' => '/admin/support-requests/{supportRequest}/draft/send',
+            'examplePath' => '/admin/support-requests/'.$requestId.'/draft/send',
+            'description' => 'Send the draft exactly as Answer a support request sends a reply: it is emailed to the person who asked, shown in their request and signed with your name, whoever saved the draft. The request takes the status you name, which is waiting_on_user when you name none, and the draft is deleted.',
+            'body' => [$administrationNote],
+            'rateLimit' => $rateLimit,
+            'pathParams' => $requestIdentifier,
+            'bodyParams' => [
+                ['name' => 'status', 'type' => 'string', 'required' => false, 'description' => 'The status the request takes once answered: to_handle, waiting_on_user or solved. Any other value answers 422 on status.', 'default' => 'waiting_on_user', 'example' => 'solved'],
+            ],
+            'returns' => 'The message object that was written. A request without a draft answers 404.',
+            'responseStatus' => 201,
+            'response' => ['data' => $reply],
+        ],
+        [
+            'id' => 'admin-support-request-draft-destroy',
+            'support' => true,
+            'title' => 'Discard the draft reply of a support request',
+            'label' => 'Discard the draft reply',
+            'method' => 'DELETE',
+            'path' => '/admin/support-requests/{supportRequest}/draft',
+            'examplePath' => '/admin/support-requests/'.$requestId.'/draft',
+            'description' => 'Throw the draft away. Its text cannot be recovered. The person who asked never saw it and is told nothing.',
+            'body' => [$administrationNote],
+            'rateLimit' => $rateLimit,
+            'pathParams' => $requestIdentifier,
+            'returns' => 'Nothing. A request without a draft answers 404.',
+            'responseStatus' => 204,
         ],
         [
             'id' => 'admin-support-request-notes-create',

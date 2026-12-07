@@ -33,6 +33,7 @@ class SupportReplyController extends Controller
             supportRequest: $supportRequest,
             body: $validated['body'],
             statusAfter: SupportRequestStatusEnum::from($validated['status']),
+            draft: $supportRequest->replyDraft,
         )->execute();
 
         return redirect()->route('admin.support.show', ['supportRequest' => $supportRequest->uuid])

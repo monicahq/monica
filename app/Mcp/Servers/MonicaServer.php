@@ -97,6 +97,7 @@ use App\Mcp\Tools\DeleteTemplateField;
 use App\Mcp\Tools\DeleteTrashItem;
 use App\Mcp\Tools\DeleteValueList;
 use App\Mcp\Tools\DeleteValueListItem;
+use App\Mcp\Tools\DiscardSupportReplyDraft;
 use App\Mcp\Tools\DuplicateTemplate;
 use App\Mcp\Tools\EmptyTrash;
 use App\Mcp\Tools\ExportPossessionType;
@@ -208,9 +209,11 @@ use App\Mcp\Tools\ReplaceLifeEventTypeFields;
 use App\Mcp\Tools\RestoreGroup;
 use App\Mcp\Tools\RestoreLifeEvent;
 use App\Mcp\Tools\RestoreTrashItem;
+use App\Mcp\Tools\SaveSupportReplyDraft;
 use App\Mcp\Tools\SearchKnowledge;
 use App\Mcp\Tools\SearchRecords;
 use App\Mcp\Tools\SendSupportReply;
+use App\Mcp\Tools\SendSupportReplyDraft;
 use App\Mcp\Tools\SetContactCategories;
 use App\Mcp\Tools\SetContactFavourite;
 use App\Mcp\Tools\SetContactListColumns;
@@ -643,6 +646,9 @@ class MonicaServer extends Server
         ListSupportQueue::class,
         GetSupportQueueRequest::class,
         SendSupportReply::class,
+        SaveSupportReplyDraft::class,
+        SendSupportReplyDraft::class,
+        DiscardSupportReplyDraft::class,
         AddSupportNote::class,
         ChangeSupportRequestStatus::class,
         LinkSupportIssue::class,

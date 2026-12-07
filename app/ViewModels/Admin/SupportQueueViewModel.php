@@ -108,7 +108,7 @@ class SupportQueueViewModel
         )->withQueryString());
     }
 
-    /** @return list<array{uuid: string, url: string, reference: string, subject: string, categoryLabel: string, lastLine: string, name: string, access: string, age: string}> */
+    /** @return list<array{uuid: string, url: string, reference: string, subject: string, categoryLabel: string, lastLine: string, hasDraft: bool, name: string, access: string, age: string}> */
     public function rows(): array
     {
         return collect($this->requests()->items())
@@ -127,6 +127,7 @@ class SupportQueueViewModel
                     'subject' => $supportRequest->subject,
                     'categoryLabel' => __($supportRequest->category->shortLabel()),
                     'lastLine' => $lastLine,
+                    'hasDraft' => (bool) $supportRequest->reply_draft_exists,
                     'name' => $supportRequest->user->name ?? __('Deleted user'),
                     'access' => __($supportRequest->account->accessKind()?->label() ?? 'Free plan'),
                     'age' => $supportRequest->created_at->diffForHumans(),

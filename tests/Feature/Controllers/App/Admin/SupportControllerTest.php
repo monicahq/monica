@@ -13,6 +13,7 @@ use App\Models\Administrator;
 use App\Models\SupportAttachment;
 use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -87,6 +88,38 @@ class SupportControllerTest extends TestCase
         $response->assertRedirect(route('admin.support.show', ['supportRequest' => $supportRequest->uuid]));
         $response->assertSessionHas('status', 'Your reply is sent.');
         $this->assertEquals('waiting_on_user', $supportRequest->refresh()->status->value);
+    }
+
+    #[Test]
+    public function it_sends_the_draft_from_the_composer_and_removes_it(): void
+    {
+        Queue::fake();
+        Notification::fake();
+        $draft = SupportReplyDraft::factory()->create();
+
+        $this->actingAs($this->administrator())->post(route('admin.support.replies.create', ['supportRequest' => $draft->supportRequest->uuid]), [
+            'body' => 'Corrected by Dwight before it left.',
+            'status' => 'waiting_on_user',
+        ]);
+
+        $this->assertModelMissing($draft);
+        $this->assertDatabaseHas('support_messages', ['support_request_id' => $draft->support_request_id, 'body' => 'Corrected by Dwight before it left.']);
+    }
+
+    #[Test]
+    public function it_opens_the_composer_on_the_draft_with_the_way_to_save_or_discard_it(): void
+    {
+        $draft = SupportReplyDraft::factory()->create(['author_name' => 'Michael Scott', 'body' => 'Your reminders leave at the right hour now.']);
+        $uuid = $draft->supportRequest->uuid;
+
+        $this->actingAs($this->administrator())->get(route('admin.support.show', ['supportRequest' => $uuid]))
+            ->assertStatus(200)
+            ->assertSee('Your reminders leave at the right hour now.', escape: false)
+            ->assertSee('Draft saved by Michael Scott', escape: false)
+            ->assertSee('formaction="'.route('admin.support.draft.update', ['supportRequest' => $uuid]).'"', escape: false)
+            ->assertSee('Save draft', escape: false)
+            ->assertSee('action="'.route('admin.support.draft.destroy', ['supportRequest' => $uuid]).'"', escape: false)
+            ->assertSee('Discard draft', escape: false);
     }
 
     #[Test]
