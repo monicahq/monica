@@ -42,7 +42,7 @@ Type `Marcel` in **Name**. It is the only required field.
 :::
 
 :::step title="Fill in the details"
-In **Animal details**, fill in what you know: **Species**, **Breed**, **Sex**, **Birthday**, **Adoption date** and **Microchip number**. If you know the day of a date but not the year, tick **I do not know the year**.
+In **Animal details**, fill in what you know: **Species**, **Breed**, **Sex**, **Birthday**, **Adoption date** and **Microchip number**. If you know the day of a date but not the year, tick **I do not know the year**, then pick the month and the day.
 
 To be told about Marcel’s birthday every year, tick **Remind me about this date** under **Birthday**, as you would on a contact. Every date of a profile offers it.
 :::

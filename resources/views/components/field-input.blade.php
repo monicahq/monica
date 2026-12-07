@@ -43,6 +43,7 @@
   use App\Helpers\FieldValueFormatter;
   use App\Helpers\FlagState;
   use App\Models\FieldValue;
+  use Carbon\CarbonImmutable;
 
   $name ??= "fields[{$field->id}]";
   $id ??= "field-{$field->id}";
@@ -99,8 +100,13 @@
 
   $dateShown = $value?->value_date?->format('Y-m-d');
 
-  if ($value?->value_date !== null && $value->year_is_unknown) {
-      $dateShown = now()->format('Y').'-'.$value->value_date->format('m-d');
+  $yearIsUnknown = $value?->value_date !== null && $value->year_is_unknown;
+
+  // A date without its year travels in a recent leap year, so 29 February stays valid and the stored placeholder never reaches the page.
+  $leapYear = now()->year - now()->year % 4;
+
+  if ($yearIsUnknown) {
+      $dateShown = $leapYear.'-'.$value->value_date->format('m-d');
   }
 @endphp
 
@@ -287,18 +293,72 @@
     @break
 
   @case($type === FieldTypeEnum::RecurringDate)
-    <div class="flex flex-col gap-3">
-      <x-input
-        type="date"
-        :id="$id"
-        :name="$name"
-        :label="$field->label"
-        :value="$dateShown"
-        :help="$field->help_text"
-        :error="$error"
-        :required="$field->is_required"
-        :optional="! $field->is_required"
-      />
+    @php
+      $monthChosen = $yearIsUnknown ? (int) $value->value_date->format('n') : null;
+      $dayChosen = $yearIsUnknown ? (int) $value->value_date->format('j') : null;
+      $partsDescribedBy = mb_trim(($field->help_text ? $id.'-parts-help' : '').' '.($error ? $id.'-parts-error' : ''));
+      $months = collect(range(1, 12))->mapWithKeys(fn (int $month): array => [
+          $month => CarbonImmutable::create($leapYear, $month, 1)->locale(app()->getLocale())->isoFormat('MMMM'),
+      ]);
+    @endphp
+
+    <div
+      class="flex flex-col gap-3"
+      x-data="dateWithoutYear(@js(['dateId' => $id, 'yearId' => $id.'-year-unknown', 'leapYear' => $leapYear, 'required' => $field->is_required]))"
+    >
+      <div x-show="! yearUnknown" @if ($yearIsUnknown) x-cloak @endif>
+        <x-input
+          type="date"
+          :id="$id"
+          :name="$name"
+          :label="$field->label"
+          :value="$dateShown"
+          :help="$field->help_text"
+          :error="$error"
+          :required="$field->is_required && ! $yearIsUnknown"
+          :optional="! $field->is_required"
+        />
+      </div>
+
+      <fieldset
+        x-show="yearUnknown"
+        x-bind:disabled="! yearUnknown"
+        class="flex flex-col gap-1.5"
+        @if (! $yearIsUnknown) x-cloak @endif
+        @disabled(! $yearIsUnknown)
+      >
+        <legend class="text-label text-ink">
+          {{ $field->label }}
+
+          @if (! $field->is_required)
+            <span class="text-xs font-normal text-muted">{{ __('optional') }}</span>
+          @endif
+        </legend>
+
+        <div class="flex flex-wrap gap-3">
+          <x-select :id="$id.'-month'" name="" :aria-describedby="$partsDescribedBy ?: null" :aria-invalid="$error ? 'true' : null" :label="__('Month')" size="small" x-model="month" x-bind:required="{{ $field->is_required ? 'true' : 'false' }} || day !== ''">
+            <option value="">{{ __('Not recorded') }}</option>
+
+            @foreach ($months as $month => $monthName)
+              <option value="{{ $month }}" @selected($monthChosen === $month)>{{ $monthName }}</option>
+            @endforeach
+          </x-select>
+
+          <x-select :id="$id.'-day'" name="" :aria-describedby="$partsDescribedBy ?: null" :aria-invalid="$error ? 'true' : null" :label="__('Day')" size="small" x-model="day" x-bind:required="{{ $field->is_required ? 'true' : 'false' }} || month !== ''">
+            <option value="">{{ __('Not recorded') }}</option>
+
+            @for ($day = 1; $day <= 31; $day++)
+              <option value="{{ $day }}" @selected($dayChosen === $day) x-bind:disabled="{{ $day }} > daysIn()">{{ $day }}</option>
+            @endfor
+          </x-select>
+        </div>
+
+        @if ($field->help_text)
+          <p id="{{ $id }}-parts-help" class="text-xs text-muted">{{ $field->help_text }}</p>
+        @endif
+
+        <x-error :id="$error ? $id.'-parts-error' : null" :messages="$error" />
+      </fieldset>
 
       @if ($reminder !== null)
         <x-field-reminder :field="$field" :reminder="$reminder" :name="$reminderName" :id="$id.'-reminder'" :date-id="$id" :year-id="$id.'-year-unknown'" :messages="$messages">
