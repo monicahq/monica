@@ -39,6 +39,15 @@ class ContactPolicy
         return Response::allow();
     }
 
+    public function recordAbsence(User $user, Contact $contact): Response
+    {
+        if ($contact->is_me) {
+            return Response::deny(__('This is the contact that represents you, so you were there.'));
+        }
+
+        return Response::allow();
+    }
+
     public function demote(User $user, Contact $contact): Response
     {
         if ($contact->is_me) {

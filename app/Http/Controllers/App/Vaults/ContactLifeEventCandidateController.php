@@ -29,6 +29,7 @@ class ContactLifeEventCandidateController extends Controller
             'listId' => 'life-event-candidates',
             'candidates' => Contact::query()
                 ->where('vault_id', $vault->id)
+                ->where('is_me', false)
                 ->whereKeyNot([$contact->id, ...$except])
                 ->matchingSearch((string) $request->string('query'), $request->user()->locale)
                 ->orderBy('sort_key')

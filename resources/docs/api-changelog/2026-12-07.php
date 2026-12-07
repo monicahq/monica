@@ -11,6 +11,23 @@ return [
     'date' => '2026-12-07',
     'entries' => [
         [
+            'id' => 'life-event-presence-decides-participation',
+            'kind' => 'Changed',
+            'group' => 'Life events',
+            'title' => 'Whether you were there decides whether you took part',
+            'summary' => 'user_was_there now decides whether the contact that represents the person the key belongs to is one of the participants: true adds it, false takes it out, even when it is sent among the participants. Left out of a new life event, it is true exactly when that contact is among the participants, where it used to be true. False on a life event recorded for that contact answers 422. A life event recorded on a group follows the same rule from the participants sent.',
+            'why' => 'Whether you were there and whether your own contact took part were two answers to one question, and they could disagree: an event you attended was missing from your own page, and one you missed could list you.',
+            'breaking' => true,
+            'impact' => 'An integration that left user_was_there out of a new life event, without the contact that represents the person among the participants, now records them as not there. Send true to say they were. One that sends false for a life event recorded for that contact now gets 422.',
+            'changes' => [
+                ['field' => 'user_was_there', 'change' => 'Changed', 'endpoints' => [
+                    'POST /vaults/{vault}/life-events',
+                    'PUT /vaults/{vault}/life-events/{lifeEvent}',
+                    'POST /vaults/{vault}/groups/{group}/life-events',
+                ]],
+            ],
+        ],
+        [
             'id' => 'file-fields-everywhere',
             'kind' => 'Added',
             'group' => 'Contacts',

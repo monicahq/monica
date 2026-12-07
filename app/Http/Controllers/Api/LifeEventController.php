@@ -35,6 +35,7 @@ use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -129,10 +130,12 @@ class LifeEventController extends Controller
                 participants: array_slice($people, 1),
                 values: $values ?? [],
                 createdFrom: request()->attributes->get('log_source') === LogSourceEnum::Mcp ? LifeEventSourceEnum::Mcp : LifeEventSourceEnum::Api,
-                userWasThere: (bool) ($validated['user_was_there'] ?? true),
+                userWasThere: isset($validated['user_was_there']) ? (bool) $validated['user_was_there'] : null,
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            throw ValidationException::withMessages(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
@@ -198,6 +201,8 @@ class LifeEventController extends Controller
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            throw ValidationException::withMessages(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }

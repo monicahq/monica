@@ -163,6 +163,7 @@ class LifeEventFormBlockTest extends TestCase
             durationInMinutes: 90,
             participants: [$pam],
             values: [$channel->id => 'Mobile'],
+            userWasThere: true,
         )->execute();
 
         $block = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent);
@@ -285,6 +286,43 @@ class LifeEventFormBlockTest extends TestCase
 
         $this->assertTrue($projection['userWasThere']);
         $this->assertEquals(['unit' => 'hours', 'amount' => '2'], $projection['duration']);
+    }
+
+    #[Test]
+    public function it_locks_the_switch_on_with_its_reason_on_the_users_own_contact(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+
+        $onMichael = $this->block($user, $vault, $michael);
+        $onJim = $this->block($user, $vault, $jim);
+
+        $this->assertSame('This is the contact that represents you, so you were there.', $onMichael->presenceRefusal());
+        $this->assertTrue($onMichael->projection()['userWasThere']);
+        $this->assertNull($onJim->presenceRefusal());
+        $this->assertFalse($onJim->projection()['userWasThere']);
+    }
+
+    #[Test]
+    public function it_locks_the_switch_when_correcting_a_life_event_about_the_user_from_another_page(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+        $lifeEvent = new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $michael,
+            lifeEventType: $this->lifeEventTypeAsking($user, 'Lunch'),
+            happenedOn: CarbonImmutable::parse('2026-06-01'),
+            participants: [$jim],
+        )->execute();
+
+        $block = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent);
+
+        $this->assertNotNull($block->presenceRefusal());
+        $this->assertSame([], $block->oldParticipants());
     }
 
     /** @param  array<string, mixed>  $input */

@@ -40,6 +40,7 @@ class RecordLastInTouchOfTheDayTest extends TestCase
             contact: $jim,
             lifeEventType: $this->lifeEventTypeAsking($user, 'Meal'),
             happenedOn: CarbonImmutable::parse('2026-11-21'),
+            userWasThere: true,
         )->execute();
 
         new RecordLastInTouchOfTheDay()->handle();

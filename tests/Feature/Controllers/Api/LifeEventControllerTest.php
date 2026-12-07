@@ -289,7 +289,7 @@ class LifeEventControllerTest extends TestCase
         $response->assertCreated();
         $response->assertJsonStructure(['data' => $this->jsonStructure]);
         $response->assertJsonPath('data.attributes.created_from', 'api');
-        $response->assertJsonPath('data.attributes.user_was_there', true);
+        $response->assertJsonPath('data.attributes.user_was_there', false);
         $response->assertJsonPath('data.attributes.participants.0.name', $pam->name);
         $response->assertJsonPath('data.attributes.fields.0.value', 'Chicken parm');
         $this->assertDatabaseHas('life_events', ['vault_id' => $vault->id, 'title' => 'Lunch at Cugino’s', 'created_from' => 'api', 'participant_count' => 2]);
@@ -452,6 +452,23 @@ class LifeEventControllerTest extends TestCase
             'happened_on' => '2026-10-09',
             'participants' => [$jim->uuid],
         ])->assertUnprocessable()->assertJsonValidationErrors(['life_event_type']);
+    }
+
+    #[Test]
+    public function it_refuses_to_say_the_user_missed_a_life_event_of_their_own(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        $jim->update(['is_me' => true]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [
+            'life_event_type' => $this->lifeEventTypeAsking($user, 'Reflection')->uuid,
+            'happened_on' => '2026-10-09',
+            'participants' => [$jim->uuid],
+            'user_was_there' => false,
+        ])->assertUnprocessable()->assertJsonValidationErrors(['user_was_there']);
     }
 
     #[Test]

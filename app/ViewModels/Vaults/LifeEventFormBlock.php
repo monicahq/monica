@@ -238,11 +238,42 @@ class LifeEventFormBlock
      */
     public function userWasThere(): bool
     {
+        if ($this->presenceRefusal() !== null) {
+            return true;
+        }
+
         if (old('life_event_type_id') !== null) {
             return (bool) old('user_was_there');
         }
 
         return $this->lifeEvent->user_was_there ?? false;
+    }
+
+    /**
+     * Why the switch cannot be turned off, when the life event is about the
+     * user's own contact, and null when it can.
+     */
+    public function presenceRefusal(): ?string
+    {
+        return once(function (): ?string {
+            $firstParticipantId = $this->lifeEvent?->participants()
+                ->where('participant_type', Contact::class)
+                ->orderBy('position')
+                ->value('participant_id');
+
+            $subjects = collect([$this->subject(), $firstParticipantId === null ? null : Contact::query()->find($firstParticipantId)])
+                ->filter(fn (?Contact $contact): bool => $contact instanceof Contact);
+
+            foreach ($subjects as $subject) {
+                $response = $this->user->inspect('recordAbsence', $subject);
+
+                if ($response->denied()) {
+                    return $response->message();
+                }
+            }
+
+            return null;
+        });
     }
 
     /**
@@ -300,6 +331,7 @@ class LifeEventFormBlock
         return Contact::query()
             ->where('vault_id', $this->vault->id)
             ->whereKeyNot($this->subject()->id ?? 0)
+            ->where('is_me', false)
             ->whereIn('id', $ids)
             ->get()
             ->sortBy(fn (Contact $contact): int|false => array_search($contact->id, array_values($ids)))

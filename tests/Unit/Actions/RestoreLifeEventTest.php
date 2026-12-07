@@ -49,6 +49,7 @@ class RestoreLifeEventTest extends TestCase
             happenedOn: CarbonImmutable::parse('2026-08-30'),
             participants: [$pam],
             values: [$channel->id => 'Mobile'],
+            userWasThere: true,
         )->execute();
 
         new DestroyLifeEvent(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent)->execute();

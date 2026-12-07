@@ -24,6 +24,7 @@ use App\Models\LifeEventType;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
@@ -291,6 +292,61 @@ class UpdateLifeEventTest extends TestCase
         $this->update($user, $vault, $jim, $lifeEvent, $call, '2026-08-30');
 
         $this->assertEquals($group->id, $lifeEvent->refresh()->group_id);
+    }
+
+    #[Test]
+    public function it_adds_the_users_own_contact_when_the_user_was_there_after_all(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->office();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $lifeEvent = $this->record($user, $vault, $jim, $lunch);
+
+        $this->update($user, $vault, $jim, $lifeEvent, $lunch, '2026-06-01', userWasThere: true);
+
+        $this->assertDatabaseHas('life_event_participants', ['life_event_id' => $lifeEvent->id, 'participant_id' => $michael->id, 'position' => 1]);
+        $this->assertEquals(2, $lifeEvent->refresh()->participant_count);
+        $this->assertEquals(1, $michael->refresh()->life_event_count);
+    }
+
+    #[Test]
+    public function it_takes_the_users_own_contact_off_when_the_user_was_not_there_after_all(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->office();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $lifeEvent = $this->record($user, $vault, $jim, $lunch, participants: [$michael]);
+
+        $this->update($user, $vault, $jim, $lifeEvent, $lunch, '2026-06-01', participants: [$michael], userWasThere: false);
+
+        $this->assertDatabaseMissing('life_event_participants', ['life_event_id' => $lifeEvent->id, 'participant_id' => $michael->id]);
+        $this->assertEquals(1, $lifeEvent->refresh()->participant_count);
+        $this->assertEquals(0, $michael->refresh()->life_event_count);
+        $this->assertNull($michael->last_life_event_at);
+        $this->assertNull($michael->last_interaction_at);
+    }
+
+    #[Test]
+    public function it_refuses_to_say_the_user_missed_a_life_event_about_their_own_contact(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->office();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $lifeEvent = $this->record($user, $vault, $michael, $lunch, participants: [$jim]);
+
+        $this->expectException(AuthorizationException::class);
+
+        try {
+            $this->update($user, $vault, $jim, $lifeEvent, $lunch, '2026-06-01', userWasThere: false);
+        } finally {
+            $this->assertTrue($lifeEvent->refresh()->user_was_there);
+        }
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact, 3: Contact, 4: Contact} */

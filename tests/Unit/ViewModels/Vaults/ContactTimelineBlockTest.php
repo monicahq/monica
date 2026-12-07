@@ -206,6 +206,57 @@ class ContactTimelineBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_names_the_user_last_on_every_page_but_their_own_exactly_when_they_were_there(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+        $pam = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Pam']);
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $record = fn (string $title, string $on, Contact $contact, array $participants, bool $userWasThere): LifeEvent => new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $contact,
+            lifeEventType: $lunch,
+            happenedOn: CarbonImmutable::parse($on),
+            title: $title,
+            participants: $participants,
+            userWasThere: $userWasThere,
+        )->execute();
+
+        $record('Jim alone, there', '2026-06-06', $jim, [], true);
+        $record('Jim alone, not there', '2026-06-05', $jim, [], false);
+        $record('Jim and Pam, there', '2026-06-04', $jim, [$pam], true);
+        $record('Jim and Pam, not there', '2026-06-03', $jim, [$pam], false);
+        $record('About Michael, with Jim', '2026-06-02', $michael, [$jim], true);
+        $record('About Michael alone', '2026-06-01', $michael, [], true);
+
+        $lines = fn (Contact $contact): array => collect($this->block($user, $vault, $contact)->years())
+            ->flatMap(fn (array $year): array => $year['entries'])
+            ->mapWithKeys(fn (array $entry): array => [$entry['title'] => [array_column($entry['with'], 'name'), $entry['userWasThere']]])
+            ->all();
+
+        $this->assertSame([
+            'Jim alone, there' => [[], true],
+            'Jim alone, not there' => [[], false],
+            'Jim and Pam, there' => [['Pam'], true],
+            'Jim and Pam, not there' => [['Pam'], false],
+            'About Michael, with Jim' => [[], true],
+        ], $lines($jim));
+        $this->assertSame([
+            'Jim and Pam, there' => [['Jim'], true],
+            'Jim and Pam, not there' => [['Jim'], false],
+        ], $lines($pam));
+        $this->assertSame([
+            'Jim alone, there' => [['Jim'], false],
+            'Jim and Pam, there' => [['Jim', 'Pam'], false],
+            'About Michael, with Jim' => [['Jim'], false],
+            'About Michael alone' => [[], false],
+        ], $lines($michael));
+    }
+
+    #[Test]
     public function it_lists_everything_else_written_about_the_life_event(): void
     {
         Queue::fake();

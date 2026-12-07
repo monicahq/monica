@@ -26,9 +26,12 @@ use App\Models\Vault;
 use App\ViewModels\Vaults\LifeEventDetailsViewModel;
 use App\ViewModels\Vaults\VaultDashboardViewModel;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class VaultLifeEventController extends Controller
@@ -59,13 +62,18 @@ class VaultLifeEventController extends Controller
     {
         $validated = [
             ...$request->validated(),
-            ...$request->validate(['contact_id' => ['required', 'integer']]),
+            ...$request->validate(['contact_id' => [Rule::requiredIf(! $request->boolean('user_was_there')), 'nullable', 'integer']]),
         ];
 
         try {
             $contact = Contact::query()
                 ->where('vault_id', $vault->id)
-                ->findOrFail($validated['contact_id']);
+                ->when(
+                    isset($validated['contact_id']),
+                    fn (Builder $query): Builder => $query->whereKey($validated['contact_id']),
+                    fn (Builder $query): Builder => $query->where('is_me', true),
+                )
+                ->firstOrFail();
         } catch (ModelNotFoundException) {
             abort(404);
         }
@@ -92,6 +100,8 @@ class VaultLifeEventController extends Controller
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            return back()->withInput()->withErrors(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             return back()->withInput()->withErrors(['fields' => $e->getMessage()]);
         }

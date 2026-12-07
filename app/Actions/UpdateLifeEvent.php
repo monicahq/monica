@@ -148,6 +148,11 @@ class UpdateLifeEvent
             throw new ModelNotFoundException('This life event type is in another account.');
         }
 
+        if (! $this->userWasThere) {
+            $this->user->authorize('recordAbsence', $this->contact);
+            $this->user->authorize('recordAbsence', $this->subject());
+        }
+
         if ($this->lifeEvent->life_event_type_id === $this->lifeEventType->id) {
             $this->version = $this->lifeEvent->structureVersion;
 
@@ -196,7 +201,16 @@ class UpdateLifeEvent
 
     private function syncParticipants(): void
     {
-        $people = collect([$this->contact, ...$this->participants])->unique('id')->values();
+        $people = collect([$this->contact, ...$this->participants])
+            ->reject(fn (Contact $person): bool => $person->is_me && $person->id !== $this->contact->id);
+
+        $me = Contact::query()->where('vault_id', $this->vault->id)->where('is_me', true)->first();
+
+        if ($this->userWasThere && $me instanceof Contact) {
+            $people->push($me);
+        }
+
+        $people = $people->unique('id')->values();
 
         LifeEventParticipant::query()
             ->where('life_event_id', $this->lifeEvent->id)
@@ -217,6 +231,17 @@ class UpdateLifeEvent
         }
 
         $this->lifeEvent->update(['participant_count' => $this->lifeEvent->participants()->count()]);
+    }
+
+    private function subject(): Contact
+    {
+        $subjectId = LifeEventParticipant::query()
+            ->where('life_event_id', $this->lifeEvent->id)
+            ->where('participant_type', Contact::class)
+            ->orderBy('position')
+            ->value('participant_id');
+
+        return Contact::query()->findOrFail($subjectId);
     }
 
     /** @return array<int, int> */

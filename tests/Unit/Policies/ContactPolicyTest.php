@@ -135,4 +135,37 @@ class ContactPolicyTest extends TestCase
 
         $this->assertFalse(Gate::forUser(null)->allows('demote', $toby));
     }
+
+    #[Test]
+    public function it_allows_saying_the_user_missed_a_life_event_recorded_on_somebody_else(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+
+        $this->assertTrue(Gate::forUser($user)->allows('recordAbsence', $jim));
+    }
+
+    #[Test]
+    public function it_refuses_saying_the_user_missed_a_life_event_recorded_on_their_own_contact(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $me = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'is_me' => true]);
+
+        $response = Gate::forUser($user)->inspect('recordAbsence', $me);
+
+        $this->assertTrue($response->denied());
+        $this->assertSame('This is the contact that represents you, so you were there.', $response->message());
+    }
+
+    #[Test]
+    public function it_refuses_saying_the_user_missed_a_life_event_when_nobody_is_signed_in(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+
+        $this->assertFalse(Gate::forUser(null)->allows('recordAbsence', $jim));
+    }
 }
