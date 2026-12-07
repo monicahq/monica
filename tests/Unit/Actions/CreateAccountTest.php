@@ -32,6 +32,7 @@ use App\Models\PreviewListEntry;
 use App\Models\Template;
 use App\Models\User;
 use App\Notifications\VerifyEmail;
+use App\Notifications\Welcome;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -338,5 +339,27 @@ class CreateAccountTest extends TestCase
 
         $this->assertFalse($user->hasVerifiedEmail());
         Notification::assertSentTo($user, VerifyEmail::class);
+    }
+
+    #[Test]
+    public function it_welcomes_the_new_user_by_email_five_minutes_later(): void
+    {
+        $this->freezeTime();
+        Queue::fake();
+        Notification::fake();
+
+        $user = new CreateAccount(
+            firstName: 'Kelly',
+            lastName: 'Kapoor',
+            email: 'kelly.kapoor@dundermifflin.com',
+            password: 'customerservice',
+        )->execute();
+
+        Notification::assertSentToTimes($user, Welcome::class, 1);
+        Notification::assertSentTo(
+            $user,
+            Welcome::class,
+            fn (Welcome $notification): bool => $notification->delay->equalTo(now()->addMinutes(5)),
+        );
     }
 }

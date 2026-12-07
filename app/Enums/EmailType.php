@@ -43,4 +43,5 @@ enum EmailType: string
     case SupportMessageAdded = 'support_message_added';
     case SupportReplySent = 'support_reply_sent';
     case ChangelogReplySent = 'changelog_reply_sent';
+    case Welcome = 'welcome';
 }
