@@ -17,6 +17,7 @@ use App\Models\SupportRequest;
 use App\Models\SupportStatusChange;
 use App\Models\User;
 use App\ViewModels\Admin\SupportRequestViewModel;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -51,6 +52,7 @@ class SupportRequestViewModelTest extends TestCase
         $this->assertEquals('Your reminders leave at the right hour now.', $draft['body']);
         $this->assertEquals('Michael Scott', $draft['author']);
         $this->assertStringContainsString('2026', $draft['when']);
+        $this->assertEquals(CarbonImmutable::parse('2026-12-05 08:30:00')->toIso8601String(), $draft['savedAt']);
     }
 
     #[Test]

@@ -1,0 +1,11 @@
+{"at":"2026-11-19T17:41:31.722Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":498,"in_bytes":25,"ms":32}
+{"at":"2026-11-19T17:42:39.258Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":639,"in_bytes":25,"ms":21}
+{"at":"2026-11-19T17:42:42.316Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":639,"in_bytes":21,"ms":22}
+{"at":"2026-11-19T17:43:38.874Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":786,"in_bytes":22,"ms":26}
+{"at":"2026-11-19T17:43:43.388Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":933,"in_bytes":22,"ms":23}
+{"at":"2026-11-19T17:44:01.560Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":1093,"in_bytes":23,"ms":24}
+{"at":"2026-11-19T17:44:06.077Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":1241,"in_bytes":26,"ms":24}
+{"at":"2026-11-19T17:50:31.204Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":3518,"in_bytes":27,"ms":23}
+{"at":"2026-11-19T17:50:35.238Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":3518,"in_bytes":27,"ms":24}
+{"at":"2026-11-19T18:39:12.316Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":3518,"in_bytes":25,"ms":13}
+{"at":"2026-11-19T18:39:16.046Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/138-entity-empty-state","files":[".spec-context.json"],"bytes":3518,"in_bytes":24,"ms":12}

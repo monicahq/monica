@@ -32,7 +32,7 @@ class DiscardSupportReplyDraft
     public function execute(): void
     {
         $this->validate();
-        $this->draft->delete();
+        $this->delete();
         $this->log();
     }
 
@@ -43,6 +43,15 @@ class DiscardSupportReplyDraft
         }
 
         $this->draft = $this->supportRequest->replyDraft()->firstOrFail();
+    }
+
+    private function delete(): void
+    {
+        $deleted = SupportReplyDraft::query()->whereKey($this->draft->id)->delete();
+
+        if ($deleted === 0) {
+            throw new ModelNotFoundException('This draft reply does not exist.');
+        }
     }
 
     private function log(): void

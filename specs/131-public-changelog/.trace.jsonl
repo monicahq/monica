@@ -1,0 +1,11 @@
+{"at":"2026-11-18T15:05:25.244Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":518,"in_bytes":25,"ms":29}
+{"at":"2026-11-18T15:06:44.350Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":659,"in_bytes":25,"ms":21}
+{"at":"2026-11-18T15:06:47.599Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":659,"in_bytes":21,"ms":21}
+{"at":"2026-11-18T15:07:40.216Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":806,"in_bytes":22,"ms":23}
+{"at":"2026-11-18T15:07:40.271Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":953,"in_bytes":22,"ms":20}
+{"at":"2026-11-18T15:07:52.413Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":1113,"in_bytes":23,"ms":20}
+{"at":"2026-11-18T15:07:52.466Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":1261,"in_bytes":26,"ms":20}
+{"at":"2026-11-18T15:13:44.139Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":3036,"in_bytes":27,"ms":21}
+{"at":"2026-11-18T15:34:28.223Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":3363,"in_bytes":11,"ms":22}
+{"at":"2026-11-18T20:36:22.295Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":3363,"in_bytes":25,"ms":14}
+{"at":"2026-11-18T20:36:28.733Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/131-public-changelog","files":[".spec-context.json"],"bytes":3363,"in_bytes":24,"ms":13}

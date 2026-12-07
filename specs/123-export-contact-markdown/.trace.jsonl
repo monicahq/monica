@@ -1,0 +1,10 @@
+{"at":"2026-11-13T16:35:35.431Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/123-export-contact-markdown","files":[".spec-context.json"],"bytes":492,"in_bytes":25,"ms":24}
+{"at":"2026-11-13T16:36:44.566Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/123-export-contact-markdown","files":[".spec-context.json"],"bytes":633,"in_bytes":25,"ms":17}
+{"at":"2026-11-13T16:36:47.450Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/123-export-contact-markdown","files":[".spec-context.json"],"bytes":633,"in_bytes":21,"ms":18}
+{"at":"2026-11-13T16:40:06.975Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/123-export-contact-markdown","files":[".spec-context.json"],"bytes":780,"in_bytes":22,"ms":19}
+{"at":"2026-11-13T16:40:09.818Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/123-export-contact-markdown","files":[".spec-context.json"],"bytes":927,"in_bytes":22,"ms":19}
+{"at":"2026-11-13T16:40:27.705Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/123-export-contact-markdown","files":[".spec-context.json"],"bytes":1087,"in_bytes":23,"ms":17}
+{"at":"2026-11-13T16:40:27.762Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/123-export-contact-markdown","files":[".spec-context.json"],"bytes":1235,"in_bytes":26,"ms":17}
+{"at":"2026-11-13T16:53:10.789Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/123-export-contact-markdown","files":[".spec-context.json"],"bytes":5962,"in_bytes":27,"ms":17}
+{"at":"2026-11-13T19:19:54.113Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/123-export-contact-markdown","files":[".spec-context.json"],"bytes":5962,"in_bytes":25,"ms":9}
+{"at":"2026-11-13T19:20:01.837Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/123-export-contact-markdown","files":[".spec-context.json"],"bytes":5962,"in_bytes":24,"ms":9}

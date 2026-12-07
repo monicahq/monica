@@ -94,7 +94,7 @@ class SupportRequestViewModel
             ->all();
     }
 
-    /** @return array{body: string, author: string, when: string}|null */
+    /** @return array{body: string, author: string, when: string, savedAt: string}|null */
     public function draft(): ?array
     {
         $draft = $this->supportRequest->replyDraft;
@@ -107,6 +107,7 @@ class SupportRequestViewModel
             'body' => $draft->body,
             'author' => $draft->author_name,
             'when' => $this->moment($draft->updated_at),
+            'savedAt' => $draft->updated_at->toIso8601String(),
         ];
     }
 

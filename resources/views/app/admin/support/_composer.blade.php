@@ -6,7 +6,7 @@
 {{--
   @var array{uuid: string, firstName: string, email: string} $current
   @var list<array{value: string, label: string}> $statusOptions
-  @var array{body: string, author: string, when: string}|null $draft
+  @var array{body: string, author: string, when: string, savedAt: string}|null $draft
 --}}
 <section
   aria-labelledby="composer-title"
@@ -30,6 +30,8 @@
   <div x-show="mode === 'reply'">
     <x-form method="post" :action="route('admin.support.replies.create', ['supportRequest' => $current['uuid']])" class="space-y-3 p-4">
       @if ($draft !== null)
+        <input type="hidden" name="draft_saved_at" value="{{ $draft['savedAt'] }}">
+
         <p id="reply-body-draft" class="text-sm text-muted">
           {{ __('Draft saved by :author, :when. :name sees nothing until it is sent.', ['author' => $draft['author'], 'when' => $draft['when'], 'name' => $current['firstName']]) }}
         </p>

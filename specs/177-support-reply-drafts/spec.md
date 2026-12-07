@@ -55,6 +55,7 @@ Michael asks his assistant to answer the requests of the night as drafts. The as
 - A request already holding a draft: saving again replaces it; there is never more than one draft per request.
 - Two administrators save the same draft one after the other: the last save wins, and the draft names its author.
 - Sending a reply from the composer while a draft exists: the draft is the composer’s text, so sending it sends the draft and removes it.
+- A draft saved or saved again after the composer was opened: the composer never showed it, so sending a reply leaves it in place.
 - Sending a draft when the draft was discarded or already sent in the meantime: refused as not found, nothing is sent twice.
 - A solved request: a draft can be saved on it; sending moves the request to the status chosen, as a reply does today.
 - A user who no longer exists: the draft is sent into the thread without an email, as a reply is today.
