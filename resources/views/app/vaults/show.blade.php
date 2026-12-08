@@ -18,7 +18,7 @@
   </x-slot:breadcrumb>
 
   <x-slot:sidebar>
-    <x-vault.sidebar :user="$viewModel->user()" :vault="$vault" :current="$currentView === 'keep-in-touch' ? 'keep-in-touch' : 'dashboard'" />
+    <x-vault.sidebar :user="$viewModel->user()" :vault="$vault" current="dashboard" />
   </x-slot:sidebar>
 
   <header class="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">

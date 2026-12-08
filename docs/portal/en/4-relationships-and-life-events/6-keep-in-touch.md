@@ -69,7 +69,7 @@ A snooze changes nothing else. Last in touch, the rhythm and the next suggested 
 
 ## See who it may be time to reconnect with
 
-The dashboard of each vault has a **Keep in touch** view, in its list of views, and **Keep in touch** under **People** in the vault’s menu opens it too. It has three tabs:
+The dashboard of each vault has a **Keep in touch** view, in its list of views. It has three tabs:
 
 - **Needs attention**: the people whose moment has come, the longest waiting first. This is where the view opens.
 - **Upcoming**: the people whose moment is still to come, and the people you snoozed, the soonest first.
