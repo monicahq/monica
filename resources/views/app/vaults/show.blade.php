@@ -13,7 +13,7 @@
   $lifeEventForm = $viewModel->lifeEventForm();
   $row = 'flex items-center gap-3 border-b border-hairline-soft px-4 py-2.5 text-base text-ink no-underline transition-colors duration-(--duration-fast) last:border-b-0 hover:bg-hover focus-ring-inset';
 @endphp
-<x-shell :title="$viewModel->title()">
+<x-shell :title="$viewModel->title()" full-width>
   <x-slot:breadcrumb>
     <x-breadcrumb.vault :vault="$vault" />
   </x-slot:breadcrumb>
@@ -66,7 +66,7 @@
     <x-paywall-prompt :message="$ceiling" id="contact-ceiling" />
   @endif
 
-  <section id="contact-timeline" x-merge="replace" x-data="dashboardTabs" class="flex flex-col gap-5">
+  <section id="contact-timeline" x-merge="replace" x-data="dashboardTabs" class="mt-4 flex flex-col gap-5">
     <div
       @if ($lifeEventForm !== null)
         x-data="lifeEventPanel(@js($lifeEventForm->projection()))"
