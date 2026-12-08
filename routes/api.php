@@ -107,7 +107,9 @@ use App\Http\Controllers\Api\LogController;
 use App\Http\Controllers\Api\McpCallController;
 use App\Http\Controllers\Api\MeContactListViewController;
 use App\Http\Controllers\Api\MeController;
+use App\Http\Controllers\Api\MeEmailController;
 use App\Http\Controllers\Api\MeFullAccessOfferController;
+use App\Http\Controllers\Api\MePhotoController;
 use App\Http\Controllers\Api\MeTimezoneController;
 use App\Http\Controllers\Api\MeVaultListController;
 use App\Http\Controllers\Api\MeWelcomeController;
@@ -201,6 +203,15 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('me/contact-list-view', [MeContactListViewController::class, 'update'])->name('me.contactListView.update');
         Route::put('me/welcome', [MeWelcomeController::class, 'update'])->name('me.welcome.update');
         Route::put('me/full-access-offer', [MeFullAccessOfferController::class, 'update'])->name('me.fullAccessOffer.update');
+        Route::match(['GET', 'QUERY'], 'me/photo/{size}', [MePhotoController::class, 'show'])->whereNumber('size')->name('me.photo.show');
+        Route::post('me/photo', [MePhotoController::class, 'update'])->middleware('flag:file-upload')->name('me.photo.update');
+        Route::delete('me/photo', [MePhotoController::class, 'destroy'])->name('me.photo.destroy');
+
+        // The current password travels with the request, so these share the limit of the web's password check
+        Route::middleware(['throttle:confirm-password'])->group(function (): void {
+            Route::put('me/email', [MeEmailController::class, 'update'])->name('me.email.update');
+            Route::delete('me', [MeController::class, 'destroy'])->name('me.destroy');
+        });
 
         // What's new, switched on per instance
         Route::middleware(['changelog'])->group(function (): void {
