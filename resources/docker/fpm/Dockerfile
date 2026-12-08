@@ -4,13 +4,17 @@
 
 FROM php:8.5-fpm AS runtime
 
-# entrypoint.sh dependencies, then the required PHP extensions
+# entrypoint.sh dependencies
 RUN set -ex; \
     \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         bash \
     ; \
+    rm -rf /var/lib/apt/lists/*
+
+# Install required PHP extensions
+RUN set -ex; \
     \
     savedAptMark="$(apt-mark showmanual)"; \
     \
@@ -132,8 +136,9 @@ RUN set -ex; \
     \
     composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader; \
     composer dump-autoload --no-dev --no-interaction; \
-    composer clear-cache; \
-    php artisan view:cache
+    composer clear-cache
+
+RUN php artisan view:cache
 
 FROM runtime AS assets
 

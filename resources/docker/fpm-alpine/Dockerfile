@@ -4,12 +4,16 @@
 
 FROM php:8.5-fpm-alpine AS runtime
 
-# entrypoint.sh dependencies, then the required PHP extensions
+# entrypoint.sh dependencies
 RUN set -ex; \
     \
     apk add --no-cache \
         bash \
     ; \
+    rm -rf /etc/apk/cache/*
+
+# Install required PHP extensions
+RUN set -ex; \
     \
     apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
@@ -130,8 +134,9 @@ RUN set -ex; \
     \
     composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader; \
     composer dump-autoload --no-dev --no-interaction; \
-    composer clear-cache; \
-    php artisan view:cache
+    composer clear-cache
+
+RUN php artisan view:cache
 
 FROM runtime AS assets
 

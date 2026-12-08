@@ -4,13 +4,17 @@
 
 FROM php:8.5-apache AS runtime
 
-# entrypoint.sh dependencies, then the required PHP extensions
+# entrypoint.sh dependencies
 RUN set -ex; \
     \
     apt-get update; \
     apt-get install --yes --no-install-recommends \
         bash \
     ; \
+    rm -rf /var/lib/apt/lists/*
+
+# Install required PHP extensions
+RUN set -ex; \
     \
     savedAptMark="$(apt-mark showmanual)"; \
     \
@@ -139,7 +143,8 @@ RUN set -ex; \
     \
     APACHE_DOCUMENT_ROOT=/var/www/html/public; \
     sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" "${APACHE_CONFDIR}"/sites-available/*.conf; \
-    sed -ri -e "s!/var/www/!${APACHE_DOCUMENT_ROOT}!g" "${APACHE_CONFDIR}/apache2.conf" "${APACHE_CONFDIR}"/conf-available/*.conf; \
+    sed -ri -e "s!/var/www/!${APACHE_DOCUMENT_ROOT}!g" "${APACHE_CONFDIR}/apache2.conf" \
+        "${APACHE_CONFDIR}"/conf-available/*.conf; \
     \
     mkdir -p \
         /var/run/apache2 \
@@ -168,8 +173,9 @@ RUN set -ex; \
     \
     composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader; \
     composer dump-autoload --no-dev --no-interaction; \
-    composer clear-cache; \
-    php artisan view:cache
+    composer clear-cache
+
+RUN php artisan view:cache
 
 FROM runtime AS assets
 
