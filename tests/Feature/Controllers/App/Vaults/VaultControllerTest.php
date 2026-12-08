@@ -83,7 +83,8 @@ class VaultControllerTest extends TestCase
         $response = $this->actingAs($user)->get(route('vaults.show', $vault))
             ->assertOk()
             ->assertSee('x-data="dashboardTabs"', escape: false)
-            ->assertSee('aria-label="What to show"', escape: false);
+            ->assertSee('aria-orientation="vertical"', escape: false)
+            ->assertSee('aria-labelledby="dashboard-views-title"', escape: false);
 
         foreach (['timeline', 'attention', 'favourites', 'recent'] as $tab) {
             $response

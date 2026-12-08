@@ -13,7 +13,8 @@ export default () => ({
     selectAdjacentTab(tablist, step) {
         const tabs = [...tablist.querySelectorAll('[role="tab"]')];
         const current = tabs.findIndex((tab) => tab.dataset.tab === this.view);
-        const direction = getComputedStyle(tablist).direction === 'rtl' ? -step : step;
+        const isVertical = tablist.getAttribute('aria-orientation') === 'vertical';
+        const direction = !isVertical && getComputedStyle(tablist).direction === 'rtl' ? -step : step;
 
         this.selectTab(tabs[(current + direction + tabs.length) % tabs.length]);
     },
