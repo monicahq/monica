@@ -20,14 +20,14 @@
 @endphp
 <div id="contact-rhythm-button" x-merge="replace" class="contents">
   @if ($refusal !== null)
-    <x-button.secondary type="button" size="small" aria-disabled="true" aria-describedby="contact-rhythm-refusal">
-      <x-slot:icon>
-        <x-icon name="reload" :size="15" :stroke-width="1.6" />
-      </x-slot:icon>
-      {{ __('Keep in touch') }}
-    </x-button.secondary>
-
-    <span id="contact-rhythm-refusal" class="text-xs text-muted">{{ $refusal }}</span>
+    <x-tooltip :text="$refusal" id="contact-rhythm-refusal">
+      <x-button.secondary type="button" size="small" aria-disabled="true" aria-describedby="contact-rhythm-refusal">
+        <x-slot:icon>
+          <x-icon name="reload" :size="15" :stroke-width="1.6" />
+        </x-slot:icon>
+        {{ __('Keep in touch') }}
+      </x-button.secondary>
+    </x-tooltip>
   @else
     <x-modal.form
       :title="__('Keep in touch with :name', ['name' => $viewModel->contact()->name])"
