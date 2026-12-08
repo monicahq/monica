@@ -10,7 +10,7 @@
  * reads right without JavaScript. Typing another one swaps it in the shown
  * text and in what the copy buttons put on the clipboard.
  */
-export default ({ instance, server, tabs, sections, endpoint = '/mcp' }) => ({
+const mcpDocs = ({ instance, server, tabs, sections, endpoint = '/mcp' }) => ({
     address: instance,
     tab: tabs[0],
     current: sections[0],
@@ -93,3 +93,5 @@ export default ({ instance, server, tabs, sections, endpoint = '/mcp' }) => ({
         this.select(tabs[targets[event.key]]);
     },
 });
+
+export default mcpDocs;

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export default (projection) => ({
+const relationshipForm = (projection) => ({
     types: projection.types,
     copy: projection.copy,
     contactName: projection.contactName,
@@ -139,3 +139,5 @@ export default (projection) => ({
         });
     },
 });
+
+export default relationshipForm;

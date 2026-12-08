@@ -10,7 +10,7 @@ const fold = (text) =>
         .normalize('NFD')
         .replace(/\p{Diacritic}/gu, '');
 
-export default (options) =>
+const importContactPicker = (options) =>
     searchableList({
         id: options.id,
         none: { value: '', label: options.labels.none, folded: fold(options.labels.none) },
@@ -49,3 +49,5 @@ export default (options) =>
             this.close();
         },
     });
+
+export default importContactPicker;

@@ -12,7 +12,7 @@
  * rows only once a search reaches them: written out in the markup, the list
  * outweighed the rest of the screen several times over.
  */
-export default (bounds, zones) => ({
+const timezonePicker = (bounds, zones) => ({
     query: '',
     results: [],
     current: '',
@@ -111,3 +111,5 @@ export default (bounds, zones) => ({
         event.currentTarget.closest('form').requestSubmit();
     },
 });
+
+export default timezonePicker;

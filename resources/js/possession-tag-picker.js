@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export default (options) => ({
+const possessionTagPicker = (options) => ({
     createUrl: options.createUrl,
     labels: options.labels,
     open: false,
@@ -142,3 +142,5 @@ export default (options) => ({
         this.$refs.form.requestSubmit();
     },
 });
+
+export default possessionTagPicker;

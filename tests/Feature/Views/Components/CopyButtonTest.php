@@ -29,7 +29,7 @@ class CopyButtonTest extends TestCase
     {
         $rendered = $this->blade(self::CALL);
 
-        $rendered->assertSee('role="status"', escape: false);
+        $rendered->assertSee('<output', escape: false);
         $rendered->assertSee('aria-live="polite"', escape: false);
         $rendered->assertSee("copied: 'Copied'", escape: false);
         $rendered->assertSee("failed: 'No luck.'", escape: false);

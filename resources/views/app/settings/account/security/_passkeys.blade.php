@@ -40,21 +40,19 @@
         </div>
       </div>
 
-      <p
+      <output
         x-text="message"
-        role="status"
         aria-live="polite"
-        class="px-4 text-sm empty:hidden"
+        class="block px-4 text-sm empty:hidden"
         x-bind:class="failed ? 'text-error py-2.5 border-b border-hairline' : 'text-body py-2.5 border-b border-hairline'"
-      ></p>
+      ></output>
 
-      <p
+      <output
         x-cloak
         x-show="! supported"
-        role="status"
         aria-live="polite"
-        class="border-b border-hairline px-4 py-2.5 text-sm text-body"
-      >{{ __('This browser cannot use passkeys. You can still sign in with your password or a link sent by email.') }}</p>
+        class="block border-b border-hairline px-4 py-2.5 text-sm text-body"
+      >{{ __('This browser cannot use passkeys. You can still sign in with your password or a link sent by email.') }}</output>
     </div>
 
     @forelse ($passkeys->passkeys() as $passkey)

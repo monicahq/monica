@@ -7,7 +7,7 @@
  * unknown the month and the day are picked on their own and written into that input in a leap
  * year, which the server replaces anyway. The request keeps its shape.
  */
-export default (config) => ({
+const dateWithoutYear = (config) => ({
     yearUnknown: false,
     knownYear: '',
     month: '',
@@ -95,3 +95,5 @@ export default (config) => ({
         date.dispatchEvent(new Event('input'));
     },
 });
+
+export default dateWithoutYear;

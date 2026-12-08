@@ -4,21 +4,16 @@
 
 FROM php:8.5-apache AS runtime
 
-# entrypoint.sh dependencies
+# entrypoint.sh dependencies, then the required PHP extensions
 RUN set -ex; \
     \
     apt-get update; \
     apt-get install --yes --no-install-recommends \
         bash \
     ; \
-    rm -rf /var/lib/apt/lists/*
-
-# Install required PHP extensions
-RUN set -ex; \
     \
     savedAptMark="$(apt-mark showmanual)"; \
     \
-    apt-get update; \
     apt-get install -y --no-install-recommends \
         libcurl4-openssl-dev \
         libfreetype6-dev \
@@ -36,7 +31,7 @@ RUN set -ex; \
     ; \
     \
     debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; \
-    if [ ! -e /usr/include/gmp.h ]; then ln -s /usr/include/$debMultiarch/gmp.h /usr/include/gmp.h; fi;\
+    if [ ! -e /usr/include/gmp.h ]; then ln -s "/usr/include/$debMultiarch/gmp.h" /usr/include/gmp.h; fi;\
     docker-php-ext-configure intl; \
     docker-php-ext-configure gd --with-jpeg --with-freetype --with-webp; \
     docker-php-ext-configure gmp; \
@@ -71,7 +66,8 @@ RUN set -ex; \
     apt-mark auto '.*' > /dev/null; \
     apt-mark manual $savedAptMark; \
     ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so \
-        | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }' \
+        | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; \
+            gsub("^/(usr/)?", "", so); print so }' \
         | sort -u \
         | xargs -r dpkg-query -S \
         | cut -d: -f1 \
@@ -101,15 +97,15 @@ RUN set -ex; \
         echo 'opcache.max_wasted_percentage=${PHP_OPCACHE_MAX_WASTED_PERCENTAGE}'; \
         echo 'opcache.interned_strings_buffer=16'; \
         echo 'opcache.fast_shutdown=1'; \
-    } > ${PHP_INI_DIR}/conf.d/opcache-recommended.ini; \
+    } > "${PHP_INI_DIR}/conf.d/opcache-recommended.ini"; \
     \
-    echo 'apc.enable_cli=1' >> ${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini; \
+    echo 'apc.enable_cli=1' >> "${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini"; \
     \
     { \
         echo 'memory_limit=${PHP_MEMORY_LIMIT}'; \
         echo 'upload_max_filesize=${PHP_UPLOAD_LIMIT}'; \
         echo 'post_max_size=${PHP_UPLOAD_LIMIT}'; \
-    } > ${PHP_INI_DIR}/conf.d/limits.ini;
+    } > "${PHP_INI_DIR}/conf.d/limits.ini";
 
 ARG UID=1000
 ARG GID=1000
@@ -129,7 +125,7 @@ RUN set -ex; \
         echo RemoteIPTrustedProxy 10.0.0.0/8; \
         echo RemoteIPTrustedProxy 172.16.0.0/12; \
         echo RemoteIPTrustedProxy 192.168.0.0/16; \
-    } > ${APACHE_CONFDIR}/conf-available/remoteip.conf; \
+    } > "${APACHE_CONFDIR}/conf-available/remoteip.conf"; \
     a2enconf remoteip
 
 # set apache config LimitRequestBody
@@ -138,16 +134,12 @@ RUN set -ex; \
     \
     { \
         echo 'LimitRequestBody ${APACHE_BODY_LIMIT}'; \
-    } > ${APACHE_CONFDIR}/conf-available/apache-limits.conf; \
-    a2enconf apache-limits
-
-RUN set -ex; \
+    } > "${APACHE_CONFDIR}/conf-available/apache-limits.conf"; \
+    a2enconf apache-limits; \
     \
     APACHE_DOCUMENT_ROOT=/var/www/html/public; \
-    sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" ${APACHE_CONFDIR}/sites-available/*.conf; \
-    sed -ri -e "s!/var/www/!${APACHE_DOCUMENT_ROOT}!g" ${APACHE_CONFDIR}/apache2.conf ${APACHE_CONFDIR}/conf-available/*.conf
-
-RUN set -ex; \
+    sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" "${APACHE_CONFDIR}"/sites-available/*.conf; \
+    sed -ri -e "s!/var/www/!${APACHE_DOCUMENT_ROOT}!g" "${APACHE_CONFDIR}/apache2.conf" "${APACHE_CONFDIR}"/conf-available/*.conf; \
     \
     mkdir -p \
         /var/run/apache2 \
@@ -176,8 +168,8 @@ RUN set -ex; \
     \
     composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader; \
     composer dump-autoload --no-dev --no-interaction; \
-    composer clear-cache
-RUN php artisan view:cache
+    composer clear-cache; \
+    php artisan view:cache
 
 FROM runtime AS assets
 

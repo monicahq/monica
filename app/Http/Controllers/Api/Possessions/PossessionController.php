@@ -103,7 +103,7 @@ class PossessionController extends Controller
     {
         $vault = $this->vault($request, $vault);
         $validated = $request->validate([
-            ...$this->rules($request, $vault),
+            ...$this->rules($request),
             'type_id' => ['bail', 'required', 'uuid', Rule::exists('possession_types', 'uuid')->where('account_id', $request->user()->account_id)],
         ]);
 
@@ -130,7 +130,7 @@ class PossessionController extends Controller
     {
         $vault = $this->vault($request, $vault);
         $record = $this->possession($vault, $possession);
-        $validated = $request->validate($this->rules($request, $vault, isCreating: false));
+        $validated = $request->validate($this->rules($request, isCreating: false));
         $declaredValue = array_key_exists('declared_value', $validated) ? $validated['declared_value'] : $record->declared_value;
         $declaredValueCurrency = array_key_exists('declared_value_currency', $validated) ? $validated['declared_value_currency'] : $record->declared_value_currency;
 
@@ -165,7 +165,7 @@ class PossessionController extends Controller
     }
 
     /** @return array<string, array<int, mixed>> */
-    private function rules(Request $request, Vault $vault, bool $isCreating = true): array
+    private function rules(Request $request, bool $isCreating = true): array
     {
         $optionalOnUpdate = $isCreating ? 'nullable' : 'sometimes';
 
