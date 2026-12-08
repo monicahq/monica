@@ -141,6 +141,7 @@
                 :items="$keepInTouch->rows()->getCollection()"
                 id="keep-in-touch-list"
                 merge="replace"
+                :clip="false"
                 :paginator="$keepInTouch->rows()"
                 :size="$keepInTouch->size()"
                 :default="$keepInTouch->defaultSize()"
@@ -161,7 +162,7 @@
                   </x-empty-state>
                 </x-slot:empty>
 
-                <div aria-hidden="true" class="hidden grid-cols-[minmax(0,2.2fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_16.5rem] gap-4 border-b border-hairline bg-card px-4 py-2.5 @3xl:grid">
+                <div aria-hidden="true" class="hidden grid-cols-[minmax(0,2.2fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_16.5rem] gap-4 rounded-t-lg border-b border-hairline bg-card px-4 py-2.5 @3xl:grid">
                   <x-caption tone="muted">{{ __('Person') }}</x-caption>
                   <x-caption tone="muted">{{ __('Last in touch') }}</x-caption>
                   <x-caption tone="muted">{{ __('Next suggested') }}</x-caption>
