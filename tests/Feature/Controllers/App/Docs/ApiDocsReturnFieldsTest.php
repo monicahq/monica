@@ -605,6 +605,19 @@ class ApiDocsReturnFieldsTest extends TestCase
 
             'me-welcome-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/welcome')),
             'me-full-access-offer-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/full-access-offer')),
+            'me-destroy' => $this->asSomebody(fn (User $user): TestResponse => $this->json('DELETE', '/api/v1/me', ['password' => 'password'])),
+            'me-email-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/email', [
+                'email' => 'prison.mike@dundermifflin.com',
+                'password' => 'password',
+            ])),
+            'me-photo-update' => $this->asSomebody(function (User $user): TestResponse {
+                Storage::fake('local');
+
+                return $this->json('POST', '/api/v1/me/photo', [
+                    'photo' => UploadedFile::fake()->image('michael.jpg', 400, 400),
+                ]);
+            }),
+            'me-photo-destroy' => $this->asSomebody(fn (User $user): TestResponse => $this->json('DELETE', '/api/v1/me/photo')),
 
             'api-keys-index' => $this->asSomebody(function (User $user): TestResponse {
                 $user->createToken('Dundie awards bot');
