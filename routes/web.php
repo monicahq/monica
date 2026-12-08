@@ -211,6 +211,7 @@ use App\Http\Controllers\App\Vaults\SetAsideValueController;
 use App\Http\Controllers\App\Vaults\TemplateChangeController;
 use App\Http\Controllers\App\Vaults\TemplateChangePreviewController;
 use App\Http\Controllers\App\Vaults\VaultController;
+use App\Http\Controllers\App\Vaults\VaultDashboardController;
 use App\Http\Controllers\App\Vaults\VaultDefaultTemplateController;
 use App\Http\Controllers\App\Vaults\VaultKeepInTouchController;
 use App\Http\Controllers\App\Vaults\VaultLifeEventCandidateController;
@@ -381,6 +382,10 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::get('vaults/{vault}', [VaultController::class, 'show'])->name('vaults.show');
     Route::put('vaults/{vault}', [VaultController::class, 'update'])->name('vaults.update');
     Route::delete('vaults/{vault}', [VaultController::class, 'destroy'])->name('vaults.destroy');
+    Route::get('vaults/{vault}/dashboard/attention', [VaultDashboardController::class, 'attention'])->name('vaults.dashboard.attention');
+    Route::get('vaults/{vault}/dashboard/keep-in-touch', [VaultDashboardController::class, 'keepInTouch'])->name('vaults.dashboard.keepInTouch');
+    Route::get('vaults/{vault}/dashboard/favourites', [VaultDashboardController::class, 'favourites'])->name('vaults.dashboard.favourites');
+    Route::get('vaults/{vault}/dashboard/recently-viewed', [VaultDashboardController::class, 'recentlyViewed'])->name('vaults.dashboard.recentlyViewed');
 
     Route::get('vaults/{vault}/life-events/new', [VaultLifeEventController::class, 'new'])->name('vaults.lifeEvents.new');
     Route::post('vaults/{vault}/life-events', [VaultLifeEventController::class, 'create'])->name('vaults.lifeEvents.create');

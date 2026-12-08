@@ -125,6 +125,23 @@ class VaultDashboardViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_gives_each_view_its_own_address_and_marks_the_one_open(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        $tabs = new VaultDashboardViewModel(user: $user, vault: $vault, currentView: 'favourites')->tabs();
+
+        $this->assertSame([
+            route('vaults.show', $vault),
+            route('vaults.dashboard.attention', $vault),
+            route('vaults.dashboard.favourites', $vault),
+            route('vaults.dashboard.recentlyViewed', $vault),
+        ], array_column($tabs, 'url'));
+        $this->assertSame([false, false, true, false], array_column($tabs, 'selected'));
+    }
+
+    #[Test]
     public function it_offers_the_keep_in_touch_tab_only_once_somebody_in_the_vault_has_a_rhythm(): void
     {
         CarbonImmutable::setTestNow('2026-12-07 10:00:00');

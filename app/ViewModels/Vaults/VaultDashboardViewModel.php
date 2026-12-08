@@ -42,7 +42,13 @@ class VaultDashboardViewModel
         private readonly ?string $timelineContact = null,
         private readonly ?string $timelineType = null,
         private readonly int $timelinePage = 1,
+        private readonly string $currentView = 'timeline',
     ) {}
+
+    public function currentView(): string
+    {
+        return $this->currentView;
+    }
 
     public function vault(): Vault
     {
@@ -198,18 +204,20 @@ class VaultDashboardViewModel
         return $this->timeline()->total();
     }
 
-    /** @return list<array{key: string, label: string, icon: string, count: int}> */
+    /** @return list<array{key: string, label: string, icon: string, count: int, url: string, selected: bool}> */
     public function tabs(): array
     {
-        return [
-            ['key' => 'timeline', 'label' => __('Timeline'), 'icon' => 'timeline', 'count' => $this->timelineCount()],
-            ['key' => 'attention', 'label' => __('Needs your attention'), 'icon' => 'reminder', 'count' => $this->attention()->count()],
+        $tabs = [
+            ['key' => 'timeline', 'label' => __('Timeline'), 'icon' => 'timeline', 'count' => $this->timelineCount(), 'url' => route('vaults.show', $this->vault)],
+            ['key' => 'attention', 'label' => __('Needs your attention'), 'icon' => 'reminder', 'count' => $this->attention()->count(), 'url' => route('vaults.dashboard.attention', $this->vault)],
             ...($this->keepInTouch()->isOffered() ? [
-                ['key' => 'keep-in-touch', 'label' => __('Keep in touch'), 'icon' => 'reload', 'count' => $this->keepInTouch()->count()],
+                ['key' => 'keep-in-touch', 'label' => __('Keep in touch'), 'icon' => 'reload', 'count' => $this->keepInTouch()->count(), 'url' => route('vaults.dashboard.keepInTouch', $this->vault)],
             ] : []),
-            ['key' => 'favourites', 'label' => __('Favourite people'), 'icon' => 'star', 'count' => $this->favouriteContacts()->count()],
-            ['key' => 'recent', 'label' => __('Recently viewed'), 'icon' => 'clock', 'count' => count($this->recentlyViewed())],
+            ['key' => 'favourites', 'label' => __('Favourite people'), 'icon' => 'star', 'count' => $this->favouriteContacts()->count(), 'url' => route('vaults.dashboard.favourites', $this->vault)],
+            ['key' => 'recent', 'label' => __('Recently viewed'), 'icon' => 'clock', 'count' => count($this->recentlyViewed()), 'url' => route('vaults.dashboard.recentlyViewed', $this->vault)],
         ];
+
+        return array_map(fn (array $tab): array => [...$tab, 'selected' => $tab['key'] === $this->currentView], $tabs);
     }
 
     private function meContact(): ?Contact

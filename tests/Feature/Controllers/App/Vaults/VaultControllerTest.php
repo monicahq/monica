@@ -12,7 +12,6 @@ namespace Tests\Feature\Controllers\App\Vaults;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\RecordVaultVisit;
 use App\Models\Contact;
-use App\Models\ContactRhythm;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\Template;
@@ -75,22 +74,19 @@ class VaultControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_ties_each_tab_to_its_panel_even_in_a_vault_without_the_signed_in_person(): void
+    public function it_links_each_view_of_the_dashboard_to_a_page_of_its_own(): void
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
-        $response = $this->actingAs($user)->get(route('vaults.show', $vault))
+        $this->actingAs($user)->get(route('vaults.show', $vault))
             ->assertOk()
-            ->assertSee('x-data="dashboardTabs"', escape: false)
             ->assertSee('aria-orientation="vertical"', escape: false)
-            ->assertSee('aria-labelledby="dashboard-views-title"', escape: false);
-
-        foreach (['timeline', 'attention', 'favourites', 'recent'] as $tab) {
-            $response
-                ->assertSee("aria-controls=\"dashboard-panel-{$tab}\"", escape: false)
-                ->assertSee("aria-labelledby=\"dashboard-tab-{$tab}\"", escape: false);
-        }
+            ->assertSee('aria-labelledby="dashboard-views-title"', escape: false)
+            ->assertSee('href="'.route('vaults.dashboard.attention', $vault).'"', escape: false)
+            ->assertSee('href="'.route('vaults.dashboard.favourites', $vault).'"', escape: false)
+            ->assertSee('href="'.route('vaults.dashboard.recentlyViewed', $vault).'"', escape: false)
+            ->assertDontSee('Nobody opened yet');
     }
 
     #[Test]
@@ -407,22 +403,5 @@ class VaultControllerTest extends TestCase
         $response->assertRedirect(route('vaults.settings.index', $vault));
         $response->assertSessionHasErrors('vault');
         $this->assertNotSoftDeleted('vaults', ['id' => $vault->id]);
-    }
-
-    #[Test]
-    public function it_draws_the_keep_in_touch_tab_once_somebody_has_a_rhythm(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-        $meredith = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Meredith', 'last_name' => 'Palmer', 'last_interaction_at' => '2020-01-01']);
-        ContactRhythm::factory()->create(['contact_id' => $meredith->id]);
-
-        $this->actingAs($user)->get(route('vaults.show', $vault))
-            ->assertOk()
-            ->assertSee('aria-controls="dashboard-panel-keep-in-touch"', false)
-            ->assertSee('Meredith Palmer')
-            ->assertSee('href="'.route('keepInTouch.index', $vault).'"', false);
     }
 }
