@@ -44,19 +44,19 @@
 
     <section x-data="keepInTouchStrip" aria-labelledby="contact-keep-in-touch-title" class="rounded-lg border border-hairline bg-canvas shadow-panel">
       <div class="flex flex-wrap items-center gap-3 px-4 py-3">
-        <x-icon name="reload" :size="16" :stroke-width="1.5" class="shrink-0 text-body" x-show="collapsed" x-cloak />
+        <x-icon name="reload" :size="16" :stroke-width="1.5" class="hidden shrink-0 text-body keep-in-touch-collapsed:block" />
 
         <h2 id="contact-keep-in-touch-title" class="min-w-0 flex-1 text-card-title text-ink">
           {{ $row->headline() }}
           <span class="font-normal text-muted">· {{ $row->frequency() }}</span>
-          <span class="text-sm font-normal text-muted" x-show="collapsed" x-cloak>· {{ __('next suggested :date', ['date' => $row->nextOn()]) }}</span>
+          <span class="hidden text-sm font-normal text-muted keep-in-touch-collapsed:inline">· {{ __('next suggested :date', ['date' => $row->nextOn()]) }}</span>
         </h2>
 
         @unless ($past)
           <x-badge :tone="$row->tone()">{{ $row->standing() }}</x-badge>
         @endunless
 
-        <div class="flex items-center gap-1.5" x-show="! collapsed">
+        <div class="flex items-center gap-1.5 keep-in-touch-collapsed:hidden">
           @if ($status->needsAttention())
             @include('app.vaults.keep-in-touch._snooze-menu', [
               'row' => $row,
@@ -97,7 +97,7 @@
           aria-label="{{ __('Show the line of Keep in touch') }}"
           class="flex size-8 cursor-pointer items-center justify-center rounded-md text-body transition-colors hover:bg-hover hover:text-ink focus-ring"
         >
-          <x-icon name="chevron-up" :size="16" :stroke-width="1.5" ::class="collapsed && 'rotate-180'" class="transition-transform duration-(--duration-standard)" />
+          <x-icon name="chevron-up" :size="16" :stroke-width="1.5" class="transition-transform duration-(--duration-standard) keep-in-touch-collapsed:rotate-180" />
         </button>
       </div>
 
@@ -105,7 +105,7 @@
         <x-error id="contact-keep-in-touch-snooze-until-error" role="alert" :messages="$errors->get('until')" class="px-4 pb-3" />
       @endif
 
-      <div id="contact-keep-in-touch-track" x-show="! collapsed" class="px-4 pt-1 pb-4">
+      <div id="contact-keep-in-touch-track" class="px-4 pt-1 pb-4 keep-in-touch-collapsed:hidden">
         <div class="relative h-9" aria-hidden="true">
           <span class="absolute inset-x-0 top-4 h-1 rounded-full bg-hairline-soft"></span>
           <span class="absolute start-0 top-4 h-1 rounded-full bg-ink-soft" style="width: {{ $reached }}%"></span>
