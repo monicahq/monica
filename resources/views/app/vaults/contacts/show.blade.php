@@ -30,6 +30,8 @@
       <div class="flex flex-wrap items-center gap-3">
         <h1 class="text-page-title text-balance text-ink">{{ $viewModel->title() }}</h1>
 
+        @include('app.vaults.contacts._rhythm-button', ['viewModel' => $viewModel])
+
         @if ($viewModel->isMe())
           <x-badge tone="accent">{{ __('You') }}</x-badge>
         @endif
@@ -140,6 +142,8 @@
   @elseif ($viewModel->onOverview())
     <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <div class="flex flex-col gap-5">
+        @include('app.vaults.contacts._keep-in-touch', ['viewModel' => $viewModel])
+
         @include('app.vaults.contacts._timeline-section', ['viewModel' => $viewModel])
       </div>
 

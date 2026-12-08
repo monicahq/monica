@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Models\Contact;
+use App\Models\ContactRhythm;
 use App\Models\LifeEvent;
 use App\Models\User;
 use App\Models\Vault;
@@ -121,5 +122,41 @@ class VaultDashboardViewModelTest extends TestCase
         $this->assertSame(['timeline', 'attention', 'favourites', 'recent'], array_column($tabs, 'key'));
         $this->assertSame(['Timeline', 'Needs your attention', 'Favourite people', 'Recently viewed'], array_column($tabs, 'label'));
         $this->assertSame([2, 0, 12, 1], array_column($tabs, 'count'));
+    }
+
+    #[Test]
+    public function it_gives_each_view_its_own_address_and_marks_the_one_open(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        $tabs = new VaultDashboardViewModel(user: $user, vault: $vault, currentView: 'favourites')->tabs();
+
+        $this->assertSame([
+            route('vaults.show', $vault),
+            route('vaults.dashboard.attention', $vault),
+            route('vaults.dashboard.favourites', $vault),
+            route('vaults.dashboard.recentlyViewed', $vault),
+        ], array_column($tabs, 'url'));
+        $this->assertSame([false, false, true, false], array_column($tabs, 'selected'));
+    }
+
+    #[Test]
+    public function it_offers_the_keep_in_touch_tab_only_once_somebody_in_the_vault_has_a_rhythm(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-07 10:00:00');
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        $this->assertNotContains('keep-in-touch', array_column(new VaultDashboardViewModel(user: $user, vault: $vault)->tabs(), 'key'));
+
+        $meredith = Contact::factory()->create(['vault_id' => $vault->id, 'last_interaction_at' => '2026-09-01']);
+        ContactRhythm::factory()->create(['contact_id' => $meredith->id]);
+
+        $tabs = new VaultDashboardViewModel(user: $user, vault: $vault)->tabs();
+
+        $this->assertSame(['timeline', 'attention', 'keep-in-touch', 'favourites', 'recent'], array_column($tabs, 'key'));
+        $this->assertSame(1, $tabs[2]['count']);
     }
 }

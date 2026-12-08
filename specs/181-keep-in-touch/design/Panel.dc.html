@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B — Keep in touch panel in the right column</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./ds/monica/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#09090b}a:hover{color:#09090b}
+</style>
+</helmet>
+<div style="width: 1160px; height: 560px; box-sizing: border-box; padding: 40px; background: var(--page); font-family: var(--font-sans); color: var(--ink); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start">
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <span class="mn-caption">Upcoming</span>
+    <section class="mn-panel">
+      <div class="mn-panel-header">
+        <span class="mn-panel-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"></path><path d="M13.5 2.5v2.5H11"></path></svg></span>
+        <h2 class="mn-card-title" style="margin: 0; flex: 1">Keep in touch</h2>
+        <button class="mn-btn mn-btn-ghost mn-btn-small mn-focusable">Edit</button>
+      </div>
+      <div class="mn-panel-body mn-sm" style="display: grid; grid-template-columns: 120px 1fr; gap: 10px 12px">
+        <span style="color: var(--muted)">Rhythm</span><span>Every month</span>
+        <span style="color: var(--muted)">Last in touch</span><span>6 December · 1 day ago</span>
+        <span style="color: var(--muted)">Next suggested</span><span>6 January · in 4 weeks</span>
+      </div>
+      <div class="mn-panel-footer" style="display: flex; gap: 8px">
+        <button class="mn-btn mn-btn-secondary mn-btn-small mn-focusable">Add a life event</button>
+      </div>
+    </section>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px">
+    <span class="mn-caption">Overdue</span>
+    <section class="mn-panel">
+      <div class="mn-panel-header">
+        <span class="mn-panel-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"></path><path d="M13.5 2.5v2.5H11"></path></svg></span>
+        <h2 class="mn-card-title" style="margin: 0; flex: 1">Keep in touch</h2>
+        <span class="mn-badge mn-badge-warning">Time to reconnect</span>
+      </div>
+      <div class="mn-panel-body mn-sm" style="display: grid; grid-template-columns: 120px 1fr; gap: 10px 12px">
+        <span style="color: var(--muted)">Rhythm</span><span>Every month</span>
+        <span style="color: var(--muted)">Last in touch</span><span>3 October · 9 weeks ago</span>
+        <span style="color: var(--muted)">Next suggested</span><span>3 November · 5 weeks past</span>
+      </div>
+      <div class="mn-panel-footer" style="display: flex; gap: 8px">
+        <button class="mn-btn mn-btn-primary mn-btn-small mn-focusable">Add a life event</button>
+        <button class="mn-btn mn-btn-secondary mn-btn-small mn-focusable">Snooze</button>
+      </div>
+    </section>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span class="mn-caption">Snoozed</span>
+      <section class="mn-panel">
+        <div class="mn-panel-header">
+          <span class="mn-panel-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"></path><path d="M13.5 2.5v2.5H11"></path></svg></span>
+          <h2 class="mn-card-title" style="margin: 0; flex: 1">Keep in touch</h2>
+          <span class="mn-badge mn-badge-neutral">Snoozed</span>
+        </div>
+        <div class="mn-panel-body mn-sm" style="display: flex; flex-direction: column; gap: 6px">
+          <span>Hidden until 14 December. Every month, last in touch 3 October.</span>
+          <a class="mn-link" href="#" style="align-self: flex-start">Cancel snooze</a>
+        </div>
+      </section>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span class="mn-caption">Not set up</span>
+      <section class="mn-panel">
+        <div class="mn-panel-body" style="display: flex; flex-direction: column; gap: 10px">
+          <span class="mn-card-title">Keep in touch</span>
+          <span class="mn-sm" style="color: var(--muted)">Choose how often you would like to reconnect with Lorraine. Monica suggests a moment based on Last in touch.</span>
+          <button class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" style="align-self: flex-start">Choose a rhythm</button>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

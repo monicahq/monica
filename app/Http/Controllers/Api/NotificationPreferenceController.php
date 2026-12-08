@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
+use App\Actions\UpdateKeepInTouchDigest;
 use App\Actions\UpdateNotificationPreference;
+use App\Enums\KeepInTouchDigestEnum;
 use App\Enums\NotificationDeliveryModeEnum;
 use App\Exceptions\NotificationPreferenceIsNotValid;
 use App\Http\Controllers\Controller;
@@ -37,6 +39,7 @@ class NotificationPreferenceController extends Controller
             'digest_weekdays' => ['nullable', 'array'],
             'digest_weekdays.*' => ['integer'],
             'timezone' => ['nullable', 'string', 'max:64'],
+            'keep_in_touch_digest' => ['sometimes', 'required', Rule::enum(KeepInTouchDigestEnum::class)],
         ]);
 
         $preference = $this->preference($request);
@@ -55,6 +58,13 @@ class NotificationPreferenceController extends Controller
             )->execute();
         } catch (NotificationPreferenceIsNotValid $e) {
             throw ValidationException::withMessages(['delivery_mode' => $e->getMessage()]);
+        }
+
+        if (isset($validated['keep_in_touch_digest'])) {
+            new UpdateKeepInTouchDigest(
+                user: $request->user(),
+                digest: KeepInTouchDigestEnum::from($validated['keep_in_touch_digest']),
+            )->execute();
         }
 
         return response()->json(['data' => $this->shape($preference->refresh())]);
@@ -81,6 +91,7 @@ class NotificationPreferenceController extends Controller
                 'digest_time' => $preference->digest_time,
                 'digest_weekdays' => $preference->digest_weekdays,
                 'timezone' => $preference->timezone,
+                'keep_in_touch_digest' => $preference->keep_in_touch_digest->value,
             ],
             'links' => [
                 'self' => route('api.v1.notificationPreferences.show'),

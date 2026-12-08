@@ -46,7 +46,7 @@ class SettingsViewModelTest extends TestCase
 
         $this->assertCount(4, $sections[0]['rows']);
 
-        $this->assertCount(8, $sections[1]['rows']);
+        $this->assertCount(9, $sections[1]['rows']);
 
     }
 
@@ -59,6 +59,6 @@ class SettingsViewModelTest extends TestCase
 
         $sections = new SettingsViewModel(user: $user)->sections();
 
-        $this->assertCount(7, $sections[1]['rows']);
+        $this->assertCount(8, $sections[1]['rows']);
     }
 }

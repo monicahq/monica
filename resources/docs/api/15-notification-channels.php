@@ -107,6 +107,7 @@ $preferenceAttributes = [
     ['name' => 'digest_time', 'type' => 'string', 'description' => 'The local time the daily summary is sent, as HH:MM, or null when nothing is folded.'],
     ['name' => 'digest_weekdays', 'type' => 'array', 'description' => 'Which days the summary is sent, as numbers from 0 for Sunday to 6 for Saturday, or null for every day.'],
     ['name' => 'timezone', 'type' => 'string', 'description' => 'The zone quiet hours and the summary hour are read in, up to 64 characters.'],
+    ['name' => 'keep_in_touch_digest', 'type' => 'string', 'description' => 'How often the Keep in touch email is sent: off, daily, or weekly on Mondays. It goes out at the summary hour, or at 18:00 when there is none, in the zone above, and only when somebody needs attention.'],
 ];
 
 $preference = [
@@ -120,6 +121,7 @@ $preference = [
         'digest_time' => null,
         'digest_weekdays' => null,
         'timezone' => 'America/New_York',
+        'keep_in_touch_digest' => 'weekly',
     ],
     'links' => [
         'self' => $base.'/notification-preferences',
@@ -298,7 +300,7 @@ return [
             'label' => 'Get preferences',
             'method' => 'GET',
             'path' => '/notification-preferences',
-            'description' => 'Retrieve the quiet hours, the delivery mode and the zone both are read in.',
+            'description' => 'Retrieve the quiet hours, the delivery mode, the zone both are read in, and how often the Keep in touch email is sent.',
             'body' => [
                 'These belong to the account rather than to a channel. Which channels are on is a separate thing, and is above.',
             ],
@@ -313,7 +315,7 @@ return [
             'label' => 'Change preferences',
             'method' => 'PUT',
             'path' => '/notification-preferences',
-            'description' => 'Change the quiet hours, the delivery mode and the zone.',
+            'description' => 'Change the quiet hours, the delivery mode, the zone, and how often the Keep in touch email is sent.',
             'body' => [
                 'Quiet hours hold a notification back rather than dropping it: something due at three in the morning goes out when the quiet is over.',
                 'Asking for a daily summary without an hour to send it at is refused with 422, and so is a time of day that is not one, or a zone the application does not know.',
@@ -361,6 +363,12 @@ return [
                     'type' => 'string',
                     'required' => false,
                     'description' => 'The zone quiet hours and the summary hour are read in. Unlike other fields, null keeps whatever is saved rather than clearing it.',
+                ],
+                [
+                    'name' => 'keep_in_touch_digest',
+                    'type' => 'string',
+                    'required' => false,
+                    'description' => 'How often the Keep in touch email is sent: off, daily or weekly. It cannot be null, and anything else answers 422.',
                 ],
             ],
             'returns' => 'The preferences as they now stand.',

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\KeepInTouchDigestEnum;
 use App\Enums\NotificationDeliveryModeEnum;
 use Carbon\CarbonImmutable;
 use Database\Factories\NotificationPreferenceFactory;
@@ -39,6 +40,10 @@ use Override;
  * Turning every channel off is allowed. Somebody who wants silence should not
  * have to go and disable every rule they ever made to get it.
  *
+ * The keep in touch email is the one exception to folding: it is a list worked out
+ * at the hour it is sent rather than notifications waiting to be told, so it has
+ * its own choice here, off by default, and reads the digest hour and zone above.
+ *
  * @property int $id
  * @property int $account_id
  * @property bool $quiet_hours_are_enabled
@@ -49,6 +54,7 @@ use Override;
  * @property array<array-key, mixed>|null $digest_weekdays
  * @property string $timezone
  * @property array<array-key, mixed>|null $type_overrides
+ * @property KeepInTouchDigestEnum $keep_in_touch_digest
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read Account $account
@@ -63,6 +69,7 @@ use Override;
     'digest_weekdays',
     'timezone',
     'type_overrides',
+    'keep_in_touch_digest',
 ])]
 class NotificationPreference extends Model
 {
@@ -77,6 +84,15 @@ class NotificationPreference extends Model
     public const string DEFAULT_DIGEST_TIME = '18:00';
 
     /**
+     * The values a row holds before the database gives it its defaults.
+     *
+     * @var array<string, mixed>
+     */
+    protected $attributes = [
+        'keep_in_touch_digest' => 'off',
+    ];
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -89,6 +105,7 @@ class NotificationPreference extends Model
             'delivery_mode' => NotificationDeliveryModeEnum::class,
             'digest_weekdays' => 'array',
             'type_overrides' => 'array',
+            'keep_in_touch_digest' => KeepInTouchDigestEnum::class,
         ];
     }
 

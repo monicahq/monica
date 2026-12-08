@@ -4,7 +4,7 @@ title: Emails Monica sends
 description: Find every email Monica can send you by its subject, when it is sent, and which page explains what to do about it.
 slug: emails
 section: reference
-last_updated: 2026-11-01
+last_updated: 2026-12-07
 ---
 
 # Emails Monica sends
@@ -39,6 +39,7 @@ Each one is listed in **Emails sent** once sent, in your settings under **Logs**
 | --- | --- | --- |
 | The wording of your reminder | A reminder falls due, with the email channel on | @doc(reminders.answer) |
 | You have 3 reminders today | Your daily summary, if you asked for one. The number varies | @doc(reminders.how-they-work) |
+| Your week: 3 people you might want to reconnect with | Every Monday, if you chose the weekly Keep in touch email and somebody needs attention. The number varies, and the daily email says **today** instead | @doc(life-events.keep-in-touch) |
 | This is what a notification from Monica looks like. | You choose **Send a test** on the **Email** channel | @doc(notifications.channels) |
 | Telegram has been switched off | A channel fails several times in a row. The name of the channel varies | @doc(notifications.channels) |
 

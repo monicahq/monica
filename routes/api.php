@@ -56,6 +56,8 @@ use App\Http\Controllers\Api\ContactPartialController;
 use App\Http\Controllers\Api\ContactRelationshipController;
 use App\Http\Controllers\Api\ContactReminderController;
 use App\Http\Controllers\Api\ContactReminderOccurrenceController;
+use App\Http\Controllers\Api\ContactRhythmController;
+use App\Http\Controllers\Api\ContactRhythmSnoozeController;
 use App\Http\Controllers\Api\ContactSectionController;
 use App\Http\Controllers\Api\ContactStructureVersionController;
 use App\Http\Controllers\Api\ContactSummaryController;
@@ -177,6 +179,7 @@ use App\Http\Controllers\Api\ValueListItemActivationController;
 use App\Http\Controllers\Api\ValueListItemController;
 use App\Http\Controllers\Api\ValueListItemPositionController;
 use App\Http\Controllers\Api\VaultController;
+use App\Http\Controllers\Api\VaultKeepInTouchController;
 use App\Http\Controllers\Api\VaultReminderController;
 use App\Http\Controllers\Api\VaultReminderOccurrenceController;
 use Illuminate\Support\Facades\Route;
@@ -542,6 +545,14 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::post('vaults/{vault}/record-kinds/{recordKind}/template-changes', [TemplateChangeController::class, 'create'])->where('recordKind', 'contacts|[0-9a-fA-F-]{36}')->name('recordKinds.templateChanges.create');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/template-changes/{templateChange}', [TemplateChangeController::class, 'show'])->where('templateChange', '[0-9a-fA-F-]{36}')->name('templateChanges.show');
         Route::put('vaults/{vault}/contacts/{contact}/sections/{section}', [ContactSectionController::class, 'update'])->name('contacts.sections.update');
+
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/keep-in-touch', [VaultKeepInTouchController::class, 'index'])->name('keepInTouch');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'show'])->name('contacts.rhythm.show');
+        Route::post('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'create'])->name('contacts.rhythm.create');
+        Route::put('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'update'])->name('contacts.rhythm.update');
+        Route::delete('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'destroy'])->name('contacts.rhythm.destroy');
+        Route::put('vaults/{vault}/contacts/{contact}/rhythm/snooze', [ContactRhythmSnoozeController::class, 'update'])->name('contacts.rhythm.snooze.update');
+        Route::delete('vaults/{vault}/contacts/{contact}/rhythm/snooze', [ContactRhythmSnoozeController::class, 'destroy'])->name('contacts.rhythm.snooze.destroy');
 
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/reminders', [ContactReminderController::class, 'index'])->name('contacts.reminders');
         Route::post('vaults/{vault}/contacts/{contact}/reminders', [ContactReminderController::class, 'create'])->name('contacts.reminders.create');

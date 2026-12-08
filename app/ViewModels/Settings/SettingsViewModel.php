@@ -129,6 +129,13 @@ class SettingsViewModel
                 'url' => route('settings.entityTypes.index'),
             ],
             [
+                'title' => __('Keep in touch'),
+                'description' => __('The email that suggests who to reconnect with, and how often it arrives.'),
+                'icon' => 'reload',
+                'meta' => null,
+                'url' => route('settings.keepInTouch.index'),
+            ],
+            [
                 'title' => __('Relationship types'),
                 'description' => __('The links you can put between two people.'),
                 'icon' => 'relationship',

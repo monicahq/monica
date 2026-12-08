@@ -81,7 +81,7 @@ class CollectionChangesTest extends TestCase
     {
         $vault = $this->vault();
         $untouched = Contact::factory()->create($this->inVault($vault));
-        $changed = Contact::factory()->create($this->inVault($vault));
+        $changed = Contact::factory()->create($this->inVault($vault, ['first_name' => 'Jim']));
         $removed = Contact::factory()->create($this->inVault($vault));
 
         $this->travel(5)->seconds();

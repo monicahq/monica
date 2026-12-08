@@ -27,7 +27,10 @@ class Shell extends Component
     public function __construct(
         public ?string $title = null,
         public bool $wide = false,
+        public bool $fullWidth = false,
     ) {
+        $this->wide = $wide || $fullWidth;
+
         $vault = Route::current()?->parameter('vault');
 
         if ($vault instanceof Vault && ! Route::is('search.index')) {
