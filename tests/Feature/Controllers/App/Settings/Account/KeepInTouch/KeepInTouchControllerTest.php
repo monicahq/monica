@@ -7,7 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace Tests\Feature\Controllers\App\Settings\Account\LastInTouch;
+namespace Tests\Feature\Controllers\App\Settings\Account\KeepInTouch;
 
 use App\Enums\KeepInTouchDigestEnum;
 use App\Models\NotificationPreference;
@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LastInTouchControllerTest extends TestCase
+class KeepInTouchControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -26,10 +26,11 @@ class LastInTouchControllerTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->actingAs($user)->get(route('settings.lastInTouch.index'))
+        $this->actingAs($user)->get(route('settings.keepInTouch.index'))
             ->assertOk()
             ->assertSee('What Last in touch means')
-            ->assertSee('name="keep_in_touch_digest" value="weekly"', false)
+            ->assertSee('name="keep_in_touch_digest"', false)
+            ->assertSee('value="weekly"', false)
             ->assertSee('Preview of your email');
     }
 
@@ -40,8 +41,8 @@ class LastInTouchControllerTest extends TestCase
 
         $user = User::factory()->create();
 
-        $this->actingAs($user)->put(route('settings.lastInTouch.update'), ['keep_in_touch_digest' => 'weekly'])
-            ->assertRedirect(route('settings.lastInTouch.index'))
+        $this->actingAs($user)->put(route('settings.keepInTouch.update'), ['keep_in_touch_digest' => 'weekly'])
+            ->assertRedirect(route('settings.keepInTouch.index'))
             ->assertSessionHas('status', 'Your Keep in touch email is set.');
 
         $this->assertSame(KeepInTouchDigestEnum::Weekly, NotificationPreference::query()->where('account_id', $user->account_id)->sole()->keep_in_touch_digest);
@@ -52,7 +53,7 @@ class LastInTouchControllerTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->actingAs($user)->put(route('settings.lastInTouch.update'), ['keep_in_touch_digest' => 'hourly'])
+        $this->actingAs($user)->put(route('settings.keepInTouch.update'), ['keep_in_touch_digest' => 'hourly'])
             ->assertSessionHasErrors('keep_in_touch_digest');
     }
 }

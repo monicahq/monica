@@ -21,7 +21,7 @@ use Illuminate\Support\Collection;
 
 /**
  * The contacts a user keeps in touch with, in a vault or across the account, each with its schedule
- * worked out, filtered to one view of the Keep in touch page and put in its order.
+ * worked out, filtered to one Keep in touch view of the dashboard and put in its order.
  *
  * The suggested date depends on calendar months, which no SQL shared by every supported database can
  * add, so the rhythms are read in one query and the rest happens here. A vault holds a few hundred at

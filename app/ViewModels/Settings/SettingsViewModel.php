@@ -129,11 +129,11 @@ class SettingsViewModel
                 'url' => route('settings.entityTypes.index'),
             ],
             [
-                'title' => __('Last in touch'),
-                'description' => __('When you last saw someone, and the email that suggests reconnecting.'),
+                'title' => __('Keep in touch'),
+                'description' => __('The email that suggests who to reconnect with, and how often it arrives.'),
                 'icon' => 'reload',
                 'meta' => null,
-                'url' => route('settings.lastInTouch.index'),
+                'url' => route('settings.keepInTouch.index'),
             ],
             [
                 'title' => __('Relationship types'),

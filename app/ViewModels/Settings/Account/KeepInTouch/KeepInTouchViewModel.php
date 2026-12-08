@@ -7,14 +7,14 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace App\ViewModels\Settings\Account\LastInTouch;
+namespace App\ViewModels\Settings\Account\KeepInTouch;
 
 use App\Enums\KeepInTouchDigestEnum;
 use App\Models\NotificationPreference;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 
-class LastInTouchViewModel
+class KeepInTouchViewModel
 {
     public function __construct(
         private readonly User $user,
@@ -55,20 +55,25 @@ class LastInTouchViewModel
      * The words of the sample email for each choice that sends one, which the preview switches between
      * as the choice changes, without asking the server.
      *
-     * @return array<string, array{subject: string, title: string, intro: string, footer: string}>
+     * @return array<string, array{frequency: string, when: string, subject: string, title: string, intro: string, footer: string}>
      */
     public function previews(): array
     {
         $sample = 3;
+        $hour = $this->hour();
 
         return [
             KeepInTouchDigestEnum::Daily->value => [
+                'frequency' => __(KeepInTouchDigestEnum::Daily->label()),
+                'when' => __('Every day at :hour', ['hour' => $hour]),
                 'subject' => trans_choice(':count person you might want to reconnect with today|:count people you might want to reconnect with today', $sample),
                 'title' => trans_choice('It’s been a while with :count person|It’s been a while with :count people', $sample),
                 'intro' => __('Here is who you might want to reconnect with today.'),
                 'footer' => __('You get this email every day, only when someone needs attention.'),
             ],
             KeepInTouchDigestEnum::Weekly->value => [
+                'frequency' => __(KeepInTouchDigestEnum::Weekly->label()),
+                'when' => __('Monday at :hour', ['hour' => $hour]),
                 'subject' => trans_choice('Your week: :count person you might want to reconnect with|Your week: :count people you might want to reconnect with', $sample),
                 'title' => __('People you might want to reconnect with this week'),
                 'intro' => __('It’s been a while with a few people. A message, a coffee or a call is enough.'),

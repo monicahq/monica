@@ -7,23 +7,23 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace App\Http\Controllers\App\Settings\Account\LastInTouch;
+namespace App\Http\Controllers\App\Settings\Account\KeepInTouch;
 
 use App\Actions\UpdateKeepInTouchDigest;
 use App\Enums\KeepInTouchDigestEnum;
 use App\Http\Controllers\Controller;
-use App\ViewModels\Settings\Account\LastInTouch\LastInTouchViewModel;
+use App\ViewModels\Settings\Account\KeepInTouch\KeepInTouchViewModel;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
-class LastInTouchController extends Controller
+class KeepInTouchController extends Controller
 {
     public function index(Request $request): View
     {
-        return view('app.settings.account.last-in-touch.index', [
-            'viewModel' => new LastInTouchViewModel(user: $request->user()),
+        return view('app.settings.account.keep-in-touch.index', [
+            'viewModel' => new KeepInTouchViewModel(user: $request->user()),
         ]);
     }
 
@@ -37,7 +37,7 @@ class LastInTouchController extends Controller
 
         new UpdateKeepInTouchDigest(user: $request->user(), digest: $digest)->execute();
 
-        return redirect()->route('settings.lastInTouch.index')
+        return redirect()->route('settings.keepInTouch.index')
             ->with('status', $digest === KeepInTouchDigestEnum::Off
                 ? __('No Keep in touch email will be sent.')
                 : __('Your Keep in touch email is set.'));

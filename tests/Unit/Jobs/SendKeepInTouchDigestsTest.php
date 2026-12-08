@@ -9,15 +9,18 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Jobs;
 
+use App\Enums\EmailType;
 use App\Jobs\SendKeepInTouchDigests;
 use App\Models\Contact;
 use App\Models\ContactRhythm;
+use App\Models\EmailSent;
 use App\Models\NotificationPreference;
 use App\Models\User;
 use App\Models\Vault;
 use App\Notifications\KeepInTouchDigest;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -61,5 +64,31 @@ class SendKeepInTouchDigestsTest extends TestCase
         $sent
             ? Notification::assertSentTo($user, KeepInTouchDigest::class)
             : Notification::assertNothingSent();
+    }
+
+    #[Test]
+    public function it_sends_one_email_per_monday_when_the_emails_really_go_out(): void
+    {
+        Config::set('mail.default', 'array');
+
+        $user = User::factory()->create();
+        NotificationPreference::query()->where('account_id', $user->account_id)->delete();
+        NotificationPreference::factory()->create([
+            'account_id' => $user->account_id,
+            'keep_in_touch_digest' => 'weekly',
+            'timezone' => 'Europe/Paris',
+            'digest_time' => null,
+        ]);
+        $dwight = Contact::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id, 'last_interaction_at' => '2026-01-01']);
+        ContactRhythm::factory()->create(['contact_id' => $dwight->id]);
+
+        foreach (['2026-12-14 17:05:00', '2026-12-14 18:05:00', '2026-12-15 17:05:00', '2026-12-21 17:05:00'] as $now) {
+            CarbonImmutable::setTestNow($now);
+            $this->travelTo($now);
+
+            new SendKeepInTouchDigests()->handle();
+        }
+
+        $this->assertSame(2, EmailSent::query()->where('account_id', $user->account_id)->where('email_type', EmailType::KeepInTouchDigest->value)->count());
     }
 }

@@ -18,9 +18,9 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 
 /**
- * One contact the user keeps in touch with, in the words the contact page, the Keep in touch page
- * and the dashboard share: the rhythm, Last in touch, the next suggested moment and where things
- * stand. The wording stays calm on purpose: no score, no streak, and nothing drawn as an alarm.
+ * One contact the user keeps in touch with, in the words the contact page and the Keep in touch
+ * view of the dashboard share: the rhythm, Last in touch, the next suggested moment and where
+ * things stand. The wording stays calm on purpose: no score, no streak, and nothing drawn as an alarm.
  */
 class KeepInTouchRow
 {

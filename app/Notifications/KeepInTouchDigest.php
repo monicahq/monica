@@ -69,7 +69,7 @@ class KeepInTouchDigest extends Notification implements HasEmailType
             ->outroLine($weekly
                 ? __('You get this email every Monday, only when someone needs attention.')
                 : __('You get this email every day, only when someone needs attention.'))
-            ->outroLine(__('[Change this in your Last in touch settings](:url).', ['url' => route('settings.lastInTouch.index')]));
+            ->outroLine(__('[Change this in your Keep in touch settings](:url).', ['url' => route('settings.keepInTouch.index')]));
     }
 
     #[Override]

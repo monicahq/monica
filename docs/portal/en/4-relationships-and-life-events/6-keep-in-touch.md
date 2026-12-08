@@ -95,17 +95,17 @@ Monica can also email you the people who need attention, so you do not have to o
 
 ::::steps
 :::step title="Open the settings"
-In your account settings, choose **Last in touch**.
+In your account settings, choose **Keep in touch**.
 :::
 
 :::step title="Choose how often"
-Under **How often to receive the email**, choose **Daily** or **Weekly**. **Weekly** is the one we suggest: one short email every Monday.
+Under **Keep in touch email**, choose **Daily** or **Weekly**. **Weekly** is the one we suggest: one short email every Monday.
 
-::screenshot{label="The choices of the email digest, Disabled, Daily and Weekly, with Weekly marked Suggested, and the Save button" src="3-settings.lastInTouch.index.webp"}
+::screenshot{label="The choices of the Keep in touch email, Disabled, Daily and Weekly, with Weekly marked Suggested, and the Save button" src="3-settings.keepInTouch.index.webp"}
 :::
 
 :::step title="Save"
-Choose **Save**. The preview beside the choices shows what the email looks like.
+Choose **Save**. The preview beside the choices shows what the email looks like, and when it arrives.
 :::
 ::::
 

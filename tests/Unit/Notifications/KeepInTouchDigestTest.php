@@ -34,7 +34,7 @@ class KeepInTouchDigestTest extends TestCase
         $this->assertStringContainsString('Jim Halpert', $rendered);
         $this->assertStringContainsString('Last in touch 1 September · 3 months ago', $rendered);
         $this->assertSame('You get this email every Monday, only when someone needs attention.', $message->outroLines[0]);
-        $this->assertStringContainsString(route('settings.lastInTouch.index'), $message->outroLines[1]);
+        $this->assertStringContainsString(route('settings.keepInTouch.index'), $message->outroLines[1]);
     }
 
     #[Test]

@@ -45,7 +45,7 @@ use App\Http\Controllers\App\Settings\Account\Billing\SubscriptionController;
 use App\Http\Controllers\App\Settings\Account\Billing\SubscriptionPortalController;
 use App\Http\Controllers\App\Settings\Account\EntityTypes\EntityTypeController;
 use App\Http\Controllers\App\Settings\Account\EntityTypes\EntityTypePositionController;
-use App\Http\Controllers\App\Settings\Account\LastInTouch\LastInTouchController;
+use App\Http\Controllers\App\Settings\Account\KeepInTouch\KeepInTouchController;
 use App\Http\Controllers\App\Settings\Account\LifeEventTypes\LifeEventCategoryActivationController;
 use App\Http\Controllers\App\Settings\Account\LifeEventTypes\LifeEventCategoryController;
 use App\Http\Controllers\App\Settings\Account\LifeEventTypes\LifeEventCategoryPositionController;
@@ -791,8 +791,8 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::get('settings/account/logs/emails', [EmailSentController::class, 'index'])->name('settings.emailsSent.index');
 
     Route::get('settings/account/preferences', [PreferenceController::class, 'index'])->name('settings.preferences.index');
-    Route::get('settings/account/last-in-touch', [LastInTouchController::class, 'index'])->name('settings.lastInTouch.index');
-    Route::put('settings/account/last-in-touch', [LastInTouchController::class, 'update'])->name('settings.lastInTouch.update');
+    Route::get('settings/account/keep-in-touch', [KeepInTouchController::class, 'index'])->name('settings.keepInTouch.index');
+    Route::put('settings/account/keep-in-touch', [KeepInTouchController::class, 'update'])->name('settings.keepInTouch.update');
     Route::put('settings/account/preferences', [PreferenceController::class, 'update'])->name('settings.preferences.update');
     Route::put('settings/account/preferences/timezone', [TimezoneController::class, 'update'])->name('settings.timezone.update');
     Route::put('settings/account/preferences/vault-list', [VaultListController::class, 'update'])->name('settings.vaultList.update');

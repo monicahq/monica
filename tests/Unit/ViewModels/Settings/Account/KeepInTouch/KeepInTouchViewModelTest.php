@@ -7,16 +7,16 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
-namespace Tests\Unit\ViewModels\Settings\Account\LastInTouch;
+namespace Tests\Unit\ViewModels\Settings\Account\KeepInTouch;
 
 use App\Models\NotificationPreference;
 use App\Models\User;
-use App\ViewModels\Settings\Account\LastInTouch\LastInTouchViewModel;
+use App\ViewModels\Settings\Account\KeepInTouch\KeepInTouchViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LastInTouchViewModelTest extends TestCase
+class KeepInTouchViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -26,7 +26,7 @@ class LastInTouchViewModelTest extends TestCase
         $user = User::factory()->create();
         NotificationPreference::query()->where('account_id', $user->account_id)->delete();
 
-        $choices = new LastInTouchViewModel(user: $user)->choices();
+        $choices = new KeepInTouchViewModel(user: $user)->choices();
 
         $this->assertSame(['off', 'daily', 'weekly'], array_column($choices, 'value'));
         $this->assertSame(['Disabled', 'Daily', 'Weekly'], array_column($choices, 'label'));
@@ -40,10 +40,10 @@ class LastInTouchViewModelTest extends TestCase
         $user = User::factory()->create();
         NotificationPreference::query()->where('account_id', $user->account_id)->delete();
 
-        $this->assertSame('18:00', new LastInTouchViewModel(user: $user)->hour());
+        $this->assertSame('18:00', new KeepInTouchViewModel(user: $user)->hour());
 
         NotificationPreference::factory()->create(['account_id' => $user->account_id, 'digest_time' => '07:30:00']);
 
-        $this->assertSame('07:30', new LastInTouchViewModel(user: $user)->hour());
+        $this->assertSame('07:30', new KeepInTouchViewModel(user: $user)->hour());
     }
 }

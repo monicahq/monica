@@ -109,9 +109,9 @@
 
           <p class="text-sm text-pretty text-muted">
             @if ($viewModel->digestIncludesContact())
-              {{ __('When it is time to reconnect, you will receive an email digest that includes :name.', ['name' => $viewModel->contact()->name]) }}
+              {{ __('When it is time to reconnect, :name is in your Keep in touch email.', ['name' => $viewModel->contact()->name]) }}
             @else
-              {{ __('When it is time to reconnect, :name appears on the Keep in touch page of this vault. You can also receive an email, from the Keep in touch settings.', ['name' => $viewModel->contact()->name]) }}
+              {{ __('When it is time to reconnect, :name appears under Keep in touch, on the dashboard of this vault. You can also receive an email, from the Keep in touch settings.', ['name' => $viewModel->contact()->name]) }}
             @endif
           </p>
         </div>
