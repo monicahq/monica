@@ -48,6 +48,27 @@ class ContactPolicy
         return Response::allow();
     }
 
+    public function keepInTouch(User $user, Contact $contact): Response
+    {
+        if ($contact->is_me) {
+            return Response::deny(__('This is the contact that represents you, so there is nobody to reconnect with.'));
+        }
+
+        if ($contact->is_archived) {
+            return Response::deny(__(':name is archived, so Monica does not suggest reconnecting with them.', ['name' => $contact->name]));
+        }
+
+        if ($contact->is_partial) {
+            return Response::deny(__(':name is a partial contact. Fill them in first to keep in touch with them.', ['name' => $contact->name]));
+        }
+
+        if ($contact->trashed()) {
+            return Response::deny(__(':name is in the trash.', ['name' => $contact->name]));
+        }
+
+        return Response::allow();
+    }
+
     public function demote(User $user, Contact $contact): Response
     {
         if ($contact->is_me) {

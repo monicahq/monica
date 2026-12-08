@@ -15,6 +15,7 @@ use App\Jobs\PurgeExpiredAccountExports;
 use App\Jobs\PurgeOrphanedFiles;
 use App\Jobs\PurgeVaultTrash;
 use App\Jobs\RecordLastInTouchOfTheDay;
+use App\Jobs\SendKeepInTouchDigests;
 use App\Jobs\SendNotificationDigests;
 use Illuminate\Support\Facades\Schedule;
 
@@ -50,3 +51,4 @@ Schedule::job(new GenerateDueReminderOccurrences, 'low')->dailyAt('02:30')->sent
 Schedule::job(new DeliverDueNotifications, 'high')->everyFiveMinutes()->sentryMonitor();
 
 Schedule::job(new SendNotificationDigests, 'low')->hourly()->sentryMonitor();
+Schedule::job(new SendKeepInTouchDigests, 'low')->hourly()->sentryMonitor();

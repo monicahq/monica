@@ -28,6 +28,8 @@ class VaultDashboardViewModel
 
     private ?VaultDashboardAttention $attention = null;
 
+    private ?VaultDashboardKeepInTouch $keepInTouch = null;
+
     /** @var Collection<int, Contact>|null */
     private ?Collection $favouriteContacts = null;
 
@@ -114,6 +116,11 @@ class VaultDashboardViewModel
         return $this->attention ??= new VaultDashboardAttention(user: $this->user, vault: $this->vault);
     }
 
+    public function keepInTouch(): VaultDashboardKeepInTouch
+    {
+        return $this->keepInTouch ??= new VaultDashboardKeepInTouch(user: $this->user, vault: $this->vault);
+    }
+
     /** @return list<array{name: string, avatarUrl: string|null, url: string}> */
     public function favourites(): array
     {
@@ -197,6 +204,9 @@ class VaultDashboardViewModel
         return [
             ['key' => 'timeline', 'label' => __('Timeline'), 'icon' => 'timeline', 'count' => $this->timelineCount()],
             ['key' => 'attention', 'label' => __('Needs your attention'), 'icon' => 'reminder', 'count' => $this->attention()->count()],
+            ...($this->keepInTouch()->isOffered() ? [
+                ['key' => 'keep-in-touch', 'label' => __('Keep in touch'), 'icon' => 'reload', 'count' => $this->keepInTouch()->count()],
+            ] : []),
             ['key' => 'favourites', 'label' => __('Favourite people'), 'icon' => 'star', 'count' => $this->favouriteContacts()->count()],
             ['key' => 'recent', 'label' => __('Recently viewed'), 'icon' => 'clock', 'count' => count($this->recentlyViewed())],
         ];

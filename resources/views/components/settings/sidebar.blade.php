@@ -29,6 +29,7 @@
       'title' => __('Contacts and types'),
       'entries' => [
         ['key' => 'entity-types', 'label' => __('Contacts and more'), 'icon' => 'organization', 'url' => route('settings.entityTypes.index')],
+        ['key' => 'last-in-touch', 'label' => __('Last in touch'), 'icon' => 'reload', 'url' => route('settings.lastInTouch.index')],
         ['key' => 'templates', 'label' => __('Templates'), 'icon' => 'file', 'url' => route('settings.templates.index')],
         ['key' => 'value-lists', 'label' => __('Value lists'), 'icon' => 'tasks', 'url' => route('settings.valueLists.index')],
         ['key' => 'relationship-types', 'label' => __('Relationship types'), 'icon' => 'relationship', 'url' => route('settings.relationshipTypes.index')],

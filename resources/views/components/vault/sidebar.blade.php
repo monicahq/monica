@@ -31,6 +31,7 @@
       'title' => __('People'),
       'entries' => [
         ['key' => 'contacts', 'label' => __('People'), 'icon' => 'people', 'url' => route('contacts.index', $vault), 'badge' => $vault->contact_count > 0 ? (string) $vault->contact_count : null, 'colour' => null],
+        ['key' => 'keep-in-touch', 'label' => __('Keep in touch'), 'icon' => 'reload', 'url' => route('keepInTouch.index', $vault), 'badge' => null, 'colour' => null],
         ...$entityTypes,
         ...(\App\Helpers\FlagState::isOn('groups', $user->account) ? [
           ['key' => 'groups', 'label' => __('Groups'), 'icon' => 'family', 'url' => route('groups.index', $vault), 'badge' => null, 'colour' => null],

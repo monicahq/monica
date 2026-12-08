@@ -45,6 +45,7 @@ use App\Http\Controllers\App\Settings\Account\Billing\SubscriptionController;
 use App\Http\Controllers\App\Settings\Account\Billing\SubscriptionPortalController;
 use App\Http\Controllers\App\Settings\Account\EntityTypes\EntityTypeController;
 use App\Http\Controllers\App\Settings\Account\EntityTypes\EntityTypePositionController;
+use App\Http\Controllers\App\Settings\Account\LastInTouch\LastInTouchController;
 use App\Http\Controllers\App\Settings\Account\LifeEventTypes\LifeEventCategoryActivationController;
 use App\Http\Controllers\App\Settings\Account\LifeEventTypes\LifeEventCategoryController;
 use App\Http\Controllers\App\Settings\Account\LifeEventTypes\LifeEventCategoryPositionController;
@@ -155,6 +156,8 @@ use App\Http\Controllers\App\Vaults\ContactPartialController;
 use App\Http\Controllers\App\Vaults\ContactRelationshipController;
 use App\Http\Controllers\App\Vaults\ContactReminderController;
 use App\Http\Controllers\App\Vaults\ContactReminderFormController;
+use App\Http\Controllers\App\Vaults\ContactRhythmController;
+use App\Http\Controllers\App\Vaults\ContactRhythmSnoozeController;
 use App\Http\Controllers\App\Vaults\ContactSectionController;
 use App\Http\Controllers\App\Vaults\ContactShareLinkController;
 use App\Http\Controllers\App\Vaults\ContactStructureVersionController;
@@ -209,6 +212,7 @@ use App\Http\Controllers\App\Vaults\TemplateChangeController;
 use App\Http\Controllers\App\Vaults\TemplateChangePreviewController;
 use App\Http\Controllers\App\Vaults\VaultController;
 use App\Http\Controllers\App\Vaults\VaultDefaultTemplateController;
+use App\Http\Controllers\App\Vaults\VaultKeepInTouchController;
 use App\Http\Controllers\App\Vaults\VaultLifeEventCandidateController;
 use App\Http\Controllers\App\Vaults\VaultLifeEventController;
 use App\Http\Controllers\App\Vaults\VaultReminderController;
@@ -603,6 +607,11 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
         ->name('contacts.vcard.show');
     Route::get('vaults/{vault}/contacts/{contact}/markdown', [ContactMarkdownController::class, 'show'])
         ->name('contacts.markdown.show');
+    Route::post('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'create'])->name('contacts.rhythm.create');
+    Route::put('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'update'])->name('contacts.rhythm.update');
+    Route::delete('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'destroy'])->name('contacts.rhythm.destroy');
+    Route::put('vaults/{vault}/contacts/{contact}/rhythm/snooze', [ContactRhythmSnoozeController::class, 'update'])->name('contacts.rhythm.snooze.update');
+    Route::delete('vaults/{vault}/contacts/{contact}/rhythm/snooze', [ContactRhythmSnoozeController::class, 'destroy'])->name('contacts.rhythm.snooze.destroy');
 
     Route::get('vaults/{vault}/contacts/{contact}/{page?}', [ContactController::class, 'show'])
         ->missing(fn (Request $request): Response => new AbsorbedContactController()->show($request))
@@ -622,6 +631,9 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
 
     Route::get('vaults/{vault}/search', [SearchController::class, 'index'])->name('search.index');
     Route::get('vaults/{vault}/reminders', [VaultReminderController::class, 'index'])->name('reminders.index');
+    Route::get('vaults/{vault}/keep-in-touch', [VaultKeepInTouchController::class, 'index'])->name('keepInTouch.index');
+    Route::get('vaults/{vault}/keep-in-touch/upcoming', [VaultKeepInTouchController::class, 'upcoming'])->name('keepInTouch.upcoming');
+    Route::get('vaults/{vault}/keep-in-touch/all', [VaultKeepInTouchController::class, 'all'])->name('keepInTouch.all');
     Route::get('vaults/{vault}/possessions', [PossessionController::class, 'index'])->name('possessions.index');
     Route::get('vaults/{vault}/possessions/locations/{location}', [PossessionLocationController::class, 'show'])->whereUuid('location')->name('possessions.locations.show');
     Route::get('vaults/{vault}/possessions/new/{possessionType?}', [PossessionController::class, 'new'])->whereUuid('possessionType')->name('possessions.new');
@@ -776,6 +788,8 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::get('settings/account/logs/emails', [EmailSentController::class, 'index'])->name('settings.emailsSent.index');
 
     Route::get('settings/account/preferences', [PreferenceController::class, 'index'])->name('settings.preferences.index');
+    Route::get('settings/account/last-in-touch', [LastInTouchController::class, 'index'])->name('settings.lastInTouch.index');
+    Route::put('settings/account/last-in-touch', [LastInTouchController::class, 'update'])->name('settings.lastInTouch.update');
     Route::put('settings/account/preferences', [PreferenceController::class, 'update'])->name('settings.preferences.update');
     Route::put('settings/account/preferences/timezone', [TimezoneController::class, 'update'])->name('settings.timezone.update');
     Route::put('settings/account/preferences/vault-list', [VaultListController::class, 'update'])->name('settings.vaultList.update');

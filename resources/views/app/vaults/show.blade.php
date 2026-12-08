@@ -132,6 +132,14 @@
         @include('app.vaults._attention-dates', ['attention' => $viewModel->attention(), 'showsAllReminders' => false])
       </div>
 
+      @if ($viewModel->keepInTouch()->isOffered())
+        <div role="tabpanel" id="dashboard-panel-keep-in-touch" aria-labelledby="dashboard-tab-keep-in-touch" x-show="view === 'keep-in-touch'" x-cloak class="flex flex-col gap-3">
+          <h2 class="sr-only">{{ __('Keep in touch') }}</h2>
+
+          @include('app.vaults._keep-in-touch', ['keepInTouch' => $viewModel->keepInTouch(), 'row' => $row])
+        </div>
+      @endif
+
       <div role="tabpanel" id="dashboard-panel-favourites" aria-labelledby="dashboard-tab-favourites" x-show="view === 'favourites'" x-cloak class="flex flex-col gap-3">
         <h2 class="sr-only">{{ __('Favourite people') }}</h2>
 

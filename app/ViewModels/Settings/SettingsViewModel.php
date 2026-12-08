@@ -129,6 +129,13 @@ class SettingsViewModel
                 'url' => route('settings.entityTypes.index'),
             ],
             [
+                'title' => __('Last in touch'),
+                'description' => __('When you last saw someone, and the email that suggests reconnecting.'),
+                'icon' => 'reload',
+                'meta' => null,
+                'url' => route('settings.lastInTouch.index'),
+            ],
+            [
                 'title' => __('Relationship types'),
                 'description' => __('The links you can put between two people.'),
                 'icon' => 'relationship',

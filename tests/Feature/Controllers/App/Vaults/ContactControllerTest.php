@@ -16,6 +16,7 @@ use App\Enums\ValueListEnum;
 use App\Enums\VersionStatusEnum;
 use App\Jobs\RecordContactVisit;
 use App\Models\Contact;
+use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\LifeEvent;
@@ -482,6 +483,49 @@ class ContactControllerTest extends TestCase
             ->assertSee('Export as Markdown')
             ->assertSee('Copy as Markdown')
             ->assertSee('role="status"', false);
+    }
+
+    #[Test]
+    public function it_offers_to_keep_in_touch_and_draws_the_strip_once_it_is_on(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $michael = $this->contact($vault, 'Michael', 'Scott');
+        $url = route('contacts.show', ['vault' => $vault, 'contact' => $michael]);
+
+        $this->actingAs($user)->get($url)
+            ->assertStatus(200)
+            ->assertSee('action="'.route('contacts.rhythm.create', ['vault' => $vault, 'contact' => $michael]).'"', false)
+            ->assertSee('x-data="contactRhythmDialog(', false)
+            ->assertSee('How often?')
+            ->assertDontSee('id="contact-keep-in-touch-title"', false);
+
+        ContactRhythm::factory()->create(['contact_id' => $michael->id]);
+
+        $this->actingAs($user)->get($url)
+            ->assertStatus(200)
+            ->assertSee('id="contact-keep-in-touch-title"', false)
+            ->assertSee('aria-controls="contact-keep-in-touch-track"', false)
+            ->assertSee('Stop keeping in touch with Michael Scott?');
+    }
+
+    #[Test]
+    public function it_keeps_the_keep_in_touch_button_on_the_own_contact_and_says_why_it_is_refused(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $michael = $this->contact($vault, 'Michael', 'Scott');
+        $michael->update(['is_me' => true]);
+
+        $this->actingAs($user)->get(route('contacts.show', ['vault' => $vault, 'contact' => $michael]))
+            ->assertStatus(200)
+            ->assertSee('aria-describedby="contact-rhythm-refusal"', false)
+            ->assertSee('This is the contact that represents you, so there is nobody to reconnect with.')
+            ->assertDontSee('How often?');
     }
 
     #[Test]

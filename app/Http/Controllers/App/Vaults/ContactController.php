@@ -121,6 +121,7 @@ class ContactController extends Controller
             lifeEventEditedId: $request->session()->get('lifeEventEdited'),
             deletedLifeEventUuid: $request->session()->get('lifeEventDeleted'),
             deletedLifeEventLine: $request->session()->get('lifeEventDeletedLine'),
+            rhythmJustSnoozed: $request->session()->get('rhythmSnoozed') === true,
         );
 
         $targets = AlpineAjaxTargets::from($request);

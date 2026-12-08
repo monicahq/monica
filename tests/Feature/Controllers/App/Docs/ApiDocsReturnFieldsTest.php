@@ -46,6 +46,7 @@ use App\Models\ChangelogVote;
 use App\Models\Contact;
 use App\Models\ContactDuplicateCandidate;
 use App\Models\ContactListColumn;
+use App\Models\ContactRhythm;
 use App\Models\EmailSent;
 use App\Models\Entity;
 use App\Models\EntityType;
@@ -762,6 +763,7 @@ class ApiDocsReturnFieldsTest extends TestCase
                     'quiet_hours_end' => '08:00',
                     'delivery_mode' => 'immediate',
                     'timezone' => 'America/New_York',
+                    'keep_in_touch_digest' => 'weekly',
                 ]);
             }),
 
@@ -2749,6 +2751,55 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('DELETE', "/api/v1/vaults/{$group->vault->uuid}/trash");
             }),
 
+            'keep-in-touch-index' => $this->asSomebody(function (User $user): TestResponse {
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$jim->vault->uuid}/keep-in-touch");
+            }),
+
+            'contact-rhythm-show' => $this->asSomebody(function (User $user): TestResponse {
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm");
+            }),
+
+            'contact-rhythm-create' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $jim = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+
+                return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/{$jim->uuid}/rhythm", ['frequency' => 'days', 'days' => 45]);
+            }),
+
+            'contact-rhythm-update' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm", ['frequency' => 'quarterly']);
+            }),
+
+            'contact-rhythm-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm");
+            }),
+
+            'contact-rhythm-snooze-update' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm/snooze", ['until' => now()->addWeek()->toDateString()]);
+            }),
+
+            'contact-rhythm-snooze-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+                $jim->rhythm->update(['snoozed_until' => now()->addWeek()->toDateString()]);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm/snooze");
+            }),
+
             'group-members-index' => $this->asSomebody(function (User $user): TestResponse {
                 $membership = $this->aGroupMembership($user);
 
@@ -3520,6 +3571,19 @@ class ApiDocsReturnFieldsTest extends TestCase
                 'vault_id' => $vault->id,
             ])->id,
         ]);
+    }
+
+    private function aContactToKeepInTouchWith(User $user): Contact
+    {
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create([
+            'vault_id' => $vault->id,
+            'account_id' => $user->account_id,
+            'last_interaction_at' => now()->subMonths(3),
+        ]);
+        ContactRhythm::factory()->create(['contact_id' => $jim->id, 'started_on' => now()->subMonths(4)->toDateString()]);
+
+        return $jim->load('rhythm');
     }
 
     private function asSomebody(callable $call): TestResponse
