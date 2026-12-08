@@ -4,7 +4,7 @@ title: Keep in touch with the people who matter
 description: Choose how often you would like to reconnect with someone, see who it may be time to reconnect with, snooze a suggestion, and receive an email about it.
 slug: keep-in-touch
 section: relationships-and-life-events
-last_updated: 2026-12-07
+last_updated: 2026-12-08
 ---
 
 # Keep in touch with the people who matter
@@ -38,6 +38,8 @@ Choose **Start keeping in touch**. The button next to Phoebe’s name now says h
 ::::
 
 On the **Overview** tab of her page, a **Keep in touch** band shows a line from the last time you saw her to the next suggested moment, with today marked on it. When the moment comes, the band reads **Time to reconnect**, or **It’s been a while** once it has passed.
+
+::screenshot{label="The Keep in touch band of Phoebe Buffay, reading It’s been a while, every week, with Snooze, Edit and Turn off, and a line from Last in touch to today" src="1-contacts.show.webp"}
 
 Some people cannot have a rhythm. Your own contact has nobody to reconnect with. An archived contact is one you chose to set aside, and a partial contact has to be filled in first. The **Keep in touch** button stays on their page, and says why it does nothing.
 
@@ -73,6 +75,8 @@ The dashboard of each vault has a **Keep in touch** view, in its list of views, 
 - **Upcoming**: the people whose moment is still to come, and the people you snoozed, the soonest first.
 - **All**: everybody you keep in touch with, in alphabetical order.
 
+::screenshot{label="The Keep in touch view of the Personal vault dashboard, on Needs attention, listing Phoebe Buffay, Joey Tribbiani and Chandler Bing with when you were last in touch, the next suggested moment, and Snooze and Turn off on each row" src="2-vaults.dashboard.keepInTouch.webp"}
+
 Each row shows the person and how often you would like to be in touch, when you were last in touch, and the next suggested moment. Choose a name to open the person’s page. From the row you can also snooze, cancel a snooze, change how often, or turn Keep in touch off.
 
 When nobody needs attention, the view says **You’re all caught up**. The view is listed on the dashboard once you keep in touch with somebody in the vault.
@@ -96,6 +100,8 @@ In your account settings, choose **Last in touch**.
 
 :::step title="Choose how often"
 Under **How often to receive the email**, choose **Daily** or **Weekly**. **Weekly** is the one we suggest: one short email every Monday.
+
+::screenshot{label="The choices of the email digest, Disabled, Daily and Weekly, with Weekly marked Suggested, and the Save button" src="3-settings.lastInTouch.index.webp"}
 :::
 
 :::step title="Save"
