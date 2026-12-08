@@ -20,12 +20,6 @@
     }
 }
 
-/*
- * Whether the Keep in touch strip of a contact is folded is read before the page is drawn, so a
- * folded strip never shows its track for the moment Alpine takes to start.
- */
-@custom-variant keep-in-touch-collapsed (&:where(.keep-in-touch-collapsed *));
-
 @theme {
     --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial,
         sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
