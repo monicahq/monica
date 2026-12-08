@@ -11,6 +11,7 @@ namespace App\ViewModels\Vaults;
 
 use App\Enums\ContactGroupingEnum;
 use App\Enums\DateFormatEnum;
+use App\Enums\KeepInTouchViewEnum;
 use App\Helpers\AvailableLocales;
 use App\Models\Contact;
 use App\Models\LifeEvent;
@@ -43,6 +44,8 @@ class VaultDashboardViewModel
         private readonly ?string $timelineType = null,
         private readonly int $timelinePage = 1,
         private readonly string $currentView = 'timeline',
+        private readonly KeepInTouchViewEnum $keepInTouchView = KeepInTouchViewEnum::NeedsAttention,
+        private readonly int|string $keepInTouchSize = VaultKeepInTouchViewModel::PER_PAGE,
     ) {}
 
     public function currentView(): string
@@ -120,6 +123,16 @@ class VaultDashboardViewModel
     public function attention(): VaultDashboardAttention
     {
         return $this->attention ??= new VaultDashboardAttention(user: $this->user, vault: $this->vault);
+    }
+
+    public function keepInTouchList(): VaultKeepInTouchViewModel
+    {
+        return once(fn (): VaultKeepInTouchViewModel => new VaultKeepInTouchViewModel(
+            user: $this->user,
+            vault: $this->vault,
+            view: $this->keepInTouchView,
+            size: $this->keepInTouchSize,
+        ));
     }
 
     public function keepInTouch(): VaultDashboardKeepInTouch

@@ -61,25 +61,23 @@ A few things follow from this:
 
 Sometimes the timing is wrong: Ross Geller is travelling for a month, and you will see him when he is back. Snooze the suggestion rather than turning anything off.
 
-On the band of his page, or on his row of the **Keep in touch** page, choose **Snooze**, then **Until tomorrow**, **For one week**, **For one month**, or **Pick a date**. Ross leaves the people who need attention until that day, and Monica suggests him again then. Right after you snooze, **Undo** brings him back.
+On the band of his page, or on his row in the **Keep in touch** view of the dashboard, choose **Snooze**, then **Until tomorrow**, **For one week**, **For one month**, or **Pick a date**. Ross leaves the people who need attention until that day, and Monica suggests him again then. Right after you snooze, **Undo** brings him back.
 
 A snooze changes nothing else. Last in touch, the rhythm and the next suggested moment stay exactly as they were, and recording a life event does not end the snooze. It ends on its day, or when you choose **Cancel snooze**.
 
 ## See who it may be time to reconnect with
 
-Each vault has a **Keep in touch** page, under **People** in the vault’s menu. It has three tabs:
+The dashboard of each vault has a **Keep in touch** view, in its list of views, and **Keep in touch** under **People** in the vault’s menu opens it too. It has three tabs:
 
-- **Needs attention**: the people whose moment has come, the longest waiting first. This is where the page opens.
+- **Needs attention**: the people whose moment has come, the longest waiting first. This is where the view opens.
 - **Upcoming**: the people whose moment is still to come, and the people you snoozed, the soonest first.
 - **All**: everybody you keep in touch with, in alphabetical order.
 
-Above the tabs, a line counts how many people need attention, are upcoming and are snoozed. Each row shows when you were last in touch, how often you would like to be, and the next suggested moment. Choose a name to open the person’s page. From the row you can also snooze, cancel a snooze, change how often, or turn Keep in touch off.
+Each row shows the person and how often you would like to be in touch, when you were last in touch, and the next suggested moment. Choose a name to open the person’s page. From the row you can also snooze, cancel a snooze, change how often, or turn Keep in touch off.
 
-When nobody needs attention, the page says **You’re all caught up**.
+When nobody needs attention, the view says **You’re all caught up**. The view is listed on the dashboard once you keep in touch with somebody in the vault.
 
-The dashboard of the vault has a **Keep in touch** tab too, with up to five people who need attention and a link to the whole page. The tab appears once you keep in touch with somebody in the vault.
-
-Recording what you did together stays where it was: on the person’s page, as a life event. The Keep in touch page has no way to mark someone as contacted, on purpose, so that a single record feeds both Last in touch and your timeline.
+Recording what you did together stays where it was: on the person’s page, as a life event. The Keep in touch view has no way to mark someone as contacted, on purpose, so that a single record feeds both Last in touch and your timeline.
 
 ## Turn it off
 
@@ -105,9 +103,9 @@ Choose **Save**. The preview beside the choices shows what the email looks like.
 :::
 ::::
 
-The email arrives at the hour your other summaries use, in your time zone, and goes to the address you sign in with. It lists the people who need attention in every vault of your account, grouped by vault, with when you were last in touch with each, and a link to the Keep in touch page of each vault. It leaves out people you snoozed, archived or have not filled in.
+The email arrives at the hour your other summaries use, in your time zone, and goes to the address you sign in with. It lists the people who need attention in every vault of your account, grouped by vault, with when you were last in touch with each, and a link to the Keep in touch view of each vault. It leaves out people you snoozed, archived or have not filled in.
 
-Monica never sends it when nobody needs attention. Choose **Disabled** to stop it: the suggestions stay on your dashboard and on the Keep in touch page.
+Monica never sends it when nobody needs attention. Choose **Disabled** to stop it: the suggestions stay in the Keep in touch view of your dashboard.
 
 ## Next steps
 

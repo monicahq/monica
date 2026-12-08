@@ -14,8 +14,10 @@ use App\Models\Contact;
 use App\Models\ContactRhythm;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -40,30 +42,48 @@ class VaultDashboardControllerTest extends TestCase
         Queue::assertPushedOn('low', RecordVaultVisit::class);
     }
 
+    /** @return array<string, array{string}> */
+    public static function keepInTouchViews(): array
+    {
+        return [
+            'needs attention' => ['vaults.dashboard.keepInTouch'],
+            'upcoming' => ['vaults.dashboard.keepInTouch.upcoming'],
+            'all' => ['vaults.dashboard.keepInTouch.all'],
+        ];
+    }
+
     #[Test]
-    public function it_opens_the_people_to_keep_in_touch_with_once_somebody_has_a_rhythm(): void
+    #[DataProvider('keepInTouchViews')]
+    public function it_opens_every_view_of_keep_in_touch_even_while_nobody_has_a_rhythm(string $route): void
     {
         Queue::fake();
 
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-        $meredith = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Meredith', 'last_name' => 'Palmer', 'last_interaction_at' => '2020-01-01']);
-        ContactRhythm::factory()->create(['contact_id' => $meredith->id]);
 
-        $this->actingAs($user)->get(route('vaults.dashboard.keepInTouch', $vault))
+        $this->actingAs($user)->get(route($route, $vault))
             ->assertOk()
-            ->assertSee('Meredith Palmer')
-            ->assertSee('href="'.route('keepInTouch.index', $vault).'"', escape: false);
+            ->assertSee('Needs attention')
+            ->assertSee('Nobody to keep in touch with yet');
     }
 
     #[Test]
-    public function it_sends_keep_in_touch_back_to_the_dashboard_while_nobody_has_a_rhythm(): void
+    public function it_offers_the_quick_actions_of_somebody_who_needs_attention(): void
     {
+        Queue::fake();
+        CarbonImmutable::setTestNow('2026-12-07 10:00:00');
+
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $creed = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Creed', 'last_name' => 'Bratton', 'last_interaction_at' => '2026-09-01']);
+        ContactRhythm::factory()->create(['contact_id' => $creed->id]);
 
         $this->actingAs($user)->get(route('vaults.dashboard.keepInTouch', $vault))
-            ->assertRedirect(route('vaults.show', $vault));
+            ->assertOk()
+            ->assertSee('Creed Bratton')
+            ->assertSee('action="'.route('contacts.rhythm.snooze.update', ['vault' => $vault, 'contact' => $creed]).'"', escape: false)
+            ->assertSee('name="return" value="needs_attention"', escape: false)
+            ->assertSee('aria-label="Turn off Keep in touch with Creed Bratton"', escape: false);
     }
 
     #[Test]

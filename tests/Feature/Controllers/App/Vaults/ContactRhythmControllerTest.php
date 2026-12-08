@@ -124,7 +124,7 @@ class ContactRhythmControllerTest extends TestCase
                 'frequency' => 'yearly',
                 'return' => 'upcoming',
             ])
-            ->assertRedirect(route('keepInTouch.upcoming', ['vault' => $pam->vault]));
+            ->assertRedirect(route('vaults.dashboard.keepInTouch.upcoming', ['vault' => $pam->vault]));
     }
 
     #[Test]

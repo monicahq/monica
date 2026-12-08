@@ -18,9 +18,9 @@ enum KeepInTouchViewEnum: string
     public function routeName(): string
     {
         return match ($this) {
-            self::NeedsAttention => 'keepInTouch.index',
-            self::Upcoming => 'keepInTouch.upcoming',
-            self::All => 'keepInTouch.all',
+            self::NeedsAttention => 'vaults.dashboard.keepInTouch',
+            self::Upcoming => 'vaults.dashboard.keepInTouch.upcoming',
+            self::All => 'vaults.dashboard.keepInTouch.all',
         };
     }
 

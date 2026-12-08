@@ -18,7 +18,7 @@
   </x-slot:breadcrumb>
 
   <x-slot:sidebar>
-    <x-vault.sidebar :user="$viewModel->user()" :vault="$vault" current="dashboard" />
+    <x-vault.sidebar :user="$viewModel->user()" :vault="$vault" :current="$currentView === 'keep-in-touch' ? 'keep-in-touch' : 'dashboard'" />
   </x-slot:sidebar>
 
   <header class="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
@@ -102,10 +102,82 @@
               @include('app.vaults._attention-dates', ['attention' => $viewModel->attention(), 'showsAllReminders' => false])
             </div>
           @elseif ($currentView === 'keep-in-touch')
-            <div class="flex flex-col gap-3">
-              <h2 class="text-section-title text-ink">{{ __('Keep in touch') }}</h2>
+            @php
+              $keepInTouch = $viewModel->keepInTouchList();
+            @endphp
 
-              @include('app.vaults._keep-in-touch', ['keepInTouch' => $viewModel->keepInTouch(), 'row' => $row])
+            <div class="@container flex flex-col gap-5">
+              <div class="flex min-w-0 flex-col gap-1">
+                <div class="flex items-center gap-1.5">
+                  <h2 class="text-section-title text-ink">{{ __('Keep in touch') }}</h2>
+
+                  <x-help
+                    :label="__('Help about Keep in touch')"
+                    :title="__('Where do these suggestions come from?')"
+                    guide="life-events.keep-in-touch#how-the-next-moment-is-worked-out"
+                  >{{ __('Each person here has a rhythm, set from their page. Monica counts it from Last in touch, the latest life event you were part of, so recording a life event moves them out of this list on its own.') }}</x-help>
+                </div>
+
+                <p class="text-sm text-pretty text-muted">{{ __('People you might want to reconnect with, at the rhythm you chose for each of them.') }}</p>
+              </div>
+
+              <div id="keep-in-touch-tabs" x-merge="replace" class="flex flex-col gap-3">
+                <x-tabs>
+                  @foreach ($keepInTouch->tabs() as $tab)
+                    <x-tabs.item
+                      :href="$tab['url']"
+                      :selected="$tab['selected']"
+                      :count="$tab['count']"
+                      :count-label="$tab['countLabel']"
+                      data-turbo="true"
+                    >{{ $tab['label'] }}</x-tabs.item>
+                  @endforeach
+                </x-tabs>
+
+                <x-error :messages="$errors->get('until')" role="alert" />
+              </div>
+
+              <x-list-panel
+                :items="$keepInTouch->rows()->getCollection()"
+                id="keep-in-touch-list"
+                merge="replace"
+                :paginator="$keepInTouch->rows()"
+                :size="$keepInTouch->size()"
+                :default="$keepInTouch->defaultSize()"
+              >
+                <x-slot:empty>
+                  <x-empty-state :title="$keepInTouch->emptyTitle()">
+                    <x-slot:icon>
+                      <x-icon name="reload" :size="30" :stroke-width="1.4" />
+                    </x-slot:icon>
+
+                    {{ $keepInTouch->emptyLine() }}
+
+                    @if ($keepInTouch->holdsNoRhythm())
+                      <x-slot:action>
+                        <x-button :href="$keepInTouch->peopleUrl()" data-turbo="true" size="small">{{ __('Open your people') }}</x-button>
+                      </x-slot:action>
+                    @endif
+                  </x-empty-state>
+                </x-slot:empty>
+
+                <div aria-hidden="true" class="hidden grid-cols-[minmax(0,2.2fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_16.5rem] gap-4 border-b border-hairline bg-card px-4 py-2.5 @3xl:grid">
+                  <x-caption tone="muted">{{ __('Person') }}</x-caption>
+                  <x-caption tone="muted">{{ __('Last in touch') }}</x-caption>
+                  <x-caption tone="muted">{{ __('Next suggested') }}</x-caption>
+                  <span></span>
+                </div>
+
+                <ul>
+                  @foreach ($keepInTouch->rows() as $keepInTouchRow)
+                    @include('app.vaults.keep-in-touch._row', [
+                      'row' => $keepInTouchRow,
+                      'view' => $keepInTouch->view(),
+                      'frequencies' => $keepInTouch->frequencies(),
+                    ])
+                  @endforeach
+                </ul>
+              </x-list-panel>
             </div>
           @elseif ($currentView === 'favourites')
             @php

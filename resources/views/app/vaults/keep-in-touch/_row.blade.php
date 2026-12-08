@@ -1,4 +1,4 @@
-{{-- One person on the Keep in touch page: when you were last in touch, the rhythm, and what may be done. --}}
+{{-- One person in the Keep in touch view: when you were last in touch, the next moment, and what may be done. --}}
 {{--
   SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
@@ -14,8 +14,8 @@
   $target = 'keep-in-touch-tabs keep-in-touch-list';
   $status = $row->status();
 @endphp
-<li class="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-hairline px-4 py-3.5 last:border-b-0">
-  <a href="{{ $row->url() }}" data-turbo="true" class="flex min-w-0 flex-[1_1_280px] items-center gap-3 rounded-md text-ink no-underline focus-ring">
+<li class="grid grid-cols-1 gap-3 border-b border-hairline-soft px-4 py-3 last:border-b-0 @3xl:grid-cols-[minmax(0,2.2fr)_minmax(0,1.4fr)_minmax(0,1.4fr)_16.5rem] @3xl:items-center @3xl:gap-4">
+  <a href="{{ $row->url() }}" data-turbo="true" class="flex min-w-0 items-center gap-3 rounded-md text-ink no-underline focus-ring">
     <x-contact-avatar :name="$row->name()" :url="$row->avatarUrl()" :size="36" alt="" />
 
     <span class="flex min-w-0 flex-col gap-0.5">
@@ -24,23 +24,26 @@
     </span>
   </a>
 
-  <dl class="grid flex-[1_1_260px] grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-sm">
-    <dt class="text-muted">{{ __('Last in touch') }}</dt>
-    <dd class="text-ink">
-      @if ($row->lastInTouchOn() === null)
-        {{ $row->sinceLastInTouch() }}
-      @else
-        {{ $row->lastInTouchOn() }} <span class="text-muted">· {{ $row->sinceLastInTouch() }}</span>
-      @endif
-    </dd>
+  <div class="flex min-w-0 flex-col gap-0.5 text-sm">
+    <span class="text-xs text-muted @3xl:sr-only">{{ __('Last in touch') }}</span>
 
-    <dt class="text-muted">{{ __('Next suggested') }}</dt>
-    <dd class="text-ink">{{ $row->nextOn() }}</dd>
-  </dl>
+    @if ($row->lastInTouchOn() === null)
+      <span class="text-ink">{{ $row->sinceLastInTouch() }}</span>
+    @else
+      <span class="text-ink">{{ $row->lastInTouchOn() }}</span>
+      <span class="text-xs text-muted">{{ $row->sinceLastInTouch() }}</span>
+    @endif
+  </div>
 
-  <div class="ms-auto flex flex-wrap items-center gap-2">
+  <div class="flex min-w-0 flex-col items-start gap-1 text-sm">
+    <span class="text-xs text-muted @3xl:sr-only">{{ __('Next suggested') }}</span>
+
     <x-badge :tone="$row->tone()">{{ $status === \App\Enums\KeepInTouchStatusEnum::Overdue ? $row->standing() : $row->statusLabel() }}</x-badge>
 
+    <span class="text-xs text-muted">{{ $row->nextOn() }}</span>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-1.5 @3xl:justify-end">
     @if ($status->needsAttention())
       @include('app.vaults.keep-in-touch._snooze-menu', [
         'row' => $row,

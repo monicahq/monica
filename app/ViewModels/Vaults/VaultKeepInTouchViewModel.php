@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
-use App\Enums\KeepInTouchStatusEnum;
 use App\Enums\KeepInTouchViewEnum;
 use App\Enums\RhythmFrequencyEnum;
 use App\Helpers\KeepInTouchList;
@@ -31,24 +30,9 @@ class VaultKeepInTouchViewModel
         private readonly int|string $size = self::PER_PAGE,
     ) {}
 
-    public function user(): User
-    {
-        return $this->user;
-    }
-
-    public function vault(): Vault
-    {
-        return $this->vault;
-    }
-
     public function view(): KeepInTouchViewEnum
     {
         return $this->view;
-    }
-
-    public function title(): string
-    {
-        return __('Keep in touch');
     }
 
     public function size(): int|string
@@ -79,22 +63,6 @@ class VaultKeepInTouchViewModel
                 'selected' => $view === $this->view,
             ];
         }, KeepInTouchViewEnum::cases());
-    }
-
-    /**
-     * The counters under the title: who needs attention, who comes up later, who is snoozed.
-     *
-     * @return list<string>
-     */
-    public function summary(): array
-    {
-        $statuses = $this->schedules()->map(fn (KeepInTouchSchedule $schedule): KeepInTouchStatusEnum => $schedule->status());
-
-        return [
-            trans_choice(':count needs attention|:count need attention', $statuses->filter(fn (KeepInTouchStatusEnum $status): bool => $status->needsAttention())->count()),
-            trans_choice(':count upcoming|:count upcoming', $statuses->filter(fn (KeepInTouchStatusEnum $status): bool => $status === KeepInTouchStatusEnum::Upcoming)->count()),
-            trans_choice(':count snoozed|:count snoozed', $statuses->filter(fn (KeepInTouchStatusEnum $status): bool => $status === KeepInTouchStatusEnum::Snoozed)->count()),
-        ];
     }
 
     /** @return LengthAwarePaginator<int, KeepInTouchRow> */

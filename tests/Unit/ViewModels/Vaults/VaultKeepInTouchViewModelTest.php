@@ -35,7 +35,6 @@ class VaultKeepInTouchViewModelTest extends TestCase
         $this->assertSame([2, 2, 4], array_column($viewModel->tabs(), 'count'));
         $this->assertSame([true, false, false], array_column($viewModel->tabs(), 'selected'));
         $this->assertSame(['Kevin Malone', 'Oscar Martinez'], $viewModel->rows()->getCollection()->map(fn (KeepInTouchRow $row): string => $row->name())->all());
-        $this->assertSame(['2 need attention', '1 upcoming', '1 snoozed'], $viewModel->summary());
     }
 
     #[Test]

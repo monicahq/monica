@@ -213,7 +213,6 @@ use App\Http\Controllers\App\Vaults\TemplateChangePreviewController;
 use App\Http\Controllers\App\Vaults\VaultController;
 use App\Http\Controllers\App\Vaults\VaultDashboardController;
 use App\Http\Controllers\App\Vaults\VaultDefaultTemplateController;
-use App\Http\Controllers\App\Vaults\VaultKeepInTouchController;
 use App\Http\Controllers\App\Vaults\VaultLifeEventCandidateController;
 use App\Http\Controllers\App\Vaults\VaultLifeEventController;
 use App\Http\Controllers\App\Vaults\VaultReminderController;
@@ -384,6 +383,8 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::delete('vaults/{vault}', [VaultController::class, 'destroy'])->name('vaults.destroy');
     Route::get('vaults/{vault}/dashboard/attention', [VaultDashboardController::class, 'attention'])->name('vaults.dashboard.attention');
     Route::get('vaults/{vault}/dashboard/keep-in-touch', [VaultDashboardController::class, 'keepInTouch'])->name('vaults.dashboard.keepInTouch');
+    Route::get('vaults/{vault}/dashboard/keep-in-touch/upcoming', [VaultDashboardController::class, 'keepInTouchUpcoming'])->name('vaults.dashboard.keepInTouch.upcoming');
+    Route::get('vaults/{vault}/dashboard/keep-in-touch/all', [VaultDashboardController::class, 'keepInTouchAll'])->name('vaults.dashboard.keepInTouch.all');
     Route::get('vaults/{vault}/dashboard/favourites', [VaultDashboardController::class, 'favourites'])->name('vaults.dashboard.favourites');
     Route::get('vaults/{vault}/dashboard/recently-viewed', [VaultDashboardController::class, 'recentlyViewed'])->name('vaults.dashboard.recentlyViewed');
 
@@ -636,9 +637,6 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
 
     Route::get('vaults/{vault}/search', [SearchController::class, 'index'])->name('search.index');
     Route::get('vaults/{vault}/reminders', [VaultReminderController::class, 'index'])->name('reminders.index');
-    Route::get('vaults/{vault}/keep-in-touch', [VaultKeepInTouchController::class, 'index'])->name('keepInTouch.index');
-    Route::get('vaults/{vault}/keep-in-touch/upcoming', [VaultKeepInTouchController::class, 'upcoming'])->name('keepInTouch.upcoming');
-    Route::get('vaults/{vault}/keep-in-touch/all', [VaultKeepInTouchController::class, 'all'])->name('keepInTouch.all');
     Route::get('vaults/{vault}/possessions', [PossessionController::class, 'index'])->name('possessions.index');
     Route::get('vaults/{vault}/possessions/locations/{location}', [PossessionLocationController::class, 'show'])->whereUuid('location')->name('possessions.locations.show');
     Route::get('vaults/{vault}/possessions/new/{possessionType?}', [PossessionController::class, 'new'])->whereUuid('possessionType')->name('possessions.new');

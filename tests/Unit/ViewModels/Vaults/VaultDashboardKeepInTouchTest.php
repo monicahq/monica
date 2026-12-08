@@ -13,7 +13,6 @@ use App\Models\Contact;
 use App\Models\ContactRhythm;
 use App\Models\User;
 use App\Models\Vault;
-use App\ViewModels\Vaults\KeepInTouchRow;
 use App\ViewModels\Vaults\VaultDashboardKeepInTouch;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -25,7 +24,7 @@ class VaultDashboardKeepInTouchTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
-    public function it_shows_five_people_the_longest_waiting_first_and_counts_the_rest(): void
+    public function it_counts_the_people_it_may_be_time_to_reconnect_with(): void
     {
         CarbonImmutable::setTestNow('2026-12-07 10:00:00');
 
@@ -40,8 +39,6 @@ class VaultDashboardKeepInTouchTest extends TestCase
         $block = new VaultDashboardKeepInTouch(user: $user, vault: $vault);
 
         $this->assertSame(7, $block->count());
-        $this->assertSame(['Ryan', 'Phyllis', 'Kelly', 'Toby', 'Darryl'], $block->rows()->map(fn (KeepInTouchRow $row): string => $row->name())->all());
-        $this->assertSame('2 more people', $block->moreLine());
     }
 
     #[Test]
@@ -54,6 +51,5 @@ class VaultDashboardKeepInTouchTest extends TestCase
         $block = new VaultDashboardKeepInTouch(user: $user, vault: $vault);
 
         $this->assertFalse($block->isOffered());
-        $this->assertNull($block->moreLine());
     }
 }

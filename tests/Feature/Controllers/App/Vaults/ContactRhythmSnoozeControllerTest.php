@@ -57,7 +57,7 @@ class ContactRhythmSnoozeControllerTest extends TestCase
                 'until' => '2026-12-14',
                 'return' => 'needs_attention',
             ])
-            ->assertRedirect(route('keepInTouch.index', ['vault' => $dwight->vault]))
+            ->assertRedirect(route('vaults.dashboard.keepInTouch', ['vault' => $dwight->vault]))
             ->assertSessionHas('status', 'Dwight Schrute is snoozed.');
     }
 

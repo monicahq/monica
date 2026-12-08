@@ -17,13 +17,11 @@ use App\Models\Vault;
 use Illuminate\Support\Collection;
 
 /**
- * The Keep in touch tab of a vault dashboard: the first people it may be time to reconnect with, the
- * longest waiting first, and how many there are in all.
+ * The Keep in touch entry of a vault dashboard: whether it is offered, and how many people it may be
+ * time to reconnect with.
  */
 class VaultDashboardKeepInTouch
 {
-    public const int SHOWN = 5;
-
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,
@@ -40,31 +38,6 @@ class VaultDashboardKeepInTouch
     public function count(): int
     {
         return $this->needingAttention()->count();
-    }
-
-    /** @return Collection<int, KeepInTouchRow> */
-    public function rows(): Collection
-    {
-        return $this->needingAttention()
-            ->take(self::SHOWN)
-            ->map(fn (KeepInTouchSchedule $schedule): KeepInTouchRow => new KeepInTouchRow(schedule: $schedule, user: $this->user))
-            ->values();
-    }
-
-    public function moreLine(): ?string
-    {
-        $more = $this->count() - self::SHOWN;
-
-        if ($more <= 0) {
-            return null;
-        }
-
-        return trans_choice(':count more person|:count more people', $more);
-    }
-
-    public function url(): string
-    {
-        return route(KeepInTouchViewEnum::NeedsAttention->routeName(), $this->vault);
     }
 
     /** @return Collection<int, KeepInTouchSchedule> */

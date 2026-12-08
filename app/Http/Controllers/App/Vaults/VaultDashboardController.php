@@ -9,11 +9,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\App\Vaults;
 
+use App\Enums\KeepInTouchViewEnum;
+use App\Helpers\PageSize;
 use App\Http\Controllers\Controller;
 use App\Jobs\RecordVaultVisit;
 use App\Models\Vault;
 use App\ViewModels\Vaults\VaultDashboardViewModel;
-use Illuminate\Http\RedirectResponse;
+use App\ViewModels\Vaults\VaultKeepInTouchViewModel;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -24,21 +26,19 @@ class VaultDashboardController extends Controller
         return $this->dashboard($request, $vault, 'attention');
     }
 
-    public function keepInTouch(Request $request, Vault $vault): View|RedirectResponse
+    public function keepInTouch(Request $request, Vault $vault): View
     {
-        $viewModel = new VaultDashboardViewModel(
-            user: $request->user(),
-            vault: $vault,
-            currentView: 'keep-in-touch',
-        );
+        return $this->dashboard($request, $vault, 'keep-in-touch', KeepInTouchViewEnum::NeedsAttention);
+    }
 
-        if (! $viewModel->keepInTouch()->isOffered()) {
-            return redirect()->route('vaults.show', $vault);
-        }
+    public function keepInTouchUpcoming(Request $request, Vault $vault): View
+    {
+        return $this->dashboard($request, $vault, 'keep-in-touch', KeepInTouchViewEnum::Upcoming);
+    }
 
-        RecordVaultVisit::dispatch(vault: $vault)->onQueue('low');
-
-        return view('app.vaults.show', ['viewModel' => $viewModel]);
+    public function keepInTouchAll(Request $request, Vault $vault): View
+    {
+        return $this->dashboard($request, $vault, 'keep-in-touch', KeepInTouchViewEnum::All);
     }
 
     public function favourites(Request $request, Vault $vault): View
@@ -51,7 +51,7 @@ class VaultDashboardController extends Controller
         return $this->dashboard($request, $vault, 'recent');
     }
 
-    private function dashboard(Request $request, Vault $vault, string $currentView): View
+    private function dashboard(Request $request, Vault $vault, string $currentView, KeepInTouchViewEnum $keepInTouchView = KeepInTouchViewEnum::NeedsAttention): View
     {
         RecordVaultVisit::dispatch(vault: $vault)->onQueue('low');
 
@@ -60,6 +60,8 @@ class VaultDashboardController extends Controller
                 user: $request->user(),
                 vault: $vault,
                 currentView: $currentView,
+                keepInTouchView: $keepInTouchView,
+                keepInTouchSize: PageSize::from($request, VaultKeepInTouchViewModel::PER_PAGE),
             ),
         ]);
     }
