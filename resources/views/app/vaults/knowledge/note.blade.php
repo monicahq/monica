@@ -132,12 +132,11 @@
             </div>
           </header>
 
-          <p
-            role="status"
+          <output
             x-cloak
-            :class="copyState === 'failed' ? 'text-sm text-error' : 'sr-only'"
+            :class="copyState === 'failed' ? 'block text-sm text-error' : 'sr-only'"
             x-text="{ copied: @js(__('Copied')), failed: @js(__('Could not copy. Download the file instead.')) }[copyState] ?? ''"
-          ></p>
+          ></output>
 
           @if ($viewModel->isEmpty())
             <p class="text-base text-muted">{{ __('This note is empty. Use Edit to write in it.') }}</p>

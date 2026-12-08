@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export default (projection) => ({
+const lifeEventPanel = (projection) => ({
     open: projection.open,
     step: projection.step,
     category: projection.category,
@@ -52,13 +52,13 @@ export default (projection) => ({
     },
 
     get durationInMinutes() {
-        const amount = parseInt(this.durationAmount, 10);
+        const amount = Number.parseInt(this.durationAmount, 10);
 
         if (Number.isNaN(amount)) {
             return '';
         }
 
-        return this.durationUnit === 'hours' ? amount * 60 : amount;
+        return String(this.durationUnit === 'hours' ? amount * 60 : amount);
     },
 
     get searching() {
@@ -246,3 +246,5 @@ export default (projection) => ({
         this.$nextTick(() => this.$refs.addButton?.focus());
     },
 });
+
+export default lifeEventPanel;

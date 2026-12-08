@@ -7,7 +7,7 @@
  * parameters. A link to a tool, from the contents or from elsewhere, unfolds
  * its row on arrival. Each row copies its tool as Markdown.
  */
-export default (names) => ({
+const mcpTools = (names) => ({
     open: [],
     copied: null,
     failed: null,
@@ -65,3 +65,5 @@ export default (names) => ({
         this.open = this.allOpen ? [] : [...names];
     },
 });
+
+export default mcpTools;

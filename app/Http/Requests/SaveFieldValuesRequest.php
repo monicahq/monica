@@ -19,8 +19,8 @@ use App\Models\StructureVersionSection;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
+use LogicException;
 use Override;
-use RuntimeException;
 
 class SaveFieldValuesRequest extends FormRequest
 {
@@ -152,6 +152,6 @@ class SaveFieldValuesRequest extends FormRequest
 
         return $section instanceof StructureVersionSection
             ? $section
-            : throw new RuntimeException('This request has no section.');
+            : throw new LogicException('This request has no section.');
     }
 }

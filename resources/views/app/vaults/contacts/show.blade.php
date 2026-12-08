@@ -68,7 +68,7 @@
             {{ __('Merge') }}
           </x-actions-menu.item>
 
-          <div role="separator" class="-mx-1 my-1 h-px bg-hairline"></div>
+          <hr class="-mx-1 my-1 border-hairline" />
 
           <x-actions-menu.item :href="$viewModel->markdownUrl()" download data-no-instant>
             {{ __('Export as Markdown') }}
@@ -89,7 +89,7 @@
           </x-actions-menu.item>
         </x-actions-menu>
 
-        <p role="status" class="text-sm text-muted" x-text="message"></p>
+        <output class="block text-sm text-muted" x-text="message"></output>
       </div>
     </div>
 

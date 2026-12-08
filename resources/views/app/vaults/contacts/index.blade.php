@@ -237,7 +237,7 @@
               @endforeach
             </div>
 
-            <div class="my-1 h-px bg-hairline" role="separator"></div>
+            <hr class="my-1 border-hairline" />
 
             <button type="button" role="menuitem" @click="menuOpen = false; changeCategory(null, $el.form)" class="flex w-full cursor-pointer items-center gap-2.5 min-h-8 rounded-md px-2.5 text-start font-sans text-base text-muted transition-colors hover:bg-hover focus-ring-inset">
               {{ __('Remove category') }}

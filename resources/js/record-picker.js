@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export default (projection) => ({
+const recordPicker = (projection) => ({
     url: projection.url,
     listId: projection.listId,
     chosen: projection.chosen,
@@ -41,3 +41,5 @@ export default (projection) => ({
         this.$dispatch('record-chosen', { uuid: '', name: '' });
     },
 });
+
+export default recordPicker;

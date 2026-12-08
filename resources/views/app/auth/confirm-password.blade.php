@@ -65,13 +65,12 @@
               @click="confirm()"
             >{{ __('Use a passkey') }}</x-button.secondary>
 
-            <p
+            <output
               x-text="message"
-              role="status"
               aria-live="polite"
-              class="text-center text-sm empty:hidden"
+              class="block text-center text-sm empty:hidden"
               x-bind:class="failed ? 'text-error' : 'text-body'"
-            ></p>
+            ></output>
           </div>
         </x-box>
       @endif

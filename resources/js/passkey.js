@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export default (config) => {
+const passkey = (config) => {
     // The client library is fetched only on screens that offer a passkey. It is requested as soon as the
     // component starts rather than on click, because Safari refuses a WebAuthn call made after the click
     // has waited on the network.
@@ -143,3 +143,5 @@ export default (config) => {
         },
     };
 };
+
+export default passkey;

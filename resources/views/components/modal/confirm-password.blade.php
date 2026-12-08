@@ -68,13 +68,12 @@
             <x-button.ghost size="small">{{ __('Send me a link to confirm') }}</x-button.ghost>
           </x-form>
 
-          <p
+          <output
             x-text="message"
-            role="status"
             aria-live="polite"
-            class="text-sm empty:hidden"
+            class="block text-sm empty:hidden"
             x-bind:class="failed ? 'text-error' : 'text-body'"
-          ></p>
+          ></output>
         </div>
       </div>
 

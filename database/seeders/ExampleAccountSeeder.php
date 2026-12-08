@@ -73,6 +73,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
 use Laravel\Pennant\Feature;
+use LogicException;
 
 class ExampleAccountSeeder extends Seeder
 {
@@ -635,7 +636,7 @@ class ExampleAccountSeeder extends Seeder
         if (is_array($value)) {
             $valueList = ValueList::query()->where('key', $field->valueList()->value)->first();
             if ($valueList === null) {
-                throw new \Exception('Value list not found for field: '.$field->value);
+                throw new LogicException('Value list not found for field: '.$field->value);
             }
             $valueListItem = $valueList->items()->where('key', $value[1])->first();
             $value = $value[0];

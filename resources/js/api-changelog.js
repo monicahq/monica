@@ -6,7 +6,7 @@
  * The filters of the API changelog: a search, a kind and breaking changes only. Rows, groups and
  * releases that hold nothing matching are hidden, without asking the server again.
  */
-export default () => ({
+const apiChangelog = () => ({
     query: '',
     kind: 'All',
     breakingOnly: false,
@@ -49,3 +49,5 @@ export default () => ({
         this.$nextTick(() => this.$refs.search.focus());
     },
 });
+
+export default apiChangelog;

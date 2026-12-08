@@ -171,7 +171,7 @@ window.copyText = async (text) => {
         copied = false;
     }
 
-    document.body.removeChild(area);
+    area.remove();
 
     return copied;
 };

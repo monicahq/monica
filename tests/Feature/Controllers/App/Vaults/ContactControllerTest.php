@@ -482,7 +482,7 @@ class ContactControllerTest extends TestCase
             ->assertSee('x-data="contactMarkdownCopy(', false)
             ->assertSee('Export as Markdown')
             ->assertSee('Copy as Markdown')
-            ->assertSee('role="status"', false);
+            ->assertSee('<output', false);
     }
 
     #[Test]

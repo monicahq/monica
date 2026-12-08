@@ -61,7 +61,7 @@
     </ul>
   @endif
 
-  <p role="status" class="sr-only">{{ session('status') }}</p>
+  <output class="sr-only">{{ session('status') }}</output>
 
   <form
     method="post"

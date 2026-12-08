@@ -174,7 +174,7 @@
               </div>
             </div>
 
-            <aside class="flex min-w-0 flex-[1_1_300px] flex-col border-hairline bg-card p-6 max-lg:border-t lg:border-s">
+            <div class="flex min-w-0 flex-[1_1_300px] flex-col border-hairline bg-card p-6 max-lg:border-t lg:border-s">
               <a href="{{ MarketingSite::url('mcpServer') }}" class="{{ $card }} flex flex-1 flex-wrap content-between gap-4">
                 <span class="flex min-w-0 flex-[1_1_240px] flex-col gap-1.5">
                   <span class="{{ $caption }}">{{ __('New') }}</span>
@@ -190,7 +190,7 @@
                   <x-icon name="arrow-right" :size="15" />
                 </span>
               </a>
-            </aside>
+            </div>
           </div>
         </div>
       </details>
@@ -250,7 +250,7 @@
               </div>
             </div>
 
-            <aside class="flex min-w-0 flex-[1_1_300px] flex-col border-hairline bg-card p-6 max-lg:border-t lg:border-s">
+            <div class="flex min-w-0 flex-[1_1_300px] flex-col border-hairline bg-card p-6 max-lg:border-t lg:border-s">
               <a href="{{ route('docs.portal.show', ['locale' => 'en', 'section' => 'run-your-own-instance']) }}" class="{{ $card }} flex flex-1 flex-col gap-1.5">
                 <span class="{{ $caption }}">{{ __('Start here') }}</span>
                 <span class="text-lede-sm leading-snug font-semibold tracking-[-0.015em] text-balance">{{ __('Install Monica on your own server') }}</span>
@@ -261,7 +261,7 @@
                   <x-icon name="arrow-right" :size="15" />
                 </span>
               </a>
-            </aside>
+            </div>
           </div>
         </div>
       </details>

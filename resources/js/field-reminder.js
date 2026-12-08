@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export default (config) => ({
+const fieldReminder = (config) => ({
     on: config.on,
     repeat: config.repeat,
     time: config.time,
@@ -99,3 +99,5 @@ export default (config) => ({
         return this.escape(config.words.next).replace(':when', `<strong class="font-semibold text-ink">${this.escape(when)}</strong>`);
     },
 });
+
+export default fieldReminder;

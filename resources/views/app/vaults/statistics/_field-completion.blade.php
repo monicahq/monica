@@ -30,7 +30,7 @@
   </form>
 
   <div id="field-completion-results" x-merge="update" class="flex flex-col gap-4">
-  <p role="status" class="sr-only">{{ $viewModel->completionStatus() }}</p>
+  <output class="sr-only">{{ $viewModel->completionStatus() }}</output>
 
   @if ($viewModel->completionIsEmpty())
     <p class="rounded-lg border border-hairline bg-card px-4 py-6 text-center text-sm text-muted">{{ __('No records use this template yet.') }}</p>

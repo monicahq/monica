@@ -42,7 +42,7 @@ class MoveGuard extends ServerPlugin
         return 'move-guard';
     }
 
-    private function refuseWhatCannotBeUndone(string $source, string $destination): bool
+    private function refuseWhatCannotBeUndone(string $source): bool
     {
         if ($this->contactAt($source)?->is_me !== true) {
             return true;

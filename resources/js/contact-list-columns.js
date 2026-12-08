@@ -14,7 +14,7 @@
  * something changed, and the footer asks it to put the defaults back. The
  * sentences it announces arrive translated, with their placeholders left in.
  */
-export default (columns, defaults, wordings) => ({
+const contactListColumns = (columns, defaults, wordings) => ({
     columns: columns.map((column) => ({ ...column })),
     armed: null,
     dragging: null,
@@ -121,3 +121,5 @@ export default (columns, defaults, wordings) => ({
         });
     },
 });
+
+export default contactListColumns;
