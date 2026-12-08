@@ -18,6 +18,7 @@ RUN set -ex; \
     \
     savedAptMark="$(apt-mark showmanual)"; \
     \
+    apt-get update; \
     apt-get install -y --no-install-recommends \
         libcurl4-openssl-dev \
         libfreetype6-dev \
