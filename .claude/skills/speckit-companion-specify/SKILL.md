@@ -4,13 +4,11 @@ description: Companion specify — a feature spec with prioritized user stories
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: alfredoperez
-  source: extension:companion
-  version: 0.29.0
+  source: companion:commands/speckit.companion.specify.md
+  version: 0.30.0
 user-invocable: true
 disable-model-invocation: false
 ---
-
-# Companion Specify Skill
 
 ## User Input
 

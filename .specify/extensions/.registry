@@ -37,10 +37,28 @@
       ],
       "installed_at": "2026-11-21T10:43:31.403529+00:00"
     },
-    "companion": {
-      "version": "0.29.0",
+    "assess": {
+      "version": "1.0.3",
       "source": "local",
-      "manifest_hash": "sha256:e8413574d977bf57552870bf74983b0f2c5a1038b1a6896406a8539ad75c7f09",
+      "manifest_hash": "sha256:befbb949a0d930de49512dfc0319adb10be6573360dec1d6144dffb95b968231",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.assess.intake",
+          "speckit.assess.research",
+          "speckit.assess.define",
+          "speckit.assess.shape",
+          "speckit.assess.decide"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-09T16:36:48.936510+00:00"
+    },
+    "companion": {
+      "version": "0.30.0",
+      "source": "local",
+      "manifest_hash": "sha256:5c1c9beb01523d2613a8e4f779ba4fd50a1dc733025f43687a68a3afb26c4117",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
@@ -69,49 +87,8 @@
           "speckit.companion.on-stop"
         ]
       },
-      "registered_skills": [
-        "speckit-companion-before-step",
-        "speckit-companion-after-specify",
-        "speckit-companion-after-plan",
-        "speckit-companion-after-tasks",
-        "speckit-companion-after-implement",
-        "speckit-companion-before-converge",
-        "speckit-companion-after-converge",
-        "speckit-companion-before-bug",
-        "speckit-companion-after-bug",
-        "speckit-companion-status",
-        "speckit-companion-resume",
-        "speckit-companion-amend",
-        "speckit-companion-specify",
-        "speckit-companion-plan",
-        "speckit-companion-tasks",
-        "speckit-companion-implement",
-        "speckit-companion-classify",
-        "speckit-companion-mark-complete",
-        "speckit-companion-auto",
-        "speckit-companion-doctor",
-        "speckit-companion-on-prompt",
-        "speckit-companion-on-stop"
-      ],
-      "installed_at": "2026-11-25T20:13:37.495446+00:00"
-    },
-    "assess": {
-      "version": "1.0.3",
-      "source": "local",
-      "manifest_hash": "sha256:befbb949a0d930de49512dfc0319adb10be6573360dec1d6144dffb95b968231",
-      "enabled": true,
-      "priority": 10,
-      "registered_commands": {
-        "claude": [
-          "speckit.assess.intake",
-          "speckit.assess.research",
-          "speckit.assess.define",
-          "speckit.assess.shape",
-          "speckit.assess.decide"
-        ]
-      },
       "registered_skills": [],
-      "installed_at": "2026-12-09T16:36:48.936510+00:00"
+      "installed_at": "2026-12-09T20:12:18.610312+00:00"
     }
   }
 }

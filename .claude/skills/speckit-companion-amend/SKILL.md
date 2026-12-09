@@ -1,17 +1,14 @@
 ---
 name: speckit-companion-amend
-description: Edit the active spec in place when you change your mind after plan or
-  implement, record the change, and re-plan only when a requirement was added or removed
+description: Edit the active spec in place when you change your mind after plan or implement, record the change, and re-plan only when a requirement was added or removed
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: alfredoperez
-  source: extension:companion
-  version: 0.29.0
+  source: companion:commands/speckit.companion.amend.md
+  version: 0.30.0
 user-invocable: true
 disable-model-invocation: false
 ---
-
-# Companion Amend Skill
 
 # Amend Spec
 

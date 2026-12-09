@@ -122,6 +122,8 @@ What `unattended: true` means for hooks:
 - **Background hooks still fire.** A `background: true` hook (tests, builds, notifications) runs exactly as it would in a manual run. Unattended skips the *human pause*, not the side-effects.
 - **Review / PR hooks still run.** Anything that produces an artifact or a review still happens; only the wait-for-a-person gate is bypassed.
 
+**End on the summary, never on a question.** Nobody is there to answer it: name what is left, such as an uncommitted change or a review not yet run, inside the summary instead.
+
 If a project has no checkpoint hooks, `unattended: true` has nothing to act on. Set it anyway so any hook added later inherits the contract.
 <!-- /speckit-companion:part unattended -->
 <!-- /speckit-companion:node handoff -->
