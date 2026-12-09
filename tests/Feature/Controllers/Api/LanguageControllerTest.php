@@ -41,14 +41,25 @@ class LanguageControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_marks_the_default_language_of_the_instance_only(): void
+    public function it_marks_the_language_of_the_instance_for_somebody_who_never_chose_one(): void
     {
-        Sanctum::actingAs(User::factory()->create());
+        $instance = config('app.locale');
+        Sanctum::actingAs(User::factory()->create(['locale' => null]));
 
         $defaults = collect($this->json('GET', '/api/v1/languages')->json('data'))->where('is_default', true);
 
         $this->assertCount(1, $defaults);
-        $this->assertSame(config('app.locale'), $defaults->first()['code']);
+        $this->assertSame($instance, $defaults->first()['code']);
+    }
+
+    #[Test]
+    public function it_marks_the_language_asked_for_when_the_request_asks_for_one(): void
+    {
+        Sanctum::actingAs(User::factory()->create(['locale' => null]));
+
+        $defaults = collect($this->json('GET', '/api/v1/languages', [], ['Accept-Language' => 'fr-FR'])->json('data'))->where('is_default', true);
+
+        $this->assertSame(['fr_FR'], $defaults->pluck('code')->all());
     }
 
     #[Test]

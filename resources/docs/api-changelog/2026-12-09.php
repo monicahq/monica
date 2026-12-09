@@ -32,7 +32,7 @@ return [
             'breaking' => false,
             'changes' => [
                 ['field' => 'locale, time_format, date_format, number_format, uses_readable_addresses', 'change' => 'Added', 'endpoints' => ['PUT /me/preferences']],
-                ['field' => 'uses_readable_addresses', 'change' => 'Added', 'endpoints' => ['GET /me', 'PUT /me', 'PUT /me/preferences', 'PUT /me/timezone', 'PUT /me/vault-list']],
+                ['field' => 'uses_readable_addresses', 'change' => 'Added', 'endpoints' => ['GET /me', 'PUT /me', 'PUT /me/preferences', 'PUT /me/timezone', 'PUT /me/vault-list', 'PUT /me/contact-list-view', 'PUT /me/welcome', 'PUT /me/full-access-offer', 'PUT /me/email', 'POST /me/photo', 'DELETE /me/photo']],
             ],
         ],
         [

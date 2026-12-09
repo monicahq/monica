@@ -1217,7 +1217,7 @@ return [
                 ['name' => 'data[].region', 'type' => 'string', 'description' => 'The region it is written for, in that language, such as France.'],
                 ['name' => 'data[].date_format', 'type' => 'string', 'description' => 'The date format a user of this language gets while their own date_format is null: one of d/m/Y, m/d/Y, Y-m-d or j F Y.'],
                 ['name' => 'data[].number_format', 'type' => 'string', 'description' => 'The number format a user of this language gets while their own number_format is null: one of comma_dot, dot_comma, space_comma or no_separator.'],
-                ['name' => 'data[].is_default', 'type' => 'boolean', 'description' => 'Whether it is the language of the instance, which a new account starts in. True for exactly one.'],
+                ['name' => 'data[].is_default', 'type' => 'boolean', 'description' => 'Whether it is the language this request is answered in: the one asked for with Accept-Language, otherwise the locale of the user, otherwise the language of the instance. A user whose locale is null reads in this one. True for exactly one.'],
             ],
             'title' => 'List languages',
             'label' => 'List languages',

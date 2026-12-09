@@ -119,15 +119,28 @@ class MePreferencesControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_gives_a_language_to_somebody_who_had_none_when_they_change_a_format(): void
+    public function somebody_who_never_chose_a_language_still_has_none_after_changing_a_format(): void
     {
         Queue::fake();
         $user = User::factory()->create(['locale' => null]);
         Sanctum::actingAs($user);
 
-        $this->json('PUT', route('api.v1.me.preferences.update'), ['time_format' => '12'])->assertOk();
+        $this->json('PUT', route('api.v1.me.preferences.update'), ['time_format' => '12'], ['Accept-Language' => 'fr-FR'])->assertOk();
 
-        $this->assertSame(config('app.locale'), $user->refresh()->locale);
+        $this->assertNull($user->refresh()->locale);
+        $this->assertSame('12', $user->time_format->value);
+    }
+
+    #[Test]
+    public function the_language_of_the_request_never_replaces_a_language_already_chosen(): void
+    {
+        Queue::fake();
+        $user = $this->user();
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', route('api.v1.me.preferences.update'), ['time_format' => '12'], ['Accept-Language' => 'fr-FR'])->assertOk();
+
+        $this->assertSame('en', $user->refresh()->locale);
     }
 
     #[Test]

@@ -240,7 +240,7 @@ return [
             'path' => '/me/preferences',
             'description' => 'Change the language, the formats and the links of the user the token belongs to, as the Preferences screen does.',
             'body' => [
-                'Send only what changes: a field left out keeps its stored value. A date or number format sent as null follows the language again. The language and the clock cannot be null.',
+                'Send only what changes: a field left out keeps its stored value. A date or number format sent as null follows the language again. The language and the clock cannot be null, and a user whose locale is null keeps it null until a locale is sent.',
                 'They change how the interface and the emails speak and write dates, numbers and addresses. Nothing this API returns changes: timestamps stay counts of seconds, and numbers stay numbers.',
                 'Each field takes exactly the values the screen offers, which are the values the user object returns. Anything else comes back 422 with every stored value untouched.',
             ],

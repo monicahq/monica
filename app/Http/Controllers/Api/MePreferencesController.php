@@ -24,7 +24,8 @@ class MePreferencesController extends Controller
     /**
      * Change the language and the formats of the user the token belongs to, with the rules of the
      * Preferences screen. A field left out keeps the stored value, and a format sent as null follows
-     * the language again.
+     * the language again. A person who never chose a language keeps none until they send one, so that
+     * changing a format never switches the language they read the web in.
      */
     public function update(Request $request): UserResource
     {
@@ -40,7 +41,7 @@ class MePreferencesController extends Controller
 
         new UpdatePreferences(
             user: $user,
-            locale: $validated['locale'] ?? $user->locale ?? (string) config('app.locale'),
+            locale: $validated['locale'] ?? $user->locale,
             timeFormat: array_key_exists('time_format', $validated)
                 ? TimeFormatEnum::from($validated['time_format'])
                 : $user->time_format ?? TimeFormatEnum::TwentyFourHour,
