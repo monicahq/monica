@@ -1,14 +1,17 @@
 ---
 name: speckit-companion-before-bug
-description: Record a spec-kit bug stage's start in the bug's .spec-context.json for the Companion GUI
+description: Record a spec-kit bug stage's start in the bug's .spec-context.json for
+  the Companion GUI
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: alfredoperez
-  source: companion:commands/speckit.companion.before-bug.md
+  source: extension:companion
   version: 0.29.0
 user-invocable: true
 disable-model-invocation: false
 ---
+
+# Companion Before Bug Skill
 
 # Capture Bug Stage Start
 

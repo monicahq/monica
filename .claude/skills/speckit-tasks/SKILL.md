@@ -6,7 +6,7 @@ compatibility: "Requires spec-kit project structure with .specify/ directory"
 metadata:
   author: "github-spec-kit"
   source: "templates/commands/tasks.md"
-  version: "1.4.5"
+  version: "1.4.9"
 user-invocable: true
 disable-model-invocation: false
 ---

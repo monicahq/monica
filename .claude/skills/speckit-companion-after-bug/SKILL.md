@@ -1,14 +1,17 @@
 ---
 name: speckit-companion-after-bug
-description: Record a spec-kit bug stage's finish and outcome in the bug's .spec-context.json for the Companion GUI
+description: Record a spec-kit bug stage's finish and outcome in the bug's .spec-context.json
+  for the Companion GUI
 compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: alfredoperez
-  source: companion:commands/speckit.companion.after-bug.md
+  source: extension:companion
   version: 0.29.0
 user-invocable: true
 disable-model-invocation: false
 ---
+
+# Companion After Bug Skill
 
 # Capture Bug Stage Finish
 
