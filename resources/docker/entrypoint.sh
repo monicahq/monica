@@ -46,6 +46,7 @@ if expr "$1" : "apache" 1>/dev/null || [[ "$1" = "php-fpm" ]]; then
     # yet, that table only appears once the migrations have run.
     php artisan monica:setup --deploy --force -vvv
     php artisan monica:setup --build --force -vvv
+    php artisan db:seed --force -vvv
 
 fi
 
