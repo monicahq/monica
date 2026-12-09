@@ -51,8 +51,7 @@ class KeepInTouchBoard
     public function page(KeepInTouchLaneEnum $lane, int $page = 1, int $perPage = self::PER_PAGE): LengthAwarePaginator
     {
         $contacts = $this->lane($lane);
-        $lastPage = max(1, (int) ceil($contacts->count() / $perPage));
-        $page = min(max(1, $page), $lastPage);
+        $page = max(1, $page);
 
         return new LengthAwarePaginator(
             items: $contacts->forPage($page, $perPage)->values(),

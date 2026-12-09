@@ -124,6 +124,19 @@ class KeepInTouchBoardTest extends TestCase
         $this->assertSame(['Pam'], $page->getCollection()->map(fn (Contact $contact): ?string => $contact->first_name)->all());
     }
 
+    #[Test]
+    public function it_answers_an_empty_page_past_the_end_of_a_lane(): void
+    {
+        $this->person(firstName: 'Angela');
+
+        $page = new KeepInTouchBoard(user: $this->user, vault: $this->vault)->page(KeepInTouchLaneEnum::Undecided, page: 2, perPage: 1);
+
+        $this->assertSame(1, $page->total());
+        $this->assertSame(2, $page->currentPage());
+        $this->assertTrue($page->getCollection()->isEmpty());
+        $this->assertFalse($page->hasMorePages());
+    }
+
     /**
      * @param  array<string, mixed>|null  $rhythm
      * @param  array<string, mixed>  $attributes
