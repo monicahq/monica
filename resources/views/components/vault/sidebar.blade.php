@@ -30,6 +30,7 @@
     ...($vault->shows_people ? [[
       'title' => __('People'),
       'entries' => [
+        ['key' => 'keep-in-touch', 'label' => __('Keep in touch'), 'icon' => 'reload', 'url' => route('vaults.keepInTouch.index', $vault), 'badge' => null, 'colour' => null],
         ['key' => 'contacts', 'label' => __('People'), 'icon' => 'people', 'url' => route('contacts.index', $vault), 'badge' => $vault->contact_count > 0 ? (string) $vault->contact_count : null, 'colour' => null],
         ...$entityTypes,
         ...(\App\Helpers\FlagState::isOn('groups', $user->account) ? [

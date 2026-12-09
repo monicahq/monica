@@ -1,10 +1,10 @@
 ---
 id: life-events.keep-in-touch
 title: Keep in touch with the people who matter
-description: Choose how often you would like to reconnect with someone, see who it may be time to reconnect with, snooze a suggestion, and receive an email about it.
+description: Choose how often you would like to reconnect with someone, sort everybody by rhythm on a board, see who it may be time to reconnect with, snooze a suggestion, and receive an email about it.
 slug: keep-in-touch
 section: relationships-and-life-events
-last_updated: 2026-12-08
+last_updated: 2026-12-09
 ---
 
 # Keep in touch with the people who matter
@@ -82,6 +82,23 @@ Each row shows the person and how often you would like to be in touch, when you 
 When nobody needs attention, the view says **You’re all caught up**. The view is listed on the dashboard once you keep in touch with somebody in the vault.
 
 Recording what you did together stays where it was: on the person’s page, as a life event. The Keep in touch view has no way to mark someone as contacted, on purpose, so that a single record feeds both Last in touch and your timeline.
+
+## Sort everybody by rhythm
+
+Turning Keep in touch on one person at a time is fine for a few people. To decide for a whole vault, use the board. In the sidebar of the vault, choose **Keep in touch**, just above **People**. The dashboard view links to it too, with **See them by rhythm**.
+
+The board has a column for each rhythm, from **Every week** to **Every year**. **Not decided yet** holds everybody you have not chosen a rhythm for, and **Another rhythm** holds the people you keep in touch with every number of days of your own. Each card says when you were last in touch, and where the person stands: overdue, due today, snoozed, or when the next moment comes.
+
+To put Monica Geller on a monthly rhythm, drag her card from **Not decided yet** to **Every month**. Without a mouse, or on a phone, choose the arrow on her card, then **Every month**. The line above the board says what changed and when she is suggested next, and **Undo** puts things back as they were.
+
+A few things to know:
+
+- **Moving someone to another rhythm ends their snooze**, and keeps the day you were last in touch. The next moment is recounted from it.
+- **Moving someone to Not decided yet turns Keep in touch off for them.** Monica asks first, and their life events and Last in touch stay as they are.
+- **Another rhythm takes no cards.** A number of days of your own is chosen on the person’s page, where the card’s menu leads.
+- **Type in the filter** above the board to find someone by name or nickname. On a phone, the buttons above the board show one column at a time.
+
+Your own contact, archived contacts and partial contacts are not on the board, for the same reasons they cannot have a rhythm.
 
 ## Turn it off
 

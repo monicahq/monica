@@ -113,10 +113,10 @@ class KeepInTouchRow
     public function standing(): string
     {
         return match ($this->status()) {
-            KeepInTouchStatusEnum::Overdue => __(':span past', ['span' => $this->span($this->schedule->overdueDays())]),
+            KeepInTouchStatusEnum::Overdue => __(':span past', ['span' => self::span($this->schedule->overdueDays())]),
             KeepInTouchStatusEnum::DueToday => __('Today'),
             KeepInTouchStatusEnum::Snoozed => __('Snoozed until :date', ['date' => $this->day($this->schedule->effectiveOn())]),
-            default => __('Next in :span', ['span' => $this->span($this->schedule->daysUntil())]),
+            default => __('Next in :span', ['span' => self::span($this->schedule->daysUntil())]),
         };
     }
 
@@ -144,7 +144,7 @@ class KeepInTouchRow
             return __('Today');
         }
 
-        return __(':span ago', ['span' => $this->span($days)]);
+        return __(':span ago', ['span' => self::span($days)]);
     }
 
     public function nextOn(): string
@@ -212,7 +212,7 @@ class KeepInTouchRow
      * A length of time in the largest unit that reads naturally: days under two weeks, weeks under
      * two months, months beyond.
      */
-    public function span(int $days): string
+    public static function span(int $days): string
     {
         if ($days < 14) {
             return trans_choice(':count day|:count days', $days);
@@ -222,7 +222,11 @@ class KeepInTouchRow
             return trans_choice(':count week|:count weeks', intdiv($days, 7));
         }
 
-        return trans_choice(':count month|:count months', intdiv($days, 30));
+        if ($days < 730) {
+            return trans_choice(':count month|:count months', intdiv($days, 30));
+        }
+
+        return trans_choice(':count year|:count years', intdiv($days, 365));
     }
 
     public function day(CarbonImmutable $day): string

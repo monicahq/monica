@@ -144,6 +144,7 @@ use App\Http\Controllers\App\Vaults\ContactDuplicateSearchController;
 use App\Http\Controllers\App\Vaults\ContactFavouriteController;
 use App\Http\Controllers\App\Vaults\ContactFieldRowController;
 use App\Http\Controllers\App\Vaults\ContactGroupController;
+use App\Http\Controllers\App\Vaults\ContactKeepInTouchController;
 use App\Http\Controllers\App\Vaults\ContactLifeEventCandidateController;
 use App\Http\Controllers\App\Vaults\ContactLifeEventController;
 use App\Http\Controllers\App\Vaults\ContactLifeEventFieldController;
@@ -176,6 +177,8 @@ use App\Http\Controllers\App\Vaults\GroupNoteController;
 use App\Http\Controllers\App\Vaults\GroupReminderController;
 use App\Http\Controllers\App\Vaults\GroupRestorationController;
 use App\Http\Controllers\App\Vaults\GroupVCardController;
+use App\Http\Controllers\App\Vaults\KeepInTouchLaneController;
+use App\Http\Controllers\App\Vaults\KeepInTouchUndoController;
 use App\Http\Controllers\App\Vaults\KnowledgeController;
 use App\Http\Controllers\App\Vaults\KnowledgeFolderController;
 use App\Http\Controllers\App\Vaults\KnowledgeFolderPositionController;
@@ -213,6 +216,7 @@ use App\Http\Controllers\App\Vaults\TemplateChangePreviewController;
 use App\Http\Controllers\App\Vaults\VaultController;
 use App\Http\Controllers\App\Vaults\VaultDashboardController;
 use App\Http\Controllers\App\Vaults\VaultDefaultTemplateController;
+use App\Http\Controllers\App\Vaults\VaultKeepInTouchController;
 use App\Http\Controllers\App\Vaults\VaultLifeEventCandidateController;
 use App\Http\Controllers\App\Vaults\VaultLifeEventController;
 use App\Http\Controllers\App\Vaults\VaultReminderController;
@@ -387,6 +391,9 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::get('vaults/{vault}/dashboard/keep-in-touch/all', [VaultDashboardController::class, 'keepInTouchAll'])->name('vaults.dashboard.keepInTouch.all');
     Route::get('vaults/{vault}/dashboard/favourites', [VaultDashboardController::class, 'favourites'])->name('vaults.dashboard.favourites');
     Route::get('vaults/{vault}/dashboard/recently-viewed', [VaultDashboardController::class, 'recentlyViewed'])->name('vaults.dashboard.recentlyViewed');
+    Route::get('vaults/{vault}/keep-in-touch', [VaultKeepInTouchController::class, 'index'])->name('vaults.keepInTouch.index');
+    Route::get('vaults/{vault}/keep-in-touch/lanes/{lane}', [KeepInTouchLaneController::class, 'show'])->where('lane', '[a-z_]+')->name('vaults.keepInTouch.lanes.show');
+    Route::put('vaults/{vault}/keep-in-touch/undo', [KeepInTouchUndoController::class, 'update'])->name('vaults.keepInTouch.undo');
 
     Route::get('vaults/{vault}/life-events/new', [VaultLifeEventController::class, 'new'])->name('vaults.lifeEvents.new');
     Route::post('vaults/{vault}/life-events', [VaultLifeEventController::class, 'create'])->name('vaults.lifeEvents.create');
@@ -613,6 +620,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
         ->name('contacts.vcard.show');
     Route::get('vaults/{vault}/contacts/{contact}/markdown', [ContactMarkdownController::class, 'show'])
         ->name('contacts.markdown.show');
+    Route::put('vaults/{vault}/contacts/{contact}/keep-in-touch', [ContactKeepInTouchController::class, 'update'])->name('contacts.keepInTouch.update');
     Route::post('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'create'])->name('contacts.rhythm.create');
     Route::put('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'update'])->name('contacts.rhythm.update');
     Route::delete('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'destroy'])->name('contacts.rhythm.destroy');

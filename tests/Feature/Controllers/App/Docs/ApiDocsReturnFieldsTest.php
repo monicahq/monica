@@ -2770,6 +2770,13 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('GET', "/api/v1/vaults/{$jim->vault->uuid}/keep-in-touch");
             }),
 
+            'keep-in-touch-lanes-show' => $this->asSomebody(function (User $user): TestResponse {
+                $jim = $this->aContactToKeepInTouchWith($user);
+                $lane = $jim->rhythm->frequency->value;
+
+                return $this->json('GET', "/api/v1/vaults/{$jim->vault->uuid}/keep-in-touch/lanes/{$lane}");
+            }),
+
             'contact-rhythm-show' => $this->asSomebody(function (User $user): TestResponse {
                 $jim = $this->aContactToKeepInTouchWith($user);
 

@@ -119,6 +119,8 @@
                 </div>
 
                 <p class="text-sm text-pretty text-muted">{{ __('People you might want to reconnect with, at the rhythm you chose for each of them.') }}</p>
+
+                <x-link :href="$keepInTouch->boardUrl()" class="self-start text-sm">{{ __('See them by rhythm') }}</x-link>
               </div>
 
               <div id="keep-in-touch-tabs" x-merge="replace" class="flex flex-col gap-3">

@@ -63,6 +63,9 @@ class KeepInTouchRowTest extends TestCase
         $this->assertSame('2 weeks', $row->span(14));
         $this->assertSame('8 weeks', $row->span(60));
         $this->assertSame('2 months', $row->span(61));
+        $this->assertSame('24 months', $row->span(729));
+        $this->assertSame('2 years', $row->span(730));
+        $this->assertSame('20 years', $row->span(7640));
     }
 
     #[Test]
