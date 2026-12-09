@@ -72,7 +72,7 @@ services:
         condition: service_healthy
 
   database:
-    image: mariadb:12
+    image: mariadb:lts
     # Keeps the volume small. Tables are page compressed, the undo log lives in the system
     # tablespace rather than in three files of 10 MB, and the system and temporary tablespaces grow
     # 1 MB at a time rather than 64 MB. The redo log keeps its default size. A volume created before
