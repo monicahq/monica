@@ -20,6 +20,8 @@ Both ways give you the same Monica. They differ in what you have to look after.
 - **Docker Compose.** The image carries PHP, the web server and Monica itself. You write two files and start four containers. Choose it if Docker already runs on your server, or if you would rather not install PHP yourself.
 - **From the sources.** You install PHP, a web server and a database, then fetch the code and build it. Choose it if you already run PHP applications on the server and want Monica next to them.
 
+To set up the Docker Compose version on a Weeny Cloud server, use the [one-click deployment](https://weeny.cloud/deploy/monica). It starts Monica, its database, queue worker and scheduler, and gives you a private HTTPS address where you can create your account.
+
 ## Before you start
 
 Whichever way you choose, you need three things.
