@@ -47,6 +47,8 @@ class MeControllerTest extends TestCase
                 'contact_list_grouping',
                 'contact_list_sort',
                 'contact_list_direction',
+                'uses_readable_addresses',
+                'shows_vault_list',
                 'has_photo',
                 'has_password',
                 'uploads_available',
@@ -248,6 +250,16 @@ class MeControllerTest extends TestCase
             ->assertJsonPath('data.attributes.uploads_available', true)
             ->assertJsonPath('data.attributes.has_subscription', false)
             ->assertJsonPath('data.links.photo', null);
+    }
+
+    #[Test]
+    public function it_says_how_links_are_written(): void
+    {
+        Sanctum::actingAs(User::factory()->create(['uses_readable_addresses' => false]));
+
+        $this->json('GET', '/api/v1/me')
+            ->assertOk()
+            ->assertJsonPath('data.attributes.uses_readable_addresses', false);
     }
 
     #[Test]

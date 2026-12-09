@@ -1207,5 +1207,60 @@ return [
                 ],
             ],
         ],
+        [
+            'id' => 'languages-index',
+            'returnFields' => [
+                ['name' => 'data', 'type' => 'array', 'description' => 'Every language of the instance.'],
+                ['name' => 'data[]', 'type' => 'object', 'description' => 'One language.'],
+                ['name' => 'data[].code', 'type' => 'string', 'description' => 'What the locale of a user takes, such as fr_FR.'],
+                ['name' => 'data[].label', 'type' => 'string', 'description' => 'Its name, written in the language itself, such as Français.'],
+                ['name' => 'data[].region', 'type' => 'string', 'description' => 'The region it is written for, in that language, such as France.'],
+                ['name' => 'data[].date_format', 'type' => 'string', 'description' => 'The date format a user of this language gets while their own date_format is null: one of d/m/Y, m/d/Y, Y-m-d or j F Y.'],
+                ['name' => 'data[].number_format', 'type' => 'string', 'description' => 'The number format a user of this language gets while their own number_format is null: one of comma_dot, dot_comma, space_comma or no_separator.'],
+                ['name' => 'data[].is_default', 'type' => 'boolean', 'description' => 'Whether it is the language of the instance, which a new account starts in. True for exactly one.'],
+            ],
+            'title' => 'List languages',
+            'label' => 'List languages',
+            'method' => 'GET',
+            'path' => '/languages',
+            'description' => 'List the languages the instance speaks, in the order the Language menu of the Preferences screen offers them.',
+            'body' => [
+                'Each one carries the date and number formats it follows, so a screen can show what Follow the language means for it.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'returns' => 'Every language, not paged, the same for every account.',
+            'response' => [
+                'data' => [
+                    ['code' => 'en', 'label' => 'English', 'region' => 'United Kingdom', 'date_format' => 'd/m/Y', 'number_format' => 'comma_dot', 'is_default' => true],
+                    ['code' => 'fr_FR', 'label' => 'Français', 'region' => 'France', 'date_format' => 'd/m/Y', 'number_format' => 'space_comma', 'is_default' => false],
+                ],
+            ],
+        ],
+        [
+            'id' => 'timezones-index',
+            'returnFields' => [
+                ['name' => 'data', 'type' => 'array', 'description' => 'Every zone of the search, ordered by city.'],
+                ['name' => 'data[]', 'type' => 'object', 'description' => 'One zone.'],
+                ['name' => 'data[].timezone', 'type' => 'string', 'description' => 'Its IANA identifier, which Set your time zone takes.'],
+                ['name' => 'data[].city', 'type' => 'string', 'description' => 'The city the zone is named after.'],
+                ['name' => 'data[].country', 'type' => 'string', 'description' => 'The country of that city, in the language of the request.'],
+            ],
+            'title' => 'List time zones',
+            'label' => 'List time zones',
+            'method' => 'GET',
+            'path' => '/timezones',
+            'description' => 'List the time zones the search of the Preferences screen finds, with the city and the country each one is found by.',
+            'body' => [
+                'Every zone listed is one Set your time zone accepts. The language comes from the Accept-Language header.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'returns' => 'Every zone, not paged, the same for every account.',
+            'response' => [
+                'data' => [
+                    ['timezone' => 'Europe/Amsterdam', 'city' => 'Amsterdam', 'country' => 'Netherlands'],
+                    ['timezone' => 'Europe/Lisbon', 'city' => 'Lisbon', 'country' => 'Portugal'],
+                ],
+            ],
+        ],
     ],
 ];
