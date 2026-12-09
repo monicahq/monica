@@ -285,3 +285,6 @@ A chronological list of every feature and improvement shipped during development
 * Keep in touch: Each vault has a Keep in touch page listing who needs attention, who is upcoming and everybody with a rhythm, with snooze, frequency and turn off on each row, and its dashboard has a Keep in touch tab.
 * Keep in touch: A daily or weekly email lists the people who need attention across the vaults, chosen on the new Last in touch settings screen, and never sent when nobody needs attention.
 * API/MCP: Rhythms, snoozes and the Keep in touch list can be read and changed through the API and the MCP server, and the notification preferences carry the Keep in touch email.
+* Vaults/keep in touch: Each vault has a Keep in touch board above People, with one column per rhythm and one for the people not decided yet, where a person is moved by dragging their card or with its Move button, and the last move can be undone.
+* Keep in touch: A span longer than two years now reads in years rather than in months.
+* API/MCP: One lane of the Keep in touch board can be listed, with the count of every lane, through the API and the MCP server.

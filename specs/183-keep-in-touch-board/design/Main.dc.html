@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keep in touch by rhythm</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/monica/styles.css">
+<link rel="stylesheet" href="ds/monica/tokens/colors.css">
+<link rel="stylesheet" href="ds/monica/tokens/typography.css">
+<link rel="stylesheet" href="ds/monica/tokens/shape.css">
+<link rel="stylesheet" href="ds/monica/tokens/motion.css">
+<link rel="stylesheet" href="ds/monica/base.css">
+<link rel="stylesheet" href="ds/monica/components.css">
+<script src="ds/monica/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--page);font-family:var(--font-sans)}
+a{color:var(--ink)}a:hover{color:var(--ink)}
+.ki-card:hover{border-color:var(--hairline-strong)}
+.ki-move:hover{background:var(--hover);color:var(--ink)}
+</style>
+</helmet>
+<div class="mn-shell" style="height: 100vh; min-height: 820px; overflow: hidden">
+  <div style="height: 100%; min-height: 0">
+    <x-import component-from-global-scope="MonicaDesignSystem_775829.NavColumn" logo-src="ds/monica/assets/logo.svg" groups="{{nav}}" style="height: 100%"></x-import>
+  </div>
+
+  <main style="display: flex; flex-direction: column; min-width: 0; min-height: 0">
+    <header class="mn-bar">
+      <x-import component-from-global-scope="MonicaDesignSystem_775829.Breadcrumb" items="{{crumbs}}"></x-import>
+      <div style="margin-left: auto; display: flex; gap: 8px; align-items: center">
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="bar" size="small" href="#">Needs attention</x-import>
+      </div>
+    </header>
+
+    <div style="display: flex; flex-direction: column; gap: 20px; padding: 28px 24px 0; min-height: 0; flex: 1">
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.PageHeader" overline="Family" title="Keep in touch" description="Put each person in a column to say how often you want to reconnect. Monica suggests the next moment from when you were last in touch." style="width: 640px"></x-import>
+        <div style="width: 280px">
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Input" id="ki-filter" type="search" size="small" label="Filter people" placeholder="A name or a nickname" on-input="{{onFilter}}"></x-import>
+        </div>
+      </div>
+
+      <div role="status" aria-live="polite" style="min-height: 32px; display: flex; align-items: center; gap: 10px">
+        <sc-if value="{{hasAnnouncement}}" hint-placeholder-val="{{ true }}">
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check-circle" size="{{n16}}" style="color: var(--success)"></x-import>
+          <span class="mn-sm mn-ink">{{announcement}}</span>
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="ghost" size="small" type="button" on-click="{{undo}}">Undo</x-import>
+        </sc-if>
+        <sc-if value="{{noAnnouncement}}" hint-placeholder-val="{{ false }}">
+          <span class="mn-sm mn-muted">Drag a card to another column, or use its Move button.</span>
+        </sc-if>
+      </div>
+
+      <div style="flex: 1; min-height: 0; overflow-x: auto; padding-bottom: 20px">
+        <div style="display: flex; gap: 12px; height: 100%; min-height: 520px">
+          <sc-for list="{{cols}}" as="col" hint-placeholder-count="9">
+            <section aria-labelledby="col-{{col.id}}" onDragOver="{{col.dragOver}}" onDragLeave="{{col.dragLeave}}" onDrop="{{col.drop}}" style="flex: none; width: 252px; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--hairline); border-radius: var(--radius-surface); background: var(--card); {{col.frame}}">
+              <div style="padding: 12px 12px 10px; border-bottom: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 3px">
+                <div style="display: flex; align-items: center; gap: 8px">
+                  <h2 id="col-{{col.id}}" class="mn-sm mn-ink" style="margin: 0; font-weight: var(--weight-heading)">{{col.title}}</h2>
+                  <span class="mn-xs mn-muted mn-mono" style="margin-left: auto">{{col.count}}</span>
+                </div>
+                <sc-if value="{{col.hasLine}}" hint-placeholder-val="{{ false }}">
+                  <p class="mn-xs mn-muted" style="margin: 0">{{col.line}}</p>
+                </sc-if>
+              </div>
+
+              <ul style="list-style: none; margin: 0; padding: 8px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; flex: 1; min-height: 0">
+                <sc-if value="{{col.refusing}}" hint-placeholder-val="{{ false }}">
+                  <li class="mn-xs" style="border: 1px dashed var(--hairline-strong); border-radius: var(--radius-control); padding: 10px; color: var(--body); background: var(--canvas)">A number of days is chosen on the person’s page. Drop them in another column, or open their page.</li>
+                </sc-if>
+                <sc-if value="{{col.accepting}}" hint-placeholder-val="{{ false }}">
+                  <li class="mn-xs" style="border: 1px dashed var(--ink); border-radius: var(--radius-control); padding: 10px; color: var(--ink); background: var(--canvas)">{{col.dropHint}}</li>
+                </sc-if>
+                <sc-for list="{{col.people}}" as="p" hint-placeholder-count="3">
+                  <li draggable="true" onDragStart="{{p.dragStart}}" onDragEnd="{{p.dragEnd}}" class="ki-card" style="position: relative; display: flex; flex-direction: column; gap: 8px; padding: 10px; border: 1px solid var(--hairline); border-radius: var(--radius-control); background: var(--canvas); box-shadow: var(--shadow-panel); cursor: grab; {{p.lift}}">
+                    <div style="display: flex; align-items: center; gap: 10px">
+                      <div style="flex: none; display: flex">
+                        <x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="{{p.name}}" size="{{n28}}"></x-import>
+                      </div>
+                      <div style="min-width: 0; flex: 1; display: flex; flex-direction: column">
+                        <a href="#" class="mn-sm mn-focusable" style="font-weight: var(--weight-heading); text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{p.name}}</a>
+                        <span class="mn-xs mn-muted">{{p.sub}}</span>
+                      </div>
+                      <button type="button" class="ki-move mn-focusable" aria-haspopup="menu" aria-expanded="{{p.menuOpen}}" aria-label="Move {{p.name}} to another column" onClick="{{p.toggleMenu}}" style="flex: none; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-control); background: none; color: var(--muted); cursor: pointer">
+                        <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="chevron-down" size="{{n16}}"></x-import>
+                      </button>
+                    </div>
+                    <sc-if value="{{p.hasBadge}}" hint-placeholder-val="{{ true }}">
+                      <div style="display: flex">
+                        <x-import component-from-global-scope="MonicaDesignSystem_775829.Badge" tone="{{p.tone}}">{{p.badge}}</x-import>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{p.menuOpen}}" hint-placeholder-val="{{ false }}">
+                      <div role="menu" aria-label="Move {{p.name}} to" onKeyDown="{{p.menuKey}}" class="mn-panel" style="padding: 4px; box-shadow: var(--shadow-pop)">
+                        <p class="mn-caption" style="margin: 0; padding: 6px 10px 4px">Move to</p>
+                        <sc-for list="{{p.targets}}" as="t" hint-placeholder-count="8">
+                          <button type="button" role="menuitemradio" aria-checked="{{t.current}}" class="mn-menu-item mn-focusable-inset" onClick="{{t.pick}}">{{t.title}}</button>
+                        </sc-for>
+                        <div role="separator" style="height: 1px; margin: 4px -4px; background: var(--hairline)"></div>
+                        <a href="#" role="menuitem" class="mn-menu-item mn-focusable-inset">Another rhythm, on their page</a>
+                      </div>
+                    </sc-if>
+                  </li>
+                </sc-for>
+                <sc-if value="{{col.hasMore}}" hint-placeholder-val="{{ false }}">
+                  <li style="display: flex; justify-content: center; padding-top: 4px">
+                    <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="ghost" size="small" type="button">{{col.moreLabel}}</x-import>
+                  </li>
+                </sc-if>
+              </ul>
+            </section>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<sc-if value="{{hasConfirm}}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; background: var(--scrim)">
+    <div role="dialog" aria-modal="true" aria-labelledby="ki-confirm-title" class="mn-panel" style="width: 440px; box-shadow: var(--shadow-pop)">
+      <div class="mn-panel-body" style="display: flex; flex-direction: column; gap: 8px">
+        <h2 id="ki-confirm-title" class="mn-section-title" style="margin: 0">Stop keeping in touch with {{confirmName}}?</h2>
+        <p class="mn-base mn-body" style="margin: 0">Today you keep in touch with {{confirmName}} {{confirmFrom}}. Monica stops suggesting a moment to reconnect. Last in touch and the life events you share stay as they are.</p>
+      </div>
+      <div class="mn-panel-footer" style="display: flex; justify-content: flex-end; gap: 8px">
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="secondary" type="button" on-click="{{cancelConfirm}}">Keep the rhythm</x-import>
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="primary" type="button" on-click="{{acceptConfirm}}">Stop keeping in touch</x-import>
+      </div>
+    </div>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      people: [
+        { id: 1, name: 'Creed Bratton', col: 'undecided', last: null },
+        { id: 2, name: 'Kevin Malone', col: 'undecided', last: 64 },
+        { id: 3, name: 'Meredith Palmer', col: 'undecided', last: 150 },
+        { id: 4, name: 'Toby Flenderson', col: 'undecided', last: 400 },
+        { id: 5, name: 'Gabe Lewis', col: 'undecided', last: 220 },
+        { id: 6, name: 'Nellie Bertram', col: 'undecided', last: 35 },
+        { id: 7, name: 'Todd Packer', col: 'dont', last: 700 },
+        { id: 8, name: 'Roy Anderson', col: 'dont', last: 1100 },
+        { id: 9, name: 'Jan Levinson', col: 'dont', last: 300 },
+        { id: 10, name: 'Jim Halpert', col: 'weekly', last: 7 },
+        { id: 11, name: 'Pam Beesly', col: 'weekly', last: 11 },
+        { id: 12, name: 'Dwight Schrute', col: 'weekly', last: 2 },
+        { id: 13, name: 'Andy Bernard', col: 'fortnightly', last: 20, snoozed: '14 December' },
+        { id: 14, name: 'Darryl Philbin', col: 'fortnightly', last: 3 },
+        { id: 15, name: 'Oscar Martinez', col: 'monthly', last: 44 },
+        { id: 16, name: 'Holly Flax', col: 'monthly', last: 16 },
+        { id: 17, name: 'Angela Martin', col: 'monthly', last: 4 },
+        { id: 18, name: 'Phyllis Vance', col: 'quarterly', last: 91 },
+        { id: 19, name: 'Stanley Hudson', col: 'quarterly', last: 30 },
+        { id: 20, name: 'Ryan Howard', col: 'half', last: 260 },
+        { id: 21, name: 'Kelly Kapoor', col: 'half', last: 25 },
+        { id: 22, name: 'David Wallace', col: 'yearly', last: 250 },
+        { id: 23, name: 'Karen Filippelli', col: 'yearly', last: 120 },
+        { id: 24, name: 'Erin Hannon', col: 'other', last: 6, days: 10 },
+        { id: 25, name: 'Charles Miner', col: 'other', last: 52, days: 45 }
+      ],
+      dragId: null, overCol: null, menuFor: null, confirm: null, previous: null, announcement: '', filter: ''
+    };
+  }
+
+  columns() {
+    return [
+      { id: 'undecided', title: 'Not decided yet', line: 'Nobody has chosen for them. Nothing is suggested.', extra: 133, accepts: true },
+      { id: 'dont', title: 'Don’t keep in touch', line: 'You chose not to be reminded about them.', accepts: true },
+      { id: 'weekly', title: 'Every week', days: 7, accepts: true },
+      { id: 'fortnightly', title: 'Every two weeks', days: 14, accepts: true },
+      { id: 'monthly', title: 'Every month', days: 30, accepts: true },
+      { id: 'quarterly', title: 'Every three months', days: 91, accepts: true },
+      { id: 'half', title: 'Every six months', days: 182, accepts: true },
+      { id: 'yearly', title: 'Every year', days: 365, accepts: true },
+      { id: 'other', title: 'Another rhythm', line: 'A number of days of your own, set on their page.', accepts: false }
+    ];
+  }
+
+  span(days) {
+    if (days === 1) return 'a day';
+    if (days < 14) return days + ' days';
+    if (days < 60) return Math.round(days / 7) + ' weeks';
+    if (days < 730) return Math.round(days / 30) + ' months';
+    return Math.round(days / 365) + ' years';
+  }
+
+  interval(p, col) {
+    if (col.id === 'other') return p.days;
+    return col.days;
+  }
+
+  describe(p, col) {
+    const last = p.last === null ? 'Never in touch' : (p.last === 0 ? 'In touch today' : 'Last in touch ' + this.span(p.last) + ' ago');
+    const every = this.interval(p, col);
+    if (!every) return { sub: last, hasBadge: false, rank: 0 };
+    if (p.snoozed) return { sub: last, hasBadge: true, tone: 'info', badge: 'Snoozed until ' + p.snoozed, rank: 5000 };
+    const left = every - (p.last === null ? every : p.last);
+    const sub = col.id === 'other' ? 'Every ' + p.days + ' days · ' + last.toLowerCase() : last;
+    if (left < 0) return { sub, hasBadge: true, tone: 'warning', badge: 'Overdue by ' + this.span(-left), rank: left };
+    if (left === 0) return { sub, hasBadge: true, tone: 'neutral', badge: 'Due today', rank: 0 };
+    return { sub, hasBadge: true, tone: 'info', badge: 'Next in ' + this.span(left), rank: left };
+  }
+
+  isRhythm(colId) {
+    return colId !== 'undecided' && colId !== 'dont';
+  }
+
+  move(id, to) {
+    const person = this.state.people.find((p) => p.id === id);
+    if (!person || person.col === to || to === 'other') {
+      this.setState({ dragId: null, overCol: null, menuFor: null });
+      return;
+    }
+    if (to === 'dont' && this.isRhythm(person.col)) {
+      this.setState({ confirm: { id, to }, dragId: null, overCol: null, menuFor: null });
+      return;
+    }
+    this.apply(id, to);
+  }
+
+  apply(id, to) {
+    const cols = this.columns();
+    const person = this.state.people.find((p) => p.id === id);
+    const target = cols.find((c) => c.id === to);
+    const moved = Object.assign({}, person, { col: to, snoozed: null });
+    const detail = this.describe(moved, target);
+    const sentence = this.isRhythm(to)
+      ? person.name + ': ' + target.title.toLowerCase() + '. ' + detail.badge + '.'
+      : person.name + ' moved to ' + target.title + '.';
+    this.setState({
+      people: this.state.people.map((p) => (p.id === id ? moved : p)),
+      previous: person, announcement: sentence, dragId: null, overCol: null, menuFor: null, confirm: null
+    });
+  }
+
+  renderVals() {
+    const cols = this.columns();
+    const s = this.state;
+    const filter = s.filter.trim().toLowerCase();
+    const dragged = s.people.find((p) => p.id === s.dragId);
+
+    const board = cols.map((col) => {
+      const members = s.people
+        .filter((p) => p.col === col.id && (filter === '' || p.name.toLowerCase().includes(filter)))
+        .map((p) => Object.assign({}, p, this.describe(p, col)))
+        .sort((a, b) => (col.id === 'undecided' || col.id === 'dont' ? a.name.localeCompare(b.name) : a.rank - b.rank));
+      const over = s.overCol === col.id && dragged && dragged.col !== col.id;
+      const total = members.length + (filter === '' && col.extra ? col.extra : 0);
+
+      return {
+        id: col.id, title: col.title, line: col.line || '', hasLine: !!col.line,
+        count: String(total),
+        hasMore: filter === '' && !!col.extra, moreLabel: 'Show ' + (col.extra || 0) + ' more',
+        refusing: !!(over && !col.accepts),
+        accepting: !!(over && col.accepts),
+        dropHint: dragged ? (this.isRhythm(col.id) ? 'Keep in touch with ' + dragged.name + ' ' + col.title.toLowerCase() : 'Move ' + dragged.name + ' here') : '',
+        frame: over ? (col.accepts ? 'border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink);' : 'border-style: dashed; border-color: var(--hairline-strong);') : '',
+        dragOver: (e) => {
+          if (col.accepts) e.preventDefault();
+          if (s.overCol !== col.id) this.setState({ overCol: col.id });
+        },
+        dragLeave: (e) => {
+          if (e.currentTarget.contains(e.relatedTarget)) return;
+          if (this.state.overCol === col.id) this.setState({ overCol: null });
+        },
+        drop: (e) => {
+          e.preventDefault();
+          if (col.accepts && this.state.dragId) this.move(this.state.dragId, col.id);
+        },
+        people: members.map((p) => ({
+          id: p.id, name: p.name, sub: p.sub, hasBadge: p.hasBadge, tone: p.tone || 'neutral', badge: p.badge || '',
+          lift: p.id === s.dragId ? 'opacity: 0.45;' : '',
+          menuOpen: s.menuFor === p.id,
+          dragStart: (e) => {
+            e.dataTransfer.setData('text/plain', String(p.id));
+            e.dataTransfer.effectAllowed = 'move';
+            this.setState({ dragId: p.id, menuFor: null });
+          },
+          dragEnd: () => this.setState({ dragId: null, overCol: null }),
+          toggleMenu: () => this.setState({ menuFor: s.menuFor === p.id ? null : p.id }),
+          menuKey: (e) => { if (e.key === 'Escape') this.setState({ menuFor: null }); },
+          targets: cols.filter((c) => c.accepts).map((c) => ({
+            title: c.title, current: c.id === p.col ? 'true' : 'false',
+            pick: () => this.move(p.id, c.id)
+          }))
+        }))
+      };
+    });
+
+    const confirmPerson = s.confirm ? s.people.find((p) => p.id === s.confirm.id) : null;
+    const confirmCol = confirmPerson ? cols.find((c) => c.id === confirmPerson.col) : null;
+
+    return {
+      cols: board,
+      n16: 16, n28: 28,
+      nav: [{ title: 'This vault', entries: [
+        { key: 'dashboard', label: 'Dashboard', icon: 'heart', url: '#' },
+        { key: 'keep-in-touch', label: 'Keep in touch', icon: 'calendar-repeat', url: '#', current: true },
+        { key: 'people', label: 'People', icon: 'people', url: '#', badge: 166 },
+        { key: 'groups', label: 'Groups', icon: 'family', url: '#' },
+        { key: 'reminders', label: 'Reminders', icon: 'reminder', url: '#' },
+        { key: 'knowledge', label: 'Knowledge', icon: 'journal', url: '#' },
+        { key: 'vault-settings', label: 'Vault settings', icon: 'vault', url: '#' }
+      ] }],
+      crumbs: [{ label: 'Family', url: '#' }, { label: 'Keep in touch' }],
+      hasAnnouncement: s.announcement !== '', noAnnouncement: s.announcement === '',
+      announcement: s.announcement,
+      undo: () => {
+        if (!s.previous) return;
+        this.setState({ people: s.people.map((p) => (p.id === s.previous.id ? s.previous : p)), previous: null, announcement: '' });
+      },
+      onFilter: (e) => this.setState({ filter: e.target.value }),
+      hasConfirm: !!confirmPerson,
+      confirmName: confirmPerson ? confirmPerson.name : '',
+      confirmFrom: confirmCol ? confirmCol.title.toLowerCase() : '',
+      cancelConfirm: () => this.setState({ confirm: null }),
+      acceptConfirm: () => this.apply(s.confirm.id, s.confirm.to)
+    };
+  }
+}
+</script>
+</body>
+</html>

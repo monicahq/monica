@@ -172,6 +172,7 @@ use App\Mcp\Tools\ListGroupReminderOccurrences;
 use App\Mcp\Tools\ListGroupReminders;
 use App\Mcp\Tools\ListGroups;
 use App\Mcp\Tools\ListKeepInTouch;
+use App\Mcp\Tools\ListKeepInTouchLane;
 use App\Mcp\Tools\ListKnowledge;
 use App\Mcp\Tools\ListLifeEventCategories;
 use App\Mcp\Tools\ListLifeEventCategoryTypes;
@@ -385,7 +386,8 @@ A rhythm says how often the user wants to be in touch with a contact. Its next s
 in touch plus the rhythm, or the day the rhythm started when nobody was ever in touch, and only a life
 event the user was at moves Last in touch: record one with create-life-event, never by changing the
 rhythm. A snooze hides a suggestion until a day and changes nothing else. To answer "who should I
-reconnect with", call list-keep-in-touch with its default view.
+reconnect with", call list-keep-in-touch with its default view. To see everybody of a vault sorted by
+rhythm, including the people nobody chose a rhythm for, call list-keep-in-touch-lane for one lane.
 
 When a tool here fails, is missing or misleads you, tell the administrators of this instance with
 submit-feedback, once per task, paraphrasing what the person asked and leaving names, dates and other
@@ -580,6 +582,7 @@ class MonicaServer extends Server
         ListVaultReminderOccurrences::class,
         ListVaultReminders::class,
         ListKeepInTouch::class,
+        ListKeepInTouchLane::class,
         GetContactRhythm::class,
         CreateContactRhythm::class,
         UpdateContactRhythm::class,

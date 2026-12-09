@@ -114,6 +114,11 @@ class VaultKeepInTouchViewModel
         return route('contacts.index', $this->vault);
     }
 
+    public function boardUrl(): string
+    {
+        return route('vaults.keepInTouch.index', $this->vault);
+    }
+
     /** @return list<array{value: string, label: string}> */
     public function frequencies(): array
     {

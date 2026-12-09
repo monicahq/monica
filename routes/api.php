@@ -84,6 +84,7 @@ use App\Http\Controllers\Api\GroupReminderController;
 use App\Http\Controllers\Api\GroupReminderOccurrenceAnswerController;
 use App\Http\Controllers\Api\GroupReminderOccurrenceController;
 use App\Http\Controllers\Api\GroupRestorationController;
+use App\Http\Controllers\Api\KeepInTouchLaneController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeFolderController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeListColumnController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeListController;
@@ -558,6 +559,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('vaults/{vault}/contacts/{contact}/sections/{section}', [ContactSectionController::class, 'update'])->name('contacts.sections.update');
 
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/keep-in-touch', [VaultKeepInTouchController::class, 'index'])->name('keepInTouch');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/keep-in-touch/lanes/{lane}', [KeepInTouchLaneController::class, 'show'])->where('lane', '[a-z_]+')->name('keepInTouch.lanes.show');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'show'])->name('contacts.rhythm.show');
         Route::post('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'create'])->name('contacts.rhythm.create');
         Route::put('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'update'])->name('contacts.rhythm.update');
