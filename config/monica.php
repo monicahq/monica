@@ -151,9 +151,9 @@ return [
     |
     */
 
-    'terms_url' => env('MONICA_TERMS_URL', 'https://monicahq.com/terms'),
+    'terms_url' => env('MONICA_TERMS_URL', 'https://monicahq.com/en/terms'),
 
-    'privacy_url' => env('MONICA_PRIVACY_URL', 'https://monicahq.com/privacy'),
+    'privacy_url' => env('MONICA_PRIVACY_URL', 'https://monicahq.com/en/privacy'),
 
     /*
     |--------------------------------------------------------------------------
