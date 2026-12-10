@@ -66,6 +66,17 @@ class CompleteIntegrationCallTest extends TestCase
         $this->assertDatabaseHas('integration_calls', ['id' => $elsewhere->id, 'vault_id' => null, 'vault_name' => null]);
     }
 
+    #[Test]
+    public function it_names_the_vault_a_request_reached_through_its_readable_address(): void
+    {
+        $jim = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $jim->account_id, 'name' => 'Dunder Mifflin']);
+
+        $reached = $this->completed($jim, 200, $vault->slug);
+
+        $this->assertDatabaseHas('integration_calls', ['id' => $reached->id, 'vault_id' => $vault->id, 'vault_name' => 'Dunder Mifflin']);
+    }
+
     private function completed(User $user, int $status, string $vault): IntegrationCall
     {
         $call = IntegrationCall::factory()->overRest()->interrupted()->create([

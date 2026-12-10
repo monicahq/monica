@@ -62,6 +62,6 @@ class CompleteIntegrationCall
             return null;
         }
 
-        return Vault::query()->where('account_id', $this->call->account_id)->where('uuid', $this->vault)->first(['id', 'name']);
+        return Vault::query()->where('account_id', $this->call->account_id)->addressedBy($this->vault)->first(['id', 'name']);
     }
 }

@@ -26,7 +26,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
 use Laravel\Mcp\Server\Registrar;
 use Laravel\Passport\Client;
 use PHPUnit\Framework\Attributes\Test;
@@ -171,7 +170,7 @@ class RecordApiCallTest extends TestCase
     public function it_refuses_the_request_when_its_entry_cannot_be_written(): void
     {
         Exceptions::fake();
-        Schema::drop('integration_calls');
+        IntegrationCall::creating(fn (): never => throw new RuntimeException('The database went to Sandals'));
 
         $this->withToken($this->key)
             ->putJson("/api/v1/vaults/{$this->vault->uuid}", ['name' => 'Schrute Farms'])
