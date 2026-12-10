@@ -597,6 +597,10 @@ class ApiDocsReturnFieldsTest extends TestCase
                 'shows_vault_list' => false,
             ])),
 
+            'me-preferences-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/preferences', [
+                'time_format' => '12',
+            ])),
+
             'me-contact-list-view-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/contact-list-view', [
                 'grouping' => 'favourites',
                 'sort' => 'last-spoke',
@@ -1070,6 +1074,10 @@ class ApiDocsReturnFieldsTest extends TestCase
 
                 return $this->json('GET', '/api/v1/countries');
             }),
+
+            'languages-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/languages')),
+
+            'timezones-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/timezones')),
 
             'fields-position-update' => $this->asSomebody(function (User $user): TestResponse {
                 [$template, , $row] = $this->aPlacement($user);

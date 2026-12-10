@@ -91,6 +91,7 @@ use App\Http\Controllers\Api\Knowledge\KnowledgeListController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeListItemController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeNoteController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeSearchController;
+use App\Http\Controllers\Api\LanguageController;
 use App\Http\Controllers\Api\LifeEventCategoryActivationController;
 use App\Http\Controllers\Api\LifeEventCategoryController;
 use App\Http\Controllers\Api\LifeEventCategoryPositionController;
@@ -111,6 +112,7 @@ use App\Http\Controllers\Api\MeController;
 use App\Http\Controllers\Api\MeEmailController;
 use App\Http\Controllers\Api\MeFullAccessOfferController;
 use App\Http\Controllers\Api\MePhotoController;
+use App\Http\Controllers\Api\MePreferencesController;
 use App\Http\Controllers\Api\MeTimezoneController;
 use App\Http\Controllers\Api\MeVaultListController;
 use App\Http\Controllers\Api\MeWelcomeController;
@@ -174,6 +176,7 @@ use App\Http\Controllers\Api\TemplateChangePreviewController;
 use App\Http\Controllers\Api\TemplateController;
 use App\Http\Controllers\Api\TemplateDuplicateController;
 use App\Http\Controllers\Api\TemplatePositionController;
+use App\Http\Controllers\Api\TimezoneController;
 use App\Http\Controllers\Api\TrashController;
 use App\Http\Controllers\Api\TrashItemController;
 use App\Http\Controllers\Api\TrashRestorationController;
@@ -199,6 +202,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
 
         Route::match(['GET', 'QUERY'], 'me', [MeController::class, 'show'])->name('me');
         Route::put('me', [MeController::class, 'update'])->name('me.update');
+        Route::put('me/preferences', [MePreferencesController::class, 'update'])->name('me.preferences.update');
         Route::put('me/timezone', [MeTimezoneController::class, 'update'])->name('me.timezone.update');
         Route::put('me/vault-list', [MeVaultListController::class, 'update'])->name('me.vaultList.update');
         Route::put('me/contact-list-view', [MeContactListViewController::class, 'update'])->name('me.contactListView.update');
@@ -401,6 +405,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('relationship-types/{relationshipType}/position', [RelationshipTypePositionController::class, 'update'])->where('relationshipType', '[0-9a-fA-F-]{36}')->name('relationshipTypes.position.update');
 
         Route::match(['GET', 'QUERY'], 'countries', [CountryController::class, 'index'])->name('countries');
+        Route::match(['GET', 'QUERY'], 'languages', [LanguageController::class, 'index'])->name('languages');
+        Route::match(['GET', 'QUERY'], 'timezones', [TimezoneController::class, 'index'])->name('timezones');
         Route::match(['GET', 'QUERY'], 'value-lists', [ValueListController::class, 'index'])->name('valueLists');
         Route::post('value-lists', [ValueListController::class, 'create'])->name('valueLists.create');
         Route::put('value-lists/{valueList}', [ValueListController::class, 'update'])->where('valueList', '[1-9][0-9]*')->name('valueLists.update');

@@ -31,7 +31,7 @@ class UpdatePreferences
 
     public function __construct(
         private readonly User $user,
-        private readonly string $locale,
+        private readonly ?string $locale,
         private readonly TimeFormatEnum $timeFormat,
         private readonly ?DateFormatEnum $dateFormat = null,
         private readonly ?NumberFormatEnum $numberFormat = null,
@@ -55,7 +55,7 @@ class UpdatePreferences
     {
         (new RebuildOrderingKeys(
             account: $this->user->account,
-            locale: $this->locale,
+            locale: $this->locale ?? (string) config('app.locale'),
         ))->execute();
     }
 
