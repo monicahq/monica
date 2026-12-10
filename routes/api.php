@@ -84,6 +84,7 @@ use App\Http\Controllers\Api\GroupReminderController;
 use App\Http\Controllers\Api\GroupReminderOccurrenceAnswerController;
 use App\Http\Controllers\Api\GroupReminderOccurrenceController;
 use App\Http\Controllers\Api\GroupRestorationController;
+use App\Http\Controllers\Api\IntegrationCallController;
 use App\Http\Controllers\Api\KeepInTouchLaneController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeFolderController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeListColumnController;
@@ -197,7 +198,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::post('register', [RegistrationController::class, 'store'])->middleware(['registration', 'throttle:6,1'])->name('register');
     Route::post('login', [LoginController::class, 'store'])->middleware('throttle:6,1')->name('login');
 
-    Route::middleware(['auth:sanctum,api', 'api.token', 'query.body'])->group(function (): void {
+    Route::middleware(['auth:sanctum,api', 'api.token', 'query.body', 'api.record'])->group(function (): void {
         Route::delete('logout', [LoginController::class, 'destroy'])->name('logout');
 
         Route::match(['GET', 'QUERY'], 'me', [MeController::class, 'show'])->name('me');
@@ -296,6 +297,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'logs', [LogController::class, 'index'])->name('logs');
         Route::match(['GET', 'QUERY'], 'logs/{log}', [LogController::class, 'show'])->where('log', '[1-9][0-9]*')->name('logs.show');
 
+        Route::match(['GET', 'QUERY'], 'integration-calls', [IntegrationCallController::class, 'index'])->name('integrationCalls');
+        Route::match(['GET', 'QUERY'], 'integration-calls/{integrationCall}', [IntegrationCallController::class, 'show'])->whereUuid('integrationCall')->name('integrationCalls.show');
         Route::match(['GET', 'QUERY'], 'mcp-calls', [McpCallController::class, 'index'])->middleware('flag:mcp-server')->name('mcpCalls');
         Route::match(['GET', 'QUERY'], 'mcp-calls/{mcpCall}', [McpCallController::class, 'show'])->middleware('flag:mcp-server')->where('mcpCall', '[0-9a-fA-F-]{36}')->name('mcpCalls.show');
 

@@ -227,7 +227,7 @@ Telegram needs the `laravel-notification-channels/telegram` package and text mes
 | `MONICA_API_DEFAULT_ITEMS_PER_PAGE` | `25` | How many items one page of an API list holds when the caller asks for nothing. | Yes |
 | `MONICA_API_MAXIMUM_ITEMS_PER_PAGE` | `100` | The largest page a caller may ask for. | Yes |
 | `MONICA_API_DEFAULT_CONTACT_SUMMARIES_PER_PAGE`, `MONICA_API_MAXIMUM_CONTACT_SUMMARIES_PER_PAGE` | `100`, `500` | The same two numbers for the list of contact summaries. | No |
-| `MONICA_MCP_CALL_RETENTION_IN_DAYS` | `90` | How long the history of what AI assistants did is kept. | No |
+| `MONICA_INTEGRATION_CALL_RETENTION_IN_DAYS` | `90` | How many days the integration activity is kept: every request API keys, connected apps and AI assistants made. The older `MONICA_MCP_CALL_RETENTION_IN_DAYS` is still read when this one is not set. | No |
 | `LARAVELSABRE_ENABLED` | `true` | Whether phones and other apps may synchronise over CardDAV and CalDAV. | No |
 | `MONICA_MINIMUM_ANDROID_VERSION`, `MONICA_MINIMUM_IOS_VERSION` | None | The oldest version of each mobile app the instance accepts, such as `1.2.0`. Empty accepts every version. | No |
 

@@ -83,6 +83,7 @@ use App\Http\Controllers\App\Settings\Account\RelationshipTypes\RelationshipCate
 use App\Http\Controllers\App\Settings\Account\RelationshipTypes\RelationshipTypeController;
 use App\Http\Controllers\App\Settings\Account\RelationshipTypes\RelationshipTypePositionController;
 use App\Http\Controllers\App\Settings\Account\Security\ApiKeyController;
+use App\Http\Controllers\App\Settings\Account\Security\IntegrationCallController;
 use App\Http\Controllers\App\Settings\Account\Security\McpCallController;
 use App\Http\Controllers\App\Settings\Account\Security\OAuthConnectionController;
 use App\Http\Controllers\App\Settings\Account\Security\OtherSessionController;
@@ -969,7 +970,8 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
 
     Route::get('settings/account/security', [SecurityController::class, 'index'])->name('settings.security.index');
     Route::delete('settings/account/security/other-sessions', [OtherSessionController::class, 'destroy'])->name('settings.otherSessions.destroy');
-    Route::get('settings/account/security/mcp-history', [McpCallController::class, 'index'])->middleware(['flag:mcp-server'])->name('settings.mcpCalls.index');
+    Route::get('settings/account/security/integration-activity', [IntegrationCallController::class, 'index'])->name('settings.integrationCalls.index');
+    Route::get('settings/account/security/mcp-history', [McpCallController::class, 'index'])->name('settings.mcpCalls.index');
 
     /*
      * Everything that decides how somebody signs in, or hands out access outliving the session.

@@ -270,15 +270,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | MCP history
+    | Integration activity
     |--------------------------------------------------------------------------
     |
-    | Every call an assistant makes to a tool is kept this many days, then
-    | removed by the daily prune. The history screen states the figure.
+    | Every request an API key, a connected app or an assistant makes is kept
+    | this many days, then removed by the daily prune. The activity screen
+    | states the figure. The MCP variable is still read when it is the only
+    | one set, since it is what the history was configured with before.
     |
     */
 
-    'mcp_call_retention_in_days' => env('MONICA_MCP_CALL_RETENTION_IN_DAYS', 90),
+    'integration_call_retention_in_days' => env('MONICA_INTEGRATION_CALL_RETENTION_IN_DAYS', env('MONICA_MCP_CALL_RETENTION_IN_DAYS', 90)),
 
     /*
     |--------------------------------------------------------------------------

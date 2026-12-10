@@ -109,8 +109,6 @@
       @include('app.settings.account.security._connected-apps', ['viewModel' => $viewModel])
     </x-panel>
 
-    @if ($viewModel->mcpIsOn())
-      <x-link :href="route('settings.mcpCalls.index')">{{ __('See every call assistants made') }}</x-link>
-    @endif
+    <x-link :href="route('settings.integrationCalls.index')">{{ __('View integration activity') }}</x-link>
   </x-page-section>
 </x-settings.page>

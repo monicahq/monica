@@ -57,6 +57,7 @@ use App\Models\Group;
 use App\Models\GroupFile;
 use App\Models\GroupMember;
 use App\Models\GroupNote;
+use App\Models\IntegrationCall;
 use App\Models\KnowledgeFolder;
 use App\Models\KnowledgeList;
 use App\Models\KnowledgeListCell;
@@ -68,7 +69,6 @@ use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
 use App\Models\Location;
 use App\Models\Log;
-use App\Models\McpCall;
 use App\Models\Notification;
 use App\Models\NotificationChannel;
 use App\Models\NotificationPreference;
@@ -689,6 +689,29 @@ class ApiDocsReturnFieldsTest extends TestCase
                 $call = $this->anMcpCall($user);
 
                 return $this->json('GET', "/api/v1/mcp-calls/{$call->uuid}");
+            }),
+
+            'integration-calls-index' => $this->asSomebody(function (User $user): TestResponse {
+                $this->anMcpCall($user);
+                IntegrationCall::factory()->overOAuth()->overRest()->create(['account_id' => $user->account_id, 'user_id' => $user->id, 'http_status' => 200]);
+
+                return $this->json('GET', '/api/v1/integration-calls');
+            }),
+
+            'integration-calls-show' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $call = IntegrationCall::factory()->invalidParameters()->overOAuth()->overRest()->create([
+                    'account_id' => $user->account_id,
+                    'user_id' => $user->id,
+                    'http_status' => 422,
+                    'vault_id' => $vault->id,
+                    'subject_type' => $vault->getMorphClass(),
+                    'subject_id' => $vault->id,
+                    'parameters' => '{"vault":"0f7e2c1a-6b3d-4e59-8a21-5c9d3b7e1f60"}',
+                ]);
+                Log::factory()->create(['account_id' => $user->account_id, 'user_id' => $user->id, 'integration_call_id' => $call->id]);
+
+                return $this->json('GET', "/api/v1/integration-calls/{$call->uuid}");
             }),
 
             'emails-sent-index' => $this->asSomebody(function (User $user): TestResponse {
@@ -3678,18 +3701,17 @@ class ApiDocsReturnFieldsTest extends TestCase
         ]);
     }
 
-    private function anMcpCall(User $user): McpCall
+    private function anMcpCall(User $user): IntegrationCall
     {
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $contact = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
 
-        return McpCall::factory()->invalidParameters()->create([
+        return IntegrationCall::factory()->invalidParameters()->create([
             'account_id' => $user->account_id,
             'user_id' => $user->id,
             'vault_id' => $vault->id,
             'subject_type' => $contact->getMorphClass(),
             'subject_id' => $contact->id,
-            'response' => '{"content":[],"isError":true}',
         ]);
     }
 

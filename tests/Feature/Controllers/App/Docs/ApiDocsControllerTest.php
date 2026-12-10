@@ -60,7 +60,7 @@ class ApiDocsControllerTest extends TestCase
             new ApiDocsViewModel()->sections(),
         );
 
-        $this->assertCount(384, $ids);
+        $this->assertCount(386, $ids);
 
         $this->get(route('docs.api.show', ['section' => 'knowledge-folders-index']))
             ->assertSee('Knowledge folders')
@@ -73,6 +73,7 @@ class ApiDocsControllerTest extends TestCase
             ->assertSee('What’s new')
             ->assertSee('Agent feedback')
             ->assertSee('Trash')
+            ->assertSee('Integration activity')
             ->assertSee('Record statistics')
             ->assertSee('Keep in touch');
 
@@ -133,6 +134,6 @@ class ApiDocsControllerTest extends TestCase
         $response->assertSee(route('docs.api.changelog.index'), escape: false);
         $response->assertSee('Read the changelog');
         $response->assertSee(route('support.requests.new'), escape: false);
-        $response->assertSee('datetime="2026-12-09"', escape: false);
+        $response->assertSee('datetime="2026-12-10"', escape: false);
     }
 }

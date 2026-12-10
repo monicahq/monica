@@ -21,6 +21,7 @@ use App\Http\Middleware\EnsureUserIsAdministrator;
 use App\Http\Middleware\InsertServerGenerationTime;
 use App\Http\Middleware\MarkPageSearchable;
 use App\Http\Middleware\MergeQueryRequestBody;
+use App\Http\Middleware\RecordApiCall;
 use App\Http\Middleware\SetApiLocale;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\TrackOAuthConnections;
@@ -30,6 +31,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Monicahq\Cloudflare\Http\Middleware\TrustProxies as CloudflareTrustProxies;
 use Sentry\Laravel\Integration as SentryIntegration;
@@ -66,6 +68,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'active' => EnsureUserIsActive::class,
             'administration' => EnsureKeyCanAdminister::class,
             'administrator' => EnsureUserIsAdministrator::class,
+            'api.record' => RecordApiCall::class,
             'api.token' => EnsureApiTokenIsAccepted::class,
             'flag' => EnsureFlagIsOn::class,
             'magic.link' => EnsureMagicLinkIsEnabled::class,
@@ -87,6 +90,9 @@ return Application::configure(basePath: dirname(__DIR__))
             SubstituteBindings::class,
             AuthenticateSession::class,
         ]);
+
+        // Ahead of the rate limit, so a request it turns away is still recorded for its account.
+        $middleware->prependToPriorityList(ThrottleRequests::class, RecordApiCall::class);
 
         $middleware->api(remove: [
             SubstituteBindings::class,

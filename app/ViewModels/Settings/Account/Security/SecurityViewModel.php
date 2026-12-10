@@ -110,7 +110,7 @@ class SecurityViewModel
         return $this->user->isAdministrator();
     }
 
-    /** @return array<int, array{id: int, name: string, createdAt: string, lastUsedAt: ?string, reachesSensitiveFields: bool, administers: bool}> */
+    /** @return array<int, array{id: int, name: string, createdAt: string, lastUsedAt: ?string, reachesSensitiveFields: bool, administers: bool, activityUrl: string}> */
     public function apiKeys(): array
     {
         return $this->user->tokens()
@@ -124,11 +124,12 @@ class SecurityViewModel
                 'lastUsedAt' => $apiKey->last_used_at?->diffForHumans(),
                 'reachesSensitiveFields' => in_array(ApiKeyScopeEnum::SensitiveFields->value, $apiKey->abilities ?? [], true),
                 'administers' => in_array(ApiKeyScopeEnum::Administration->value, $apiKey->abilities ?? [], true),
+                'activityUrl' => route('settings.integrationCalls.index', ['connection' => "api_key:{$apiKey->id}"]),
             ])
             ->all();
     }
 
-    /** @return list<array{id: int, name: string, client: string, permissions: list<string>, description: string}> */
+    /** @return list<array{id: int, name: string, client: string, permissions: list<string>, description: string, activityUrl: string}> */
     public function connections(): array
     {
         return $this->user->oauthConnections()
@@ -158,6 +159,9 @@ class SecurityViewModel
                     'client' => $connection->client->name,
                     'permissions' => $permissions,
                     'description' => $description,
+                    'activityUrl' => route('settings.integrationCalls.index', [
+                        'connection' => $connection->access_token_id === null ? "oauth_client:{$connection->client_id}" : "oauth_connection:{$connection->id}",
+                    ]),
                 ];
             })
             ->values()

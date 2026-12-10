@@ -32,7 +32,7 @@ class LogsViewModel
     public function logs(): CursorPaginator
     {
         return $this->logs ??= $this->user->account->logs()
-            ->with('user')
+            ->with(['user', 'integrationCall:id,uuid'])
             ->latest()
             ->cursorPaginate(self::PER_PAGE);
     }
