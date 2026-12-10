@@ -36,5 +36,17 @@ return [
                 ['field' => 'parameters, response, response_truncated, error.message', 'change' => 'Changed', 'endpoints' => ['GET /mcp-calls', 'GET /mcp-calls/{mcpCall}']],
             ],
         ],
+        [
+            'id' => 'knowledge-note-body-kept-as-written',
+            'kind' => 'Changed',
+            'group' => 'Knowledge notes',
+            'title' => 'A note body is kept as written',
+            'summary' => 'body is no longer trimmed when a note is created or updated: leading indentation and trailing blank lines are stored and returned as sent. A body holding only whitespace is still stored as null. title is still trimmed.',
+            'why' => 'A note is Markdown, where an indented first line or a closing newline is part of the text, so a client could not read back what it wrote.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'body', 'change' => 'Changed', 'endpoints' => ['POST /vaults/{vault}/knowledge/notes', 'PUT /vaults/{vault}/knowledge/notes/{note}']],
+            ],
+        ],
     ],
 ];

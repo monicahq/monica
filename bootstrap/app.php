@@ -51,6 +51,11 @@ return Application::configure(basePath: dirname(__DIR__))
             subdomains: false,
         );
         $middleware->throttleApi();
+        // A note is Markdown, where an indented first line or a closing newline is part of the text.
+        $middleware->trimStrings(except: [
+            fn (Request $request): bool => in_array($request->method(), ['POST', 'PUT'], true)
+                && preg_match('#^(api/v1/)?vaults/[^/]+/knowledge/notes(/[^/]+)?$#', $request->path()) === 1,
+        ]);
         $middleware->preventRequestForgery(except: [
             'stripe/*',
             'telegram/webhook',

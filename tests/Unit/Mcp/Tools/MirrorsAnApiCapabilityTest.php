@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Mcp\Tools;
 
 use App\Mcp\Servers\MonicaServer;
+use App\Mcp\Tools\CreateKnowledgeNote;
 use App\Mcp\Tools\CreateLocation;
 use App\Mcp\Tools\CreatePossessionMaintenanceRecord;
 use App\Mcp\Tools\GetEntity;
@@ -20,6 +21,7 @@ use App\Mcp\Tools\UpdateLocation;
 use App\Mcp\Tools\UpdateValueList;
 use App\Mcp\Tools\UpdateValueListItem;
 use App\Models\Entity;
+use App\Models\KnowledgeNote;
 use App\Models\Location;
 use App\Models\Log;
 use App\Models\Possession;
@@ -198,5 +200,22 @@ class MirrorsAnApiCapabilityTest extends TestCase
             'name' => 'Warehouse',
             'address' => null,
         ]);
+    }
+
+    #[Test]
+    public function it_passes_the_text_of_a_note_on_as_written(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        MonicaServer::actingAs($user)->tool(CreateKnowledgeNote::class, [
+            'vault' => $vault->uuid,
+            'title' => 'Dundies',
+            'body' => "    Best dressed\n",
+        ])->assertOk()->assertHasNoErrors();
+
+        $this->assertEquals("    Best dressed\n", KnowledgeNote::query()->sole()->body);
     }
 }
