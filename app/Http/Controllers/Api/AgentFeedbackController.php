@@ -48,7 +48,7 @@ class AgentFeedbackController extends Controller
         ]);
 
         $token = $request->user()->currentAccessToken();
-        $connectionName = request()->attributes->get('mcp_connection_name') ?? ($token instanceof PersonalAccessToken ? $token->name : null);
+        $connectionName = request()->attributes->get('integration_connection')->name ?? ($token instanceof PersonalAccessToken ? $token->name : null);
 
         $report = new SubmitAgentFeedback(
             user: $request->user(),

@@ -23,6 +23,7 @@ use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\Group;
+use App\Models\IntegrationCall;
 use App\Models\KnowledgeFolder;
 use App\Models\KnowledgeList;
 use App\Models\KnowledgeNote;
@@ -75,6 +76,7 @@ class RollBackAccountImport
                 return false;
             }
 
+            $this->eraseTheLabelsOfTheRecords();
             $this->removeWhatWentIntoMe();
             $this->removeTheRecords();
             $this->removeTheOwnTypes();
@@ -118,6 +120,19 @@ class RollBackAccountImport
         foreach (Vault::query()->whereKey($this->import->vaultIds())->get() as $vault) {
             DetectDuplicateContacts::dispatch($vault)->onQueue('low');
         }
+    }
+
+    private function eraseTheLabelsOfTheRecords(): void
+    {
+        IntegrationCall::query()
+            ->where('account_id', $this->import->account_id)
+            ->whereNotNull('subject_label')
+            ->whereExists(fn ($query) => $query->select(DB::raw(1))
+                ->from('account_import_items')
+                ->where('account_import_id', $this->import->id)
+                ->whereColumn('account_import_items.record_type', 'integration_calls.subject_type')
+                ->whereColumn('account_import_items.record_id', 'integration_calls.subject_id'))
+            ->update(['subject_label' => null]);
     }
 
     private function removeWhatWentIntoMe(): void
@@ -228,6 +243,10 @@ class RollBackAccountImport
 
             $class::withdrawFromSearch($class::withTrashed()->where('vault_id', $vault->id));
         }
+
+        IntegrationCall::query()
+            ->where('vault_id', $vault->id)
+            ->update(['vault_name' => null, 'subject_label' => null]);
 
         $vault->forceDelete();
     }

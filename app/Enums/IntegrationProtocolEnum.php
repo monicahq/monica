@@ -12,16 +12,18 @@ namespace App\Enums;
 use App\Contracts\Translatable;
 use Override;
 
-enum McpConnectionTypeEnum: string implements Translatable
+enum IntegrationProtocolEnum: string implements Translatable
 {
-    case ApiKey = 'api_key';
-    case OauthClient = 'oauth_client';
+    case Mcp = 'mcp';
+    case Rest = 'rest';
+    case Dav = 'dav';
 
     public function label(): string
     {
         return match ($this) {
-            self::ApiKey => 'API key',
-            self::OauthClient => 'Connected assistant',
+            self::Mcp => 'MCP',
+            self::Rest => 'REST API',
+            self::Dav => 'CardDAV',
         };
     }
 

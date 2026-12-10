@@ -37,9 +37,9 @@ $read = [
         'error' => null,
         'json_rpc_id' => '7',
         'ip_address' => '192.168.1.24',
-        'parameters' => '{"vault":"dunder-mifflin","contact":"dwight-schrute"}',
+        'parameters' => '{"vault":"0f7e2c1a-6b3d-4e59-8a21-5c9d3b7e1f60","contact":"3e8b1d27-5c4a-4f96-b2e0-7a1c9d5f3b48"}',
         'parameters_truncated' => false,
-        'response' => '{"content":[{"type":"text","text":"{\"name\":\"Dwight Schrute\"}"}],"isError":false}',
+        'response' => null,
         'response_truncated' => false,
     ],
     'links' => [
@@ -71,13 +71,13 @@ $invalid = [
         'result' => 'invalid_parameters',
         'error' => [
             'code' => -32602,
-            'message' => 'The happened on field must match the format Y-m-d.',
+            'message' => 'happened_on',
         ],
         'json_rpc_id' => '8',
         'ip_address' => '192.168.1.24',
-        'parameters' => '{"vault":"dunder-mifflin","life_event":"7c2e9a14-3b5d-4f61-8e27-9d1a4c6b2f85","happened_on":"31/02/1978"}',
+        'parameters' => '{"vault":"0f7e2c1a-6b3d-4e59-8a21-5c9d3b7e1f60","life_event":"7c2e9a14-3b5d-4f61-8e27-9d1a4c6b2f85"}',
         'parameters_truncated' => false,
-        'response' => '{"content":[{"type":"text","text":"The happened on field must match the format Y-m-d."}],"isError":true}',
+        'response' => null,
         'response_truncated' => false,
     ],
     'links' => [
@@ -90,7 +90,7 @@ $callAttributes = [
     ['name' => 'duration_in_milliseconds', 'type' => 'integer', 'description' => 'How long the tool took, or null while the call is interrupted.'],
     ['name' => 'connection', 'type' => 'object', 'description' => 'What the assistant connected with.'],
     ['name' => 'connection.type', 'type' => 'string', 'description' => 'api_key for an API key, oauth_client for an assistant connected through OAuth.'],
-    ['name' => 'connection.id', 'type' => 'string', 'description' => 'The id of the key or of the OAuth client. It stays after the key is revoked or the assistant disconnected.'],
+    ['name' => 'connection.id', 'type' => 'string', 'description' => 'The id of the key, or the id of the OAuth client for an assistant. It stays after the key is revoked or the assistant disconnected.'],
     ['name' => 'connection.name', 'type' => 'string', 'description' => 'The name the connection had when the call was made. It is the name you or the assistant chose, not a verified identity of whoever made the assistant.'],
     ['name' => 'tool', 'type' => 'string', 'description' => 'The name of the tool, as the assistant sent it, such as get-contact.'],
     ['name' => 'operation', 'type' => 'string', 'description' => 'read, create, update or delete, taken from the API endpoint the tool mirrors. Null for a tool that does not exist.'],
@@ -103,18 +103,18 @@ $callAttributes = [
     ['name' => 'result', 'type' => 'string', 'description' => 'succeeded, refused, invalid_parameters, error or interrupted. It is read from what the tool answered, never from the HTTP status, which is 200 for a failed tool call too. A call that started and never finished stays interrupted.'],
     ['name' => 'error', 'type' => 'object', 'description' => 'Why the call did not succeed, or null when it did.'],
     ['name' => 'error.code', 'type' => 'integer', 'description' => 'The JSON-RPC code: -32602 when the parameters or the record were refused, -32603 for anything else.'],
-    ['name' => 'error.message', 'type' => 'string', 'description' => 'The reason sent to the assistant, word for word.'],
+    ['name' => 'error.message', 'type' => 'string', 'description' => 'The names of the fields the call refused, separated by commas, or null. Neither the values nor the sentences sent to the assistant are kept.'],
     ['name' => 'json_rpc_id', 'type' => 'string', 'description' => 'The id the assistant gave the request, as a string.'],
     ['name' => 'ip_address', 'type' => 'string', 'description' => 'The address the request came from, up to 45 characters.'],
-    ['name' => 'parameters', 'type' => 'string', 'description' => 'The parameters the assistant sent, as JSON, with secrets and the values of sensitive fields masked before they were stored.'],
+    ['name' => 'parameters', 'type' => 'string', 'description' => 'The identifiers of the records the call named and its paging, as JSON, or null when it named none. Every other parameter is left out before anything is stored, so no text the assistant sent is kept.'],
     ['name' => 'parameters_truncated', 'type' => 'boolean', 'description' => 'Whether the parameters were longer than 16 384 bytes and only their beginning was kept, in which case parameters is not valid JSON.'],
-    ['name' => 'response', 'type' => 'string', 'description' => 'The response the assistant received, as JSON, masked the same way, or null when the call ended in a JSON-RPC error.'],
-    ['name' => 'response_truncated', 'type' => 'boolean', 'description' => 'Whether the response was cut the same way.'],
+    ['name' => 'response', 'type' => 'string', 'description' => 'Always null. What a tool answers is never kept. The field stays so that an existing integration keeps working.'],
+    ['name' => 'response_truncated', 'type' => 'boolean', 'description' => 'Always false.'],
 ];
 
 return [
     'name' => 'MCP history',
-    'description' => 'Every call an assistant made to a tool of the MCP server on your account, including reads, refusals and failures, kept apart from the account log.',
+    'description' => 'Every call an assistant made to a tool of the MCP server on your account, including reads, refusals and failures, kept apart from the account log. The integration activity holds the same calls beside the requests made to the REST API.',
     'sections' => [
         [
             'id' => 'mcp-calls-index',

@@ -30,6 +30,7 @@ class LogResource extends JsonResource
                 'parameters' => $this->parameters,
                 'description' => $this->description,
                 'source' => $this->source->value,
+                'integration_call' => $this->integrationCall?->uuid,
                 'ip_address' => $this->ip_address,
                 'created_at' => $this->created_at->timestamp,
             ],

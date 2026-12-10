@@ -41,6 +41,11 @@ use Override;
  * protected `$changes` for dirty tracking, so `$this->changes` is not the
  * column. Reach for it with `$this->getAttribute('changes')`.
  *
+ * An action an external request caused points at that request's integration
+ * call, so one can be read from the other. The link is the only thing that can
+ * change on a row: it is emptied by the database when the call is pruned, and
+ * the entry stays.
+ *
  * @property int $id
  * @property int $account_id
  * @property int|null $vault_id
@@ -53,11 +58,13 @@ use Override;
  * @property array<string, mixed>|null $changes
  * @property LogSourceEnum $source
  * @property string|null $source_detail
+ * @property int|null $integration_call_id
  * @property string|null $ip_address
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property-read User|null $user
  * @property-read Vault|null $vault
+ * @property-read IntegrationCall|null $integrationCall
  * @property-read Model|null $loggable
  * @property-read string $author
  * @property-read string $description
@@ -74,6 +81,7 @@ use Override;
     'changes',
     'source',
     'source_detail',
+    'integration_call_id',
     'ip_address',
 ])]
 class Log extends Model
@@ -138,6 +146,16 @@ class Log extends Model
     public function vault(): BelongsTo
     {
         return $this->belongsTo(Vault::class);
+    }
+
+    /**
+     * Get the external request that caused the action, while it is kept.
+     *
+     * @return BelongsTo<IntegrationCall, $this>
+     */
+    public function integrationCall(): BelongsTo
+    {
+        return $this->belongsTo(IntegrationCall::class);
     }
 
     /**

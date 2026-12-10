@@ -115,6 +115,8 @@
             <x-badge tone="signal">{{ __('Administration') }}</x-badge>
           @endif
 
+          <x-link :href="$apiKey['activityUrl']" x-show="! confirming">{{ __('Activity') }}<span class="sr-only"> {{ $apiKey['name'] }}</span></x-link>
+
           <x-button.secondary size="small" type="button" x-show="! confirming" @click="confirming = true">{{ __('Revoke') }}</x-button.secondary>
 
           <div x-cloak x-show="confirming" class="flex flex-wrap items-center justify-end gap-2.5">

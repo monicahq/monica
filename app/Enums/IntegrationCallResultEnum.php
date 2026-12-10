@@ -12,7 +12,7 @@ namespace App\Enums;
 use App\Contracts\Translatable;
 use Override;
 
-enum McpCallResultEnum: string implements Translatable
+enum IntegrationCallResultEnum: string implements Translatable
 {
     case Succeeded = 'succeeded';
     case Refused = 'refused';

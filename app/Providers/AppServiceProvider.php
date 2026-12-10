@@ -21,6 +21,7 @@ use App\Http\Responses\PasskeyDeletedResponse;
 use App\Http\Responses\PasskeyLoginResponse;
 use App\Jobs\SendRecordsToSearch;
 use App\Jobs\WithdrawRecordsFromSearch;
+use App\Listeners\EraseIntegrationCallSubjectLabel;
 use App\Models\Account;
 use App\Models\OAuthConnection;
 use App\Models\Passkey;
@@ -149,6 +150,8 @@ class AppServiceProvider extends ServiceProvider
         $this->configureNightwatch();
         $this->configureSignInWithApple();
         $this->refuseDeactivatedUsers();
+
+        Event::listen('eloquent.deleted: *', [EraseIntegrationCallSubjectLabel::class, 'handle']);
     }
 
     /**

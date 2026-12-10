@@ -21,6 +21,7 @@ $log = [
         'parameters' => ['name' => 'Dundie awards bot'],
         'description' => 'Created the API key called Dundie awards bot',
         'source' => 'web',
+        'integration_call' => null,
         'ip_address' => '192.168.1.24',
         'created_at' => 1756339200,
     ],
@@ -38,6 +39,7 @@ $systemLog = [
         'parameters' => null,
         'description' => 'Created the account',
         'source' => 'system',
+        'integration_call' => null,
         'ip_address' => null,
         'created_at' => 1756252800,
     ],
@@ -52,6 +54,7 @@ $logAttributes = [
     ['name' => 'parameters', 'type' => 'object', 'description' => 'What the action was about, as whatever that kind of action recorded. The keys depend entirely on the action, so nothing here promises a shape: a vault creation carries the name of the vault, another action carries something else.', 'opaque' => true],
     ['name' => 'description', 'type' => 'string', 'description' => 'The entry as a sentence a person can read, with the parameters already put into it. Worked out when you ask, and in the language of whoever is asking.'],
     ['name' => 'source', 'type' => 'string', 'description' => 'Where it came from: one of web, api, mcp, import, automation, module or system. It is how a change made by a script is told from one made by hand.'],
+    ['name' => 'integration_call', 'type' => 'uuid', 'description' => 'The id of the request in the integration activity that caused the change, or null when the change was made in Monica itself, before the request was recorded, or after the request was removed at the end of its retention.'],
     ['name' => 'ip_address', 'type' => 'string', 'description' => 'The address the request came from, up to 45 characters so that a version six address fits, or null when nothing was recorded, which is the case for anything the system did on its own.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When it happened, as a count of seconds since 1970. The account log is append only, so this never moves.'],
 ];

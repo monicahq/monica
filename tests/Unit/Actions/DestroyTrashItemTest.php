@@ -20,8 +20,10 @@ use App\Models\FieldValue;
 use App\Models\File;
 use App\Models\Group;
 use App\Models\GroupFile;
+use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
+use App\Models\Reminder;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -64,6 +66,28 @@ class DestroyTrashItemTest extends TestCase
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::TrashItemDestruction
                 && $job->parameters === ['name' => 'Jan Levinson', 'vault' => $vault->name],
         );
+    }
+
+    #[Test]
+    public function it_erases_the_label_of_a_reminder_deleted_for_good_with_its_person(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jan = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $reminder = Reminder::factory()->manual($jan, '2027-03-15')->create(['name' => 'Dinner party at Jan’s condo']);
+        $call = IntegrationCall::factory()->create([
+            'account_id' => $user->account_id,
+            'user_id' => $user->id,
+            'subject_type' => $reminder->getMorphClass(),
+            'subject_id' => $reminder->id,
+            'subject_label' => 'Dinner party at Jan’s condo',
+        ]);
+        new DestroyContact(user: $user, contact: $jan)->execute();
+
+        new DestroyTrashItem(user: $user, vault: $vault, kind: TrashItemKindEnum::Contact, uuid: $jan->uuid)->execute();
+
+        $this->assertModelMissing($reminder);
+        $this->assertDatabaseHas('integration_calls', ['id' => $call->id, 'subject_id' => $reminder->id, 'subject_label' => null]);
     }
 
     #[Test]
