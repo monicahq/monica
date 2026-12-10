@@ -11,6 +11,7 @@ namespace App\Jobs;
 
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
+use App\Actions\ReadVCardFile;
 use App\Contracts\SourceFormatVisitor;
 use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
@@ -116,12 +117,23 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
         new ReadMonicaFourFile(import: $this->import)->execute();
     }
 
+    public function visitVCard(): void
+    {
+        new ReadVCardFile(import: $this->import)->execute();
+    }
+
     private function formatOf(): AccountImportSourceEnum
     {
         $stream = Storage::disk($this->import->disk)->readStream($this->import->path);
 
         if (! is_resource($stream)) {
             throw new ImportFileIsNotReadable(__('The uploaded file is no longer there. Upload it again.'));
+        }
+
+        if ($this->beginsWithACard($stream)) {
+            fclose($stream);
+
+            return AccountImportSourceEnum::VCard;
         }
 
         try {
@@ -140,6 +152,15 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
         }
 
         throw new ImportFileIsNotReadable(__('This file is not an export Monica can read.'));
+    }
+
+    /** @param resource $stream */
+    private function beginsWithACard($stream): bool
+    {
+        $start = (string) fread($stream, 256);
+        rewind($stream);
+
+        return preg_match('/^(?:\xEF\xBB\xBF)?\s*BEGIN:VCARD/i', $start) === 1;
     }
 
     private function refuse(string $reason): void

@@ -27,6 +27,10 @@ enum AccountImportReasonEnum: string implements Translatable
     case FilesNotOffered = 'files_not_offered';
     case PartlyWritten = 'partly_written';
     case RefusedWhileWriting = 'refused_while_writing';
+    case CardNotReadable = 'card_not_readable';
+    case CardWithoutAName = 'card_without_a_name';
+    case GroupCardNotImported = 'group_card_not_imported';
+    case ContactAlreadyHeld = 'contact_already_held';
 
     public function label(): string
     {
@@ -44,6 +48,10 @@ enum AccountImportReasonEnum: string implements Translatable
             self::FilesNotOffered => 'This instance does not keep files yet.',
             self::PartlyWritten => 'It came over, but part of it could not be written.',
             self::RefusedWhileWriting => 'It could not be written into the vault.',
+            self::CardNotReadable => 'The card could not be read.',
+            self::CardWithoutAName => 'The card holds nothing that could name a contact.',
+            self::GroupCardNotImported => 'A group card, which this import does not bring over.',
+            self::ContactAlreadyHeld => 'The vault already holds this contact.',
         };
     }
 

@@ -14,7 +14,7 @@
   <div class="flex flex-col gap-7">
     <x-page-header
       :title="__('Export and import')"
-      :description="__('Take the data of your vaults out as a file, or bring an export of Monica 4, or one made here, into a vault. Nothing reaches a vault until you have seen what the file holds and chosen where it goes.')"
+      :description="__('Take the data of your vaults out as a file, bring an export of Monica 4, one made here, or a vCard file with one or more contacts into a vault. Nothing reaches a vault until you have seen what the file holds and chosen where it goes.')"
       class="max-w-prose"
     />
 
@@ -96,8 +96,8 @@
             id="file"
             name="file"
             :label="__('The export file')"
-            accept=".json,application/json"
-            :help="__('The .json file exported by Monica 4, or by the export above, up to :size.', ['size' => $viewModel->maximumUpload()])"
+            accept=".json,application/json,.vcf,.vcard,text/vcard"
+            :help="__('The .json file exported by Monica 4, or by the export above, or a .vcf file holding one or more contacts, up to :size.', ['size' => $viewModel->maximumUpload()])"
             :error="$errors->get('file')"
             required
           />

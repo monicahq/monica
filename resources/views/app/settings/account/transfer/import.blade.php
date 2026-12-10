@@ -82,69 +82,80 @@
                   />
                 </fieldset>
 
-                @php
-                  $contactsOfTheFile = $viewModel->contactsOfTheFile();
-                  $chosenMe = $viewModel->chosenMe();
-                  $meErrorId = $errors->has('me') ? 'me-error' : null;
-                  $meDescribedBy = trim('me-help '.($meErrorId ?? ''));
-                @endphp
+                @foreach ($viewModel->contactsAlreadyHeld() as $held)
+                  <fieldset x-show="vault === '{{ $held['vault_id'] }}'" :disabled="vault !== '{{ $held['vault_id'] }}'" class="flex flex-col gap-2">
+                    <legend class="mb-2 text-sm text-pretty text-ink">{{ trans_choice(':count person of this file is already in :vault. What should happen to them?|:count people of this file are already in :vault. What should happen to them?', $held['count'], ['vault' => $held['vault']]) }}</legend>
 
-                <div
-                  x-data="importContactPicker({
-                    id: 'me',
-                    contacts: @js($contactsOfTheFile),
-                    labels: @js(['none' => __('None of them is me'), 'nothingMatches' => __('Nothing matches')]),
-                    value: @js($chosenMe),
-                  })"
-                  class="flex flex-col gap-1.5"
-                >
-                  <x-label for="me" :value="__('Which of these contacts is you')" id="me-label" />
+                    <x-option-row type="radio" id="add_contacts_already_held_no_{{ $held['vault_id'] }}" name="add_contacts_already_held" value="0" :checked="! old('add_contacts_already_held')">{{ __('Leave them out') }}</x-option-row>
+                    <x-option-row type="radio" id="add_contacts_already_held_yes_{{ $held['vault_id'] }}" name="add_contacts_already_held" value="1" :checked="(bool) old('add_contacts_already_held')">{{ __('Add them again as new contacts') }}</x-option-row>
+                  </fieldset>
+                @endforeach
 
-                  <template x-if="true">
-                    <input type="hidden" name="me" :value="value" />
-                  </template>
+                @if (! $viewModel->isVCardFile())
+                  @php
+                    $contactsOfTheFile = $viewModel->contactsOfTheFile();
+                    $chosenMe = $viewModel->chosenMe();
+                    $meErrorId = $errors->has('me') ? 'me-error' : null;
+                    $meDescribedBy = trim('me-help '.($meErrorId ?? ''));
+                  @endphp
 
-                  <noscript>
-                    <select id="me-fallback" name="me" aria-labelledby="me-label" aria-describedby="{{ $meDescribedBy }}" @if ($meErrorId) aria-invalid="true" @endif class="h-9 w-full appearance-none rounded-md border border-hairline-strong bg-input px-3 text-[16px] text-ink focus-ring-field sm:text-base">
-                      <option value="" @selected($chosenMe === '')>{{ __('None of them is me') }}</option>
-                      @foreach ($contactsOfTheFile as $contact)
-                        <option value="{{ $contact['uuid'] }}" @selected($chosenMe === $contact['uuid'])>{{ $contact['name'] }}</option>
-                      @endforeach
-                    </select>
-                  </noscript>
+                  <div
+                    x-data="importContactPicker({
+                      id: 'me',
+                      contacts: @js($contactsOfTheFile),
+                      labels: @js(['none' => __('None of them is me'), 'nothingMatches' => __('Nothing matches')]),
+                      value: @js($chosenMe),
+                    })"
+                    class="flex flex-col gap-1.5"
+                  >
+                    <x-label for="me" :value="__('Which of these contacts is you')" id="me-label" />
 
-                  <div x-cloak>
-                    <x-searchable-list id="me" label-id="me-label" :search-label="__('Search')" width="trigger" :invalid="$meErrorId !== null" :described-by="$meDescribedBy">
-                      <x-slot:trigger class="focus-ring-field relative flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md border border-hairline-strong bg-input pe-8.5 ps-3 text-start text-[16px] text-ink transition duration-(--duration-fast) ease-out hover:border-muted-soft sm:text-base">
-                        <span class="truncate" x-text="chosenLabel"></span>
+                    <template x-if="true">
+                      <input type="hidden" name="me" :value="value" />
+                    </template>
 
-                        <x-icon
-                          name="chevron-down"
-                          :size="16"
-                          :stroke-width="1.5"
-                          class="pointer-events-none absolute top-1/2 end-3 -translate-y-1/2 text-muted"
-                        />
-                      </x-slot:trigger>
+                    <noscript>
+                      <select id="me-fallback" name="me" aria-labelledby="me-label" aria-describedby="{{ $meDescribedBy }}" @if ($meErrorId) aria-invalid="true" @endif class="h-9 w-full appearance-none rounded-md border border-hairline-strong bg-input px-3 text-[16px] text-ink focus-ring-field sm:text-base">
+                        <option value="" @selected($chosenMe === '')>{{ __('None of them is me') }}</option>
+                        @foreach ($contactsOfTheFile as $contact)
+                          <option value="{{ $contact['uuid'] }}" @selected($chosenMe === $contact['uuid'])>{{ $contact['name'] }}</option>
+                        @endforeach
+                      </select>
+                    </noscript>
 
-                      <x-slot:option>
-                        <span class="flex w-3.5 items-center justify-center" aria-hidden="true">
-                          <span x-show="value === option.value"><x-icon name="check" :size="13" :stroke-width="1.9" /></span>
-                        </span>
-                        <span class="min-w-0 flex-1 truncate" x-text="option.label"></span>
-                      </x-slot:option>
+                    <div x-cloak>
+                      <x-searchable-list id="me" label-id="me-label" :search-label="__('Search')" width="trigger" :invalid="$meErrorId !== null" :described-by="$meDescribedBy">
+                        <x-slot:trigger class="focus-ring-field relative flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md border border-hairline-strong bg-input pe-8.5 ps-3 text-start text-[16px] text-ink transition duration-(--duration-fast) ease-out hover:border-muted-soft sm:text-base">
+                          <span class="truncate" x-text="chosenLabel"></span>
 
-                      <x-slot:footer>
-                        <p x-show="groups.length === 0" class="px-3 pb-3 text-sm text-muted" aria-hidden="true">{{ __('Nothing matches') }}</p>
-                      </x-slot:footer>
-                    </x-searchable-list>
+                          <x-icon
+                            name="chevron-down"
+                            :size="16"
+                            :stroke-width="1.5"
+                            class="pointer-events-none absolute top-1/2 end-3 -translate-y-1/2 text-muted"
+                          />
+                        </x-slot:trigger>
 
-                    <p class="sr-only" aria-live="polite" x-text="noMatchLine"></p>
+                        <x-slot:option>
+                          <span class="flex w-3.5 items-center justify-center" aria-hidden="true">
+                            <span x-show="value === option.value"><x-icon name="check" :size="13" :stroke-width="1.9" /></span>
+                          </span>
+                          <span class="min-w-0 flex-1 truncate" x-text="option.label"></span>
+                        </x-slot:option>
+
+                        <x-slot:footer>
+                          <p x-show="groups.length === 0" class="px-3 pb-3 text-sm text-muted" aria-hidden="true">{{ __('Nothing matches') }}</p>
+                        </x-slot:footer>
+                      </x-searchable-list>
+
+                      <p class="sr-only" aria-live="polite" x-text="noMatchLine"></p>
+                    </div>
+
+                    <p id="me-help" class="text-xs text-muted">{{ __('That contact joins you in the vault. Nothing you already have on yourself is overwritten.') }}</p>
+
+                    <x-error :id="$meErrorId" :messages="$errors->get('me')" />
                   </div>
-
-                  <p id="me-help" class="text-xs text-muted">{{ __('That contact joins you in the vault. Nothing you already have on yourself is overwritten.') }}</p>
-
-                  <x-error :id="$meErrorId" :messages="$errors->get('me')" />
-                </div>
+                @endif
               @endif
 
               @if ($viewModel->storageNote() !== null)

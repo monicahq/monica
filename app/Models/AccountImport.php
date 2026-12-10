@@ -18,11 +18,13 @@ use Carbon\CarbonImmutable;
 use Database\Factories\AccountImportFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Query\JoinClause;
 use Override;
 
 /**
@@ -192,6 +194,57 @@ class AccountImport extends Model
             });
 
         return $written;
+    }
+
+    /**
+     * Count, per vault of the account, the cards of a vCard file that name a contact the vault
+     * already holds: the card's identifier is the one a contact was imported from or its own uuid.
+     * A contact in the trash is not held. It answers an empty list for any other kind of file.
+     *
+     * @return list<array{vault_id: int, count: int}>
+     */
+    public function contactsAlreadyHeld(): array
+    {
+        return $this->cardsNamingHeldContacts()
+            ->groupBy('contacts.vault_id')
+            ->selectRaw('contacts.vault_id as vault_id, count(distinct account_import_items.id) as total')
+            ->toBase()
+            ->get()
+            ->map(fn (object $row): array => ['vault_id' => (int) $row->vault_id, 'count' => (int) $row->total])
+            ->all();
+    }
+
+    /**
+     * Get the ids of the items of a vCard file that name a contact the vault already holds.
+     *
+     * @return list<int>
+     */
+    public function itemIdsAlreadyHeldIn(int $vaultId): array
+    {
+        return $this->cardsNamingHeldContacts()
+            ->where('contacts.vault_id', $vaultId)
+            ->distinct()
+            ->pluck('account_import_items.id')
+            ->map(fn (mixed $id): int => (int) $id)
+            ->all();
+    }
+
+    /** @return Builder<Contact> */
+    private function cardsNamingHeldContacts(): Builder
+    {
+        $query = Contact::query()
+            ->join('account_import_items', function (JoinClause $join): void {
+                $join->on('account_import_items.source_uuid', '=', 'contacts.vcard_uid')
+                    ->orWhereRaw('account_import_items.source_uuid = CAST(contacts.uuid AS CHAR(36))');
+            })
+            ->where('account_import_items.account_import_id', $this->id)
+            ->where('account_import_items.kind', 'contact')
+            ->whereNull('account_import_items.outcome')
+            ->where('contacts.account_id', $this->account_id);
+
+        return $this->source_format === AccountImportSourceEnum::VCard
+            ? $query
+            : $query->whereRaw('1 = 0');
     }
 
     /**

@@ -69,6 +69,39 @@ class ReadAccountImportTest extends TestCase
     }
 
     #[Test]
+    public function it_recognises_a_vcard_file_by_its_content(): void
+    {
+        $import = $this->importOf((string) file_get_contents(base_path('tests/Fixtures/Imports/vcard-one.vcf')));
+
+        ReadAccountImport::dispatchSync($import);
+
+        $import->refresh();
+
+        $this->assertSame(AccountImportStatusEnum::Read, $import->status);
+        $this->assertSame(AccountImportSourceEnum::VCard, $import->source_format);
+    }
+
+    #[Test]
+    public function it_recognises_a_vcard_file_that_starts_with_a_byte_order_mark_and_lowercase_markers(): void
+    {
+        $import = $this->importOf("\xEF\xBB\xBF\r\nbegin:vcard\r\nversion:3.0\r\nfn:Jim Halpert\r\nend:vcard\r\n");
+
+        ReadAccountImport::dispatchSync($import);
+
+        $this->assertSame(AccountImportSourceEnum::VCard, $import->refresh()->source_format);
+    }
+
+    #[Test]
+    public function it_refuses_a_text_file_that_is_not_a_card(): void
+    {
+        $import = $this->importOf((string) file_get_contents(base_path('tests/Fixtures/Imports/not-a-card.txt')));
+
+        ReadAccountImport::dispatchSync($import);
+
+        $this->assertSame(AccountImportStatusEnum::Refused, $import->refresh()->status);
+    }
+
+    #[Test]
     public function it_deletes_the_uploaded_file_when_reading_fails(): void
     {
         $import = $this->importOf('{"version": "1.0-preview.1"}');

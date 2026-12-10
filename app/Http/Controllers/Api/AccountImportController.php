@@ -60,6 +60,7 @@ class AccountImportController extends Controller
             'vault' => ['nullable', 'string'],
             'vault_name' => ['nullable', Rule::requiredIf(! $import->holdsSeveralVaults() && $request->string('vault')->isEmpty()), 'string', 'max:255'],
             'me_contact' => ['nullable', 'string', 'max:64'],
+            'add_contacts_already_held' => ['nullable', 'boolean'],
         ]);
 
         $vault = isset($validated['vault'])
@@ -73,6 +74,7 @@ class AccountImportController extends Controller
                 vault: $vault,
                 vaultName: $validated['vault_name'] ?? null,
                 meSourceUuid: $validated['me_contact'] ?? null,
+                addsContactsAlreadyHeld: $request->boolean('add_contacts_already_held'),
             )->execute();
         } catch (ImportExceedsALimit|InvalidArgumentException|AuthorizationException $e) {
             throw ValidationException::withMessages(['import' => $e->getMessage()]);

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Api;
 
 use App\Actions\ReadMonicaFourFile;
+use App\Actions\ReadVCardFile;
 use App\Enums\AccountImportOutcomeEnum;
 use App\Enums\AccountImportReasonEnum;
 use App\Enums\AccountImportSourceEnum;
@@ -19,6 +20,7 @@ use App\Jobs\ReadAccountImport;
 use App\Jobs\WriteAccountImportBatch;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
+use App\Models\Contact;
 use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Settings\Account\Transfer\AccountTransferViewModel;
@@ -46,6 +48,7 @@ class AccountImportControllerTest extends TestCase
             'refusal',
             'summary',
             'already_imported_into',
+            'contacts_already_held',
             'progress' => ['done', 'total'],
             'vault',
             'me_contact',
@@ -68,6 +71,48 @@ class AccountImportControllerTest extends TestCase
         new CreateDefaultTemplate(user: $this->michael)->handle();
 
         Sanctum::actingAs($this->michael);
+    }
+
+    #[Test]
+    public function it_refuses_to_name_a_contact_as_you_for_a_vcard_file(): void
+    {
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id]);
+        Storage::disk('local')->put($import->path, (string) file_get_contents(base_path('tests/Fixtures/Imports/vcard-one.vcf')));
+        new ReadVCardFile(import: $import)->execute();
+        $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
+        Queue::fake();
+
+        $this->json('PUT', "/api/v1/imports/{$import->uuid}", ['vault_name' => 'Dunder Mifflin', 'me_contact' => 'jim-halpert-0001'])
+            ->assertUnprocessable();
+
+        Queue::assertNothingPushed();
+    }
+
+    #[Test]
+    public function it_lists_per_vault_the_cards_a_vault_already_holds_and_takes_the_choice(): void
+    {
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id]);
+        Storage::disk('local')->put($import->path, (string) file_get_contents(base_path('tests/Fixtures/Imports/vcard-one.vcf')));
+        new ReadVCardFile(import: $import)->execute();
+        $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
+        $vault = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'vcard_uid' => 'jim-halpert-0001']);
+
+        $this->json('GET', "/api/v1/imports/{$import->uuid}")
+            ->assertOk()
+            ->assertJsonStructure(['data' => $this->jsonStructure])
+            ->assertJsonPath('data.attributes.source_format', 'vcard')
+            ->assertJsonPath('data.attributes.contacts_already_held.0.vault', $vault->uuid)
+            ->assertJsonPath('data.attributes.contacts_already_held.0.count', 1);
+
+        $this->json('PUT', "/api/v1/imports/{$import->uuid}", ['vault' => $vault->uuid, 'add_contacts_already_held' => 'maybe'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('add_contacts_already_held');
+
+        $this->json('PUT', "/api/v1/imports/{$import->uuid}", ['vault' => $vault->uuid, 'add_contacts_already_held' => true])
+            ->assertStatus(202);
+
+        $this->assertNull($import->items()->where('kind', 'contact')->sole()->outcome);
     }
 
     #[Test]

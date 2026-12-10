@@ -30,6 +30,8 @@ class AccountImportItemResource extends JsonResource
             'attributes' => [
                 'kind' => $this->kind,
                 'source_uuid' => $this->source_uuid,
+                'name' => $this->name,
+                'card_number' => $this->resource->getAttribute('card_number'),
                 'reason' => $reason === null ? null : __($reason->label()),
             ],
         ];

@@ -9,6 +9,9 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\AccountImportOutcomeEnum;
+use App\Enums\AccountImportReasonEnum;
+use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Exceptions\ImportExceedsALimit;
 use App\Helpers\StorageSize;
@@ -38,6 +41,7 @@ class StartAccountImport
         private readonly ?Vault $vault = null,
         private readonly ?string $vaultName = null,
         private readonly ?string $meSourceUuid = null,
+        private readonly bool $addsContactsAlreadyHeld = false,
     ) {}
 
     public function execute(): AccountImport
@@ -45,10 +49,11 @@ class StartAccountImport
         $this->holdsSeveralVaults = $this->import->holdsSeveralVaults();
 
         $this->validate();
-        $this->refuseAboveALimit();
 
         DB::transaction(function (): void {
             $this->claim();
+            $this->leaveOutContactsAlreadyHeld();
+            $this->refuseAboveALimit();
             $this->settleTheVault();
             $this->settleMe();
             $this->start();
@@ -89,6 +94,10 @@ class StartAccountImport
             return;
         }
 
+        if ($this->import->source_format === AccountImportSourceEnum::VCard) {
+            throw new InvalidArgumentException(__('A vCard file names nobody as you.'));
+        }
+
         $isAContactOfTheFile = $this->import->items()
             ->where('kind', 'contact')
             ->where('source_uuid', $this->meSourceUuid)
@@ -99,10 +108,26 @@ class StartAccountImport
         }
     }
 
+    private function leaveOutContactsAlreadyHeld(): void
+    {
+        if ($this->addsContactsAlreadyHeld || ! $this->vault instanceof Vault || $this->import->source_format !== AccountImportSourceEnum::VCard) {
+            return;
+        }
+
+        foreach (array_chunk($this->import->itemIdsAlreadyHeldIn($this->vault->id), 500) as $ids) {
+            AccountImportItem::query()->whereIn('id', $ids)->update([
+                'outcome' => AccountImportOutcomeEnum::LeftOut,
+                'reason' => AccountImportReasonEnum::ContactAlreadyHeld->value,
+                'payload' => null,
+            ]);
+        }
+    }
+
     private function refuseAboveALimit(): void
     {
         $account = $this->user->account;
         $contacts = 0;
+        $photoBytes = 0;
         $avatars = [];
         $joiningMe = $this->import->items()->where('kind', 'me')->pluck('source_uuid')->all();
 
@@ -110,7 +135,7 @@ class StartAccountImport
             $joiningMe[] = $this->meSourceUuid;
         }
 
-        foreach ($this->import->items()->reorder()->where('kind', 'contact')->select(['id', 'source_uuid', 'payload'])->lazyById(500) as $item) {
+        foreach ($this->import->items()->reorder()->where('kind', 'contact')->whereNull('outcome')->select(['id', 'source_uuid', 'payload'])->lazyById(500) as $item) {
             $payload = $item->payload ?? [];
             $avatar = $payload['avatar_file'] ?? $payload['properties']['avatar_photo'] ?? null;
             $isCounted = ! (bool) ($payload['properties']['is_partial'] ?? false) && ! in_array($item->source_uuid, $joiningMe, true);
@@ -122,6 +147,8 @@ class StartAccountImport
             if (is_string($avatar)) {
                 $avatars[] = $avatar;
             }
+
+            $photoBytes += (int) ($payload['photo_bytes'] ?? 0);
         }
 
         $contactLimit = $account->contactLimit();
@@ -162,7 +189,7 @@ class StartAccountImport
         }
 
         $avatarCopies = array_sum(array_map(fn (string $uuid): int => $fileSizes[$uuid] ?? 0, $avatars));
-        $bytes = array_sum($fileSizes) + $avatarCopies;
+        $bytes = array_sum($fileSizes) + $avatarCopies + $photoBytes;
 
         if ($account->storage_used_in_bytes + $bytes > $storageLimit) {
             throw new ImportExceedsALimit(__('The files in this export take :size, and the account has :left left. Full access raises the storage limit.', [

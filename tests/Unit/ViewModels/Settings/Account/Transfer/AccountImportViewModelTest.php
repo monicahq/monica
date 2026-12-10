@@ -12,9 +12,12 @@ namespace Tests\Unit\ViewModels\Settings\Account\Transfer;
 use App\Actions\ReadMonicaFourFile;
 use App\Enums\AccountImportOutcomeEnum;
 use App\Enums\AccountImportReasonEnum;
+use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
+use App\Models\Contact;
+use App\Models\Vault;
 use App\ViewModels\Settings\Account\Transfer\AccountImportViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -156,6 +159,24 @@ class AccountImportViewModelTest extends TestCase
 
         $this->assertSame('201 things were left out, and the first 200 are listed here.', $viewModel->leftOutListNote());
         $this->assertCount(AccountImportViewModel::LEFT_OUT_SHOWN, $viewModel->leftOut());
+    }
+
+    #[Test]
+    public function it_counts_per_vault_the_cards_already_held_and_names_a_left_out_card(): void
+    {
+        $import = AccountImport::factory()->create(['source_format' => AccountImportSourceEnum::VCard, 'status' => AccountImportStatusEnum::Read]);
+        $vault = Vault::factory()->create(['account_id' => $import->account_id, 'name' => 'Dunder Mifflin']);
+        Contact::factory()->create(['account_id' => $import->account_id, 'vault_id' => $vault->id, 'vcard_uid' => 'jim-0001']);
+        AccountImportItem::factory()->create(['account_import_id' => $import->id, 'account_id' => $import->account_id, 'kind' => 'contact', 'source_uuid' => 'jim-0001', 'outcome' => null]);
+        AccountImportItem::factory()->create(['account_import_id' => $import->id, 'account_id' => $import->account_id, 'kind' => 'contact', 'name' => 'Jim Halpert', 'position' => 2 * AccountImportItem::RANK_SPAN + 14, 'outcome' => AccountImportOutcomeEnum::LeftOut, 'reason' => AccountImportReasonEnum::CardNotReadable->value]);
+        AccountImportItem::factory()->create(['account_import_id' => $import->id, 'account_id' => $import->account_id, 'kind' => 'contact', 'name' => null, 'position' => 2 * AccountImportItem::RANK_SPAN + 15, 'outcome' => AccountImportOutcomeEnum::LeftOut, 'reason' => AccountImportReasonEnum::CardWithoutAName->value]);
+
+        $viewModel = new AccountImportViewModel(user: $import->user, import: $import);
+
+        $this->assertSame([['vault_id' => $vault->id, 'vault' => 'Dunder Mifflin', 'count' => 1]], $viewModel->contactsAlreadyHeld());
+        $this->assertTrue($viewModel->isVCardFile());
+        $this->assertSame('Card 14: Jim Halpert', $viewModel->leftOut()[0]['name']);
+        $this->assertSame('Card 15', $viewModel->leftOut()[1]['name']);
     }
 
     private function readImport(): AccountImport
