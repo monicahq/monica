@@ -121,7 +121,7 @@ trait MirrorsAnApiCapability
         $route = Route::getRoutes()->getByName($this->mirrors);
         [$controller, $method] = explode('@', $route->getActionName());
 
-        $httpRequest = HttpRequest::create('/', $route->methods()[0], $request->all());
+        $httpRequest = HttpRequest::create($route->uri(), $route->methods()[0], $request->all());
         $httpRequest->setUserResolver(fn (): User => $this->user($request));
         new TrimStrings()->handle($httpRequest, fn (HttpRequest $request): HttpRequest => $request);
         new ConvertEmptyStringsToNull()->handle($httpRequest, fn (HttpRequest $request): HttpRequest => $request);

@@ -92,6 +92,26 @@ class KnowledgeNoteControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_saves_the_text_of_a_note_as_written(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $note = KnowledgeNote::factory()->create([
+            'knowledge_folder_id' => KnowledgeFolder::factory()->create(['vault_id' => $vault->id])->id,
+            'body' => 'Old text',
+        ]);
+
+        $this->actingAs($user)->put(route('knowledge.notes.update', [$vault, $note]), [
+            'title' => 'Nashua trip',
+            'body' => "    Drive to Nashua\n\n",
+        ])->assertRedirect(route('knowledge.notes.show', [$vault, $note]));
+
+        $this->assertEquals("    Drive to Nashua\n\n", $note->refresh()->body);
+    }
+
+    #[Test]
     public function it_refuses_a_title_too_long(): void
     {
         $user = User::factory()->create();

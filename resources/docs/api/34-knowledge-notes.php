@@ -101,7 +101,7 @@ $vaultParam = ['name' => 'vault', 'type' => 'string', 'required' => true, 'descr
 $noteParam = ['name' => 'note', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the note. A note of another vault or of another account answers 404.'];
 $folderParam = 'The id of a folder of the vault, as the knowledge folders endpoints give it. A folder of another vault answers 404.';
 $titleParam = 'The title of the note, up to 255 characters. Markup is stripped.';
-$bodyParam = 'The text of the note in Markdown, up to 200,000 characters: # for a heading, - for a bullet, - [ ] for a task, > for a quote, **bold**. Web addresses become links on their own.';
+$bodyParam = 'The text of the note in Markdown, up to 200,000 characters: # for a heading, - for a bullet, - [ ] for a task, > for a quote, **bold**. Web addresses become links on their own. It is kept exactly as sent, spaces and blank lines at its start and end included; a text of spaces alone is stored as null.';
 
 return [
     'name' => 'Knowledge notes',
