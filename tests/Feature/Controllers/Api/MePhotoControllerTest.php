@@ -167,7 +167,7 @@ class MePhotoControllerTest extends TestCase
 
         Sanctum::actingAs(User::factory()->create());
 
-        ini_set('memory_limit', (string) (memory_get_usage() + 64 * 1024 * 1024));
+        ini_set('memory_limit', (string) (memory_get_usage(true) + 64 * 1024 * 1024));
 
         try {
             $response = $this->json('POST', '/api/v1/me/photo', [
