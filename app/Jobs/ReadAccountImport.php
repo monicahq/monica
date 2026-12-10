@@ -124,16 +124,14 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
 
     private function formatOf(): AccountImportSourceEnum
     {
+        if ($this->beginsWithACard()) {
+            return AccountImportSourceEnum::VCard;
+        }
+
         $stream = Storage::disk($this->import->disk)->readStream($this->import->path);
 
         if (! is_resource($stream)) {
             throw new ImportFileIsNotReadable(__('The uploaded file is no longer there. Upload it again.'));
-        }
-
-        if ($this->beginsWithACard($stream)) {
-            fclose($stream);
-
-            return AccountImportSourceEnum::VCard;
         }
 
         try {
@@ -154,11 +152,16 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
         throw new ImportFileIsNotReadable(__('This file is not an export Monica can read.'));
     }
 
-    /** @param resource $stream */
-    private function beginsWithACard($stream): bool
+    private function beginsWithACard(): bool
     {
+        $stream = Storage::disk($this->import->disk)->readStream($this->import->path);
+
+        if (! is_resource($stream)) {
+            throw new ImportFileIsNotReadable(__('The uploaded file is no longer there. Upload it again.'));
+        }
+
         $start = (string) fread($stream, 256);
-        rewind($stream);
+        fclose($stream);
 
         return preg_match('/^(?:\xEF\xBB\xBF)?\s*BEGIN:VCARD/i', $start) === 1;
     }
