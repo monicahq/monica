@@ -34,7 +34,7 @@ class TemplatePagePositionControllerTest extends TestCase
         $events = StructureVersionPage::factory()->create(['structure_version_id' => $version->id]);
 
         $response = $this->actingAs($user)->put(route('settings.templatePagePosition.update', [$template, $events]), [
-            'position' => 1,
+            'position' => '1',
         ]);
 
         $response->assertRedirect(route('settings.templateBuilder.index', ['template' => $template, 'page' => $events->key]));
