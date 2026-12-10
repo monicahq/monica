@@ -75,6 +75,12 @@ class SetFieldValues
         private readonly bool $removesAFileSentEmpty = false,
     ) {}
 
+    /** @var Collection<int, FieldValue> */
+    private Collection $heldValues;
+
+    /** @var Collection<int, ValueListItem> */
+    private Collection $itemsInTheAccount;
+
     public function execute(): int
     {
         $this->validate();
@@ -87,6 +93,8 @@ class SetFieldValues
 
         DB::transaction(function () use ($fields): void {
             Model::withoutTouchingOn([$this->record::class], function () use ($fields): void {
+                $this->readWhatTheSectionHolds($fields);
+
                 foreach ($fields as $field) {
                     $this->save($field);
                 }
@@ -125,6 +133,37 @@ class SetFieldValues
             ->filter(fn (Field $field): bool => $field->type->hasAnInput())
             ->reject(fn (Field $field): bool => in_array($field->id, $this->keptFieldIds, true))
             ->values();
+    }
+
+    /** @param  Collection<int, Field>  $fields */
+    private function readWhatTheSectionHolds(Collection $fields): void
+    {
+        $this->heldValues = FieldValue::query()
+            ->where('valuable_type', $this->record->getMorphClass())
+            ->where('valuable_id', $this->record->id)
+            ->whereIn('field_id', $fields->pluck('id'))
+            ->whereNull('field_value_row_id')
+            ->get()
+            ->keyBy('field_id');
+
+        $itemIds = $fields
+            ->flatMap(fn (Field $field): array => [
+                ...($field->type === FieldTypeEnum::Select || $field->type === FieldTypeEnum::Radio ? [$this->given($field)] : []),
+                ...($field->type === FieldTypeEnum::Multiselect && is_array($this->given($field)) ? $this->given($field) : []),
+                ...($field->type->usesALabelList() ? [$this->labels[$field->id] ?? null] : []),
+            ])
+            ->filter(fn (mixed $id): bool => filter_var($id, FILTER_VALIDATE_INT) !== false)
+            ->map(intval(...))
+            ->unique()
+            ->values();
+
+        $this->itemsInTheAccount = $itemIds->isEmpty()
+            ? new Collection
+            : ValueListItem::query()
+                ->whereIn('id', $itemIds)
+                ->where('account_id', $this->user->account_id)
+                ->get()
+                ->keyBy('id');
     }
 
     /** @param  Collection<int, Field>  $fields */
@@ -373,6 +412,7 @@ class SetFieldValues
             monthIsUnknown: (bool) ($this->monthIsUnknown[$field->id] ?? false),
             writesToTheJournal: false,
             validateNumberRange: true,
+            heldValues: $this->heldValues,
         )->execute();
 
         $this->changed = $this->changed || $value->wasRecentlyCreated || $value->wasChanged();
@@ -395,6 +435,7 @@ class SetFieldValues
                 ? null
                 : Entity::query()->where('vault_id', $this->record->vault_id)->where('uuid', $uuid)->first(),
             writesToTheJournal: false,
+            heldValues: $this->heldValues,
         )->execute();
 
         $this->changed = $this->changed || $value->wasRecentlyCreated || $value->wasChanged();
@@ -425,6 +466,7 @@ class SetFieldValues
             row: $row,
             file: $file,
             writesToTheJournal: false,
+            heldValues: $this->heldValues,
         )->execute();
 
         $this->changed = true;
@@ -535,16 +577,14 @@ class SetFieldValues
 
     private function clear(Field $field, ?FieldValueRow $row): void
     {
-        $query = FieldValue::query()
-            ->where('valuable_type', $this->record->getMorphClass())
-            ->where('valuable_id', $this->record->id)
-            ->where('field_id', $field->id);
-
-        $row === null
-            ? $query->whereNull('field_value_row_id')
-            : $query->where('field_value_row_id', $row->id);
-
-        $existing = $query->first();
+        $existing = $row === null
+            ? $this->heldValues->get($field->id)
+            : FieldValue::query()
+                ->where('valuable_type', $this->record->getMorphClass())
+                ->where('valuable_id', $this->record->id)
+                ->where('field_id', $field->id)
+                ->where('field_value_row_id', $row->id)
+                ->first();
 
         if ($existing === null) {
             return;
@@ -785,11 +825,17 @@ class SetFieldValues
             return [];
         }
 
-        $items = ValueListItem::query()
-            ->whereIn('id', $given)
-            ->where('account_id', $this->user->account_id)
-            ->orderBy('position')
-            ->get();
+        $ids = array_map(fn (mixed $id): int|false => filter_var($id, FILTER_VALIDATE_INT), $given);
+        $items = in_array(false, $ids, true) ? new Collection : $this->itemsInTheAccount->only($ids);
+
+        if ($items->count() !== count(array_unique($given))) {
+            $items = ValueListItem::query()
+                ->whereIn('id', $given)
+                ->where('account_id', $this->user->account_id)
+                ->get();
+        }
+
+        $items = $items->sortBy('position')->values();
 
         if ($items->count() !== count(array_unique($given))) {
             throw new ModelNotFoundException('This item is in another account.');
@@ -800,7 +846,11 @@ class SetFieldValues
 
     private function itemInTheAccount(mixed $id): ValueListItem
     {
-        $item = ValueListItem::query()
+        $item = filter_var($id, FILTER_VALIDATE_INT) === false
+            ? null
+            : $this->itemsInTheAccount->get((int) $id);
+
+        $item ??= ValueListItem::query()
             ->whereKey($id)
             ->where('account_id', $this->user->account_id)
             ->first();
