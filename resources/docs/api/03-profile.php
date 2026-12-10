@@ -35,14 +35,20 @@ $user = [
         'contact_list_grouping' => 'favourites',
         'contact_list_sort' => 'last-spoke',
         'contact_list_direction' => 'desc',
+        'uses_readable_addresses' => true,
         'shows_vault_list' => true,
         'welcomed_at' => 1756252860,
         'full_access_offer_dismissed_at' => null,
+        'has_photo' => true,
+        'has_password' => true,
+        'uploads_available' => true,
+        'has_subscription' => false,
         'created_at' => 1756252800,
         'updated_at' => 1756339200,
     ],
     'links' => [
         'self' => $base.'/me',
+        'photo' => $base.'/me/photo/96',
     ],
 ];
 
@@ -60,11 +66,34 @@ $userAttributes = [
     ['name' => 'contact_list_grouping', 'type' => 'string', 'description' => 'Which people the contact list was last showing them: one of all, favourites or names-only, or null until they have opened the list.'],
     ['name' => 'contact_list_sort', 'type' => 'string', 'description' => 'What the contact list was last ordered by: one of name, nickname, last-spoke or added, or null until they have opened the list.'],
     ['name' => 'contact_list_direction', 'type' => 'string', 'description' => 'Which way round that order ran: asc or desc, or null until they have opened the list.'],
+    ['name' => 'uses_readable_addresses', 'type' => 'boolean', 'description' => 'Whether the addresses of the web interface show names, such as /vaults/family/contacts/jim-halpert, or identifiers. True until they change it. It changes no address of this API.'],
     ['name' => 'shows_vault_list', 'type' => 'boolean', 'description' => 'Whether the person lands on the list of their vaults, or goes straight to their default vault. True until they turn it off. While it is false, their default vault cannot be deleted.'],
     ['name' => 'welcomed_at', 'type' => 'timestamp', 'description' => 'When the user dismissed the welcome screen, as a count of seconds, or null if they have not.'],
     ['name' => 'full_access_offer_dismissed_at', 'type' => 'timestamp', 'description' => 'When the user hid the banner offering full access, as a count of seconds, or null if they have not.'],
+    ['name' => 'has_photo', 'type' => 'boolean', 'description' => 'Whether the person has put up a photo of themselves. When true, links.photo gives where to read it.'],
+    ['name' => 'has_password', 'type' => 'boolean', 'description' => 'Whether the account has a password. An account that signs in only through single sign on or a passkey has none, and cannot change its email address or be deleted through this API, since both ask for the password.'],
+    ['name' => 'uploads_available', 'type' => 'boolean', 'description' => 'Whether the account may upload files at the moment, a photo included. While it is false, Replace your photo answers 404.'],
+    ['name' => 'has_subscription', 'type' => 'boolean', 'description' => 'Whether the account has a running subscription, which deleting the account stops. Always false on an instance that does not bill.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the account was opened, as a count of seconds since 1970 rather than a written date.'],
     ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When the profile last changed, as a count of seconds. Equal to created_at until it first changes.'],
+];
+
+$userFields = [
+    ...ApiDocsFields::one('user', 'person the token acts as', $userAttributes),
+    ['name' => 'data.links.photo', 'type' => 'string', 'description' => 'The absolute address the photo is read from, 96 pixels square, or null when the person has no photo. The address stays the same when the photo is replaced.'],
+];
+
+$freshUser = array_replace_recursive($user, [
+    'attributes' => ['has_photo' => false],
+    'links' => ['photo' => null],
+]);
+
+$passwordParam = [
+    'name' => 'password',
+    'type' => 'string',
+    'required' => true,
+    'description' => 'The current password of the person, up to 255 characters. It proves the request comes from them rather than from whoever holds the token.',
+    'example' => 'correct-horse-battery-staple',
 ];
 
 return [
@@ -73,7 +102,7 @@ return [
     'sections' => [
         [
             'id' => 'me-show',
-            'returnFields' => ApiDocsFields::one('user', 'person the token acts as', $userAttributes),
+            'returnFields' => $userFields,
             'title' => 'Get your profile',
             'label' => 'Get your profile',
             'method' => 'GET',
@@ -85,14 +114,14 @@ return [
         ],
         [
             'id' => 'me-update',
-            'returnFields' => ApiDocsFields::one('user', 'person the token acts as', $userAttributes),
+            'returnFields' => $userFields,
             'title' => 'Update your profile',
             'label' => 'Update your profile',
             'method' => 'PUT',
             'path' => '/me',
             'description' => 'Update the name of the user the token belongs to.',
             'body' => [
-                'The address the user signs in with is not changed here. Changing it asks for the password again, which only the security settings can do, so an `email` sent here is ignored. Preferences such as the locale, the time zone and the clock are not changed here either.',
+                'The address the user signs in with is not changed here, because changing it asks for the password: use Change your email address. An `email` sent here is ignored. Preferences such as the locale, the time zone and the clock are not changed here either.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'bodyParams' => [
@@ -115,8 +144,25 @@ return [
             'response' => ['data' => $user],
         ],
         [
+            'id' => 'me-destroy',
+            'title' => 'Delete your account',
+            'label' => 'Delete your account',
+            'method' => 'DELETE',
+            'path' => '/me',
+            'description' => 'Delete the account the token belongs to, with every vault, contact and file in it.',
+            'body' => [
+                'This cannot be undone. A running subscription is stopped first, and the period already paid for is not refunded. Every key and every session of the person is ended, this token included, so any later call with it answers 401.',
+                'The current password is asked for, since a token alone is not proof enough for this. An account with no password answers 422 under password and is deleted from Monica on the web instead, where a passkey can confirm it is the person.',
+                'Nothing is deleted when Stripe cannot be reached to stop the subscription, or when the deletion fails: both answer 422 under account, and the request can be sent again.',
+            ],
+            'rateLimit' => 'Five requests per minute, per user, shared with the password check of the web application.',
+            'bodyParams' => [$passwordParam],
+            'returns' => 'Nothing at all. A wrong password answers 422 under password with That is not the right password.',
+            'responseStatus' => 204,
+        ],
+        [
             'id' => 'me-contact-list-view-update',
-            'returnFields' => ApiDocsFields::one('user', 'person the token acts as', $userAttributes),
+            'returnFields' => $userFields,
             'title' => 'Set your contact list view',
             'label' => 'Set your contact list view',
             'method' => 'PUT',
@@ -155,7 +201,7 @@ return [
         ],
         [
             'id' => 'me-welcome-update',
-            'returnFields' => ApiDocsFields::one('user', 'person the token acts as', $userAttributes),
+            'returnFields' => $userFields,
             'title' => 'Dismiss the welcome screen',
             'label' => 'Dismiss the welcome screen',
             'method' => 'PUT',
@@ -171,7 +217,7 @@ return [
         ],
         [
             'id' => 'me-full-access-offer-update',
-            'returnFields' => ApiDocsFields::one('user', 'person the token acts as', $userAttributes),
+            'returnFields' => $userFields,
             'title' => 'Hide the offer of full access',
             'label' => 'Hide the offer of full access',
             'method' => 'PUT',
@@ -186,8 +232,32 @@ return [
             'response' => ['data' => $user],
         ],
         [
+            'id' => 'me-preferences-update',
+            'returnFields' => $userFields,
+            'title' => 'Change your preferences',
+            'label' => 'Change your preferences',
+            'method' => 'PUT',
+            'path' => '/me/preferences',
+            'description' => 'Change the language, the formats and the links of the user the token belongs to, as the Preferences screen does.',
+            'body' => [
+                'Send only what changes: a field left out keeps its stored value. A date or number format sent as null follows the language again. The language and the clock cannot be null, and a user whose locale is null keeps it null until a locale is sent.',
+                'They change how the interface and the emails speak and write dates, numbers and addresses. Nothing this API returns changes: timestamps stay counts of seconds, and numbers stay numbers.',
+                'Each field takes exactly the values the screen offers, which are the values the user object returns. Anything else comes back 422 with every stored value untouched.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'bodyParams' => [
+                ['name' => 'locale', 'type' => 'string', 'required' => false, 'description' => "The language: one of {$languages}, as List languages gives them.", 'example' => 'fr_FR'],
+                ['name' => 'time_format', 'type' => 'string', 'required' => false, 'description' => 'The clock: 24 or 12.', 'example' => '12'],
+                ['name' => 'date_format', 'type' => 'string', 'required' => false, 'description' => 'One of d/m/Y, m/d/Y, Y-m-d or j F Y, or null to follow the language.'],
+                ['name' => 'number_format', 'type' => 'string', 'required' => false, 'description' => 'One of comma_dot, dot_comma, space_comma or no_separator, or null to follow the language.'],
+                ['name' => 'uses_readable_addresses', 'type' => 'boolean', 'required' => false, 'description' => 'True for addresses with names, false for addresses with identifiers.'],
+            ],
+            'returns' => 'The updated user object.',
+            'response' => ['data' => array_replace_recursive($user, ['attributes' => ['locale' => 'fr_FR', 'time_format' => '12']])],
+        ],
+        [
             'id' => 'me-timezone-update',
-            'returnFields' => ApiDocsFields::one('user', 'person the token acts as', $userAttributes),
+            'returnFields' => $userFields,
             'title' => 'Set your time zone',
             'label' => 'Set your time zone',
             'method' => 'PUT',
@@ -212,7 +282,7 @@ return [
         ],
         [
             'id' => 'me-vault-list-update',
-            'returnFields' => ApiDocsFields::one('user', 'person the token acts as', $userAttributes),
+            'returnFields' => $userFields,
             'title' => 'Show or skip the list of vaults',
             'label' => 'Show or skip the list of vaults',
             'method' => 'PUT',
@@ -234,6 +304,88 @@ return [
             ],
             'returns' => 'The updated user object.',
             'response' => ['data' => array_replace_recursive($user, ['attributes' => ['shows_vault_list' => false]])],
+        ],
+        [
+            'id' => 'me-email-update',
+            'returnFields' => $userFields,
+            'title' => 'Change your email address',
+            'label' => 'Change your email address',
+            'method' => 'PUT',
+            'path' => '/me/email',
+            'description' => 'Change the address the user the token belongs to signs in with, and is written to at.',
+            'body' => [
+                'The current password is asked for, since a token alone is not proof enough for this. It is checked before the address: a wrong password answers 422 under password with That is not the right password, and an account with no password answers 422 under password and changes its address from Monica on the web instead, where a passkey can confirm it is the person.',
+                'The new address must be a valid one, in lower case, up to 255 characters, and not used by anybody else on the instance. It is not confirmed yet: email_verified turns false and a message asking to confirm it is sent to the new address.',
+            ],
+            'rateLimit' => 'Five requests per minute, per user, shared with the password check of the web application.',
+            'bodyParams' => [
+                [
+                    'name' => 'email',
+                    'type' => 'string',
+                    'required' => true,
+                    'description' => 'The new address, in lower case. Maximum 255 characters.',
+                    'example' => 'prison.mike@dundermifflin.com',
+                ],
+                $passwordParam,
+            ],
+            'returns' => 'The updated user object, with email_verified false until the new address is confirmed.',
+            'response' => ['data' => array_replace_recursive($user, ['attributes' => ['email' => 'prison.mike@dundermifflin.com', 'email_verified' => false]])],
+        ],
+        [
+            'id' => 'me-photo-show',
+            'title' => 'Get your photo',
+            'label' => 'Get your photo',
+            'method' => 'GET',
+            'path' => '/me/photo/{size}',
+            'examplePath' => '/me/photo/96',
+            'description' => 'Return the photo of the user the token belongs to, byte for byte.',
+            'body' => [
+                'This endpoint does not answer in JSON. The body is the picture, square, as a WebP image. links.photo of the user gives the address of the small one.',
+                'The address belongs to the person rather than to one photo, so a replaced photo comes back under the same address. The answer may be kept in a private cache for an hour, which is how long a replaced photo can take to show.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => [
+                ['name' => 'size', 'type' => 'integer', 'required' => true, 'description' => 'The width of the picture in pixels: 96, or 192 for a screen that draws two pixels for one.'],
+            ],
+            'returns' => 'The picture. Any other size, a person with no photo, or a photo no longer stored answers 404.',
+            'responseMediaType' => 'image/webp',
+            'responseIsFile' => true,
+        ],
+        [
+            'id' => 'me-photo-update',
+            'flag' => ['file-upload'],
+            'returnFields' => $userFields,
+            'title' => 'Replace your photo',
+            'label' => 'Replace your photo',
+            'method' => 'POST',
+            'path' => '/me/photo',
+            'description' => 'Upload the photo of the user the token belongs to, in place of their initials or of the photo they had.',
+            'body' => [
+                'Files need file upload to be available to your account. Until it is, this endpoint answers 404, and uploads_available on the user says so beforehand.',
+                'Send the file as multipart form data, in a field called photo. This is a POST rather than a PUT because PHP reads an uploaded file on a POST and on nothing else.',
+                'The picture is cropped square and kept at 96 and 192 pixels. The previous photo is deleted.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'bodyParams' => [
+                ['name' => 'photo', 'type' => 'file', 'required' => true, 'description' => 'A jpeg, png or webp image, at most 5 MB and 8192 pixels on each side. The type is checked on what the file actually is rather than on what its name claims.'],
+            ],
+            'returns' => 'The updated user object, with has_photo true. A picture with too many pixels to be processed answers 422 under photo, and the person keeps the photo they had.',
+            'response' => ['data' => $user],
+        ],
+        [
+            'id' => 'me-photo-destroy',
+            'returnFields' => $userFields,
+            'title' => 'Remove your photo',
+            'label' => 'Remove your photo',
+            'method' => 'DELETE',
+            'path' => '/me/photo',
+            'description' => 'Remove the photo of the user the token belongs to, so their initials are shown again.',
+            'body' => [
+                'It works whether file upload is available or not. A person who has no photo gets exactly the same answer, so calling this twice does not report a second removal.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'returns' => 'The updated user object, with has_photo false and links.photo null.',
+            'response' => ['data' => $freshUser],
         ],
     ],
 ];

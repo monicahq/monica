@@ -198,7 +198,7 @@ class ResizeImageTest extends TestCase
         $startOfFrame = "\xFF\xC0\x00\x11\x08".pack('n', 8000).pack('n', 8000)."\x03\x01\x22\x00\x02\x11\x01\x03\x11\x01";
         $limit = (string) ini_get('memory_limit');
 
-        ini_set('memory_limit', (string) (memory_get_usage() + 64 * 1024 * 1024));
+        ini_set('memory_limit', (string) (memory_get_usage(true) + 64 * 1024 * 1024));
 
         try {
             $this->expectException(InvalidArgumentException::class);

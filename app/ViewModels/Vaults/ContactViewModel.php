@@ -10,18 +10,24 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Actions\ChangeContactTemplate;
+use App\Enums\DateFormatEnum;
+use App\Enums\KeepInTouchDigestEnum;
+use App\Enums\RhythmFrequencyEnum;
 use App\Enums\VaultColourEnum;
 use App\Enums\VersionStatusEnum;
 use App\Helpers\AvailableLocales;
 use App\Helpers\Birthday;
 use App\Helpers\FieldValueFormatter;
 use App\Helpers\FlagState;
+use App\Helpers\KeepInTouchSchedule;
 use App\Models\Contact;
 use App\Models\ContactMerge;
+use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\LifeEvent;
+use App\Models\NotificationPreference;
 use App\Models\RecordSnapshot;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
@@ -65,6 +71,7 @@ class ContactViewModel
         private readonly ?string $deletedLifeEventLine = null,
         private readonly bool $opensLifeEventPanel = false,
         private readonly bool $opensReminderForm = false,
+        private readonly bool $rhythmJustSnoozed = false,
     ) {}
 
     /** @return Collection<int, FieldValue> */
@@ -573,7 +580,7 @@ class ContactViewModel
         $drawable = ['notifications', 'contact-favourite', 'contact-facts'];
 
         if ($this->onOverview()) {
-            $drawable = [...$drawable, 'contact-timeline', 'contact-timeline-rows', 'contact-timeline-pagination', 'contact-reminder-panel'];
+            $drawable = [...$drawable, 'contact-keep-in-touch', 'contact-rhythm-button', 'contact-timeline', 'contact-timeline-rows', 'contact-timeline-pagination', 'contact-reminder-panel'];
         }
 
         $drawable = [...$drawable, ...array_column($this->sections(), 'regionId')];
@@ -706,6 +713,125 @@ class ContactViewModel
             'weekday' => $next->isoFormat('dddd'),
             'date' => $next->isoFormat(str_starts_with($dateFormat, 'm') ? 'MMMM D' : 'D MMMM'),
         ];
+    }
+
+    /**
+     * The rhythm the user keeps with this person, worked out for today, when Keep in touch is on and
+     * still applies to them.
+     */
+    public function keepInTouch(): ?KeepInTouchRow
+    {
+        return once(function (): ?KeepInTouchRow {
+            $rhythm = $this->contact->rhythm;
+
+            if ($rhythm === null || $this->keepInTouchRefusal() !== null) {
+                return null;
+            }
+
+            return new KeepInTouchRow(schedule: KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->user), user: $this->user);
+        });
+    }
+
+    /**
+     * Why Keep in touch cannot be offered for this person, in the policy's words, or null.
+     */
+    public function keepInTouchRefusal(): ?string
+    {
+        return once(function (): ?string {
+            $response = $this->user->inspect('keepInTouch', $this->contact);
+
+            return $response->allowed() ? null : (string) $response->message();
+        });
+    }
+
+    /**
+     * The choices of the rhythm dialog, each with the moment it would suggest, worked out from Last
+     * in touch or from today, the way the rhythm will once it is saved.
+     *
+     * @return list<array{value: string, label: string, next: string|null, checked: bool}>
+     */
+    public function rhythmChoices(): array
+    {
+        $current = $this->contact->rhythm->frequency ?? RhythmFrequencyEnum::Monthly;
+        $startedOn = $this->contact->rhythm?->started_on->toDateString()
+            ?? CarbonImmutable::now($this->user->timezone)->toDateString();
+
+        return array_map(function (RhythmFrequencyEnum $frequency) use ($current, $startedOn): array {
+            $next = null;
+
+            if ($frequency !== RhythmFrequencyEnum::Days) {
+                [$count, $unit] = $frequency->interval();
+                $preview = new KeepInTouchSchedule(
+                    rhythm: new ContactRhythm(['interval_count' => $count, 'interval_unit' => $unit, 'started_on' => $startedOn]),
+                    lastInTouchOn: $this->contact->last_interaction_at,
+                    today: CarbonImmutable::now($this->user->timezone),
+                );
+                $next = $this->writeDay($preview->nextOn());
+            }
+
+            return [
+                'value' => $frequency->value,
+                'label' => __($frequency->label()),
+                'next' => $next,
+                'checked' => $frequency === $current,
+            ];
+        }, RhythmFrequencyEnum::cases());
+    }
+
+    public function rhythmDays(): ?int
+    {
+        $rhythm = $this->contact->rhythm;
+
+        return $rhythm !== null && $rhythm->frequency === RhythmFrequencyEnum::Days ? $rhythm->interval_count : null;
+    }
+
+    /**
+     * The day a number of days is counted from in the dialog, for the preview drawn in the browser:
+     * Last in touch, else the day the rhythm started, else today.
+     */
+    public function rhythmFrom(): string
+    {
+        return $this->contact->last_interaction_at?->toDateString()
+            ?? $this->contact->rhythm?->started_on->toDateString()
+            ?? CarbonImmutable::now($this->user->timezone)->toDateString();
+    }
+
+    public function lastInTouchLine(): string
+    {
+        $last = $this->contact->last_interaction_at;
+
+        return $last === null ? __('Not yet') : $this->writeDay(CarbonImmutable::parse($last->toDateString()));
+    }
+
+    public function digestIncludesContact(): bool
+    {
+        return NotificationPreference::query()
+            ->where('account_id', $this->user->account_id)
+            ->where('keep_in_touch_digest', '!=', KeepInTouchDigestEnum::Off->value)
+            ->exists();
+    }
+
+    public function rhythmUrl(): string
+    {
+        return route('contacts.rhythm.update', ['vault' => $this->vault, 'contact' => $this->contact]);
+    }
+
+    public function snoozeUrl(): string
+    {
+        return route('contacts.rhythm.snooze.update', ['vault' => $this->vault, 'contact' => $this->contact]);
+    }
+
+    public function rhythmJustSnoozed(): bool
+    {
+        return $this->rhythmJustSnoozed && $this->keepInTouch()?->snoozedUntil() !== null;
+    }
+
+    private function writeDay(CarbonInterface $day): string
+    {
+        $format = $this->user->date_format->value
+            ?? (string) AvailableLocales::details(app()->getLocale())['date_format'];
+
+        return DateFormatEnum::write($day, $format);
     }
 
     /** @return array<int, array{icon: string, label: string, value: string, reminder: string|null, url?: string}> */

@@ -20,7 +20,7 @@
     </x-slot:actions>
   </x-page-header>
 
-  <p id="possession-type-saved" class="sr-only" role="status" x-merge="update">{{ session('saved') }}</p>
+  <output id="possession-type-saved" class="sr-only" x-merge="update">{{ session('saved') }}</output>
 
   <x-page-section :title="__('Name, colour and icon')">
     <div id="possession-type-identity" class="flex flex-col gap-5">

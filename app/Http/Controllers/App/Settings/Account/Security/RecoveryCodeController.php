@@ -23,7 +23,7 @@ class RecoveryCodeController extends Controller
         $codes = $request->session()->get('recoveryCodes');
 
         if ($codes === null) {
-            return redirect()->route('settings.security.index');
+            return redirect()->route('settings.security.index')->withFragment('two-factor');
         }
 
         return view('app.settings.account.security.recovery-codes', [

@@ -4,7 +4,7 @@
 
 import searchableList from './searchable-list';
 
-export default (options) =>
+const possessionTypePicker = (options) =>
     searchableList({
         id: 'possession-type',
         types: options.types.map((type) => ({ ...type, value: type.uuid })),
@@ -55,3 +55,5 @@ export default (options) =>
             }
         },
     });
+
+export default possessionTypePicker;

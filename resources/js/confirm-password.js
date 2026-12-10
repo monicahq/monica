@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export default (config) => ({
+const confirmPassword = (config) => ({
     open: false,
     busy: false,
     message: '',
@@ -92,3 +92,5 @@ export default (config) => ({
         }
     },
 });
+
+export default confirmPassword;

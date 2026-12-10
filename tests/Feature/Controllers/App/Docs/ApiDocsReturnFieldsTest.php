@@ -46,6 +46,7 @@ use App\Models\ChangelogVote;
 use App\Models\Contact;
 use App\Models\ContactDuplicateCandidate;
 use App\Models\ContactListColumn;
+use App\Models\ContactRhythm;
 use App\Models\EmailSent;
 use App\Models\Entity;
 use App\Models\EntityType;
@@ -56,6 +57,7 @@ use App\Models\Group;
 use App\Models\GroupFile;
 use App\Models\GroupMember;
 use App\Models\GroupNote;
+use App\Models\IntegrationCall;
 use App\Models\KnowledgeFolder;
 use App\Models\KnowledgeList;
 use App\Models\KnowledgeListCell;
@@ -67,7 +69,6 @@ use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
 use App\Models\Location;
 use App\Models\Log;
-use App\Models\McpCall;
 use App\Models\Notification;
 use App\Models\NotificationChannel;
 use App\Models\NotificationPreference;
@@ -596,6 +597,10 @@ class ApiDocsReturnFieldsTest extends TestCase
                 'shows_vault_list' => false,
             ])),
 
+            'me-preferences-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/preferences', [
+                'time_format' => '12',
+            ])),
+
             'me-contact-list-view-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/contact-list-view', [
                 'grouping' => 'favourites',
                 'sort' => 'last-spoke',
@@ -604,6 +609,19 @@ class ApiDocsReturnFieldsTest extends TestCase
 
             'me-welcome-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/welcome')),
             'me-full-access-offer-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/full-access-offer')),
+            'me-destroy' => $this->asSomebody(fn (User $user): TestResponse => $this->json('DELETE', '/api/v1/me', ['password' => 'password'])),
+            'me-email-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/email', [
+                'email' => 'prison.mike@dundermifflin.com',
+                'password' => 'password',
+            ])),
+            'me-photo-update' => $this->asSomebody(function (User $user): TestResponse {
+                Storage::fake('local');
+
+                return $this->json('POST', '/api/v1/me/photo', [
+                    'photo' => UploadedFile::fake()->image('michael.jpg', 400, 400),
+                ]);
+            }),
+            'me-photo-destroy' => $this->asSomebody(fn (User $user): TestResponse => $this->json('DELETE', '/api/v1/me/photo')),
 
             'api-keys-index' => $this->asSomebody(function (User $user): TestResponse {
                 $user->createToken('Dundie awards bot');
@@ -671,6 +689,29 @@ class ApiDocsReturnFieldsTest extends TestCase
                 $call = $this->anMcpCall($user);
 
                 return $this->json('GET', "/api/v1/mcp-calls/{$call->uuid}");
+            }),
+
+            'integration-calls-index' => $this->asSomebody(function (User $user): TestResponse {
+                $this->anMcpCall($user);
+                IntegrationCall::factory()->overOAuth()->overRest()->create(['account_id' => $user->account_id, 'user_id' => $user->id, 'http_status' => 200]);
+
+                return $this->json('GET', '/api/v1/integration-calls');
+            }),
+
+            'integration-calls-show' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $call = IntegrationCall::factory()->invalidParameters()->overOAuth()->overRest()->create([
+                    'account_id' => $user->account_id,
+                    'user_id' => $user->id,
+                    'http_status' => 422,
+                    'vault_id' => $vault->id,
+                    'subject_type' => $vault->getMorphClass(),
+                    'subject_id' => $vault->id,
+                    'parameters' => '{"vault":"0f7e2c1a-6b3d-4e59-8a21-5c9d3b7e1f60"}',
+                ]);
+                Log::factory()->create(['account_id' => $user->account_id, 'user_id' => $user->id, 'integration_call_id' => $call->id]);
+
+                return $this->json('GET', "/api/v1/integration-calls/{$call->uuid}");
             }),
 
             'emails-sent-index' => $this->asSomebody(function (User $user): TestResponse {
@@ -762,6 +803,7 @@ class ApiDocsReturnFieldsTest extends TestCase
                     'quiet_hours_end' => '08:00',
                     'delivery_mode' => 'immediate',
                     'timezone' => 'America/New_York',
+                    'keep_in_touch_digest' => 'weekly',
                 ]);
             }),
 
@@ -1055,6 +1097,10 @@ class ApiDocsReturnFieldsTest extends TestCase
 
                 return $this->json('GET', '/api/v1/countries');
             }),
+
+            'languages-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/languages')),
+
+            'timezones-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/timezones')),
 
             'fields-position-update' => $this->asSomebody(function (User $user): TestResponse {
                 [$template, , $row] = $this->aPlacement($user);
@@ -2749,6 +2795,62 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('DELETE', "/api/v1/vaults/{$group->vault->uuid}/trash");
             }),
 
+            'keep-in-touch-index' => $this->asSomebody(function (User $user): TestResponse {
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$jim->vault->uuid}/keep-in-touch");
+            }),
+
+            'keep-in-touch-lanes-show' => $this->asSomebody(function (User $user): TestResponse {
+                $jim = $this->aContactToKeepInTouchWith($user);
+                $lane = $jim->rhythm->frequency->value;
+
+                return $this->json('GET', "/api/v1/vaults/{$jim->vault->uuid}/keep-in-touch/lanes/{$lane}");
+            }),
+
+            'contact-rhythm-show' => $this->asSomebody(function (User $user): TestResponse {
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm");
+            }),
+
+            'contact-rhythm-create' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $jim = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+
+                return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/{$jim->uuid}/rhythm", ['frequency' => 'days', 'days' => 45]);
+            }),
+
+            'contact-rhythm-update' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm", ['frequency' => 'quarterly']);
+            }),
+
+            'contact-rhythm-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm");
+            }),
+
+            'contact-rhythm-snooze-update' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm/snooze", ['until' => now()->addWeek()->toDateString()]);
+            }),
+
+            'contact-rhythm-snooze-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+                $jim->rhythm->update(['snoozed_until' => now()->addWeek()->toDateString()]);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm/snooze");
+            }),
+
             'group-members-index' => $this->asSomebody(function (User $user): TestResponse {
                 $membership = $this->aGroupMembership($user);
 
@@ -3522,6 +3624,19 @@ class ApiDocsReturnFieldsTest extends TestCase
         ]);
     }
 
+    private function aContactToKeepInTouchWith(User $user): Contact
+    {
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create([
+            'vault_id' => $vault->id,
+            'account_id' => $user->account_id,
+            'last_interaction_at' => now()->subMonths(3),
+        ]);
+        ContactRhythm::factory()->create(['contact_id' => $jim->id, 'started_on' => now()->subMonths(4)->toDateString()]);
+
+        return $jim->load('rhythm');
+    }
+
     private function asSomebody(callable $call): TestResponse
     {
         $user = User::factory()->create();
@@ -3586,18 +3701,17 @@ class ApiDocsReturnFieldsTest extends TestCase
         ]);
     }
 
-    private function anMcpCall(User $user): McpCall
+    private function anMcpCall(User $user): IntegrationCall
     {
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $contact = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
 
-        return McpCall::factory()->invalidParameters()->create([
+        return IntegrationCall::factory()->invalidParameters()->create([
             'account_id' => $user->account_id,
             'user_id' => $user->id,
             'vault_id' => $vault->id,
             'subject_type' => $contact->getMorphClass(),
             'subject_id' => $contact->id,
-            'response' => '{"content":[],"isError":true}',
         ]);
     }
 

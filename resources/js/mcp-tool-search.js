@@ -7,7 +7,7 @@
  * finds by name or by what they do. Every tool link is rendered by the server
  * and carries what it is found by, so the families work without JavaScript.
  */
-export default () => ({
+const mcpToolSearch = () => ({
     query: '',
 
     get searching() {
@@ -39,3 +39,5 @@ export default () => ({
         return this.matchCount === 1 ? '1 tool found.' : `${this.matchCount} tools found.`;
     },
 });
+
+export default mcpToolSearch;

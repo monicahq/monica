@@ -26,7 +26,7 @@ class OAuthConnectionController extends Controller
             connection: $oauthConnection,
         )->execute();
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('connected-apps')
             ->with('status', __(':name is disconnected.', ['name' => $oauthConnection->name]))
             ->with('status_description', __('It has to ask you again before it can reach your account.'));
     }

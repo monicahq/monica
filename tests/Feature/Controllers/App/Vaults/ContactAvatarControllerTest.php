@@ -151,7 +151,7 @@ class ContactAvatarControllerTest extends TestCase
         $contact = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
         $limit = (string) ini_get('memory_limit');
 
-        ini_set('memory_limit', (string) (memory_get_usage() + 64 * 1024 * 1024));
+        ini_set('memory_limit', (string) (memory_get_usage(true) + 64 * 1024 * 1024));
 
         try {
             $response = $this->actingAs($user)->post(

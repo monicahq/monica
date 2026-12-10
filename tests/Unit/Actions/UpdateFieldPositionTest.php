@@ -19,7 +19,9 @@ use App\Models\Section;
 use App\Models\SectionVersion;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -50,6 +52,29 @@ class UpdateFieldPositionTest extends TestCase
             return $job->action === UserActionEnum::FieldPositionUpdate
                 && $job->parameters === ['label' => 'Country', 'name' => 'Address'];
         });
+    }
+
+    #[Test]
+    public function it_reads_the_section_version_once_whatever_the_number_of_fields(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $version = SectionVersion::factory()->create(['account_id' => $user->account_id]);
+        $fields = Field::factory()->count(6)->sequence(fn ($sequence): array => ['position' => $sequence->index + 1])->create(['section_version_id' => $version->id]);
+        $field = Field::query()->findOrFail($fields->last()->id);
+
+        $reads = 0;
+        DB::listen(function (QueryExecuted $query) use (&$reads): void {
+            if (str_starts_with(str_replace(['"', '`'], '', $query->sql), 'select * from section_versions')) {
+                $reads++;
+            }
+        });
+
+        new UpdateFieldPosition(user: $user, field: $field, position: 1)->execute();
+
+        $this->assertSame(1, $reads);
+        $this->assertEquals(1, $field->fresh()->position);
     }
 
     #[Test]

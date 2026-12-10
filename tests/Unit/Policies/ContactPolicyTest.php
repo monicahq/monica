@@ -168,4 +168,68 @@ class ContactPolicyTest extends TestCase
 
         $this->assertFalse(Gate::forUser(null)->allows('recordAbsence', $jim));
     }
+
+    #[Test]
+    public function it_allows_keeping_in_touch_with_any_other_contact(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+
+        $this->assertTrue(Gate::forUser($user)->allows('keepInTouch', $jim));
+    }
+
+    #[Test]
+    public function it_refuses_keeping_in_touch_with_the_contact_representing_the_account_holder(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $me = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'is_me' => true]);
+
+        $response = Gate::forUser($user)->inspect('keepInTouch', $me);
+
+        $this->assertTrue($response->denied());
+        $this->assertSame('This is the contact that represents you, so there is nobody to reconnect with.', $response->message());
+    }
+
+    #[Test]
+    public function it_refuses_keeping_in_touch_with_an_archived_contact(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $toby = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'is_archived' => true]);
+
+        $this->assertTrue(Gate::forUser($user)->inspect('keepInTouch', $toby)->denied());
+    }
+
+    #[Test]
+    public function it_refuses_keeping_in_touch_with_a_partial_contact(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $roy = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'is_partial' => true]);
+
+        $this->assertTrue(Gate::forUser($user)->inspect('keepInTouch', $roy)->denied());
+    }
+
+    #[Test]
+    public function it_refuses_keeping_in_touch_with_a_contact_in_the_trash(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jan = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $jan->delete();
+
+        $this->assertTrue(Gate::forUser($user)->inspect('keepInTouch', $jan)->denied());
+    }
+
+    #[Test]
+    public function it_refuses_keeping_in_touch_when_nobody_is_signed_in(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+
+        $this->assertFalse(Gate::forUser(null)->allows('keepInTouch', $jim));
+    }
 }

@@ -15,6 +15,7 @@ use App\Helpers\RecordKind;
 use App\Helpers\SupportAvailability;
 use App\Helpers\TrashItem;
 use App\Helpers\VaultTrash;
+use App\Http\Middleware\TrimStrings;
 use App\Http\Resources\GroupFileResource;
 use App\Http\Resources\GroupMembershipResource;
 use App\Http\Resources\GroupNoteResource;
@@ -75,7 +76,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
-use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Pagination\PaginationState;
@@ -121,7 +121,7 @@ trait MirrorsAnApiCapability
         $route = Route::getRoutes()->getByName($this->mirrors);
         [$controller, $method] = explode('@', $route->getActionName());
 
-        $httpRequest = HttpRequest::create('/', $route->methods()[0], $request->all());
+        $httpRequest = HttpRequest::create($route->uri(), $route->methods()[0], $request->all());
         $httpRequest->setUserResolver(fn (): User => $this->user($request));
         new TrimStrings()->handle($httpRequest, fn (HttpRequest $request): HttpRequest => $request);
         new ConvertEmptyStringsToNull()->handle($httpRequest, fn (HttpRequest $request): HttpRequest => $request);

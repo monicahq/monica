@@ -24,6 +24,7 @@ use App\Models\Group;
 use App\Models\GroupFile;
 use App\Models\GroupMember;
 use App\Models\GroupNote;
+use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\RecordSnapshot;
@@ -116,7 +117,7 @@ class DestroyTrashItem
     {
         $morphClass = $record->getMorphClass();
 
-        Reminder::withTrashed()->where('remindable_type', $morphClass)->where('remindable_id', $record->id)->forceDelete();
+        $this->eraseTheReminders($morphClass, $record->id);
         ShareLink::query()->where('shareable_type', $morphClass)->where('shareable_id', $record->id)->delete();
         RecordSnapshot::query()->where('snapshotable_type', $morphClass)->where('snapshotable_id', $record->id)->delete();
 
@@ -175,11 +176,24 @@ class DestroyTrashItem
 
     private function eraseGroup(Group $group): void
     {
-        Reminder::withTrashed()->where('remindable_type', $group->getMorphClass())->where('remindable_id', $group->id)->forceDelete();
+        $this->eraseTheReminders($group->getMorphClass(), $group->id);
 
         GroupFile::withTrashed()->where('group_id', $group->id)->get()->each(fn (GroupFile $attachment) => $this->eraseAttachment($attachment));
 
         $group->forceDelete();
+    }
+
+    private function eraseTheReminders(string $remindableType, int $remindableId): void
+    {
+        $reminders = Reminder::withTrashed()->where('remindable_type', $remindableType)->where('remindable_id', $remindableId);
+
+        IntegrationCall::query()
+            ->where('subject_type', new Reminder()->getMorphClass())
+            ->whereIn('subject_id', $reminders->clone()->select('id'))
+            ->whereNotNull('subject_label')
+            ->update(['subject_label' => null]);
+
+        $reminders->forceDelete();
     }
 
     private function eraseLifeEvent(LifeEvent $lifeEvent): void

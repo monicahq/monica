@@ -32,6 +32,7 @@ use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Route;
 use Laravel\Passkeys\Passkey as PackagePasskey;
@@ -144,6 +145,20 @@ class RouteProtectionTest extends TestCase
         ];
     }
 
+    /**
+     * A token carries no session to hold a fresh confirmation, so these API routes take the current
+     * password in the body, check it themselves, and share the limit of the web's password check.
+     *
+     * @return array<string, array{string}>
+     */
+    public static function apiRoutesAskingForThePassword(): array
+    {
+        return [
+            'api.v1.me.email.update' => ['api.v1.me.email.update'],
+            'api.v1.me.destroy' => ['api.v1.me.destroy'],
+        ];
+    }
+
     #[Test]
     public function every_route_of_the_application_asks_who_is_signed_in_unless_it_is_listed_as_public(): void
     {
@@ -223,6 +238,19 @@ class RouteProtectionTest extends TestCase
             $middleware->contains(fn (string $class): bool => str_starts_with($class, RequirePassword::class)
                 || $class === EnsurePasswordIsConfirmedWhenThereIsOne::class),
             "The route `{$name}` no longer asks for the password again.",
+        );
+    }
+
+    #[Test]
+    #[DataProvider('apiRoutesAskingForThePassword')]
+    public function a_sensitive_api_route_limits_how_often_the_password_can_be_tried(string $name): void
+    {
+        $middleware = collect(app('router')->gatherRouteMiddleware(Route::getRoutes()->getByName($name)));
+
+        $this->assertTrue(
+            $middleware->contains(fn (string $class): bool => str_starts_with($class, ThrottleRequests::class)
+                && str_ends_with($class, ':confirm-password')),
+            "The route `{$name}` no longer limits how often the password can be tried.",
         );
     }
 

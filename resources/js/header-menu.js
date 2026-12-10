@@ -8,7 +8,7 @@
  * click elsewhere close it, and a mouse resting on it opens it, closing a moment after the mouse
  * leaves so the pointer can cross the gap to the panel. Only one menu stays open at a time.
  */
-export default () => ({
+const headerMenu = () => ({
     menu: null,
     hovered: false,
     timer: null,
@@ -113,3 +113,5 @@ export default () => ({
         this.hovered = false;
     },
 });
+
+export default headerMenu;

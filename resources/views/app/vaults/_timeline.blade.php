@@ -236,11 +236,10 @@
                       </div>
                     </div>
 
-                    <p
-                      role="status"
+                    <output
                       class="sr-only"
                       x-text="loading ? @js(__('Loading the details')) : (failed === null ? '' : (failed === 404 ? @js(__('This life event no longer exists.')) : @js(__('The details could not be loaded.'))))"
-                    ></p>
+                    ></output>
 
                     <div x-show="open" x-cloak class="col-span-full pt-2 sm:col-span-1 sm:col-start-3">
                       <div id="{{ $entry['detailsId'] }}">

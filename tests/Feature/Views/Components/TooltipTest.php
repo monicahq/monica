@@ -48,6 +48,17 @@ class TooltipTest extends TestCase
     }
 
     #[Test]
+    public function one_given_an_id_describes_the_control_it_wraps_without_a_button_of_its_own(): void
+    {
+        $rendered = $this->blade('<x-tooltip text="Angela Martin is archived." id="refusal"><a href="#" aria-describedby="refusal">Keep in touch</a></x-tooltip>');
+
+        $rendered->assertSee('id="refusal" role="tooltip"', escape: false)
+            ->assertDontSee('<button', escape: false)
+            ->assertDontSee('role="img"', escape: false)
+            ->assertDontSee('aria-label', escape: false);
+    }
+
+    #[Test]
     public function one_that_only_answers_the_pointer_holds_no_button(): void
     {
         $this->render()

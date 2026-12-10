@@ -6,6 +6,7 @@
 {{--
   @var string|null $title
   @var bool $wide
+  @var bool $fullWidth
   @var \App\Models\Vault|null $searchVault
   @var \App\ViewModels\FullAccessOfferViewModel|null $fullAccessOffer
   @var \Illuminate\View\ComponentSlot $sidebar
@@ -89,7 +90,8 @@
           @class([
             'w-full px-4 pt-6 sm:px-6 sm:pt-7 print:max-w-none print:p-0',
             'mx-auto max-w-240 space-y-8' => ! $wide,
-            'mx-auto flex w-full max-w-350 flex-col gap-4' => $wide,
+            'mx-auto flex w-full flex-col gap-4' => $wide,
+            'max-w-350' => $wide && ! $fullWidth,
             'flex-1 pb-8' => isset($footer),
             'pb-6 sm:pb-7' => ! isset($footer) && $wide,
             'pb-14 sm:pb-18' => ! isset($footer) && ! $wide,
@@ -104,7 +106,8 @@
               @class([
                 'mx-auto flex flex-wrap items-center gap-4 px-4 py-3 sm:px-6',
                 'max-w-240' => ! $wide,
-                'w-full max-w-350' => $wide,
+                'w-full' => $wide,
+                'max-w-350' => $wide && ! $fullWidth,
               ])
             >
               {{ $footer }}

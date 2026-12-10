@@ -22,6 +22,16 @@ class TabsTest extends TestCase
     }
 
     #[Test]
+    public function a_column_of_tabs_says_it_runs_vertically(): void
+    {
+        $this->blade('<x-tabs orientation="vertical"><x-tabs.item>Timeline</x-tabs.item></x-tabs>')
+            ->assertSee('aria-orientation="vertical"', escape: false);
+
+        $this->blade('<x-tabs><x-tabs.item>Timeline</x-tabs.item></x-tabs>')
+            ->assertDontSee('aria-orientation', escape: false);
+    }
+
+    #[Test]
     public function the_tab_you_are_on_says_so(): void
     {
         $rendered = $this->blade('<x-tabs.item href="/general" :selected="true">General</x-tabs.item>');

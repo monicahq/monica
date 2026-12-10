@@ -15,7 +15,7 @@ const reference = () => `n${Date.now().toString(36)}${made++}`;
  * $el is whatever was clicked, and several of the controls are components of
  * their own, which makes $root the control rather than the editor.
  */
-export default () => ({
+const lifeEventTypeFields = () => ({
     draggedField: null,
     draggedBlock: null,
 
@@ -267,3 +267,5 @@ export default () => ({
         this.settle(this.$el);
     },
 });
+
+export default lifeEventTypeFields;

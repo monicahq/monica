@@ -16,7 +16,7 @@ const typedOption = 'typed-name';
  * An option may say what the form receives in place of its value (`submits`) and which name goes with
  * it (`typed`), which is how a favourite written by hand keeps both its name and its country.
  */
-export default (options) =>
+const countryPicker = (options) =>
     searchableList({
         id: options.id,
         extras: options.extras,
@@ -91,3 +91,5 @@ export default (options) =>
             this.close();
         },
     });
+
+export default countryPicker;

@@ -6,7 +6,7 @@
  * A page of the product guide: the heading being read, the filter typed over
  * the list of pages, and whether that list is open on a narrow screen.
  */
-export default ({ sections }) => ({
+const portalDocs = ({ sections }) => ({
     current: sections[0] ?? null,
     query: '',
     open: false,
@@ -31,3 +31,5 @@ export default ({ sections }) => ({
         return this.query.trim() === '' || title.includes(this.query.trim().toLowerCase());
     },
 });
+
+export default portalDocs;

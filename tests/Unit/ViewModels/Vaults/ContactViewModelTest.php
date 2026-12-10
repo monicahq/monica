@@ -16,9 +16,11 @@ use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\VaultColourEnum;
 use App\Enums\VersionStatusEnum;
 use App\Models\Contact;
+use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
+use App\Models\NotificationPreference;
 use App\Models\RecordSnapshot;
 use App\Models\Relationship;
 use App\Models\Reminder;
@@ -1408,5 +1410,91 @@ class ContactViewModelTest extends TestCase
             'last_name' => 'Scott',
             ...$attributes,
         ]);
+    }
+
+    #[Test]
+    public function it_offers_every_rhythm_with_the_moment_it_would_suggest_from_last_in_touch(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-07 10:00:00');
+
+        $user = User::factory()->create(['date_format' => DateFormatEnum::YearFirst]);
+        $angela = Contact::factory()->create([
+            'vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id,
+            'last_interaction_at' => '2026-12-06 18:00:00',
+        ]);
+
+        $choices = new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela)->rhythmChoices();
+
+        $this->assertSame(
+            ['weekly', 'fortnightly', 'monthly', 'quarterly', 'half_yearly', 'yearly', 'days'],
+            array_column($choices, 'value'),
+        );
+        $this->assertSame(['monthly'], array_column(array_filter($choices, fn (array $choice): bool => $choice['checked']), 'value'));
+        $this->assertSame('2027-01-06', $choices[2]['next']);
+        $this->assertSame('2026-12-13', $choices[0]['next']);
+        $this->assertNull($choices[6]['next']);
+    }
+
+    #[Test]
+    public function it_counts_the_previews_from_the_day_the_rhythm_started_while_there_is_no_last_in_touch(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-07 10:00:00');
+
+        $user = User::factory()->create(['date_format' => DateFormatEnum::YearFirst]);
+        $angela = Contact::factory()->create([
+            'vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id,
+            'last_interaction_at' => null,
+        ]);
+        ContactRhythm::factory()->create(['contact_id' => $angela->id, 'started_on' => '2026-11-20']);
+
+        $viewModel = new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela->refresh());
+
+        $this->assertSame('2026-12-20', $viewModel->rhythmChoices()[2]['next']);
+        $this->assertSame('2026-11-20', $viewModel->rhythmFrom());
+    }
+
+    #[Test]
+    public function it_checks_the_rhythm_already_chosen_and_keeps_its_number_of_days(): void
+    {
+        $user = User::factory()->create();
+        $angela = Contact::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+        ContactRhythm::factory()->everyDays(10)->create(['contact_id' => $angela->id]);
+
+        $viewModel = new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela->refresh());
+
+        $this->assertSame(['days'], array_column(array_filter($viewModel->rhythmChoices(), fn (array $choice): bool => $choice['checked']), 'value'));
+        $this->assertSame(10, $viewModel->rhythmDays());
+        $this->assertNotNull($viewModel->keepInTouch());
+    }
+
+    #[Test]
+    public function it_draws_no_strip_for_somebody_keep_in_touch_does_not_apply_to(): void
+    {
+        $user = User::factory()->create();
+        $angela = Contact::factory()->create([
+            'vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id,
+            'first_name' => 'Angela',
+            'last_name' => 'Martin',
+            'is_archived' => true,
+        ]);
+        ContactRhythm::factory()->create(['contact_id' => $angela->id]);
+
+        $viewModel = new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela->refresh());
+
+        $this->assertNull($viewModel->keepInTouch());
+        $this->assertSame('Angela Martin is archived, so Monica does not suggest reconnecting with them.', $viewModel->keepInTouchRefusal());
+    }
+
+    #[Test]
+    public function it_says_the_email_includes_the_contact_only_while_the_account_receives_it(): void
+    {
+        $user = User::factory()->create();
+        $angela = Contact::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+
+        $this->assertFalse(new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela)->digestIncludesContact());
+
+        NotificationPreference::factory()->create(['account_id' => $user->account_id, 'keep_in_touch_digest' => 'weekly']);
+
+        $this->assertTrue(new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela)->digestIncludesContact());
     }
 }

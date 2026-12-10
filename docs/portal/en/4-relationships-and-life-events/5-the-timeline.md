@@ -27,6 +27,8 @@ The entry says who else was there. **With Monica, Ross, Rachel** lists the other
 
 Each contact’s timeline is on the **Overview** tab of their page, under **Timeline**. It holds their life events, and nothing else: relationships, reminders and notes have their own places on the page.
 
+When you keep in touch with the person, a **Keep in touch** band sits above the timeline, showing when you last saw them and when it may be time to reconnect. @doc(life-events.keep-in-touch) explains it.
+
 ::screenshot{label="The Overview tab of Chandler Bing’s page, with the Timeline grouped under 2010, 2009 and 2007, each entry showing its date, place, description and who else was there" src="1-contacts.show--timeline.webp"}
 
 ## The timeline of a whole vault

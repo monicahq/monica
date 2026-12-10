@@ -33,7 +33,7 @@ Open your settings and choose **Security and access**.
 :::
 
 :::step title="Connect"
-Under **Outside providers**, choose **Connect** next to the service. Monica asks you to confirm it is you first.
+Open **Outside providers**, under **Signing in**, and choose **Connect** next to the service. Monica asks you to confirm it is you first.
 
 ::screenshot{label="The Outside providers section of the security settings, listing Google with a Connect button" src="1-settings.security.index.webp"}
 :::

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-export default (options) => ({
+const tagInput = (options) => ({
     tags: options.chosen,
     suggestions: options.suggestions,
     draft: '',
@@ -54,3 +54,5 @@ export default (options) => ({
         }
     },
 });
+
+export default tagInput;

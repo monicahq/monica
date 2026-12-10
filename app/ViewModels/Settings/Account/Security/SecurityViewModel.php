@@ -27,6 +27,9 @@ use Laravel\Sanctum\PersonalAccessToken;
 
 class SecurityViewModel
 {
+    /** @var list<array{title: string, note: string, rows: list<array{key: string, title: string, summary: string, state: ?string, icon: string, partial: string, flush: bool}>}>|null */
+    private ?array $groups = null;
+
     public function __construct(
         private readonly User $user,
         private readonly string $currentSessionId = '',
@@ -110,7 +113,7 @@ class SecurityViewModel
         return $this->user->isAdministrator();
     }
 
-    /** @return array<int, array{id: int, name: string, createdAt: string, lastUsedAt: ?string, reachesSensitiveFields: bool, administers: bool}> */
+    /** @return array<int, array{id: int, name: string, createdAt: string, lastUsedAt: ?string, reachesSensitiveFields: bool, administers: bool, activityUrl: string}> */
     public function apiKeys(): array
     {
         return $this->user->tokens()
@@ -124,11 +127,12 @@ class SecurityViewModel
                 'lastUsedAt' => $apiKey->last_used_at?->diffForHumans(),
                 'reachesSensitiveFields' => in_array(ApiKeyScopeEnum::SensitiveFields->value, $apiKey->abilities ?? [], true),
                 'administers' => in_array(ApiKeyScopeEnum::Administration->value, $apiKey->abilities ?? [], true),
+                'activityUrl' => route('settings.integrationCalls.index', ['connection' => "api_key:{$apiKey->id}"]),
             ])
             ->all();
     }
 
-    /** @return list<array{id: int, name: string, client: string, permissions: list<string>, description: string}> */
+    /** @return list<array{id: int, name: string, client: string, permissions: list<string>, description: string, activityUrl: string}> */
     public function connections(): array
     {
         return $this->user->oauthConnections()
@@ -158,6 +162,9 @@ class SecurityViewModel
                     'client' => $connection->client->name,
                     'permissions' => $permissions,
                     'description' => $description,
+                    'activityUrl' => route('settings.integrationCalls.index', [
+                        'connection' => $connection->access_token_id === null ? "oauth_client:{$connection->client_id}" : "oauth_connection:{$connection->id}",
+                    ]),
                 ];
             })
             ->values()
@@ -331,6 +338,148 @@ class SecurityViewModel
         }
 
         return false;
+    }
+
+    /**
+     * The settings of the screen, in three groups, each row folded to its name, a summary and its state.
+     *
+     * @return list<array{title: string, note: string, rows: list<array{key: string, title: string, summary: string, state: ?string, icon: string, partial: string, flush: bool}>}>
+     */
+    public function groups(): array
+    {
+        return $this->groups ??= $this->buildGroups();
+    }
+
+    /** @return list<string> */
+    public function keys(): array
+    {
+        return collect($this->groups())->pluck('rows')->flatten(1)->pluck('key')->all();
+    }
+
+    /** @return list<array{title: string, note: string, rows: list<array{key: string, title: string, summary: string, state: ?string, icon: string, partial: string, flush: bool}>}> */
+    private function buildGroups(): array
+    {
+        $whatActsAsYou = [
+            $this->row('connected-apps', __('Connected apps'), __('Apps you allowed to act as you'), $this->countOrNone($this->user->oauthConnections()->active()->count()), 'link'),
+            $this->row('api-keys', __('API keys'), __('For scripts and other systems'), $this->countOrNone($this->user->tokens()->count()), 'key'),
+        ];
+
+        if ($this->davIsOn()) {
+            $whatActsAsYou[] = $this->row('dav', __('Contacts and calendar applications'), __('Sync with a phone or a computer'), $this->user->tokens()->exists() ? null : __('Needs a key'), 'calendar');
+        }
+
+        return [
+            [
+                'title' => __('Signing in'),
+                'note' => __('What you use to prove it is you.'),
+                'rows' => [
+                    $this->row('password', __('Password'), $this->passwordSummary(), $this->user->password === null ? __('Not set') : __('Set'), 'lock'),
+                    $this->row('passkeys', __('Passkeys'), __('Sign in with your fingerprint, face or device PIN'), $this->passkeysState(), 'key'),
+                    $this->row('two-factor', __('Two-factor authentication'), __('A second step after your password'), $this->usesTwoFactorAuthentication() ? __('On') : __('Off'), 'check-circle'),
+                    $this->row('providers', __('Outside providers'), __('Sign in with an account you have elsewhere'), $this->providersState(), 'link'),
+                ],
+            ],
+            [
+                'title' => __('Where you are signed in'),
+                'note' => __('Remove a device you do not recognise.'),
+                'rows' => [
+                    $this->row('devices', __('Devices'), __('Every device signed in to your account'), $this->devicesState(), 'device', flush: true),
+                ],
+            ],
+            [
+                'title' => __('What acts as you'),
+                'note' => __('Apps and scripts with the same access you have.'),
+                'rows' => $whatActsAsYou,
+            ],
+        ];
+    }
+
+    /**
+     * The row to unfold when the screen comes back from a form that failed, or with a key shown once.
+     */
+    public function openSection(?string $oldSection, bool $hasNewApiKey): ?string
+    {
+        if ($hasNewApiKey) {
+            return 'api-keys';
+        }
+
+        return in_array($oldSection, $this->keys(), true) ? $oldSection : null;
+    }
+
+    public function showsProtectionNotice(): bool
+    {
+        if ($this->user->password === null) {
+            return false;
+        }
+
+        if ($this->user->hasPasskeys()) {
+            return false;
+        }
+
+        return ! $this->usesTwoFactorAuthentication();
+    }
+
+    /** @return array{key: string, title: string, summary: string, state: ?string, icon: string, partial: string, flush: bool} */
+    private function row(string $key, string $title, string $summary, ?string $state, string $icon, bool $flush = false): array
+    {
+        return [
+            'key' => $key,
+            'title' => $title,
+            'summary' => $summary,
+            'state' => $state,
+            'icon' => $icon,
+            'partial' => "app.settings.account.security._row-{$key}",
+            'flush' => $flush,
+        ];
+    }
+
+    private function countOrNone(int $count): string
+    {
+        return $count === 0 ? __('None') : (string) $count;
+    }
+
+    private function passwordSummary(): string
+    {
+        if ($this->user->password === null) {
+            return __('This account signs in without one');
+        }
+
+        if ($this->passwordChangedAt() === null) {
+            return __('The password you type when you sign in');
+        }
+
+        return __('Last changed :time', ['time' => $this->passwordChangedAt()]);
+    }
+
+    private function passkeysState(): string
+    {
+        if (! $this->passkeysAreAvailable()) {
+            return __('Unavailable');
+        }
+
+        return $this->countOrNone($this->user->passkeys()->count());
+    }
+
+    private function providersState(): string
+    {
+        $providers = $this->providers();
+
+        if ($providers === []) {
+            return __('Not offered');
+        }
+
+        return $this->countOrNone(count(array_filter($providers, fn (array $provider): bool => $provider['connected'])));
+    }
+
+    private function devicesState(): string
+    {
+        $sessions = $this->sessions();
+
+        if (! $sessions->canList()) {
+            return __('Unavailable');
+        }
+
+        return (string) count($sessions->sessions());
     }
 
     public function credentials(): ConfirmPasswordViewModel

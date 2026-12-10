@@ -79,5 +79,40 @@ return [
                 ['field' => 'pages[].sections[].fields[].reminder_input', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/pages']],
             ],
         ],
+        [
+            'id' => 'keep-in-touch-rhythms',
+            'kind' => 'Added',
+            'group' => 'Keep in touch',
+            'title' => 'Say how often to reconnect with a contact',
+            'summary' => 'A contact can carry a rhythm, such as every month or every 45 days, read, created, changed and deleted at /vaults/{vault}/contacts/{contact}/rhythm. The answer gives Last in touch, the next suggested day and where things stand today. A suggestion can be snoozed until a day and the snooze cancelled. A vault lists the people who need attention, those coming up, or everybody with a rhythm.',
+            'why' => 'Keep in touch reached the application, and a client had no way to set a rhythm or to read who is due.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'contact_rhythm', 'change' => 'Added', 'endpoints' => [
+                    'GET /vaults/{vault}/keep-in-touch',
+                    'GET /vaults/{vault}/contacts/{contact}/rhythm',
+                    'POST /vaults/{vault}/contacts/{contact}/rhythm',
+                    'PUT /vaults/{vault}/contacts/{contact}/rhythm',
+                    'DELETE /vaults/{vault}/contacts/{contact}/rhythm',
+                    'PUT /vaults/{vault}/contacts/{contact}/rhythm/snooze',
+                    'DELETE /vaults/{vault}/contacts/{contact}/rhythm/snooze',
+                ]],
+            ],
+        ],
+        [
+            'id' => 'keep-in-touch-digest-preference',
+            'kind' => 'Added',
+            'group' => 'Notification channels',
+            'title' => 'Choose how often the Keep in touch email is sent',
+            'summary' => 'The notification preferences carry keep_in_touch_digest: off, daily or weekly. It is off unless somebody chose otherwise, and the change takes it in the same request as the other preferences.',
+            'why' => 'The email listing the people to reconnect with is chosen in the settings, and an integration reading or changing the preferences had no way to reach it.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'keep_in_touch_digest', 'change' => 'Added', 'endpoints' => [
+                    'GET /notification-preferences',
+                    'PUT /notification-preferences',
+                ]],
+            ],
+        ],
     ],
 ];

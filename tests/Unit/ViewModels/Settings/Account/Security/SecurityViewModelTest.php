@@ -317,4 +317,117 @@ class SecurityViewModelTest extends TestCase
 
         $this->assertTrue(new SecurityViewModel(user: $user)->canRemoveThePassword());
     }
+
+    #[Test]
+    public function it_groups_the_settings_in_the_order_the_screen_shows_them(): void
+    {
+        $michael = User::factory()->create();
+
+        $groups = new SecurityViewModel(user: $michael)->groups();
+
+        $this->assertSame(['Signing in', 'Where you are signed in', 'What acts as you'], array_column($groups, 'title'));
+        $this->assertSame(['password', 'passkeys', 'two-factor', 'providers'], array_column($groups[0]['rows'], 'key'));
+        $this->assertSame(['devices'], array_column($groups[1]['rows'], 'key'));
+        $this->assertSame(['connected-apps', 'api-keys', 'dav'], array_column($groups[2]['rows'], 'key'));
+        $this->assertSame('app.settings.account.security._row-password', $groups[0]['rows'][0]['partial']);
+        $this->assertTrue($groups[1]['rows'][0]['flush']);
+        $this->assertFalse($groups[0]['rows'][0]['flush']);
+        $this->assertSame(
+            ['password', 'passkeys', 'two-factor', 'providers', 'devices', 'connected-apps', 'api-keys', 'dav'],
+            new SecurityViewModel(user: $michael)->keys(),
+        );
+    }
+
+    #[Test]
+    public function it_leaves_out_contacts_and_calendar_applications_when_the_instance_does_not_offer_them(): void
+    {
+        $michael = User::factory()->create();
+        $michael->account->features()->deactivate('carddav');
+        Feature::flushCache();
+
+        $groups = new SecurityViewModel(user: $michael)->groups();
+
+        $this->assertSame(['connected-apps', 'api-keys'], array_column($groups[2]['rows'], 'key'));
+    }
+
+    #[Test]
+    public function it_says_the_state_of_every_setting_of_an_account_that_has_done_nothing_yet(): void
+    {
+        config(['monica.sso_installed' => []]);
+        $michael = User::factory()->create();
+
+        $this->assertSame('Unavailable', $this->states(new SecurityViewModel(user: $michael))['passkeys']);
+
+        $this->app['request']->server->set('HTTPS', 'on');
+        $states = $this->states(new SecurityViewModel(user: $michael));
+
+        $this->assertSame([
+            'password' => 'Set',
+            'passkeys' => 'None',
+            'two-factor' => 'Off',
+            'providers' => 'Not offered',
+            'devices' => 'Unavailable',
+            'connected-apps' => 'None',
+            'api-keys' => 'None',
+            'dav' => 'Needs a key',
+        ], $states);
+    }
+
+    #[Test]
+    public function it_counts_what_an_account_holds(): void
+    {
+        config(['session.driver' => 'database']);
+        $this->app['request']->server->set('HTTPS', 'on');
+        $dwight = User::factory()->twoFactor()->create(['password' => null]);
+        Passkey::factory()->count(2)->create(['user_id' => $dwight->id]);
+        OAuthConnection::factory()->create(['user_id' => $dwight->id]);
+        $dwight->createToken('Beet farm');
+        $dwight->createToken('Schrute bucks');
+
+        $states = $this->states(new SecurityViewModel(user: $dwight));
+
+        $this->assertSame('Not set', $states['password']);
+        $this->assertSame('2', $states['passkeys']);
+        $this->assertSame('On', $states['two-factor']);
+        $this->assertSame('0', $states['devices']);
+        $this->assertSame('1', $states['connected-apps']);
+        $this->assertSame('2', $states['api-keys']);
+        $this->assertNull($states['dav']);
+    }
+
+    #[Test]
+    public function it_opens_the_row_a_form_came_back_to(): void
+    {
+        $viewModel = new SecurityViewModel(user: User::factory()->create());
+
+        $this->assertSame('password', $viewModel->openSection(oldSection: 'password', hasNewApiKey: false));
+        $this->assertSame('api-keys', $viewModel->openSection(oldSection: null, hasNewApiKey: true));
+        $this->assertNull($viewModel->openSection(oldSection: 'scranton-branch', hasNewApiKey: false));
+        $this->assertNull($viewModel->openSection(oldSection: null, hasNewApiKey: false));
+    }
+
+    #[Test]
+    public function it_warns_only_an_account_protected_by_its_password_alone(): void
+    {
+        $jim = User::factory()->create();
+        $pam = User::factory()->create();
+        Passkey::factory()->create(['user_id' => $pam->id]);
+        $dwight = User::factory()->twoFactor()->create();
+        $ryan = User::factory()->create(['password' => null]);
+
+        $this->assertTrue(new SecurityViewModel(user: $jim)->showsProtectionNotice());
+        $this->assertFalse(new SecurityViewModel(user: $pam)->showsProtectionNotice());
+        $this->assertFalse(new SecurityViewModel(user: $dwight)->showsProtectionNotice());
+        $this->assertFalse(new SecurityViewModel(user: $ryan)->showsProtectionNotice());
+    }
+
+    /** @return array<string, ?string> */
+    private function states(SecurityViewModel $viewModel): array
+    {
+        return collect($viewModel->groups())
+            ->pluck('rows')
+            ->flatten(1)
+            ->mapWithKeys(fn (array $row): array => [$row['key'] => $row['state']])
+            ->all();
+    }
 }

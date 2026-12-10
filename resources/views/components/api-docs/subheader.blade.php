@@ -34,7 +34,7 @@
       >OpenAPI Spec</a>
 
       <a
-        href="{{ route('settings.security.index') }}"
+        href="{{ route('settings.security.index') }}#api-keys"
         class="rounded-md border border-hairline px-3.5 py-2 text-sm font-medium text-ink transition-colors duration-(--duration-fast) ease-out hover:bg-hover focus-ring"
       >Get an API key</a>
     </div>

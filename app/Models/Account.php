@@ -457,13 +457,13 @@ class Account extends Model
     }
 
     /**
-     * Get every call an assistant made to a tool of the MCP server.
+     * Get every request an API key, a connected app or an assistant made on the account.
      *
-     * @return HasMany<McpCall, $this>
+     * @return HasMany<IntegrationCall, $this>
      */
-    public function mcpCalls(): HasMany
+    public function integrationCalls(): HasMany
     {
-        return $this->hasMany(McpCall::class);
+        return $this->hasMany(IntegrationCall::class);
     }
 
     /**

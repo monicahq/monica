@@ -31,7 +31,7 @@ class OAuthConnectionControllerTest extends TestCase
         $response = $this->withConfirmedPassword()->actingAs($user)
             ->delete(route('settings.oauthConnections.destroy', $connection->id));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#connected-apps');
         $response->assertSessionHas('status', 'Pixel 9 is disconnected.');
         $this->assertNotNull($connection->refresh()->ended_at);
     }

@@ -11,6 +11,7 @@ namespace App\ViewModels\Vaults;
 
 use App\Enums\ContactGroupingEnum;
 use App\Enums\DateFormatEnum;
+use App\Enums\KeepInTouchViewEnum;
 use App\Helpers\AvailableLocales;
 use App\Models\Contact;
 use App\Models\LifeEvent;
@@ -28,6 +29,8 @@ class VaultDashboardViewModel
 
     private ?VaultDashboardAttention $attention = null;
 
+    private ?VaultDashboardKeepInTouch $keepInTouch = null;
+
     /** @var Collection<int, Contact>|null */
     private ?Collection $favouriteContacts = null;
 
@@ -40,7 +43,15 @@ class VaultDashboardViewModel
         private readonly ?string $timelineContact = null,
         private readonly ?string $timelineType = null,
         private readonly int $timelinePage = 1,
+        private readonly string $currentView = 'timeline',
+        private readonly KeepInTouchViewEnum $keepInTouchView = KeepInTouchViewEnum::NeedsAttention,
+        private readonly int|string $keepInTouchSize = VaultKeepInTouchViewModel::PER_PAGE,
     ) {}
+
+    public function currentView(): string
+    {
+        return $this->currentView;
+    }
 
     public function vault(): Vault
     {
@@ -112,6 +123,21 @@ class VaultDashboardViewModel
     public function attention(): VaultDashboardAttention
     {
         return $this->attention ??= new VaultDashboardAttention(user: $this->user, vault: $this->vault);
+    }
+
+    public function keepInTouchList(): VaultKeepInTouchViewModel
+    {
+        return once(fn (): VaultKeepInTouchViewModel => new VaultKeepInTouchViewModel(
+            user: $this->user,
+            vault: $this->vault,
+            view: $this->keepInTouchView,
+            size: $this->keepInTouchSize,
+        ));
+    }
+
+    public function keepInTouch(): VaultDashboardKeepInTouch
+    {
+        return $this->keepInTouch ??= new VaultDashboardKeepInTouch(user: $this->user, vault: $this->vault);
     }
 
     /** @return list<array{name: string, avatarUrl: string|null, url: string}> */
@@ -191,15 +217,20 @@ class VaultDashboardViewModel
         return $this->timeline()->total();
     }
 
-    /** @return list<array{key: string, label: string, icon: string, count: int}> */
+    /** @return list<array{key: string, label: string, icon: string, count: int, url: string, selected: bool}> */
     public function tabs(): array
     {
-        return [
-            ['key' => 'timeline', 'label' => __('Timeline'), 'icon' => 'timeline', 'count' => $this->timelineCount()],
-            ['key' => 'attention', 'label' => __('Needs your attention'), 'icon' => 'reminder', 'count' => $this->attention()->count()],
-            ['key' => 'favourites', 'label' => __('Favourite people'), 'icon' => 'star', 'count' => $this->favouriteContacts()->count()],
-            ['key' => 'recent', 'label' => __('Recently viewed'), 'icon' => 'clock', 'count' => count($this->recentlyViewed())],
+        $tabs = [
+            ['key' => 'timeline', 'label' => __('Timeline'), 'icon' => 'timeline', 'count' => $this->timelineCount(), 'url' => route('vaults.show', $this->vault)],
+            ['key' => 'attention', 'label' => __('Needs your attention'), 'icon' => 'reminder', 'count' => $this->attention()->count(), 'url' => route('vaults.dashboard.attention', $this->vault)],
+            ...($this->keepInTouch()->isOffered() ? [
+                ['key' => 'keep-in-touch', 'label' => __('Keep in touch'), 'icon' => 'reload', 'count' => $this->keepInTouch()->count(), 'url' => route('vaults.dashboard.keepInTouch', $this->vault)],
+            ] : []),
+            ['key' => 'favourites', 'label' => __('Favourite people'), 'icon' => 'star', 'count' => $this->favouriteContacts()->count(), 'url' => route('vaults.dashboard.favourites', $this->vault)],
+            ['key' => 'recent', 'label' => __('Recently viewed'), 'icon' => 'clock', 'count' => count($this->recentlyViewed()), 'url' => route('vaults.dashboard.recentlyViewed', $this->vault)],
         ];
+
+        return array_map(fn (array $tab): array => [...$tab, 'selected' => $tab['key'] === $this->currentView], $tabs);
     }
 
     private function meContact(): ?Contact

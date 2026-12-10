@@ -9,7 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api;
 
-use App\Models\McpCall;
+use App\Models\IntegrationCall;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -53,9 +53,9 @@ class McpCallControllerTest extends TestCase
         $michael = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $jim->account_id]);
 
-        McpCall::factory()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id, 'tool' => 'list-vaults', 'started_at' => now()->subHour()]);
-        McpCall::factory()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id, 'vault_id' => $vault->id, 'started_at' => now()]);
-        McpCall::factory()->create(['account_id' => $michael->account_id, 'user_id' => $michael->id]);
+        IntegrationCall::factory()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id, 'operation_name' => 'list-vaults', 'started_at' => now()->subHour()]);
+        IntegrationCall::factory()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id, 'vault_id' => $vault->id, 'started_at' => now()]);
+        IntegrationCall::factory()->create(['account_id' => $michael->account_id, 'user_id' => $michael->id]);
 
         Sanctum::actingAs($jim);
 
@@ -74,8 +74,8 @@ class McpCallControllerTest extends TestCase
     {
         $jim = User::factory()->create();
 
-        McpCall::factory()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id]);
-        McpCall::factory()->refused()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id, 'tool' => 'delete-life-event']);
+        IntegrationCall::factory()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id]);
+        IntegrationCall::factory()->refused()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id, 'operation_name' => 'delete-life-event']);
 
         Sanctum::actingAs($jim);
 
@@ -83,6 +83,21 @@ class McpCallControllerTest extends TestCase
             ->assertOk()
             ->assertJsonCount(1, 'data')
             ->assertJsonPath('data.0.attributes.tool', 'delete-life-event');
+    }
+
+    #[Test]
+    public function it_leaves_out_what_did_not_come_through_mcp_and_names_an_assistant_by_its_client(): void
+    {
+        $jim = User::factory()->create();
+        $claude = IntegrationCall::factory()->overOAuth()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id]);
+        IntegrationCall::factory()->overRest()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id]);
+
+        Sanctum::actingAs($jim);
+
+        $this->json('GET', '/api/v1/mcp-calls')
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.attributes.connection.id', $claude->client_id);
     }
 
     #[Test]
@@ -99,7 +114,7 @@ class McpCallControllerTest extends TestCase
     public function it_shows_one_call_with_its_error(): void
     {
         $jim = User::factory()->create();
-        $call = McpCall::factory()->refused()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id]);
+        $call = IntegrationCall::factory()->refused()->create(['account_id' => $jim->account_id, 'user_id' => $jim->id]);
 
         Sanctum::actingAs($jim);
 
@@ -115,7 +130,7 @@ class McpCallControllerTest extends TestCase
     public function it_answers_not_found_for_a_call_of_another_account(): void
     {
         $michael = User::factory()->create();
-        $call = McpCall::factory()->create(['account_id' => $michael->account_id, 'user_id' => $michael->id]);
+        $call = IntegrationCall::factory()->create(['account_id' => $michael->account_id, 'user_id' => $michael->id]);
 
         Sanctum::actingAs(User::factory()->create());
 
