@@ -31,7 +31,7 @@ class TemplatePagePositionController extends Controller
             new UpdateStructureVersionPagePosition(
                 user: $request->user(),
                 page: $structureVersionPage,
-                position: $validated['position'],
+                position: (int) $validated['position'],
             )->execute();
         } catch (PublishedVersionIsFrozen) {
             return redirect()->route('settings.templateBuilder.index', $template)
