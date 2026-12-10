@@ -110,7 +110,7 @@
       icon="key"
     >
       <x-slot:end>
-        <div class="flex flex-wrap items-center justify-end gap-2.5" x-data="{ confirming: false }">
+        <div class="flex flex-wrap items-center justify-end gap-2.5">
           <x-badge tone="neutral">{{ $apiKey['client'] }}</x-badge>
 
           @if ($apiKey['reachesSensitiveFields'])
@@ -121,19 +121,19 @@
             <x-badge tone="signal">{{ __('Administration') }}</x-badge>
           @endif
 
-          <x-link :href="$apiKey['activityUrl']" class="text-sm" x-show="! confirming">{{ __('Activity') }}<span class="sr-only"> {{ $apiKey['name'] }}</span></x-link>
+          <x-link :href="$apiKey['activityUrl']" class="text-sm">{{ __('Activity') }}<span class="sr-only"> {{ $apiKey['name'] }}</span></x-link>
 
-          <x-button.secondary size="small" type="button" x-show="! confirming" @click="confirming = true">{{ __('Revoke') }}</x-button.secondary>
-
-          <div x-cloak x-show="confirming" class="flex flex-wrap items-center justify-end gap-2.5">
-            <p class="text-xs text-error">{{ __('Anything still using it stops working, and the key cannot be recovered.') }}</p>
-
-            <x-button.secondary size="small" type="button" @click="confirming = false">{{ __('Keep it') }}</x-button.secondary>
-
-            <x-form method="delete" :action="route('settings.apiKeys.destroy', $apiKey['id'])" x-target="{{ $targets }}">
-              <x-button.danger size="small" type="submit" @click.prevent="$dispatch('confirm-password', { form: $el.form })">{{ __('Revoke') }}</x-button.danger>
-            </x-form>
-          </div>
+          <x-delete-action
+            :title="__('Revoke “:label”?', ['label' => $apiKey['name']])"
+            :confirm="__('Revoke')"
+            :action="route('settings.apiKeys.destroy', $apiKey['id'])"
+            :label="__('Revoke')"
+            size="small"
+            :confirms-password="true"
+            x-target="{{ $targets }}"
+          >
+            <p>{{ __('Anything still using it stops working.') }}</p>
+          </x-delete-action>
         </div>
       </x-slot:end>
     </x-row>
