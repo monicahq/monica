@@ -45,8 +45,10 @@ use App\Models\ValueListItem;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -57,6 +59,68 @@ use Tests\TestCase;
 class SetFieldValuesTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_reads_the_values_and_the_items_once_whatever_the_number_of_fields(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $departments = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $sales = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $departments->id, 'label' => 'Sales']);
+        $accounting = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $departments->id, 'label' => 'Accounting']);
+
+        $city = $this->fieldOn($contact, ['key' => 'city']);
+        $street = $this->fieldOn($contact, ['key' => 'street'], beside: $city->sectionVersion);
+        $nickname = $this->fieldOn($contact, ['key' => 'nickname'], beside: $city->sectionVersion);
+        $department = $this->fieldOn($contact, ['key' => 'department', 'type' => FieldTypeEnum::Select, 'value_list_id' => $departments->id], beside: $city->sectionVersion);
+        $teams = $this->fieldOn($contact, ['key' => 'teams', 'type' => FieldTypeEnum::Multiselect, 'value_list_id' => $departments->id], beside: $city->sectionVersion);
+
+        foreach ([$city, $street, $nickname] as $field) {
+            FieldValue::factory()->create([
+                'account_id' => $user->account_id,
+                'vault_id' => $contact->vault_id,
+                'valuable_type' => $contact->getMorphClass(),
+                'valuable_id' => $contact->id,
+                'field_id' => $field->id,
+                'value_string' => 'Stamford',
+            ]);
+        }
+
+        $reads = ['field_values' => 0, 'value_list_items' => 0];
+        DB::listen(function (QueryExecuted $query) use (&$reads): void {
+            $sql = str_replace(['"', '`'], '', $query->sql);
+
+            foreach (array_keys($reads) as $table) {
+                if (str_starts_with($sql, "select * from {$table}")) {
+                    $reads[$table]++;
+                }
+            }
+        });
+
+        $section = $this->sectionOf($city);
+
+        Contact::withoutSyncingToSearch(fn (): int => new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [
+                $city->id => 'Scranton',
+                $street->id => '1725 Slough Avenue',
+                $nickname->id => '',
+                $department->id => $sales->id,
+                $teams->id => [$sales->id, $accounting->id],
+            ],
+        )->execute());
+
+        $this->assertSame(['field_values' => 1, 'value_list_items' => 1], $reads);
+        $this->assertDatabaseHas('field_values', ['field_id' => $city->id, 'value_string' => 'Scranton']);
+        $this->assertDatabaseHas('field_values', ['field_id' => $street->id, 'value_string' => '1725 Slough Avenue']);
+        $this->assertDatabaseMissing('field_values', ['field_id' => $nickname->id]);
+        $this->assertDatabaseHas('field_values', ['field_id' => $department->id, 'value_list_item_id' => $sales->id]);
+        $this->assertSame([$sales->id, $accounting->id], array_map('intval', FieldValue::query()->where('field_id', $teams->id)->sole()->value_list_item_ids));
+    }
 
     #[Test]
     public function it_saves_a_whole_section_at_once(): void
