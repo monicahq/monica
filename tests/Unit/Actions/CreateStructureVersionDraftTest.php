@@ -20,7 +20,9 @@ use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -133,6 +135,44 @@ class CreateStructureVersionDraftTest extends TestCase
         new CreateStructureVersionDraft(user: $user, structureVersion: $version)->execute();
 
         $this->assertEquals(1, $sectionVersion->fresh()->usage_count);
+    }
+
+    #[Test]
+    public function it_copies_every_section_in_one_write_whatever_their_number(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $template = Template::factory()->create(['account_id' => $user->account_id]);
+        $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+        $sectionVersions = SectionVersion::factory()->published()->count(4)->create(['account_id' => $user->account_id]);
+
+        foreach ($sectionVersions as $index => $sectionVersion) {
+            StructureVersionSection::factory()->create([
+                'structure_version_id' => $version->id,
+                'section_version_id' => $sectionVersion->id,
+                'position' => $index + 1,
+            ]);
+        }
+
+        $version->update(['status' => VersionStatusEnum::Published, 'published_at' => now()]);
+
+        $writes = [];
+        DB::listen(function (QueryExecuted $query) use (&$writes): void {
+            $sql = str_replace(['"', '`'], '', $query->sql);
+
+            foreach (['insert into structure_version_sections', 'update section_versions set usage_count'] as $statement) {
+                if (str_starts_with($sql, $statement)) {
+                    $writes[$statement] = ($writes[$statement] ?? 0) + 1;
+                }
+            }
+        });
+
+        $draft = new CreateStructureVersionDraft(user: $user, structureVersion: $version)->execute();
+
+        $this->assertSame(['insert into structure_version_sections' => 1, 'update section_versions set usage_count' => 1], $writes);
+        $this->assertEquals([1, 2, 3, 4], $draft->assembly()->orderBy('position')->pluck('position')->all());
+        $this->assertEquals([1, 1, 1, 1], $sectionVersions->map(fn (SectionVersion $sectionVersion): int => $sectionVersion->fresh()->usage_count)->all());
     }
 
     #[Test]
