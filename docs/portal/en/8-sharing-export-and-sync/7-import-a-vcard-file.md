@@ -13,6 +13,7 @@ A vCard file, ending in `.vcf`, is what a phone, a mail provider or another cont
 
 ## Before you start
 
+- **A way to confirm it is you.** The import screens ask for your password, or a link sent to your email address, before they open.
 - **A vault for the contacts, or room for a new one.** The free plan limits how many contacts and vaults an account holds, as @doc(reference.limits) lists. If the file would cross a limit, Monica refuses to start and says which one.
 
 ## Import the file
