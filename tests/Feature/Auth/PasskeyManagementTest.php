@@ -35,7 +35,7 @@ class PasskeyManagementTest extends TestCase
             'name' => 'Michael MacBook',
         ]);
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#passkeys');
         $response->assertSessionHas('status');
         $this->assertEquals('Michael MacBook', $passkey->refresh()->name);
     }

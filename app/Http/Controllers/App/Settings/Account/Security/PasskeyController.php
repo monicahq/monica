@@ -29,7 +29,7 @@ class PasskeyController extends Controller
             name: $validated['name'],
         )->execute();
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('passkeys')
             ->with('status', __('Your passkey is renamed.'));
     }
 }

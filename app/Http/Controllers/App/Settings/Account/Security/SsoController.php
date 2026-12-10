@@ -29,7 +29,7 @@ class SsoController extends Controller
         try {
             $response = Socialite::driver($provider->value)->redirect();
         } catch (Throwable) {
-            return redirect()->route('settings.security.index')
+            return redirect()->route('settings.security.index')->withFragment('providers')
                 ->withErrors(['provider' => __('That did not work. Try again, or sign in another way.')]);
         }
 
@@ -46,11 +46,11 @@ class SsoController extends Controller
                 provider: SsoProviderEnum::from((string) $request->route()->parameter('provider')),
             )->execute();
         } catch (ValidationException $exception) {
-            return redirect()->route('settings.security.index')
+            return redirect()->route('settings.security.index')->withFragment('providers')
                 ->withErrors(['provider' => $exception->getMessage()]);
         }
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('providers')
             ->with('status', __('That provider no longer signs you in.'));
     }
 }

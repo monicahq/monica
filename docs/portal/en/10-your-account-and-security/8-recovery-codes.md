@@ -39,7 +39,7 @@ On the **One more step** screen, type a recovery code in **Six digit code** inst
 
 ## Get new codes
 
-Ask for new codes when you have used several, or lost the list. On **Security and access**, under **Recovery codes**, choose **Get new codes**, then confirm.
+Ask for new codes when you have used several, or lost the list. On **Security and access**, open **Two-factor authentication**, and next to **Recovery codes** choose **Get new codes**, then confirm.
 
 :::warning
 The codes you had stop working straight away. Save the new ones before you leave the screen.

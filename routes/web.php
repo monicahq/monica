@@ -334,8 +334,8 @@ Route::middleware(['portal.timing', 'searchable'])->group(function (): void {
 // Redirect .well-known urls (https://en.wikipedia.org/wiki/List_of_/.well-known/_services_offered_by_webservers)
 Route::get('/.well-known/security.txt', fn () => redirect('/security.txt', 301));
 Route::get('/.well-known/passkey-endpoints', fn () => response()->json([
-    'enroll' => route('settings.security.index'),
-    'manage' => route('settings.security.index'),
+    'enroll' => route('settings.security.index').'#passkeys',
+    'manage' => route('settings.security.index').'#passkeys',
 ]));
 Route::get('/.well-known/webauthn', fn () => response()->json([
     'origins' => config('passkeys.allowed_origins'),

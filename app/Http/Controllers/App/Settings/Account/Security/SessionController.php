@@ -26,11 +26,11 @@ class SessionController extends Controller
                 currentSessionId: $request->session()->getId(),
             )->execute();
         } catch (CannotDeleteTheCurrentSession) {
-            return redirect()->route('settings.security.index')
+            return redirect()->route('settings.security.index')->withFragment('devices')
                 ->with('error', __('This is the device you are on. Sign out to end it.'));
         }
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('devices')
             ->with('status', __('The device is signed out.'))
             ->with('status_description', __('It will be asked to sign in at its next request.'));
     }

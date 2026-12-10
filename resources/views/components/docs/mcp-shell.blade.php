@@ -65,7 +65,7 @@
 
         <div class="ms-auto flex gap-2">
           <x-button variant="secondary" :href="route('docs.mcp.markdown.index')">View as Markdown</x-button>
-          <x-button variant="secondary" :href="route('settings.security.index')">Get an API key</x-button>
+          <x-button variant="secondary" :href="route('settings.security.index').'#api-keys'">Get an API key</x-button>
         </div>
       </div>
 

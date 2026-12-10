@@ -4,6 +4,10 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Settings\Account\Security\SecurityViewModel $viewModel --}}
+@php
+  $targets = $viewModel->davIsOn() ? 'api-keys security-api-keys-state security-dav-state' : 'api-keys security-api-keys-state';
+@endphp
+
 <div
   id="api-keys"
   x-merge="replace"
@@ -44,7 +48,9 @@
   </div>
 
   <div x-cloak x-show="creating" class="border-b border-hairline px-4 py-4">
-    <x-form method="post" :action="route('settings.apiKeys.create')" x-target="api-keys" class="flex flex-col gap-3.5">
+    <x-form method="post" :action="route('settings.apiKeys.create')" x-target="{{ $targets }}" class="flex flex-col gap-3.5">
+      <input type="hidden" name="section" value="api-keys">
+
       <x-input
         id="name"
         x-ref="name"
@@ -115,7 +121,7 @@
             <x-badge tone="signal">{{ __('Administration') }}</x-badge>
           @endif
 
-          <x-link :href="$apiKey['activityUrl']" x-show="! confirming">{{ __('Activity') }}<span class="sr-only"> {{ $apiKey['name'] }}</span></x-link>
+          <x-link :href="$apiKey['activityUrl']" class="text-sm" x-show="! confirming">{{ __('Activity') }}<span class="sr-only"> {{ $apiKey['name'] }}</span></x-link>
 
           <x-button.secondary size="small" type="button" x-show="! confirming" @click="confirming = true">{{ __('Revoke') }}</x-button.secondary>
 
@@ -124,7 +130,7 @@
 
             <x-button.secondary size="small" type="button" @click="confirming = false">{{ __('Keep it') }}</x-button.secondary>
 
-            <x-form method="delete" :action="route('settings.apiKeys.destroy', $apiKey['id'])" x-target="api-keys">
+            <x-form method="delete" :action="route('settings.apiKeys.destroy', $apiKey['id'])" x-target="{{ $targets }}">
               <x-button.danger size="small" type="submit" @click.prevent="$dispatch('confirm-password', { form: $el.form })">{{ __('Revoke') }}</x-button.danger>
             </x-form>
           </div>

@@ -65,7 +65,7 @@ class SecurityKeyController extends Controller
             return response()->json([
                 'id' => $securityKey->id,
                 'name' => $securityKey->name,
-                'redirect' => route('settings.security.index'),
+                'redirect' => route('settings.security.index').'#two-factor',
             ], 201);
         }
 
@@ -92,7 +92,7 @@ class SecurityKeyController extends Controller
             name: $validated['name'],
         )->execute();
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('two-factor')
             ->with('status', __('Your security key is renamed.'));
     }
 
@@ -104,11 +104,11 @@ class SecurityKeyController extends Controller
         )->execute();
 
         if ($request->user()->usesTwoFactorAuthentication()) {
-            return redirect()->route('settings.security.index')
+            return redirect()->route('settings.security.index')->withFragment('two-factor')
                 ->with('status', __('Your security key is removed.'));
         }
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('two-factor')
             ->with('status', __('Two-factor authentication is off.'))
             ->with('status_description', __('Your password is now all it takes to sign in.'));
     }

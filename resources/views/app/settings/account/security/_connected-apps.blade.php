@@ -12,7 +12,7 @@
       icon="link"
     >
       <x-slot:end>
-        <x-link :href="$connection['activityUrl']">{{ __('Activity') }}<span class="sr-only"> {{ $connection['name'] }}</span></x-link>
+        <x-link :href="$connection['activityUrl']" class="text-sm">{{ __('Activity') }}<span class="sr-only"> {{ $connection['name'] }}</span></x-link>
 
         <x-delete-action
           :title="__('Disconnect :name?', ['name' => $connection['name']])"

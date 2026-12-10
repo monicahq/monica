@@ -36,6 +36,61 @@ class SecurityControllerTest extends TestCase
         $response = $this->actingAs($user)->get(route('settings.security.index'));
 
         $response->assertStatus(200);
+        $response->assertSee('Signing in', escape: false);
+        $response->assertSee('Where you are signed in', escape: false);
+        $response->assertSee('What acts as you', escape: false);
+        $response->assertSee('aria-controls="security-api-keys"', escape: false);
+        $response->assertSee('aria-expanded="false"', escape: false);
+        $response->assertSee('securityRows({ open: null', escape: false);
+    }
+
+    #[Test]
+    public function it_opens_the_row_a_refused_form_came_back_to(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)
+            ->withSession(['_old_input' => ['section' => 'password']])
+            ->get(route('settings.security.index'));
+
+        $response->assertSee("securityRows({ open: 'password'", escape: false);
+    }
+
+    #[Test]
+    public function it_opens_the_api_keys_to_show_a_new_key_once(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)
+            ->withSession(['apiKey' => '1|dundermifflin'])
+            ->get(route('settings.security.index'));
+
+        $response->assertSee("securityRows({ open: 'api-keys'", escape: false);
+        $response->assertSee('1|dundermifflin', escape: false);
+    }
+
+    #[Test]
+    public function it_refreshes_the_states_of_the_rows_a_form_changes(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route('settings.security.index'));
+
+        $response->assertSee('x-target="api-keys security-api-keys-state security-dav-state"', escape: false);
+        $response->assertSee('x-target="password-form security-password-summary"', escape: false);
+        $response->assertSee('id="security-api-keys-state"', escape: false);
+        $response->assertSee('id="security-dav-state"', escape: false);
+    }
+
+    #[Test]
+    public function it_offers_only_two_factor_authentication_when_passkeys_are_unavailable(): void
+    {
+        $user = User::factory()->create();
+
+        $response = $this->actingAs($user)->get(route('settings.security.index'));
+
+        $response->assertSee('Turn on two-factor authentication, so a leaked password is not enough to get in.');
+        $response->assertDontSee('Add a passkey or turn on two-factor authentication');
     }
 
     #[Test]
@@ -58,7 +113,7 @@ class SecurityControllerTest extends TestCase
 
         $response = $this->withConfirmedPassword()->actingAs($user)->delete(route('passkey.destroy', $passkey));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#passkeys');
 
         $this->assertModelMissing($passkey);
     }

@@ -8,7 +8,7 @@
   @if ($viewModel->passkeysAreAvailable())
     <div
       x-data="passkey({{ \Illuminate\Support\Js::from([
-        'redirectUrl' => route('settings.security.index'),
+        'redirectUrl' => route('settings.security.index').'#two-factor',
         'routes' => [
           'options' => route('settings.securityKeyOptions.show'),
           'submit' => route('settings.securityKeys.create'),

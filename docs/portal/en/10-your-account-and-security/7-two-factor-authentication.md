@@ -17,7 +17,7 @@ You need an authenticator app on your phone, and any app works. A security key d
 
 ::::steps
 :::step title="Open your security settings"
-Open your settings and choose **Security and access**. Under **Two-factor authentication**, next to **Authenticator app**, choose **Turn it on**. Monica asks you to confirm it is you first.
+Open your settings and choose **Security and access**. Under **Signing in**, open **Two-factor authentication**, and next to **Authenticator app** choose **Turn it on**. Monica asks you to confirm it is you first.
 
 ::screenshot{label="The Two-factor authentication section of the security settings, with an Authenticator app row and its Turn it on button" src="1-settings.security.index.webp"}
 :::
@@ -49,7 +49,7 @@ If you lost your phone, type one of your recovery codes in the same field instea
 
 A security key is something you touch rather than a code you type: a small USB or NFC key, or the fingerprint reader or screen lock of your computer or phone. It is a second step after your password, exactly like the app, and you can use one, the other, or both.
 
-On **Security and access**, under **Two-factor authentication**, next to **Security keys**, choose **Add a security key**, then follow what your browser asks. The first key you add turns two factor authentication on and gives you recovery codes, the same way the app does.
+On **Security and access**, open **Two-factor authentication**, and next to **Security keys** choose **Add a security key**, then follow what your browser asks. The first key you add turns two factor authentication on and gives you recovery codes, the same way the app does.
 
 When you sign in, **One more step** offers **Use a security key or passkey**. Touch your key, or unlock your device, when your browser asks.
 
@@ -59,7 +59,7 @@ A security key only adds a step after your password. A passkey replaces the pass
 
 ## Turn it off
 
-On **Security and access**, choose **Turn it off**, then confirm.
+On **Security and access**, open **Two-factor authentication**, choose **Turn it off**, then confirm.
 
 :::warning
 Turning it off forgets the pairing with your app and your recovery codes. Your password alone signs you in again. To turn it back on, you pair your app again from the start.

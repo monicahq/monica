@@ -101,19 +101,6 @@ class SessionListViewModelTest extends TestCase
         $this->assertTrue(new SessionListViewModel(user: $user, currentSessionId: 'scranton')->canList());
     }
 
-    #[Test]
-    public function it_counts_the_devices_in_its_header(): void
-    {
-        $user = User::factory()->create();
-        $this->insertSession(id: 'scranton', user: $user, userAgent: self::CHROME_ON_MACOS, address: '10.0.0.1', minutesAgo: 5);
-
-        $this->assertSame('Signed in on 1 device', new SessionListViewModel(user: $user, currentSessionId: 'scranton')->header());
-
-        $this->insertSession(id: 'stamford', user: $user, userAgent: self::SAFARI_ON_IPHONE, address: '10.0.0.2', minutesAgo: 1);
-
-        $this->assertSame('Signed in on 2 devices', new SessionListViewModel(user: $user, currentSessionId: 'scranton')->header());
-    }
-
     private function insertSession(string $id, User $user, ?string $userAgent, ?string $address, int $minutesAgo): void
     {
         DB::table('sessions')->insert([

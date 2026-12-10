@@ -10,9 +10,11 @@
     method="put"
     :action="route('settings.password.update')"
     id="password-form"
-    x-target="password-form"
+    x-target="password-form security-password-summary"
     class="dim-when-busy"
   >
+    <input type="hidden" name="section" value="password">
+
     <x-panel>
       <div class="flex flex-col gap-4.5">
         <div class="grid gap-4 sm:grid-cols-3">

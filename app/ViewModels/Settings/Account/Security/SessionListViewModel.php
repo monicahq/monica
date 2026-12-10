@@ -49,9 +49,4 @@ class SessionListViewModel
 
         return $current->concat($others)->values()->all();
     }
-
-    public function header(): string
-    {
-        return trans_choice('Signed in on :count device|Signed in on :count devices', count($this->sessions()));
-    }
 }

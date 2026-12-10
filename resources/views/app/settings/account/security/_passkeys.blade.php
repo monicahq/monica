@@ -14,7 +14,7 @@
   @else
     <div
       x-data="passkey({{ \Illuminate\Support\Js::from([
-        'redirectUrl' => route('settings.security.index'),
+        'redirectUrl' => route('settings.security.index').'#passkeys',
         'text' => [
           'cancelled' => __('No passkey was added. The prompt was dismissed.'),
           'alreadyRegistered' => __('This device already has a passkey here.'),
