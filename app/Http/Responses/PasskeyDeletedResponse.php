@@ -20,7 +20,7 @@ class PasskeyDeletedResponse implements PasskeyDeletedResponseContract
     {
         $request->session()->forget('auth.password_confirmed_at');
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('passkeys')
             ->with('status', __('That passkey is removed.'))
             ->with('status_description', $this->whatIsLeft($request));
     }

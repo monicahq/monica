@@ -104,7 +104,7 @@ class SsoController extends Controller
             return $this->refuse(true, $exception->getMessage());
         }
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('providers')
             ->with('status', __(':provider now signs you in.', ['provider' => $provider->brandName()]));
     }
 
@@ -138,7 +138,7 @@ class SsoController extends Controller
     private function refuse(bool $connecting, string $message): RedirectResponse
     {
         if ($connecting) {
-            return redirect()->route('settings.security.index')->withErrors(['provider' => $message]);
+            return redirect()->route('settings.security.index')->withFragment('providers')->withErrors(['provider' => $message]);
         }
 
         return redirect()->route('auth.login.new')->withErrors(['email' => $message]);

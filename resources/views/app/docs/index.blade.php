@@ -32,7 +32,7 @@
                 <x-icon name="chevron-right" :size="16" />
               </x-button>
 
-              <x-button :href="route('settings.security.index')" variant="ghost">{{ __('Get an API key') }}</x-button>
+              <x-button :href="route('settings.security.index').'#api-keys'" variant="ghost">{{ __('Get an API key') }}</x-button>
             </div>
           </div>
 

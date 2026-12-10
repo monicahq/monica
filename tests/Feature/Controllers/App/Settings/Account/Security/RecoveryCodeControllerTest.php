@@ -51,6 +51,6 @@ class RecoveryCodeControllerTest extends TestCase
 
         $response = $this->actingAs($user)->get(route('settings.recoveryCodes.show'));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#two-factor');
     }
 }

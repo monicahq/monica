@@ -403,7 +403,7 @@ class McpDocsViewModel
     {
         return [
             ['label' => 'API reference', 'url' => route('docs.api.index')],
-            ['label' => 'API keys and connected assistants', 'url' => route('settings.security.index')],
+            ['label' => 'API keys and connected assistants', 'url' => route('settings.security.index').'#api-keys'],
             ['label' => 'Logs', 'url' => route('settings.logs.index')],
         ];
     }

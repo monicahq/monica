@@ -17,7 +17,7 @@ To connect the app on your phone, see @doc(security.mobile-app). The [MCP guide]
 
 ## See your connected apps
 
-Open your settings and choose **Security and access**. **Connected apps** lists each connection, newest first. Your phone, for example, shows as **Pixel 9**, followed by **Monica for mobile**, what it may do, when it connected and when it was last used. An assistant shows under its own name. When nothing is connected, it says **No app connected**.
+Open your settings and choose **Security and access**. Under **What acts as you**, open **Connected apps**. It lists each connection, newest first. Your phone, for example, shows as **Pixel 9**, followed by **Monica for mobile**, what it may do, when it connected and when it was last used. An assistant shows under its own name. When nothing is connected, it says **No app connected**.
 
 Each sign-in is a connection of its own. Two phones are two lines, and an assistant you connected twice is two lines too. An app that uses an API key instead is listed under **API keys**. See @doc(security.api-keys).
 
@@ -53,7 +53,7 @@ Each report appears in your account log, and the call appears in your integratio
 
 ## See what an app or a key did
 
-Open your settings, choose **Security and access**, then **View integration activity**. It lists every request an API key, a connected app or an assistant made to your account, newest first, including what it only read and what Monica refused. Choose **Activity** next to a key or an app to see its requests alone.
+Open your settings, choose **Security and access**, open **Connected apps**, then choose **View integration activity**. It lists every request an API key, a connected app or an assistant made to your account, newest first, including what it only read and what Monica refused. Choose **Activity** next to a key or an app to see its requests alone.
 
 Each request says which key or app made it, what it asked for, how it ended and how long it took. Unfold it to see the internet address it came from and the changes it made, which also appear in @doc(account.logs). An app or a key you removed keeps its name here, marked **No longer connected**.
 

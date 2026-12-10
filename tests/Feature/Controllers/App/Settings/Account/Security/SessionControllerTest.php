@@ -32,7 +32,7 @@ class SessionControllerTest extends TestCase
             ->withConfirmedPassword()
             ->delete(route('settings.sessions.destroy', $sessionId));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#devices');
         $response->assertSessionHas('status', 'The device is signed out.');
         $this->assertDatabaseMissing('sessions', ['id' => $sessionId]);
     }
@@ -61,7 +61,7 @@ class SessionControllerTest extends TestCase
             ->withConfirmedPassword()
             ->delete(route('settings.sessions.destroy', $sessionId));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#devices');
         $response->assertSessionHas('error', 'This is the device you are on. Sign out to end it.');
         $this->assertDatabaseHas('sessions', ['id' => $sessionId]);
     }

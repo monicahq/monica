@@ -34,7 +34,7 @@ class OtherSessionControllerTest extends TestCase
             'password' => 'worlds-best-boss',
         ]);
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#devices');
         $response->assertSessionHas('status', 'Every other device is signed out.');
         $this->assertDatabaseMissing('sessions', ['id' => $sessionId]);
     }
@@ -50,7 +50,7 @@ class OtherSessionControllerTest extends TestCase
             'password' => 'bears-beets-battlestar',
         ]);
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#devices');
         $response->assertSessionHas('error', 'That is not your password. No device was signed out.');
         $this->assertDatabaseHas('sessions', ['id' => $sessionId]);
     }

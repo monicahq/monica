@@ -52,7 +52,7 @@ class SecurityKeyControllerTest extends TestCase
         $response = $this->addKey($user, new SoftwareAuthenticator);
 
         $response->assertCreated();
-        $response->assertJsonPath('redirect', route('settings.security.index'));
+        $response->assertJsonPath('redirect', route('settings.security.index').'#two-factor');
         $response->assertSessionHas('status');
     }
 
@@ -127,7 +127,7 @@ class SecurityKeyControllerTest extends TestCase
         $response = $this->withConfirmedPassword()->actingAs($user)
             ->put(route('settings.securityKeys.update', $key), ['name' => 'Dundie key']);
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#two-factor');
         $response->assertSessionHas('status');
         $this->assertEquals('Dundie key', $key->refresh()->name);
     }
@@ -143,7 +143,7 @@ class SecurityKeyControllerTest extends TestCase
         $response = $this->withConfirmedPassword()->actingAs($user)
             ->delete(route('settings.securityKeys.destroy', $key));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#two-factor');
         $response->assertSessionHas('status');
         $this->assertModelMissing($key);
     }
