@@ -25,9 +25,11 @@ use App\Http\Middleware\RecordApiCall;
 use App\Http\Middleware\SetApiLocale;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\TrackOAuthConnections;
+use App\Http\Middleware\TrimStrings;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Foundation\Http\Middleware\TrimStrings as BaseTrimStrings;
 use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Middleware\SubstituteBindings;
@@ -51,11 +53,7 @@ return Application::configure(basePath: dirname(__DIR__))
             subdomains: false,
         );
         $middleware->throttleApi();
-        // A note is Markdown, where an indented first line or a closing newline is part of the text.
-        $middleware->trimStrings(except: [
-            fn (Request $request): bool => in_array($request->method(), ['POST', 'PUT'], true)
-                && preg_match('#^(api/v1/)?vaults/[^/]+/knowledge/notes(/[^/]+)?$#', $request->path()) === 1,
-        ]);
+        $middleware->replace(BaseTrimStrings::class, TrimStrings::class);
         $middleware->preventRequestForgery(except: [
             'stripe/*',
             'telegram/webhook',
