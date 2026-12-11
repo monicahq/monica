@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\ReminderCadenceEnum;
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\ReminderIsNotValid;
@@ -45,6 +46,8 @@ class CreateManualReminder
         private readonly string $timeOfDay,
         private readonly int $frequencyInterval = 1,
         private readonly ?string $timezone = null,
+        private readonly bool $allowPastStart = false,
+        private readonly ?ReminderInactiveReasonEnum $inactiveReason = null,
     ) {}
 
     public function execute(): Reminder
@@ -99,11 +102,11 @@ class CreateManualReminder
 
         $today = CarbonImmutable::now($this->zone())->toDateString();
 
-        if ($this->startsOn < $today) {
+        if (! $this->allowPastStart && $this->startsOn < $today) {
             throw new ReminderIsNotValid(__('A reminder cannot start in the past.'), field: 'starts_on');
         }
 
-        if (! ReminderSchedule::hasADateLeft($this->candidate())) {
+        if ($this->inactiveReason === null && ! ReminderSchedule::hasADateLeft($this->candidate())) {
             throw new ReminderIsNotValid(__('The time for this reminder has already passed today.'), field: 'time');
         }
     }
@@ -137,7 +140,9 @@ class CreateManualReminder
             'frequency_interval' => $this->cadence->recurs() ? $this->frequencyInterval : 1,
             'time_of_day' => $this->timeOfDay,
             'timezone' => $this->zone(),
-            'is_active' => true,
+            'is_active' => $this->inactiveReason === null,
+            'inactive_reason' => $this->inactiveReason,
+            'deactivated_at' => $this->inactiveReason === null ? null : now(),
             'created_by_user_id' => $this->user->id,
         ]);
     }

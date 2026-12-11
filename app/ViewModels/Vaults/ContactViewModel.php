@@ -11,6 +11,7 @@ namespace App\ViewModels\Vaults;
 
 use App\Actions\ChangeContactTemplate;
 use App\Enums\DateFormatEnum;
+use App\Enums\DefaultFieldEnum;
 use App\Enums\KeepInTouchDigestEnum;
 use App\Enums\RhythmFrequencyEnum;
 use App\Enums\VaultColourEnum;
@@ -661,6 +662,10 @@ class ContactViewModel
                 return null;
             }
 
+            if ($this->contact->is_deceased) {
+                return null;
+            }
+
             $birthday = new Birthday(value: $value, today: CarbonImmutable::now($this->user->timezone)->startOfDay());
             $age = $birthday->age();
             $upcoming = $birthday->isUpcoming() ? $this->upcomingLine($birthday, $age) : null;
@@ -848,6 +853,23 @@ class ContactViewModel
             ])
             ->all();
 
+        if ($this->contact->is_deceased) {
+            array_unshift($facts, [
+                'icon' => 'calendar',
+                'label' => __('Died'),
+                'value' => $this->deceased()->diedLine(),
+                'reminder' => null,
+            ]);
+            $birthday = $this->contact->birthday;
+
+            array_unshift($facts, [
+                'icon' => 'calendar',
+                'label' => __('Date of birth'),
+                'value' => ($birthday === null ? null : $this->formatter()->format($birthday)) ?? __('Date unknown'),
+                'reminder' => null,
+            ]);
+        }
+
         $facts[] = [
             'icon' => 'timeline',
             'label' => __('Last in touch'),
@@ -883,7 +905,8 @@ class ContactViewModel
     {
         return once(fn (): Collection => $this->contact->structureVersion->assembly
             ->flatMap(fn (StructureVersionSection $row): Collection => $this->storedFields($row->sectionVersion->fields))
-            ->filter(fn (Field $field): bool => $field->is_highlighted)
+            ->filter(fn (Field $field): bool => $field->is_highlighted
+                && (! $this->contact->is_deceased || $field->key !== DefaultFieldEnum::Birthday->value))
             ->values());
     }
 
@@ -1140,6 +1163,15 @@ class ContactViewModel
         $block = once(fn (): ContactProfilesBlock => new ContactProfilesBlock(contact: $this->contact));
 
         return $block->isEmpty() ? null : $block;
+    }
+
+    public function deceased(): ContactDeceasedBlock
+    {
+        return once(fn (): ContactDeceasedBlock => new ContactDeceasedBlock(
+            user: $this->user,
+            vault: $this->vault,
+            contact: $this->contact,
+        ));
     }
 
     public function deadlines(): ContactDeadlinesBlock

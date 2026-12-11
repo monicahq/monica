@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
+use App\Helpers\DeathDate;
 use App\Models\Contact;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\Collection;
@@ -20,27 +21,27 @@ class FamilyTreeBlock
         private readonly Contact $contact,
     ) {}
 
-    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool}> */
+    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool, isDeceased: bool, years: string|null}> */
     public function parents(): array
     {
         return once(fn (): array => $this->nodes(
-            Contact::query()->parentsOf($this->contact)->with('avatar')->orderBy('sort_key')->get()
+            Contact::query()->parentsOf($this->contact)->with(['avatar', 'birthday'])->orderBy('sort_key')->get()
         ));
     }
 
-    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool}> */
+    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool, isDeceased: bool, years: string|null}> */
     public function currentPartners(): array
     {
         return once(fn (): array => $this->nodes(
-            Contact::query()->currentPartnersOf($this->contact)->with('avatar')->orderBy('sort_key')->get()
+            Contact::query()->currentPartnersOf($this->contact)->with(['avatar', 'birthday'])->orderBy('sort_key')->get()
         ));
     }
 
-    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool}> */
+    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool, isDeceased: bool, years: string|null}> */
     public function children(): array
     {
         return once(fn (): array => $this->nodes(
-            Contact::query()->childrenOf($this->contact)->with('avatar')->orderBy('sort_key')->get()
+            Contact::query()->childrenOf($this->contact)->with(['avatar', 'birthday'])->orderBy('sort_key')->get()
         ));
     }
 
@@ -49,7 +50,7 @@ class FamilyTreeBlock
      *
      * It leads nowhere: the reader is already on this person's page.
      *
-     * @return array{name: string, url: null, avatarUrl: string|null, isNameOnly: bool}
+     * @return array{name: string, url: null, avatarUrl: string|null, isNameOnly: bool, isDeceased: bool, years: string|null}
      */
     public function subject(): array
     {
@@ -58,6 +59,8 @@ class FamilyTreeBlock
             'url' => null,
             'avatarUrl' => $this->avatarUrl($this->contact),
             'isNameOnly' => (bool) $this->contact->is_partial,
+            'isDeceased' => $this->contact->is_deceased,
+            'years' => $this->yearsOf($this->contact),
         ];
     }
 
@@ -97,7 +100,7 @@ class FamilyTreeBlock
      * them holds their name and nothing else.
      *
      * @param  Collection<int, Contact>  $people
-     * @return array<int, array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool}>
+     * @return array<int, array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool, isDeceased: bool, years: string|null}>
      */
     private function nodes(Collection $people): array
     {
@@ -109,9 +112,16 @@ class FamilyTreeBlock
                     : route('contacts.show', ['vault' => $this->vault, 'contact' => $person]),
                 'avatarUrl' => $this->avatarUrl($person),
                 'isNameOnly' => (bool) $person->is_partial,
+                'isDeceased' => $person->is_deceased,
+                'years' => $this->yearsOf($person),
             ])
             ->values()
             ->all();
+    }
+
+    private function yearsOf(Contact $person): ?string
+    {
+        return $person->is_deceased ? DeathDate::of($person)->years($person->birthday) : null;
     }
 
     private function avatarUrl(Contact $person): ?string

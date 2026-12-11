@@ -320,6 +320,29 @@ class ContactViewModelTest extends TestCase
     }
 
     #[Test]
+    public function the_header_gives_no_age_and_no_countdown_for_a_deceased_contact(): void
+    {
+        CarbonImmutable::setTestNow('2026-11-20');
+        $jim = $this->contactWithBirthday('1978-11-26');
+        $jim->update(['is_deceased' => true]);
+
+        $this->assertNull($this->birthdayLineOf($jim));
+    }
+
+    #[Test]
+    public function the_header_opens_with_the_date_of_death_of_a_deceased_contact(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, ['Health' => ['Ongoing' => ['Knee']]]);
+        $contact = $this->contact($user, $version, ['is_deceased' => true]);
+
+        $facts = new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact)->headerFacts();
+
+        $this->assertSame(['Date of birth', 'Date unknown'], [$facts[0]['label'], $facts[0]['value']]);
+        $this->assertSame(['Died', 'Date unknown'], [$facts[1]['label'], $facts[1]['value']]);
+    }
+
+    #[Test]
     public function the_header_counts_the_days_to_a_birthday_inside_the_window(): void
     {
         CarbonImmutable::setTestNow('2026-11-20');

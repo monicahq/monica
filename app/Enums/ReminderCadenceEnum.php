@@ -29,6 +29,20 @@ enum ReminderCadenceEnum: string implements Translatable
         };
     }
 
+    public function wording(int $interval): string
+    {
+        if ($interval === 0) {
+            return '';
+        }
+
+        return match ($this) {
+            self::Once => __('One time'),
+            self::Weekly => trans_choice('{1}Every week|Every :count weeks', $interval),
+            self::Monthly => trans_choice('{1}Every month|Every :count months', $interval),
+            self::Yearly => trans_choice('{1}Every year|Every :count years', $interval),
+        };
+    }
+
     public function recurs(): bool
     {
         return $this !== self::Once;

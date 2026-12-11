@@ -2442,6 +2442,29 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/partial", ['partial' => true]);
             }),
 
+            'contacts-deceased-create' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $contact = $this->contactWithAPicture($vault);
+
+                return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/deceased", ['day' => 4, 'month' => 3, 'year' => 2024]);
+            }),
+
+            'contacts-deceased-update' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $contact = $this->contactWithAPicture($vault);
+                $contact->update(['is_deceased' => true]);
+
+                return $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/deceased", ['day' => 4, 'month' => 3, 'year' => 2024]);
+            }),
+
+            'contacts-deceased-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $contact = $this->contactWithAPicture($vault);
+                $contact->update(['is_deceased' => true]);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/deceased");
+            }),
+
             'contacts-avatar-update' => $this->asSomebody(function (User $user): TestResponse {
                 Storage::fake('local');
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
@@ -2652,6 +2675,13 @@ class ApiDocsReturnFieldsTest extends TestCase
                 $reminder = $this->aManualReminder($user);
 
                 return $this->json('DELETE', "/api/v1/vaults/{$reminder->vault->uuid}/contacts/{$reminder->remindable->uuid}/reminders/{$reminder->uuid}");
+            }),
+
+            'reminders-activation-update' => $this->asSomebody(function (User $user): TestResponse {
+                $reminder = $this->aManualReminder($user);
+                $reminder->update(['is_active' => false, 'inactive_reason' => ReminderInactiveReasonEnum::ContactDeceased]);
+
+                return $this->json('PUT', "/api/v1/vaults/{$reminder->vault->uuid}/contacts/{$reminder->remindable->uuid}/reminders/{$reminder->uuid}/activation");
             }),
 
             'reminder-occurrences-index' => $this->asSomebody(function (User $user): TestResponse {

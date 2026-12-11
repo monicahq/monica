@@ -12,6 +12,8 @@
   @var string $method
   @var string $action
   @var bool $open
+  @var bool $returnFocusToMenu
+  @var string $size
 --}}
 @props([
   'title' => null,
@@ -22,9 +24,15 @@
   'method' => 'post',
   'action' => '',
   'open' => false,
+  'size' => 'default',
+  'returnFocusToMenu' => false,
 ])
 
-<div x-data="{ open: {{ $open ? 'true' : 'false' }} }" class="contents">
+@php
+  $large = $size === 'large';
+@endphp
+
+<div x-data="{ open: {{ $open ? 'true' : 'false' }} }" @if ($returnFocusToMenu) x-init="$watch('open', value => { if (! value) $nextTick(() => $refs.menuTrigger?.focus()) })" @endif class="contents">
   {{ $trigger }}
 
   <template x-teleport="body">
@@ -33,7 +41,11 @@
 
       <div
         x-show="open"
-        x-trap.noscroll.inert="open"
+        @if ($returnFocusToMenu)
+          x-trap.noscroll.inert.noreturn="open"
+        @else
+          x-trap.noscroll.inert="open"
+        @endif
         x-transition:enter="transition ease-out duration-(--duration-slow)"
         x-transition:enter-start="translate-y-2 opacity-0"
         x-transition:leave="transition ease-out duration-(--duration-standard)"
@@ -41,10 +53,10 @@
         role="dialog"
         aria-modal="true"
         @if ($title) aria-label="{{ $title }}" @endif
-        class="relative w-full max-w-md overflow-hidden rounded-lg border border-hairline bg-canvas shadow-pop"
+        @class(['relative flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-lg border border-hairline bg-canvas shadow-pop', 'max-w-md' => ! $large, 'max-w-xl' => $large])
       >
-        <x-form :method="$method" :action="$action" {{ $attributes }}>
-          <div class="flex flex-col gap-4 p-5">
+        <x-form :method="$method" :action="$action" {{ $attributes->class(['flex min-h-0 flex-col']) }}>
+          <div class="flex min-h-0 flex-col gap-4 overflow-y-auto p-5">
             @if (isset($header) && $header->isNotEmpty())
               {{ $header }}
             @elseif ($title)
@@ -60,7 +72,7 @@
             {{ $slot }}
           </div>
 
-          <div class="flex flex-col-reverse gap-3 border-t border-hairline bg-sunken px-5 py-3.5 sm:flex-row sm:justify-end">
+          <div class="flex shrink-0 flex-col-reverse gap-3 border-t border-hairline bg-sunken px-5 py-3.5 sm:flex-row sm:justify-end">
             <x-button.secondary size="small" type="button" @click="open = false">{{ $cancel ?? __('Cancel') }}</x-button.secondary>
 
             <x-button size="small" :variant="$confirmVariant">{{ $confirm ?? __('Save') }}</x-button>

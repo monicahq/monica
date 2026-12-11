@@ -190,6 +190,11 @@ class ContactRemindersViewModel
         };
     }
 
+    public function suspended(): SuspendedRemindersBlock
+    {
+        return once(fn (): SuspendedRemindersBlock => new SuspendedRemindersBlock(vault: $this->vault, contact: $this->contact));
+    }
+
     public function summary(): ReminderAnswerSummary
     {
         return new ReminderAnswerSummary(user: $this->user, contact: $this->contact);

@@ -38,6 +38,7 @@ use App\Http\Controllers\Api\CheckoutSessionController;
 use App\Http\Controllers\Api\ContactAvatarController;
 use App\Http\Controllers\Api\ContactCategoryController;
 use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\Api\ContactDeceasedController;
 use App\Http\Controllers\Api\ContactDeletionController;
 use App\Http\Controllers\Api\ContactDuplicateController;
 use App\Http\Controllers\Api\ContactDuplicateDismissalController;
@@ -54,6 +55,7 @@ use App\Http\Controllers\Api\ContactNameRepresentationController;
 use App\Http\Controllers\Api\ContactPagesController;
 use App\Http\Controllers\Api\ContactPartialController;
 use App\Http\Controllers\Api\ContactRelationshipController;
+use App\Http\Controllers\Api\ContactReminderActivationController;
 use App\Http\Controllers\Api\ContactReminderController;
 use App\Http\Controllers\Api\ContactReminderOccurrenceController;
 use App\Http\Controllers\Api\ContactRhythmController;
@@ -551,6 +553,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('vaults/{vault}/contacts/{contact}/name-representations', [ContactNameRepresentationController::class, 'update'])->name('contacts.nameRepresentations.update');
 
         Route::put('vaults/{vault}/contacts/{contact}/favourite', [ContactFavouriteController::class, 'update'])->name('contacts.favourite.update');
+        Route::post('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'create'])->name('contacts.deceased.create');
+        Route::put('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'update'])->name('contacts.deceased.update');
+        Route::delete('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'destroy'])->name('contacts.deceased.destroy');
         Route::put('vaults/{vault}/contacts/{contact}/partial', [ContactPartialController::class, 'update'])->name('contacts.partial.update');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/avatar', [ContactAvatarController::class, 'show'])->name('contacts.avatar.show');
         Route::post('vaults/{vault}/contacts/{contact}/avatar', [ContactAvatarController::class, 'update'])->middleware('flag:file-upload')->name('contacts.avatar.update');
@@ -587,6 +592,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::delete('vaults/{vault}/contacts/{contact}/reminders/{reminder}', [ContactReminderController::class, 'destroy'])
             ->where('reminder', '[0-9a-fA-F-]{36}')
             ->name('contacts.reminders.destroy');
+        Route::put('vaults/{vault}/contacts/{contact}/reminders/{reminder}/activation', [ContactReminderActivationController::class, 'update'])
+            ->where('reminder', '[0-9a-fA-F-]{36}')
+            ->name('contacts.reminders.activation.update');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/reminder-occurrences', [ContactReminderOccurrenceController::class, 'index'])->name('contacts.reminderOccurrences');
         Route::put('vaults/{vault}/contacts/{contact}/reminder-occurrences/{occurrence}/answer', [ReminderOccurrenceAnswerController::class, 'update'])
             ->where('occurrence', '[0-9a-fA-F-]{36}')

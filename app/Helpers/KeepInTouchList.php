@@ -46,7 +46,8 @@ class KeepInTouchList
                     ->when($vault !== null, fn (Builder $query): Builder => $query->where('vault_id', $vault?->id))
                     ->where('is_me', false)
                     ->where('is_archived', false)
-                    ->where('is_partial', false);
+                    ->where('is_partial', false)
+                    ->where('is_deceased', false);
             })
             ->with(['contact.vault', 'contact.avatar'])
             ->get()

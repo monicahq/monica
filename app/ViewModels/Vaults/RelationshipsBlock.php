@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Enums\RelationshipStatusEnum;
+use App\Helpers\DeathDate;
 use App\Models\Contact;
 use App\Models\Relationship;
 use App\Models\Vault;
@@ -130,7 +131,7 @@ class RelationshipsBlock
     {
         return once(fn (): Collection => Relationship::query()
             ->forContact($this->contact)
-            ->with(['relationshipType.relationshipCategory', 'contactA.avatar', 'contactB.avatar'])
+            ->with(['relationshipType.relationshipCategory', 'contactA.avatar', 'contactA.birthday', 'contactB.avatar', 'contactB.birthday'])
             ->orderBy('id')
             ->get());
     }
@@ -169,6 +170,7 @@ class RelationshipsBlock
                 : route('files.variants.show', ['vault' => $this->vault, 'file' => $person->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
             'age' => $person->is_partial ? null : ($ages[$person->id] ?? null),
             'note' => $person->is_partial ? __('Name only, no profile yet') : null,
+            'deceased' => DeathDate::mark($person),
             'hasEnded' => $relationship->status === RelationshipStatusEnum::Ended,
             'whenLine' => $this->whenLine($relationship),
             'editUrl' => route('contacts.relationships.edit', [

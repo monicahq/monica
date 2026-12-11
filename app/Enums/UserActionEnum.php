@@ -195,6 +195,9 @@ enum UserActionEnum: string implements Translatable
     case ContactUnfavourited = 'contact_unfavourited';
     case ContactPromoted = 'contact_promoted';
     case ContactDemoted = 'contact_demoted';
+    case ContactMarkedAsDeceased = 'contact_marked_as_deceased';
+    case ContactDeathUpdate = 'contact_death_updated';
+    case ContactDeceasedStatusRemoval = 'contact_deceased_status_removed';
     case ContactDeletion = 'contact_deleted';
     case ContactRestoration = 'contact_restored';
     case ContactExported = 'contact_exported';
@@ -524,6 +527,9 @@ enum UserActionEnum: string implements Translatable
             self::ContactUnfavourited => 'Unpinned the contact :name',
             self::ContactPromoted => 'Made :name a full contact',
             self::ContactDemoted => 'Made :name a partial contact',
+            self::ContactMarkedAsDeceased => 'Marked :name as deceased',
+            self::ContactDeathUpdate => 'Changed the date of death of :name',
+            self::ContactDeceasedStatusRemoval => 'Removed the deceased status of :name',
             self::ContactDeletion => 'Deleted the contact :name',
             self::ContactRestoration => 'Restored the contact :name',
             self::ContactRhythmCreation => 'Started keeping in touch with :name (:frequency)',

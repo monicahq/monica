@@ -56,9 +56,9 @@ class DeactivateReminders
     private function deactivate(): void
     {
         DB::transaction(function (): void {
-            $silenced = $this->rules()->get();
+            $silenced = $this->rules()->lockForUpdate()->get();
 
-            $this->count = $this->rules()->update([
+            $this->count = $this->rules()->whereKey($silenced->modelKeys())->update([
                 'is_active' => false,
                 'inactive_reason' => $this->reason,
                 'deactivated_at' => now(),
