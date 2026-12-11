@@ -43,6 +43,7 @@ import searchShortcut from './search-shortcut';
 import securityRows from './security-rows';
 import tagInput from './tag-input';
 import timezonePicker from './timezone-picker';
+import userDateInput from './user-date-input';
 
 window.Turbo = Turbo;
 
@@ -245,4 +246,6 @@ Alpine.store('theme', {
 
 // Started at once rather than on turbo:load, which only fires once every image has loaded. Alpine
 // watches the document, so it also sets up the body a Turbo visit swaps in.
+userDateInput();
+
 Alpine.start();

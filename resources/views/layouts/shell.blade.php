@@ -23,7 +23,12 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
   </head>
 
-  <body class="bg-page font-sans text-body antialiased">
+  <body
+    class="bg-page font-sans text-body antialiased"
+    data-date-format="{{ $dateFormat }}"
+    data-date-example="{{ $dateExample }}"
+    data-date-invalid="{{ __('Enter a date such as :example.', ['example' => $dateExample]) }}"
+  >
     <div
       x-data="{ navOpen: false }"
       @class(['grid h-dvh grid-cols-1 grid-rows-1 overflow-hidden print:block print:h-auto print:overflow-visible', 'lg:grid-cols-[248px_minmax(0,1fr)]' => isset($sidebar)])
