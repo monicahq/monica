@@ -10,13 +10,17 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateDefaultValueLists;
+use App\Actions\CreateFieldValueRow;
+use App\Actions\DestroyFieldValue;
 use App\Actions\ImportVCard;
+use App\Actions\SetFieldValue;
 use App\Actions\UpdateContactAvatar;
 use App\Enums\AddressLabelEnum;
 use App\Enums\ContactNameKindEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\NameOrderEnum;
 use App\Enums\ValueListEnum;
+use App\Http\Dav\AddressBookBackend;
 use App\Http\Dav\VCardMerger;
 use App\Jobs\CreateDefaultTemplate;
 use App\Models\Contact;
@@ -428,6 +432,71 @@ class ImportVCardTest extends TestCase
 
         $this->assertSame(['dwight@dundermifflin.test'], $this->writtenIn($contact, 'email')->pluck('value')->all());
         $this->assertSame(['+15705551212'], $this->writtenIn($contact, 'phone')->pluck('value')->all());
+    }
+
+    #[Test]
+    public function it_writes_a_phone_number_a_device_adds_to_a_contact_it_already_holds(): void
+    {
+        new CreateDefaultTemplate(user: $this->user)->handle();
+        $contact = $this->importCarrying("TEL:+15705551212\r\n");
+
+        $this->importCarrying("TEL:+15705551212\r\nTEL:+15705550100\r\n", $contact);
+
+        $this->assertSame(['+15705551212', '+15705550100'], $this->writtenIn($contact, 'phone')->pluck('value')->all());
+    }
+
+    #[Test]
+    public function it_writes_the_first_email_address_a_device_adds_to_a_contact_it_already_holds(): void
+    {
+        new CreateDefaultTemplate(user: $this->user)->handle();
+        $contact = $this->importCarrying('');
+
+        $this->importCarrying("EMAIL:dwight@dundermifflin.test\r\n", $contact);
+
+        $this->assertSame(['dwight@dundermifflin.test'], $this->writtenIn($contact, 'email')->pluck('value')->all());
+    }
+
+    #[Test]
+    public function it_does_not_write_back_a_value_deleted_since_a_device_saved_it(): void
+    {
+        new CreateDefaultTemplate(user: $this->user)->handle();
+        $contact = $this->importCarrying("EMAIL:dwight@dundermifflin.test\r\n");
+        $contact->fieldValues()->delete();
+
+        $this->importCarrying("EMAIL:dwight@dundermifflin.test\r\n", $contact);
+
+        $this->assertCount(0, $this->writtenIn($contact, 'email'));
+        $this->assertStringNotContainsString('dwight@dundermifflin.test', (string) $contact->vcard);
+    }
+
+    #[Test]
+    public function it_does_not_write_back_a_value_monica_served_and_then_deleted(): void
+    {
+        new CreateDefaultTemplate(user: $this->user)->handle();
+        $contact = $this->importCarrying("TEL:+15705551212\r\n");
+        $field = Field::query()->where('account_id', $this->user->account_id)->where('key', 'phone')->firstOrFail();
+        $row = new CreateFieldValueRow(user: $this->user, valuable: $contact, field: $field->parent)->execute();
+        $served = new SetFieldValue(user: $this->user, valuable: $contact, field: $field, row: $row, value: '+15705550100')->execute();
+        $card = new AddressBookBackend($this->user)->getCard($this->vault->id, $contact->uuid.'.vcf')['carddata'];
+
+        new DestroyFieldValue(user: $this->user, fieldValue: $served)->execute();
+        new ImportVCard(user: $this->user, vault: $this->vault, card: $card, contact: $contact->refresh())->execute();
+
+        $this->assertSame(['+15705551212'], $this->writtenIn($contact, 'phone')->pluck('value')->all());
+        $this->assertStringNotContainsString('+15705550100', (string) $contact->vcard);
+    }
+
+    #[Test]
+    public function it_does_not_pair_a_changed_value_with_a_line_monica_deleted(): void
+    {
+        new CreateDefaultTemplate(user: $this->user)->handle();
+        $contact = $this->importCarrying("TEL:+15705551212\r\nTEL:+15705550100\r\n");
+        $deleted = $this->writtenIn($contact, 'phone')->first(fn (FieldValue $value): bool => $value->value === '+15705551212');
+        new DestroyFieldValue(user: $this->user, fieldValue: $deleted)->execute();
+
+        $this->importCarrying("TEL:+15705551212\r\nTEL:+15705550200\r\n", $contact->refresh());
+
+        $this->assertSame(['+15705550200'], $this->writtenIn($contact, 'phone')->pluck('value')->all());
     }
 
     #[Test]
