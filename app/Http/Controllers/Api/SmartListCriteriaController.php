@@ -9,18 +9,16 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\ApiKeyScopeEnum;
 use App\Helpers\FilterCatalogue;
 use App\Helpers\FilterScope;
 use App\Http\Controllers\Controller;
-use App\Models\User;
-use App\Models\Vault;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Laravel\Sanctum\PersonalAccessToken;
 
 class SmartListCriteriaController extends Controller
 {
+    use AddressesASmartList;
+
     public function index(Request $request, string $vault): JsonResponse
     {
         $vault = $this->vault($request, $vault);
@@ -35,23 +33,5 @@ class SmartListCriteriaController extends Controller
             templateUuids: $validated['template_ids'] ?? null,
             reachesSensitiveFields: $this->reachesSensitiveFields($request->user()),
         ))->toArray());
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
-    }
-
-    private function reachesSensitiveFields(User $user): bool
-    {
-        $token = $user->currentAccessToken();
-
-        if (! $token instanceof PersonalAccessToken) {
-            return false;
-        }
-
-        return in_array(ApiKeyScopeEnum::SensitiveFields->value, $token->abilities ?? [], true);
     }
 }

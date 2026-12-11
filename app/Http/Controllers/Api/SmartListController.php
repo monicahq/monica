@@ -12,22 +12,20 @@ namespace App\Http\Controllers\Api;
 use App\Actions\CreateSmartList;
 use App\Actions\DestroySmartList;
 use App\Actions\UpdateSmartList;
-use App\Enums\ApiKeyScopeEnum;
 use App\Enums\VaultColourEnum;
 use App\Exceptions\SmartListDefinitionIsNotSavable;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\SmartListResource;
 use App\Models\SmartList;
-use App\Models\User;
-use App\Models\Vault;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
-use Laravel\Sanctum\PersonalAccessToken;
 
 class SmartListController extends Controller
 {
+    use AddressesASmartList;
+
     public function index(Request $request, string $vault): JsonResponse
     {
         $vault = $this->vault($request, $vault);
@@ -119,33 +117,6 @@ class SmartListController extends Controller
             'message' => $exception->issues[0]['reason'],
             'errors' => ['definition' => $exception->issues],
         ], 422);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
-    }
-
-    private function smartList(Vault $vault, string $uuid): SmartList
-    {
-        return SmartList::query()
-            ->where('vault_id', $vault->id)
-            ->where('uuid', $uuid)
-            ->with('vault')
-            ->firstOrFail();
-    }
-
-    private function reachesSensitiveFields(User $user): bool
-    {
-        $token = $user->currentAccessToken();
-
-        if (! $token instanceof PersonalAccessToken) {
-            return false;
-        }
-
-        return in_array(ApiKeyScopeEnum::SensitiveFields->value, $token->abilities ?? [], true);
     }
 
     /** @return array<string, array<int, mixed>> */
