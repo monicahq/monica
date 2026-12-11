@@ -206,10 +206,10 @@ class ReadMonicaFourFileTest extends TestCase
         $deaths = $import->items()->where('kind', 'deceased')->get()->keyBy('source_uuid');
 
         $this->assertCount(3, $deaths);
-        $this->assertSame(['day' => 1, 'month' => 11, 'year' => null], Arr::only($deaths['10000000-0000-4000-8000-000000000009']->payload, ['day', 'month', 'year']));
+        $this->assertSame(['day' => 1, 'month' => 11, 'year' => null], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000009']->payload, ['day', 'month', 'year'])));
         $this->assertSame('50000000-0000-4000-8000-000000000001', $deaths['10000000-0000-4000-8000-000000000009']->payload['remembrance_reminder']);
-        $this->assertSame(['day' => null, 'month' => null, 'year' => 2003], Arr::only($deaths['10000000-0000-4000-8000-000000000010']->payload, ['day', 'month', 'year']));
-        $this->assertSame(['day' => null, 'month' => null, 'year' => null], Arr::only($deaths['10000000-0000-4000-8000-000000000011']->payload, ['day', 'month', 'year']));
+        $this->assertSame(['day' => null, 'month' => null, 'year' => 2003], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000010']->payload, ['day', 'month', 'year'])));
+        $this->assertSame(['day' => null, 'month' => null, 'year' => null], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000011']->payload, ['day', 'month', 'year'])));
     }
 
     #[Test]
