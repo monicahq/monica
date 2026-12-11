@@ -139,30 +139,43 @@ class ShareLinkViewModelTest extends TestCase
         $viewModel = $this->viewModel($user, $contact, $link);
 
         $this->assertSame([], $viewModel->visits()->items());
+        $this->assertStringStartsWith('Nothing has opened this address.', $viewModel->visitsEmptyLine());
     }
 
     #[Test]
-    public function a_link_opened_before_the_retention_says_how_far_back_its_visits_go(): void
+    public function an_empty_history_uses_neutral_copy_after_the_retention_changes(): void
     {
-        config(['monica.share_link_visit_retention_in_days' => 30]);
         $user = User::factory()->create();
         $contact = $this->contactOf($user);
-        $link = ShareLink::factory()->for($contact, 'shareable')->create(['view_count' => 12]);
+        $link = ShareLink::factory()->for($contact, 'shareable')->create([
+            'view_count' => 1,
+            'last_viewed_at' => now()->subDays(10),
+        ]);
+        $visit = ShareLinkVisit::factory()->for($link)->create(['viewed_at' => $link->last_viewed_at]);
 
-        $viewModel = $this->viewModel($user, $contact, $link);
+        config(['monica.share_link_visit_retention_in_days' => '7']);
+        $this->artisan('model:prune', ['--model' => [ShareLinkVisit::class]])->assertSuccessful();
+        $this->assertModelMissing($visit);
 
+        $viewModel = $this->viewModel($user, $contact, $link->refresh());
+        config(['monica.share_link_visit_retention_in_days' => '30']);
         $this->assertSame([], $viewModel->visits()->items());
-        $this->assertSame('Nobody has opened this address in the last 30 days.', $viewModel->visitsEmptyLine());
+        $this->assertSame('Opened once', $viewModel->visitsHeader());
+        $this->assertSame('No visits to show.', $viewModel->visitsEmptyLine());
         $this->assertSame('Visits are kept for 30 days, then removed for good.', $viewModel->visitsRetention());
+
+        config(['monica.share_link_visit_retention_in_days' => null]);
+        $this->assertSame('No visits to show.', $viewModel->visitsEmptyLine());
+        $this->assertNull($viewModel->visitsRetention());
     }
 
     #[Test]
-    public function a_link_says_nothing_about_a_retention_the_instance_does_not_set(): void
+    public function an_invalid_retention_has_no_notice(): void
     {
-        config(['monica.share_link_visit_retention_in_days' => null]);
+        config(['monica.share_link_visit_retention_in_days' => '7 days']);
         $user = User::factory()->create();
         $contact = $this->contactOf($user);
-        $link = ShareLink::factory()->for($contact, 'shareable')->create(['view_count' => 12]);
+        $link = ShareLink::factory()->for($contact, 'shareable')->create();
 
         $viewModel = $this->viewModel($user, $contact, $link);
 

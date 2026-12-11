@@ -114,6 +114,18 @@ class ShareLinkVisit extends Model
         return $this->belongsTo(ShareLink::class);
     }
 
+    public static function retentionDays(): ?int
+    {
+        $days = config('monica.share_link_visit_retention_in_days');
+
+        if (is_string($days)) {
+            $days = trim($days);
+            $days = ctype_digit($days) ? filter_var(ltrim($days, '0'), FILTER_VALIDATE_INT) : false;
+        }
+
+        return is_int($days) && $days > 0 ? $days : null;
+    }
+
     /**
      * The visits old enough to be removed under the retention policy.
      *
@@ -121,12 +133,15 @@ class ShareLinkVisit extends Model
      */
     public function prunable(): Builder
     {
-        $days = (int) config('monica.share_link_visit_retention_in_days');
+        $days = self::retentionDays();
+        $now = now();
+        // MySQL timestamps cannot predate the Unix epoch. Check before subtracting to avoid date overflow.
+        $earliest = CarbonImmutable::createFromTimestampUTC(0);
 
-        if ($days < 1) {
+        if ($days === null || $days > $earliest->diffInDays($now)) {
             return static::query()->whereRaw('1 = 0');
         }
 
-        return static::query()->where('viewed_at', '<', now()->subDays($days));
+        return static::query()->where('viewed_at', '<', $now->subDays($days));
     }
 }

@@ -288,10 +288,10 @@ return [
     |--------------------------------------------------------------------------
     |
     | Every opening of a sharing link is kept, with the address and the browser
-    | it came from. Set a number of days to have the daily prune remove the
-    | visits older than that, and the page of the link then states the figure.
-    | How many times a link was opened is counted on the link itself and is
-    | never removed. Leave it empty to keep every visit.
+    | it came from. Set a positive whole number of days to have the daily prune
+    | remove visits older than that. The page of the link states the period.
+    | The opening count stays on the link. An empty, zero, or invalid value
+    | keeps every visit.
     |
     */
 

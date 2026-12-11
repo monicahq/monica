@@ -24,7 +24,15 @@ class ShareLinkVisitTest extends TestCase
     #[TestWith([null])]
     #[TestWith([''])]
     #[TestWith([0])]
-    public function it_keeps_every_visit_when_no_retention_is_set(mixed $retention): void
+    #[TestWith(['0'])]
+    #[TestWith([-1])]
+    #[TestWith(['1.5'])]
+    #[TestWith(['7 days'])]
+    #[TestWith(['1e2'])]
+    #[TestWith([true])]
+    #[TestWith([PHP_INT_MAX])]
+    #[TestWith(['999999999999999999999999999999'])]
+    public function it_keeps_every_visit_when_retention_is_disabled_or_cannot_be_applied(mixed $retention): void
     {
         config(['monica.share_link_visit_retention_in_days' => $retention]);
         $link = ShareLink::factory()->create();
@@ -39,16 +47,19 @@ class ShareLinkVisitTest extends TestCase
     #[Test]
     public function it_prunes_the_visits_older_than_the_retention_and_keeps_the_count_of_the_link(): void
     {
-        config(['monica.share_link_visit_retention_in_days' => 90]);
-        $link = ShareLink::factory()->create(['view_count' => 2]);
+        $this->freezeSecond();
+        config(['monica.share_link_visit_retention_in_days' => '090']);
+        $link = ShareLink::factory()->create(['view_count' => 3]);
 
-        $old = ShareLinkVisit::factory()->for($link)->create(['viewed_at' => now()->subDays(91)]);
+        $old = ShareLinkVisit::factory()->for($link)->create(['viewed_at' => now()->subDays(90)->subSecond()]);
+        $cutoff = ShareLinkVisit::factory()->for($link)->create(['viewed_at' => now()->subDays(90)]);
         $recent = ShareLinkVisit::factory()->for($link)->create(['viewed_at' => now()->subDays(89)]);
 
         $this->artisan('model:prune', ['--model' => [ShareLinkVisit::class]])->assertSuccessful();
 
         $this->assertModelMissing($old);
+        $this->assertModelExists($cutoff);
         $this->assertModelExists($recent);
-        $this->assertSame(2, $link->refresh()->view_count);
+        $this->assertSame(3, $link->refresh()->view_count);
     }
 }
