@@ -135,15 +135,9 @@
         </div>
       @else
         <div class="overflow-x-auto">
-          <table class="w-full min-w-190 border-collapse text-left rtl:text-right">
-            <caption class="sr-only">{{ $viewModel->title() }}</caption>
-
-            <x-contact-table-head :headings="$viewModel->headings()" />
-
-            <tbody id="contact-rows">
-              @include('app.vaults.contacts._groups', ['viewModel' => $viewModel])
-            </tbody>
-          </table>
+          <x-contact-table :caption="$viewModel->title()" :headings="$viewModel->headings()">
+            @include('app.vaults.contacts._groups', ['viewModel' => $viewModel])
+          </x-contact-table>
         </div>
 
         <x-slot:footer id="pagination" class="flex flex-wrap items-center gap-3">
