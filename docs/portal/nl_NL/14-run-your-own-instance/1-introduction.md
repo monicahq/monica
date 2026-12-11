@@ -34,7 +34,7 @@ Elke pagina zegt onder de eerste alinea voor welke van de twee ze is geschreven.
 
 ## Waaruit een instantie bestaat
 
-- **De webapplicatie.** Monica zelf, geschreven in PHP, die antwoordt in de browser, aan de API en aan de telefoons die ermee synchroniseren.
+- **De webapplicatie.** Monica zelf, geschreven in PHP, die antwoord geeft in de browser, aan de API en aan de telefoons die ermee synchroniseren.
 - **Een database.** SQLite, MySQL, MariaDB of PostgreSQL. Daarin staat alles wat mensen vastleggen.
 - **Een wachtrijverwerker.** Een proces dat werk op de achtergrond doet, zoals het versturen van een e-mail, zodat niemand daar op een scherm op hoeft te wachten.
 - **Een planner.** Een proces dat op vaste tijden werk start. Het bezorgt elke vijf minuten de meldingen die aan de beurt zijn en ruimt elke nacht op.

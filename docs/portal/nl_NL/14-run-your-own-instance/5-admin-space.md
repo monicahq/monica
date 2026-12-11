@@ -23,7 +23,7 @@ Zie @doc(admin.first-administrator) om de eerste keer binnen te komen.
 
 ## De gebieden
 
-De beheerruimte opent op **Overzicht**. Het telt wat de instantie bevat sinds de installatie (accounts, personen, kluizen, contacten, opslag en verstuurde e-mails), hoeveel inzendingen voor de marktplaats op een beslissing wachten, hoeveel mensen zich onlangs hebben aangemeld of geregistreerd, en wat er is geworden van de e-mails die de instantie verstuurde: afgeleverd, gebounced, als spam gemarkeerd of nog onderweg. **Opnieuw tellen** ververst de cijfers.
+De beheerruimte opent op **Overzicht**. Het telt wat de instantie bevat sinds de installatie (accounts, personen, kluizen, contacten, opslag en verstuurde e-mails), hoeveel inzendingen voor de marktplaats op een beslissing wachten, hoeveel mensen zich onlangs hebben aangemeld of geregistreerd, en wat er is geworden van de e-mails die de instantie verstuurde: afgeleverd, onbestelbaar, als spam gemarkeerd of nog onderweg. **Opnieuw tellen** ververst de cijfers.
 
 De andere gebieden zijn gegroepeerd naar wat je er doet.
 
@@ -68,7 +68,7 @@ Monica belooft mensen dat wat ze over hun leven vastleggen van hen blijft. De be
 
 @doc(concepts.privacy) legt dezelfde grens uit vanuit de kant van de mensen die je instantie gebruiken.
 
-## Wie er kan komen
+## Wie erbij kan
 
 Alleen een beheerder die zich kan aanmelden. Voor iedereen anders antwoordt elk adres van de beheerruimte “niet gevonden”, alsof het niet bestond: een bezoeker, iemand met een gewoon account en een beheerder wiens account is gedeactiveerd.
 

@@ -58,7 +58,7 @@ De mogelijkheid verschijnt voor elk account vanaf de volgende pagina die iemand 
 Om het terug te draaien, kies je **Deactiveren voor elk account** en dan **Deactiveren**.
 
 :::warning
-Een functievlag voor alle accounts deactiveren haalt de mogelijkheid in één keer weg voor iedereen, vanaf de volgende pagina die men opent. De gegevens van mensen blijven bewaard, maar ze kunnen er niet bij totdat de functievlag weer aanstaat.
+Een functievlag voor alle accounts deactiveren haalt de mogelijkheid in één keer weg voor iedereen, vanaf de volgende pagina die iemand opent. De gegevens van mensen blijven bewaard, maar ze kunnen er niet bij totdat de functievlag weer aanstaat.
 :::
 
 ## Een functievlag voor één account inschakelen
@@ -90,7 +90,7 @@ Flags declared: 2.
 
 Een echte instantie toont meer functievlaggen dan dit ingekorte voorbeeld. Zonder enkele functievlag antwoordt de opdracht met `No flag is declared.`
 
-`monica:switch-flag` neemt de naam van de functievlag, dan `on` of `off`, en dan precies een van twee opties: `--email=` met het adres van de persoon wiens account je bedoelt, of `--every-account`.
+`monica:switch-flag` neemt de naam van de functievlag, dan `on` of `off`, en dan precies één van twee opties: `--email=` met het adres van de persoon wiens account je bedoelt, of `--every-account`.
 
 ```
 $ php artisan monica:switch-flag groups on --email=rachel.green@fortunata.example
@@ -104,7 +104,7 @@ De opdracht weigert een functievlag die niet bestaat, een adres dat niemand op d
 
 ## De schakelaar voor de MCP-server
 
-Eén functievlag is anders: `mcp-server`. Die wacht er niet op af te komen. Ze staat vanaf het begin aan en blijft voorgoed in de lijst staan. Het is jouw manier om de MCP-server, waarmee AI-assistenten bij een account kunnen, in te trekken voor één account of voor iedereen (zie @doc(security.assistants)).
+Eén functievlag is anders: `mcp-server`. Die wordt niet nog afgebouwd. Ze staat vanaf het begin aan en blijft voorgoed in de lijst staan. Het is jouw manier om de MCP-server, waarmee AI-assistenten bij een account kunnen, in te trekken voor één account of voor iedereen (zie @doc(security.assistants)).
 
 Als ze voor een account uit staat, kunnen assistenten dat account niet meer bereiken, kan er geen nieuwe assistent worden verbonden en zijn de pagina’s over de MCP-server verdwenen. De assistenten die al verbonden waren, blijven bewaard, en de persoon leest in de beveiligingsinstellingen dat de MCP-server voorlopig niet beschikbaar is.
 

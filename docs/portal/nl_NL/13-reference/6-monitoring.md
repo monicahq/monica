@@ -38,7 +38,7 @@ Vanaf dan bereiken fouten en metingen Sentry. Laat je het adres leeg, dan verlaa
 | `SENTRY_TRACES_SAMPLE_RATE` | Het deel van de verzoeken en taken dat Sentry van begin tot eind volgt, van `0` tot `1`. | Uit |
 | `SENTRY_PROFILES_SAMPLE_RATE` | Het deel van die gevolgde verzoeken en taken dat ook wordt geprofileerd, van `0` tot `1`. | Uit |
 
-`0.1` betekent één op de tien. `1` betekent alle, wat goed is zolang je het uitprobeert en duur is op een drukke instantie.
+`0.1` betekent één op de tien. `1` betekent alles, wat goed is zolang je het uitprobeert en duur is op een drukke instantie.
 
 ## Wat wordt gemeten
 
@@ -77,7 +77,7 @@ Met deze waarden volgt Sentry één verzoek op de tien en profileert het elk ver
 
 Ten tweede heeft PHP de Excimer-extensie nodig, die vastlegt wat de code doet terwijl hij draait. De Docker-image van Monica bevat die al. Installeer je Monica op een eigen server, installeer de extensie dan met `pecl install excimer`, schakel hem in en start PHP opnieuw. Zonder de extensie werkt elke pagina nog steeds, en ontvangt Sentry gewoon geen profiel.
 
-Open in Sentry een traag verzoek onder **Traces**. Het profiel zit eraan vast en laat zien welke functies de tijd kostten.
+Open in Sentry een traag verzoek onder **Traces**. Het profiel is eraan gekoppeld en laat zien welke functies de tijd kostten.
 
 :::note
 De gezondheidscontrole op `/up` wordt nooit gevolgd of geprofileerd, zodat een monitoringdienst die haar elke minuut controleert je Sentry-project niet volstopt.
@@ -85,7 +85,7 @@ De gezondheidscontrole op `/up` wordt nooit gevolgd of geprofileerd, zodat een m
 
 ## Wat je instantie verlaat
 
-Monica stuurt nooit de inhoud van een adresboek naar Sentry. Een meting bevat alleen de hierboven genoemde waarden, allemaal gekozen uit een vaste lijst: nooit een account, een persoon, een kluis, een e-mailadres of iets wat iemand heeft geschreven. Monica houdt ook de verzameling van persoonsgegevens door Sentry uitgeschakeld, zoals de adressen van de personen die verzoeken doen.
+Monica stuurt nooit de inhoud van een adresboek naar Sentry. Een meting bevat alleen de hierboven genoemde waarden, allemaal gekozen uit een vaste lijst: nooit een account, een persoon, een kluis, een e-mailadres of iets wat iemand heeft geschreven. Monica laat ook het verzamelen van persoonsgegevens door Sentry, zoals de adressen van wie verzoeken doet, uitgeschakeld.
 
 Een foutmelding bevat wel de plek in de code waar de fout optrad, en een profiel bevat de namen van de functies die zijn uitgevoerd.
 

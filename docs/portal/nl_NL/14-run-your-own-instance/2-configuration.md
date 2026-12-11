@@ -11,7 +11,7 @@ last_updated: 2026-12-06
 
 Elke instelling die Monica uit de omgeving leest: wat ze doet, de standaardwaarde en of een beheerder haar kan wijzigen in de beheerruimte. De instellingen waarzonder een instantie niet start, staan vooraan.
 
-*Voor beheerders van een zelf gehoste instantie.*
+*Voor serverbeheerders van een zelf gehoste instantie.*
 
 ## Hoe een instelling Monica bereikt
 
@@ -77,7 +77,7 @@ Passkeys steunen op `PASSKEYS_USER_HANDLE_SECRET`, dat de waarde van `APP_KEY` o
 | `APP_PREVIOUS_KEYS` | Geen | Eerdere waarden van `APP_KEY`, gescheiden door komma’s. | Nee |
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE` | `file`, `database` | Waar de status van `php artisan down` wordt bewaard. | Nee |
 | `MONICA_INSTANCE` | De host van `APP_URL` | De naam die de instantie meldt op `/api/status`. | Nee |
-| `MONICA_VERSION` | De geïnstalleerde release | De versie die de instantie meldt op `/api/status`. Laat deze leeg. | Nee |
+| `MONICA_VERSION` | De geïnstalleerde release | De versie die de instantie meldt op `/api/status`. Stel deze niet in. | Nee |
 | `MONICA_TERMS_URL` | `https://monicahq.com/terms` | Waar de gebruiksvoorwaarden van jouw instantie staan. | Nee |
 | `MONICA_PRIVACY_URL` | `https://monicahq.com/privacy` | Waar het privacybeleid van jouw instantie staat. | Nee |
 | `MONICA_MARKETING_URL` | `https://www.monicahq.com` | De openbare site waarnaar de kop van deze handleiding verwijst. | Nee |
@@ -140,7 +140,7 @@ Geen van deze instellingen kan in de beheerruimte worden gewijzigd.
 
 | Instelling | Standaard | Wat het doet | Beheerruimte |
 | --- | --- | --- | --- |
-| `MAIL_MAILER` | `log` | Wat de e-mail verstuurt: `smtp`, `resend`, `sendmail` of `ses`. `log` verstuurt niets en schrijft elke e-mail in het logboek. | Ja |
+| `MAIL_MAILER` | `log` | Wat de e-mail verstuurt: `smtp`, `resend`, `sendmail` of `ses`. `log` verstuurt niets en schrijft elke e-mail naar het logboek. | Ja |
 | `MAIL_HOST`, `MAIL_PORT` | `127.0.0.1`, `2525` | De SMTP-server. | Ja |
 | `MAIL_SCHEME` | Geen | Het schema van de SMTP-verbinding, zoals `smtps`. | Ja |
 | `MAIL_USERNAME`, `MAIL_PASSWORD` | Geen | Het account op de SMTP-server, afkomstig van je e-mailaanbieder. | Ja |
@@ -159,7 +159,7 @@ De mailer `ses` gebruikt de instellingen `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS
 | Instelling | Standaard | Wat het doet | Beheerruimte |
 | --- | --- | --- | --- |
 | `FILESYSTEM_DISK` | `local` | Waar geüploade bestanden worden bewaard: `local` voor de map `storage/app/private` van de installatie, `s3` voor een bucket. | Nee |
-| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Geen | De inloggegevens van de bucket, afkomstig van je opslagaanbieder. | Nee |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Geen | De toegangsgegevens van de bucket, afkomstig van je opslagaanbieder. | Nee |
 | `AWS_BUCKET`, `AWS_DEFAULT_REGION` | Geen | De bucket en de regio daarvan. | Nee |
 | `AWS_ENDPOINT` | Geen | Het adres van een opslagdienst die compatibel is met S3 en niet van Amazon is. | Nee |
 | `AWS_USE_PATH_STYLE_ENDPOINT` | `false` | Zet de waarde op `true` voor diensten zoals MinIO. | Nee |
@@ -215,7 +215,7 @@ Elke aanbieder leest ook een terugkeeradres dat je zelden hoeft in te stellen en
 | `TELEGRAM_BOT_TOKEN` | Geen | Het token van de Telegram-bot van je instantie, afkomstig van BotFather. | Ja |
 | `TELEGRAM_BOT_URL` | Geen | Het openbare adres van de bot, zoals `https://t.me/YourBot`. | Ja |
 | `TELEGRAM_BOT_WEBHOOK_SECRET` | Geen | Het geheim dat bewijst dat een aanroep echt van Telegram kwam. Genereer het met `openssl rand -hex 32`. | Ja |
-| `VONAGE_KEY`, `VONAGE_SECRET` | Geen | De inloggegevens van je Vonage-account, voor sms-berichten. Wie de instantie draait, betaalt voor wat er wordt verstuurd. | Ja |
+| `VONAGE_KEY`, `VONAGE_SECRET` | Geen | De toegangsgegevens van je Vonage-account, voor sms-berichten. Wie de instantie draait, betaalt voor wat er wordt verstuurd. | Ja |
 | `VONAGE_SMS_FROM` | Geen | De afzender die een ontvanger ziet. Sommige landen weigeren alles wat geen echt nummer is. | Ja |
 
 Telegram heeft het pakket `laravel-notification-channels/telegram` nodig en sms-berichten hebben `laravel/vonage-notification-channel` nodig. Het gepubliceerde containerimage bevat geen van beide. Zonder het bijbehorende pakket staat een kanaal wel in de lijst, maar meldt het dat het niet beschikbaar is.
@@ -268,7 +268,7 @@ Geen van deze instellingen kan in de beheerruimte worden gewijzigd.
 
 ## Instellingen alleen voor monicahq.com
 
-Deze instellingen bepalen wat monicahq.com verkoopt. Een zelf gehoste instantie negeert de limieten en biedt niets te koop aan, dus laat ze leeg.
+Deze instellingen bepalen wat monicahq.com verkoopt. Een zelf gehoste instantie negeert de limieten en biedt niets te koop aan, dus stel ze niet in.
 
 `MONICA_FREE_STORAGE_LIMIT_IN_BYTES`, `MONICA_FREE_VAULT_LIMIT`, `MONICA_FREE_CONTACT_LIMIT`, `MONICA_PAID_STORAGE_LIMIT_IN_BYTES`, `MONICA_MCP_REQUESTS_PER_MINUTE`, `MONICA_OFFER_TAG`, `MONICA_PRODUCT_TAG_KEY`, `MONICA_PRODUCT_TAG_VALUE`, `STRIPE_KEY`, `STRIPE_SECRET`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_WEBHOOK_TOLERANCE`, `CASHIER_CURRENCY`, `CASHIER_CURRENCY_LOCALE`, `CASHIER_INVOICE_RENDERER`, `CASHIER_LOGGER`, `CASHIER_PAPER`, `CASHIER_PATH`, `CASHIER_PAYMENT_NOTIFICATION`, `CASHIER_REMOTE_ENABLED`.
 
@@ -276,7 +276,7 @@ De vier limieten en `CASHIER_CURRENCY` staan op het scherm **Instantie-instellin
 
 ## Instellingen alleen voor ontwikkeling
 
-Deze bestaan voor mensen die aan Monica zelf werken. Laat ze leeg op een instantie die mensen gebruiken.
+Deze bestaan voor mensen die aan Monica zelf werken. Stel ze niet in op een instantie die mensen gebruiken.
 
 `APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_ALIGN`, `LOCALIZATION_FILTER_ENABLED`, `LOCALIZATION_INLINE`, `LANG_PUBLISHER_ALIGN`, `LANG_PUBLISHER_INLINE`, `VENDOR_PATH`, `TRANSLATION_GOOGLE_ENABLED`, `TRANSLATION_GOOGLE_PRIORITY`, `TRANSLATION_DEEPL_ENABLED`, `TRANSLATION_DEEPL_KEY`, `TRANSLATION_DEEPL_PRIORITY`, `TRANSLATION_YANDEX_ENABLED`, `TRANSLATION_YANDEX_KEY`, `TRANSLATION_YANDEX_FOLDER_ID`, `TRANSLATION_YANDEX_PRIORITY`.
 

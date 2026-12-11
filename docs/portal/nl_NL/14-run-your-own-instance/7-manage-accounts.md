@@ -1,7 +1,7 @@
 ---
 id: admin.accounts
 title: Accounts beheren
-description: Zoek een account op in de beheerruimte, wijzig de opslaglimiet of de levenslange toegang, zet de aanmelding van de eigenaar stop, schakel een functievlag voor het account in of verwijder het definitief.
+description: Zoek een account op in de beheerruimte, wijzig de opslaglimiet of de levenslange toegang, voorkom dat de eigenaar zich aanmeldt, schakel een functievlag voor het account in of verwijder het definitief.
 slug: accounts-beheren
 section: je-eigen-instantie-draaien
 last_updated: 2026-12-05
@@ -60,7 +60,7 @@ Kies **Limiet opslaan**.
 
 Een limiet onder wat het account al bevat, verwijdert niets. Het weigert wel de volgende upload, totdat het account weer onder de limiet zit. @doc(reference.limits) toont de limieten waarmee een account begint.
 
-Op een zelf gehoste instantie wordt geen enkel account gemeten. De rij zegt “geen limiet” en hoewel de knop er staat, wordt een bedrag dat je opslaat niet toegepast.
+Op een zelf gehoste instantie wordt geen enkel account gemeten. De rij zegt “geen limiet” en hoewel de knop er staat, wordt een getal dat je opslaat niet toegepast.
 
 ## Levenslange toegang toekennen of intrekken
 

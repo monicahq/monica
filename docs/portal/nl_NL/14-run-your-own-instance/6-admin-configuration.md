@@ -19,7 +19,7 @@ Elke instelling op dit scherm heeft ook een omgevingsvariabele. @doc(hosting.con
 
 Kies **Beheerruimte** in de bovenbalk en daarna **Instantie-instellingen**, onder **Instantie** in de zijbalk. Als je **Beheerruimte** niet ziet, ben je nog geen beheerder: zie @doc(admin.first-administrator).
 
-De instellingen zijn in groepen gesorteerd: **Deze instantie**, **Accounts**, **Aanmelden**, **Aanmelden via een externe aanbieder**, **Herinneringen en meldingen**, **Bestanden**, **API**, **Wat is er nieuw** en **Uitgaande diensten**. Daaronder komen het paneel **Telegram-bot** en, als er iets in staat, **Niet meer in gebruik**.
+De instellingen zijn in groepen ingedeeld: **Deze instantie**, **Accounts**, **Aanmelden**, **Aanmelden via een externe aanbieder**, **Herinneringen en meldingen**, **Bestanden**, **API**, **Wat is er nieuw** en **Uitgaande diensten**. Daaronder komen het paneel **Telegram-bot** en, als er iets in staat, **Niet meer in gebruik**.
 
 ## Wat elke instelling toont
 
@@ -43,7 +43,7 @@ Vervang de waarde door `15` en kies daarna **Opslaan**. Een instelling die aan o
 :::
 
 :::step title="Bevestig dat jij het bent"
-Een kaart met de naam **Bevestig dat jij het bent** vraagt om je wachtwoord. Je kunt ook een passkey gebruiken als je er een hebt, of **Stuur me een link om te bevestigen** kiezen om een link per e-mail te ontvangen. Zodra je hebt bevestigd, slaat Monica de instelling op. Een korte tijd word je niet opnieuw gevraagd.
+Een kaart met de naam **Bevestig dat jij het bent** vraagt om je wachtwoord. Je kunt ook een passkey gebruiken als je er een hebt, of **Stuur me een link om te bevestigen** kiezen om een link per e-mail te ontvangen. Zodra je hebt bevestigd, slaat Monica de instelling op. Je wordt een tijdje niet opnieuw om bevestiging gevraagd.
 :::
 ::::
 

@@ -1,7 +1,7 @@
 ---
 id: admin.first-administrator
 title: Jezelf beheerder maken
-description: Wijs de eerste beheerder van je instantie aan via de opdrachtregel, en ken beheerderstoegang daarna toe of trek hem in vanuit de beheerruimte.
+description: Wijs de eerste beheerder van je instantie aan via de opdrachtregel, en ken beheerderstoegang daarna toe of trek die in vanuit de beheerruimte.
 slug: jezelf-beheerder-maken
 section: je-eigen-instantie-draaien
 last_updated: 2026-12-05

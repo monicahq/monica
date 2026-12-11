@@ -26,7 +26,7 @@ Al deze manieren geven je dezelfde Monica. Ze verschillen in wat je zelf moet on
 
 Welke manier je ook kiest, je hebt drie dingen nodig.
 
-- **Een adres dat via HTTPS wordt geserveerd.** Monica schrijft elke link met `https`, en passkeys werken alleen op een beveiligd adres. Deze pagina gebruikt `https://monica.example.com`. Gebruik overal je eigen adres waar je dit ziet.
+- **Een adres dat via HTTPS wordt aangeboden.** Monica schrijft elke link met `https`, en passkeys werken alleen op een beveiligd adres. Deze pagina gebruikt `https://monica.example.com`. Gebruik overal je eigen adres waar je dit ziet.
 - **Iets wat HTTPS beantwoordt voor dat adres.** Bij Docker Compose is dat een reverse proxy vóór de container. Vanuit de broncode is het je webserver, met een certificaat.
 - **Een versleutelingssleutel.** Monica versleutelt er een deel van wat het opslaat mee. Genereer er nu een en bewaar hem:
 
@@ -288,12 +288,12 @@ Voer vanaf nu elke opdracht `php artisan` uit als die gebruiker, met `sudo -u ww
 ::::
 
 :::note
-Monica compileert zijn configuratie. Voer elke keer dat je `.env` bewerkt opnieuw `sudo -u www-data php artisan monica:setup --build --force` uit, en start daarna de wachtrijverwerker opnieuw.
+Monica compileert haar configuratie. Voer elke keer dat je `.env` bewerkt opnieuw `sudo -u www-data php artisan monica:setup --build --force` uit, en start daarna de wachtrijverwerker opnieuw.
 :::
 
 ### De webserver op Monica richten
 
-De webserver moet de map `public` serveren, en geen andere, en elk verzoek dat geen bestand is doorsturen naar `index.php`. Voor nginx met PHP-FPM ziet een site er zo uit:
+De webserver moet de map `public` aanbieden, en geen andere, en elk verzoek dat geen bestand is doorsturen naar `index.php`. Voor nginx met PHP-FPM ziet een site er zo uit:
 
 ```nginx
 server {
