@@ -18,16 +18,21 @@ const isRealDate = (year, month, day) => {
     return year >= 1000 && date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 };
 
-const monthNames = (language) => {
-    const formatter = new Intl.DateTimeFormat(language, { calendar: 'gregory', month: 'long', timeZone: 'UTC' });
+const monthNames = (language, withDay) => {
+    const formatter = new Intl.DateTimeFormat(language, withDay ? { day: 'numeric', month: 'long', timeZone: 'UTC' } : { month: 'long', timeZone: 'UTC' });
 
-    return Array.from({ length: 12 }, (_, index) => formatter.format(new Date(Date.UTC(2000, index, 1))));
+    return Array.from({ length: 12 }, (_, index) => {
+        const parts = formatter.formatToParts(new Date(Date.UTC(2000, index, 1)));
+
+        return parts.find((part) => part.type === 'month').value;
+    });
 };
 
 const readerFor = (format, language) => {
     if (format === 'j F Y') {
         const normalize = (name) => name.toLocaleLowerCase(language).replace(/\s+/gu, ' ');
-        const names = monthNames(language).map(normalize);
+        // Russian, Polish and Greek bend the month after a day number, so both forms are read.
+        const names = [...monthNames(language, false), ...monthNames(language, true)].map(normalize);
 
         return (text) => {
             const match = text.trim().match(/^(\d{1,2})\s+(.+?)\.?\s+(\d{4})$/u);
@@ -37,11 +42,12 @@ const readerFor = (format, language) => {
             }
 
             const word = normalize(match[2]);
-            let month = names.indexOf(word) + 1;
+            let month = names.indexOf(word) % 12 + 1;
 
-            if (month === 0 && word.length >= 3) {
-                const matches = names.filter((name) => name.startsWith(word));
-                month = matches.length === 1 ? names.indexOf(matches[0]) + 1 : 0;
+            if (names.indexOf(word) === -1) {
+                const months = new Set(names.flatMap((name, index) => (name.startsWith(word) ? [index % 12 + 1] : [])));
+
+                month = word.length >= 3 && months.size === 1 ? [...months][0] : 0;
             }
 
             return month > 0 && isRealDate(Number(match[3]), month, Number(match[1]))
@@ -66,7 +72,7 @@ const readerFor = (format, language) => {
 };
 
 const writerFor = (format, language) => {
-    const names = monthNames(language);
+    const names = monthNames(language, true);
 
     return (iso) => {
         const [year, month, day] = iso.split('-');
@@ -83,9 +89,36 @@ const writerFor = (format, language) => {
 
 const valueSetter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
 
+// Both the hidden date input and its text field point at what was built for them. Alpine's morph can
+// keep, drop or rewrite either of them, so a field is released before it is built again.
+const built = new WeakMap();
+
+const release = (element) => {
+    const parts = built.get(element);
+
+    if (! parts) {
+        return;
+    }
+
+    parts.abort.abort();
+    parts.observer.disconnect();
+    delete parts.native.value;
+    delete parts.native.required;
+    parts.text.setCustomValidity('');
+
+    if (parts.text.type === 'text' && parts.text.hasAttribute('data-user-date-text')) {
+        parts.text.remove();
+    }
+
+    built.delete(parts.native);
+    built.delete(parts.text);
+};
+
 const enhance = (native, settings) => {
     const { read, write, invalidMessage, example, inputMode } = settings;
     const text = document.createElement('input');
+    const abort = new AbortController();
+    const { signal } = abort;
     let typing = false;
 
     text.type = 'text';
@@ -150,7 +183,14 @@ const enhance = (native, settings) => {
     if (label) {
         label.id ||= `${native.id}-label`;
         text.setAttribute('aria-labelledby', label.id);
-        label.addEventListener('click', () => text.focus());
+        label.addEventListener(
+            'click',
+            (event) => {
+                event.preventDefault();
+                text.focus();
+            },
+            { signal },
+        );
     } else if (native.getAttribute('aria-label')) {
         text.setAttribute('aria-label', native.getAttribute('aria-label'));
     }
@@ -173,7 +213,7 @@ const enhance = (native, settings) => {
         valueSetter.set.call(native, iso ?? '');
         text.setCustomValidity(iso === null ? invalidMessage : native.validationMessage);
         announce();
-    });
+    }, { signal });
 
     text.addEventListener('blur', () => {
         typing = false;
@@ -185,7 +225,7 @@ const enhance = (native, settings) => {
         }
 
         showValue();
-    });
+    }, { signal });
 
     text.addEventListener('keydown', (event) => {
         if (event.altKey && event.key === 'ArrowDown') {
@@ -197,30 +237,35 @@ const enhance = (native, settings) => {
                 // The browser refuses a picker it cannot draw; typing still works.
             }
         }
-    });
+    }, { signal });
 
-    new MutationObserver(mirror).observe(native, {
+    const observer = new MutationObserver(mirror);
+
+    observer.observe(native, {
         attributes: true,
         attributeFilter: ['required', 'disabled', 'min', 'max', 'aria-invalid', 'aria-describedby'],
     });
+
+    built.set(native, { native, text, abort, observer });
+    built.set(text, built.get(native));
 
     mirror();
 };
 
 export default () => {
     const root = document.documentElement;
-    const selector = 'input[type="date"]:not([data-user-date-enhanced])';
+    const selector = 'input[type="date"]';
 
-    const enhanceWithin = (node) => {
+    const enhanceWithin = (node, rebuild = false) => {
         if (! (node instanceof Element) || ! document.body?.contains(node)) {
             return;
         }
 
         // Turbo replaces the body. Read the settings from the page that owns the new fields.
         const { dateFormat, dateInvalid, dateExample } = document.body.dataset;
-        const inputs = node.matches(selector) ? [node] : node.querySelectorAll(selector);
+        const found = node.matches(selector) ? [node] : Array.from(node.querySelectorAll(selector));
 
-        if (! dateFormat || inputs.length === 0) {
+        if (! dateFormat) {
             return;
         }
 
@@ -233,8 +278,12 @@ export default () => {
             inputMode: dateFormat === 'j F Y' ? 'text' : 'numeric',
         };
 
-        inputs.forEach((input) => {
-            input.dataset.userDateEnhanced = '';
+        found.forEach((input) => {
+            if (built.has(input) && ! rebuild) {
+                return;
+            }
+
+            release(input);
             enhance(input, settings);
         });
     };
@@ -242,6 +291,10 @@ export default () => {
     enhanceWithin(document.body);
 
     new MutationObserver((mutations) => {
-        mutations.forEach((mutation) => mutation.addedNodes.forEach(enhanceWithin));
+        mutations.forEach((mutation) => mutation.addedNodes.forEach((node) => enhanceWithin(node)));
     }).observe(root, { childList: true, subtree: true });
+
+    // A morph rewrites the fields it keeps back to what the server sent, and may turn the text field
+    // of one into a date input of another, so everything it touched is built again.
+    document.addEventListener('ajax:merged', (event) => enhanceWithin(event.target, true), true);
 };
