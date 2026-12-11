@@ -32,13 +32,13 @@ Een verzoek, een antwoord en elk bericht daarna kunnen Markdown gebruiken, een p
 
 | Schrijf | Je krijgt |
 | --- | --- |
-| `## What happened` | een kopje |
-| `- The vault` | een opsommingsteken |
-| `1. Open the vault` | een genummerde stap |
-| `> The reminder never came` | een citaat |
-| `**before Friday**` | vette tekst |
+| `## Wat er gebeurde` | een kopje |
+| `- De kluis` | een opsommingsteken |
+| `1. Open de kluis` | een genummerde stap |
+| `> De herinnering kwam nooit` | een citaat |
+| `**vóór vrijdag**` | vette tekst |
 | `` `Error 500` `` | een kort stukje code |
-| `[the page](https://www.example.com)` | een link |
+| `[de pagina](https://www.example.com)` | een link |
 
 Om een langere fout of een log te plakken, zet je een regel met drie backticks (` ``` `) erboven en nog een eronder. Alles ertussen wordt precies getoond zoals je het plakte.
 
@@ -68,4 +68,4 @@ Zodra je hebt gekregen wat je nodig had, kies je **Markeren als opgelost**. Komt
 
 ## Via de API of een assistent
 
-Alles op deze pagina kan ook via de API en vanuit een assistent die via MCP is verbonden, behalve het versturen van bestanden vanuit een assistent. De API-naslag beschrijft het onder **Supportaanvragen**.
+Alles op deze pagina kan ook via de API en vanuit een assistent die via MCP is verbonden, behalve het versturen van bestanden vanuit een assistent. De API-referentie beschrijft het onder **Supportaanvragen**.

@@ -21,7 +21,7 @@ Een bezitting een staat geven komt in een latere versie. Voorlopig bereid je de 
 
 ::::steps
 :::step title="Geef hem een naam"
-Typ onder **Een staat toevoegen** `Mint` bij **Naam**. Een staat bevat maximaal 50 tekens.
+Typ onder **Een staat toevoegen** `Perfect` bij **Naam**. Een staat bevat maximaal 50 tekens.
 
 ::screenshot{label="Het scherm Bezittingsstaten, met het formulier Een staat toevoegen boven de lijst met staten van Nieuw tot Kapot"}
 :::
@@ -35,7 +35,7 @@ Kies **Staat toevoegen**, of druk op Enter. De staat komt aan het einde van de l
 :::
 ::::
 
-Twee staten kunnen niet dezelfde naam hebben, ook niet met andere hoofdletters: als **Gebruikt** in de lijst staat, wordt `used` geweigerd.
+Twee staten kunnen niet dezelfde naam hebben, ook niet met andere hoofdletters: als **Gebruikt** in de lijst staat, wordt `gebruikt` geweigerd.
 
 ## Zet ze op volgorde
 
@@ -49,4 +49,4 @@ Kies **Verwijderen** bij een staat en bevestig. Het verwijderen kan niet ongedaa
 
 ## Via de API of een assistent
 
-Alles op dit scherm kan ook via de [API-naslag](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.
+Alles op dit scherm kan ook via de [API-referentie](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.

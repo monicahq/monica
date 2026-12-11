@@ -17,4 +17,4 @@ Exacte antwoorden, om op te zoeken in plaats van door te lezen.
 4. @doc(reference.limits). Elk getal: hoe lang, hoeveel, hoe groot.
 5. @doc(hosting.monitoring). Voor wie zijn eigen Monica draait: wat er naar Sentry gaat en hoe je dat inschakelt.
 
-Voor ontwikkelaars bevatten de [API-naslag](/docs/api), de [MCP-handleiding](/docs/mcp) en [CardDAV en CalDAV](/docs/carddav) de technische details.
+Voor ontwikkelaars bevatten de [API-referentie](/docs/api), de [MCP-handleiding](/docs/mcp) en [CardDAV en CalDAV](/docs/carddav) de technische details.

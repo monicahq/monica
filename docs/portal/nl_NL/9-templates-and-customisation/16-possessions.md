@@ -51,7 +51,7 @@ Loop door de lijst met de pijltoetsen, druk op Enter om aan of uit te vinken en 
 
 ::::steps
 :::step title="Geef haar een naam"
-Typ wat ze is bij **Naam**, zoals `World’s Best Boss mug`. De naam en het type zijn het enige wat je moet invullen.
+Typ wat ze is bij **Naam**, zoals `Mok Beste Baas van de Wereld`. De naam en het type zijn het enige wat je moet invullen.
 :::
 
 :::step title="Kies haar type"
@@ -67,7 +67,7 @@ De velden van het type verschijnen onder de keuzelijst, in de groepen die het ty
 
 ## Zeg waar ze wordt bewaard
 
-Kies een plek onder **Locatie**. Elke plek wordt getoond met de plekken waarin ze zich bevindt, zoals `Home › Living room`. Als de plek of een plek eromheen een adres heeft, toont het formulier dat en zegt het waar het vandaan komt. Een plek die ontbreekt, voeg je toe via **Een locatie toevoegen**. De plek die je kiest opent het eerste @doc(customise.possession-locations, "verblijf") van de bezitting, en later wijzigen op het bewerkformulier legt een verplaatsing vast.
+Kies een plek onder **Locatie**. Elke plek wordt getoond met de plekken waarin ze zich bevindt, zoals `Thuis › Woonkamer`. Als de plek of een plek eromheen een adres heeft, toont het formulier dat en zegt het waar het vandaan komt. Een plek die ontbreekt, voeg je toe via **Een locatie toevoegen**. De plek die je kiest opent het eerste @doc(customise.possession-locations, "verblijf") van de bezitting, en later wijzigen op het bewerkformulier legt een verplaatsing vast.
 
 ## Zeg wat ze waard is
 
@@ -87,4 +87,4 @@ Foto’s komen in een latere versie.
 
 ## Via de API of een assistent
 
-Alles op dit scherm kan ook via de [API-naslag](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.
+Alles op dit scherm kan ook via de [API-referentie](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.

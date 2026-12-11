@@ -117,7 +117,7 @@ Je kunt alleen terugzetten naar een versie die nog is gepubliceerd, van een sjab
 
 Scripts en AI-assistenten kunnen hetzelfde doen, met dezelfde regels en dezelfde weigeringen.
 
-- De [API-naslag](/docs/api) beschrijft hoe je een wijziging van sjabloon vooraf bekijkt en hoe je haar doorvoert, één contact tegelijk.
+- De [API-referentie](/docs/api) beschrijft hoe je een wijziging van sjabloon vooraf bekijkt en hoe je haar doorvoert, één contact tegelijk.
 - Een gekoppelde assistent bekijkt de wijziging vooraf, vertelt je wat er gaat gebeuren en vraagt toestemming voordat hij iets wijzigt. De [MCP-gids](/docs/mcp) legt uit hoe je er een koppelt, en @doc(security.assistants) hoe je hem beheert.
 
 ## Wat je nog niet kunt

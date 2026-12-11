@@ -9,7 +9,7 @@ last_updated: 2026-11-20
 
 # Een profieltype aanmaken
 
-Een profiel houdt een record bij van iets wat geen persoon is. Monica laat je beginnen met één soort, **Dieren**, en je kunt andere aanmaken, zoals **Plants** of **Bedrijven**. @doc(profiles.add) legt profielen uit, en @doc(concepts.model) hoe ze bij contacten passen.
+Een profiel houdt een record bij van iets wat geen persoon is. Monica laat je beginnen met één soort, **Dieren**, en je kunt andere aanmaken, zoals **Planten** of **Bedrijven**. @doc(profiles.add) legt profielen uit, en @doc(concepts.model) hoe ze bij contacten passen.
 
 Open je instellingen en kies onder **Personalisatie** voor **Contacten en meer**. **Contacten** staat als eerste, gemarkeerd als **Ingebouwd**: het is de soort die elke kluis bijhoudt, en het kan niet worden verwijderd.
 
@@ -21,7 +21,7 @@ Kies **Profieltype aanmaken**.
 :::
 
 :::step title="Geef het een naam"
-Typ bij **Naam, enkelvoud** `Plant` en bij **Naam, meervoud** `Plants`. De **Slug** wordt van de naam gemaakt als je hem leeg laat.
+Typ bij **Naam, enkelvoud** `Plant` en bij **Naam, meervoud** `Planten`. De **Slug** wordt van de naam gemaakt als je hem leeg laat.
 
 ::screenshot{label="Het formulier Een recordsoort aanmaken, met de namen in enkelvoud en meervoud, de slug, de keuzes voor pictogram en kleur en het selectievakje voor beschikbaarheid"}
 :::

@@ -18,7 +18,7 @@ Open een bezitting en kies **Onderhoud** in de lijst met haar onderdelen, tussen
 ## Wat een registratie bevat
 
 - **Type**: wat voor klus het was. Kies een van **Inspectie**, **Reiniging**, **Servicebeurt**, **Reparatie**, **Restauratie**, **Vervanging van onderdelen**, **Conservering** of **Anders**. Elk type heeft in de lijst zijn eigen kleur.
-- **Titel**: wat er is gedaan, in een paar woorden, zoals `Annual service` of `New strap`.
+- **Titel**: wat er is gedaan, in een paar woorden, zoals `Jaarlijkse onderhoudsbeurt` of `Nieuwe band`.
 - **Uitgevoerd door**: de persoon of de werkplaats die de klus heeft gedaan, als tekst geschreven.
 - **Uitgevoerd op**: de dag waarop de klus is gedaan. Die kan niet in de toekomst liggen.
 - **Kosten** en **Valuta**: wat de klus kostte. Kosten hebben hun valuta nodig en kunnen niet onder nul liggen.
@@ -86,4 +86,4 @@ Documenten, zoals een factuur of een certificaat van de werkplaats, kunnen nog n
 
 ## Via de API of een assistent
 
-Onderhoudsregistraties kunnen ook worden opgevraagd, toegevoegd, gewijzigd en verwijderd via de [API-naslag](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.
+Onderhoudsregistraties kunnen ook worden opgevraagd, toegevoegd, gewijzigd en verwijderd via de [API-referentie](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.

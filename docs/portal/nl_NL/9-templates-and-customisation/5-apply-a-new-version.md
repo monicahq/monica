@@ -13,7 +13,7 @@ Als een sjabloon een nieuwere versie heeft, blijven de contacten die er al op st
 
 ## De nieuwe versie toepassen
 
-Als een nieuwere versie van het sjabloon van een contact is gepubliceerd, zegt de pagina van het contact **Versie 2 van het sjabloon Friends is klaar**, met het nummer en de naam van je sjabloon, en de notitie die bij het publiceren is geschreven.
+Als een nieuwere versie van het sjabloon van een contact is gepubliceerd, zegt de pagina van het contact **Versie 2 van het sjabloon Vrienden is klaar**, met het nummer en de naam van je sjabloon, en de notitie die bij het publiceren is geschreven.
 
 ::::steps
 :::step title="Lees de banner"

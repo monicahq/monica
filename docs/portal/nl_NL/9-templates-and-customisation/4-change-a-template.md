@@ -27,7 +27,7 @@ Om een concept te laten vallen, kies je **Concept verwijderen** en daarna **Verw
 
 Een pagina is een tabblad op de pagina van het contact.
 
-- Kies **Een pagina toevoegen** en geef die een naam van een woord of twee, zoals `Work`.
+- Kies **Een pagina toevoegen** en geef die een naam van een woord of twee, zoals `Werk`.
 - Kies in **Deze pagina** voor **Hernoemen**, **Volgorde wijzigen** om tabbladen naar links en rechts te verplaatsen, of **Verwijderen**.
 
 Een pagina kan alleen worden verwijderd als er geen sectie op staat, en een sjabloon houdt altijd minstens één pagina.

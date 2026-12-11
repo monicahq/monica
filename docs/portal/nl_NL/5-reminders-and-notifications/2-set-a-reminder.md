@@ -31,7 +31,7 @@ Voor het volledige formulier kies je onderaan het paneel **Alle herinneringen va
 :::
 
 :::step title="Zeggen waar het over gaat"
-Typ bij **Wat hij moet zeggen** `Ask Joey how the audition went`. Dit is de tekst van de melding die je ontvangt.
+Typ bij **Wat hij moet zeggen** `Vraag Joey hoe de auditie ging`. Dit is de tekst van de melding die je ontvangt.
 
 ::screenshot{label="Het formulier Een herinnering toevoegen, met Wat hij moet zeggen, Datum, Lokale tijd, Hoe vaak en Tijdzone"}
 :::

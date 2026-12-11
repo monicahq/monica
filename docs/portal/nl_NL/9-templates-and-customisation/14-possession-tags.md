@@ -19,7 +19,7 @@ Je zet tags op een bezitting wanneer je die @doc(customise.possessions, "toevoeg
 
 ::::steps
 :::step title="Geef hem een naam"
-Typ onder **Een tag toevoegen** `Insured` bij **Naam**. Een tag bevat maximaal 50 tekens.
+Typ onder **Een tag toevoegen** `Verzekerd` bij **Naam**. Een tag bevat maximaal 50 tekens.
 
 ::screenshot{label="Het scherm Bezittingstags, met het formulier Een tag toevoegen boven de lijst met zes bestaande tags"}
 :::
@@ -33,7 +33,7 @@ Kies **Tag toevoegen**, of druk op Enter. De tag komt in de lijst onder **Je tag
 :::
 ::::
 
-Twee tags kunnen niet dezelfde naam hebben, ook niet met andere hoofdletters: als **Insured** in de lijst staat, wordt `insured` geweigerd.
+Twee tags kunnen niet dezelfde naam hebben, ook niet met andere hoofdletters: als **Verzekerd** in de lijst staat, wordt `verzekerd` geweigerd.
 
 ## Een tag wijzigen of verwijderen
 
@@ -43,4 +43,4 @@ Kies **Verwijderen** bij een tag en bevestig. De bevestiging zegt hoeveel bezitt
 
 ## Via de API of een assistent
 
-Alles op dit scherm kan ook via de [API-naslag](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.
+Alles op dit scherm kan ook via de [API-referentie](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.

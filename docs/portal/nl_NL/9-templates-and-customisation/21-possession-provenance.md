@@ -77,4 +77,4 @@ Kies nogmaals **Verwijderen** om te bevestigen, of **Behouden** om alles te late
 
 ## Via de API of een assistent
 
-Gebeurtenissen kunnen ook worden opgevraagd, vastgelegd, gewijzigd en verwijderd via de [API-naslag](/docs/api) en door een assistent die is gekoppeld zoals de [MCP-handleiding](/docs/mcp) uitlegt.
+Gebeurtenissen kunnen ook worden opgevraagd, vastgelegd, gewijzigd en verwijderd via de [API-referentie](/docs/api) en door een assistent die is gekoppeld zoals de [MCP-handleiding](/docs/mcp) uitlegt.

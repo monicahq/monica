@@ -69,7 +69,7 @@ Ouders, kinderen en partners verschijnen ook buiten het tabblad **Relaties**. He
 
 ## Vanuit de API of een assistent
 
-Alles op dit scherm kan ook via de [API-naslag](/docs/api) en door een assistent die is verbonden zoals de [MCP-gids](/docs/mcp) uitlegt. Vraag hem de vrouw van Kevin toe te voegen, of een kind van wie je de naam niet kent, en hij legt ze vast als gedeeltelijke contacten, tenzij je om een eigen contact vraagt.
+Alles op dit scherm kan ook via de [API-referentie](/docs/api) en door een assistent die is verbonden zoals de [MCP-gids](/docs/mcp) uitlegt. Vraag hem de vrouw van Kevin toe te voegen, of een kind van wie je de naam niet kent, en hij legt ze vast als gedeeltelijke contacten, tenzij je om een eigen contact vraagt.
 
 ## Volgende stappen
 

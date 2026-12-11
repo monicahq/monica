@@ -29,7 +29,7 @@ Kies **Deellink maken**, of **Maak je eerste deellink** wanneer er nog geen is.
 :::
 
 :::step title="Een naam geven"
-Typ bij **Geef deze link een naam** `For Rachel, the birthday party`, zodat je hem later van de andere kunt onderscheiden. **Voor wie hij is** is een notitie voor jezelf. Er wordt niemand gemaild.
+Typ bij **Geef deze link een naam** `Voor Rachel, het verjaardagsfeest`, zodat je hem later van de andere kunt onderscheiden. **Voor wie hij is** is een notitie voor jezelf. Er wordt niemand gemaild.
 :::
 
 :::step title="Kiezen wanneer hij stopt"
@@ -69,7 +69,7 @@ Monica bewaart elk bezoek. Wie jouw Monica beheert, kan ervoor kiezen de bezoeke
 
 ## Wijzigen wat een link laat zien
 
-Kies bij de link **Wijzigen** of **Wijzigen wat For Rachel, the birthday party laat zien**, pas de secties, de vervaldatum of het wachtwoord aan en kies dan **Bewaar wat hij laat zien**. Monica meldt **De link is gewijzigd.** Het adres blijft hetzelfde, en Rachel ziet de wijziging de volgende keer dat ze een pagina opent.
+Kies bij de link **Wijzigen** of **Wijzigen wat Voor Rachel, het verjaardagsfeest laat zien**, pas de secties, de vervaldatum of het wachtwoord aan en kies dan **Bewaar wat hij laat zien**. Monica meldt **De link is gewijzigd.** Het adres blijft hetzelfde, en Rachel ziet de wijziging de volgende keer dat ze een pagina opent.
 
 Vink **Niet meer om een wachtwoord vragen** aan om het wachtwoord te verwijderen. Laat **Wachtwoord** leeg om het huidige te behouden.
 
@@ -79,7 +79,7 @@ Vink **Niet meer om een wachtwoord vragen** aan om het wachtwoord te verwijderen
 Een link intrekken gaat meteen in en kan niet ongedaan worden gemaakt. Heeft dezelfde persoon opnieuw toegang nodig, maak dan een nieuwe link.
 :::
 
-Kies bij de link **Deze link intrekken**. Monica vraagt **“For Rachel, the birthday party” intrekken?** Kies **Link intrekken** om te bevestigen. Monica meldt **De link is ingetrokken.**
+Kies bij de link **Deze link intrekken**. Monica vraagt **“Voor Rachel, het verjaardagsfeest” intrekken?** Kies **Link intrekken** om te bevestigen. Monica meldt **De link is ingetrokken.**
 
 De link blijft in de lijst staan, gemarkeerd als **Ingetrokken**, met de bezoeken die hij had, zodat je de geschiedenis bewaart van wie de pagina heeft gezien.
 

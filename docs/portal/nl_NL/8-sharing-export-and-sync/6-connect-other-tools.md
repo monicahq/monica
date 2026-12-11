@@ -24,7 +24,7 @@ Stel het in met [CardDAV en CalDAV](/docs/carddav).
 
 Gebruik dit wanneer je een programma schrijft dat je gegevens leest of wijzigt, bijvoorbeeld om personen uit een ander systeem te importeren. De API antwoordt in JSON, en een script meldt zich aan met een API-sleutel die je in je instellingen maakt. Een sleutel krijgt alleen toegang tot velden die als gevoelig zijn gemarkeerd als je bij het maken **Deze sleutel de waarden van als gevoelig gemarkeerde velden laten lezen** aanvinkt, zoals @doc(security.api-keys) laat zien.
 
-Lees de [API-naslag](/docs/api).
+Lees de [API-referentie](/docs/api).
 
 ## Een AI-assistent: MCP
 

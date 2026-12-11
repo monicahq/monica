@@ -29,11 +29,11 @@ Kies **Nieuw type**. Er opent een type met de naam **Naamloos type**.
 :::
 
 :::step title="Geef het een naam"
-Typ bij **Naam** `Office equipment` en verlaat daarna het veld. Kies een kleur onder **Kleur** en een pictogram onder **Pictogram**. Een type zonder pictogram toont een blanco pagina.
+Typ bij **Naam** `Kantoorapparatuur` en verlaat daarna het veld. Kies een kleur onder **Kleur** en een pictogram onder **Pictogram**. Een type zonder pictogram toont een blanco pagina.
 :::
 
 :::step title="Voeg de velden toe"
-Kies **Een veld toevoegen**. Er verschijnt een tekstveld. Geef het de naam `Serial number`. Kies nogmaals **Een veld toevoegen** voor `Condition`, stel het **Soort** in op **Keuze uit een lijst** en voeg de keuzes `New`, `Used` en `Broken` toe.
+Kies **Een veld toevoegen**. Er verschijnt een tekstveld. Geef het de naam `Serienummer`. Kies nogmaals **Een veld toevoegen** voor `Staat`, stel het **Soort** in op **Keuze uit een lijst** en voeg de keuzes `Nieuw`, `Gebruikt` en `Kapot` toe.
 
 ::screenshot{label="Het bezittingstype Elektronica en computers, met de naam, de kleur en het pictogram, en de veldgroepen met hun velden en soorten"}
 :::
@@ -43,7 +43,7 @@ Elke wijziging wordt opgeslagen zodra je een veld verlaat. Je hoeft geen knop in
 
 ## Velden groeperen
 
-Heeft een type veel velden, verzamel ze dan onder een naam. Kies **Een groep toevoegen**, geef de groep de naam `Purchase` en gebruik daarna de plusknop op de groep om `Price` en `Shop` erin toe te voegen.
+Heeft een type veel velden, verzamel ze dan onder een naam. Kies **Een groep toevoegen**, geef de groep de naam `Aankoop` en gebruik daarna de plusknop op de groep om `Prijs` en `Winkel` erin toe te voegen.
 
 Verplaats een groep of een veld met de knoppen omhoog en omlaag. Een veld verplaatst zich tussen de velden van zijn eigen groep, of tussen de losse velden.
 

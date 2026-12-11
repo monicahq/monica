@@ -25,7 +25,7 @@ Elk contact verwijst naar één versie van één sjabloon. Als je versie 2 publi
 
 Een nieuw contact begint met de versie die zijn kluis als standaard noemt, en die blijft hetzelfde nadat je een nieuwere publiceert. Wil je dat nieuwe contacten met versie 2 beginnen, kies die dan in de kluisinstellingen, zoals @doc(vaults.settings) laat zien. Contacten die al zijn geschreven, gaan pas over als je ze verplaatst, één voor één, met **Versie 2 toepassen** op hun pagina. @doc(templates.apply-new-version) laat zien hoe.
 
-Stel dat je een versie 2 van je sjabloon voor vrienden publiceert, met een nieuwe sectie **How we met**. Rachel, vorig jaar vastgelegd, toont nog versie 1 totdat je versie 2 op haar toepast. Zodra je versie 2 in de kluisinstellingen kiest, beginnen de personen die je vanaf dan toevoegt ermee.
+Stel dat je een versie 2 van je sjabloon voor vrienden publiceert, met een nieuwe sectie **Hoe we elkaar hebben leren kennen**. Rachel, vorig jaar vastgelegd, toont nog versie 1 totdat je versie 2 op haar toepast. Zodra je versie 2 in de kluisinstellingen kiest, beginnen de personen die je vanaf dan toevoegt ermee.
 
 ## Waarom het zo werkt
 

@@ -37,11 +37,11 @@ De tekst gebruikt Markdown, een paar eenvoudige tekens die bij het opslaan opmaa
 
 | Schrijf | Je krijgt |
 | --- | --- |
-| `## Packing` | een kopje |
-| `- Passports` | een opsommingsteken |
-| `- [ ] Book the hotel` | een taak om af te vinken |
-| `> Ask Ross first` | een citaat |
-| `**before Friday**` | vette tekst |
+| `## Inpakken` | een kopje |
+| `- Paspoorten` | een opsommingsteken |
+| `- [ ] Het hotel boeken` | een taak om af te vinken |
+| `> Vraag het eerst aan Ross` | een citaat |
+| `**vóór vrijdag**` | vette tekst |
 
 Een webadres dat je typt, zoals `https://www.example.com`, wordt vanzelf een link. Om in plaats daarvan woorden te linken, selecteer je ze en klik je op **Een link toevoegen** (of druk je op Ctrl K, of Command K op een Mac), typ je het adres en klik je dan op **Link toevoegen**. Links openen in een nieuw tabblad.
 

@@ -69,4 +69,4 @@ Kies **Verwijderen**, lees de waarschuwing en kies dan opnieuw **Verwijderen**, 
 
 ## Via de API of een assistent
 
-Verzekeringsregistraties kunnen ook worden opgevraagd, toegevoegd, gewijzigd en verwijderd via de [API-naslag](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.
+Verzekeringsregistraties kunnen ook worden opgevraagd, toegevoegd, gewijzigd en verwijderd via de [API-referentie](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.

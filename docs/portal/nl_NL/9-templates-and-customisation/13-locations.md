@@ -25,7 +25,7 @@ Kies **Nieuwe locatie**. Boven de lijst opent een formulier.
 :::
 
 :::step title="Geef hem een naam en een plek"
-Typ bij **Naam** `Living room`. Kies onder **Bevindt zich in** de locatie waartoe hij behoort, of laat **Geen, op het hoogste niveau** staan voor een gebouw of een woning.
+Typ bij **Naam** `Woonkamer`. Kies onder **Bevindt zich in** de locatie waartoe hij behoort, of laat **Geen, op het hoogste niveau** staan voor een gebouw of een woning.
 
 ::screenshot{label="Het scherm Locaties met het formulier Nieuwe locatie open, met de naam, de lijst Bevindt zich in, de emoji-keuzes en het adres, boven de lijst met locaties in Huis"}
 :::

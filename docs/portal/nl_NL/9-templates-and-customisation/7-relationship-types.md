@@ -9,7 +9,7 @@ last_updated: 2026-09-29
 
 # Je eigen relatiesoorten toevoegen
 
-Een relatiesoort is het woord voor hoe twee personen met elkaar verbonden zijn. Monica laat je beginnen met tien, zoals **Ouder / Kind**, **Broer of zus**, **Echtgenoot of echtgenote** en **Vriendschap**, ingedeeld onder de categorieën **Familie**, **Romantisch**, **Vriendschap**, **Zakelijk** en **Anders**. Voeg je eigen soort toe als geen van deze het zegt, zoals **Roommate** voor Monica en Rachel. @doc(relationships.add) laat zien hoe soorten worden gebruikt.
+Een relatiesoort is het woord voor hoe twee personen met elkaar verbonden zijn. Monica laat je beginnen met tien, zoals **Ouder / Kind**, **Broer of zus**, **Echtgenoot of echtgenote** en **Vriendschap**, ingedeeld onder de categorieën **Familie**, **Romantisch**, **Vriendschap**, **Zakelijk** en **Anders**. Voeg je eigen soort toe als geen van deze het zegt, zoals **Huisgenoot** voor Monica en Rachel. @doc(relationships.add) laat zien hoe soorten worden gebruikt.
 
 Open je instellingen en kies onder **Personalisatie** voor **Relatiesoorten**.
 
@@ -23,11 +23,11 @@ Kies **Soort toevoegen**.
 :::
 
 :::step title="Geef het een naam en deel het in"
-Typ bij **Naam** `Roommate` en kies bij **Categorie** voor **Vriendschap**. De categorie bepaalt alleen waar de soort wordt getoond.
+Typ bij **Naam** `Huisgenoot` en kies bij **Categorie** voor **Vriendschap**. De categorie bepaalt alleen waar de soort wordt getoond.
 :::
 
 :::step title="Zeg hoe het leest"
-Kies onder **Hoe het leest** voor **Van beide kanten hetzelfde**, want Monica en Rachel zijn elkaars huisgenoot, en typ `Roommate` bij **Rol, aan beide kanten**.
+Kies onder **Hoe het leest** voor **Van beide kanten hetzelfde**, want Monica en Rachel zijn elkaars huisgenoot, en typ `Huisgenoot` bij **Rol, aan beide kanten**.
 
 Voor een band die vanaf elke kant anders leest, zoals een peetouder en een petekind, kies je **Aan elke kant anders** en vul je **Eerste rol** en **Tegenovergestelde rol** in. De zin onder het formulier toont hoe het zal lezen.
 :::
@@ -56,7 +56,7 @@ De richting van een soort ligt vast zodra er relaties gebruik van maken, en bij 
 
 ## Categorieën
 
-Kies **Categorie toevoegen** om er een toe te voegen, zoals `Neighbourhood`. Categorieën die je toevoegt, kunnen worden hernoemd, omhoog en omlaag verplaatst en verwijderd zodra er geen soort meer in zit. De categorieën die met je account zijn meegekomen, kunnen niet worden hernoemd of verwijderd.
+Kies **Categorie toevoegen** om er een toe te voegen, zoals `Buurt`. Categorieën die je toevoegt, kunnen worden hernoemd, omhoog en omlaag verplaatst en verwijderd zodra er geen soort meer in zit. De categorieën die met je account zijn meegekomen, kunnen niet worden hernoemd of verwijderd.
 
 ## Volgende stappen
 

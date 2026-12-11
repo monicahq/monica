@@ -25,7 +25,7 @@ Alleen een sjabloon met een gepubliceerde versie kan worden geëxporteerd.
 
 ::::steps
 :::step title="Open het deelscherm"
-Open het sjabloon in je instellingen, open het menu van **Een nieuwe versie maken** en kies **Op de marktplaats delen**. Het scherm **Friends delen**, met de naam van je sjabloon, biedt twee manieren om te delen.
+Open het sjabloon in je instellingen, open het menu van **Een nieuwe versie maken** en kies **Op de marktplaats delen**. Het scherm **Vrienden delen**, met de naam van je sjabloon, biedt twee manieren om te delen.
 :::
 
 :::step title="Open het bestand"
@@ -39,7 +39,7 @@ Kies **Het bestand downloaden** om het op te slaan, of **Naar het klembord kopi�
 :::
 ::::
 
-Het bestand is een JSON-bestand dat is vernoemd naar het sjabloon en de versie ervan, zoals `friends-v1.json`.
+Het bestand is een JSON-bestand dat is vernoemd naar het sjabloon en de versie ervan, zoals `vrienden-v1.json`.
 
 ## Eén sectie exporteren
 
@@ -71,7 +71,7 @@ Monica zegt **Het sjabloon is geïmporteerd**. Het komt binnen als concept, en e
 
 ## Wanneer het bestand iets tegenkomt wat je al hebt
 
-- **De naam** blijft zoals hij is, ook als je al een sjabloon met die naam hebt. Bij de slug komt een nummer als die al bezet is, zoals `friends-2`.
+- **De naam** blijft zoals hij is, ook als je al een sjabloon met die naam hebt. Bij de slug komt een nummer als die al bezet is, zoals `vrienden-2`.
 - **Een waardelijst** die je al hebt, onder dezelfde sleutel, wordt hergebruikt in plaats van twee keer te worden gemaakt.
 - **Een profieltype** dat je al hebt, wordt hergebruikt. Een ontbrekend type wordt aangemaakt.
 - **Secties** worden altijd nieuw aangemaakt.

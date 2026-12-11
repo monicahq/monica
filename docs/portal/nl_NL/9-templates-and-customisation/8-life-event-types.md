@@ -9,7 +9,7 @@ last_updated: 2026-11-29
 
 # Je eigen activiteittypen toevoegen
 
-Een activiteittype benoemt de soort gebeurtenis die plaatsvond, zoals een verhuizing, een nieuwe baan of een maaltijd. Monica laat je beginnen met 40, in 8 categorieën zoals **Relaties en gezin** en **Vrije tijd en cultuur**. Voeg je eigen type toe voor wat je vaak vastlegt, zoals **Thanksgiving dinner**, en geef het de velden die je telkens wilt invullen. @doc(life-events.record) laat zien hoe typen worden gebruikt.
+Een activiteittype benoemt de soort gebeurtenis die plaatsvond, zoals een verhuizing, een nieuwe baan of een maaltijd. Monica laat je beginnen met 40, in 8 categorieën zoals **Relaties en gezin** en **Vrije tijd en cultuur**. Voeg je eigen type toe voor wat je vaak vastlegt, zoals **Thanksgiving-diner**, en geef het de velden die je telkens wilt invullen. @doc(life-events.record) laat zien hoe typen worden gebruikt.
 
 Open je instellingen en kies onder **Personalisatie** voor **Activiteittypen**. De categorieën staan links.
 
@@ -21,13 +21,13 @@ Kies **Soort toevoegen**.
 :::
 
 :::step title="Geef het een naam"
-Kies een merkteken, het pictogram en de kleur waarmee het op de tijdlijn staat. Typ bij **Naam** `Thanksgiving dinner` en kies bij **Categorie** voor **Thuis en dagelijks leven**. Een **Beschrijving** helpt als twee typen verward kunnen worden.
+Kies een merkteken, het pictogram en de kleur waarmee het op de tijdlijn staat. Typ bij **Naam** `Thanksgiving-diner` en kies bij **Categorie** voor **Thuis en dagelijks leven**. Een **Beschrijving** helpt als twee typen verward kunnen worden.
 
 ::screenshot{label="Het formulier van het meegeleverde type Telefoongesprek, met het merkteken, de Naam, de Categorie en de velden Kanaal, Richting en Notitie"}
 :::
 
 :::step title="Voeg de velden toe"
-Voeg onder **Velden** toe waar je elke keer naar gevraagd wilt worden, zoals `Who hosted`, met **Korte tekst** als **Soort antwoord dat het aanneemt**, of `Dish you brought`, met **Uitklaplijst**. Voeg voor een keuze de bewoordingen toe onder **Aangeboden keuzes**. Vink **Verplicht** aan als een veld altijd ingevuld moet zijn. Groepeer velden met **Een groep toevoegen** als het er veel zijn.
+Voeg onder **Velden** toe waar je elke keer naar gevraagd wilt worden, zoals `Wie gastheer was`, met **Korte tekst** als **Soort antwoord dat het aanneemt**, of `Gerecht dat je meebracht`, met **Uitklaplijst**. Voeg voor een keuze de bewoordingen toe onder **Aangeboden keuzes**. Vink **Verplicht** aan als een veld altijd ingevuld moet zijn. Groepeer velden met **Een groep toevoegen** als het er veel zijn.
 :::
 
 :::step title="Voeg het toe"
@@ -63,7 +63,7 @@ Een activiteit met een datum in de toekomst telt vanaf haar dag. Als je **Ik was
 
 ## Categorieën
 
-Kies **Categorie toevoegen** om er een toe te voegen, zoals `Music and choir`. Een categorie ordent alleen de lijst en de keuzelijst: ze verandert nooit wat een type doet.
+Kies **Categorie toevoegen** om er een toe te voegen, zoals `Muziek en koor`. Een categorie ordent alleen de lijst en de keuzelijst: ze verandert nooit wat een type doet.
 
 - **Uitschakelen** van een categorie stopt het aanbieden van al haar typen tegelijk. De activiteiten die al zijn vastgelegd, houden hun type. **Weer inschakelen** biedt ze weer aan.
 - Een categorie die je hebt toegevoegd, kan worden verwijderd zodra er geen type meer in zit. De categorieën die met je account zijn meegekomen, kunnen niet worden verwijderd, alleen uitgeschakeld.

@@ -73,4 +73,4 @@ Kies nogmaals **Verwijderen** om te bevestigen, of **Behouden** om alles te late
 
 ## Via de API of een assistent
 
-Waarderingen kunnen ook worden opgevraagd, vastgelegd en verwijderd via de [API-naslag](/docs/api) en door een assistent die is gekoppeld zoals de [MCP-handleiding](/docs/mcp) uitlegt.
+Waarderingen kunnen ook worden opgevraagd, vastgelegd en verwijderd via de [API-referentie](/docs/api) en door een assistent die is gekoppeld zoals de [MCP-handleiding](/docs/mcp) uitlegt.

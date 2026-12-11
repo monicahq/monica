@@ -17,7 +17,7 @@ Open je instellingen en kies onder **Personalisatie** voor **Waardelijsten**.
 
 ## Een waarde toevoegen
 
-Stel dat je een categorie wilt voor de mensen die je kent van Central Perk. Kies in **Contactcategorieën** voor **Een waarde toevoegen**, typ `Central Perk regulars` bij **Naam van de waarde** en kies **Toevoegen**. Monica zegt **De waarde is toegevoegd**, aan het eind van de lijst. Sleep de waarde naar waar je haar wilt hebben: de waarden worden aangeboden in de volgorde waarin je ze zet.
+Stel dat je een categorie wilt voor de mensen die je kent van Central Perk. Kies in **Contactcategorieën** voor **Een waarde toevoegen**, typ `Vaste gasten van Central Perk` bij **Naam van de waarde** en kies **Toevoegen**. Monica zegt **De waarde is toegevoegd**, aan het eind van de lijst. Sleep de waarde naar waar je haar wilt hebben: de waarden worden aangeboden in de volgorde waarin je ze zet.
 
 ## Een waarde hernoemen
 

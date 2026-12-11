@@ -35,7 +35,7 @@ Als je het verzoek van het apparaat sluit, zegt Monica **Er is geen passkey toeg
 
 ## Een passkey hernoemen
 
-Kies **Hernoemen** bij de passkey, typ een naam die je herkent, zoals `Work laptop`, en kies **Opslaan**.
+Kies **Hernoemen** bij de passkey, typ een naam die je herkent, zoals `Werklaptop`, en kies **Opslaan**.
 
 ## Een passkey verwijderen
 

@@ -35,4 +35,4 @@ Je kunt Monica gebruiken op monicahq.com, of op een instantie: een kopie van Mon
 
 - **Je bent nieuw bij Monica.** @doc(start.introduction, "Begin hier") brengt je van het aanmaken van een account tot het vastleggen van je eerste persoon.
 - **Je wilt eerst het grote geheel zien.** Lees @doc(concepts.model).
-- **Je wilt andere hulpmiddelen koppelen.** De [API-naslag](/docs/api) is voor je eigen scripts, de [MCP-gids](/docs/mcp) koppelt een AI-assistent, en met [CardDAV en CalDAV](/docs/carddav) houd je de contacten- en agenda-apps op je telefoon gelijk met Monica.
+- **Je wilt andere hulpmiddelen koppelen.** De [API-referentie](/docs/api) is voor je eigen scripts, de [MCP-gids](/docs/mcp) koppelt een AI-assistent, en met [CardDAV en CalDAV](/docs/carddav) houd je de contacten- en agenda-apps op je telefoon gelijk met Monica.

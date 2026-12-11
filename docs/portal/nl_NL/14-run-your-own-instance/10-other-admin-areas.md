@@ -2,7 +2,7 @@
 id: admin.other-areas
 title: Andere gebieden van de beheerruimte
 description: Zoek op waarvoor de gebieden support, agentrapporten, feedback op het wijzigingslogboek en facturering dienen, wat elk gebied inschakelt en wat je er kunt doen.
-slug: andere-onderdelen-van-de-beheerruimte
+slug: andere-gebieden-van-de-beheerruimte
 section: je-eigen-instantie-draaien
 last_updated: 2026-12-06
 ---

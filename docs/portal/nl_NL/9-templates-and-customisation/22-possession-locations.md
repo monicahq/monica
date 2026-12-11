@@ -23,7 +23,7 @@ Het verblijf zonder dag van vertrek is het open verblijf: waar de bezitting nu i
 
 ## Lees waar het is en waar het is geweest
 
-Als de bezitting een open verblijf heeft, toont **Nu bewaard in** de locatie met de plekken eromheen, zoals `Central Perk › Back room`, en het adres van de dichtstbijzijnde plek die er een heeft. Daaronder geeft **Sinds** de dag van aankomst, **Tijd daar** hoe lang ze er al is en **Waarom het daar is** de reden die je hebt opgegeven.
+Als de bezitting een open verblijf heeft, toont **Nu bewaard in** de locatie met de plekken eromheen, zoals `Central Perk › Achterkamer`, en het adres van de dichtstbijzijnde plek die er een heeft. Daaronder geeft **Sinds** de dag van aankomst, **Tijd daar** hoe lang ze er al is en **Waarom het daar is** de reden die je hebt opgegeven.
 
 Als er geen verblijf open is, zegt het onderdeel dat de bezitting op dit moment nergens wordt bewaard.
 
@@ -79,4 +79,4 @@ Een locatie waar een verblijf naar verwijst, de huidige of een voorbije, kan nie
 
 ## Via de API of een assistent
 
-Verblijven kunnen ook worden opgevraagd, verplaatst, gecorrigeerd en verwijderd via de [API-naslag](/docs/api) en door een assistent die is gekoppeld zoals de [MCP-handleiding](/docs/mcp) uitlegt.
+Verblijven kunnen ook worden opgevraagd, verplaatst, gecorrigeerd en verwijderd via de [API-referentie](/docs/api) en door een assistent die is gekoppeld zoals de [MCP-handleiding](/docs/mcp) uitlegt.

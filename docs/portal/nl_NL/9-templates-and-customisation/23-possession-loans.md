@@ -83,4 +83,4 @@ Wie een van je bezittingen heeft gehad of uitgeleend, krijgt op zijn of haar pag
 
 ## Via de API of een assistent
 
-Uitleningen kunnen ook worden opgevraagd, vastgelegd, gewijzigd en verwijderd via de [API-naslag](/docs/api) en door een assistent die is gekoppeld zoals de [MCP-handleiding](/docs/mcp) uitlegt.
+Uitleningen kunnen ook worden opgevraagd, vastgelegd, gewijzigd en verwijderd via de [API-referentie](/docs/api) en door een assistent die is gekoppeld zoals de [MCP-handleiding](/docs/mcp) uitlegt.

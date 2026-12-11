@@ -21,7 +21,7 @@ Open je instellingen, kies **Beveiliging en toegang**, open **API-sleutels** ond
 :::
 
 :::step title="Geef hem een naam"
-Typ bij **Naam** iets wat je over een jaar nog herkent, zoals `Phone address book` of de naam van het script.
+Typ bij **Naam** iets wat je over een jaar nog herkent, zoals `Adresboek telefoon` of de naam van het script.
 :::
 
 :::step title="Zeg waar hij voor dient"
@@ -47,7 +47,7 @@ Een sleutel verloopt nooit vanzelf. De lijst toont wanneer elke sleutel is aange
 
 Open **Contacten- en agenda-apps**, na **API-sleutels**, om het adres te zien. Gebruik in de contacten-app van je telefoon of computer dat adres, je e-mailadres en een API-sleutel als wachtwoord. Het wachtwoord van je account werkt daar niet. [CardDAV en CalDAV](/docs/carddav) loopt elk apparaat door.
 
-Voor scripts legt de [API-naslag](/docs/api) uit hoe je de sleutel meestuurt.
+Voor scripts legt de [API-referentie](/docs/api) uit hoe je de sleutel meestuurt.
 
 ## Een sleutel intrekken
 
