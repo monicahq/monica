@@ -33,7 +33,7 @@ Wanneer er helemaal geen e-mail uitgaat, controleer dan dit, in volgorde:
 
 1. **Een wachtrijverwerker draait en bedient de wachtrij `high`.** Elke e-mail die Monica verstuurt, wacht in de wachtrij `high`, behalve het testbericht van een meldingskanaal. Zonder verwerker die die wachtrij afhandelt, wordt er niets verzonden.
 2. **Een e-maildienst is geconfigureerd.** Controleer de e-mailinstellingen van de instantie, in de omgeving of op het configuratiescherm van de beheerder.
-3. **De mailer schrijft niet naar het logboek.** Met de mailer `log` worden e-mails naar het logboek van de applicatie geschreven in plaats van verstuurd. Dat is handig op een ontwikkelmachine, en nooit wat je wilt in gebruik.
+3. **De mailer schrijft niet naar het logboek.** Met de mailer `log` worden e-mails naar het logboek van de applicatie geschreven in plaats van verstuurd. Dat is handig op een ontwikkelmachine, en nooit wat je wilt in het dagelijks gebruik.
 
 Voor een herinneringsmail moet ook de planner elke minuut draaien, zoals @doc(troubleshoot.reminder-not-received) uitlegt.
 

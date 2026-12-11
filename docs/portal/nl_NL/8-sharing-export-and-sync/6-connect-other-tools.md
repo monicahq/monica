@@ -22,9 +22,9 @@ Stel het in met [CardDAV en CalDAV](/docs/carddav).
 
 ## Je eigen scripts: de API
 
-Gebruik dit wanneer je een programma schrijft dat je gegevens leest of wijzigt, bijvoorbeeld om personen uit een ander systeem te importeren. De API antwoordt in JSON, en een script meldt zich aan met een API-sleutel die je in je instellingen maakt. Een sleutel komt alleen bij velden die als gevoelig zijn gemarkeerd als je bij het maken **Deze sleutel de waarden van als gevoelig gemarkeerde velden laten lezen** aanvinkt, zoals @doc(security.api-keys) laat zien.
+Gebruik dit wanneer je een programma schrijft dat je gegevens leest of wijzigt, bijvoorbeeld om personen uit een ander systeem te importeren. De API antwoordt in JSON, en een script meldt zich aan met een API-sleutel die je in je instellingen maakt. Een sleutel krijgt alleen toegang tot velden die als gevoelig zijn gemarkeerd als je bij het maken **Deze sleutel de waarden van als gevoelig gemarkeerde velden laten lezen** aanvinkt, zoals @doc(security.api-keys) laat zien.
 
-Lees de [API-referentie](/docs/api).
+Lees de [API-naslag](/docs/api).
 
 ## Een AI-assistent: MCP
 
@@ -34,7 +34,7 @@ Volg de [MCP-handleiding](/docs/mcp).
 
 ## Wat alle drie gemeen hebben
 
-- **Ze handelen als jij.** Alles wat een telefoon, een script of een assistent doet, gebeurt in jouw naam, met dezelfde regels als de schermen die je gebruikt.
+- **Ze handelen namens jou.** Alles wat een telefoon, een script of een assistent doet, gebeurt in jouw naam, met dezelfde regels als de schermen die je gebruikt.
 - **Ze bereiken alleen jouw account.** Een sleutel of een verbinding bereikt nooit de gegevens van een ander.
 - **Ze hebben limieten voor verzoeken.** De API en CardDAV accepteren samen 60 verzoeken per minuut per persoon. Op monicahq.com heeft een assistent een eigen limiet van 60 verzoeken per minuut. Een instantie die iemand op een eigen server draait, stelt geen limiet in voor assistenten.
 

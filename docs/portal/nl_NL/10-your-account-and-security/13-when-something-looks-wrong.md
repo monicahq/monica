@@ -29,7 +29,7 @@ De naam van de dienst verschilt: GitHub, Google, Apple, Microsoft, Facebook of e
 
 ## Een aanmelding vanaf een nieuwe plek op je Monica-account
 
-Er is aangemeld bij je account vanaf een internetadres dat Monica bij je laatste aanmelding niet had gezien. Monica vergelijkt alleen dat adres met het vorige: ze weet niets over het apparaat of het land. Op reis zijn, een VPN, een nieuwe telefoon of zelfs een internetprovider die je adres wijzigt kunnen het veroorzaken, dus vaak is het niets. Herken je het tijdstip niet, wijzig dan je wachtwoord.
+Er is op je account aangemeld vanaf een internetadres dat Monica bij je laatste aanmelding niet had gezien. Monica vergelijkt alleen dat adres met het vorige: ze weet niets over het apparaat of het land. Op reis zijn, een VPN, een nieuwe telefoon of zelfs een internetprovider die je adres wijzigt kunnen het veroorzaken, dus vaak is het niets. Herken je het tijdstip niet, wijzig dan je wachtwoord.
 
 ## Er is een passkey toegevoegd aan of verwijderd uit je Monica-account
 

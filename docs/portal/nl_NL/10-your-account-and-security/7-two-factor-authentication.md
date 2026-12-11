@@ -9,7 +9,7 @@ last_updated: 2026-11-20
 
 # Tweestapsverificatie aanzetten
 
-Een wachtwoord kan worden geraden, hergebruikt of gestolen. Met tweestapsverificatie aan vraagt Monica ook om een zescijferige code uit een app op je telefoon, een code die elke dertig seconden verandert en niet van een afstand kan worden afgenomen. Wie je wachtwoord te weten komt, kan zich zonder je telefoon nog steeds niet aanmelden.
+Een wachtwoord kan worden geraden, hergebruikt of gestolen. Met tweestapsverificatie aan vraagt Monica ook om een zescijferige code uit een app op je telefoon, een code die elke dertig seconden verandert en niet op afstand kan worden gestolen. Wie je wachtwoord te weten komt, kan zich zonder je telefoon nog steeds niet aanmelden.
 
 Je hebt een authenticator-app op je telefoon nodig, elke app voldoet. Een beveiligingssleutel doet hetzelfde werk zonder code, zoals hieronder wordt uitgelegd.
 

@@ -1,7 +1,7 @@
 ---
 id: import.vcard
 title: Een vCard-bestand importeren
-description: Breng de contacten van een .vcf-bestand in een kluis, bekijk eerst wat het bestand bevat, en kies wat er gebeurt met personen die de kluis al heeft.
+description: Haal de contacten uit een .vcf-bestand binnen in een kluis, bekijk eerst wat het bestand bevat, en kies wat er gebeurt met personen die de kluis al heeft.
 slug: een-vcard-bestand-importeren
 section: delen-exporteren-en-synchroniseren
 last_updated: 2026-12-11

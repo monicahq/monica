@@ -10,7 +10,7 @@ requires: support
 
 # Hulp vragen
 
-Als iets kapot, verwarrend of niet te vinden is, kun je schrijven naar de mensen die jouw Monica beheren zonder haar te verlaten. Bij de gehoste versie zijn dat wij. Bij een instantie die iemand voor je draait, is het degene die haar beheert.
+Als iets kapot is, verwarrend is of ontbreekt, kun je schrijven naar de mensen die jouw Monica beheren zonder haar te verlaten. Bij de gehoste versie zijn dat wij. Bij een instantie die iemand voor je draait, is het degene die haar beheert.
 
 Open het menu onder je foto en kies **Hulp en support**. Staat de vermelding er niet, dan beheert nog niemand deze instantie, dus er is niemand om naar te schrijven.
 
@@ -28,11 +28,11 @@ Bestanden die je naar support stuurt, tellen niet mee voor de opslag van je acco
 
 ## Je bericht opmaken
 
-Een verzoek, een antwoord en elk bericht daarna kan Markdown gebruiken, een paar simpele tekens die opmaak worden zodra het bericht is verzonden. Het helpt als je stappen beschrijft of een fout plakt, maar gewone zinnen werken net zo goed.
+Een verzoek, een antwoord en elk bericht daarna kunnen Markdown gebruiken, een paar simpele tekens die opmaak worden zodra het bericht is verzonden. Het helpt als je stappen beschrijft of een fout plakt, maar gewone zinnen werken net zo goed.
 
-| Schrijf | Om te krijgen |
+| Schrijf | Je krijgt |
 | --- | --- |
-| `## What happened` | een kop |
+| `## What happened` | een kopje |
 | `- The vault` | een opsommingsteken |
 | `1. Open the vault` | een genummerde stap |
 | `> The reminder never came` | een citaat |
@@ -56,12 +56,12 @@ Elk verzoek toont hoe het ervoor staat:
 
 Als iemand antwoordt, krijg je het antwoord ook per e-mail, met een link naar het verzoek.
 
-## Antwoorden of het sluiten
+## Antwoorden of het verzoek sluiten
 
 Open het verzoek, schrijf in **Je antwoord**, voeg zo nodig bestanden toe en kies **Antwoord verzenden**. Het gaat terug naar het supportteam.
 
 :::note
-Antwoorden op de e-mail bereikt niemand. Antwoord altijd vanaf de pagina van het verzoek.
+Een antwoord op de e-mail bereikt niemand. Antwoord altijd vanaf de pagina van het verzoek.
 :::
 
 Zodra je hebt gekregen wat je nodig had, kies je **Markeren als opgelost**. Komt het probleem terug, schrijf dan in hetzelfde verzoek: het gaat weer open met hetzelfde nummer.

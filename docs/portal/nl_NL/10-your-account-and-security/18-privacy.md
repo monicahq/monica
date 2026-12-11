@@ -11,13 +11,13 @@ last_updated: 2026-11-27
 
 Wat er over jou en de mensen die je vastlegt wordt opgeslagen, en wie erbij kan.
 
-## Je account is van jou alleen
+## Je account is alleen van jou
 
 Een account bevat één persoon. Niemand anders meldt zich erbij aan en niemand voegt zich bij je kluizen. De mensen over wie je schrijft, krijgen er nooit bericht van en hebben geen toegang tot wat je schreef. @doc(concepts.model) legt het idee uit.
 
 ## Wat de beheerder van jouw Monica ziet
 
-Elke instantie van Monica, monicahq.com inbegrepen, heeft beheerders die ervoor zorgen: voor de accounts, de opslag en de instellingen. Hun schermen tonen wat een account is, nooit wat er in zijn kluizen zit:
+Elke instantie van Monica, monicahq.com inbegrepen, heeft beheerders die de accounts, de opslag en de instellingen beheren. Hun schermen tonen wat een account is, nooit wat er in zijn kluizen zit:
 
 - **Dit zien ze:** je naam en e-mailadres, wanneer het account is aangemaakt en voor het laatst is aangemeld, hoe je je aanmeldt en of tweestapsverificatie aan staat, hoeveel kluizen en contacten je hebt en hoeveel opslag je gebruikt.
 - **Dit zien ze nooit via hun schermen:** je contacten, wat je over hen schreef, je herinneringen of je bestanden.
@@ -48,4 +48,4 @@ Je @doc(account.logs, "logboek") bewaart elke handeling op je account, met tijd 
 
 ## Wie verantwoordelijk is
 
-Op monicahq.com runnen wij de dienst, en onze [voorwaarden](https://monicahq.com/terms) en ons [privacybeleid](https://monicahq.com/privacy) zijn van toepassing. Bij een instantie die iemand op zijn eigen server draait, heeft diegene je gegevens in beheer en beslist diegene hoe ze worden bewaard en geback-upt.
+Op monicahq.com beheren wij de dienst, en onze [voorwaarden](https://monicahq.com/terms) en ons [privacybeleid](https://monicahq.com/privacy) zijn van toepassing. Bij een instantie die iemand op zijn eigen server draait, heeft diegene je gegevens in beheer en beslist diegene hoe ze worden bewaard en geback-upt.

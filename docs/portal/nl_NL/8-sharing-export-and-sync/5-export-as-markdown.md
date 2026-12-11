@@ -47,7 +47,7 @@ Het document bevat velden die je als gevoelig hebt gemarkeerd. Iedereen en alles
 
 ## Vanuit een programma of een assistent
 
-Hetzelfde document is beschikbaar via de API en de MCP-server, zodat een assistent die je hebt gekoppeld een heel contact in één stap kan lezen. Via de API en MCP worden gevoelige waarden alleen opgenomen wanneer de sleutel het bereik voor gevoelige velden heeft. Zie de [API-referentie](/docs/api) en de [MCP-server](/docs/mcp).
+Hetzelfde document is beschikbaar via de API en de MCP-server, zodat een assistent die je hebt gekoppeld een heel contact in één stap kan lezen. Via de API en MCP worden gevoelige waarden alleen opgenomen wanneer de sleutel het bereik voor gevoelige velden heeft. Zie de [API-naslag](/docs/api) en de [MCP-server](/docs/mcp).
 
 Elke export, of die nu is gedownload, gekopieerd of opgehaald, wordt vastgelegd in het logboek van je account.
 

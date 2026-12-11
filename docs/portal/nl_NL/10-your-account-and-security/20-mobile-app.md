@@ -1,7 +1,7 @@
 ---
 id: security.mobile-app
 title: Monica op je telefoon gebruiken
-description: Log in vanuit de Monica-app op Android of iOS en koppel een telefoon los als je hem kwijtraakt.
+description: Meld je aan vanuit de Monica-app op Android of iOS en koppel een telefoon los als je hem kwijtraakt.
 slug: mobiele-app
 section: je-account-en-beveiliging
 last_updated: 2026-11-27
@@ -11,7 +11,7 @@ last_updated: 2026-11-27
 
 De Monica-app voor Android en iOS geeft toegang tot hetzelfde account als deze website. Je typt je wachtwoord nooit in de app: hij opent de aanmeldpagina van Monica in de browser van je telefoon, en daar meld je je aan zoals je altijd doet, met je wachtwoord, een passkey, een link per e-mail of een externe aanbieder, plus je tweede stap als je die gebruikt.
 
-## Inloggen vanuit de app
+## Aanmelden vanuit de app
 
 ::::steps
 :::step title="Kies je Monica"

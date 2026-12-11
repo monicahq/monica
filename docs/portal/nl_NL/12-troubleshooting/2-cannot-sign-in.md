@@ -15,10 +15,10 @@ Zoek hieronder de melding die Monica toont, of wat je ziet.
 
 Monica toont dit bij een fout wachtwoord, een adres dat ze niet kent en een account dat niet kan worden gebruikt. Ze zegt in alle gevallen hetzelfde, zodat niemand kan uitzoeken welke adressen een account hebben.
 
-1. Controleer het adres op een typefout, en of het het adres is waarmee je je hebt geregistreerd.
+1. Controleer het adres op een typefout, en of het echt het adres is waarmee je je hebt geregistreerd.
 2. Typ het wachtwoord opnieuw en let op de caps lock.
 3. Kom je er nog steeds niet in, @doc(signin.magic-link, "vraag dan een aanmeldlink aan") of @doc(signin.forgot-password, "kies een nieuw wachtwoord").
-4. Komt geen van beide e-mails aan, dan is je account misschien uitgeschakeld door wie jouw Monica beheert. Vraag het hem of haar. Neem op monicahq.com contact met ons op.
+4. Komt geen van beide e-mails aan, dan is je account misschien uitgeschakeld door wie jouw Monica beheert. Vraag het aan die persoon. Neem op monicahq.com contact met ons op.
 
 ## Te veel aanmeldpogingen. Probeer het over … seconden opnieuw.
 
@@ -36,13 +36,13 @@ Op het scherm **Nog één stap**:
 - Controleer of de klok van je telefoon zichzelf automatisch instelt. Een klok die een minuut afwijkt, geeft foute codes.
 - Ben je de telefoon kwijt, typ dan in plaats daarvan een van je herstelcodes. Zie @doc(security.recovery-codes).
 
-Heb je je telefoon noch een herstelcode, vraag dan hulp aan wie jouw Monica beheert. Neem op monicahq.com contact met ons op.
+Heb je je telefoon niet bij je en ook geen herstelcode, vraag dan hulp aan wie jouw Monica beheert. Neem op monicahq.com contact met ons op.
 
 ## Dat duurde te lang. Meld je opnieuw aan.
 
 De codestap wachtte te lang. Begin opnieuw vanaf het aanmeldscherm.
 
-## Er is geen passkey-knop, of er staat dat passkeys een veilige verbinding nodig hebben
+## Er is geen passkeyknop, of er staat dat passkeys een veilige verbinding nodig hebben
 
 Passkeys werken alleen via een veilige verbinding, een adres dat met `https` begint, en in een browser die ze ondersteunt. Meld je op een andere manier aan, en vraag wie jouw Monica beheert naar de veilige verbinding.
 

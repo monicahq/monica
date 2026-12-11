@@ -11,7 +11,7 @@ last_updated: 2026-11-23
 
 Wanneer één persoon twee records heeft, voeg ze dan samen. Eén record blijft bestaan en het andere wordt erin opgenomen: de antwoorden, de foto, de herinneringen en de deellinks komen mee. Er wordt niets weggegooid, en je kunt het samenvoegen ongedaan maken.
 
-Stel dat je telefoon een tweede Phoebe Buffay heeft gesynchroniseerd, met haar werk-e-mailadres, naast de Phoebe die je met de hand hebt aangemaakt. Je houdt je eigen record, en brengt het andere erin onder.
+Stel dat je telefoon een tweede Phoebe Buffay heeft gesynchroniseerd, met haar werk-e-mailadres, naast de Phoebe die je met de hand hebt aangemaakt. Je houdt je eigen record en neemt het andere erin op.
 
 ## Kiezen welk record blijft
 
@@ -21,7 +21,7 @@ Het contact dat jou voorstelt, mag blijven, maar kan nooit in een ander contact 
 
 ## Eerst relaties en activiteiten verplaatsen
 
-Bij het samenvoegen komt over wat op het andere record is geschreven, maar niet de relaties ervan en niet de activiteiten waaraan het deelneemt. Die blijven bij het opgenomen record, buiten beeld.
+Bij het samenvoegen komt alles mee wat op het andere record staat, maar niet de relaties ervan en niet de activiteiten waaraan het deelneemt. Die blijven bij het opgenomen record, buiten beeld.
 
 Open vóór het samenvoegen het tabblad **Relaties** van het record dat verdwijnt, voeg elk van zijn relaties opnieuw toe op het record dat blijft, en verwijder ze daarna van het record dat verdwijnt. Open voor de activiteiten elke activiteit vanuit het record dat verdwijnt en voeg de persoon die blijft toe onder **Wie was erbij**. @doc(relationships.edit) en @doc(life-events.record) laten zien hoe.
 
@@ -33,7 +33,7 @@ Open op Phoebes pagina het menu naast **Contact bewerken** en kies **Samenvoegen
 :::
 
 :::step title="Het andere record kiezen"
-Het scherm **Iemand samenvoegen in Phoebe Buffay** toont alle anderen in de kluis onder **Wie is dezelfde persoon?** Kies **Vergelijken** naast het tweede record.
+Het scherm **Iemand samenvoegen in Phoebe Buffay** toont alle andere personen in de kluis onder **Wie is dezelfde persoon?** Kies **Vergelijken** naast het tweede record.
 
 ::screenshot{label="Het scherm Iemand samenvoegen in Phoebe Buffay, met de andere personen van de kluis onder Wie is dezelfde persoon?, elk met Vergelijken"}
 :::
@@ -55,7 +55,7 @@ Lees **Hiermee wordt een contact opgenomen** en kies dan **Phoebe Buffay samenvo
 :::
 ::::
 
-Monica meldt **Phoebe Buffay is nu één contact.** en dat alles wat het andere record bevatte is meegekomen. Als de twee records nergens verschillen, staat er bij de vergelijking **Niets te beslissen** en hoef je alleen te bevestigen.
+Monica meldt **Phoebe Buffay is nu één contact.** en ook dat alles wat het andere record bevatte is meegekomen. Als de twee records nergens verschillen, staat er bij de vergelijking **Niets te beslissen** en hoef je alleen te bevestigen.
 
 ## Wat er met het andere record gebeurt
 

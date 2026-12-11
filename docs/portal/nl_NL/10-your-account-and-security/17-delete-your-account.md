@@ -38,4 +38,4 @@ Kies **Definitief verwijderen**. Monica vraagt je eerst te bevestigen dat jij he
 
 Monica meldt je af en zegt **Je account is verwijderd. Alles wat erin zat is weg.**
 
-Als Monica de betaaldienst niet kan bereiken om je abonnement stop te zetten, verwijdert ze niets en zegt ze dat. Probeer het over even opnieuw.
+Als Monica de betaaldienst niet kan bereiken om je abonnement stop te zetten, verwijdert ze niets en zegt ze dat. Probeer het over een moment opnieuw.

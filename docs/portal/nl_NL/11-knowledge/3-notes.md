@@ -35,7 +35,7 @@ Een notitie die je zonder titel laat, heet **Naamloze notitie**. Je kunt hem op 
 
 De tekst gebruikt Markdown, een paar eenvoudige tekens die bij het opslaan opmaak worden:
 
-| Schrijf | Om te krijgen |
+| Schrijf | Je krijgt |
 | --- | --- |
 | `## Packing` | een kopje |
 | `- Passports` | een opsommingsteken |
@@ -64,7 +64,7 @@ Het menu verschijnt zodra een notitie wat tekst heeft.
 Klik op **Bewerken** om de titel, de map of de tekst te wijzigen. Een notitie naar een andere map verplaatsen verandert verder niets aan de notitie.
 
 :::warning
-Als je op een notitie op **Verwijderen** klikt en bevestigt, verwijder je hem voorgoed. Hij kan niet worden hersteld.
+Als je bij een notitie op **Verwijderen** klikt en bevestigt, verwijder je hem voorgoed. Hij kan niet worden hersteld.
 :::
 
 Ga daarna @doc(knowledge.lists, "een lijst beginnen") voor dingen die in een tabel passen.

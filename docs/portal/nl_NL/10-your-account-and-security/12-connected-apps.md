@@ -11,7 +11,7 @@ last_updated: 2026-12-10
 
 Sommige apps krijgen toegang tot je account doordat ze je vragen je aan te melden en ze goed te keuren, in plaats van met een API-sleutel: de Monica-app op je telefoon, of een AI-assistent zoals Claude of ChatGPT. Elke goedkeuring is een verbinding. De app handelt namens jou totdat hij zich afmeldt, 30 dagen niet wordt gebruikt of jij hem loskoppelt.
 
-Elke app meldt zich op dezelfde manier aan. Monica opent zijn aanmeldpagina, je meldt je aan zoals je altijd doet, en daarna vraagt Monica **Verbinden** gevolgd door de naam van de app, met het adres waarnaar ze je terugstuurt. Kies **Toestaan** alleen als je de verbinding zelf bent begonnen, want een app noemt zichzelf. Monica vraagt dit elke keer dat een app verbinding maakt, ook als je hem al eerder hebt toegestaan.
+Elke app meldt zich op dezelfde manier aan. Monica opent zijn aanmeldpagina, je meldt je aan zoals je altijd doet, en daarna toont Monica **verbinden** achter de naam van de app, met het adres waarnaar ze je terugstuurt. Kies **Toestaan** alleen als je de verbinding zelf bent begonnen, want een app noemt zichzelf. Monica vraagt dit elke keer dat een app verbinding maakt, ook als je hem al eerder hebt toegestaan.
 
 Om de app op je telefoon te verbinden, zie @doc(security.mobile-app). De [MCP-handleiding](/docs/mcp) legt uit hoe je een assistent verbindt.
 
@@ -47,7 +47,7 @@ Monica zegt dat de app is losgekoppeld. Je andere telefoons, je assistenten en j
 
 ## Als een assistent een probleem meldt
 
-Als een hulpmiddel van Monica faalt, ontbreekt of een assistent op een dwaalspoor zet, kan de assistent een melding sturen naar de beheerders van jouw Monica, zodat zij het hulpmiddel kunnen herstellen. Er wordt gevraagd je verzoek in eigen woorden te beschrijven en namen, data en andere details uit je kluizen weg te laten. De melding zegt van welk account ze komt.
+Als een hulpmiddel van Monica niet werkt, ontbreekt of een assistent op een dwaalspoor zet, kan de assistent een melding sturen naar de beheerders van jouw Monica, zodat zij het hulpmiddel kunnen herstellen. Er wordt gevraagd je verzoek in eigen woorden te beschrijven en namen, data en andere details uit je kluizen weg te laten. De melding zegt van welk account ze komt.
 
 Elke melding verschijnt in het logboek van je account, en de aanroep verschijnt in je integratieactiviteit.
 

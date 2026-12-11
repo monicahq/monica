@@ -26,13 +26,13 @@ Elke notitie en elke lijst staat in één map. Kennis hoort bij @doc(vaults.intr
 De eerste keer dat je **Kennis** opent, legt de pagina deze drie dingen uit en biedt ze **Een eerste notitie schrijven**, **Een lijst beginnen** en **Een map aanmaken**. Je hoeft niet eerst een map te maken: de eerste notitie of lijst die je begint, krijgt een map met de naam **Algemeen** om hem in te bewaren, en je kunt die later hernoemen.
 
 1. @doc(knowledge.folders). Groepeer je notities en lijsten, hernoem en herschik mappen, en verwijder er veilig een.
-2. @doc(knowledge.notes). Schrijf en opmaak een notitie, voeg links toe en vink taken af.
+2. @doc(knowledge.notes). Schrijf een notitie, maak hem op, voeg links toe en vink taken af.
 3. @doc(knowledge.lists). Ontwerp de kolommen van een lijst en vul hem.
 4. @doc(knowledge.find). Doorzoek alles en blader door de inhoud.
 
 ## Wat Kennis nog niet doet
 
-Een notitie of lijst kan nog niet naar een contact, een bezitting of een andere notitie linken. Schrijf de naam voorlopig als gewone tekst. Kennis wordt ook niet meegenomen wanneer je een contact of een kluis deelt.
+Een notitie of lijst kan nog niet verwijzen naar een contact, een bezitting of een andere notitie. Schrijf de naam voorlopig als gewone tekst. Kennis wordt ook niet meegenomen wanneer je een contact of een kluis deelt.
 
 ## Vanuit een assistent of een script
 

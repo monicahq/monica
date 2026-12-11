@@ -23,7 +23,7 @@ Kies onder **Profielfoto** een bestand en **Uploaden**. Monica accepteert JPEG-,
 
 ## Je e-mailadres
 
-Het adres waarmee je je aanmeldt, is ook waarheen elke weg terug naar het account wordt gestuurd: aanmeldlinks, wachtwoordherstel en waarschuwingen. Wijzig het dus zorgvuldig.
+Het adres waarmee je je aanmeldt, is ook het adres waarnaar alles wordt gestuurd waarmee je weer in je account komt: aanmeldlinks, wachtwoordherstel en waarschuwingen. Wijzig het zorgvuldig.
 
 ::::steps
 :::step title="Typ het nieuwe adres"
@@ -35,6 +35,6 @@ Monica stuurt een e-mail naar het nieuwe adres, met het onderwerp **Bevestig je 
 :::
 ::::
 
-Totdat je het nieuwe adres bevestigt, toont Monica het bevestigingsscherm in plaats van je account. Als de e-mail niet is aangekomen, kies dan daar **De e-mail opnieuw versturen**.
+Zolang je het nieuwe adres niet hebt bevestigd, toont Monica het bevestigingsscherm in plaats van je account. Als de e-mail niet is aangekomen, kies dan daar **De e-mail opnieuw versturen**.
 
-De e-mail leest alsof je je zojuist hebt geregistreerd, omdat het dezelfde e-mail is die Monica naar nieuwe accounts stuurt. Je kunt hem toch gewoon volgen.
+De e-mail klinkt alsof je je zojuist hebt geregistreerd, omdat het dezelfde e-mail is die Monica naar nieuwe accounts stuurt. Je kunt hem toch gewoon volgen.

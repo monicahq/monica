@@ -1,7 +1,7 @@
 ---
 id: sharing.create-link
 title: Een contact delen met een link
-description: Maak een privélink, alleen om te lezen, naar één contact die alleen toont wat jij kiest, kan verlopen en op elk moment kan worden gestopt.
+description: Maak een privélink naar één contact, alleen om te lezen, die alleen toont wat jij kiest, kan verlopen en op elk moment kan worden gestopt.
 slug: een-contact-delen
 section: delen-exporteren-en-synchroniseren
 last_updated: 2026-12-05
