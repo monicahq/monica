@@ -9,18 +9,18 @@ last_updated: 2026-12-05
 
 # Install Monica
 
-This page takes you from an empty server to an instance you can sign in to. It shows two ways to get there: with Docker Compose, from the image the project publishes, or from the sources, on a server you set up yourself.
+This page takes you from an empty server to an instance you can sign in to. It shows three ways to get there: with Docker Compose, from the image the project publishes, from the sources, on a server you set up yourself, or through a hosting provider.
 
 *For operators of a self hosted instance.*
 
 ## Choose a way to install
 
-Both ways give you the same Monica. They differ in what you have to look after.
+All of these give you the same Monica. They differ in what you have to look after.
 
 - **Docker Compose.** The image carries PHP, the web server and Monica itself. You write two files and start four containers. Choose it if Docker already runs on your server, or if you would rather not install PHP yourself.
 - **From the sources.** You install PHP, a web server and a database, then fetch the code and build it. Choose it if you already run PHP applications on the server and want Monica next to them.
-
-To set up the Docker Compose version on a Weeny Cloud server, use the [one-click deployment](https://weeny.cloud/deploy/monica). It starts Monica, its database, queue worker and scheduler, and gives you a private HTTPS address where you can create your account.
+- **From a hosting provider.** Some providers offer a ready made deployment of Monica. You do not write the files yourself, but the provider, not the Monica team, maintains that setup. Providers that offer one:
+  - [Weeny Cloud](https://weeny.cloud/deploy/monica) runs the Docker Compose version with its database, queue worker and scheduler, and gives you a private HTTPS address.
 
 ## Before you start
 
