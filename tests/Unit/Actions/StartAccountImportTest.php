@@ -342,9 +342,71 @@ class StartAccountImportTest extends TestCase
         $this->assertSame(0, $import->items()->where('kind', 'contact')->whereNotNull('outcome')->count());
     }
 
-    private function readCards(string $fixture): AccountImport
+    #[Test]
+    public function it_writes_an_import_started_from_a_vault_into_that_vault_and_leaves_out_the_cards_it_holds(): void
     {
-        $import = AccountImport::factory()->create(['user_id' => $this->michael->id]);
+        $scranton = $this->vaultHolding('pam-beesly-0002');
+        $import = $this->readCards('vcard-many.vcf', $scranton);
+
+        new StartAccountImport(user: $this->michael, import: $import)->execute();
+
+        $import->refresh();
+
+        $this->assertSame($scranton->id, $import->vault_id);
+        $this->assertSame([], $import->created_vault_ids);
+        $this->assertSame(AccountImportStatusEnum::Writing, $import->status);
+        $this->assertSame(AccountImportOutcomeEnum::LeftOut, $import->items()->where('source_uuid', 'pam-beesly-0002')->sole()->outcome);
+    }
+
+    #[Test]
+    public function it_refuses_another_vault_for_an_import_started_from_a_vault(): void
+    {
+        $scranton = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        $stamford = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        $import = $this->readCards('vcard-one.vcf', $scranton);
+
+        try {
+            new StartAccountImport(user: $this->michael, import: $import, vault: $stamford)->execute();
+            $this->fail('The import was not refused.');
+        } catch (InvalidArgumentException $exception) {
+            $this->assertSame('This import was started from a vault, and its contacts go into that vault.', $exception->getMessage());
+        }
+
+        $this->assertSame(AccountImportStatusEnum::Read, $import->refresh()->status);
+        $this->assertSame($scranton->id, $import->vault_id);
+        Queue::assertNotPushed(WriteAccountImportBatch::class);
+    }
+
+    #[Test]
+    public function it_refuses_a_new_vault_for_an_import_started_from_a_vault(): void
+    {
+        $scranton = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        $import = $this->readCards('vcard-one.vcf', $scranton);
+
+        try {
+            new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin')->execute();
+            $this->fail('The import was not refused.');
+        } catch (InvalidArgumentException) {
+            $this->assertSame(1, Vault::query()->where('account_id', $this->michael->account_id)->count());
+            $this->assertSame(AccountImportStatusEnum::Read, $import->refresh()->status);
+        }
+    }
+
+    #[Test]
+    public function it_refuses_an_import_started_from_a_vault_now_in_the_trash(): void
+    {
+        $scranton = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        $import = $this->readCards('vcard-one.vcf', $scranton);
+        $scranton->delete();
+
+        $this->expectException(InvalidArgumentException::class);
+
+        new StartAccountImport(user: $this->michael, import: $import)->execute();
+    }
+
+    private function readCards(string $fixture, ?Vault $vault = null): AccountImport
+    {
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id, 'vault_id' => $vault?->id]);
         Storage::disk('local')->put($import->path, (string) file_get_contents(base_path("tests/Fixtures/Imports/{$fixture}")));
 
         new ReadVCardFile(import: $import)->execute();

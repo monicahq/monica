@@ -4,7 +4,7 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Settings\Account\Transfer\AccountImportViewModel $viewModel --}}
-<x-settings.page :title="$viewModel->title()" :user="$viewModel->user()" current="transfer" :crumbs="$viewModel->breadcrumb()">
+<x-settings.page :title="$viewModel->title()" :user="$viewModel->user()" current="import" :crumbs="$viewModel->breadcrumb()">
   <div id="import" class="flex flex-col gap-7">
     <x-page-header :title="$viewModel->title()" class="max-w-prose" />
 
@@ -64,6 +64,21 @@
                 <p class="text-sm text-pretty text-ink">{{ __('This file holds several vaults, and each one arrives as a new vault of its own.') }}</p>
 
                 <x-error :messages="$errors->get('vault')" />
+              @elseif ($viewModel->boundVault() !== null)
+                <x-detail-list>
+                  <x-detail-list.row :label="__('Vault')">{{ $viewModel->boundVault() }}</x-detail-list.row>
+                </x-detail-list>
+
+                <x-error :messages="$errors->get('vault')" />
+
+                @foreach ($viewModel->contactsAlreadyHeld() as $held)
+                  <fieldset class="flex flex-col gap-2">
+                    <legend class="mb-2 text-sm text-pretty text-ink">{{ trans_choice(':count person of this file is already in :vault. What should happen to them?|:count people of this file are already in :vault. What should happen to them?', $held['count'], ['vault' => $held['vault']]) }}</legend>
+
+                    <x-option-row type="radio" id="add_contacts_already_held_no" name="add_contacts_already_held" value="0" :checked="! old('add_contacts_already_held')">{{ __('Leave them out') }}</x-option-row>
+                    <x-option-row type="radio" id="add_contacts_already_held_yes" name="add_contacts_already_held" value="1" :checked="(bool) old('add_contacts_already_held')">{{ __('Add them again as new contacts') }}</x-option-row>
+                  </fieldset>
+                @endforeach
               @else
                 <x-select id="vault" name="vault" :label="__('Vault')" :error="$errors->get('vault')" x-model="vault">
                   <option value="">{{ __('A new vault') }}</option>

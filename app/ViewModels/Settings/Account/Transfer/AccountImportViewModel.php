@@ -46,8 +46,8 @@ class AccountImportViewModel
     public function breadcrumb(): array
     {
         return [
-            ['label' => __('Export and import'), 'url' => route('settings.accountImports.index')],
-            ['label' => __('Import')],
+            ['label' => __('Import'), 'url' => route('settings.accountImports.index')],
+            ['label' => $this->title()],
         ];
     }
 
@@ -167,6 +167,15 @@ class AccountImportViewModel
             'vault' => (string) $names->get($held['vault_id'], ''),
             'count' => $held['count'],
         ], $this->import->contactsAlreadyHeld());
+    }
+
+    public function boundVault(): ?string
+    {
+        if ($this->import->vault_id === null) {
+            return null;
+        }
+
+        return $this->import->vault->name ?? __('A vault since deleted');
     }
 
     public function holdsSeveralVaults(): bool

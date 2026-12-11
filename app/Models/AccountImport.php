@@ -39,7 +39,9 @@ use Override;
  *
  * `source_format` is null while the file is read, since reading it is what tells
  * the formats apart, and stays null when the file was refused as neither.
- * `vault_id` is the vault chosen for a file of one vault. A file of several
+ * `vault_id` is the vault chosen for a file of one vault. An import started from
+ * inside a vault carries it from its creation, and is then bound to it: only a
+ * vCard file is read, and the start goes into that vault and no other. A file of several
  * writes each into a new vault, listed in `created_vault_ids`, which a rollback
  * destroys unless somebody has added to it by hand. An import only adds, so
  * rolling back removes exactly what its items say it created.
@@ -199,13 +201,15 @@ class AccountImport extends Model
     /**
      * Count, per vault of the account, the cards of a vCard file that name a contact the vault
      * already holds: the card's identifier is the one a contact was imported from or its own uuid.
-     * A contact in the trash is not held. It answers an empty list for any other kind of file.
+     * A contact in the trash is not held. It answers an empty list for any other kind of file, and
+     * only the vault of the import once it has one, such as an import started from a vault.
      *
      * @return list<array{vault_id: int, count: int}>
      */
     public function contactsAlreadyHeld(): array
     {
         return $this->cardsNamingHeldContacts()
+            ->when($this->vault_id !== null, fn (Builder $query): Builder => $query->where('contacts.vault_id', $this->vault_id))
             ->groupBy('contacts.vault_id')
             ->selectRaw('contacts.vault_id as vault_id, count(distinct account_import_items.id) as total')
             ->toBase()

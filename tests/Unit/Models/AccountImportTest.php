@@ -64,6 +64,20 @@ class AccountImportTest extends TestCase
         $this->assertSame([], $import->contactsAlreadyHeld());
     }
 
+    #[Test]
+    public function it_names_only_its_own_vault_once_it_has_one(): void
+    {
+        $import = AccountImport::factory()->create(['source_format' => AccountImportSourceEnum::VCard]);
+        $scranton = Vault::factory()->create(['account_id' => $import->account_id]);
+        $stamford = Vault::factory()->create(['account_id' => $import->account_id]);
+        Contact::factory()->create(['account_id' => $import->account_id, 'vault_id' => $scranton->id, 'vcard_uid' => 'jim-0001']);
+        Contact::factory()->create(['account_id' => $import->account_id, 'vault_id' => $stamford->id, 'vcard_uid' => 'jim-0001']);
+        $this->cardItem($import, 'jim-0001');
+        $import->update(['vault_id' => $scranton->id]);
+
+        $this->assertSame([['vault_id' => $scranton->id, 'count' => 1]], $import->contactsAlreadyHeld());
+    }
+
     private function cardItem(AccountImport $import, ?string $sourceUuid): void
     {
         AccountImportItem::factory()->create(['account_import_id' => $import->id, 'account_id' => $import->account_id, 'kind' => 'contact', 'source_uuid' => $sourceUuid, 'outcome' => null]);

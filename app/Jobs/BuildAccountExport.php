@@ -111,7 +111,7 @@ class BuildAccountExport implements ShouldQueue
         Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'account_export', 'outcome' => 'succeeded']);
 
         $this->export->user->notify(new AccountExportReady(
-            url: route('settings.accountImports.index'),
+            url: route('settings.accountExports.index'),
         ));
     }
 
@@ -131,7 +131,7 @@ class BuildAccountExport implements ShouldQueue
         Storage::disk($this->export->disk)->deleteDirectory($this->export->directory());
 
         $this->export->user->notify(new AccountExportFailed(
-            url: route('settings.accountImports.index'),
+            url: route('settings.accountExports.index'),
         ));
     }
 }

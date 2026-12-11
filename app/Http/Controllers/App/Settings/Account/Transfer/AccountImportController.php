@@ -16,8 +16,8 @@ use App\Exceptions\ImportExceedsALimit;
 use App\Http\Controllers\Controller;
 use App\Models\AccountImport;
 use App\Models\Vault;
+use App\ViewModels\Settings\Account\Transfer\AccountImportsViewModel;
 use App\ViewModels\Settings\Account\Transfer\AccountImportViewModel;
-use App\ViewModels\Settings\Account\Transfer\AccountTransferViewModel;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -30,7 +30,7 @@ class AccountImportController extends Controller
     public function index(Request $request): View
     {
         return view('app.settings.account.transfer.index', [
-            'viewModel' => new AccountTransferViewModel(
+            'viewModel' => new AccountImportsViewModel(
                 user: $request->user(),
             ),
         ]);
@@ -39,7 +39,7 @@ class AccountImportController extends Controller
     public function create(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'file' => ['required', 'file', 'max:'.AccountTransferViewModel::MAXIMUM_UPLOAD_IN_KILOBYTES],
+            'file' => ['required', 'file', 'max:'.AccountImportsViewModel::MAXIMUM_UPLOAD_IN_KILOBYTES],
         ]);
 
         try {
@@ -70,7 +70,7 @@ class AccountImportController extends Controller
     {
         $validated = $request->validate([
             'vault' => ['nullable', 'integer'],
-            'vault_name' => ['nullable', Rule::requiredIf(! $accountImport->holdsSeveralVaults() && $request->string('vault')->isEmpty()), 'string', 'max:255'],
+            'vault_name' => ['nullable', Rule::requiredIf($accountImport->vault_id === null && ! $accountImport->holdsSeveralVaults() && $request->string('vault')->isEmpty()), 'string', 'max:255'],
             'me' => ['nullable', 'string', 'max:64'],
             'add_contacts_already_held' => ['nullable', 'boolean'],
         ]);

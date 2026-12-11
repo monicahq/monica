@@ -66,6 +66,21 @@ Dwight runs a script that sends a vCard file to the import endpoint, reads the p
 
 ---
 
+### User Story 4 - Import a vCard file from a vault (Priority: P2)
+
+Pam is on the People page of her Scranton vault and wants the contacts of a `.vcf` file in it. She opens the import from that page, chooses the file, and reviews what it holds. The vault is already Scranton: nothing asks her where the contacts go.
+
+**Why this priority**: it is where somebody looks for the import, and it removes the one choice that has an obvious answer there.
+
+**Independent Test**: from the People page of a vault, upload a vCard file and start the import. Every contact lands in that vault and no screen offered another one.
+
+**Acceptance Scenarios**:
+
+1. **Given** the People page of a vault, **When** Pam chooses to import a vCard file, **Then** she reaches an upload form that names the vault the contacts will go into.
+2. **Given** a file uploaded from a vault, **When** it is read, **Then** the review names that vault, offers no other vault and no new vault, and asks the question of FR-007 when that vault holds cards of the file.
+3. **Given** an import started from a vault, **When** a request names another vault or a new one, **Then** it is refused and nothing is written.
+4. **Given** an export of Monica uploaded from a vault, **When** it is read, **Then** it is refused with a reason that points to the import screen of the settings.
+
 ### Edge Cases
 
 - The same card twice in one file: both are imported, and the pair appears on the Duplicates screen (082 FR-012).
@@ -89,8 +104,11 @@ Dwight runs a script that sends a vCard file to the import endpoint, reads the p
 - **FR-008**: A card's values for a sensitive field MUST be written, as an import of the other kinds of file writes them.
 - **FR-009**: A group card MUST NOT be imported and MUST be counted in the preview and the report.
 - **FR-010**: A photo given as an address MUST NOT be fetched from the network, and MUST be counted as not brought over.
-- **FR-011**: The import screen and its guide MUST say that a vCard file is accepted, next to the kinds already named.
+- **FR-011**: The import screen MUST name each kind of file it accepts (an export of Monica 4, an export of Monica, a vCard file) as an item of its own, with what the kind is and the extension it carries, and its guide MUST say the same.
 - **FR-012**: An imported contact MUST receive a new identifier, and an import MUST NOT change, merge into or replace a contact the vault already holds, whichever choice is made.
+- **FR-013**: Exporting and importing MUST be two screens of the settings, each with its own entry in the list of settings. The export screen holds the export form and the earlier exports. The import screen holds the upload and the earlier imports.
+- **FR-014**: A vCard file MUST be importable from inside a vault, at least from its People page. The import then lands in that vault: the vault is not asked for, cannot be changed on the review screen or through the API, and no new vault is offered. FR-007 still applies, for that vault alone.
+- **FR-015**: An import started from a vault MUST accept a vCard file only. Another kind of file MUST be refused once read, with a reason that sends the person to the import screen of the settings.
 
 ### Key Entities *(include if feature involves data)*
 

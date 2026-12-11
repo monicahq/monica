@@ -179,6 +179,28 @@ class AccountImportViewModelTest extends TestCase
         $this->assertSame('Card 15', $viewModel->leftOut()[1]['name']);
     }
 
+    #[Test]
+    public function it_names_the_vault_an_import_started_from_a_vault_goes_into(): void
+    {
+        $import = AccountImport::factory()->create(['status' => AccountImportStatusEnum::Read]);
+        $scranton = Vault::factory()->create(['account_id' => $import->account_id, 'name' => 'Scranton']);
+        $import->update(['vault_id' => $scranton->id]);
+
+        $this->assertSame('Scranton', new AccountImportViewModel(user: $import->user, import: $import)->boundVault());
+
+        $scranton->delete();
+
+        $this->assertSame('A vault since deleted', new AccountImportViewModel(user: $import->user, import: $import->refresh())->boundVault());
+    }
+
+    #[Test]
+    public function it_names_no_vault_for_an_import_whose_vault_is_chosen(): void
+    {
+        $import = AccountImport::factory()->create(['status' => AccountImportStatusEnum::Read]);
+
+        $this->assertNull(new AccountImportViewModel(user: $import->user, import: $import)->boundVault());
+    }
+
     private function readImport(): AccountImport
     {
         Storage::fake('local');

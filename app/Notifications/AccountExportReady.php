@@ -39,9 +39,9 @@ class AccountExportReady extends Notification implements HasEmailType, ShouldQue
         return new MailMessage()
             ->subject(__('Your export is ready'))
             ->greeting(__('It is ready to download'))
-            ->line(__('Download it from the Export and import screen while you are signed in. It stays there for seven days, then it is deleted.'))
+            ->line(__('Download it from the Export screen while you are signed in. It stays there for seven days, then it is deleted.'))
             ->panel(__('The file holds everything in the vaults you chose, sensitive fields included, and it is not encrypted. Keep it somewhere only you can reach.'))
-            ->action(__('Open Export and import'), $this->url);
+            ->action(__('Open the Export screen'), $this->url);
     }
 
     #[Override]

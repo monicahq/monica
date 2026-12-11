@@ -75,12 +75,30 @@ description: "Tasks for importing a vCard file"
 - [ ] T040 Walk quickstart.md in a browser, keyboard and screen reader included, and time the import of 1,000 cards against SC-001
 - [X] T041 Run the definition-of-done skill, and the accessibility-reviewer and rules-reviewer agents on the diff
 
+## Phase 7: Amendment of 2026-12-11 (FR-011, FR-013 to FR-015, user story 4)
+
+**Goal**: Export and Import are two screens, the import screen names each accepted kind of file, and a vCard file can be imported from the People page of a vault, into that vault.
+
+- [X] T044 Add `index()` to app/Http/Controllers/App/Settings/Account/Transfer/AccountExportController.php with the route `GET settings/account/exports` (`settings.accountExports.index`), the view resources/views/app/settings/account/transfer/export.blade.php and app/ViewModels/Settings/Account/Transfer/AccountExportsViewModel.php, holding the export form, the earlier exports and their polling
+- [X] T045 Reduce resources/views/app/settings/account/transfer/index.blade.php to the import (upload, earlier imports) with app/ViewModels/Settings/Account/Transfer/AccountImportsViewModel.php, and delete AccountTransferViewModel and its test
+- [X] T046 In resources/views/components/settings/sidebar.blade.php replace the one entry by Export and Import, and repoint every `settings.accountImports.index`, `current="transfer"`, export redirect, polling address, notification link and guide link that meant the export
+- [X] T047 On the import screen, list the accepted kinds of file from the view model (name, one line, extension), built on app/Enums/AccountImportSourceEnum.php
+- [X] T048 In app/Actions/CreateAccountImport.php take an optional vault, check it is of the account, and write `vault_id` at creation. Check every reader of `account_imports.vault_id` before the start, as plan.md lists them
+- [X] T049 In app/Actions/StartAccountImport.php refuse another vault or a new vault for a bound import and use the bound vault when none is named. In app/Jobs/ReadAccountImport.php refuse a bound import that is not a vCard file
+- [X] T050 Add app/Http/Controllers/App/Vaults/ContactImportController.php (`new`, `create`), its two routes, app/ViewModels/Vaults/ContactImportViewModel.php and resources/views/app/vaults/contacts/import.blade.php with the password confirmation modal, and link to it from the actions menu of resources/views/app/vaults/contacts/index.blade.php
+- [X] T051 On the review screen and in `update()` of the settings controller, handle a bound import: the vault as text, no select, no new vault, the fieldset of FR-007 for that vault, no `vault` required
+- [X] T052 In app/Http/Controllers/Api/AccountImportController.php take an optional `vault` on `POST /imports` and let `PUT` start a bound import without one. Update resources/docs/api/25-account-imports.php and the entry of resources/docs/api-changelog following the api-docs-writer skill
+- [X] T053 [P] Tests, each in the layer that owns the rule: the two actions (bound vault, refusals, vault of another account), the job (bound and not a vCard file), the three view models, the controllers (the two settings screens answer, the vault form answers, wrong vault 404, upload redirects to the review, a bound start), the API (`vault` on POST, 422 on another vault), and tests/Feature/RouteProtectionTest.php for the new routes
+- [X] T054 [P] Update the guide pages under docs/portal/en (the two screens, the import from a vault) and the What's new entry, redated to the day
+- [X] T055 Run `php artisan monica:localize`, have Sonnet subagents translate the new strings, then pint, phpstan, the full suite and the definition-of-done skill
+
 ## Dependencies
 
 - T002 → T003 → T042. T002 → T004 → T005. T006 after T005 (same file). T008 and T009 before any story.
 - US1: T010 → T011 → T012; T013 → T014; T013 → T015 → T016 → T017. Its tests follow the task they prove.
 - T026 sits in US1, after T010, and keeps its number: its tests are in T030. US2 needs T010, T026 and T015. US3 needs T013, T014 and T015.
 - T037 after every story; T039 to T041 last.
+- Phase 7: T044 → T045 → T046 → T047. T048 → T049 → T050 → T051 → T052. T053 follows each task it proves. T054 and T055 last.
 
 ## Parallel
 

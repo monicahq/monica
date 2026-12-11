@@ -16,6 +16,7 @@ use App\Helpers\Measurement;
 use App\Jobs\ReadAccountImport;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
+use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -186,11 +187,40 @@ class ReadAccountImportTest extends TestCase
         $job->assertReleased(delay: 60);
     }
 
-    private function importOf(string $contents): AccountImport
+    #[Test]
+    public function it_reads_a_vcard_file_sent_from_a_vault(): void
+    {
+        $import = $this->importOf((string) file_get_contents(base_path('tests/Fixtures/Imports/vcard-one.vcf')), bound: true);
+
+        ReadAccountImport::dispatchSync($import);
+
+        $this->assertSame(AccountImportStatusEnum::Read, $import->refresh()->status);
+    }
+
+    #[Test]
+    public function it_refuses_an_export_sent_from_a_vault_and_points_to_the_import_screen(): void
+    {
+        $import = $this->importOf((string) file_get_contents(base_path('tests/Fixtures/Imports/monica-4-small.json')), bound: true);
+
+        ReadAccountImport::dispatchSync($import);
+
+        $import->refresh();
+
+        $this->assertSame(AccountImportStatusEnum::Refused, $import->status);
+        $this->assertSame('Only a vCard file can be imported from a vault. Import this file from the Import screen of the settings.', $import->refusal);
+        $this->assertSame(0, $import->items()->count());
+    }
+
+    private function importOf(string $contents, bool $bound = false): AccountImport
     {
         Storage::fake('local');
 
         $import = AccountImport::factory()->create();
+
+        if ($bound) {
+            $import->update(['vault_id' => Vault::factory()->create(['account_id' => $import->account_id])->id]);
+        }
+
         Storage::disk('local')->put($import->path, $contents);
 
         return $import;

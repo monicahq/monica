@@ -145,6 +145,7 @@ use App\Http\Controllers\App\Vaults\ContactDuplicateSearchController;
 use App\Http\Controllers\App\Vaults\ContactFavouriteController;
 use App\Http\Controllers\App\Vaults\ContactFieldRowController;
 use App\Http\Controllers\App\Vaults\ContactGroupController;
+use App\Http\Controllers\App\Vaults\ContactImportController;
 use App\Http\Controllers\App\Vaults\ContactKeepInTouchController;
 use App\Http\Controllers\App\Vaults\ContactLifeEventCandidateController;
 use App\Http\Controllers\App\Vaults\ContactLifeEventController;
@@ -468,6 +469,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::post('vaults/{vault}/contacts/template-changes', [TemplateChangeController::class, 'create'])->name('contacts.templateChanges.create');
     Route::get('vaults/{vault}/contacts/template-changes/{templateChange}', [TemplateChangeController::class, 'show'])->whereUuid('templateChange')->name('contacts.templateChanges.show');
     Route::get('vaults/{vault}/contacts/new', [ContactController::class, 'new'])->name('contacts.new');
+    Route::get('vaults/{vault}/contacts/import', [ContactImportController::class, 'new'])->name('contacts.imports.new');
     Route::post('vaults/{vault}/contacts', [ContactController::class, 'create'])->name('contacts.create');
     Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/deletion', [ContactDeletionController::class, 'show'])->name('contacts.deletion.show');
     Route::delete('vaults/{vault}/contacts', [ContactDeletionController::class, 'destroy'])->name('contacts.deletion.destroy');
@@ -914,6 +916,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::post('settings/account/templates/import/check', [TemplateImportCheckController::class, 'create'])->middleware('throttle:20,1')->name('settings.templateImportCheck.create');
     Route::post('settings/account/templates/import', [TemplateImportController::class, 'create'])->middleware('throttle:20,1')->name('settings.templateImport.create');
 
+    Route::get('settings/account/exports', [AccountExportController::class, 'index'])->name('settings.accountExports.index');
     Route::get('settings/account/imports', [AccountImportController::class, 'index'])->name('settings.accountImports.index');
 
     /*
@@ -929,6 +932,8 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
         Route::get('settings/account/imports/{accountImport}', [AccountImportController::class, 'show'])->name('settings.accountImports.show');
         Route::put('settings/account/imports/{accountImport}', [AccountImportController::class, 'update'])->name('settings.accountImports.update');
         Route::delete('settings/account/imports/{accountImport}', [AccountImportController::class, 'destroy'])->name('settings.accountImports.destroy');
+
+        Route::post('vaults/{vault}/contacts/import', [ContactImportController::class, 'create'])->middleware('throttle:20,1')->name('contacts.imports.create');
     });
 
     Route::get('settings/account/templates/{template}/pages/{structureVersionPage}/sections/import', [SectionImportController::class, 'new'])->name('settings.sectionImport.new');

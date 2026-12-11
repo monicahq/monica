@@ -29,11 +29,14 @@ use InvalidArgumentException;
  * Start writing a file that has been read, once its owner has chosen where it goes and which of
  * its contacts is them, or, for a file of several vaults, once they confirm it. The account's limits
  * are compared with the whole file first, so an import crossing one is refused before anything is written.
- * The contact that is them is written into Me rather than created, so it does not count.
+ * The contact that is them is written into Me rather than created, so it does not count. An import
+ * started from a vault goes into that vault, and no other vault or new vault is accepted for it.
  */
 class StartAccountImport
 {
     private bool $holdsSeveralVaults = false;
+
+    private ?Vault $chosenVault = null;
 
     public function __construct(
         private readonly User $user,
@@ -47,6 +50,7 @@ class StartAccountImport
     public function execute(): AccountImport
     {
         $this->holdsSeveralVaults = $this->import->holdsSeveralVaults();
+        $this->chosenVault = $this->vault;
 
         $this->validate();
 
@@ -78,6 +82,10 @@ class StartAccountImport
             throw new InvalidArgumentException(__('This import is not waiting for a decision any more.'));
         }
 
+        if ($this->import->vault_id !== null) {
+            $this->settleTheBoundVault();
+        }
+
         if ($this->holdsSeveralVaults && $this->vault instanceof Vault) {
             throw new InvalidArgumentException(__('This file holds several vaults, and each one arrives as a new vault of its own.'));
         }
@@ -86,7 +94,7 @@ class StartAccountImport
             return;
         }
 
-        if (! $this->vault instanceof Vault && mb_trim((string) $this->vaultName) === '') {
+        if (! $this->chosenVault instanceof Vault && mb_trim((string) $this->vaultName) === '') {
             throw new InvalidArgumentException(__('Choose a vault, or name the new one.'));
         }
 
@@ -108,13 +116,28 @@ class StartAccountImport
         }
     }
 
+    private function settleTheBoundVault(): void
+    {
+        $isAnotherVault = $this->vault instanceof Vault && $this->vault->id !== $this->import->vault_id;
+
+        if ($isAnotherVault || mb_trim((string) $this->vaultName) !== '') {
+            throw new InvalidArgumentException(__('This import was started from a vault, and its contacts go into that vault.'));
+        }
+
+        $this->chosenVault = Vault::query()->find($this->import->vault_id);
+
+        if (! $this->chosenVault instanceof Vault) {
+            throw new InvalidArgumentException(__('The vault this import was started from has been deleted. Discard the import, and upload the file again.'));
+        }
+    }
+
     private function leaveOutContactsAlreadyHeld(): void
     {
-        if ($this->addsContactsAlreadyHeld || ! $this->vault instanceof Vault || $this->import->source_format !== AccountImportSourceEnum::VCard) {
+        if ($this->addsContactsAlreadyHeld || ! $this->chosenVault instanceof Vault || $this->import->source_format !== AccountImportSourceEnum::VCard) {
             return;
         }
 
-        foreach (array_chunk($this->import->itemIdsAlreadyHeldIn($this->vault->id), 500) as $ids) {
+        foreach (array_chunk($this->import->itemIdsAlreadyHeldIn($this->chosenVault->id), 500) as $ids) {
             AccountImportItem::query()->whereIn('id', $ids)->update([
                 'outcome' => AccountImportOutcomeEnum::LeftOut,
                 'reason' => AccountImportReasonEnum::ContactAlreadyHeld->value,
@@ -164,7 +187,7 @@ class StartAccountImport
         $vaultLimit = $account->vaultLimit();
         $newVaults = match (true) {
             $this->holdsSeveralVaults => $this->import->items()->where('kind', 'vault')->count(),
-            $this->vault instanceof Vault => 0,
+            $this->chosenVault instanceof Vault => 0,
             default => 1,
         };
 
@@ -214,8 +237,8 @@ class StartAccountImport
             return;
         }
 
-        if ($this->vault instanceof Vault) {
-            $this->import->vault_id = $this->vault->id;
+        if ($this->chosenVault instanceof Vault) {
+            $this->import->vault_id = $this->chosenVault->id;
 
             return;
         }

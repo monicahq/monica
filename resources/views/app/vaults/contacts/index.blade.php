@@ -50,6 +50,9 @@
         <x-actions-menu.item :href="route('vaults.duplicates.index', $vault)" data-turbo="true">
           {{ __('Manage duplicates') }}
         </x-actions-menu.item>
+        <x-actions-menu.item :href="route('contacts.imports.new', $vault)" data-turbo="true">
+          {{ __('Import a vCard file') }}
+        </x-actions-menu.item>
       </x-actions-menu>
     </div>
   </header>

@@ -75,6 +75,11 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
         $this->withLocale($this->import->user->locale ?? (string) config('app.locale'), function (): void {
             try {
                 $format = $this->formatOf();
+
+                if ($this->import->vault_id !== null && $format !== AccountImportSourceEnum::VCard) {
+                    throw new ImportFileIsNotReadable(__('Only a vCard file can be imported from a vault. Import this file from the Import screen of the settings.'));
+                }
+
                 $format->accept($this);
             } catch (ImportFileIsNotReadable $exception) {
                 $this->refuse($exception->getMessage());
