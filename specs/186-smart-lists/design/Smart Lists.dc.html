@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/styles.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/tokens/shape.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/tokens/motion.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/base.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/components.css">
+  <script src="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/_ds_bundle.js"></script>
+  <script src="smartlists-data.js"></script>
+  <style>
+    html, body { margin: 0; }
+    * { box-sizing: border-box; }
+    a { color: var(--text-link); }
+    a:hover { color: var(--text-link-hover); }
+    p, h1, h2, h3 { margin: 0; }
+    @keyframes sl-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  </style>
+</helmet>
+<div class="{{ themeClass }}" style="min-height:100vh; background:var(--page); color:var(--ink); font-family:var(--font-sans); font-size:13.5px">
+
+  <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+    <div class="mn-shell" style="min-height:100vh">
+
+      <aside class="mn-nav-column" style="position:sticky; top:0; height:100vh">
+        <div style="display:flex; align-items:center; gap:10px; padding:14px 16px 10px">
+          <img src="assets/logo.svg" width="26" height="26" alt="">
+          <span class="mn-sm mn-ink" style="font-weight:600; letter-spacing:-0.01em">Monica</span>
+          <button type="button" class="mn-btn mn-btn-ghost mn-focusable" style="margin-left:auto; width:28px; height:28px; padding:0" aria-label="Switch theme" onClick="{{ toggleTheme }}">
+            <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ themeIcon }}" size="15" hint-size="15px,15px"></x-import>
+          </button>
+        </div>
+        <div style="margin:0 8px 6px; display:flex; align-items:center; gap:10px; border:1px solid var(--hairline); border-radius:6px; background:var(--canvas); padding:8px 10px">
+          <span style="width:10px; height:10px; border-radius:9999px; background:var(--identity-2)"></span>
+          <span style="display:flex; flex-direction:column; min-width:0">
+            <span class="mn-sm" style="font-weight:600">Family</span>
+            <span class="mn-xs mn-muted">248 people</span>
+          </span>
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="chevron-down" size="14" style="margin-left:auto; color:var(--muted)" hint-size="14px,14px"></x-import>
+        </div>
+
+        <nav aria-label="Vault" style="flex:1; min-height:0; overflow-y:auto; padding:6px 8px 12px; display:flex; flex-direction:column; gap:1px">
+          <h2 class="mn-caption" style="padding:4px 8px 6px">This vault</h2>
+          <sc-for list="{{ vaultNav }}" as="n" hint-placeholder-count="6">
+            <span class="mn-nav-item" aria-current="{{ n.current }}" aria-disabled="{{ n.disabled }}">
+              <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ n.icon }}" size="16" strokeWidth="1.5" hint-size="16px,16px"></x-import>
+              {{ n.label }}
+            </span>
+          </sc-for>
+
+          <h2 class="mn-caption" style="padding:18px 8px 6px">People</h2>
+          <sc-for list="{{ peopleNav }}" as="n" hint-placeholder-count="3">
+            <button type="button" class="mn-nav-item mn-focusable" aria-current="{{ n.current }}" onClick="{{ n.go }}" style="border:0; background:transparent; font-family:inherit; text-align:left; width:100%">
+              <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ n.icon }}" size="16" strokeWidth="1.5" hint-size="16px,16px"></x-import>
+              {{ n.label }}
+              <span class="mn-xs mn-muted" style="margin-left:auto">{{ n.count }}</span>
+            </button>
+          </sc-for>
+
+          <h2 class="mn-caption" style="padding:18px 8px 6px">Groups</h2>
+          <sc-for list="{{ groupNav }}" as="n" hint-placeholder-count="4">
+            <button type="button" class="mn-nav-item mn-focusable" aria-current="{{ n.current }}" onClick="{{ n.go }}" style="border:0; background:transparent; font-family:inherit; text-align:left; width:100%">
+              <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="people" size="16" strokeWidth="1.5" hint-size="16px,16px"></x-import>
+              {{ n.label }}
+              <span class="mn-xs mn-muted" style="margin-left:auto">{{ n.count }}</span>
+            </button>
+          </sc-for>
+
+          <div style="display:flex; align-items:baseline; gap:6px; padding:18px 8px 6px">
+            <h2 class="mn-caption">Smart lists</h2>
+          </div>
+          <sc-for list="{{ listNav }}" as="n" hint-placeholder-count="5">
+            <div style="position:relative; display:flex; align-items:center">
+              <button type="button" class="mn-nav-item mn-focusable" aria-current="{{ n.current }}" onClick="{{ n.go }}" onContextMenu="{{ n.ctx }}" style="border:0; background:{{ n.bg }}; font-family:inherit; text-align:left; width:100%; padding-right:{{ n.padR }}">
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ n.icon }}" size="16" strokeWidth="1.5" style="color:{{ n.colour }}" hint-size="16px,16px"></x-import>
+                <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">{{ n.label }}</span>
+                <sc-if value="{{ n.warn }}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="info" size="14" label="Needs attention" style="margin-left:auto; color:var(--danger)" hint-size="14px,14px"></x-import>
+                </sc-if>
+                <sc-if value="{{ n.ok }}" hint-placeholder-val="{{ true }}">
+                  <span class="mn-xs mn-muted" style="margin-left:auto">{{ n.count }}</span>
+                </sc-if>
+              </button>
+              <button type="button" class="mn-btn mn-btn-ghost mn-focusable" aria-label="{{ n.menuLabel }}" aria-haspopup="menu" aria-expanded="{{ n.menuOpenStr }}" onClick="{{ n.toggleMenu }}" style="position:absolute; right:4px; top:4px; width:24px; height:24px; padding:0; opacity:{{ n.menuOpacity }}; color:var(--muted)">
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="menu" size="14" hint-size="14px,14px"></x-import>
+              </button>
+              <sc-if value="{{ n.menuOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="position:fixed; inset:0; z-index:49" onClick="{{ closeMenu }}"></div>
+                <div class="mn-pop" role="menu" style="position:absolute; right:0; top:34px; z-index:50; width:180px; padding:4px">
+                  <sc-for list="{{ n.items }}" as="mi" hint-placeholder-count="4">
+                    <button type="button" role="menuitem" class="mn-menu-item mn-focusable-inset" style="color:{{ mi.color }}" onClick="{{ mi.run }}">{{ mi.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+          <button type="button" class="mn-nav-item mn-focusable" aria-current="{{ newCurrent }}" onClick="{{ goNew }}" style="border:0; background:transparent; font-family:inherit; text-align:left; width:100%; color:var(--muted)">
+            <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="plus" size="16" strokeWidth="1.5" hint-size="16px,16px"></x-import>
+            New smart list
+          </button>
+        </nav>
+
+        <div style="border-top:1px solid var(--hairline); padding:10px 12px; display:flex; align-items:center; gap:10px">
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="Lucie Tremblay" size="28" hint-size="28px,28px"></x-import>
+          <span class="mn-sm" style="font-weight:500">Lucie Tremblay</span>
+        </div>
+      </aside>
+
+      <main style="min-width:0; display:flex; flex-direction:column">
+        <header class="mn-bar">
+          <nav aria-label="Breadcrumb" class="mn-breadcrumb" style="display:flex; align-items:center; gap:6px; flex-wrap:wrap">
+            <sc-for list="{{ crumbs }}" as="c" hint-placeholder-count="3">
+              <span style="display:flex; align-items:center; gap:6px">
+                <sc-if value="{{ c.sep }}" hint-placeholder-val="{{ false }}"><span style="color:var(--muted-soft)">/</span></sc-if>
+                <span style="color:{{ c.color }}">{{ c.label }}</span>
+              </span>
+            </sc-for>
+          </nav>
+        </header>
+
+        <div style="width:100%; max-width:1200px; margin:0 auto; padding:28px 24px 48px; display:flex; flex-direction:column; gap:20px">
+
+          <sc-if value="{{ isPeople }}" hint-placeholder-val="{{ false }}">
+            <header style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:16px 24px">
+              <div style="display:flex; flex-direction:column; gap:6px; min-width:0">
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                  <h1 class="mn-page-title">{{ peopleTitle }}</h1>
+                  <sc-if value="{{ isGroup }}" hint-placeholder-val="{{ false }}"><span class="mn-badge mn-badge-neutral">Group · you add people by hand</span></sc-if>
+                </div>
+                <p class="mn-base mn-muted">{{ peopleDesc }}</p>
+              </div>
+              <div style="margin-left:auto; display:flex; gap:8px">
+                <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" onClick="{{ goNew }}">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="plus" size="16" strokeWidth="1.6" hint-size="16px,16px"></x-import>
+                  New smart list
+                </button>
+                <button type="button" class="mn-btn mn-btn-primary mn-btn-small mn-focusable">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="plus" size="16" strokeWidth="1.6" hint-size="16px,16px"></x-import>
+                  Add someone
+                </button>
+              </div>
+            </header>
+            <div style="display:flex; flex-wrap:wrap; gap:8px">
+              <sc-for list="{{ peopleChips }}" as="ch" hint-placeholder-count="3">
+                <button type="button" class="mn-chip mn-focusable" aria-pressed="{{ ch.pressed }}" onClick="{{ ch.go }}">{{ ch.label }} <span class="mn-chip-count">{{ ch.count }}</span></button>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isListView }}" hint-placeholder-val="{{ true }}">
+            <header style="display:flex; flex-wrap:wrap; align-items:flex-start; gap:16px 24px">
+              <div style="display:flex; gap:14px; min-width:0; flex:1 1 420px">
+                <div style="width:44px; height:44px; flex:none; display:flex; align-items:center; justify-content:center; border:1px solid var(--hairline); border-radius:8px; background:var(--card); color:{{ hdr.colour }}">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ hdr.icon }}" size="22" strokeWidth="1.5" hint-size="22px,22px"></x-import>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px; min-width:0">
+                  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+                    <h1 class="mn-page-title">{{ hdr.name }}</h1>
+                    <span class="mn-badge mn-badge-info">
+                      <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="calendar-repeat" size="12" hint-size="12px,12px"></x-import>
+                      Smart list
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:8px; position:relative">
+                <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" aria-expanded="{{ builderOpenStr }}" onClick="{{ toggleBuilder }}">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="tasks" size="16" hint-size="16px,16px"></x-import>
+                  {{ builderToggleLabel }}
+                </button>
+                <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" style="width:32px; padding:0" aria-label="More for this smart list" aria-haspopup="menu" onClick="{{ toggleHdrMenu }}">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="menu" size="16" hint-size="16px,16px"></x-import>
+                </button>
+                <sc-if value="{{ hdrMenuOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:fixed; inset:0; z-index:49" onClick="{{ closeMenu }}"></div>
+                  <div class="mn-pop" role="menu" style="position:absolute; right:0; top:40px; z-index:50; width:190px; padding:4px">
+                    <sc-for list="{{ hdrItems }}" as="mi" hint-placeholder-count="4">
+                      <button type="button" role="menuitem" class="mn-menu-item mn-focusable-inset" style="color:{{ mi.color }}" onClick="{{ mi.run }}">{{ mi.label }}</button>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+            </header>
+          </sc-if>
+
+          <sc-if value="{{ isStart }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex; flex-direction:column; gap:32px; max-width:880px; width:100%; margin:0 auto; padding-top:24px">
+              <div style="display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center">
+                <div class="mn-empty-mark"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="calendar-repeat" size="28" hint-size="28px,28px"></x-import></div>
+                <h1 class="mn-page-title">New smart list</h1>
+                <p class="mn-base mn-muted mn-pretty" style="max-width:56ch">A smart list gathers people for you. Describe who belongs, such as friends you have not called in three months, and the list keeps itself up to date as your contacts change.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; padding-top:4px">
+                  <button type="button" class="mn-btn mn-btn-primary mn-focusable" onClick="{{ startBlank }}">
+                    <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="plus" size="16" strokeWidth="1.6" hint-size="16px,16px"></x-import>
+                    Start from scratch
+                  </button>
+                </div>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:12px">
+                <div style="display:flex; flex-direction:column; gap:4px">
+                  <h2 class="mn-card-title">Examples of what a smart list can hold</h2>
+                </div>
+                <div class="mn-panel">
+                  <sc-for list="{{ starters }}" as="st" hint-placeholder-count="5">
+                    <div class="mn-row" style="align-items:flex-start">
+                      <span class="mn-row-tile" style="color:{{ st.colour }}"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ st.icon }}" size="16" hint-size="16px,16px"></x-import></span>
+                      <div style="min-width:0; flex:1; display:flex; flex-direction:column; gap:6px">
+                        <p class="mn-row-title">{{ st.name }}</p>
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px">
+                          <sc-for list="{{ st.parts }}" as="p" hint-placeholder-count="2">
+                            <span style="display:flex; align-items:center; gap:6px">
+                              <sc-if value="{{ p.joiner }}" hint-placeholder-val="{{ false }}"><span class="mn-caption" style="font-family:var(--font-mono)">{{ p.joinLabel }}</span></sc-if>
+                              <span class="mn-badge mn-badge-info" style="height:auto; min-height:24px; padding:3px 9px; font-size:12px; color:var(--body); white-space:normal">{{ p.text }}</span>
+                            </span>
+                          </sc-for>
+                        </div>
+                      </div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}">
+            <header style="display:flex; flex-direction:column; gap:6px">
+              <h1 class="mn-page-title">New smart list</h1>
+              <p class="mn-base mn-muted mn-pretty" style="max-width:68ch">Describe who belongs here and the list keeps itself up to date as your contacts change. The preview at the bottom follows every edit.</p>
+            </header>
+          </sc-if>
+
+          <sc-if value="{{ onHoldBanner }}" hint-placeholder-val="{{ false }}">
+            <div class="mn-notice mn-notice-danger" role="alert" style="align-items:center; flex-wrap:wrap">
+              <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="info" size="18" style="color:var(--danger)" hint-size="18px,18px"></x-import>
+              <div style="flex:1 1 320px; display:flex; flex-direction:column; gap:2px">
+                <p class="mn-base" style="font-weight:600">This list is on hold</p>
+                <p class="mn-sm mn-body mn-pretty">{{ onHoldText }}</p>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showDetails }}" hint-placeholder-val="{{ false }}">
+            <section class="mn-panel" style="overflow:visible">
+              <div class="mn-panel-header"><h2 class="mn-card-title">Details</h2></div>
+              <div class="mn-panel-body" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap:20px 24px">
+                <div class="mn-field">
+                  <label class="mn-label" for="sl-name">Name</label>
+                  <input id="sl-name" ref="{{ nameRef }}" class="mn-control" value="{{ draftName }}" onChange="{{ onName }}" placeholder="Upcoming birthdays" aria-invalid="{{ nameInvalid }}">
+                </div>
+                <div class="mn-field">
+                  <label class="mn-label" for="sl-desc">Description <span class="mn-xs mn-muted" style="font-weight:400">Optional</span></label>
+                  <input id="sl-desc" class="mn-control" value="{{ draftDesc }}" onChange="{{ onDesc }}" placeholder="What this list is for">
+                </div>
+                <div class="mn-field">
+                  <span class="mn-label">Icon and colour</span>
+                  <div style="display:flex; flex-wrap:wrap; gap:4px">
+                    <sc-for list="{{ iconOpts }}" as="io" hint-placeholder-count="12">
+                      <button type="button" class="mn-btn mn-btn-ghost mn-focusable" aria-pressed="{{ io.pressed }}" aria-label="{{ io.label }}" onClick="{{ io.pick }}" style="width:32px; height:32px; padding:0; color:{{ io.color }}; background:{{ io.bg }}; box-shadow:{{ io.ring }}">
+                        <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ io.icon }}" size="16" hint-size="16px,16px"></x-import>
+                      </button>
+                    </sc-for>
+                  </div>
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:4px">
+                    <sc-for list="{{ colourOpts }}" as="co" hint-placeholder-count="8">
+                      <button type="button" class="mn-focusable" aria-pressed="{{ co.pressed }}" aria-label="{{ co.label }}" onClick="{{ co.pick }}" style="width:22px; height:22px; border-radius:9999px; border:2px solid var(--canvas); background:{{ co.c }}; box-shadow:{{ co.ring }}; cursor:pointer; padding:0"></button>
+                    </sc-for>
+                  </div>
+                </div>
+                <div class="mn-field" style="position:relative">
+                  <span class="mn-label">Which contacts to look at</span>
+                  <label class="mn-option-row">
+                    <input type="radio" class="mn-sr" name="sl-scope" checked="{{ scopeAll }}" onChange="{{ setScopeAll }}">
+                    <span class="mn-mark" style="width:16px; height:16px; border-radius:9999px"><span style="width:6px; height:6px; border-radius:9999px; background:currentColor"></span></span>
+                    <span style="display:flex; flex-direction:column"><span style="font-weight:500">All templates</span><span class="mn-xs mn-muted">Everybody in the vault, whatever their template.</span></span>
+                  </label>
+                  <label class="mn-option-row">
+                    <input type="radio" class="mn-sr" name="sl-scope" checked="{{ scopeSome }}" onChange="{{ setScopeSome }}">
+                    <span class="mn-mark" style="width:16px; height:16px; border-radius:9999px"><span style="width:6px; height:6px; border-radius:9999px; background:currentColor"></span></span>
+                    <span style="display:flex; flex-direction:column"><span style="font-weight:500">Only some templates</span><span class="mn-xs mn-muted">The field picker then only offers their fields.</span></span>
+                  </label>
+                  <sc-if value="{{ scopeSome }}" hint-placeholder-val="{{ false }}">
+                    <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center">
+                      <sc-for list="{{ scopeChips }}" as="sc" hint-placeholder-count="2">
+                        <span class="mn-badge mn-badge-info" style="height:26px; padding:0 3px 0 10px; gap:4px; color:var(--ink)">{{ sc.label }}
+                          <button type="button" class="mn-btn mn-btn-ghost mn-focusable" style="width:20px; height:20px; padding:0; border-radius:9999px" aria-label="{{ sc.removeLabel }}" onClick="{{ sc.remove }}">
+                            <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="close" size="11" hint-size="11px,11px"></x-import>
+                          </button>
+                        </span>
+                      </sc-for>
+                      <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" style="height:28px" onClick="{{ toggleScopeMenu }}">Choose templates</button>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ scopeMenuOpen }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:fixed; inset:0; z-index:49" onClick="{{ closeMenu }}"></div>
+                    <div class="mn-pop" role="dialog" aria-label="Choose templates" style="position:absolute; left:0; top:100%; margin-top:6px; z-index:50; width:320px; max-width:100%; display:flex; flex-direction:column; max-height:360px">
+                      <div style="padding:10px; border-bottom:1px solid var(--hairline)">
+                        <input class="mn-control mn-control-small" placeholder="Search 12 templates" value="{{ scopeQ }}" onChange="{{ onScopeQ }}" aria-label="Search templates">
+                      </div>
+                      <div style="overflow-y:auto; padding:6px; display:flex; flex-direction:column; gap:1px">
+                        <sc-for list="{{ scopeOpts }}" as="so" hint-placeholder-count="6">
+                          <label class="mn-checkbox mn-menu-item" style="align-items:center">
+                            <input type="checkbox" class="mn-sr" checked="{{ so.checked }}" onChange="{{ so.toggle }}">
+                            <span class="mn-mark" style="width:16px; height:16px; border-radius:4px"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check" size="12" hint-size="12px,12px"></x-import></span>
+                            <span style="flex:1">{{ so.label }}</span>
+                            <span class="mn-xs mn-muted">{{ so.count }}</span>
+                          </label>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+              </div>
+            </section>
+          </sc-if>
+
+          <sc-if value="{{ showBuilder }}" hint-placeholder-val="{{ false }}">
+            <section id="sl-builder" style="border:1px solid var(--hairline); border-radius:8px; background:var(--canvas); box-shadow:var(--shadow-panel)">
+              <div style="display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px; padding:12px 16px; border-bottom:1px solid var(--hairline)">
+                <h2 class="mn-card-title">Conditions</h2>
+                <span class="mn-xs mn-muted">{{ builderMeta }}</span>
+                <sc-if value="{{ canCollapse }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" class="mn-btn mn-btn-ghost mn-btn-small mn-focusable" style="margin-left:auto" onClick="{{ toggleBuilder }}">
+                    Hide
+                    <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="chevron-down" size="14" style="transform:rotate(180deg)" hint-size="14px,14px"></x-import>
+                  </button>
+                </sc-if>
+              </div>
+              <div style="padding:16px">
+                <dc-import name="Condition Builder" tree="{{ draftTree }}" on-change="{{ onTree }}" scope="{{ draftScope }}" picker-for="{{ pickerFor }}" on-picker-for="{{ onPickerFor }}" compact="{{ false }}" hint-size="100%,160px"></dc-import>
+              </div>
+            </section>
+          </sc-if>
+
+          <sc-if value="{{ showSummary }}" hint-placeholder-val="{{ true }}">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:8px 8px 8px 14px; border:1px solid var(--hairline); border-radius:8px; background:var(--card)">
+              <span class="mn-sm mn-muted">{{ summaryLead }}</span>
+              <sc-for list="{{ summaryParts }}" as="p" hint-placeholder-count="2">
+                <span style="display:flex; align-items:center; gap:8px">
+                  <sc-if value="{{ p.joiner }}" hint-placeholder-val="{{ false }}"><span class="mn-caption" style="font-family:var(--font-mono)">{{ p.joinLabel }}</span></sc-if>
+                  <span class="mn-badge mn-badge-info" style="height:26px; font-size:12.5px; color:var(--ink); white-space:normal; text-align:left">{{ p.text }}</span>
+                </span>
+              </sc-for>
+              <button type="button" class="mn-btn mn-btn-ghost mn-btn-small mn-focusable" style="margin-left:auto" onClick="{{ toggleBuilder }}">
+                Show conditions
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="chevron-down" size="14" hint-size="14px,14px"></x-import>
+              </button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ showResults }}" hint-placeholder-val="{{ true }}">
+          <section style="display:flex; flex-direction:column; gap:12px">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; min-height:32px">
+              <sc-if value="{{ noSelection }}" hint-placeholder-val="{{ true }}">
+                <p class="mn-base" aria-live="polite"><strong style="font-weight:600">{{ countStrong }}</strong> {{ countRest }}</p>
+                <sc-if value="{{ pending }}" hint-placeholder-val="{{ false }}">
+                  <span class="mn-xs mn-muted" style="display:flex; align-items:center; gap:6px">
+                    <span style="width:6px; height:6px; border-radius:9999px; background:var(--muted); animation:sl-pulse 900ms ease-in-out infinite"></span>
+                    Updating preview
+                  </span>
+                </sc-if>
+                <sc-if value="{{ incompleteNote }}" hint-placeholder-val="{{ false }}">
+                  <span class="mn-xs" style="color:var(--warning)">{{ incompleteNote }}</span>
+                </sc-if>
+              </sc-if>
+              <sc-if value="{{ hasSelection }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px">
+                  <span class="mn-base" style="font-weight:600">{{ selectionLabel }}</span>
+                  <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" onClick="{{ bulkGroup }}">Add to a group</button>
+                  <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" onClick="{{ bulkTag }}">Add a tag</button>
+                  <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" onClick="{{ bulkExport }}">Export</button>
+                  <button type="button" class="mn-btn mn-btn-ghost mn-btn-small mn-focusable" onClick="{{ clearSel }}">Clear selection</button>
+                </div>
+              </sc-if>
+              <div style="margin-left:auto; position:relative">
+                <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" aria-haspopup="menu" onClick="{{ toggleCols }}">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="layers" size="15" hint-size="15px,15px"></x-import>
+                  Columns
+                </button>
+                <sc-if value="{{ colsOpen }}" hint-placeholder-val="{{ false }}">
+                  <div style="position:fixed; inset:0; z-index:49" onClick="{{ closeMenu }}"></div>
+                  <div class="mn-pop" style="position:absolute; right:0; top:40px; z-index:50; width:210px; padding:6px">
+                    <p class="mn-caption" style="padding:6px 8px">Show columns</p>
+                    <sc-for list="{{ colOpts }}" as="co" hint-placeholder-count="6">
+                      <label class="mn-checkbox mn-menu-item" style="align-items:center">
+                        <input type="checkbox" class="mn-sr" checked="{{ co.checked }}" onChange="{{ co.toggle }}">
+                        <span class="mn-mark" style="width:16px; height:16px; border-radius:4px"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check" size="12" hint-size="12px,12px"></x-import></span>
+                        {{ co.label }}
+                      </label>
+                    </sc-for>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+
+            <sc-if value="{{ showOnHold }}" hint-placeholder-val="{{ false }}">
+              <div class="mn-panel">
+                <div class="mn-empty">
+                  <div class="mn-empty-mark"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="info" size="26" hint-size="26px,26px"></x-import></div>
+                  <p class="mn-section-title">Results are on hold</p>
+                  <p class="mn-base mn-muted mn-pretty" style="max-width:50ch">{{ onHoldText }}</p>
+                  <sc-if value="{{ builderClosed }}" hint-placeholder-val="{{ false }}">
+                    <button type="button" class="mn-btn mn-btn-primary mn-btn-small mn-focusable" onClick="{{ toggleBuilder }}">Review conditions</button>
+                  </sc-if>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showEmpty }}" hint-placeholder-val="{{ false }}">
+              <div class="mn-panel">
+                <div class="mn-empty">
+                  <div class="mn-empty-mark"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="search" size="26" hint-size="26px,26px"></x-import></div>
+                  <p class="mn-section-title">Nobody matches, yet</p>
+                  <p class="mn-base mn-muted mn-pretty" style="max-width:52ch">{{ emptyText }}</p>
+                  <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center">
+                    <sc-if value="{{ canSwitchAny }}" hint-placeholder-val="{{ false }}">
+                      <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" onClick="{{ switchAny }}">Match any condition instead</button>
+                    </sc-if>
+                    <sc-if value="{{ builderClosed }}" hint-placeholder-val="{{ false }}">
+                      <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" onClick="{{ toggleBuilder }}">Show conditions</button>
+                    </sc-if>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+
+            <sc-if value="{{ showTable }}" hint-placeholder-val="{{ true }}">
+              <div class="mn-panel" style="opacity:{{ tableOpacity }}; transition:opacity 220ms var(--ease-out)">
+                <div role="row" style="display:grid; grid-template-columns:{{ gridCols }}; align-items:center; gap:12px; padding:0 16px; height:40px; border-bottom:1px solid var(--hairline); background:var(--card)">
+                  <label class="mn-checkbox" style="align-items:center" title="Select this page">
+                    <input type="checkbox" class="mn-sr" checked="{{ allChecked }}" onChange="{{ togglePage }}" aria-label="Select every contact on this page">
+                    <span class="mn-mark" style="width:16px; height:16px; border-radius:4px"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check" size="12" hint-size="12px,12px"></x-import></span>
+                  </label>
+                  <sc-for list="{{ headers }}" as="h" hint-placeholder-count="5">
+                    <button type="button" class="mn-focusable" onClick="{{ h.sort }}" aria-sort="{{ h.ariaSort }}" style="display:flex; align-items:center; gap:4px; border:0; background:none; padding:0; cursor:pointer; font-family:inherit; font-size:12px; font-weight:{{ h.weight }}; color:{{ h.color }}; text-align:left; min-width:0">
+                      {{ h.label }}
+                      <sc-if value="{{ h.active }}" hint-placeholder-val="{{ false }}">
+                        <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="chevron-down" size="12" style="transform:{{ h.rot }}" hint-size="12px,12px"></x-import>
+                      </sc-if>
+                    </button>
+                  </sc-for>
+                </div>
+                <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
+                  <div role="row" style="display:grid; grid-template-columns:{{ gridCols }}; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--hairline-soft); background:{{ r.bg }}">
+                    <label class="mn-checkbox" style="align-items:center">
+                      <input type="checkbox" class="mn-sr" checked="{{ r.checked }}" onChange="{{ r.toggle }}" aria-label="{{ r.selectLabel }}">
+                      <span class="mn-mark" style="width:16px; height:16px; border-radius:4px"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check" size="12" hint-size="12px,12px"></x-import></span>
+                    </label>
+                    <div style="display:flex; align-items:center; gap:10px; min-width:0">
+                      <x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="{{ r.name }}" size="28" hint-size="28px,28px"></x-import>
+                      <span class="mn-row-title" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap">{{ r.name }}</span>
+                      <sc-if value="{{ r.fav }}" hint-placeholder-val="{{ false }}">
+                        <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="star-filled" size="13" label="A favourite" style="color:var(--warning)" hint-size="13px,13px"></x-import>
+                      </sc-if>
+                    </div>
+                    <sc-for list="{{ r.cells }}" as="cell" hint-placeholder-count="4">
+                      <span class="mn-sm" style="color:{{ cell.color }}; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">{{ cell.text }}</span>
+                    </sc-for>
+                  </div>
+                </sc-for>
+                <div class="mn-panel-footer" style="display:flex; flex-wrap:wrap; align-items:center; gap:12px">
+                  <span class="mn-xs mn-muted">{{ pageInfo }}</span>
+                  <div style="margin-left:auto; display:flex; gap:6px">
+                    <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" disabled="{{ prevDisabled }}" onClick="{{ prevPage }}">Previous</button>
+                    <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" disabled="{{ nextDisabled }}" onClick="{{ nextPage }}">Next</button>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+          </section>
+          </sc-if>
+        </div>
+
+        <sc-if value="{{ showSaveBar }}" hint-placeholder-val="{{ false }}">
+          <div style="position:sticky; bottom:0; z-index:6; margin-top:auto; border-top:1px solid var(--hairline); background:var(--card)">
+            <div style="max-width:1200px; margin:0 auto; padding:12px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px">
+              <div style="display:flex; flex-direction:column; gap:2px; min-width:0">
+                <span class="mn-sm" style="font-weight:600">{{ saveTitle }}</span>
+                <span class="mn-xs" style="color:{{ saveReasonColor }}">{{ saveReason }}</span>
+              </div>
+              <div style="margin-left:auto; display:flex; gap:8px">
+                <button type="button" class="mn-btn mn-btn-ghost mn-btn-small mn-focusable" onClick="{{ discard }}">{{ discardLabel }}</button>
+                <button type="button" class="mn-btn mn-btn-primary mn-btn-small mn-focusable" aria-disabled="{{ saveBlocked }}" onClick="{{ save }}">{{ saveLabel }}</button>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </main>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+    <div style="min-height:100vh; display:flex; justify-content:center; padding:28px 16px; background:var(--card)">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:12px">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center">
+          <sc-for list="{{ mTabs }}" as="t" hint-placeholder-count="3">
+            <button type="button" class="mn-chip mn-focusable" aria-pressed="{{ t.pressed }}" onClick="{{ t.go }}">{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <div style="width:390px; height:844px; border:1px solid var(--hairline-strong); border-radius:8px; overflow:hidden; background:var(--page); display:flex; flex-direction:column; position:relative; box-shadow:var(--shadow-panel)">
+
+          <sc-if value="{{ mNav }}" hint-placeholder-val="{{ false }}">
+            <div style="height:52px; flex:none; display:flex; align-items:center; gap:10px; padding:0 12px; border-bottom:1px solid var(--hairline)">
+              <img src="assets/logo.svg" width="22" height="22" alt="">
+              <span class="mn-sm" style="font-weight:600">Family</span>
+              <span class="mn-xs mn-muted">248 people</span>
+            </div>
+            <div style="flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:4px">
+              <h1 class="mn-page-title" style="padding:0 4px 8px">People</h1>
+              <sc-for list="{{ peopleNav }}" as="n" hint-placeholder-count="3">
+                <div class="mn-nav-item" style="min-height:44px">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ n.icon }}" size="16" hint-size="16px,16px"></x-import>
+                  {{ n.label }}<span class="mn-xs mn-muted" style="margin-left:auto">{{ n.count }}</span>
+                </div>
+              </sc-for>
+              <h2 class="mn-caption" style="padding:14px 8px 6px">Groups</h2>
+              <sc-for list="{{ groupNav }}" as="n" hint-placeholder-count="4">
+                <div class="mn-nav-item" style="min-height:44px">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="people" size="16" hint-size="16px,16px"></x-import>
+                  {{ n.label }}<span class="mn-xs mn-muted" style="margin-left:auto">{{ n.count }}</span>
+                </div>
+              </sc-for>
+              <h2 class="mn-caption" style="padding:14px 8px 6px">Smart lists</h2>
+              <sc-for list="{{ listNav }}" as="n" hint-placeholder-count="5">
+                <button type="button" class="mn-nav-item mn-focusable" onClick="{{ n.mGo }}" style="min-height:44px; border:0; background:transparent; font-family:inherit; text-align:left; width:100%">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ n.icon }}" size="16" style="color:{{ n.colour }}" hint-size="16px,16px"></x-import>
+                  {{ n.label }}
+                  <span class="mn-xs mn-muted" style="margin-left:auto">{{ n.countOrWarn }}</span>
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="chevron-right" size="14" style="color:var(--muted)" hint-size="14px,14px"></x-import>
+                </button>
+              </sc-for>
+              <button type="button" class="mn-btn mn-btn-secondary mn-focusable" style="margin-top:12px; height:44px" onClick="{{ mNew }}">
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="plus" size="16" hint-size="16px,16px"></x-import>
+                New smart list
+              </button>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ mResults }}" hint-placeholder-val="{{ false }}">
+            <div style="height:52px; flex:none; display:flex; align-items:center; gap:6px; padding:0 8px; border-bottom:1px solid var(--hairline)">
+              <button type="button" class="mn-btn mn-btn-ghost mn-focusable" style="height:44px; padding:0 10px" onClick="{{ mBack }}">
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="arrow-right" size="15" style="transform:rotate(180deg)" hint-size="15px,15px"></x-import>
+                People
+              </button>
+            </div>
+            <div style="flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:14px">
+              <div style="display:flex; gap:12px; align-items:flex-start">
+                <div style="width:40px; height:40px; flex:none; display:flex; align-items:center; justify-content:center; border:1px solid var(--hairline); border-radius:8px; background:var(--card); color:{{ hdr.colour }}">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ hdr.icon }}" size="20" hint-size="20px,20px"></x-import>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:4px; min-width:0">
+                  <h1 class="mn-section-title">{{ hdr.name }}</h1>
+                  <p class="mn-sm mn-muted mn-pretty">{{ hdr.desc }}</p>
+                </div>
+              </div>
+              <button type="button" class="mn-btn mn-btn-secondary mn-focusable" style="height:44px" onClick="{{ mEdit }}">
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="tasks" size="16" hint-size="16px,16px"></x-import>
+                Edit conditions
+              </button>
+              <p class="mn-sm"><strong style="font-weight:600">{{ countStrong }}</strong> {{ countRest }}</p>
+              <div class="mn-panel">
+                <sc-for list="{{ mRows }}" as="r" hint-placeholder-count="6">
+                  <div class="mn-row" style="padding:10px 14px; min-height:56px">
+                    <x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="{{ r.name }}" size="32" hint-size="32px,32px"></x-import>
+                    <div style="min-width:0; flex:1">
+                      <p class="mn-row-title">{{ r.name }}</p>
+                      <p class="mn-row-description">{{ r.sub }}</p>
+                    </div>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ mMore }}" hint-placeholder-val="{{ false }}">
+                  <div class="mn-panel-footer"><span class="mn-xs mn-muted">{{ mMore }}</span></div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ mEditor }}" hint-placeholder-val="{{ true }}">
+            <div style="height:52px; flex:none; display:flex; align-items:center; gap:6px; padding:0 8px; border-bottom:1px solid var(--hairline)">
+              <button type="button" class="mn-btn mn-btn-ghost mn-focusable" style="width:44px; height:44px; padding:0" aria-label="Close without saving" onClick="{{ mClose }}">
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="close" size="18" hint-size="18px,18px"></x-import>
+              </button>
+              <span class="mn-base" style="font-weight:600">{{ mEditorTitle }}</span>
+            </div>
+            <div style="flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:16px">
+              <div class="mn-field">
+                <label class="mn-label" for="m-name">Name</label>
+                <input id="m-name" class="mn-control" style="height:44px" value="{{ draftName }}" onChange="{{ onName }}" placeholder="Upcoming birthdays">
+              </div>
+              <div style="display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid var(--hairline); border-radius:6px; background:var(--card)">
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="file" size="16" style="color:var(--muted)" hint-size="16px,16px"></x-import>
+                <span class="mn-sm" style="flex:1">{{ mScopeText }}</span>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px">
+                <h2 class="mn-card-title">Conditions</h2>
+                <dc-import name="Condition Builder" tree="{{ draftTree }}" on-change="{{ onTree }}" scope="{{ draftScope }}" picker-for="{{ pickerFor }}" on-picker-for="{{ onPickerFor }}" compact="{{ true }}" hint-size="100%,200px"></dc-import>
+              </div>
+            </div>
+            <div style="flex:none; border-top:1px solid var(--hairline); background:var(--card); padding:12px 16px 16px; display:flex; flex-direction:column; gap:10px">
+              <div style="display:flex; align-items:center; gap:8px">
+                <p class="mn-sm" aria-live="polite" style="flex:1"><strong style="font-weight:600">{{ countStrong }}</strong> {{ countRestShort }}</p>
+                <sc-if value="{{ pending }}" hint-placeholder-val="{{ false }}">
+                  <span style="width:6px; height:6px; border-radius:9999px; background:var(--muted); animation:sl-pulse 900ms ease-in-out infinite"></span>
+                </sc-if>
+              </div>
+              <sc-if value="{{ saveReason }}" hint-placeholder-val="{{ false }}">
+                <span class="mn-xs" style="color:{{ saveReasonColor }}">{{ saveReason }}</span>
+              </sc-if>
+              <button type="button" class="mn-btn mn-btn-primary mn-focusable" style="height:44px; width:100%" aria-disabled="{{ saveBlocked }}" onClick="{{ mSave }}">{{ saveLabel }}</button>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <div style="position:fixed; right:16px; bottom:16px; z-index:60">
+    <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" style="box-shadow:var(--shadow-pop)" aria-haspopup="menu" onClick="{{ toggleScenarios }}">
+      <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="layers" size="15" hint-size="15px,15px"></x-import>
+      Screens
+    </button>
+    <sc-if value="{{ scenariosOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:fixed; inset:0; z-index:-1" onClick="{{ closeMenu }}"></div>
+      <div class="mn-pop" role="menu" style="position:absolute; right:0; bottom:42px; width:300px; padding:4px; max-height:80vh; overflow-y:auto">
+        <p class="mn-caption" style="padding:8px 10px 4px">Jump to a screen</p>
+        <sc-for list="{{ scenarios }}" as="s" hint-placeholder-count="12">
+          <button type="button" role="menuitem" class="mn-menu-item mn-focusable-inset" onClick="{{ s.go }}" style="gap:10px; padding:7px 10px">
+            <span class="mn-xs mn-muted" style="font-family:var(--font-mono); width:18px">{{ s.n }}</span>
+            <span style="flex:1">{{ s.label }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+
+  <sc-if value="{{ dialog }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; inset:0; z-index:70; background:var(--scrim); display:flex; align-items:center; justify-content:center; padding:16px" onClick="{{ closeDialog }}">
+      <div class="mn-pop" role="alertdialog" aria-modal="true" aria-labelledby="dlg-title" onClick="{{ stop }}" style="width:440px; max-width:100%; padding:20px; display:flex; flex-direction:column; gap:10px">
+        <h2 id="dlg-title" class="mn-section-title">{{ dialog.title }}</h2>
+        <p class="mn-base mn-body mn-pretty">{{ dialog.text }}</p>
+        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:10px">
+          <button type="button" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" onClick="{{ closeDialog }}">{{ dialog.cancel }}</button>
+          <button type="button" class="mn-btn mn-btn-danger mn-btn-small mn-focusable" onClick="{{ dialog.confirm }}">{{ dialog.ok }}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:65; width:380px; max-width:calc(100vw - 32px)">
+      <div class="mn-toast mn-toast-in" role="status">
+        <div class="mn-toast-mark" style="background:var(--success-tint); color:var(--success)">
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check" size="16" strokeWidth="1.8" hint-size="16px,16px"></x-import>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:2px; padding-top:6px">
+          <p class="mn-sm" style="font-weight:600">{{ toast.title }}</p>
+          <p class="mn-xs mn-muted">{{ toast.text }}</p>
+        </div>
+        <div class="mn-toast-timer" style="background:var(--success)"></div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light' | 'dark'&quot;},&quot;viewport&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;desktop&quot;,&quot;mobile&quot;],&quot;default&quot;:&quot;desktop&quot;,&quot;tsType&quot;:&quot;'desktop' | 'mobile'&quot;},&quot;startScreen&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:1,&quot;max&quot;:12,&quot;step&quot;:1,&quot;default&quot;:2,&quot;tsType&quot;:&quot;number&quot;}}">
+class Component extends DCLogic {
+  state = {
+    ready: false, theme: null, viewport: null, lists: [], view: { kind: 'all' }, draft: null, evalSnap: null,
+    builderOpen: false, detailsOpen: false, pickerFor: null, sort: { key: 'name', dir: 1 }, page: 0,
+    cols: { template: true, touch: true, city: true, bday: true, email: false, phone: false },
+    selected: {}, menu: null, dialog: null, toast: null, mScreen: 'editor', scopeQ: '',
+  };
+  nameRef = React.createRef();
+  cache = new Map();
+
+  componentDidMount() {
+    const go = () => this.setState({ ready: true, lists: SL.sampleLists() }, () => this.scenario(Number(this.props.startScreen) || 2));
+    if (window.SL) go(); else this._t = setInterval(() => { if (window.SL) { clearInterval(this._t); go(); } }, 60);
+    this._key = (e) => { if (e.key === 'Escape') { if (this.state.dialog) this.setState({ dialog: null }); else if (this.state.menu) this.setState({ menu: null }); else if (this.state.pickerFor) this.setState({ pickerFor: null }); } };
+    window.addEventListener('keydown', this._key);
+  }
+  componentWillUnmount() { clearInterval(this._t); clearTimeout(this._d); clearTimeout(this._tt); window.removeEventListener('keydown', this._key); }
+  componentDidUpdate(pp) {
+    if (pp.theme !== this.props.theme) this.setState({ theme: null });
+    if (pp.viewport !== this.props.viewport) this.setState({ viewport: null });
+  }
+
+  run(tree, scope) {
+    const key = JSON.stringify([tree, scope]);
+    if (!this.cache.has(key)) { if (this.cache.size > 200) this.cache.clear(); this.cache.set(key, SL.run(tree, scope)); }
+    return this.cache.get(key);
+  }
+  snap(d) { return { tree: d.tree, scope: d.scope }; }
+  listById(id) { return this.state.lists.find((l) => l.id === id); }
+  draftFrom(l) { return { id: l.id, isNew: false, name: l.name, desc: l.desc, icon: l.icon, colour: l.colour, scope: l.scope ? l.scope.slice() : null, tree: SL.clone(l.tree) }; }
+  reset() { return { builderOpen: false, detailsOpen: false, pickerFor: null, page: 0, selected: {}, menu: null, sort: { key: 'name', dir: 1 } }; }
+
+  openList(id, extra) {
+    const l = this.listById(id); if (!l) return;
+    const draft = this.draftFrom(l);
+    const sort = { birthdays: { key: 'bday', dir: 1 }, reconnect: { key: 'touch', dir: -1 } }[id] || { key: 'name', dir: 1 };
+    this.setState(Object.assign(this.reset(), { view: { kind: 'list', id }, draft, evalSnap: this.snap(draft), sort }, extra || {}));
+  }
+  newList(extra, draftPatch) {
+    const draft = Object.assign({ id: 'new', isNew: true, name: '', desc: '', icon: 'star', colour: 'var(--identity-1)', scope: null, tree: SL.G('all', []) }, draftPatch || {});
+    this.setState(Object.assign(this.reset(), { view: { kind: 'new' }, draft, evalSnap: this.snap(draft), builderOpen: true, detailsOpen: true }, extra || {}));
+    setTimeout(() => { const el = this.nameRef.current; if (el && !draft.name) el.focus({ preventScroll: true }); }, 80);
+  }
+  openStart() { this.setState(Object.assign(this.reset(), { view: { kind: 'start' }, draft: null, evalSnap: null })); window.scrollTo({ top: 0 }); }
+  openView(kind, id) { this.setState(Object.assign(this.reset(), { view: { kind, id }, draft: null, evalSnap: null })); }
+
+  isDirty() {
+    const d = this.state.draft; if (!d) return false;
+    if (d.isNew) return !!(d.name || d.desc || d.tree.children.length);
+    const l = this.listById(d.id); if (!l) return false;
+    const a = { name: d.name, desc: d.desc, icon: d.icon, colour: d.colour, scope: d.scope, tree: d.tree };
+    const b = { name: l.name, desc: l.desc, icon: l.icon, colour: l.colour, scope: l.scope, tree: l.tree };
+    return JSON.stringify(a) !== JSON.stringify(b);
+  }
+  guard(fn) {
+    if (!this.isDirty()) { fn(); return; }
+    const d = this.state.draft;
+    this.setState({ menu: null, dialog: {
+      title: d.isNew ? 'Leave without saving this list?' : 'Leave without saving?',
+      text: d.isNew ? 'This smart list has not been saved yet. Its name and conditions will be lost.' : 'Your changes to ' + d.name + ' will be lost. The saved version stays exactly as it was.',
+      cancel: 'Keep editing', ok: 'Discard changes', confirm: () => { this.setState({ dialog: null }); fn(); },
+    } });
+  }
+  debounce() {
+    clearTimeout(this._d);
+    this._d = setTimeout(() => this.setState((s) => ({ evalSnap: s.draft ? this.snap(s.draft) : null, page: 0 })), 450);
+  }
+  patchDraft(p, reEval) { this.setState((s) => ({ draft: Object.assign({}, s.draft, p) })); if (reEval) this.debounce(); }
+
+  blockInfo() {
+    const d = this.state.draft; if (!d) return { blocked: true, reason: '' };
+    const v = SL.validate(d.tree, d.scope);
+    const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+    if (!d.name.trim()) return { blocked: true, reason: 'Give the list a name to save it.', tone: 'muted' };
+    if (d.scope && !d.scope.length) return { blocked: true, reason: 'Choose at least one template, or look at all of them.', tone: 'warn' };
+    if (v.blocking) return { blocked: true, reason: pl(v.blocking, 'condition') + (v.blocking === 1 ? ' needs' : ' need') + ' fixing before you can save.', tone: 'danger' };
+    if (v.incomplete) return { blocked: true, reason: 'Finish or remove ' + pl(v.incomplete, 'unfinished condition') + ' to save.', tone: 'warn' };
+    return { blocked: false, reason: '', tone: 'muted' };
+  }
+  save(after) {
+    const b = this.blockInfo(); const d = this.state.draft;
+    if (b.blocked) { if (!d.name.trim() && this.nameRef.current) this.nameRef.current.focus(); return; }
+    const res = this.run(d.tree, d.scope);
+    const item = { id: d.isNew ? 'l' + Date.now() : d.id, name: d.name.trim(), desc: d.desc, icon: d.icon, colour: d.colour, scope: d.scope, tree: SL.clone(d.tree) };
+    const lists = d.isNew ? this.state.lists.concat([item]) : this.state.lists.map((l) => (l.id === d.id ? item : l));
+    const draft = Object.assign({}, d, { id: item.id, isNew: false, name: item.name });
+    this.setState(Object.assign({ lists, view: { kind: 'list', id: item.id }, draft, detailsOpen: false, pickerFor: null }, after || {}));
+    this.toast(item.name + (d.isNew ? ' created' : ' saved'), res.matches.length + ' contact' + (res.matches.length === 1 ? '' : 's') + ' in it right now. It keeps itself up to date.');
+  }
+  discard() {
+    const d = this.state.draft;
+    if (d.isNew) this.openView('all');
+    else this.openList(d.id, { builderOpen: this.state.builderOpen });
+  }
+  duplicate(id) {
+    const l = this.listById(id);
+    const copy = Object.assign({}, SL.clone(l), { id: 'l' + Date.now(), name: l.name + ' (copy)' });
+    SL.reid(copy.tree);
+    const i = this.state.lists.indexOf(l);
+    const lists = this.state.lists.slice(); lists.splice(i + 1, 0, copy);
+    this.setState({ lists, menu: null }, () => { this.openList(copy.id); this.toast('Duplicated ' + l.name, 'The copy is called ' + copy.name + '. Rename it whenever you like.'); });
+  }
+  askDelete(id) {
+    const l = this.listById(id);
+    const n = this.run(l.tree, l.scope).matches.length;
+    this.setState({ menu: null, dialog: {
+      title: 'Delete ' + l.name + '?',
+      text: 'This removes the smart list only. The ' + n + ' contact' + (n === 1 ? '' : 's') + ' in it stay in your vault, and nothing about them changes.',
+      cancel: 'Cancel', ok: 'Delete smart list',
+      confirm: () => {
+        this.setState((s) => ({ dialog: null, lists: s.lists.filter((x) => x.id !== id) }), () => this.openView('all'));
+        this.toast(l.name + ' deleted', 'Your contacts are untouched.');
+      },
+    } });
+  }
+  editDetails(id, focus) {
+    const go = () => { this.setState({ detailsOpen: true, builderOpen: true, menu: null }); if (focus) setTimeout(() => { const el = this.nameRef.current; if (el) { el.focus({ preventScroll: true }); el.select(); } }, 80); };
+    if (this.state.view.kind === 'list' && this.state.view.id === id) go();
+    else this.guard(() => { this.openList(id); setTimeout(go, 0); });
+  }
+  toast(title, text) {
+    clearTimeout(this._tt);
+    this.setState({ toast: { title, text } });
+    this._tt = setTimeout(() => this.setState({ toast: null }), 4500);
+  }
+
+  scrollToBuilder() { setTimeout(() => { const el = document.getElementById('sl-builder'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 72 }); }, 250); }
+  scenario(n) {
+    window.scrollTo({ top: 0 });
+    if ([4, 5, 7, 8, 9, 10].includes(n)) this.scrollToBuilder();
+    const desk = { viewport: 'desktop' };
+    const L = (id) => this.listById(id);
+    switch (n) {
+      case 1: this.setState(desk); this.openView('all'); break;
+      case 2: this.setState(desk); this.openList('birthdays'); break;
+      case 3: this.setState(desk); this.newList(); break;
+      case 4: { this.setState(desk); const c = SL.C([], null, null); this.newList({ pickerFor: c.id }, { name: 'Close friends to call', tree: SL.G('all', [c]) }); break; }
+      case 5: this.setState(desk); this.openList('birthdays', { builderOpen: true, pickerFor: L('birthdays').tree.children[0].id }); break;
+      case 6: this.setState(desk); this.openList('reconnect', { builderOpen: true }); break;
+      case 7: this.setState(desk); this.openList('pro', { builderOpen: true }); break;
+      case 8: this.setState(desk); this.openList('birthdays', { builderOpen: true }); break;
+      case 9: this.setState(desk); this.openList('school', { builderOpen: true }); break;
+      case 10: this.setState(desk); this.newList({ detailsOpen: true }, { name: 'Friends in Reykjavík', desc: 'For the trip in March.', icon: 'place', colour: 'var(--identity-6)', tree: SL.G('all', [SL.C(['group'], 'belongs', 'Friends'), SL.C(['address'], 'city_is', 'Reykjavík')]) }); break;
+      case 11: this.setState({ viewport: 'mobile' }); this.openList('reconnect', { mScreen: 'editor' }); break;
+      case 12: this.setState({ theme: 'dark', viewport: 'desktop' }); this.openList('montreal', { builderOpen: true }); break;
+      case 13: this.setState(desk); this.openStart(); break;
+    }
+  }
+
+  renderVals() {
+    const s = this.state;
+    const theme = s.theme || this.props.theme || 'light';
+    const viewport = s.viewport || this.props.viewport || 'desktop';
+    const base = { themeClass: theme === 'dark' ? 'dark' : '', isDesktop: viewport === 'desktop', isMobile: viewport === 'mobile' };
+    if (!s.ready) return Object.assign(base, { vaultNav: [], peopleNav: [], groupNav: [], listNav: [], crumbs: [], rows: [], headers: [], scenarios: [], hdr: {} });
+    const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+    const all = SL.contacts;
+    const view = s.view;
+    const d = s.draft;
+    const isList = view.kind === 'list';
+    const isNew = view.kind === 'new';
+    const isStart = view.kind === 'start';
+    const editing = isList || isNew;
+    const closeMenu = () => this.setState({ menu: null });
+    const toggleMenu = (m) => this.setState((st) => ({ menu: st.menu === m ? null : m }));
+
+    const groupCount = (g) => all.filter((c) => c.v.group.includes(g)).length;
+    const favCount = all.filter((c) => c.v.favourite).length;
+    const peopleNav = [
+      { key: 'all', label: 'All contacts', icon: 'people', count: String(all.length) },
+      { key: 'fav', label: 'Favourites', icon: 'star', count: String(favCount) },
+      { key: 'archived', label: 'Archived', icon: 'file', count: '0' },
+    ].map((n) => Object.assign(n, { current: view.kind === n.key ? 'page' : null, go: () => this.guard(() => this.openView(n.key)) }));
+    const groupNav = SL.GROUPS.map((g) => ({ key: g, label: g, count: String(groupCount(g)), current: view.kind === 'group' && view.id === g ? 'page' : null, go: () => this.guard(() => this.openView('group', g)) }));
+    const listNav = s.lists.map((l) => {
+      const r = this.run(l.tree, l.scope);
+      const current = isList && view.id === l.id;
+      const menuOpen = s.menu === 'ctx:' + l.id;
+      return {
+        key: l.id, label: l.name, icon: l.icon, colour: l.colour, current: current ? 'page' : null,
+        count: String(r.matches.length), warn: r.onHold, ok: !r.onHold, countOrWarn: r.onHold ? 'On hold' : String(r.matches.length),
+        bg: current ? 'var(--canvas)' : 'transparent', padR: current || menuOpen ? '32px' : '8px',
+        go: () => { if (!current) this.guard(() => this.openList(l.id)); },
+        mGo: () => this.openList(l.id, { mScreen: 'results' }),
+        ctx: (e) => { e.preventDefault(); toggleMenu('ctx:' + l.id); },
+        menuLabel: 'Options for ' + l.name, menuOpen, menuOpenStr: String(menuOpen), menuOpacity: current || menuOpen ? '1' : '0',
+        toggleMenu: () => toggleMenu('ctx:' + l.id),
+        items: this.menuItems(l.id),
+      };
+    });
+
+    let rowsSrc = all, res = null, pending = false;
+    if (editing && s.evalSnap) {
+      res = this.run(s.evalSnap.tree, s.evalSnap.scope);
+      rowsSrc = res.matches;
+      pending = JSON.stringify(s.evalSnap) !== JSON.stringify(this.snap(d));
+    } else if (view.kind === 'fav') rowsSrc = all.filter((c) => c.v.favourite);
+    else if (view.kind === 'archived') rowsSrc = [];
+    else if (view.kind === 'group') rowsSrc = all.filter((c) => c.v.group.includes(view.id));
+
+    const bdayOf = (c) => c.v.birthday || c.v.dob || c.v.bornOn || null;
+    const sorters = {
+      name: (c) => c.name, template: (c) => c.template, touch: (c) => (c.v.lastInTouch == null ? 1e9 : c.v.lastInTouch),
+      city: (c) => (c.v.address ? c.v.address.city : '\uffff'), bday: (c) => { const n = SL.nextBday(bdayOf(c)); return n == null ? 1e9 : n; },
+      email: (c) => c.v.email || '\uffff', phone: (c) => c.v.phone || '\uffff',
+    };
+    const sk = sorters[s.sort.key];
+    const sorted = rowsSrc.slice().sort((a, b) => { const x = sk(a), y = sk(b); return (x < y ? -1 : x > y ? 1 : 0) * s.sort.dir; });
+    const PS = 12;
+    const pages = Math.max(1, Math.ceil(sorted.length / PS));
+    const page = Math.min(s.page, pages - 1);
+    const pageRows = sorted.slice(page * PS, page * PS + PS);
+
+    const COLS = [
+      { key: 'template', label: 'Template', w: 'minmax(80px,1fr)', text: (c) => c.template },
+      { key: 'touch', label: 'Last in touch', w: 'minmax(90px,1fr)', text: (c) => SL.fmtAgo(c.v.lastInTouch), muted: (c) => c.v.lastInTouch == null },
+      { key: 'city', label: 'City', w: 'minmax(80px,1fr)', text: (c) => (c.v.address ? c.v.address.city : (c.v.address === undefined ? 'Not in template' : 'No address')), muted: (c) => !c.v.address },
+      { key: 'bday', label: 'Birthday', w: 'minmax(110px,1.2fr)', text: (c) => { const b = bdayOf(c); if (!b) return 'Not set'; const n = SL.nextBday(b); return SL.fmtBday(b) + (n === 0 ? ' · today' : n <= 30 ? ' · in ' + pl(n, 'day') : ''); }, muted: (c) => !bdayOf(c) },
+      { key: 'email', label: 'Email', w: 'minmax(160px,1.5fr)', text: (c) => (c.v.email === undefined ? 'Not in template' : c.v.email || 'Empty'), muted: (c) => !c.v.email },
+      { key: 'phone', label: 'Phone', w: 'minmax(110px,1fr)', text: (c) => (c.v.phone === undefined ? 'Not in template' : c.v.phone || 'Empty'), muted: (c) => !c.v.phone },
+    ];
+    const vis = COLS.filter((c) => s.cols[c.key]);
+    const gridCols = ['20px', 'minmax(150px,2fr)'].concat(vis.map((c) => c.w)).join(' ');
+    const mkHeader = (key, label) => {
+      const active = s.sort.key === key;
+      return { key, label, active, weight: active ? '600' : '500', color: active ? 'var(--ink)' : 'var(--muted)', rot: s.sort.dir === 1 ? 'none' : 'rotate(180deg)', ariaSort: active ? (s.sort.dir === 1 ? 'ascending' : 'descending') : 'none',
+        sort: () => this.setState((st) => ({ sort: { key, dir: st.sort.key === key ? -st.sort.dir : 1 }, page: 0 })) };
+    };
+    const headers = [mkHeader('name', 'Name')].concat(vis.map((c) => mkHeader(c.key, c.label)));
+    const rows = pageRows.map((c) => ({
+      key: c.id, name: c.name, fav: c.v.favourite, checked: !!s.selected[c.id], selectLabel: 'Select ' + c.name,
+      bg: s.selected[c.id] ? 'var(--hover)' : 'transparent',
+      toggle: () => this.setState((st) => { const sel = Object.assign({}, st.selected); if (sel[c.id]) delete sel[c.id]; else sel[c.id] = true; return { selected: sel }; }),
+      cells: vis.map((col) => ({ key: col.key, text: col.text(c), color: col.muted && col.muted(c) ? 'var(--muted)' : 'var(--body)' })),
+    }));
+    const selCount = Object.keys(s.selected).length;
+    const allChecked = pageRows.length > 0 && pageRows.every((c) => s.selected[c.id]);
+
+    let countStrong = String(sorted.length), countRest = sorted.length === 1 ? 'person' : 'people', countRestShort = '';
+    let incompleteNote = '', onHold = false, onHoldText = '', isEmptyResult = false, emptyText = '';
+    if (editing && res) {
+      onHold = res.onHold;
+      const noun = d.scope ? (d.scope.length ? d.scope.join(', ') + ' contacts' : 'contacts') : 'contacts';
+      if (res.onHold) {
+        countStrong = ''; countRest = '';
+        onHoldText = pl(res.val.blocking, 'condition') + (res.val.blocking === 1 ? ' no longer works' : ' no longer work') + ', so the list cannot tell who belongs in it. Nothing is skipped quietly: replace or remove ' + (res.val.blocking === 1 ? 'it' : 'them') + ' and the contacts come back.';
+      } else if (res.empty) {
+        countStrong = 'No conditions yet,'; countRest = 'so all ' + res.base + ' ' + noun + ' are shown.'; countRestShort = 'so everybody is shown.';
+      } else {
+        countStrong = String(res.matches.length); countRest = 'of ' + res.base + ' ' + noun + (res.matches.length === 1 ? ' matches' : ' match') + ' your conditions.'; countRestShort = 'of ' + res.base + ' ' + noun + ' match';
+      }
+      if (res.val.incomplete && !res.onHold) incompleteNote = pl(res.val.incomplete, 'unfinished condition') + (res.val.incomplete === 1 ? ' is' : ' are') + ' left out until you complete ' + (res.val.incomplete === 1 ? 'it.' : 'them.');
+      isEmptyResult = !res.onHold && !res.empty && res.matches.length === 0;
+      const top = d.tree.children.length;
+      emptyText = 'None of the ' + res.base + ' ' + noun + ' meet ' + (d.tree.mode === 'all' && top > 1 ? 'all ' + top + ' conditions' : 'these conditions') + '. Loosen a value, remove a condition' + (d.tree.mode === 'all' && top > 1 ? ', or match any condition instead of all of them.' : ', or try another field.');
+    } else if (view.kind === 'archived') { isEmptyResult = true; emptyText = 'Archived people land here. Nobody has been archived in this vault.'; }
+
+    const v = d ? SL.validate(d.tree, d.scope) : null;
+    const savedList = isList ? this.listById(view.id) : null;
+    const savedRun = savedList ? this.run(savedList.tree, savedList.scope) : null;
+    const dirty = this.isDirty();
+    const block = d ? this.blockInfo() : { blocked: true, reason: '' };
+    const hdr = d ? { name: d.name || 'Untitled smart list', desc: d.desc || 'No description.', icon: d.icon, colour: d.colour } : {};
+    const builderOpen = editing && (s.builderOpen || isNew);
+
+    const crumbs = [{ key: 'v', label: 'Family' }, { key: 'p', label: 'People' }];
+    if (isStart) crumbs.push({ key: 's', label: 'Smart lists' }, { key: 'n', label: 'New smart list' });
+    else if (isList || isNew) crumbs.push({ key: 's', label: 'Smart lists' }, { key: 'n', label: isNew ? 'New smart list' : hdr.name });
+    else if (view.kind === 'group') crumbs.push({ key: 'g', label: 'Groups' }, { key: 'n', label: view.id });
+    else crumbs.push({ key: 'n', label: { all: 'All contacts', fav: 'Favourites', archived: 'Archived' }[view.kind] });
+    crumbs.forEach((c, i) => { c.sep = i > 0; c.color = i === crumbs.length - 1 ? 'var(--ink)' : 'var(--muted)'; });
+
+    const peopleChips = [
+      { key: 'all', label: 'Everybody', count: String(all.length) }, { key: 'fav', label: 'Favourites', count: String(favCount) }, { key: 'archived', label: 'Archived', count: '0' },
+    ].map((c) => Object.assign(c, { pressed: String(view.kind === c.key), go: () => this.openView(c.key) }));
+
+    const ICONS = ['star', 'heart', 'gift', 'calendar', 'clock', 'place', 'people', 'organization', 'journal', 'info', 'tag', 'reminder'];
+    const iconOpts = d ? ICONS.map((ic) => ({ key: ic, icon: ic, label: 'Icon: ' + ic, pressed: String(d.icon === ic), color: d.icon === ic ? d.colour : 'var(--body)', bg: d.icon === ic ? 'var(--hover)' : 'transparent', ring: d.icon === ic ? 'inset 0 0 0 1px var(--hairline-strong)' : 'none', pick: () => this.patchDraft({ icon: ic }) })) : [];
+    const colourOpts = d ? [1, 2, 3, 4, 5, 6, 7, 8].map((i) => { const c = 'var(--identity-' + i + ')'; return { key: c, c, label: 'Colour ' + i, pressed: String(d.colour === c), ring: d.colour === c ? '0 0 0 2px var(--ink)' : '0 0 0 1px var(--hairline)', pick: () => this.patchDraft({ colour: c }) }; }) : [];
+    const q = s.scopeQ.trim().toLowerCase();
+    const scopeOpts = d ? SL.TEMPLATES.filter((t) => !q || t.name.toLowerCase().includes(q)).map((t) => ({
+      key: t.name, label: t.name, count: t.count ? pl(t.count, 'contact') : 'No contacts yet', checked: !!(d.scope && d.scope.includes(t.name)),
+      toggle: () => { const sc = d.scope || []; this.patchDraft({ scope: sc.includes(t.name) ? sc.filter((x) => x !== t.name) : sc.concat([t.name]) }, true); },
+    })) : [];
+
+    const summaryParts = d ? d.tree.children.map((ch, i) => ({ key: ch.id, text: SL.describe(ch, false), joiner: i > 0, joinLabel: d.tree.mode === 'all' ? 'and' : 'or' })) : [];
+    const tpl = d && d.scope ? (d.scope.length ? d.scope.join(', ') : 'no') + ' contacts' : '';
+    const builderMeta = v ? pl(v.conds, 'condition') + (v.groups ? ' · ' + pl(v.groups, 'group') : '') + (d.scope ? ' · looks at ' + tpl : '') : '';
+
+    const mRows = (res && !res.onHold ? sorted : []).slice(0, 14).map((c) => ({ key: c.id, name: c.name, sub: [SL.fmtAgo(c.v.lastInTouch).toLowerCase() === 'never' ? 'never in touch' : 'in touch ' + SL.fmtAgo(c.v.lastInTouch).toLowerCase(), c.v.address ? c.v.address.city : null].filter(Boolean).join(' · ') }));
+
+    const SCEN = ['Contacts with smart lists navigation', 'Smart list results', 'Creating a smart list, empty', 'Searchable field picker', 'Fields from several templates', 'Simple “all conditions” query', 'Nested all / any groups', 'Relative date condition', 'Deleted and invalid fields', 'No matching contacts', 'Mobile editor', 'Dark mode', 'New smart list, blank state'];
+
+    return Object.assign(base, {
+      themeIcon: theme === 'dark' ? 'sun' : 'moon',
+      toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      vaultNav: [['Dashboard', 'heart'], ['People', 'people'], ['Tasks', 'tasks'], ['Reminders', 'reminder'], ['Files', 'file'], ['Vault settings', 'vault']].map(([label, icon]) => ({ key: label, label, icon, current: label === 'People' ? 'page' : null, disabled: label === 'People' ? null : 'true' })),
+      peopleNav, groupNav, listNav, closeMenu,
+      newCurrent: isNew || isStart ? 'page' : null,
+      goNew: () => this.guard(() => this.openStart()),
+      isStart, showResults: !isStart,
+      startBlank: () => this.newList(),
+      starters: (this._st || (this._st = SL.sampleLists().filter((l) => l.id !== 'school'))).map((l) => {
+        return { key: l.id, name: l.name, icon: l.icon, colour: l.colour,
+          parts: l.tree.children.map((ch, i) => ({ key: ch.id, text: SL.describe(ch, false), joiner: i > 0, joinLabel: l.tree.mode === 'all' ? 'and' : 'or' })) };
+      }),
+      crumbs,
+      isPeople: !editing && !isStart, isGroup: view.kind === 'group',
+      peopleTitle: view.kind === 'group' ? view.id : 'People',
+      peopleDesc: view.kind === 'group' ? 'Everyone you put in ' + view.id + ' yourself. Smart lists, in the sidebar, fill themselves instead.' : 'Everybody in this vault. Smart lists in the sidebar gather people for you, using conditions you choose.',
+      peopleChips,
+      isListView: isList, isNew, hdr,
+      builderOpenStr: String(builderOpen), builderToggleLabel: builderOpen ? 'Hide conditions' : 'Edit conditions',
+      toggleBuilder: () => this.setState((st) => ({ builderOpen: !st.builderOpen, pickerFor: null })),
+      hdrMenuOpen: s.menu === 'hdr', toggleHdrMenu: () => toggleMenu('hdr'),
+      hdrItems: isList ? this.menuItems(view.id) : [],
+      onHoldBanner: isList && savedRun && savedRun.onHold && !builderOpen,
+      onHoldText,
+      showDetails: editing && (s.detailsOpen || isNew),
+      nameRef: this.nameRef, draftName: d ? d.name : '', draftDesc: d ? d.desc : '',
+      nameInvalid: 'false',
+      onName: (e) => this.patchDraft({ name: e.target.value }), onDesc: (e) => this.patchDraft({ desc: e.target.value }),
+      iconOpts, colourOpts,
+      scopeAll: !!d && !d.scope, scopeSome: !!d && !!d.scope,
+      setScopeAll: () => this.patchDraft({ scope: null }, true),
+      setScopeSome: () => { this.patchDraft({ scope: [] }, true); this.setState({ menu: 'scope' }); },
+      scopeChips: d && d.scope ? d.scope.map((t) => ({ key: t, label: t, removeLabel: 'Stop looking at ' + t, remove: () => this.patchDraft({ scope: d.scope.filter((x) => x !== t) }, true) })) : [],
+      toggleScopeMenu: () => toggleMenu('scope'), scopeMenuOpen: s.menu === 'scope',
+      scopeQ: s.scopeQ, onScopeQ: (e) => this.setState({ scopeQ: e.target.value }), scopeOpts,
+      showBuilder: builderOpen, canCollapse: isList, builderMeta,
+      draftTree: d ? d.tree : null, draftScope: d ? d.scope : null,
+      onTree: (t) => { this.patchDraft({ tree: t }, true); },
+      pickerFor: s.pickerFor, onPickerFor: (id) => this.setState({ pickerFor: id }),
+      showSummary: isList && !builderOpen && summaryParts.length > 0 && !(savedRun && savedRun.onHold),
+      summaryLead: d && d.scope ? 'Among ' + tpl + ', people where' : 'People where',
+      summaryParts,
+      noSelection: selCount === 0, hasSelection: selCount > 0, selectionLabel: pl(selCount, 'contact') + ' selected',
+      clearSel: () => this.setState({ selected: {} }),
+      bulkGroup: () => this.toast('Added to Friends', pl(selCount, 'contact') + ' added to the group.'),
+      bulkTag: () => this.toast('Tag added', 'Needs follow-up is now on ' + pl(selCount, 'contact') + '.'),
+      bulkExport: () => this.toast('Export started', pl(selCount, 'contact') + ' will download as a vCard file.'),
+      countStrong, countRest, countRestShort, pending, incompleteNote,
+      colsOpen: s.menu === 'cols', toggleCols: () => toggleMenu('cols'),
+      colOpts: COLS.map((c) => ({ key: c.key, label: c.label, checked: !!s.cols[c.key], toggle: () => this.setState((st) => ({ cols: Object.assign({}, st.cols, { [c.key]: !st.cols[c.key] }) })) })),
+      showOnHold: onHold, builderClosed: isList && !builderOpen,
+      showEmpty: isEmptyResult, emptyText,
+      canSwitchAny: editing && d.tree.mode === 'all' && d.tree.children.length > 1,
+      switchAny: () => { const t = SL.clone(d.tree); t.mode = 'any'; this.patchDraft({ tree: t }, true); this.setState({ builderOpen: true }); },
+      showTable: !onHold && !isEmptyResult,
+      tableOpacity: pending ? '0.55' : '1',
+      gridCols, headers, rows, allChecked,
+      togglePage: () => this.setState((st) => { const sel = Object.assign({}, st.selected); pageRows.forEach((c) => { if (allChecked) delete sel[c.id]; else sel[c.id] = true; }); return { selected: sel }; }),
+      pageInfo: sorted.length ? 'Showing ' + (page * PS + 1) + '–' + Math.min(sorted.length, page * PS + PS) + ' of ' + sorted.length : '',
+      prevDisabled: page === 0, nextDisabled: page >= pages - 1,
+      prevPage: () => this.setState({ page: Math.max(0, page - 1) }), nextPage: () => this.setState({ page: page + 1 }),
+      showSaveBar: editing && (dirty || isNew),
+      saveTitle: d ? (d.isNew ? 'New smart list, not saved yet' : 'Unsaved changes to ' + (d.name || 'this list')) : '',
+      saveReason: block.reason || (d && !d.isNew ? 'Saving updates the list for everybody who uses this vault.' : ''),
+      saveReasonColor: block.tone === 'danger' ? 'var(--danger)' : block.tone === 'warn' ? 'var(--warning)' : 'var(--muted)',
+      saveBlocked: String(block.blocked), saveLabel: d && d.isNew ? 'Save smart list' : 'Save changes',
+      discardLabel: d && d.isNew ? 'Cancel' : 'Discard changes',
+      save: () => this.save(), discard: () => this.discard(),
+
+      mTabs: [['nav', 'Navigation'], ['results', 'Results'], ['editor', 'Editor']].map(([k, label]) => ({ key: k, label, pressed: String(s.mScreen === k), go: () => { if (k !== 'nav' && !d) this.openList('reconnect', { mScreen: k }); else this.setState({ mScreen: k, pickerFor: null }); } })),
+      mNav: s.mScreen === 'nav' || !d, mResults: s.mScreen === 'results' && !!d, mEditor: s.mScreen === 'editor' && !!d,
+      mRows, mMore: sorted.length > 14 && res && !res.onHold ? 'And ' + (sorted.length - 14) + ' more' : '',
+      mBack: () => this.setState({ mScreen: 'nav' }), mEdit: () => this.setState({ mScreen: 'editor' }),
+      mNew: () => this.newList({ mScreen: 'editor' }),
+      mClose: () => this.guard(() => { if (d && d.isNew) this.openView('all'); else this.openList(d.id, { mScreen: 'results' }); }),
+      mEditorTitle: d && d.isNew ? 'New smart list' : 'Edit smart list',
+      mScopeText: d && d.scope ? 'Looks at ' + tpl : 'Looks at all templates',
+      mSave: () => this.save({ mScreen: 'results' }),
+
+      scenariosOpen: s.menu === 'scen', toggleScenarios: () => toggleMenu('scen'),
+      scenarios: SCEN.map((label, i) => ({ key: String(i), n: String(i + 1), label, go: () => { this.setState({ menu: null, dialog: null }); this.scenario(i + 1); } })),
+      dialog: s.dialog, closeDialog: () => this.setState({ dialog: null }), stop: (e) => e.stopPropagation(),
+      toast: s.toast,
+    });
+  }
+
+  menuItems(id) {
+    return [
+      { key: 'e', label: 'Edit', color: 'var(--ink)', run: () => this.editDetails(id, false) },
+      { key: 'r', label: 'Rename', color: 'var(--ink)', run: () => this.editDetails(id, true) },
+      { key: 'd', label: 'Duplicate', color: 'var(--ink)', run: () => this.duplicate(id) },
+      { key: 'x', label: 'Delete', color: 'var(--danger)', run: () => this.askDelete(id) },
+    ];
+  }
+}
+</script>
+</body>
+</html>

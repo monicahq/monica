@@ -351,6 +351,16 @@ class Vault extends Model
     }
 
     /**
+     * Get the smart lists of the vault, in their order.
+     *
+     * @return HasMany<SmartList, $this>
+     */
+    public function smartLists(): HasMany
+    {
+        return $this->hasMany(SmartList::class)->orderBy('position')->orderBy('id');
+    }
+
+    /**
      * Get the structures a new record starts on here, one per kind of record.
      * They differ from vault to vault, since a work contact and a family
      * contact do not start from the same page.

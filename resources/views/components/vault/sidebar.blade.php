@@ -13,6 +13,7 @@
   @var int $possessionCount
   @var int $knowledgeCount
   @var array{url: string, usesCommandKey: bool, keys: string, label: string} $searchShortcut
+  @var array{lists: list<array{key: string, uuid: string, label: string, icon: string, url: string, colour: string}>, countsUrl: string, countTargets: string, newUrl: string}|null $smartLists
 --}}
 
 @php
@@ -99,5 +100,46 @@
         @endforeach
       </div>
     @endforeach
+
+    @if ($smartLists !== null)
+      <div class="space-y-px">
+        <h2 class="px-2 pt-4 pb-2.5 text-2xs font-medium tracking-caption text-muted-soft uppercase">{{ __('Smart lists') }}</h2>
+
+        @if ($smartLists['lists'] !== [])
+          <span
+            class="hidden"
+            x-data
+            x-init="$ajax(@js($smartLists['countsUrl']), { target: @js($smartLists['countTargets']), focus: false })"
+          ></span>
+        @endif
+
+        @foreach ($smartLists['lists'] as $link)
+          <a
+            href="{{ $link['url'] }}"
+            data-turbo="true"
+            @if ($current === $link['key']) aria-current="page" @endif
+            class="{{ $item }} {{ $current === $link['key'] ? 'bg-canvas font-medium text-ink shadow-nav-active' : 'text-body hover:bg-hover hover:text-ink' }} focus-ring"
+          >
+            <span class="flex shrink-0" style="color: {{ $link['colour'] }}">
+              <x-icon :name="$link['icon']" :size="16" :stroke-width="1.5" />
+            </span>
+
+            <span class="min-w-0 truncate leading-normal">{{ $link['label'] }}</span>
+
+            <span id="smart-list-count-{{ $link['uuid'] }}" class="ms-auto text-xs text-muted"></span>
+          </a>
+        @endforeach
+
+        <a
+          href="{{ $smartLists['newUrl'] }}"
+          data-turbo="true"
+          @if ($current === 'smart-lists-new') aria-current="page" @endif
+          class="{{ $item }} {{ $current === 'smart-lists-new' ? 'bg-canvas font-medium text-ink shadow-nav-active' : 'text-muted hover:bg-hover hover:text-ink' }} focus-ring"
+        >
+          <x-icon name="plus" :size="16" :stroke-width="1.5" />
+          <span class="min-w-0 truncate leading-normal">{{ __('New smart list') }}</span>
+        </a>
+      </div>
+    @endif
   </nav>
 </x-nav-drawer.container>

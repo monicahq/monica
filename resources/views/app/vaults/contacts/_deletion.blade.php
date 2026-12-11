@@ -3,7 +3,10 @@
   SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
-{{-- @var \App\ViewModels\Vaults\ContactDeletionViewModel $viewModel --}}
+{{--
+  @var \App\ViewModels\Vaults\ContactDeletionViewModel $viewModel
+  @var string|null $returnTo
+--}}
 <div id="contact-deletion">
   @if ($viewModel->holdsAnybodyToDelete())
     <x-modal.warning
@@ -18,6 +21,10 @@
       </x-slot:trigger>
 
       <x-slot:fields>
+        @if ($returnTo !== null)
+          <input type="hidden" name="smart_list" value="{{ $returnTo }}" />
+        @endif
+
         @foreach ($viewModel->uuids() as $uuid)
           <input type="hidden" name="contacts[]" value="{{ $uuid }}" />
         @endforeach

@@ -15,6 +15,7 @@ use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\SectionVersion;
+use App\Models\SmartList;
 use App\Models\StructureVersion;
 use App\Models\StructureVersionSection;
 use App\Models\Template;
@@ -89,6 +90,21 @@ class ContactCategoryControllerTest extends TestCase
             ]);
 
         $this->assertSame([$sales->id], $jim->heldCategories(reachesSensitiveFields: true)->pluck('id')->all());
+    }
+
+    #[Test]
+    public function it_returns_to_the_smart_list_the_change_was_made_from(): void
+    {
+        $sales = $this->category('Sales');
+        $jim = $this->contact('Jim', 'Halpert');
+        $smartList = SmartList::factory()->create(['vault_id' => $this->vault->id]);
+
+        $this->actingAs($this->user)
+            ->put(route('contacts.categories.update', $this->vault), [
+                'contacts' => [['contact' => $jim->uuid, 'categories' => [$sales->id]]],
+                'smart_list' => $smartList->uuid,
+            ])
+            ->assertRedirect(route('smartLists.show', ['vault' => $this->vault, 'smartList' => $smartList]));
     }
 
     #[Test]

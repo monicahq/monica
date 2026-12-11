@@ -12,6 +12,7 @@ namespace App\Http\Controllers\App\Vaults;
 use App\Actions\ChangeContactCategories;
 use App\Http\Controllers\Controller;
 use App\Models\Contact;
+use App\Models\SmartList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Http\RedirectResponse;
@@ -29,6 +30,7 @@ class ContactCategoryController extends Controller
             'contacts.*.categories' => ['nullable', 'array'],
             'contacts.*.categories.*' => ['integer'],
             'restores' => ['nullable', 'boolean'],
+            'smart_list' => ['nullable', 'string', 'uuid'],
         ]);
 
         $uuids = array_values(array_unique(array_column($validated['contacts'], 'contact')));
@@ -64,19 +66,28 @@ class ContactCategoryController extends Controller
 
         if ((bool) ($validated['restores'] ?? false)) {
             return redirect()
-                ->route('contacts.index', $vault)
+                ->to($this->returnUrl($vault, $validated['smart_list'] ?? null))
                 ->with('status', trans_choice('The categories of :count person are back as they were.|The categories of :count people are back as they were.', count($outcome['changed'])));
         }
 
         $chosen = $validated['contacts'][array_key_first($validated['contacts'])]['categories'] ?? [];
 
         return redirect()
-            ->route('contacts.index', $vault)
+            ->to($this->returnUrl($vault, $validated['smart_list'] ?? null))
             ->with('contactCategoryChange', [
                 'category' => $chosen === [] ? null : $items[(int) $chosen[0]]->label,
                 'changed' => count($outcome['changed']),
                 'unchanged' => collect($outcome['unchanged'])->pluck('reason')->all(),
                 'previous' => $outcome['previous'],
             ]);
+    }
+
+    private function returnUrl(Vault $vault, ?string $smartListUuid): string
+    {
+        $smartList = $smartListUuid === null ? null : SmartList::query()->where('vault_id', $vault->id)->where('uuid', $smartListUuid)->first();
+
+        return $smartList === null
+            ? route('contacts.index', $vault)
+            : route('smartLists.show', ['vault' => $vault, 'smartList' => $smartList]);
     }
 }

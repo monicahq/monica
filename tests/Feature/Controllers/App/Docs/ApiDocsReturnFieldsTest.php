@@ -95,6 +95,7 @@ use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\Section;
 use App\Models\SectionVersion;
+use App\Models\SmartList;
 use App\Models\StripeOrder;
 use App\Models\StructureVersion;
 use App\Models\StructureVersionPage;
@@ -2723,6 +2724,85 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('DELETE', "/api/v1/vaults/{$relationship->vault->uuid}/contacts/{$relationship->contactA->uuid}/relationships/{$relationship->uuid}");
             }),
 
+            'smart-lists-index' => $this->asSomebody(function (User $user): TestResponse {
+                $smartList = $this->aSmartList($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists");
+            }),
+
+            'smart-lists-show' => $this->asSomebody(function (User $user): TestResponse {
+                $smartList = $this->aSmartList($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists/{$smartList->uuid}");
+            }),
+
+            'smart-lists-create' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+                return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/smart-lists", [
+                    'name' => 'Finer things club',
+                    'definition' => ['match' => 'all', 'conditions' => [['criterion' => 'favourite', 'operator' => 'is_true']]],
+                ]);
+            }),
+
+            'smart-lists-update' => $this->asSomebody(function (User $user): TestResponse {
+                $smartList = $this->aSmartList($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists/{$smartList->uuid}", ['name' => 'Party planning committee']);
+            }),
+
+            'smart-lists-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $smartList = $this->aSmartList($user);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists/{$smartList->uuid}");
+            }),
+
+            'smart-lists-duplicate' => $this->asSomebody(function (User $user): TestResponse {
+                $smartList = $this->aSmartList($user);
+
+                return $this->json('POST', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists/{$smartList->uuid}/duplicate");
+            }),
+
+            'smart-lists-position-update' => $this->asSomebody(function (User $user): TestResponse {
+                $smartList = $this->aSmartList($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists/{$smartList->uuid}/position", ['position' => 1]);
+            }),
+
+            'smart-lists-view-update' => $this->asSomebody(function (User $user): TestResponse {
+                $smartList = $this->aSmartList($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists/{$smartList->uuid}/view", ['sort' => 'added', 'direction' => 'desc']);
+            }),
+
+            'smart-lists-contacts-index' => $this->asSomebody(function (User $user): TestResponse {
+                $smartList = $this->aSmartList($user);
+                Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $smartList->vault_id, 'first_name' => 'Pam', 'is_favourite' => true]);
+
+                return $this->json('GET', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists/{$smartList->uuid}/contacts");
+            }),
+
+            'smart-lists-count-show' => $this->asSomebody(function (User $user): TestResponse {
+                $smartList = $this->aSmartList($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists/{$smartList->uuid}/count");
+            }),
+
+            'smart-lists-preview-show' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Pam', 'is_favourite' => true]);
+
+                return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/smart-lists/preview", [
+                    'definition' => ['match' => 'all', 'conditions' => [['criterion' => 'favourite', 'operator' => 'is_true']]],
+                ]);
+            }),
+
+            'smart-list-criteria-index' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+                return $this->json('GET', "/api/v1/vaults/{$vault->uuid}/smart-list-criteria");
+            }),
+
             'groups-index' => $this->asSomebody(function (User $user): TestResponse {
                 $group = $this->aGroup($user);
 
@@ -3635,6 +3715,11 @@ class ApiDocsReturnFieldsTest extends TestCase
         ContactRhythm::factory()->create(['contact_id' => $jim->id, 'started_on' => now()->subMonths(4)->toDateString()]);
 
         return $jim->load('rhythm');
+    }
+
+    private function aSmartList(User $user): SmartList
+    {
+        return SmartList::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
     }
 
     private function asSomebody(callable $call): TestResponse

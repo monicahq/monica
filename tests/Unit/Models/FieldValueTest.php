@@ -143,4 +143,31 @@ class FieldValueTest extends TestCase
 
         $this->assertTrue($contact->refresh()->updated_at->isToday());
     }
+
+    #[Test]
+    public function it_keeps_a_lower_case_copy_of_the_text_whatever_the_alphabet(): void
+    {
+        $value = FieldValue::factory()->create(['value_string' => 'Élodie ÇA Δέλτα', 'value_text' => null]);
+
+        $this->assertSame('élodie ça δέλτα', $value->value_folded);
+
+        $value->update(['value_string' => null, 'value_text' => 'Beets, BEARS']);
+
+        $this->assertSame('beets, bears', $value->refresh()->value_folded);
+    }
+
+    #[Test]
+    public function it_keeps_a_lower_case_copy_of_each_part_of_an_address(): void
+    {
+        $value = FieldValue::factory()->create([
+            'value_string' => null,
+            'value_json' => ['street' => '1725 Slough Avenue', 'city' => 'SCRANTON', 'region' => 'Pennsylvania', 'country' => 'US'],
+        ]);
+
+        $this->assertSame(
+            ['street' => '1725 slough avenue', 'city' => 'scranton', 'region' => 'pennsylvania', 'country' => 'us'],
+            $value->refresh()->value_parts_folded,
+        );
+        $this->assertNull($value->value_folded);
+    }
 }

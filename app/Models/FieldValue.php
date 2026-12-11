@@ -53,6 +53,8 @@ use Override;
  * @property CarbonImmutable|null $value_date
  * @property CarbonImmutable|null $value_datetime
  * @property array<array-key, mixed>|null $value_json
+ * @property string|null $value_folded
+ * @property array<string, string>|null $value_parts_folded
  * @property string|null $label_wording
  * @property int|null $value_list_item_id
  * @property array<array-key, mixed>|null $value_list_item_ids
@@ -155,12 +157,50 @@ class FieldValue extends Model
             'value_date' => 'date',
             'value_datetime' => 'datetime',
             'value_json' => 'array',
+            'value_parts_folded' => 'array',
             'value_list_item_ids' => 'array',
             'year_is_unknown' => 'boolean',
             'month_is_unknown' => 'boolean',
             'is_detached' => 'boolean',
             'detached_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Keep a lower case copy of the text and of each address part beside the value. SQLite lowers
+     * the case of unaccented Latin letters only, so a smart list comparing `Élodie` with `élodie`
+     * reads these columns rather than asking the database to lower the case itself.
+     */
+    #[Override]
+    protected static function booted(): void
+    {
+        static::saving(function (self $value): void {
+            $text = $value->value_string ?? $value->value_text;
+
+            $value->value_folded = $text === null ? null : mb_strtolower($text);
+            $value->value_parts_folded = self::foldedParts($value->value_json);
+        });
+    }
+
+    /**
+     * @param  array<array-key, mixed>|null  $parts
+     * @return array<string, string>|null
+     */
+    private static function foldedParts(?array $parts): ?array
+    {
+        if ($parts === null) {
+            return null;
+        }
+
+        $folded = [];
+
+        foreach ($parts as $part => $text) {
+            if (is_string($text)) {
+                $folded[(string) $part] = mb_strtolower($text);
+            }
+        }
+
+        return $folded === [] ? null : $folded;
     }
 
     /**

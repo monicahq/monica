@@ -30,10 +30,13 @@ enum IntegrationOperationEnum: string implements Translatable
         };
     }
 
-    // A POST route whose name does not say what it does: a proof or a test sent to a channel changes no record.
+    // A POST route whose name does not say what it does: a proof or a test sent to a channel changes no record,
+    // and a smart list preview only reads, sent as POST because it carries a definition in its body.
     /** @var array<string, self|null> */
     private const array POST_ROUTES = [
         'api.v1.possessionTypes.import' => self::Create,
+        'api.v1.smartLists.duplicate' => self::Create,
+        'api.v1.smartLists.preview' => self::Read,
         'api.v1.contacts.avatar.update' => self::Update,
         'api.v1.me.photo.update' => self::Update,
         'api.v1.notificationChannels.proof.store' => null,

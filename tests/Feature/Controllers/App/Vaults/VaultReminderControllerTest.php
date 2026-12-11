@@ -67,6 +67,7 @@ class VaultReminderControllerTest extends TestCase
         $this->deadline($this->ruleAbout($user, $vault), 2);
         $user->account->features()->active('marketplace');
         $user->account->features()->active('groups');
+        $user->account->features()->active('smart-lists');
         $user->account->hasFullAccess();
 
         DB::enableQueryLog();
@@ -95,6 +96,7 @@ class VaultReminderControllerTest extends TestCase
         $this->sent($this->ruleAbout($user, $vault), -2);
         $user->account->features()->active('marketplace');
         $user->account->features()->active('groups');
+        $user->account->features()->active('smart-lists');
         $user->account->hasFullAccess();
 
         DB::enableQueryLog();

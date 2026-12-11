@@ -41,6 +41,7 @@ import relationshipForm from './relationship-form';
 import reminderInterval from './reminder-interval';
 import searchShortcut from './search-shortcut';
 import securityRows from './security-rows';
+import smartListBuilder from './smart-list-builder';
 import tagInput from './tag-input';
 import timezonePicker from './timezone-picker';
 
@@ -95,6 +96,7 @@ Alpine.data('relationshipForm', relationshipForm);
 Alpine.data('reminderInterval', reminderInterval);
 Alpine.data('searchShortcut', searchShortcut);
 Alpine.data('securityRows', securityRows);
+Alpine.data('smartListBuilder', smartListBuilder);
 Alpine.data('tagInput', tagInput);
 Alpine.data('timezonePicker', timezonePicker);
 

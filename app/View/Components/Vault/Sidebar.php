@@ -9,12 +9,14 @@ declare(strict_types=1);
 
 namespace App\View\Components\Vault;
 
+use App\Helpers\FlagState;
 use App\Models\EntityType;
 use App\Models\KnowledgeList;
 use App\Models\KnowledgeNote;
 use App\Models\Possession;
 use App\Models\PossessionType;
 use App\Models\ReminderOccurrence;
+use App\Models\SmartList;
 use App\Models\User;
 use App\Models\Vault as VaultModel;
 use Carbon\CarbonImmutable;
@@ -42,6 +44,7 @@ class Sidebar extends Component
             'possessionCount' => $showsThings ? Possession::query()->where('vault_id', $this->vault->id)->count() : 0,
             'knowledgeCount' => $this->vault->shows_knowledge ? KnowledgeNote::query()->where('vault_id', $this->vault->id)->count() + KnowledgeList::query()->where('vault_id', $this->vault->id)->count() : 0,
             'searchShortcut' => $this->searchShortcut(),
+            'smartLists' => $this->vault->shows_people && FlagState::isOn('smart-lists', $this->vault->account) ? $this->smartLists() : null,
         ]);
     }
 
@@ -80,6 +83,33 @@ class Sidebar extends Component
                 'colour' => $type->colour,
             ])
             ->all();
+    }
+
+    /**
+     * The smart lists of the vault, drawn at once; how many people each holds is asked for after
+     * the page has drawn.
+     *
+     * @return array{lists: list<array{key: string, uuid: string, label: string, icon: string, url: string, colour: string}>, countsUrl: string, countTargets: string, newUrl: string}
+     */
+    private function smartLists(): array
+    {
+        $smartLists = $this->vault->smartLists()->get();
+
+        return [
+            'lists' => $smartLists
+                ->map(fn (SmartList $smartList): array => [
+                    'key' => "smart-list-{$smartList->uuid}",
+                    'uuid' => $smartList->uuid,
+                    'label' => $smartList->name,
+                    'icon' => $smartList->icon ?? 'star',
+                    'url' => route('smartLists.show', ['vault' => $this->vault, 'smartList' => $smartList]),
+                    'colour' => $smartList->colour->value,
+                ])
+                ->all(),
+            'countsUrl' => route('smartLists.counts.index', $this->vault),
+            'countTargets' => $smartLists->map(fn (SmartList $smartList): string => "smart-list-count-{$smartList->uuid}")->implode(' '),
+            'newUrl' => route('smartLists.new', $this->vault),
+        ];
     }
 
     private function reminderCount(): int
