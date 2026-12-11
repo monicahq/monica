@@ -115,7 +115,7 @@ $entity = [
         'structure_version_id' => 12,
         'template_name' => 'Basic animal',
         'fields' => [
-            ['field_id' => '381', 'key' => 'species', 'label' => 'Species', 'type' => 'text', 'row' => null, 'value' => 'Goat', 'is_hidden' => false],
+            ['field_id' => '381', 'key' => 'species', 'label' => 'Species', 'type' => 'text', 'row' => null, 'value' => 'Goat', 'is_hidden' => false, 'file' => null],
         ],
         'created_at' => 1758844800,
         'updated_at' => 1758844800,
@@ -144,6 +144,7 @@ $entityAttributes = [
     ['name' => 'fields[].row', 'type' => 'integer', 'description' => 'For a field inside a repeating group, the id of the repetition it belongs to, which is the id an update keeps that repetition by. Null otherwise.'],
     ['name' => 'fields[].value', 'type' => 'string', 'description' => 'The value, written as the page of the record shows it. A file field gives the name of the file. Null when hidden.'],
     ['name' => 'fields[].is_hidden', 'type' => 'boolean', 'description' => 'Whether the value was held back because the field is sensitive and the key does not hold the sensitive-fields scope.'],
+    ['name' => 'fields[].file', 'type' => 'object', 'description' => 'For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a record\'s file answers at with a key. Null for any other field, and when hidden.', 'opaque' => true],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the record was written down, as a count of seconds since 1970.'],
     ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When it last changed, as a count of seconds, or null.'],
 ];
@@ -588,6 +589,7 @@ return [
             'description' => 'Correct the name of a record, the values its template holds and the reminders its dates carry.',
             'body' => [
                 'What you leave out is kept: a name not sent stays as it is, and so does every field not named in fields. A field sent as null is emptied.',
+                'A file, an image or an avatar field takes a file sent as multipart form data under fields[id], or fields[id][n][values][child id] inside a repeating group. Anything else sent for it answers 422 on that field, and so does a file while file upload is unavailable to your account, a file over the size the instance allows, a kind the field does not accept, or one that does not fit in the storage left. PHP reads an uploaded file on a POST and on nothing else, so send an update carrying a file as a POST with a _method field set to PUT: it answers exactly as the PUT does. A file field left out keeps its file, one sent empty loses it, and a new file replaces the one it held.',
                 'The record stays on the template version it was written on. Only the fields of that version can be written, and each value is checked against what its field accepts.',
                 'A name sent empty answers 422 on name. A value refused by its field answers 422 on that field, and a required field emptied answers 422 on fields.',
             ],
@@ -655,6 +657,29 @@ return [
             'pathParams' => $recordPathParams,
             'returns' => 'Nothing at all. A record in another vault, or belonging to somebody else, answers 404.',
             'responseStatus' => 204,
+        ],
+        [
+            'id' => 'entities-files-content-show',
+            'flag' => ['file-upload'],
+            'title' => 'Read the content of a record\'s file',
+            'label' => 'Read the content of a record\'s file',
+            'method' => 'GET',
+            'path' => '/vaults/{vault}/entities/{entity}/files/{file}/content',
+            'examplePath' => '/vaults/schrute-farms/entities/9b1e6c42-7a35-4f08-b2d9-5c8e41a7f031/files/e1c5a8f2-7d49-4b03-a6e8-5f2b9c1d7a40/content',
+            'description' => 'Return a file held by a field of the record, byte for byte.',
+            'body' => [
+                'Files need file upload to be available to your account. Until it is, this endpoint answers 404.',
+                'This endpoint does not answer in JSON. The body is the file, sent with the type and the name it was uploaded with. Images are marked to display in place and every other type is marked as a download. The address of each file is given in fields[].file.content by Get a record.',
+                'The file of a field marked sensitive is sent only to a token carrying the sensitive fields scope, as its value is on the record.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => [
+                ...$recordPathParams,
+                ['name' => 'file', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the file, as fields[].file.id gives it on the record.'],
+            ],
+            'returns' => 'The file. A file no field of this record holds, the file of a sensitive field asked without the scope, a file whose content is no longer stored, a record belonging to somebody else, or one reached through the wrong vault answers 404.',
+            'responseMediaType' => 'application/octet-stream',
+            'responseIsFile' => true,
         ],
     ],
 ];

@@ -28,6 +28,12 @@
       @else
         <span class="text-xs text-pretty text-muted">{{ __('No address, so this was the application itself') }}</span>
       @endif
+
+      @if ($log->integrationCall !== null)
+        <span class="text-xs text-pretty text-muted" aria-hidden="true">·</span>
+
+        <x-link :href="route('settings.integrationCalls.index', ['request' => $log->integrationCall->uuid])" class="text-xs">{{ __('See the request') }}</x-link>
+      @endif
     </p>
   </div>
 </div>

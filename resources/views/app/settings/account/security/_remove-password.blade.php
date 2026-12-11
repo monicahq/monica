@@ -6,6 +6,8 @@
 {{-- @var \App\ViewModels\Settings\Account\Security\SecurityViewModel $viewModel --}}
 @if ($viewModel->usesPasswordlessSignIn())
   <x-form method="post" :action="route('settings.password.create')">
+    <input type="hidden" name="section" value="password">
+
     <x-panel>
       <div class="flex flex-col gap-4.5">
         <x-notice icon="lock" tone="info">{{ __('This account has no password. Whatever you already use, a passkey, an outside provider or a link sent to your email address, is what signs you in.') }}</x-notice>

@@ -1,0 +1,12 @@
+{"at":"2026-11-20T15:13:34.854Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":475,"in_bytes":25,"ms":32}
+{"at":"2026-11-20T15:15:44.555Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":616,"in_bytes":25,"ms":22}
+{"at":"2026-11-20T15:15:48.821Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":616,"in_bytes":21,"ms":23}
+{"at":"2026-11-20T15:17:38.684Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":763,"in_bytes":22,"ms":25}
+{"at":"2026-11-20T15:18:01.510Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":910,"in_bytes":25,"ms":21}
+{"at":"2026-11-20T15:18:05.425Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":910,"in_bytes":22,"ms":22}
+{"at":"2026-11-20T15:19:03.878Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":1070,"in_bytes":23,"ms":21}
+{"at":"2026-11-20T15:19:16.080Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":1218,"in_bytes":25,"ms":22}
+{"at":"2026-11-20T15:19:20.003Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":1218,"in_bytes":26,"ms":22}
+{"at":"2026-11-20T15:24:43.876Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":4218,"in_bytes":27,"ms":21}
+{"at":"2026-11-20T15:50:43.725Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":4218,"in_bytes":25,"ms":13}
+{"at":"2026-11-20T15:50:53.475Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/142-name-template-copy","files":[".spec-context.json"],"bytes":4218,"in_bytes":24,"ms":13}

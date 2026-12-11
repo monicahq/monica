@@ -8,7 +8,7 @@
  * the clipboard a promise keeps the click as the gesture that allowed the copy, which Safari requires;
  * where that is not supported, the text is awaited and copied the ordinary way.
  */
-export default ({ url, copied, failed }) => ({
+const contactMarkdownCopy = ({ url, copied, failed }) => ({
     state: 'idle',
 
     get message() {
@@ -64,3 +64,5 @@ export default ({ url, copied, failed }) => ({
         }
     },
 });
+
+export default contactMarkdownCopy;

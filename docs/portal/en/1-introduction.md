@@ -4,7 +4,7 @@ title: Welcome to the Monica guide
 description: Learn what Monica is, what it holds, and where to start whether you use monicahq.com or an instance of your own.
 slug: introduction
 section: portal
-last_updated: 2026-09-29
+last_updated: 2026-12-04
 ---
 
 # Welcome to the Monica guide
@@ -29,7 +29,7 @@ Everything you record lives in a vault, a compartment you can keep for one part 
 
 ## Where Monica runs
 
-You can use Monica on monicahq.com, or on an instance: a copy of Monica that somebody runs on their own server. This guide applies to both. Where the two differ, the page says so.
+You can use Monica on monicahq.com, or on an instance: a copy of Monica that somebody runs on their own server. This guide applies to both. Where the two differ, the page says so. To run an instance yourself, see @doc(hosting.introduction).
 
 ## Where to go next
 

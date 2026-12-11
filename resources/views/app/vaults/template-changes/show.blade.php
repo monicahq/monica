@@ -22,7 +22,7 @@
 
   <div id="template-change-result" x-merge="update" class="flex max-w-reading flex-col gap-6">
     <div class="flex flex-col gap-2.5">
-      <p id="template-change-status" role="status" class="sr-only">{{ $viewModel->isRunning() ? '' : $viewModel->summary() }}</p>
+      <output id="template-change-status" class="sr-only">{{ $viewModel->isRunning() ? '' : $viewModel->summary() }}</output>
 
       @if ($viewModel->isRunning())
         <p class="text-sm text-ink">{{ $viewModel->progressSentence() }}</p>

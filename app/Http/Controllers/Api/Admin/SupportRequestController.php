@@ -54,7 +54,7 @@ class SupportRequestController extends Controller
     {
         $supportRequest = SupportRequest::query()
             ->where('uuid', $supportRequest)
-            ->with(['user', 'messages.attachments', 'statusChanges', 'activeIssueLinks'])
+            ->with(['user', 'messages.attachments', 'statusChanges', 'activeIssueLinks', 'replyDraft'])
             ->firstOrFail();
 
         return new SupportRequestResource($supportRequest)->response()->setStatusCode(200);

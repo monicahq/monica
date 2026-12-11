@@ -11,13 +11,12 @@ namespace App\Http\Controllers\App\Support;
 
 use App\Http\Controllers\Controller;
 use App\Models\SupportAttachment;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SupportAttachmentController extends Controller
 {
-    public function show(Request $request, SupportAttachment $supportAttachment): StreamedResponse
+    public function show(SupportAttachment $supportAttachment): StreamedResponse
     {
         $disk = Storage::disk($supportAttachment->disk);
 

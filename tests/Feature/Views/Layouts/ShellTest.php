@@ -9,9 +9,12 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Views\Layouts;
 
+use App\Enums\DateFormatEnum;
+use App\Enums\TimeFormatEnum;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -45,5 +48,27 @@ class ShellTest extends TestCase
             ->get(route('settings.invoices.index'))
             ->assertOk()
             ->assertDontSee('aria-label="Free plan usage"', escape: false);
+    }
+
+    #[Test]
+    public function it_hands_the_chosen_date_format_to_the_date_inputs(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create(['locale' => 'en', 'date_format' => DateFormatEnum::MonthFirst]);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        $this->actingAs($user)->put(route('settings.preferences.update'), [
+            'locale' => 'en',
+            'time_format' => TimeFormatEnum::TwentyFourHour->value,
+            'date_format' => DateFormatEnum::YearFirst->value,
+            'uses_readable_addresses' => true,
+        ])->assertRedirect(route('settings.preferences.index'));
+
+        $response = $this->get(route('vaults.show', $vault))
+            ->assertOk()
+            ->assertSee('data-date-example="'.now()->format('Y-m-d').'"', escape: false);
+
+        $this->assertMatchesRegularExpression('/<body\b[^>]*\bdata-date-format="Y-m-d"/', (string) $response->getContent());
     }
 }

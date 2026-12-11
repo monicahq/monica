@@ -30,6 +30,8 @@
         x-show="renaming"
         class="flex flex-wrap items-center justify-end gap-2.5"
       >
+        <input type="hidden" name="section" value="passkeys">
+
         <x-input
           x-ref="name"
           :id="'passkey-name-'.$passkey['id']"

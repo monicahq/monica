@@ -16,6 +16,7 @@ use App\Mcp\Tools\AddSupportNote;
 use App\Mcp\Tools\AddTemplateSection;
 use App\Mcp\Tools\AnswerGroupReminderOccurrence;
 use App\Mcp\Tools\AnswerReminderOccurrence;
+use App\Mcp\Tools\CancelContactRhythmSnooze;
 use App\Mcp\Tools\ChangeAgentFeedbackStatus;
 use App\Mcp\Tools\ChangeContactTemplate;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
@@ -23,6 +24,7 @@ use App\Mcp\Tools\ChangeTemplateOfRecords;
 use App\Mcp\Tools\CreateContact;
 use App\Mcp\Tools\CreateContactRelationship;
 use App\Mcp\Tools\CreateContactReminder;
+use App\Mcp\Tools\CreateContactRhythm;
 use App\Mcp\Tools\CreateEntity;
 use App\Mcp\Tools\CreateEntityType;
 use App\Mcp\Tools\CreateGroup;
@@ -61,6 +63,7 @@ use App\Mcp\Tools\CreateValueListItem;
 use App\Mcp\Tools\DeleteContact;
 use App\Mcp\Tools\DeleteContactRelationship;
 use App\Mcp\Tools\DeleteContactReminder;
+use App\Mcp\Tools\DeleteContactRhythm;
 use App\Mcp\Tools\DeleteContacts;
 use App\Mcp\Tools\DeleteEntity;
 use App\Mcp\Tools\DeleteEntityType;
@@ -97,6 +100,7 @@ use App\Mcp\Tools\DeleteTemplateField;
 use App\Mcp\Tools\DeleteTrashItem;
 use App\Mcp\Tools\DeleteValueList;
 use App\Mcp\Tools\DeleteValueListItem;
+use App\Mcp\Tools\DiscardSupportReplyDraft;
 use App\Mcp\Tools\DuplicateTemplate;
 use App\Mcp\Tools\EmptyTrash;
 use App\Mcp\Tools\ExportPossessionType;
@@ -107,6 +111,7 @@ use App\Mcp\Tools\GetContactMarkdown;
 use App\Mcp\Tools\GetContactPages;
 use App\Mcp\Tools\GetContactRelationship;
 use App\Mcp\Tools\GetContactReminder;
+use App\Mcp\Tools\GetContactRhythm;
 use App\Mcp\Tools\GetEmailSent;
 use App\Mcp\Tools\GetEntity;
 use App\Mcp\Tools\GetEntityType;
@@ -123,6 +128,7 @@ use App\Mcp\Tools\GetLifeEventTypeFields;
 use App\Mcp\Tools\GetLocation;
 use App\Mcp\Tools\GetLog;
 use App\Mcp\Tools\GetMeContact;
+use App\Mcp\Tools\GetNotificationPreferences;
 use App\Mcp\Tools\GetPossession;
 use App\Mcp\Tools\GetPossessionCondition;
 use App\Mcp\Tools\GetPossessionInsuranceRecord;
@@ -165,6 +171,8 @@ use App\Mcp\Tools\ListGroupNotes;
 use App\Mcp\Tools\ListGroupReminderOccurrences;
 use App\Mcp\Tools\ListGroupReminders;
 use App\Mcp\Tools\ListGroups;
+use App\Mcp\Tools\ListKeepInTouch;
+use App\Mcp\Tools\ListKeepInTouchLane;
 use App\Mcp\Tools\ListKnowledge;
 use App\Mcp\Tools\ListLifeEventCategories;
 use App\Mcp\Tools\ListLifeEventCategoryTypes;
@@ -208,9 +216,11 @@ use App\Mcp\Tools\ReplaceLifeEventTypeFields;
 use App\Mcp\Tools\RestoreGroup;
 use App\Mcp\Tools\RestoreLifeEvent;
 use App\Mcp\Tools\RestoreTrashItem;
+use App\Mcp\Tools\SaveSupportReplyDraft;
 use App\Mcp\Tools\SearchKnowledge;
 use App\Mcp\Tools\SearchRecords;
 use App\Mcp\Tools\SendSupportReply;
+use App\Mcp\Tools\SendSupportReplyDraft;
 use App\Mcp\Tools\SetContactCategories;
 use App\Mcp\Tools\SetContactFavourite;
 use App\Mcp\Tools\SetContactListColumns;
@@ -236,6 +246,7 @@ use App\Mcp\Tools\SetTemplatePosition;
 use App\Mcp\Tools\SetTemplateSectionPosition;
 use App\Mcp\Tools\SetValueListItemActivation;
 use App\Mcp\Tools\SetValueListItemPosition;
+use App\Mcp\Tools\SnoozeContactRhythm;
 use App\Mcp\Tools\SolveSupportRequest;
 use App\Mcp\Tools\SubmitFeedback;
 use App\Mcp\Tools\UnlinkSupportIssue;
@@ -243,6 +254,7 @@ use App\Mcp\Tools\UpdateContactName;
 use App\Mcp\Tools\UpdateContactNameRepresentations;
 use App\Mcp\Tools\UpdateContactRelationship;
 use App\Mcp\Tools\UpdateContactReminder;
+use App\Mcp\Tools\UpdateContactRhythm;
 use App\Mcp\Tools\UpdateContactSection;
 use App\Mcp\Tools\UpdateEntity;
 use App\Mcp\Tools\UpdateEntityType;
@@ -259,6 +271,7 @@ use App\Mcp\Tools\UpdateLifeEvent;
 use App\Mcp\Tools\UpdateLifeEventCategory;
 use App\Mcp\Tools\UpdateLifeEventType;
 use App\Mcp\Tools\UpdateLocation;
+use App\Mcp\Tools\UpdateNotificationPreferences;
 use App\Mcp\Tools\UpdatePossession;
 use App\Mcp\Tools\UpdatePossessionCondition;
 use App\Mcp\Tools\UpdatePossessionField;
@@ -368,6 +381,13 @@ There is no pause: delete-contact-reminder is the only way to stop a reminder, a
 list-vault-reminders lists every reminder of a vault whatever its date; list-vault-reminder-occurrences
 lists only the dates falling in a window, 7 days ahead unless asked for more, so an empty answer from it
 never means the vault has no reminders.
+
+A rhythm says how often the user wants to be in touch with a contact. Its next suggested day is Last
+in touch plus the rhythm, or the day the rhythm started when nobody was ever in touch, and only a life
+event the user was at moves Last in touch: record one with create-life-event, never by changing the
+rhythm. A snooze hides a suggestion until a day and changes nothing else. To answer "who should I
+reconnect with", call list-keep-in-touch with its default view. To see everybody of a vault sorted by
+rhythm, including the people nobody chose a rhythm for, call list-keep-in-touch-lane for one lane.
 
 When a tool here fails, is missing or misleads you, tell the administrators of this instance with
 submit-feedback, once per task, paraphrasing what the person asked and leaving names, dates and other
@@ -561,6 +581,16 @@ class MonicaServer extends Server
         ListContactReminderOccurrences::class,
         ListVaultReminderOccurrences::class,
         ListVaultReminders::class,
+        ListKeepInTouch::class,
+        ListKeepInTouchLane::class,
+        GetContactRhythm::class,
+        CreateContactRhythm::class,
+        UpdateContactRhythm::class,
+        DeleteContactRhythm::class,
+        SnoozeContactRhythm::class,
+        CancelContactRhythmSnooze::class,
+        GetNotificationPreferences::class,
+        UpdateNotificationPreferences::class,
         ListContactCategories::class,
         ListCountries::class,
         ListValueLists::class,
@@ -643,6 +673,9 @@ class MonicaServer extends Server
         ListSupportQueue::class,
         GetSupportQueueRequest::class,
         SendSupportReply::class,
+        SaveSupportReplyDraft::class,
+        SendSupportReplyDraft::class,
+        DiscardSupportReplyDraft::class,
         AddSupportNote::class,
         ChangeSupportRequestStatus::class,
         LinkSupportIssue::class,

@@ -45,8 +45,10 @@ use App\Models\ValueListItem;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
@@ -57,6 +59,68 @@ use Tests\TestCase;
 class SetFieldValuesTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_reads_the_values_and_the_items_once_whatever_the_number_of_fields(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $departments = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $sales = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $departments->id, 'label' => 'Sales']);
+        $accounting = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $departments->id, 'label' => 'Accounting']);
+
+        $city = $this->fieldOn($contact, ['key' => 'city']);
+        $street = $this->fieldOn($contact, ['key' => 'street'], beside: $city->sectionVersion);
+        $nickname = $this->fieldOn($contact, ['key' => 'nickname'], beside: $city->sectionVersion);
+        $department = $this->fieldOn($contact, ['key' => 'department', 'type' => FieldTypeEnum::Select, 'value_list_id' => $departments->id], beside: $city->sectionVersion);
+        $teams = $this->fieldOn($contact, ['key' => 'teams', 'type' => FieldTypeEnum::Multiselect, 'value_list_id' => $departments->id], beside: $city->sectionVersion);
+
+        foreach ([$city, $street, $nickname] as $field) {
+            FieldValue::factory()->create([
+                'account_id' => $user->account_id,
+                'vault_id' => $contact->vault_id,
+                'valuable_type' => $contact->getMorphClass(),
+                'valuable_id' => $contact->id,
+                'field_id' => $field->id,
+                'value_string' => 'Stamford',
+            ]);
+        }
+
+        $reads = ['field_values' => 0, 'value_list_items' => 0];
+        DB::listen(function (QueryExecuted $query) use (&$reads): void {
+            $sql = str_replace(['"', '`'], '', $query->sql);
+
+            foreach (array_keys($reads) as $table) {
+                if (str_starts_with($sql, "select * from {$table}")) {
+                    $reads[$table]++;
+                }
+            }
+        });
+
+        $section = $this->sectionOf($city);
+
+        Contact::withoutSyncingToSearch(fn (): int => new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [
+                $city->id => 'Scranton',
+                $street->id => '1725 Slough Avenue',
+                $nickname->id => '',
+                $department->id => $sales->id,
+                $teams->id => [$sales->id, $accounting->id],
+            ],
+        )->execute());
+
+        $this->assertSame(['field_values' => 1, 'value_list_items' => 1], $reads);
+        $this->assertDatabaseHas('field_values', ['field_id' => $city->id, 'value_string' => 'Scranton']);
+        $this->assertDatabaseHas('field_values', ['field_id' => $street->id, 'value_string' => '1725 Slough Avenue']);
+        $this->assertDatabaseMissing('field_values', ['field_id' => $nickname->id]);
+        $this->assertDatabaseHas('field_values', ['field_id' => $department->id, 'value_list_item_id' => $sales->id]);
+        $this->assertSame([$sales->id, $accounting->id], array_map('intval', FieldValue::query()->where('field_id', $teams->id)->sole()->value_list_item_ids));
+    }
 
     #[Test]
     public function it_saves_a_whole_section_at_once(): void
@@ -1585,6 +1649,41 @@ class SetFieldValuesTest extends TestCase
     }
 
     #[Test]
+    public function it_shrinks_a_photo_but_not_a_document(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        config(['monica.photo_max_side_in_pixels' => 500]);
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $photo = $this->fieldOn($contact, ['key' => 'photo', 'type' => FieldTypeEnum::Image]);
+        $scan = $this->fieldOn($contact, ['key' => 'scan', 'type' => FieldTypeEnum::File]);
+        $upload = UploadedFile::fake()->image('desk.jpg', 1500, 1000);
+        $original = (string) file_get_contents($upload->getRealPath());
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($photo),
+            values: [$photo->id => $upload],
+        )->execute();
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($scan),
+            values: [$scan->id => UploadedFile::fake()->createWithContent('desk.jpg', $original)],
+        )->execute();
+
+        $shrunk = File::query()->where('mime_type', 'image/webp')->sole();
+        $kept = File::query()->where('mime_type', 'image/jpeg')->sole();
+
+        $this->assertSame(500, $shrunk->width);
+        $this->assertSame($original, Storage::disk('local')->get($kept->path));
+    }
+
+    #[Test]
     public function it_leaves_a_file_alone_when_nothing_was_uploaded_over_it(): void
     {
         Queue::fake();
@@ -1624,6 +1723,170 @@ class SetFieldValuesTest extends TestCase
         $this->assertDatabaseHas('field_values', ['field_id' => $file->id, 'value_file_id' => $stored->id]);
         $this->assertDatabaseHas('field_values', ['field_id' => $description->id, 'value_string' => 'The lease, signed']);
         $this->assertSame(1, $stored->refresh()->reference_count);
+    }
+
+    #[Test]
+    public function it_keeps_a_file_sent_empty_by_default(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $photo = $this->fieldOn($contact, ['key' => 'photo', 'type' => FieldTypeEnum::File]);
+        $section = $this->sectionOf($photo);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$photo->id => UploadedFile::fake()->create('beets.pdf', 4, 'application/pdf')],
+        )->execute();
+
+        $stored = File::query()->sole();
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$photo->id => null],
+        )->execute();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $photo->id, 'value_file_id' => $stored->id]);
+    }
+
+    #[Test]
+    public function it_removes_a_file_sent_empty_and_keeps_one_left_out_when_asked(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $lease = $this->fieldOn($contact, ['key' => 'lease', 'type' => FieldTypeEnum::File]);
+        $deed = $this->fieldOn($contact, ['key' => 'deed', 'type' => FieldTypeEnum::File], beside: $lease->sectionVersion);
+        $section = $this->sectionOf($lease);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [
+                $lease->id => UploadedFile::fake()->create('lease.pdf', 4, 'application/pdf'),
+                $deed->id => UploadedFile::fake()->create('deed.pdf', 4, 'application/pdf'),
+            ],
+        )->execute();
+
+        $leaseFile = File::query()->where('original_name', 'lease.pdf')->sole();
+        $deedFile = File::query()->where('original_name', 'deed.pdf')->sole();
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$lease->id => null],
+            removesAFileSentEmpty: true,
+        )->execute();
+
+        $this->assertDatabaseMissing('field_values', ['field_id' => $lease->id]);
+        $this->assertSame(0, $leaseFile->refresh()->reference_count);
+        $this->assertDatabaseHas('field_values', ['field_id' => $deed->id, 'value_file_id' => $deedFile->id]);
+    }
+
+    #[Test]
+    public function it_removes_a_file_sent_empty_inside_a_repetition_and_keeps_one_left_out(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $documents = $this->fieldOn($contact, ['key' => 'documents', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true]);
+        $file = $this->childOf($documents, ['key' => 'file', 'type' => FieldTypeEnum::File]);
+        $description = $this->childOf($documents, ['key' => 'description']);
+        $section = $this->sectionOf($documents);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$documents->id => [
+                ['values' => [$file->id => UploadedFile::fake()->create('lease.pdf', 4, 'application/pdf'), $description->id => 'The lease']],
+                ['values' => [$file->id => UploadedFile::fake()->create('deed.pdf', 4, 'application/pdf'), $description->id => 'The deed']],
+            ]],
+        )->execute();
+
+        $leaseRow = FieldValueRow::query()->orderBy('position')->first();
+        $deedRow = FieldValueRow::query()->orderByDesc('position')->first();
+        $deedFile = File::query()->where('original_name', 'deed.pdf')->sole();
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$documents->id => [
+                ['id' => $leaseRow->id, 'values' => [$file->id => null, $description->id => 'The lease']],
+                ['id' => $deedRow->id, 'values' => [$description->id => 'The deed']],
+            ]],
+            removesAFileSentEmpty: true,
+        )->execute();
+
+        $this->assertDatabaseMissing('field_values', ['field_id' => $file->id, 'field_value_row_id' => $leaseRow->id]);
+        $this->assertDatabaseHas('field_values', ['field_id' => $file->id, 'field_value_row_id' => $deedRow->id, 'value_file_id' => $deedFile->id]);
+    }
+
+    #[Test]
+    public function it_refuses_to_empty_a_required_file(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $badge = $this->fieldOn($contact, ['key' => 'badge', 'type' => FieldTypeEnum::Image, 'is_required' => true, 'label' => 'Badge']);
+
+        $this->expectException(FieldIsRequired::class);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($badge),
+            values: [$badge->id => null],
+            removesAFileSentEmpty: true,
+        )->execute();
+    }
+
+    #[Test]
+    public function it_lets_a_required_file_left_out_keep_what_it_holds(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $badge = $this->fieldOn($contact, ['key' => 'badge', 'type' => FieldTypeEnum::File, 'is_required' => true]);
+        $nickname = $this->fieldOn($contact, ['key' => 'nickname'], beside: $badge->sectionVersion);
+        $section = $this->sectionOf($badge);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$badge->id => UploadedFile::fake()->create('badge.pdf', 4, 'application/pdf')],
+        )->execute();
+
+        $stored = File::query()->sole();
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$nickname->id => 'Big Tuna'],
+            removesAFileSentEmpty: true,
+        )->execute();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $badge->id, 'value_file_id' => $stored->id]);
+        $this->assertDatabaseHas('field_values', ['field_id' => $nickname->id, 'value_string' => 'Big Tuna']);
     }
 
     #[Test]

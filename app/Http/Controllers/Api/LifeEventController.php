@@ -35,6 +35,7 @@ use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -113,7 +114,7 @@ class LifeEventController extends Controller
 
         $lifeEventType = $this->lifeEventType($request, $validated['life_event_type']);
         $people = $this->participants($vault, $validated['participants']);
-        $values = $this->values($request, $vault, $lifeEventType->structure?->publishedVersion);
+        $values = $this->values($request, $vault, $lifeEventType->structure?->publishedVersion, keepsTheFilesLeftOut: false);
 
         try {
             $lifeEvent = new CreateLifeEvent(
@@ -129,10 +130,12 @@ class LifeEventController extends Controller
                 participants: array_slice($people, 1),
                 values: $values ?? [],
                 createdFrom: request()->attributes->get('log_source') === LogSourceEnum::Mcp ? LifeEventSourceEnum::Mcp : LifeEventSourceEnum::Api,
-                userWasThere: (bool) ($validated['user_was_there'] ?? true),
+                userWasThere: isset($validated['user_was_there']) ? (bool) $validated['user_was_there'] : null,
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            throw ValidationException::withMessages(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
@@ -165,7 +168,7 @@ class LifeEventController extends Controller
             ? $lifeEvent->structureVersion
             : $lifeEventType->structure?->publishedVersion;
 
-        $values = $this->values($request, $vault, $version);
+        $values = $this->values($request, $vault, $version, keepsTheFilesLeftOut: $version?->id === $lifeEvent->structure_version_id);
 
         $hiddenFieldIds = $this->reachesSensitiveFields($request->user()) ? [] : ($version?->inputFields() ?? new Collection)
             ->filter(fn (Field $field): bool => $field->is_sensitive && ! array_key_exists($field->id, $values ?? []))
@@ -194,9 +197,12 @@ class LifeEventController extends Controller
                 participants: array_slice($people, 1),
                 values: $values,
                 keptFieldIds: $hiddenFieldIds,
+                removesAFileSentEmpty: true,
             )->execute();
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            throw ValidationException::withMessages(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
@@ -304,16 +310,23 @@ class LifeEventController extends Controller
     }
 
     /** @return array<int, mixed>|null */
-    private function values(Request $request, Vault $vault, ?StructureVersion $version): ?array
+    private function values(Request $request, Vault $vault, ?StructureVersion $version, bool $keepsTheFilesLeftOut): ?array
     {
-        if ($request->input('fields') === null) {
+        if ($request->input('fields') === null && $request->file('fields') === null) {
             return null;
         }
 
         $fields = $version?->inputFields() ?? new Collection;
+        $rules = FieldValueRules::for($fields, $vault);
+
+        foreach ($keepsTheFilesLeftOut ? $fields : [] as $field) {
+            if ($field->type->holdsAFile()) {
+                $rules["fields.{$field->id}"] = ['sometimes', ...$rules["fields.{$field->id}"] ?? []];
+            }
+        }
 
         return $request->validate(
-            FieldValueRules::withoutFiles($fields, $vault),
+            $rules,
             [],
             $fields->mapWithKeys(fn (Field $field): array => ["fields.{$field->id}" => mb_strtolower($field->label)])->all(),
         )['fields'] ?? [];

@@ -384,7 +384,7 @@ $contactPagesAttributes = [
     ['name' => 'pages[].sections[].fields[].type', 'type' => 'string', 'description' => 'The kind of field: text, textarea, number, boolean, url, email, phone, select, multiselect, radio, date, recurring_date, duration, relation, file, image, avatar, address, repeater, divider, heading or help.'],
     ['name' => 'pages[].sections[].fields[].is_required', 'type' => 'boolean', 'description' => 'Whether the field has to hold a value.'],
     ['name' => 'pages[].sections[].fields[].is_sensitive', 'type' => 'boolean', 'description' => 'Whether the field is marked sensitive.'],
-    ['name' => 'pages[].sections[].fields[].is_hidden', 'type' => 'boolean', 'description' => 'True when the field is sensitive and the token presented does not carry the sensitive fields scope. Its value, value_label, unlabelled_value, input, choices, address_lines, reminder, record, file and rows are then null.'],
+    ['name' => 'pages[].sections[].fields[].is_hidden', 'type' => 'boolean', 'description' => 'True when the field is sensitive and the token presented does not carry the sensitive fields scope. Its value, value_label, unlabelled_value, input, choices, address_lines, reminder, record, file, rows, offer and reminder_input are then null.'],
     ['name' => 'pages[].sections[].fields[].stores_value', 'type' => 'boolean', 'description' => 'False for a divider, a heading and a help text, which only shape the page: their value, value_label, unlabelled_value, input, choices, address_lines, reminder, record, file and rows are null, and Save a section of a contact ignores them.'],
     ['name' => 'pages[].sections[].fields[].help_text', 'type' => 'string', 'description' => 'The help written for the field on the template, or null. For a help text, the words it shows.'],
     ['name' => 'pages[].sections[].fields[].value', 'type' => 'string', 'description' => 'The value as the contact page shows it, in the formats of the person asking, or null when the field holds nothing.'],
@@ -397,6 +397,54 @@ $contactPagesAttributes = [
     ['name' => 'pages[].sections[].fields[].record', 'type' => 'object', 'description' => 'For a relation, who or what it points to: type (contact or entity), id, name, and for a contact its initials, avatar_colour and is_partial, for an entity the name of its entity_type. The keys that do not apply are null. Null for any other field, and when the relation points to nothing.', 'opaque' => true],
     ['name' => 'pages[].sections[].fields[].file', 'type' => 'object', 'description' => 'For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a contact\'s file answers at with a key. Null otherwise.', 'opaque' => true],
     ['name' => 'pages[].sections[].fields[].rows', 'type' => 'array', 'description' => 'For a repeating field, its rows in the order they are stored, each with its id, its position and fields, the fields of the row shaped like this one. Null for any other field.', 'opaque' => true],
+    ['name' => 'pages[].sections[].fields[].offer', 'type' => 'object', 'description' => 'What Save a section of a contact takes for the field, so its input can be built. items: for a single or multiple choice, the active items of its list in their order, plus a switched off one only when the field holds it, and for an email, a phone or an address with a label list, its labels; each with id (what fields or labels take), label, is_active, and takes_wording, true for the item that takes a wording typed beside it in label_wordings. Empty for any other field. takes_new_choices: true for a multiple choice with a list at the top of a section, which takes new_choices. min and max: for a number, the bounds the save enforces when the field sets them, else null. accepted_mime_types: for a file or an image, the mime types it accepts, image/* for an image that sets none, empty for any other field. max_file_size: for a file or an image, the largest file the instance takes, in bytes. uploads_available: for a file or an image, false while your account cannot upload files. relation: for a relation, {target: contact}, or {target: entity, entity_type} where entity_type gives the id and name of the kind of record it takes, null when it takes any kind. rows_min and rows_max: for a repeating field, the least and most rows it takes, null when it sets none. fields: for a repeating field, the fields of a row in their order, shaped like this one with every value null, so a row can be added when there is none yet; null for any other field. takes_reminder: true for a date or a yearly date at the top of a section, which takes a reminder in reminders. year_may_be_unknown: true for a yearly date, which takes year_is_unknown. Null for a divider, a heading, a help text and an avatar, and when the field is hidden.', 'opaque' => true],
+    ['name' => 'pages[].sections[].fields[].reminder_input', 'type' => 'object', 'description' => 'For a date or a yearly date at the top of a section followed by an active reminder, its settings in the shape the reminders of Save a section of a contact take: cadence (once, weekly, monthly or yearly), interval, time (HH:MM), timezone, and name, null while the reminder carries the name it gets by default. Null otherwise, and when the field is hidden.', 'opaque' => true],
+];
+
+$fieldOffer = [
+    'items' => [],
+    'takes_new_choices' => false,
+    'min' => null,
+    'max' => null,
+    'accepted_mime_types' => [],
+    'max_file_size' => null,
+    'uploads_available' => null,
+    'relation' => null,
+    'rows_min' => null,
+    'rows_max' => null,
+    'takes_reminder' => false,
+    'year_may_be_unknown' => false,
+    'fields' => null,
+];
+
+$phoneNumberOffer = [...$fieldOffer, 'items' => [
+    ['id' => 4, 'label' => 'Mobile', 'is_active' => true, 'takes_wording' => false],
+    ['id' => 5, 'label' => 'Work', 'is_active' => true, 'takes_wording' => false],
+    ['id' => 6, 'label' => 'Other', 'is_active' => true, 'takes_wording' => true],
+]];
+
+$phoneNumberField = [
+    'id' => '120',
+    'key' => 'number',
+    'label' => 'Number',
+    'type' => 'phone',
+    'is_required' => false,
+    'is_sensitive' => false,
+    'is_hidden' => false,
+    'stores_value' => true,
+    'help_text' => null,
+    'value' => null,
+    'value_label' => null,
+    'unlabelled_value' => null,
+    'input' => null,
+    'choices' => null,
+    'address_lines' => null,
+    'reminder' => null,
+    'record' => null,
+    'file' => null,
+    'rows' => null,
+    'offer' => $phoneNumberOffer,
+    'reminder_input' => null,
 ];
 
 $contactPages = [
@@ -436,6 +484,8 @@ $contactPages = [
                                 'record' => null,
                                 'file' => null,
                                 'rows' => null,
+                                'offer' => $fieldOffer,
+                                'reminder_input' => null,
                             ],
                             [
                                 'id' => '121',
@@ -457,6 +507,8 @@ $contactPages = [
                                 'record' => ['type' => 'contact', 'id' => 'b7d2e9c4-3f18-4a6b-9e05-1c8a7f4d2b36', 'name' => 'Jim Halpert', 'initials' => 'JH', 'avatar_colour' => '#3f5fd0', 'is_partial' => false, 'entity_type' => null],
                                 'file' => null,
                                 'rows' => null,
+                                'offer' => [...$fieldOffer, 'relation' => ['target' => 'contact']],
+                                'reminder_input' => null,
                             ],
                             [
                                 'id' => '122',
@@ -485,6 +537,8 @@ $contactPages = [
                                     'content' => $base.'/vaults/'.$vaultId.'/contacts/'.$contactId.'/files/e1c5a8f2-7d49-4b03-a6e8-5f2b9c1d7a40/content',
                                 ],
                                 'rows' => null,
+                                'offer' => [...$fieldOffer, 'accepted_mime_types' => ['application/pdf'], 'max_file_size' => 10485760, 'uploads_available' => true],
+                                'reminder_input' => null,
                             ],
                             [
                                 'id' => '123',
@@ -506,6 +560,8 @@ $contactPages = [
                                 'record' => null,
                                 'file' => null,
                                 'rows' => null,
+                                'offer' => null,
+                                'reminder_input' => null,
                             ],
                             [
                                 'id' => '119',
@@ -551,10 +607,14 @@ $contactPages = [
                                                 'record' => null,
                                                 'file' => null,
                                                 'rows' => null,
+                                                'offer' => $phoneNumberOffer,
+                                                'reminder_input' => null,
                                             ],
                                         ],
                                     ],
                                 ],
+                                'offer' => [...$fieldOffer, 'fields' => [$phoneNumberField]],
+                                'reminder_input' => null,
                             ],
                         ],
                     ],
@@ -727,9 +787,10 @@ return [
             'body' => [
                 'Each field gives its value twice. value is the wording the contact page shows. input is the same value in the shape Save a section of a contact takes, so what you read can be changed and sent back: input.value goes in fields, input.label_id in labels, input.label_wording in label_wordings, and input.year_is_unknown and input.month_is_unknown under the same keys, each keyed by the id of the field. A field left empty is listed with all three null, so you know it can be filled.',
                 'What input.value holds depends on the type of the field. A text, a long text, an url, an email and a phone give a string. A number gives a number, and a duration a number of minutes. A yes or no gives true or false. A date gives YYYY-MM-DD: when year_is_unknown is true, the year is a placeholder and only the day and the month are known. A single choice gives the id of the item picked, and a multiple choice an array of ids. An address gives an object of po_box, extended, street, city, region, postal_code and country, where country is the two letter code, or an empty country and a country_name for a place that is not on the list. A relation gives the id of the contact or the entity it names.',
-                'A repeating field, such as phone numbers, gives its rows in the order they are stored, each with its id and the fields of the row shaped like any other field. Send them back in the same order, each with its id, to keep them as they are. A file, an image or an avatar gives the file it holds in file, and no input, since a file cannot be sent through the API.',
+                'A repeating field, such as phone numbers, gives its rows in the order they are stored, each with its id and the fields of the row shaped like any other field. Send them back in the same order, each with its id, to keep them as they are. A file, an image or an avatar gives the file it holds in file, and no input, since a file is sent as multipart form data, as Save a section of a contact says.',
                 'To draw a field without reading its wording, a field also gives what its type needs: choices for a multiple choice, address_lines for an address, reminder for a date a reminder follows, record for a relation, and for a file its mime_type, size and content, the address Read the content of a contact\'s file answers at. A divider, a heading and a help text are listed in their place with stores_value set to false: they hold no value, and a client that only shows values can skip them.',
-                'Values of fields marked sensitive are withheld unless the token presented carries the sensitive fields scope: the field is listed with is_hidden set to true, and value, input, choices, address_lines, reminder, record, file and rows set to null.',
+                'offer and reminder_input let a client build the inputs of Save a section of a contact without reading the template: offer says what each field takes (its items or labels, its bounds, the files it accepts, what a relation points at, the rows and fields of a repeating field, whether a date takes a reminder), and reminder_input gives the settings of the active reminder that follows a date, to send back in reminders.',
+                'Values of fields marked sensitive are withheld unless the token presented carries the sensitive fields scope: the field is listed with is_hidden set to true, and value, input, choices, address_lines, reminder, record, file, rows, offer and reminder_input set to null.',
                 'Reading the pages is not written to your account log, and it does not count as somebody having consulted the record.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
@@ -1111,7 +1172,8 @@ return [
             'examplePath' => '/vaults/'.$vaultId.'/contacts/'.$contactId.'/sections/31',
             'description' => 'Write every field of one section of a contact\'s page in one call, the way the page saves it.',
             'body' => [
-                'The section is named by its id, and it has to be one the contact\'s template version places. A field left out of fields keeps its value, and a field sent as null is emptied. A file cannot be sent here.',
+                'The section is named by its id, and it has to be one the contact\'s template version places. A field left out of fields keeps its value, and a field sent as null is emptied.',
+                'A file, an image or an avatar field takes a file sent as multipart form data under fields[id], or fields[id][n][values][child id] inside a repeating field. PHP reads an uploaded file on a POST and on nothing else, so send it as a POST with a _method field set to PUT: it answers exactly as the PUT does. A file field left out keeps its file, one sent empty loses it, and a new file replaces the one it held. Anything else sent for it answers 422 on that field, and so does a file while file upload is unavailable to your account, a file over the size the instance allows, a kind the field does not accept, or one that does not fit in the storage left.',
                 'A multiple choice field also takes new_choices, wordings to add to its list as the contact is saved. A wording naming a choice the list holds, whatever its case and the spaces around it, picks that choice rather than adding a second one. Nothing is added unless the whole section is saved.',
                 'A date can carry a reminder, as the box under a date on the page does. A date sent in reminders as an object gets that reminder, or has its reminder changed to it, and the date does not have to be sent again in fields. A date sent as null loses its reminder and keeps its value. A date left out of reminders keeps its reminder as it is, even when its value changes. List the reminders of a contact to read them: a reminder on a date has its source set to field.',
             ],

@@ -25,6 +25,7 @@ use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -38,9 +39,12 @@ class CreateLifeEvent
 
     private StructureVersion $version;
 
+    private bool $wasThere;
+
     /**
      * @param  list<Contact>  $participants  the other people who were there, in the order they were chosen
      * @param  array<int, mixed>  $values  the custom field values, keyed by field id, uploads included
+     * @param  bool|null  $userWasThere  null when nobody said, and then the user was there when their own contact is among the people
      */
     public function __construct(
         private readonly User $user,
@@ -56,14 +60,14 @@ class CreateLifeEvent
         private readonly array $values = [],
         private readonly LifeEventSourceEnum $createdFrom = LifeEventSourceEnum::Contact,
         private readonly ?Group $group = null,
-        private readonly bool $userWasThere = true,
+        private readonly ?bool $userWasThere = null,
     ) {}
 
     public function execute(): LifeEvent
     {
         $this->validate();
 
-        $people = collect([$this->contact, ...$this->participants])->unique('id')->values();
+        $people = $this->people();
 
         DB::transaction(function () use ($people): void {
             $this->create($people->count());
@@ -113,6 +117,12 @@ class CreateLifeEvent
             }
         }
 
+        $this->wasThere = $this->userWasThere ?? collect([$this->contact, ...$this->participants])->contains(fn (Contact $person): bool => $person->is_me);
+
+        if (! $this->wasThere) {
+            $this->user->authorize('recordAbsence', $this->contact);
+        }
+
         if ($this->group instanceof Group && ($this->group->account_id !== $this->user->account_id || $this->group->vault_id !== $this->vault->id)) {
             throw new ModelNotFoundException('This group is in another vault.');
         }
@@ -134,6 +144,21 @@ class CreateLifeEvent
         $this->version = $version;
     }
 
+    /** @return Collection<int, Contact> */
+    private function people(): Collection
+    {
+        $people = collect([$this->contact, ...$this->participants])
+            ->reject(fn (Contact $person): bool => $person->is_me && $person->id !== $this->contact->id);
+
+        $me = Contact::query()->where('vault_id', $this->vault->id)->where('is_me', true)->first();
+
+        if ($this->wasThere && $me instanceof Contact) {
+            $people->push($me);
+        }
+
+        return $people->unique('id')->values();
+    }
+
     private function create(int $participantCount): void
     {
         $this->lifeEvent = LifeEvent::query()->create([
@@ -151,7 +176,7 @@ class CreateLifeEvent
             'created_from' => $this->createdFrom,
             'created_by_user_id' => $this->user->id,
             'participant_count' => $participantCount,
-            'user_was_there' => $this->userWasThere,
+            'user_was_there' => $this->wasThere,
         ]);
     }
 
@@ -167,7 +192,7 @@ class CreateLifeEvent
             ->where(fn (Builder $query): Builder => $query->whereNull('last_life_event_at')->orWhere('last_life_event_at', '<', $day))
             ->update(['last_life_event_at' => $day]);
 
-        if (! $this->userWasThere || ! $this->lifeEventType->updates_last_in_touch || $day->isFuture()) {
+        if (! $this->wasThere || ! $this->lifeEventType->updates_last_in_touch || $day->isFuture()) {
             return;
         }
 

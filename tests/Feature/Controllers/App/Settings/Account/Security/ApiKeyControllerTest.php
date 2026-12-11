@@ -30,7 +30,7 @@ class ApiKeyControllerTest extends TestCase
             'name' => 'Dundie awards bot',
         ]);
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#api-keys');
         $response->assertSessionHas('status');
 
         $this->assertDatabaseHas('personal_access_tokens', [
@@ -96,7 +96,7 @@ class ApiKeyControllerTest extends TestCase
 
         $response = $this->withConfirmedPassword()->actingAs($user)->delete(route('settings.apiKeys.destroy', $apiKey->id));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#api-keys');
         $response->assertSessionHas('status');
 
         $this->assertModelMissing($apiKey);

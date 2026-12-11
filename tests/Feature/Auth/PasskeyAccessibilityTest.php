@@ -32,7 +32,7 @@ class PasskeyAccessibilityTest extends TestCase
         $response = $this->secure()->actingAs(User::factory()->create())
             ->get(route('settings.security.index'));
 
-        $response->assertSee('role="status"', escape: false);
+        $response->assertSee('<output', escape: false);
         $response->assertSee('aria-live="polite"', escape: false);
         $response->assertDontSee('x-show="message"', escape: false);
     }

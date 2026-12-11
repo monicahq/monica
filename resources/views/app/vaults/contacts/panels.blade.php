@@ -15,6 +15,14 @@
   @include('app.vaults.contacts._facts', ['viewModel' => $viewModel])
 @endif
 
+@if (in_array('contact-rhythm-button', $targets, true))
+  @include('app.vaults.contacts._rhythm-button', ['viewModel' => $viewModel])
+@endif
+
+@if (in_array('contact-keep-in-touch', $targets, true))
+  @include('app.vaults.contacts._keep-in-touch', ['viewModel' => $viewModel])
+@endif
+
 @if (in_array('contact-timeline', $targets, true))
   @include('app.vaults.contacts._timeline-section', ['viewModel' => $viewModel])
 @elseif (array_intersect(['contact-timeline-rows', 'contact-timeline-pagination'], $targets) !== [])

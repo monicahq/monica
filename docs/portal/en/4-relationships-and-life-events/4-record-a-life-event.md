@@ -4,7 +4,7 @@ title: Record something that happened
 description: Add something that happened on a date, such as a wedding or a move, and list who took part so it shows on each page.
 slug: record-a-life-event
 section: relationships-and-life-events
-last_updated: 2026-11-29
+last_updated: 2026-12-07
 ---
 
 # Record something that happened
@@ -33,11 +33,15 @@ The panel moves to the details of the marriage, under its type and its category.
 :::step title="Say whether you were there"
 **I was there** starts off, and reads **No, someone told me about it**. Turn it on if you took part: it reads **Yes, I took part in this marriage**. Leave it off for something you only heard about. Say Pam tells you that Jim and Dwight had an argument: you record it with both of them, and leave **I was there** off.
 
-Only a life event you were there for moves **Last in touch** on the pages of the people in it, and only when its type says so. @doc(customise.life-event-types, "Life event types") explains the rule.
+Turned on, it also puts the event on your own page, the contact that represents you. Turned off, the event stays off your page.
+
+Only a life event you were there for moves **Last in touch** on the pages of the people in it, and only when its type says so. @doc(customise.life-event-types, "Life event types") explains the rule. When you keep in touch with somebody, this is also what moves their next suggested moment, as @doc(life-events.keep-in-touch) explains.
+
+On your own page, **I was there** is on and cannot be turned off, since an event about you is one you were at.
 :::
 
 :::step title="Say who was there"
-Under **Who else was there**, Chandler is already listed, because the event is on his page. Choose **Add someone**, search for Monica Geller, and pick her. Add the others the same way. You are not listed here: **I was there** says whether you took part. The event shows on the timeline of everyone listed.
+Under **Who else was there**, Chandler is already listed, because the event is on his page. Choose **Add someone**, search for Monica Geller, and pick her. Add the others the same way. You cannot add yourself here: **I was there** is the one way to say you took part, and when it is on, the timeline names you after everybody else. The event shows on the timeline of everyone listed.
 :::
 
 :::step title="Add the details you want to keep"
@@ -55,7 +59,7 @@ Monica confirms that the marriage is on the timeline of everybody you listed, an
 
 ## Add a life event from the dashboard
 
-The dashboard of a vault has **Add a life event** too. Choose what happened as on a page, then fill in **Who else was there**: nobody is listed yet. Choose **Add someone** for each person. The first person you add is the one the event is recorded for.
+The dashboard of a vault has **Add a life event** too. Choose what happened as on a page, then fill in **Who else was there**: nobody is listed yet. Choose **Add someone** for each person. The first person you add is the one the event is recorded for. To record something that happened to you alone, add nobody and turn **I was there** on: the event is recorded on your own page.
 
 ## Change a life event
 

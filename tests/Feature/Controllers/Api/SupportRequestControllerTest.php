@@ -13,6 +13,7 @@ use App\Models\Administrator;
 use App\Models\SupportAttachment;
 use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -84,6 +85,22 @@ class SupportRequestControllerTest extends TestCase
         $response->assertJsonPath('data.attributes.issue_links.0.attributes.url', 'https://github.com/monicahq/erica/issues/1287');
         $response->assertJsonStructure(['data' => ['attributes' => ['issue_links' => [['type', 'id', 'attributes' => ['reference', 'url', 'linked_at']]]]]]);
         $response->assertJsonMissing(['linked_by' => 'Michael Scott']);
+    }
+
+    #[Test]
+    public function it_shows_nothing_of_the_reply_the_administrators_are_preparing(): void
+    {
+        $user = User::factory()->create();
+        $supportRequest = SupportRequest::factory()->create(['account_id' => $user->account_id]);
+        SupportReplyDraft::factory()->create(['support_request_id' => $supportRequest->id, 'body' => 'Not ready for Pam yet.']);
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('GET', "/api/v1/support-requests/{$supportRequest->uuid}");
+
+        $response->assertOk();
+        $response->assertJsonCount(0, 'data.attributes.messages');
+        $this->assertStringNotContainsString('Not ready for Pam yet.', $response->getContent());
     }
 
     #[Test]

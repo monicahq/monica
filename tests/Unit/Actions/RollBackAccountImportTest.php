@@ -48,6 +48,7 @@ use App\Models\FieldValue;
 use App\Models\File;
 use App\Models\Group;
 use App\Models\GroupMember;
+use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
 use App\Models\LifeEventType;
 use App\Models\Log;
@@ -203,6 +204,26 @@ class RollBackAccountImportTest extends TestCase
         $this->assertSame(0, Vault::withTrashed()->whereIn('id', $import->created_vault_ids)->count());
         $this->assertSame($before, $this->whatTheAccountHolds($pam));
         $this->assertSame(AccountImportStatusEnum::RolledBack, $import->refresh()->status);
+    }
+
+    #[Test]
+    public function it_erases_the_label_the_integration_activity_kept_of_a_record_it_removes(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        $call = IntegrationCall::factory()->create([
+            'account_id' => $this->michael->account_id,
+            'user_id' => $this->michael->id,
+            'subject_type' => $imported->getMorphClass(),
+            'subject_id' => $imported->id,
+            'subject_label' => 'Jan Levinson',
+        ]);
+        Queue::fake();
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertDatabaseHas('integration_calls', ['id' => $call->id, 'subject_label' => null]);
     }
 
     #[Test]

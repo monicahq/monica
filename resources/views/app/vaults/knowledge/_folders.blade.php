@@ -43,7 +43,7 @@
         </button>
       </x-form>
 
-      <div class="my-1 h-px bg-hairline" role="separator"></div>
+      <hr class="my-1 border-hairline" />
 
       <x-modal.form :title="__('New folder')" :confirm="__('Add the folder')" method="post" :action="$tree->newFolderUrl()">
         <x-slot:trigger>

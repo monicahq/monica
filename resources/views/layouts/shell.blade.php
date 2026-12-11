@@ -6,6 +6,7 @@
 {{--
   @var string|null $title
   @var bool $wide
+  @var bool $fullWidth
   @var \App\Models\Vault|null $searchVault
   @var \App\ViewModels\FullAccessOfferViewModel|null $fullAccessOffer
   @var \Illuminate\View\ComponentSlot $sidebar
@@ -22,7 +23,12 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
   </head>
 
-  <body class="bg-page font-sans text-body antialiased">
+  <body
+    class="bg-page font-sans text-body antialiased"
+    data-date-format="{{ $dateFormat }}"
+    data-date-example="{{ $dateExample }}"
+    data-date-invalid="{{ __('Enter a date such as :example.', ['example' => $dateExample]) }}"
+  >
     <div
       x-data="{ navOpen: false }"
       @class(['grid h-dvh grid-cols-1 grid-rows-1 overflow-hidden print:block print:h-auto print:overflow-visible', 'lg:grid-cols-[248px_minmax(0,1fr)]' => isset($sidebar)])
@@ -89,7 +95,8 @@
           @class([
             'w-full px-4 pt-6 sm:px-6 sm:pt-7 print:max-w-none print:p-0',
             'mx-auto max-w-240 space-y-8' => ! $wide,
-            'mx-auto flex w-full max-w-350 flex-col gap-4' => $wide,
+            'mx-auto flex w-full flex-col gap-4' => $wide,
+            'max-w-350' => $wide && ! $fullWidth,
             'flex-1 pb-8' => isset($footer),
             'pb-6 sm:pb-7' => ! isset($footer) && $wide,
             'pb-14 sm:pb-18' => ! isset($footer) && ! $wide,
@@ -104,7 +111,8 @@
               @class([
                 'mx-auto flex flex-wrap items-center gap-4 px-4 py-3 sm:px-6',
                 'max-w-240' => ! $wide,
-                'w-full max-w-350' => $wide,
+                'w-full' => $wide,
+                'max-w-350' => $wide && ! $fullWidth,
               ])
             >
               {{ $footer }}

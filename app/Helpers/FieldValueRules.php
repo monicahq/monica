@@ -43,21 +43,23 @@ class FieldValueRules
             'fields' => ['nullable', "array:{$topLevelIds}"],
         ];
 
+        $offered = self::itemsOnOffer($fields);
+
         foreach ($fields as $field) {
             if (! $field->type->hasAnInput()) {
                 continue;
             }
 
             if ($field->type->isRepeater()) {
-                $rules = array_merge($rules, self::forRepetitionsOf($field, $vault));
+                $rules = array_merge($rules, self::forRepetitionsOf($field, $offered, $vault));
 
                 continue;
             }
 
-            $rules["fields.{$field->id}"] = self::forOne($field, vault: $vault);
+            $rules["fields.{$field->id}"] = self::forOne($field, $offered, vault: $vault);
 
             if ($field->type === FieldTypeEnum::Multiselect) {
-                $rules["fields.{$field->id}.*"] = self::choiceRule($field);
+                $rules["fields.{$field->id}.*"] = self::choiceRule($field, $offered);
                 $rules["new_choices.{$field->id}"] = ['array'];
                 $rules["new_choices.{$field->id}.*"] = ['nullable', 'string', 'max:255'];
             }
@@ -67,7 +69,7 @@ class FieldValueRules
             }
 
             if (self::offersALabel($field)) {
-                $rules["labels.{$field->id}"] = ['nullable', self::choiceRule($field)];
+                $rules["labels.{$field->id}"] = ['nullable', self::choiceRule($field, $offered)];
                 $rules["label_wordings.{$field->id}"] = ['nullable', 'string', 'max:255'];
             }
         }
@@ -76,33 +78,10 @@ class FieldValueRules
     }
 
     /**
-     * The same rules for a caller that cannot send a file, such as the API or MCP: a file field
-     * refuses any value instead of asking for an upload.
-     *
-     * @param  Collection<int, Field>  $fields
+     * @param  array<int, list<string>>  $offered
      * @return array<string, array<int, mixed>>
      */
-    public static function withoutFiles(Collection $fields, ?Vault $vault = null): array
-    {
-        $rules = self::for($fields, $vault);
-
-        foreach ($fields as $field) {
-            if ($field->type->holdsAFile()) {
-                $rules["fields.{$field->id}"] = ['prohibited'];
-            }
-
-            foreach ($field->type->isRepeater() ? $field->children : [] as $child) {
-                if ($child->type->holdsAFile()) {
-                    $rules["fields.{$field->id}.*.values.{$child->id}"] = ['prohibited'];
-                }
-            }
-        }
-
-        return $rules;
-    }
-
-    /** @return array<string, array<int, mixed>> */
-    private static function forRepetitionsOf(Field $field, ?Vault $vault): array
+    private static function forRepetitionsOf(Field $field, array $offered, ?Vault $vault): array
     {
         $childIds = $field->children
             ->filter(fn (Field $child): bool => $child->type->hasAnInput() && ! $child->type->isRepeater())
@@ -127,10 +106,10 @@ class FieldValueRules
                 continue;
             }
 
-            $rules["fields.{$field->id}.*.values.{$child->id}"] = self::forOne($child, required: false, vault: $vault);
+            $rules["fields.{$field->id}.*.values.{$child->id}"] = self::forOne($child, $offered, required: false, vault: $vault);
 
             if ($child->type === FieldTypeEnum::Multiselect) {
-                $rules["fields.{$field->id}.*.values.{$child->id}.*"] = self::choiceRule($child);
+                $rules["fields.{$field->id}.*.values.{$child->id}.*"] = self::choiceRule($child, $offered);
             }
 
             if ($child->type === FieldTypeEnum::Address) {
@@ -138,7 +117,7 @@ class FieldValueRules
             }
 
             if (self::offersALabel($child)) {
-                $rules["fields.{$field->id}.*.labels.{$child->id}"] = ['nullable', self::choiceRule($child)];
+                $rules["fields.{$field->id}.*.labels.{$child->id}"] = ['nullable', self::choiceRule($child, $offered)];
                 $rules["fields.{$field->id}.*.label_wordings.{$child->id}"] = ['nullable', 'string', 'max:255'];
             }
         }
@@ -146,8 +125,11 @@ class FieldValueRules
         return $rules;
     }
 
-    /** @return array<int, mixed> */
-    private static function forOne(Field $field, ?bool $required = null, ?Vault $vault = null): array
+    /**
+     * @param  array<int, list<string>>  $offered
+     * @return array<int, mixed>
+     */
+    private static function forOne(Field $field, array $offered, ?bool $required = null, ?Vault $vault = null): array
     {
         $required ??= $field->is_required;
 
@@ -166,7 +148,7 @@ class FieldValueRules
             FieldTypeEnum::Duration => ['integer', 'min:1', 'max:'.Duration::LONGEST_IN_MINUTES],
             FieldTypeEnum::Boolean => ['boolean'],
             FieldTypeEnum::Date, FieldTypeEnum::RecurringDate => ['date'],
-            FieldTypeEnum::Select, FieldTypeEnum::Radio => [self::choiceRule($field)],
+            FieldTypeEnum::Select, FieldTypeEnum::Radio => [self::choiceRule($field, $offered)],
             FieldTypeEnum::Multiselect, FieldTypeEnum::Address => ['array'],
             FieldTypeEnum::File, FieldTypeEnum::Image, FieldTypeEnum::Avatar => self::fileRules($field),
             FieldTypeEnum::Relation => self::relationRules($field, $vault),
@@ -204,7 +186,7 @@ class FieldValueRules
         ];
     }
 
-    private static function numberOption(Field $field, string $key): ?string
+    public static function numberOption(Field $field, string $key): ?string
     {
         $value = $field->options[$key] ?? null;
 
@@ -303,10 +285,42 @@ class FieldValueRules
         return $field->type->usesALabelList() && $field->value_list_id !== null;
     }
 
-    private static function choiceRule(Field $field): mixed
+    /**
+     * @param  Collection<int, Field>  $fields
+     * @return array<int, list<string>>
+     */
+    private static function itemsOnOffer(Collection $fields): array
     {
-        return Rule::exists('value_list_items', 'id')
-            ->where('value_list_id', $field->value_list_id)
-            ->where('is_active', true);
+        $valueListIds = $fields
+            ->flatMap(fn (Field $field): array => $field->type->isRepeater() ? [$field, ...$field->children] : [$field])
+            ->pluck('value_list_id')
+            ->filter()
+            ->unique()
+            ->values();
+
+        if ($valueListIds->isEmpty()) {
+            return [];
+        }
+
+        return ValueListItem::query()
+            ->withTrashed()
+            ->whereIn('value_list_id', $valueListIds)
+            ->where('is_active', true)
+            ->get(['id', 'value_list_id'])
+            ->groupBy('value_list_id')
+            ->map(fn (Collection $items): array => $items->map(fn (ValueListItem $item): string => (string) $item->id)->values()->all())
+            ->all();
+    }
+
+    /** @param  array<int, list<string>>  $offered */
+    private static function choiceRule(Field $field, array $offered): Closure
+    {
+        $ids = $offered[$field->value_list_id] ?? [];
+
+        return function (string $attribute, mixed $value, Closure $fail) use ($ids): void {
+            if (! is_scalar($value) || ! in_array((string) $value, $ids, true)) {
+                $fail('validation.exists')->translate();
+            }
+        };
     }
 }

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flow 3b — Keep in touch collapsed</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./ds/monica/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#09090b}a:hover{color:#09090b}
+</style>
+</helmet>
+<div style="width: 1160px; height: 720px; box-sizing: border-box; padding: 40px 48px; background: var(--page); font-family: var(--font-sans); color: var(--ink); display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; gap: 24px; align-items: flex-start">
+    <div style="width: 72px; height: 72px; flex: none; border-radius: 9999px; border: 1px solid var(--hairline); background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; color: var(--body)">LG</div>
+    <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <h1 class="mn-page-title" style="margin: 0">Lorraine del Giacco</h1>
+        <a href="Flow2.dc.html" class="mn-btn mn-btn-secondary mn-btn-small mn-focusable">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"></path><path d="M13.5 2.5v2.5H11"></path></svg>
+          Keep in touch <span style="color: var(--muted); font-weight: 400">every month</span>
+        </a>
+      </div>
+      <div class="mn-sm" style="display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted)">
+        <span>Category <span style="color: var(--ink); font-weight: 600">Not recorded</span></span>
+        <span>Birthday <span style="color: var(--ink); font-weight: 600">Not recorded</span></span>
+        <span>Last in touch <span style="color: var(--ink); font-weight: 600">1 day ago</span></span>
+        <span>Reminders <span style="color: var(--ink); font-weight: 600">none waiting</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="width: 720px; display: flex; flex-direction: column; gap: 20px">
+    <section class="mn-panel">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--body); flex: none"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"></path><path d="M13.5 2.5v2.5H11"></path></svg>
+        <span class="mn-sm" style="flex: 1"><span style="font-weight: 600">Keep in touch</span> <span style="color: var(--muted)">· every month · next suggested 6 January</span></span>
+        <span class="mn-badge mn-badge-info">Next in 4 weeks</span>
+        <a href="Flow3.dc.html" class="mn-btn mn-btn-ghost mn-btn-small mn-focusable" aria-label="Expand" aria-expanded="false" style="width: 32px; padding: 0">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg>
+        </a>
+      </div>
+    </section>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px">
+      <h2 class="mn-section-title" style="margin: 0">Timeline</h2>
+      <button class="mn-btn mn-btn-secondary mn-focusable">Add a life event</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span class="mn-card-title">Journée au spa BALNEA <span style="font-weight: 400; color: var(--muted)">· 6 December</span></span>
+      <span class="mn-sm" style="color: var(--body)">Lorraine et moi avons passé la journée au spa BALNEA. Nous avons mangé sur place et nous nous sommes baignés.</span>
+      <span class="mn-xs" style="color: var(--muted)">With you</span>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

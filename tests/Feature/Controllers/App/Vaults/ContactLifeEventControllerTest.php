@@ -68,6 +68,35 @@ class ContactLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_names_the_user_last_on_the_timeline_when_the_user_was_there(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $dwight = $this->contactOn($vault, 'Dwight');
+        $pam = $this->contactOn($vault, 'Pam');
+
+        foreach ([[$dwight, true], [$pam, false]] as [$participant, $userWasThere]) {
+            new CreateLifeEvent(
+                user: $user,
+                vault: $vault,
+                contact: $jim,
+                lifeEventType: $this->lifeEventTypeAsking($user, 'Lunch'),
+                happenedOn: CarbonImmutable::parse('2026-06-01'),
+                participants: [$participant],
+                userWasThere: $userWasThere,
+            )->execute();
+        }
+
+        $this->actingAs($user)
+            ->get(route('contacts.show', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->assertSeeText('With Dwight and you')
+            ->assertSeeText('With Pam')
+            ->assertDontSeeText('With Pam and you');
+    }
+
+    #[Test]
     public function it_refuses_a_life_event_with_no_date_or_a_duration_of_nothing(): void
     {
         [$user, $vault, $jim] = $this->jim();
@@ -135,6 +164,23 @@ class ContactLifeEventControllerTest extends TestCase
                 'happened_on' => '2026-07-03',
             ])
             ->assertSessionHasErrors(['life_event_type_id']);
+    }
+
+    #[Test]
+    public function it_says_so_when_the_user_says_they_missed_a_life_event_of_their_own(): void
+    {
+        [$user, $vault] = $this->jim();
+        $michael = $this->contactOn($vault, 'Michael');
+        $michael->update(['is_me' => true]);
+
+        $this->actingAs($user)
+            ->post($this->url($vault, $michael), [
+                'life_event_type_id' => $this->lifeEventTypeAsking($user, 'Reflection')->id,
+                'happened_on' => '2026-07-03',
+            ])
+            ->assertSessionHasErrors(['user_was_there' => 'This is the contact that represents you, so you were there.']);
+
+        $this->assertSame(0, LifeEvent::query()->count());
     }
 
     #[Test]

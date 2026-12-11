@@ -15,10 +15,13 @@ import apiChangelog from './api-changelog';
 import confirmPassword from './confirm-password';
 import contactListColumns from './contact-list-columns';
 import contactMarkdownCopy from './contact-markdown-copy';
+import contactRhythmDialog from './contact-rhythm-dialog';
+import keepInTouchBoard from './keep-in-touch-board';
+import keepInTouchStrip from './keep-in-touch-strip';
 import contactNameEditor from './contact-name-editor';
 import contactSelection from './contact-selection';
 import countryPicker from './country-picker';
-import dashboardTabs from './dashboard-tabs';
+import dateWithoutYear from './date-without-year';
 import docsPageActions from './docs-page-actions';
 import fieldReminder from './field-reminder';
 import headerMenu from './header-menu';
@@ -37,8 +40,10 @@ import recordPicker from './record-picker';
 import relationshipForm from './relationship-form';
 import reminderInterval from './reminder-interval';
 import searchShortcut from './search-shortcut';
+import securityRows from './security-rows';
 import tagInput from './tag-input';
 import timezonePicker from './timezone-picker';
+import userDateInput from './user-date-input';
 
 window.Turbo = Turbo;
 
@@ -67,8 +72,11 @@ Alpine.data('contactNameEditor', contactNameEditor);
 Alpine.data('contactSelection', contactSelection);
 Alpine.data('countryPicker', countryPicker);
 Alpine.data('contactListColumns', contactListColumns);
-Alpine.data('dashboardTabs', dashboardTabs);
+Alpine.data('dateWithoutYear', dateWithoutYear);
 Alpine.data('contactMarkdownCopy', contactMarkdownCopy);
+Alpine.data('contactRhythmDialog', contactRhythmDialog);
+Alpine.data('keepInTouchBoard', keepInTouchBoard);
+Alpine.data('keepInTouchStrip', keepInTouchStrip);
 Alpine.data('docsPageActions', docsPageActions);
 Alpine.data('fieldReminder', fieldReminder);
 Alpine.data('headerMenu', headerMenu);
@@ -87,6 +95,7 @@ Alpine.data('recordPicker', recordPicker);
 Alpine.data('relationshipForm', relationshipForm);
 Alpine.data('reminderInterval', reminderInterval);
 Alpine.data('searchShortcut', searchShortcut);
+Alpine.data('securityRows', securityRows);
 Alpine.data('tagInput', tagInput);
 Alpine.data('timezonePicker', timezonePicker);
 
@@ -167,7 +176,7 @@ window.copyText = async (text) => {
         copied = false;
     }
 
-    document.body.removeChild(area);
+    area.remove();
 
     return copied;
 };
@@ -237,4 +246,6 @@ Alpine.store('theme', {
 
 // Started at once rather than on turbo:load, which only fires once every image has loaded. Alpine
 // watches the document, so it also sets up the body a Turbo visit swaps in.
+userDateInput();
+
 Alpine.start();

@@ -42,7 +42,7 @@ class TwoFactorControllerTest extends TestCase
 
         $response = $this->withConfirmedPassword()->actingAs($user)->get(route('settings.twoFactor.new'));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#two-factor');
 
         $user->refresh();
 
@@ -101,7 +101,7 @@ class TwoFactorControllerTest extends TestCase
 
         $response = $this->withConfirmedPassword()->actingAs($user)->delete(route('settings.twoFactor.destroy'));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#two-factor');
         $response->assertSessionHas('status');
 
         $user->refresh();
@@ -148,7 +148,7 @@ class TwoFactorControllerTest extends TestCase
         $response = $this->withConfirmedPassword()->actingAs($user)
             ->post(route('settings.twoFactor.create'), ['code' => $google2fa->getCurrentOtp($secret)]);
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#two-factor');
         $response->assertSessionMissing('recoveryCodes');
     }
 

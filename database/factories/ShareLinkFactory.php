@@ -56,7 +56,7 @@ class ShareLinkFactory extends Factory
 
     public function forVault(?Vault $vault = null): static
     {
-        return $this->state(function (array $attributes) use ($vault): array {
+        return $this->state(function () use ($vault): array {
             $vault ??= Vault::factory()->create();
 
             return [

@@ -11,13 +11,12 @@ namespace App\Http\Controllers\App\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SupportAttachment;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class SupportAttachmentController extends Controller
 {
-    public function show(Request $request, string $supportAttachment): StreamedResponse
+    public function show(string $supportAttachment): StreamedResponse
     {
         $attachment = SupportAttachment::query()->where('uuid', $supportAttachment)->firstOrFail();
         $disk = Storage::disk($attachment->disk);

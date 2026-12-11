@@ -7,7 +7,7 @@
  * worded in the reader's language from wordings the server translated, one per plural category, so
  * nothing here compares a number to one.
  */
-export default (config) => ({
+const contactSelection = (config) => ({
     selected: [],
     category: null,
     list: null,
@@ -127,3 +127,5 @@ export default (config) => ({
         this.$nextTick(() => form.requestSubmit());
     },
 });
+
+export default contactSelection;

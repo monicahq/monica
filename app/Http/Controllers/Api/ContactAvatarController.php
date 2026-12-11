@@ -18,6 +18,7 @@ use App\Models\Contact;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ContactAvatarController extends Controller
@@ -57,7 +58,7 @@ class ContactAvatarController extends Controller
                 contact: $contact,
                 upload: $validated['avatar'],
             )->execute();
-        } catch (NotEnoughStorageLeft $e) {
+        } catch (NotEnoughStorageLeft|InvalidArgumentException $e) {
             throw ValidationException::withMessages(['avatar' => $e->getMessage()]);
         }
 

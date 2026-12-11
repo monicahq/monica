@@ -52,7 +52,7 @@ class CreateLifeEvent extends Tool
             'narrative' => $schema->string()->description('What happened.'),
             'location' => $schema->string()->description('Where it happened.'),
             'duration_in_minutes' => $schema->integer()->description('How long it lasted, in minutes.'),
-            'user_was_there' => $schema->boolean()->description('Whether the person you are working for was there. Without it, they are taken to have been there. A life event counts towards Last in touch only when they were and its type says so.'),
+            'user_was_there' => $schema->boolean()->description('Whether the person you are working for was there. True adds the contact that represents them to the participants, false takes it out. Without it, they were there exactly when that contact is among the participants. A life event recorded for that contact cannot say they were not. A life event counts towards Last in touch only when they were and its type says so.'),
             'fields' => $schema->object()->description('The values of the custom fields, keyed by the field id get-life-event-type-fields gives. A select field takes the id of its choice.'),
         ];
     }

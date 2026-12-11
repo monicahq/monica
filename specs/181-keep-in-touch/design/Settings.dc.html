@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings — Last in touch</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./ds/monica/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#09090b}a:hover{color:#09090b}
+</style>
+</helmet>
+<div style="width: 100%; min-height: 1180px; display: flex; flex-wrap: wrap; background: var(--page); font-family: var(--font-sans); color: var(--ink)">
+
+  <nav aria-label="Settings" class="mn-nav-column" style="flex: 1 1 248px; max-width: 248px; box-sizing: border-box; padding: 16px 8px; gap: 2px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 4px 8px 14px"><img src="/_blob/091f0057cf50f49349ba4b819e9719b1" alt="" style="width: 26px; height: 26px"><span class="mn-card-title">Monica</span></div>
+    <a class="mn-nav-item" href="#" style="border: 1px solid var(--hairline); background: var(--canvas); margin-bottom: 14px">Leave the settings</a>
+    <span class="mn-caption" style="padding: 10px 8px 6px">You</span>
+    <a class="mn-nav-item" href="#">Profile</a>
+    <a class="mn-nav-item" href="#">Security and access</a>
+    <a class="mn-nav-item" href="#">Preferences</a>
+    <a class="mn-nav-item" href="#">Notifications</a>
+    <a class="mn-nav-item" href="#">Logs</a>
+    <a class="mn-nav-item" href="#">Export and import</a>
+    <span class="mn-caption" style="padding: 18px 8px 6px">Contacts and types</span>
+    <a class="mn-nav-item" href="#">Contacts and more</a>
+    <a class="mn-nav-item" href="#" aria-current="page">Last in touch</a>
+    <a class="mn-nav-item" href="#">Templates</a>
+    <a class="mn-nav-item" href="#">Value lists</a>
+    <a class="mn-nav-item" href="#">Relationship types</a>
+    <a class="mn-nav-item" href="#">Life event types</a>
+    <span class="mn-caption" style="padding: 18px 8px 6px">Possessions</span>
+    <a class="mn-nav-item" href="#">Locations</a>
+    <a class="mn-nav-item" href="#">Possession types</a>
+    <span class="mn-caption" style="padding: 18px 8px 6px">Account</span>
+    <a class="mn-nav-item" href="#">Billing</a>
+  </nav>
+
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <div class="mn-bar" style="justify-content: space-between">
+      <a class="mn-btn mn-btn-secondary mn-btn-small" href="#">Back to settings</a>
+      <div style="display: flex; align-items: center; gap: 4px">
+        <a class="mn-bar-link" href="#">What's new</a>
+        <a class="mn-bar-link" href="#">Docs</a>
+        <span style="width: 32px; height: 32px; border-radius: 9999px; background: var(--hover); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--body)">RF</span>
+      </div>
+    </div>
+
+    <main style="width: 100%; max-width: 1240px; margin: 0 auto; box-sizing: border-box; padding: 40px 24px 56px; display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <h1 class="mn-page-title" style="margin: 0">Last in touch</h1>
+        <p class="mn-base" style="margin: 0; color: var(--muted)">When you last saw someone, and how Monica reminds you to reconnect.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+
+        <section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 32px">
+          <div style="display: flex; gap: 14px; align-items: flex-start">
+            <span style="width: 36px; height: 36px; flex: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--identity-6) 12%, var(--page)); color: var(--identity-6)">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.5"></circle><path d="M8 5v3l2 1.5"></path></svg>
+            </span>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <h2 class="mn-section-title" style="margin: 0">What Last in touch means</h2>
+              <p class="mn-base mn-pretty" style="margin: 0; color: var(--body)">It's the date of the most recent life event you shared with someone, one you were actually there for. Keep in touch uses it to suggest when to reconnect, at the rhythm you chose for each person.</p>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 14px; align-items: flex-start">
+            <span style="width: 36px; height: 36px; flex: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--identity-1) 12%, var(--page)); color: var(--identity-1)">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"></rect><path d="M2.5 4.5L8 9l5.5-4.5"></path></svg>
+            </span>
+            <fieldset style="flex: 1; min-width: 0; border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+              <legend class="mn-section-title" style="padding: 0; margin-bottom: 4px">Email digest</legend>
+              <p class="mn-sm" style="margin: 0 0 6px; color: var(--muted)">One email listing the people you might want to reconnect with.</p>
+              <sc-for list="{{ options }}" as="opt" hint-placeholder-count="3">
+                <label class="mn-option-row" style="{{ opt.rowStyle }}">
+                  <input type="radio" name="digest" class="mn-sr" checked="{{ opt.checked }}" onChange="{{ opt.pick }}">
+                  <span class="mn-mark" style="width: 16px; height: 16px; border-radius: 9999px"></span>
+                  <span style="flex: 1; display: flex; flex-direction: column">
+                    <span style="font-weight: 500">{{ opt.label }}</span>
+                    <span class="mn-xs" style="color: var(--muted)">{{ opt.hint }}</span>
+                  </span>
+                  <sc-if value="{{ opt.suggested }}" hint-placeholder-val="{{ false }}"><span class="mn-badge" style="background: color-mix(in srgb, var(--identity-1) 10%, var(--page)); color: var(--identity-1); border-color: color-mix(in srgb, var(--identity-1) 30%, var(--page))">Suggested</span></sc-if>
+                </label>
+              </sc-for>
+            </fieldset>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 12px; padding: 16px 18px; border-radius: 8px; border: 1px solid var(--success-edge); background: var(--success-tint)">
+            <h3 class="mn-card-title" style="margin: 0">What the digest contains</h3>
+            <ul class="mn-sm" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; color: var(--ink-soft)">
+              <li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--success)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3.5 8.5l3 3 6-7"></path></svg>Only people who need attention, in vaults you can access.</li>
+              <li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--success)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3.5 8.5l3 3 6-7"></path></svg>When you were last in touch with each of them.</li>
+              <li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--success)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3.5 8.5l3 3 6-7"></path></svg>A link to the Keep in touch page of each vault.</li>
+              <li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--success)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3.5 8.5l3 3 6-7"></path></svg>No snoozed, archived or deceased contacts.</li>
+              <li style="display: flex; gap: 8px"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--success)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M3.5 8.5l3 3 6-7"></path></svg>Never sent when nobody needs attention.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section aria-label="Email preview" style="flex: 1 1 520px; min-width: 0; box-sizing: border-box; border-radius: 12px; padding: 20px; background: color-mix(in srgb, var(--identity-1) 7%, var(--page)); border: 1px solid color-mix(in srgb, var(--identity-1) 22%, var(--page)); display: flex; flex-direction: column; gap: 16px">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <span style="width: 32px; height: 32px; flex: none; border-radius: 9999px; display: flex; align-items: center; justify-content: center; background: var(--identity-1); color: #fff">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"></path><circle cx="8" cy="8" r="2"></circle></svg>
+            </span>
+            <div style="flex: 1; display: flex; flex-direction: column">
+              <span class="mn-card-title">Preview of your email</span>
+              <span class="mn-xs" style="color: var(--body)">Sample people, to show what you'll get. It updates with your choice.</span>
+            </div>
+            <span class="mn-badge" style="background: var(--identity-1); color: #fff">{{ badge }}</span>
+          </div>
+
+          <sc-if value="{{ isOff }}" hint-placeholder-val="{{ false }}">
+            <div style="border: 1px dashed color-mix(in srgb, var(--identity-1) 35%, var(--page)); border-radius: 10px; background: var(--canvas)">
+              <div class="mn-empty">
+                <div class="mn-empty-mark" style="color: var(--identity-1)"><svg width="24" height="24" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"></rect><path d="M2.5 4.5L8 9l5.5-4.5"></path><path d="M2 14L14 2"></path></svg></div>
+                <span class="mn-card-title">No email will be sent</span>
+                <span class="mn-sm" style="color: var(--muted); max-width: 340px">People who need attention still show on your dashboard and on the Keep in touch page.</span>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isOn }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 10px">
+              <div class="mn-sm" style="display: flex; flex-direction: column; gap: 2px; padding: 0 4px">
+                <span><span style="color: var(--muted)">From</span> Monica · <span style="color: var(--muted)">{{ when }}</span></span>
+                <span style="font-weight: 600">{{ subject }}</span>
+              </div>
+
+              <div style="background: var(--canvas); border: 1px solid var(--hairline); border-radius: 12px; box-shadow: 0 10px 24px -14px rgba(9,9,11,0.25); overflow: hidden">
+                <div style="display: flex; align-items: center; gap: 12px; padding: 18px 28px; border-bottom: 1px solid var(--hairline)">
+                  <img src="/_blob/091f0057cf50f49349ba4b819e9719b1" alt="" style="width: 28px; height: 28px">
+                  <span class="mn-card-title">Monica</span>
+                </div>
+                <div style="padding: 28px; display: flex; flex-direction: column; gap: 16px">
+                  <h2 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em">{{ title }}</h2>
+                  <p class="mn-base" style="margin: 0; color: var(--body)">{{ intro }}</p>
+
+                  <div style="display: flex; flex-direction: column; gap: 8px">
+                    <span class="mn-xs" style="display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink-soft)"><span style="width: 8px; height: 8px; border-radius: 9999px; background: var(--identity-2)"></span>Personal</span>
+                    <div style="display: flex; align-items: center; gap: 12px">
+                      <span style="width: 36px; height: 36px; flex: none; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: color-mix(in srgb, var(--identity-7) 14%, var(--page)); color: var(--identity-7)">CR</span>
+                      <div style="display: flex; flex-direction: column"><span class="mn-row-title">Camille Roy</span><span class="mn-sm" style="color: var(--muted)">Last in touch 3 October · 9 weeks ago</span></div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px">
+                      <span style="width: 36px; height: 36px; flex: none; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: color-mix(in srgb, var(--identity-3) 14%, var(--page)); color: var(--identity-3)">JM</span>
+                      <div style="display: flex; flex-direction: column"><span class="mn-row-title">Julien Martin</span><span class="mn-sm" style="color: var(--muted)">Last in touch 14 August · 4 months ago</span></div>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; flex-direction: column; gap: 8px">
+                    <span class="mn-xs" style="display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--ink-soft)"><span style="width: 8px; height: 8px; border-radius: 9999px; background: var(--identity-5)"></span>Family</span>
+                    <div style="display: flex; align-items: center; gap: 12px">
+                      <span style="width: 36px; height: 36px; flex: none; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; background: color-mix(in srgb, var(--identity-6) 14%, var(--page)); color: var(--identity-6)">ST</span>
+                      <div style="display: flex; flex-direction: column"><span class="mn-row-title">Sophie Tremblay</span><span class="mn-sm" style="color: var(--muted)">Last in touch 2 November · 5 weeks ago</span></div>
+                    </div>
+                  </div>
+
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px">
+                    <a class="mn-btn mn-btn-primary" href="#" style="height: 44px; padding: 0 20px">Open Keep in touch in Personal</a>
+                    <a class="mn-btn mn-btn-secondary" href="#" style="height: 44px; padding: 0 20px">Open in Family</a>
+                  </div>
+
+                  <p class="mn-sm" style="margin: 4px 0 0; color: var(--muted)">{{ footer }} Change this in Settings › Last in touch.</p>
+                  <p class="mn-base" style="margin: 0; color: var(--body); white-space: pre-line">Thanks,
+Monica</p>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { digest: 'weekly' };
+  }
+  renderVals() {
+    const d = this.state.digest;
+    const defs = [
+      { id: 'off', label: 'Disabled', hint: 'No email. Suggestions stay in the app.' },
+      { id: 'daily', label: 'Daily', hint: 'Each morning, only when someone needs attention.' },
+      { id: 'weekly', label: 'Weekly', hint: 'Every Monday morning, one short email.', suggested: true }
+    ];
+    const on = 'border-color: color-mix(in srgb, var(--identity-1) 45%, var(--page)); background: color-mix(in srgb, var(--identity-1) 6%, var(--page))';
+    const copy = {
+      daily: {
+        badge: 'Daily', when: 'Today, 8:00',
+        subject: '3 people you might want to reconnect with today',
+        title: "It's been a while with 3 people",
+        intro: 'Here is who you might want to reconnect with today.',
+        footer: 'You get this email each morning, only when someone needs attention.'
+      },
+      weekly: {
+        badge: 'Weekly', when: 'Monday, 8:00',
+        subject: 'Your week: 3 people you might want to reconnect with',
+        title: 'People you might want to reconnect with this week',
+        intro: "It's been a while with a few people. A message, a coffee or a call is enough.",
+        footer: 'You get this email every Monday, only when someone needs attention.'
+      }
+    };
+    const c = copy[d] || copy.weekly;
+    return {
+      options: defs.map((o) => ({
+        ...o,
+        suggested: !!o.suggested,
+        checked: d === o.id,
+        rowStyle: d === o.id ? on : '',
+        pick: () => this.setState({ digest: o.id })
+      })),
+      isOff: d === 'off',
+      isOn: d !== 'off',
+      badge: d === 'off' ? 'Disabled' : c.badge,
+      when: c.when, subject: c.subject, title: c.title, intro: c.intro, footer: c.footer
+    };
+  }
+}
+</script>
+</body>
+</html>

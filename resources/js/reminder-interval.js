@@ -7,7 +7,7 @@
  * per plural category, with `:n` where the number goes, so the words before and after the input
  * follow the reader's language rather than English order.
  */
-export default (config) => ({
+const reminderInterval = (config) => ({
     interval: config.interval,
 
     parts(cadence) {
@@ -25,3 +25,5 @@ export default (config) => ({
         return { before: before.trim(), after: after.trim() };
     },
 });
+
+export default reminderInterval;

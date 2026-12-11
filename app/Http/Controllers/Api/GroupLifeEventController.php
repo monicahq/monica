@@ -98,11 +98,11 @@ class GroupLifeEventController extends Controller
 
         $values = null;
 
-        if ($request->input('fields') !== null) {
+        if ($request->input('fields') !== null || $request->file('fields') !== null) {
             $fields = $lifeEventType->structure?->publishedVersion?->inputFields() ?? new Collection;
 
             $values = $request->validate(
-                FieldValueRules::withoutFiles($fields, $vault),
+                FieldValueRules::for($fields, $vault),
                 [],
                 $fields->mapWithKeys(fn (Field $field): array => ["fields.{$field->id}" => mb_strtolower($field->label)])->all(),
             )['fields'] ?? [];

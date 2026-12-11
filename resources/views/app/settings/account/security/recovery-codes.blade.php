@@ -8,7 +8,7 @@
   :title="__('Your recovery codes')"
   :user="$viewModel->user()"
   current="security"
-  :back-href="route('settings.security.index')"
+  :back-href="route('settings.security.index').'#two-factor'"
   :back-label="__('Back to security')"
 >
   <x-page-header :title="__('Your recovery codes')" :description="__('Each one signs you in once, if you ever lose your phone or your key. This is the only time they are shown, so put them somewhere safe now.')" />
@@ -31,7 +31,7 @@
             :failure="__('We could not copy them. Select the codes and copy them by hand.')"
           />
 
-          <x-button.secondary size="small" :href="route('settings.security.index')" data-turbo="true">{{ __('I have saved them') }}</x-button.secondary>
+          <x-button.secondary size="small" :href="route('settings.security.index').'#two-factor'" data-turbo="true">{{ __('I have saved them') }}</x-button.secondary>
         </div>
       </div>
     </x-panel>

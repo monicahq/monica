@@ -8,7 +8,7 @@
  * around the words selected if there were any. The shortcut stops at the text, so inside a note it
  * adds a link rather than opening the vault search.
  */
-export default () => ({
+const knowledgeNoteEditor = () => ({
     linking: false,
     start: 0,
     end: 0,
@@ -65,3 +65,5 @@ export default () => ({
         this.askLink();
     },
 });
+
+export default knowledgeNoteEditor;

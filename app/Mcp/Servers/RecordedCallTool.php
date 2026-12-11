@@ -9,12 +9,14 @@ declare(strict_types=1);
 
 namespace App\Mcp\Servers;
 
-use App\Enums\McpCallResultEnum;
-use App\Enums\McpOperationEnum;
+use App\Enums\IntegrationCallResultEnum;
+use App\Enums\IntegrationOperationEnum;
+use App\Enums\IntegrationProtocolEnum;
 use App\Enums\MeasurementEnum;
-use App\Helpers\McpPayload;
+use App\Helpers\IntegrationConnection;
+use App\Helpers\IntegrationPayload;
 use App\Helpers\Measurement;
-use App\Models\McpCall;
+use App\Models\IntegrationCall;
 use App\Models\User;
 use App\Models\Vault;
 use Generator;
@@ -34,16 +36,18 @@ use Laravel\Mcp\Server\ServerContext;
 use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Transport\JsonRpcRequest;
 use Laravel\Mcp\Transport\JsonRpcResponse;
+use RuntimeException;
 use Throwable;
 
 /**
- * The `tools/call` method of the MCP server, recording every call in the MCP history.
+ * The `tools/call` method of the MCP server, recording every call in the integration activity.
  *
  * It does what the package's `CallTool` and `ToolInvoker` do, and keeps the exception a tool raised
  * before the package turns it into plain text, since that text no longer says whether the call was
  * refused, given wrong parameters or broke. The row is written before the tool runs, as
  * interrupted, so a call that never returns can never read as a success. The route only admits an
- * API key or a connected assistant, so every call that reaches here is recorded.
+ * API key or a connected assistant, so every call that reaches here is recorded. Only identifiers
+ * and the names of refused fields are kept, never the arguments or the answer themselves.
  */
 class RecordedCallTool implements Errable, Method
 {
@@ -68,12 +72,11 @@ class RecordedCallTool implements Errable, Method
         if ($tool === null) {
             $message = is_null($name) ? 'Missing [name] parameter.' : "Tool [{$name}] not found.";
 
-            Measurement::count(MeasurementEnum::McpToolCalled, ['tool' => 'unknown', 'outcome' => McpCallResultEnum::InvalidParameters]);
+            Measurement::count(MeasurementEnum::McpToolCalled, ['tool' => 'unknown', 'outcome' => IntegrationCallResultEnum::InvalidParameters]);
 
             $call?->update([
-                'result' => McpCallResultEnum::InvalidParameters,
+                'result' => IntegrationCallResultEnum::InvalidParameters,
                 'error_code' => -32602,
-                'error_message' => $message,
                 'duration_in_milliseconds' => $this->millisecondsSince($startedAt),
             ]);
 
@@ -110,40 +113,47 @@ class RecordedCallTool implements Errable, Method
         );
     }
 
-    private function open(JsonRpcRequest $request, string $name, ?Tool $tool): ?McpCall
+    private function open(JsonRpcRequest $request, string $name, ?Tool $tool): ?IntegrationCall
     {
         $http = request();
         $user = $http->user();
-        $connectionType = $http->attributes->get('mcp_connection_type');
+        $connection = $http->attributes->get('integration_connection');
 
         $http->attributes->remove('mcp_vault');
         $http->attributes->remove('mcp_subject');
 
-        if (! $user instanceof User || $connectionType === null) {
+        if (! $user instanceof User || ! $connection instanceof IntegrationConnection) {
             return null;
         }
 
         $arguments = $request->params['arguments'] ?? [];
-        $parameters = McpPayload::encode(McpPayload::mask(is_array($arguments) ? $arguments : [$arguments], $user->account, $name));
+        $parameters = IntegrationPayload::fromArguments(is_array($arguments) ? $arguments : []);
 
-        return McpCall::query()->create([
+        $call = IntegrationCall::query()->create([
             'account_id' => $user->account_id,
             'user_id' => $user->id,
-            'connection_type' => $connectionType,
-            'connection_id' => $http->attributes->get('mcp_connection_id'),
-            'connection_name' => $http->attributes->get('mcp_connection_name') ?? '',
-            'tool' => $name,
+            'protocol' => IntegrationProtocolEnum::Mcp,
+            'connection_type' => $connection->type,
+            'connection_id' => $connection->id,
+            'connection_name' => $connection->name,
+            'client_id' => $connection->clientId,
+            'client_name' => $connection->clientName,
+            'operation_name' => $name,
             'operation' => $this->operation($tool),
-            'result' => McpCallResultEnum::Interrupted,
+            'result' => IntegrationCallResultEnum::Interrupted,
             'parameters' => $parameters['text'],
             'parameters_truncated' => $parameters['truncated'],
-            'json_rpc_id' => (string) $request->id,
+            'external_request_id' => (string) $request->id,
             'ip_address' => $http->ip(),
             'started_at' => now(),
         ]);
+
+        $http->attributes->set('integration_call', $call);
+
+        return $call;
     }
 
-    private function operation(?Tool $tool): ?McpOperationEnum
+    private function operation(?Tool $tool): ?IntegrationOperationEnum
     {
         if ($tool === null || ! method_exists($tool, 'mirrors')) {
             return null;
@@ -151,14 +161,14 @@ class RecordedCallTool implements Errable, Method
 
         $route = Route::getRoutes()->getByName($tool->mirrors());
 
-        return $route === null ? null : McpOperationEnum::fromHttpMethod(implode('|', $route->methods()));
+        return $route === null ? null : IntegrationOperationEnum::forRoute($route);
     }
 
     /**
      * @param  Generator<JsonRpcResponse>  $messages
      * @return Generator<JsonRpcResponse>
      */
-    private function streamAndClose(string $name, ?McpCall $call, int|float $startedAt, Generator $messages): Generator
+    private function streamAndClose(string $name, ?IntegrationCall $call, int|float $startedAt, Generator $messages): Generator
     {
         $last = null;
 
@@ -173,7 +183,7 @@ class RecordedCallTool implements Errable, Method
         }
     }
 
-    private function close(string $name, ?McpCall $call, int|float $startedAt, JsonRpcResponse $answer): void
+    private function close(string $name, ?IntegrationCall $call, int|float $startedAt, JsonRpcResponse $answer): void
     {
         /** @var array{content?: list<array<string, mixed>>, isError?: bool} $result */
         $result = $answer->content['result'] ?? [];
@@ -185,49 +195,45 @@ class RecordedCallTool implements Errable, Method
             return;
         }
 
-        $response = McpPayload::encode(McpPayload::mask($result, $call->account, $call->tool));
         $vault = request()->attributes->get('mcp_vault');
         $subject = request()->attributes->get('mcp_subject');
         $reachedVault = $vault instanceof Vault && $vault->account_id === $call->account_id ? $vault : null;
         $reachedSubject = $subject instanceof Model ? $subject : null;
         $errorCode = $this->failure instanceof ValidationException ? -32602 : -32603;
 
-        $call->update([
+        $closing = [
             'result' => $this->result($isError),
             'error_code' => $isError ? $errorCode : null,
-            'error_message' => $isError ? $this->errorMessage($result['content'] ?? []) : null,
+            'error_message' => $isError ? IntegrationPayload::refusedFields($this->failure) : null,
             'vault_id' => $reachedVault?->id,
             'vault_name' => $reachedVault?->name,
             'subject_type' => $reachedSubject?->getMorphClass(),
             'subject_id' => $reachedSubject?->getKey(),
             'subject_label' => $reachedSubject === null ? null : $this->label($reachedSubject),
-            'response' => $response['text'],
-            'response_truncated' => $response['truncated'],
             'duration_in_milliseconds' => $this->millisecondsSince($startedAt),
-        ]);
+        ];
+
+        // The database error would carry the bindings, which name the record, to monitoring.
+        try {
+            $call->update($closing);
+        } catch (Throwable) {
+            report(new RuntimeException("Integration call {$call->id} could not be closed."));
+        }
     }
 
-    private function result(bool $isError): McpCallResultEnum
+    private function result(bool $isError): IntegrationCallResultEnum
     {
         if (! $isError) {
-            return McpCallResultEnum::Succeeded;
+            return IntegrationCallResultEnum::Succeeded;
         }
 
         return match (true) {
-            $this->failure === null => McpCallResultEnum::Refused,
-            $this->failure instanceof ValidationException && array_keys($this->failure->errors()) === ['address'] => McpCallResultEnum::Refused,
-            $this->failure instanceof ValidationException => McpCallResultEnum::InvalidParameters,
-            $this->failure instanceof AuthorizationException, $this->failure instanceof AuthenticationException => McpCallResultEnum::Refused,
-            default => McpCallResultEnum::Error,
+            $this->failure === null => IntegrationCallResultEnum::Refused,
+            $this->failure instanceof ValidationException && array_keys($this->failure->errors()) === ['address'] => IntegrationCallResultEnum::Refused,
+            $this->failure instanceof ValidationException => IntegrationCallResultEnum::InvalidParameters,
+            $this->failure instanceof AuthorizationException, $this->failure instanceof AuthenticationException => IntegrationCallResultEnum::Refused,
+            default => IntegrationCallResultEnum::Error,
         };
-    }
-
-    /** @param  list<array<string, mixed>>  $content */
-    private function errorMessage(array $content): ?string
-    {
-        $texts = array_filter(array_map(fn (array $part): mixed => $part['text'] ?? null, $content), is_string(...));
-
-        return $texts === [] ? null : implode("\n", $texts);
     }
 
     private function label(Model $record): ?string

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moving someone between columns</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/monica/styles.css">
+<link rel="stylesheet" href="ds/monica/tokens/colors.css">
+<link rel="stylesheet" href="ds/monica/tokens/typography.css">
+<link rel="stylesheet" href="ds/monica/tokens/shape.css">
+<link rel="stylesheet" href="ds/monica/tokens/motion.css">
+<link rel="stylesheet" href="ds/monica/base.css">
+<link rel="stylesheet" href="ds/monica/components.css">
+<script src="ds/monica/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--page);font-family:var(--font-sans)}
+a{color:var(--ink)}a:hover{color:var(--ink)}
+</style>
+</helmet>
+<div style="width: 1440px; height: 800px; box-sizing: border-box; padding: 40px; display: flex; flex-direction: column; gap: 28px; background: var(--page)">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <h1 class="mn-page-title" style="margin: 0">Moving someone between columns</h1>
+    <p class="mn-base mn-body" style="margin: 0; max-width: 760px">Four moments of the same move: Pam Beesly leaves Every week. A drag and the Move menu reach the same four outcomes.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; flex: 1; min-height: 0">
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div>
+        <h2 class="mn-card-title" style="margin: 0">1. Over a column that accepts</h2>
+        <p class="mn-sm mn-muted" style="margin: 2px 0 0">The column is outlined in ink and says what dropping will do.</p>
+      </div>
+      <section aria-label="Every month" style="display: flex; flex-direction: column; border: 1px solid var(--ink); box-shadow: 0 0 0 1px var(--ink); border-radius: var(--radius-surface); background: var(--card)">
+        <div style="padding: 12px; border-bottom: 1px solid var(--hairline); display: flex; align-items: center">
+          <h3 class="mn-sm mn-ink" style="margin: 0; font-weight: var(--weight-heading)">Every month</h3>
+          <span class="mn-xs mn-muted mn-mono" style="margin-left: auto">3</span>
+        </div>
+        <div style="padding: 8px; display: flex; flex-direction: column; gap: 6px">
+          <div class="mn-xs" style="border: 1px dashed var(--ink); border-radius: var(--radius-control); padding: 10px; color: var(--ink); background: var(--canvas)">Keep in touch with Pam Beesly every month</div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--hairline); border-radius: var(--radius-control); background: var(--canvas)">
+            <div style="flex: none; display: flex"><x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="Oscar Martinez" size="{{n28}}"></x-import></div>
+            <div style="display: flex; flex-direction: column; gap: 4px"><span class="mn-sm mn-ink" style="font-weight: var(--weight-heading)">Oscar Martinez</span><x-import component-from-global-scope="MonicaDesignSystem_775829.Badge" tone="warning">Overdue by 2 weeks</x-import></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div>
+        <h2 class="mn-card-title" style="margin: 0">2. Over Another rhythm</h2>
+        <p class="mn-sm mn-muted" style="margin: 2px 0 0">It refuses the card and says where the number of days is chosen.</p>
+      </div>
+      <section aria-label="Another rhythm" style="display: flex; flex-direction: column; border: 1px dashed var(--hairline-strong); border-radius: var(--radius-surface); background: var(--card)">
+        <div style="padding: 12px; border-bottom: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 3px">
+          <div style="display: flex; align-items: center"><h3 class="mn-sm mn-ink" style="margin: 0; font-weight: var(--weight-heading)">Another rhythm</h3><span class="mn-xs mn-muted mn-mono" style="margin-left: auto">2</span></div>
+          <p class="mn-xs mn-muted" style="margin: 0">A number of days of your own, set on their page.</p>
+        </div>
+        <div style="padding: 8px">
+          <div class="mn-xs" style="border: 1px dashed var(--hairline-strong); border-radius: var(--radius-control); padding: 10px; color: var(--body); background: var(--canvas)">A number of days is chosen on the person’s page. Drop them in another column, or open their page.</div>
+        </div>
+      </section>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div>
+        <h2 class="mn-card-title" style="margin: 0">3. The Move menu</h2>
+        <p class="mn-sm mn-muted" style="margin: 2px 0 0">For a keyboard, a screen reader or a phone. The current column is checked.</p>
+      </div>
+      <div style="position: relative; height: 520px">
+        <div style="display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--hairline); border-radius: var(--radius-control); background: var(--canvas); box-shadow: var(--shadow-panel)">
+          <div style="flex: none; display: flex"><x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="Pam Beesly" size="{{n28}}"></x-import></div>
+          <div style="flex: 1; display: flex; flex-direction: column"><span class="mn-sm mn-ink" style="font-weight: var(--weight-heading)">Pam Beesly</span><span class="mn-xs mn-muted">Last in touch 11 days ago</span></div>
+          <button type="button" aria-label="Move Pam Beesly to another column" aria-expanded="true" style="width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: var(--radius-control); background: var(--hover); color: var(--ink)"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="chevron-down" size="{{n16}}"></x-import></button>
+        </div>
+        <div role="menu" aria-label="Move Pam Beesly to" class="mn-panel" style="position: absolute; top: 56px; right: 0; width: 240px; padding: 4px; box-shadow: var(--shadow-pop)">
+          <p class="mn-caption" style="margin: 0; padding: 6px 10px 4px">Move to</p>
+          <button type="button" role="menuitemradio" aria-checked="false" class="mn-menu-item">Not decided yet</button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="mn-menu-item">Don’t keep in touch</button>
+          <button type="button" role="menuitemradio" aria-checked="true" class="mn-menu-item">Every week</button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="mn-menu-item">Every two weeks</button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="mn-menu-item">Every month</button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="mn-menu-item">Every three months</button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="mn-menu-item">Every six months</button>
+          <button type="button" role="menuitemradio" aria-checked="false" class="mn-menu-item">Every year</button>
+          <div role="separator" style="height: 1px; margin: 4px -4px; background: var(--hairline)"></div>
+          <a href="#" role="menuitem" class="mn-menu-item">Another rhythm, on their page</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div>
+        <h2 class="mn-card-title" style="margin: 0">4. Into Don’t keep in touch</h2>
+        <p class="mn-sm mn-muted" style="margin: 2px 0 0">Only leaving a rhythm asks first. Every other move is immediate, with Undo.</p>
+      </div>
+      <div role="dialog" aria-labelledby="st-confirm" class="mn-panel" style="box-shadow: var(--shadow-pop)">
+        <div class="mn-panel-body" style="display: flex; flex-direction: column; gap: 8px">
+          <h3 id="st-confirm" class="mn-section-title" style="margin: 0">Stop keeping in touch with Pam Beesly?</h3>
+          <p class="mn-sm mn-body" style="margin: 0">Today you keep in touch with Pam Beesly every week. Monica stops suggesting a moment to reconnect. Last in touch and the life events you share stay as they are.</p>
+        </div>
+        <div class="mn-panel-footer" style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px">
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="secondary" size="small" type="button">Keep the rhythm</x-import>
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="primary" size="small" type="button">Stop keeping in touch</x-import>
+        </div>
+      </div>
+      <div role="status" style="display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--hairline); border-radius: var(--radius-surface)">
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check-circle" size="{{n16}}" style="color: var(--success)"></x-import>
+        <span class="mn-xs mn-ink" style="flex: 1">Pam Beesly: every month. Next in 19 days.</span>
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="ghost" size="small" type="button">Undo</x-import>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { n16: 16, n28: 28 };
+  }
+}
+</script>
+</body>
+</html>

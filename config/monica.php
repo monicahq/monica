@@ -151,9 +151,9 @@ return [
     |
     */
 
-    'terms_url' => env('MONICA_TERMS_URL', 'https://monicahq.com/terms'),
+    'terms_url' => env('MONICA_TERMS_URL', 'https://monicahq.com/en/terms'),
 
-    'privacy_url' => env('MONICA_PRIVACY_URL', 'https://monicahq.com/privacy'),
+    'privacy_url' => env('MONICA_PRIVACY_URL', 'https://monicahq.com/en/privacy'),
 
     /*
     |--------------------------------------------------------------------------
@@ -270,15 +270,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | MCP history
+    | Integration activity
     |--------------------------------------------------------------------------
     |
-    | Every call an assistant makes to a tool is kept this many days, then
-    | removed by the daily prune. The history screen states the figure.
+    | Every request an API key, a connected app or an assistant makes is kept
+    | this many days, then removed by the daily prune. The activity screen
+    | states the figure. The MCP variable is still read when it is the only
+    | one set, since it is what the history was configured with before.
     |
     */
 
-    'mcp_call_retention_in_days' => env('MONICA_MCP_CALL_RETENTION_IN_DAYS', 90),
+    'integration_call_retention_in_days' => env('MONICA_INTEGRATION_CALL_RETENTION_IN_DAYS', env('MONICA_MCP_CALL_RETENTION_IN_DAYS', 90)),
 
     /*
     |--------------------------------------------------------------------------
@@ -334,6 +336,23 @@ return [
     */
 
     'max_file_size_in_kilobytes' => env('MONICA_MAX_FILE_SIZE_IN_KILOBYTES', 10240),
+
+    /*
+    |--------------------------------------------------------------------------
+    | The longest side of a photo
+    |--------------------------------------------------------------------------
+    |
+    | Photos are stored exactly as uploaded. Set a number of pixels, such as
+    | 2560, to have a JPEG, PNG or WebP photo added to an image field scaled
+    | down to fit it and written as WebP, without its EXIF data, such as the
+    | place where it was taken. The original is not kept. A photo within the
+    | limit, an animated one, or one in another format is kept exactly as
+    | uploaded, and so is one that would not get smaller. Documents are never
+    | touched. Leave it empty, or set it to 0, to keep every photo as uploaded.
+    |
+    */
+
+    'photo_max_side_in_pixels' => (int) env('MONICA_PHOTO_MAX_SIDE_IN_PIXELS'),
 
     /*
     |--------------------------------------------------------------------------

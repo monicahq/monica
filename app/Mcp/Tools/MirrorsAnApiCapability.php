@@ -15,6 +15,7 @@ use App\Helpers\RecordKind;
 use App\Helpers\SupportAvailability;
 use App\Helpers\TrashItem;
 use App\Helpers\VaultTrash;
+use App\Http\Middleware\TrimStrings;
 use App\Http\Resources\GroupFileResource;
 use App\Http\Resources\GroupMembershipResource;
 use App\Http\Resources\GroupNoteResource;
@@ -62,6 +63,7 @@ use App\Models\StructureVersion;
 use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
 use App\Models\SupportIssueLink;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\Template;
 use App\Models\TemplateChange;
@@ -74,7 +76,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
-use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Pagination\PaginationState;
@@ -120,7 +121,7 @@ trait MirrorsAnApiCapability
         $route = Route::getRoutes()->getByName($this->mirrors);
         [$controller, $method] = explode('@', $route->getActionName());
 
-        $httpRequest = HttpRequest::create('/', $route->methods()[0], $request->all());
+        $httpRequest = HttpRequest::create($route->uri(), $route->methods()[0], $request->all());
         $httpRequest->setUserResolver(fn (): User => $this->user($request));
         new TrimStrings()->handle($httpRequest, fn (HttpRequest $request): HttpRequest => $request);
         new ConvertEmptyStringsToNull()->handle($httpRequest, fn (HttpRequest $request): HttpRequest => $request);
@@ -862,6 +863,17 @@ trait MirrorsAnApiCapability
         }
 
         return $this->found($issueLink);
+    }
+
+    protected function supportReplyDraft(SupportRequest $supportRequest): SupportReplyDraft
+    {
+        $draft = $supportRequest->replyDraft()->first();
+
+        if ($draft === null) {
+            throw $this->doesNotExist(__('That support request holds no draft reply.'));
+        }
+
+        return $draft;
     }
 
     protected function agentFeedbackReport(string $address): AgentFeedbackReport

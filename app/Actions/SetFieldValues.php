@@ -57,6 +57,7 @@ class SetFieldValues
      * @param  array<int, int>  $keptFieldIds  the fields to leave exactly as they are, such as the sensitive ones the caller cannot see
      * @param  array<int, array<int, string>>  $newChoices  the wordings typed beside a multiselect, keyed by field id, found or added to its list
      * @param  array<int, int>  $keptReminderFieldIds  the dates whose reminder is left exactly as it is, because the caller said nothing about it
+     * @param  bool  $removesAFileSentEmpty  whether a file field sent empty loses its file, as the API asks; a form's empty file input keeps it
      */
     public function __construct(
         private readonly User $user,
@@ -71,7 +72,14 @@ class SetFieldValues
         private readonly array $keptFieldIds = [],
         private readonly array $newChoices = [],
         private readonly array $keptReminderFieldIds = [],
+        private readonly bool $removesAFileSentEmpty = false,
     ) {}
+
+    /** @var Collection<int, FieldValue> */
+    private Collection $heldValues;
+
+    /** @var Collection<int, ValueListItem> */
+    private Collection $itemsInTheAccount;
 
     public function execute(): int
     {
@@ -85,6 +93,8 @@ class SetFieldValues
 
         DB::transaction(function () use ($fields): void {
             Model::withoutTouchingOn([$this->record::class], function () use ($fields): void {
+                $this->readWhatTheSectionHolds($fields);
+
                 foreach ($fields as $field) {
                     $this->save($field);
                 }
@@ -126,10 +136,43 @@ class SetFieldValues
     }
 
     /** @param  Collection<int, Field>  $fields */
+    private function readWhatTheSectionHolds(Collection $fields): void
+    {
+        $this->heldValues = FieldValue::query()
+            ->where('valuable_type', $this->record->getMorphClass())
+            ->where('valuable_id', $this->record->id)
+            ->whereIn('field_id', $fields->pluck('id'))
+            ->whereNull('field_value_row_id')
+            ->get()
+            ->keyBy('field_id');
+
+        $itemIds = $fields
+            ->flatMap(fn (Field $field): array => [
+                ...($field->type === FieldTypeEnum::Select || $field->type === FieldTypeEnum::Radio ? [$this->given($field)] : []),
+                ...($field->type === FieldTypeEnum::Multiselect && is_array($this->given($field)) ? $this->given($field) : []),
+                ...($field->type->usesALabelList() ? [$this->labels[$field->id] ?? null] : []),
+            ])
+            ->filter(fn (mixed $id): bool => filter_var($id, FILTER_VALIDATE_INT) !== false)
+            ->map(intval(...))
+            ->unique()
+            ->values();
+
+        $this->itemsInTheAccount = $itemIds->isEmpty()
+            ? new Collection
+            : ValueListItem::query()
+                ->whereIn('id', $itemIds)
+                ->where('account_id', $this->user->account_id)
+                ->get()
+                ->keyBy('id');
+    }
+
+    /** @param  Collection<int, Field>  $fields */
     private function refuseAnEmptyRequiredField(Collection $fields): void
     {
         $missing = $fields->first(
-            fn (Field $field): bool => $field->is_required && $this->nothingWasGivenFor($field),
+            fn (Field $field): bool => $field->is_required
+                && ! $this->keepsTheFileLeftOut($field, $this->values)
+                && $this->nothingWasGivenFor($field),
         );
 
         if ($missing instanceof Field) {
@@ -152,8 +195,12 @@ class SetFieldValues
                     continue;
                 }
 
+                $isHeld = ($repetition['id'] ?? null) !== null && $repetition['id'] !== '';
+
                 $missing = $required->first(
-                    fn (Field $child): bool => $child->is_required && $this->isBlank($values[$child->id] ?? null),
+                    fn (Field $child): bool => $child->is_required
+                        && ! ($isHeld && $this->keepsTheFileLeftOut($child, $values))
+                        && $this->isBlank($values[$child->id] ?? null),
                 );
 
                 if ($missing instanceof Field) {
@@ -324,13 +371,14 @@ class SetFieldValues
             null,
             $this->labels[$field->id] ?? null,
             $this->labelWordings[$field->id] ?? null,
+            wasSent: array_key_exists($field->id, $this->values),
         );
     }
 
-    private function saveOne(Field $field, mixed $given, ?FieldValueRow $row, mixed $label = null, mixed $wording = null, ?bool $yearIsUnknown = null): void
+    private function saveOne(Field $field, mixed $given, ?FieldValueRow $row, mixed $label = null, mixed $wording = null, ?bool $yearIsUnknown = null, bool $wasSent = false): void
     {
         if ($field->type->holdsAFile()) {
-            $this->saveTheFile($field, $given, $row);
+            $this->saveTheFile($field, $given, $row, $wasSent);
 
             return;
         }
@@ -364,6 +412,7 @@ class SetFieldValues
             monthIsUnknown: (bool) ($this->monthIsUnknown[$field->id] ?? false),
             writesToTheJournal: false,
             validateNumberRange: true,
+            heldValues: $this->heldValues,
         )->execute();
 
         $this->changed = $this->changed || $value->wasRecentlyCreated || $value->wasChanged();
@@ -386,15 +435,20 @@ class SetFieldValues
                 ? null
                 : Entity::query()->where('vault_id', $this->record->vault_id)->where('uuid', $uuid)->first(),
             writesToTheJournal: false,
+            heldValues: $this->heldValues,
         )->execute();
 
         $this->changed = $this->changed || $value->wasRecentlyCreated || $value->wasChanged();
         $this->written++;
     }
 
-    private function saveTheFile(Field $field, mixed $given, ?FieldValueRow $row): void
+    private function saveTheFile(Field $field, mixed $given, ?FieldValueRow $row, bool $wasSent): void
     {
         if (! $given instanceof UploadedFile) {
+            if ($this->removesAFileSentEmpty && $wasSent && $this->isBlank($given)) {
+                $this->clear($field, $row);
+            }
+
             return;
         }
 
@@ -402,6 +456,7 @@ class SetFieldValues
             user: $this->user,
             upload: $given,
             vault: $this->record->vault,
+            shrinkPhoto: $field->type === FieldTypeEnum::Image,
         )->execute();
 
         new SetFieldValue(
@@ -411,6 +466,7 @@ class SetFieldValues
             row: $row,
             file: $file,
             writesToTheJournal: false,
+            heldValues: $this->heldValues,
         )->execute();
 
         $this->changed = true;
@@ -454,7 +510,7 @@ class SetFieldValues
             $ordered[] = $row;
 
             foreach ($children as $child) {
-                $this->saveOne($child, $values[$child->id] ?? null, $row, $labels[$child->id] ?? null, $wordings[$child->id] ?? null, array_key_exists($child->id, $unknownYears) ? (bool) $unknownYears[$child->id] : null);
+                $this->saveOne($child, $values[$child->id] ?? null, $row, $labels[$child->id] ?? null, $wordings[$child->id] ?? null, array_key_exists($child->id, $unknownYears) ? (bool) $unknownYears[$child->id] : null, array_key_exists($child->id, $values));
             }
         }
 
@@ -521,16 +577,14 @@ class SetFieldValues
 
     private function clear(Field $field, ?FieldValueRow $row): void
     {
-        $query = FieldValue::query()
-            ->where('valuable_type', $this->record->getMorphClass())
-            ->where('valuable_id', $this->record->id)
-            ->where('field_id', $field->id);
-
-        $row === null
-            ? $query->whereNull('field_value_row_id')
-            : $query->where('field_value_row_id', $row->id);
-
-        $existing = $query->first();
+        $existing = $row === null
+            ? $this->heldValues->get($field->id)
+            : FieldValue::query()
+                ->where('valuable_type', $this->record->getMorphClass())
+                ->where('valuable_id', $this->record->id)
+                ->where('field_id', $field->id)
+                ->where('field_value_row_id', $row->id)
+                ->first();
 
         if ($existing === null) {
             return;
@@ -559,6 +613,14 @@ class SetFieldValues
             ],
             loggable: $this->record,
         );
+    }
+
+    /** @param  array<int|string, mixed>  $values */
+    private function keepsTheFileLeftOut(Field $field, array $values): bool
+    {
+        return $this->removesAFileSentEmpty
+            && $field->type->holdsAFile()
+            && ! array_key_exists($field->id, $values);
     }
 
     private function given(Field $field): mixed
@@ -763,11 +825,17 @@ class SetFieldValues
             return [];
         }
 
-        $items = ValueListItem::query()
-            ->whereIn('id', $given)
-            ->where('account_id', $this->user->account_id)
-            ->orderBy('position')
-            ->get();
+        $ids = array_map(fn (mixed $id): int|false => filter_var($id, FILTER_VALIDATE_INT), $given);
+        $items = in_array(false, $ids, true) ? new Collection : $this->itemsInTheAccount->only($ids);
+
+        if ($items->count() !== count(array_unique($given))) {
+            $items = ValueListItem::query()
+                ->whereIn('id', $given)
+                ->where('account_id', $this->user->account_id)
+                ->get();
+        }
+
+        $items = $items->sortBy('position')->values();
 
         if ($items->count() !== count(array_unique($given))) {
             throw new ModelNotFoundException('This item is in another account.');
@@ -778,7 +846,11 @@ class SetFieldValues
 
     private function itemInTheAccount(mixed $id): ValueListItem
     {
-        $item = ValueListItem::query()
+        $item = filter_var($id, FILTER_VALIDATE_INT) === false
+            ? null
+            : $this->itemsInTheAccount->get((int) $id);
+
+        $item ??= ValueListItem::query()
             ->whereKey($id)
             ->where('account_id', $this->user->account_id)
             ->first();

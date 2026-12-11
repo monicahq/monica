@@ -6,6 +6,9 @@
 {{-- @var \App\ViewModels\Vaults\LifeEventFormBlock $form --}}
 @php
   $oldType = $form->oldType();
+  $presenceLine = $form->userWasThere()
+      ? __('Yes, I took part in this :type', ['type' => mb_strtolower($oldType->name ?? '')])
+      : __('No, someone told me about it');
   $row = 'focus-ring-inset flex w-full items-center gap-3 border-b border-hairline px-5 py-2.5 text-start last:border-b-0 hover:bg-hover';
   $line = 'grid gap-2 border-b border-hairline-soft px-4 py-3.5 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-4';
   $label = 'text-[13px] font-medium text-ink';
@@ -144,16 +147,16 @@
 
         <div class="flex min-w-0 flex-1 flex-col">
           <span class="text-[12.5px] font-medium" x-bind:class="type ? type.ink : ''" x-text="type ? type.categoryName : ''"></span>
-          <h3 class="text-[15px] font-semibold tracking-[-0.01em] text-ink" x-text="type ? type.name : ''"></h3>
+          <h3 class="text-[15px] font-semibold tracking-[-0.01em] text-ink" x-text="type ? type.name : ''">{{ $oldType?->name }}</h3>
         </div>
 
         <x-button.secondary type="button" size="small" x-on:click="changeType($el)">{{ __('Change type') }}</x-button.secondary>
       </div>
 
-      @if ($errors->hasAny(['life_event_type_id', 'participants', 'participants.*', 'fields']))
+      @if ($errors->hasAny(['life_event_type_id', 'participants', 'participants.*', 'fields', 'user_was_there']))
         <div class="border-b border-hairline-soft px-4 py-3.5">
           <x-notice tone="danger">
-            {{ $errors->first('life_event_type_id') ?: $errors->first('participants') ?: $errors->first('participants.*') ?: $errors->first('fields') }}
+            {{ $errors->first('life_event_type_id') ?: $errors->first('participants') ?: $errors->first('participants.*') ?: $errors->first('fields') ?: $errors->first('user_was_there') }}
           </x-notice>
         </div>
       @endif
@@ -182,7 +185,7 @@
 
         <div class="{{ $line }} items-center transition-colors duration-(--duration-slow) ease-[cubic-bezier(0.22,1,0.36,1)]" x-bind:class="userWasThere ? 'bg-success-tint' : ''">
           <span class="flex items-center gap-1.5">
-            <label for="user-was-there" class="flex items-center gap-2 {{ $label }}">
+            <label id="user-was-there-label" for="user-was-there" class="flex items-center gap-2 {{ $label }}">
               <span class="size-2 rounded-full bg-success" aria-hidden="true"></span>
               {{ __('I was there') }}
             </label>
@@ -194,10 +197,20 @@
             >{{ __('Only a life event you were there for moves Last in touch on the pages of the people in it, and only when its type says so. Leave it off for something you were told about.') }}</x-help>
           </span>
 
-          <label for="user-was-there" class="flex w-fit cursor-pointer items-center gap-3">
-            <x-switch id="user-was-there" name="user_was_there" size="small" tone="success" :checked="$form->userWasThere()" x-model="userWasThere" />
-            <span aria-hidden="true" class="text-[13.5px] font-medium" x-bind:class="userWasThere ? 'text-success' : 'text-body'" x-text="presenceLine"></span>
-          </label>
+          @if ($form->presenceRefusal() !== null)
+            <span class="flex flex-col gap-1">
+              <label for="user-was-there" class="flex w-fit items-center gap-3">
+                <x-switch id="user-was-there" name="user_was_there" size="small" tone="success" :checked="true" x-model="userWasThere" aria-labelledby="user-was-there-label" aria-disabled="true" aria-describedby="user-was-there-reason" x-on:click.prevent="" />
+                <span class="text-[13.5px] font-medium text-success" x-text="presenceLine">{{ $presenceLine }}</span>
+              </label>
+              <span id="user-was-there-reason" class="text-[13px] text-muted">{{ $form->presenceRefusal() }}</span>
+            </span>
+          @else
+            <label for="user-was-there" class="flex w-fit cursor-pointer items-center gap-3">
+              <x-switch id="user-was-there" name="user_was_there" size="small" tone="success" :checked="$form->userWasThere()" x-model="userWasThere" aria-labelledby="user-was-there-label" />
+              <span class="text-[13.5px] font-medium" x-bind:class="userWasThere ? 'text-success' : 'text-body'" x-text="presenceLine">{{ $presenceLine }}</span>
+            </label>
+          @endif
         </div>
 
         <div class="{{ $line }}">
@@ -324,7 +337,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 rounded-b-[7px] border-t border-hairline bg-card px-4 py-3">
         <x-button.secondary type="button" x-on:click="cancel($el)">{{ __('Cancel') }}</x-button.secondary>
 
-        <x-button x-bind:disabled="! date || ! subject">
+        <x-button x-bind:disabled="! date || (! subject && ! userWasThere)">
           @unless ($form->isEditing())
             <x-slot:icon><x-icon name="plus" :size="16" /></x-slot:icon>
           @endunless

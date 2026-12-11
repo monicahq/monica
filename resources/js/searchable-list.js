@@ -6,7 +6,7 @@
  * The state and keyboard route of x-searchable-list. The picker adds `id`, `value`, `labels` keyed by
  * group, a `groups` getter returning [{ key, items }] whose items carry a `value`, and `pick(value)`.
  */
-export default (picker) =>
+const searchableList = (picker) =>
     Object.defineProperties(
         {
             open: false,
@@ -89,3 +89,5 @@ export default (picker) =>
         },
         Object.getOwnPropertyDescriptors(picker),
     );
+
+export default searchableList;

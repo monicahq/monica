@@ -63,6 +63,21 @@ class SidebarTest extends TestCase
     }
 
     #[Test]
+    public function the_vault_column_lists_keep_in_touch_above_people(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        $rendered = $this->actingAs($user)->blade(
+            '<x-vault.sidebar :user="$user" :vault="$vault" current="keep-in-touch" />',
+            ['user' => $user, 'vault' => $vault],
+        );
+
+        $rendered->assertSeeInOrder([route('vaults.keepInTouch.index', $vault), route('contacts.index', $vault)], escape: false);
+        $rendered->assertSee('aria-current="page"', escape: false);
+    }
+
+    #[Test]
     public function the_vault_column_leaves_out_every_section_the_vault_hides(): void
     {
         $user = User::factory()->create();
@@ -80,6 +95,7 @@ class SidebarTest extends TestCase
         );
 
         $rendered->assertDontSee(route('contacts.index', $vault), escape: false);
+        $rendered->assertDontSee(route('vaults.keepInTouch.index', $vault), escape: false);
         $rendered->assertDontSee(route('groups.index', $vault), escape: false);
         $rendered->assertDontSee(route('possessions.index', $vault), escape: false);
         $rendered->assertDontSee(route('knowledge.index', $vault), escape: false);

@@ -11,7 +11,9 @@ namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\RecordVaultVisit;
+use App\Models\Contact;
 use App\Models\LifeEvent;
+use App\Models\LifeEventParticipant;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
@@ -72,21 +74,19 @@ class VaultControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_ties_each_tab_to_its_panel_even_in_a_vault_without_the_signed_in_person(): void
+    public function it_links_each_view_of_the_dashboard_to_a_page_of_its_own(): void
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
-        $response = $this->actingAs($user)->get(route('vaults.show', $vault))
+        $this->actingAs($user)->get(route('vaults.show', $vault))
             ->assertOk()
-            ->assertSee('x-data="dashboardTabs"', escape: false)
-            ->assertSee('aria-label="What to show"', escape: false);
-
-        foreach (['timeline', 'attention', 'favourites', 'recent'] as $tab) {
-            $response
-                ->assertSee("aria-controls=\"dashboard-panel-{$tab}\"", escape: false)
-                ->assertSee("aria-labelledby=\"dashboard-tab-{$tab}\"", escape: false);
-        }
+            ->assertSee('aria-orientation="vertical"', escape: false)
+            ->assertSee('aria-labelledby="dashboard-views-title"', escape: false)
+            ->assertSee('href="'.route('vaults.dashboard.attention', $vault).'"', escape: false)
+            ->assertSee('href="'.route('vaults.dashboard.favourites', $vault).'"', escape: false)
+            ->assertSee('href="'.route('vaults.dashboard.recentlyViewed', $vault).'"', escape: false)
+            ->assertDontSee('Nobody opened yet');
     }
 
     #[Test]
@@ -108,6 +108,26 @@ class VaultControllerTest extends TestCase
             ->assertDontSee('Favourite people');
 
         Queue::assertNotPushed(RecordVaultVisit::class);
+    }
+
+    #[Test]
+    public function it_names_the_user_last_on_the_timeline_when_the_user_was_there(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Jim', 'last_name' => 'Halpert']);
+        $dwight = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight', 'last_name' => 'Schrute']);
+        $dundies = LifeEvent::factory()->create(['vault_id' => $vault->id, 'title' => 'Dundies', 'happened_on' => '2019-05-01']);
+        LifeEventParticipant::factory()->create(['life_event_id' => $dundies->id, 'participant_id' => $jim->id, 'position' => 0]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $dundies->id, 'participant_id' => $dwight->id, 'position' => 1]);
+
+        $this->actingAs($user)
+            ->withHeaders(['X-Alpine-Request' => 'true', 'X-Alpine-Target' => 'dashboard-timeline'])
+            ->get(route('vaults.show', ['vault' => $vault, 'slice' => '2019']))
+            ->assertOk()
+            ->assertSeeText('With Jim Halpert, Dwight Schrute and you');
     }
 
     #[Test]

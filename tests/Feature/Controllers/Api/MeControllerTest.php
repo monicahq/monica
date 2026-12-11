@@ -9,11 +9,19 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api;
 
+use App\Actions\UpdateUserPhoto;
+use App\Models\Account;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
+use Laravel\Pennant\Feature;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\TestCase;
 
 class MeControllerTest extends TestCase
@@ -39,10 +47,16 @@ class MeControllerTest extends TestCase
                 'contact_list_grouping',
                 'contact_list_sort',
                 'contact_list_direction',
+                'uses_readable_addresses',
+                'shows_vault_list',
+                'has_photo',
+                'has_password',
+                'uploads_available',
+                'has_subscription',
                 'created_at',
                 'updated_at',
             ],
-            'links' => ['self'],
+            'links' => ['self', 'photo'],
         ],
     ];
 
@@ -222,5 +236,178 @@ class MeControllerTest extends TestCase
 
         $response->assertUnauthorized();
         $response->assertCookieMissing(config('session.cookie'));
+    }
+
+    #[Test]
+    public function it_says_what_the_profile_screen_needs_to_know(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->json('GET', '/api/v1/me')
+            ->assertOk()
+            ->assertJsonPath('data.attributes.has_photo', false)
+            ->assertJsonPath('data.attributes.has_password', true)
+            ->assertJsonPath('data.attributes.uploads_available', true)
+            ->assertJsonPath('data.attributes.has_subscription', false)
+            ->assertJsonPath('data.links.photo', null);
+    }
+
+    #[Test]
+    public function it_says_how_links_are_written(): void
+    {
+        Sanctum::actingAs(User::factory()->create(['uses_readable_addresses' => false]));
+
+        $this->json('GET', '/api/v1/me')
+            ->assertOk()
+            ->assertJsonPath('data.attributes.uses_readable_addresses', false);
+    }
+
+    #[Test]
+    public function it_gives_the_address_of_the_photo_when_there_is_one(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+        $user = User::factory()->create();
+
+        new UpdateUserPhoto(
+            user: $user,
+            file: UploadedFile::fake()->image('pam.jpg', 400, 400),
+        )->execute();
+
+        Sanctum::actingAs($user->refresh());
+
+        $this->json('GET', '/api/v1/me')
+            ->assertOk()
+            ->assertJsonPath('data.attributes.has_photo', true)
+            ->assertJsonPath('data.links.photo', route('api.v1.me.photo.show', ['size' => 96]));
+    }
+
+    #[Test]
+    public function it_says_when_the_account_has_no_password_or_no_uploads(): void
+    {
+        $user = User::factory()->singleSignOn()->create();
+        $user->account->features()->deactivate('file-upload');
+        Feature::flushCache();
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', '/api/v1/me')
+            ->assertOk()
+            ->assertJsonPath('data.attributes.has_password', false)
+            ->assertJsonPath('data.attributes.uploads_available', false);
+    }
+
+    #[Test]
+    public function it_says_when_deleting_the_account_stops_a_subscription(): void
+    {
+        $user = User::factory()->create();
+        $this->subscribeAccount($user->account);
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', '/api/v1/me')
+            ->assertOk()
+            ->assertJsonPath('data.attributes.has_subscription', true);
+    }
+
+    #[Test]
+    public function it_deletes_the_account_and_every_key_stops_working(): void
+    {
+        $user = User::factory()->create();
+        $account = $user->account;
+        $key = $user->createToken('Dundie awards bot')->plainTextToken;
+
+        $this->withToken($key)
+            ->json('DELETE', '/api/v1/me', ['password' => 'password'])
+            ->assertNoContent();
+
+        $this->assertModelMissing($account);
+        $this->assertModelMissing($user);
+
+        $this->app['auth']->forgetGuards();
+
+        $this->withToken($key)->json('GET', '/api/v1/me')->assertUnauthorized();
+    }
+
+    #[Test]
+    public function it_refuses_to_delete_the_account_with_the_wrong_password(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('DELETE', '/api/v1/me', ['password' => 'threat-level-midnight']);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['password' => 'That is not the right password.']);
+        $this->assertModelExists($user);
+    }
+
+    #[Test]
+    public function it_sends_an_account_without_a_password_to_the_web_to_delete_it(): void
+    {
+        $user = User::factory()->singleSignOn()->create();
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('DELETE', '/api/v1/me', ['password' => 'password']);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['password' => 'Your account has no password. Do this from Monica on the web, where you can confirm it is you with a passkey.']);
+        $this->assertModelExists($user);
+    }
+
+    #[Test]
+    public function it_deletes_nothing_when_stripe_will_not_stop_the_subscription(): void
+    {
+        Queue::fake();
+        $client = $this->fakeStripe();
+        $client->failOn('subscriptions*');
+
+        $user = User::factory()->create();
+        $this->subscribeAccount($user->account);
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('DELETE', '/api/v1/me', ['password' => 'password']);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['account' => 'We could not reach Stripe to stop your subscription, so nothing was deleted. Please try again in a moment.']);
+        $this->assertModelExists($user);
+        $this->assertModelExists($user->account);
+    }
+
+    #[Test]
+    public function it_says_nothing_was_deleted_when_the_database_refuses(): void
+    {
+        Queue::fake();
+        Exceptions::fake();
+        $user = User::factory()->create();
+        Event::listen('eloquent.deleting: '.Account::class, fn () => throw new RuntimeException('The database went away.'));
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('DELETE', '/api/v1/me', ['password' => 'password']);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['account' => 'Something went wrong, so nothing was deleted. Please try again in a moment.']);
+        $this->assertModelExists($user->account);
+    }
+
+    #[Test]
+    public function it_stops_answering_a_deletion_after_five_attempts_in_a_minute(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+
+        Sanctum::actingAs($user);
+
+        for ($attempt = 1; $attempt <= 5; $attempt++) {
+            $this->json('DELETE', '/api/v1/me', ['password' => 'threat-level-midnight'])->assertUnprocessable();
+        }
+
+        $this->json('DELETE', '/api/v1/me', ['password' => 'password'])->assertTooManyRequests();
+        $this->assertModelExists($user);
     }
 }

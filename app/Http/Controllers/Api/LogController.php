@@ -24,7 +24,7 @@ class LogController extends Controller
         ));
 
         $logs = $request->user()->account->logs()
-            ->with('user')
+            ->with(['user', 'integrationCall:id,uuid'])
             ->orderByDesc('id')
             ->paginate($perPage);
 
@@ -41,7 +41,7 @@ class LogController extends Controller
     public function show(Request $request, int $log): JsonResponse
     {
         $entry = $request->user()->account->logs()
-            ->with('user')
+            ->with(['user', 'integrationCall:id,uuid'])
             ->findOrFail($log);
 
         return new LogResource($entry)->response()->setStatusCode(200);

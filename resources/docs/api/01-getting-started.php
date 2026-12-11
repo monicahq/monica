@@ -74,6 +74,7 @@ return [
             'description' => 'Most endpoints allow sixty requests per minute. Register and log in allow six, because they take a password and a looser limit would make them a way to guess one.',
             'body' => [
                 'The sixty are counted per user, not per key. Every key you make, and every device syncing over CardDAV, draws on the same budget, so making another key does not raise it.',
+                'Changing your email address and deleting your account allow five, counted per user together with the password check of the web application, since both take the current password.',
                 'Every answer carries the budget left in X-RateLimit-Remaining. A request over the limit answers 429 and says in Retry-After how many seconds to wait.',
             ],
             'rateLimit' => 'Six requests per minute, per address.',

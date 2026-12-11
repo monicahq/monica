@@ -24,7 +24,7 @@ class SecurityScreenAccessibilityTest extends TestCase
         $response = $this->actingAs(User::factory()->create())->get(route('settings.security.index'));
 
         $response->assertOk();
-        $response->assertSee('role="status"', escape: false);
+        $response->assertSee('<output', escape: false);
         $response->assertSee('aria-live="polite"', escape: false);
     }
 

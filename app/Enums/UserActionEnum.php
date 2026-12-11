@@ -198,6 +198,12 @@ enum UserActionEnum: string implements Translatable
     case ContactDeletion = 'contact_deleted';
     case ContactRestoration = 'contact_restored';
     case ContactExported = 'contact_exported';
+    case ContactRhythmCreation = 'contact_rhythm_created';
+    case ContactRhythmUpdate = 'contact_rhythm_updated';
+    case ContactRhythmDeletion = 'contact_rhythm_deleted';
+    case ContactRhythmSnooze = 'contact_rhythm_snoozed';
+    case ContactRhythmSnoozeCancellation = 'contact_rhythm_snooze_cancelled';
+    case KeepInTouchDigestUpdate = 'keep_in_touch_digest_updated';
     case ContactExportedAsMarkdown = 'contact_exported_as_markdown';
     case EntityCreation = 'entity_created';
     case EntityNameUpdate = 'entity_name_updated';
@@ -520,6 +526,12 @@ enum UserActionEnum: string implements Translatable
             self::ContactDemoted => 'Made :name a partial contact',
             self::ContactDeletion => 'Deleted the contact :name',
             self::ContactRestoration => 'Restored the contact :name',
+            self::ContactRhythmCreation => 'Started keeping in touch with :name (:frequency)',
+            self::ContactRhythmUpdate => 'Changed how often to keep in touch with :name (:frequency)',
+            self::ContactRhythmDeletion => 'Stopped keeping in touch with :name',
+            self::ContactRhythmSnooze => 'Snoozed keeping in touch with :name until :date',
+            self::ContactRhythmSnoozeCancellation => 'Cancelled the snooze of keeping in touch with :name',
+            self::KeepInTouchDigestUpdate => 'Set the keep in touch email (:frequency)',
             self::ContactExported => 'Exported the contact :name as a card',
             self::ContactExportedAsMarkdown => 'Exported the contact :name as Markdown',
             self::EntityCreation => 'Created the record :name',

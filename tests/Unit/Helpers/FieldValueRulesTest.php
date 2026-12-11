@@ -23,8 +23,10 @@ use App\Models\FieldValue;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
@@ -287,6 +289,37 @@ class FieldValueRulesTest extends TestCase
         );
 
         $this->assertTrue($validator->fails());
+    }
+
+    #[Test]
+    public function it_reads_the_items_on_offer_once_whatever_the_number_of_choices(): void
+    {
+        $departments = ValueList::factory()->create();
+        $phoneLabels = ValueList::factory()->create();
+        $department = Field::factory()->choice($departments)->create(['type' => FieldTypeEnum::Multiselect]);
+        $phone = Field::factory()->create(['type' => FieldTypeEnum::Phone, 'value_list_id' => $phoneLabels->id]);
+        $sales = ValueListItem::factory()->create(['value_list_id' => $departments->id, 'label' => 'Sales']);
+        $accounting = ValueListItem::factory()->create(['value_list_id' => $departments->id, 'label' => 'Accounting']);
+        $warehouse = ValueListItem::factory()->create(['value_list_id' => $departments->id, 'label' => 'Warehouse']);
+        $work = ValueListItem::factory()->create(['value_list_id' => $phoneLabels->id, 'label' => 'Work']);
+
+        $reads = 0;
+        DB::listen(function (QueryExecuted $query) use (&$reads): void {
+            if (str_contains(str_replace(['"', '`'], '', $query->sql), 'from value_list_items')) {
+                $reads++;
+            }
+        });
+
+        $validator = Validator::make(
+            [
+                'fields' => [$department->id => [$sales->id, $accounting->id, $warehouse->id], $phone->id => '+1 570 555 0100'],
+                'labels' => [$phone->id => $work->id],
+            ],
+            FieldValueRules::for(collect([$department, $phone])),
+        );
+
+        $this->assertFalse($validator->fails());
+        $this->assertSame(1, $reads);
     }
 
     #[Test]

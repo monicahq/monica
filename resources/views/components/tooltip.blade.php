@@ -6,14 +6,17 @@
 {{--
   @var string $text
   @var bool $focusable
+  @var string|null $id
 --}}
 @props([
   'text',
   'focusable' => false,
+  'id' => null,
 ])
 
 @php
-  $bubbleId = 'tooltip-'.\Illuminate\Support\Str::random(8);
+  $describesControl = $id !== null;
+  $bubbleId = $id ?? 'tooltip-'.\Illuminate\Support\Str::random(8);
 @endphp
 
 <span
@@ -23,10 +26,12 @@
   @focusin="shown = true"
   @focusout="shown = false"
   @keydown.escape.window="shown = false"
-  @unless ($focusable) role="img" aria-label="{{ $text }}" @endunless
+  @unless ($focusable || $describesControl) role="img" aria-label="{{ $text }}" @endunless
   {{ $attributes->class(['relative inline-flex items-center']) }}
 >
-  @if ($focusable)
+  @if ($describesControl)
+    {{ $slot }}
+  @elseif ($focusable)
     <button
       type="button"
       @click="shown = true"
@@ -41,7 +46,7 @@
     x-show="shown"
     x-cloak
     x-transition.opacity
-    @if ($focusable) id="{{ $bubbleId }}" role="tooltip" @else aria-hidden="true" @endif
+    @if ($focusable || $describesControl) id="{{ $bubbleId }}" role="tooltip" @else aria-hidden="true" @endif
     class="absolute bottom-full left-1/2 z-20 mb-1.5 w-max max-w-3xs -translate-x-1/2 rounded-md bg-primary px-2.5 py-1.5 text-xs text-balance text-on-primary shadow-pop"
   >{{ $text }}</span>
 </span>

@@ -61,7 +61,7 @@
 
   <div x-show="open" x-cloak>
     <div id="changelog-comments-{{ $entry['id'] }}">
-      <p role="status" class="text-sm text-muted">{{ __('Loading the comments…') }}</p>
+      <output class="block text-sm text-muted">{{ __('Loading the comments…') }}</output>
     </div>
   </div>
 </div>

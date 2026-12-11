@@ -6,7 +6,7 @@
  * The row of actions under the title of a documentation page: copying the page
  * as Markdown for an assistant, and saying whether the copy worked.
  */
-export default ({ markdown }) => ({
+const docsPageActions = ({ markdown }) => ({
     markdown,
     copied: false,
     failed: false,
@@ -33,3 +33,5 @@ export default ({ markdown }) => ({
         return 'Copy for LLM';
     },
 });
+
+export default docsPageActions;

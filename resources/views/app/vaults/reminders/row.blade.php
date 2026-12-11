@@ -97,7 +97,7 @@
       @endif
 
       @if ($isLink)
-        <div role="separator" class="my-1 h-px bg-hairline"></div>
+        <hr class="my-1 border-hairline" />
 
         <x-actions-menu.item :href="$row->reminderUrl()" data-turbo="true">
           <x-slot:icon>

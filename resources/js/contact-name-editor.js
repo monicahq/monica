@@ -37,7 +37,7 @@ const filled = (value) => typeof value === 'string' && value.trim() !== '';
  * The screen's submit button sits outside this component, so whether the form is held back is
  * announced with the `name-editor-busy` window event.
  */
-export default (config) => ({
+const contactNameEditor = (config) => ({
     rows: config.rows.length > 0 ? config.rows : [blank()],
     display: config.display ?? 0,
     hadName: config.hadName,
@@ -381,3 +381,5 @@ export default (config) => ({
         });
     },
 });
+
+export default contactNameEditor;

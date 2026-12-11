@@ -40,6 +40,7 @@ class UpdateLifeEvent
      * @param  array<int, mixed>|null  $values  the custom field values, keyed by field id, uploads included; null leaves every value as it is
      * @param  array<int, int>  $removedFieldIds  the file fields somebody removed, whose file goes with them
      * @param  array<int, int>  $keptFieldIds  the fields whose value stays as it is whatever $values says, such as the sensitive ones the caller cannot see
+     * @param  bool  $removesAFileSentEmpty  whether a file field sent empty loses its file and one left out keeps it, as the API asks
      */
     public function __construct(
         private readonly User $user,
@@ -57,6 +58,7 @@ class UpdateLifeEvent
         private readonly ?array $values = [],
         private readonly array $removedFieldIds = [],
         private readonly array $keptFieldIds = [],
+        private readonly bool $removesAFileSentEmpty = false,
     ) {}
 
     public function execute(): LifeEvent
@@ -98,6 +100,7 @@ class UpdateLifeEvent
                         section: $section,
                         values: $this->values ?? [],
                         keptFieldIds: $changesType ? [] : $this->keptFieldIds,
+                        removesAFileSentEmpty: ! $changesType && $this->removesAFileSentEmpty,
                     )->execute();
                 }
             }
@@ -143,6 +146,11 @@ class UpdateLifeEvent
 
         if ($this->lifeEventType->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This life event type is in another account.');
+        }
+
+        if (! $this->userWasThere) {
+            $this->user->authorize('recordAbsence', $this->contact);
+            $this->user->authorize('recordAbsence', $this->subject());
         }
 
         if ($this->lifeEvent->life_event_type_id === $this->lifeEventType->id) {
@@ -193,7 +201,16 @@ class UpdateLifeEvent
 
     private function syncParticipants(): void
     {
-        $people = collect([$this->contact, ...$this->participants])->unique('id')->values();
+        $people = collect([$this->contact, ...$this->participants])
+            ->reject(fn (Contact $person): bool => $person->is_me && $person->id !== $this->contact->id);
+
+        $me = Contact::query()->where('vault_id', $this->vault->id)->where('is_me', true)->first();
+
+        if ($this->userWasThere && $me instanceof Contact) {
+            $people->push($me);
+        }
+
+        $people = $people->unique('id')->values();
 
         LifeEventParticipant::query()
             ->where('life_event_id', $this->lifeEvent->id)
@@ -214,6 +231,17 @@ class UpdateLifeEvent
         }
 
         $this->lifeEvent->update(['participant_count' => $this->lifeEvent->participants()->count()]);
+    }
+
+    private function subject(): Contact
+    {
+        $subjectId = LifeEventParticipant::query()
+            ->where('life_event_id', $this->lifeEvent->id)
+            ->where('participant_type', Contact::class)
+            ->orderBy('position')
+            ->value('participant_id');
+
+        return Contact::query()->findOrFail($subjectId);
     }
 
     /** @return array<int, int> */

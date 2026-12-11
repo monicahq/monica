@@ -81,6 +81,46 @@ class KnowledgeNoteControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_text_of_a_note_as_written(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        Sanctum::actingAs($user);
+
+        $id = $this->json('POST', "/api/v1/vaults/{$vault->slug}/knowledge/notes", ['title' => '  Dundies  ', 'body' => "    \$award = 'Hottest in the office';\n\n## Winners\n"])
+            ->assertCreated()
+            ->assertJsonPath('data.attributes.title', 'Dundies')
+            ->assertJsonPath('data.attributes.body', "    \$award = 'Hottest in the office';\n\n## Winners\n")
+            ->json('data.id');
+
+        $this->json('PUT', "/api/v1/vaults/{$vault->slug}/knowledge/notes/{$id}", ['body' => "\n  Michael Scott\n\n"])
+            ->assertOk()
+            ->assertJsonPath('data.attributes.body', "\n  Michael Scott\n\n");
+    }
+
+    #[Test]
+    public function it_still_trims_the_other_fields_of_a_note(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $folder = KnowledgeFolder::factory()->create(['vault_id' => $vault->id, 'name' => 'Sales']);
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->slug}/knowledge/notes", [
+            'title' => ' '.str_repeat('a', 255).' ',
+            'folder_id' => " {$folder->uuid} ",
+        ])
+            ->assertCreated()
+            ->assertJsonPath('data.attributes.folder.name', 'Sales');
+    }
+
+    #[Test]
     public function it_refuses_a_title_too_long(): void
     {
         $user = User::factory()->create();

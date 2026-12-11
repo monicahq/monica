@@ -28,6 +28,7 @@ use App\Jobs\SupplyContactTemplates;
 use App\Models\Account;
 use App\Models\PreviewListEntry;
 use App\Models\User;
+use App\Notifications\Welcome;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
@@ -35,7 +36,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * Create an account, the one user in it, the template a contact starts from and the first vault,
  * which holds the contact standing for that user, then ask an ordered chain of jobs for the rest of
- * what the account starts with.
+ * what the account starts with, and a welcome email five minutes later.
  */
 class CreateAccount
 {
@@ -66,6 +67,8 @@ class CreateAccount
         });
 
         event(new Registered($this->user));
+
+        $this->user->notify(new Welcome()->delay(now()->addMinutes(5)));
 
         $this->seedTheAccount();
         $this->log();

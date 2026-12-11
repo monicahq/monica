@@ -16,13 +16,12 @@
           {{ __('Use a security key or passkey') }}
         </x-button>
 
-        <p
+        <output
           x-text="message"
-          role="status"
           aria-live="polite"
-          class="text-center text-sm empty:hidden"
+          class="block text-center text-sm empty:hidden"
           x-bind:class="failed ? 'text-error' : 'text-body'"
-        ></p>
+        ></output>
       </div>
 
       <p x-cloak x-show="! supported" class="text-center text-sm text-body">

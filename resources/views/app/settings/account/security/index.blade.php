@@ -1,4 +1,4 @@
-{{-- What somebody can change about the way they sign in: password, two factor, API keys. --}}
+{{-- How somebody signs in, where they are signed in, and what else acts as them, one row per setting. --}}
 {{--
   SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
@@ -14,103 +14,87 @@
     :offers-passkey="$viewModel->credentials()->offersPasskey()"
   />
 
-  <x-page-header :title="__('Security and access')" />
+  <x-page-header :title="__('Security and access')" :description="__('How you sign in to your account, and what else may act as you.')" />
 
-  <x-page-section :title="__('Password')">
-    @include('app.settings.account.security._change-password', ['viewModel' => $viewModel])
+  <div
+    x-data="securityRows({ open: @js($viewModel->openSection(old('section'), session()->has('apiKey'))), keys: @js($viewModel->keys()) })"
+    class="flex flex-col gap-8"
+  >
+    @if ($viewModel->showsProtectionNotice())
+      <x-notice tone="warning" :title="__('Your password is the only thing protecting this account')">
+        @if ($viewModel->passkeysAreAvailable())
+          {{ __('Add a passkey or turn on two-factor authentication, so a leaked password is not enough to get in.') }}
+        @else
+          {{ __('Turn on two-factor authentication, so a leaked password is not enough to get in.') }}
+        @endif
 
-    @include('app.settings.account.security._remove-password', ['viewModel' => $viewModel])
-  </x-page-section>
+        <x-slot:action>
+          <div class="flex flex-wrap gap-2">
+            @if ($viewModel->passkeysAreAvailable())
+              <x-button.secondary size="small" type="button" @click="reveal('passkeys')">{{ __('Add a passkey') }}</x-button.secondary>
+            @endif
 
-  <x-page-section :title="__('Outside providers')" :description="__('Sign in with an account you already have elsewhere.')">
-    <x-panel :flush="true">
-      @include('app.settings.account.security._sso', ['viewModel' => $viewModel])
-    </x-panel>
-  </x-page-section>
-
-  <x-page-section :title="__('Passkeys')" :description="__('A passkey is kept on your device and is unlocked by your fingerprint, your face or your device PIN. Nothing is typed, so nothing can be phished.')">
-    <x-panel :flush="true">
-      @include('app.settings.account.security._passkeys', ['viewModel' => $viewModel])
-    </x-panel>
-  </x-page-section>
-
-  <x-page-section :title="__('Two-factor authentication')" :description="__('A password can be guessed, reused or stolen. A code that changes every thirty seconds, on a phone you hold, cannot be taken from a distance.')">
-    <x-slot:help>
-      <x-help
-        :label="__('Help about two-factor authentication')"
-        :title="__('An app, a key, or both?')"
-        guide="security.two-factor#use-a-security-key-instead-of-a-code"
-      >{{ __('The app gives you a code to type, and a security key is something you touch instead, such as a USB key or the fingerprint reader of this device. Either one turns this on, and you can keep both. The recovery codes get you in if you lose them.') }}</x-help>
-    </x-slot:help>
-
-    <x-panel :flush="true">
-      @if ($viewModel->usesAuthenticatorApp())
-        @include('app.settings.account.security._two-factor-on', ['viewModel' => $viewModel])
-      @else
-        @include('app.settings.account.security._two-factor-off')
-      @endif
-
-      @include('app.settings.account.security._security-keys', ['viewModel' => $viewModel])
-
-      @if ($viewModel->usesTwoFactorAuthentication())
-        @include('app.settings.account.security._recovery-codes', ['viewModel' => $viewModel])
-      @endif
-    </x-panel>
-  </x-page-section>
-
-  <x-page-section :title="__('Where you are signed in')" :description="__('Every device signed in to your account. Remove one you do not recognise.')">
-    <x-panel :flush="true">
-      @include('app.settings.account.security._sessions', ['viewModel' => $viewModel])
-
-      @if ($viewModel->canSignOutOtherDevices())
-        <x-slot:footer>
-          @include('app.settings.account.security._sign-out-other-devices')
-        </x-slot:footer>
-      @endif
-    </x-panel>
-  </x-page-section>
-
-  <x-page-section :title="__('API keys')" :description="__('An API key lets a script or another system act as you, with exactly the access you have.')">
-    <x-panel :flush="true">
-      @include('app.settings.account.security._api-keys', ['viewModel' => $viewModel])
-    </x-panel>
-  </x-page-section>
-
-  @if ($viewModel->davIsOn())
-    <x-page-section :title="__('Contacts and calendar applications')" :description="__('Add this address to the contacts or calendar application of a phone or a computer, with your email address and one of your API keys as the password. Your account password will not work.')">
-      <x-slot:help>
-        <x-help
-          :label="__('Help about contacts and calendar applications')"
-          :title="__('What does this address sync?')"
-          guide="integrations.overview#your-phone-and-computer-carddav-and-caldav"
-        >{{ __('Each vault appears as an address book, and contacts sync in both directions. Each vault also offers a calendar of its recurring dates, such as birthdays, which is read only.') }}</x-help>
-      </x-slot:help>
-
-      <x-panel :flush="true">
-        @include('app.settings.account.security._dav-address', ['viewModel' => $viewModel])
-      </x-panel>
-    </x-page-section>
-  @endif
-
-  <x-page-section :title="__('Connected apps')" :description="$viewModel->connectionsDescription()">
-    <x-slot:help>
-      <x-help
-        :label="__('Help about connected apps')"
-        :title="__('What is a connected app?')"
-        guide="security.assistants"
-      >{{ $viewModel->connectionsHelp() }}</x-help>
-    </x-slot:help>
-
-    @if ($viewModel->connectionsNotice() !== null)
-      <x-notice tone="quiet">{{ $viewModel->connectionsNotice() }}</x-notice>
+            <x-button.ghost size="small" type="button" @click="reveal('two-factor')">{{ __('Turn on two-factor') }}</x-button.ghost>
+          </div>
+        </x-slot:action>
+      </x-notice>
     @endif
 
-    <x-panel :flush="true">
-      @include('app.settings.account.security._connected-apps', ['viewModel' => $viewModel])
-    </x-panel>
+    @foreach ($viewModel->groups() as $group)
+      <x-page-section :title="$group['title']" :description="$group['note']">
+        <x-panel :flush="true">
+          @foreach ($group['rows'] as $row)
+            <div class="border-b border-hairline last:border-b-0">
+              <h3>
+                <button
+                  type="button"
+                  id="security-{{ $row['key'] }}-toggle"
+                  aria-controls="security-{{ $row['key'] }}"
+                  aria-labelledby="security-{{ $row['key'] }}-title"
+                  aria-describedby="security-{{ $row['key'] }}-summary security-{{ $row['key'] }}-state"
+                  aria-expanded="false"
+                  x-bind:aria-expanded="isOpen('{{ $row['key'] }}') ? 'true' : 'false'"
+                  @click="toggle('{{ $row['key'] }}')"
+                  class="flex w-full cursor-pointer items-center gap-3 px-4 py-3.5 text-start font-sans transition-colors duration-(--duration-fast) ease-out hover:bg-hover focus-ring-inset"
+                >
+                  <span class="flex size-8 shrink-0 items-center justify-center rounded-md border border-hairline bg-card text-body">
+                    <x-icon :name="$row['icon']" :size="18" :stroke-width="1.5" />
+                  </span>
 
-    @if ($viewModel->mcpIsOn())
-      <x-link :href="route('settings.mcpCalls.index')">{{ __('See every call assistants made') }}</x-link>
-    @endif
-  </x-page-section>
+                  <span class="flex min-w-0 flex-1 flex-col">
+                    <span id="security-{{ $row['key'] }}-title" class="text-base font-semibold text-ink">{{ $row['title'] }}</span>
+                    <span id="security-{{ $row['key'] }}-summary" class="mt-px text-sm text-pretty text-muted">{{ $row['summary'] }}</span>
+                  </span>
+
+                  <span id="security-{{ $row['key'] }}-state" class="contents">
+                    @if ($row['state'] !== null)
+                      <x-badge>{{ $row['state'] }}</x-badge>
+                    @endif
+                  </span>
+
+                  <x-icon
+                    name="chevron-right"
+                    :size="16"
+                    class="shrink-0 text-muted"
+                    x-bind:class="isOpen('{{ $row['key'] }}') && 'rotate-90'"
+                  />
+                </button>
+              </h3>
+
+              <div
+                id="security-{{ $row['key'] }}"
+                role="region"
+                aria-labelledby="security-{{ $row['key'] }}-title"
+                x-show="isOpen('{{ $row['key'] }}')"
+                x-cloak
+                @class(['border-t border-hairline' => $row['flush'], 'px-4 pt-1 pb-5 sm:ps-15' => ! $row['flush']])
+              >
+                @include($row['partial'], ['viewModel' => $viewModel])
+              </div>
+            </div>
+          @endforeach
+        </x-panel>
+      </x-page-section>
+    @endforeach
+  </div>
 </x-settings.page>

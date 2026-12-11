@@ -14,6 +14,7 @@ use App\Enums\SupportMessageKindEnum;
 use App\Enums\SupportRequestStatusEnum;
 use App\Jobs\LogAdministratorAction;
 use App\Models\SupportMessage;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\SupportStatusChange;
 use App\Models\User;
@@ -23,7 +24,10 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Answer a support request: the reply is signed, emailed to the user, and moves the request to the
- * status chosen with it. The administrator capacity is checked here because MCP has no route.
+ * status chosen with it. When it comes from a draft, that draft is deleted with the same commit, and
+ * only as it was read: a draft sent, discarded or saved again in the meantime refuses the reply, so
+ * nothing goes out twice and no newer text is lost. The administrator capacity is checked here
+ * because MCP has no route.
  */
 class SendSupportReply
 {
@@ -36,6 +40,7 @@ class SendSupportReply
         private readonly SupportRequest $supportRequest,
         private readonly string $body,
         private readonly SupportRequestStatusEnum $statusAfter = SupportRequestStatusEnum::WaitingOnUser,
+        private readonly ?SupportReplyDraft $draft = null,
     ) {}
 
     public function execute(): SupportMessage
@@ -54,6 +59,10 @@ class SendSupportReply
         if (! $this->administrator->isAdministrator()) {
             throw new ModelNotFoundException('This support request does not exist.');
         }
+
+        if ($this->draft !== null && $this->draft->support_request_id !== $this->supportRequest->id) {
+            throw new ModelNotFoundException('This draft reply does not exist.');
+        }
     }
 
     private function sanitize(): void
@@ -64,6 +73,8 @@ class SendSupportReply
     private function create(): void
     {
         DB::transaction(function (): void {
+            $this->claimDraft();
+
             $this->message = SupportMessage::query()->create([
                 'support_request_id' => $this->supportRequest->id,
                 'author_user_id' => $this->administrator->id,
@@ -89,6 +100,22 @@ class SendSupportReply
                 ]);
             }
         });
+    }
+
+    private function claimDraft(): void
+    {
+        if ($this->draft === null) {
+            return;
+        }
+
+        $deleted = SupportReplyDraft::query()
+            ->whereKey($this->draft->id)
+            ->where('updated_at', $this->draft->updated_at)
+            ->delete();
+
+        if ($deleted === 0) {
+            throw new ModelNotFoundException('This draft reply does not exist.');
+        }
     }
 
     private function log(): void

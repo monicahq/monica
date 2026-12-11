@@ -60,7 +60,7 @@
         {{ __('Record a valuation') }}
       </a>
 
-      <div class="my-1.5 h-px bg-hairline" role="separator"></div>
+      <hr class="my-1.5 border-hairline" />
 
       <x-modal.warning
         :title="__('Delete :name?', ['name' => $page->name()])"

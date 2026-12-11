@@ -41,11 +41,10 @@
 >
   <x-button :variant="$variant" :href="null" type="button" :size="$size" @click="copy()">{{ $label }}</x-button>
 
-  <p
-    role="status"
+  <output
     aria-live="polite"
-    class="text-sm"
+    class="block text-sm"
     :class="{ 'text-success': state === 'copied', 'text-error': state === 'failed' }"
     x-text="messages[state] ?? ''"
-  ></p>
+  ></output>
 </div>

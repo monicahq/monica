@@ -7,7 +7,7 @@
  * decides which from the browser it is talking to, so the key the sidebar shows is the key that
  * works. On the search screen it puts the cursor in the field; anywhere else it opens that screen.
  */
-export default (config) => ({
+const searchShortcut = (config) => ({
     open(event) {
         const modifier = config.usesCommandKey ? event.metaKey : event.ctrlKey;
 
@@ -29,3 +29,5 @@ export default (config) => ({
         window.location.assign(config.url);
     },
 });
+
+export default searchShortcut;

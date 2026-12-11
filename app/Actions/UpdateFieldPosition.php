@@ -45,11 +45,14 @@ class UpdateFieldPosition
 
     private function update(): void
     {
+        $sectionVersion = $this->field->sectionVersion;
+
         $siblings = Field::query()
             ->where('section_version_id', $this->field->section_version_id)
             ->where('parent_field_id', $this->field->parent_field_id)
             ->orderBy('position')
             ->get()
+            ->each->setRelation('sectionVersion', $sectionVersion)
             ->reject(fn (Field $field): bool => $field->is($this->field))
             ->values();
 

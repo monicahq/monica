@@ -90,7 +90,7 @@ class RestoreAccess
 
     private function notify(): void
     {
-        $this->account->user?->notify(new AccessUnlocked(kind: AccessKindEnum::Lifetime));
+        $this->account->user?->notify(new AccessUnlocked(kind: AccessKindEnum::Lifetime, restored: true));
     }
 
     private function log(): void
