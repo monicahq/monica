@@ -175,7 +175,25 @@ class ShareLinkViewModel
 
     public function visitsEmptyLine(): string
     {
+        if ($this->shareLink->view_count > 0 || ShareLinkVisit::retentionDays() !== null) {
+            return __('No visits to show.');
+        }
+
         return __('Nothing has opened this address. Every visit appears here with its date, its time and roughly where it came from. There is no account behind the link, so nothing about the person is recorded.');
+    }
+
+    /**
+     * How long the visits are kept, or null when the instance keeps every one.
+     */
+    public function visitsRetention(): ?string
+    {
+        $days = ShareLinkVisit::retentionDays();
+
+        if ($days === null) {
+            return null;
+        }
+
+        return trans_choice('Visits are kept for :count day, then removed for good.|Visits are kept for :count days, then removed for good.', $days);
     }
 
     /** @return LengthAwarePaginator<int, array{when: string, where: string, agent: string, failed: bool}> */
