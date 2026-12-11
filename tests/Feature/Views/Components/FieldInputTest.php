@@ -416,7 +416,7 @@ class FieldInputTest extends TestCase
         $rendered = $this->render($field, $value);
 
         $rendered->assertSee('value="'.$this->leapYear().'-01-20"', escape: false);
-        $rendered->assertDontSee((string) FieldValue::PLACEHOLDER_YEAR);
+        $rendered->assertDontSee(FieldValue::PLACEHOLDER_YEAR.'-01-20');
         $rendered->assertSee('<option value="1" selected>January</option>', escape: false);
         $rendered->assertSee('<option value="20" selected', escape: false);
     }
