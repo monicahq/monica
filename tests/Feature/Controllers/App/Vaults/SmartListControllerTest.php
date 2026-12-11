@@ -15,7 +15,6 @@ use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
-use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -172,16 +171,6 @@ class SmartListControllerTest extends TestCase
             ->assertSessionHas('status', 'The smart list Finer things club is deleted. Nobody it listed was touched.');
 
         $this->assertModelMissing($smartList);
-    }
-
-    #[Test]
-    public function it_answers_not_found_while_smart_lists_are_off(): void
-    {
-        [$user, $vault] = $this->vaultOfSomebody();
-        $user->account->features()->deactivate('smart-lists');
-        Feature::flushCache();
-
-        $this->actingAs($user)->get(route('smartLists.index', $vault))->assertNotFound();
     }
 
     /** @return array{0: User, 1: Vault} */

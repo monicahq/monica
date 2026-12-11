@@ -297,11 +297,6 @@ class SmartListViewModel
         return route('smartLists.edit', ['vault' => $this->vault(), 'smartList' => $this->smartList]);
     }
 
-    public function duplicateUrl(): string
-    {
-        return route('smartLists.duplicate.create', ['vault' => $this->vault(), 'smartList' => $this->smartList]);
-    }
-
     public function destroyUrl(): string
     {
         return route('smartLists.destroy', ['vault' => $this->vault(), 'smartList' => $this->smartList]);

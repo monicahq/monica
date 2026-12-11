@@ -2757,12 +2757,6 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('DELETE', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists/{$smartList->uuid}");
             }),
 
-            'smart-lists-duplicate' => $this->asSomebody(function (User $user): TestResponse {
-                $smartList = $this->aSmartList($user);
-
-                return $this->json('POST', "/api/v1/vaults/{$smartList->vault->uuid}/smart-lists/{$smartList->uuid}/duplicate");
-            }),
-
             'smart-lists-position-update' => $this->asSomebody(function (User $user): TestResponse {
                 $smartList = $this->aSmartList($user);
 

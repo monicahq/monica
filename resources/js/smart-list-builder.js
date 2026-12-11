@@ -43,8 +43,10 @@ const smartListBuilder = (config) => ({
     scope: config.scope,
     templateIds: config.templateIds,
     issues: config.issues,
+    name: config.name,
     icon: config.icon,
     colour: config.colour,
+    reach: config.reach,
     updating: false,
     previewFailed: false,
     previewRevision: 0,
@@ -69,6 +71,37 @@ const smartListBuilder = (config) => ({
         this.$watch('tree', () => this.schedulePreview());
         this.$watch('scope', () => this.schedulePreview());
         this.$watch('templateIds', () => this.schedulePreview());
+        this.$watch('name', () => this.publishFooter());
+        this.$nextTick(() => this.publishFooter());
+    },
+
+    get footerNote() {
+        const name = this.name.trim();
+
+        if (name === '') {
+            return this.wordings.nameFirst;
+        }
+
+        return this.reach === null ? '' : this.reach.replace('__name__', name);
+    },
+
+    // The bar holding the save button is drawn by the shell, outside this component, so it is told.
+    publishFooter() {
+        this.$dispatch('smart-list-footer', { canSave: this.name.trim() !== '', note: this.footerNote });
+    },
+
+    toggleTemplate(id) {
+        this.templateIds = this.templateIds.includes(id)
+            ? this.templateIds.filter((templateId) => templateId !== id)
+            : [...this.templateIds, id];
+    },
+
+    joiner(row) {
+        if (this.isFirst(row.path)) {
+            return this.wordings.where;
+        }
+
+        return this.parentOf(row.path).match === 'all' ? this.wordings.and : this.wordings.or;
     },
 
     destroy() {
@@ -169,14 +202,6 @@ const smartListBuilder = (config) => ({
         this.focusRow(el, `g${group.rowKey}`);
     },
 
-    duplicate(path) {
-        const parent = this.parentOf(path);
-        const index = path[path.length - 1];
-
-        parent.conditions.splice(index + 1, 0, giveKeys(JSON.parse(JSON.stringify(parent.conditions[index], withoutKeys))));
-        this.announce(this.wordings.duplicated);
-    },
-
     focusRow(el, key) {
         const builder = el.closest('[data-smart-list-builder]');
 
@@ -226,6 +251,8 @@ const smartListBuilder = (config) => ({
 
     receivePreview(detail) {
         this.issues = detail.issues;
+        this.reach = detail.reach;
+        this.publishFooter();
 
         if (this.hasPreviewed) {
             this.announce(detail.summary);

@@ -104,7 +104,6 @@ use App\Mcp\Tools\DeleteTrashItem;
 use App\Mcp\Tools\DeleteValueList;
 use App\Mcp\Tools\DeleteValueListItem;
 use App\Mcp\Tools\DiscardSupportReplyDraft;
-use App\Mcp\Tools\DuplicateSmartList;
 use App\Mcp\Tools\DuplicateTemplate;
 use App\Mcp\Tools\EmptyTrash;
 use App\Mcp\Tools\ExportPossessionType;
@@ -645,7 +644,6 @@ class MonicaServer extends Server
         GetSmartList::class,
         CreateSmartList::class,
         UpdateSmartList::class,
-        DuplicateSmartList::class,
         DeleteSmartList::class,
         SetSmartListPosition::class,
         SetSmartListView::class,

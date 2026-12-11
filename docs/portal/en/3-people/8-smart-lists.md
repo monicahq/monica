@@ -15,7 +15,7 @@ Say you want to call your favourite friends more often. You create a list called
 
 Use a smart list when membership follows from what you already record: birthdays, how long since you last saw somebody, the groups people belong to, their relationships. Use a @doc(contacts.list, "filter of the people list") for a one-off search, and a group when you decide by hand who belongs.
 
-Smart lists live in each vault. They appear in the vault’s sidebar under **Smart lists**, each with the number of people it gathers right now.
+Smart lists live in each vault. They appear in the vault’s sidebar under **Smart lists**. Open one to see who it gathers right now.
 
 ## Create a smart list
 
@@ -71,7 +71,7 @@ A date with an unknown year still matches a month or an upcoming occurrence, suc
 
 Open a list from the sidebar to see the people it gathers, in the same table as the people list. You can search it, sort it, choose its columns with **Columns**, and select people to act on several at once. The order and the columns you save apply to that list only.
 
-From the **More actions for this smart list** menu, you can **Duplicate** a list to start a similar one, or delete it. To change its conditions, choose **Edit conditions**.
+From the **More actions for this smart list** menu, you can reorder your smart lists or delete this one. To change its conditions, choose **Edit conditions**.
 
 :::note
 Deleting a smart list removes only the list and its conditions. Nobody it gathers is touched.

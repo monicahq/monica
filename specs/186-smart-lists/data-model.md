@@ -56,4 +56,4 @@ Criteria: `name`, `template`, `favourite`, `partial`, `created`, `modified`, `la
 
 `{ path: [0, 1], kind: incomplete | invalid, reason: <translated sentence> }`. A list with any invalid issue is on hold: no member, no count.
 
-**Account log**: new `UserActionEnum` cases: smart list created, updated, duplicated, deleted, repositioned.
+**Account log**: new `UserActionEnum` cases: smart list created, updated, deleted, repositioned.

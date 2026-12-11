@@ -10,20 +10,27 @@
     x-show="hasChosen"
     x-ref="change"
     @click="forget(); $nextTick(() => $refs.search.focus())"
-    class="focus-ring flex min-h-8 w-full items-center gap-1.5 rounded-md border border-hairline-strong bg-input px-2 text-sm text-ink"
+    class="focus-ring flex h-9 w-full items-center gap-1.5 rounded-md border border-hairline-strong bg-input px-3 text-[16px] text-ink sm:text-base"
   >
-    <span x-text="chosenName"></span>
+    <span class="sr-only">{{ $label }}</span>
+    <span class="min-w-0 flex-1 truncate text-start" x-text="chosenName"></span>
     <span class="sr-only">{{ __('Choose another') }}</span>
     <x-icon name="close" :size="14" class="text-muted" />
   </button>
 
-  <div x-show="! hasChosen" x-data="{ openChoices: false }" @click.outside="openChoices = false" @keydown.escape="openChoices = false">
+  <div
+    x-show="! hasChosen"
+    x-data="{ openChoices: false }"
+    @click.outside="openChoices = false"
+    @keydown.escape="openChoices = false; $refs.search.focus()"
+    @focusout="if (! $el.contains($event.relatedTarget)) { openChoices = false }"
+  >
     <x-input
       type="search"
-      size="small"
       :placeholder="$placeholder"
       aria-label="{{ $label }}"
       x-bind:aria-controls="listId"
+      x-bind:aria-expanded="openChoices ? 'true' : 'false'"
       x-ref="search"
       x-model="query"
       @focus="openChoices = true; open()"

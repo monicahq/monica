@@ -35,7 +35,6 @@ enum IntegrationOperationEnum: string implements Translatable
     /** @var array<string, self|null> */
     private const array POST_ROUTES = [
         'api.v1.possessionTypes.import' => self::Create,
-        'api.v1.smartLists.duplicate' => self::Create,
         'api.v1.smartLists.preview' => self::Read,
         'api.v1.contacts.avatar.update' => self::Update,
         'api.v1.me.photo.update' => self::Update,

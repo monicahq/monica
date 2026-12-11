@@ -265,7 +265,6 @@ enum UserActionEnum: string implements Translatable
     case PossessionConditionDeletion = 'possession_condition_deleted';
     case SmartListCreation = 'smart_list_created';
     case SmartListUpdate = 'smart_list_updated';
-    case SmartListDuplication = 'smart_list_duplicated';
     case SmartListPositionUpdate = 'smart_list_position_updated';
     case SmartListViewUpdate = 'smart_list_view_updated';
     case SmartListDeletion = 'smart_list_deleted';
@@ -600,7 +599,6 @@ enum UserActionEnum: string implements Translatable
             self::PossessionConditionDeletion => 'Deleted the possession condition :name',
             self::SmartListCreation => 'Created the smart list :name',
             self::SmartListUpdate => 'Changed the smart list :name',
-            self::SmartListDuplication => 'Duplicated the smart list :name',
             self::SmartListPositionUpdate => 'Moved the smart list :name',
             self::SmartListViewUpdate => 'Changed how the smart list :name is shown',
             self::SmartListDeletion => 'Deleted the smart list :name',

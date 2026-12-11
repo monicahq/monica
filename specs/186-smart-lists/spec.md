@@ -12,7 +12,7 @@
 
 ### User Story 1 - Save a list of who belongs (Priority: P1)
 
-Lucie opens Smart lists in the contacts area of her vault, names a list, adds conditions on native properties and template fields in nested “all” or “any” groups, watches the preview, and saves. The list sits in the sidebar with its count and shows the usual contact table.
+Lucie opens Smart lists in the contacts area of her vault, names a list, adds conditions on native properties and template fields in nested “all” or “any” groups, watches the preview, and saves. The list sits in the sidebar and shows the usual contact table.
 
 **Why this priority**: it is the feature. Everything else refines what a condition can say.
 
@@ -78,7 +78,7 @@ A vault without lists offers examples (upcoming birthdays, people to reconnect w
 
 **Lists**
 - **FR-001**: A smart list MUST belong to one vault and carry a name, an optional description, an optional icon, a vault colour, a position and a definition.
-- **FR-002**: Users MUST be able to create, edit, rename, duplicate, reorder and delete smart lists, and deleting MUST be confirmed and touch no contact.
+- **FR-002**: Users MUST be able to create, edit, rename, reorder and delete smart lists, and deleting MUST be confirmed and touch no contact.
 - **FR-003**: A list MUST target every template of the vault, including future ones, or a chosen set of templates.
 - **FR-004**: Membership MUST be computed from the saved definition and current data at read time; nothing is stored per contact and no manual membership exists.
 - **FR-005**: Archived and deleted contacts MUST never be members.
@@ -107,12 +107,12 @@ A vault without lists offers examples (upcoming birthdays, people to reconnect w
 - **FR-034**: A condition whose field, value list item, group, category or template is gone or incompatible in every applicable version MUST become invalid, keep its reference, and put the list’s results on hold with a sentence naming the cause.
 
 **Screens**
-- **FR-040**: Smart lists MUST appear in the vault’s contacts navigation with their counts, behind the `smart-lists` flag until released.
+- **FR-040**: Smart lists MUST appear in the vault’s contacts navigation, without a count of their members, so that no page of the vault runs a query per list. They ship to every account, without a flag.
 - **FR-041**: A list MUST reuse the contact table, sorting, pagination, columns, search and existing bulk actions, with sort and columns saved per list; a column a contact’s template lacks shows as unavailable.
 - **FR-042**: The preview MUST distinguish no condition, no match, incomplete conditions (left out and counted aloud), invalid conditions (on hold) and updating (last result marked outdated).
 
 **API, MCP and access**
-- **FR-050**: The API MUST list, read, create, update, duplicate, reorder and delete lists, page through members, count them, preview an unsaved definition, and discover criteria, operators, fields and value domains; MCP tools mirror those endpoints.
+- **FR-050**: The API MUST list, read, create, update, reorder and delete lists, page through members, count them, preview an unsaved definition, and discover criteria, operators, fields and value domains; MCP tools mirror those endpoints.
 - **FR-051**: Without the sensitive fields scope, sensitive fields MUST be absent from discovery, refused in a definition, and a list using one MUST refuse to answer.
 - **FR-052**: Creating, changing and deleting a list MUST be written to the account log.
 

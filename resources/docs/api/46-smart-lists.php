@@ -58,7 +58,6 @@ $contact = [
     ],
 ];
 
-$flagNote = 'Smart lists are not yet available to every account. Until they are available to yours, every endpoint here answers 404.';
 $onHoldNote = 'A list holding a condition that needs correcting (a deleted template, group, choice or field, or a field no version holds any more) is on hold: it answers 409 with a message and the issues, each with its path in the definition, its kind and its reason. A list naming a sensitive field answers 403 to a key without the sensitive-fields ability. A query running past the time budget of the instance answers 503.';
 $rateLimit = 'Sixty requests per minute, per user, shared by every key and device.';
 $webLink = 'The address of the list in Monica, for a person rather than a key.';
@@ -118,7 +117,6 @@ return [
     'sections' => [
         [
             'id' => 'smart-lists-index',
-            'flag' => 'smart-lists',
             'returnFields' => [
                 ...ApiDocsFields::all('smart_list', 'smart list', 'smart lists', $smartListAttributes),
                 ['name' => 'data[].links.web', 'type' => 'string', 'description' => $webLink],
@@ -129,7 +127,6 @@ return [
             'path' => '/vaults/{vault}/smart-lists',
             'examplePath' => '/vaults/'.$vaultSlug.'/smart-lists',
             'description' => 'List the smart lists of a vault, in the order the vault shows them.',
-            'body' => [$flagNote],
             'rateLimit' => $rateLimit,
             'pathParams' => $vaultIdentifier,
             'returns' => 'Every smart list of the vault. A vault of another account answers 404.',
@@ -137,7 +134,6 @@ return [
         ],
         [
             'id' => 'smart-lists-show',
-            'flag' => 'smart-lists',
             'returnFields' => ApiDocsFields::one('smart_list', 'smart list', $smartListAttributes, webLink: $webLink),
             'title' => 'Get a smart list',
             'label' => 'Get a smart list',
@@ -145,7 +141,6 @@ return [
             'path' => '/vaults/{vault}/smart-lists/{smartList}',
             'examplePath' => '/vaults/'.$vaultSlug.'/smart-lists/'.$smartListId,
             'description' => 'Retrieve one smart list, with its definition and whatever holds it back.',
-            'body' => [$flagNote],
             'rateLimit' => $rateLimit,
             'pathParams' => $smartListIdentifier,
             'returns' => 'A smart list object. One of another account or vault answers 404.',
@@ -153,7 +148,6 @@ return [
         ],
         [
             'id' => 'smart-lists-create',
-            'flag' => 'smart-lists',
             'returnFields' => ApiDocsFields::one('smart_list', 'smart list', $smartListAttributes, webLink: $webLink),
             'title' => 'Create a smart list',
             'label' => 'Create a smart list',
@@ -163,7 +157,6 @@ return [
             'description' => 'Create a smart list, placed last. A definition must hold at least one finished, valid condition.',
             'body' => [
                 'Refused with 422: a name left out, an icon not offered, an empty list of templates, a definition without a condition ("Add at least one condition."), and a definition holding an unfinished or invalid condition, each named in errors.definition.',
-                $flagNote,
             ],
             'rateLimit' => $rateLimit,
             'pathParams' => $vaultIdentifier,
@@ -174,7 +167,6 @@ return [
         ],
         [
             'id' => 'smart-lists-update',
-            'flag' => 'smart-lists',
             'returnFields' => ApiDocsFields::one('smart_list', 'smart list', $smartListAttributes, webLink: $webLink),
             'title' => 'Update a smart list',
             'label' => 'Update a smart list',
@@ -184,7 +176,6 @@ return [
             'description' => 'Change the details, the templates or the conditions of a smart list. What is left out is kept; what is sent as null is cleared.',
             'body' => [
                 'The definition sent replaces the whole definition. It is refused as on create.',
-                $flagNote,
             ],
             'rateLimit' => $rateLimit,
             'pathParams' => $smartListIdentifier,
@@ -194,39 +185,20 @@ return [
         ],
         [
             'id' => 'smart-lists-destroy',
-            'flag' => 'smart-lists',
             'title' => 'Delete a smart list',
             'label' => 'Delete a smart list',
             'method' => 'DELETE',
             'path' => '/vaults/{vault}/smart-lists/{smartList}',
             'examplePath' => '/vaults/'.$vaultSlug.'/smart-lists/'.$smartListId,
             'description' => 'Delete a smart list. Only the list and its conditions go. Nobody it gathers is touched.',
-            'body' => ['This cannot be undone.', $flagNote],
+            'body' => ['This cannot be undone.'],
             'rateLimit' => $rateLimit,
             'pathParams' => $smartListIdentifier,
             'returns' => 'Nothing. One of another account or vault answers 404.',
             'responseStatus' => 204,
         ],
         [
-            'id' => 'smart-lists-duplicate',
-            'flag' => 'smart-lists',
-            'returnFields' => ApiDocsFields::one('smart_list', 'smart list', $smartListAttributes, webLink: $webLink),
-            'title' => 'Duplicate a smart list',
-            'label' => 'Duplicate a smart list',
-            'method' => 'POST',
-            'path' => '/vaults/{vault}/smart-lists/{smartList}/duplicate',
-            'examplePath' => '/vaults/'.$vaultSlug.'/smart-lists/'.$smartListId.'/duplicate',
-            'description' => 'Copy a smart list with its conditions and its view. The copy is placed last and named after the original, followed by (copy).',
-            'body' => [$flagNote],
-            'rateLimit' => $rateLimit,
-            'pathParams' => $smartListIdentifier,
-            'returns' => 'The copy. One of another account or vault answers 404.',
-            'responseStatus' => 201,
-            'response' => ['data' => [...$smartList, 'attributes' => [...$smartList['attributes'], 'name' => 'Friends to call (copy)', 'position' => 2]]],
-        ],
-        [
             'id' => 'smart-lists-position-update',
-            'flag' => 'smart-lists',
             'returnFields' => ApiDocsFields::one('smart_list', 'smart list', $smartListAttributes, webLink: $webLink),
             'title' => 'Move a smart list',
             'label' => 'Move a smart list',
@@ -234,7 +206,6 @@ return [
             'path' => '/vaults/{vault}/smart-lists/{smartList}/position',
             'examplePath' => '/vaults/'.$vaultSlug.'/smart-lists/'.$smartListId.'/position',
             'description' => 'Move a smart list to another place in the order of the vault. The others shift to make room.',
-            'body' => [$flagNote],
             'rateLimit' => $rateLimit,
             'pathParams' => $smartListIdentifier,
             'bodyParams' => [
@@ -245,7 +216,6 @@ return [
         ],
         [
             'id' => 'smart-lists-view-update',
-            'flag' => 'smart-lists',
             'returnFields' => ApiDocsFields::one('smart_list', 'smart list', $smartListAttributes, webLink: $webLink),
             'title' => 'Set how a smart list shows its people',
             'label' => 'Set the view of a smart list',
@@ -253,7 +223,7 @@ return [
             'path' => '/vaults/{vault}/smart-lists/{smartList}/view',
             'examplePath' => '/vaults/'.$vaultSlug.'/smart-lists/'.$smartListId.'/view',
             'description' => 'Save the order and the columns of one smart list, apart from the people list and from every other list.',
-            'body' => ['What is left out is kept. A column of another vault answers 422.', $flagNote],
+            'body' => ['What is left out is kept. A column of another vault answers 422.'],
             'rateLimit' => $rateLimit,
             'pathParams' => $smartListIdentifier,
             'bodyParams' => [
@@ -266,7 +236,6 @@ return [
         ],
         [
             'id' => 'smart-lists-contacts-index',
-            'flag' => 'smart-lists',
             'returnFields' => $contactPage,
             'title' => 'List the people a smart list gathers',
             'label' => 'List the people of a list',
@@ -274,7 +243,7 @@ return [
             'path' => '/vaults/{vault}/smart-lists/{smartList}/contacts',
             'examplePath' => '/vaults/'.$vaultSlug.'/smart-lists/'.$smartListId.'/contacts',
             'description' => 'List the people who meet the conditions of a smart list right now. Each appears once, however many conditions they meet.',
-            'body' => ['A search narrows the people answered without changing the list.', $onHoldNote, $flagNote],
+            'body' => ['A search narrows the people answered without changing the list.', $onHoldNote],
             'rateLimit' => $rateLimit,
             'pathParams' => $smartListIdentifier,
             'queryParams' => [
@@ -288,7 +257,6 @@ return [
         ],
         [
             'id' => 'smart-lists-count-show',
-            'flag' => 'smart-lists',
             'returnFields' => [
                 ['name' => 'count', 'type' => 'integer', 'description' => 'How many people meet the conditions right now.'],
             ],
@@ -298,7 +266,7 @@ return [
             'path' => '/vaults/{vault}/smart-lists/{smartList}/count',
             'examplePath' => '/vaults/'.$vaultSlug.'/smart-lists/'.$smartListId.'/count',
             'description' => 'Count the people who meet the conditions of a smart list right now.',
-            'body' => [$onHoldNote, $flagNote],
+            'body' => [$onHoldNote],
             'rateLimit' => $rateLimit,
             'pathParams' => $smartListIdentifier,
             'returns' => 'The count.',
@@ -306,7 +274,6 @@ return [
         ],
         [
             'id' => 'smart-lists-preview-show',
-            'flag' => 'smart-lists',
             'returnFields' => [
                 ['name' => 'count', 'type' => 'integer', 'description' => 'How many people meet the finished conditions, or null while a condition is invalid.'],
                 ['name' => 'issues', 'type' => 'array', 'description' => 'What is unfinished or wrong in the definition, each as its path, its kind (incomplete or invalid) and its reason.', 'opaque' => true],
@@ -320,7 +287,6 @@ return [
             'description' => 'See who a definition gathers, without saving anything.',
             'body' => [
                 'An unfinished condition is left out and reported in issues. An invalid one holds the whole preview back: count is null and data is empty.',
-                $flagNote,
             ],
             'rateLimit' => $rateLimit,
             'pathParams' => $vaultIdentifier,
@@ -333,7 +299,6 @@ return [
         ],
         [
             'id' => 'smart-list-criteria-index',
-            'flag' => 'smart-lists',
             'returnFields' => [
                 ['name' => 'criteria', 'type' => 'array', 'description' => 'Every criterion a condition can ask about, each with its id, its label and its operators. An operator has an id, a label and value, the kind of value it takes: none, text, number, number_range, date, date_range, month, duration, item, items or record.', 'opaque' => true],
                 ['name' => 'fields', 'type' => 'array', 'description' => 'Every template field that can be filtered, once per identity however many versions and templates hold it: identity (section, parent, key and type), label, section, parent_label, templates, historical_only, repeatable, value_list, operators and, for a relation field, records.', 'opaque' => true],
@@ -346,7 +311,6 @@ return [
             'path' => '/vaults/{vault}/smart-list-criteria',
             'examplePath' => '/vaults/'.$vaultSlug.'/smart-list-criteria',
             'description' => 'Describe what a condition can ask in a vault, for the templates given. Sensitive fields are left out for a key without the sensitive-fields ability.',
-            'body' => [$flagNote],
             'rateLimit' => $rateLimit,
             'pathParams' => $vaultIdentifier,
             'queryParams' => [

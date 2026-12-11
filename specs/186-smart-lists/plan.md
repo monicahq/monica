@@ -12,14 +12,14 @@ A filtering engine that narrows a contact query by a tree of groups and conditio
 **Storage**: one new table `smart_lists`, two columns on `field_values` (R2), on SQLite, MySQL and PostgreSQL
 **Testing**: PHPUnit, `composer test:parallel`
 **Performance Goals**: spec SC-002; caps and timeout in R8 and R9
-**Constraints**: no driver-specific SQL unguarded; no new folder; behind the `smart-lists` flag
+**Constraints**: no driver-specific SQL unguarded; no new folder; no flag, released to every account
 **Scale/Scope**: 6 criteria, about 40 operators, 4 screens or fragments, 12 API endpoints, 12 MCP tools
 
 ## Constitution Check
 
 | Principle | How it is met |
 | --- | --- |
-| I Actions | Create, update, duplicate, destroy, reposition and save a list’s view are actions; the engine only reads |
+| I Actions | Create, update, destroy, reposition and save a list’s view are actions; the engine only reads |
 | II Simplicity | The engine is a concept worth naming (four classes, six criteria); no other abstraction |
 | III Tested | Engine semantics in unit tests per criterion; brief §18 table as one test per row |
 | IV Conventions | Inline validation, one route per line, `foreignIdFor`, `up()` only |
@@ -48,11 +48,11 @@ app/Helpers/OccurrenceWindow.php        month and day ranges, leap day (R3)
 app/Exceptions/FilterTimedOut.php
 app/Features/SmartLists.php
 app/Models/SmartList.php + factory
-app/Actions/CreateSmartList, UpdateSmartList, DuplicateSmartList, DestroySmartList,
+app/Actions/CreateSmartList, UpdateSmartList, DestroySmartList,
             SetSmartListPosition, UpdateSmartListView
 app/Models/FieldValue.php               saving event writes the folded columns (R2)
 app/Http/Controllers/App/Vaults/SmartListController, SmartListPreviewController,
-            SmartListCountController, SmartListPositionController, SmartListDuplicateController
+            SmartListCountController, SmartListPositionController
 app/Http/Controllers/Api/SmartList*Controller (contracts/api.md)
 app/Mcp/Tools/*SmartList*.php           12 tools through answerThroughApi()
 app/ViewModels/Vaults/SmartListViewModel.php, SmartListBuilderViewModel.php
@@ -67,7 +67,7 @@ database/migrations/…_create_smart_lists_table.php, …_add_folded_values_to_f
 
 1. Folded columns and their backfill; `FieldIdentity`; `OccurrenceWindow`.
 2. Engine: definition, query, contact property and template field criteria, the §18 lifecycle tests. This alone proves User Story 2.
-3. Smart list model, actions, flag, screens (list, builder, preview, sidebar counts). User Story 1 ships here.
+3. Smart list model, actions, screens (list, builder, preview, sidebar counts). User Story 1 ships here.
 4. Group, category, relationship and life event criteria. User Story 3.
 5. API, then MCP, then the API reference. User Story 4.
 6. Suggestions in the empty state. User Story 5.

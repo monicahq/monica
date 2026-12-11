@@ -9,8 +9,6 @@ declare(strict_types=1);
 
 namespace App\Mcp\Tools;
 
-use App\Helpers\FlagState;
-use App\Models\User;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
 use Laravel\Mcp\Request;
@@ -30,13 +28,6 @@ class ListSmartListContacts extends Tool
     use MirrorsAnApiCapability;
 
     protected string $mirrors = 'api.v1.smartLists.contacts';
-
-    public function shouldRegister(Request $request): bool
-    {
-        $user = $request->user();
-
-        return $user instanceof User && FlagState::isOn('smart-lists', $user->account);
-    }
 
     public function handle(Request $request): Response
     {

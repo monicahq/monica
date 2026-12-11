@@ -16,7 +16,7 @@ The underlying filtering engine is a foundational Monica capability, independent
 
 Users can:
 
-- Create, edit, rename, duplicate, reorder and delete Smart Lists.
+- Create, edit, rename, reorder and delete Smart Lists.
 - Assign an optional description, icon and color.
 - View the number of matching contacts.
 - Preview results before saving.
@@ -619,7 +619,6 @@ Supported operations:
 - Retrieve a Smart List and its definition.
 - Create a Smart List.
 - Update a Smart List.
-- Duplicate a Smart List.
 - Delete a Smart List.
 - Retrieve matching contacts with pagination.
 - Retrieve the matching contact count.

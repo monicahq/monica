@@ -786,7 +786,6 @@ class ContactControllerTest extends TestCase
         $user->account->features()->active('marketplace');
         $user->account->features()->active('vcard-export');
         $user->account->features()->active('groups');
-        $user->account->features()->active('smart-lists');
         $user->account->hasFullAccess();
 
         $few = $this->contactOnAVersionOf($user, $vault, sections: 1, choiceFields: 1);
@@ -807,7 +806,6 @@ class ContactControllerTest extends TestCase
         $user->account->features()->active('marketplace');
         $user->account->features()->active('vcard-export');
         $user->account->features()->active('groups');
-        $user->account->features()->active('smart-lists');
         $user->account->hasFullAccess();
 
         $countries = ValueList::factory()->supplied(ValueListEnum::Countries)->create(['account_id' => $user->account_id]);
@@ -836,7 +834,6 @@ class ContactControllerTest extends TestCase
         $user->account->features()->active('marketplace');
         $user->account->features()->active('vcard-export');
         $user->account->features()->active('groups');
-        $user->account->features()->active('smart-lists');
         $user->account->hasFullAccess();
 
         $small = $this->contactOnAVersionOf($user, $vault, sections: 2);

@@ -25,7 +25,6 @@ return [
                     'POST /vaults/{vault}/smart-lists',
                     'PUT /vaults/{vault}/smart-lists/{smartList}',
                     'DELETE /vaults/{vault}/smart-lists/{smartList}',
-                    'POST /vaults/{vault}/smart-lists/{smartList}/duplicate',
                     'PUT /vaults/{vault}/smart-lists/{smartList}/position',
                     'PUT /vaults/{vault}/smart-lists/{smartList}/view',
                     'GET /vaults/{vault}/smart-lists/{smartList}/contacts',

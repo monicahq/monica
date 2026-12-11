@@ -13,7 +13,7 @@
   @var int $possessionCount
   @var int $knowledgeCount
   @var array{url: string, usesCommandKey: bool, keys: string, label: string} $searchShortcut
-  @var array{lists: list<array{key: string, uuid: string, label: string, icon: string, url: string, colour: string}>, countsUrl: string, countTargets: string, newUrl: string}|null $smartLists
+  @var array{lists: list<array{key: string, label: string, icon: string, url: string, colour: string}>, newUrl: string}|null $smartLists
 --}}
 
 @php
@@ -105,13 +105,6 @@
       <div class="space-y-px">
         <h2 class="px-2 pt-4 pb-2.5 text-2xs font-medium tracking-caption text-muted-soft uppercase">{{ __('Smart lists') }}</h2>
 
-        @if ($smartLists['lists'] !== [])
-          <span
-            class="hidden"
-            x-data
-            x-init="$ajax(@js($smartLists['countsUrl']), { target: @js($smartLists['countTargets']), focus: false })"
-          ></span>
-        @endif
 
         @foreach ($smartLists['lists'] as $link)
           <a
@@ -125,8 +118,6 @@
             </span>
 
             <span class="min-w-0 truncate leading-normal">{{ $link['label'] }}</span>
-
-            <span id="smart-list-count-{{ $link['uuid'] }}" class="ms-auto text-xs text-muted"></span>
           </a>
         @endforeach
 

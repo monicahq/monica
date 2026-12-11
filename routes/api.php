@@ -161,7 +161,6 @@ use App\Http\Controllers\Api\SmartListContactController;
 use App\Http\Controllers\Api\SmartListController;
 use App\Http\Controllers\Api\SmartListCountController;
 use App\Http\Controllers\Api\SmartListCriteriaController;
-use App\Http\Controllers\Api\SmartListDuplicateController;
 use App\Http\Controllers\Api\SmartListPositionController;
 use App\Http\Controllers\Api\SmartListPreviewController;
 use App\Http\Controllers\Api\SmartListViewController;
@@ -466,18 +465,17 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contact-list-columns', [ContactListColumnController::class, 'show'])->name('contactListColumns.show');
         Route::put('vaults/{vault}/contact-list-columns', [ContactListColumnController::class, 'update'])->name('contactListColumns.update');
 
-        Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-lists', [SmartListController::class, 'index'])->middleware('flag:smart-lists')->name('smartLists');
-        Route::post('vaults/{vault}/smart-lists', [SmartListController::class, 'create'])->middleware('flag:smart-lists')->name('smartLists.create');
-        Route::post('vaults/{vault}/smart-lists/preview', [SmartListPreviewController::class, 'show'])->middleware('flag:smart-lists')->name('smartLists.preview');
-        Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-list-criteria', [SmartListCriteriaController::class, 'index'])->middleware('flag:smart-lists')->name('smartListCriteria');
-        Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'show'])->middleware('flag:smart-lists')->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.show');
-        Route::put('vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'update'])->middleware('flag:smart-lists')->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.update');
-        Route::delete('vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'destroy'])->middleware('flag:smart-lists')->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.destroy');
-        Route::post('vaults/{vault}/smart-lists/{smartList}/duplicate', [SmartListDuplicateController::class, 'create'])->middleware('flag:smart-lists')->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.duplicate');
-        Route::put('vaults/{vault}/smart-lists/{smartList}/position', [SmartListPositionController::class, 'update'])->middleware('flag:smart-lists')->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.position.update');
-        Route::put('vaults/{vault}/smart-lists/{smartList}/view', [SmartListViewController::class, 'update'])->middleware('flag:smart-lists')->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.view.update');
-        Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-lists/{smartList}/contacts', [SmartListContactController::class, 'index'])->middleware('flag:smart-lists')->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.contacts');
-        Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-lists/{smartList}/count', [SmartListCountController::class, 'show'])->middleware('flag:smart-lists')->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.count');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-lists', [SmartListController::class, 'index'])->name('smartLists');
+        Route::post('vaults/{vault}/smart-lists', [SmartListController::class, 'create'])->name('smartLists.create');
+        Route::post('vaults/{vault}/smart-lists/preview', [SmartListPreviewController::class, 'show'])->name('smartLists.preview');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-list-criteria', [SmartListCriteriaController::class, 'index'])->name('smartListCriteria');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'show'])->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.show');
+        Route::put('vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'update'])->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.update');
+        Route::delete('vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'destroy'])->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.destroy');
+        Route::put('vaults/{vault}/smart-lists/{smartList}/position', [SmartListPositionController::class, 'update'])->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.position.update');
+        Route::put('vaults/{vault}/smart-lists/{smartList}/view', [SmartListViewController::class, 'update'])->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.view.update');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-lists/{smartList}/contacts', [SmartListContactController::class, 'index'])->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.contacts');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-lists/{smartList}/count', [SmartListCountController::class, 'show'])->where('smartList', '[0-9a-fA-F-]{36}')->name('smartLists.count');
 
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/possessions', [PossessionController::class, 'index'])->name('possessions');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/possessions/{possession}', [PossessionController::class, 'show'])->where('possession', '[0-9a-fA-F-]{36}')->name('possessions.show');

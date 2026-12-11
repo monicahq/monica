@@ -1,6 +1,6 @@
 # API contract: Smart lists
 
-All routes sit in the authenticated API group, behind `flag:smart-lists`, vault and list addressed by uuid.
+All routes sit in the authenticated API group, vault and list addressed by uuid.
 Reads answer `GET` and `QUERY`. A refused definition answers 422 with `errors.definition` holding one
 entry per issue `{path, kind, reason}`. A list on hold answers 409 `{message, issues}`. A query over the
 time budget answers 503 `{message}`. Without the `sensitive-fields` scope, a list naming a sensitive
@@ -13,7 +13,6 @@ field answers 403 and discovery omits those fields.
 | GET | `vaults/{vault}/smart-lists/{smartList}` | smartLists.show | list, with `definition` and `issues` |
 | PUT | `vaults/{vault}/smart-lists/{smartList}` | smartLists.update | list; keeps what is left out, clears what is sent as null |
 | DELETE | `vaults/{vault}/smart-lists/{smartList}` | smartLists.destroy | 204 |
-| POST | `vaults/{vault}/smart-lists/{smartList}/duplicate` | smartLists.duplicate | 201, the copy, placed last |
 | PUT | `vaults/{vault}/smart-lists/{smartList}/position` | smartLists.position.update | list |
 | PUT | `vaults/{vault}/smart-lists/{smartList}/view` | smartLists.view.update | list; `sort`, `direction`, `hidden_column_ids` |
 | GET | `vaults/{vault}/smart-lists/{smartList}/contacts` | smartLists.contacts | `{data: [contact], meta}`, `page`, `per_page`, `query`, `sort`, `direction` |
@@ -46,7 +45,7 @@ no published version holds it any more. `value_list` names the list whose items 
 
 ## MCP
 
-Twelve tools, one per endpoint, each answering through it (`.claude/rules/mcp.md`): list, get, create,
-update, duplicate, delete, set-position and set-view of smart lists, list-smart-list-contacts,
+Eleven tools, one per endpoint, each answering through it (`.claude/rules/mcp.md`): list, get, create,
+update, delete, set-position and set-view of smart lists, list-smart-list-contacts,
 count-smart-list-contacts, preview-smart-list, list-smart-list-criteria. Set-view follows the precedent of
 `set-contact-list-columns`.

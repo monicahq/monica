@@ -38,7 +38,7 @@ class SmartListBuilderViewModel
 
     private ?FilterDefinition $definition = null;
 
-    /** @var array{count: int, people: list<array{name: string, url: string}>}|null */
+    /** @var array{count: int, people: list<array{name: string, initials: string, details: string, url: string}>}|null */
     private ?array $preview = null;
 
     private bool $timedOut = false;
@@ -340,7 +340,37 @@ class SmartListBuilderViewModel
         return "{$summary} {$this->incompleteLine()}";
     }
 
-    /** @return list<array{name: string, url: string}> */
+    public function countBadge(): ?string
+    {
+        if (! in_array($this->previewState(), ['people', 'nobody'], true)) {
+            return null;
+        }
+
+        return trans_choice(':count person|:count people', $this->preview()['count'] ?? 0);
+    }
+
+    /**
+     * The sentence above the save button, saying how many of the vault the list would hold. The
+     * name is left as a marker, since it changes as it is typed.
+     */
+    public function reachLine(): ?string
+    {
+        if ($this->countBadge() === null) {
+            return null;
+        }
+
+        $headcount = Contact::query()
+            ->where('vault_id', $this->vault->id)
+            ->where('is_archived', false)
+            ->count();
+
+        return trans_choice(':matched of :count person would be on “:name” today.|:matched of :count people would be on “:name” today.', $headcount, [
+            'matched' => $this->preview()['count'] ?? 0,
+            'name' => '__name__',
+        ]);
+    }
+
+    /** @return list<array{name: string, initials: string, details: string, url: string}> */
     public function previewPeople(): array
     {
         return $this->preview()['people'] ?? [];
@@ -353,7 +383,7 @@ class SmartListBuilderViewModel
         return $rest > 0 ? trans_choice('[0,*]And :count more.', $rest) : null;
     }
 
-    /** @return array{count: int, people: list<array{name: string, url: string}>}|null */
+    /** @return array{count: int, people: list<array{name: string, initials: string, details: string, url: string}>}|null */
     private function preview(): ?array
     {
         if ($this->preview !== null || $this->timedOut) {
@@ -368,9 +398,12 @@ class SmartListBuilderViewModel
                     'count' => (clone $query)->count(),
                     'people' => $query->sortedBy(ContactSortEnum::Name, SortDirectionEnum::Ascending)
                         ->limit(self::PREVIEW_SIZE)
+                        ->with('structureVersion.structure.owner')
                         ->get()
                         ->map(fn (Contact $contact): array => [
                             'name' => $contact->name,
+                            'initials' => $contact->initials,
+                            'details' => $this->details($contact),
                             'url' => route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
                         ])
                         ->all(),
@@ -381,6 +414,27 @@ class SmartListBuilderViewModel
 
             return null;
         }
+    }
+
+    private function details(Contact $contact): string
+    {
+        $owner = $contact->structureVersion->structure->owner;
+        $template = $owner instanceof Template ? $owner->name : null;
+
+        $lastInTouch = $contact->last_interaction_at;
+
+        if ($lastInTouch === null) {
+            $since = __('Never in touch');
+        } else {
+            $today = CarbonImmutable::parse(CarbonImmutable::now($this->user->timezone)->toDateString(), 'UTC');
+            $days = max(0, (int) CarbonImmutable::parse($lastInTouch->toDateString(), 'UTC')->diffInDays($today));
+
+            $since = $days === 0
+                ? __('In touch today')
+                : __('Last in touch :span ago', ['span' => KeepInTouchRow::span($days)]);
+        }
+
+        return $template === null ? $since : "{$template} · {$since}";
     }
 
     private function definition(): FilterDefinition

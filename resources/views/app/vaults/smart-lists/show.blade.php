@@ -27,10 +27,6 @@
       <x-actions-menu :label="__('More actions for this smart list')">
         <x-actions-menu.item :href="route('smartLists.position.index', $vault)">{{ __('Reorder smart lists') }}</x-actions-menu.item>
 
-        <x-form method="post" :action="$viewModel->duplicateUrl()">
-          <x-actions-menu.item type="submit">{{ __('Duplicate') }}</x-actions-menu.item>
-        </x-form>
-
         <x-modal.warning
           :title="__('Delete “:name”?', ['name' => $viewModel->title()])"
           :confirm="__('Delete the smart list')"
@@ -139,7 +135,7 @@
         </div>
       @else
         <div class="overflow-x-auto">
-          <table class="w-full min-w-190 border-collapse text-start">
+          <table class="w-full min-w-190 border-collapse text-left rtl:text-right">
             <caption class="sr-only">{{ $viewModel->title() }}</caption>
 
             <x-contact-table-head :headings="$viewModel->headings()" />
