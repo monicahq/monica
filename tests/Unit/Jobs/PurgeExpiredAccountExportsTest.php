@@ -88,7 +88,7 @@ class PurgeExpiredAccountExportsTest extends TestCase
         $this->assertSame(AccountExportStatusEnum::Failed, $stuck->refresh()->status);
         $this->assertSame(AccountExportStatusEnum::Preparing, $running->refresh()->status);
         Storage::disk('local')->assertMissing($stuck->directory());
-        Notification::assertSentTo($michael, AccountExportFailed::class, fn (AccountExportFailed $notification): bool => $notification->url === route('settings.accountImports.index'));
+        Notification::assertSentTo($michael, AccountExportFailed::class, fn (AccountExportFailed $notification): bool => $notification->url === route('settings.accountExports.index'));
         Notification::assertSentTimes(AccountExportFailed::class, 1);
     }
 

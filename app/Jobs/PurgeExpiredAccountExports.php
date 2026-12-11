@@ -55,7 +55,7 @@ class PurgeExpiredAccountExports implements ShouldQueue
                 $export->save();
 
                 $export->user->notify(new AccountExportFailed(
-                    url: route('settings.accountImports.index'),
+                    url: route('settings.accountExports.index'),
                 ));
             });
     }

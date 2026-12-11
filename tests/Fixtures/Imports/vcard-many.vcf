@@ -1,0 +1,45 @@
+BEGIN:VCARD
+VERSION:2.1
+UID:pam-beesly-0002
+FN:Pam Beesly
+N:Beesly;Pam;;;
+TEL;CELL:+1 570 555 0102
+ADR;HOME:;;1725 Slough Avenue;Scranton;PA;18505;USA
+PHOTO;ENCODING=BASE64;TYPE=PNG:iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+UID:dwight-schrute-0003
+FN:Dwight Schrute
+N:Schrute;Dwight;K;;
+NICKNAME:Assistant to the Regional Manager
+BDAY:1970-01-20
+EMAIL:dwight@schrutefarms.com
+PHOTO;VALUE=URI:https://example.com/dwight.png
+X-CUSTOM-RANK:Assistant Regional Manager
+END:VCARD
+BEGIN:VCARD
+VERSION:4.0
+UID:michael-scott-0004
+FN:Michael Scott
+N:Scott;Michael;G;;
+ORG:Dunder Mifflin
+NOTE:World best boss
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+FN:Angela Martin
+N:Martin;Angela;;;
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+UID:shared-uid-0006
+FN:Kevin Malone
+N:Malone;Kevin;;;
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+UID:shared-uid-0006
+FN:Kevin Malone
+N:Malone;Kevin;;;
+END:VCARD

@@ -11,6 +11,7 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\AccountImportOutcomeEnum;
 use App\Enums\AccountImportReasonEnum;
+use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
@@ -31,6 +32,8 @@ class AccountImportReportControllerTest extends TestCase
         'attributes' => [
             'kind',
             'source_uuid',
+            'name',
+            'card_number',
             'reason',
         ],
     ];
@@ -63,6 +66,33 @@ class AccountImportReportControllerTest extends TestCase
         $response->assertJsonPath('data.0.attributes.source_uuid', '30000000-0000-4000-8000-000000000001');
         $response->assertJsonPath('data.0.attributes.reason', 'A reminder for a single date that has already passed.');
         $response->assertJsonPath('meta.total', 1);
+    }
+
+    #[Test]
+    public function it_names_a_card_left_out_of_a_vcard_import_and_gives_its_number(): void
+    {
+        $michael = User::factory()->create();
+        $import = AccountImport::factory()->create([
+            'user_id' => $michael->id,
+            'source_format' => AccountImportSourceEnum::VCard,
+            'status' => AccountImportStatusEnum::Completed,
+            'ended_at' => now(),
+        ]);
+        AccountImportItem::factory()->create([
+            'account_import_id' => $import->id,
+            'kind' => 'contact',
+            'name' => 'Jim Halpert',
+            'position' => 2 * AccountImportItem::RANK_SPAN + 14,
+            'outcome' => AccountImportOutcomeEnum::LeftOut,
+            'reason' => AccountImportReasonEnum::CardNotReadable->value,
+        ]);
+        Sanctum::actingAs($michael);
+
+        $response = $this->json('GET', "/api/v1/imports/{$import->uuid}/report");
+
+        $response->assertOk();
+        $response->assertJsonPath('data.0.attributes.name', 'Jim Halpert');
+        $response->assertJsonPath('data.0.attributes.card_number', 14);
     }
 
     #[Test]

@@ -49,7 +49,7 @@ class BuildAccountExportTest extends TestCase
         $this->assertSame(Storage::disk('local')->size($export->path), $export->size_in_bytes);
         $this->assertEqualsWithDelta(now()->timestamp, $export->ready_at?->timestamp, 2);
         $this->assertEqualsWithDelta(now()->addDays(7)->timestamp, $export->expires_at?->timestamp, 2);
-        Notification::assertSentTo($pam, AccountExportReady::class, fn (AccountExportReady $notification): bool => $notification->url === route('settings.accountImports.index'));
+        Notification::assertSentTo($pam, AccountExportReady::class, fn (AccountExportReady $notification): bool => $notification->url === route('settings.accountExports.index'));
         $this->assertSame([['measurement' => MeasurementEnum::DataTransferred, 'attributes' => ['kind' => 'account_export', 'outcome' => 'succeeded']]], Measurement::counted(MeasurementEnum::DataTransferred));
     }
 
@@ -124,7 +124,7 @@ class BuildAccountExportTest extends TestCase
 
         $this->assertSame(AccountExportStatusEnum::Failed, $export->refresh()->status);
         $this->assertSame([['measurement' => MeasurementEnum::DataTransferred, 'attributes' => ['kind' => 'account_export', 'outcome' => 'failed']]], Measurement::counted(MeasurementEnum::DataTransferred));
-        Notification::assertSentTo($dwight, AccountExportFailed::class, fn (AccountExportFailed $notification): bool => $notification->url === route('settings.accountImports.index'));
+        Notification::assertSentTo($dwight, AccountExportFailed::class, fn (AccountExportFailed $notification): bool => $notification->url === route('settings.accountExports.index'));
     }
 
     #[Test]

@@ -22,6 +22,7 @@ use App\Actions\GenerateReminderOccurrences;
 use App\Actions\PublishStructureVersion;
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
+use App\Actions\ReadVCardFile;
 use App\Actions\RollBackAccountImport;
 use App\Actions\SetFieldValue;
 use App\Actions\SetVaultDefaultTemplate;
@@ -120,6 +121,28 @@ class RollBackAccountImportTest extends TestCase
         $paths->each(fn (string $path) => Storage::disk('local')->assertMissing($path));
         Storage::disk('local')->assertMissing($import->directory());
         Queue::assertNotPushed(DetectDuplicateContacts::class);
+    }
+
+    #[Test]
+    public function it_removes_the_contacts_of_a_vcard_import_with_their_photos_and_gives_the_storage_back(): void
+    {
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id]);
+        Storage::disk('local')->put($import->path, (string) file_get_contents(base_path('tests/Fixtures/Imports/vcard-many.vcf')));
+        new ReadVCardFile(import: $import)->execute();
+        $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
+        new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin')->execute();
+        $import->refresh();
+        $vaultId = $import->vault_id;
+        $paths = File::query()->where('account_id', $this->michael->account_id)->pluck('path');
+        Queue::fake();
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertNotEmpty($paths);
+        $paths->each(fn (string $path) => Storage::disk('local')->assertMissing($path));
+        $this->assertSame(0, Contact::withTrashed()->where('vault_id', $vaultId)->count());
+        $this->assertSame(0, Account::query()->findOrFail($this->michael->account_id)->storage_used_in_bytes);
+        $this->assertSame(AccountImportStatusEnum::RolledBack, $import->refresh()->status);
     }
 
     #[Test]

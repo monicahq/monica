@@ -57,6 +57,42 @@ class ImportVCardTest extends TestCase
     }
 
     #[Test]
+    public function it_records_the_identifier_of_the_card_and_keeps_it_on_a_card_a_device_owns(): void
+    {
+        Structure::asTheDefaultOf($this->user, $this->vault, []);
+        $card = "BEGIN:VCARD\r\nVERSION:3.0\r\nUID:jim-halpert-0001\r\nFN:Jim Halpert\r\nN:Halpert;Jim;;;\r\nEND:VCARD\r\n";
+
+        $contact = new ImportVCard(user: $this->user, vault: $this->vault, card: $card, davUri: 'jim.vcf')->execute();
+
+        $this->assertSame('jim-halpert-0001', $contact->vcard_uid);
+        $this->assertStringContainsString('jim-halpert-0001', (string) $contact->vcard);
+    }
+
+    #[Test]
+    public function it_drops_the_identifier_from_the_kept_card_when_the_card_has_no_dav_address(): void
+    {
+        Structure::asTheDefaultOf($this->user, $this->vault, []);
+        $card = "BEGIN:VCARD\r\nVERSION:3.0\r\nUID:jim-halpert-0001\r\nFN:Jim Halpert\r\nN:Halpert;Jim;;;\r\nEND:VCARD\r\n";
+
+        $contact = new ImportVCard(user: $this->user, vault: $this->vault, card: $card)->execute();
+
+        $this->assertSame('jim-halpert-0001', $contact->vcard_uid);
+        $this->assertStringNotContainsString('jim-halpert-0001', (string) $contact->vcard);
+    }
+
+    #[Test]
+    public function it_counts_the_lines_no_field_took(): void
+    {
+        Structure::asTheDefaultOf($this->user, $this->vault, []);
+        $card = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Dwight Schrute\r\nN:Schrute;Dwight;;;\r\nX-RANK:Assistant\r\nNOTE:Beets\r\nEND:VCARD\r\n";
+
+        $action = new ImportVCard(user: $this->user, vault: $this->vault, card: $card);
+        $action->execute();
+
+        $this->assertSame(2, $action->valuesLeftOnTheCard());
+    }
+
+    #[Test]
     public function it_creates_a_contact_on_the_default_structure_of_the_vault(): void
     {
         $version = Structure::asTheDefaultOf($this->user, $this->vault, [

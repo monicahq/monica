@@ -11,12 +11,16 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
+use App\Actions\ReadVCardFile;
 use App\Actions\StartAccountImport;
+use App\Enums\AccountImportOutcomeEnum;
+use App\Enums\AccountImportReasonEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Exceptions\ImportExceedsALimit;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\WriteAccountImportBatch;
 use App\Models\AccountImport;
+use App\Models\Contact;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -224,6 +228,199 @@ class StartAccountImportTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin', meSourceUuid: 'toby-flenderson')->execute();
+    }
+
+    #[Test]
+    public function it_leaves_out_the_cards_the_vault_already_holds_unless_asked_to_add_them(): void
+    {
+        $import = $this->readCards('vcard-many.vcf');
+        $vault = $this->vaultHolding('pam-beesly-0002');
+
+        new StartAccountImport(user: $this->michael, import: $import, vault: $vault)->execute();
+
+        $pam = $import->items()->where('source_uuid', 'pam-beesly-0002')->sole();
+
+        $this->assertSame(AccountImportOutcomeEnum::LeftOut, $pam->outcome);
+        $this->assertSame(AccountImportReasonEnum::ContactAlreadyHeld->value, $pam->reason);
+        $this->assertNull($pam->payload);
+        $this->assertSame(5, $import->refresh()->items_total);
+    }
+
+    #[Test]
+    public function it_adds_the_cards_the_vault_already_holds_when_asked(): void
+    {
+        $import = $this->readCards('vcard-many.vcf');
+        $vault = $this->vaultHolding('pam-beesly-0002');
+
+        new StartAccountImport(user: $this->michael, import: $import, vault: $vault, addsContactsAlreadyHeld: true)->execute();
+
+        $this->assertNull($import->items()->where('source_uuid', 'pam-beesly-0002')->sole()->outcome);
+        $this->assertSame(6, $import->refresh()->items_total);
+    }
+
+    #[Test]
+    public function it_asks_nothing_of_a_new_vault(): void
+    {
+        $import = $this->readCards('vcard-many.vcf');
+        $this->vaultHolding('pam-beesly-0002');
+
+        new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin')->execute();
+
+        $this->assertSame(6, $import->refresh()->items_total);
+    }
+
+    #[Test]
+    public function it_marks_nothing_when_a_limit_refuses_the_start(): void
+    {
+        config(['monica.self_hosted' => false, 'monica.free_contact_limit' => 1, 'monica.free_vault_limit' => 10]);
+        $import = $this->readCards('vcard-many.vcf');
+        $vault = $this->vaultHolding('pam-beesly-0002');
+
+        try {
+            new StartAccountImport(user: $this->michael, import: $import, vault: $vault)->execute();
+            $this->fail('The import was not refused.');
+        } catch (ImportExceedsALimit) {
+            $this->assertSame(0, $import->items()->whereNotNull('outcome')->count());
+            $this->assertSame(AccountImportStatusEnum::Read, $import->refresh()->status);
+        }
+    }
+
+    #[Test]
+    public function it_counts_the_contacts_that_are_left_after_the_cards_already_held_are_left_out(): void
+    {
+        config(['monica.self_hosted' => false, 'monica.free_contact_limit' => 6, 'monica.free_vault_limit' => 10]);
+        $import = $this->readCards('vcard-many.vcf');
+        $vault = $this->vaultHolding('pam-beesly-0002');
+
+        new StartAccountImport(user: $this->michael, import: $import, vault: $vault)->execute();
+
+        $this->assertSame(AccountImportStatusEnum::Writing, $import->refresh()->status);
+    }
+
+    #[Test]
+    public function it_counts_the_bytes_of_the_photos_against_the_storage_limit(): void
+    {
+        config(['monica.self_hosted' => false, 'monica.free_contact_limit' => 100, 'monica.free_vault_limit' => 10]);
+        $import = $this->readCards('vcard-apple.vcf');
+        $this->michael->account->update(['storage_limit_in_bytes' => 10, 'storage_used_in_bytes' => 0]);
+
+        $this->expectException(ImportExceedsALimit::class);
+
+        new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin')->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_contact_chosen_as_me_for_a_vcard_file(): void
+    {
+        $import = $this->readCards('vcard-one.vcf');
+
+        $this->expectException(InvalidArgumentException::class);
+
+        new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin', meSourceUuid: 'jim-halpert-0001')->execute();
+    }
+
+    #[Test]
+    public function it_never_takes_a_card_with_no_identifier_for_a_contact_the_vault_holds(): void
+    {
+        $import = $this->readCards('vcard-many.vcf');
+        $vault = $this->vaultHolding('pam-beesly-0002');
+
+        new StartAccountImport(user: $this->michael, import: $import, vault: $vault)->execute();
+
+        $this->assertNull($import->items()->where('name', 'Angela Martin')->sole()->outcome);
+    }
+
+    #[Test]
+    public function it_still_writes_every_contact_of_an_export_into_the_vault_it_came_from(): void
+    {
+        $import = $this->readImport();
+        $vault = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'uuid' => '10000000-0000-4000-8000-000000000001']);
+
+        new StartAccountImport(user: $this->michael, import: $import, vault: $vault)->execute();
+
+        $this->assertSame(0, $import->items()->where('kind', 'contact')->whereNotNull('outcome')->count());
+    }
+
+    #[Test]
+    public function it_writes_an_import_started_from_a_vault_into_that_vault_and_leaves_out_the_cards_it_holds(): void
+    {
+        $scranton = $this->vaultHolding('pam-beesly-0002');
+        $import = $this->readCards('vcard-many.vcf', $scranton);
+
+        new StartAccountImport(user: $this->michael, import: $import)->execute();
+
+        $import->refresh();
+
+        $this->assertSame($scranton->id, $import->vault_id);
+        $this->assertSame([], $import->created_vault_ids);
+        $this->assertSame(AccountImportStatusEnum::Writing, $import->status);
+        $this->assertSame(AccountImportOutcomeEnum::LeftOut, $import->items()->where('source_uuid', 'pam-beesly-0002')->sole()->outcome);
+    }
+
+    #[Test]
+    public function it_refuses_another_vault_for_an_import_started_from_a_vault(): void
+    {
+        $scranton = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        $stamford = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        $import = $this->readCards('vcard-one.vcf', $scranton);
+
+        try {
+            new StartAccountImport(user: $this->michael, import: $import, vault: $stamford)->execute();
+            $this->fail('The import was not refused.');
+        } catch (InvalidArgumentException $exception) {
+            $this->assertSame('This import was started from a vault, and its contacts go into that vault.', $exception->getMessage());
+        }
+
+        $this->assertSame(AccountImportStatusEnum::Read, $import->refresh()->status);
+        $this->assertSame($scranton->id, $import->vault_id);
+        Queue::assertNotPushed(WriteAccountImportBatch::class);
+    }
+
+    #[Test]
+    public function it_refuses_a_new_vault_for_an_import_started_from_a_vault(): void
+    {
+        $scranton = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        $import = $this->readCards('vcard-one.vcf', $scranton);
+
+        try {
+            new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin')->execute();
+            $this->fail('The import was not refused.');
+        } catch (InvalidArgumentException) {
+            $this->assertSame(1, Vault::query()->where('account_id', $this->michael->account_id)->count());
+            $this->assertSame(AccountImportStatusEnum::Read, $import->refresh()->status);
+        }
+    }
+
+    #[Test]
+    public function it_refuses_an_import_started_from_a_vault_now_in_the_trash(): void
+    {
+        $scranton = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        $import = $this->readCards('vcard-one.vcf', $scranton);
+        $scranton->delete();
+
+        $this->expectException(InvalidArgumentException::class);
+
+        new StartAccountImport(user: $this->michael, import: $import)->execute();
+    }
+
+    private function readCards(string $fixture, ?Vault $vault = null): AccountImport
+    {
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id, 'vault_id' => $vault?->id]);
+        Storage::disk('local')->put($import->path, (string) file_get_contents(base_path("tests/Fixtures/Imports/{$fixture}")));
+
+        new ReadVCardFile(import: $import)->execute();
+        $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
+
+        return $import;
+    }
+
+    private function vaultHolding(string $vcardUid): Vault
+    {
+        $vault = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'vcard_uid' => $vcardUid]);
+
+        return $vault;
     }
 
     private function readImport(): AccountImport

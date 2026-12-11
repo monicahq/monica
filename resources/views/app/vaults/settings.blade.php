@@ -214,7 +214,7 @@
     <x-form id="vault-export-form" method="post" :action="$viewModel->exportAction()" class="flex flex-col gap-4">
       <input type="hidden" name="vault" value="{{ $vault->id }}" />
 
-      <p class="max-w-prose text-sm text-pretty text-body">{{ __('One file holding the contacts, entities, relationships, life events, reminders and files of this vault, with the templates they use. It can be downloaded for seven days from Export and import.') }}</p>
+      <p class="max-w-prose text-sm text-pretty text-body">{{ __('One file holding the contacts, entities, relationships, life events, reminders and files of this vault, with the templates they use. It can be downloaded for seven days from the Export screen of the settings.') }}</p>
 
       <x-notice tone="warning" :title="__('The file is not encrypted')">
         {{ __('It holds everything in this vault, sensitive fields included. Anybody who gets hold of it can read all of it, so keep it somewhere only you can reach.') }}

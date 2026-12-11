@@ -124,6 +124,27 @@ class WriteAccountImportItem implements SourceFormatVisitor
         $this->writeAMonicaFourItem();
     }
 
+    public function visitVCard(): void
+    {
+        $card = base64_decode((string) $this->payload('card'), true);
+
+        if ($card === false) {
+            $this->leaveOut(AccountImportReasonEnum::RefusedWhileWriting);
+
+            return;
+        }
+
+        $action = new ImportVCard(
+            user: $this->user,
+            vault: $this->vault(),
+            card: $card,
+            reachesSensitiveFields: true,
+        );
+
+        $this->record = $action->execute();
+        $this->written = ['values_kept_on_cards' => $action->valuesLeftOnTheCard()];
+    }
+
     private function write(): void
     {
         if (! $this->import->source_format instanceof AccountImportSourceEnum) {

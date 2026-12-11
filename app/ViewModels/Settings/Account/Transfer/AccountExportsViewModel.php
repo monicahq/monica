@@ -10,19 +10,15 @@ declare(strict_types=1);
 namespace App\ViewModels\Settings\Account\Transfer;
 
 use App\Enums\AccountExportStatusEnum;
-use App\Enums\AccountImportStatusEnum;
 use App\Helpers\StorageSize;
 use App\Models\AccountExport;
-use App\Models\AccountImport;
 use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Auth\ConfirmPasswordViewModel;
 use Carbon\CarbonImmutable;
 
-class AccountTransferViewModel
+class AccountExportsViewModel
 {
-    public const int MAXIMUM_UPLOAD_IN_KILOBYTES = 524288;
-
     public function __construct(
         private readonly User $user,
     ) {}
@@ -39,7 +35,7 @@ class AccountTransferViewModel
 
     public function refreshUrl(): string
     {
-        return route('settings.accountImports.index');
+        return route('settings.accountExports.index');
     }
 
     public function isPreparingAnExport(): bool
@@ -108,45 +104,6 @@ class AccountTransferViewModel
                     'download_url' => $this->user->can('download', $export) ? route('settings.accountExportDownloads.show', $export) : null,
                 ];
             })
-            ->all();
-    }
-
-    public function uploadUrl(): string
-    {
-        return route('settings.accountImports.create');
-    }
-
-    public function maximumUpload(): string
-    {
-        return StorageSize::readable(self::MAXIMUM_UPLOAD_IN_KILOBYTES * 1024);
-    }
-
-    public function importRefusal(): ?string
-    {
-        $answer = $this->user->inspect('create', AccountImport::class);
-
-        return $answer->denied() ? $answer->message() : null;
-    }
-
-    /** @return list<array{url: string, source: string, status: string, tone: string, created_at: CarbonImmutable}> */
-    public function imports(): array
-    {
-        return AccountImport::query()
-            ->where('account_id', $this->user->account_id)
-            ->latest()
-            ->limit(20)
-            ->get()
-            ->map(fn (AccountImport $import): array => [
-                'url' => route('settings.accountImports.show', $import),
-                'source' => $import->source_format?->label() ?? __('A file being read'),
-                'status' => __($import->status->label()),
-                'tone' => match ($import->status) {
-                    AccountImportStatusEnum::Completed => 'success',
-                    AccountImportStatusEnum::Refused, AccountImportStatusEnum::RolledBack, AccountImportStatusEnum::RollbackFailed => 'danger',
-                    default => 'neutral',
-                },
-                'created_at' => $import->created_at,
-            ])
             ->all();
     }
 }

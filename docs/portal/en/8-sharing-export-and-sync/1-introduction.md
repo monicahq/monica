@@ -23,5 +23,6 @@ None of these is collaboration. Whoever opens a sharing link can read and nothin
 3. @doc(export.vcard). Download one contact as a file.
 4. @doc(export.markdown). Download or copy one contact as text for an assistant.
 5. @doc(integrations.overview). Choose between phone sync, the API and an AI assistant.
+6. @doc(import.vcard). Bring a file of contacts into a vault.
 
 To set up sync on a phone or a computer, follow [CardDAV and CalDAV](/docs/carddav).

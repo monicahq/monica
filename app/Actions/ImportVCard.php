@@ -38,6 +38,7 @@ use Sabre\DAV\Exception\BadRequest;
 use Sabre\VObject\Component;
 use Sabre\VObject\Parameter;
 use Sabre\VObject\Property;
+use Sabre\VObject\Reader;
 
 /**
  * Write a card a device saved into a record, and keep the card whole. What the structure has a
@@ -46,6 +47,8 @@ use Sabre\VObject\Property;
  */
 class ImportVCard
 {
+    private int $valuesLeftOnTheCard = 0;
+
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,
@@ -55,9 +58,15 @@ class ImportVCard
         private readonly ?string $davUri = null,
     ) {}
 
+    public function valuesLeftOnTheCard(): int
+    {
+        return $this->valuesLeftOnTheCard;
+    }
+
     public function execute(): Contact
     {
         $reader = new VCardReader($this->card);
+        $this->valuesLeftOnTheCard = $reader->valuesWithNoField();
 
         return DB::transaction(function () use ($reader): Contact {
             $contact = $this->writeTheName($reader);
@@ -572,7 +581,28 @@ class ImportVCard
     {
         $contact->dav_uri = $this->davUri ?? $contact->dav_uri;
         $contact->vcard = new VCardMerger()->forKeeping($this->card);
+        $contact->vcard_uid = $this->identifierOfTheCard();
+
+        if ($this->davUri === null && $this->contact === null) {
+            $contact->vcard = $this->withoutTheIdentifier($contact->vcard);
+        }
+
         $contact->save();
+    }
+
+    private function identifierOfTheCard(): ?string
+    {
+        $uid = mb_trim((string) new VCardReader($this->card)->first('UID')?->getValue());
+
+        return $uid === '' || mb_strlen($uid) > 64 ? null : $uid;
+    }
+
+    private function withoutTheIdentifier(string $card): string
+    {
+        $document = Reader::read($card, Reader::OPTION_FORGIVING);
+        $document->remove('UID');
+
+        return $document->serialize();
     }
 
     /** @return Collection<int, FieldValue> */

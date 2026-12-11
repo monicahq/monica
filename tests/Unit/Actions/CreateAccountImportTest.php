@@ -16,7 +16,9 @@ use App\Jobs\LogUserAction;
 use App\Jobs\ReadAccountImport;
 use App\Models\AccountImport;
 use App\Models\User;
+use App\Models\Vault;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -103,5 +105,49 @@ class CreateAccountImportTest extends TestCase
             user: $michael,
             file: UploadedFile::fake()->createWithContent('monica.json', '{}'),
         )->execute();
+    }
+
+    #[Test]
+    public function it_binds_the_import_to_the_vault_it_was_sent_from(): void
+    {
+        Storage::fake('local');
+        Queue::fake();
+
+        $pam = User::factory()->create();
+        $scranton = Vault::factory()->create(['account_id' => $pam->account_id]);
+
+        $import = new CreateAccountImport(
+            user: $pam,
+            file: UploadedFile::fake()->createWithContent('contacts.vcf', (string) file_get_contents(base_path('tests/Fixtures/Imports/vcard-one.vcf'))),
+            vault: $scranton,
+        )->execute();
+
+        $this->assertDatabaseHas('account_imports', [
+            'id' => $import->id,
+            'vault_id' => $scranton->id,
+            'status' => AccountImportStatusEnum::Reading->value,
+        ]);
+    }
+
+    #[Test]
+    public function it_refuses_a_vault_of_another_account(): void
+    {
+        Storage::fake('local');
+        Queue::fake();
+
+        $pam = User::factory()->create();
+        $stamford = Vault::factory()->create();
+
+        try {
+            new CreateAccountImport(
+                user: $pam,
+                file: UploadedFile::fake()->createWithContent('contacts.vcf', 'BEGIN:VCARD'),
+                vault: $stamford,
+            )->execute();
+            $this->fail('The vault of another account was accepted.');
+        } catch (ModelNotFoundException) {
+            $this->assertSame(0, AccountImport::query()->count());
+            Queue::assertNothingPushed();
+        }
     }
 }

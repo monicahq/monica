@@ -10,18 +10,16 @@ declare(strict_types=1);
 namespace Tests\Unit\ViewModels\Settings\Account\Transfer;
 
 use App\Enums\AccountExportStatusEnum;
-use App\Enums\AccountImportStatusEnum;
 use App\Helpers\StorageSize;
 use App\Models\AccountExport;
-use App\Models\AccountImport;
 use App\Models\User;
 use App\Models\Vault;
-use App\ViewModels\Settings\Account\Transfer\AccountTransferViewModel;
+use App\ViewModels\Settings\Account\Transfer\AccountExportsViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountTransferViewModelTest extends TestCase
+class AccountExportsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -48,7 +46,7 @@ class AccountTransferViewModelTest extends TestCase
             'expires_at' => now()->subDay(),
         ]);
 
-        [$expiredRow, $readyRow] = new AccountTransferViewModel(user: $pam)->exports();
+        [$expiredRow, $readyRow] = new AccountExportsViewModel(user: $pam)->exports();
 
         $this->assertSame('Scranton, Nashua', $readyRow['vaults']);
         $this->assertSame('Ready to download', $readyRow['status']);
@@ -66,7 +64,7 @@ class AccountTransferViewModelTest extends TestCase
         AccountExport::factory()->create(['user_id' => $pam->id, 'vault_ids' => [9999], 'status' => AccountExportStatusEnum::Preparing]);
         AccountExport::factory()->create();
 
-        [$preparing, $failed] = new AccountTransferViewModel(user: $pam)->exports();
+        [$preparing, $failed] = new AccountExportsViewModel(user: $pam)->exports();
 
         $this->assertSame('Being prepared', $preparing['status']);
         $this->assertSame('A vault since deleted', $preparing['vaults']);
@@ -84,7 +82,7 @@ class AccountTransferViewModelTest extends TestCase
         Vault::factory()->create(['account_id' => $pam->account_id, 'name' => 'Scranton', 'position' => 1]);
         Vault::factory()->create(['name' => 'Stamford']);
 
-        $viewModel = new AccountTransferViewModel(user: $pam);
+        $viewModel = new AccountExportsViewModel(user: $pam);
 
         $this->assertSame(['Scranton', 'Nashua'], array_column($viewModel->vaults(), 'name'));
         $this->assertNull($viewModel->exportRefusal());
@@ -100,25 +98,12 @@ class AccountTransferViewModelTest extends TestCase
         $pam = User::factory()->create();
         AccountExport::factory()->create(['status' => AccountExportStatusEnum::Preparing]);
         AccountExport::factory()->create(['user_id' => $pam->id, 'status' => AccountExportStatusEnum::Failed]);
-        $viewModel = new AccountTransferViewModel(user: $pam);
+        $viewModel = new AccountExportsViewModel(user: $pam);
 
         $this->assertFalse($viewModel->isPreparingAnExport());
 
         AccountExport::factory()->create(['user_id' => $pam->id, 'status' => AccountExportStatusEnum::Preparing]);
 
         $this->assertTrue($viewModel->isPreparingAnExport());
-    }
-
-    #[Test]
-    public function it_says_why_another_file_cannot_be_read_yet(): void
-    {
-        $pam = User::factory()->create();
-        $viewModel = new AccountTransferViewModel(user: $pam);
-
-        $this->assertNull($viewModel->importRefusal());
-
-        AccountImport::factory()->create(['user_id' => $pam->id, 'status' => AccountImportStatusEnum::Read]);
-
-        $this->assertSame('A file has been read and waits for you to start it or discard it.', $viewModel->importRefusal());
     }
 }

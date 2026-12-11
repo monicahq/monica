@@ -115,6 +115,7 @@ class RouteProtectionTest extends TestCase
             'settings.accountImports.show' => ['settings.accountImports.show'],
             'settings.accountImports.update' => ['settings.accountImports.update'],
             'settings.accountImports.destroy' => ['settings.accountImports.destroy'],
+            'contacts.imports.create' => ['contacts.imports.create'],
             'settings.password.create' => ['settings.password.create'],
             'settings.password.update' => ['settings.password.update'],
             'settings.password.destroy' => ['settings.password.destroy'],

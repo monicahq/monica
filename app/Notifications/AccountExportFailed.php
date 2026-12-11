@@ -39,8 +39,8 @@ class AccountExportFailed extends Notification implements HasEmailType, ShouldQu
         return new MailMessage()
             ->subject(__('Your export failed'))
             ->greeting(__('There is nothing to download'))
-            ->line(__('The file could not be written, and nothing was kept. You can ask for a new export from the Export and import screen.'))
-            ->action(__('Open Export and import'), $this->url);
+            ->line(__('The file could not be written, and nothing was kept. You can ask for a new export from the Export screen.'))
+            ->action(__('Open the Export screen'), $this->url);
     }
 
     #[Override]

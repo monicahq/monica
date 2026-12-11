@@ -114,6 +114,7 @@ use Override;
  * @property CarbonImmutable|null $last_consulted_at
  * @property string|null $dav_uri
  * @property string|null $vcard
+ * @property string|null $vcard_uid
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property CarbonImmutable|null $deleted_at
@@ -150,6 +151,7 @@ use Override;
     'last_consulted_at',
     'dav_uri',
     'vcard',
+    'vcard_uid',
 ])]
 #[Hidden([
     'search_name',
