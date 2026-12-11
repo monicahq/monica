@@ -25,7 +25,7 @@ Kies **Bewerken** bij de waarde en typ de nieuwe naam. Alles wat haar aanbiedt, 
 
 ## Je favoriete landen kiezen
 
-Het land van een adres wordt gekozen uit een lijst met alle landen ter wereld, elk genoemd in jouw taal. Je lijst **Landen** bepaalt welke vooraan staan: dat zijn je favorieten, zodat de landen die je het meest gebruikt altijd één toetsaanslag verwijderd zijn. Typen in het vak versmalt de lijst, zodat `jap` Japan vindt, ook als het geen favoriet is.
+Het land van een adres wordt gekozen uit een lijst met alle landen ter wereld, elk genoemd in jouw taal. Je lijst **Landen** bepaalt welke vooraan staan: dat zijn je favorieten, zodat de landen die je het meest gebruikt altijd één toetsaanslag verwijderd zijn. Typen in het vak beperkt de lijst, zodat `jap` Japan vindt, ook als het geen favoriet is.
 
 Om een favoriet toe te voegen, kies je **Een waarde toevoegen** in **Landen**, kies je het land bij **Land** en kies je **Toevoegen**. Het wordt genoemd in de taal van wie het leest, dus Monica toont jou Litouwen en iemand die in het Frans leest Lituanie. Een land dat al in de lijst staat, kan niet twee keer worden toegevoegd.
 
@@ -41,7 +41,7 @@ Een adres dat is opgeslagen voordat je uit elk land kon kiezen, houdt het land d
 
 Wat je kunt doen hangt ervan af of iets de waarde gebruikt. Elke waarde zegt **nog niet gebruikt**, **één keer gebruikt**, of hoe vaak ze wordt gebruikt.
 
-- **Een waarde die niets gebruikt** kan worden verwijderd. Kies **Verwijderen** en daarna **De waarde verwijderen**.
+- **Een waarde die nergens wordt gebruikt** kan worden verwijderd. Kies **Verwijderen** en daarna **De waarde verwijderen**.
 - **Een waarde die in gebruik is** kan niet worden verwijderd, zodat niets wat al is geschreven zijn antwoord kwijtraakt. Kies in plaats daarvan **Niet meer aanbieden**. Ze wordt niet meer aangeboden in nieuwe antwoorden, en elk contact dat haar al heeft, houdt haar. **Weer aanbieden** brengt haar terug op haar plek.
 
 ## Eigen lijsten

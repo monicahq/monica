@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Een profiel houdt een record bij van iets wat geen persoon is. Monica laat je beginnen met één soort, **Dieren**, en je kunt andere aanmaken, zoals **Plants** of **Bedrijven**. @doc(profiles.add) legt profielen uit, en @doc(concepts.model) hoe ze bij contacten passen.
 
-Open je instellingen en kies onder **Personalisatie** voor **Contacten en meer**. **Contacten** staat als eerste, gemarkeerd als **Ingebouwd**: het is de soort die elke kluis bijhoudt, en ze kan niet worden verwijderd.
+Open je instellingen en kies onder **Personalisatie** voor **Contacten en meer**. **Contacten** staat als eerste, gemarkeerd als **Ingebouwd**: het is de soort die elke kluis bijhoudt, en het kan niet worden verwijderd.
 
 ## Een profieltype aanmaken
 

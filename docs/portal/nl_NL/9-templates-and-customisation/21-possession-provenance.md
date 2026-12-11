@@ -13,7 +13,7 @@ De herkomst van een van je @doc(customise.possessions, "bezittingen") is haar ve
 
 Monica Geller bewaart de ring van haar oma. Hij is rond 1940 in New York gemaakt, haar oma liet hem in 1985 na aan haar moeder, en haar moeder gaf hem in 2001 aan haar voor haar bruiloft. In 2026 certificeerde een juwelier hem. Dat zijn vier gebeurtenissen: een oorsprong, een erfenis, een cadeau en een authenticatie.
 
-Open een bezitting en kies **Herkomst** in de lijst met secties. Het getal ernaast geeft aan hoeveel gebeurtenissen de bezitting heeft.
+Open een bezitting en kies **Herkomst** in de lijst met haar onderdelen. Het getal ernaast geeft aan hoeveel gebeurtenissen de bezitting heeft.
 
 ## Wat hier hoort, en wat niet
 
@@ -23,11 +23,11 @@ Gebruik een gebeurtenis voor alles wat bij het verhaal hoort: de oorsprong, een 
 
 ## Lees het verhaal
 
-Bovenaan de sectie staat een samenvatting van de gebeurtenissen:
+Bovenaan het onderdeel staat een samenvatting van de gebeurtenissen:
 
 - **Herkomst**: waar de bezitting is gemaakt, gelezen uit haar oorsprongsgebeurtenis, met de datum en of die is geverifieerd.
 - **Eigendomsketen**: hoeveel eigenaren bekend zijn, in volgorde genoemd. Ze komen uit het veld **Aan** van de eigendomsgebeurtenissen.
-- **Geverifieerd**: hoeveel gebeurtenissen door een record worden gestaafd, en hoeveel alleen op herinnering berusten.
+- **Geverifieerd**: hoeveel gebeurtenissen door een registratie worden gestaafd, en hoeveel alleen op herinnering berusten.
 
 Daarna volgen de gebeurtenissen, de oudste eerst. Een gebeurtenis met een onbekende datum staat achteraan. Elke gebeurtenis toont haar datum, haar type, of ze is geverifieerd, haar titel, van wie naar wie ze overging en waar, en, als die er zijn, haar beschrijving, referentie en bronlink. Een gekoppelde gebeurtenis toont ook haar transactie en wat die kostte. Kies de transactie om **Transacties** te openen.
 
@@ -57,11 +57,11 @@ Vul **Van**, **Aan** en **Locatie** in, een beschrijving van wat er gebeurde en 
 :::
 
 :::step title="Koppel en sla op"
-Kies een **Gekoppelde transactie** als het moment geld kostte, vink **Deze gebeurtenis is geverifieerd** aan als een document, een record of een deskundige haar bevestigt, en kies dan **Gebeurtenis toevoegen**.
+Kies een **Gekoppelde transactie** als het moment geld kostte, vink **Deze gebeurtenis is geverifieerd** aan als een document, een registratie of een deskundige haar bevestigt, en kies dan **Gebeurtenis toevoegen**.
 :::
 ::::
 
-Alleen het type en de nauwkeurigheid van de datum zijn verplicht. Herinnering van de familie alleen blijft ongeverifieerd: vink het vakje pas aan als een record haar staaft.
+Alleen het type en de nauwkeurigheid van de datum zijn verplicht. Alleen herinnering van de familie blijft ongeverifieerd: vink het vakje pas aan als een registratie haar staaft.
 
 ## Een gebeurtenis wijzigen of verwijderen
 

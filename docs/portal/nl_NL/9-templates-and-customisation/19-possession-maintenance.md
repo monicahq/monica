@@ -40,7 +40,7 @@ Kies in **Onderhoud** de optie **Onderhoudsregistratie**. Het formulier **Nieuwe
 :::
 
 :::step title="Zeg wat er is gedaan"
-Kies een **Type**, schrijf een **Titel** en voer de dag in waarop het is **Uitgevoerd op**.
+Kies een **Type**, schrijf een **Titel** en voer bij **Uitgevoerd op** de dag in waarop het is gedaan.
 :::
 
 :::step title="Voeg de gegevens toe die je hebt"

@@ -13,25 +13,25 @@ Een waardering zegt wat een van je @doc(customise.possessions, "bezittingen") op
 
 Monica Geller schatte de ring van haar oma in 2019 op $1.500, op basis van advertenties voor vergelijkbare ringen. In maart 2026 taxeerde een juwelier hem op $2.100. Ze legt beide vast, en de taxatie wordt de huidige waarde van de ring.
 
-Open een bezitting en kies **Taxaties** in de lijst met secties. Het getal ernaast geeft aan hoeveel waarderingen de bezitting heeft.
+Open een bezitting en kies **Taxaties** in de lijst met haar onderdelen. Het getal ernaast geeft aan hoeveel waarderingen de bezitting heeft.
 
 ## Waarom waarderingen nooit worden bewerkt
 
-Elke waardering wordt precies bewaard zoals je hem hebt vastgelegd, zodat de lijst laat zien hoe de waarde door de jaren heen is veranderd. Om een bedrag te corrigeren leg je een nieuwe waardering vast, in plaats van de oude te wijzigen. Een waardering met een datum vóór de huidige komt in de geschiedenis terecht, en de huidige waarde blijft staan waar ze staat.
+Elke waardering wordt precies bewaard zoals je haar hebt vastgelegd, zodat de lijst laat zien hoe de waarde door de jaren heen is veranderd. Om een bedrag te corrigeren leg je een nieuwe waardering vast, in plaats van de oude te wijzigen. Een waardering met een datum vóór de huidige komt in de geschiedenis terecht, en de huidige waarde blijft staan waar ze staat.
 
 Gebruik een waardering telkens wanneer iemand een bedrag aan de bezitting hangt. De **Opgegeven waarde** die je invult als je een bezitting toevoegt, is wat het zou kosten om haar te vervangen. Zodra de bezitting een waardering heeft, neemt die waardering haar plaats in op elke plek waar een huidige waarde wordt getoond.
 
 ## Lees wat het waard is
 
-Bovenaan de sectie staat de waarde nog eens op een rij:
+Bovenaan het onderdeel staat de waarde nog eens op een rij:
 
 - **Huidige waarde**: het bedrag van de laatste waardering, met type en datum.
 - **Verschil ten opzichte van de vorige**: hoeveel de waarde is gestegen of gedaald sinds de waardering daarvoor.
-- **Verzekerd voor**: wat het actieve @doc(customise.possession-insurance, "verzekeringsrecord") dekt. Is dat minder dan de huidige waarde, dan staat er met hoeveel.
+- **Verzekerd voor**: wat het actieve @doc(customise.possession-insurance, "verzekeringsregistratie") dekt. Is dat minder dan de huidige waarde, dan staat er met hoeveel.
 
 Twee bedragen worden alleen vergeleken als ze in dezelfde valuta zijn. Er wordt nooit iets omgerekend.
 
-Het **Overzicht** van de bezitting toont dezelfde huidige waarde, waar die vandaan komt en hoe ze is veranderd, met een link om een nieuwe vast te leggen. De sectie **Verzekering** vergelijkt de verzekerde waarde er ook mee.
+Het **Overzicht** van de bezitting toont dezelfde huidige waarde, waar die vandaan komt en hoe ze is veranderd, met een link om een nieuwe vast te leggen. Het onderdeel **Verzekering** vergelijkt de verzekerde waarde er ook mee.
 
 ## Een waardering vastleggen
 

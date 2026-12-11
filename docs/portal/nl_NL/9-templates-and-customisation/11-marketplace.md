@@ -26,7 +26,7 @@ De catalogus bevat alleen wat een beheerder van de instantie heeft goedgekeurd. 
 
 Deel tot die tijd een sjabloon met één persoon als bestand, wat nu werkt. @doc(templates.import-export) laat zien hoe.
 
-## Hoe installeren bedoeld is te werken
+## Hoe installeren moet gaan werken
 
 De marktplaats is zo ontworpen dat installeren een privékopie in je account maakt, die je naar believen kunt wijzigen. De auteur ziet je kopie of je contacten nooit. Wanneer de auteur een nieuwe versie plaatst, verandert je kopie niet vanzelf: overstappen is altijd jouw keuze, net zoals contacten pas naar een nieuwe sjabloonversie gaan als jij dat beslist, zoals @doc(templates.versions) uitlegt.
 

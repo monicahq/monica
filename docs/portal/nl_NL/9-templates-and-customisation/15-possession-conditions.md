@@ -15,7 +15,7 @@ Open je instellingen en kies onder **Bezittingen** de optie **Bezittingsstaten**
 
 Je account begint met zes staten, van best naar slechtst: **Nieuw**, **Zo goed als nieuw**, **Gebruikt**, **Versleten**, **Beschadigd** en **Kapot**. Ze zijn geschreven in de taal die je gebruikte toen je je account aanmaakte, en je kunt elk ervan wijzigen, verplaatsen of verwijderen.
 
-Een bezitting zijn staat geven komt in een latere versie. Voorlopig bereid je de lijst voor.
+Een bezitting een staat geven komt in een latere versie. Voorlopig bereid je de lijst voor.
 
 ## Een staat toevoegen
 

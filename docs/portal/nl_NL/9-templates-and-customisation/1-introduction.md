@@ -22,9 +22,9 @@ Elk account begint met deze sjablonen voor contacten. **Basiscontact** is het sj
 | Sjabloon | Waar het voor dient |
 | --- | --- |
 | **Basiscontact** | De gegevens die de meeste mensen noteren: categorieën, verjaardag, manieren om iemand te bereiken, documenten en foto’s. |
-| **Essentieel** | Houd de gegevens van je contacten en de belangrijkste kerngegevens elke dag bij de hand. |
+| **Essentieel** | Houd de gegevens van je contacten en de belangrijkste ijkpunten elke dag bij de hand. |
 | **Vrienden en familie** | Onthoud de kleine dingen die ertoe doen, om voor je relaties te zorgen. |
-| **Professioneel netwerk** | Onthoud personen, hun werk en de gemeenschappelijke grond waar de relatie van leeft. |
+| **Professioneel netwerk** | Onthoud personen, hun werk en de gemeenschappelijke grond die de relatie voedt. |
 | **Volledig portret** | Bouw in de loop van de tijd een rijk dossier op. |
 
 Een contact kan op elk moment naar een ander sjabloon verhuizen. Wat beide sjablonen gemeen hebben, zoals een verjaardag of een e-mailadres, gaat mee. Waar het nieuwe sjabloon geen plek voor heeft, wordt apart gezet en komt terug als het contact terugkeert naar een sjabloon dat het wel heeft. @doc(contacts.change-template) laat zien hoe.

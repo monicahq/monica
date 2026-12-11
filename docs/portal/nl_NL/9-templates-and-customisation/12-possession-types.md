@@ -15,7 +15,7 @@ Open je instellingen en kies onder **Bezittingen** de optie **Bezittingstypen**.
 
 ## De typen waarmee je begint
 
-Je account wordt geleverd met 25 typen die al zijn uitgeschreven, elk met velden die erbij passen en een pictogram van dat soort: **Boeken**, **Strips**, **Vinylplaten**, **Munten**, **Wijn**, **Auto’s**, **Fietsen**, **Huishoudapparaten**, **Elektronica en computers**, **Meubels**, **Juwelen**, **Muziekinstrumenten**, **Woningen** en meer. **Anders** heeft helemaal geen veld, voor alles wat nergens anders past.
+Je account wordt geleverd met 25 kant-en-klare typen, elk met velden die erbij passen en een pictogram van dat soort: **Boeken**, **Strips**, **Vinylplaten**, **Munten**, **Wijn**, **Auto’s**, **Fietsen**, **Huishoudapparaten**, **Elektronica en computers**, **Meubels**, **Juwelen**, **Muziekinstrumenten**, **Woningen** en meer. **Anders** heeft helemaal geen veld, voor alles wat nergens anders past.
 
 Ze zijn geschreven in de taal die je bij het aanmelden hebt gekozen. Ze zijn van jou, net als elk type dat je zelf aanmaakt: geef ze een andere naam, wijzig hun velden of verwijder de typen die je niet nodig hebt. Een type dat je verwijdert, komt niet terug.
 
@@ -64,8 +64,8 @@ Als je een groep verwijdert, blijven de velden bestaan. Ze worden losse velden, 
 
 Kies **Exporteren als JSON** bij een type om het bestand te zien. Kopieer het of download het. Het bestand bevat de naam, de kleur, het pictogram, de groepen en de velden, en niets van wat je over een ding dat je bezit hebt geschreven.
 
-Om een bestand in te voeren, kies je **JSON importeren** in de lijst met typen, plak je het bestand en kies je **Dit bestand controleren**. Monica noemt elk probleem dat ze vindt voordat er iets wordt aangemaakt. Een bestand dat kan worden geïmporteerd, komt binnen als een nieuw type, en de typen die je al hebt, blijven zoals ze zijn.
+Om een bestand te importeren, kies je **JSON importeren** in de lijst met typen, plak je het bestand en kies je **Dit bestand controleren**. Monica noemt elk probleem dat ze vindt voordat er iets wordt aangemaakt. Een bestand dat kan worden geïmporteerd, komt binnen als een nieuw type, en de typen die je al hebt, blijven zoals ze zijn.
 
 ## Een type verwijderen
 
-Kies onderaan een type **Dit type verwijderen**. De groepen en velden verdwijnen ermee, net als elke bezitting van dat type, met de gegevens die ze bevatte. Dit kan niet ongedaan worden gemaakt.
+Kies onderaan in een type **Dit type verwijderen**. De groepen en velden verdwijnen ermee, net als elke bezitting van dat type, met de gegevens die ze bevatte. Dit kan niet ongedaan worden gemaakt.

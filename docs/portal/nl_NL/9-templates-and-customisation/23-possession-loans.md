@@ -9,11 +9,11 @@ last_updated: 2026-11-20
 
 # Vastleggen wie een bezitting heeft
 
-Dingen verlaten je handen zonder van eigenaar te wisselen. Een camera gaat mee met een vriend op vakantie, een schilderij gaat naar een museum voor een tentoonstelling, een boormachine komt een weekend over van de buurman. De sectie **Uitleningen** van een van je @doc(customise.possessions, "bezittingen") beantwoordt twee vragen: wie heeft het nu, en wanneer moet het terug?
+Dingen verlaten je handen zonder van eigenaar te wisselen. Een camera gaat mee met een vriend op vakantie, een schilderij gaat naar een museum voor een tentoonstelling, een boormachine komt een weekend over van de buurman. Het onderdeel **Uitleningen** van een van je @doc(customise.possessions, "bezittingen") beantwoordt twee vragen: wie heeft het nu, en wanneer moet het terug?
 
 Ross leende zijn keyboard op 2 mei uit aan Phoebe voor een optreden, en zij beloofde het uiterlijk op de 10e terug te geven. Dat is één uitlening: uitgeleend aan Phoebe, actief, terug op 10 mei.
 
-Open een bezitting en kies **Uitleningen** in de lijst met secties. Het getal ernaast geeft aan hoeveel uitleningen de bezitting heeft.
+Open een bezitting en kies **Uitleningen** in de lijst met haar onderdelen. Het getal ernaast geeft aan hoeveel uitleningen de bezitting heeft.
 
 ## Uitleningen en eigendom
 
@@ -25,7 +25,7 @@ Een uitlening verandert nooit wie de bezitting bezit, dus ze voegt niets toe aan
 
 ## Zie wie het heeft
 
-Als een uitlening actief is, zegt een paneel bovenaan de sectie wie de bezitting sinds wanneer heeft gehad, en wanneer ze terug moet. Zodra de dag waarop ze terug moest voorbij is, staat er hoeveel dagen geleden dat was. Zonder actieve uitlening zegt de sectie dat de bezitting op dit moment aan niemand is uitgeleend.
+Als een uitlening actief is, zegt een paneel bovenaan het onderdeel wie de bezitting sinds wanneer heeft gehad, en wanneer ze terug moet. Zodra de dag waarop ze terug moest voorbij is, staat er hoeveel dagen geleden dat was. Zonder actieve uitlening zegt het onderdeel dat de bezitting op dit moment aan niemand is uitgeleend.
 
 Daarna volgt **Alle uitleningen**, de nieuwste eerst, met hoeveel uitleningen er zijn en hoeveel daarvan zijn uitgeleend. Elke uitlening geeft de persoon, een status, de periode, het doel, en de staat waarin de bezitting vertrok, de staat waarin ze terugkwam of de dag waarop ze terug moet, en eventueel een borg. De status luidt **Nu bij die persoon** voor een actieve uitlening, **Te laat** zodra de dag waarop ze terug moest voorbij is, **Gepland** of **Teruggegeven**.
 
@@ -47,7 +47,7 @@ Typ een naam onder **Contact** en kies de persoon uit je contacten in deze kluis
 :::
 
 :::step title="Voeg de details toe"
-**Begonnen op** begint op vandaag. Voeg de dag toe waarop ze **Terug op** moet, de staat waarin ze vertrok, een borg en de valuta ervan, en een **Doel** als ze het onthouden waard zijn. Een regel onder het formulier vat samen wat de uitlening vastlegt.
+**Begonnen op** staat standaard op vandaag. Voeg de dag toe waarop ze **Terug op** moet, de staat waarin ze vertrok, een borg en de valuta ervan, en een **Doel** als ze het onthouden waard zijn. Een regel onder het formulier vat samen wat de uitlening vastlegt.
 
 ::screenshot{label="Het uitleningsformulier, ingevuld met de uitlening van de verlovingsring aan Rachel Green, met datums, staten en doel"}
 :::
@@ -65,7 +65,7 @@ Als de bezitting terugkomt, kies je **Markeren als teruggegeven** op het paneel 
 
 ## Bewaar het in de herkomst
 
-Sommige uitleningen horen bij de geschiedenis van een bezitting: een schilderij dat op een tentoonstelling hangt, een horloge dat voor een boek is gefotografeerd. Vink **Aan de herkomst toevoegen** aan, en de uitlening legt een wisseling van beheer vast in de @doc(customise.possession-provenance, "herkomst") wanneer ze begint en nog een wanneer ze eindigt. Als je de uitlening bewerkt, blijven beide gelijk lopen, en als je het vakje uitvinkt, verdwijnen ze. Persoonlijke uitleningen kun je weglaten.
+Sommige uitleningen horen bij de geschiedenis van een bezitting: een schilderij dat op een tentoonstelling hangt, een horloge dat voor een boek is gefotografeerd. Vink **Aan de herkomst toevoegen** aan, en de uitlening legt een wisseling van bewaring vast in de @doc(customise.possession-provenance, "herkomst") wanneer ze begint en nog een wanneer ze eindigt. Als je de uitlening bewerkt, blijven beide gelijk lopen, en als je het vakje uitvinkt, verdwijnen ze. Persoonlijke uitleningen kun je weglaten.
 
 ## Een uitlening bewerken of verwijderen
 

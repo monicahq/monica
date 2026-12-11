@@ -37,7 +37,7 @@ Elk contact verhuist apart. Vanaf het web is er geen manier om alle contacten va
 
 - **Vóór de verplaatsing** maakt Monica een momentopname van het contact, zodat je terug kunt.
 - **Antwoorden op velden die versie 2 nog heeft** blijven precies waar ze zijn.
-- **Antwoorden op velden die versie 2 niet meer heeft** worden apart gezet, niet verwijderd. Ze wachten onder **Antwoorden op vragen die niet meer gesteld worden** en komen vanzelf terug als een latere versie het veld weer heeft. Herinneringen die op zo’n datum zijn gebouwd, stoppen en beginnen weer als het veld terugkomt.
+- **Antwoorden op velden die versie 2 niet meer heeft** worden apart gezet, niet verwijderd. Ze wachten onder **Antwoorden op vragen die niet meer gesteld worden** en komen vanzelf terug als een latere versie het veld weer heeft. Herinneringen die op zo’n datum zijn gebaseerd, stoppen en beginnen weer als het veld terugkomt.
 
 ## Terug naar een eerdere versie
 

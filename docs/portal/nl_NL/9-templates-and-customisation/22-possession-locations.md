@@ -9,15 +9,15 @@ last_updated: 2026-11-20
 
 # Vastleggen waar een bezitting wordt bewaard
 
-Dingen verhuizen. Een horloge gaat een week naar de juwelier, een schilderij verhuist van de gang naar de studeerkamer, een doos brieven gaat in opslag zolang je weg bent. De sectie **Locaties** van een van je @doc(customise.possessions, "bezittingen") beantwoordt twee vragen: waar is het nu, en waar is het geweest?
+Dingen verhuizen. Een horloge gaat een week naar de juwelier, een schilderij verhuist van de gang naar de studeerkamer, een doos brieven gaat in opslag zolang je weg bent. Het onderdeel **Locaties** van een van je @doc(customise.possessions, "bezittingen") beantwoordt twee vragen: waar is het nu, en waar is het geweest?
 
 Chandlers en Joeys tafelvoetbaltafel stond vanaf 1996 in hun woonkamer, ging in 2004 naar de opslagruimte toen ze het huis uit gingen, en kwam in 2005 terug bij Joey thuis, op zijn nieuwe plek. Dat zijn drie verblijven: een in de woonkamer, een in de opslagruimte en een bij Joey, en daar staat de tafel nu.
 
-Open een bezitting en kies **Locaties** in de lijst met secties. Het getal ernaast geeft aan hoeveel verblijven de bezitting heeft.
+Open een bezitting en kies **Locaties** in de lijst met haar onderdelen. Het getal ernaast geeft aan hoeveel verblijven de bezitting heeft.
 
 ## Verblijven en locaties
 
-Een verblijf is één plek en de dagen die de bezitting daar doorbracht. De plek is een van je @doc(customise.locations, "locaties"), die je één keer in de instellingen aanmaakt en die door elke bezitting worden gedeeld. Met **Locaties beheren** bovenaan de sectie open je ze.
+Een verblijf is één plek en de dagen die de bezitting daar doorbracht. De plek is een van je @doc(customise.locations, "locaties"), die je één keer in de instellingen aanmaakt en die door elke bezitting worden gedeeld. Met **Locaties beheren** bovenaan het onderdeel open je ze.
 
 Het verblijf zonder dag van vertrek is het open verblijf: waar de bezitting nu is. Een bezitting heeft er hooguit één. Het is ook de locatie die wordt getoond in **Alle bezittingen** en op de pagina van de bezitting, zodat die twee nooit van elkaar afwijken.
 
@@ -25,7 +25,7 @@ Het verblijf zonder dag van vertrek is het open verblijf: waar de bezitting nu i
 
 Als de bezitting een open verblijf heeft, toont **Nu bewaard in** de locatie met de plekken eromheen, zoals `Central Perk › Back room`, en het adres van de dichtstbijzijnde plek die er een heeft. Daaronder geeft **Sinds** de dag van aankomst, **Tijd daar** hoe lang ze er al is en **Waarom het daar is** de reden die je hebt opgegeven.
 
-Als er geen verblijf open is, zegt de sectie dat de bezitting op dit moment nergens wordt bewaard.
+Als er geen verblijf open is, zegt het onderdeel dat de bezitting op dit moment nergens wordt bewaard.
 
 Daarna volgt **Elk verblijf**, de nieuwste eerst, met hoeveel verblijven er zijn en in hoeveel locaties. Elk verblijf geeft zijn locatie, zijn periode, hoe lang het duurde, zijn reden en zijn notitie. Het open verblijf zegt **Nu hier**. Als er tussen twee verblijven niets is vastgelegd, zegt een regel ertussen hoe lang dat duurde.
 
@@ -37,7 +37,7 @@ Een bezitting verplaatsen sluit het verblijf waar ze nu is en opent het volgende
 :::step title="Open het formulier"
 Kies in **Locaties** de optie **Elders naartoe verplaatsen**.
 
-::screenshot{label="De pagina Locaties van de verlovingsring, met de knop Elders naartoe verplaatsen en het verblijf in de slaapkamer van Mijn huis"}
+::screenshot{label="De pagina Locaties van de verlovingsring, met de knop Elders naartoe verplaatsen en het verblijf in de slaapkamer van Huis"}
 :::
 
 :::step title="Kies waar het naartoe gaat"
@@ -45,7 +45,7 @@ Kies een locatie onder **Verplaatsen naar**. Elke locatie wordt getoond met de p
 :::
 
 :::step title="Zeg wanneer en waarom"
-**Verplaatst op** begint op vandaag. Pas dat aan als de verplaatsing eerder plaatsvond. Voeg een **Reden** en een **Notitie** toe als ze het onthouden waard zijn. Een regel onder het formulier zegt welk verblijf sluit en welk opent.
+**Verplaatst op** staat standaard op vandaag. Pas dat aan als de verplaatsing eerder plaatsvond. Voeg een **Reden** en een **Notitie** toe als ze het onthouden waard zijn. Een regel onder het formulier zegt welk verblijf sluit en welk opent.
 :::
 
 :::step title="Sla de verplaatsing op"

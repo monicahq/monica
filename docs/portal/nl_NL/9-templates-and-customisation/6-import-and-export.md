@@ -16,7 +16,7 @@ Exporteer een sjabloon of één enkele sectie als bestand en importeer het in ee
 Een bestand bevat alleen de structuur: elke pagina, sectie en veld, in de volgorde waarin je ze hebt gezet, en de waardelijsten waaruit de velden kiezen. Het bevat nooit contacten, notities, herinneringen, bestanden of foto’s. Een veld met de naam **Bijnaam** wordt geëxporteerd, de bijnamen die je erin schreef niet.
 
 :::note
-Labels reizen wel mee. Als je een veld naar iemand hebt vernoemd, hernoem het dan voordat het bestand weggaat.
+Labels gaan wel mee. Als je een veld naar iemand hebt vernoemd, hernoem het dan voordat het bestand weggaat.
 :::
 
 ## Een sjabloon exporteren
@@ -43,7 +43,7 @@ Het bestand is een JSON-bestand dat is vernoemd naar het sjabloon en de versie e
 
 ## Eén sectie exporteren
 
-Een gepubliceerde sectie kan op zichzelf reizen, om te worden toegevoegd aan een sjabloon dat iemand al heeft. Kies bij de sectie in de bouwer **Deze sectie delen** en exporteer haar op dezelfde manier.
+Een gepubliceerde sectie kan ook los worden meegegeven, om te worden toegevoegd aan een sjabloon dat iemand al heeft. Kies bij de sectie in de bouwer **Deze sectie delen** en exporteer haar op dezelfde manier.
 
 ## Een sjabloon importeren
 

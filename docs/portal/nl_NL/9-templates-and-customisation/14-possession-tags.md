@@ -1,7 +1,7 @@
 ---
 id: customise.possession-tags
 title: Tag wat je bezit
-description: Maak de woorden aan die je op je bezittingen zet om ze te sorteren over hun typen en plekken heen.
+description: Maak de woorden aan die je op je bezittingen zet om ze te sorteren, dwars door hun typen en plekken heen.
 slug: bezittingstags
 section: sjablonen-en-aanpassen
 last_updated: 2026-11-20
@@ -9,7 +9,7 @@ last_updated: 2026-11-20
 
 # Tag wat je bezit
 
-Een bezittingstag is een woord dat je op de dingen die je bezit zet, om ze te sorteren over hun typen en de plekken waar ze worden bewaard heen: **Verzekerd**, **Te koop**, **Breekbaar**. Een @doc(customise.possession-types, "type") zegt wat een ding is en een @doc(customise.locations, "locatie") zegt waar het is. Een tag zegt wat je ervan wilt onthouden. Tags horen bij je account, dus elke kluis gebruikt dezelfde lijst.
+Een bezittingstag is een woord dat je op de dingen die je bezit zet, om ze te sorteren, dwars door hun typen en de plekken waar ze worden bewaard heen: **Verzekerd**, **Te koop**, **Breekbaar**. Een @doc(customise.possession-types, "type") zegt wat een ding is en een @doc(customise.locations, "locatie") zegt waar het is. Een tag zegt wat je ervan wilt onthouden. Tags horen bij je account, dus elke kluis gebruikt dezelfde lijst.
 
 Open je instellingen en kies onder **Bezittingen** de optie **Bezittingstags**.
 
@@ -33,7 +33,7 @@ Kies **Tag toevoegen**, of druk op Enter. De tag komt in de lijst onder **Je tag
 :::
 ::::
 
-Twee tags kunnen niet dezelfde naam hebben, ook niet met andere hoofdletters: als **Verzekerd** in de lijst staat, wordt `insured` geweigerd.
+Twee tags kunnen niet dezelfde naam hebben, ook niet met andere hoofdletters: als **Insured** in de lijst staat, wordt `insured` geweigerd.
 
 ## Een tag wijzigen of verwijderen
 
