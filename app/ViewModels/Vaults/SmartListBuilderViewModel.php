@@ -19,11 +19,13 @@ use App\Helpers\FilterDefinition;
 use App\Helpers\FilterQuery;
 use App\Helpers\FilterScope;
 use App\Models\Contact;
+use App\Models\Entity;
 use App\Models\SmartList;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Str;
 
 /**
  * The screen where a smart list is written: its details, the templates it looks at, the
@@ -158,10 +160,14 @@ class SmartListBuilderViewModel
             return $this->draftTemplateIds;
         }
 
-        $old = old('template_ids');
+        $oldScope = old('template_scope');
 
-        if (is_array($old)) {
-            return array_values(array_map(strval(...), $old));
+        if ($oldScope === 'all') {
+            return null;
+        }
+
+        if ($oldScope === 'some') {
+            return array_values(array_filter((array) old('template_ids', []), is_string(...)));
         }
 
         return $this->smartList?->template_ids;
@@ -198,7 +204,42 @@ class SmartListBuilderViewModel
      */
     public function catalogue(): array
     {
-        return new FilterCatalogue(scope: $this->scope())->toArray();
+        return new FilterCatalogue(scope: new FilterScope(user: $this->user, vault: $this->vault), includeRecordSamples: false)->toArray();
+    }
+
+    /** @return array<string, string> */
+    public function chosenRecordNames(): array
+    {
+        $ids = [];
+        $collect = function (array $node) use (&$collect, &$ids): void {
+            $id = match ($node['criterion'] ?? null) {
+                'relationship' => $node['parameters']['contact'] ?? null,
+                'field' => ($node['fields'][0]['type'] ?? null) === 'relation' ? ($node['value'] ?? null) : null,
+                default => null,
+            };
+
+            if (is_string($id) && Str::isUuid($id)) {
+                $ids[$id] = $id;
+            }
+
+            foreach ((array) ($node['conditions'] ?? []) as $child) {
+                if (is_array($child)) {
+                    $collect($child);
+                }
+            }
+        };
+        $collect($this->tree());
+
+        if ($ids === []) {
+            return [];
+        }
+
+        return [
+            ...Contact::query()->where('vault_id', $this->vault->id)->whereIn('uuid', $ids)->get()
+                ->mapWithKeys(fn (Contact $contact): array => [$contact->uuid => $contact->name])->all(),
+            ...Entity::query()->where('vault_id', $this->vault->id)->whereIn('uuid', $ids)->get(['uuid', 'name'])
+                ->mapWithKeys(fn (Entity $entity): array => [$entity->uuid => $entity->name])->all(),
+        ];
     }
 
     /** @return array<string, mixed> */
@@ -247,7 +288,7 @@ class SmartListBuilderViewModel
             return 'on-hold';
         }
 
-        if ($this->definition()->conditionCount() === $this->definition()->incompleteCount()) {
+        if (! $this->definition()->hasEvaluableCondition()) {
             return 'no-condition';
         }
 

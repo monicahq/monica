@@ -33,7 +33,7 @@ use Illuminate\Support\Facades\DB;
  * it, and the records a value is chosen from. Drafts are never listed, and a sensitive field is
  * left out for a caller who may not reach it.
  *
- * @phpstan-type CatalogueField array{identity: array{section: string, parent: string|null, key: string, type: string}, label: string, section: string, parent_label: string|null, templates: array<int, string>, historical_only: bool, repeatable: bool, value_list: int|null, operators: list<array{id: string, label: string, value: string}>, records: list<array{id: string, name: string}>|null}
+ * @phpstan-type CatalogueField array{identity: array{section: string, parent: string|null, key: string, type: string}, label: string, section: string, parent_label: string|null, templates: array<int, string>, historical_only: bool, repeatable: bool, value_list: int|null, operators: list<array{id: string, label: string, value: string}>, records: list<array{id: string, name: string}>|null, records_url?: string}
  */
 class FilterCatalogue
 {
@@ -44,6 +44,7 @@ class FilterCatalogue
 
     public function __construct(
         private readonly FilterScope $scope,
+        private readonly bool $includeRecordSamples = true,
     ) {}
 
     /**
@@ -83,7 +84,7 @@ class FilterCatalogue
                     ->map(fn (LifeEventType $type): array => ['id' => $type->uuid, 'name' => $type->name])->all(),
                 'life_event_categories' => LifeEventCategory::query()->where('account_id', $this->scope->vault->account_id)->orderBy('position')->get()
                     ->map(fn (LifeEventCategory $category): array => ['id' => $category->uuid, 'name' => $category->name])->all(),
-                'contacts' => Contact::query()->where('vault_id', $this->scope->vault->id)->where('is_archived', false)
+                'contacts' => ! $this->includeRecordSamples ? [] : Contact::query()->where('vault_id', $this->scope->vault->id)->where('is_archived', false)
                     ->orderBy('sort_key')->limit(self::MAXIMUM_RECORDS)->get()
                     ->map(fn (Contact $contact): array => ['id' => $contact->uuid, 'name' => $contact->name])->all(),
                 'relationship_statuses' => [
@@ -188,7 +189,10 @@ class FilterCatalogue
                     'repeatable' => $latest->parent !== null && $latest->parent->is_repeatable,
                     'value_list' => $latest->value_list_id,
                     'operators' => $this->fieldOperators($latest),
-                    'records' => $latest->type === FieldTypeEnum::Relation ? $this->records($latest) : null,
+                    'records' => $this->includeRecordSamples && $latest->type === FieldTypeEnum::Relation ? $this->records($latest) : null,
+                    ...(! $this->includeRecordSamples && $latest->type === FieldTypeEnum::Relation
+                        ? ['records_url' => route('fields.choices.index', ['vault' => $this->scope->vault, 'field' => $latest])]
+                        : []),
                 ];
             })
             ->filter()

@@ -16,6 +16,9 @@ const giveKeys = (node) => {
 
     if (Array.isArray(node.conditions)) {
         node.conditions.forEach(giveKeys);
+    } else {
+        node.fields ??= [];
+        node.parameters ??= {};
     }
 
     return node;
@@ -40,7 +43,15 @@ const smartListBuilder = (config) => ({
     scope: config.scope,
     templateIds: config.templateIds,
     issues: config.issues,
+    icon: config.icon,
+    colour: config.colour,
     updating: false,
+    previewFailed: false,
+    previewRevision: 0,
+    previewRequest: null,
+    recordNames: config.chosenRecordNames,
+    savedInput: '',
+    submitting: false,
     announcement: '',
     timer: null,
     hasPreviewed: false,
@@ -51,10 +62,47 @@ const smartListBuilder = (config) => ({
         }
 
         giveKeys(this.tree);
+        this.$nextTick(() => {
+            this.savedInput = this.formSnapshot();
+        });
 
         this.$watch('tree', () => this.schedulePreview());
         this.$watch('scope', () => this.schedulePreview());
         this.$watch('templateIds', () => this.schedulePreview());
+    },
+
+    destroy() {
+        clearTimeout(this.timer);
+        this.previewRevision++;
+        this.previewRequest?.abort();
+    },
+
+    formSnapshot() {
+        return JSON.stringify([
+            this.definition,
+            this.scope,
+            this.scope === 'some' ? this.templateIds : [],
+            this.icon,
+            this.colour,
+            ...['name', 'description'].map((name) => this.$refs.form.elements.namedItem(name)?.value ?? ''),
+        ]);
+    },
+
+    get hasUnsavedChanges() {
+        return !this.submitting && (config.hasOldInput || (this.savedInput !== '' && this.savedInput !== this.formSnapshot()));
+    },
+
+    guardUnload(event) {
+        if (this.hasUnsavedChanges) {
+            event.preventDefault();
+            event.returnValue = '';
+        }
+    },
+
+    guardVisit(event) {
+        if (this.hasUnsavedChanges && !window.confirm(this.wordings.discardChanges)) {
+            event.preventDefault();
+        }
     },
 
     get definition() {
@@ -226,13 +274,41 @@ const smartListBuilder = (config) => ({
         const first = node.fields.length > 0 ? this.fieldOf(node.fields[0]) : null;
         const comparesItems = ['item', 'items'].includes(this.valueKind(node));
 
-        return this.catalogue.fields.filter((field) => !chosen.includes(identityKey(field.identity))
+        return this.catalogue.fields.filter((field) => (this.scope === 'all' || field.templates.some((id) => this.templateIds.includes(id)))
+            && !chosen.includes(identityKey(field.identity))
             && (type === null || field.identity.type === type)
             && (!comparesItems || first === null || field.value_list === first.value_list));
     },
 
+    recordPickerOptions(row, relationship = false) {
+        const chosen = (relationship ? row.node.parameters.contact : row.node.value) ?? '';
+
+        return {
+            url: relationship ? config.contactChoicesUrl : this.fieldOf(row.node.fields[0])?.records_url,
+            listId: `smart-list-${row.key}-${relationship ? 'contacts' : 'records'}`,
+            chosen,
+            chosenName: chosen === '' ? '' : (this.recordNames[chosen] ?? this.wordings.unavailableRecord),
+        };
+    },
+
+    chooseRecord(node, { uuid, name }, relationship = false) {
+        if (uuid !== '') {
+            this.recordNames[uuid] = name;
+        }
+
+        if (relationship) {
+            node.parameters.contact = uuid;
+        } else {
+            node.value = uuid || null;
+        }
+    },
+
+    relationChoicesUrl(node) {
+        return node.fields.length > 0 ? this.fieldOf(node.fields[0])?.records_url : null;
+    },
+
     addField(node, key) {
-        const field = this.catalogue.fields.find((candidate) => identityKey(candidate.identity) === key);
+        const field = this.fieldChoices(node).find((candidate) => identityKey(candidate.identity) === key);
 
         if (field === undefined) {
             return;
@@ -345,10 +421,6 @@ const smartListBuilder = (config) => ({
             return [];
         }
 
-        if (field.records !== null) {
-            return field.records;
-        }
-
         return this.catalogue.domains.value_lists[field.value_list] ?? [];
     },
 
@@ -379,10 +451,51 @@ const smartListBuilder = (config) => ({
 
     schedulePreview() {
         clearTimeout(this.timer);
-        this.timer = setTimeout(() => {
-            this.hasPreviewed = true;
-            this.$refs.preview.requestSubmit();
-        }, 450);
+        this.updating = true;
+        this.previewFailed = false;
+        const revision = ++this.previewRevision;
+        this.previewRequest?.abort();
+        this.timer = setTimeout(() => this.refreshPreview(revision), 450);
+    },
+
+    async refreshPreview(revision) {
+        const form = this.$refs.preview;
+        const data = new FormData(form);
+        this.previewRequest = new AbortController();
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: data,
+                headers: { Accept: 'application/json' },
+                signal: this.previewRequest.signal,
+            });
+
+            if (!response.ok) {
+                throw new Error('Preview request failed');
+            }
+
+            const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const preview = html.getElementById('smart-list-preview');
+
+            if (!preview) {
+                throw new Error('Preview response is missing its content');
+            }
+
+            if (revision === this.previewRevision) {
+                this.hasPreviewed = true;
+                document.getElementById('smart-list-preview')?.replaceWith(preview);
+            }
+        } catch {
+            if (revision === this.previewRevision) {
+                this.previewFailed = true;
+            }
+        } finally {
+            if (revision === this.previewRevision) {
+                this.previewRequest = null;
+                this.updating = false;
+            }
+        }
     },
 });
 

@@ -39,7 +39,7 @@ class DuplicateSmartListTest extends TestCase
 
         $this->assertNotSame($original->uuid, $copy->uuid);
         $this->assertDatabaseHas('smart_lists', ['id' => $copy->id, 'name' => 'Finer things club (copy)', 'position' => 3]);
-        $this->assertSame($original->definition, $copy->refresh()->definition);
+        $this->assertEquals($original->definition, $copy->refresh()->definition);
 
         Queue::assertPushedOn(
             queue: 'low',

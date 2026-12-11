@@ -46,8 +46,8 @@ class SmartListPreviewController extends Controller
             ),
         );
 
-        if ($definition->isOnHold()) {
-            return response()->json(['count' => null, 'issues' => $definition->issues(), 'data' => [], 'meta' => ['page' => 1, 'per_page' => 0, 'total' => 0]]);
+        if ($definition->isOnHold() || ! $definition->hasEvaluableCondition()) {
+            return response()->json(['count' => $definition->isOnHold() ? null : 0, 'issues' => $definition->issues(), 'data' => [], 'meta' => ['page' => 1, 'per_page' => 0, 'total' => 0]]);
         }
 
         $perPage = max(1, min(

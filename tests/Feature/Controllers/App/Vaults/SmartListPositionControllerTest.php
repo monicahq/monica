@@ -22,6 +22,21 @@ class SmartListPositionControllerTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function it_lists_the_smart_lists_in_order_with_keyboard_controls(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        SmartList::factory()->create(['vault_id' => $vault->id, 'name' => 'Second list', 'position' => 2]);
+        SmartList::factory()->create(['vault_id' => $vault->id, 'name' => 'First list', 'position' => 1]);
+
+        $this->actingAs($user)->get(route('smartLists.position.index', $vault))
+            ->assertOk()
+            ->assertSeeInOrder(['Move First list down', 'Move Second list up'])
+            ->assertDontSee('Move First list up')
+            ->assertDontSee('Move Second list down');
+    }
+
+    #[Test]
     public function it_moves_a_list(): void
     {
         Queue::fake();

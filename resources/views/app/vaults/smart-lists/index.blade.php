@@ -27,7 +27,7 @@
       {{ __('A smart list gathers people for you. Describe who belongs, such as friends you have not called in three months, and the list keeps itself up to date as your contacts change.') }}
 
       <x-slot:action>
-        <x-button :href="$viewModel->newUrl()" type="button" data-turbo="true">
+        <x-button :href="$viewModel->newUrl()" type="button" data-turbo="false">
           <x-slot:icon>
             <x-icon name="plus" :size="18" :stroke-width="1.6" />
           </x-slot:icon>
@@ -42,7 +42,7 @@
     <ul role="list" class="grid gap-3 sm:grid-cols-2">
       @foreach ($viewModel->suggestions() as $suggestion)
         <li>
-          <a href="{{ $suggestion['url'] }}" data-turbo="true" class="flex h-full flex-col gap-1 rounded-md border border-hairline bg-canvas px-4 py-3 no-underline hover:bg-hover focus-ring">
+          <a href="{{ $suggestion['url'] }}" data-turbo="false" class="flex h-full flex-col gap-1 rounded-md border border-hairline bg-canvas px-4 py-3 no-underline hover:bg-hover focus-ring">
             <span class="text-base font-medium text-ink">{{ $suggestion['name'] }}</span>
             <span class="text-sm text-muted">{{ $suggestion['description'] }}</span>
           </a>

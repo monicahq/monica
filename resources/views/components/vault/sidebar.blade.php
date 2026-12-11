@@ -132,7 +132,7 @@
 
         <a
           href="{{ $smartLists['newUrl'] }}"
-          data-turbo="true"
+          data-turbo="false"
           @if ($current === 'smart-lists-new') aria-current="page" @endif
           class="{{ $item }} {{ $current === 'smart-lists-new' ? 'bg-canvas font-medium text-ink shadow-nav-active' : 'text-muted hover:bg-hover hover:text-ink' }} focus-ring"
         >

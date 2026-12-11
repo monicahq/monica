@@ -39,6 +39,39 @@ class SmartListPreviewControllerTest extends TestCase
         $response->assertJsonPath('issues.0.kind', 'incomplete');
     }
 
+    #[Test]
+    public function it_returns_no_matches_when_every_condition_is_unfinished(): void
+    {
+        [$user, $vault] = $this->vaultOfSomebody();
+        $this->contact($vault, 'Pam');
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/smart-lists/preview", [
+            'definition' => ['match' => 'all', 'conditions' => [['criterion' => 'name']]],
+        ])->assertOk()
+            ->assertJsonPath('count', 0)
+            ->assertJsonCount(0, 'data')
+            ->assertJsonPath('issues.0.kind', 'incomplete');
+    }
+
+    #[Test]
+    public function it_still_applies_a_complete_condition_beside_an_empty_group(): void
+    {
+        [$user, $vault] = $this->vaultOfSomebody();
+        $contact = $this->contact($vault, 'Pam', favourite: true);
+        $this->contact($vault, 'Angela');
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/smart-lists/preview", [
+            'definition' => ['match' => 'all', 'conditions' => [
+                ['match' => 'any', 'conditions' => []],
+                ['criterion' => 'favourite', 'operator' => 'is_true'],
+            ]],
+        ])->assertOk()
+            ->assertJsonPath('count', 1)
+            ->assertJsonPath('data.0.id', $contact->uuid);
+    }
+
     private function contact(Vault $vault, string $firstName, bool $favourite = false): Contact
     {
         return Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => $firstName, 'is_favourite' => $favourite]);

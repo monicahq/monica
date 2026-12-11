@@ -438,7 +438,9 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
         Route::get('vaults/{vault}/smart-lists/new', [SmartListController::class, 'new'])->name('smartLists.new');
         Route::post('vaults/{vault}/smart-lists', [SmartListController::class, 'create'])->name('smartLists.create');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-lists/preview', [SmartListPreviewController::class, 'show'])->name('smartLists.preview.show');
+        Route::get('vaults/{vault}/smart-lists/contact-choices', [SmartListController::class, 'contactChoices'])->name('smartLists.contactChoices.index');
         Route::get('vaults/{vault}/smart-lists/counts', [SmartListCountController::class, 'index'])->name('smartLists.counts.index');
+        Route::get('vaults/{vault}/smart-lists/order', [SmartListPositionController::class, 'index'])->name('smartLists.position.index');
         Route::get('vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'show'])->name('smartLists.show');
         Route::get('vaults/{vault}/smart-lists/{smartList}/edit', [SmartListController::class, 'edit'])->name('smartLists.edit');
         Route::put('vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'update'])->name('smartLists.update');

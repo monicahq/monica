@@ -15,9 +15,19 @@ use App\Models\SmartList;
 use App\Models\Vault;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class SmartListPositionController extends Controller
 {
+    public function index(Request $request, Vault $vault): View
+    {
+        return view('app.vaults.smart-lists.order', [
+            'user' => $request->user(),
+            'vault' => $vault,
+            'smartLists' => $vault->smartLists()->get(),
+        ]);
+    }
+
     public function update(Request $request, Vault $vault, SmartList $smartList): RedirectResponse
     {
         $validated = $request->validate([

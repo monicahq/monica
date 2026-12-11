@@ -11,11 +11,16 @@
     'tree' => $viewModel->tree(),
     'catalogue' => $viewModel->catalogue(),
     'scope' => $viewModel->templateIds() === null ? 'all' : 'some',
+    'contactChoicesUrl' => route('smartLists.contactChoices.index', $vault),
+    'chosenRecordNames' => $viewModel->chosenRecordNames(),
+    'hasOldInput' => session()->hasOldInput('definition'),
     'templateIds' => $viewModel->templateIds() ?? [],
     'issues' => $viewModel->issues(),
     'icon' => $viewModel->icon(),
     'colour' => $viewModel->colour(),
     'wordings' => [
+      'discardChanges' => __('Leave without saving your changes?'),
+      'unavailableRecord' => __('Unavailable record'),
       'conditionAdded' => __('Condition added.'),
       'groupAdded' => __('Group added.'),
       'duplicated' => __('Copied.'),
@@ -37,10 +42,18 @@
 
   <x-page-header :title="$viewModel->title()" :description="__('Describe who belongs here and the list keeps itself up to date as your contacts change. The preview under the conditions follows every change.')" />
 
-  <div x-data="smartListBuilder(@js($builder))" data-smart-list-builder @smart-list-issues.window="receivePreview($event.detail)" class="flex flex-col gap-8">
+  <div
+    x-data="smartListBuilder(@js($builder))"
+    data-smart-list-builder
+    @smart-list-issues.window="receivePreview($event.detail)"
+    @beforeunload.window="guardUnload($event)"
+    @turbo:before-visit.document="guardVisit($event)"
+    @pageshow.window="submitting = false"
+    class="flex flex-col gap-8"
+  >
     <p class="sr-only" aria-live="polite" x-text="announcement"></p>
 
-    <x-form id="smart-list-form" :method="$viewModel->formMethod()" :action="$viewModel->formAction()" class="flex flex-col gap-8">
+    <x-form id="smart-list-form" x-ref="form" @submit="submitting = true" :method="$viewModel->formMethod()" :action="$viewModel->formAction()" class="flex flex-col gap-8">
       <input type="hidden" name="definition" :value="definition" value="{{ json_encode($viewModel->tree()) }}" />
       <input type="hidden" name="template_scope" :value="scope" value="{{ $builder['scope'] }}" />
 
@@ -221,12 +234,13 @@
                           </select>
                         </template>
 
-                        <select x-model="row.node.parameters.contact" aria-label="{{ __('With whom') }}" class="{{ $control }}">
-                          <option value="">{{ __('With anybody') }}</option>
-                          <template x-for="person in catalogue.domains.contacts" :key="person.id">
-                            <option :value="person.id" :selected="row.node.parameters.contact === person.id" x-text="person.name"></option>
-                          </template>
-                        </select>
+                        <div @record-chosen.stop="chooseRecord(row.node, $event.detail, true)">
+                          @include('app.vaults.smart-lists._record-picker', [
+                            'projection' => 'recordPickerOptions(row, true)',
+                            'label' => __('With whom'),
+                            'placeholder' => __('With anybody'),
+                          ])
+                        </div>
 
                         <select x-model="row.node.parameters.status" aria-label="{{ __('Status') }}" class="{{ $control }}">
                           <option value="">{{ __('Current or ended') }}</option>
@@ -307,7 +321,17 @@
                       </span>
                     </template>
 
-                    <template x-if="valueKind(row.node) === 'item' || valueKind(row.node) === 'record'">
+                    <template x-if="valueKind(row.node) === 'record' && relationChoicesUrl(row.node)">
+                      <div @record-chosen.stop="chooseRecord(row.node, $event.detail)">
+                        @include('app.vaults.smart-lists._record-picker', [
+                          'projection' => 'recordPickerOptions(row)',
+                          'label' => __('Value'),
+                          'placeholder' => __('Type a name'),
+                        ])
+                      </div>
+                    </template>
+
+                    <template x-if="valueKind(row.node) === 'item'">
                       <select x-model="row.node.value" aria-label="{{ __('Value') }}" class="{{ $control }}">
                         <option value="">{{ __('Choose…') }}</option>
                         <template x-for="choice in choices(row.node)" :key="choice.id">
@@ -374,7 +398,7 @@
       </div>
     </x-form>
 
-    <x-form method="query" :action="$viewModel->previewUrl()" x-ref="preview" x-target="smart-list-preview" @ajax:before="updating = true" @ajax:after="updating = false" class="hidden" aria-hidden="true">
+    <x-form method="query" :action="$viewModel->previewUrl()" x-ref="preview" class="hidden" aria-hidden="true">
       <input type="hidden" name="definition" :value="definition" />
       <input type="hidden" name="template_scope" :value="scope" />
       <template x-for="id in templateIds" :key="id">
@@ -384,6 +408,8 @@
 
     <x-page-section :title="__('Preview')">
       <p x-show="updating" x-cloak class="text-sm text-muted">{{ __('Updating the preview. What shows below may be out of date.') }}</p>
+
+      <p x-show="previewFailed" x-cloak role="status" class="text-sm text-error">{{ __('The preview could not be updated. What shows below may be out of date.') }}</p>
 
       @include('app.vaults.smart-lists._preview', ['viewModel' => $viewModel])
     </x-page-section>

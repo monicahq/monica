@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Vaults;
 
+use App\Models\Contact;
 use App\Models\SmartList;
 use App\Models\User;
 use App\Models\Vault;
@@ -23,6 +24,23 @@ class SmartListControllerTest extends TestCase
     use RefreshDatabase;
 
     private const string FAVOURITES = '{"match":"all","conditions":[{"criterion":"favourite","operator":"is_true"}]}';
+
+    #[Test]
+    public function it_searches_for_a_related_contact_only_in_the_current_vault(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $otherVault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Zelda', 'last_name' => 'Match']);
+        Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Zelda', 'last_name' => 'Archived', 'is_archived' => true]);
+        Contact::factory()->create(['vault_id' => $otherVault->id, 'first_name' => 'Zelda', 'last_name' => 'Elsewhere']);
+
+        $this->actingAs($user)->get(route('smartLists.contactChoices.index', ['vault' => $vault, 'query' => 'Zelda']))
+            ->assertOk()
+            ->assertSee('Zelda Match')
+            ->assertDontSee('Zelda Archived')
+            ->assertDontSee('Zelda Elsewhere');
+    }
 
     #[Test]
     public function it_invites_to_write_the_first_list(): void

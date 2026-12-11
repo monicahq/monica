@@ -24,11 +24,11 @@ class SmartListPreviewControllerTest extends TestCase
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-        $this->actingAs($user)->get(route('smartLists.preview.show', [
-            'vault' => $vault,
+        $this->actingAs($user)->post(route('smartLists.preview.show', $vault), [
+            '_method' => 'QUERY',
             'template_scope' => 'all',
             'definition' => '{"match":"all","conditions":[{"criterion":"favourite","operator":"is_true"},{"criterion":"name","operator":null}]}',
-        ]))
+        ])
             ->assertOk()
             ->assertSee('id="smart-list-preview"', false);
     }

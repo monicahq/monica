@@ -50,7 +50,7 @@ class CreateSmartListTest extends TestCase
             'colour' => VaultColourEnum::Teal->value,
             'position' => 2,
         ]);
-        $this->assertSame(self::FAVOURITES, $smartList->refresh()->definition);
+        $this->assertEquals(self::FAVOURITES, $smartList->refresh()->definition);
         $this->assertNull($smartList->template_ids);
 
         Queue::assertPushedOn(

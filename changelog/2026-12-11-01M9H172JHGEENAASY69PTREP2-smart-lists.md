@@ -3,7 +3,7 @@ id: 01M9H172JHGEENAASY69PTREP2
 title: Smart lists now gather people for you
 type: feature
 area: Contacts
-published_at: 2026-12-10T22:29:37Z
+published_at: 2026-12-11T00:00:00Z
 link: /vaults
 ---
 Until now, the people list could only show everybody, your favourites or your partial contacts. Any other list, such as friends you have not called in a while, had to be kept up to date by hand.

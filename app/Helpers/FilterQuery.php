@@ -50,7 +50,7 @@ class FilterQuery
             $query->whereIn('contacts.structure_version_id', $this->definition->scope->structureVersionIds());
         }
 
-        if ($this->isEvaluable($this->definition->root)) {
+        if ($this->definition->isEvaluable($this->definition->root)) {
             $query->where(fn (Builder $query) => $this->applyGroup($query, $this->definition->root));
         }
     }
@@ -92,7 +92,7 @@ class FilterQuery
     private function applyGroup(Builder $query, FilterGroup $group): void
     {
         foreach ($group->nodes as $node) {
-            if (! $this->isEvaluable($node)) {
+            if (! $this->definition->isEvaluable($node)) {
                 continue;
             }
 
@@ -104,25 +104,6 @@ class FilterQuery
                 ? $query->orWhere($constraint)
                 : $query->where($constraint);
         }
-    }
-
-    private function isEvaluable(FilterGroup|FilterCondition $node): bool
-    {
-        if ($this->definition->hasIssueAt($node->path)) {
-            return false;
-        }
-
-        if ($node instanceof FilterCondition) {
-            return true;
-        }
-
-        foreach ($node->nodes as $child) {
-            if ($this->isEvaluable($child)) {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     /**

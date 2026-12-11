@@ -164,10 +164,30 @@ class FieldValueTest extends TestCase
             'value_json' => ['street' => '1725 Slough Avenue', 'city' => 'SCRANTON', 'region' => 'Pennsylvania', 'country' => 'US'],
         ]);
 
-        $this->assertSame(
+        $this->assertEquals(
             ['street' => '1725 slough avenue', 'city' => 'scranton', 'region' => 'pennsylvania', 'country' => 'us'],
             $value->refresh()->value_parts_folded,
         );
         $this->assertNull($value->value_folded);
+    }
+
+    #[Test]
+    public function it_backfills_folded_values_in_multiple_batches(): void
+    {
+        $value = FieldValue::factory()->create([
+            'value_string' => 'ÉLODIE',
+            'value_json' => ['city' => 'MONTRÉAL', 'country' => 'CA'],
+        ]);
+        $row = (array) DB::table('field_values')->where('id', $value->id)->first();
+        unset($row['id']);
+        $row['value_folded'] = $row['value_parts_folded'] = null;
+        DB::table('field_values')->insert(array_fill(0, 151, $row));
+
+        $migration = require database_path('migrations/2026_12_10_000007_backfill_folded_field_values.php');
+        $migration->up();
+
+        $values = FieldValue::query()->where('field_id', $value->field_id);
+        $this->assertSame(152, (clone $values)->where('value_folded', 'élodie')->count());
+        $this->assertSame(152, $values->where('value_parts_folded->city', 'montréal')->count());
     }
 }

@@ -55,8 +55,11 @@ class FieldIdentity
     /** The identity of a field, its section version, section and parent loaded or not. */
     public static function of(Field $field): self
     {
+        $sectionVersion = $field->sectionVersion;
+        $section = $sectionVersion->relationLoaded('section') ? $sectionVersion->section : null;
+
         return new self(
-            section: (string) $field->sectionVersion->section()->withTrashed()->value('uuid'),
+            section: (string) ($section->uuid ?? $sectionVersion->section()->withTrashed()->value('uuid')),
             parent: $field->parent?->key,
             key: $field->key,
             type: $field->type,

@@ -12,23 +12,53 @@ use Illuminate\Support\Facades\DB;
 
 return new class extends Migration
 {
+    // Each batch commits independently on databases that support transactional migrations.
+    public $withinTransaction = false;
+
     public function up(): void
     {
-        DB::table('field_values')
-            ->select(['id', 'value_string', 'value_text', 'value_json'])
-            ->where(function ($query): void {
-                $query->whereNotNull('value_string')
-                    ->orWhereNotNull('value_text')
-                    ->orWhereNotNull('value_json');
-            })
-            ->chunkById(500, function ($values): void {
-                foreach ($values as $value) {
-                    DB::table('field_values')->where('id', $value->id)->update([
-                        'value_folded' => $this->folded($value->value_string ?? $value->value_text),
-                        'value_parts_folded' => $this->foldedParts($value->value_json),
-                    ]);
+        $lastId = 0;
+
+        do {
+            $lastId = DB::transaction(function () use ($lastId): ?int {
+                $values = DB::table('field_values')
+                    ->where('id', '>', $lastId)
+                    ->where(function ($query): void {
+                        $query->whereNotNull('value_string')
+                            ->orWhereNotNull('value_text')
+                            ->orWhereNotNull('value_json');
+                    })
+                    ->orderBy('id')
+                    ->limit(150)
+                    ->lockForUpdate()
+                    ->get(['id', 'value_string', 'value_text', 'value_json']);
+
+                if ($values->isEmpty()) {
+                    return null;
                 }
+
+                $ids = [];
+                $text = [];
+                $parts = [];
+
+                foreach ($values as $value) {
+                    $ids[] = $value->id;
+                    array_push($text, $value->id, $this->folded($value->value_string ?? $value->value_text));
+                    array_push($parts, $value->id, $this->foldedParts($value->value_json));
+                }
+
+                $cases = 'case id'.str_repeat(' when ? then ?', count($ids)).' end';
+                $jsonCases = DB::connection()->getDriverName() === 'pgsql' ? "cast(($cases) as json)" : $cases;
+                $placeholders = implode(', ', array_fill(0, count($ids), '?'));
+
+                DB::update(
+                    "update field_values set value_folded = $cases, value_parts_folded = $jsonCases where id in ($placeholders)",
+                    [...$text, ...$parts, ...$ids],
+                );
+
+                return (int) $values->last()->id;
             });
+        } while ($lastId !== null);
     }
 
     private function folded(?string $text): ?string

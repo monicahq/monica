@@ -19,6 +19,7 @@ use App\Helpers\PageSize;
 use App\Http\Controllers\Controller;
 use App\Models\SmartList;
 use App\Models\Vault;
+use App\ViewModels\Vaults\FieldChoicesViewModel;
 use App\ViewModels\Vaults\SmartListBuilderViewModel;
 use App\ViewModels\Vaults\SmartListsViewModel;
 use App\ViewModels\Vaults\SmartListViewModel;
@@ -40,6 +41,18 @@ class SmartListController extends Controller
 
         return view('app.vaults.smart-lists.index', [
             'viewModel' => new SmartListsViewModel(user: $request->user(), vault: $vault),
+        ]);
+    }
+
+    public function contactChoices(Request $request, Vault $vault): View
+    {
+        return view('app.vaults.fields.choices', [
+            'viewModel' => new FieldChoicesViewModel(
+                user: $request->user(),
+                vault: $vault,
+                field: null,
+                query: $request->string('query')->limit(255, '')->toString(),
+            ),
         ]);
     }
 

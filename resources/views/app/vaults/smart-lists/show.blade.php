@@ -20,11 +20,13 @@
 
   <x-page-header :title="$viewModel->title()" :description="$viewModel->description()">
     <x-slot:actions>
-      <x-button :href="$viewModel->editUrl()" type="button" variant="secondary" size="small" data-turbo="true">
+      <x-button :href="$viewModel->editUrl()" type="button" variant="secondary" size="small" data-turbo="false">
         {{ __('Edit conditions') }}
       </x-button>
 
       <x-actions-menu :label="__('More actions for this smart list')">
+        <x-actions-menu.item :href="route('smartLists.position.index', $vault)">{{ __('Reorder smart lists') }}</x-actions-menu.item>
+
         <x-form method="post" :action="$viewModel->duplicateUrl()">
           <x-actions-menu.item type="submit">{{ __('Duplicate') }}</x-actions-menu.item>
         </x-form>
@@ -55,7 +57,7 @@
       @endforeach
 
       <x-slot:action>
-        <x-button.secondary :href="$viewModel->editUrl()" size="small" data-turbo="true">{{ __('Review conditions') }}</x-button.secondary>
+        <x-button.secondary :href="$viewModel->editUrl()" size="small" data-turbo="false">{{ __('Review conditions') }}</x-button.secondary>
       </x-slot:action>
     </x-notice>
   @elseif ($viewModel->timedOut())

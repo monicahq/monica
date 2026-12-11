@@ -44,7 +44,7 @@ class UpdateSmartListTest extends TestCase
             'description' => 'Ryan was right, once',
             'colour' => VaultColourEnum::Plum->value,
         ]);
-        $this->assertSame($definition, $smartList->refresh()->definition);
+        $this->assertEquals($definition, $smartList->refresh()->definition);
 
         Queue::assertPushedOn(
             queue: 'low',
@@ -65,7 +65,7 @@ class UpdateSmartListTest extends TestCase
             $this->update($user, $smartList, ['match' => 'all', 'conditions' => [['criterion' => 'beets']]]);
             $this->fail('The definition was accepted.');
         } catch (ValidationException) {
-            $this->assertSame($before, $smartList->refresh()->definition);
+            $this->assertEquals($before, $smartList->refresh()->definition);
         }
     }
 

@@ -77,6 +77,30 @@ class FilterDefinition
         return collect($this->issues)->where('kind', 'incomplete')->count();
     }
 
+    public function hasEvaluableCondition(): bool
+    {
+        return $this->isEvaluable($this->root);
+    }
+
+    public function isEvaluable(FilterGroup|FilterCondition $node): bool
+    {
+        if ($this->hasIssueAt($node->path)) {
+            return false;
+        }
+
+        if ($node instanceof FilterCondition) {
+            return true;
+        }
+
+        foreach ($node->nodes as $child) {
+            if ($this->isEvaluable($child)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function conditionCount(): int
     {
         return $this->conditionCount;
