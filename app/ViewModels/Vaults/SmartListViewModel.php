@@ -360,6 +360,8 @@ class SmartListViewModel
         $firstWay = $sort->isChronological() ? SortDirectionEnum::Descending : SortDirectionEnum::Ascending;
         $otherWay = $this->currentDirection() === SortDirectionEnum::Ascending ? SortDirectionEnum::Descending : SortDirectionEnum::Ascending;
 
+        $ariaSort = $this->currentDirection() === SortDirectionEnum::Ascending ? 'ascending' : 'descending';
+
         return [
             'label' => $label,
             'url' => route('smartLists.show', [
@@ -370,7 +372,7 @@ class SmartListViewModel
                 'direction' => ($isCurrent ? $otherWay : $firstWay)->value,
                 'size' => $this->size === self::PER_PAGE ? null : $this->size,
             ]),
-            'ariaSort' => $isCurrent ? ($this->currentDirection() === SortDirectionEnum::Ascending ? 'ascending' : 'descending') : null,
+            'ariaSort' => $isCurrent ? $ariaSort : null,
         ];
     }
 

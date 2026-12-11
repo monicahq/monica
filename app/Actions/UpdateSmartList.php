@@ -11,14 +11,11 @@ namespace App\Actions;
 
 use App\Enums\UserActionEnum;
 use App\Enums\VaultColourEnum;
-use App\Helpers\FilterDefinition;
-use App\Helpers\FilterScope;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
 use App\Models\SmartList;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
-use Illuminate\Validation\ValidationException;
 
 /**
  * Change a smart list: its name, how it is drawn, the templates it looks at and its conditions.
@@ -26,6 +23,8 @@ use Illuminate\Validation\ValidationException;
  */
 class UpdateSmartList
 {
+    use RefusesAnInvalidSmartList;
+
     /**
      * @param  list<string>|null  $templateIds
      * @param  array<string, mixed>  $definition
@@ -65,30 +64,16 @@ class UpdateSmartList
             throw new ModelNotFoundException('This list is in another account.');
         }
 
-        if ($this->name === '') {
-            throw ValidationException::withMessages(['name' => __('Give the list a name.')]);
-        }
-
-        if (mb_strlen($this->name) > 255) {
-            throw ValidationException::withMessages(['name' => __('Keep the name under 255 characters.')]);
-        }
-
-        if ($this->description !== null && mb_strlen($this->description) > 1000) {
-            throw ValidationException::withMessages(['description' => __('Keep the description under 1,000 characters.')]);
-        }
-
-        if ($this->icon !== null && ! in_array($this->icon, SmartList::ICONS, true)) {
-            throw ValidationException::withMessages(['icon' => __('Choose one of the icons offered.')]);
-        }
-
-        if ($this->templateIds === []) {
-            throw ValidationException::withMessages(['template_ids' => __('Choose at least one template, or every template.')]);
-        }
-
-        new FilterDefinition(
-            tree: $this->definition,
-            scope: new FilterScope(user: $this->user, vault: $this->smartList->vault, templateUuids: $this->templateIds, reachesSensitiveFields: $this->reachesSensitiveFields),
-        )->ensureSavable();
+        $this->refuseAnInvalidSmartList(
+            user: $this->user,
+            vault: $this->smartList->vault,
+            name: $this->name,
+            description: $this->description,
+            icon: $this->icon,
+            templateIds: $this->templateIds,
+            definition: $this->definition,
+            reachesSensitiveFields: $this->reachesSensitiveFields,
+        );
     }
 
     private function update(): void

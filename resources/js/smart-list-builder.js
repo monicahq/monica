@@ -4,7 +4,7 @@
 
 const MAXIMUM_DEPTH = 5;
 
-const PRESENCE_OPERATORS = ['is_empty', 'is_not_empty', 'exists_in_template', 'does_not_exist_in_template', 'has_no_known_value'];
+const PRESENCE_OPERATORS = new Set(['is_empty', 'is_not_empty', 'exists_in_template', 'does_not_exist_in_template', 'has_no_known_value']);
 
 const emptyCondition = () => ({ criterion: null, operator: null, value: null, fields: [], parameters: {} });
 
@@ -295,14 +295,14 @@ const smartListBuilder = (config) => ({
     },
 
     fieldChoices(node) {
-        const chosen = node.fields.map(identityKey);
+        const chosen = new Set(node.fields.map(identityKey));
         const type = node.fields.length > 0 ? node.fields[0].type : null;
 
         const first = node.fields.length > 0 ? this.fieldOf(node.fields[0]) : null;
         const comparesItems = ['item', 'items'].includes(this.valueKind(node));
 
         return this.catalogue.fields.filter((field) => (this.scope === 'all' || field.templates.some((id) => this.templateIds.includes(id)))
-            && !chosen.includes(identityKey(field.identity))
+            && !chosen.has(identityKey(field.identity))
             && (type === null || field.identity.type === type)
             && (!comparesItems || first === null || field.value_list === first.value_list));
     },
@@ -371,7 +371,7 @@ const smartListBuilder = (config) => ({
 
             const types = new Set(node.fields.map((identity) => identity.type));
 
-            return types.size > 1 ? field.operators.filter((operator) => PRESENCE_OPERATORS.includes(operator.id)) : field.operators;
+            return types.size > 1 ? field.operators.filter((operator) => PRESENCE_OPERATORS.has(operator.id)) : field.operators;
         }
 
         return this.criterion(node)?.operators ?? [];
