@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Kluizen
 
-Een kluis bevat één deel van je leven. Alles wat je in Monica vastlegt, staat in een kluis: de personen, hun relaties, hun activiteiten en hun herinneringen. Monica begint je met één, **Persoonlijk**, en veel mensen hebben nooit een andere nodig.
+Een kluis bevat één deel van je leven. Alles wat je in Monica vastlegt, staat in een kluis: de personen, hun relaties, hun activiteiten en hun herinneringen. Monica zet er één voor je klaar, **Persoonlijk**, en veel mensen hebben nooit een andere nodig.
 
 Een tweede kluis helpt als twee delen van je leven op het scherm gescheiden moeten blijven. Je kunt vrienden en familie in **Persoonlijk** bewaren, en de mensen die je via je werk ontmoet in een kluis die **Werk** heet. Elke kluis heeft een eigen lijst met personen, eigen herinneringen en eigen instellingen, en een zoekopdracht in de ene kluis bereikt de andere nooit. Een kluis is een manier om te ordenen, geen slot: er is niemand anders in je account die je buiten moet houden. @doc(concepts.model) legt het idee volledig uit.
 

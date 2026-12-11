@@ -45,7 +45,7 @@ De lijst toont de naam en een paar gegevens ernaast. Standaard zijn dat **E-mail
 
 ::::steps
 :::step title="Open de kolomeditor"
-Kies naast het zoekvak **Weergave aanpassen**. Het scherm **Contactlijst aanpassen** opent.
+Kies naast het zoekvak **Weergave aanpassen**. Het scherm **Contactlijst aanpassen** gaat open.
 
 ::screenshot{label="Het scherm Contactlijst aanpassen, met de kolom Naam vergrendeld op de eerste plaats, E-mail, Telefoonnummer en Laatste contact aangevinkt, en Sjabloon niet aangevinkt"}
 :::
@@ -67,14 +67,14 @@ De kolommen horen bij de kluis, dus elke kluis kan andere gegevens tonen. Ze wij
 
 ## Met meerdere personen tegelijk werken
 
-Vink het vakje aan het begin van een rij aan om die persoon te selecteren. Het vakje in de kop selecteert iedereen op de pagina, of niemand als ze al allemaal geselecteerd zijn. Zolang iemand is geselecteerd, selecteert het kiezen van een rij die rij in plaats van hem te openen.
+Vink het vakje aan het begin van een rij aan om die persoon te selecteren. Het vakje in de kop selecteert iedereen op de pagina, of niemand als ze al allemaal geselecteerd zijn. Zolang iemand is geselecteerd, selecteert het kiezen van een rij die rij in plaats van die te openen.
 
-De filters en het zoekveld maken plaats voor een balk die zegt hoeveel personen zijn geselecteerd en wat je ermee kunt doen:
+De filters en het zoekvak maken plaats voor een balk die zegt hoeveel personen zijn geselecteerd en wat je ermee kunt doen:
 
 - **Categorie wijzigen** plaatst iedereen die is geselecteerd onder de categorie die je kiest, in plaats van de categorie die ze hadden. **Categorie verwijderen** haalt hun categorie weg. Een bericht zegt hoeveel personen zijn gewijzigd, en **Ongedaan maken** zet hun categorieën terug zoals ze waren. Iemand van wie het sjabloon geen categorieveld heeft, blijft zoals hij of zij was, en het bericht zegt dat.
-- **Verwijderen** vraagt eerst om bevestiging, en noemt de personen die het gaat verwijderen. Alles wat in hun records is geschreven wordt met hen verwijderd, en er is geen ongedaan maken. Het contact dat jou voorstelt wordt nooit verwijderd, de anderen wel.
+- **Verwijderen** vraagt eerst om bevestiging, en noemt de personen die het gaat verwijderen. Alles wat over hen is geschreven wordt met hen verwijderd, en er is geen ongedaan maken. Het contact dat jou voorstelt wordt nooit verwijderd, de anderen wel.
 
-Om de selectie te wissen, kies je het kruisje aan het eind van de balk of druk je op Escape. Het filter, de zoekopdracht, de sortering of de pagina wijzigen wist de selectie ook. Je kunt met maximaal 500 personen tegelijk werken.
+Om de selectie te wissen, kies je het kruisje aan het eind van de balk of druk je op Escape. Ook als je het filter, de zoekopdracht, de sortering of de pagina wijzigt, wordt de selectie gewist. Je kunt met maximaal 500 personen tegelijk werken.
 
 ## Lange lijsten
 

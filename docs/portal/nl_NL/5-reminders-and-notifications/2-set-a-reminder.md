@@ -13,7 +13,7 @@ Vraag Monica je iets te vertellen over een persoon, op een dag die je kiest, é�
 
 Stel dat Joey volgende week een auditie heeft en je wilt eraan denken hem te vragen hoe het ging. Je voegt een herinnering toe op de pagina van Joey, en Monica vertelt het je op die dag.
 
-Een herinnering die je hier toevoegt hoort bij een contact. Monica vertelt het je op de dag zelf, op het tijdstip dat je kiest, één keer op elk kanaal dat je hebt ingeschakeld. Ze verstuurt nooit iets vóór die dag.
+Een herinnering die je hier toevoegt hoort bij een contact. Monica vertelt het je op de dag zelf, op het tijdstip dat je kiest, één keer op elk kanaal dat je hebt ingeschakeld. Er wordt nooit iets vóór die dag verstuurd.
 
 ## Verjaardagen en andere data
 
@@ -37,7 +37,7 @@ Typ bij **Wat hij moet zeggen** `Ask Joey how the audition went`. Dit is de teks
 :::
 
 :::step title="De dag kiezen"
-Kies bij **Datum** de eerste dag waarop je het wilt horen. Ze mag niet in het verleden liggen, en als je vandaag kiest, moet de tijd die je kiest nog komen.
+Kies bij **Datum** de eerste dag waarop je het wilt horen. Die mag niet in het verleden liggen, en als je vandaag kiest, moet de tijd die je kiest nog komen.
 :::
 
 :::step title="Kiezen hoe vaak"
@@ -75,7 +75,7 @@ Om haar te verwijderen, open je het menu van de herinnering en kies je **Verwijd
 
 ## Proberen vóór de dag
 
-Om te zien hoe een herinnering eruitziet als ze aankomt, open je de **Herinneringen** van de kluis, kies je **Meer** bij de herinnering, en dan **Stuur mij een test** en **Versturen**. Monica e-mailt hem je meteen. Er verandert verder niets, en de echte komt nog steeds op de dag zelf.
+Om te zien hoe een herinnering eruitziet als ze aankomt, open je de **Herinneringen** van de kluis, kies je **Meer** bij de herinnering, en dan **Stuur mij een test** en **Versturen**. Monica stuurt hem je meteen per e-mail. Er verandert verder niets, en de echte komt nog steeds op de dag zelf.
 
 ## Volgende stappen
 

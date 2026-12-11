@@ -109,7 +109,7 @@ Kies **Ik ken de naam** en typ dan `Ross` in **Voornaam** en `Geller` in **Achte
 :::
 
 :::step title="Geef Ross een eigen pagina"
-Vink **Een contact aanmaken voor deze persoon** aan, zodat Ross net als Rachel in je lijst met personen verschijnt. Laat je dit uit, dan krijgt Ross nog steeds een pagina, maar blijft hij buiten die lijst en buiten het aantal van het gratis pakket.
+Vink **Een contact aanmaken voor deze persoon** aan, zodat Ross net als Rachel in je lijst met personen verschijnt. Laat je het vakje leeg, dan krijgt Ross nog steeds een pagina, maar blijft hij buiten die lijst en buiten het aantal van het gratis pakket.
 :::
 
 :::step title="Voeg de relatie toe"
@@ -141,7 +141,7 @@ Komt een stap niet overeen met wat je ziet:
 
 - **Geen vakje Herinner mij aan deze datum.** Het verschijnt alleen bij datumvelden, terwijl de sectie in bewerkmodus staat. Kies eerst **Bewerken** in **Persoonlijke gegevens**.
 - **Geen herinnering te zien.** Open **Persoonlijke gegevens** opnieuw en controleer of **Herinner mij aan deze datum** is aangevinkt. Sla je de sectie op met het vakje uitgevinkt, dan wordt de herinnering verwijderd en blijft de datum bewaard.
-- **Ross ontbreekt in je lijst met personen.** **Een contact aanmaken voor deze persoon** is uitgelaten. Zijn pagina bestaat nog steeds, en Rachels tabblad **Relaties** leidt ernaartoe.
+- **Ross ontbreekt in je lijst met personen.** **Een contact aanmaken voor deze persoon** was niet aangevinkt. Zijn pagina bestaat nog steeds, en Rachels tabblad **Relaties** leidt ernaartoe.
 
 ## Volgende stappen
 

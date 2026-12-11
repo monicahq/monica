@@ -51,7 +51,7 @@ Zet **Favoriet** aan voor de personen die je het vaakst opzoekt. Favorieten staa
 
 ## Een gedeeltelijk contact toevoegen
 
-Zet **Gedeeltelijk contact** aan voor iemand die je wilt noemen zonder er een volledig record van bij te houden, zoals de barista van Central Perk van wie je de achternaam nooit hebt gehoord.
+Zet **Gedeeltelijk contact** aan voor iemand die je wilt noemen zonder er een volledig dossier over bij te houden, zoals de barista van Central Perk wiens achternaam je nooit te weten bent gekomen.
 
 Een gedeeltelijk contact:
 

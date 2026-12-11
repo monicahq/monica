@@ -17,7 +17,7 @@ Een account bevat één persoon: jou. Niemand anders sluit zich erbij aan, en al
 
 Je hebt een e-mailadres nodig dat je nu kunt openen. Monica stuurt er een link naartoe, en je gebruikt je account pas nadat je die link hebt gevolgd.
 
-Ga naar monicahq.com, of naar het adres van de instantie die je gebruikt als iemand anders Monica voor je draait.
+Ga naar monicahq.com, of naar het adres van de instantie die je gebruikt als iemand anders Monica voor je beheert.
 
 ## Kies hoe je je aanmeldt
 
@@ -90,7 +90,7 @@ De eerste keer dat je binnenkomt, toont Monica een korte brief van ons. Lees hem
 
 ## Open je kluis Persoonlijk
 
-Je komt terecht op **Uw kluizen**. Monica heeft al één kluis voor je aangemaakt, met de naam **Persoonlijk**. Een kluis is een afgesloten deel voor één onderdeel van je leven, en elke persoon die je vastlegt staat in een kluis. @doc(concepts.model) legt kluizen uitgebreider uit.
+Je komt terecht op **Uw kluizen**. Monica heeft al één kluis voor je aangemaakt, met de naam **Persoonlijk**. Een kluis is een apart vak voor één onderdeel van je leven, en elke persoon die je vastlegt staat in een kluis. @doc(concepts.model) legt kluizen uitgebreider uit.
 
 Open **Persoonlijk**. Het dashboard is voorlopig leeg, en dat klopt: er staat nog niemand in.
 

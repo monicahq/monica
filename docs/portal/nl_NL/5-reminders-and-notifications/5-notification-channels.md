@@ -11,7 +11,7 @@ last_updated: 2026-10-29
 
 Een kanaal is een manier waarop Monica je kan bereiken. Elke herinnering die aan de beurt komt, gaat één keer uit op elk kanaal dat je inschakelt, dus je kiest je kanalen één keer, niet per herinnering.
 
-Open om ze te zien je instellingen en kies **Meldingen**.
+Om ze te zien, open je je instellingen en kies je **Meldingen**.
 
 ::screenshot{label="Het instellingenscherm Meldingen, met In de app en E-mail allebei ingeschakeld, elk met een knop Stuur een test en een voorbeeld van wat er aankomt"}
 
@@ -22,7 +22,7 @@ Open om ze te zien je instellingen en kies **Meldingen**.
 - **Telegram**. Een bericht in een gesprek met de bot van Monica.
 - **Sms**. Een kort sms-bericht naar een telefoonnummer dat je opgeeft.
 
-Telegram en sms verschijnen alleen als wie jouw Monica draait ze heeft ingesteld. Zie je ze niet, dan biedt jouw instantie ze niet aan.
+Telegram en sms verschijnen alleen als wie jouw Monica beheert ze heeft ingesteld. Zie je ze niet, dan biedt jouw instantie ze niet aan.
 
 Elk kanaal draagt de herinneringen die aan de beurt komen, en het dagelijkse overzicht als je dat hebt gevraagd.
 
@@ -30,7 +30,7 @@ Elk kanaal draagt de herinneringen die aan de beurt komen, en het dagelijkse ove
 
 Gebruik de schakelaar naast de naam van het kanaal. Monica slaat de wijziging meteen op.
 
-Als een kanaal het enige is dat nog werkt, zegt een notitie eronder dat, want uitschakelen betekent dat er niets je meer bereikt. Je kunt het nog steeds uitschakelen: Monica blijft je herinneringen vastleggen, en je ziet ze als je de app opent.
+Als een kanaal het enige is dat nog werkt, zegt een opmerking eronder dat, want uitschakelen betekent dat er niets je meer bereikt. Je kunt het nog steeds uitschakelen: Monica blijft je herinneringen vastleggen, en je ziet ze als je de app opent.
 
 ## Wat uitschakelen van e-mail niet stopt
 
@@ -48,7 +48,7 @@ Kies bij **Telegram** voor **Telegram verbinden**. Telegram opent een gesprek me
 :::
 
 :::step title="Het gesprek beginnen"
-Begin in Telegram het gesprek met de bot. De bot vertelt Monica waar ze naartoe moet versturen, dus je hoeft niets te typen.
+Begin in Telegram het gesprek met de bot. De bot vertelt Monica waar ze berichten naartoe moet sturen, dus je hoeft niets te typen.
 :::
 
 :::step title="De verbinding controleren"

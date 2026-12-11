@@ -22,10 +22,10 @@ Stel dat je wilt onthouden dat Rachel Green op 5 mei jarig is en dat ze een vrie
 - **Personen.** Iedereen die je wilt onthouden, elk met een eigen pagina. Monica noemt hen contacten.
 - **Relaties.** Hoe twee personen met elkaar verbonden zijn. Ross is Rachels **vriend**, en Monica is Ross’ **zus**.
 - **Activiteiten.** Dingen die iemand zijn overkomen, zoals een verhuizing, een nieuwe baan of een bruiloft, in de volgorde waarin ze gebeurden.
-- **Herinneringen.** Data waarover Monica je bericht doet, eenmalig of elk jaar.
+- **Herinneringen.** Datums waarover Monica je op de hoogte brengt, eenmalig of elk jaar.
 - **Sjablonen.** De vorm van elke pagina: welke secties een contact heeft en welke velden elke sectie bevat. Je kunt ze aanpassen aan wat je wilt bewaren.
 
-Alles wat je vastlegt, staat in een kluis, een afgesloten deel dat je kunt aanhouden voor één onderdeel van je leven. @doc(concepts.model) legt uit hoe deze onderdelen in elkaar passen.
+Alles wat je vastlegt, staat in een kluis, een apart vak dat je kunt gebruiken voor één onderdeel van je leven. @doc(concepts.model) legt uit hoe deze onderdelen in elkaar passen.
 
 ## Waar Monica draait
 

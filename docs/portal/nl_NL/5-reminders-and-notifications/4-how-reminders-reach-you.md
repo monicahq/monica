@@ -33,13 +33,13 @@ Elke herinnering staat in de tijdzone die je koos toen je haar toevoegde, en hou
 
 Als een kanaal een melding niet aanneemt, probeert Monica het opnieuw, standaard in totaal drie pogingen. Als er op dat kanaal meerdere keren achter elkaar niets doorkomt, standaard vijf, schakelt Monica het kanaal uit en e-mailt je met als onderwerp **Telegram is uitgeschakeld**, of de naam van het kanaal dat faalde, en zegt wat er terugkwam. Er gaat niets verloren: zet de instellingen goed, schakel het kanaal weer in, en het verstuurt weer meldingen. @doc(notifications.channels) laat zien waar.
 
-De aantallen op deze pagina zijn standaardwaarden. Wie de Monica draait die jij gebruikt, kan ze wijzigen.
+De aantallen op deze pagina zijn standaardwaarden. Wie de Monica beheert die jij gebruikt, kan ze wijzigen.
 
 ## Stille uren en een dagelijks overzicht
 
 Monica kan meldingen tegenhouden tijdens stille uren, zoals de nacht, en ze versturen als die uren voorbij zijn. Ze kan ook de meldingen van een dag samenvoegen tot één overzicht, verstuurd op het uur dat je kiest, in plaats van één bericht per melding.
 
-Beide worden vandaag via de [API](/docs/api) ingesteld. Geen scherm in de app wijzigt ze al.
+Beide worden vandaag via de [API](/docs/api) ingesteld. Er is nog geen scherm in de app waarmee je ze wijzigt.
 
 ## Wat een herinnering stopt
 

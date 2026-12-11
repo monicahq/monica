@@ -21,13 +21,13 @@ Dat is bewust zo. Wij vinden dat een feit één keer vastleggen zowel de dag waa
 - Een wijziging die je op de pagina van Chandler maakt, staat ook op de pagina van Rachel.
 - Verwijderen vanaf één pagina haalt haar van elke pagina.
 
-De vermelding zegt wie er nog meer bij was. **Met Monica, Ross, Rachel** noemt de andere personen. Elke naam leidt naar de pagina van die persoon, behalve bij een gedeeltelijk contact, dat geen plek heeft in je lijst met personen. Als je meedeed, omdat **Ik was erbij** aan staat, kom je als laatste: **Met Monica, Ross, Rachel en jij**. Een activiteit waar je alleen over hoorde laat je weg. De tijdlijn van een groep noemt jou niet.
+De vermelding zegt wie er nog meer bij was. **Met Monica, Ross, Rachel** noemt de andere personen. Elke naam leidt naar de pagina van die persoon, behalve bij een gedeeltelijk contact, dat geen plek heeft in je lijst met personen. Als je meedeed, omdat **Ik was erbij** aan staat, kom je als laatste: **Met Monica, Ross, Rachel en jij**. Bij een activiteit waar je alleen over hoorde, ontbreek je in de lijst. De tijdlijn van een groep noemt jou niet.
 
 ## Waar de tijdlijn staat
 
 De tijdlijn van elk contact staat op het tabblad **Overzicht** van zijn of haar pagina, onder **Tijdlijn**. Ze bevat de activiteiten en niets anders: relaties, herinneringen en notities hebben hun eigen plek op de pagina.
 
-Als je contact houdt met de persoon, staat boven de tijdlijn een band **Contact houden**, die toont wanneer je diegene het laatst zag en wanneer het tijd kan zijn om weer contact op te nemen. @doc(life-events.keep-in-touch) legt het uit.
+Als je contact houdt met de persoon, staat boven de tijdlijn een band **Contact houden**, die toont wanneer je die persoon het laatst zag en wanneer het tijd kan zijn om weer contact op te nemen. @doc(life-events.keep-in-touch) legt het uit.
 
 ::screenshot{label="Het tabblad Overzicht van de pagina van Chandler Bing, met de Tijdlijn gegroepeerd onder 2010, 2009 en 2007, elke vermelding met datum, plaats, beschrijving en wie er nog meer bij was"}
 

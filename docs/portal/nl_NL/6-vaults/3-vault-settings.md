@@ -57,7 +57,7 @@ De zijbalk van een kluis heeft drie secties onder **Overzicht**, **Herinneringen
 
 | Sectie | Wat ze bevat |
 | --- | --- |
-| **Personen** | De contacten van de kluis, de soorten gegevens die je verzon en de groepen ervan |
+| **Personen** | De contacten van de kluis, de recordsoorten die je zelf bedacht en de groepen ervan |
 | **Spullen** | De bezittingen van de kluis. Ze verschijnt pas als je account een bezittingstype heeft |
 | **Kennis** | De notities en lijsten van de kluis |
 

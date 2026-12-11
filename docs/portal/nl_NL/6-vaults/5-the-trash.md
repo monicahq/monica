@@ -40,7 +40,7 @@ Met **Tonen** kijk je naar één soort tegelijk. Onder **Alles** staat een activ
 
 ## Iets herstellen
 
-Kies **Herstellen** op de regel ervan. Het gaat terug waar het was, en Monica zegt wat er mee terugkwam. Een persoon die je herstelt, krijgt de herinneringen terug die door het verwijderen waren gestopt. Een deellink die werd ingetrokken toen zij werden verwijderd, blijft ingetrokken.
+Kies **Herstellen** op de regel ervan. Het gaat terug waar het was, en Monica zegt wat er mee terugkwam. Een persoon die je herstelt, krijgt de herinneringen terug die door het verwijderen waren gestopt. Een deellink die werd ingetrokken toen de persoon werd verwijderd, blijft ingetrokken.
 
 ### Als Herstellen grijs is
 
@@ -55,7 +55,7 @@ Sommige dingen wachten tot iets anders eerst terugkomt, en de regel zegt wat:
 
 Kies **Definitief verwijderen** op de regel ervan en bevestig dan. Wat ermee is verwijderd, gaat ook weg. Dit kan niet ongedaan worden gemaakt.
 
-Om alles in één keer te wissen, kies je **Prullenbak legen**. De bevestiging telt wat er wordt verwijderd.
+Om alles in één keer te wissen, kies je **Prullenbak legen**. De bevestiging noemt hoeveel er wordt verwijderd.
 
 :::warning
 Iets dat definitief is verwijderd, kan niet worden hersteld, niet door jou en niet door ons. Een bestand dat definitief is verwijderd, wordt uit je opslag gehaald zodra niets anders het gebruikt.

@@ -21,11 +21,11 @@ Een kluis verwijderen verwijdert elk contact en elk profiel erin, met alles wat 
 - **Elk profiel erin**, zoals je huisdieren.
 - **Elke deellink naar de contacten ervan.** Wie een van die links heeft, kan haar niet meer openen.
 
-Je andere kluizen blijven ongewijzigd, en dat geldt ook voor je sjablonen, je relatie- en activiteittypen en je accountinstellingen.
+Je andere kluizen blijven ongewijzigd, en dat geldt ook voor je sjablonen, je relatiesoorten, je activiteittypen en je accountinstellingen.
 
 ## Voordat je haar verwijdert
 
-Als je iemand wilt bewaren, kun je diegene eerst opslaan. Open op de pagina van het contact het menu naast **Contact bewerken** en kies **Exporteren als vCard**. Dit slaat één contact tegelijk op als een bestand dat je telefoon of adresboek kan lezen.
+Als je iemand wilt bewaren, kun je die persoon eerst opslaan. Open op de pagina van het contact het menu naast **Contact bewerken** en kies **Exporteren als vCard**. Dit slaat één contact tegelijk op als een bestand dat je telefoon of adresboek kan lezen.
 
 ## De kluis verwijderen
 

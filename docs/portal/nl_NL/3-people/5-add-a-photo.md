@@ -19,7 +19,7 @@ Kies op de pagina van het contact **Contact bewerken**.
 :::
 
 :::step title="Kies de foto"
-Kies bij **Foto** het bestand op je apparaat. Monica accepteert JPEG-, PNG- en WebP-afbeeldingen tot 5 MB. Een vierkante foto leest het best, omdat Monica hem in een cirkel toont.
+Kies bij **Foto** het bestand op je apparaat. Monica accepteert JPEG-, PNG- en WebP-afbeeldingen tot 5 MB. Een vierkante foto komt het best tot zijn recht, omdat Monica hem in een cirkel toont.
 
 ::screenshot{label="Het paneel Foto van Contact bewerken voor Chandler Bing, met zijn initialen, de bestandskiezer en de knop Uploaden"}
 :::

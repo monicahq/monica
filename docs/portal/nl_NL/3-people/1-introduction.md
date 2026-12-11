@@ -17,4 +17,4 @@ Elke persoon die je in Monica vastlegt is een contact, met een eigen pagina. Dez
 4. @doc(contacts.photo). Geef een contact een foto in plaats van de initialen.
 5. @doc(profiles.add). Leg een huisdier vast, en de mensen die ervoor zorgen.
 
-Heb je nog nooit iemand toegevoegd, dan loopt @doc(start.first-contact) je van begin tot eind door je eerste persoon heen.
+Heb je nog nooit iemand toegevoegd, dan begeleidt @doc(start.first-contact) je van begin tot eind bij het vastleggen van je eerste persoon.

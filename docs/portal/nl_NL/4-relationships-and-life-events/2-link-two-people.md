@@ -15,7 +15,7 @@ Stel dat je wilt noteren dat Ross de ouder van Emma is. Je voegt de relatie éé
 
 ## Voordat je begint
 
-Je hebt minstens een van de twee personen in Monica nodig. De ander kan er al zijn, of je kunt hem of haar vanuit het relatieformulier zelf noteren. @doc(contacts.add) legt uit hoe je iemand toevoegt.
+Je hebt minstens één van de twee personen in Monica nodig. De ander kan er al zijn, of je kunt hem of haar vanuit het relatieformulier zelf noteren. @doc(contacts.add) legt uit hoe je iemand toevoegt.
 
 ## Een relatie toevoegen
 
@@ -24,12 +24,12 @@ Je hebt minstens een van de twee personen in Monica nodig. De ander kan er al zi
 Kies op de pagina van Ross het tabblad **Relaties** en dan **Een relatie toevoegen**. Op het tabblad **Overzicht** opent **Toevoegen** bij **Naaste familie** hetzelfde formulier.
 :::
 
-:::step title="Het type kiezen"
-Kies bij **Relatiesoort** voor **Ouder ↔ Kind**. De typen zijn gegroepeerd per soort, zoals familie, romantisch en vriendschap.
+:::step title="De relatiesoort kiezen"
+Kies bij **Relatiesoort** voor **Ouder ↔ Kind**. De relatiesoorten zijn in groepen ingedeeld, zoals familie, romantisch en vriendschap.
 :::
 
 :::step title="Controleren wie welke rol heeft"
-Het formulier zet Ross in de eerste rol, **Ouder**, en vraagt wie de tweede rol heeft, **Kind**. Is het andersom, kies dan **De twee rollen omwisselen**. Typen die vanaf beide kanten hetzelfde lezen, zoals **Broer of zus** of **Vriendschap**, hebben niets om te wisselen.
+Het formulier zet Ross in de eerste rol, **Ouder**, en vraagt wie de tweede rol heeft, **Kind**. Is het andersom, kies dan **De twee rollen omwisselen**. Relatiesoorten die vanaf beide kanten hetzelfde lezen, zoals **Broer of zus** of **Vriendschap**, hebben niets om te wisselen.
 
 ::screenshot{label="Het formulier Een relatie toevoegen voor Ross Geller, met Ouder ↔ Kind gekozen, Ross als ouder, De twee rollen omwisselen en drie manieren om te zeggen wie het kind is"}
 :::
@@ -49,11 +49,11 @@ Monica zegt **De relatie is vastgelegd.** en toont haar op het tabblad **Relatie
 
 - **Iemand kiezen die al genoteerd is**. Zoek in de kluis op naam en kies de persoon. Gebruik dit altijd als de andere persoon al in Monica staat.
 - **Ik ken de naam**. Typ een voornaam, en een achternaam als je die weet. Monica noteert de persoon voor je.
-- **Ik ken de naam niet**. Monica legt alleen de rol vast, zoals “een naamloze ouder”. Gebruik dit als je weet dat iemand bestaat maar niet wie het is, bijvoorbeeld de grootmoeder van Chandler.
+- **Ik ken de naam niet**. Monica legt alleen de rol vast, zoals “een naamloze ouder”. Gebruik dit als je weet dat iemand bestaat maar niet wie het is, bijvoorbeeld Chandlers grootmoeder.
 
 Bij de laatste twee opties biedt het formulier ook **Een contact aanmaken voor deze persoon**:
 
-- Aangevinkt wordt de nieuwe persoon net als ieder ander onderdeel van je lijst met personen.
+- Aangevinkt komt de nieuwe persoon net als ieder ander in je lijst met personen te staan.
 - Uitgevinkt wordt de nieuwe persoon een gedeeltelijk contact. Die heeft een eigen pagina, maar staat niet in je lijst met personen en telt niet mee voor het gratis pakket op monicahq.com. @doc(contacts.add) legt gedeeltelijke contacten uit.
 
 ## Familierelaties en de stamboom
@@ -69,7 +69,7 @@ Ouders, kinderen en partners verschijnen ook buiten het tabblad **Relaties**. He
 
 ## Vanuit de API of een assistent
 
-Alles op dit scherm kan ook via de [API-naslag](/docs/api) en door een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt. Vraag hem de vrouw van Kevin toe te voegen, of een kind van wie je de naam niet kent, en hij legt ze vast als gedeeltelijke contacten, tenzij je om een eigen contact vraagt.
+Alles op dit scherm kan ook via de [API-naslag](/docs/api) en door een assistent die is verbonden zoals de [MCP-gids](/docs/mcp) uitlegt. Vraag hem de vrouw van Kevin toe te voegen, of een kind van wie je de naam niet kent, en hij legt ze vast als gedeeltelijke contacten, tenzij je om een eigen contact vraagt.
 
 ## Volgende stappen
 

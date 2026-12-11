@@ -17,7 +17,7 @@ Stel dat Chandler Bing een nieuwe werktelefoon heeft en je die naast zijn mobiel
 
 De pagina van een contact is verdeeld in tabbladen, die onder de naam staan:
 
-- **Overzicht** staat altijd vooraan. Het toont de tijdlijn, het naaste gezin en de herinneringen van het contact.
+- **Overzicht** staat altijd vooraan. Het toont de tijdlijn, de naaste familie en de herinneringen van het contact.
 - De tabbladen in het midden komen uit het sjabloon van het contact. Met **Basiscontact**, het sjabloon waarmee Monica je begint, zijn dat **Algemeen**, **Manieren om contact te houden** en **Informatie**.
 - **Relaties** staat altijd achteraan. Het toont hoe het contact met andere personen verbonden is.
 

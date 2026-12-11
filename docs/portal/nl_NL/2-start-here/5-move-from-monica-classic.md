@@ -63,7 +63,7 @@ Kies het `.json`-bestand dat je hebt gedownload bij **Het te importeren bestand*
 :::
 
 :::step title="Controleer wat het bestand bevat"
-Het scherm **Importeren uit Monica 4** opent. Onder **Wat het bestand bevat** telt Monica elk soort item in het bestand: contacten, herinneringen, notities, activiteiten, relaties enzovoort. Komt iets niet over, dan staat dat bij het aantal vermeld.
+Het scherm **Importeren uit Monica 4** gaat open. Onder **Wat het bestand bevat** telt Monica elk soort item in het bestand: contacten, herinneringen, notities, activiteiten, relaties enzovoort. Komt iets niet over, dan staat dat bij het aantal vermeld.
 
 ::screenshot{label="Het scherm Importeren uit Monica 4, met de melding dat het bestand is gelezen, en Wat het bestand bevat met het aantal contacten, herinneringen, telefoongesprekken, activiteiten, adressen, notities en andere soorten"}
 :::
@@ -112,7 +112,7 @@ Als de import klaar is, meldt het scherm **De import is klaar.** en toont het **
 
 ::screenshot{label="Het afgeronde scherm Importeren uit Monica 4, met de tabel Wat is geïmporteerd die per soort toont hoeveel er is overgekomen en hoeveel er is weggelaten"}
 
-Onder **Weggelaten, en waarom** toont Monica de dingen die niet zijn overgekomen, elk met de reden. Een herinnering voor één datum die al voorbij is, wordt bijvoorbeeld weggelaten, en foto’s en documenten ook als deze Monica geen bestanden bewaart.
+Onder **Weggelaten, en waarom** toont Monica de dingen die niet zijn overgekomen, elk met de reden. Een herinnering voor één datum die al voorbij is, wordt bijvoorbeeld weggelaten, en foto’s en documenten worden dat ook als deze Monica geen bestanden bewaart.
 
 Kies **De kluis openen** om je personen te zien. Je kunt de import op elk moment terugvinden onder **Eerdere imports**, op het scherm **Importeren**.
 

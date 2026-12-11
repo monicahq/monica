@@ -9,15 +9,15 @@ last_updated: 2026-12-09
 
 # Contact houden met de mensen die ertoe doen
 
-Kies hoe vaak je iemand wilt zien, en Monica zegt je wanneer het tijd kan zijn om weer contact op te nemen.
+Kies hoe vaak je iemand wilt zien, en Monica laat je weten wanneer het tijd kan zijn om weer contact op te nemen.
 
 ## Wat Contact houden doet
 
 Het leven wordt druk, en er kunnen maanden voorbijgaan zonder dat je het merkt. Stel dat je Phoebe Buffay ongeveer één keer per maand wilt zien. Je zegt dat één keer tegen Monica, en vanaf dan houdt Monica de datum voor je in de gaten. Als er een maand voorbij is sinds je haar het laatst zag, verschijnt Phoebe onder de mensen met wie je weer contact zou willen opnemen.
 
-Contact houden beantwoordt één vraag: **wanneer moet ik weer contact opnemen met deze persoon?** Het bouwt voort op **Laatste contact**, dat een andere vraag beantwoordt: **wanneer zag ik hen voor het laatst?** Monica berekent Laatste contact uit de @doc(life-events.record, "activiteiten") die je vastlegt, dus Contact houden vraagt je nooit iets dubbel vast te leggen. Je blijft vastleggen wat er gebeurt zoals altijd, en de suggesties volgen.
+Contact houden beantwoordt één vraag: **wanneer moet ik weer contact opnemen met deze persoon?** Het bouwt voort op **Laatste contact**, dat een andere vraag beantwoordt: **wanneer heb ik deze persoon voor het laatst gezien?** Monica berekent Laatste contact uit de @doc(life-events.record, "activiteiten") die je vastlegt, dus Contact houden vraagt je nooit iets dubbel vast te leggen. Je blijft vastleggen wat er gebeurt zoals altijd, en de suggesties volgen.
 
-Contact houden staat voor iedereen uit totdat je het voor een persoon aanzet. Gebruik het voor de mensen bij wie je niet van elkaar wilt vervreemden, niet voor iedereen in je kluis. Een suggestie is een zacht duwtje, nooit een score of een reeks.
+Contact houden staat voor iedereen uit totdat je het voor een persoon aanzet. Gebruik het voor de mensen van wie je niet wilt vervreemden, niet voor iedereen in je kluis. Een suggestie is een zacht duwtje, nooit een score of een reeks.
 
 ## Aanzetten voor iemand
 
@@ -61,7 +61,7 @@ Een paar dingen volgen hieruit:
 
 ## Een suggestie uitstellen
 
-Soms is het moment verkeerd: Ross Geller is een maand op reis, en je ziet hem als hij terug is. Stel de suggestie uit in plaats van iets uit te zetten.
+Soms komt het moment slecht uit: Ross Geller is een maand op reis, en je ziet hem als hij terug is. Stel de suggestie uit in plaats van iets uit te zetten.
 
 Kies op de band van zijn pagina, of op zijn rij in de weergave **Contact houden** van het overzicht, **Uitstellen**, en dan **Tot morgen**, **Voor één week**, **Voor één maand** of **Kies een datum**. Ross verlaat de mensen die aandacht nodig hebben tot die dag, en Monica stelt hem dan weer voor. Direct nadat je uitstelt, brengt **Ongedaan maken** hem terug.
 
@@ -71,7 +71,7 @@ Uitstellen verandert verder niets. Laatste contact, het ritme en het volgende vo
 
 Het overzicht van elke kluis heeft een weergave **Contact houden**, in zijn lijst met weergaven. Ze heeft drie tabbladen:
 
-- **Aandacht nodig**: de mensen van wie het moment is gekomen, wie het langst wacht eerst. Hier opent de weergave.
+- **Aandacht nodig**: de mensen van wie het moment is gekomen, wie het langst wacht eerst. Hier begint de weergave.
 - **Binnenkort**: de mensen van wie het moment nog komt, en de mensen die je hebt uitgesteld, de eerstvolgende eerst.
 - **Alle**: iedereen met wie je contact houdt, in alfabetische volgorde.
 
@@ -94,7 +94,7 @@ Om Monica Geller op een maandelijks ritme te zetten, sleep je haar kaart van **N
 Een paar dingen om te weten:
 
 - **Iemand naar een ander ritme verplaatsen beëindigt zijn of haar uitstel**, en houdt de dag van je laatste contact. Het volgende moment wordt daaruit opnieuw berekend.
-- **Iemand naar Nog niet bepaald verplaatsen zet Contact houden voor die persoon uit.** Monica vraagt het eerst, en hun activiteiten en Laatste contact blijven zoals ze zijn.
+- **Iemand naar Nog niet bepaald verplaatsen zet Contact houden voor die persoon uit.** Monica vraagt eerst om bevestiging, en hun activiteiten en Laatste contact blijven zoals ze zijn.
 - **Een ander ritme neemt geen kaarten.** Een eigen aantal dagen kies je op de pagina van de persoon, waar het menu van de kaart naartoe leidt.
 - **Typ in het filter** boven het bord om iemand te vinden op naam of bijnaam. Op een telefoon tonen de knoppen boven het bord één kolom tegelijk.
 

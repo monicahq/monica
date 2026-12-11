@@ -45,7 +45,7 @@ Onder **Wie was er nog meer bij** staat Chandler al, omdat de gebeurtenis op zij
 :::
 
 :::step title="De details toevoegen die je wilt bewaren"
-Kies onder **Een detail toevoegen** wat je wilt bewaren: **Samenvatting**, de titel die de tijdlijn toont, **Beschrijving**, **Plaats**, **Duur**, en de velden van het type, zoals **Soort ceremonie** voor een huwelijk. Elk veld opent op een eigen regel, en het kruisje aan het eind van de regel haalt het weg. **Duur** neemt een aantal minuten of uren. Een veld met een paar keuzes toont ze naast elkaar: kies er een, en kies hem nog eens om te wissen. Alles hier is optioneel.
+Kies onder **Een detail toevoegen** wat je wilt bewaren: **Samenvatting**, de titel die de tijdlijn toont, **Beschrijving**, **Plaats**, **Duur**, en de velden van het type, zoals **Soort ceremonie** voor een huwelijk. Elk veld opent op een eigen regel, en het kruisje aan het eind van de regel haalt het weg. Bij **Duur** vul je een aantal minuten of uren in. Een veld met een paar keuzes toont ze naast elkaar: kies er één, en kies diezelfde nog eens om te wissen. Alles hier is optioneel.
 
 ::screenshot{label="Het activiteitenpaneel voor het huwelijk van Monica en Chandler, met het type Huwelijk, de datum, de gasten onder Wie was erbij en de details Samenvatting, Beschrijving en Plaats"}
 :::
@@ -63,7 +63,7 @@ Het overzicht van een kluis heeft ook **Een activiteit toevoegen**. Kies wat er 
 
 ## Een activiteit wijzigen
 
-Kies op de tijdlijn **Bewerken** bij de vermelding. Het paneel opent met alles wat je schreef, **Ik was erbij** inbegrepen, en **Wijzigingen opslaan** schrijft je wijzigingen naar elke tijdlijn waarop de gebeurtenis staat. De vermelding wordt dan gemarkeerd als **Bewerkt**.
+Kies op de tijdlijn **Bewerken** bij de vermelding. Het paneel gaat open met alles wat je schreef, **Ik was erbij** inbegrepen, en **Wijzigingen opslaan** schrijft je wijzigingen naar elke tijdlijn waarop de gebeurtenis staat. De vermelding wordt dan gemarkeerd als **Bewerkt**.
 
 Kies **Type wijzigen** om een ander type te kiezen. De datum en de personen blijven zoals ze zijn. De velden die bij het oude type horen misschien niet:
 
@@ -81,7 +81,7 @@ Direct na het verwijderen toont de tijdlijn een melding met **Ongedaan maken**. 
 
 ## Als er geen type is om te kiezen
 
-Monica bereidt bij het aanmelden een lijst met activiteittypen voor je voor, gegroepeerd in categorieën. Je kunt eigen typen toevoegen, er velden aan toevoegen of er een paar uitschakelen, via **Activiteittypen beheren** onderaan de eerste stap. Als het paneel **Er is nog geen activiteittype om uit te kiezen.** zegt, kies dan **Voeg er een toe in de instellingen.**
+Monica zet bij het aanmaken van je account een lijst met activiteittypen voor je klaar, gegroepeerd in categorieën. Je kunt eigen typen toevoegen, er velden aan toevoegen of er een paar uitschakelen, via **Activiteittypen beheren** onderaan de eerste stap. Als het paneel **Er is nog geen activiteittype om uit te kiezen.** zegt, kies dan **Voeg er een toe in de instellingen.**
 
 ## Volgende stappen
 

@@ -9,13 +9,13 @@ last_updated: 2026-09-29
 
 # Meldingen in de app lezen
 
-Alles wat Monica je in de app vertelt, staat in één lijst, achter de bel boven aan elk scherm. Gebruik hem om een herinnering in te halen die je wegklikte, of een die aankwam terwijl je weg was.
+Alles wat Monica je in de app vertelt, staat in één lijst, achter de bel bovenaan elk scherm. Gebruik hem om een herinnering in te halen die je wegklikte, of een die aankwam terwijl je weg was.
 
 Het kanaal **In de app** moet zijn ingeschakeld om meldingen hier te laten landen. @doc(notifications.channels) legt kanalen uit.
 
 ## Je meldingen openen
 
-Kies de bel rechtsboven op een scherm. Een paneel opent met je meldingen, de nieuwste eerst. Elke melding toont waar ze over gaat, een regel detail en wanneer ze aankwam. De meldingen die je nog niet las zijn gemarkeerd met een stip, en de bel zegt hoeveel het er zijn.
+Kies de bel rechtsboven op een scherm. Er gaat een paneel open met je meldingen, de nieuwste eerst. Elke melding toont waar ze over gaat, een regel detail en wanneer ze aankwam. De meldingen die je nog niet las zijn gemarkeerd met een stip, en de bel zegt hoeveel het er zijn.
 
 Als er niets nieuws is, zegt het paneel **Niets in te halen.**
 
@@ -29,7 +29,7 @@ Kies **Alles als gelezen markeren** en dan **Ja, alles als gelezen markeren** om
 
 ## Hoe lang meldingen bewaard blijven
 
-Monica bewaart elke melding in de app standaard 12 maanden en verwijdert haar dan. Wie jouw Monica draait kan die periode wijzigen.
+Monica bewaart elke melding in de app standaard 12 maanden en verwijdert haar dan. Wie jouw Monica beheert kan die periode wijzigen.
 
 ## Volgende stappen
 

@@ -9,7 +9,7 @@ last_updated: 2026-09-29
 
 # Een relatie wijzigen of beëindigen
 
-Relaties veranderen. Ross en Rachel waren samen van november 1995 tot ze in februari 1997 uit elkaar gingen. Je verwijdert niet wat ze waren, maar legt vast wanneer het begon en wanneer het eindigde, en Monica bewaart het als een afgesloten relatie.
+Relaties veranderen. Ross en Rachel waren samen van november 1995 tot ze in februari 1997 uit elkaar gingen. Je verwijdert niet wat ze waren, maar legt vast wanneer het begon en wanneer het eindigde, en Monica bewaart het als een beëindigde relatie.
 
 ## Een relatie openen
 
@@ -23,7 +23,7 @@ Kies naast de groep waarin de relatie staat, zoals **Romantisch**, voor **Behere
 :::
 
 :::step title="De rij bewerken"
-Kies bij de rij van Rachel voor **Bewerken**. Het scherm **Deze relatie bewerken** opent.
+Kies bij de rij van Rachel voor **Bewerken**. Het scherm **Deze relatie bewerken** gaat open.
 :::
 ::::
 
@@ -47,7 +47,7 @@ Kies **Wijzigingen opslaan**.
 
 Monica zegt **De relatie is gewijzigd.** De rij van Rachel toont nu **Beëindigd** en de twee data, op beide pagina’s.
 
-Beide data zijn optioneel, en het einde mag niet voor het begin liggen. **Geëindigd op** telt alleen mee als **Deze relatie is beëindigd** is aangevinkt: vink het uit, dan wist Monica de einddatum en behandelt ze de relatie weer als huidig.
+Beide data zijn optioneel, en het einde mag niet voor het begin liggen. **Geëindigd op** telt alleen mee als **Deze relatie is beëindigd** is aangevinkt: vink het uit, dan wist Monica de einddatum en behandelt het de relatie weer als huidig.
 
 **Naaste familie** en de **Stamboom** tonen alleen huidige partners, dus een beëindigd partnerschap, huwelijk of verloving staat er niet meer in. Een ouder blijft een ouder: het beëindigen van een relatie tussen ouder en kind haalt haar niet van de stamboom.
 
@@ -64,7 +64,7 @@ Als de andere persoon zonder naam is genoteerd, of een gedeeltelijk contact is, 
 
 ## Een relatie verwijderen
 
-Kies bij de rij voor **Verwijderen**. Monica vraagt **Deze relatie verwijderen?** en legt uit dat de koppeling bij beide gegevens wordt weggehaald en dat geen van beide personen wordt verwijderd. Kies **Eraf halen** om te bevestigen.
+Kies bij de rij voor **Verwijderen**. Monica vraagt **Deze relatie verwijderen?** en legt uit dat de koppeling bij beide personen wordt weggehaald en dat geen van beide personen wordt verwijderd. Kies **Eraf halen** om te bevestigen.
 
 De twee personen blijven precies zoals ze waren, met alles wat verder over hen is genoteerd. Alleen de koppeling tussen hen verdwijnt. Wil je een relatie die voorbij is bewaren, markeer haar dan als beëindigd.
 

@@ -16,8 +16,8 @@ Als de dag van een herinnering komt, zeg je tegen Monica of je gedaan hebt waar 
 Elke datum waarop een herinnering valt wacht op je antwoord op drie plaatsen:
 
 - **Op de pagina van het contact.** Het paneel **Herinneringen** van het tabblad **Overzicht** toont hun data, onder **Alle**, **Te laat**, **Vandaag** en **Binnenkort**.
-- **Op de herinneringenpagina van het contact.** Kies onderaan dat paneel **Alle herinneringen van Chandler**. Het voegt een **Geschiedenis** toe van de data die al zijn beantwoord, en toont hoeveel ervan je onthield en vergat in de laatste 12 maanden.
-- **In de kluis.** Kies in de zijbalk van de kluis **Herinneringen**. **Binnenkort** toont elke datum die in de kluis nog komt, met de datums die te laat zijn eerst. Kies onder **Gegroepeerd op** voor **Wanneer ze verstuurd wordt** of **Contact**.
+- **Op de herinneringenpagina van het contact.** Kies onderaan dat paneel **Alle herinneringen van Chandler**. Het voegt een **Geschiedenis** toe van de data die al zijn beantwoord, en toont hoeveel ervan je onthield en vergat in de afgelopen 12 maanden.
+- **In de kluis.** Kies in de zijbalk van de kluis **Herinneringen**. **Binnenkort** toont elke datum die in de kluis nog komt, met de data die te laat zijn eerst. Kies onder **Gegroepeerd op** voor **Wanneer ze verstuurd wordt** of **Contact**.
 
 ::screenshot{label="Het scherm Herinneringen van de kluis op het tabblad Binnenkort, met één herinnering die te laat is over Chandler Bing met Ik dacht eraan en Ik ben het vergeten, daarna de aankomende herinneringen"}
 

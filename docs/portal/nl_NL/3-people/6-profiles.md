@@ -63,7 +63,7 @@ Monica meldt **Marcel is genoteerd.** en toont hem onder **Dieren**. Het formuli
 Kies in de lijst met **Dieren** **Marcel**. Zijn pagina toont alles wat over hem is genoteerd, ingedeeld zoals zijn sjabloon dat doet. Onder zijn naam herhaalt Monica de paar velden die zijn sjabloon uitlicht: bij **Dier** zijn soort, zijn ras en zijn geboortedatum.
 
 - Links toont **Pagina’s** de pagina’s van het sjabloon, met hoeveel velden elke bevat. Kies er een om de secties te zien. Onder de lijst noemt Monica het sjabloon en de versie waarmee Marcel is genoteerd.
-- Rechts is elke sectie een vak met regels met een label, zoals **Soort** en **Verjaardag** in **Gegevens van het dier**. Een veld dat niemand heeft ingevuld, blijft op zijn regel staan en leest **Niet vastgelegd**, zodat je kunt zien wat er nog ontbreekt.
+- Rechts is elke sectie een vak met benoemde regels, zoals **Soort** en **Verjaardag** in **Gegevens van het dier**. Een veld dat niemand heeft ingevuld, blijft op zijn regel staan en leest **Niet vastgelegd**, zodat je kunt zien wat er nog ontbreekt.
 
 Een verzorger die je hebt genoemd is een link naar zijn of haar contactpagina, en Marcel verschijnt op die pagina onder **Profielen**, zodat je van het een naar het ander kunt gaan.
 
