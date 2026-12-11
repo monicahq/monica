@@ -80,15 +80,10 @@ class ReadVCardFile
     private function cutIntoCards($stream): void
     {
         $lines = null;
-        $first = true;
 
         while (($line = fgets($stream)) !== false) {
-            if ($first) {
-                $line = (string) preg_replace('/^\xEF\xBB\xBF/', '', $line);
-                $first = false;
-            }
-
-            $text = rtrim($line, "\r\n");
+            // Files joined end to end each bring their own byte order mark.
+            $text = rtrim((string) preg_replace('/^\xEF\xBB\xBF/', '', $line), "\r\n");
             $marker = mb_strtoupper(mb_trim($text));
 
             if ($marker === 'BEGIN:VCARD') {
@@ -103,9 +98,7 @@ class ReadVCardFile
 
             if ($lines === null) {
                 if (mb_trim($text) !== '') {
-                    $lines = [];
                     $this->readACard([$text], complete: false);
-                    $lines = null;
                 }
 
                 continue;

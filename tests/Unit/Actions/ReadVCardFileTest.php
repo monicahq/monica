@@ -157,6 +157,21 @@ class ReadVCardFileTest extends TestCase
         $this->read('not-a-card.txt');
     }
 
+    #[Test]
+    public function it_reads_files_joined_end_to_end_that_each_begin_with_a_byte_order_mark(): void
+    {
+        Storage::fake('local');
+
+        $card = "\u{FEFF}".file_get_contents(base_path('tests/Fixtures/Imports/vcard-one.vcf'));
+        $import = AccountImport::factory()->create();
+        Storage::disk('local')->put($import->path, $card.$card);
+
+        new ReadVCardFile(import: $import)->execute();
+
+        $this->assertSame(2, $import->refresh()->items_total);
+        $this->assertSame(['found' => 2, 'left_out' => 0], $import->summary['contacts']);
+    }
+
     private function read(string $fixture): AccountImport
     {
         Storage::fake('local');
