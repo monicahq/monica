@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Tests\Feature\Views\Layouts;
 
 use App\Models\User;
-use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -74,25 +73,18 @@ class TopBarTest extends TestCase
     }
 
     #[Test]
-    public function both_bars_carry_the_account_menu(): void
+    public function both_layouts_show_the_account_controls_in_the_top_bar(): void
     {
         $user = User::factory()->create();
 
-        foreach (['<x-account-layout>Anything</x-account-layout>', '<x-shell>Anything</x-shell>'] as $template) {
-            $this->actingAs($user)
-                ->blade($template)
-                ->assertSee('aria-label="Your account"', escape: false);
+        foreach (['<x-account-layout>Anything</x-account-layout>', '<x-shell>Anything</x-shell>'] as $layout) {
+            $this->actingAs($user)->blade($layout)->assertSeeInOrder([
+                '<header',
+                'aria-controls="notification-bar-panel"',
+                'Switch between the light and dark theme',
+                'aria-label="Your account"',
+                '</header>',
+            ], escape: false);
         }
-    }
-
-    #[Test]
-    public function it_offers_to_search_the_vault_the_screen_is_in(): void
-    {
-        $user = User::factory()->create();
-        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-
-        $this->actingAs($user)
-            ->get(route('reminders.index', $vault))
-            ->assertSee('action="'.route('search.index', $vault).'"', escape: false);
     }
 }

@@ -71,7 +71,7 @@ class SendKeepInTouchDigest
 
                 return [
                     'name' => $vault->name,
-                    'url' => route(KeepInTouchViewEnum::NeedsAttention->routeName(), $vault),
+                    'url' => route('vaults.keepInTouch.index', $vault),
                     'people' => $schedules->map(function (KeepInTouchSchedule $schedule) use ($user): array {
                         $row = new KeepInTouchRow(schedule: $schedule, user: $user);
 

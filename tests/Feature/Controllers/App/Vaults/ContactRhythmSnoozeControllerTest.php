@@ -44,24 +44,6 @@ class ContactRhythmSnoozeControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_returns_to_the_keep_in_touch_page_with_a_confirmation(): void
-    {
-        Queue::fake();
-        CarbonImmutable::setTestNow('2026-12-07 10:00:00');
-
-        $user = User::factory()->create();
-        $dwight = $this->contactWithRhythmOf($user);
-
-        $this->actingAs($user)
-            ->put(route('contacts.rhythm.snooze.update', ['vault' => $dwight->vault, 'contact' => $dwight]), [
-                'until' => '2026-12-14',
-                'return' => 'needs_attention',
-            ])
-            ->assertRedirect(route('vaults.dashboard.keepInTouch', ['vault' => $dwight->vault]))
-            ->assertSessionHas('status', 'Dwight Schrute is snoozed.');
-    }
-
-    #[Test]
     public function it_refuses_a_day_that_is_not_a_date(): void
     {
         $user = User::factory()->create();
