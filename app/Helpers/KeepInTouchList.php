@@ -40,6 +40,21 @@ class KeepInTouchList
     /** @return Collection<int, KeepInTouchSchedule> */
     public function schedules(?Vault $vault = null): Collection
     {
+        return $this->rhythms($vault)
+            ->with(['contact.vault', 'contact.avatar'])
+            ->get()
+            ->map(fn (ContactRhythm $rhythm): KeepInTouchSchedule => KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->user))
+            ->values();
+    }
+
+    public function hasRhythms(Vault $vault): bool
+    {
+        return $this->rhythms($vault)->exists();
+    }
+
+    /** @return Builder<ContactRhythm> */
+    private function rhythms(?Vault $vault): Builder
+    {
         return ContactRhythm::query()
             ->whereHas('contact', function (Builder $query) use ($vault): void {
                 $query->where('account_id', $this->user->account_id)
@@ -47,11 +62,7 @@ class KeepInTouchList
                     ->where('is_me', false)
                     ->where('is_archived', false)
                     ->where('is_partial', false);
-            })
-            ->with(['contact.vault', 'contact.avatar'])
-            ->get()
-            ->map(fn (ContactRhythm $rhythm): KeepInTouchSchedule => KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->user))
-            ->values();
+            });
     }
 
     /**
