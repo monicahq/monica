@@ -12,7 +12,6 @@ namespace App\Http\Controllers\App\Vaults;
 use App\Actions\CreateContactRhythm;
 use App\Actions\DestroyContactRhythm;
 use App\Actions\UpdateContactRhythm;
-use App\Enums\KeepInTouchViewEnum;
 use App\Enums\RhythmFrequencyEnum;
 use App\Exceptions\RhythmIsNotValid;
 use App\Http\Controllers\Controller;
@@ -44,7 +43,7 @@ class ContactRhythmController extends Controller
             return back()->withErrors(['frequency' => $e->getMessage()]);
         }
 
-        return $this->back($request, $vault, $contact)
+        return redirect()->route('contacts.show', ['vault' => $vault, 'contact' => $contact])
             ->with('status', __('Keep in touch is on.'))
             ->with('status_description', __('Monica will suggest a moment to reconnect with :name.', ['name' => $contact->name]));
     }
@@ -68,7 +67,7 @@ class ContactRhythmController extends Controller
             return back()->withErrors(['frequency' => $e->getMessage()]);
         }
 
-        return $this->back($request, $vault, $contact)
+        return redirect()->route('contacts.show', ['vault' => $vault, 'contact' => $contact])
             ->with('status', __('Rhythm changed.'));
     }
 
@@ -78,7 +77,7 @@ class ContactRhythmController extends Controller
 
         new DestroyContactRhythm(user: $request->user(), contact: $contact)->execute();
 
-        return $this->back($request, $vault, $contact)
+        return redirect()->route('contacts.show', ['vault' => $vault, 'contact' => $contact])
             ->with('status', __('Keep in touch is off.'))
             ->with('status_description', __('Last in touch stays as it was.'));
     }
@@ -89,18 +88,6 @@ class ContactRhythmController extends Controller
         return $request->validate([
             'frequency' => ['required', Rule::enum(RhythmFrequencyEnum::class)],
             'days' => ['nullable', 'required_if:frequency,days', 'integer', 'min:1', 'max:'.RhythmFrequencyEnum::MAXIMUM_DAYS],
-            'return' => ['nullable', Rule::enum(KeepInTouchViewEnum::class)],
         ]);
-    }
-
-    private function back(Request $request, Vault $vault, Contact $contact): RedirectResponse
-    {
-        $view = KeepInTouchViewEnum::tryFrom($request->string('return')->toString());
-
-        if ($view !== null) {
-            return redirect()->route($view->routeName(), ['vault' => $vault]);
-        }
-
-        return redirect()->route('contacts.show', ['vault' => $vault, 'contact' => $contact]);
     }
 }

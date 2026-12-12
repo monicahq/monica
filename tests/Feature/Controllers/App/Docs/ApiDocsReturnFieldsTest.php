@@ -607,6 +607,9 @@ class ApiDocsReturnFieldsTest extends TestCase
                 'direction' => 'desc',
             ])),
 
+            'me-dashboard-sections-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/dashboard-sections', [
+                'expanded' => ['attention', 'favourites'],
+            ])),
             'me-welcome-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/welcome')),
             'me-full-access-offer-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/full-access-offer')),
             'me-destroy' => $this->asSomebody(fn (User $user): TestResponse => $this->json('DELETE', '/api/v1/me', ['password' => 'password'])),

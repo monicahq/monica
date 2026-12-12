@@ -1103,8 +1103,8 @@ class ContactViewModelTest extends TestCase
         $this->assertFalse($field['notes']['showsLabel']);
         $this->assertCount(1, $field['notes']['entries']);
         $this->assertSame($row->id, $field['notes']['entries'][0]['id']);
-        $this->assertSame(['Allergic to strawberries.'], $field['notes']['entries'][0]['shown']);
-        $this->assertSame([], $field['notes']['entries'][0]['hidden']);
+        $this->assertSame('<p>Allergic to strawberries.</p>', $field['notes']['entries'][0]['shownHtml']);
+        $this->assertSame('', $field['notes']['entries'][0]['hiddenHtml']);
     }
 
     #[Test]
@@ -1236,8 +1236,8 @@ class ContactViewModelTest extends TestCase
 
         $entry = $this->sectionsOn($user, $contact, 'general')[0]['fields'][0]['notes']['entries'][0];
 
-        $this->assertSame(['Regional manager.', "World’s best boss mug.\nBought it himself."], $entry['shown']);
-        $this->assertSame(['Improv class.', 'Dinner party.', 'Scott’s Tots.'], $entry['hidden']);
+        $this->assertSame("<p>Regional manager.</p>\n<p>World’s best boss mug.<br />\nBought it himself.</p>", $entry['shownHtml']);
+        $this->assertSame("<p>Improv class.</p>\n<p>Dinner party.</p>\n<p>Scott’s Tots.</p>", $entry['hiddenHtml']);
     }
 
     #[Test]

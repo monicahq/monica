@@ -143,6 +143,10 @@ class ReadMonicaFourFileTest extends TestCase
         foreach ($items as $item) {
             $this->assertIsString($item->payload['created_at'] ?? null, "The {$item->kind} {$item->source_uuid} lost its creation date.");
         }
+
+        $contact = $import->items()->where('kind', 'contact')->get()->firstOrFail(fn ($item): bool => ! empty($item->payload['tasks'] ?? []));
+        $this->assertSame('2019-09-06T11:19:13.000000Z', $contact->payload['tasks'][0]['created_at']);
+        $this->assertSame('2019-09-06T15:02:04.000000Z', $contact->payload['tasks'][0]['updated_at']);
     }
 
     #[Test]
