@@ -14,4 +14,6 @@ interface SourceFormatVisitor
     public function visitMonica(): void;
 
     public function visitMonicaFour(): void;
+
+    public function visitVCard(): void;
 }

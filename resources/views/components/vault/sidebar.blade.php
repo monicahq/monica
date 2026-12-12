@@ -7,13 +7,12 @@
   @var \App\Models\User $user
   @var \App\Models\Vault $vault
   @var string $current
-  @var int $reminderCount
-  @var list<array{key: string, label: string, icon: string, url: string, badge: null, colour: string}> $entityTypes
+  @var list<array{key: string, label: string, icon: string, url: string, colour: string}> $entityTypes
   @var bool $showsThings
-  @var int $possessionCount
-  @var int $knowledgeCount
   @var array{url: string, usesCommandKey: bool, keys: string, label: string} $searchShortcut
   @var array{lists: list<array{key: string, label: string, icon: string, url: string, colour: string}>, newUrl: string}|null $smartLists
+  @var \Illuminate\Database\Eloquent\Collection<int, \App\Models\Vault> $vaults
+  @var bool $isFree
 --}}
 
 @php
@@ -23,38 +22,42 @@
     [
       'title' => __('This vault'),
       'entries' => [
-        ['key' => 'dashboard', 'label' => __('Dashboard'), 'icon' => 'heart', 'url' => route('vaults.show', $vault), 'badge' => null, 'colour' => null],
-        ['key' => 'reminders', 'label' => __('Reminders'), 'icon' => 'reminder', 'url' => route('reminders.index', $vault), 'badge' => $reminderCount > 0 ? (string) $reminderCount : null, 'colour' => null],
-        ['key' => 'vault-settings', 'label' => __('Vault settings'), 'icon' => 'vault', 'url' => route('vaults.settings.index', $vault), 'badge' => null, 'colour' => null],
+        ['key' => 'dashboard', 'label' => __('Dashboard'), 'icon' => 'heart', 'url' => route('vaults.show', $vault), 'colour' => null],
+        ['key' => 'reminders', 'label' => __('Reminders'), 'icon' => 'reminder', 'url' => route('reminders.index', $vault), 'colour' => null],
+        ['key' => 'vault-settings', 'label' => __('Vault settings'), 'icon' => 'vault', 'url' => route('vaults.settings.index', $vault), 'colour' => null],
       ],
     ],
     ...($vault->shows_people ? [[
       'title' => __('People'),
       'entries' => [
-        ['key' => 'keep-in-touch', 'label' => __('Keep in touch'), 'icon' => 'reload', 'url' => route('vaults.keepInTouch.index', $vault), 'badge' => null, 'colour' => null],
-        ['key' => 'contacts', 'label' => __('People'), 'icon' => 'people', 'url' => route('contacts.index', $vault), 'badge' => $vault->contact_count > 0 ? (string) $vault->contact_count : null, 'colour' => null],
+        ['key' => 'keep-in-touch', 'label' => __('Keep in touch'), 'icon' => 'reload', 'url' => route('vaults.keepInTouch.index', $vault), 'colour' => null],
+        ['key' => 'contacts', 'label' => __('People'), 'icon' => 'people', 'url' => route('contacts.index', $vault), 'colour' => null],
         ...$entityTypes,
         ...(\App\Helpers\FlagState::isOn('groups', $user->account) ? [
-          ['key' => 'groups', 'label' => __('Groups'), 'icon' => 'family', 'url' => route('groups.index', $vault), 'badge' => null, 'colour' => null],
+          ['key' => 'groups', 'label' => __('Groups'), 'icon' => 'family', 'url' => route('groups.index', $vault), 'colour' => null],
         ] : []),
       ],
     ]] : []),
     ...($showsThings ? [[
       'title' => __('Things'),
       'entries' => [
-        ['key' => 'possessions', 'label' => __('All possessions'), 'icon' => 'key', 'url' => route('possessions.index', $vault), 'badge' => $possessionCount > 0 ? (string) $possessionCount : null, 'colour' => null],
+        ['key' => 'possessions', 'label' => __('All possessions'), 'icon' => 'key', 'url' => route('possessions.index', $vault), 'colour' => null],
       ],
     ]] : []),
     ...($vault->shows_knowledge ? [[
       'title' => __('Knowledge'),
       'entries' => [
-        ['key' => 'knowledge', 'label' => __('Knowledge'), 'icon' => 'journal', 'url' => route('knowledge.index', $vault), 'badge' => $knowledgeCount > 0 ? (string) $knowledgeCount : null, 'colour' => null],
+        ['key' => 'knowledge', 'label' => __('Knowledge'), 'icon' => 'journal', 'url' => route('knowledge.index', $vault), 'colour' => null],
       ],
     ]] : []),
   ];
 @endphp
 
-<x-nav-drawer.container tag="aside">
+<x-nav-drawer.container tag="aside" :shows-full-access-offer="true">
+  <x-slot:header>
+    <x-vault.switcher :vault="$vault" :vaults="$vaults" :is-free="$isFree" />
+  </x-slot:header>
+
   <div class="mx-2 mb-1.5">
     <a
       href="{{ $searchShortcut['url'] }}"
@@ -71,7 +74,7 @@
     </a>
   </div>
 
-  <nav aria-label="{{ __('This vault') }}" class="flex min-h-0 flex-1 flex-col overflow-y-auto px-2 pt-1.5 pb-3">
+  <nav aria-label="{{ __('This vault') }}" class="flex flex-1 flex-col px-2 pt-1.5 pb-3">
     @foreach ($groups as $group)
       <div class="space-y-px">
         <h2 class="px-2 {{ $loop->first ? 'pt-1' : 'pt-4' }} pb-2.5 text-2xs font-medium tracking-caption text-muted-soft uppercase">{{ $group['title'] }}</h2>
@@ -92,10 +95,6 @@
             @endif
 
             <span class="min-w-0 truncate leading-normal">{{ $link['label'] }}</span>
-
-            @if ($link['badge'])
-              <span class="ms-auto text-xs text-muted">{{ $link['badge'] }}</span>
-            @endif
           </a>
         @endforeach
       </div>

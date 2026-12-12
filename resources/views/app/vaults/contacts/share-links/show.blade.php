@@ -7,6 +7,7 @@
 @php
   $url = session('shareLinkUrl');
   $visits = $viewModel->visits();
+  $retention = $viewModel->visitsRetention();
 @endphp
 <x-shell :title="$viewModel->title()" wide>
   <x-slot:breadcrumb>
@@ -76,6 +77,10 @@
         @endforelse
 
         <x-slot:footer>
+          @if ($retention !== null)
+            <p class="mb-3 text-pretty text-muted last:mb-0">{{ $retention }}</p>
+          @endif
+
           <x-pagination :paginator="$visits" :size="$viewModel->size()" :default="$viewModel->defaultSize()" id="visits" />
         </x-slot:footer>
       </x-panel>

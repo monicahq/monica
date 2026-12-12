@@ -10,13 +10,16 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\App\Settings\Account\Transfer;
 
 use App\Actions\ReadMonicaFourFile;
+use App\Actions\ReadVCardFile;
 use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\ReadAccountImport;
 use App\Jobs\WriteAccountImportBatch;
 use App\Models\AccountImport;
+use App\Models\Contact;
 use App\Models\User;
+use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
@@ -43,13 +46,15 @@ class AccountImportControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_shows_the_export_and_import_screen(): void
+    public function it_shows_the_import_screen_and_the_kinds_of_file_it_accepts(): void
     {
         $this->actingAs($this->michael)->withConfirmedPassword()
             ->get(route('settings.accountImports.index'))
             ->assertOk()
-            ->assertSee('Export and import')
-            ->assertSee('Read this file');
+            ->assertSee('Files Monica can import')
+            ->assertSee('vCard file')
+            ->assertSee('Read this file')
+            ->assertDontSee('Prepare the export');
     }
 
     #[Test]
@@ -186,6 +191,99 @@ class AccountImportControllerTest extends TestCase
             ->assertSessionHas('error', 'This import has already ended.');
 
         $this->assertModelExists($import);
+    }
+
+    #[Test]
+    public function it_asks_what_to_do_with_the_cards_a_vault_already_holds_and_no_contact_as_me(): void
+    {
+        $import = $this->readCards();
+        $vault = Vault::factory()->create(['account_id' => $this->michael->account_id, 'name' => 'Scranton']);
+        Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'vcard_uid' => 'jim-halpert-0001']);
+
+        $this->actingAs($this->michael)->withConfirmedPassword()
+            ->get(route('settings.accountImports.show', $import))
+            ->assertOk()
+            ->assertSee('1 person of this file is already in Scranton')
+            ->assertSee('name="add_contacts_already_held"', false)
+            ->assertDontSee('name="me"', false);
+    }
+
+    #[Test]
+    public function it_asks_nothing_when_no_vault_holds_a_card_of_the_file(): void
+    {
+        $import = $this->readCards();
+
+        $this->actingAs($this->michael)->withConfirmedPassword()
+            ->get(route('settings.accountImports.show', $import))
+            ->assertOk()
+            ->assertDontSee('name="add_contacts_already_held"', false);
+    }
+
+    #[Test]
+    public function it_passes_the_choice_of_the_cards_already_held_to_the_start(): void
+    {
+        $import = $this->readCards();
+        $vault = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'vcard_uid' => 'jim-halpert-0001']);
+
+        $this->actingAs($this->michael)->withConfirmedPassword()
+            ->put(route('settings.accountImports.update', $import), ['vault' => $vault->id, 'add_contacts_already_held' => '1'])
+            ->assertRedirect(route('settings.accountImports.show', $import));
+
+        $this->assertNull($import->items()->where('kind', 'contact')->sole()->outcome);
+    }
+
+    #[Test]
+    public function it_refuses_a_choice_that_is_not_a_boolean(): void
+    {
+        $import = $this->readCards();
+
+        $this->actingAs($this->michael)->withConfirmedPassword()
+            ->put(route('settings.accountImports.update', $import), ['vault_name' => 'Scranton', 'add_contacts_already_held' => 'maybe'])
+            ->assertSessionHasErrors('add_contacts_already_held');
+    }
+
+    #[Test]
+    public function it_shows_the_vault_of_an_import_started_from_a_vault_and_offers_no_other(): void
+    {
+        $scranton = Vault::factory()->create(['account_id' => $this->michael->account_id, 'name' => 'Scranton']);
+        Contact::factory()->create(['account_id' => $scranton->account_id, 'vault_id' => $scranton->id, 'vcard_uid' => 'jim-halpert-0001']);
+        $import = $this->readCards($scranton);
+
+        $this->actingAs($this->michael)->withConfirmedPassword()
+            ->get(route('settings.accountImports.show', $import))
+            ->assertOk()
+            ->assertSee('Scranton')
+            ->assertSee('1 person of this file is already in Scranton')
+            ->assertSee('name="add_contacts_already_held"', false)
+            ->assertDontSee('name="vault"', false)
+            ->assertDontSee('name="vault_name"', false);
+    }
+
+    #[Test]
+    public function it_starts_an_import_started_from_a_vault_without_asking_for_one(): void
+    {
+        $scranton = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        $import = $this->readCards($scranton);
+
+        $this->actingAs($this->michael)->withConfirmedPassword()
+            ->put(route('settings.accountImports.update', $import), [])
+            ->assertRedirect(route('settings.accountImports.show', $import))
+            ->assertSessionHas('status');
+
+        $this->assertSame(AccountImportStatusEnum::Writing, $import->refresh()->status);
+        $this->assertSame($scranton->id, $import->vault_id);
+    }
+
+    private function readCards(?Vault $vault = null): AccountImport
+    {
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id, 'vault_id' => $vault?->id]);
+        Storage::disk('local')->put($import->path, (string) file_get_contents(base_path('tests/Fixtures/Imports/vcard-one.vcf')));
+
+        new ReadVCardFile(import: $import)->execute();
+        $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
+
+        return $import;
     }
 
     private function readImport(): AccountImport

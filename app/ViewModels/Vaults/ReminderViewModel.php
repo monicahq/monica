@@ -250,6 +250,10 @@ class ReminderViewModel
                 'title' => __('This reminder has no field to read'),
                 'body' => __('The field it reads has left the structure. Put the field back and this reminder starts again on its own.'),
             ],
+            ReminderInactiveReasonEnum::ContactDeceased => [
+                'title' => __('This reminder is suspended'),
+                'body' => __('It was suspended when the person was marked as deceased. Reactivate it from their reminders to be reminded again.'),
+            ],
             null => [
                 'title' => __('This reminder is stopped'),
                 'body' => __('It is stopped.'),

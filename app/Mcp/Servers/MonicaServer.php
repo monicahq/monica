@@ -212,11 +212,14 @@ use App\Mcp\Tools\ListValueLists;
 use App\Mcp\Tools\ListVaultReminderOccurrences;
 use App\Mcp\Tools\ListVaultReminders;
 use App\Mcp\Tools\ListVaults;
+use App\Mcp\Tools\MarkContactAsDeceased;
 use App\Mcp\Tools\MovePossession;
 use App\Mcp\Tools\PreviewContactTemplateChange;
 use App\Mcp\Tools\PreviewSmartList;
 use App\Mcp\Tools\PreviewTemplateChange;
 use App\Mcp\Tools\PublishTemplateVersion;
+use App\Mcp\Tools\ReactivateContactReminder;
+use App\Mcp\Tools\RemoveContactDeceasedStatus;
 use App\Mcp\Tools\RemoveGroupFile;
 use App\Mcp\Tools\RemoveGroupMember;
 use App\Mcp\Tools\RemoveTemplateSection;
@@ -260,6 +263,7 @@ use App\Mcp\Tools\SnoozeContactRhythm;
 use App\Mcp\Tools\SolveSupportRequest;
 use App\Mcp\Tools\SubmitFeedback;
 use App\Mcp\Tools\UnlinkSupportIssue;
+use App\Mcp\Tools\UpdateContactDeath;
 use App\Mcp\Tools\UpdateContactName;
 use App\Mcp\Tools\UpdateContactNameRepresentations;
 use App\Mcp\Tools\UpdateContactRelationship;
@@ -388,10 +392,18 @@ A reminder about a contact is told on its day and never ahead of it. Each date i
 the user to say whether they remembered it or forgot it, and answer-reminder-occurrence records that
 answer on their word only: remembered from the date's day, forgotten from the day after. An answer is
 final. A date nobody answered is not forgotten, and a notification sent or read is not remembered.
-There is no pause: delete-contact-reminder is the only way to stop a reminder, and the answers stay.
+There is no pause: delete-contact-reminder is the only way to stop a reminder, and the answers stay,
+except that marking a contact as deceased suspends the reminders chosen then, which
+reactivate-contact-reminder brings back one at a time.
 list-vault-reminders lists every reminder of a vault whatever its date; list-vault-reminder-occurrences
 lists only the dates falling in a window, 7 days ahead unless asked for more, so an empty answer from it
 never means the vault has no reminders.
+
+A contact can be marked as deceased with mark-contact-as-deceased, which deletes and archives nothing:
+it pauses Keep in touch, suspends the birthday reminder unless told to keep it, and keeps every other
+reminder unless told to suspend it. Change the date with update-contact-death, and undo it with
+remove-contact-deceased-status. A deceased contact carries is_deceased and deceased_on, and their age
+is the age at death. Never mark somebody as deceased on a guess: ask the user first.
 
 A rhythm says how often the user wants to be in touch with a contact. Its next suggested day is Last
 in touch plus the rhythm, or the day the rhythm started when nobody was ever in touch, and only a life
@@ -579,6 +591,10 @@ class MonicaServer extends Server
         ChangeTemplateOfRecords::class,
         GetTemplateChange::class,
         SetContactFavourite::class,
+        MarkContactAsDeceased::class,
+        UpdateContactDeath::class,
+        RemoveContactDeceasedStatus::class,
+        ReactivateContactReminder::class,
         DeleteContact::class,
         DeleteContacts::class,
         GetContactListColumns::class,

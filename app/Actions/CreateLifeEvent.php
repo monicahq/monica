@@ -61,6 +61,7 @@ class CreateLifeEvent
         private readonly LifeEventSourceEnum $createdFrom = LifeEventSourceEnum::Contact,
         private readonly ?Group $group = null,
         private readonly ?bool $userWasThere = null,
+        private readonly DatePrecisionEnum $datePrecision = DatePrecisionEnum::Day,
     ) {}
 
     public function execute(): LifeEvent
@@ -168,7 +169,7 @@ class CreateLifeEvent
             'structure_version_id' => $this->version->id,
             'group_id' => $this->group?->id,
             'happened_on' => $this->happenedOn->toDateString(),
-            'date_precision' => DatePrecisionEnum::Day,
+            'date_precision' => $this->datePrecision,
             'title' => $this->title,
             'narrative' => $this->narrative,
             'location' => $this->location,

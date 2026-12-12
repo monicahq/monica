@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Enums\AccountImportOutcomeEnum;
+use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
@@ -35,6 +36,7 @@ class AccountImportResource extends JsonResource
                 'refusal' => $this->refusal,
                 'summary' => $this->summaryByKind(),
                 'already_imported_into' => $this->vaultsImportedIntoBefore(),
+                'contacts_already_held' => $this->contactsAlreadyHeldByVault(),
                 'progress' => [
                     'done' => $this->items_done,
                     'total' => $this->items_total,
@@ -69,6 +71,18 @@ class AccountImportResource extends JsonResource
         }
 
         return $rows;
+    }
+
+    /** @return list<array{vault: string, count: int}> */
+    private function contactsAlreadyHeldByVault(): array
+    {
+        $held = $this->contactsAlreadyHeld();
+        $uuids = Vault::query()->whereIn('id', array_column($held, 'vault_id'))->pluck('uuid', 'id');
+
+        return array_map(fn (array $row): array => [
+            'vault' => (string) $uuids->get($row['vault_id']),
+            'count' => $row['count'],
+        ], $held);
     }
 
     /** @return list<string> */
@@ -108,6 +122,10 @@ class AccountImportResource extends JsonResource
 
         foreach ($this->summary ?? [] as $kind => $counts) {
             if (in_array($kind, AccountImportItem::SUMMARY_KINDS_WRITTEN_AS_ITEMS, true)) {
+                continue;
+            }
+
+            if ($this->source_format === AccountImportSourceEnum::VCard && in_array($kind, ['contact_fields', 'addresses'], true)) {
                 continue;
             }
 

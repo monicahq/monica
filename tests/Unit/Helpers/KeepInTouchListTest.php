@@ -77,9 +77,10 @@ class KeepInTouchListTest extends TestCase
     }
 
     #[Test]
-    public function it_leaves_out_the_user_archived_partial_and_trashed_contacts(): void
+    public function it_leaves_out_the_user_archived_partial_deceased_and_trashed_contacts(): void
     {
         $this->rhythm(firstName: 'Michael', lastInTouch: null, attributes: ['is_me' => true]);
+        $this->rhythm(firstName: 'David', lastInTouch: null, attributes: ['is_deceased' => true]);
         $this->rhythm(firstName: 'Toby', lastInTouch: null, attributes: ['is_archived' => true]);
         $this->rhythm(firstName: 'Roy', lastInTouch: null, attributes: ['is_partial' => true]);
         $jan = $this->rhythm(firstName: 'Jan', lastInTouch: null);

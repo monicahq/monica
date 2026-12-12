@@ -62,6 +62,7 @@ An instance somebody runs on their own server has none of these limits.
 | What | Default | Who can change it |
 | --- | --- | --- |
 | When a sharing link stops working | In 7 days, in 30 days, in 3 months, or never | Fixed |
+| Visits of a sharing link | Kept for good | Administrator |
 
 ## Scripts, phones and assistants
 

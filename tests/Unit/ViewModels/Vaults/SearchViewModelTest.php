@@ -45,7 +45,7 @@ class SearchViewModelTest extends TestCase
         $this->useSearchEngine();
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-        $dwight = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight', 'last_name' => 'Schrute', 'is_archived' => true]);
+        $dwight = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight', 'last_name' => 'Schrute', 'is_archived' => true, 'is_deceased' => true]);
         $field = Field::factory()->create(['account_id' => $user->account_id, 'type' => FieldTypeEnum::Text, 'label' => 'Employer']);
         FieldValue::factory()->create(['valuable_type' => Contact::class, 'valuable_id' => $dwight->id, 'field_id' => $field->id, 'value_string' => 'Schrute Farms & Bed']);
         $this->waitForSearchEngine();
@@ -62,6 +62,7 @@ class SearchViewModelTest extends TestCase
         $this->assertFalse($row['isLifeEvent']);
         $this->assertSame(route('contacts.show', ['vault' => $vault, 'contact' => $dwight]), $row['url']);
         $this->assertTrue($row['isArchived']);
+        $this->assertTrue($row['isDeceased']);
         $this->assertNull($row['vault']);
         $this->assertSame('Employer', $row['matchedLabel']);
         $this->assertSame('Schrute <mark>Farms</mark> &amp; Bed', (string) $row['matchedExcerpt']);

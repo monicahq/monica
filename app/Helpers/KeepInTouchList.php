@@ -28,7 +28,7 @@ use Illuminate\Support\Collection;
  * most, and a thousand is still a single query and a sort.
  *
  * Who can be listed is the same rule `ContactPolicy::keepInTouch()` answers for one contact: not the
- * user's own contact, nobody archived, partial or in the trash. It is written as a query here because
+ * user's own contact, nobody archived, partial, deceased or in the trash. It is written as a query here because
  * a policy answers one record at a time.
  */
 class KeepInTouchList
@@ -40,18 +40,30 @@ class KeepInTouchList
     /** @return Collection<int, KeepInTouchSchedule> */
     public function schedules(?Vault $vault = null): Collection
     {
+        return $this->rhythms($vault)
+            ->with(['contact.vault', 'contact.avatar'])
+            ->get()
+            ->map(fn (ContactRhythm $rhythm): KeepInTouchSchedule => KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->user))
+            ->values();
+    }
+
+    public function hasRhythms(Vault $vault): bool
+    {
+        return $this->rhythms($vault)->exists();
+    }
+
+    /** @return Builder<ContactRhythm> */
+    private function rhythms(?Vault $vault): Builder
+    {
         return ContactRhythm::query()
             ->whereHas('contact', function (Builder $query) use ($vault): void {
                 $query->where('account_id', $this->user->account_id)
                     ->when($vault !== null, fn (Builder $query): Builder => $query->where('vault_id', $vault?->id))
                     ->where('is_me', false)
                     ->where('is_archived', false)
-                    ->where('is_partial', false);
-            })
-            ->with(['contact.vault', 'contact.avatar'])
-            ->get()
-            ->map(fn (ContactRhythm $rhythm): KeepInTouchSchedule => KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->user))
-            ->values();
+                    ->where('is_partial', false)
+                    ->where('is_deceased', false);
+            });
     }
 
     /**

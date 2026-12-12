@@ -69,6 +69,7 @@ class KeepInTouchBoard
                 ->where('account_id', $this->user->account_id)
                 ->where('vault_id', $this->vault->id)
                 ->where('is_me', false)
+                ->where('is_deceased', false)
                 ->listed()
                 ->matchingSearch($this->query)
                 ->with(['rhythm', 'avatar', 'vault'])

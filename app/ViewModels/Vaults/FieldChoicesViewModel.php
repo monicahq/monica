@@ -36,7 +36,7 @@ class FieldChoicesViewModel
      * The records of this vault a relation field could name, narrowed by what
      * was typed: somebody in the vault, or a record of the kind the field asks for.
      *
-     * @return list<array{uuid: string, name: string}>
+     * @return list<array{uuid: string, name: string, isDeceased?: bool}>
      */
     public function candidates(): array
     {
@@ -48,7 +48,7 @@ class FieldChoicesViewModel
                 ->orderBy('sort_key')
                 ->limit(self::CANDIDATE_LIMIT)
                 ->get()
-                ->map(fn (Contact $contact): array => ['uuid' => $contact->uuid, 'name' => $contact->name])
+                ->map(fn (Contact $contact): array => ['uuid' => $contact->uuid, 'name' => $contact->name, ...($contact->is_deceased ? ['isDeceased' => true] : [])])
                 ->values()
                 ->all();
         }

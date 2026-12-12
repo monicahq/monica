@@ -13,10 +13,15 @@ use App\Contracts\SourceFormatVisitor;
 use App\Enums\AccountImportOutcomeEnum;
 use App\Enums\AccountImportReasonEnum;
 use App\Enums\AccountImportSourceEnum;
+use App\Enums\LogSourceEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
+use App\Enums\ReminderSourceEnum;
+use App\Enums\UserActionEnum;
 use App\Exceptions\NotEnoughStorageLeft;
+use App\Helpers\DeathDate;
 use App\Helpers\FlagState;
+use App\Jobs\LogUserAction;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
 use App\Models\Contact;
@@ -122,6 +127,27 @@ class WriteAccountImportItem implements SourceFormatVisitor
     public function visitMonicaFour(): void
     {
         $this->writeAMonicaFourItem();
+    }
+
+    public function visitVCard(): void
+    {
+        $card = base64_decode((string) $this->payload('card'), true);
+
+        if ($card === false) {
+            $this->leaveOut(AccountImportReasonEnum::RefusedWhileWriting);
+
+            return;
+        }
+
+        $action = new ImportVCard(
+            user: $this->user,
+            vault: $this->vault(),
+            card: $card,
+            reachesSensitiveFields: true,
+        );
+
+        $this->record = $action->execute();
+        $this->written = ['values_kept_on_cards' => $action->valuesLeftOnTheCard()];
     }
 
     private function write(): void
@@ -269,6 +295,57 @@ class WriteAccountImportItem implements SourceFormatVisitor
         new ArchiveContact(user: $this->user, contact: $contact)->execute();
     }
 
+    private function markAsDeceased(): void
+    {
+        $contact = $this->contactOf($this->payload('contact'));
+
+        if (! $contact instanceof Contact) {
+            $this->leaveOut(AccountImportReasonEnum::ContactNotInTheFile);
+
+            return;
+        }
+
+        if ($contact->is_me) {
+            return;
+        }
+
+        $isDeceased = $this->payload('is_deceased', true) === true;
+        $date = new DeathDate(
+            day: is_numeric($this->payload('day')) ? (int) $this->payload('day') : null,
+            month: is_numeric($this->payload('month')) ? (int) $this->payload('month') : null,
+            year: is_numeric($this->payload('year')) ? (int) $this->payload('year') : null,
+        );
+
+        if (! $isDeceased || $date->refusal($contact->birthday, CarbonImmutable::today($this->user->timezone)) !== null) {
+            $date = new DeathDate(day: null, month: null, year: null);
+        }
+
+        $reminderId = $this->recordIdOf('reminder', $this->payload('remembrance_reminder'));
+        $reminder = $reminderId === null ? null : $contact->reminders()
+            ->whereKey($reminderId)
+            ->where('source', ReminderSourceEnum::Manual)
+            ->first();
+
+        $contact->update([
+            'is_deceased' => $isDeceased,
+            ...$date->columns(),
+            'remembrance_reminder_id' => $reminder?->id,
+        ]);
+
+        if ($isDeceased && $contact->wasChanged('is_deceased')) {
+            LogUserAction::dispatch(
+                account: $this->user->account,
+                user: $this->user,
+                action: UserActionEnum::ContactMarkedAsDeceased,
+                vault: $contact->vault,
+                parameters: ['name' => $contact->name],
+                loggable: $contact,
+                source: LogSourceEnum::Import,
+                sourceDetail: $this->import->uuid,
+            );
+        }
+    }
+
     private function putTheAvatar(Contact $contact, ?File $avatar): void
     {
         if (! $avatar instanceof File || $contact->avatar_file_id !== null) {
@@ -361,6 +438,11 @@ class WriteAccountImportItem implements SourceFormatVisitor
     private function keepTheCreationDate(?Model $record, mixed $createdAt): void
     {
         if (! $record instanceof Model || ! is_string($createdAt)) {
+            return;
+        }
+
+        // A day rating already uses the day rated for both the note and its row.
+        if ($this->item->kind === 'journal_entry' && $record instanceof FieldValueRow) {
             return;
         }
 

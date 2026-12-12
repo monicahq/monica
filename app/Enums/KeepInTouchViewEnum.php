@@ -15,15 +15,6 @@ enum KeepInTouchViewEnum: string
     case Upcoming = 'upcoming';
     case All = 'all';
 
-    public function routeName(): string
-    {
-        return match ($this) {
-            self::NeedsAttention => 'vaults.dashboard.keepInTouch',
-            self::Upcoming => 'vaults.dashboard.keepInTouch.upcoming',
-            self::All => 'vaults.dashboard.keepInTouch.all',
-        };
-    }
-
     /** @return list<string> */
     public static function values(): array
     {

@@ -22,6 +22,7 @@ import contactNameEditor from './contact-name-editor';
 import contactSelection from './contact-selection';
 import countryPicker from './country-picker';
 import dateWithoutYear from './date-without-year';
+import deceasedDialog from './deceased-dialog';
 import docsPageActions from './docs-page-actions';
 import fieldReminder from './field-reminder';
 import headerMenu from './header-menu';
@@ -44,6 +45,7 @@ import securityRows from './security-rows';
 import smartListBuilder from './smart-list-builder';
 import tagInput from './tag-input';
 import timezonePicker from './timezone-picker';
+import userDateInput from './user-date-input';
 
 window.Turbo = Turbo;
 
@@ -73,6 +75,7 @@ Alpine.data('contactSelection', contactSelection);
 Alpine.data('countryPicker', countryPicker);
 Alpine.data('contactListColumns', contactListColumns);
 Alpine.data('dateWithoutYear', dateWithoutYear);
+Alpine.data('deceasedDialog', deceasedDialog);
 Alpine.data('contactMarkdownCopy', contactMarkdownCopy);
 Alpine.data('contactRhythmDialog', contactRhythmDialog);
 Alpine.data('keepInTouchBoard', keepInTouchBoard);
@@ -247,4 +250,6 @@ Alpine.store('theme', {
 
 // Started at once rather than on turbo:load, which only fires once every image has loaded. Alpine
 // watches the document, so it also sets up the body a Turbo visit swaps in.
+userDateInput();
+
 Alpine.start();

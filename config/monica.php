@@ -284,6 +284,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Visits of a sharing link
+    |--------------------------------------------------------------------------
+    |
+    | Every opening of a sharing link is kept, with the address and the browser
+    | it came from. Set a positive whole number of days to have the daily prune
+    | remove visits older than that. The page of the link states the period.
+    | The opening count stays on the link. An empty, zero, or invalid value
+    | keeps every visit.
+    |
+    */
+
+    'share_link_visit_retention_in_days' => env('MONICA_SHARE_LINK_VISIT_RETENTION_IN_DAYS'),
+
+    /*
+    |--------------------------------------------------------------------------
     | MCP rate limit
     |--------------------------------------------------------------------------
     |

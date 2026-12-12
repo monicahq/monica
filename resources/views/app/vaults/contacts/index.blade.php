@@ -50,6 +50,9 @@
         <x-actions-menu.item :href="route('vaults.duplicates.index', $vault)" data-turbo="true">
           {{ __('Manage duplicates') }}
         </x-actions-menu.item>
+        <x-actions-menu.item :href="route('contacts.imports.new', $vault)" data-turbo="true">
+          {{ __('Import a vCard file') }}
+        </x-actions-menu.item>
       </x-actions-menu>
     </div>
   </header>
@@ -100,6 +103,9 @@
               @foreach ($viewModel->categoryIds() as $categoryId)
                 <input type="hidden" name="categories[]" value="{{ $categoryId }}" />
               @endforeach
+              @if ($viewModel->lifeState() !== null)
+                <input type="hidden" name="deceased" value="{{ $viewModel->lifeState() }}" />
+              @endif
               @foreach ($viewModel->templateFilterParameters() as $parameter => $value)
                 @if ($value !== null)
                   <input type="hidden" name="{{ $parameter }}" value="{{ $value }}" />
@@ -117,6 +123,12 @@
               />
             </form>
           </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="{{ __('Living or deceased') }}">
+          @foreach ($viewModel->lifeStates() as $state)
+            <x-chip :href="$state['url']" :selected="$state['isCurrent']" x-target.push="contacts">{{ $state['label'] }}</x-chip>
+          @endforeach
         </div>
 
         @if ($viewModel->templateChips() !== [])
@@ -142,6 +154,9 @@
             @endif
             @if ($viewModel->size() !== $viewModel->defaultSize())
               <input type="hidden" name="size" value="{{ $viewModel->size() }}" />
+            @endif
+            @if ($viewModel->lifeState() !== null)
+              <input type="hidden" name="deceased" value="{{ $viewModel->lifeState() }}" />
             @endif
             @foreach ($viewModel->templateFilterParameters() as $parameter => $value)
               @if ($value !== null)

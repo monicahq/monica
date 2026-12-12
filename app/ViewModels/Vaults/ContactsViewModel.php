@@ -54,6 +54,7 @@ class ContactsViewModel
         private readonly array $categoryIds = [],
         private readonly TemplateFilter $templateFilter = new TemplateFilter,
         private readonly ?array $categoryChange = null,
+        private readonly ?string $lifeState = null,
     ) {}
 
     public function size(): int|string
@@ -147,7 +148,7 @@ class ContactsViewModel
 
     /**
      * @param  list<list<string>>  $cells
-     * @return array{uuid: string, name: string, isFavourite: bool, isArchived: bool, showsStar: bool, avatarUrl: string|null, url: string, cells: list<array{values: list<string>, whenEmpty: string, moreLabel: string|null}>}
+     * @return array{uuid: string, name: string, isFavourite: bool, isArchived: bool, isDeceased: bool, showsStar: bool, avatarUrl: string|null, url: string, cells: list<array{values: list<string>, whenEmpty: string, moreLabel: string|null}>}
      */
     private function rowFor(Contact $contact, array $cells): array
     {
@@ -158,6 +159,7 @@ class ContactsViewModel
             'name' => $contact->name,
             'isFavourite' => $contact->is_favourite,
             'isArchived' => $contact->is_archived,
+            'isDeceased' => $contact->is_deceased,
             'showsStar' => $contact->is_favourite && ! $this->splitsFavourites(),
             'avatarUrl' => $contact->avatar === null
                 ? null
@@ -278,6 +280,7 @@ class ContactsViewModel
                 'direction' => ($isCurrent ? $otherWay : $firstWay)->value,
                 'size' => $this->sizeInUrl(),
                 'categories' => $this->categoryIds === [] ? null : $this->categoryIds,
+                'deceased' => $this->lifeState,
                 ...$this->templateFilter->parameters(),
             ]),
             'ariaSort' => $isCurrent ? $ariaSort : null,
@@ -431,6 +434,7 @@ class ContactsViewModel
             ->where('vault_id', $this->vault->id)
             ->inGrouping($this->grouping)
             ->matchingSearch($this->query)
+            ->inLifeState($this->lifeState)
             ->when($this->categoryIds !== [], fn (Builder $query): Builder => $query->holdingAnyCategory($this->categoryIds, true))
             ->when($this->templateFilter->isActive(), fn (Builder $query): Builder => $this->templateFilter->apply($query));
     }
@@ -534,7 +538,7 @@ class ContactsViewModel
 
     private function isNarrowed(): bool
     {
-        return $this->searchTerm() !== '' || $this->grouping !== ContactGroupingEnum::Everyone || $this->categoryIds !== [] || $this->templateFilter->isActive();
+        return $this->searchTerm() !== '' || $this->grouping !== ContactGroupingEnum::Everyone || $this->categoryIds !== [] || $this->templateFilter->isActive() || $this->lifeState !== null;
     }
 
     private function url(?ContactGroupingEnum $grouping = null): string
@@ -547,6 +551,7 @@ class ContactsViewModel
             'direction' => $this->direction->value,
             'size' => $this->sizeInUrl(),
             'categories' => $this->categoryIds === [] ? null : $this->categoryIds,
+            'deceased' => $this->lifeState,
             ...$this->templateFilter->parameters(),
         ]);
     }
@@ -569,9 +574,46 @@ class ContactsViewModel
                 'sort' => $this->sort->value,
                 'direction' => $this->direction->value,
                 'categories' => $this->categoryIds === [] ? null : $this->categoryIds,
+                'deceased' => $this->lifeState,
                 ...$chip['parameters'],
             ]),
         ], $this->templateFilter->chips());
+    }
+
+    public function lifeState(): ?string
+    {
+        return $this->lifeState;
+    }
+
+    /** @return list<array{label: string, url: string, isCurrent: bool}> */
+    public function lifeStates(): array
+    {
+        $states = [
+            [null, __('All')],
+            [Contact::LIVING, __('Living')],
+            [Contact::DECEASED, __('Deceased')],
+        ];
+        $rows = [];
+
+        foreach ($states as [$state, $label]) {
+            $rows[] = [
+                'label' => $label,
+                'url' => route('contacts.index', [
+                    'vault' => $this->vault,
+                    'filter' => $this->grouping->value,
+                    'query' => $this->query === '' ? null : $this->query,
+                    'sort' => $this->sort->value,
+                    'direction' => $this->direction->value,
+                    'size' => $this->sizeInUrl(),
+                    'categories' => $this->categoryIds === [] ? null : $this->categoryIds,
+                    'deceased' => $state,
+                    ...$this->templateFilter->parameters(),
+                ]),
+                'isCurrent' => $state === $this->lifeState,
+            ];
+        }
+
+        return $rows;
     }
 
     public function clearFiltersUrl(): string

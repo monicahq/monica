@@ -11,6 +11,7 @@ namespace App\ViewModels\Settings\Account\Transfer;
 
 use App\Enums\AccountImportOutcomeEnum;
 use App\Enums\AccountImportReasonEnum;
+use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Helpers\StorageSize;
 use App\Models\AccountImport;
@@ -45,8 +46,8 @@ class AccountImportViewModel
     public function breadcrumb(): array
     {
         return [
-            ['label' => __('Export and import'), 'url' => route('settings.accountImports.index')],
-            ['label' => __('Import')],
+            ['label' => __('Import'), 'url' => route('settings.accountImports.index')],
+            ['label' => $this->title()],
         ];
     }
 
@@ -147,6 +148,34 @@ class AccountImportViewModel
             ->unique()
             ->values()
             ->all();
+    }
+
+    public function isVCardFile(): bool
+    {
+        return $this->import->source_format === AccountImportSourceEnum::VCard;
+    }
+
+    /** @return list<array{vault_id: int, vault: string, count: int}> */
+    public function contactsAlreadyHeld(): array
+    {
+        $names = Vault::query()
+            ->where('account_id', $this->user->account_id)
+            ->pluck('name', 'id');
+
+        return array_map(fn (array $held): array => [
+            'vault_id' => $held['vault_id'],
+            'vault' => (string) $names->get($held['vault_id'], ''),
+            'count' => $held['count'],
+        ], $this->import->contactsAlreadyHeld());
+    }
+
+    public function boundVault(): ?string
+    {
+        if ($this->import->vault_id === null) {
+            return null;
+        }
+
+        return $this->import->vault->name ?? __('A vault since deleted');
     }
 
     public function holdsSeveralVaults(): bool
@@ -266,6 +295,10 @@ class AccountImportViewModel
                 continue;
             }
 
+            if ($this->isVCardFile() && in_array($kind, ['contact_fields', 'addresses'], true)) {
+                continue;
+            }
+
             $found = (int) ($counts['found'] ?? 0);
             $imported = min($found, $written[$kind] ?? 0);
 
@@ -288,7 +321,7 @@ class AccountImportViewModel
             ->get()
             ->map(fn (AccountImportItem $item): array => [
                 'kind' => $this->kindLabel($item->kind),
-                'name' => $this->nameIn($item->payload ?? []),
+                'name' => $this->isVCardFile() ? $this->cardLine($item) : $this->nameIn($item->payload ?? []),
                 'reason' => __(AccountImportReasonEnum::tryFrom((string) $item->reason)?->label() ?? ''),
             ])
             ->all();
@@ -334,6 +367,16 @@ class AccountImportViewModel
         }
 
         return __('This account has :left of storage left.', ['left' => StorageSize::readable(max(0, $limit - $this->user->account->storage_used_in_bytes))]);
+    }
+
+    private function cardLine(AccountImportItem $item): string
+    {
+        $number = $item->position % AccountImportItem::RANK_SPAN;
+        $name = mb_trim((string) $item->name);
+
+        return $name === ''
+            ? __('Card :number', ['number' => $number])
+            : __('Card :number: :name', ['number' => $number, 'name' => $name]);
     }
 
     /** @param array<string, mixed> $payload */
@@ -383,6 +426,7 @@ class AccountImportViewModel
             'modules' => __('Modules'),
             'reminder_rules' => __('Reminder rules'),
             'audit_logs' => __('History of changes'),
+            'values_kept_on_cards' => __('Values with no field, kept on the card'),
             default => $kind,
         };
     }

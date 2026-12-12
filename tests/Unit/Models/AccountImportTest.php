@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace Tests\Unit\Models;
 
 use App\Enums\AccountImportOutcomeEnum;
+use App\Enums\AccountImportSourceEnum;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
+use App\Models\Contact;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
@@ -20,6 +22,66 @@ use Tests\TestCase;
 class AccountImportTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_names_the_contacts_a_vault_already_holds_by_identifier_or_uuid(): void
+    {
+        $import = AccountImport::factory()->create(['source_format' => AccountImportSourceEnum::VCard]);
+        $vault = Vault::factory()->create(['account_id' => $import->account_id]);
+        Contact::factory()->create(['account_id' => $import->account_id, 'vault_id' => $vault->id, 'vcard_uid' => 'jim-0001']);
+        $other = Contact::factory()->create(['account_id' => $import->account_id, 'vault_id' => $vault->id]);
+        $this->cardItem($import, 'jim-0001');
+        $this->cardItem($import, $other->uuid);
+        $this->cardItem($import, 'unknown');
+        $this->cardItem($import, null);
+
+        $this->assertSame([['vault_id' => $vault->id, 'count' => 2]], $import->contactsAlreadyHeld());
+        $this->assertCount(2, $import->itemIdsAlreadyHeldIn($vault->id));
+    }
+
+    #[Test]
+    public function it_never_counts_a_contact_of_another_account_or_one_in_the_trash(): void
+    {
+        $import = AccountImport::factory()->create(['source_format' => AccountImportSourceEnum::VCard]);
+        $vault = Vault::factory()->create(['account_id' => $import->account_id]);
+        $strangers = Vault::factory()->create();
+        Contact::factory()->create(['account_id' => $strangers->account_id, 'vault_id' => $strangers->id, 'vcard_uid' => 'pam-0002']);
+        Contact::factory()->create(['account_id' => $import->account_id, 'vault_id' => $vault->id, 'vcard_uid' => 'dwight-0003', 'deleted_at' => now()]);
+        $this->cardItem($import, 'pam-0002');
+        $this->cardItem($import, 'dwight-0003');
+
+        $this->assertSame([], $import->contactsAlreadyHeld());
+    }
+
+    #[Test]
+    public function it_names_nobody_for_a_file_that_is_not_a_vcard_file(): void
+    {
+        $import = AccountImport::factory()->create(['source_format' => AccountImportSourceEnum::Monica]);
+        $vault = Vault::factory()->create(['account_id' => $import->account_id]);
+        Contact::factory()->create(['account_id' => $import->account_id, 'vault_id' => $vault->id, 'vcard_uid' => 'jim-0001']);
+        $this->cardItem($import, 'jim-0001');
+
+        $this->assertSame([], $import->contactsAlreadyHeld());
+    }
+
+    #[Test]
+    public function it_names_only_its_own_vault_once_it_has_one(): void
+    {
+        $import = AccountImport::factory()->create(['source_format' => AccountImportSourceEnum::VCard]);
+        $scranton = Vault::factory()->create(['account_id' => $import->account_id]);
+        $stamford = Vault::factory()->create(['account_id' => $import->account_id]);
+        Contact::factory()->create(['account_id' => $import->account_id, 'vault_id' => $scranton->id, 'vcard_uid' => 'jim-0001']);
+        Contact::factory()->create(['account_id' => $import->account_id, 'vault_id' => $stamford->id, 'vcard_uid' => 'jim-0001']);
+        $this->cardItem($import, 'jim-0001');
+        $import->update(['vault_id' => $scranton->id]);
+
+        $this->assertSame([['vault_id' => $scranton->id, 'count' => 1]], $import->contactsAlreadyHeld());
+    }
+
+    private function cardItem(AccountImport $import, ?string $sourceUuid): void
+    {
+        AccountImportItem::factory()->create(['account_import_id' => $import->id, 'account_id' => $import->account_id, 'kind' => 'contact', 'source_uuid' => $sourceUuid, 'outcome' => null]);
+    }
 
     #[Test]
     public function it_holds_several_vaults_when_the_file_has_two(): void

@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/styles.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/tokens/shape.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/tokens/motion.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/base.css">
+  <link rel="stylesheet" href="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/components.css">
+  <script src="_ds/monica-design-system-775829c6-137c-4315-9e1b-8644d7459794/_ds_bundle.js"></script>
+  <style>html,body{margin:0;background:var(--page);font-family:var(--font-sans);color:var(--ink)} *{box-sizing:border-box} ul,ol{list-style:none;margin:0;padding:0} p,h1,h2,h3,dl,dd{margin:0} a{color:var(--text-link)} a:hover{color:var(--text-link-hover)}</style>
+</helmet>
+
+<div style="display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;background:var(--page)">
+
+  <aside style="display:flex;flex-direction:column;gap:20px;border-right:1px solid var(--hairline);background:var(--card);padding:14px 12px">
+    <div style="display:flex;align-items:center;gap:10px;padding:4px 6px">
+      <img src="assets/logo.svg" alt="" width="28" height="28" style="display:block"><span class="mn-base" style="font-weight:600">Monica</span>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:2px">
+      <p class="mn-caption" style="padding:4px 8px 6px">This vault</p>
+      <a class="mn-nav-item"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="heart" size="{{ 16 }}" hint-size="16px,16px"></x-import>Dashboard</a>
+      <a class="mn-nav-item"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="reminder" size="{{ 16 }}" hint-size="16px,16px"></x-import>Reminders</a>
+      <a class="mn-nav-item"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="vault" size="{{ 16 }}" hint-size="16px,16px"></x-import>Vault settings</a>
+    </nav>
+    <nav style="display:flex;flex-direction:column;gap:2px">
+      <p class="mn-caption" style="padding:4px 8px 6px">People</p>
+      <a class="mn-nav-item"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="calendar-repeat" size="{{ 16 }}" hint-size="16px,16px"></x-import>Keep in touch</a>
+      <a class="mn-nav-item" aria-current="page"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="people" size="{{ 16 }}" hint-size="16px,16px"></x-import><span style="flex:1">People</span><span class="mn-xs mn-muted">27</span></a>
+      <a class="mn-nav-item"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="pet" size="{{ 16 }}" hint-size="16px,16px"></x-import>Animals</a>
+      <a class="mn-nav-item"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="family" size="{{ 16 }}" hint-size="16px,16px"></x-import>Groups</a>
+    </nav>
+  </aside>
+
+  <main style="min-width:0;display:flex;flex-direction:column">
+    <header class="mn-bar">
+      <nav class="mn-breadcrumb" style="display:flex;align-items:center;gap:8px">
+        <a>Personal</a>
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="chevron-right" size="{{ 14 }}" hint-size="14px,14px"></x-import>
+        <a>People</a>
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="chevron-right" size="{{ 14 }}" hint-size="14px,14px"></x-import>
+        <span class="mn-ink" style="font-weight:500">{{ crumb }}</span>
+      </nav>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:8px;width:280px;max-width:40%;height:36px;padding:0 12px;border:1px solid var(--hairline-strong);border-radius:6px;color:var(--placeholder)" class="mn-sm">
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="search" size="{{ 15 }}" hint-size="15px,15px"></x-import>Search
+      </div>
+    </header>
+
+    <!-- ============ MIKE ============ -->
+    <sc-if value="{{ onMike }}" hint-placeholder-val="{{ true }}">
+    <div style="width:100%;max-width:1200px;margin:0 auto;padding:28px 24px 64px;display:flex;flex-direction:column;gap:28px">
+
+      <header style="display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px">
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="Mike Hannigan" size="{{ 104 }}" hint-size="104px,104px"></x-import>
+        <div style="flex:1;min-width:260px;display:flex;flex-direction:column;gap:10px">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+            <h1 class="mn-page-title">Mike Hannigan</h1>
+            <sc-if value="{{ showKit }}" hint-placeholder-val="{{ true }}">
+              <span style="display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid var(--hairline);border-radius:6px" class="mn-sm">
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="calendar-repeat" size="{{ 15 }}" hint-size="15px,15px"></x-import>
+                <span style="font-weight:500">Keep in touch</span><span class="mn-muted">Every week</span>
+              </span>
+            </sc-if>
+          </div>
+          <sc-if value="{{ deceased }}">
+            <p class="mn-base mn-body" style="display:flex;flex-wrap:wrap;gap:6px">
+              <span class="mn-ink" style="font-weight:500">Deceased</span>
+              <sc-for list="{{ deceasedParts }}" as="part"><span class="mn-muted">·</span><span>{{ part }}</span></sc-for>
+            </p>
+          </sc-if>
+          <ul style="display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:4px">
+            <sc-for list="{{ meta }}" as="f" hint-placeholder-count="4">
+              <li class="mn-sm mn-body" style="display:flex;align-items:center;gap:7px">
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ f.icon }}" size="{{ 16 }}" style="color:var(--muted)" hint-size="16px,16px"></x-import>
+                {{ f.label }} <b class="mn-ink" style="font-weight:600">{{ f.value }}</b>
+              </li>
+            </sc-for>
+          </ul>
+        </div>
+        <div style="position:relative;display:flex;gap:10px">
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="primary" hint-size="130px,36px">Edit contact</x-import>
+          <button type="button" class="mn-btn mn-btn-secondary mn-focusable" style="width:36px;padding:0" aria-label="More actions" aria-expanded="{{ menuOpenStr }}" onClick="{{ toggleMenu }}">
+            <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="menu" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+          </button>
+          <sc-if value="{{ menuOpen }}">
+            <div style="position:fixed;inset:0;z-index:20" onClick="{{ closeMenu }}"></div>
+            <div class="mn-pop" role="menu" style="position:absolute;right:0;top:44px;z-index:21;width:240px;padding:5px">
+              <sc-for list="{{ menuItems }}" as="mi">
+                <button type="button" role="menuitem" class="mn-menu-item mn-focusable-inset" onClick="{{ mi.onClick }}">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ mi.icon }}" size="{{ 16 }}" style="color:var(--body)" hint-size="16px,16px"></x-import>{{ mi.label }}
+                </button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </header>
+
+      <x-import component-from-global-scope="MonicaDesignSystem_775829.Tabs" items="{{ tabItems }}" on-select="{{ selectTab }}" hint-size="100%,36px"></x-import>
+
+      <sc-if value="{{ tabOverview }}" hint-placeholder-val="{{ true }}">
+      <div style="display:grid;align-items:start;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))">
+        <div style="display:flex;flex-direction:column;gap:28px;min-width:0">
+          <sc-if value="{{ showKit }}" hint-placeholder-val="{{ true }}">
+            <div class="mn-panel" style="display:flex;align-items:center;gap:12px;padding:16px">
+              <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="calendar-repeat" size="{{ 16 }}" hint-size="16px,16px"></x-import>
+              <p class="mn-base"><b style="font-weight:600">It’s been a while</b> <span class="mn-muted">· Every week · next suggested 18/12</span></p>
+            </div>
+          </sc-if>
+          <section style="display:flex;flex-direction:column;gap:18px">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+              <h2 class="mn-section-title">Timeline</h2>
+              <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="secondary" size="small" hint-size="130px,32px">Add a life event</x-import>
+            </div>
+            <sc-for list="{{ timeline }}" as="yr" hint-placeholder-count="2">
+              <div style="display:flex;flex-direction:column;gap:14px">
+                <p style="display:flex;align-items:baseline;gap:10px;padding-left:44px"><b class="mn-card-title">{{ yr.year }}</b><span class="mn-xs mn-muted">{{ yr.countLabel }}</span></p>
+                <sc-for list="{{ yr.entries }}" as="e">
+                  <div style="display:grid;grid-template-columns:32px minmax(0,1fr);gap:12px">
+                    <span style="display:flex;width:32px;height:32px;align-items:center;justify-content:center;border-radius:999px;background:var(--card);border:1px solid var(--hairline);color:var(--body)">
+                      <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="{{ e.icon }}" size="{{ 15 }}" hint-size="15px,15px"></x-import>
+                    </span>
+                    <div style="padding-top:5px">
+                      <p class="mn-base"><b style="font-weight:600">{{ e.title }}</b> <span class="mn-sm mn-muted">· {{ e.date }}</span></p>
+                      <p class="mn-sm mn-body mn-pretty" style="margin-top:3px">{{ e.sub }}</p>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </sc-for>
+          </section>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:20px;min-width:0">
+          <section class="mn-panel">
+            <div class="mn-panel-header"><span class="mn-panel-mark"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="family" size="{{ 15 }}" hint-size="15px,15px"></x-import></span><h3 class="mn-card-title" style="flex:1">Immediate family</h3></div>
+            <div style="padding:12px 16px;border-bottom:1px solid var(--hairline)"><p class="mn-caption">Parents</p><p class="mn-sm mn-muted" style="margin-top:6px">No parents recorded</p></div>
+            <div style="padding:12px 16px"><p class="mn-caption">Current partner</p>
+              <a style="margin-top:10px;display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer" onClick="{{ goPhoebe }}">
+                <x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="Phoebe Buffay" size="{{ 32 }}" hint-size="32px,32px"></x-import>
+                <span class="mn-base mn-ink" style="font-weight:600;flex:1">Phoebe Buffay</span>
+                <span class="mn-sm mn-muted">Aged 59</span>
+              </a>
+            </div>
+          </section>
+
+          <section class="mn-panel">
+            <div class="mn-panel-header"><span class="mn-panel-mark"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="reminder" size="{{ 15 }}" hint-size="15px,15px"></x-import></span><h3 class="mn-card-title" style="flex:1">Reminders</h3>
+              <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="secondary" size="small" hint-size="60px,32px">Add</x-import>
+            </div>
+            <sc-for list="{{ reminderRows }}" as="r" hint-placeholder-count="3">
+              <div style="display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border-bottom:1px solid var(--hairline-soft)">
+                <div style="flex:1;min-width:0">
+                  <p class="mn-base" style="font-weight:600;color:{{ r.titleColor }}">{{ r.title }}</p>
+                  <p class="mn-sm mn-muted" style="margin-top:2px">{{ r.detail }}</p>
+                  <sc-if value="{{ r.suspended }}"><p class="mn-xs mn-muted mn-pretty" style="margin-top:4px">{{ r.reason }}</p></sc-if>
+                </div>
+                <sc-if value="{{ r.suspended }}">
+                  <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="secondary" size="small" on-click="{{ r.reactivate }}" hint-size="90px,32px">Reactivate</x-import>
+                </sc-if>
+                <sc-if value="{{ r.active }}"><x-import component-from-global-scope="MonicaDesignSystem_775829.Badge" tone="{{ r.badgeTone }}" hint-size="70px,22px">{{ r.kind }}</x-import></sc-if>
+              </div>
+            </sc-for>
+          </section>
+        </div>
+      </div>
+      </sc-if>
+
+      <sc-if value="{{ tabRelationships }}">
+        <section class="mn-panel">
+          <div class="mn-panel-header"><span class="mn-panel-mark"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="relationship" size="{{ 15 }}" hint-size="15px,15px"></x-import></span><h3 class="mn-card-title" style="flex:1">Family tree</h3></div>
+          <div style="padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:0;overflow-x:auto">
+            <sc-for list="{{ tree }}" as="gen">
+              <div style="display:flex;flex-direction:column;align-items:center">
+                <sc-if value="{{ gen.connector }}"><span style="display:block;width:1px;height:24px;background:var(--hairline-strong)"></span></sc-if>
+                <div style="display:flex;gap:40px;justify-content:center;flex-wrap:nowrap">
+                  <sc-for list="{{ gen.groups }}" as="grp">
+                    <div style="display:flex;align-items:center;gap:0;padding:0">
+                      <sc-for list="{{ grp.nodes }}" as="n">
+                        <sc-if value="{{ n.joiner }}"><span style="display:block;width:20px;height:1px;background:var(--hairline-strong)"></span></sc-if>
+                        <div style="width:168px;display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid {{ n.border }};border-radius:8px;background:var(--canvas)">
+                          <x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="{{ n.name }}" size="{{ 30 }}" hint-size="30px,30px"></x-import>
+                          <div style="min-width:0">
+                            <p class="mn-sm mn-ink" style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ n.name }}</p>
+                            <p class="mn-xs mn-muted">{{ n.years }}</p>
+                          </div>
+                        </div>
+                      </sc-for>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div class="mn-panel-footer mn-muted">Deceased people keep their place in the tree with their birth and death years. Nothing is removed or renamed.</div>
+        </section>
+        <section class="mn-panel">
+          <sc-for list="{{ relSentences }}" as="s">
+            <div class="mn-row"><x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="{{ s.name }}" size="{{ 32 }}" hint-size="32px,32px"></x-import>
+              <div style="flex:1"><p class="mn-row-title">{{ s.sentence }}</p><p class="mn-row-description">{{ s.meta }}</p></div>
+            </div>
+          </sc-for>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ tabOther }}">
+        <p class="mn-sm mn-muted">This tab is unchanged by the deceased state.</p>
+      </sc-if>
+    </div>
+    </sc-if>
+
+    <!-- ============ PHOEBE ============ -->
+    <sc-if value="{{ onPhoebe }}">
+    <div style="width:100%;max-width:1200px;margin:0 auto;padding:28px 24px 64px;display:flex;flex-direction:column;gap:28px">
+      <a class="mn-sm mn-muted" style="display:flex;width:fit-content;align-items:center;gap:7px;text-decoration:none;cursor:pointer" onClick="{{ goMike }}">
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="chevron-right" size="{{ 15 }}" style="transform:rotate(180deg)" hint-size="15px,15px"></x-import>Back to Mike Hannigan
+      </a>
+      <header style="display:flex;align-items:center;gap:22px">
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="Phoebe Buffay" size="{{ 88 }}" hint-size="88px,88px"></x-import>
+        <div><h1 class="mn-page-title">Phoebe Buffay</h1><p class="mn-sm mn-body" style="margin-top:8px">Category <b class="mn-ink" style="font-weight:600">Friend</b> · Birthday <b class="mn-ink" style="font-weight:600">16 February</b></p></div>
+      </header>
+      <section class="mn-panel" style="max-width:520px">
+        <div class="mn-panel-header"><span class="mn-panel-mark"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="family" size="{{ 15 }}" hint-size="15px,15px"></x-import></span><h3 class="mn-card-title">Immediate family</h3></div>
+        <div style="padding:12px 16px;border-bottom:1px solid var(--hairline)"><p class="mn-caption">Parents</p>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;gap:10px"><x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="Lily Buffay" size="{{ 32 }}" hint-size="32px,32px"></x-import><span class="mn-base" style="font-weight:600;flex:1">Lily Buffay</span><span class="mn-sm mn-muted">Deceased · 1945–1990</span></div>
+            <div style="display:flex;align-items:center;gap:10px"><x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="Frank Buffay" size="{{ 32 }}" hint-size="32px,32px"></x-import><span class="mn-base" style="font-weight:600;flex:1">Frank Buffay Sr.</span><span class="mn-sm mn-muted">Aged 72</span></div>
+          </div>
+        </div>
+        <div style="padding:12px 16px"><p class="mn-caption">{{ partnerLabel }}</p>
+          <a style="margin-top:10px;display:flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer" onClick="{{ goMike }}">
+            <x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="Mike Hannigan" size="{{ 32 }}" hint-size="32px,32px"></x-import>
+            <span class="mn-base mn-ink" style="font-weight:600;flex:1">Mike Hannigan</span>
+            <span class="mn-sm mn-muted">{{ mikeRelMeta }}</span>
+          </a>
+          <p class="mn-xs mn-muted mn-pretty" style="margin-top:10px">Mike is Phoebe’s husband.</p>
+        </div>
+      </section>
+    </div>
+    </sc-if>
+  </main>
+</div>
+
+<!-- ============ MODALS ============ -->
+<sc-if value="{{ modalOpen }}">
+<div style="position:fixed;inset:0;z-index:40;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:24px" onClick="{{ closeModal }}">
+  <div role="dialog" aria-modal="true" aria-labelledby="dlg-title" class="mn-pop" style="width:100%;max-width:640px;max-height:min(860px,calc(100vh - 48px));display:flex;flex-direction:column;overflow:hidden" onClick="{{ stop }}">
+    <div style="display:flex;align-items:flex-start;gap:12px;padding:18px 20px;border-bottom:1px solid var(--hairline)">
+      <div style="flex:1">
+        <h2 id="dlg-title" class="mn-card-title" style="font-size:17px">{{ modalTitle }}</h2>
+        <p class="mn-sm mn-muted mn-pretty" style="margin-top:4px">{{ modalSub }}</p>
+      </div>
+      <button type="button" class="mn-btn mn-btn-ghost mn-btn-small mn-focusable" style="width:32px;padding:0" aria-label="Close" onClick="{{ closeModal }}">
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="close" size="{{ 15 }}" hint-size="15px,15px"></x-import>
+      </button>
+    </div>
+    <sc-if value="{{ showStepper }}">
+      <ol style="display:flex;gap:4px;padding:12px 20px;border-bottom:1px solid var(--hairline);background:var(--card)">
+        <sc-for list="{{ steps }}" as="st">
+          <li style="flex:1;display:flex;flex-direction:column;gap:6px">
+            <span style="display:block;height:3px;border-radius:2px;background:{{ st.bar }}"></span>
+            <span class="mn-xs" style="color:{{ st.color }};font-weight:{{ st.weight }}">{{ st.label }}</span>
+          </li>
+        </sc-for>
+      </ol>
+    </sc-if>
+
+    <div style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:32px">
+
+      <sc-if value="{{ secDate }}">
+        <section style="display:flex;flex-direction:column;gap:12px">
+          <div><h3 class="mn-base" style="font-weight:600">Date of death</h3><p class="mn-sm mn-muted mn-pretty" style="margin-top:2px">Optional. Leave any part empty if you don’t know it.</p></div>
+          <div style="display:grid;grid-template-columns:96px minmax(0,1fr) 110px;gap:10px">
+            <label class="mn-field"><span class="mn-label">Day</span>
+              <select class="mn-control mn-select" value="{{ draftD }}" onChange="{{ onD }}"><sc-for list="{{ dayOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+            <label class="mn-field"><span class="mn-label">Month</span>
+              <select class="mn-control mn-select" value="{{ draftM }}" onChange="{{ onM }}"><sc-for list="{{ monthOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+            <label class="mn-field"><span class="mn-label">Year</span>
+              <input class="mn-control" inputmode="numeric" maxlength="4" placeholder="YYYY" value="{{ draftY }}" onChange="{{ onY }}" aria-invalid="{{ dateInvalid }}"></label>
+          </div>
+          <sc-if value="{{ dateError }}"><p class="mn-error">{{ dateError }}</p></sc-if>
+          <sc-if value="{{ datePreview }}"><p class="mn-sm mn-body">{{ datePreview }}</p></sc-if>
+          <sc-if value="{{ editRemembranceNote }}"><div class="mn-notice mn-notice-quiet mn-sm mn-body mn-pretty">{{ editRemembranceNote }}</div></sc-if>
+          <sc-if value="{{ isEdit }}"><p class="mn-xs mn-muted mn-pretty">A life event already on the timeline keeps its own date. Edit it from the timeline if it should change.</p></sc-if>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ secReminders }}">
+        <section style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;align-items:flex-end;gap:12px">
+            <div style="flex:1"><h3 class="mn-base" style="font-weight:600">Reminders</h3><p class="mn-sm mn-muted mn-pretty" style="margin-top:2px">Choose what happens to each reminder about Mike. Suspended reminders are kept and can be reactivated.</p></div>
+            <div style="display:flex;gap:4px">
+              <button type="button" class="mn-btn mn-btn-ghost mn-btn-small mn-focusable" onClick="{{ keepAll }}">Keep all</button>
+              <button type="button" class="mn-btn mn-btn-ghost mn-btn-small mn-focusable" onClick="{{ suspendAll }}">Suspend all</button>
+            </div>
+          </div>
+          <div style="border:1px solid var(--hairline);border-radius:8px;overflow:hidden">
+            <sc-for list="{{ decisionRows }}" as="d" hint-placeholder-count="3">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--hairline-soft)">
+                <div style="flex:1;min-width:220px">
+                  <p class="mn-base" style="display:flex;align-items:center;gap:8px;font-weight:600">{{ d.title }} <x-import component-from-global-scope="MonicaDesignSystem_775829.Badge" tone="neutral" hint-size="60px,22px">{{ d.kind }}</x-import></p>
+                  <p class="mn-sm mn-muted" style="margin-top:2px">{{ d.detail }}</p>
+                  <sc-if value="{{ d.hint }}"><p class="mn-xs mn-muted mn-pretty" style="margin-top:4px">{{ d.hint }}</p></sc-if>
+                </div>
+                <div role="group" aria-label="{{ d.groupLabel }}" style="display:flex;gap:6px">
+                  <button type="button" class="mn-chip mn-focusable" aria-pressed="{{ d.keepPressed }}" onClick="{{ d.keep }}">Keep</button>
+                  <button type="button" class="mn-chip mn-focusable" aria-pressed="{{ d.suspendPressed }}" onClick="{{ d.suspend }}">Suspend</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div class="mn-notice mn-notice-quiet" style="align-items:center">
+            <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="calendar-repeat" size="{{ 16 }}" style="color:var(--body)" hint-size="16px,16px"></x-import>
+            <p class="mn-sm mn-body mn-pretty">Keep in touch is paused. Mike’s “every week” setting is kept and comes back if you remove this status.</p>
+          </div>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ secLife }}">
+        <section style="display:flex;flex-direction:column;gap:12px">
+          <h3 class="mn-base" style="font-weight:600">Timeline</h3>
+          <label class="mn-checkbox" style="opacity:{{ leOpacity }}">
+            <input type="checkbox" class="mn-sr" checked="{{ draftLife }}" disabled="{{ leDisabled }}" onChange="{{ toggleLife }}">
+            <span class="mn-mark" style="width:16px;height:16px;border-radius:4px;margin-top:2px"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check" size="{{ 12 }}" stroke-width="{{ 2 }}" hint-size="12px,12px"></x-import></span>
+            <span><span class="mn-base mn-ink" style="display:block">Record the death as a life event</span><span class="mn-xs mn-muted mn-pretty" style="display:block;margin-top:2px">{{ leHelp }}</span></span>
+          </label>
+          <sc-if value="{{ draftLife }}">
+            <div style="margin-left:26px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:6px">
+                <button type="button" class="mn-chip mn-focusable" aria-pressed="{{ leNewPressed }}" onClick="{{ leNew }}">Create a new event</button>
+                <button type="button" class="mn-chip mn-focusable" aria-pressed="{{ leExistingPressed }}" onClick="{{ leExisting }}">Use an existing event</button>
+              </div>
+              <sc-if value="{{ leIsNew }}">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+                  <label class="mn-field"><span class="mn-label">Life event type</span>
+                    <select class="mn-control mn-select" value="{{ draftLeType }}" onChange="{{ onLeType }}"><sc-for list="{{ leTypes }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+                  <sc-if value="{{ leTypeIsCustom }}">
+                    <label class="mn-field"><span class="mn-label">New type name</span><input class="mn-control" value="{{ draftLeNew }}" onChange="{{ onLeNew }}" placeholder="Name the type"></label>
+                  </sc-if>
+                </div>
+              </sc-if>
+              <sc-if value="{{ leIsExisting }}">
+                <label class="mn-field"><span class="mn-label">Event</span>
+                  <select class="mn-control mn-select" value="{{ draftLeExisting }}" onChange="{{ onLeExisting }}"><sc-for list="{{ leExistingOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select>
+                  <span class="mn-help">The event stays as it is. No second event is created.</span></label>
+              </sc-if>
+            </div>
+          </sc-if>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ secRemembrance }}">
+        <section style="display:flex;flex-direction:column;gap:12px">
+          <h3 class="mn-base" style="font-weight:600">Remembrance</h3>
+          <label class="mn-checkbox" style="opacity:{{ remOpacity }}">
+            <input type="checkbox" class="mn-sr" checked="{{ draftRem }}" disabled="{{ remDisabled }}" onChange="{{ toggleRem }}">
+            <span class="mn-mark" style="width:16px;height:16px;border-radius:4px;margin-top:2px"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check" size="{{ 12 }}" stroke-width="{{ 2 }}" hint-size="12px,12px"></x-import></span>
+            <span><span class="mn-base mn-ink" style="display:block">{{ remLabel }}</span><span class="mn-xs mn-muted mn-pretty" style="display:block;margin-top:2px">{{ remHelp }}</span></span>
+          </label>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ secReview }}">
+        <section style="display:flex;flex-direction:column;gap:12px">
+          <h3 class="mn-base" style="font-weight:600">What will change</h3>
+          <dl style="border:1px solid var(--hairline);border-radius:8px;overflow:hidden">
+            <sc-for list="{{ review }}" as="rv">
+              <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:11px 14px;border-bottom:1px solid var(--hairline-soft)">
+                <dt class="mn-sm mn-muted">{{ rv.k }}</dt><dd class="mn-sm mn-ink mn-pretty">{{ rv.v }}</dd>
+              </div>
+            </sc-for>
+          </dl>
+        </section>
+      </sc-if>
+
+      <sc-if value="{{ secConfirm }}">
+        <div class="mn-notice mn-notice-quiet">
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="info" size="{{ 18 }}" style="color:var(--body)" hint-size="18px,18px"></x-import>
+          <p class="mn-sm mn-body mn-pretty">Mike’s information, relationships and history stay as they are. You can edit the date or remove this status at any time.</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ secRemove }}">
+        <section style="display:flex;flex-direction:column;gap:12px">
+          <div><h3 class="mn-base" style="font-weight:600">Reminders suspended when Mike was marked as deceased</h3><p class="mn-sm mn-muted mn-pretty" style="margin-top:2px">Reminders you suspended for another reason stay suspended.</p></div>
+          <sc-if value="{{ noRestorable }}"><p class="mn-sm mn-muted">None. Every reminder was kept.</p></sc-if>
+          <sc-for list="{{ restoreRows }}" as="rr">
+            <label class="mn-checkbox">
+              <input type="checkbox" class="mn-sr" checked="{{ rr.checked }}" onChange="{{ rr.toggle }}">
+              <span class="mn-mark" style="width:16px;height:16px;border-radius:4px;margin-top:2px"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check" size="{{ 12 }}" stroke-width="{{ 2 }}" hint-size="12px,12px"></x-import></span>
+              <span><span class="mn-base mn-ink" style="display:block">Reactivate “{{ rr.title }}”</span><span class="mn-xs mn-muted" style="display:block;margin-top:2px">{{ rr.detail }}</span></span>
+            </label>
+          </sc-for>
+        </section>
+        <sc-if value="{{ hasRemembrance }}">
+          <section style="display:flex;flex-direction:column;gap:12px">
+            <h3 class="mn-base" style="font-weight:600">Remembrance</h3>
+            <label class="mn-checkbox">
+              <input type="checkbox" class="mn-sr" checked="{{ draftSuspendRem }}" onChange="{{ toggleSuspendRem }}">
+              <span class="mn-mark" style="width:16px;height:16px;border-radius:4px;margin-top:2px"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check" size="{{ 12 }}" stroke-width="{{ 2 }}" hint-size="12px,12px"></x-import></span>
+              <span><span class="mn-base mn-ink" style="display:block">Suspend the reminder on the anniversary of Mike’s death</span><span class="mn-xs mn-muted" style="display:block;margin-top:2px">It stays in his reminders and can be reactivated.</span></span>
+            </label>
+          </section>
+        </sc-if>
+        <div class="mn-notice mn-notice-quiet">
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="info" size="{{ 18 }}" style="color:var(--body)" hint-size="18px,18px"></x-import>
+          <p class="mn-sm mn-body mn-pretty">{{ removeNote }}</p>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;padding:12px 20px;border-top:1px solid var(--hairline);background:var(--card)">
+      <span class="mn-xs mn-muted" style="flex:1">{{ footNote }}</span>
+      <sc-if value="{{ showBack }}"><button type="button" class="mn-btn mn-btn-secondary mn-focusable" onClick="{{ back }}">Back</button></sc-if>
+      <sc-if value="{{ showCancel }}"><button type="button" class="mn-btn mn-btn-secondary mn-focusable" onClick="{{ closeModal }}">Cancel</button></sc-if>
+      <button type="button" class="mn-btn mn-btn-primary mn-focusable" disabled="{{ primaryDisabled }}" onClick="{{ primary }}">{{ primaryLabel }}</button>
+    </div>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}">
+  <div class="mn-toast mn-toast-in" role="status" style="position:fixed;right:24px;bottom:24px;z-index:50;width:360px">
+    <span class="mn-toast-mark" style="background:var(--success-tint);color:var(--success)"><x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="check" size="{{ 16 }}" stroke-width="{{ 1.8 }}" hint-size="16px,16px"></x-import></span>
+    <div style="flex:1;padding-top:6px"><p class="mn-base" style="font-weight:600">{{ toast }}</p></div>
+    <span class="mn-toast-timer" style="background:var(--success)"></span>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;modalLayout&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;One page&quot;,&quot;Steps&quot;],&quot;default&quot;:&quot;One page&quot;,&quot;tsType&quot;:&quot;'One page' | 'Steps'&quot;,&quot;section&quot;:&quot;Mark as deceased modal&quot;},&quot;birthKnown&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Data&quot;}}">
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TODAY = 20261211;
+const BIRTH = { d: 12, m: 6, y: 1958 };
+const key = (y, m, d) => y * 10000 + m * 100 + d;
+const fmt = (dt) => {
+  if (!dt) return null;
+  const d = +dt.d || 0, m = +dt.m || 0, y = +dt.y || 0;
+  if (d && m && y) return `${d} ${MONTHS[m - 1]} ${y}`;
+  if (m && y) return `${MONTHS[m - 1]} ${y}`;
+  if (d && m) return `${d} ${MONTHS[m - 1]}, year unknown`;
+  if (y) return String(y);
+  return null;
+};
+const BASE_EVENTS = [
+  { id: 'coffee', k: 20261203, y: 2026, title: 'Coffee with Mike', date: '03/12', sub: 'With you', icon: 'people' },
+  { id: 'triplets', k: 20060420, y: 2006, title: 'The triplets come to play', date: '20/04', sub: 'The house in Westchester. Five children in one yard.', icon: 'family' },
+  { id: 'twins', k: 20050506, y: 2005, title: 'The twins’ first birthday', date: '06/05', sub: 'With Jack, Erica and you', icon: 'people' },
+];
+const INITIAL_REMINDERS = [
+  { id: 'bday', title: 'Mike’s birthday', detail: '12 June · every year', kind: 'Birthday', type: 'birthday', status: 'active' },
+  { id: 'boat', title: 'Ask Mike about the boat', detail: '9 January 2027 · once', kind: 'Manual', type: 'manual', status: 'active' },
+  { id: 'wedding', title: 'Wedding anniversary', detail: '14 February · every year · from “Wedding date”', kind: 'Custom date', type: 'custom', status: 'active' },
+  { id: 'ladder', title: 'Return the ladder', detail: 'Once', kind: 'Manual', type: 'manual', status: 'suspended', suspendedBy: 'user', reason: 'Suspended by you on 2 November 2026.' },
+];
+
+class Component extends DCLogic {
+  state = { view: 'mike', tab: 'overview', menu: false, modal: null, step: 0, deceased: false, death: null, reminders: INITIAL_REMINDERS, deathEvent: null, draft: null, toast: null };
+
+  componentDidMount() {
+    this._key = (e) => { if (e.key === 'Escape') this.setState({ modal: null, menu: false }); };
+    window.addEventListener('keydown', this._key);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._key); clearTimeout(this._t); }
+
+  birthKnown() { return this.props.birthKnown ?? true; }
+  layout() { return this.props.modalLayout ?? 'One page'; }
+  flash(msg) { clearTimeout(this._t); this.setState({ toast: msg }); this._t = setTimeout(() => this.setState({ toast: null }), 4500); }
+  setDraft(patch) { this.setState((s) => ({ draft: { ...s.draft, ...patch } })); }
+
+  validate(dt) {
+    const d = +dt.d || 0, m = +dt.m || 0, ys = (dt.y || '').trim(), y = +ys || 0;
+    if (ys && !/^\d{4}$/.test(ys)) return 'Enter the year with four digits.';
+    if (d && !m) return 'Choose a month to go with the day.';
+    if (d && m) { const dim = new Date(y || 2024, m, 0).getDate(); if (d > dim) return `${MONTHS[m - 1]} has ${dim} days.`; }
+    if (y) {
+      if (key(y, m || 1, d || 1) > TODAY) return 'The date of death cannot be in the future.';
+      if (this.birthKnown() && key(y, m || 12, d || 31) < key(BIRTH.y, BIRTH.m, BIRTH.d)) return 'The date of death cannot be before Mike’s birth on 12 June 1958.';
+    }
+    return null;
+  }
+  ageAt(dt) {
+    if (!this.birthKnown() || !dt) return null;
+    const d = +dt.d, m = +dt.m, y = +dt.y;
+    if (!d || !m || !y) return null;
+    return y - BIRTH.y - (m < BIRTH.m || (m === BIRTH.m && d < BIRTH.d) ? 1 : 0);
+  }
+
+  openMark = () => {
+    const decisions = {};
+    this.state.reminders.filter((r) => r.status === 'active').forEach((r) => { decisions[r.id] = r.type === 'birthday' ? 'suspend' : 'keep'; });
+    this.setState({ menu: false, modal: 'mark', step: 0, draft: { d: '', m: '', y: '', decisions, life: false, leMode: 'new', leType: 'Death', leNew: '', leExisting: 'coffee', rem: false } });
+  };
+  openEdit = () => { const dt = this.state.death || {}; this.setState({ menu: false, modal: 'edit', draft: { d: dt.d || '', m: dt.m || '', y: dt.y || '' } }); };
+  openRemove = () => {
+    const restore = {};
+    this.state.reminders.filter((r) => r.suspendedBy === 'death').forEach((r) => { restore[r.id] = true; });
+    this.setState({ menu: false, modal: 'remove', draft: { restore, suspendRem: true } });
+  };
+
+  applyMark() {
+    const dr = this.state.draft;
+    const dt = { d: dr.d, m: dr.m, y: dr.y.trim() };
+    const canLE = !!dt.y; const canRem = !!(dt.d && dt.m);
+    let reminders = this.state.reminders.map((r) => r.status === 'active' && dr.decisions[r.id] === 'suspend'
+      ? { ...r, status: 'suspended', suspendedBy: 'death', reason: 'Suspended when Mike was marked as deceased.' } : r);
+    if (dr.rem && canRem) reminders = [...reminders.filter((r) => r.id !== 'remembrance'), { id: 'remembrance', title: 'Anniversary of Mike’s death', kind: 'Remembrance', type: 'remembrance', status: 'active' }];
+    let deathEvent = this.state.deathEvent;
+    if (dr.life && canLE && dr.leMode === 'new') deathEvent = { type: dr.leType === '__new' ? (dr.leNew.trim() || 'Death') : dr.leType, date: { ...dt } };
+    this.setState({ deceased: true, death: dt, reminders, deathEvent, modal: null });
+    this.flash('Mike Hannigan is marked as deceased');
+  }
+  applyEdit() {
+    const dr = this.state.draft;
+    this.setState({ death: { d: dr.d, m: dr.m, y: dr.y.trim() }, modal: null });
+    this.flash('Death information updated');
+  }
+  applyRemove() {
+    const dr = this.state.draft;
+    const reminders = this.state.reminders.map((r) => {
+      if (r.suspendedBy === 'death' && dr.restore[r.id]) return { ...r, status: 'active', suspendedBy: null, reason: null };
+      if (r.type === 'remembrance' && r.status === 'active' && dr.suspendRem) return { ...r, status: 'suspended', suspendedBy: 'restore', reason: 'Suspended when the deceased status was removed.' };
+      return r;
+    });
+    this.setState({ deceased: false, death: null, reminders, modal: null });
+    this.flash('Mike Hannigan is no longer marked as deceased');
+  }
+
+  renderVals() {
+    const s = this.state, dr = s.draft || {};
+    const bk = this.birthKnown();
+    const steps = this.layout() === 'Steps';
+    const isMark = s.modal === 'mark', isEdit = s.modal === 'edit', isRemove = s.modal === 'remove';
+
+    // header
+    const death = s.death;
+    const age = this.ageAt(death);
+    const deathY = death && +death.y;
+    const deceasedParts = [];
+    if (s.deceased) {
+      if (bk && deathY) deceasedParts.push(`${BIRTH.y}–${deathY}`);
+      else if (fmt(death)) deceasedParts.push(`Died ${fmt(death)}`);
+      if (age !== null) deceasedParts.push(`Aged ${age}`);
+    }
+    const activeCount = s.reminders.filter((r) => r.status === 'active').length;
+    const remindersMeta = { icon: 'reminder', label: 'Reminders', value: activeCount ? `${activeCount} active` : 'none active' };
+    const meta = s.deceased
+      ? [{ icon: 'tag', label: 'Category', value: 'Friend' },
+         { icon: 'calendar', label: 'Born', value: bk ? '12 June 1958' : 'Not recorded' },
+         { icon: 'calendar', label: 'Died', value: fmt(death) || 'Date unknown' },
+         { icon: 'timeline', label: 'Last in touch', value: '1 week ago' }, remindersMeta]
+      : [{ icon: 'tag', label: 'Category', value: 'Friend' },
+         { icon: 'gift', label: 'Birthday', value: bk ? '12 June · in 6 months' : 'Not recorded' },
+         ...(bk ? [{ icon: 'profile', label: 'Age', value: '68' }] : []),
+         { icon: 'timeline', label: 'Last in touch', value: '1 week ago' }, remindersMeta];
+
+    // timeline
+    const events = [...BASE_EVENTS];
+    if (s.deathEvent) {
+      const dd = s.deathEvent.date, d = +dd.d || 0, m = +dd.m || 0, y = +dd.y;
+      events.push({ id: 'death', k: key(y, m || 1, d || 1), y, title: s.deathEvent.type, date: d && m ? `${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}` : (m ? MONTHS[m - 1] : 'Date in year unknown'), sub: 'Recorded when Mike was marked as deceased.', icon: 'calendar' });
+    }
+    events.sort((a, b) => b.k - a.k);
+    const timeline = [];
+    events.forEach((e) => { let g = timeline.find((t) => t.year === e.y); if (!g) { g = { year: e.y, entries: [] }; timeline.push(g); } g.entries.push(e); });
+    timeline.forEach((g) => { g.countLabel = g.entries.length === 1 ? '1 entry' : `${g.entries.length} entries`; });
+
+    // reminders panel
+    const remDetail = (r) => r.type === 'remembrance'
+      ? (death && death.d && death.m ? `${+death.d} ${MONTHS[death.m - 1]} · every year` : 'Needs a day and month to recur')
+      : r.detail;
+    const ordered = [...s.reminders].sort((a, b) => (a.status === 'active' ? 0 : 1) - (b.status === 'active' ? 0 : 1));
+    const reminderRows = ordered.map((r) => ({
+      title: r.title, detail: remDetail(r), kind: r.kind, badgeTone: r.type === 'remembrance' ? 'info' : 'neutral',
+      active: r.status === 'active', suspended: r.status !== 'active',
+      titleColor: r.status === 'active' ? 'var(--ink)' : 'var(--muted)', reason: r.reason,
+      reactivate: () => this.setState((st) => ({ reminders: st.reminders.map((x) => x.id === r.id ? { ...x, status: 'active', suspendedBy: null, reason: null } : x) })),
+    }));
+
+    // tree
+    const mikeYears = s.deceased ? (bk && deathY ? `Deceased · ${BIRTH.y}–${deathY}` : 'Deceased') : (bk ? `Born ${BIRTH.y}` : '');
+    const node = (name, years, joiner, dec) => ({ name, years, joiner, border: dec ? 'var(--hairline-strong)' : 'var(--hairline)' });
+    const tree = [
+      { connector: false, groups: [{ nodes: [node('Lily Buffay', 'Deceased · 1945–1990', false, true), node('Frank Buffay Sr.', 'Born 1954', true)] }] },
+      { connector: true, groups: [{ nodes: [node('Mike Hannigan', mikeYears, false, s.deceased), node('Phoebe Buffay', 'Born 1967', true)] }, { nodes: [node('Frank Buffay Jr.', 'Born 1975', false), node('Alice Knight', 'Born 1956', true)] }] },
+      { connector: true, groups: [{ nodes: [node('Frank Buffay III', 'Born 2004', false), node('Leslie Buffay', 'Born 2004', true), node('Chandler Buffay', 'Born 2004', true)] }] },
+    ];
+    const relSentences = [
+      { name: 'Phoebe Buffay', sentence: 'Phoebe Buffay is Mike’s wife.', meta: 'Certain · since 14 February 2004' },
+      { name: 'Frank Buffay Jr.', sentence: 'Frank Buffay Jr. is Mike’s brother-in-law.', meta: 'Deduced from Phoebe' },
+      { name: 'Lily Buffay', sentence: 'Lily Buffay is Mike’s mother-in-law.', meta: 'Deceased · 1945–1990 · deduced from Phoebe' },
+    ];
+
+    // modal draft
+    const dt = { d: dr.d || '', m: dr.m || '', y: dr.y || '' };
+    const dateError = (isMark || isEdit) ? this.validate(dt) : null;
+    const hasDM = !!(dt.d && dt.m), hasY = !!dt.y.trim();
+    const canLE = hasY && !dateError, canRem = hasDM && !dateError;
+    const datePreview = !dateError && (isMark || isEdit) ? (() => {
+      const f = fmt(dt); if (!f) return 'No date. Mike will be shown as “Deceased”.';
+      const a = this.ageAt(dt); return a !== null ? `${f} · aged ${a}` : f;
+    })() : null;
+    const decisions = dr.decisions || {};
+    const activeRems = s.reminders.filter((r) => r.status === 'active');
+    const decisionRows = activeRems.map((r) => ({
+      title: r.title, kind: r.kind, detail: remDetail(r), groupLabel: `What happens to ${r.title}`,
+      hint: r.type === 'birthday' ? 'Suspended by default. Keep it to be reminded of his birthday as a remembrance.' : null,
+      keepPressed: decisions[r.id] === 'keep' ? 'true' : 'false', suspendPressed: decisions[r.id] === 'suspend' ? 'true' : 'false',
+      keep: () => this.setDraft({ decisions: { ...decisions, [r.id]: 'keep' } }),
+      suspend: () => this.setDraft({ decisions: { ...decisions, [r.id]: 'suspend' } }),
+    }));
+    const setAll = (v) => { const n = {}; activeRems.forEach((r) => { n[r.id] = v; }); this.setDraft({ decisions: n }); };
+    const lifeOn = !!dr.life && canLE, remOn = !!dr.rem && canRem;
+    const kept = activeRems.filter((r) => decisions[r.id] === 'keep').length;
+    const susp = activeRems.length - kept;
+    const leTypeName = dr.leType === '__new' ? (dr.leNew || 'New type') : dr.leType;
+    const review = [
+      { k: 'Date of death', v: fmt(dt) || 'Unknown' },
+      { k: 'Reminders', v: `${kept} kept, ${susp} suspended` },
+      { k: 'Keep in touch', v: 'Paused. The setting is kept.' },
+      { k: 'Life event', v: lifeOn ? (dr.leMode === 'new' ? `A new “${leTypeName}” event` : 'Linked to an existing event') : 'None' },
+      { k: 'Remembrance', v: remOn ? `Every year on ${+dt.d} ${MONTHS[dt.m - 1]}` : 'None' },
+    ];
+
+    const STEP_LABELS = ['Date', 'Reminders', 'Timeline', 'Review'];
+    const step = s.step;
+    const markSec = (i) => isMark && (!steps || step === i);
+    const lastStep = !steps || step === 3;
+
+    const remState = s.reminders.find((r) => r.type === 'remembrance' && r.status === 'active');
+    const editRemembranceNote = isEdit && remState
+      ? (canRem ? `The anniversary reminder will move to ${+dt.d} ${MONTHS[dt.m - 1]}.` : 'The anniversary reminder needs a day and month. Without them it will not recur.')
+      : null;
+
+    const restoreRows = s.reminders.filter((r) => r.suspendedBy === 'death').map((r) => ({
+      title: r.title, detail: remDetail(r), checked: !!(dr.restore && dr.restore[r.id]),
+      toggle: () => this.setDraft({ restore: { ...dr.restore, [r.id]: !(dr.restore && dr.restore[r.id]) } }),
+    }));
+
+    let modalTitle = '', modalSub = '', primaryLabel = '', primary = () => {}, footNote = '';
+    if (isMark) {
+      modalTitle = 'Mark Mike Hannigan as deceased';
+      modalSub = 'Nothing about Mike is deleted. You decide what happens to his reminders.';
+      if (steps && step < 3) { primaryLabel = 'Continue'; primary = () => this.setState({ step: step + 1 }); }
+      else { primaryLabel = 'Mark as deceased'; primary = () => this.applyMark(); }
+      footNote = steps ? `Step ${step + 1} of 4` : 'All changes are applied together.';
+    } else if (isEdit) {
+      modalTitle = 'Edit death information'; modalSub = 'Change or clear the date of Mike’s death.';
+      primaryLabel = 'Save changes'; primary = () => this.applyEdit();
+    } else if (isRemove) {
+      modalTitle = 'Remove deceased status?'; modalSub = 'Mike will be shown as living again. Keep in touch comes back with its previous setting.';
+      primaryLabel = 'Remove deceased status'; primary = () => this.applyRemove();
+    }
+
+    return {
+      onMike: s.view === 'mike', onPhoebe: s.view === 'phoebe',
+      crumb: s.view === 'mike' ? 'Mike Hannigan' : 'Phoebe Buffay',
+      goPhoebe: () => this.setState({ view: 'phoebe' }), goMike: () => this.setState({ view: 'mike' }),
+      deceased: s.deceased, showKit: !s.deceased, deceasedParts, meta,
+      menuOpen: s.menu, menuOpenStr: s.menu ? 'true' : 'false',
+      toggleMenu: () => this.setState({ menu: !s.menu }), closeMenu: () => this.setState({ menu: false }),
+      menuItems: s.deceased
+        ? [{ label: 'Edit death information', icon: 'calendar', onClick: this.openEdit }, { label: 'Remove deceased status', icon: 'close', onClick: this.openRemove }]
+        : [{ label: 'Mark as deceased', icon: 'calendar', onClick: this.openMark }],
+      tabItems: [
+        { key: 'overview', label: 'Overview', icon: 'people', selected: s.tab === 'overview' },
+        { key: 'general', label: 'General', count: 4, selected: s.tab === 'general' },
+        { key: 'connect', label: 'Ways to connect', count: 4, selected: s.tab === 'connect' },
+        { key: 'relationships', label: 'Relationships', icon: 'relationship', count: 7, selected: s.tab === 'relationships' },
+      ],
+      selectTab: (k) => this.setState({ tab: k }),
+      tabOverview: s.tab === 'overview', tabRelationships: s.tab === 'relationships', tabOther: s.tab === 'general' || s.tab === 'connect',
+      timeline, reminderRows, tree, relSentences,
+      partnerLabel: s.deceased ? 'Partner' : 'Current partner',
+      mikeRelMeta: s.deceased ? ['Deceased', ...deceasedParts].join(' · ') : (bk ? 'Aged 68' : ''),
+
+      modalOpen: !!s.modal, closeModal: () => this.setState({ modal: null }), stop: (e) => e.stopPropagation(),
+      modalTitle, modalSub, primaryLabel, primary, footNote,
+      primaryDisabled: !!dateError || (isMark && steps && step === 2 && dr.life && dr.leType === '__new' && !dr.leNew.trim()),
+      showStepper: isMark && steps,
+      steps: STEP_LABELS.map((l, i) => ({ label: l, bar: i <= step ? 'var(--primary)' : 'var(--hairline)', color: i === step ? 'var(--ink)' : 'var(--muted)', weight: i === step ? 600 : 400 })),
+      showBack: isMark && steps && step > 0, back: () => this.setState({ step: step - 1 }),
+      showCancel: !(isMark && steps && step > 0),
+      isEdit, editRemembranceNote,
+      secDate: markSec(0) || isEdit, secReminders: markSec(1) && activeRems.length > 0, secLife: markSec(2), secRemembrance: markSec(2),
+      secReview: isMark && steps && step === 3, secConfirm: isMark && lastStep, secRemove: isRemove,
+      draftD: dt.d, draftM: dt.m, draftY: dt.y,
+      onD: (e) => this.setDraft({ d: e.target.value }), onM: (e) => this.setDraft({ m: e.target.value }), onY: (e) => this.setDraft({ y: e.target.value.replace(/[^0-9]/g, '') }),
+      dayOpts: [{ v: '', l: '—' }, ...Array.from({ length: 31 }, (_, i) => ({ v: String(i + 1), l: String(i + 1) }))],
+      monthOpts: [{ v: '', l: 'Unknown' }, ...MONTHS.map((m, i) => ({ v: String(i + 1), l: m }))],
+      dateError, dateInvalid: dateError ? 'true' : 'false', datePreview,
+      decisionRows, keepAll: () => setAll('keep'), suspendAll: () => setAll('suspend'),
+      draftLife: lifeOn, leDisabled: !canLE, leOpacity: canLE ? 1 : 0.6, toggleLife: () => this.setDraft({ life: !dr.life }),
+      leHelp: canLE ? 'Optional. Uses the date of death. Last in touch is not changed.' : 'Needs at least the year of death, like any life event.',
+      leIsNew: dr.leMode === 'new', leIsExisting: dr.leMode === 'existing',
+      leNewPressed: dr.leMode === 'new' ? 'true' : 'false', leExistingPressed: dr.leMode === 'existing' ? 'true' : 'false',
+      leNew: () => this.setDraft({ leMode: 'new' }), leExisting: () => this.setDraft({ leMode: 'existing' }),
+      draftLeType: dr.leType, onLeType: (e) => this.setDraft({ leType: e.target.value }),
+      leTypes: [{ v: 'Death', l: 'Death' }, { v: 'Funeral', l: 'Funeral' }, { v: 'Memorial', l: 'Memorial' }, { v: '__new', l: 'Create a new type…' }],
+      leTypeIsCustom: dr.leType === '__new', draftLeNew: dr.leNew || '', onLeNew: (e) => this.setDraft({ leNew: e.target.value }),
+      draftLeExisting: dr.leExisting, onLeExisting: (e) => this.setDraft({ leExisting: e.target.value }),
+      leExistingOpts: BASE_EVENTS.map((e) => ({ v: e.id, l: `${e.title} · ${e.date}/${e.y}` })),
+      draftRem: remOn, remDisabled: !canRem, remOpacity: canRem ? 1 : 0.6, toggleRem: () => this.setDraft({ rem: !dr.rem }),
+      remLabel: canRem ? `Remind me every year on ${+dt.d} ${MONTHS[dt.m - 1]}` : 'Remind me every year on the anniversary',
+      remHelp: canRem ? 'A reminder on the anniversary of Mike’s death.' : 'Available once you know the day and month.',
+      review,
+      restoreRows, noRestorable: restoreRows.length === 0,
+      hasRemembrance: !!remState, draftSuspendRem: !!dr.suspendRem, toggleSuspendRem: () => this.setDraft({ suspendRem: !dr.suspendRem }),
+      removeNote: s.deathEvent ? `The “${s.deathEvent.type}” life event stays on the timeline. Delete it there if it was recorded by mistake.` : 'Life events, relationships and history are not changed.',
+      toast: s.toast,
+    };
+  }
+}
+</script>
+</body>
+</html>

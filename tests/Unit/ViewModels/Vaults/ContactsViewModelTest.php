@@ -607,6 +607,28 @@ class ContactsViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_narrows_the_list_to_the_living_or_the_deceased_and_keeps_the_choice_on_every_link(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $jim = $this->contact($vault, 'Jim', 'Halpert');
+        $david = $this->contact($vault, 'David', 'Wallace', ['is_deceased' => true]);
+
+        $everybody = new ContactsViewModel(user: $user, vault: $vault);
+        $deceased = new ContactsViewModel(user: $user, vault: $vault, lifeState: Contact::DECEASED);
+        $living = new ContactsViewModel(user: $user, vault: $vault, lifeState: Contact::LIVING);
+
+        $this->assertEqualsCanonicalizing([$jim->id, $david->id], $everybody->contacts()->pluck('id')->all());
+        $this->assertSame([$david->id], $deceased->contacts()->pluck('id')->all());
+        $this->assertSame([$jim->id], $living->contacts()->pluck('id')->all());
+        $this->assertTrue(collect($deceased->groups())->flatMap(fn (array $group): array => $group['people'])->sole()['isDeceased']);
+        $this->assertSame([false, false, true], array_column($deceased->lifeStates(), 'isCurrent'));
+        $this->assertStringContainsString('deceased=deceased', collect($deceased->filters())->firstWhere('key', 'all')['url']);
+        $this->assertStringContainsString('deceased=deceased', (string) $deceased->headings()[0]['url']);
+        $this->assertStringNotContainsString('deceased=', $deceased->lifeStates()[0]['url']);
+    }
+
+    #[Test]
     public function it_offers_the_active_categories_in_the_order_of_the_list(): void
     {
         $user = User::factory()->create();

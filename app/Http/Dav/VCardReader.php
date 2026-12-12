@@ -81,6 +81,16 @@ class VCardReader
         return null;
     }
 
+    public function valuesWithNoField(): int
+    {
+        $understood = ['VERSION', 'PRODID', 'UID', 'REV', 'N', 'FN', 'NICKNAME', 'PHOTO', 'CATEGORIES', 'EMAIL', 'TEL', 'URL', 'ADR', 'BDAY', 'X-ABDATE', 'X-ABLABEL'];
+
+        return count(array_filter(
+            $this->card->children(),
+            fn (mixed $child): bool => $child instanceof Property && ! in_array(mb_strtoupper($child->name), $understood, true),
+        ));
+    }
+
     public function photo(): ?string
     {
         $photo = $this->first('PHOTO');

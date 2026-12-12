@@ -19,6 +19,7 @@ use App\Actions\CreateVault;
 use App\Actions\PublishStructureVersion;
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
+use App\Actions\ReadVCardFile;
 use App\Actions\RemoveSectionFromStructureVersion;
 use App\Actions\SetFieldValue;
 use App\Actions\StartAccountImport;
@@ -29,6 +30,7 @@ use App\Enums\AccountImportReasonEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultTemplateEnum;
+use App\Enums\FieldTypeEnum;
 use App\Enums\LogSourceEnum;
 use App\Enums\RelationshipTypeEnum;
 use App\Enums\ReminderCadenceEnum;
@@ -46,6 +48,7 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\LifeEvent;
 use App\Models\Log;
@@ -70,6 +73,7 @@ use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
 use Mockery;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
 class WriteAccountImportItemTest extends TestCase
@@ -474,6 +478,131 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_when_each_note_was_created_in_a_monica_4_file(): void
+    {
+        $import = $this->started();
+        $this->writeEveryItem($import);
+
+        $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'Hosts the Dundies every year.')->sole();
+
+        $this->assertSame('2019-01-02', $note->created_at->format('Y-m-d'));
+        $this->assertSame('2019-01-02', $note->updated_at->format('Y-m-d'));
+        $row = FieldValueRow::query()->findOrFail($note->field_value_row_id);
+        $this->assertSame('2019-01-02', $row->created_at->format('Y-m-d'));
+        $this->assertSame('2019-01-02', $row->updated_at->format('Y-m-d'));
+
+        $mug = FieldValue::query()->where('field_key', 'note')->where('value_text', "World's best boss mug on the desk.")->sole();
+
+        $this->assertSame('2018-01-02', $mug->created_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_when_a_note_made_from_a_gift_was_created_in_a_monica_4_file(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['gifts'] ?? []));
+        $payload = $item->payload;
+        $payload['gifts'][0]['created_at'] = '2011-05-06T09:00:00Z';
+        $payload['gifts'][0]['updated_at'] = '2012-07-08T09:00:00Z';
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Gift: Oven mitt%')->firstOrFail();
+
+        $this->assertSame('2011-05-06', $note->created_at->format('Y-m-d'));
+        $this->assertSame('2012-07-08', $note->updated_at->format('Y-m-d'));
+        $row = FieldValueRow::query()->findOrFail($note->field_value_row_id);
+        $this->assertSame('2011-05-06', $row->created_at->format('Y-m-d'));
+        $this->assertSame('2012-07-08', $row->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_when_notes_made_from_a_debt_and_a_task_were_created_in_a_monica_4_file(): void
+    {
+        $import = $this->started();
+        $this->writeEveryItem($import);
+
+        $debt = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Debt: You owe 20.00 USD%')->sole();
+        $this->assertSame('2019-03-23', $debt->created_at->format('Y-m-d'));
+
+        $task = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Task: Plan the fun run%')->sole();
+        $this->assertSame('2019-09-06', $task->created_at->format('Y-m-d'));
+        $this->assertSame('2019-09-06', $task->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_when_a_note_made_from_contact_information_or_an_address_was_created_in_a_monica_4_file(): void
+    {
+        Field::query()->where('account_id', $this->michael->account_id)->where('key', 'email')->update(['key' => 'email_elsewhere']);
+        Field::query()->where('account_id', $this->michael->account_id)->where('key', 'address')->update(['key' => 'address_elsewhere']);
+
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['contact_fields'] ?? []) && ! empty($candidate->payload['addresses'] ?? []));
+        $payload = $item->payload;
+        $payload['contact_fields'][0]['created_at'] = '2013-04-05T09:00:00Z';
+        $payload['contact_fields'][0]['updated_at'] = '2014-06-07T09:00:00Z';
+        $payload['addresses'][0]['created_at'] = '2015-08-09T09:00:00Z';
+        $payload['addresses'][0]['updated_at'] = null;
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $email = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', '%michael@dundermifflin.test')->sole();
+        $this->assertSame('2013-04-05', $email->created_at->format('Y-m-d'));
+        $this->assertSame('2014-06-07', $email->updated_at->format('Y-m-d'));
+        $this->assertSame('2014-06-07', FieldValueRow::query()->findOrFail($email->field_value_row_id)->updated_at->format('Y-m-d'));
+
+        $address = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', '126 Kellum Court%')->sole();
+        $this->assertSame('2015-08-09', $address->created_at->format('Y-m-d'));
+        $this->assertSame('2015-08-09', $address->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_dates_a_day_rating_by_the_day_rated_even_when_written_later(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'journal_entry')->get()
+            ->firstOrFail(fn (AccountImportItem $entry): bool => $entry->payload['type'] === 'day');
+        $item->update(['payload' => [
+            ...$item->payload,
+            'date' => '2021-05-02T12:00:00Z',
+            'created_at' => '2021-05-04T12:00:00Z',
+        ]]);
+
+        $this->writeEveryItem($import);
+
+        $row = FieldValueRow::query()->findOrFail($item->refresh()->record_id);
+        $note = $row->values()->where('field_key', 'note')->sole();
+        $this->assertSame('2021-05-02', $row->created_at->toDateString());
+        $this->assertSame('2021-05-02', $note->created_at->toDateString());
+    }
+
+    #[Test]
+    public function it_dates_a_note_with_no_date_in_the_file_at_the_import(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['notes'] ?? []));
+        $payload = $item->payload;
+        $payload['notes'][0]['created_at'] = null;
+        $payload['notes'][0]['updated_at'] = null;
+        $payload['notes'][0]['body'] = 'Undated in the file.';
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'Undated in the file.')->sole();
+        $this->assertTrue($note->created_at->isToday());
+        $this->assertTrue($note->updated_at->isToday());
+    }
+
+    #[Test]
     public function it_keeps_a_life_event_as_vague_as_the_file_has_it(): void
     {
         $import = $this->started();
@@ -614,6 +743,60 @@ class WriteAccountImportItemTest extends TestCase
             ->firstOrFail();
 
         new SetFieldValue(user: $this->michael, valuable: $contact, field: $birthday, value: $date)->execute();
+    }
+
+    #[Test]
+    public function it_writes_a_vcard_file_as_new_contacts_with_their_cards_and_without_their_identifiers(): void
+    {
+        $import = $this->importedCards('vcard-many.vcf');
+        $pam = Contact::query()->where('vault_id', $import->vault_id)->where('first_name', 'Pam')->sole();
+        $dwight = Contact::query()->where('vault_id', $import->vault_id)->where('first_name', 'Dwight')->sole();
+
+        $this->assertSame(AccountImportStatusEnum::Completed, $import->status);
+        $this->assertSame(6, Contact::query()->where('vault_id', $import->vault_id)->where('is_me', false)->count());
+        $this->assertNotSame('pam-beesly-0002', $pam->uuid);
+        $this->assertSame('pam-beesly-0002', $pam->vcard_uid);
+        $this->assertStringNotContainsString('pam-beesly-0002', (string) $pam->vcard);
+        $this->assertStringContainsString('Pam Beesly', (string) $pam->vcard);
+        $this->assertNull($pam->dav_uri);
+        $this->assertNotNull($pam->avatar);
+        $this->assertNull($dwight->avatar);
+        $this->assertSame(1, (int) $this->writtenKept($import, $dwight));
+    }
+
+    #[Test]
+    public function it_writes_a_sensitive_value_of_a_card(): void
+    {
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id]);
+        $vault = Vault::factory()->create(['account_id' => $this->michael->account_id]);
+        Structure::asTheDefaultOf($this->michael, $vault, [['type' => FieldTypeEnum::Phone, 'label' => 'Phone', 'is_sensitive' => true]]);
+        Storage::disk('local')->put($import->path, (string) file_get_contents(base_path('tests/Fixtures/Imports/vcard-one.vcf')));
+        new ReadVCardFile(import: $import)->execute();
+        $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
+
+        new StartAccountImport(user: $this->michael, import: $import, vault: $vault)->execute();
+
+        $jim = Contact::query()->where('vault_id', $vault->id)->sole();
+
+        $this->assertDatabaseHas('field_values', ['valuable_id' => $jim->id, 'value_string' => '+1 570 555 0101']);
+    }
+
+    private function importedCards(string $fixture): AccountImport
+    {
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id]);
+        Storage::disk('local')->put($import->path, (string) file_get_contents(base_path("tests/Fixtures/Imports/{$fixture}")));
+
+        new ReadVCardFile(import: $import)->execute();
+        $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
+
+        new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin')->execute();
+
+        return $import->refresh();
+    }
+
+    private function writtenKept(AccountImport $import, Contact $contact): int
+    {
+        return (int) ($import->items()->where('record_id', $contact->id)->sole()->payload['written']['values_kept_on_cards'] ?? 0);
     }
 
     private function addAnEmail(Contact $contact, string $email): void

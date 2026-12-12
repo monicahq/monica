@@ -10,29 +10,24 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Enums\ContactGroupingEnum;
+use App\Enums\DashboardSectionEnum;
 use App\Enums\DateFormatEnum;
-use App\Enums\KeepInTouchViewEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\LocaleCollation;
 use App\Models\Contact;
-use App\Models\LifeEvent;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
-use Illuminate\Support\Collection;
 
+/** @phpstan-type DashboardSection array{key: string, label: string, people: list<array{name: string, avatarUrl: string|null, url: string|null, line: string|null, isUrgent: bool}>, emptyLine: string, viewAllUrl: string|null, isExpanded: bool, toggleUrl: string, isWarning: bool} */
 class VaultDashboardViewModel
 {
-    private const int FAVOURITES_SHOWN = 10;
-
-    private const int RECENTLY_VIEWED_SHOWN = 5;
+    private const int PEOPLE_SHOWN = 5;
 
     private ?VaultDashboardAttention $attention = null;
 
     private ?VaultDashboardKeepInTouch $keepInTouch = null;
-
-    /** @var Collection<int, Contact>|null */
-    private ?Collection $favouriteContacts = null;
 
     public function __construct(
         private readonly User $user,
@@ -43,15 +38,7 @@ class VaultDashboardViewModel
         private readonly ?string $timelineContact = null,
         private readonly ?string $timelineType = null,
         private readonly int $timelinePage = 1,
-        private readonly string $currentView = 'timeline',
-        private readonly KeepInTouchViewEnum $keepInTouchView = KeepInTouchViewEnum::NeedsAttention,
-        private readonly int|string $keepInTouchSize = VaultKeepInTouchViewModel::PER_PAGE,
     ) {}
-
-    public function currentView(): string
-    {
-        return $this->currentView;
-    }
 
     public function vault(): Vault
     {
@@ -66,11 +53,6 @@ class VaultDashboardViewModel
     public function title(): string
     {
         return $this->vault->name;
-    }
-
-    public function description(): ?string
-    {
-        return $this->vault->description;
     }
 
     public function vaultsUrl(): string
@@ -99,83 +81,75 @@ class VaultDashboardViewModel
         return route('contacts.index', $this->vault);
     }
 
-    /** @return array{initial: string, colour: string, tint: string} */
-    public function tile(): array
-    {
-        return [
-            'initial' => mb_strtoupper((string) grapheme_substr($this->vault->name, 0, 1)),
-            'colour' => $this->vault->colour,
-            'tint' => "color-mix(in srgb, {$this->vault->colour} 12%, var(--canvas))",
-        ];
-    }
-
-    /** @return list<string> */
-    public function figures(): array
-    {
-        return [
-            trans_choice(':count person|:count people', $this->vault->contact_count),
-            trans_choice(':count reminder this week|:count reminders this week', $this->attention()->count()),
-            trans_choice(':count favourite|:count favourites', $this->favouriteContacts()->count()),
-            trans_choice(':count life event in the last three months|:count life events in the last three months', $this->lifeEventsSince($this->today()->subMonths(3))),
-        ];
-    }
-
-    public function attention(): VaultDashboardAttention
+    private function attention(): VaultDashboardAttention
     {
         return $this->attention ??= new VaultDashboardAttention(user: $this->user, vault: $this->vault);
     }
 
-    public function keepInTouchList(): VaultKeepInTouchViewModel
-    {
-        return once(fn (): VaultKeepInTouchViewModel => new VaultKeepInTouchViewModel(
-            user: $this->user,
-            vault: $this->vault,
-            view: $this->keepInTouchView,
-            size: $this->keepInTouchSize,
-        ));
-    }
-
-    public function keepInTouch(): VaultDashboardKeepInTouch
+    private function keepInTouch(): VaultDashboardKeepInTouch
     {
         return $this->keepInTouch ??= new VaultDashboardKeepInTouch(user: $this->user, vault: $this->vault);
     }
 
-    /** @return list<array{name: string, avatarUrl: string|null, url: string}> */
-    public function favourites(): array
+    /** @return list<DashboardSection> */
+    public function sections(): array
     {
-        return $this->favouriteContacts()
-            ->take(self::FAVOURITES_SHOWN)
-            ->map(fn (Contact $contact): array => $this->person($contact))
-            ->values()
-            ->all();
+        $sections = [];
+
+        foreach (DashboardSectionEnum::cases() as $section) {
+            $data = $this->section($section);
+
+            if ($data !== null) {
+                $sections[] = $data;
+            }
+        }
+
+        return $sections;
     }
 
-    public function moreFavouritesUrl(): ?string
+    /** @return DashboardSection|null */
+    public function section(DashboardSectionEnum $section): ?array
     {
-        if ($this->favouriteContacts()->count() <= self::FAVOURITES_SHOWN) {
+        $expanded = in_array($section, $this->user->expandedDashboardSections(), true);
+
+        if ($section === DashboardSectionEnum::KeepInTouch && ! $this->keepInTouch()->isOffered($expanded)) {
             return null;
         }
 
-        return route('contacts.index', ['vault' => $this->vault, 'filter' => ContactGroupingEnum::Favourites->value]);
-    }
+        [$emptyLine, $viewAllUrl] = match ($section) {
+            DashboardSectionEnum::Attention => [
+                __('Dates you asked to be reminded of appear here a week before they are due.'),
+                $this->attention()->remindersUrl(),
+            ],
+            DashboardSectionEnum::KeepInTouch => [
+                __('Nobody is waiting for you to reconnect. Monica will show people here when it is time.'),
+                route('vaults.keepInTouch.index', $this->vault),
+            ],
+            DashboardSectionEnum::Favourites => [
+                __('Mark somebody as a favourite on their page and they stay here, one step away.'),
+                route('contacts.index', ['vault' => $this->vault, 'filter' => ContactGroupingEnum::Favourites->value]),
+            ],
+            DashboardSectionEnum::RecentlyViewed => [
+                __('The people you look up appear here, the latest first.'),
+                null,
+            ],
+        };
 
-    /** @return list<array{name: string, avatarUrl: string|null, url: string, when: string}> */
-    public function recentlyViewed(): array
-    {
-        return once(fn (): array => $this->vault
-            ->contacts()
-            ->listed()
-            ->whereNotNull('last_consulted_at')
-            ->with('avatar')
-            ->orderByDesc('last_consulted_at')
-            ->limit(self::RECENTLY_VIEWED_SHOWN)
-            ->get()
-            ->map(fn (Contact $contact): array => [
-                ...$this->person($contact),
-                'when' => $this->day($contact->last_consulted_at),
-            ])
-            ->values()
-            ->all());
+        return [
+            'key' => $section->value,
+            'label' => __($section->label()),
+            'people' => $expanded ? match ($section) {
+                DashboardSectionEnum::Attention => $this->attention()->people(self::PEOPLE_SHOWN),
+                DashboardSectionEnum::KeepInTouch => $this->keepInTouch()->people(self::PEOPLE_SHOWN),
+                DashboardSectionEnum::Favourites => $this->favourites(),
+                DashboardSectionEnum::RecentlyViewed => $this->recentlyViewed(),
+            } : [],
+            'emptyLine' => $emptyLine,
+            'viewAllUrl' => $viewAllUrl,
+            'isExpanded' => $expanded,
+            'toggleUrl' => route('vaults.dashboard.sections.update', ['vault' => $this->vault, 'section' => $section->value]),
+            'isWarning' => $section === DashboardSectionEnum::Attention,
+        ];
     }
 
     /**
@@ -212,27 +186,6 @@ class VaultDashboardViewModel
         ));
     }
 
-    public function timelineCount(): int
-    {
-        return $this->timeline()->total();
-    }
-
-    /** @return list<array{key: string, label: string, icon: string, count: int, url: string, selected: bool}> */
-    public function tabs(): array
-    {
-        $tabs = [
-            ['key' => 'timeline', 'label' => __('Timeline'), 'icon' => 'timeline', 'count' => $this->timelineCount(), 'url' => route('vaults.show', $this->vault)],
-            ['key' => 'attention', 'label' => __('Needs your attention'), 'icon' => 'reminder', 'count' => $this->attention()->count(), 'url' => route('vaults.dashboard.attention', $this->vault)],
-            ...($this->keepInTouch()->isOffered() ? [
-                ['key' => 'keep-in-touch', 'label' => __('Keep in touch'), 'icon' => 'reload', 'count' => $this->keepInTouch()->count(), 'url' => route('vaults.dashboard.keepInTouch', $this->vault)],
-            ] : []),
-            ['key' => 'favourites', 'label' => __('Favourite people'), 'icon' => 'star', 'count' => $this->favouriteContacts()->count(), 'url' => route('vaults.dashboard.favourites', $this->vault)],
-            ['key' => 'recent', 'label' => __('Recently viewed'), 'icon' => 'clock', 'count' => count($this->recentlyViewed()), 'url' => route('vaults.dashboard.recentlyViewed', $this->vault)],
-        ];
-
-        return array_map(fn (array $tab): array => [...$tab, 'selected' => $tab['key'] === $this->currentView], $tabs);
-    }
-
     private function meContact(): ?Contact
     {
         return once(fn (): ?Contact => $this->vault
@@ -241,17 +194,40 @@ class VaultDashboardViewModel
             ->first());
     }
 
-    /** @return Collection<int, Contact> */
-    private function favouriteContacts(): Collection
+    /** @return list<array{name: string, avatarUrl: string|null, url: string|null, line: string|null, isUrgent: bool}> */
+    private function favourites(): array
     {
-        return $this->favouriteContacts ??= $this->vault
+        return $this->vault
             ->contacts()
             ->listed()
             ->where('is_favourite', true)
-            ->with('avatar')
             ->get()
-            ->sortByCollator(fn (Contact $contact): string => $contact->name)
-            ->values();
+            ->sortBy(fn (Contact $contact): string => LocaleCollation::sortKey($contact->name), SORT_STRING)
+            ->take(self::PEOPLE_SHOWN)
+            ->load('avatar')
+            ->map(fn (Contact $contact): array => [...$this->person($contact), 'line' => null, 'isUrgent' => false])
+            ->values()
+            ->all();
+    }
+
+    /** @return list<array{name: string, avatarUrl: string|null, url: string|null, line: string|null, isUrgent: bool}> */
+    private function recentlyViewed(): array
+    {
+        return $this->vault
+            ->contacts()
+            ->listed()
+            ->whereNotNull('last_consulted_at')
+            ->with('avatar')
+            ->orderByDesc('last_consulted_at')
+            ->limit(self::PEOPLE_SHOWN)
+            ->get()
+            ->map(fn (Contact $contact): array => [
+                ...$this->person($contact),
+                'line' => $this->day($contact->last_consulted_at),
+                'isUrgent' => false,
+            ])
+            ->values()
+            ->all();
     }
 
     /** @return array{name: string, avatarUrl: string|null, url: string} */
@@ -264,16 +240,6 @@ class VaultDashboardViewModel
                 : route('files.variants.show', ['vault' => $this->vault, 'file' => $contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
             'url' => route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
         ];
-    }
-
-    private function lifeEventsSince(CarbonImmutable $day): int
-    {
-        return LifeEvent::query()
-            ->where('account_id', $this->vault->account_id)
-            ->where('vault_id', $this->vault->id)
-            ->where('happened_on', '>=', $day->toDateString())
-            ->where('happened_on', '<', $this->today()->addDay()->toDateString())
-            ->count();
     }
 
     private function day(CarbonImmutable $moment): string

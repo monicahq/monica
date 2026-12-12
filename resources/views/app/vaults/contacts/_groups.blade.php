@@ -49,6 +49,10 @@
           @if ($person['isArchived'])
             <x-badge>{{ __('Archived') }}</x-badge>
           @endif
+
+          @if ($person['isDeceased'])
+            <x-badge>{{ __('Deceased') }}</x-badge>
+          @endif
         </span>
       </td>
 

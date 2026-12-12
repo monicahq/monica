@@ -15,6 +15,7 @@ use App\Enums\LifeEventSourceEnum;
 use App\Enums\RelationshipCategoryEnum;
 use App\Enums\RelationshipStatusEnum;
 use App\Enums\ReminderCadenceEnum;
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
@@ -77,6 +78,7 @@ trait WritesMonicaItems
             'group' => $this->writeAMonicaGroup(),
             'me' => null,
             'archive' => $this->archive(),
+            'deceased' => $this->markAsDeceased(),
             default => $this->leaveOut(AccountImportReasonEnum::RefusedWhileWriting),
         };
     }
@@ -489,6 +491,7 @@ trait WritesMonicaItems
         $interval = max(1, min(Reminder::MAXIMUM_INTERVAL, (int) $this->payload('frequency_interval', 1)));
         $timeOfDay = $this->text($this->payload('time_of_day')) ?? Reminder::DEFAULT_TIME;
         $timezone = $this->text($this->payload('timezone'));
+        $inactiveReason = ReminderInactiveReasonEnum::tryFrom((string) $this->payload('inactive_reason'));
 
         if ($this->payload('source') === ReminderSourceEnum::FieldValue->value) {
             $this->record = new CreateReminder(
@@ -499,6 +502,7 @@ trait WritesMonicaItems
                 name: $this->shortText($this->payload('name')),
                 frequencyInterval: $interval,
                 timezone: $timezone,
+                inactiveReason: $inactiveReason,
             )->execute();
 
             return;
@@ -512,7 +516,7 @@ trait WritesMonicaItems
             return;
         }
 
-        if ($cadence === ReminderCadenceEnum::Once && $startsOn->isBefore(today())) {
+        if ($inactiveReason === null && $cadence === ReminderCadenceEnum::Once && $startsOn->isBefore(CarbonImmutable::today($timezone ?? $this->user->timezone))) {
             $this->leaveOut(AccountImportReasonEnum::OneTimeReminderInThePast);
 
             return;
@@ -522,11 +526,13 @@ trait WritesMonicaItems
             user: $this->user,
             record: $record,
             name: $this->shortText($this->payload('name')) ?? __('Reminder'),
-            startsOn: $this->nextOccurrence($startsOn, $cadence, $interval)->format('Y-m-d'),
+            startsOn: $startsOn->toDateString(),
             cadence: $cadence,
             timeOfDay: $timeOfDay,
             frequencyInterval: $interval,
             timezone: $timezone,
+            allowPastStart: $cadence->recurs() || $inactiveReason !== null,
+            inactiveReason: $inactiveReason,
         )->execute();
     }
 

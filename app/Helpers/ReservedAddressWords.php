@@ -49,6 +49,7 @@ class ReservedAddressWords
             'template-changes',
             'deletion',
             'categories',
+            'import',
             ...ContactGroupingEnum::values(),
         ];
     }

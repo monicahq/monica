@@ -96,5 +96,9 @@
         <span class="max-w-[48ch] text-pretty text-muted">{{ $viewModel->emptyLine() }}</span>
       </div>
     @endforelse
+
+    @if ($viewModel->filter() === 'all')
+      @include('app.vaults.contacts.reminders._suspended', ['suspended' => $viewModel->suspended()])
+    @endif
   </div>
 </x-shell>

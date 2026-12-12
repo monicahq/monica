@@ -11,6 +11,7 @@ namespace App\Jobs;
 
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
+use App\Actions\ReadVCardFile;
 use App\Contracts\SourceFormatVisitor;
 use App\Enums\AccountImportSourceEnum;
 use App\Enums\AccountImportStatusEnum;
@@ -74,6 +75,11 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
         $this->withLocale($this->import->user->locale ?? (string) config('app.locale'), function (): void {
             try {
                 $format = $this->formatOf();
+
+                if ($this->import->vault_id !== null && $format !== AccountImportSourceEnum::VCard) {
+                    throw new ImportFileIsNotReadable(__('Only a vCard file can be imported from a vault. Import this file from the Import screen of the settings.'));
+                }
+
                 $format->accept($this);
             } catch (ImportFileIsNotReadable $exception) {
                 $this->refuse($exception->getMessage());
@@ -116,8 +122,17 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
         new ReadMonicaFourFile(import: $this->import)->execute();
     }
 
+    public function visitVCard(): void
+    {
+        new ReadVCardFile(import: $this->import)->execute();
+    }
+
     private function formatOf(): AccountImportSourceEnum
     {
+        if ($this->beginsWithACard()) {
+            return AccountImportSourceEnum::VCard;
+        }
+
         $stream = Storage::disk($this->import->disk)->readStream($this->import->path);
 
         if (! is_resource($stream)) {
@@ -140,6 +155,20 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
         }
 
         throw new ImportFileIsNotReadable(__('This file is not an export Monica can read.'));
+    }
+
+    private function beginsWithACard(): bool
+    {
+        $stream = Storage::disk($this->import->disk)->readStream($this->import->path);
+
+        if (! is_resource($stream)) {
+            throw new ImportFileIsNotReadable(__('The uploaded file is no longer there. Upload it again.'));
+        }
+
+        $start = (string) fread($stream, 256);
+        fclose($stream);
+
+        return preg_match('/^(?:\xEF\xBB\xBF)?\s*BEGIN:VCARD/i', $start) === 1;
     }
 
     private function refuse(string $reason): void

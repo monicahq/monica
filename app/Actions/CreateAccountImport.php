@@ -16,6 +16,8 @@ use App\Jobs\ReadAccountImport;
 use App\Models\Account;
 use App\Models\AccountImport;
 use App\Models\User;
+use App\Models\Vault;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -24,7 +26,7 @@ use Illuminate\Support\Str;
 /**
  * Take a file somebody wants to bring into their account, keep it under the account's prefix, and
  * have it read in the background. Nothing reaches a vault until the person has seen what the file
- * holds and confirmed where it goes.
+ * holds and confirmed where it goes. A file sent from inside a vault is bound to that vault.
  */
 class CreateAccountImport
 {
@@ -33,10 +35,15 @@ class CreateAccountImport
     public function __construct(
         private readonly User $user,
         private readonly UploadedFile $file,
+        private readonly ?Vault $vault = null,
     ) {}
 
     public function execute(): AccountImport
     {
+        if ($this->vault instanceof Vault && $this->vault->account_id !== $this->user->account_id) {
+            throw new ModelNotFoundException('This vault is in another account.');
+        }
+
         DB::transaction(function (): void {
             Account::query()->whereKey($this->user->account_id)->lockForUpdate()->firstOrFail();
 
@@ -62,6 +69,7 @@ class CreateAccountImport
             'disk' => $disk,
             'path' => '',
             'status' => AccountImportStatusEnum::Reading,
+            'vault_id' => $this->vault?->id,
             'created_vault_ids' => [],
         ]);
         $this->import->uuid = (string) Str::uuid();

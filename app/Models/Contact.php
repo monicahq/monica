@@ -13,6 +13,7 @@ use App\Casts\CollationKey;
 use App\Enums\ContactGroupingEnum;
 use App\Enums\ContactNameKindEnum;
 use App\Enums\ContactSortEnum;
+use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultFieldEnum;
 use App\Enums\NameOrderEnum;
 use App\Enums\RelationshipBehaviorEnum;
@@ -105,6 +106,11 @@ use Override;
  * @property bool $is_me
  * @property bool $is_partial
  * @property bool $is_archived
+ * @property bool $is_deceased
+ * @property CarbonImmutable|null $deceased_on
+ * @property DatePrecisionEnum|null $deceased_date_precision
+ * @property bool $deceased_year_is_unknown
+ * @property int|null $remembrance_reminder_id
  * @property bool $is_favourite
  * @property int|null $avatar_file_id
  * @property string $avatar_colour
@@ -114,12 +120,14 @@ use Override;
  * @property CarbonImmutable|null $last_consulted_at
  * @property string|null $dav_uri
  * @property string|null $vcard
+ * @property string|null $vcard_uid
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property CarbonImmutable|null $deleted_at
  * @property bool $deleted_with_vault
  * @property-read Account $account
  * @property-read ContactRhythm|null $rhythm
+ * @property-read Reminder|null $remembranceReminder
  * @property-read Vault $vault
  * @property-read StructureVersion $structureVersion
  * @property-read File|null $avatar
@@ -141,6 +149,11 @@ use Override;
     'is_me',
     'is_partial',
     'is_archived',
+    'is_deceased',
+    'deceased_on',
+    'deceased_date_precision',
+    'deceased_year_is_unknown',
+    'remembrance_reminder_id',
     'is_favourite',
     'avatar_file_id',
     'avatar_colour',
@@ -150,6 +163,7 @@ use Override;
     'last_consulted_at',
     'dav_uri',
     'vcard',
+    'vcard_uid',
 ])]
 #[Hidden([
     'search_name',
@@ -191,6 +205,11 @@ class Contact extends Model
     public const int SLUG_LENGTH = 128;
 
     public const string SLUG_WHEN_EMPTY = 'contact';
+
+    /** The life state of the people the contacts list and the API list are narrowed to. */
+    public const string LIVING = 'living';
+
+    public const string DECEASED = 'deceased';
 
     /**
      * The columns the readable address is built from, and so the ones whose change rebuilds it.
@@ -398,6 +417,10 @@ class Contact extends Model
             'is_me' => 'boolean',
             'is_partial' => 'boolean',
             'is_archived' => 'boolean',
+            'is_deceased' => 'boolean',
+            'deceased_on' => 'date',
+            'deceased_date_precision' => DatePrecisionEnum::class,
+            'deceased_year_is_unknown' => 'boolean',
             'is_favourite' => 'boolean',
             'last_life_event_at' => 'datetime',
             'last_interaction_at' => 'datetime',
@@ -472,6 +495,29 @@ class Contact extends Model
     public function rhythm(): HasOne
     {
         return $this->hasOne(ContactRhythm::class);
+    }
+
+    /**
+     * Get the yearly reminder on the anniversary of the death, made when the contact was marked as deceased.
+     *
+     * @return BelongsTo<Reminder, $this>
+     */
+    public function remembranceReminder(): BelongsTo
+    {
+        return $this->belongsTo(Reminder::class, 'remembrance_reminder_id');
+    }
+
+    public function ownedRemembranceReminder(): ?Reminder
+    {
+        $reminder = $this->remembranceReminder;
+
+        if ($reminder?->remindable_type !== $this->getMorphClass()
+            || $reminder->remindable_id !== $this->id || $reminder->vault_id !== $this->vault_id
+            || $reminder->account_id !== $this->account_id) {
+            return null;
+        }
+
+        return $reminder;
     }
 
     /**
@@ -739,6 +785,20 @@ class Contact extends Model
     public function scopeListed(Builder $query): void
     {
         $query->where('is_archived', false)->where('is_partial', false);
+    }
+
+    /**
+     * Scope the query to the living or to the deceased, or to everybody when no state is given.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeInLifeState(Builder $query, ?string $state): void
+    {
+        if ($state === null) {
+            return;
+        }
+
+        $query->where('is_deceased', $state === self::DECEASED);
     }
 
     /**

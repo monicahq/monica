@@ -15,7 +15,7 @@ return [
             'kind' => 'Added',
             'group' => 'Smart lists',
             'title' => 'Smart lists',
-            'summary' => 'Twelve endpoints create, change, order and delete the smart lists of a vault, list and count the people each gathers, preview a definition before saving it, and describe the criteria, fields and values a condition can name. A list holding a condition that needs correcting answers 409, one naming a sensitive field answers 403 to a key without that ability, and a query past the time budget answers 503.',
+            'summary' => 'Eleven endpoints create, change, order and delete the smart lists of a vault, list and count the people each gathers, preview a definition before saving it, and describe the criteria, fields and values a condition can name. A list holding a condition that needs correcting answers 409, one naming a sensitive field answers 403 to a key without that ability, and a query past the time budget answers 503.',
             'why' => 'A list of people defined by conditions rather than by hand was only reachable through the screens.',
             'breaking' => false,
             'changes' => [
@@ -32,6 +32,22 @@ return [
                     'POST /vaults/{vault}/smart-lists/preview',
                     'GET /vaults/{vault}/smart-list-criteria',
                 ]],
+            ],
+        ],
+        [
+            'id' => 'imports-vcard-file',
+            'kind' => 'Added',
+            'group' => 'Imports',
+            'title' => 'Import a vCard file',
+            'summary' => 'An import now accepts a vCard file holding one or more cards, and answers vcard as its source_format. Starting it takes add_contacts_already_held, true to add again the cards the chosen vault already holds and false or left out to leave them out. The import carries contacts_already_held, the vaults that hold such cards and how many, and each record left out of a vCard import carries its name and its card_number. me_contact answers 422 for a vCard file.',
+            'why' => 'The only files an import read were exports of Monica, so somebody arriving from a phone or a mail provider typed each contact in by hand.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'file', 'change' => 'Changed', 'endpoints' => ['POST /imports']],
+                ['field' => 'add_contacts_already_held', 'change' => 'Added', 'endpoints' => ['PUT /imports/{accountImport}']],
+                ['field' => 'contacts_already_held', 'change' => 'Added', 'endpoints' => ['GET /imports/{accountImport}', 'POST /imports', 'PUT /imports/{accountImport}', 'DELETE /imports/{accountImport}']],
+                ['field' => 'name', 'change' => 'Added', 'endpoints' => ['GET /imports/{accountImport}/report']],
+                ['field' => 'card_number', 'change' => 'Added', 'endpoints' => ['GET /imports/{accountImport}/report']],
             ],
         ],
         [

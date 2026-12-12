@@ -22,7 +22,8 @@
         ['key' => 'preferences', 'label' => __('Preferences'), 'icon' => 'settings', 'url' => route('settings.preferences.index')],
         ['key' => 'notifications', 'label' => __('Notifications'), 'icon' => 'bell', 'url' => route('settings.notifications.index')],
         ['key' => 'logs', 'label' => __('Logs'), 'icon' => 'timeline', 'url' => route('settings.logs.index')],
-        ['key' => 'transfer', 'label' => __('Export and import'), 'icon' => 'file', 'url' => route('settings.accountImports.index')],
+        ['key' => 'export', 'label' => __('Export'), 'icon' => 'download', 'url' => route('settings.accountExports.index')],
+        ['key' => 'import', 'label' => __('Import'), 'icon' => 'upload', 'url' => route('settings.accountImports.index')],
       ],
     ],
     [
@@ -60,4 +61,5 @@
   :leave-url="route('vaults.index')"
   :leave-label="__('Leave the settings')"
   :label="__('Settings')"
+  :shows-full-access-offer="true"
 />
