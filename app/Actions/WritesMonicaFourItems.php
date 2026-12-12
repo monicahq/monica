@@ -170,6 +170,7 @@ trait WritesMonicaFourItems
      */
     private function writeThePersonalDetails(Contact $contact, array $fields, array $properties): void
     {
+        $contactCreatedAt = $this->payload('created_at');
         $gender = $properties['gender'] ?? null;
 
         if (is_string($gender)) {
@@ -178,7 +179,7 @@ trait WritesMonicaFourItems
             $item = $this->itemOf($fields['/gender'] ?? null, $wanted->value);
 
             if ($item === null || ! $this->setValue($contact, $fields, '/gender', valueListItem: $item)) {
-                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Gender'), 'value' => __($wanted->label())]));
+                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Gender'), 'value' => __($wanted->label())]), $contactCreatedAt);
             }
         }
 
@@ -191,18 +192,18 @@ trait WritesMonicaFourItems
             $yearIsUnknown = (bool) ($birthdate['is_year_unknown'] ?? false);
 
             if ($isAgeBased) {
-                $this->addANote($contact, $fields, __('Born around :year', ['year' => $date->year]));
+                $this->addANote($contact, $fields, __('Born around :year', ['year' => $date->year]), $contactCreatedAt);
             }
 
             if (! $isAgeBased && ! $this->setValue($contact, $fields, '/birthday', value: $date->format('Y-m-d'), yearIsUnknown: $yearIsUnknown)) {
-                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Birthday'), 'value' => $date->format($yearIsUnknown ? 'm-d' : 'Y-m-d')]));
+                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Birthday'), 'value' => $date->format($yearIsUnknown ? 'm-d' : 'Y-m-d')]), $contactCreatedAt);
             }
         }
 
         $description = $this->text($properties['description'] ?? null);
 
         if ($description !== null && ! $this->setValue($contact, $fields, '/description', value: $description)) {
-            $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Description'), 'value' => $description]));
+            $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Description'), 'value' => $description]), $contactCreatedAt);
         }
     }
 
@@ -297,14 +298,14 @@ trait WritesMonicaFourItems
             $value = $this->text($value);
 
             if ($value !== null) {
-                $this->addANote($contact, $fields, __(':label: :value', ['label' => $label, 'value' => $value]));
+                $this->addANote($contact, $fields, __(':label: :value', ['label' => $label, 'value' => $value]), $this->payload('created_at'));
             }
         }
 
         $leftOver = $this->writeTheTags($contact, $fields, $tags);
         $tagList = $this->text(implode(', ', $leftOver));
 
-        if ($tagList !== null && $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Tags'), 'value' => $tagList]))) {
+        if ($tagList !== null && $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Tags'), 'value' => $tagList]), $this->payload('created_at'))) {
             $this->countWritten('tags', count($leftOver));
         }
 
@@ -682,7 +683,7 @@ trait WritesMonicaFourItems
         if ($this->payload('type') === 'day') {
             $rating = __('The day of :date was rated :rate out of 3.', ['date' => $date->format('Y-m-d'), 'rate' => (int) $this->payload('rate')]);
 
-            $this->addANote($me, $this->fieldsOf($me), $this->sentence([$rating, $this->payload('comment')]));
+            $this->addANote($me, $this->fieldsOf($me), $this->sentence([$rating, $this->payload('comment')]), $date);
             $this->record = $this->lastRow;
 
             return;
@@ -910,8 +911,16 @@ trait WritesMonicaFourItems
 
     private function dateOf(mixed $value): ?CarbonImmutable
     {
+        if ($value instanceof CarbonImmutable) {
+            return $value;
+        }
+
+        if (! is_string($value) || trim($value) === '') {
+            return null;
+        }
+
         try {
-            $date = CarbonImmutable::parse((string) $value);
+            $date = CarbonImmutable::parse($value);
         } catch (InvalidFormatException) {
             return null;
         }

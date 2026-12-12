@@ -486,7 +486,10 @@ class WriteAccountImportItemTest extends TestCase
         $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'Hosts the Dundies every year.')->sole();
 
         $this->assertSame('2019-01-02', $note->created_at->format('Y-m-d'));
-        $this->assertSame('2019-01-02', FieldValueRow::query()->findOrFail($note->field_value_row_id)->created_at->format('Y-m-d'));
+        $this->assertSame('2019-01-02', $note->updated_at->format('Y-m-d'));
+        $row = FieldValueRow::query()->findOrFail($note->field_value_row_id);
+        $this->assertSame('2019-01-02', $row->created_at->format('Y-m-d'));
+        $this->assertSame('2019-01-02', $row->updated_at->format('Y-m-d'));
 
         $mug = FieldValue::query()->where('field_key', 'note')->where('value_text', "World's best boss mug on the desk.")->sole();
 
@@ -511,7 +514,72 @@ class WriteAccountImportItemTest extends TestCase
 
         $this->assertSame('2011-05-06', $note->created_at->format('Y-m-d'));
         $this->assertSame('2012-07-08', $note->updated_at->format('Y-m-d'));
-        $this->assertSame('2011-05-06', FieldValueRow::query()->findOrFail($note->field_value_row_id)->created_at->format('Y-m-d'));
+        $row = FieldValueRow::query()->findOrFail($note->field_value_row_id);
+        $this->assertSame('2011-05-06', $row->created_at->format('Y-m-d'));
+        $this->assertSame('2012-07-08', $row->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_when_notes_made_from_a_debt_and_a_task_were_created_in_a_monica_4_file(): void
+    {
+        $import = $this->started();
+        $this->writeEveryItem($import);
+
+        $debt = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Debt: You owe 20.00 USD%')->sole();
+        $this->assertSame('2019-03-23', $debt->created_at->format('Y-m-d'));
+
+        $task = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Task: Plan the fun run%')->sole();
+        $this->assertSame('2019-09-06', $task->created_at->format('Y-m-d'));
+        $this->assertSame('2019-09-06', $task->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_when_a_note_made_from_contact_information_or_an_address_was_created_in_a_monica_4_file(): void
+    {
+        Field::query()->where('account_id', $this->michael->account_id)->where('key', 'email')->update(['key' => 'email_elsewhere']);
+        Field::query()->where('account_id', $this->michael->account_id)->where('key', 'address')->update(['key' => 'address_elsewhere']);
+
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['contact_fields'] ?? []) && ! empty($candidate->payload['addresses'] ?? []));
+        $payload = $item->payload;
+        $payload['contact_fields'][0]['created_at'] = '2013-04-05T09:00:00Z';
+        $payload['contact_fields'][0]['updated_at'] = '2014-06-07T09:00:00Z';
+        $payload['addresses'][0]['created_at'] = '2015-08-09T09:00:00Z';
+        $payload['addresses'][0]['updated_at'] = null;
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $email = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', '%michael@dundermifflin.test')->sole();
+        $this->assertSame('2013-04-05', $email->created_at->format('Y-m-d'));
+        $this->assertSame('2014-06-07', $email->updated_at->format('Y-m-d'));
+        $this->assertSame('2014-06-07', FieldValueRow::query()->findOrFail($email->field_value_row_id)->updated_at->format('Y-m-d'));
+
+        $address = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', '126 Kellum Court%')->sole();
+        $this->assertSame('2015-08-09', $address->created_at->format('Y-m-d'));
+        $this->assertSame('2015-08-09', $address->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_dates_a_note_with_no_date_in_the_file_at_the_import(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['notes'] ?? []));
+        $payload = $item->payload;
+        $payload['notes'][0]['created_at'] = null;
+        $payload['notes'][0]['updated_at'] = null;
+        $payload['notes'][0]['body'] = 'Undated in the file.';
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'Undated in the file.')->sole();
+        $this->assertTrue($note->created_at->isToday());
+        $this->assertTrue($note->updated_at->isToday());
     }
 
     #[Test]
