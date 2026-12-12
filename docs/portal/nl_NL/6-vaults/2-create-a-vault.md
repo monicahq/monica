@@ -21,13 +21,13 @@ Op monicahq.com bevat het gratis pakket één kluis, en je kluis **Persoonlijk**
 
 ::::steps
 :::step title="Het formulier openen"
-Ga naar **Uw kluizen**, het scherm waar je na het aanmelden op landt, en kies **Nieuwe kluis**. **Nog een kluis beginnen**, naast je kluizen, opent hetzelfde formulier.
+Ga naar **Je kluizen**, het scherm waar je na het aanmelden op landt, en kies **Nieuwe kluis**. **Nog een kluis beginnen**, naast je kluizen, opent hetzelfde formulier.
 :::
 
 :::step title="Een naam geven"
 Typ bij **Naam** `Werk`. Houd het kort, want het staat in de kluiswisselaar en op de lijst met kluizen. Bij **Beschrijving** kun je in een of twee zinnen zeggen wat de kluis bevat.
 
-::screenshot{label="Het formulier Een kluis aanmaken, met Naam, Beschrijving, de kleurkeuzes en Maak dit de standaardkluis"}
+::screenshot{label="Het formulier Een kluis aanmaken, met Naam, Beschrijving, de kleurkeuzes en Maak dit de standaardkluis" src="1-vaults.new.webp"}
 :::
 
 :::step title="Een kleur kiezen"
@@ -43,7 +43,7 @@ Kies **Kluis aanmaken**.
 :::
 ::::
 
-Monica zegt **De kluis is aangemaakt.** en toont haar bij **Uw kluizen**. Open haar om personen toe te voegen.
+Monica zegt **De kluis is aangemaakt.** en toont haar bij **Je kluizen**. Open haar om personen toe te voegen.
 
 ## Waarmee de nieuwe kluis begint
 
@@ -51,7 +51,7 @@ Een nieuwe kluis begint leeg. Voor nieuwe contacten gebruikt ze **Basiscontact**
 
 ## De standaardkluis
 
-Eén kluis in je account is de standaard. Alles wat wordt aangemaakt zonder dat een kluis is gekozen, komt daar terecht. Je eerste kluis is de standaard tot je **Maak dit de standaardkluis** aanvinkt bij het aanmaken van een andere. De kluis die de standaard is, is gemarkeerd met **Standaard** bij **Uw kluizen**.
+Eén kluis in je account is de standaard. Alles wat wordt aangemaakt zonder dat een kluis is gekozen, komt daar terecht. Je eerste kluis is de standaard tot je **Maak dit de standaardkluis** aanvinkt bij het aanmaken van een andere. De kluis die de standaard is, is gemarkeerd met **Standaard** bij **Je kluizen**.
 
 De kluisinstellingen hebben geen manier om een bestaande kluis de standaard te maken. Je kiest het bij het aanmaken van een kluis.
 

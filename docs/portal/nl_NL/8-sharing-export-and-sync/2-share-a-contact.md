@@ -25,7 +25,7 @@ Open op Joeys pagina het menu naast **Contact bewerken** en kies **Delen**. Het 
 :::step title="Een nieuwe link beginnen"
 Kies **Deellink maken**, of **Maak je eerste deellink** wanneer er nog geen is.
 
-::screenshot{label="Het formulier Joey Tribbiani delen, met Geef deze link een naam, Voor wie hij is, Stopt met werken, Wachtwoord en de keuzes van wat de ontvanger ziet"}
+::screenshot{label="Het formulier Joey Tribbiani delen, met Geef deze link een naam, Voor wie hij is, Stopt met werken, Wachtwoord en de keuzes van wat de ontvanger ziet" src="1-contacts.shareLinks.new.webp"}
 :::
 
 :::step title="Een naam geven"

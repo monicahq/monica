@@ -19,17 +19,17 @@ De app verbindt met app.monicahq.com tenzij je dat wijzigt. Als jij of iemand di
 :::
 
 :::step title="Meld je aan"
-Tik op **Inloggen**. Je browser opent de aanmeldpagina van jouw Monica. Meld je aan.
+Tik op **Aanmelden**. Je browser opent de aanmeldpagina van jouw Monica. Meld je aan.
 :::
 
 :::step title="Sta de app toe"
-Monica vraagt **Monica for mobile verbinden**. Kies **Toestaan** alleen als je zojuist in de app op **Inloggen** of **Aanmelden** hebt getikt. Monica vraagt dit elke keer dat een telefoon zich aanmeldt.
+Monica vraagt **Monica for mobile verbinden**. Kies **Toestaan** alleen als je zojuist in de app op **Aanmelden** of **Registreren** hebt getikt. Monica vraagt dit elke keer dat een telefoon zich aanmeldt.
 :::
 ::::
 
 De app opent, aangemeld. Hij blijft aangemeld zolang je hem gebruikt, ook als je telefoon een tijdje offline is.
 
-Heb je nog geen account, tik dan in de app op **Aanmelden**. Monica opent haar registratiepagina en brengt je daarna terug naar de app. Als jouw Monica geen nieuwe accounts accepteert, zegt de app dat voordat hij iets opent.
+Heb je nog geen account, tik dan in de app op **Registreren**. Monica opent haar registratiepagina en brengt je daarna terug naar de app. Als jouw Monica geen nieuwe accounts accepteert, zegt de app dat voordat hij iets opent.
 
 ## Als je een telefoon kwijtraakt
 

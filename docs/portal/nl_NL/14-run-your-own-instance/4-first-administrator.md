@@ -92,14 +92,14 @@ Kies op het scherm **Beheerders** naast de persoon **Intrekken**, en daarna **In
 
 Twee regels voorkomen dat een instantie zijn laatste beheerder kwijtraakt:
 
-- Je kunt je eigen toegang niet intrekken. Bij jouw rij staat **Dit bent u** en er is geen knop. Een andere beheerder moet het doen.
+- Je kunt je eigen toegang niet intrekken. Bij jouw rij staat **Dit ben jij** en er is geen knop. Een andere beheerder moet het doen.
 - Zolang er maar één beheerder in de lijst staat, toont niemand een knop **Intrekken**, en zegt het scherm: “Er is één beheerder op deze instantie, dus de toegang kan van niemand worden ingetrokken. Ken die eerst aan een tweede persoon toe.”
 
 Verlies je ooit de toegang tot het enige beheerdersaccount, voer de opdracht dan opnieuw uit voor een ander account.
 
 ## Wanneer een beheerder is gedeactiveerd
 
-Een beheerder wiens account is gedeactiveerd (zie @doc(admin.accounts)) kan zich niet aanmelden en dus de beheerruimte niet bereiken. Die blijft op de lijst **Beheerders** staan, gemarkeerd met **Kan niet inloggen**. De toegang blijft behouden en is niet ingetrokken: ze werkt weer zodra het account opnieuw is geactiveerd.
+Een beheerder wiens account is gedeactiveerd (zie @doc(admin.accounts)) kan zich niet aanmelden en dus de beheerruimte niet bereiken. Die blijft op de lijst **Beheerders** staan, gemarkeerd met **Kan zich niet aanmelden**. De toegang blijft behouden en is niet ingetrokken: ze werkt weer zodra het account opnieuw is geactiveerd.
 
 Je kunt je eigen account om dezelfde reden ook niet deactiveren.
 

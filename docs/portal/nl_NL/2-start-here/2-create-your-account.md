@@ -38,7 +38,7 @@ Kies op het aanmeldscherm, onder **Nieuw bij Monica?**, de optie **Een account a
 :::step title="Vul je naam en e-mailadres in"
 Vul **Voornaam**, **Achternaam** en **E-mailadres** in. Monica weigert adressen van wegwerpmaildiensten, omdat het je later moet kunnen bereiken.
 
-::screenshot{label="Het formulier Je account aanmaken, klaar voor een passkey"}
+::screenshot{label="Het formulier Je account aanmaken, klaar voor een passkey" src="1-auth.register.new.webp"}
 :::
 
 :::step title="Kies een wachtwoord, als je dat wilt"
@@ -90,7 +90,7 @@ De eerste keer dat je binnenkomt, toont Monica een korte brief van ons. Lees hem
 
 ## Open je kluis Persoonlijk
 
-Je komt terecht op **Uw kluizen**. Monica heeft al één kluis voor je aangemaakt, met de naam **Persoonlijk**. Een kluis is een apart vak voor één onderdeel van je leven, en elke persoon die je vastlegt staat in een kluis. @doc(concepts.model) legt kluizen uitgebreider uit.
+Je komt terecht op **Je kluizen**. Monica heeft al één kluis voor je aangemaakt, met de naam **Persoonlijk**. Een kluis is een apart vak voor één onderdeel van je leven, en elke persoon die je vastlegt staat in een kluis. @doc(concepts.model) legt kluizen uitgebreider uit.
 
 Open **Persoonlijk**. Het dashboard is voorlopig leeg, en dat klopt: er staat nog niemand in.
 

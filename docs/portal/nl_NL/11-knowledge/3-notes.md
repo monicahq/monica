@@ -21,7 +21,7 @@ Kies **Nieuwe notitie** in het menu **+** van de mappenkolom, of **Een eerste no
 :::step title="Een titel en een map geven"
 Typ een titel en kies de map waarin hij hoort.
 
-::screenshot{label="De notitie-editor, met de notitie Over mij met zijn titel, zijn map en zijn tekst"}
+::screenshot{label="De notitie-editor, met de notitie Over mij met zijn titel, zijn map en zijn tekst" src="1-knowledge.notes.edit.webp"}
 :::
 
 :::step title="De tekst schrijven"

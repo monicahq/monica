@@ -23,7 +23,7 @@ Kies **Soort toevoegen**.
 :::step title="Geef het een naam"
 Kies een merkteken, het pictogram en de kleur waarmee het op de tijdlijn staat. Typ bij **Naam** `Thanksgiving-diner` en kies bij **Categorie** voor **Thuis en dagelijks leven**. Een **Beschrijving** helpt als twee typen verward kunnen worden.
 
-::screenshot{label="Het formulier van het meegeleverde type Telefoongesprek, met het merkteken, de Naam, de Categorie en de velden Kanaal, Richting en Notitie"}
+::screenshot{label="Het formulier van het meegeleverde type Telefoongesprek, met het merkteken, de Naam, de Categorie en de velden Kanaal, Richting en Notitie" src="1-settings.lifeEventTypes.edit.webp"}
 :::
 
 :::step title="Voeg de velden toe"
@@ -59,7 +59,7 @@ Een activiteit met een datum in de toekomst telt vanaf haar dag. Als je **Ik was
 ## Een type niet meer aanbieden, of verwijderen
 
 - **Niet meer aanbieden.** Zet het bij het type op **Niet aangeboden bij het vastleggen**. Het verdwijnt uit de keuzelijst, en de activiteiten die ermee zijn vastgelegd houden hun type, hun merkteken en hun velden.
-- **Verwijderen.** Kies **Dit type verwijderen**. Dit werkt alleen voor een type dat je hebt toegevoegd en dat geen enkele activiteit gebruikt. Monica weigert de andere: **De soort kwam met uw account en blijft** of **Er zijn activiteiten met dit type vastgelegd, dus het blijft**.
+- **Verwijderen.** Kies **Dit type verwijderen**. Dit werkt alleen voor een type dat je hebt toegevoegd en dat geen enkele activiteit gebruikt. Monica weigert de andere: **De soort kwam met je account en blijft** of **Er zijn activiteiten met dit type vastgelegd, dus het blijft**.
 
 ## Categorieën
 

@@ -23,7 +23,7 @@ Een bezitting een staat geven komt in een latere versie. Voorlopig bereid je de 
 :::step title="Geef hem een naam"
 Typ onder **Een staat toevoegen** `Perfect` bij **Naam**. Een staat bevat maximaal 50 tekens.
 
-::screenshot{label="Het scherm Bezittingsstaten, met het formulier Een staat toevoegen boven de lijst met staten van Nieuw tot Kapot"}
+::screenshot{label="Het scherm Bezittingsstaten, met het formulier Een staat toevoegen boven de lijst met staten van Nieuw tot Kapot" src="1-settings.possessionConditions.index.webp"}
 :::
 
 :::step title="Kies zijn pictogram en kleur"

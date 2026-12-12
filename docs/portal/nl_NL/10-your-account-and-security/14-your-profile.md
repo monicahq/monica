@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Open je instellingen en kies **Profiel**.
 
-::screenshot{label="Het scherm Profiel, met Profielfoto, Informatie, E-mailadres en Je account verwijderen"}
+::screenshot{label="Het scherm Profiel, met Profielfoto, Informatie, E-mailadres en Je account verwijderen" src="1-settings.profile.index.webp"}
 
 ## Je naam
 

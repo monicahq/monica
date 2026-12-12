@@ -33,7 +33,7 @@ Het **Overzicht** van de bezitting leest haar regel **Verzekerd** uit dezelfde r
 :::step title="Open het formulier"
 Kies in **Verzekering** de optie **Een verzekeringsregistratie toevoegen**.
 
-::screenshot{label="De pagina Verzekering van de verlovingsring, met de knop Een verzekeringsregistratie toevoegen en de polis van Chubb in de lijst"}
+::screenshot{label="De pagina Verzekering van de verlovingsring, met de knop Een verzekeringsregistratie toevoegen en de polis van Chubb in de lijst" src="1-possessions.insuranceRecords.index.webp"}
 :::
 
 :::step title="Noem de verzekeraar en de status"
@@ -43,7 +43,7 @@ Schrijf de **Verzekeraar** en kies een **Status**: actief, nog niet ingegaan, ve
 :::step title="Voer de waarde en de data in"
 Vul de **Verzekerde waarde** en de **Valuta** ervan in, en het **Eigen risico** als dat er is. Voeg de dag toe waarop de periode **Begint** en de dag waarop ze **Eindigt of wordt verlengd**, of laat het einde leeg voor een polis zonder einddatum.
 
-::screenshot{label="Het formulier van de verzekeringsregistratie, ingevuld met de polis van Chubb voor de verlovingsring, met de verzekerde waarde, de valuta, het eigen risico en de begindatum"}
+::screenshot{label="Het formulier van de verzekeringsregistratie, ingevuld met de polis van Chubb voor de verlovingsring, met de verzekerde waarde, de valuta, het eigen risico en de begindatum" src="2-possessions.insuranceRecords.edit.webp"}
 :::
 
 :::step title="Sla het op"

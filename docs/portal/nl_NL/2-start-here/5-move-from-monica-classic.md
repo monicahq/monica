@@ -31,13 +31,13 @@ Meld je aan bij Monica Classic, open **Instellingen** en kies dan **Gegevens exp
 :::step title="Vraag de JSON-export aan"
 Kies onder **Exporteren naar Json** de optie **Exporteren naar Json**. Monica Classic meldt **Je export is ingediend**, en de export verschijnt onder **Laatste exports** als **Ingediend**.
 
-::screenshot{label="Het scherm Gegevens exporteren van Monica Classic, met de knoppen Exporteren naar SQL en Exporteren naar Json, en een JSON-export die onder Laatste exports als Ingediend staat"}
+::screenshot{label="Het scherm Gegevens exporteren van Monica Classic, met de knoppen Exporteren naar SQL en Exporteren naar Json, en een JSON-export die onder Laatste exports als Ingediend staat" src="1-classic.settings.export.webp"}
 :::
 
 :::step title="Wacht op de e-mail"
 Het klaarmaken van het bestand duurt een paar minuten. Monica Classic stuurt je een e-mail als het klaar is.
 
-::screenshot{label="De e-mail van Monica Classic met de melding dat de gegevensexport klaarstaat om te downloaden, met een knop Export downloaden"}
+::screenshot{label="De e-mail van Monica Classic met de melding dat de gegevensexport klaarstaat om te downloaden, met een knop Export downloaden" src="2-classic.email--export-ready.webp"}
 :::
 
 :::step title="Download het bestand"
@@ -65,7 +65,7 @@ Kies het `.json`-bestand dat je hebt gedownload bij **Het te importeren bestand*
 :::step title="Controleer wat het bestand bevat"
 Het scherm **Importeren uit Monica 4** gaat open. Onder **Wat het bestand bevat** telt Monica elk soort item in het bestand: contacten, herinneringen, notities, activiteiten, relaties enzovoort. Komt iets niet over, dan staat dat bij het aantal vermeld.
 
-::screenshot{label="Het scherm Importeren uit Monica 4, met de melding dat het bestand is gelezen, en Wat het bestand bevat met het aantal contacten, herinneringen, telefoongesprekken, activiteiten, adressen, notities en andere soorten"}
+::screenshot{label="Het scherm Importeren uit Monica 4, met de melding dat het bestand is gelezen, en Wat het bestand bevat met het aantal contacten, herinneringen, telefoongesprekken, activiteiten, adressen, notities en andere soorten" src="3-settings.accountImports.show--file-read.webp"}
 :::
 ::::
 
@@ -86,7 +86,7 @@ Lees deze lijst voordat je begint. Staat er iets in dat je belangrijk vindt, dan
 :::step title="Kies een kluis"
 Houd onder **Waar het bestand heen gaat**, bij **Kluis**, **Een nieuwe kluis** gekozen om alles in een eigen kluis te zetten, en geef die een naam bij **Naam van de nieuwe kluis**. Of kies een kluis die je al hebt om de personen daaraan toe te voegen.
 
-::screenshot{label="Het paneel Waar het bestand heen gaat, met Een nieuwe kluis gekozen, de naam Monica 4 voor de nieuwe kluis, Ik ben geen van hen gekozen onder Welk van deze contacten ben jij, de resterende opslag en de knop De import starten"}
+::screenshot{label="Het paneel Waar het bestand heen gaat, met Een nieuwe kluis gekozen, de naam Monica 4 voor de nieuwe kluis, Ik ben geen van hen gekozen onder Welk van deze contacten ben jij, de resterende opslag en de knop De import starten" src="4-settings.accountImports.show--where-it-goes.webp"}
 :::
 
 :::step title="Zeg welk contact jij bent"
@@ -110,7 +110,7 @@ Importeer je hetzelfde bestand twee keer, dan waarschuwt Monica je dat het al ee
 
 Als de import klaar is, meldt het scherm **De import is klaar.** en toont het **Wat is geïmporteerd**, soort voor soort, met wat is overgekomen en wat is weggelaten.
 
-::screenshot{label="Het afgeronde scherm Importeren uit Monica 4, met de tabel Wat is geïmporteerd die per soort toont hoeveel er is overgekomen en hoeveel er is weggelaten"}
+::screenshot{label="Het afgeronde scherm Importeren uit Monica 4, met de tabel Wat is geïmporteerd die per soort toont hoeveel er is overgekomen en hoeveel er is weggelaten" src="5-settings.accountImports.show--finished.webp"}
 
 Onder **Weggelaten, en waarom** toont Monica de dingen die niet zijn overgekomen, elk met de reden. Een herinnering voor één datum die al voorbij is, wordt bijvoorbeeld weggelaten, en foto’s en documenten worden dat ook als deze Monica geen bestanden bewaart.
 

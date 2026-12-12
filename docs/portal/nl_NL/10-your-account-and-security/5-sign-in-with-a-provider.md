@@ -35,7 +35,7 @@ Open je instellingen en kies **Beveiliging en toegang**.
 :::step title="Verbind"
 Open **Externe providers**, onder **Aanmelden**, en kies **Verbinden** naast de dienst. Monica vraagt je eerst te bevestigen dat jij het bent.
 
-::screenshot{label="Het onderdeel Externe providers van de beveiligingsinstellingen, met Google en een knop Verbinden"}
+::screenshot{label="Het onderdeel Externe providers van de beveiligingsinstellingen, met Google en een knop Verbinden" src="1-settings.security.index.webp"}
 :::
 
 :::step title="Sta het toe"

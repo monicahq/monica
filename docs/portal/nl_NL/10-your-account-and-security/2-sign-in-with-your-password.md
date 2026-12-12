@@ -15,7 +15,7 @@ Meld je aan met het e-mailadres en het wachtwoord die je koos toen je je account
 :::step title="Open het aanmeldscherm"
 Ga naar jouw Monica, bijvoorbeeld monicahq.com. Het scherm **Welkom terug** opent.
 
-::screenshot{label="Het aanmeldformulier, met E-mailadres, Wachtwoord, Onthoud mij 30 dagen, Wachtwoord vergeten? en Doorgaan"}
+::screenshot{label="Het aanmeldformulier, met E-mailadres, Wachtwoord, Onthoud mij 30 dagen, Wachtwoord vergeten? en Doorgaan" src="1-auth.login.new.webp"}
 :::
 
 :::step title="Vul je gegevens in"

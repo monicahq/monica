@@ -15,7 +15,7 @@ Loop deze controles in volgorde door. Elke controle zegt waar je moet kijken. @d
 
 Open de pagina van het contact en dan **Alle herinneringen over …** onderaan het paneel **Herinneringen**. Open de herinnering.
 
-- **Zijn pagina zegt dat hij is gestopt**, bijvoorbeeld **Er wordt niets verzonden zolang de kaart verwijderd is** of **Deze herinnering heeft geen datum om te volgen**. Het contact is verwijderd, of de datum die hij las is gewist of van het sjabloon gehaald. @doc(reminders.answer) somt elk geval op en wat je eraan doet.
+- **Zijn pagina zegt dat hij is gestopt**, bijvoorbeeld **Er wordt niets verzonden zolang het record verwijderd is** of **Deze herinnering heeft geen datum om te volgen**. Het contact is verwijderd, of de datum die hij las is gewist of van het sjabloon gehaald. @doc(reminders.answer) somt elk geval op en wat je eraan doet.
 - **De datum staat er nog niet.** Monica plant de datums van de komende maanden elke nacht. Een herinnering die je net hebt toegevoegd voor een dag ver in de toekomst, toont zijn datum misschien nog niet.
 
 ## 2. Is de datum al beantwoord?

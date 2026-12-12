@@ -19,7 +19,7 @@ Elke datum waarop een herinnering valt wacht op je antwoord op drie plaatsen:
 - **Op de herinneringenpagina van het contact.** Kies onderaan dat paneel **Alle herinneringen van Chandler**. Het voegt een **Geschiedenis** toe van de data die al zijn beantwoord, en toont hoeveel ervan je onthield en vergat in de afgelopen 12 maanden.
 - **In de kluis.** Kies in de zijbalk van de kluis **Herinneringen**. **Binnenkort** toont elke datum die in de kluis nog komt, met de data die te laat zijn eerst. Kies onder **Gegroepeerd op** voor **Wanneer ze verstuurd wordt** of **Contact**.
 
-::screenshot{label="Het scherm Herinneringen van de kluis op het tabblad Binnenkort, met één herinnering die te laat is over Chandler Bing met Ik dacht eraan en Ik ben het vergeten, daarna de aankomende herinneringen"}
+::screenshot{label="Het scherm Herinneringen van de kluis op het tabblad Binnenkort, met één herinnering die te laat is over Chandler Bing met Ik dacht eraan en Ik ben het vergeten, daarna de aankomende herinneringen" src="1-reminders.index.webp"}
 
 De **Herinneringen** van de kluis hebben ook twee andere tabbladen. **Verstuurd** toont de herinneringen die al zijn bezorgd, en op welk kanaal. **Geschiedenis** toont de antwoorden die je gaf.
 
@@ -48,7 +48,7 @@ Een datum die je onbeantwoord laat, blijft onder **Te laat** staan. Dat houdt de
 
 Een herinnering kan vanzelf stoppen, en haar pagina zegt dan waarom:
 
-- **Er wordt niets verzonden zolang de kaart verwijderd is.** Het contact waar ze over gaat is verwijderd.
+- **Er wordt niets verzonden zolang het record verwijderd is.** Het contact waar ze over gaat is verwijderd.
 - **Deze herinnering heeft geen datum om te volgen.** Ze las een datum uit een veld, en de datum is gewist. Vul de datum opnieuw in bij het contact, met **Herinner mij aan deze datum** aangevinkt, om een nieuwe herinnering te bouwen.
 - **Deze herinnering heeft geen veld om te lezen.** Het veld dat ze las is van het sjabloon van het contact gehaald. Zet het veld terug, en de herinnering begint vanzelf opnieuw.
 

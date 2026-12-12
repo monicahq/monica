@@ -13,7 +13,7 @@ Een kanaal is een manier waarop Monica je kan bereiken. Elke herinnering die aan
 
 Om ze te zien, open je je instellingen en kies je **Meldingen**.
 
-::screenshot{label="Het instellingenscherm Meldingen, met In de app en E-mail allebei ingeschakeld, elk met een knop Stuur een test en een voorbeeld van wat er aankomt"}
+::screenshot{label="Het instellingenscherm Meldingen, met In de app en E-mail allebei ingeschakeld, elk met een knop Stuur een test en een voorbeeld van wat er aankomt" src="1-settings.notifications.index.webp"}
 
 ## De kanalen
 

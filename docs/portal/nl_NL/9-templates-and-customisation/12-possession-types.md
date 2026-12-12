@@ -35,7 +35,7 @@ Typ bij **Naam** `Kantoorapparatuur` en verlaat daarna het veld. Kies een kleur 
 :::step title="Voeg de velden toe"
 Kies **Een veld toevoegen**. Er verschijnt een tekstveld. Geef het de naam `Serienummer`. Kies nogmaals **Een veld toevoegen** voor `Staat`, stel het **Soort** in op **Keuze uit een lijst** en voeg de keuzes `Nieuw`, `Gebruikt` en `Kapot` toe.
 
-::screenshot{label="Het bezittingstype Elektronica en computers, met de naam, de kleur en het pictogram, en de veldgroepen met hun velden en soorten"}
+::screenshot{label="Het bezittingstype Elektronica en computers, met de naam, de kleur en het pictogram, en de veldgroepen met hun velden en soorten" src="1-settings.possessionTypes.edit.webp"}
 :::
 ::::
 

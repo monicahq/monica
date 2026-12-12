@@ -21,7 +21,7 @@ Open de pagina van de persoon die je wilt exporteren, zoals Pam Beesly.
 :::step title="Het bestand downloaden"
 Open het menu naast **Contact bewerken** en kies **Exporteren als Markdown**. Je browser downloadt een bestand met de naam van het contact, zoals `pam-beesly.md`.
 
-::screenshot{label="De bovenkant van Phoebe Buffay’s pagina, met de knop Contact bewerken en de menuknop ernaast"}
+::screenshot{label="De bovenkant van Phoebe Buffay’s pagina, met de knop Contact bewerken en de menuknop ernaast" src="1-contacts.show.webp"}
 :::
 
 :::step title="Of de tekst kopiëren"

@@ -21,13 +21,13 @@ Elke vermelding komt uit één registratie van een ander onderdeel:
 
 - een **transactie**, op de dag dat ze plaatsvond, met het totaal;
 - een registratie van **verzekering**, op de dag dat de dekking ingaat, met het bedrag waarvoor ze de bezitting verzekert;
-- een **taxatie**, op haar datum, met het bedrag en hoeveel dat is verschoven ten opzichte van de vorige;
+- een **waardering**, op haar datum, met het bedrag en hoeveel dat is verschoven ten opzichte van de vorige;
 - een gebeurtenis uit de **herkomst**, op haar datum, zo nauwkeurig als is vastgelegd, zoals **Rond 2024**;
 - een registratie van **onderhoud**, op de dag dat het is uitgevoerd, met wat het kostte;
 - een **uitlening**, één keer bij het begin en nog een keer bij de terugkomst;
 - een **locatie**, op de dag dat de bezitting daar aankwam.
 
-Enkele vermeldingen dragen een markering: **Verwerving** voor de transactie die de bezitting binnenbracht, **Huidige waarde** voor de laatste taxatie en **Nu hier** voor de plek waar ze vandaag wordt bewaard.
+Enkele vermeldingen dragen een markering: **Verwerving** voor de transactie die de bezitting binnenbracht, **Huidige waarde** voor de laatste waardering en **Nu hier** voor de plek waar ze vandaag wordt bewaard.
 
 Vermeldingen zijn gegroepeerd per jaar waarin ze plaatsvonden. Die zonder datum staan achteraan, onder **Datum onbekend**.
 

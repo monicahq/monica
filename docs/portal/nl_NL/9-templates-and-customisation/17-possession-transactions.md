@@ -33,7 +33,7 @@ Bedragen worden nooit omgerekend. Kosten in een andere valuta dan die van de ver
 :::step title="Open het formulier"
 Kies in **Transacties** de optie **Een transactie toevoegen**.
 
-::screenshot{label="De pagina Transacties van de verlovingsring, met de knop Een transactie toevoegen en de aankoop bij Tiffany in de lijst"}
+::screenshot{label="De pagina Transacties van de verlovingsring, met de knop Een transactie toevoegen en de aankoop bij Tiffany in de lijst" src="1-possessions.transactions.index.webp"}
 :::
 
 :::step title="Zeg wat er gebeurde"

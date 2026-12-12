@@ -13,7 +13,7 @@ Vind iemand snel, en richt de lijst met personen in zoals jij wilt.
 
 De lijst staat in elke kluis. Kies in de zijbalk van de kluis **Personen**. Het getal ernaast telt de personen in de kluis.
 
-::screenshot{label="De lijst Personen van de kluis Persoonlijk, met de filters Iedereen, Favorieten en Gedeeltelijke contacten, het zoekvak, een vakje om aan te vinken bij elke rij, en Chandler Bing, Ross Geller en Rachel Green onder Favorieten"}
+::screenshot{label="De lijst Personen van de kluis Persoonlijk, met de filters Iedereen, Favorieten en Gedeeltelijke contacten, het zoekvak, een vakje om aan te vinken bij elke rij, en Chandler Bing, Ross Geller en Rachel Green onder Favorieten" src="1-contacts.index.webp"}
 
 ## Zoeken op naam
 
@@ -47,7 +47,7 @@ De lijst toont de naam en een paar gegevens ernaast. Standaard zijn dat **E-mail
 :::step title="Open de kolomeditor"
 Kies naast het zoekvak **Weergave aanpassen**. Het scherm **Contactlijst aanpassen** gaat open.
 
-::screenshot{label="Het scherm Contactlijst aanpassen, met de kolom Naam vergrendeld op de eerste plaats, E-mail, Telefoonnummer en Laatste contact aangevinkt, en Sjabloon niet aangevinkt"}
+::screenshot{label="Het scherm Contactlijst aanpassen, met de kolom Naam vergrendeld op de eerste plaats, E-mail, Telefoonnummer en Laatste contact aangevinkt, en Sjabloon niet aangevinkt" src="2-contactListColumns.edit.webp"}
 :::
 
 :::step title="Kies de kolommen"

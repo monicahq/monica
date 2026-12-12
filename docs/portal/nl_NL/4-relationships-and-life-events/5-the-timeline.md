@@ -29,7 +29,7 @@ De tijdlijn van elk contact staat op het tabblad **Overzicht** van zijn of haar 
 
 Als je contact houdt met de persoon, staat boven de tijdlijn een band **Contact houden**, die toont wanneer je die persoon het laatst zag en wanneer het tijd kan zijn om weer contact op te nemen. @doc(life-events.keep-in-touch) legt het uit.
 
-::screenshot{label="Het tabblad Overzicht van de pagina van Chandler Bing, met de Tijdlijn gegroepeerd onder 2010, 2009 en 2007, elke vermelding met datum, plaats, beschrijving en wie er nog meer bij was"}
+::screenshot{label="Het tabblad Overzicht van de pagina van Chandler Bing, met de Tijdlijn gegroepeerd onder 2010, 2009 en 2007, elke vermelding met datum, plaats, beschrijving en wie er nog meer bij was" src="1-contacts.show--timeline.webp"}
 
 ## De tijdlijn van een hele kluis
 

@@ -19,7 +19,7 @@ Kies er een die je nergens anders gebruikt. Een lang wachtwoord is beter dan een
 :::step title="Vul het huidige in"
 Typ het in **Huidig wachtwoord**.
 
-::screenshot{label="Het onderdeel Wachtwoord van de beveiligingsinstellingen, met velden voor het huidige, het nieuwe en het bevestigde wachtwoord en een knop Opslaan"}
+::screenshot{label="Het onderdeel Wachtwoord van de beveiligingsinstellingen, met velden voor het huidige, het nieuwe en het bevestigde wachtwoord en een knop Opslaan" src="1-settings.security.index.webp"}
 :::
 
 :::step title="Vul het nieuwe in"

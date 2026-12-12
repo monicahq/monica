@@ -24,7 +24,7 @@ Als je je account verwijdert, wordt alles erin verwijderd: elke kluis, elke pers
 :::step title="Open het verwijderen"
 Open je instellingen en kies **Profiel**. Kies onderaan, onder **Je account verwijderen**, **Je account verwijderen**. De startpagina van de instellingen heeft ook een link **Dit account verwijderen** die hierheen leidt.
 
-::screenshot{label="Het onderdeel Je account verwijderen onderaan de profielinstellingen, met een knop Je account verwijderen"}
+::screenshot{label="Het onderdeel Je account verwijderen onderaan de profielinstellingen, met een knop Je account verwijderen" src="1-settings.profile.index.webp"}
 :::
 
 :::step title="Typ je adres"

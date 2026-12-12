@@ -37,7 +37,7 @@ Vul bij **Begonnen op** 9 november 1995 in.
 :::step title="Markeren als beëindigd"
 Vink **Deze relatie is beëindigd** aan en vul dan bij **Geëindigd op** 20 februari 1997 in.
 
-::screenshot{label="Het scherm Deze relatie bewerken tussen Ross Geller en Rachel Green, als partners, begonnen op 9 november 1995, geëindigd op 20 februari 1997, met Deze relatie is beëindigd aangevinkt"}
+::screenshot{label="Het scherm Deze relatie bewerken tussen Ross Geller en Rachel Green, als partners, begonnen op 9 november 1995, geëindigd op 20 februari 1997, met Deze relatie is beëindigd aangevinkt" src="1-contacts.relationships.edit.webp"}
 :::
 
 :::step title="Opslaan"

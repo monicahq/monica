@@ -19,7 +19,7 @@ De kolom links op elke Kennis-pagina toont je mappen in de volgorde die je hebt 
 :::step title="Het menu openen"
 Klik op de knop **+** bovenaan de kolom, naast **Kennis**.
 
-::screenshot{label="Het inhoudsscherm van Kennis, met links de mappenboom en de notities en lijsten van elke map"}
+::screenshot{label="Het inhoudsscherm van Kennis, met links de mappenboom en de notities en lijsten van elke map" src="1-knowledge.index.webp"}
 :::
 
 :::step title="Nieuwe map kiezen"

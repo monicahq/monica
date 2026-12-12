@@ -19,7 +19,7 @@ Als een nieuwere versie van het sjabloon van een contact is gepubliceerd, zegt d
 :::step title="Lees de banner"
 Open de pagina van het contact. De banner legt uit dat er niets verandert totdat je de nieuwe versie toepast, en dat alles wat al is opgeschreven blijft staan.
 
-::screenshot{label="De pagina van Rachel Green met een banner die zegt dat versie 2 van het sjabloon Basiscontact klaar is, en een knop Versie 2 toepassen"}
+::screenshot{label="De pagina van Rachel Green met een banner die zegt dat versie 2 van het sjabloon Basiscontact klaar is, en een knop Versie 2 toepassen" src="1-contacts.show.webp"}
 :::
 
 :::step title="Pas het toe"

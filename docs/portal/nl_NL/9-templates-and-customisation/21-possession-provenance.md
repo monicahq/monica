@@ -39,7 +39,7 @@ Kies boven de lijst **Alle gebeurtenissen**, **Eigendom**, **Bewaring** of **Ech
 :::step title="Open het formulier"
 Kies in **Herkomst** de optie **Een gebeurtenis toevoegen**.
 
-::screenshot{label="De pagina Herkomst van de verlovingsring, met de knop Een gebeurtenis toevoegen en drie gebeurtenissen in de lijst"}
+::screenshot{label="De pagina Herkomst van de verlovingsring, met de knop Een gebeurtenis toevoegen en drie gebeurtenissen in de lijst" src="1-possessions.provenance.index.webp"}
 :::
 
 :::step title="Zeg wat er gebeurde"
@@ -49,7 +49,7 @@ Kies een **Type** en geef de gebeurtenis desgewenst een **Titel**. Laat je die l
 :::step title="Zeg wanneer, zo nauwkeurig als je weet"
 Kies een **Nauwkeurigheid van de datum**: een exacte datum, een maand en jaar, een jaar, rond een jaar of onbekend. Het datumveld past zich aan, en een gebeurtenis rond een jaar wordt gelezen als “Rond 1940”.
 
-::screenshot{label="Het formulier voor een herkomstgebeurtenis, ingevuld met de oorsprong van de verlovingsring, met de hand ingesteld op New York rond het jaar 2000"}
+::screenshot{label="Het formulier voor een herkomstgebeurtenis, ingevuld met de oorsprong van de verlovingsring, met de hand ingesteld op New York rond het jaar 2000" src="2-possessions.provenance.edit.webp"}
 :::
 
 :::step title="Zeg wie en waar"

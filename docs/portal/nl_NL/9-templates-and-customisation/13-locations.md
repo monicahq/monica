@@ -15,7 +15,7 @@ Open je instellingen en kies onder **Bezittingen** de optie **Locaties**.
 
 ## De locaties waarmee je begint
 
-Je account wordt geleverd met **Huis** en vijf kamers daarin: **Woonkamer**, **Keuken**, **Slaapkamer**, **Badkamer** en **Berging**, elk met zijn emoji. Ze zijn geschreven in de taal die je bij het aanmelden hebt gekozen. Ze zijn van jou, net als elke locatie die je zelf aanmaakt: geef ze een andere naam, verplaats ze of verwijder de locaties die je niet nodig hebt. Een locatie die je verwijdert, komt niet terug.
+Je account wordt geleverd met **Mijn huis** en vijf kamers daarin: **Woonkamer**, **Keuken**, **Slaapkamer**, **Badkamer** en **Opslagruimte**, elk met zijn emoji. Ze zijn geschreven in de taal die je bij het aanmelden hebt gekozen. Ze zijn van jou, net als elke locatie die je zelf aanmaakt: geef ze een andere naam, verplaats ze of verwijder de locaties die je niet nodig hebt. Een locatie die je verwijdert, komt niet terug.
 
 ## Een locatie toevoegen
 
@@ -27,7 +27,7 @@ Kies **Nieuwe locatie**. Boven de lijst opent een formulier.
 :::step title="Geef hem een naam en een plek"
 Typ bij **Naam** `Woonkamer`. Kies onder **Bevindt zich in** de locatie waartoe hij behoort, of laat **Geen, op het hoogste niveau** staan voor een gebouw of een woning.
 
-::screenshot{label="Het scherm Locaties met het formulier Nieuwe locatie open, met de naam, de lijst Bevindt zich in, de emoji-keuzes en het adres, boven de lijst met locaties in Huis"}
+::screenshot{label="Het scherm Locaties met het formulier Nieuwe locatie open, met de naam, de lijst Bevindt zich in, de emoji-keuzes en het adres, boven de lijst met locaties in Huis" src="1-settings.locations.new.webp"}
 :::
 
 :::step title="Geef hem een gezicht"

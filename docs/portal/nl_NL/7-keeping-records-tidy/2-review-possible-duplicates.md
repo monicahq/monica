@@ -34,7 +34,7 @@ Kies in de zijbalk van de kluis **Personen**.
 :::step title="De duplicaten openen"
 Open het menu naast **Iemand toevoegen** en kies **Duplicaten beheren**. Het scherm **Personen die dezelfde persoon kunnen zijn** toont elk paar onder **Mogelijke duplicaten**.
 
-::screenshot{label="Het scherm Personen die dezelfde persoon kunnen zijn, met Joey Tribbiani en Joseph Tribbiani als mogelijk duplicaat en een knop Vergelijken"}
+::screenshot{label="Het scherm Personen die dezelfde persoon kunnen zijn, met Joey Tribbiani en Joseph Tribbiani als mogelijk duplicaat en een knop Vergelijken" src="1-vaults.duplicates.index.webp"}
 :::
 ::::
 

@@ -39,7 +39,7 @@ Kies **Beginnen contact te houden**. De knop naast de naam van Phoebe zegt nu ho
 
 Op het tabblad **Overzicht** van haar pagina toont een band **Contact houden** een lijn van de laatste keer dat je haar zag tot het volgende voorgestelde moment, met vandaag erop gemarkeerd. Als het moment komt, leest de band **Tijd om weer contact op te nemen**, of **Het is al een tijd geleden** zodra het voorbij is.
 
-::screenshot{label="De band Contact houden van Phoebe Buffay, met de tekst Het is al een tijd geleden, elke week, met Uitstellen, Bewerken en Uitzetten, en een lijn van Laatste contact tot vandaag"}
+::screenshot{label="De band Contact houden van Phoebe Buffay, met de tekst Het is al een tijd geleden, elke week, met Uitstellen, Bewerken en Uitzetten, en een lijn van Laatste contact tot vandaag" src="1-contacts.show.webp"}
 
 Sommige mensen kunnen geen ritme hebben. Je eigen contact heeft niemand om weer contact mee op te nemen. Een gearchiveerd contact heb je apart gezet, en een gedeeltelijk contact moet eerst worden aangevuld. De knop **Contact houden** blijft op hun pagina staan en zegt waarom hij niets doet.
 
@@ -75,7 +75,7 @@ Het overzicht van elke kluis heeft een weergave **Contact houden**, in zijn lijs
 - **Binnenkort**: de mensen van wie het moment nog komt, en de mensen die je hebt uitgesteld, de eerstvolgende eerst.
 - **Alle**: iedereen met wie je contact houdt, in alfabetische volgorde.
 
-::screenshot{label="De weergave Contact houden van het overzicht van de kluis Persoonlijk, op Aandacht nodig, met Phoebe Buffay, Joey Tribbiani en Chandler Bing, met wanneer je het laatst contact had, het volgende voorgestelde moment, en Uitstellen en Uitzetten op elke rij"}
+::screenshot{label="De weergave Contact houden van het overzicht van de kluis Persoonlijk, op Aandacht nodig, met Phoebe Buffay, Joey Tribbiani en Chandler Bing, met wanneer je het laatst contact had, het volgende voorgestelde moment, en Uitstellen en Uitzetten op elke rij" src="2-vaults.dashboard.keepInTouch.webp"}
 
 Elke rij toont de persoon en hoe vaak je contact wilt houden, wanneer je het laatst contact had en het volgende voorgestelde moment. Kies een naam om de pagina van de persoon te openen. Vanaf de rij kun je ook uitstellen, een uitstel annuleren, wijzigen hoe vaak, of Contact houden uitzetten.
 
@@ -118,7 +118,7 @@ Kies in je accountinstellingen **Contact houden**.
 :::step title="Kiezen hoe vaak"
 Kies onder **E-mail Contact houden** voor **Dagelijks** of **Wekelijks**. **Wekelijks** is wat wij voorstellen: één korte e-mail elke maandag.
 
-::screenshot{label="De keuzes van de e-mail Contact houden, Uitgeschakeld, Dagelijks en Wekelijks, met Wekelijks gemarkeerd als Voorgesteld, en de knop Opslaan"}
+::screenshot{label="De keuzes van de e-mail Contact houden, Uitgeschakeld, Dagelijks en Wekelijks, met Wekelijks gemarkeerd als Voorgesteld, en de knop Opslaan" src="3-settings.keepInTouch.index.webp"}
 :::
 
 :::step title="Opslaan"

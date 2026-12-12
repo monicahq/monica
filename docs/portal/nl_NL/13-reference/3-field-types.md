@@ -54,4 +54,4 @@ Het type van een veld ligt vast zodra het is toegevoegd. Wil je het wijzigen, ve
 
 ## Nog niet beschikbaar
 
-De bouwer toont ook typen die zijn gemarkeerd met **Later** en die je nog niet kunt kiezen: **Vrije labels**, **Gekwalificeerde relatie**, **Bedrag**, **Volledige naam**, **Beoordeling**, **Opgemaakte tekst**, **Kleur**, **Geografische locatie** en **Berekende waarde**.
+De bouwer toont ook typen die zijn gemarkeerd met **Later** en die je nog niet kunt kiezen: **Vrije tags**, **Gekwalificeerde relatie**, **Bedrag**, **Volledige naam**, **Beoordeling**, **Opgemaakte tekst**, **Kleur**, **Geografische locatie** en **Berekende waarde**.

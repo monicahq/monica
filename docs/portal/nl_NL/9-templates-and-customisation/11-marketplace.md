@@ -15,7 +15,7 @@ De marktplaats is een openbare catalogus van sjablonen en secties die mensen voo
 
 Je kunt door de catalogus bladeren. Kies **Marktplaats** bovenaan elk scherm, of open haar zonder account. Zoek op naam en versmal de lijst op soort (**Sjablonen** of **Secties**), op categorie en op taal, gesorteerd op **Onlangs bijgewerkt**, **Onlangs gepubliceerd**, **Meest geïnstalleerd** of **Naam**.
 
-::screenshot{label="Het scherm Marktplaats, met de cijfers, het zoekvak, de filters op soort en de lijst met categorieën"}
+::screenshot{label="Het scherm Marktplaats, met de cijfers, het zoekvak, de filters op soort en de lijst met categorieën" src="1-marketplace.index.webp"}
 
 De catalogus bevat alleen wat een beheerder van de instantie heeft goedgekeurd. Op een nieuwe instantie kan hij leeg zijn.
 

@@ -19,7 +19,7 @@ Je hebt een authenticator-app op je telefoon nodig, elke app voldoet. Een beveil
 :::step title="Open je beveiligingsinstellingen"
 Open je instellingen en kies **Beveiliging en toegang**. Open onder **Aanmelden** **Tweestapsverificatie** en kies naast **Authenticator-app** **Aanzetten**. Monica vraagt je eerst te bevestigen dat jij het bent.
 
-::screenshot{label="Het onderdeel Tweestapsverificatie van de beveiligingsinstellingen, met een rij Authenticator-app en de knop Aanzetten"}
+::screenshot{label="Het onderdeel Tweestapsverificatie van de beveiligingsinstellingen, met een rij Authenticator-app en de knop Aanzetten" src="1-settings.security.index.webp"}
 :::
 
 :::step title="Koppel je app"

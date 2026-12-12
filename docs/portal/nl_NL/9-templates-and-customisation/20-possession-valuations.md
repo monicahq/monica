@@ -13,7 +13,7 @@ Een waardering zegt wat een van je @doc(customise.possessions, "bezittingen") op
 
 Monica Geller schatte de ring van haar oma in 2019 op $1.500, op basis van advertenties voor vergelijkbare ringen. In maart 2026 taxeerde een juwelier hem op $2.100. Ze legt beide vast, en de taxatie wordt de huidige waarde van de ring.
 
-Open een bezitting en kies **Taxaties** in de lijst met haar onderdelen. Het getal ernaast geeft aan hoeveel waarderingen de bezitting heeft.
+Open een bezitting en kies **Waarderingen** in de lijst met haar onderdelen. Het getal ernaast geeft aan hoeveel waarderingen de bezitting heeft.
 
 ## Waarom waarderingen nooit worden bewerkt
 
@@ -37,9 +37,9 @@ Het **Overzicht** van de bezitting toont dezelfde huidige waarde, waar die vanda
 
 ::::steps
 :::step title="Open het formulier"
-Kies in **Taxaties** de optie **Een waardering vastleggen**. Je kunt ook **Een waardering vastleggen** kiezen in het menu naast **Bewerken**, bovenaan de bezitting.
+Kies in **Waarderingen** de optie **Een waardering vastleggen**. Je kunt ook **Een waardering vastleggen** kiezen in het menu naast **Bewerken**, bovenaan de bezitting.
 
-::screenshot{label="De pagina Taxaties van de verlovingsring, met de knop Een waardering vastleggen en een geschiedenis van drie waarderingen"}
+::screenshot{label="De pagina Waarderingen van de verlovingsring, met de knop Een waardering vastleggen en een geschiedenis van drie waarderingen" src="1-possessions.valuations.index.webp"}
 :::
 
 :::step title="Zeg waar het bedrag vandaan komt"

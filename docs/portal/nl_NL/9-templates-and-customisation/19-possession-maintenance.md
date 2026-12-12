@@ -36,7 +36,7 @@ De kosten worden alleen op de registratie bewaard. Ze tellen niet mee in de @doc
 :::step title="Open het formulier"
 Kies in **Onderhoud** de optie **Onderhoudsregistratie**. Het formulier **Nieuwe onderhoudsregistratie** opent boven de lijst.
 
-::screenshot{label="De pagina Onderhoud van de verlovingsring, met de knop Onderhoudsregistratie en de reiniging en controle van de klauwen in de lijst"}
+::screenshot{label="De pagina Onderhoud van de verlovingsring, met de knop Onderhoudsregistratie en de reiniging en controle van de klauwen in de lijst" src="1-possessions.maintenanceRecords.index.webp"}
 :::
 
 :::step title="Zeg wat er is gedaan"
@@ -46,7 +46,7 @@ Kies een **Type**, schrijf een **Titel** en voer bij **Uitgevoerd op** de dag in
 :::step title="Voeg de gegevens toe die je hebt"
 Vul **Uitgevoerd door**, de **Kosten** en de **Valuta** ervan, de **Staat ervoor** en de **Staat erna**, de dag waarop de klus **Volgende keer** moet gebeuren en een **Beschrijving** in, als je ze weet.
 
-::screenshot{label="Het formulier van de onderhoudsregistratie, ingevuld met de reiniging en controle van de klauwen van de verlovingsring, met de kosten, de staten en de volgende datum"}
+::screenshot{label="Het formulier van de onderhoudsregistratie, ingevuld met de reiniging en controle van de klauwen van de verlovingsring, met de kosten, de staten en de volgende datum" src="2-possessions.maintenanceRecords.edit.webp"}
 :::
 
 :::step title="Sla het op"

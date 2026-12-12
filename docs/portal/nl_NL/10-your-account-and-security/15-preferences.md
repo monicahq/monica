@@ -11,7 +11,7 @@ last_updated: 2026-11-18
 
 Open je instellingen en kies **Voorkeuren**. Elke optie wordt opgeslagen zodra je hem kiest en volgt je naar elk apparaat waarmee je je aanmeldt.
 
-::screenshot{label="Het scherm Voorkeuren, met Taal, Tijdnotatie, Datumnotatie, Getalnotatie, Links en de tijdzonekiezer"}
+::screenshot{label="Het scherm Voorkeuren, met Taal, Tijdnotatie, Datumnotatie, Getalnotatie, Links en de tijdzonekiezer" src="1-settings.preferences.index.webp"}
 
 ## Taal en notaties
 
@@ -31,13 +31,13 @@ Je tijdzone bepaalt hoe datums en tijden voor jou worden geschreven. Ze verplaat
 
 ## De lijst met kluizen
 
-Wanneer je je aanmeldt, toont Monica **Uw kluizen**, met één kaart voor elk van je kluizen. Als je alles in één kluis bewaart, bevat die lijst één kaart die je elke keer opent.
+Wanneer je je aanmeldt, toont Monica **Je kluizen**, met één kaart voor elk van je kluizen. Als je alles in één kluis bewaart, bevat die lijst één kaart die je elke keer opent.
 
 Zet in **Kluizen** **Lijst met kluizen tonen** uit om hem over te slaan. Aanmelden, op het logo klikken en de instellingen verlaten brengen je dan rechtstreeks naar je standaardkluis. Om een andere kluis te openen gebruik je de kluiswisselaar bovenaan het scherm, die ook **Nieuwe kluis** biedt.
 
 Zolang de lijst uit staat, kan je standaardkluis niet worden verwijderd, omdat Monica je daarheen brengt. De knop **Deze kluis verwijderen** is grijs en zegt waarom. Om hem te verwijderen zet je eerst **Lijst met kluizen tonen** weer aan. Je andere kluizen kunnen nog wel worden verwijderd. @doc(vaults.delete) legt uit wat het verwijderen van een kluis wegneemt.
 
-Als je helemaal geen kluis hebt, toont Monica toch **Uw kluizen**, zodat je je eerste kunt maken.
+Als je helemaal geen kluis hebt, toont Monica toch **Je kluizen**, zodat je je eerste kunt maken.
 
 ## De taal op het aanmeldscherm
 

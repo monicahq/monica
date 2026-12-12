@@ -35,7 +35,7 @@ Open op Phoebes pagina het menu naast **Contact bewerken** en kies **Samenvoegen
 :::step title="Het andere record kiezen"
 Het scherm **Iemand samenvoegen in Phoebe Buffay** toont alle andere personen in de kluis onder **Wie is dezelfde persoon?** Kies **Vergelijken** naast het tweede record.
 
-::screenshot{label="Het scherm Iemand samenvoegen in Phoebe Buffay, met de andere personen van de kluis onder Wie is dezelfde persoon?, elk met Vergelijken"}
+::screenshot{label="Het scherm Iemand samenvoegen in Phoebe Buffay, met de andere personen van de kluis onder Wie is dezelfde persoon?, elk met Vergelijken" src="1-contacts.merge.new.webp"}
 :::
 
 :::step title="Beslissen waarover ze het oneens zijn"

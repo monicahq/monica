@@ -31,7 +31,7 @@ Kies bij **Relatiesoort** voor **Ouder ↔ Kind**. De relatiesoorten zijn in gro
 :::step title="Controleren wie welke rol heeft"
 Het formulier zet Ross in de eerste rol, **Ouder**, en vraagt wie de tweede rol heeft, **Kind**. Is het andersom, kies dan **De twee rollen omwisselen**. Relatiesoorten die vanaf beide kanten hetzelfde lezen, zoals **Broer of zus** of **Vriendschap**, hebben niets om te wisselen.
 
-::screenshot{label="Het formulier Een relatie toevoegen voor Ross Geller, met Ouder ↔ Kind gekozen, Ross als ouder, De twee rollen omwisselen en drie manieren om te zeggen wie het kind is"}
+::screenshot{label="Het formulier Een relatie toevoegen voor Ross Geller, met Ouder ↔ Kind gekozen, Ross als ouder, De twee rollen omwisselen en drie manieren om te zeggen wie het kind is" src="1-contacts.relationships.new.webp"}
 :::
 
 :::step title="Zeggen wie de andere persoon is"

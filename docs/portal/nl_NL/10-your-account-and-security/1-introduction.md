@@ -9,7 +9,7 @@ last_updated: 2026-09-29
 
 # Je account en beveiliging
 
-Je account is alleen van jou. Deze pagina’s gaan over hoe je je aanmeldt, hoe je anderen buiten houdt en hoe je het account zelf beheert. Dat doe je allemaal in je instellingen, onder **U**.
+Je account is alleen van jou. Deze pagina’s gaan over hoe je je aanmeldt, hoe je anderen buiten houdt en hoe je het account zelf beheert. Dat doe je allemaal in je instellingen, onder **Jij**.
 
 Een deel van de bescherming staat vanaf het begin aan, zonder dat je iets hoeft te doen. Je wachtwoord wordt onleesbaar opgeslagen, zodat niemand het kan teruglezen. Herhaalde foute wachtwoorden worden afgeremd. Aanmeldlinks werken één keer, een paar minuten lang. En Monica stuurt je een e-mail wanneer iemand er niet in slaagt zich aan te melden, zich zonder wachtwoord aanmeldt of zich vanaf een nieuwe plek aanmeldt, zodat je merkt wat jij niet hebt gedaan.
 

@@ -31,7 +31,7 @@ Open het sjabloon in je instellingen, open het menu van **Een nieuwe versie make
 :::step title="Open het bestand"
 Kies in **Een bestand exporteren** voor **Bekijk wat erin zit** om het bestand eerst te lezen, of voor **Het sjabloon exporteren** om er meteen naartoe te gaan.
 
-::screenshot{label="Het scherm Delen van Basiscontact, met Een bestand exporteren, Op de marktplaats publiceren en Wat in beide gevallen nooit weggaat"}
+::screenshot{label="Het scherm Delen van Basiscontact, met Een bestand exporteren, Op de marktplaats publiceren en Wat in beide gevallen nooit weggaat" src="1-settings.templateShare.index.webp"}
 :::
 
 :::step title="Bewaar het"
@@ -55,7 +55,7 @@ Kies in **Sjablonen** voor **Een bestand importeren**.
 :::step title="Plak het bestand"
 Open het `.json`-bestand in een teksteditor, kopieer alles en plak het in **Het bestand**, inclusief de buitenste accolades.
 
-::screenshot{label="Het scherm Een sjabloon importeren, met het vak om het bestand te plakken en de knop Dit bestand controleren"}
+::screenshot{label="Het scherm Een sjabloon importeren, met het vak om het bestand te plakken en de knop Dit bestand controleren" src="2-settings.templateImport.new.webp"}
 :::
 
 :::step title="Controleer het"

@@ -19,7 +19,7 @@ Kies op het aanmeldscherm onder **Zonder wachtwoord aanmelden?** de optie **Stuu
 :::step title="Vul je adres in"
 Typ je **E-mailadres** en kies **Mail me een link**.
 
-::screenshot{label="Het formulier Een link om aan te melden, met een veld voor het e-mailadres en de knop Mail me een link"}
+::screenshot{label="Het formulier Een link om aan te melden, met een veld voor het e-mailadres en de knop Mail me een link" src="1-auth.magicLink.new.webp"}
 :::
 
 :::step title="Open de e-mail"

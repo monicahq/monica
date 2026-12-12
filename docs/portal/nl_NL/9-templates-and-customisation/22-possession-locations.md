@@ -37,7 +37,7 @@ Een bezitting verplaatsen sluit het verblijf waar ze nu is en opent het volgende
 :::step title="Open het formulier"
 Kies in **Locaties** de optie **Elders naartoe verplaatsen**.
 
-::screenshot{label="De pagina Locaties van de verlovingsring, met de knop Elders naartoe verplaatsen en het verblijf in de slaapkamer van Huis"}
+::screenshot{label="De pagina Locaties van de verlovingsring, met de knop Elders naartoe verplaatsen en het verblijf in de slaapkamer van Huis" src="1-possessions.locationStays.index.webp"}
 :::
 
 :::step title="Kies waar het naartoe gaat"

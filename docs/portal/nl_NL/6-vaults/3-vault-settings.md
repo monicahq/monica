@@ -15,7 +15,7 @@ Deze instellingen staan onder het tabblad **Algemeen**. Het tabblad **Prullenbak
 
 Om ze te openen, ga je naar de kluis en kies je **Kluisinstellingen** in de zijbalk.
 
-::screenshot{label="Het scherm Kluisinstellingen van de kluis Persoonlijk, met Hoe deze kluis heet, Waarmee een nieuw contact begint, Wat deze kluis toont en Deze kluis verwijderen"}
+::screenshot{label="Het scherm Kluisinstellingen van de kluis Persoonlijk, met Hoe deze kluis heet, Waarmee een nieuw contact begint, Wat deze kluis toont en Deze kluis verwijderen" src="1-vaults.settings.index.webp"}
 
 ## De naam of kleur wijzigen
 
@@ -29,7 +29,7 @@ Kies **Wijzigingen opslaan** onder dat paneel.
 :::
 ::::
 
-Monica zegt **De kluis is opgeslagen.** De nieuwe naam en kleur verschijnen meteen in de kluiswisselaar en bij **Uw kluizen**. Binnen de kluis verandert niets.
+Monica zegt **De kluis is opgeslagen.** De nieuwe naam en kleur verschijnen meteen in de kluiswisselaar en bij **Je kluizen**. Binnen de kluis verandert niets.
 
 ## Kiezen waarmee een nieuw contact begint
 

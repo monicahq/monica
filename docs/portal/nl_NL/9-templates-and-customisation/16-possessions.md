@@ -27,15 +27,15 @@ Kies een bezitting in **Alle bezittingen** om haar pagina te openen. Bovenaan de
 
 **Overzicht** toont haar beschrijving, daarna onder **Informatie** de velden van haar type die je hebt ingevuld, in de groepen die het type bepaalt. Lege velden worden niet getoond. Ernaast geeft **Huidige geschatte waarde** haar laatste @doc(customise.possession-valuations, "waardering"), waar die vandaan komt en hoe ze is veranderd ten opzichte van de vorige, of haar opgegeven waarde zolang ze geen waardering heeft. Een korte lijst geeft haar type, waar ze wordt bewaard, haar status, hoe en wanneer je haar kreeg en van wie je haar kreeg (beide afgelezen uit haar @doc(customise.possession-transactions, "transacties")), wie haar verzekert en voor hoeveel (afgelezen uit haar @doc(customise.possession-insurance, "verzekering")), en hoeveel je er hebt als dat er meer dan één zijn.
 
-**Transacties** legt vast hoe geld en eigendom ervoor van hand wisselen, **Verzekering** legt vast hoe ze is verzekerd, één registratie per polisperiode, **Taxaties** legt vast wat ze in de loop der jaren waard is, **Herkomst** legt vast @doc(customise.possession-provenance, "waar ze vandaan komt") en wie haar heeft gehad, **Onderhoud** legt vast @doc(customise.possession-maintenance, "welk werk eraan is gedaan"), één registratie per klus, **Uitleningen** legt vast @doc(customise.possession-loans, "wie haar heeft") wanneer ze je handen verlaat zonder van eigenaar te veranderen, en **Locaties** legt vast @doc(customise.possession-locations, "waar ze wordt bewaard") nu en overal waar ze is geweest. Het laatste onderdeel van de pagina, **Documenten**, staat in de lijst maar komt in een latere versie.
+**Transacties** legt vast hoe geld en eigendom ervoor van hand wisselen, **Verzekering** legt vast hoe ze is verzekerd, één registratie per polisperiode, **Waarderingen** legt vast wat ze in de loop der jaren waard is, **Herkomst** legt vast @doc(customise.possession-provenance, "waar ze vandaan komt") en wie haar heeft gehad, **Onderhoud** legt vast @doc(customise.possession-maintenance, "welk werk eraan is gedaan"), één registratie per klus, **Uitleningen** legt vast @doc(customise.possession-loans, "wie haar heeft") wanneer ze je handen verlaat zonder van eigenaar te veranderen, en **Locaties** legt vast @doc(customise.possession-locations, "waar ze wordt bewaard") nu en overal waar ze is geweest. Het laatste onderdeel van de pagina, **Documenten**, staat in de lijst maar komt in een latere versie.
 
 **Bewerken** opent het formulier waarmee je de bezitting hebt toegevoegd, ingevuld met wat ze bevat: haar naam, haar beschrijving, de velden van haar type, waar ze wordt bewaard, haar opgegeven waarde, haar tags en of ze is uitgelicht. Wijzig wat je nodig hebt en kies **Wijzigingen opslaan**. Haar type kan niet worden gewijzigd. Een veld leegmaken verwijdert wat het bevatte.
 
 Open het menu naast **Bewerken** om:
 
 - **Uitlichten** of **Niet meer uitlichten**. Een bezitting die je uitlicht, komt na de bezittingen die al zijn uitgelicht.
-- **Een waardering vastleggen**, wat het formulier opent in **Taxaties**.
-- **Deze bezitting verwijderen**. Je wordt eerst om bevestiging gevraagd, en de bezitting verdwijnt met de waarden van haar velden, haar transacties, haar verzekeringsregistraties, haar onderhoudsregistraties, haar taxaties en haar herkomstgebeurtenissen. Dit kan niet ongedaan worden gemaakt.
+- **Een waardering vastleggen**, wat het formulier opent in **Waarderingen**.
+- **Deze bezitting verwijderen**. Je wordt eerst om bevestiging gevraagd, en de bezitting verdwijnt met de waarden van haar velden, haar transacties, haar verzekeringsregistraties, haar onderhoudsregistraties, haar waarderingen en haar herkomstgebeurtenissen. Dit kan niet ongedaan worden gemaakt.
 
 ## Wijzig haar tags
 
@@ -61,7 +61,7 @@ Open **Type** en kies er een. Typ een paar letters om de lijst te beperken, ga m
 :::step title="Vul haar velden in"
 De velden van het type verschijnen onder de keuzelijst, in de groepen die het type bepaalt. Ze zijn allemaal optioneel. Een ander type kiezen vervangt ze.
 
-::screenshot{label="Het formulier Een bezitting toevoegen voor een bezitting van het type Juwelen, met de naam, het type en de velden, de locatie, de opgegeven waarde en de tags"}
+::screenshot{label="Het formulier Een bezitting toevoegen voor een bezitting van het type Juwelen, met de naam, het type en de velden, de locatie, de opgegeven waarde en de tags" src="1-possessions.new.webp"}
 :::
 ::::
 

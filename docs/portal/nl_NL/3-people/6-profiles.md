@@ -38,7 +38,7 @@ Onder **Waar dit record van uitgaat** heeft Monica **Basisdier** gekozen, het sj
 :::step title="Vul de naam in"
 Typ `Marcel` in **Naam**. Het is het enige verplichte veld.
 
-::screenshot{label="Het formulier Nieuw dier, met het veld Naam, de sectie Gegevens van het dier en Verzorgers onder Personen"}
+::screenshot{label="Het formulier Nieuw dier, met het veld Naam, de sectie Gegevens van het dier en Verzorgers onder Personen" src="1-entities.new.webp"}
 :::
 
 :::step title="Vul de gegevens in"

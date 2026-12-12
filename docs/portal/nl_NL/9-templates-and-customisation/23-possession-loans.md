@@ -35,7 +35,7 @@ Daarna volgt **Alle uitleningen**, de nieuwste eerst, met hoeveel uitleningen er
 :::step title="Open het formulier"
 Kies in **Uitleningen** de optie **Een uitlening toevoegen**.
 
-::screenshot{label="De pagina Uitleningen van de verlovingsring, met de knop Een uitlening toevoegen en de uitlening aan Rachel Green in de lijst als teruggegeven"}
+::screenshot{label="De pagina Uitleningen van de verlovingsring, met de knop Een uitlening toevoegen en de uitlening aan Rachel Green in de lijst als teruggegeven" src="1-possessions.loans.index.webp"}
 :::
 
 :::step title="Zeg welke kant het op gaat"
@@ -49,7 +49,7 @@ Typ een naam onder **Contact** en kies de persoon uit je contacten in deze kluis
 :::step title="Voeg de details toe"
 **Begonnen op** staat standaard op vandaag. Voeg de dag toe waarop ze **Terug op** moet, de staat waarin ze vertrok, een borg en de valuta ervan, en een **Doel** als ze het onthouden waard zijn. Een regel onder het formulier vat samen wat de uitlening vastlegt.
 
-::screenshot{label="Het uitleningsformulier, ingevuld met de uitlening van de verlovingsring aan Rachel Green, met datums, staten en doel"}
+::screenshot{label="Het uitleningsformulier, ingevuld met de uitlening van de verlovingsring aan Rachel Green, met datums, staten en doel" src="2-possessions.loans.edit.webp"}
 :::
 
 :::step title="Sla de uitlening op"

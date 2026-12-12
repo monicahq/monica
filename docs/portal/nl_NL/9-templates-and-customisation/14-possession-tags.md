@@ -21,7 +21,7 @@ Je zet tags op een bezitting wanneer je die @doc(customise.possessions, "toevoeg
 :::step title="Geef hem een naam"
 Typ onder **Een tag toevoegen** `Verzekerd` bij **Naam**. Een tag bevat maximaal 50 tekens.
 
-::screenshot{label="Het scherm Bezittingstags, met het formulier Een tag toevoegen boven de lijst met zes bestaande tags"}
+::screenshot{label="Het scherm Bezittingstags, met het formulier Een tag toevoegen boven de lijst met zes bestaande tags" src="1-settings.possessionTags.index.webp"}
 :::
 
 :::step title="Kies zijn kleur"

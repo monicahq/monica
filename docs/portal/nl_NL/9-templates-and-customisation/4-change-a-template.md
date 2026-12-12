@@ -17,7 +17,7 @@ Open je instellingen, kies **Sjablonen** en daarna **Openen** bij het sjabloon, 
 
 Een gepubliceerde versie kan niet worden gewijzigd. De bouwer zegt **Deze versie is gepubliceerd en kan dus niet meer worden gewijzigd**, en de bediening ervan is niet beschikbaar.
 
-::screenshot{label="De bouwer van Basiscontact, gepubliceerd als v1, met de melding dat het niet kan worden gewijzigd en de knop Een nieuwe versie maken"}
+::screenshot{label="De bouwer van Basiscontact, gepubliceerd als v1, met de melding dat het niet kan worden gewijzigd en de knop Een nieuwe versie maken" src="1-settings.templateBuilder.index.webp"}
 
 Kies **Een nieuwe versie maken**. Monica zegt **Er is een concept begonnen** en kopieert de gepubliceerde versie erin. De gepubliceerde versie blijft ongewijzigd, en elk contact erop werkt als voorheen. Een sjabloon heeft hooguit één concept: als er een bestaat, opent **Verder met het concept** het.
 

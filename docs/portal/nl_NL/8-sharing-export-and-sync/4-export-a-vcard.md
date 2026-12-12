@@ -21,7 +21,7 @@ Open de pagina van de persoon die je wilt exporteren, zoals Joey Tribbiani.
 :::step title="Exporteren"
 Open het menu naast **Contact bewerken** en kies **Exporteren als vCard**. Je browser downloadt een bestand met de naam van het contact, zoals `joey-tribbiani.vcf`.
 
-::screenshot{label="De bovenkant van Joey Tribbiani’s pagina, met de knop Contact bewerken en de menuknop ernaast"}
+::screenshot{label="De bovenkant van Joey Tribbiani’s pagina, met de knop Contact bewerken en de menuknop ernaast" src="1-contacts.show.webp"}
 :::
 
 :::step title="Het elders openen"

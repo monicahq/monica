@@ -33,7 +33,7 @@ Voor het volledige formulier kies je onderaan het paneel **Alle herinneringen va
 :::step title="Zeggen waar het over gaat"
 Typ bij **Wat hij moet zeggen** `Vraag Joey hoe de auditie ging`. Dit is de tekst van de melding die je ontvangt.
 
-::screenshot{label="Het formulier Een herinnering toevoegen, met Wat hij moet zeggen, Datum, Lokale tijd, Hoe vaak en Tijdzone"}
+::screenshot{label="Het formulier Een herinnering toevoegen, met Wat hij moet zeggen, Datum, Lokale tijd, Hoe vaak en Tijdzone" src="1-contacts.reminders.new.webp"}
 :::
 
 :::step title="De dag kiezen"

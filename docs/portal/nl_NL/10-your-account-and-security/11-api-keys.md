@@ -17,7 +17,7 @@ Met een API-sleutel kan een script, een AI-assistent of de contacten-app op je t
 :::step title="Open je beveiligingsinstellingen"
 Open je instellingen, kies **Beveiliging en toegang**, open **API-sleutels** onder **Wat namens jou handelt** en kies **Sleutel aanmaken**.
 
-::screenshot{label="Het onderdeel API-sleutels van de beveiligingsinstellingen, met een knop Sleutel aanmaken en nog geen sleutels"}
+::screenshot{label="Het onderdeel API-sleutels van de beveiligingsinstellingen, met een knop Sleutel aanmaken en nog geen sleutels" src="1-settings.security.index.webp"}
 :::
 
 :::step title="Geef hem een naam"

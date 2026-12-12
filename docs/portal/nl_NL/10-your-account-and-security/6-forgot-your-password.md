@@ -17,7 +17,7 @@ Wil je alleen binnenkomen, dan gaat het sneller met een link die je aanmeldt: zi
 :::step title="Vraag een link aan"
 Kies op het aanmeldscherm **Wachtwoord vergeten?** Typ je **E-mailadres** en kies **Mail me een link**.
 
-::screenshot{label="Het formulier Wachtwoord vergeten, met een veld voor het e-mailadres en de knop Mail me een link"}
+::screenshot{label="Het formulier Wachtwoord vergeten, met een veld voor het e-mailadres en de knop Mail me een link" src="1-auth.password.new.webp"}
 :::
 
 :::step title="Open de e-mail"

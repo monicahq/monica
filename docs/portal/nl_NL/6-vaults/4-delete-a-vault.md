@@ -37,7 +37,7 @@ Kies in de zijbalk van de kluis **Kluisinstellingen**.
 :::step title="Het verwijderen starten"
 Kies bij **Deze kluis verwijderen** voor **Deze kluis verwijderen**.
 
-::screenshot{label="Het paneel Deze kluis verwijderen, dat zegt dat alles wat in de kluis is opgeborgen ermee wordt verwijderd en dat niets een kluis herstelt"}
+::screenshot{label="Het paneel Deze kluis verwijderen, dat zegt dat alles wat in de kluis is opgeborgen ermee wordt verwijderd en dat niets een kluis herstelt" src="1-vaults.settings.index.webp"}
 :::
 
 :::step title="De bevestiging lezen"
@@ -49,7 +49,7 @@ Kies **De kluis verwijderen**. Om te stoppen kies je **Behouden**.
 :::
 ::::
 
-Monica zegt **De kluis is verwijderd.** en brengt je terug naar **Uw kluizen**.
+Monica zegt **De kluis is verwijderd.** en brengt je terug naar **Je kluizen**.
 
 ## Als het je standaardkluis was
 
@@ -61,7 +61,7 @@ Als je de lijst met kluizen hebt uitgezet, kan je standaardkluis niet worden ver
 
 ## Als het je enige kluis was
 
-Je kunt je laatste kluis verwijderen. De bevestiging waarschuwt je dat je account dan niets meer bevat. **Uw kluizen** zegt **Nog geen kluis**, en **Maak de eerste** begint een nieuwe kluis, die de standaard wordt.
+Je kunt je laatste kluis verwijderen. De bevestiging waarschuwt je dat je account dan niets meer bevat. **Je kluizen** zegt **Nog geen kluis**, en **Maak de eerste** begint een nieuwe kluis, die de standaard wordt.
 
 ## Volgende stappen
 

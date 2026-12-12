@@ -27,7 +27,7 @@ Kies in de zijbalk van de kluis **Personen** en dan **Iemand toevoegen**. In een
 :::step title="Vul de naam in"
 Typ `Mike` in **Voornaam** en `Hannigan` in **Achternaam**. Alleen de voornaam is verplicht.
 
-::screenshot{label="Het formulier Nieuw contact, met de sectie Naam, de schakelaars Favoriet en Gedeeltelijk contact en de knop Contact aanmaken"}
+::screenshot{label="Het formulier Nieuw contact, met de sectie Naam, de schakelaars Favoriet en Gedeeltelijk contact en de knop Contact aanmaken" src="1-contacts.new.webp"}
 :::
 
 :::step title="Vul de rest van de naam in, als je die weet"

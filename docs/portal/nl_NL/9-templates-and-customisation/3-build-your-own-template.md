@@ -33,17 +33,17 @@ Open je instellingen en kies onder **Personalisatie** voor **Sjablonen**. **Basi
 :::step title="Kopieer het"
 Kies bij **Basiscontact** voor **Kopiëren**.
 
-::screenshot{label="Het scherm Sjablonen, met Basiscontact en Basisdier onder Meegeleverd met Monica, elk met Kopiëren en Openen"}
+::screenshot{label="Het scherm Sjablonen, met Basiscontact en Basisdier onder Meegeleverd met Monica, elk met Kopiëren en Openen" src="1-settings.templates.index.webp"}
 :::
 
 :::step title="Geef de kopie een naam"
 Vervang bij **Naam** **Kopie van Basiscontact** door `Vrienden`. De **Slug** volgt terwijl je typt en wordt `vrienden`. Kies **Maak de kopie**.
 
-::screenshot{label="Het formulier om Basiscontact te kopiëren, met Kopie van Basiscontact als naam en kopie-van-basiscontact als slug"}
+::screenshot{label="Het formulier om Basiscontact te kopiëren, met Kopie van Basiscontact als naam en kopie-van-basiscontact als slug" src="2-settings.templateCopy.new.webp"}
 :::
 ::::
 
-**Controleer je werk.** Monica zegt **Het sjabloon is gekopieerd** en opent de bouwer van **Vrienden**, gemarkeerd als **Concept**, met `vrienden` in het adres. De kopie staat onder **Uw sjablonen**.
+**Controleer je werk.** Monica zegt **Het sjabloon is gekopieerd** en opent de bouwer van **Vrienden**, gemarkeerd als **Concept**, met `vrienden` in het adres. De kopie staat onder **Je sjablonen**.
 
 ## Stap 2: De sectie Hoe we elkaar hebben leren kennen toevoegen
 
@@ -63,7 +63,7 @@ Kies in **Hoe we elkaar hebben leren kennen** voor **Een veld toevoegen**. Typ `
 :::step title="Voeg een datum toe"
 Kies opnieuw **Een veld toevoegen**. Typ `Wanneer` bij **Label**, kies **Datum** en kies **Het veld toevoegen**.
 
-::screenshot{label="De sectie Hoe we elkaar hebben leren kennen in de bouwer van het concept Vrienden, met een veld Waar van korte tekst en een veld Wanneer van datum"}
+::screenshot{label="De sectie Hoe we elkaar hebben leren kennen in de bouwer van het concept Vrienden, met een veld Waar van korte tekst en een veld Wanneer van datum" src="3-settings.templateBuilder.index--draft.webp"}
 :::
 ::::
 
@@ -81,7 +81,7 @@ Kies **Deze versie publiceren**.
 
 **Controleer je werk.** Monica zegt **Versie 1 is gepubliceerd**. De bouwer zegt nu **Deze versie is gepubliceerd en kan dus niet meer worden gewijzigd**: een latere wijziging begint een nieuwe versie ernaast.
 
-::screenshot{label="De kop van het sjabloon Vrienden na het publiceren, met versie 1 gemarkeerd als Gepubliceerd en een knop om een nieuwe versie te maken"}
+::screenshot{label="De kop van het sjabloon Vrienden na het publiceren, met versie 1 gemarkeerd als Gepubliceerd en een knop om een nieuwe versie te maken" src="4-settings.templateBuilder.index--published.webp"}
 
 ## Stap 4: Mike ermee toevoegen
 
@@ -101,7 +101,7 @@ Typ `Mike` bij **Voornaam** en `Hannigan` bij **Achternaam** en kies **Contact a
 
 **Controleer je werk.** De pagina van Mike opent. Op het tabblad **Algemeen** wacht **Hoe we elkaar hebben leren kennen** om ingevuld te worden. Kies erin **Bewerken**, schrijf `Central Perk` en de datum, en kies **Deze sectie opslaan**.
 
-::screenshot{label="De sectie Hoe we elkaar hebben leren kennen op het tabblad Algemeen van Mike Hannigan, met Central Perk als waar en 6 maart 2003 als wanneer"}
+::screenshot{label="De sectie Hoe we elkaar hebben leren kennen op het tabblad Algemeen van Mike Hannigan, met Central Perk als waar en 6 maart 2003 als wanneer" src="5-contacts.show.webp"}
 
 ## Wat je hebt gedaan
 

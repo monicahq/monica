@@ -23,7 +23,7 @@ Kies **Profieltype aanmaken**.
 :::step title="Geef het een naam"
 Typ bij **Naam, enkelvoud** `Plant` en bij **Naam, meervoud** `Planten`. De **Slug** wordt van de naam gemaakt als je hem leeg laat.
 
-::screenshot{label="Het formulier Een recordsoort aanmaken, met de namen in enkelvoud en meervoud, de slug, de keuzes voor pictogram en kleur en het selectievakje voor beschikbaarheid"}
+::screenshot{label="Het formulier Een recordsoort aanmaken, met de namen in enkelvoud en meervoud, de slug, de keuzes voor pictogram en kleur en het selectievakje voor beschikbaarheid" src="1-settings.entityTypes.new.webp"}
 :::
 
 :::step title="Kies hoe het eruitziet"

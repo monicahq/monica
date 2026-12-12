@@ -43,7 +43,7 @@ Kies **Lees het** op de regel van de inzending. Bovenaan het scherm staan nogmaa
 :::
 
 :::step title="Beslissen"
-**Uw beslissing** bevat de twee keuzes die hieronder worden beschreven.
+**Je beslissing** bevat de twee keuzes die hieronder worden beschreven.
 :::
 ::::
 

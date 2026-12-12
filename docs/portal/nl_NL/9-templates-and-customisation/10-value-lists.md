@@ -13,7 +13,7 @@ Een waardelijst bevat de keuzes die een veld biedt. De **Categorie** van een con
 
 Open je instellingen en kies onder **Personalisatie** voor **Waardelijsten**.
 
-::screenshot{label="Het scherm Waardelijsten, met de meegeleverde lijsten zoals Genders, Contactcategorieën en Telefoonlabels, elk met zijn waarden"}
+::screenshot{label="Het scherm Waardelijsten, met de meegeleverde lijsten zoals Genders, Contactcategorieën en Telefoonlabels, elk met zijn waarden" src="1-settings.valueLists.index.webp"}
 
 ## Een waarde toevoegen
 

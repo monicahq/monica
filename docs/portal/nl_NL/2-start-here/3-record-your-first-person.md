@@ -33,7 +33,7 @@ Kies op het dashboard van je kluis **Persoonlijk** de optie **Voeg de eerste per
 :::step title="Vul haar naam in"
 Typ `Rachel` in **Voornaam** en `Green` in **Achternaam**. Alle andere velden op dit formulier zijn optioneel, en je kunt ze leeg laten.
 
-::screenshot{label="Het formulier Nieuw contact in de kluis Persoonlijk, met de sectie Naam en de knop Contact aanmaken"}
+::screenshot{label="Het formulier Nieuw contact in de kluis Persoonlijk, met de sectie Naam en de knop Contact aanmaken" src="1-contacts.new.webp"}
 :::
 
 :::step title="Maak het contact aan"
@@ -63,7 +63,7 @@ Vul in **Verjaardag** 5 mei 1969 in. Weet je de dag maar niet het jaar, vink dan
 :::step title="Vraag om een herinnering"
 Vink **Herinner mij aan deze datum** aan. Laat **Herhaling** op **Elk jaar** staan. Je kunt ook het tijdstip kiezen, de tijdzone, en wat de herinnering zegt bij **Tekst van de herinnering**.
 
-::screenshot{label="Rachels sectie Persoonlijke gegevens in bewerkmodus, met haar verjaardag en Herinner mij aan deze datum aangevinkt, elk jaar herhaald"}
+::screenshot{label="Rachels sectie Persoonlijke gegevens in bewerkmodus, met haar verjaardag en Herinner mij aan deze datum aangevinkt, elk jaar herhaald" src="2-contacts.sections.edit.webp"}
 :::
 
 :::step title="Sla de sectie op"
@@ -129,7 +129,7 @@ Kies het tabblad **Overzicht**. Het paneel **Herinneringen** toont haar verjaard
 :::step title="Kijk in de kluis"
 Kies in de zijbalk van de kluis **Herinneringen**. Het tabblad **Binnenkort** toont Rachels verjaardag tussen alles waaraan Monica je in deze kluis gaat herinneren.
 
-::screenshot{label="Het scherm Herinneringen van de kluis op het tabblad Binnenkort, met Herinneringen geselecteerd in de zijbalk van de kluis"}
+::screenshot{label="Het scherm Herinneringen van de kluis op het tabblad Binnenkort, met Herinneringen geselecteerd in de zijbalk van de kluis" src="3-reminders.index.webp"}
 :::
 ::::
 

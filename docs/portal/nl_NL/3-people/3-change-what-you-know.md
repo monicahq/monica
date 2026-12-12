@@ -39,7 +39,7 @@ Kies in **Contactgegevens** de optie **Bewerken**. De sectie schakelt over op be
 :::step title="Voeg het tweede telefoonnummer toe"
 Kies onder **Telefoons** de optie **Nog een toevoegen**. Kies **Werk** in de lijst naast de nieuwe regel en typ dan het nummer.
 
-::screenshot{label="Chandler Bings sectie Contactgegevens in bewerkmodus, met zijn e-mailadres, zijn mobiele nummer, een knop Nog een toevoegen onder elk en Deze sectie opslaan"}
+::screenshot{label="Chandler Bings sectie Contactgegevens in bewerkmodus, met zijn e-mailadres, zijn mobiele nummer, een knop Nog een toevoegen onder elk en Deze sectie opslaan" src="1-contacts.sections.edit.webp"}
 :::
 
 :::step title="Sla de sectie op"
@@ -54,7 +54,7 @@ Monica meldt **Opgeslagen.** Daarna toont **Contactgegevens** beide nummers. Wil
 Sommige velden bevatten meerdere waarden, zoals **E-mails** en **Telefoons**. Elke waarde heeft een eigen regel, en de meeste hebben een label dat zegt waarvoor ze dienen, zoals **Thuis**, **Werk** of **Mobiel**.
 
 - Kies **Nog een toevoegen** om een lege regel toe te voegen.
-- Kies **Verwijderen** bij een regel om die weg te halen. Monica meldt **Deze verdwijnt wanneer u de sectie opslaat.**, en **Behouden** brengt de regel terug als je bedenkt dat je hem toch wilt houden.
+- Kies **Verwijderen** bij een regel om die weg te halen. Monica meldt **Deze verdwijnt wanneer je de sectie opslaat.**, en **Behouden** brengt de regel terug als je bedenkt dat je hem toch wilt houden.
 
 Een veld kan eigen grenzen stellen, bijvoorbeeld een kleinste of grootste aantal regels. Ga je daarover heen, dan meldt Monica dat en slaat het niets op.
 
@@ -77,7 +77,7 @@ Kies op de pagina van het contact **Contact bewerken**.
 :::step title="Verbeter de naam"
 Verbeter onder **Naam wijzigen** elk deel ervan: **Voornaam**, **Achternaam**, **Bijnaam** en de rest. **Leest als** bepaalt of de voornaam of de achternaam eerst komt.
 
-::screenshot{label="Het paneel Naam wijzigen van Contact bewerken voor Chandler Bing, met zijn voornaam, achternaam en bijnaam ingevuld"}
+::screenshot{label="Het paneel Naam wijzigen van Contact bewerken voor Chandler Bing, met zijn voornaam, achternaam en bijnaam ingevuld" src="2-contacts.edit.webp"}
 :::
 
 :::step title="Sla de naam op"
