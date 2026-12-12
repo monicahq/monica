@@ -3,7 +3,7 @@ id: 01M9KMKAGGM3G9242417QCBDFV
 title: Contacts can now be marked as deceased
 type: feature
 area: Contacts
-published_at: 2026-12-11T22:46:50Z
+published_at: 2026-12-12T00:55:00Z
 link: /vaults
 ---
 Until now, the only way to stop Monica wishing a happy birthday to somebody who had died was to delete their reminders or archive them, and their age kept going up.
