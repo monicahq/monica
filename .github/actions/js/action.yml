@@ -21,6 +21,14 @@ outputs:
 runs:
   using: composite
   steps:
+    # The runner is discarded after the job, so nothing it writes has to reach
+    # the disk early. Holding dirty pages in memory for up to ten minutes lets
+    # dependency installs and builds create and delete files without writing
+    # them out. A write that calls fsync, as the databases do, is unaffected.
+    - name: Delay disk writeback
+      shell: bash
+      run: sudo sysctl -q -w vm.dirty_background_ratio=50 vm.dirty_ratio=80 vm.dirty_expire_centisecs=60000 vm.dirty_writeback_centisecs=60000
+
     - name: Setup Node.js
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
