@@ -11,6 +11,30 @@ return [
     'date' => '2026-12-10',
     'entries' => [
         [
+            'id' => 'smart-lists',
+            'kind' => 'Added',
+            'group' => 'Smart lists',
+            'title' => 'Smart lists',
+            'summary' => 'Eleven endpoints create, change, order and delete the smart lists of a vault, list and count the people each gathers, preview a definition before saving it, and describe the criteria, fields and values a condition can name. A list holding a condition that needs correcting answers 409, one naming a sensitive field answers 403 to a key without that ability, and a query past the time budget answers 503.',
+            'why' => 'A list of people defined by conditions rather than by hand was only reachable through the screens.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'smart_list', 'change' => 'Added', 'endpoints' => [
+                    'GET /vaults/{vault}/smart-lists',
+                    'GET /vaults/{vault}/smart-lists/{smartList}',
+                    'POST /vaults/{vault}/smart-lists',
+                    'PUT /vaults/{vault}/smart-lists/{smartList}',
+                    'DELETE /vaults/{vault}/smart-lists/{smartList}',
+                    'PUT /vaults/{vault}/smart-lists/{smartList}/position',
+                    'PUT /vaults/{vault}/smart-lists/{smartList}/view',
+                    'GET /vaults/{vault}/smart-lists/{smartList}/contacts',
+                    'GET /vaults/{vault}/smart-lists/{smartList}/count',
+                    'POST /vaults/{vault}/smart-lists/preview',
+                    'GET /vaults/{vault}/smart-list-criteria',
+                ]],
+            ],
+        ],
+        [
             'id' => 'imports-vcard-file',
             'kind' => 'Added',
             'group' => 'Imports',

@@ -310,6 +310,19 @@ return [
 
     'mcp_requests_per_minute' => (int) env('MONICA_MCP_REQUESTS_PER_MINUTE', 60),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Smart list query time
+    |--------------------------------------------------------------------------
+    |
+    | How long the query behind a smart list, its count or its preview may run
+    | on MySQL, MariaDB or PostgreSQL before it is abandoned and the list says
+    | it could not be computed. SQLite has no such limit.
+    |
+    */
+
+    'smart_list_query_timeout_in_seconds' => (int) env('MONICA_SMART_LIST_QUERY_TIMEOUT_IN_SECONDS', 5),
+
     'notification_channel_failure_threshold' => env('MONICA_NOTIFICATION_CHANNEL_FAILURE_THRESHOLD', 5),
 
     'notification_proof_code_minutes' => env('MONICA_NOTIFICATION_PROOF_CODE_MINUTES', 10),

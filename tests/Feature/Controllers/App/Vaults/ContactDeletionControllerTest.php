@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Models\Contact;
+use App\Models\SmartList;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -54,6 +55,26 @@ class ContactDeletionControllerTest extends TestCase
 
         $this->assertSoftDeleted('contacts', ['id' => $toby->id]);
         $this->assertSoftDeleted('contacts', ['id' => $todd->id]);
+    }
+
+    #[Test]
+    public function it_carries_the_smart_list_through_the_question_and_returns_to_it(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $toby = $this->contact($user, $vault, 'Toby', 'Flenderson');
+        $smartList = SmartList::factory()->create(['vault_id' => $vault->id]);
+
+        $this->actingAs($user)
+            ->post(route('contacts.deletion.show', $vault), ['_method' => 'QUERY', 'contacts' => [$toby->uuid], 'smart_list' => $smartList->uuid])
+            ->assertOk()
+            ->assertSee('name="smart_list" value="'.$smartList->uuid.'"', false);
+
+        $this->actingAs($user)
+            ->delete(route('contacts.deletion.destroy', $vault), ['contacts' => [$toby->uuid], 'smart_list' => $smartList->uuid])
+            ->assertRedirect(route('smartLists.show', ['vault' => $vault, 'smartList' => $smartList]));
     }
 
     #[Test]

@@ -21,6 +21,7 @@ use App\Mcp\Tools\ChangeAgentFeedbackStatus;
 use App\Mcp\Tools\ChangeContactTemplate;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
 use App\Mcp\Tools\ChangeTemplateOfRecords;
+use App\Mcp\Tools\CountSmartListContacts;
 use App\Mcp\Tools\CreateContact;
 use App\Mcp\Tools\CreateContactRelationship;
 use App\Mcp\Tools\CreateContactReminder;
@@ -54,6 +55,7 @@ use App\Mcp\Tools\CreatePossessionType;
 use App\Mcp\Tools\CreatePossessionValuation;
 use App\Mcp\Tools\CreateRelationshipCategory;
 use App\Mcp\Tools\CreateRelationshipType;
+use App\Mcp\Tools\CreateSmartList;
 use App\Mcp\Tools\CreateSupportRequest;
 use App\Mcp\Tools\CreateTemplate;
 use App\Mcp\Tools\CreateTemplateDraft;
@@ -94,6 +96,7 @@ use App\Mcp\Tools\DeletePossessionType;
 use App\Mcp\Tools\DeletePossessionValuation;
 use App\Mcp\Tools\DeleteRelationshipCategory;
 use App\Mcp\Tools\DeleteRelationshipType;
+use App\Mcp\Tools\DeleteSmartList;
 use App\Mcp\Tools\DeleteTemplate;
 use App\Mcp\Tools\DeleteTemplateDraft;
 use App\Mcp\Tools\DeleteTemplateField;
@@ -143,6 +146,7 @@ use App\Mcp\Tools\GetPossessionValuation;
 use App\Mcp\Tools\GetRecordStatistics;
 use App\Mcp\Tools\GetRelationshipCategory;
 use App\Mcp\Tools\GetRelationshipType;
+use App\Mcp\Tools\GetSmartList;
 use App\Mcp\Tools\GetSupportQueueRequest;
 use App\Mcp\Tools\GetSupportRequest;
 use App\Mcp\Tools\GetTemplate;
@@ -196,6 +200,9 @@ use App\Mcp\Tools\ListPossessionValuations;
 use App\Mcp\Tools\ListRelationshipCategories;
 use App\Mcp\Tools\ListRelationshipCategoryTypes;
 use App\Mcp\Tools\ListRelationshipTypes;
+use App\Mcp\Tools\ListSmartListContacts;
+use App\Mcp\Tools\ListSmartListCriteria;
+use App\Mcp\Tools\ListSmartLists;
 use App\Mcp\Tools\ListSupportQueue;
 use App\Mcp\Tools\ListSupportRequests;
 use App\Mcp\Tools\ListTemplates;
@@ -208,6 +215,7 @@ use App\Mcp\Tools\ListVaults;
 use App\Mcp\Tools\MarkContactAsDeceased;
 use App\Mcp\Tools\MovePossession;
 use App\Mcp\Tools\PreviewContactTemplateChange;
+use App\Mcp\Tools\PreviewSmartList;
 use App\Mcp\Tools\PreviewTemplateChange;
 use App\Mcp\Tools\PublishTemplateVersion;
 use App\Mcp\Tools\ReactivateContactReminder;
@@ -243,6 +251,8 @@ use App\Mcp\Tools\SetRelationshipCategoryActivation;
 use App\Mcp\Tools\SetRelationshipCategoryPosition;
 use App\Mcp\Tools\SetRelationshipTypeActivation;
 use App\Mcp\Tools\SetRelationshipTypePosition;
+use App\Mcp\Tools\SetSmartListPosition;
+use App\Mcp\Tools\SetSmartListView;
 use App\Mcp\Tools\SetTemplateActivation;
 use App\Mcp\Tools\SetTemplateFieldPosition;
 use App\Mcp\Tools\SetTemplatePosition;
@@ -290,6 +300,7 @@ use App\Mcp\Tools\UpdatePossessionTransaction;
 use App\Mcp\Tools\UpdatePossessionType;
 use App\Mcp\Tools\UpdateRelationshipCategory;
 use App\Mcp\Tools\UpdateRelationshipType;
+use App\Mcp\Tools\UpdateSmartList;
 use App\Mcp\Tools\UpdateTemplate;
 use App\Mcp\Tools\UpdateTemplateField;
 use App\Mcp\Tools\UpdateTemplateSection;
@@ -645,6 +656,17 @@ class MonicaServer extends Server
         UpdateGroup::class,
         DeleteGroup::class,
         RestoreGroup::class,
+        ListSmartLists::class,
+        GetSmartList::class,
+        CreateSmartList::class,
+        UpdateSmartList::class,
+        DeleteSmartList::class,
+        SetSmartListPosition::class,
+        SetSmartListView::class,
+        ListSmartListContacts::class,
+        CountSmartListContacts::class,
+        PreviewSmartList::class,
+        ListSmartListCriteria::class,
         ListTrash::class,
         RestoreTrashItem::class,
         DeleteTrashItem::class,

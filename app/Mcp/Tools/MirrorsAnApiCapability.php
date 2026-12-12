@@ -59,6 +59,7 @@ use App\Models\RelationshipType;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\SectionVersion;
+use App\Models\SmartList;
 use App\Models\StructureVersion;
 use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
@@ -252,6 +253,17 @@ trait MirrorsAnApiCapability
         }
 
         return $this->found($group);
+    }
+
+    protected function smartList(Vault $vault, string $address): SmartList
+    {
+        $smartList = Str::isUuid($address) ? SmartList::query()->where('vault_id', $vault->id)->where('uuid', $address)->first() : null;
+
+        if ($smartList === null) {
+            throw $this->doesNotExist(__('That smart list does not exist.'));
+        }
+
+        return $this->found($smartList);
     }
 
     protected function trashItem(Vault $vault, string $kind, string $address): TrashItem

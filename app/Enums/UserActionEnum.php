@@ -266,6 +266,11 @@ enum UserActionEnum: string implements Translatable
     case PossessionConditionUpdate = 'possession_condition_updated';
     case PossessionConditionPositionUpdate = 'possession_condition_position_updated';
     case PossessionConditionDeletion = 'possession_condition_deleted';
+    case SmartListCreation = 'smart_list_created';
+    case SmartListUpdate = 'smart_list_updated';
+    case SmartListPositionUpdate = 'smart_list_position_updated';
+    case SmartListViewUpdate = 'smart_list_view_updated';
+    case SmartListDeletion = 'smart_list_deleted';
     case KnowledgeFolderCreation = 'knowledge_folder_created';
     case KnowledgeFolderUpdate = 'knowledge_folder_updated';
     case KnowledgeFolderPositionUpdate = 'knowledge_folder_position_updated';
@@ -598,6 +603,11 @@ enum UserActionEnum: string implements Translatable
             self::PossessionConditionUpdate => 'Changed the possession condition :name',
             self::PossessionConditionPositionUpdate => 'Moved the possession condition :name',
             self::PossessionConditionDeletion => 'Deleted the possession condition :name',
+            self::SmartListCreation => 'Created the smart list :name',
+            self::SmartListUpdate => 'Changed the smart list :name',
+            self::SmartListPositionUpdate => 'Moved the smart list :name',
+            self::SmartListViewUpdate => 'Changed how the smart list :name is shown',
+            self::SmartListDeletion => 'Deleted the smart list :name',
             self::KnowledgeFolderCreation => 'Added the folder :name to Knowledge',
             self::KnowledgeFolderUpdate => 'Renamed the Knowledge folder :name',
             self::KnowledgeFolderPositionUpdate => 'Moved the Knowledge folder :name',

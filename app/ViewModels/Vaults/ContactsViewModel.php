@@ -11,7 +11,6 @@ namespace App\ViewModels\Vaults;
 
 use App\Actions\DestroyContacts;
 use App\Enums\ContactGroupingEnum;
-use App\Enums\ContactListColumnSourceEnum;
 use App\Enums\ContactSortEnum;
 use App\Enums\SortDirectionEnum;
 use App\Enums\ValueListEnum;
@@ -108,7 +107,7 @@ class ContactsViewModel
      * The people on this page, in runs. Everybody puts the favourites first, under a heading of
      * their own, and a page opening in the middle of a run repeats no heading.
      *
-     * @return list<array{label: string|null, count: int|null, people: list<array{name: string, isFavourite: bool, isArchived: bool, showsStar: bool, avatarUrl: string|null, url: string, cells: list<array{values: list<string>, whenEmpty: string, moreLabel: string|null}>}>}>
+     * @return list<array{label: string|null, count: int|null, people: list<array{uuid: string, name: string, isFavourite: bool, isArchived: bool, isDeceased: bool, showsStar: bool, avatarUrl: string|null, url: string, cells: list<array{values: list<string>, whenEmpty: string, moreLabel: string|null}>}>}>
      */
     public function groups(): array
     {
@@ -140,37 +139,10 @@ class ContactsViewModel
                 $openRun = $run;
             }
 
-            $groups[array_key_last($groups)]['people'][] = $this->rowFor($contact, $cells->for($contact));
+            $groups[array_key_last($groups)]['people'][] = $cells->rowFor($contact, $this->splitsFavourites());
         }
 
         return $groups;
-    }
-
-    /**
-     * @param  list<list<string>>  $cells
-     * @return array{uuid: string, name: string, isFavourite: bool, isArchived: bool, isDeceased: bool, showsStar: bool, avatarUrl: string|null, url: string, cells: list<array{values: list<string>, whenEmpty: string, moreLabel: string|null}>}
-     */
-    private function rowFor(Contact $contact, array $cells): array
-    {
-        $columns = $this->columns();
-
-        return [
-            'uuid' => $contact->uuid,
-            'name' => $contact->name,
-            'isFavourite' => $contact->is_favourite,
-            'isArchived' => $contact->is_archived,
-            'isDeceased' => $contact->is_deceased,
-            'showsStar' => $contact->is_favourite && ! $this->splitsFavourites(),
-            'avatarUrl' => $contact->avatar === null
-                ? null
-                : route('files.variants.show', ['vault' => $this->vault, 'file' => $contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
-            'url' => route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
-            'cells' => array_map(fn (array $values, ContactListColumn $column): array => [
-                'values' => $values,
-                'whenEmpty' => $column->source === ContactListColumnSourceEnum::LastSpoke ? __('Not yet') : '—',
-                'moreLabel' => count($values) > 1 ? trans_choice('Show :count more|Show :count more', count($values) - 1) : null,
-            ], $cells, $columns),
-        ];
     }
 
     /**

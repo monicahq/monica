@@ -11,6 +11,7 @@ namespace App\View\Components\Vault;
 
 use App\Models\EntityType;
 use App\Models\PossessionType;
+use App\Models\SmartList;
 use App\Models\User;
 use App\Models\Vault as VaultModel;
 use Illuminate\View\Component;
@@ -34,6 +35,7 @@ class Sidebar extends Component
             'entityTypes' => $this->vault->shows_people ? $this->entityTypes() : [],
             'showsThings' => $showsThings,
             'searchShortcut' => $this->searchShortcut(),
+            'smartLists' => $this->vault->shows_people ? $this->smartLists() : null,
             'vaults' => VaultModel::query()
                 ->where('account_id', $this->vault->account_id)
                 ->orderByDesc('is_default')
@@ -77,5 +79,22 @@ class Sidebar extends Component
                 'colour' => $type->colour,
             ])
             ->all();
+    }
+
+    /** @return array{lists: list<array{key: string, label: string, icon: string, url: string, colour: string}>, newUrl: string} */
+    private function smartLists(): array
+    {
+        return [
+            'lists' => $this->vault->smartLists()->get()
+                ->map(fn (SmartList $smartList): array => [
+                    'key' => "smart-list-{$smartList->uuid}",
+                    'label' => $smartList->name,
+                    'icon' => $smartList->icon ?? 'star',
+                    'url' => route('smartLists.show', ['vault' => $this->vault, 'smartList' => $smartList]),
+                    'colour' => $smartList->colour->value,
+                ])
+                ->all(),
+            'newUrl' => route('smartLists.new', $this->vault),
+        ];
     }
 }

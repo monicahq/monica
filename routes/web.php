@@ -216,6 +216,10 @@ use App\Http\Controllers\App\Vaults\ReminderOccurrenceAnswerController;
 use App\Http\Controllers\App\Vaults\ReminderOccurrenceTestNotificationController;
 use App\Http\Controllers\App\Vaults\SearchController;
 use App\Http\Controllers\App\Vaults\SetAsideValueController;
+use App\Http\Controllers\App\Vaults\SmartListController;
+use App\Http\Controllers\App\Vaults\SmartListPositionController;
+use App\Http\Controllers\App\Vaults\SmartListPreviewController;
+use App\Http\Controllers\App\Vaults\SmartListViewController;
 use App\Http\Controllers\App\Vaults\TemplateChangeController;
 use App\Http\Controllers\App\Vaults\TemplateChangePreviewController;
 use App\Http\Controllers\App\Vaults\VaultController;
@@ -424,6 +428,19 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::put('vaults/{vault}/entities/{entityType}/{entity}', [EntityController::class, 'update'])->whereUuid('entity')->name('entities.update');
     Route::delete('vaults/{vault}/entities/{entityType}/{entity}', [EntityController::class, 'destroy'])->whereUuid('entity')->name('entities.destroy');
     Route::get('vaults/{vault}/entities/{entityType}/{entity}/{page?}', [EntityController::class, 'show'])->whereUuid('entity')->name('entities.show');
+
+    Route::get('vaults/{vault}/smart-lists', [SmartListController::class, 'index'])->name('smartLists.index');
+    Route::get('vaults/{vault}/smart-lists/new', [SmartListController::class, 'new'])->name('smartLists.new');
+    Route::post('vaults/{vault}/smart-lists', [SmartListController::class, 'create'])->name('smartLists.create');
+    Route::match(['GET', 'QUERY'], 'vaults/{vault}/smart-lists/preview', [SmartListPreviewController::class, 'show'])->name('smartLists.preview.show');
+    Route::get('vaults/{vault}/smart-lists/contact-choices', [SmartListController::class, 'contactChoices'])->name('smartLists.contactChoices.index');
+    Route::get('vaults/{vault}/smart-lists/order', [SmartListPositionController::class, 'index'])->name('smartLists.position.index');
+    Route::get('vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'show'])->name('smartLists.show');
+    Route::get('vaults/{vault}/smart-lists/{smartList}/edit', [SmartListController::class, 'edit'])->name('smartLists.edit');
+    Route::put('vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'update'])->name('smartLists.update');
+    Route::delete('vaults/{vault}/smart-lists/{smartList}', [SmartListController::class, 'destroy'])->name('smartLists.destroy');
+    Route::put('vaults/{vault}/smart-lists/{smartList}/position', [SmartListPositionController::class, 'update'])->name('smartLists.position.update');
+    Route::put('vaults/{vault}/smart-lists/{smartList}/view', [SmartListViewController::class, 'update'])->name('smartLists.view.update');
 
     Route::middleware(['flag:groups'])->group(function () {
         Route::get('vaults/{vault}/groups', [GroupController::class, 'index'])->name('groups.index');
