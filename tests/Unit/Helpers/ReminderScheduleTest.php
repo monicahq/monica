@@ -16,6 +16,7 @@ use App\Models\FieldValue;
 use App\Models\Reminder;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -313,6 +314,67 @@ class ReminderScheduleTest extends TestCase
         $this->assertEquals([], $this->between($reminder, '2027-12-31', '2027-01-01'));
     }
 
+    /**
+     * Each expected day and instant is worked out from the calendar and the time zone rules, not read
+     * back from the code: the date the rule carries, its cadence and rhythm, its zone and hour, the day
+     * the search starts on, then the next day it falls on and that moment in UTC.
+     *
+     * @return array<string, array{string, ReminderCadenceEnum, int, string, string, string, string, string}>
+     */
+    public static function calendar(): array
+    {
+        return [
+            'every three months from the 31st, onto a 30 day month' => ['2026-01-31', ReminderCadenceEnum::Monthly, 3, 'Europe/Paris', '09:00', '2026-02-01', '2026-04-30', '2026-04-30 07:00'],
+            'every three months from the 31st, back onto the 31st' => ['2026-01-31', ReminderCadenceEnum::Monthly, 3, 'Europe/Paris', '09:00', '2026-05-01', '2026-07-31', '2026-07-31 07:00'],
+            'every two months from the 31st, onto February of a common year' => ['2026-12-31', ReminderCadenceEnum::Monthly, 2, 'Europe/Paris', '09:00', '2027-01-01', '2027-02-28', '2027-02-28 08:00'],
+            'every two months from the 31st, onto February of a leap year' => ['2027-12-31', ReminderCadenceEnum::Monthly, 2, 'Europe/Paris', '09:00', '2028-01-01', '2028-02-29', '2028-02-29 08:00'],
+            'monthly from the 30th, onto the 29th of February' => ['2028-01-30', ReminderCadenceEnum::Monthly, 1, 'Europe/Paris', '09:00', '2028-02-01', '2028-02-29', '2028-02-29 08:00'],
+            'monthly from the 30th, back onto the 30th after February' => ['2028-01-30', ReminderCadenceEnum::Monthly, 1, 'Europe/Paris', '09:00', '2028-03-01', '2028-03-30', '2028-03-30 07:00'],
+            '29 February in 2100, which is not a leap year' => ['2096-02-29', ReminderCadenceEnum::Yearly, 1, 'UTC', '09:00', '2100-01-01', '2100-02-28', '2100-02-28 09:00'],
+            '29 February in 2104, a leap year again' => ['2096-02-29', ReminderCadenceEnum::Yearly, 1, 'UTC', '09:00', '2103-03-01', '2104-02-29', '2104-02-29 09:00'],
+            '29 February every three years, in a common year' => ['2024-02-29', ReminderCadenceEnum::Yearly, 3, 'UTC', '09:00', '2026-03-01', '2027-02-28', '2027-02-28 09:00'],
+            '29 February every three years, back on a leap year' => ['2024-02-29', ReminderCadenceEnum::Yearly, 3, 'UTC', '09:00', '2034-01-01', '2036-02-29', '2036-02-29 09:00'],
+            'weekly in Sydney, once summer time has ended' => ['2026-03-29', ReminderCadenceEnum::Weekly, 1, 'Australia/Sydney', '09:00', '2026-03-30', '2026-04-05', '2026-04-04 23:00'],
+            'weekly on Lord Howe Island, whose clocks move by half an hour' => ['2026-03-29', ReminderCadenceEnum::Weekly, 1, 'Australia/Lord_Howe', '09:00', '2026-03-30', '2026-04-05', '2026-04-04 22:30'],
+            'weekly in New York, once summer time has ended' => ['2026-10-25', ReminderCadenceEnum::Weekly, 1, 'America/New_York', '09:00', '2026-10-26', '2026-11-01', '2026-11-01 14:00'],
+            'weekly in Kolkata, early enough to fall on the day before in UTC' => ['2026-06-01', ReminderCadenceEnum::Weekly, 1, 'Asia/Kolkata', '02:00', '2026-06-02', '2026-06-08', '2026-06-07 20:30'],
+            'yearly on Kiritimati, fourteen hours ahead of UTC' => ['1990-07-04', ReminderCadenceEnum::Yearly, 1, 'Pacific/Kiritimati', '09:00', '2026-07-01', '2026-07-04', '2026-07-03 19:00'],
+            'every two weeks across the end of a year of 53 weeks' => ['2026-12-24', ReminderCadenceEnum::Weekly, 2, 'UTC', '09:00', '2026-12-25', '2027-01-07', '2027-01-07 09:00'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('calendar')]
+    public function it_lands_on_the_day_and_the_moment_worked_out_from_the_calendar(string $date, ReminderCadenceEnum $cadence, int $interval, string $timezone, string $time, string $from, string $expectedDay, string $expectedInstant): void
+    {
+        $reminder = $this->ruleIn($date, $cadence, $interval, $timezone, $time);
+
+        $day = ReminderSchedule::nextDate($reminder, CarbonImmutable::parse($from, $timezone));
+
+        $this->assertEquals($expectedDay, $day->format('Y-m-d'));
+        $this->assertEquals($expectedInstant, ReminderSchedule::instantOf($reminder, $day)->format('Y-m-d H:i'));
+    }
+
+    #[Test]
+    public function it_enumerates_a_weekly_rule_in_sydney_at_the_same_local_hour_across_the_end_of_summer_time(): void
+    {
+        $reminder = $this->ruleIn('2026-03-29', ReminderCadenceEnum::Weekly, 1, 'Australia/Sydney', '09:00');
+
+        $this->assertSame(
+            ['2026-03-28 22:00', '2026-04-04 23:00', '2026-04-11 23:00'],
+            $this->between($reminder, '2026-03-28', '2026-04-12'),
+        );
+    }
+
+    #[Test]
+    public function it_enumerates_a_deadline_by_its_moment_in_utc_and_not_by_its_local_day(): void
+    {
+        $reminder = $this->ruleIn('1990-07-04', ReminderCadenceEnum::Yearly, 1, 'Pacific/Kiritimati', '09:00');
+
+        $this->assertSame(['2026-07-03 19:00'], $this->between($reminder, '2026-07-03', '2026-07-03'));
+        $this->assertSame([], $this->between($reminder, '2026-07-04', '2026-07-04'));
+    }
+
     private function ruleOn(string $date, ReminderCadenceEnum $cadence, int $interval = 1): Reminder
     {
         $value = FieldValue::factory()->recurringDate($date)->create();
@@ -361,5 +423,13 @@ class ReminderScheduleTest extends TestCase
             fn (array $occurrence): string => $occurrence['scheduled_for']->format('Y-m-d H:i'),
             $occurrences,
         );
+    }
+
+    private function ruleIn(string $date, ReminderCadenceEnum $cadence, int $interval, string $timezone, string $time): Reminder
+    {
+        $reminder = $this->ruleOn($date, $cadence, $interval);
+        $reminder->update(['timezone' => $timezone, 'time_of_day' => "{$time}:00"]);
+
+        return $reminder->refresh();
     }
 }

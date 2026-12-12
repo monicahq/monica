@@ -294,6 +294,59 @@ class CreateReminderTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_rhythm_of_zero(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+
+        $this->expectException(ReminderIsNotValid::class);
+
+        new CreateReminder(
+            user: $user,
+            fieldValue: $this->dateOf($user),
+            cadence: ReminderCadenceEnum::Yearly,
+            timeOfDay: '09:00',
+            frequencyInterval: 0,
+        )->execute();
+    }
+
+    #[Test]
+    public function it_accepts_the_longest_rhythm_it_allows(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+
+        $reminder = new CreateReminder(
+            user: $user,
+            fieldValue: $this->dateOf($user),
+            cadence: ReminderCadenceEnum::Yearly,
+            timeOfDay: '09:00',
+            frequencyInterval: Reminder::MAXIMUM_INTERVAL,
+        )->execute();
+
+        $this->assertSame(99, $reminder->frequency_interval);
+    }
+
+    #[Test]
+    public function it_refuses_an_hour_past_the_end_of_the_day(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+
+        $this->expectException(ReminderIsNotValid::class);
+
+        new CreateReminder(
+            user: $user,
+            fieldValue: $this->dateOf($user),
+            cadence: ReminderCadenceEnum::Yearly,
+            timeOfDay: '24:00',
+        )->execute();
+    }
+
+    #[Test]
     public function it_refuses_a_value_of_another_account(): void
     {
         Queue::fake();
