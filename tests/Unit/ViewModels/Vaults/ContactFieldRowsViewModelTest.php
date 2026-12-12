@@ -27,6 +27,7 @@ use App\ViewModels\Vaults\ContactFieldRowsViewModel;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class ContactFieldRowsViewModelTest extends TestCase
@@ -196,6 +197,24 @@ class ContactFieldRowsViewModelTest extends TestCase
         $this->assertStringNotContainsString('```', $entry['shownHtml'].$entry['hiddenHtml']);
         $this->assertStringNotContainsString('After the code', $entry['shownHtml']);
         $this->assertStringContainsString('<p>After the code</p>', $entry['hiddenHtml']);
+    }
+
+    #[Test]
+    #[TestWith(['[Pam]: <https://example.com>', '[Pam]: &lt;https://example.com&gt;', ''])]
+    #[TestWith(["<div>First</div>\n\nSecond\n\nThird", "&lt;div&gt;First&lt;/div&gt;\n<p>Second</p>", '<p>Third</p>'])]
+    #[TestWith(["    first\n    second", "<pre><code>first\nsecond\n</code></pre>", ''])]
+    public function it_preserves_note_content_when_rendering_the_preview(string $text, string $shown, string $hidden): void
+    {
+        $user = User::factory()->create();
+        $notes = $this->repeater($user, 'Notes', [FieldTypeEnum::Textarea]);
+        $contact = $this->contact($user, $notes);
+        $this->writeRow($contact, $notes, $text, CarbonImmutable::parse('2026-01-01'));
+
+        $viewModel = new ContactFieldRowsViewModel(user: $user, vault: $contact->vault, contact: $contact, field: $notes);
+        $entry = $viewModel->noteEntries()[0];
+
+        $this->assertSame($shown, $entry['shownHtml']);
+        $this->assertSame($hidden, $entry['hiddenHtml']);
     }
 
     /** @param  array<int, FieldTypeEnum>  $childTypes */
