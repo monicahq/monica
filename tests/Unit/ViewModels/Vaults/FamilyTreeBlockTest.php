@@ -9,8 +9,11 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Enums\DatePrecisionEnum;
+use App\Enums\DefaultFieldEnum;
 use App\Enums\RelationshipTypeEnum;
 use App\Models\Contact;
+use App\Models\FieldValue;
 use App\Models\Relationship;
 use App\Models\RelationshipType;
 use App\Models\User;
@@ -45,6 +48,26 @@ class FamilyTreeBlockTest extends TestCase
         $this->assertSame(['Jack Geller'], array_column($block->currentPartners(), 'name'));
         $this->assertSame(['Monica Geller', 'Ross Geller'], array_column($block->children(), 'name'));
         $this->assertFalse($block->holdsNothing());
+    }
+
+    #[Test]
+    public function it_keeps_a_deceased_parent_in_the_tree_with_the_years_of_their_life(): void
+    {
+        $vault = $this->vault();
+        $phoebe = $this->contactOn($vault, 'Phoebe', 'Buffay');
+        $lily = $this->contactOn($vault, 'Lily', 'Buffay');
+        $lily->update(['is_deceased' => true, 'deceased_on' => '1990-01-01', 'deceased_date_precision' => DatePrecisionEnum::Year]);
+        FieldValue::factory()->recurringDate('1945-05-01')->create([
+            'valuable_type' => Contact::class,
+            'valuable_id' => $lily->id,
+            'field_key' => DefaultFieldEnum::Birthday->value,
+        ]);
+        $this->parentage($vault, $lily, $phoebe);
+
+        $node = new FamilyTreeBlock(vault: $vault, contact: $phoebe)->parents()[0];
+
+        $this->assertTrue($node['isDeceased']);
+        $this->assertSame('1945–1990', $node['years']);
     }
 
     #[Test]

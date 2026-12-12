@@ -15,6 +15,7 @@ use App\Actions\CreateDefaultValueLists;
 use App\Actions\CreateLifeEvent;
 use App\Actions\CreateManualReminder;
 use App\Actions\CreateStructureVersionDraft;
+use App\Actions\DeactivateReminders;
 use App\Actions\PublishStructureVersion;
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
@@ -26,6 +27,7 @@ use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultTemplateEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\ReminderCadenceEnum;
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\SeedLifeEventCategories;
@@ -188,6 +190,31 @@ class AccountTransferRoundTripTest extends TestCase
         $this->assertSame(['Plan the Christmas party'], $copy->reminders()->pluck('name')->all());
         $this->assertSame(['budget.pdf'], $copy->files()->with('file')->get()->map(fn (GroupFile $attachment): string => $attachment->file->original_name)->all());
         $this->assertNotSame($party->id, $copy->lifeEvents()->firstOrFail()->id);
+    }
+
+    #[Test]
+    public function it_brings_a_deceased_contact_with_the_date_and_the_reminders_the_death_suspended(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-11 06:00:00');
+        $contact = Contact::query()->where('vault_id', $this->dunderMifflin->id)->where('is_me', false)->orderBy('id')->firstOrFail();
+        $call = Reminder::factory()->manual($contact, '2027-01-09')->create(['name' => 'Call about the paper order']);
+        $remembrance = Reminder::factory()->manual($contact, '2027-03-04')->create(['name' => 'Remember him', 'cadence' => ReminderCadenceEnum::Yearly]);
+        new DeactivateReminders(user: $this->michael, subject: $call, reason: ReminderInactiveReasonEnum::ContactDeceased)->execute();
+        $contact->update([
+            'is_deceased' => true,
+            'deceased_on' => '2024-03-04',
+            'deceased_date_precision' => DatePrecisionEnum::Day,
+            'remembrance_reminder_id' => $remembrance->id,
+        ]);
+
+        $import = $this->importedByPam();
+
+        $copy = Contact::query()->where('vault_id', $import->vault_id)->where('is_deceased', true)->sole();
+        $this->assertSame('2024-03-04', $copy->deceased_on->toDateString());
+        $this->assertSame(DatePrecisionEnum::Day, $copy->deceased_date_precision);
+        $this->assertSame('Remember him', $copy->remembranceReminder->name);
+        $this->assertSame(ReminderInactiveReasonEnum::ContactDeceased, $copy->reminders()->where('name', 'Call about the paper order')->sole()->inactive_reason);
+        $this->assertSame([], $import->items()->whereNotNull('reason')->pluck('reason', 'kind')->all());
     }
 
     private function importedByPam(): AccountImport

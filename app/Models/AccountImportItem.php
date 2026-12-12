@@ -79,12 +79,12 @@ class AccountImportItem extends Model
     use HasFactory;
 
     /**
-     * The kinds that never show in the report: the archiving and the merge into Me are steps of
+     * The kinds that never show in the report: the archiving, the death and the merge into Me are steps of
      * other items, and the values pointing at another record belong to records already counted.
      *
      * @var list<string>
      */
-    public const array KINDS_LEFT_OUT_OF_THE_REPORT = ['archive', 'me', 'related_values'];
+    public const array KINDS_LEFT_OUT_OF_THE_REPORT = ['archive', 'deceased', 'me', 'related_values'];
 
     /**
      * The kinds of the file's summary that are written as items of their own. Every other kind
@@ -126,6 +126,7 @@ class AccountImportItem extends Model
         'journal_entry' => 6,
         'me' => 7,
         'archive' => 8,
+        'deceased' => 9,
     ];
 
     /** The room each rank leaves for its items, so a position names the rank and the order inside it. */

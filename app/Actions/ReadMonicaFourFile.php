@@ -245,6 +245,37 @@ class ReadMonicaFourFile
         if (($properties['is_active'] ?? true) === false) {
             $this->add('archive', $uuid, ['contact' => $uuid]);
         }
+
+        if (($properties['is_dead'] ?? false) === true) {
+            $this->add('deceased', $uuid, [
+                'contact' => $uuid,
+                ...$this->deathOf($properties['deceased_date'] ?? null),
+                'remembrance_reminder' => Arr::get($properties, 'deceased_reminder.uuid'),
+            ]);
+        }
+    }
+
+    /** @return array{day: ?int, month: ?int, year: ?int} */
+    private function deathOf(mixed $date): array
+    {
+        if (! is_array($date) || ! is_string($date['date'] ?? null)) {
+            return ['day' => null, 'month' => null, 'year' => null];
+        }
+
+        if (! preg_match('/^(\d{4})-(\d{2})-(\d{2})(?:$|[ T])/', $date['date'], $parts)
+            || ! checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])) {
+            return ['day' => null, 'month' => null, 'year' => null];
+        }
+
+        if (($date['is_age_based'] ?? false) === true) {
+            return ['day' => null, 'month' => null, 'year' => (int) $parts[1]];
+        }
+
+        return [
+            'day' => (int) $parts[3],
+            'month' => (int) $parts[2],
+            'year' => ($date['is_year_unknown'] ?? false) === true ? null : (int) $parts[1],
+        ];
     }
 
     /**

@@ -138,6 +138,7 @@ use App\Http\Controllers\App\Vaults\AbsorbedContactController;
 use App\Http\Controllers\App\Vaults\ContactAvatarController;
 use App\Http\Controllers\App\Vaults\ContactCategoryController;
 use App\Http\Controllers\App\Vaults\ContactController;
+use App\Http\Controllers\App\Vaults\ContactDeceasedController;
 use App\Http\Controllers\App\Vaults\ContactDeletionController;
 use App\Http\Controllers\App\Vaults\ContactDuplicateController;
 use App\Http\Controllers\App\Vaults\ContactDuplicateDismissalController;
@@ -157,6 +158,7 @@ use App\Http\Controllers\App\Vaults\ContactMergeController;
 use App\Http\Controllers\App\Vaults\ContactNameController;
 use App\Http\Controllers\App\Vaults\ContactPartialController;
 use App\Http\Controllers\App\Vaults\ContactRelationshipController;
+use App\Http\Controllers\App\Vaults\ContactReminderActivationController;
 use App\Http\Controllers\App\Vaults\ContactReminderController;
 use App\Http\Controllers\App\Vaults\ContactReminderFormController;
 use App\Http\Controllers\App\Vaults\ContactRhythmController;
@@ -496,6 +498,18 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::put('vaults/{vault}/contacts/{contact}/partial', [ContactPartialController::class, 'update'])
         ->name('contacts.partial.update');
 
+    Route::get('vaults/{vault}/contacts/{contact}/deceased/life-events', [ContactDeceasedController::class, 'index'])
+        ->name('contacts.deceased.lifeEvents');
+
+    Route::post('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'create'])
+        ->name('contacts.deceased.create');
+
+    Route::put('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'update'])
+        ->name('contacts.deceased.update');
+
+    Route::delete('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'destroy'])
+        ->name('contacts.deceased.destroy');
+
     Route::delete('vaults/{vault}/contacts/{contact}', [ContactController::class, 'destroy'])
         ->name('contacts.destroy');
 
@@ -610,6 +624,9 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::delete('vaults/{vault}/contacts/{contact}/reminders/{reminder}', [ContactReminderController::class, 'destroy'])
         ->whereUuid('reminder')
         ->name('contacts.reminders.destroy');
+    Route::put('vaults/{vault}/contacts/{contact}/reminders/{reminder}/activation', [ContactReminderActivationController::class, 'update'])
+        ->whereUuid('reminder')
+        ->name('contacts.reminders.activation.update');
     Route::get('vaults/{vault}/contacts/{contact}/reminders/{filter?}', [ContactReminderController::class, 'index'])
         ->whereIn('filter', ['all', 'overdue', 'today', 'upcoming', 'history'])
         ->name('contacts.reminders.index');

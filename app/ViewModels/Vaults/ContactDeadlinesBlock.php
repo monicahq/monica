@@ -78,6 +78,11 @@ class ContactDeadlinesBlock
         return __('Ask to be told about a date on their page, such as a birthday.');
     }
 
+    public function suspended(): SuspendedRemindersBlock
+    {
+        return once(fn (): SuspendedRemindersBlock => new SuspendedRemindersBlock(vault: $this->vault, contact: $this->contact));
+    }
+
     public function remindersUrl(): string
     {
         return route('contacts.reminders.index', ['vault' => $this->vault, 'contact' => $this->contact]);

@@ -15,6 +15,7 @@ enum ReminderInactiveReasonEnum: string
     case RecordArchived = 'record_archived';
     case RecordDeleted = 'record_deleted';
     case FieldRemoved = 'field_removed';
+    case ContactDeceased = 'contact_deceased';
 
     /** @return list<string> */
     public static function values(): array

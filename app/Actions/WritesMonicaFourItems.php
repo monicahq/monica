@@ -64,6 +64,7 @@ trait WritesMonicaFourItems
             'journal_entry' => $this->writeAJournalEntry(),
             'me' => null,
             'archive' => $this->archive(),
+            'deceased' => $this->markAsDeceased(),
             default => $this->leaveOut(AccountImportReasonEnum::RefusedWhileWriting),
         };
     }

@@ -18,6 +18,7 @@ enum ReminderOccurrenceCancelledReasonEnum: string
     case ValueCleared = 'value_cleared';
     case SourceChanged = 'source_changed';
     case RuleChanged = 'rule_changed';
+    case ContactDeceased = 'contact_deceased';
 
     public function isReversible(): bool
     {
@@ -26,6 +27,7 @@ enum ReminderOccurrenceCancelledReasonEnum: string
             self::RecordArchived,
             self::RecordDeleted,
             self::FieldRemoved,
+            self::ContactDeceased,
         ], true);
     }
 
@@ -36,6 +38,7 @@ enum ReminderOccurrenceCancelledReasonEnum: string
             ReminderInactiveReasonEnum::RecordArchived => self::RecordArchived,
             ReminderInactiveReasonEnum::RecordDeleted => self::RecordDeleted,
             ReminderInactiveReasonEnum::FieldRemoved => self::FieldRemoved,
+            ReminderInactiveReasonEnum::ContactDeceased => self::ContactDeceased,
         };
     }
 

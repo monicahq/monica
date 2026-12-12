@@ -48,6 +48,19 @@ class ContactPolicy
         return Response::allow();
     }
 
+    public function markAsDeceased(User $user, Contact $contact): Response
+    {
+        if ($contact->is_me) {
+            return Response::deny(__('This is the contact that represents you.'));
+        }
+
+        if ($contact->is_deceased) {
+            return Response::deny(__(':name is already marked as deceased.', ['name' => $contact->name]));
+        }
+
+        return Response::allow();
+    }
+
     public function keepInTouch(User $user, Contact $contact): Response
     {
         if ($contact->is_me) {
@@ -60,6 +73,10 @@ class ContactPolicy
 
         if ($contact->is_partial) {
             return Response::deny(__(':name is a partial contact. Fill them in first to keep in touch with them.', ['name' => $contact->name]));
+        }
+
+        if ($contact->is_deceased) {
+            return Response::deny(__(':name is marked as deceased, so Keep in touch is paused. Their setting is kept.', ['name' => $contact->name]));
         }
 
         if ($contact->trashed()) {

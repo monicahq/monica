@@ -140,6 +140,25 @@ class RelationshipsBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_marks_somebody_who_has_died_and_gives_them_no_current_age(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $phoebe = $this->contactOn($vault, 'Phoebe', 'Buffay');
+        $lily = $this->contactOn($vault, 'Lily', 'Buffay');
+        $lily->update(['is_deceased' => true]);
+        $type = $this->typeOf($user, RelationshipTypeEnum::ParentChild, $this->categoryOf($user, 'Family', 1));
+
+        $this->birthday($lily, CarbonImmutable::parse('1945-05-01'));
+        $this->link($vault, $lily, $phoebe, $type);
+
+        $row = new RelationshipsBlock(vault: $vault, contact: $phoebe)->groups()[0]['rows'][0];
+
+        $this->assertSame('Deceased', $row['deceased']);
+        $this->assertNull($row['age']);
+    }
+
+    #[Test]
     public function it_says_when_a_link_has_ended_and_what_dates_it_holds(): void
     {
         $user = User::factory()->create();
