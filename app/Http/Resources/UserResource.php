@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Enums\DashboardSectionEnum;
 use App\Helpers\FlagState;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -39,6 +40,7 @@ class UserResource extends JsonResource
                 'contact_list_grouping' => $this->contact_list_grouping,
                 'contact_list_sort' => $this->contact_list_sort,
                 'contact_list_direction' => $this->contact_list_direction,
+                'dashboard_expanded_sections' => array_map(fn (DashboardSectionEnum $section): string => $section->value, $this->expandedDashboardSections()),
                 'uses_readable_addresses' => $this->uses_readable_addresses,
                 'shows_vault_list' => $this->shows_vault_list,
                 'welcomed_at' => $this->welcomed_at?->timestamp,

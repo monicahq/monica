@@ -110,6 +110,7 @@ use App\Http\Controllers\Api\LogController;
 use App\Http\Controllers\Api\McpCallController;
 use App\Http\Controllers\Api\MeContactListViewController;
 use App\Http\Controllers\Api\MeController;
+use App\Http\Controllers\Api\MeDashboardSectionController;
 use App\Http\Controllers\Api\MeEmailController;
 use App\Http\Controllers\Api\MeFullAccessOfferController;
 use App\Http\Controllers\Api\MePhotoController;
@@ -207,6 +208,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('me/timezone', [MeTimezoneController::class, 'update'])->name('me.timezone.update');
         Route::put('me/vault-list', [MeVaultListController::class, 'update'])->name('me.vaultList.update');
         Route::put('me/contact-list-view', [MeContactListViewController::class, 'update'])->name('me.contactListView.update');
+        Route::put('me/dashboard-sections', [MeDashboardSectionController::class, 'update'])->name('me.dashboardSections.update');
         Route::put('me/welcome', [MeWelcomeController::class, 'update'])->name('me.welcome.update');
         Route::put('me/full-access-offer', [MeFullAccessOfferController::class, 'update'])->name('me.fullAccessOffer.update');
         Route::match(['GET', 'QUERY'], 'me/photo/{size}', [MePhotoController::class, 'show'])->whereNumber('size')->name('me.photo.show');

@@ -39,6 +39,12 @@ class VaultDashboardKeepInTouchTest extends TestCase
         $block = new VaultDashboardKeepInTouch(user: $user, vault: $vault);
 
         $this->assertSame(7, $block->count());
+
+        $people = $block->people(5);
+
+        $this->assertCount(5, $people);
+        $this->assertSame('Ryan', $people[0]['name']);
+        $this->assertTrue($people[0]['isUrgent']);
     }
 
     #[Test]
