@@ -927,7 +927,7 @@ class ContactViewModel
             ->all();
     }
 
-    /** @return array{showsLabel: bool, entries: array<int, array{id: int, shown: array<int, string>, hidden: array<int, string>, addedLine: string}>}|null */
+    /** @return array{showsLabel: bool, entries: array<int, array{id: int, shownHtml: string, hiddenHtml: string, addedLine: string}>}|null */
     private function notesOf(Field $field, StructureVersionSection $row): ?array
     {
         if (! $this->fieldRows($field)->readsAsNotes()) {

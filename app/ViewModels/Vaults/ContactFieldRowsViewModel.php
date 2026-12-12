@@ -13,6 +13,7 @@ use App\Enums\DateFormatEnum;
 use App\Enums\FieldTypeEnum;
 use App\Helpers\AvailableLocales;
 use App\Helpers\FieldValueFormatter;
+use App\Helpers\SupportMarkdown;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValueRow;
@@ -120,7 +121,7 @@ class ContactFieldRowsViewModel
         ];
     }
 
-    /** @return array<int, array{id: int, shown: array<int, string>, hidden: array<int, string>, addedLine: string}> */
+    /** @return array<int, array{id: int, shownHtml: string, hiddenHtml: string, addedLine: string}> */
     public function noteEntries(): array
     {
         $entries = [];
@@ -136,7 +137,7 @@ class ContactFieldRowsViewModel
         return $entries;
     }
 
-    /** @return array{id: int, shown: array<int, string>, hidden: array<int, string>, addedLine: string}|null */
+    /** @return array{id: int, shownHtml: string, hiddenHtml: string, addedLine: string}|null */
     public function shapeNote(FieldValueRow $row): ?array
     {
         $text = trim((string) $row->values->first()?->value_text);
@@ -145,16 +146,70 @@ class ContactFieldRowsViewModel
             return null;
         }
 
-        $paragraphs = preg_split('/\R\s*\R/u', $text) ?: [$text];
+        [$shownHtml, $hiddenHtml] = $this->splitNoteHtml(SupportMarkdown::toHtml($text));
 
         return [
             'id' => $row->id,
-            'shown' => array_slice($paragraphs, 0, 2),
-            'hidden' => array_slice($paragraphs, 2),
+            'shownHtml' => $shownHtml,
+            'hiddenHtml' => $hiddenHtml,
             'addedLine' => __('Added :date', [
                 'date' => DateFormatEnum::write($row->created_at->setTimezone($this->user->timezone), $this->dateFormat()),
             ]),
         ];
+    }
+
+    /**
+     * The note is drawn as a whole first, so a block that carries a blank
+     * line inside it (a fenced code block, a list) stays in one piece, and
+     * the drawing is then cut after its second top level block.
+     *
+     * @return array{0: string, 1: string}
+     */
+    private function splitNoteHtml(string $html): array
+    {
+        $html = mb_trim($html);
+        $blocks = [];
+        $depth = 0;
+        $start = 0;
+        $void = ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'];
+
+        $pattern = '/<(\/?)([a-zA-Z][a-zA-Z0-9]*)(?:[^>"\']|"[^"]*"|\'[^\']*\')*>/';
+        preg_match_all($pattern, $html, $matches, PREG_OFFSET_CAPTURE);
+
+        foreach ($matches[0] as $index => [$tag, $offset]) {
+            $end = $offset + strlen($tag);
+            $name = mb_strtolower($matches[2][$index][0]);
+
+            if ($matches[1][$index][0] === '/') {
+                $depth = max(0, $depth - 1);
+
+                if ($depth === 0) {
+                    $blocks[] = mb_trim(substr($html, $start, $end - $start));
+                    $start = $end;
+                }
+
+                continue;
+            }
+
+            if (in_array($name, $void, true) || str_ends_with(rtrim($tag), '/>')) {
+                if ($depth === 0) {
+                    $blocks[] = mb_trim(substr($html, $start, $end - $start));
+                    $start = $end;
+                }
+
+                continue;
+            }
+
+            $depth++;
+        }
+
+        $rest = mb_trim(substr($html, $start));
+
+        if ($rest !== '') {
+            $blocks[] = $rest;
+        }
+
+        return [implode("\n", array_slice($blocks, 0, 2)), implode("\n", array_slice($blocks, 2))];
     }
 
     public function nextPageUrl(): ?string

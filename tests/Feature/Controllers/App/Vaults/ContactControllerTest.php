@@ -10,15 +10,18 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Enums\CountryEnum;
+use App\Enums\DefaultFieldEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\NameOrderEnum;
 use App\Enums\ValueListEnum;
 use App\Enums\VersionStatusEnum;
+use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\RecordContactVisit;
 use App\Models\Contact;
 use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\FieldValueRow;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\Section;
@@ -483,6 +486,50 @@ class ContactControllerTest extends TestCase
             ->assertSee('Export as Markdown')
             ->assertSee('Copy as Markdown')
             ->assertSee('<output', false);
+    }
+
+    #[Test]
+    public function it_draws_the_markdown_of_a_note_on_the_contact_page(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        new CreateDefaultTemplate(user: $user)->handle();
+
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $michael = Contact::factory()->create([
+            'vault_id' => $vault->id,
+            'account_id' => $user->account_id,
+            'structure_version_id' => Template::query()->where('account_id', $user->account_id)->sole()->structure->published_version_id,
+        ]);
+
+        $notes = Field::query()->where('account_id', $user->account_id)->where('key', DefaultFieldEnum::Notes->value)->sole();
+        $note = $notes->children->firstWhere('key', DefaultFieldEnum::Note->value);
+        $text = "**Email history**\n\n**Who:** Pam\n- Call\n- Write\n\n<script>alert(1)</script>\n\n[Call](javascript:alert(1))";
+
+        $row = FieldValueRow::factory()->create([
+            'valuable_id' => $michael->id,
+            'field_id' => $notes->id,
+            'position' => 1,
+        ]);
+
+        FieldValue::factory()->create([
+            'valuable_id' => $michael->id,
+            'field_id' => $note->id,
+            'field_value_row_id' => $row->id,
+            'value_string' => null,
+            'value_text' => $text,
+        ]);
+
+        $this->actingAs($user)->get(route('contacts.show', [$vault, $michael, 'page' => 'general']))
+            ->assertStatus(200)
+            ->assertSee('<strong>Email history</strong>', escape: false)
+            ->assertSee('<strong>Who:</strong> Pam', escape: false)
+            ->assertSee('<li>Call</li>', escape: false)
+            ->assertSee('&lt;script&gt;', escape: false)
+            ->assertDontSee('<script>alert(1)</script>', escape: false)
+            ->assertDontSee('javascript:', escape: false)
+            ->assertDontSee('**Email history**');
     }
 
     #[Test]
