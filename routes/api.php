@@ -84,6 +84,7 @@ use App\Http\Controllers\Api\GroupReminderController;
 use App\Http\Controllers\Api\GroupReminderOccurrenceAnswerController;
 use App\Http\Controllers\Api\GroupReminderOccurrenceController;
 use App\Http\Controllers\Api\GroupRestorationController;
+use App\Http\Controllers\Api\GroupVCardController;
 use App\Http\Controllers\Api\IntegrationCallController;
 use App\Http\Controllers\Api\KeepInTouchLaneController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeFolderController;
@@ -623,6 +624,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('vaults/{vault}/groups/{group}', [GroupController::class, 'update'])->middleware('flag:groups')->where('group', '[0-9a-fA-F-]{36}')->name('groups.update');
         Route::delete('vaults/{vault}/groups/{group}', [GroupController::class, 'destroy'])->middleware('flag:groups')->where('group', '[0-9a-fA-F-]{36}')->name('groups.destroy');
         Route::put('vaults/{vault}/groups/{group}/restoration', [GroupRestorationController::class, 'update'])->middleware('flag:groups')->where('group', '[0-9a-fA-F-]{36}')->name('groups.restoration.update');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/groups/{group}/vcard', [GroupVCardController::class, 'show'])->middleware(['flag:groups', 'flag:vcard-export'])->where('group', '[0-9a-fA-F-]{36}')->name('groups.vcard.show');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/groups/{group}/members', [GroupMemberController::class, 'index'])->middleware('flag:groups')->where('group', '[0-9a-fA-F-]{36}')->name('groups.members');
         Route::post('vaults/{vault}/groups/{group}/members', [GroupMemberController::class, 'create'])->middleware('flag:groups')->where('group', '[0-9a-fA-F-]{36}')->name('groups.members.create');
         Route::put('vaults/{vault}/groups/{group}/members/{membership}', [GroupMemberController::class, 'update'])->middleware('flag:groups')->where(['group' => '[0-9a-fA-F-]{36}', 'membership' => '[0-9a-fA-F-]{36}'])->name('groups.members.update');
