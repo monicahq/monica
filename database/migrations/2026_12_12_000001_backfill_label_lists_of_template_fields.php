@@ -26,8 +26,7 @@ return new class extends Migration
             ->join('structure_versions', 'structure_versions.id', '=', 'structure_version_sections.structure_version_id')
             ->join('structures', 'structures.id', '=', 'structure_versions.structure_id')
             ->where('structures.applies_to', 'life_event')
-            ->distinct()
-            ->pluck('structure_version_sections.section_version_id');
+            ->select('structure_version_sections.section_version_id');
 
         DB::table('fields')
             ->whereIn('type', array_keys(self::LIST_OF_TYPE))
