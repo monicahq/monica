@@ -385,6 +385,11 @@ class WriteAccountImportItem implements SourceFormatVisitor
             return;
         }
 
+        // A day rating already uses the day rated for both the note and its row.
+        if ($this->item->kind === 'journal_entry' && $record instanceof FieldValueRow) {
+            return;
+        }
+
         $record->setAttribute('created_at', CarbonImmutable::parse($createdAt));
         $record->saveQuietly();
     }
