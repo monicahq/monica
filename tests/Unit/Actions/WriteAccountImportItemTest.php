@@ -563,6 +563,26 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_dates_a_day_rating_by_the_day_rated_even_when_written_later(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'journal_entry')->get()
+            ->firstOrFail(fn (AccountImportItem $entry): bool => $entry->payload['type'] === 'day');
+        $item->update(['payload' => [
+            ...$item->payload,
+            'date' => '2021-05-02T12:00:00Z',
+            'created_at' => '2021-05-04T12:00:00Z',
+        ]]);
+
+        $this->writeEveryItem($import);
+
+        $row = FieldValueRow::query()->findOrFail($item->refresh()->record_id);
+        $note = $row->values()->where('field_key', 'note')->sole();
+        $this->assertSame('2021-05-02', $row->created_at->toDateString());
+        $this->assertSame('2021-05-02', $note->created_at->toDateString());
+    }
+
+    #[Test]
     public function it_dates_a_note_with_no_date_in_the_file_at_the_import(): void
     {
         $import = $this->started();
