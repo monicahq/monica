@@ -50,6 +50,7 @@ class SmartListViewModelTest extends TestCase
 
         $viewModel = new SmartListViewModel(user: $user, smartList: $smartList, query: 'Pam');
 
+        $this->assertSame(2, $viewModel->headcount());
         $this->assertSame(['Pam'], $viewModel->contacts()->getCollection()->pluck('first_name')->all());
         $this->assertEquals($definition, $smartList->refresh()->definition);
     }

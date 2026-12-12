@@ -51,6 +51,7 @@ class RelationshipCriterionTest extends TestCase
         $this->relate($parent, $this->contact($vault, 'Jim'), $this->contact($vault, 'Cece'), RelationshipStatusEnum::Current);
 
         $this->assertSame(['Jim'], $this->matching($user, $vault, 'has', ['type' => $parent->uuid, 'role' => 'a']));
+        $this->assertSame(['Cece', 'Jim'], $this->matching($user, $vault, 'has', ['type' => '', 'role' => 'a']));
         $this->assertSame(['Cece'], $this->matching($user, $vault, 'has', ['type' => $parent->uuid, 'role' => 'b']));
     }
 

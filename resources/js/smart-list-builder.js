@@ -18,7 +18,8 @@ const giveKeys = (node) => {
         node.conditions.forEach(giveKeys);
     } else {
         node.fields ??= [];
-        node.parameters ??= {};
+        // Empty JSON objects come back from PHP as arrays, whose named properties JSON omits.
+        node.parameters = { ...node.parameters };
     }
 
     return node;
@@ -88,6 +89,12 @@ const smartListBuilder = (config) => ({
     // The bar holding the save button is drawn by the shell, outside this component, so it is told.
     publishFooter() {
         this.$dispatch('smart-list-footer', { canSave: this.name.trim() !== '', note: this.footerNote });
+    },
+
+    get missingTemplateIds() {
+        const available = new Set(this.catalogue.domains.templates.map((template) => template.id));
+
+        return this.templateIds.filter((id) => !available.has(id));
     },
 
     toggleTemplate(id) {
@@ -406,6 +413,11 @@ const smartListBuilder = (config) => ({
             default:
                 return null;
         }
+    },
+
+    chooseRelationshipType(node, id) {
+        node.parameters.type = id;
+        delete node.parameters.role;
     },
 
     isSymmetric(node) {

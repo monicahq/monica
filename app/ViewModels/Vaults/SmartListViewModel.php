@@ -102,6 +102,7 @@ class SmartListViewModel
     public function timedOut(): bool
     {
         $this->headcount();
+        $this->contacts();
 
         return $this->timedOut;
     }
@@ -115,6 +116,10 @@ class SmartListViewModel
 
         if ($this->isOnHold()) {
             return $this->headcount = 0;
+        }
+
+        if ($this->query === '') {
+            return $this->headcount = $this->contacts()->total();
         }
 
         try {
@@ -212,7 +217,7 @@ class SmartListViewModel
             return $this->contacts;
         }
 
-        if ($this->isOnHold() || $this->timedOut()) {
+        if ($this->isOnHold() || $this->timedOut) {
             return $this->contacts = new LengthAwarePaginator([], 0, self::PER_PAGE);
         }
 

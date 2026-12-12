@@ -129,7 +129,7 @@ return [
             'description' => 'List the smart lists of a vault, in the order the vault shows them.',
             'rateLimit' => $rateLimit,
             'pathParams' => $vaultIdentifier,
-            'returns' => 'Every smart list of the vault. A vault of another account answers 404.',
+            'returns' => 'Lists that read sensitive fields are omitted unless the key has the sensitive-fields ability. A vault of another account answers 404.',
             'response' => ['data' => [$smartList]],
         ],
         [
@@ -143,7 +143,7 @@ return [
             'description' => 'Retrieve one smart list, with its definition and whatever holds it back.',
             'rateLimit' => $rateLimit,
             'pathParams' => $smartListIdentifier,
-            'returns' => 'A smart list object. One of another account or vault answers 404.',
+            'returns' => 'A smart list object. One of another account or vault answers 404. Reading or changing a list that uses sensitive fields requires the sensitive-fields ability, otherwise the request returns 403.',
             'response' => ['data' => $smartList],
         ],
         [

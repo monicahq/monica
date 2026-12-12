@@ -182,17 +182,22 @@ class SmartListBuilderViewModel
     {
         $chosen = $this->templateIds() ?? [];
 
-        return new FilterScope(user: $this->user, vault: $this->vault)->templates()
-            ->map(fn (Template $template): array => [
-                'id' => $template->uuid,
-                'name' => $template->name,
-                'count' => Contact::query()
-                    ->where('vault_id', $this->vault->id)
-                    ->where('is_archived', false)
-                    ->whereHas('structureVersion', fn ($query) => $query->where('structure_id', $template->structure->id))
-                    ->count(),
-                'isChosen' => in_array($template->uuid, $chosen, true),
-            ])
+        $templates = new FilterScope(user: $this->user, vault: $this->vault)->templates();
+        $counts = Contact::query()
+            ->join('structure_versions', 'structure_versions.id', '=', 'contacts.structure_version_id')
+            ->where('contacts.vault_id', $this->vault->id)
+            ->where('contacts.is_archived', false)
+            ->groupBy('structure_versions.structure_id')
+            ->selectRaw('structure_versions.structure_id, count(*) as total')
+            ->toBase()
+            ->pluck('total', 'structure_id');
+
+        return $templates->map(fn (Template $template): array => [
+            'id' => $template->uuid,
+            'name' => $template->name,
+            'count' => (int) $counts->get($template->structure->id, 0),
+            'isChosen' => in_array($template->uuid, $chosen, true),
+        ])
             ->values()
             ->all();
     }

@@ -9,11 +9,15 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Vaults;
 
+use App\Exceptions\FilterTimedOut;
 use App\Models\Contact;
 use App\Models\SmartList;
+use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -115,6 +119,53 @@ class SmartListControllerTest extends TestCase
             'template_scope' => 'all',
             'definition' => '{"match":"all","conditions":[]}',
         ])->assertSessionHasErrors(['definition' => 'Add at least one condition.']);
+    }
+
+    #[Test]
+    public function it_repairs_a_scope_after_a_selected_template_disappears(): void
+    {
+        Queue::fake();
+        [$user, $vault] = $this->vaultOfSomebody();
+        $remaining = Template::factory()->create(['account_id' => $user->account_id]);
+        $removed = Template::factory()->create(['account_id' => $user->account_id]);
+        $smartList = SmartList::factory()->create(['vault_id' => $vault->id, 'template_ids' => [$removed->uuid, $remaining->uuid]]);
+        $removed->delete();
+        $this->assertTrue($smartList->definitionFor($user)->isOnHold());
+        $this->actingAs($user)->get(route('smartLists.edit', [$vault, $smartList]))
+            ->assertOk()->assertSee('id in missingTemplateIds')->assertSee($removed->uuid);
+
+        $this->put(route('smartLists.update', [$vault, $smartList]), [
+            'name' => 'Friends', 'colour' => '#3f5fd0', 'template_scope' => 'some',
+            'template_ids' => [$remaining->uuid], 'definition' => self::FAVOURITES,
+        ])->assertSessionHasNoErrors();
+        $this->assertSame([$remaining->uuid], $smartList->refresh()->template_ids);
+        $this->assertTrue($smartList->definitionFor($user)->isSavable());
+    }
+
+    #[Test]
+    public function it_shows_a_timeout_instead_of_an_empty_list_when_fetching_the_page_after_counting_fails(): void
+    {
+        [$user, $vault] = $this->vaultOfSomebody();
+        $smartList = SmartList::factory()->create(['vault_id' => $vault->id]);
+        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'is_favourite' => true]);
+        $counted = false;
+        DB::listen(function (QueryExecuted $query) use (&$counted): void {
+            if (! str_contains($query->sql, 'is_favourite')) {
+                return;
+            }
+
+            if (str_contains($query->sql, 'count(*)')) {
+                $counted = true;
+            } elseif ($counted && str_contains($query->sql, 'limit')) {
+                throw new FilterTimedOut;
+            }
+        });
+
+        $this->actingAs($user)->get(route('smartLists.show', [$vault, $smartList]))
+            ->assertOk()
+            ->assertSee('These conditions took too long to compute.')
+            ->assertDontSee('Nobody matches, yet');
+        $this->assertTrue($counted);
     }
 
     #[Test]

@@ -33,7 +33,13 @@ class SmartListController extends Controller
 
         return response()->json([
             'data' => $vault->smartLists()->with('vault')->get()
-                ->map(fn (SmartList $smartList): array => new SmartListResource($smartList, reachesSensitiveFields: $reaches)->resolve($request))
+                ->map(function (SmartList $smartList) use ($request, $reaches): ?array {
+                    $definition = $smartList->definitionFor($request->user(), $reaches);
+
+                    return $definition->accessDenied ? null : new SmartListResource($smartList, $definition)->resolve($request);
+                })
+                ->filter()
+                ->values()
                 ->all(),
         ]);
     }
@@ -41,8 +47,13 @@ class SmartListController extends Controller
     public function show(Request $request, string $vault, string $smartList): JsonResponse
     {
         $smartList = $this->smartList($this->vault($request, $vault), $smartList);
+        $definition = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
 
-        return new SmartListResource($smartList, reachesSensitiveFields: $this->reachesSensitiveFields($request->user()))->response();
+        if ($refusal = $this->sensitiveRefusal($definition)) {
+            return $refusal;
+        }
+
+        return new SmartListResource($smartList, $definition)->response();
     }
 
     public function create(Request $request, string $vault): JsonResponse
@@ -68,7 +79,7 @@ class SmartListController extends Controller
             return $this->refusal($exception);
         }
 
-        return new SmartListResource($this->smartList($vault, $smartList->uuid), reachesSensitiveFields: $reaches)
+        return new SmartListResource($smartList, $smartList->definitionFor($request->user(), $reaches))
             ->response()
             ->setStatusCode(201);
     }
@@ -77,13 +88,19 @@ class SmartListController extends Controller
     {
         $vault = $this->vault($request, $vault);
         $smartList = $this->smartList($vault, $smartList);
+        $existing = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
+
+        if ($refusal = $this->sensitiveRefusal($existing)) {
+            return $refusal;
+        }
+
         $validated = $request->validate($this->rules(isCreating: false));
         $reaches = $this->reachesSensitiveFields($request->user());
         $templateIds = array_key_exists('template_ids', $validated) ? $validated['template_ids'] : $smartList->template_ids;
         $definition = $validated['definition'] ?? $smartList->definition;
 
         try {
-            new UpdateSmartList(
+            $smartList = new UpdateSmartList(
                 user: $request->user(),
                 smartList: $smartList,
                 name: $validated['name'] ?? $smartList->name,
@@ -98,14 +115,21 @@ class SmartListController extends Controller
             return $this->refusal($exception);
         }
 
-        return new SmartListResource($this->smartList($vault, $smartList->uuid), reachesSensitiveFields: $reaches)->response();
+        return new SmartListResource($smartList, $smartList->definitionFor($request->user(), $reaches))->response();
     }
 
-    public function destroy(Request $request, string $vault, string $smartList): Response
+    public function destroy(Request $request, string $vault, string $smartList): Response|JsonResponse
     {
+        $smartList = $this->smartList($this->vault($request, $vault), $smartList);
+        $definition = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
+
+        if ($refusal = $this->sensitiveRefusal($definition)) {
+            return $refusal;
+        }
+
         new DestroySmartList(
             user: $request->user(),
-            smartList: $this->smartList($this->vault($request, $vault), $smartList),
+            smartList: $smartList,
         )->execute();
 
         return response()->noContent(204);

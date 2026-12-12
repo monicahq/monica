@@ -15,6 +15,7 @@ use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 /**
@@ -76,8 +77,7 @@ class FilterScope
     }
 
     /**
-     * Every version of the scope's templates a contact can stand on: published or retired, never a
-     * draft, since nobody is ever placed on a draft.
+     * Published versions and retired versions still used by a contact in this vault.
      *
      * @return list<int>
      */
@@ -85,7 +85,11 @@ class FilterScope
     {
         return $this->structureVersionIds ??= StructureVersion::query()
             ->whereIn('structure_id', $this->templates()->pluck('structure.id')->filter()->all())
-            ->where('status', '!=', VersionStatusEnum::Draft)
+            ->where(fn (Builder $versions) => $versions
+                ->where('status', VersionStatusEnum::Published)
+                ->orWhere(fn (Builder $retired) => $retired
+                    ->where('status', VersionStatusEnum::Retired)
+                    ->whereHas('contacts', fn (Builder $contacts) => $contacts->where('vault_id', $this->vault->id))))
             ->pluck('id')
             ->map(fn (mixed $id): int => (int) $id)
             ->all();

@@ -33,6 +33,7 @@ class FieldIdentityTest extends TestCase
         $template = $this->templateFor($user, 'Friend');
         $section = $this->sectionFor($user, 'Personal information');
         $first = $this->versionOf($template, [$this->sectionVersionOf($section, [['key' => 'birthday', 'label' => 'Birthday', 'type' => FieldTypeEnum::Date]])], VersionStatusEnum::Retired);
+        $this->contactOn($vault, $first, 'Jim');
         $second = $this->versionOf($template, [$this->sectionVersionOf($section, [['key' => 'birthday', 'label' => 'Date of birth', 'type' => FieldTypeEnum::Date]], 2)], number: 2);
 
         $resolved = new FieldIdentity(section: $section->uuid, parent: null, key: 'birthday', type: FieldTypeEnum::Date)
@@ -66,6 +67,7 @@ class FieldIdentityTest extends TestCase
         $template = $this->templateFor($user, 'School');
         $section = $this->sectionFor($user, 'School years');
         $old = $this->versionOf($template, [$this->sectionVersionOf($section, [['key' => 'class', 'type' => FieldTypeEnum::Date]])], VersionStatusEnum::Retired);
+        $this->contactOn($vault, $old, 'Jim');
         $this->versionOf($template, [$this->sectionVersionOf($section, [['key' => 'class', 'type' => FieldTypeEnum::Text]], 2)], number: 2);
 
         $resolved = new FieldIdentity(section: $section->uuid, parent: null, key: 'class', type: FieldTypeEnum::Date)

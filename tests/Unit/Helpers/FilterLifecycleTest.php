@@ -155,6 +155,26 @@ class FilterLifecycleTest extends TestCase
     }
 
     #[Test]
+    public function it_holds_a_retired_field_only_after_the_last_contact_in_this_vault_moves_off_it(): void
+    {
+        $section = $this->sectionVersionOf($this->section, [['key' => 'city', 'type' => FieldTypeEnum::Text]]);
+        $old = $this->versionOf($this->friend, [$section], VersionStatusEnum::Retired);
+        $new = $this->versionOf($this->friend, [], number: 2);
+        $condition = $this->fieldCondition($section->fields->first(), 'is', 'Scranton');
+        $other = Vault::factory()->create(['account_id' => $this->user->account_id]);
+        $this->contactOn($other, $old, 'Oscar');
+        $jim = $this->contactOn($this->vault, $old, 'Jim');
+        $pam = $this->contactOn($this->vault, $old, 'Pam');
+
+        $jim->update(['structure_version_id' => $new->id]);
+        $this->assertTrue($this->definition($condition)->isSavable());
+        $pam->update(['structure_version_id' => $new->id]);
+        $this->assertTrue($this->definition($condition)->isOnHold());
+        $pam->update(['structure_version_id' => $old->id]);
+        $this->assertTrue($this->definition($condition)->isSavable());
+    }
+
+    #[Test]
     public function it_puts_a_condition_on_hold_when_no_version_holds_its_field_any_more(): void
     {
         $sectionVersion = $this->sectionVersionOf($this->section, [['key' => 'city', 'type' => FieldTypeEnum::Text]]);

@@ -22,16 +22,23 @@ class SmartListPositionController extends Controller
     public function update(Request $request, string $vault, string $smartList): JsonResponse
     {
         $vault = $this->vault($request, $vault);
+        $smartList = $this->smartList($vault, $smartList);
+        $definition = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
+
+        if ($refusal = $this->sensitiveRefusal($definition)) {
+            return $refusal;
+        }
+
         $validated = $request->validate([
             'position' => ['required', 'integer', 'min:1'],
         ]);
 
         $smartList = new UpdateSmartListPosition(
             user: $request->user(),
-            smartList: $this->smartList($vault, $smartList),
+            smartList: $smartList,
             position: (int) $validated['position'],
         )->execute();
 
-        return new SmartListResource($this->smartList($vault, $smartList->uuid), reachesSensitiveFields: $this->reachesSensitiveFields($request->user()))->response();
+        return new SmartListResource($smartList, $definition)->response();
     }
 }

@@ -26,6 +26,12 @@ class SmartListViewController extends Controller
     {
         $vault = $this->vault($request, $vault);
         $smartList = $this->smartList($vault, $smartList);
+        $definition = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
+
+        if ($refusal = $this->sensitiveRefusal($definition)) {
+            return $refusal;
+        }
+
         $validated = $request->validate([
             'sort' => ['nullable', 'string', Rule::in(ContactSortEnum::values())],
             'direction' => ['nullable', 'string', Rule::enum(SortDirectionEnum::class)],
@@ -41,6 +47,6 @@ class SmartListViewController extends Controller
             hiddenColumnIds: array_key_exists('hidden_column_ids', $validated) ? array_values(array_map(intval(...), $validated['hidden_column_ids'])) : ($smartList->hidden_column_ids ?? []),
         )->execute();
 
-        return new SmartListResource($this->smartList($vault, $smartList->uuid), reachesSensitiveFields: $this->reachesSensitiveFields($request->user()))->response();
+        return new SmartListResource($smartList, $definition)->response();
     }
 }

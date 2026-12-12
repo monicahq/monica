@@ -134,6 +134,20 @@ class TemplateFieldCriterion implements FilterCriterion
         return null;
     }
 
+    public function readsSensitiveField(FilterCondition $condition, FilterScope $scope): bool
+    {
+        foreach ($condition->fields as $identity) {
+            $fields = $this->resolve($identity, $scope)['fields'];
+
+            if ($fields->contains(fn (Field $field): bool => $field->is_sensitive)
+                || ($fields->isEmpty() && $identity->wasSensitive($scope))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public function invalidReason(FilterCondition $condition, FilterScope $scope): ?string
     {
         $types = array_unique(array_map(fn (FieldIdentity $identity): string => $identity->type->value, $condition->fields));
@@ -152,10 +166,6 @@ class TemplateFieldCriterion implements FilterCriterion
             }
 
             $fields = $fields->merge($resolved);
-        }
-
-        if (! $scope->reachesSensitiveFields && $fields->contains(fn (Field $field): bool => $field->is_sensitive)) {
-            return __('This condition reads a sensitive field, which this connection may not reach.');
         }
 
         if ($this->comparesAnAddressPart($condition) && ! in_array($condition->parameters['part'] ?? null, FieldValue::ADDRESS_PARTS, true)) {

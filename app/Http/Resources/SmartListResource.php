@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources;
 
+use App\Helpers\FilterDefinition;
 use App\Models\SmartList;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -19,8 +20,10 @@ class SmartListResource extends JsonResource
 {
     public function __construct(
         SmartList $resource,
-        private readonly bool $reachesSensitiveFields = false,
+        private readonly FilterDefinition $filter,
     ) {
+        abort_if($filter->accessDenied, 403);
+
         parent::__construct($resource);
     }
 
@@ -42,7 +45,7 @@ class SmartListResource extends JsonResource
                 'sort' => $this->sort?->value,
                 'direction' => $this->direction?->value,
                 'hidden_column_ids' => $this->hidden_column_ids ?? [],
-                'issues' => $this->definitionFor($request->user(), $this->reachesSensitiveFields)->issues(),
+                'issues' => $this->filter->issues(),
                 'created_at' => $this->created_at->timestamp,
                 'updated_at' => $this->updated_at?->timestamp,
             ],

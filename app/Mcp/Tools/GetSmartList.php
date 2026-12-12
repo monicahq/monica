@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Get one smart list: its name, its conditions and any problem that holds it back.')]
+#[Description('Get one smart list: its name, its conditions and any problem that holds it back. Reading a list that uses sensitive fields requires the sensitive-fields ability.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

@@ -77,7 +77,7 @@ class McpDocsViewModel
         'text' => 'Your assistant can use every tool in every vault in your account, whether it connects with a key or through OAuth. Choosing “AI Assistant” when creating an API key only labels the key—it does not limit what your assistant can access or change.',
     ];
 
-    public const string LAST_UPDATED = '2026-11-21';
+    public const string LAST_UPDATED = '2026-12-12';
 
     public const string SOURCE_URL = 'https://github.com/monicahq/monica';
 
@@ -228,6 +228,7 @@ class McpDocsViewModel
         'Vaults' => 'A vault is a compartment for one part of your life, holding its own contacts and reminders. Almost every other tool works inside one vault, named by its id.',
         'Search' => 'Search finds the people, other records and life events of one vault, or of every vault of your account, from a few words.',
         'Contacts' => 'A contact is a person you record. Each has a page of their own, shaped by a template, holding what you know about them.',
+        'Smart lists' => 'A smart list finds people who match saved conditions in a vault. Start with list-smart-list-criteria to see the available fields, operators and values. Use preview-smart-list to check who matches before saving. Membership changes as contacts change. A list that uses a sensitive field requires the sensitive-fields ability. Without it, the list is omitted from list-smart-lists and direct requests are refused.',
         'Reminders' => 'A reminder is a rule telling Monica to tell you about something, on a day and at a time. Each day it falls on is a date you answer.',
         'Keep in touch' => 'Keep in touch suggests when to reconnect with somebody, from how often you want to be in touch and the last life event you were at with them. A suggestion can be snoozed until a day.',
         'Notification preferences' => 'Your notification preferences say when Monica tells you about your reminders, and how often it emails you the people you might want to reconnect with.',
@@ -257,6 +258,7 @@ class McpDocsViewModel
         'Vaults' => ['list-vaults'],
         'Search' => ['search-records'],
         'Contacts' => ['list-contacts', 'list-contact-summaries', 'list-contact-categories', 'get-contact', 'get-contact-markdown', 'get-contact-pages', 'get-me-contact', 'list-contact-name-representations', 'create-contact', 'update-contact-name', 'update-contact-name-representations', 'update-contact-section', 'preview-contact-template-change', 'change-contact-template', 'set-contact-favourite', 'mark-contact-as-deceased', 'update-contact-death', 'remove-contact-deceased-status', 'delete-contact', 'get-contact-list-columns', 'set-contact-list-columns'],
+        'Smart lists' => ['list-smart-lists', 'get-smart-list', 'list-smart-list-criteria', 'preview-smart-list', 'list-smart-list-contacts', 'count-smart-list-contacts', 'create-smart-list', 'update-smart-list', 'set-smart-list-position', 'set-smart-list-view', 'delete-smart-list'],
         'Reminders' => ['list-vault-reminders', 'list-vault-reminder-occurrences', 'list-contact-reminders', 'get-contact-reminder', 'list-contact-reminder-occurrences', 'list-group-reminders', 'get-group-reminder', 'list-group-reminder-occurrences', 'create-contact-reminder', 'update-contact-reminder', 'reactivate-contact-reminder', 'delete-contact-reminder', 'answer-reminder-occurrence', 'create-group-reminder', 'update-group-reminder', 'delete-group-reminder', 'answer-group-reminder-occurrence'],
         'Keep in touch' => ['list-keep-in-touch', 'get-contact-rhythm', 'create-contact-rhythm', 'update-contact-rhythm', 'delete-contact-rhythm', 'snooze-contact-rhythm', 'cancel-contact-rhythm-snooze'],
         'Notification preferences' => ['get-notification-preferences', 'update-notification-preferences'],

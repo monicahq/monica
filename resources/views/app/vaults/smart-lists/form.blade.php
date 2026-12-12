@@ -202,6 +202,13 @@
               <span id="smart-list-templates" class="text-label text-ink">{{ __('Templates') }}</span>
 
               <div role="group" aria-labelledby="smart-list-templates" class="flex flex-wrap gap-2">
+                <template x-for="id in missingTemplateIds" :key="id">
+                  <button type="button" class="flex items-center gap-1 text-sm text-error focus-ring" @click="toggleTemplate(id)">
+                    {{ __('Deleted') }} (<span x-text="id.slice(0, 8)"></span>)
+                    <span class="underline">{{ __('Remove') }}</span>
+                  </button>
+                </template>
+
                 @foreach ($viewModel->templates() as $template)
                   <x-chip
                     :selected="$template['isChosen']"
@@ -386,7 +393,7 @@
                           <template x-if="row.node.criterion === 'relationship' && row.node.operator !== null">
                             <span class="flex flex-wrap items-center gap-1.5">
                               <span class="relative flex">
-                                <select x-model="row.node.parameters.type" aria-label="{{ __('Relationship type') }}" class="{{ $select }}">
+                                <select :value="row.node.parameters.type ?? ''" @change="chooseRelationshipType(row.node, $event.target.value)" aria-label="{{ __('Relationship type') }}" class="{{ $select }}">
                                   <option value="">{{ __('Any type') }}</option>
                                   <template x-for="type in catalogue.domains.relationship_types" :key="type.id">
                                     <option :value="type.id" :selected="row.node.parameters.type === type.id" x-text="type.name"></option>

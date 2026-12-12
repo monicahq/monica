@@ -35,7 +35,7 @@ class SmartListContactController extends Controller
         ]);
         $definition = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
 
-        $refusal = $this->onHoldRefusal($request->user(), $smartList, $definition);
+        $refusal = $this->onHoldRefusal($definition);
 
         if ($refusal !== null) {
             return $refusal;

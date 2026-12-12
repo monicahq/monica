@@ -12,6 +12,7 @@ namespace App\Helpers;
 use App\Enums\FieldTypeEnum;
 use App\Models\Field;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -90,20 +91,8 @@ class FieldIdentity
      */
     public function resolveIn(FilterScope $scope): array
     {
-        $placements = DB::table('fields')
-            ->join('section_versions', 'section_versions.id', '=', 'fields.section_version_id')
-            ->join('sections', 'sections.id', '=', 'section_versions.section_id')
+        $placements = $this->matchingFields($scope)
             ->join('structure_version_sections', 'structure_version_sections.section_version_id', '=', 'fields.section_version_id')
-            ->leftJoin('fields as parents', 'parents.id', '=', 'fields.parent_field_id')
-            ->where('fields.account_id', $scope->vault->account_id)
-            ->where('sections.uuid', $this->section)
-            ->where('fields.key', $this->key)
-            ->where('fields.type', $this->type->value)
-            ->when(
-                $this->parent === null,
-                fn ($query) => $query->whereNull('fields.parent_field_id'),
-                fn ($query) => $query->where('parents.key', $this->parent),
-            )
             ->whereIn('structure_version_sections.structure_version_id', $scope->structureVersionIds())
             ->get(['fields.id as field_id', 'structure_version_sections.structure_version_id as version_id']);
 
@@ -116,5 +105,28 @@ class FieldIdentity
             'fields' => $fields,
             'versionIds' => $placements->pluck('version_id')->map(fn (mixed $id): int => (int) $id)->unique()->values()->all(),
         ];
+    }
+
+    /** A saved comparison may still contain private text after its last placement disappears. */
+    public function wasSensitive(FilterScope $scope): bool
+    {
+        return $this->matchingFields($scope)->where('fields.is_sensitive', true)->exists();
+    }
+
+    private function matchingFields(FilterScope $scope): Builder
+    {
+        return DB::table('fields')
+            ->join('section_versions', 'section_versions.id', '=', 'fields.section_version_id')
+            ->join('sections', 'sections.id', '=', 'section_versions.section_id')
+            ->leftJoin('fields as parents', 'parents.id', '=', 'fields.parent_field_id')
+            ->where('fields.account_id', $scope->vault->account_id)
+            ->where('sections.uuid', $this->section)
+            ->where('fields.key', $this->key)
+            ->where('fields.type', $this->type->value)
+            ->when(
+                $this->parent === null,
+                fn ($query) => $query->whereNull('fields.parent_field_id'),
+                fn ($query) => $query->where('parents.key', $this->parent),
+            );
     }
 }

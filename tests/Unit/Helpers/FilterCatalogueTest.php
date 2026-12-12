@@ -52,7 +52,8 @@ class FilterCatalogueTest extends TestCase
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $section = $this->sectionFor($user, 'Personal information');
         $template = $this->templateFor($user, 'Friend');
-        $this->versionOf($template, [$this->sectionVersionOf($section, [['key' => 'fax', 'label' => 'Fax', 'type' => FieldTypeEnum::Phone]])], VersionStatusEnum::Retired);
+        $old = $this->versionOf($template, [$this->sectionVersionOf($section, [['key' => 'fax', 'label' => 'Fax', 'type' => FieldTypeEnum::Phone]])], VersionStatusEnum::Retired);
+        $this->contactOn($vault, $old, 'Jim');
         $this->versionOf($template, [$this->sectionVersionOf($section, [['key' => 'email', 'label' => 'Email', 'type' => FieldTypeEnum::Email]], 2)], number: 2);
         $this->versionOf($template, [$this->sectionVersionOf($section, [['key' => 'pager', 'label' => 'Pager', 'type' => FieldTypeEnum::Phone]], 3)], VersionStatusEnum::Draft, 3);
 

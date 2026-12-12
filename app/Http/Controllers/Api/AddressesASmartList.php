@@ -24,17 +24,21 @@ use Laravel\Sanctum\PersonalAccessToken;
  */
 trait AddressesASmartList
 {
-    private function onHoldRefusal(User $user, SmartList $smartList, FilterDefinition $definition): ?JsonResponse
+    private function sensitiveRefusal(FilterDefinition $definition): ?JsonResponse
+    {
+        return $definition->accessDenied
+            ? response()->json(['message' => __('This list reads a sensitive field, so it needs an API key with the sensitive fields scope.')], 403)
+            : null;
+    }
+
+    private function onHoldRefusal(FilterDefinition $definition): ?JsonResponse
     {
         if (! $definition->isOnHold()) {
             return null;
         }
 
-        if (! $smartList->definitionFor($user)->isOnHold()) {
-            return response()->json(['message' => __('This list reads a sensitive field, so it needs an API key with the sensitive fields scope.')], 403);
-        }
-
-        return response()->json(['message' => __('This list is on hold until its conditions are corrected.'), 'issues' => $definition->issues()], 409);
+        return $this->sensitiveRefusal($definition)
+            ?? response()->json(['message' => __('This list is on hold until its conditions are corrected.'), 'issues' => $definition->issues()], 409);
     }
 
     private function vault(Request $request, string $address): Vault

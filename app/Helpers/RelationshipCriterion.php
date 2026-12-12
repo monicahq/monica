@@ -84,7 +84,7 @@ class RelationshipCriterion implements FilterCriterion
             ? Contact::query()->where('vault_id', $scope->vault->id)->where('uuid', (string) $condition->parameters['contact'])->value('id')
             : null;
         $status = $condition->parameters['status'] ?? null;
-        $role = $type?->is_symmetric ? null : ($condition->parameters['role'] ?? null);
+        $role = $type === null || $type->is_symmetric ? null : ($condition->parameters['role'] ?? null);
 
         return function (QueryBuilder $relationship) use ($type, $contactId, $status, $role): void {
             $relationship->selectRaw('1')

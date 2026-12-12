@@ -57,6 +57,16 @@ class FilterDefinitionTest extends TestCase
     }
 
     #[Test]
+    public function it_rejects_a_name_with_no_searchable_words(): void
+    {
+        foreach (['contains', 'does_not_contain', 'is'] as $operator) {
+            $definition = $this->read(['conditions' => [['criterion' => 'name', 'operator' => $operator, 'value' => '-']]]);
+            $this->assertTrue($definition->isOnHold());
+            $this->assertFalse($definition->isSavable());
+        }
+    }
+
+    #[Test]
     public function it_calls_what_cannot_be_evaluated_invalid(): void
     {
         $definition = $this->read(['match' => 'all', 'conditions' => [

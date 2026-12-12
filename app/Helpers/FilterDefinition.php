@@ -46,6 +46,8 @@ class FilterDefinition
 
     private int $conditionCount = 0;
 
+    public private(set) bool $accessDenied = false;
+
     public function __construct(
         public readonly mixed $tree,
         public readonly FilterScope $scope,
@@ -249,6 +251,14 @@ class FilterDefinition
             return $condition;
         }
 
+        if (! $this->scope->reachesSensitiveFields && $implementation instanceof TemplateFieldCriterion
+            && $implementation->readsSensitiveField($condition, $this->scope)) {
+            $this->accessDenied = true;
+            $this->report($path, 'invalid', __('This condition reads a sensitive field, which this connection may not reach.'));
+
+            return $condition;
+        }
+
         $reason = $implementation->incompleteReason($condition, $this->scope);
 
         if ($reason !== null) {
@@ -297,6 +307,12 @@ class FilterDefinition
         }
 
         if ($value === null || $value === [] || (is_string($value) && mb_trim($value) === '')) {
+            return $missing;
+        }
+
+        if (in_array($kind, [FilterValueEnum::NumberRange, FilterValueEnum::DateRange], true)
+            && is_array($value) && array_is_list($value) && count($value) <= 2
+            && (count($value) < 2 || in_array(null, $value, true) || in_array('', $value, true))) {
             return $missing;
         }
 

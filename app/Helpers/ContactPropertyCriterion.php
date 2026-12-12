@@ -72,6 +72,10 @@ class ContactPropertyCriterion implements FilterCriterion
 
     public function invalidReason(FilterCondition $condition, FilterScope $scope): ?string
     {
+        if ($condition->criterion === FilterCriterionEnum::Name && $this->namePhrase((string) $condition->value, $scope) === '') {
+            return __('This value does not fit the comparison.');
+        }
+
         if ($condition->criterion !== FilterCriterionEnum::Template) {
             return null;
         }
@@ -120,6 +124,11 @@ class ContactPropertyCriterion implements FilterCriterion
         FilterDates::applyToMoment($query->getQuery(), $column, $condition->operator, $condition->value, $scope);
     }
 
+    private function namePhrase(string $value, FilterScope $scope): string
+    {
+        return implode(' ', SearchWords::split(LocaleCollation::foldForSearch(mb_strtolower($value), $scope->vault->account->locale())));
+    }
+
     /**
      * The name is read the way search reads it: the folded name, compared word for word, so "is
      * Michael" finds Michael Scott and "starts with sch" finds Dwight Schrute.
@@ -128,7 +137,7 @@ class ContactPropertyCriterion implements FilterCriterion
      */
     private function applyToName(Builder $query, FilterOperatorEnum $operator, string $value, FilterScope $scope): void
     {
-        $phrase = implode(' ', SearchWords::split(LocaleCollation::foldForSearch(mb_strtolower($value), $scope->vault->account->locale())));
+        $phrase = $this->namePhrase($value, $scope);
 
         $patterns = match ($operator->positive()) {
             FilterOperatorEnum::Is => [$phrase, "{$phrase} %", "% {$phrase}", "% {$phrase} %"],

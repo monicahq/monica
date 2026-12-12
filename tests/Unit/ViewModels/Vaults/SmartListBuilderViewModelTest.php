@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Enums\FieldTypeEnum;
+use App\Enums\VersionStatusEnum;
 use App\Helpers\FilterDefinition;
 use App\Helpers\FilterScope;
 use App\Models\Contact;
@@ -17,15 +19,59 @@ use App\Models\Vault;
 use App\ViewModels\Vaults\SmartListBuilderViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
 class SmartListBuilderViewModelTest extends TestCase
 {
+    use BuildsVersionedTemplates;
     use RefreshDatabase;
 
     private const array FAVOURITE = ['criterion' => 'favourite', 'operator' => 'is_true'];
 
     private const array UNFINISHED = ['criterion' => 'name', 'operator' => null];
+
+    #[Test]
+    public function it_counts_every_template_in_one_grouped_query_including_older_versions(): void
+    {
+        [$user, $vault] = $this->vaultOfSomebody();
+        $template = $this->templateFor($user, 'Friend');
+        $old = $this->versionOf($template, [], VersionStatusEnum::Retired);
+        $current = $this->versionOf($template, [], number: 2);
+        $this->contactOn($vault, $old, 'Pam');
+        $this->contactOn($vault, $current, 'Jim');
+        $this->contactOn($vault, $current, 'Oscar', ['is_archived' => true]);
+        $this->contactOn(Vault::factory()->create(['account_id' => $user->account_id]), $current, 'Angela');
+        for ($i = 0; $i < 9; $i++) {
+            $this->templateFor($user, "Other $i");
+        }
+
+        $this->expectsDatabaseQueryCount(4);
+        $counts = array_column(new SmartListBuilderViewModel($user, $vault)->templates(), 'count', 'name');
+        $this->assertSame(2, $counts['Friend']);
+        $this->assertSame(0, $counts['Other 8']);
+    }
+
+    #[Test]
+    public function it_keeps_finished_conditions_active_while_a_range_is_being_entered(): void
+    {
+        [$user, $vault] = $this->vaultOfSomebody();
+        $section = $this->sectionVersionOf($this->sectionFor($user, 'Details'), [['key' => 'age', 'type' => FieldTypeEnum::Number]]);
+        $version = $this->versionOf($this->templateFor($user, 'Friend'), [$section]);
+        $this->contactOn($vault, $version, 'Pam', ['is_favourite' => true]);
+        $this->contactOn($vault, $version, 'Jim');
+        $conditions = [
+            self::FAVOURITE,
+            ['criterion' => 'created', 'operator' => 'is_between', 'value' => ['2026-01-01', '']],
+            $this->fieldCondition($section->fields->first(), 'between', [null, 0]),
+        ];
+        $preview = $this->draft($user, $vault, $conditions);
+        $this->assertSame('people', $preview->previewState());
+        $this->assertSame('1 person matches.', $preview->countLine());
+        $this->assertSame(['incomplete', 'incomplete'], array_column($preview->issues(), 'kind'));
+        $conditions[1]['value'][1] = '2026-02-30';
+        $this->assertSame('on-hold', $this->draft($user, $vault, $conditions)->previewState());
+    }
 
     #[Test]
     public function it_asks_for_a_condition_before_showing_anybody(): void
