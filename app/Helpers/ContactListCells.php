@@ -43,6 +43,30 @@ class ContactListCells
     ) {}
 
     /**
+     * @return array{uuid: string, name: string, isFavourite: bool, isArchived: bool, isDeceased: bool, showsStar: bool, avatarUrl: string|null, url: string, cells: list<array{values: list<string>, whenEmpty: string, moreLabel: string|null}>}
+     */
+    public function rowFor(Contact $contact, bool $splitsFavourites = false): array
+    {
+        return [
+            'uuid' => $contact->uuid,
+            'name' => $contact->name,
+            'isFavourite' => $contact->is_favourite,
+            'isArchived' => $contact->is_archived,
+            'isDeceased' => $contact->is_deceased,
+            'showsStar' => $contact->is_favourite && ! $splitsFavourites,
+            'avatarUrl' => $contact->avatar === null
+                ? null
+                : route('files.variants.show', ['vault' => $this->vault, 'file' => $contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
+            'url' => route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
+            'cells' => array_map(fn (array $values, ContactListColumn $column): array => [
+                'values' => $values,
+                'whenEmpty' => $column->source === ContactListColumnSourceEnum::LastSpoke ? __('Not yet') : '—',
+                'moreLabel' => count($values) > 1 ? trans_choice('Show :count more|Show :count more', count($values) - 1) : null,
+            ], $this->for($contact), $this->columns),
+        ];
+    }
+
+    /**
      * The values of every column for one person, in the order of the columns. A column with
      * nothing to show holds an empty list.
      *

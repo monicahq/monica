@@ -174,9 +174,18 @@ class SmartListControllerTest extends TestCase
         [$user, $vault] = $this->vaultOfSomebody();
         $smartList = SmartList::factory()->create(['vault_id' => $vault->id, 'name' => 'Finer things club']);
 
+        $attributes = ['account_id' => $user->account_id, 'vault_id' => $vault->id];
+        Contact::factory()->favourite()->create([...$attributes, 'first_name' => 'Pam']);
+        Contact::factory()->favourite()->deceased()->create([...$attributes, 'first_name' => 'Jim']);
+        Contact::factory()->create([...$attributes, 'first_name' => 'Toby', 'is_favourite' => false]);
+
         $this->actingAs($user)->get(route('smartLists.show', ['vault' => $vault, 'smartList' => $smartList]))
             ->assertOk()
-            ->assertSee('Finer things club');
+            ->assertSee('Finer things club')
+            ->assertSee('Pam')
+            ->assertSee('Jim')
+            ->assertSee('Deceased')
+            ->assertDontSee('Toby');
     }
 
     #[Test]
