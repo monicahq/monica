@@ -157,6 +157,16 @@ class ReminderScheduleTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_a_yearly_rhythm_counted_from_the_last_change_of_the_schedule_when_nobody_knows_the_year(): void
+    {
+        $reminder = $this->ruleWithoutAYear('03-15', ReminderCadenceEnum::Yearly, scheduleChangedAt: '2026-01-01', interval: 2);
+
+        $this->assertEquals('2026-03-15', $this->next($reminder, '2026-01-01'));
+        $this->assertEquals('2028-03-15', $this->next($reminder, '2027-01-01'));
+        $this->assertSame(['2028-03-15 08:00', '2030-03-15 08:00'], $this->between($reminder, '2027-01-01', '2030-12-31'));
+    }
+
+    #[Test]
     public function it_keeps_a_monthly_rhythm_across_the_new_year_when_nobody_knows_the_year(): void
     {
         $reminder = $this->ruleWithoutAYear('12-20', ReminderCadenceEnum::Monthly, scheduleChangedAt: '2026-11-12');
@@ -327,7 +337,7 @@ class ReminderScheduleTest extends TestCase
         ]);
     }
 
-    private function ruleWithoutAYear(string $monthAndDay, ReminderCadenceEnum $cadence, string $scheduleChangedAt): Reminder
+    private function ruleWithoutAYear(string $monthAndDay, ReminderCadenceEnum $cadence, string $scheduleChangedAt, int $interval = 1): Reminder
     {
         $value = FieldValue::factory()->recurringDateWithoutAYear()->create([
             'value_date' => FieldValue::PLACEHOLDER_YEAR."-{$monthAndDay}",
@@ -339,6 +349,7 @@ class ReminderScheduleTest extends TestCase
             'field_id' => $value->field_id,
             'remindable_id' => $value->valuable_id,
             'cadence' => $cadence,
+            'frequency_interval' => $interval,
             'schedule_changed_at' => CarbonImmutable::parse("{$scheduleChangedAt} 10:00", 'Europe/Paris'),
         ]);
     }

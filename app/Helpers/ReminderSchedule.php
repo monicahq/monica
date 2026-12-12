@@ -149,7 +149,8 @@ class ReminderSchedule
             return $date;
         }
 
-        if ($reminder->cadence === ReminderCadenceEnum::Yearly) {
+        // A rhythm of several years needs a fixed first year, or every year would start a new cycle.
+        if ($reminder->cadence === ReminderCadenceEnum::Yearly && $reminder->frequency_interval <= 1) {
             return self::inAYearHoldingTheDay($date, ($from ?? self::today($reminder))->year);
         }
 
