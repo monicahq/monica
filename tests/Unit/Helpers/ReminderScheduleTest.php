@@ -167,6 +167,18 @@ class ReminderScheduleTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_schedule_year_for_february_29_even_when_that_year_is_not_a_leap_year(): void
+    {
+        $odd = $this->ruleWithoutAYear('02-29', ReminderCadenceEnum::Yearly, scheduleChangedAt: '2027-01-01', interval: 2);
+        $even = $this->ruleWithoutAYear('02-29', ReminderCadenceEnum::Yearly, scheduleChangedAt: '2026-01-01', interval: 2);
+
+        $this->assertSame('2027-02-28', $this->next($odd, '2027-01-01'));
+        $this->assertSame('2029-02-28', $this->next($odd, '2027-03-01'));
+        $this->assertSame(['2027-02-28 08:00', '2029-02-28 08:00'], $this->between($odd, '2027-01-01', '2030-12-31'));
+        $this->assertSame(['2026-02-28 08:00', '2028-02-29 08:00'], $this->between($even, '2026-01-01', '2028-12-31'));
+    }
+
+    #[Test]
     public function it_keeps_a_monthly_rhythm_across_the_new_year_when_nobody_knows_the_year(): void
     {
         $reminder = $this->ruleWithoutAYear('12-20', ReminderCadenceEnum::Monthly, scheduleChangedAt: '2026-11-12');
