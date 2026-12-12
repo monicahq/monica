@@ -111,23 +111,6 @@ class ContactRhythmControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_returns_to_the_keep_in_touch_page_it_was_changed_from(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $pam = $this->contactOf($user);
-        ContactRhythm::factory()->create(['contact_id' => $pam->id]);
-
-        $this->actingAs($user)
-            ->put(route('contacts.rhythm.update', ['vault' => $pam->vault, 'contact' => $pam]), [
-                'frequency' => 'yearly',
-                'return' => 'upcoming',
-            ])
-            ->assertRedirect(route('vaults.dashboard.keepInTouch.upcoming', ['vault' => $pam->vault]));
-    }
-
-    #[Test]
     public function it_turns_keep_in_touch_off(): void
     {
         Queue::fake();

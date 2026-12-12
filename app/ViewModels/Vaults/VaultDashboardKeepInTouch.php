@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
+use App\Enums\KeepInTouchStatusEnum;
 use App\Enums\KeepInTouchViewEnum;
 use App\Helpers\KeepInTouchList;
 use App\Helpers\KeepInTouchSchedule;
@@ -17,8 +18,8 @@ use App\Models\Vault;
 use Illuminate\Support\Collection;
 
 /**
- * The Keep in touch entry of a vault dashboard: whether it is offered, and how many people it may be
- * time to reconnect with.
+ * The Keep in touch section of a vault dashboard: whether it is offered, how many people it may be
+ * time to reconnect with, and the first of them.
  */
 class VaultDashboardKeepInTouch
 {
@@ -28,16 +29,42 @@ class VaultDashboardKeepInTouch
     ) {}
 
     /**
-     * Whether anybody in the vault has a rhythm. Without one the tab is not drawn at all.
+     * Whether anybody in the vault has a rhythm. Without one the section is not drawn at all.
      */
-    public function isOffered(): bool
+    public function isOffered(bool $expanded = false): bool
     {
-        return $this->schedules()->isNotEmpty();
+        return $expanded
+            ? $this->schedules()->isNotEmpty()
+            : new KeepInTouchList($this->user)->hasRhythms($this->vault);
     }
 
     public function count(): int
     {
         return $this->needingAttention()->count();
+    }
+
+    /**
+     * The people it is most time to reconnect with, one line each for the side column.
+     *
+     * @return list<array{name: string, avatarUrl: string|null, url: string, line: string, isUrgent: bool}>
+     */
+    public function people(int $limit): array
+    {
+        return $this->needingAttention()
+            ->take($limit)
+            ->map(function (KeepInTouchSchedule $schedule): array {
+                $row = new KeepInTouchRow(schedule: $schedule, user: $this->user);
+
+                return [
+                    'name' => $row->name(),
+                    'avatarUrl' => $row->avatarUrl(),
+                    'url' => $row->url(),
+                    'line' => $row->standing(),
+                    'isUrgent' => $row->status() === KeepInTouchStatusEnum::Overdue,
+                ];
+            })
+            ->values()
+            ->all();
     }
 
     /** @return Collection<int, KeepInTouchSchedule> */
