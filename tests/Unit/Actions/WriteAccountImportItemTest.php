@@ -48,6 +48,7 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\LifeEvent;
 use App\Models\Log;
@@ -474,6 +475,43 @@ class WriteAccountImportItemTest extends TestCase
             $this->assertInstanceOf(CarbonInterface::class, $createdAt);
             $this->assertSame('2009-03-26', $createdAt->format('Y-m-d'), $kind);
         }
+    }
+
+    #[Test]
+    public function it_keeps_when_each_note_was_created_in_a_monica_4_file(): void
+    {
+        $import = $this->started();
+        $this->writeEveryItem($import);
+
+        $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'Hosts the Dundies every year.')->sole();
+
+        $this->assertSame('2019-01-02', $note->created_at->format('Y-m-d'));
+        $this->assertSame('2019-01-02', FieldValueRow::query()->findOrFail($note->field_value_row_id)->created_at->format('Y-m-d'));
+
+        $mug = FieldValue::query()->where('field_key', 'note')->where('value_text', "World's best boss mug on the desk.")->sole();
+
+        $this->assertSame('2018-01-02', $mug->created_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_when_a_note_made_from_a_gift_was_created_in_a_monica_4_file(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['gifts'] ?? []));
+        $payload = $item->payload;
+        $payload['gifts'][0]['created_at'] = '2011-05-06T09:00:00Z';
+        $payload['gifts'][0]['updated_at'] = '2012-07-08T09:00:00Z';
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Gift: Oven mitt%')->firstOrFail();
+
+        $this->assertSame('2011-05-06', $note->created_at->format('Y-m-d'));
+        $this->assertSame('2012-07-08', $note->updated_at->format('Y-m-d'));
+        $this->assertSame('2011-05-06', FieldValueRow::query()->findOrFail($note->field_value_row_id)->created_at->format('Y-m-d'));
     }
 
     #[Test]

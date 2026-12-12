@@ -583,7 +583,7 @@ class ReadMonicaFourFile
 
                 $properties = is_array($record['properties'] ?? null) ? $record['properties'] : [];
 
-                return [...$properties, 'created_at' => $record['created_at'] ?? null];
+                return [...$properties, 'created_at' => $record['created_at'] ?? null, 'updated_at' => $record['updated_at'] ?? null];
             },
             $records,
         ));

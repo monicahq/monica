@@ -233,7 +233,7 @@ trait WritesMonicaFourItems
             };
 
             if (! $isWritten) {
-                $isWritten = $this->addANote($contact, $fields, __(':label: :value', ['label' => $kind['name'] ?? __('Contact information'), 'value' => $data]));
+                $isWritten = $this->addANote($contact, $fields, __(':label: :value', ['label' => $kind['name'] ?? __('Contact information'), 'value' => $data]), $contactField['created_at'] ?? null, $contactField['updated_at'] ?? null);
             }
 
             if ($isWritten) {
@@ -263,7 +263,7 @@ trait WritesMonicaFourItems
             );
 
             if (! $isWritten) {
-                $isWritten = $this->addANote($contact, $fields, implode(', ', array_filter($parts)));
+                $isWritten = $this->addANote($contact, $fields, implode(', ', array_filter($parts)), $address['created_at'] ?? null, $address['updated_at'] ?? null);
             }
 
             if ($isWritten) {
@@ -281,7 +281,7 @@ trait WritesMonicaFourItems
         foreach ((array) $this->payload('notes', []) as $note) {
             $body = $this->text($note['body'] ?? null);
 
-            if ($body !== null && $this->addANote($contact, $fields, $body)) {
+            if ($body !== null && $this->addANote($contact, $fields, $body, $note['created_at'] ?? null, $note['updated_at'] ?? null)) {
                 $this->countWritten('notes');
             }
         }
@@ -320,7 +320,7 @@ trait WritesMonicaFourItems
                     'received' => __('Received'),
                     default => null,
                 },
-            ])]));
+            ])]), $gift['created_at'] ?? null, $gift['updated_at'] ?? null);
 
             if ($isWritten) {
                 $this->countWritten('gifts');
@@ -333,7 +333,7 @@ trait WritesMonicaFourItems
             $isWritten = $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Debt'), 'value' => $this->sentence([
                 ($debt['in_debt'] ?? false) ? __('You owe :amount', ['amount' => $amount]) : __('Owes you :amount', ['amount' => $amount]),
                 ($debt['status'] ?? null) === 'complete' ? __('Settled') : null,
-            ])]));
+            ])]), $debt['created_at'] ?? null, $debt['updated_at'] ?? null);
 
             if ($isWritten) {
                 $this->countWritten('debts');
@@ -345,7 +345,7 @@ trait WritesMonicaFourItems
                 $task['title'] ?? null,
                 $task['description'] ?? null,
                 ($task['completed'] ?? false) ? __('Done') : null,
-            ])]));
+            ])]), $task['created_at'] ?? null, $task['updated_at'] ?? null);
 
             if ($isWritten) {
                 $this->countWritten('tasks');
@@ -711,6 +711,8 @@ trait WritesMonicaFourItems
         ?File $file = null,
         ?Contact $relatedContact = null,
         bool $yearIsUnknown = false,
+        ?CarbonImmutable $createdAt = null,
+        ?CarbonImmutable $updatedAt = null,
     ): bool {
         $field = $fields[$path] ?? null;
 
@@ -723,12 +725,12 @@ trait WritesMonicaFourItems
         }
 
         try {
-            DB::transaction(function () use ($record, $field, $value, $valueListItem, $labelWording, $file, $relatedContact, $yearIsUnknown): void {
+            DB::transaction(function () use ($record, $field, $value, $valueListItem, $labelWording, $file, $relatedContact, $yearIsUnknown, $createdAt, $updatedAt): void {
                 $this->lastRow = $field->parent_field_id === null
                     ? null
                     : new CreateFieldValueRow(user: $this->user, valuable: $record, field: $field->parent, writesToTheJournal: false)->execute();
 
-                new SetFieldValue(
+                $written = new SetFieldValue(
                     user: $this->user,
                     valuable: $record,
                     field: $field,
@@ -741,6 +743,20 @@ trait WritesMonicaFourItems
                     yearIsUnknown: $yearIsUnknown,
                     writesToTheJournal: false,
                 )->execute();
+
+                if ($createdAt instanceof CarbonImmutable) {
+                    if ($this->lastRow !== null) {
+                        $this->lastRow->setAttribute('created_at', $createdAt);
+                        $this->lastRow->setAttribute('updated_at', $updatedAt ?? $createdAt);
+                        $this->lastRow->saveQuietly();
+                    }
+
+                    if ($written->wasRecentlyCreated) {
+                        $written->setAttribute('created_at', $createdAt);
+                        $written->setAttribute('updated_at', $updatedAt ?? $createdAt);
+                        $written->saveQuietly();
+                    }
+                }
             });
         } catch (NotEnoughStorageLeft $exception) {
             throw $exception;
@@ -819,9 +835,9 @@ trait WritesMonicaFourItems
     }
 
     /** @param array<string, Field> $fields */
-    private function addANote(Contact $contact, array $fields, string $text): bool
+    private function addANote(Contact $contact, array $fields, string $text, mixed $createdAt = null, mixed $updatedAt = null): bool
     {
-        if (! $this->setValue($contact, $fields, 'notes/note', value: $text)) {
+        if (! $this->setValue($contact, $fields, 'notes/note', value: $text, createdAt: $this->dateOf($createdAt), updatedAt: $this->dateOf($updatedAt))) {
             $this->valuesNotWritten++;
 
             return false;
