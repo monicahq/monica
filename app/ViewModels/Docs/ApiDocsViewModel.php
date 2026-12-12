@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Route;
 
 class ApiDocsViewModel
 {
-    public const string LAST_GENERATED = '2026-12-14';
+    public const string LAST_GENERATED = '2026-12-15';
 
     /** @var list<array{name: string, guide: bool, sections: list<ApiDocsSection>}>|null */
     private ?array $groups = null;

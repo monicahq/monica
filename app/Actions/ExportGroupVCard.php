@@ -31,6 +31,7 @@ class ExportGroupVCard
         private readonly User $user,
         private readonly Vault $vault,
         private readonly Group $group,
+        private readonly bool $reachesSensitiveFields = false,
     ) {}
 
     public function execute(): string
@@ -38,7 +39,7 @@ class ExportGroupVCard
         $this->validate();
 
         $groupCard = new GroupVCard($this->group);
-        $merger = new VCardMerger(reachesSensitiveFields: true);
+        $merger = new VCardMerger(reachesSensitiveFields: $this->reachesSensitiveFields);
 
         $cards = $groupCard->members()
             ->map(fn (Contact $contact): string => $merger->merge($contact))
