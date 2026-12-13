@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "اليوم :day من الشهر الثاني عشر",
     "Day first": "اليوم أولًا",
     "Day ratings": "تقييمات الأيام",
+    "Day ratings are dated by the day rated": "تُؤرَّخ تقييمات الأيام باليوم الذي قُيِّم",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "تقييمات الأيام المستوردة من Monica 4 تُؤرَّخ باليوم الذي قُيِّم، لا بوقت كتابتها.",
     "Days with changes": "أيام فيها تغييرات",
     "Deactivate :flag for every account?": "إلغاء تفعيل :flag لكل الحسابات؟",
     "Deactivate account": "إلغاء تفعيل الحساب",

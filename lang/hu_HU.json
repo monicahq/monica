@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "A tizenkettedik hónap :day. napja",
     "Day first": "Nap elöl",
     "Day ratings": "Napértékelések",
+    "Day ratings are dated by the day rated": "A napértékelések az értékelt nap dátumát kapják",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "A Monica 4-ből importált napértékelések az értékelt nap dátumát kapják, nem azt, amikor írták őket.",
     "Days with changes": "Változásokat tartalmazó napok",
     "Deactivate :flag for every account?": "Kikapcsolod a(z) :flag kapcsolót minden fiókra?",
     "Deactivate account": "Fiók kikapcsolása",

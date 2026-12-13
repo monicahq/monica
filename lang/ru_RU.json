@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": ":day-й день двенадцатого месяца",
     "Day first": "Сначала день",
     "Day ratings": "Оценки дней",
+    "Day ratings are dated by the day rated": "Оценки дней датируются оценённым днём",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Оценки дней, импортированные из Monica 4, датируются днём, который был оценён, а не временем их записи.",
     "Days with changes": "Дни с изменениями",
     "Deactivate :flag for every account?": "Деактивировать :flag для всех аккаунтов?",
     "Deactivate account": "Деактивировать аккаунт",

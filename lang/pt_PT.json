@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "Dia :day do décimo segundo mês",
     "Day first": "Dia primeiro",
     "Day ratings": "Avaliações dos dias",
+    "Day ratings are dated by the day rated": "As avaliações dos dias são datadas pelo dia avaliado",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "As avaliações dos dias importadas do Monica 4 são datadas pelo dia que foi avaliado, e não pelo momento em que foram escritas.",
     "Days with changes": "Dias com alterações",
     "Deactivate :flag for every account?": "Desativar :flag para todas as contas?",
     "Deactivate account": "Desativar a conta",

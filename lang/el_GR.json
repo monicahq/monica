@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "Ημέρα :day του δωδέκατου μήνα",
     "Day first": "Ημέρα πρώτα",
     "Day ratings": "Βαθμολογίες ημέρας",
+    "Day ratings are dated by the day rated": "Οι βαθμολογίες ημέρας χρονολογούνται με την ημέρα που αξιολογήθηκε",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Οι βαθμολογίες ημέρας που εισάγονται από το Monica 4 χρονολογούνται με την ημέρα που αξιολογήθηκε, όχι με το πότε γράφτηκαν.",
     "Days with changes": "Ημέρες με αλλαγές",
     "Deactivate :flag for every account?": "Απενεργοποίηση της σημαίας :flag για όλους τους λογαριασμούς;",
     "Deactivate account": "Απενεργοποίηση λογαριασμού",

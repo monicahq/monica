@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "On ikinci ayın :day. günü",
     "Day first": "Önce gün",
     "Day ratings": "Gün puanları",
+    "Day ratings are dated by the day rated": "Gün puanları, puanlanan günle tarihlendirilir",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Monica 4’ten içe aktarılan gün puanları, yazıldıkları zamanla değil, puanlanan günle tarihlendirilir.",
     "Days with changes": "Değişiklik olan günler",
     "Deactivate :flag for every account?": "Her hesap için :flag devre dışı bırakılsın mı?",
     "Deactivate account": "Hesabı devre dışı bırak",

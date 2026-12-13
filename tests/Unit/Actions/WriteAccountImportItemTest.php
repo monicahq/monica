@@ -658,6 +658,40 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_prefers_the_rated_day_when_the_day_rating_was_written_on_another_day(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'journal_entry')->get()
+            ->firstOrFail(fn (AccountImportItem $entry): bool => $entry->payload['type'] === 'day');
+        $item->update(['payload' => [...$item->payload, 'date' => '2021-05-04T12:00:00Z']]);
+
+        $this->writeEveryItem($import);
+
+        $row = FieldValueRow::query()->findOrFail($item->refresh()->record_id);
+        $note = $row->values()->where('field_key', 'note')->sole();
+        $this->assertSame('2021-05-02', $row->created_at->toDateString());
+        $this->assertSame('2021-05-02', $note->created_at->toDateString());
+        $this->assertStringContainsString('The day of 2021-05-02 was rated 2 out of 3.', $note->value_text);
+    }
+
+    #[Test]
+    public function it_dates_a_day_rating_by_its_date_when_a_day_part_is_missing(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'journal_entry')->get()
+            ->firstOrFail(fn (AccountImportItem $entry): bool => $entry->payload['type'] === 'day');
+        $payload = $item->payload;
+        unset($payload['month']);
+        $payload['date'] = '2021-05-04T12:00:00Z';
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertSame('2021-05-04', FieldValueRow::query()->findOrFail($item->record_id)->created_at->toDateString());
+    }
+
+    #[Test]
     public function it_dates_a_note_with_no_date_in_the_file_at_the_import(): void
     {
         $import = $this->started();

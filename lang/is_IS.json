@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "Dagur :day, tólfti mánuður",
     "Day first": "Dagur fyrst",
     "Day ratings": "Dagseinkunnir",
+    "Day ratings are dated by the day rated": "Dagseinkunnir eru dagsettar þann dag sem metinn var",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Dagseinkunnir fluttar inn úr Monica 4 eru dagsettar þann dag sem metinn var, ekki þegar þær voru skrifaðar.",
     "Days with changes": "Dagar með breytingum",
     "Deactivate :flag for every account?": "Gera :flag óvirkan fyrir alla aðganga?",
     "Deactivate account": "Gera aðgang óvirkan",

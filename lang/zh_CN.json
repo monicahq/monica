@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "腊月:day日",
     "Day first": "日在前",
     "Day ratings": "每日评分",
+    "Day ratings are dated by the day rated": "每日评分按被评价的那一天标注日期",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "从 Monica 4 导入的每日评分按被评价的那一天标注日期，而不是按写入的时间。",
     "Days with changes": "有更改的日期",
     "Deactivate :flag for every account?": "为所有账户停用 :flag？",
     "Deactivate account": "停用账户",

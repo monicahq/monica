@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "oʻn ikkinchi oyning :day-kuni",
     "Day first": "Kun oldin",
     "Day ratings": "Kun baholari",
+    "Day ratings are dated by the day rated": "Kun baholari baholangan kun bilan sanalanadi",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Monica 4 dan import qilingan kun baholari yozilgan vaqt bilan emas, baholangan kun bilan sanalanadi.",
     "Days with changes": "Oʻzgarishlar boʻlgan kunlar",
     "Deactivate :flag for every account?": "Har bir hisob uchun :flag faolsizlantirilsinmi?",
     "Deactivate account": "Hisobni faolsizlantirish",

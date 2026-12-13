@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "Dia :day del dotzè mes",
     "Day first": "Dia primer",
     "Day ratings": "Valoracions del dia",
+    "Day ratings are dated by the day rated": "Les valoracions del dia es daten pel dia valorat",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Les valoracions del dia importades des de Monica 4 es daten pel dia que es va valorar, no pel moment en què es van escriure.",
     "Days with changes": "Dies amb canvis",
     "Deactivate :flag for every account?": "Vols desactivar :flag per a tots els comptes?",
     "Deactivate account": "Desactiva el compte",

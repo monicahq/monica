@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "Dag :day van de twaalfde maand",
     "Day first": "Dag eerst",
     "Day ratings": "Dagbeoordelingen",
+    "Day ratings are dated by the day rated": "Dagbeoordelingen worden gedateerd op de beoordeelde dag",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Dagbeoordelingen die uit Monica 4 zijn geïmporteerd, worden gedateerd op de dag die werd beoordeeld, niet op wanneer ze werden geschreven.",
     "Days with changes": "Dagen met wijzigingen",
     "Deactivate :flag for every account?": ":flag voor elk account deactiveren?",
     "Deactivate account": "Account deactiveren",

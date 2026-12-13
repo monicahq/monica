@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "बारहवाँ महीना, दिन :day",
     "Day first": "दिन पहले",
     "Day ratings": "दिन की रेटिंग",
+    "Day ratings are dated by the day rated": "दिन की रेटिंग उस दिन की तारीख़ से होती हैं जिसका मूल्यांकन किया गया",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Monica 4 से आयात की गई दिन की रेटिंग उस दिन की तारीख़ से होती हैं जिसका मूल्यांकन किया गया, न कि उस समय से जब वे लिखी गईं।",
     "Days with changes": "बदलाव वाले दिन",
     "Deactivate :flag for every account?": "हर खाते के लिए :flag निष्क्रिय करें?",
     "Deactivate account": "खाता निष्क्रिय करें",

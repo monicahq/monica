@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "பன்னிரண்டாம் மாதம், நாள் :day",
     "Day first": "நாள் முதலில்",
     "Day ratings": "நாள் மதிப்பீடுகள்",
+    "Day ratings are dated by the day rated": "நாள் மதிப்பீடுகள் மதிப்பிடப்பட்ட நாளின் தேதியிட்டப்படும்",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Monica 4 இலிருந்து இறக்குமதி செய்யப்பட்ட நாள் மதிப்பீடுகள் எழுதப்பட்ட நேரத்தால் அல்ல, மதிப்பிடப்பட்ட நாளின் தேதியிட்டப்படும்.",
     "Days with changes": "மாற்றங்கள் இருந்த நாட்கள்",
     "Deactivate :flag for every account?": "ஒவ்வொரு கணக்குக்கும் :flag ஐச் செயலிழக்கச் செய்யவா?",
     "Deactivate account": "கணக்கைச் செயலிழக்கச் செய்",

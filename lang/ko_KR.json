@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "십이월 :day일",
     "Day first": "일 먼저",
     "Day ratings": "하루 평가",
+    "Day ratings are dated by the day rated": "하루 평가는 평가한 날짜로 표시됩니다",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Monica 4에서 가져온 하루 평가는 작성한 시점이 아니라 평가한 날짜로 표시됩니다.",
     "Days with changes": "변경이 있는 날",
     "Deactivate :flag for every account?": ":flag을(를) 모든 계정에서 비활성화할까요?",
     "Deactivate account": "계정 비활성화",

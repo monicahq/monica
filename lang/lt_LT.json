@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "dvyliktojo mėnesio :day diena",
     "Day first": "Diena pirma",
     "Day ratings": "Dienų įvertinimai",
+    "Day ratings are dated by the day rated": "Dienų įvertinimai datuojami įvertinta diena",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Iš Monica 4 importuoti dienų įvertinimai datuojami įvertinta diena, o ne tuo, kada jie buvo parašyti.",
     "Days with changes": "Dienos su pakeitimais",
     "Deactivate :flag for every account?": "Išjungti :flag visoms paskyroms?",
     "Deactivate account": "Išjungti paskyrą",

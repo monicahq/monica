@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "Kahdennentoista kuukauden :day. päivä",
     "Day first": "Päivä ensin",
     "Day ratings": "Päivän arviot",
+    "Day ratings are dated by the day rated": "Päivän arviot päivätään arvioidun päivän mukaan",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Monica 4:stä tuodut päivän arviot päivätään arvioidun päivän mukaan, ei sen mukaan, milloin ne kirjoitettiin.",
     "Days with changes": "Päivät, joina on muutoksia",
     "Deactivate :flag for every account?": "Poistetaanko :flag käytöstä kaikilta tileiltä?",
     "Deactivate account": "Poista tili käytöstä",

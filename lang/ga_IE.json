@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "Lá :day, an dóú mí déag",
     "Day first": "Lá ar dtús",
     "Day ratings": "Rátálacha lae",
+    "Day ratings are dated by the day rated": "Dátaítear rátálacha lae leis an lá a rátáladh",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Dátaítear rátálacha lae a allmhairítear ó Monica 4 leis an lá a rátáladh, ní leis an tráth a scríobhadh iad.",
     "Days with changes": "Laethanta le hathruithe",
     "Deactivate :flag for every account?": "Díghníomhachtaigh :flag do gach cuntas?",
     "Deactivate account": "Díghníomhachtaigh an cuntas",

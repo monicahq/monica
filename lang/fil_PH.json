@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "Araw :day ng ikalabindalawang buwan",
     "Day first": "Araw ang una",
     "Day ratings": "Mga marka ng araw",
+    "Day ratings are dated by the day rated": "Ang mga marka ng araw ay may petsa ng araw na tinataya",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Ang mga marka ng araw na inangkat mula sa Monica 4 ay may petsa ng araw na tinataya, hindi ng kung kailan ito isinulat.",
     "Days with changes": "Mga araw na may pagbabago",
     "Deactivate :flag for every account?": "I-deactivate ang :flag para sa lahat ng account?",
     "Deactivate account": "I-deactivate ang account",

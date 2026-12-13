@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "วันที่ :day ของเดือนสิบสอง",
     "Day first": "วันขึ้นก่อน",
     "Day ratings": "คะแนนประจำวัน",
+    "Day ratings are dated by the day rated": "คะแนนประจำวันจะลงวันที่ตามวันที่ถูกประเมิน",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "คะแนนประจำวันที่นำเข้าจาก Monica 4 จะลงวันที่ตามวันที่ถูกประเมิน ไม่ใช่วันที่ที่เขียนขึ้น",
     "Days with changes": "วันที่มีการเปลี่ยนแปลง",
     "Deactivate :flag for every account?": "ปิดใช้งาน :flag สำหรับทุกบัญชี?",
     "Deactivate account": "ปิดใช้งานบัญชี",

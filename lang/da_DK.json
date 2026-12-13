@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "Dag :day i tolvte måned",
     "Day first": "Dag først",
     "Day ratings": "Dagsvurderinger",
+    "Day ratings are dated by the day rated": "Dagsvurderinger dateres efter den dag, de vurderer",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Dagsvurderinger importeret fra Monica 4 dateres efter den dag, der blev vurderet, ikke efter hvornår de blev skrevet.",
     "Days with changes": "Dage med ændringer",
     "Deactivate :flag for every account?": "Deaktiver :flag for alle konti?",
     "Deactivate account": "Deaktiver kontoen",

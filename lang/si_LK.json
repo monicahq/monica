@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "දොළොස්වන මාසය, දිනය :day",
     "Day first": "දිනය පළමුව",
     "Day ratings": "දින ශ්‍රේණිගත කිරීම්",
+    "Day ratings are dated by the day rated": "දින ශ්‍රේණිගත කිරීම් ශ්‍රේණිගත කළ දිනයෙන් දින නියම වේ",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Monica 4 වෙතින් ආනයනය කරන දින ශ්‍රේණිගත කිරීම් ඒවා ලියූ වේලාවෙන් නොව ශ්‍රේණිගත කළ දිනයෙන් දින නියම වේ.",
     "Days with changes": "වෙනස්කම් සහිත දින",
     "Deactivate :flag for every account?": "සෑම ගිණුමකටම :flag අක්‍රිය කරන්නද?",
     "Deactivate account": "ගිණුම අක්‍රිය කරන්න",

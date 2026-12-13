@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "十二月:day日",
     "Day first": "日が先",
     "Day ratings": "一日の評価",
+    "Day ratings are dated by the day rated": "一日の評価は評価した日の日付になります",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Monica 4からインポートした一日の評価は、書いた日時ではなく、評価した日の日付になります。",
     "Days with changes": "変更のあった日",
     "Deactivate :flag for every account?": ":flagをすべてのアカウントで無効にしますか？",
     "Deactivate account": "アカウントを無効にする",

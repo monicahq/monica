@@ -1831,6 +1831,8 @@
     "Day :day of the twelfth month": "Ngày :day tháng Chạp",
     "Day first": "Ngày trước",
     "Day ratings": "Đánh giá ngày",
+    "Day ratings are dated by the day rated": "Đánh giá ngày được ghi ngày của ngày được đánh giá",
+    "Day ratings imported from Monica 4 are dated by the day that was rated, not by when they were written.": "Đánh giá ngày nhập từ Monica 4 được ghi ngày của ngày được đánh giá, không phải lúc chúng được viết.",
     "Days with changes": "Ngày có thay đổi",
     "Deactivate :flag for every account?": "Vô hiệu hóa :flag cho mọi tài khoản?",
     "Deactivate account": "Vô hiệu hóa tài khoản",
