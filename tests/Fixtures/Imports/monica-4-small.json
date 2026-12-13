@@ -438,7 +438,7 @@
             "default_gender": "40000000-0000-4000-8000-000000000001",
             "journal_entries": [
                 {"created_at": "2021-05-01T19:06:27.000000Z", "updated_at": "2021-05-01T19:06:27.000000Z", "uuid": "d0000000-0000-4000-8000-000000000001", "properties": {"type": "entry", "title": "Dinner party", "post": "Jan invited Jim and Pam. Snack by snack.", "date": "2021-05-01T19:06:27.000000Z"}},
-                {"created_at": "2021-05-02T19:06:27.000000Z", "updated_at": "2021-05-02T19:06:27.000000Z", "uuid": "d0000000-0000-4000-8000-000000000002", "properties": {"date": "2021-05-02T19:06:27.000000Z", "type": "day", "rate": 2, "comment": "Long day at the office.", "day": 2, "month": 5, "year": 2021}}
+                {"created_at": "2021-05-02T19:06:27.000000Z", "updated_at": "2021-05-02T19:06:27.000000Z", "uuid": "d0000000-0000-4000-8000-000000000002", "properties": {"type": "day", "rate": 2, "comment": "Long day at the office.", "day": 2, "month": 5, "year": 2021}}
             ],
             "modules": [
                 {"key": "love_relationships", "translation_key": "app.relationship_type_group_love", "created_at": "2018-04-12T21:03:58.000000Z", "updated_at": "2018-04-12T21:03:58.000000Z", "properties": {"active": true, "delible": false}}
