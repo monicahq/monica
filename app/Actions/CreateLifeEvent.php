@@ -186,6 +186,12 @@ class CreateLifeEvent
     {
         $day = $this->happenedOn->startOfDay();
 
+        // An imported life event must not move a contact's updated_at past the date
+        // the file carries for it, so an import keeps the date each contact already has.
+        $keptDates = $this->createdFrom === LifeEventSourceEnum::Import
+            ? Contact::query()->whereKey($contactIds)->pluck('updated_at', 'id')
+            : null;
+
         Contact::query()->whereKey($contactIds)->increment('life_event_count');
 
         Contact::query()
@@ -193,14 +199,18 @@ class CreateLifeEvent
             ->where(fn (Builder $query): Builder => $query->whereNull('last_life_event_at')->orWhere('last_life_event_at', '<', $day))
             ->update(['last_life_event_at' => $day]);
 
-        if (! $this->wasThere || ! $this->lifeEventType->updates_last_in_touch || $day->isFuture()) {
-            return;
+        if ($this->wasThere && $this->lifeEventType->updates_last_in_touch && ! $day->isFuture()) {
+            Contact::query()
+                ->whereKey($contactIds)
+                ->where(fn (Builder $query): Builder => $query->whereNull('last_interaction_at')->orWhere('last_interaction_at', '<', $day))
+                ->update(['last_interaction_at' => $day]);
         }
 
-        Contact::query()
-            ->whereKey($contactIds)
-            ->where(fn (Builder $query): Builder => $query->whereNull('last_interaction_at')->orWhere('last_interaction_at', '<', $day))
-            ->update(['last_interaction_at' => $day]);
+        if ($keptDates !== null) {
+            foreach ($keptDates as $id => $updatedAt) {
+                Contact::query()->whereKey($id)->update(['updated_at' => $updatedAt]);
+            }
+        }
     }
 
     private function log(): void

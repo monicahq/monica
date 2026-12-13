@@ -211,6 +211,7 @@ class ReadMonicaFourFile
 
         $this->add('contact', $uuid, [
             'created_at' => $contact['created_at'] ?? null,
+            'updated_at' => $contact['updated_at'] ?? null,
             'properties' => [
                 ...Arr::only($properties, self::CONTACT_PROPERTIES),
                 'avatar_photo' => Arr::get($properties, 'avatar.avatar_source') === 'photo' ? Arr::get($properties, 'avatar.avatar_photo') : null,
