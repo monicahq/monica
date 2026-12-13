@@ -4,7 +4,7 @@ title: Contact houden met de mensen die ertoe doen
 description: Kies hoe vaak je weer contact wilt opnemen met iemand, sorteer iedereen per ritme op een bord, zie met wie het tijd kan zijn, stel een suggestie uit en ontvang er een e-mail over.
 slug: contact-houden
 section: relaties-en-activiteiten
-last_updated: 2026-12-09
+last_updated: 2026-12-12
 ---
 
 # Contact houden met de mensen die ertoe doen
@@ -63,29 +63,19 @@ Een paar dingen volgen hieruit:
 
 Soms komt het moment slecht uit: Ross Geller is een maand op reis, en je ziet hem als hij terug is. Stel de suggestie uit in plaats van iets uit te zetten.
 
-Kies op de band van zijn pagina, of op zijn rij in de weergave **Contact houden** van het overzicht, **Uitstellen**, en dan **Tot morgen**, **Voor één week**, **Voor één maand** of **Kies een datum**. Ross verlaat de mensen die aandacht nodig hebben tot die dag, en Monica stelt hem dan weer voor. Direct nadat je uitstelt, brengt **Ongedaan maken** hem terug.
+Kies op de band van zijn pagina **Uitstellen**, en dan **Tot morgen**, **Voor één week**, **Voor één maand** of **Kies een datum**. Ross verlaat de mensen die aandacht nodig hebben tot die dag, en Monica stelt hem dan weer voor. Direct nadat je uitstelt, brengt **Ongedaan maken** hem terug.
 
 Uitstellen verandert verder niets. Laatste contact, het ritme en het volgende voorgestelde moment blijven precies zoals ze waren, en een activiteit vastleggen beëindigt het uitstel niet. Het eindigt op de dag zelf, of als je **Uitstel annuleren** kiest.
 
 ## Zien met wie het tijd kan zijn om weer contact op te nemen
 
-Het overzicht van elke kluis heeft een weergave **Contact houden**, in zijn lijst met weergaven. Ze heeft drie tabbladen:
+Het overzicht van elke kluis heeft een sectie **Contact houden**, in de kolom naast de tijdlijn, zodra je contact houdt met iemand in de kluis. Open de sectie om maximaal vijf mensen te zien met wie het tijd is om weer contact op te nemen, wie het langst wacht eerst, elk met hoe lang het geleden is. Kies een naam om de pagina van de persoon te openen, waar je kunt uitstellen, wijzigen hoe vaak, of Contact houden uitzetten. Als niemand wacht, zegt de sectie dat.
 
-- **Aandacht nodig**: de mensen van wie het moment is gekomen, wie het langst wacht eerst. Hier begint de weergave.
-- **Binnenkort**: de mensen van wie het moment nog komt, en de mensen die je hebt uitgesteld, de eerstvolgende eerst.
-- **Alle**: iedereen met wie je contact houdt, in alfabetische volgorde.
-
-::screenshot{label="De weergave Contact houden van het overzicht van de kluis Persoonlijk, op Aandacht nodig, met Phoebe Buffay, Joey Tribbiani en Chandler Bing, met wanneer je het laatst contact had, het volgende voorgestelde moment, en Uitstellen en Uitzetten op elke rij" src="2-vaults.dashboard.keepInTouch.webp"}
-
-Elke rij toont de persoon en hoe vaak je contact wilt houden, wanneer je het laatst contact had en het volgende voorgestelde moment. Kies een naam om de pagina van de persoon te openen. Vanaf de rij kun je ook uitstellen, een uitstel annuleren, wijzigen hoe vaak, of Contact houden uitzetten.
-
-Als niemand aandacht nodig heeft, zegt de weergave **Je bent helemaal bij**. De weergave staat op het overzicht zodra je contact houdt met iemand in de kluis.
-
-Vastleggen wat je samen deed blijft waar het was: op de pagina van de persoon, als activiteit. De weergave Contact houden heeft met opzet geen manier om iemand als gesproken te markeren, zodat één vermelding zowel Laatste contact als je tijdlijn voedt.
+Vastleggen wat je samen deed blijft waar het was: op de pagina van de persoon, als activiteit. Het overzicht heeft met opzet geen manier om iemand als gesproken te markeren, zodat één vermelding zowel Laatste contact als je tijdlijn voedt.
 
 ## Iedereen per ritme sorteren
 
-Contact houden per persoon aanzetten is prima voor een paar mensen. Om voor een hele kluis te beslissen, gebruik je het bord. Kies in de zijbalk van de kluis **Contact houden**, vlak boven **Personen**. De weergave op het overzicht verwijst er ook naar, met **Bekijk ze per ritme**.
+Contact houden per persoon aanzetten is prima voor een paar mensen. Om voor een hele kluis te beslissen, gebruik je het bord. Kies in de zijbalk van de kluis **Contact houden**, vlak boven **Personen**. De sectie **Contact houden** van het overzicht verwijst er ook naar, met **Alles bekijken**.
 
 Het bord heeft een kolom voor elk ritme, van **Elke week** tot **Elk jaar**. **Nog niet bepaald** bevat iedereen voor wie je nog geen ritme koos, en **Een ander ritme** bevat de mensen met wie je om het aantal dagen contact houdt dat je zelf koos. Elke kaart zegt wanneer je het laatst contact had, en hoe de persoon ervoor staat: te laat, vandaag aan de beurt, uitgesteld, of wanneer het volgende moment komt.
 
@@ -118,7 +108,7 @@ Kies in je accountinstellingen **Contact houden**.
 :::step title="Kiezen hoe vaak"
 Kies onder **E-mail Contact houden** voor **Dagelijks** of **Wekelijks**. **Wekelijks** is wat wij voorstellen: één korte e-mail elke maandag.
 
-::screenshot{label="De keuzes van de e-mail Contact houden, Uitgeschakeld, Dagelijks en Wekelijks, met Wekelijks gemarkeerd als Voorgesteld, en de knop Opslaan" src="3-settings.keepInTouch.index.webp"}
+::screenshot{label="De keuzes van de e-mail Contact houden, Uitgeschakeld, Dagelijks en Wekelijks, met Wekelijks gemarkeerd als Voorgesteld, en de knop Opslaan" src="2-settings.keepInTouch.index.webp"}
 :::
 
 :::step title="Opslaan"

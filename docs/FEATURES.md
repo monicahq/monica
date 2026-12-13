@@ -288,3 +288,10 @@ A chronological list of every feature and improvement shipped during development
 * Vaults/keep in touch: Each vault has a Keep in touch board above People, with one column per rhythm and one for the people not decided yet, where a person is moved by dragging their card or with its Move button, and the last move can be undone.
 * Keep in touch: A span longer than two years now reads in years rather than in months.
 * API/MCP: One lane of the Keep in touch board can be listed, with the count of every lane, through the API and the MCP server.
+* Contacts: A contact can be marked as deceased from the menu of their page, with what is known of the date, a choice to keep or suspend each reminder, an optional life event and an optional reminder on the anniversary, and nothing about them is deleted or archived.
+* Contacts: The date of death can be changed, which moves the anniversary reminder, and the deceased status can be removed, which reactivates the reminders the death suspended.
+* Contacts: A deceased contact shows their age at death on their page when the years are known. The Deceased mark also appears in the list of people, in search, in relationships, in the family tree and in contact pickers. The list of people can be filtered by living or deceased contacts.
+* Reminders: A reminder suspended when its contact was marked as deceased is listed with the reason on the contact page and the reminders screen, and can be reactivated on its own.
+* Keep in touch: A deceased contact is left out of every Keep in touch list, count and email, and their rhythm comes back if the status is removed.
+* API/MCP: A contact carries is_deceased and deceased_on, can be marked as deceased, have the date changed and the status removed, and a reminder suspended by a death can be reactivated, through the API and the MCP server.
+* Imports: An export carries the deceased state and the reminders it suspended, a Monica 4 import marks a dead contact as deceased, and contacts imported from Monica 4 before this are marked from their imported death.

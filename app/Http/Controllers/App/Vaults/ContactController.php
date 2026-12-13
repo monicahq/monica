@@ -66,6 +66,7 @@ class ContactController extends Controller
             'template' => ['nullable', 'string', 'uuid'],
             'version' => ['nullable', 'integer', 'min:1'],
             'change' => ['nullable', 'string', 'uuid'],
+            'deceased' => ['nullable', 'string', Rule::in([Contact::LIVING, Contact::DECEASED])],
             'categories' => ['array'],
             'categories.*' => ['integer', Rule::exists('value_list_items', 'id')
                 ->where('account_id', $user->account_id)
@@ -101,6 +102,7 @@ class ContactController extends Controller
                     change: $validated['change'] ?? null,
                 ),
                 categoryChange: $request->session()->get('contactCategoryChange'),
+                lifeState: $validated['deceased'] ?? null,
             ),
         ]);
     }

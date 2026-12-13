@@ -13,7 +13,6 @@ use App\Enums\DateFormatEnum;
 use App\Enums\DefaultFieldEnum;
 use App\Enums\NotificationChannelEnum;
 use App\Enums\ReminderAnswerEnum;
-use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderOccurrenceCategoryEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Helpers\AvailableLocales;
@@ -350,18 +349,7 @@ class ReminderRow
             return '';
         }
 
-        $interval = $rule->frequency_interval;
-
-        if ($interval === 0) {
-            return '';
-        }
-
-        return match ($rule->cadence) {
-            ReminderCadenceEnum::Once => __('One time'),
-            ReminderCadenceEnum::Weekly => trans_choice('{1}Every week|Every :count weeks', $interval),
-            ReminderCadenceEnum::Monthly => trans_choice('{1}Every month|Every :count months', $interval),
-            ReminderCadenceEnum::Yearly => trans_choice('{1}Every year|Every :count years', $interval),
-        };
+        return $rule->cadence->wording($rule->frequency_interval);
     }
 
     public function cadenceIcon(): string

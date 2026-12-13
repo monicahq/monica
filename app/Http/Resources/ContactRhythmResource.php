@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Enums\KeepInTouchStatusEnum;
-use App\Enums\KeepInTouchViewEnum;
 use App\Enums\RhythmFrequencyEnum;
 use App\Helpers\KeepInTouchSchedule;
 use App\Models\Contact;
@@ -52,7 +51,7 @@ class ContactRhythmResource extends JsonResource
             ],
             'links' => [
                 'self' => route('api.v1.contacts.rhythm.show', [$this->vault, $this->resource]),
-                'web' => route(KeepInTouchViewEnum::NeedsAttention->routeName(), $this->vault),
+                'web' => route('vaults.keepInTouch.index', $this->vault),
             ],
         ];
     }

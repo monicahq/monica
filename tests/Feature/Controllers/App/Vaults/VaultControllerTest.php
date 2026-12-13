@@ -9,9 +9,11 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Vaults;
 
+use App\Enums\InstanceSettingEnum;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\RecordVaultVisit;
 use App\Models\Contact;
+use App\Models\InstanceSetting;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\Template;
@@ -63,30 +65,51 @@ class VaultControllerTest extends TestCase
             'account_id' => $user->account_id,
             'name' => 'Dunder Mifflin',
             'description' => 'Everybody at the Scranton branch',
-            'contact_count' => 148,
         ]);
 
         $this->actingAs($user)->get(route('vaults.show', $vault))
             ->assertStatus(200)
             ->assertSee('Dunder Mifflin')
-            ->assertSee('Everybody at the Scranton branch')
-            ->assertSee('148 people');
+            ->assertSee('Dashboard')
+            ->assertSee('href="'.route('contacts.new', $vault).'"', escape: false)
+            ->assertSee('Add somebody')
+            ->assertDontSee('Everybody at the Scranton branch');
     }
 
     #[Test]
-    public function it_links_each_view_of_the_dashboard_to_a_page_of_its_own(): void
+    public function it_refuses_to_add_somebody_on_the_timeline_at_the_contact_ceiling_and_says_why(): void
     {
+        InstanceSetting::factory()->create([
+            'name' => InstanceSettingEnum::FreeContactLimit->value,
+            'value' => '1',
+        ]);
+
         $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+
+        $this->actingAs($user)->get(route('vaults.show', $vault))
+            ->assertOk()
+            ->assertSee('aria-disabled="true"', escape: false)
+            ->assertSee('aria-describedby="contact-ceiling"', escape: false)
+            ->assertSee('id="contact-ceiling"', escape: false)
+            ->assertDontSee('href="'.route('contacts.new', $vault).'"', escape: false);
+    }
+
+    #[Test]
+    public function it_shows_the_side_sections_closed_with_a_way_to_open_each(): void
+    {
+        $user = User::factory()->create(['dashboard_expanded_sections' => ['favourites']]);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
         $this->actingAs($user)->get(route('vaults.show', $vault))
             ->assertOk()
-            ->assertSee('aria-orientation="vertical"', escape: false)
-            ->assertSee('aria-labelledby="dashboard-views-title"', escape: false)
-            ->assertSee('href="'.route('vaults.dashboard.attention', $vault).'"', escape: false)
-            ->assertSee('href="'.route('vaults.dashboard.favourites', $vault).'"', escape: false)
-            ->assertSee('href="'.route('vaults.dashboard.recentlyViewed', $vault).'"', escape: false)
-            ->assertDontSee('Nobody opened yet');
+            ->assertSee('Needs your attention')
+            ->assertSee('action="'.route('vaults.dashboard.sections.update', ['vault' => $vault, 'section' => 'attention']).'"', escape: false)
+            ->assertSee('x-target="dashboard-section-attention"', escape: false)
+            ->assertSee('aria-expanded="false"', escape: false)
+            ->assertSee('aria-controls="dashboard-section-favourites-people"', escape: false)
+            ->assertDontSee('aria-controls="dashboard-section-attention-people"', escape: false);
     }
 
     #[Test]

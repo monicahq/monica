@@ -44,69 +44,11 @@ class BreadcrumbVaultTest extends TestCase
     }
 
     #[Test]
-    public function the_switcher_lists_every_vault_of_the_account_and_how_many_people_each_holds(): void
-    {
-        $account = Account::factory()->create();
-        $here = Vault::factory()->create(['account_id' => $account->id, 'name' => 'Dunder Mifflin']);
-        $other = Vault::factory()->create(['account_id' => $account->id, 'name' => 'Vance Refrigeration', 'contact_count' => 4]);
-
-        $rendered = $this->blade('<x-breadcrumb.vault :vault="$vault" />', ['vault' => $here]);
-
-        $rendered->assertSee('Vance Refrigeration');
-        $rendered->assertSee(route('vaults.show', $other), escape: false);
-    }
-
-    #[Test]
-    public function the_switcher_leaves_out_the_vaults_of_another_account(): void
-    {
-        $account = Account::factory()->create();
-        $vault = Vault::factory()->create(['account_id' => $account->id]);
-        Vault::factory()->create(['name' => 'Sabre']);
-
-        $this->blade('<x-breadcrumb.vault :vault="$vault" />', ['vault' => $vault])
-            ->assertDontSee('Sabre');
-    }
-
-    #[Test]
-    public function the_vault_you_are_in_is_marked_by_more_than_a_tint(): void
-    {
-        $account = Account::factory()->create();
-        $here = Vault::factory()->create(['account_id' => $account->id, 'name' => 'Dunder Mifflin']);
-        Vault::factory()->create(['account_id' => $account->id, 'name' => 'Vance Refrigeration']);
-
-        $this->blade('<x-breadcrumb.vault :vault="$vault" />', ['vault' => $here])
-            ->assertSee('aria-current="true"', escape: false);
-    }
-
-    #[Test]
-    public function the_crumb_opens_the_switcher_and_says_so_when_there_is_a_choice(): void
-    {
-        $account = Account::factory()->create();
-        $here = Vault::factory()->create(['account_id' => $account->id, 'name' => 'Dunder Mifflin']);
-        Vault::factory()->create(['account_id' => $account->id, 'name' => 'Vance Refrigeration']);
-
-        $rendered = $this->blade('<x-breadcrumb.vault :vault="$vault" />', ['vault' => $here]);
-
-        $rendered->assertSee('aria-expanded', escape: false);
-        $rendered->assertSee('aria-controls="vault-switcher-'.$here->id.'"', escape: false);
-    }
-
-    #[Test]
-    public function the_switcher_offers_a_new_vault(): void
-    {
-        $account = Account::factory()->create();
-        $here = Vault::factory()->create(['account_id' => $account->id]);
-        Vault::factory()->create(['account_id' => $account->id]);
-
-        $this->blade('<x-breadcrumb.vault :vault="$vault" />', ['vault' => $here])
-            ->assertSee(route('vaults.new'), escape: false);
-    }
-
-    #[Test]
-    public function a_single_vault_is_not_offered_a_choice(): void
+    public function the_crumb_offers_no_switcher_which_the_column_holds(): void
     {
         $account = Account::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $account->id, 'name' => 'Dunder Mifflin']);
+        Vault::factory()->create(['account_id' => $account->id, 'name' => 'Vance Refrigeration']);
 
         $rendered = $this->blade(
             '<x-breadcrumb.vault :vault="$vault" :items="[[\'label\' => \'People\']]" />',
@@ -115,7 +57,7 @@ class BreadcrumbVaultTest extends TestCase
 
         $rendered->assertSee('Dunder Mifflin');
         $rendered->assertDontSee('aria-expanded', escape: false);
-        $rendered->assertSee(route('vaults.show', $vault), escape: false);
+        $rendered->assertDontSee('Vance Refrigeration');
     }
 
     #[Test]

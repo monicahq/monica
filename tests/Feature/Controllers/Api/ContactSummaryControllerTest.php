@@ -23,7 +23,7 @@ class ContactSummaryControllerTest extends TestCase
 
     /** @var array<string, mixed> */
     private array $jsonStructure = [
-        'data' => [['id', 'name', 'is_partial', 'is_archived']],
+        'data' => [['id', 'name', 'is_partial', 'is_archived', 'is_deceased']],
         'meta' => ['page', 'per_page', 'total'],
     ];
 
@@ -49,9 +49,9 @@ class ContactSummaryControllerTest extends TestCase
         $response->assertOk();
         $response->assertJsonStructure($this->jsonStructure);
         $response->assertJsonCount(3, 'data');
-        $response->assertJsonPath('data.0', ['id' => $this->pam->uuid, 'name' => 'Pam Beesly', 'is_partial' => false, 'is_archived' => false]);
-        $response->assertJsonPath('data.1', ['id' => $this->jim->uuid, 'name' => 'Jim Halpert', 'is_partial' => false, 'is_archived' => false]);
-        $response->assertJsonPath('data.2', ['id' => $this->astrid->uuid, 'name' => 'Astrid Levinson', 'is_partial' => true, 'is_archived' => false]);
+        $response->assertJsonPath('data.0', ['id' => $this->pam->uuid, 'name' => 'Pam Beesly', 'is_partial' => false, 'is_archived' => false, 'is_deceased' => false]);
+        $response->assertJsonPath('data.1', ['id' => $this->jim->uuid, 'name' => 'Jim Halpert', 'is_partial' => false, 'is_archived' => false, 'is_deceased' => false]);
+        $response->assertJsonPath('data.2', ['id' => $this->astrid->uuid, 'name' => 'Astrid Levinson', 'is_partial' => true, 'is_archived' => false, 'is_deceased' => false]);
         $response->assertJsonPath('meta.per_page', 100);
     }
 
@@ -99,7 +99,7 @@ class ContactSummaryControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertJsonCount(4, 'data');
-        $response->assertJsonPath('data.0', ['id' => $this->roy->uuid, 'name' => 'Roy Anderson', 'is_partial' => false, 'is_archived' => true]);
+        $response->assertJsonPath('data.0', ['id' => $this->roy->uuid, 'name' => 'Roy Anderson', 'is_partial' => false, 'is_archived' => true, 'is_deceased' => false]);
         $this->assertSame([true, false, false, false], array_column($response->json('data'), 'is_archived'));
     }
 

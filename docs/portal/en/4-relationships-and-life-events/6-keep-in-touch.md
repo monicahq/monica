@@ -4,7 +4,7 @@ title: Keep in touch with the people who matter
 description: Choose how often you would like to reconnect with someone, sort everybody by rhythm on a board, see who it may be time to reconnect with, snooze a suggestion, and receive an email about it.
 slug: keep-in-touch
 section: relationships-and-life-events
-last_updated: 2026-12-09
+last_updated: 2026-12-12
 ---
 
 # Keep in touch with the people who matter
@@ -63,29 +63,19 @@ A few things follow from this:
 
 Sometimes the timing is wrong: Ross Geller is travelling for a month, and you will see him when he is back. Snooze the suggestion rather than turning anything off.
 
-On the band of his page, or on his row in the **Keep in touch** view of the dashboard, choose **Snooze**, then **Until tomorrow**, **For one week**, **For one month**, or **Pick a date**. Ross leaves the people who need attention until that day, and Monica suggests him again then. Right after you snooze, **Undo** brings him back.
+On the band of his page, choose **Snooze**, then **Until tomorrow**, **For one week**, **For one month**, or **Pick a date**. Ross leaves the people who need attention until that day, and Monica suggests him again then. Right after you snooze, **Undo** brings him back.
 
 A snooze changes nothing else. Last in touch, the rhythm and the next suggested moment stay exactly as they were, and recording a life event does not end the snooze. It ends on its day, or when you choose **Cancel snooze**.
 
 ## See who it may be time to reconnect with
 
-The dashboard of each vault has a **Keep in touch** view, in its list of views. It has three tabs:
+The dashboard of each vault has a **Keep in touch** section, in the column beside the timeline, once you keep in touch with somebody in the vault. Open it to see up to five people it is time to reconnect with, the longest waiting first, each with how long it has been. Choose a name to open the person’s page, where you can snooze, change how often, or turn Keep in touch off. When nobody is waiting, the section says so.
 
-- **Needs attention**: the people whose moment has come, the longest waiting first. This is where the view opens.
-- **Upcoming**: the people whose moment is still to come, and the people you snoozed, the soonest first.
-- **All**: everybody you keep in touch with, in alphabetical order.
-
-::screenshot{label="The Keep in touch view of the Personal vault dashboard, on Needs attention, listing Phoebe Buffay, Joey Tribbiani and Chandler Bing with when you were last in touch, the next suggested moment, and Snooze and Turn off on each row" src="2-vaults.dashboard.keepInTouch.webp"}
-
-Each row shows the person and how often you would like to be in touch, when you were last in touch, and the next suggested moment. Choose a name to open the person’s page. From the row you can also snooze, cancel a snooze, change how often, or turn Keep in touch off.
-
-When nobody needs attention, the view says **You’re all caught up**. The view is listed on the dashboard once you keep in touch with somebody in the vault.
-
-Recording what you did together stays where it was: on the person’s page, as a life event. The Keep in touch view has no way to mark someone as contacted, on purpose, so that a single record feeds both Last in touch and your timeline.
+Recording what you did together stays where it was: on the person’s page, as a life event. The dashboard has no way to mark someone as contacted, on purpose, so that a single record feeds both Last in touch and your timeline.
 
 ## Sort everybody by rhythm
 
-Turning Keep in touch on one person at a time is fine for a few people. To decide for a whole vault, use the board. In the sidebar of the vault, choose **Keep in touch**, just above **People**. The dashboard view links to it too, with **See them by rhythm**.
+Turning Keep in touch on one person at a time is fine for a few people. To decide for a whole vault, use the board. In the sidebar of the vault, choose **Keep in touch**, just above **People**. The **Keep in touch** section of the dashboard links to it too, with **View all**.
 
 The board has a column for each rhythm, from **Every week** to **Every year**. **Not decided yet** holds everybody you have not chosen a rhythm for, and **Another rhythm** holds the people you keep in touch with every number of days of your own. Each card says when you were last in touch, and where the person stands: overdue, due today, snoozed, or when the next moment comes.
 
@@ -118,7 +108,7 @@ In your account settings, choose **Keep in touch**.
 :::step title="Choose how often"
 Under **Keep in touch email**, choose **Daily** or **Weekly**. **Weekly** is the one we suggest: one short email every Monday.
 
-::screenshot{label="The choices of the Keep in touch email, Disabled, Daily and Weekly, with Weekly marked Suggested, and the Save button" src="3-settings.keepInTouch.index.webp"}
+::screenshot{label="The choices of the Keep in touch email, Disabled, Daily and Weekly, with Weekly marked Suggested, and the Save button" src="2-settings.keepInTouch.index.webp"}
 :::
 
 :::step title="Save"

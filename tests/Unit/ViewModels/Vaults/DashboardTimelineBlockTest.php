@@ -382,6 +382,29 @@ class DashboardTimelineBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_loads_each_participant_only_once_across_the_page(): void
+    {
+        $this->lifeEvent('2025-05-01', 'Party', [$this->jim, $this->dwight]);
+        $this->lifeEvent('2025-05-02', 'Sale', [$this->dwight, $this->jim]);
+
+        $contacts = 0;
+        $events = 0;
+        Contact::retrieved(function () use (&$contacts): void {
+            $contacts++;
+        });
+        LifeEvent::retrieved(function () use (&$events): void {
+            $events++;
+        });
+
+        $entries = $this->block()->months()[0]['entries'];
+
+        $this->assertSame(['Dwight Schrute', 'Jim Halpert'], array_column($entries[0]['with'], 'name'));
+        $this->assertSame(['Jim Halpert', 'Dwight Schrute'], array_column($entries[1]['with'], 'name'));
+        $this->assertSame(2, $contacts);
+        $this->assertSame(0, $events);
+    }
+
+    #[Test]
     public function it_reads_the_database_as_often_however_much_the_vault_holds(): void
     {
         $this->lifeEvent('2025-05-01', 'Dundies', [$this->dwight], type: $this->promotion);

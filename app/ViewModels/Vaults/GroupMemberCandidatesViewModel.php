@@ -28,7 +28,7 @@ class GroupMemberCandidatesViewModel
     /**
      * The people of the vault matching what was typed, leaving out those already in the group today.
      *
-     * @return list<array{uuid: string, name: string}>
+     * @return list<array{uuid: string, name: string, isDeceased: bool}>
      */
     public function candidates(): array
     {
@@ -39,7 +39,7 @@ class GroupMemberCandidatesViewModel
             ->orderBy('sort_key')
             ->limit(self::CANDIDATE_LIMIT)
             ->get()
-            ->map(fn (Contact $contact): array => ['uuid' => $contact->uuid, 'name' => $contact->name])
+            ->map(fn (Contact $contact): array => ['uuid' => $contact->uuid, 'name' => $contact->name, 'isDeceased' => $contact->is_deceased])
             ->values()
             ->all();
     }

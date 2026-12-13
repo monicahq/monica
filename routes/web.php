@@ -138,6 +138,7 @@ use App\Http\Controllers\App\Vaults\AbsorbedContactController;
 use App\Http\Controllers\App\Vaults\ContactAvatarController;
 use App\Http\Controllers\App\Vaults\ContactCategoryController;
 use App\Http\Controllers\App\Vaults\ContactController;
+use App\Http\Controllers\App\Vaults\ContactDeceasedController;
 use App\Http\Controllers\App\Vaults\ContactDeletionController;
 use App\Http\Controllers\App\Vaults\ContactDuplicateController;
 use App\Http\Controllers\App\Vaults\ContactDuplicateDismissalController;
@@ -157,6 +158,7 @@ use App\Http\Controllers\App\Vaults\ContactMergeController;
 use App\Http\Controllers\App\Vaults\ContactNameController;
 use App\Http\Controllers\App\Vaults\ContactPartialController;
 use App\Http\Controllers\App\Vaults\ContactRelationshipController;
+use App\Http\Controllers\App\Vaults\ContactReminderActivationController;
 use App\Http\Controllers\App\Vaults\ContactReminderController;
 use App\Http\Controllers\App\Vaults\ContactReminderFormController;
 use App\Http\Controllers\App\Vaults\ContactRhythmController;
@@ -166,6 +168,7 @@ use App\Http\Controllers\App\Vaults\ContactShareLinkController;
 use App\Http\Controllers\App\Vaults\ContactStructureVersionController;
 use App\Http\Controllers\App\Vaults\ContactTemplateController;
 use App\Http\Controllers\App\Vaults\ContactVCardController;
+use App\Http\Controllers\App\Vaults\DashboardSectionController;
 use App\Http\Controllers\App\Vaults\EntityController;
 use App\Http\Controllers\App\Vaults\FieldChoiceController;
 use App\Http\Controllers\App\Vaults\FileController;
@@ -216,7 +219,6 @@ use App\Http\Controllers\App\Vaults\SetAsideValueController;
 use App\Http\Controllers\App\Vaults\TemplateChangeController;
 use App\Http\Controllers\App\Vaults\TemplateChangePreviewController;
 use App\Http\Controllers\App\Vaults\VaultController;
-use App\Http\Controllers\App\Vaults\VaultDashboardController;
 use App\Http\Controllers\App\Vaults\VaultDefaultTemplateController;
 use App\Http\Controllers\App\Vaults\VaultKeepInTouchController;
 use App\Http\Controllers\App\Vaults\VaultLifeEventCandidateController;
@@ -387,12 +389,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::get('vaults/{vault}', [VaultController::class, 'show'])->name('vaults.show');
     Route::put('vaults/{vault}', [VaultController::class, 'update'])->name('vaults.update');
     Route::delete('vaults/{vault}', [VaultController::class, 'destroy'])->name('vaults.destroy');
-    Route::get('vaults/{vault}/dashboard/attention', [VaultDashboardController::class, 'attention'])->name('vaults.dashboard.attention');
-    Route::get('vaults/{vault}/dashboard/keep-in-touch', [VaultDashboardController::class, 'keepInTouch'])->name('vaults.dashboard.keepInTouch');
-    Route::get('vaults/{vault}/dashboard/keep-in-touch/upcoming', [VaultDashboardController::class, 'keepInTouchUpcoming'])->name('vaults.dashboard.keepInTouch.upcoming');
-    Route::get('vaults/{vault}/dashboard/keep-in-touch/all', [VaultDashboardController::class, 'keepInTouchAll'])->name('vaults.dashboard.keepInTouch.all');
-    Route::get('vaults/{vault}/dashboard/favourites', [VaultDashboardController::class, 'favourites'])->name('vaults.dashboard.favourites');
-    Route::get('vaults/{vault}/dashboard/recently-viewed', [VaultDashboardController::class, 'recentlyViewed'])->name('vaults.dashboard.recentlyViewed');
+    Route::put('vaults/{vault}/dashboard/sections/{section}', [DashboardSectionController::class, 'update'])->where('section', '[a-z_]+')->name('vaults.dashboard.sections.update');
     Route::get('vaults/{vault}/keep-in-touch', [VaultKeepInTouchController::class, 'index'])->name('vaults.keepInTouch.index');
     Route::get('vaults/{vault}/keep-in-touch/lanes/{lane}', [KeepInTouchLaneController::class, 'show'])->where('lane', '[a-z_]+')->name('vaults.keepInTouch.lanes.show');
     Route::put('vaults/{vault}/keep-in-touch/undo', [KeepInTouchUndoController::class, 'update'])->name('vaults.keepInTouch.undo');
@@ -500,6 +497,18 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
 
     Route::put('vaults/{vault}/contacts/{contact}/partial', [ContactPartialController::class, 'update'])
         ->name('contacts.partial.update');
+
+    Route::get('vaults/{vault}/contacts/{contact}/deceased/life-events', [ContactDeceasedController::class, 'index'])
+        ->name('contacts.deceased.lifeEvents');
+
+    Route::post('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'create'])
+        ->name('contacts.deceased.create');
+
+    Route::put('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'update'])
+        ->name('contacts.deceased.update');
+
+    Route::delete('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'destroy'])
+        ->name('contacts.deceased.destroy');
 
     Route::delete('vaults/{vault}/contacts/{contact}', [ContactController::class, 'destroy'])
         ->name('contacts.destroy');
@@ -615,6 +624,9 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::delete('vaults/{vault}/contacts/{contact}/reminders/{reminder}', [ContactReminderController::class, 'destroy'])
         ->whereUuid('reminder')
         ->name('contacts.reminders.destroy');
+    Route::put('vaults/{vault}/contacts/{contact}/reminders/{reminder}/activation', [ContactReminderActivationController::class, 'update'])
+        ->whereUuid('reminder')
+        ->name('contacts.reminders.activation.update');
     Route::get('vaults/{vault}/contacts/{contact}/reminders/{filter?}', [ContactReminderController::class, 'index'])
         ->whereIn('filter', ['all', 'overdue', 'today', 'upcoming', 'history'])
         ->name('contacts.reminders.index');

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Enums\RelationshipBehaviorEnum;
+use App\Helpers\DeathDate;
 use App\Models\Contact;
 use App\Models\RelationshipType;
 use App\Models\Vault;
@@ -22,22 +23,33 @@ class ImmediateFamilyBlock
         private readonly Contact $contact,
     ) {}
 
-    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null}> */
+    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null, deceased: string|null}> */
     public function parents(): array
     {
         return once(fn (): array => $this->rows($this->parentContacts()));
     }
 
-    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null}> */
+    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null, deceased: string|null}> */
     public function children(): array
     {
         return once(fn (): array => $this->rows($this->childContacts()));
     }
 
-    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null}> */
+    /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null, deceased: string|null}> */
     public function currentPartners(): array
     {
         return once(fn (): array => $this->rows($this->partnerContacts()));
+    }
+
+    public function partnerHeading(): string
+    {
+        $partners = $this->partnerContacts();
+
+        if ($partners->isNotEmpty() && $partners->every(fn (Contact $partner): bool => $partner->is_deceased)) {
+            return __('Partner');
+        }
+
+        return __('Current partner');
     }
 
     public function parentCount(): int
@@ -146,7 +158,7 @@ class ImmediateFamilyBlock
      * worth going.
      *
      * @param  Collection<int, Contact>  $people
-     * @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null}>
+     * @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null, deceased: string|null}>
      */
     private function rows(Collection $people): array
     {
@@ -163,6 +175,7 @@ class ImmediateFamilyBlock
                     : route('files.variants.show', ['vault' => $this->vault, 'file' => $person->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
                 'age' => $person->is_partial ? null : ($ages[$person->id] ?? null),
                 'note' => $person->is_partial ? __('Name only, no profile yet') : null,
+                'deceased' => DeathDate::mark($person),
             ])
             ->values()
             ->all();
@@ -171,19 +184,19 @@ class ImmediateFamilyBlock
     /** @return Collection<int, Contact> */
     private function parentContacts(): Collection
     {
-        return once(fn (): Collection => Contact::query()->parentsOf($this->contact)->with('avatar')->orderBy('sort_key')->get());
+        return once(fn (): Collection => Contact::query()->parentsOf($this->contact)->with(['avatar', 'birthday'])->orderBy('sort_key')->get());
     }
 
     /** @return Collection<int, Contact> */
     private function childContacts(): Collection
     {
-        return once(fn (): Collection => Contact::query()->childrenOf($this->contact)->with('avatar')->orderBy('sort_key')->get());
+        return once(fn (): Collection => Contact::query()->childrenOf($this->contact)->with(['avatar', 'birthday'])->orderBy('sort_key')->get());
     }
 
     /** @return Collection<int, Contact> */
     private function partnerContacts(): Collection
     {
-        return once(fn (): Collection => Contact::query()->currentPartnersOf($this->contact)->with('avatar')->orderBy('sort_key')->get());
+        return once(fn (): Collection => Contact::query()->currentPartnersOf($this->contact)->with(['avatar', 'birthday'])->orderBy('sort_key')->get());
     }
 
     /** @return array<int, int> */

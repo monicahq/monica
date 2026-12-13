@@ -78,6 +78,34 @@ class VaultDashboardAttention
         return $this->bands() === [];
     }
 
+    /**
+     * The first dates of the week, overdue first, one line each for the side column.
+     *
+     * @return list<array{name: string, avatarUrl: string|null, url: string|null, line: string, isUrgent: bool}>
+     */
+    public function people(int $limit): array
+    {
+        $people = [];
+
+        foreach ($this->bands() as $band) {
+            foreach ($band['rows'] as $row) {
+                if (count($people) >= $limit) {
+                    return $people;
+                }
+
+                $people[] = [
+                    'name' => $row->recordName() ?? __('A deleted contact'),
+                    'avatarUrl' => $row->avatarUrl(),
+                    'url' => $row->recordUrl(),
+                    'line' => __(':reminder · :when', ['reminder' => $row->text(), 'when' => $row->relative()]),
+                    'isUrgent' => $band['tone'] !== 'default',
+                ];
+            }
+        }
+
+        return $people;
+    }
+
     public function remindersUrl(): string
     {
         return route('reminders.index', $this->vault);

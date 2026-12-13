@@ -104,7 +104,7 @@ the rule.
   grouped like the controllers (`Vaults`, `Settings`, `Marketplace`, `Admin`, `Auth`). A rich page
   keeps one main view model and delegates its blocks to small objects next to it
   (`MarketplaceStatistics`).
-- `app/View/Components`: the five layout classes (`Shell`, `AccountLayout`, `AdminLayout`, `GuestLayout`, `MarketplaceLayout`), and `NotificationBar`, `Breadcrumb\Vault` and `Vault\Sidebar`. Every other component under `resources/views/components` is anonymous, with `@props`.
+- `app/View/Components`: the five layout classes (`Shell`, `AccountLayout`, `AdminLayout`, `GuestLayout`, `MarketplaceLayout`), and `NotificationBar`, `NavDrawer\FullAccessOffer` and `Vault\Sidebar`. Every other component under `resources/views/components` is anonymous, with `@props`.
 - `resources/views`: `app` for the logged in screens, `components` for shared UI, `layouts` and `partials` for the shell, `shared` for what a private link opens, `vendor` for the views a package publishes, which is where the email templates live.
 - `resources/css` and `resources/js`: the Tailwind theme and the Alpine setup.
 - `routes`: `web.php` (logged in), `api.php` (the JSON API), `ai.php` (the MCP server), `administrator.php`, `auth.php`, `console.php`.

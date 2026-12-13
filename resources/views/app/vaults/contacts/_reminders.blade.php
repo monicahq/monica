@@ -136,6 +136,8 @@
     @endunless
   </x-panel>
 
+  @include('app.vaults.contacts.reminders._suspended', ['suspended' => $deadlines->suspended()])
+
   @if ($deadlines->isFormRendered())
     <x-form
       id="contact-reminder-form"

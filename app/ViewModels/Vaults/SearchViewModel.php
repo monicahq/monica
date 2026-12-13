@@ -103,7 +103,7 @@ class SearchViewModel
             : __('Try another spelling, or search every vault.');
     }
 
-    /** @return list<array{key: string, id: string, label: string, total: int, rows: list<array{name: string, markedName: HtmlString, url: ?string, avatarUrl: ?string, isLifeEvent: bool, vault: ?string, isArchived: bool, date: ?string, matchedLabel: ?string, matchedExcerpt: ?HtmlString}>, nextPageUrl: ?string}> */
+    /** @return list<array{key: string, id: string, label: string, total: int, rows: list<array{name: string, markedName: HtmlString, url: ?string, avatarUrl: ?string, isLifeEvent: bool, vault: ?string, isArchived: bool, isDeceased: bool, date: ?string, matchedLabel: ?string, matchedExcerpt: ?HtmlString}>, nextPageUrl: ?string}> */
     public function groups(): array
     {
         if ($this->status() !== SearchRecords::SEARCHED) {
@@ -143,7 +143,7 @@ class SearchViewModel
 
     /**
      * @param  list<string>  $words
-     * @return array{name: string, markedName: HtmlString, url: ?string, avatarUrl: ?string, isLifeEvent: bool, vault: ?string, isArchived: bool, date: ?string, matchedLabel: ?string, matchedExcerpt: ?HtmlString}
+     * @return array{name: string, markedName: HtmlString, url: ?string, avatarUrl: ?string, isLifeEvent: bool, vault: ?string, isArchived: bool, isDeceased: bool, date: ?string, matchedLabel: ?string, matchedExcerpt: ?HtmlString}
      */
     private function row(Contact|Entity|LifeEvent $record, array $words): array
     {
@@ -159,6 +159,7 @@ class SearchViewModel
             'isLifeEvent' => $record instanceof LifeEvent,
             'vault' => $this->acrossAccount ? $record->vault->name : null,
             'isArchived' => ! $record instanceof LifeEvent && $record->is_archived,
+            'isDeceased' => $record instanceof Contact && $record->is_deceased,
             'date' => $record instanceof LifeEvent ? DateFormatEnum::write($record->happened_on, $this->dateFormat()) : null,
             'matchedLabel' => $matched['label'] ?? null,
             'matchedExcerpt' => isset($matched['excerpt']) ? $this->marked($matched['excerpt'], $words) : null,

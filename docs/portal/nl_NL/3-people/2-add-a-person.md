@@ -4,7 +4,7 @@ title: Een persoon toevoegen
 description: Noteer iemand in een kluis als volledig of gedeeltelijk contact, zodat je een pagina hebt om te bewaren wat je over die persoon weet.
 slug: een-persoon-toevoegen
 section: personen
-last_updated: 2026-11-23
+last_updated: 2026-12-12
 ---
 
 # Een persoon toevoegen
@@ -21,7 +21,7 @@ Open de kluis waar de persoon in thuishoort. Een contact blijft in de kluis waar
 
 ::::steps
 :::step title="Open het formulier"
-Kies in de zijbalk van de kluis **Personen** en dan **Iemand toevoegen**. In een kluis waar nog niemand in staat, biedt het dashboard in plaats daarvan **Voeg de eerste persoon toe**.
+Kies in de zijbalk van de kluis **Personen** en dan **Iemand toevoegen**. Het dashboard van de kluis heeft ook **Iemand toevoegen**, bovenaan.
 :::
 
 :::step title="Vul de naam in"

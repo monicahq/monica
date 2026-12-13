@@ -11,7 +11,9 @@ namespace App\Actions;
 
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
+use App\Enums\ReminderSourceEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\DeathDate;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\Entity;
@@ -56,19 +58,26 @@ class ReactivateReminders
     private function reactivate(): void
     {
         DB::transaction(function (): void {
-            $revived = $this->rules()->get();
+            $revived = $this->rules()->lockForUpdate()->get();
 
-            $this->count = $this->rules()->update([
+            if ($this->reason === ReminderInactiveReasonEnum::ContactDeceased) {
+                $revived->load(['remindable', 'fieldValue']);
+                $revived = $revived->reject(fn (Reminder $rule): bool => $this->keepSuspendedWhileBlocked($rule));
+            }
+
+            $this->count = $this->rules()->whereKey($revived->modelKeys())->update([
                 'is_active' => true,
                 'inactive_reason' => null,
                 'deactivated_at' => null,
             ]);
 
             foreach ($revived as $rule) {
-                new RestoreReminderOccurrences(
-                    reminder: $rule,
-                    reason: ReminderOccurrenceCancelledReasonEnum::forInactiveReason($this->reason),
-                )->execute();
+                if ($this->reason !== ReminderInactiveReasonEnum::ContactDeceased) {
+                    new RestoreReminderOccurrences(
+                        reminder: $rule,
+                        reason: ReminderOccurrenceCancelledReasonEnum::forInactiveReason($this->reason),
+                    )->execute();
+                }
 
                 $rule->refresh();
                 $rule->schedule_revision++;
@@ -78,6 +87,31 @@ class ReactivateReminders
                 new GenerateReminderOccurrences(reminder: $rule)->execute();
             }
         });
+    }
+
+    private function keepSuspendedWhileBlocked(Reminder $rule): bool
+    {
+        $contact = $rule->remindable;
+
+        if ($contact instanceof Contact && $contact->is_deceased && $contact->remembrance_reminder_id === $rule->id
+            && ! DeathDate::of($contact)->hasDayAndMonth()) {
+            return true;
+        }
+
+        $reason = match (true) {
+            $rule->source === ReminderSourceEnum::FieldValue && $rule->fieldValue?->is_detached === true => ReminderInactiveReasonEnum::FieldRemoved,
+            $rule->source === ReminderSourceEnum::FieldValue && $rule->fieldValue?->value_date === null => ReminderInactiveReasonEnum::ValueCleared,
+            $contact instanceof Contact && $contact->is_archived => ReminderInactiveReasonEnum::RecordArchived,
+            default => null,
+        };
+
+        if ($reason === null) {
+            return false;
+        }
+
+        $rule->update(['inactive_reason' => $reason]);
+
+        return true;
     }
 
     /** @return Builder<Reminder> */

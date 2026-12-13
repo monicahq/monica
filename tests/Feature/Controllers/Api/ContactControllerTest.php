@@ -61,6 +61,8 @@ class ContactControllerTest extends TestCase
                 'is_archived',
                 'is_partial',
                 'is_me',
+                'is_deceased',
+                'deceased_on',
                 'age',
                 'next_birthday_on',
                 'structure_version_id',
@@ -726,6 +728,50 @@ class ContactControllerTest extends TestCase
             ->assertOk()
             ->assertJsonPath('data.0.attributes.age', 47)
             ->assertJsonPath('data.0.attributes.next_birthday_on', '2026-11-26');
+    }
+
+    #[Test]
+    public function it_gives_the_date_of_death_and_the_age_at_death_of_a_deceased_contact(): void
+    {
+        CarbonImmutable::setTestNow('2026-11-20');
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $david = Contact::factory()->deceased('2024-03-04')->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+        $this->birthdayOf($david, '1958-06-12');
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$david->uuid}")
+            ->assertOk()
+            ->assertJsonPath('data.attributes.is_deceased', true)
+            ->assertJsonPath('data.attributes.deceased_on', ['day' => 4, 'month' => 3, 'year' => 2024])
+            ->assertJsonPath('data.attributes.age', 65)
+            ->assertJsonPath('data.attributes.next_birthday_on', null);
+    }
+
+    #[Test]
+    public function it_lists_only_the_living_or_only_the_deceased_when_asked(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->deceased()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'last_name' => 'Wallace']);
+        Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'last_name' => 'Beesly']);
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts?deceased=deceased")
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.attributes.last_name', 'Wallace');
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contact-summaries?deceased=living")
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.is_deceased', false);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts?deceased=both")
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('deceased');
     }
 
     #[Test]

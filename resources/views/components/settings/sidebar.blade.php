@@ -61,4 +61,5 @@
   :leave-url="route('vaults.index')"
   :leave-label="__('Leave the settings')"
   :label="__('Settings')"
+  :shows-full-access-offer="true"
 />

@@ -4,7 +4,7 @@
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
-  @var array<int, array{id: int, name: string}> $candidates
+  @var array<int, array{id: int, name: string, isDeceased: bool}> $candidates
   @var string $listId
 --}}
 <div id="{{ $listId }}" x-merge="replace" aria-live="polite" class="dim-when-busy max-h-70 overflow-y-auto overscroll-contain rounded-lg border border-hairline bg-canvas shadow-pop">
@@ -16,6 +16,9 @@
     >
       <x-contact-avatar :name="$candidate['name']" :size="24" />
       <span class="min-w-0 flex-1 text-sm text-ink">{{ $candidate['name'] }}</span>
+      @if ($candidate['isDeceased'])
+        <span class="text-xs text-muted">{{ __('Deceased') }}</span>
+      @endif
       <span class="text-muted" aria-hidden="true"><x-icon name="plus" :size="15" /></span>
     </button>
   @empty

@@ -21,11 +21,7 @@ class AccountLayout extends Component
     public function __construct(
         public ?string $title = null,
     ) {
-        $user = auth()->user();
-
-        if ($user?->isOfferedFullAccess()) {
-            $this->fullAccessOffer = new FullAccessOfferViewModel(user: $user);
-        }
+        $this->fullAccessOffer = FullAccessOfferViewModel::forScreen(auth()->user());
     }
 
     #[Override]

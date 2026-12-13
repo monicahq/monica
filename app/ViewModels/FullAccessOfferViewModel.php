@@ -10,19 +10,38 @@ declare(strict_types=1);
 namespace App\ViewModels;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Route;
 
 /**
- * What the strip offering full access shows: how many people and vaults the
- * account holds against what the free plan allows, and how close each is.
+ * What the offer of full access shows: how many people and vaults the account
+ * holds against what the free plan allows, and how close each is.
  *
- * The layouts build it only for a user who is offered full access, which is an
- * account on the free plan, so both limits are always a number here.
+ * It is built only for a user who is offered full access, which is an account
+ * on the free plan, so both limits are always a number here.
  */
 class FullAccessOfferViewModel
 {
     public function __construct(
         private readonly User $user,
     ) {}
+
+    /**
+     * The offer for the screen being drawn, or null when the person is not
+     * offered full access, or is on billing and the screens reached from it,
+     * which already make the offer.
+     */
+    public static function forScreen(?User $user): ?self
+    {
+        if (Route::is('settings.billing*', 'settings.checkout*', 'settings.subscription*', 'settings.invoices.*')) {
+            return null;
+        }
+
+        if ($user?->isOfferedFullAccess() !== true) {
+            return null;
+        }
+
+        return new self(user: $user);
+    }
 
     /** @return list<array{label: string, used: int, limit: int, percent: int, tone: string, description: string}> */
     public function meters(): array

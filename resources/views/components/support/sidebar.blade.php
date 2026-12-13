@@ -37,4 +37,5 @@
   :leave-url="route('vaults.index')"
   :leave-label="__('Leave support')"
   :label="__('Support')"
+  :shows-full-access-offer="true"
 />

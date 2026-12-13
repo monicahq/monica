@@ -174,6 +174,16 @@ class VaultReminderDatesTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_out_the_birthday_of_a_deceased_contact(): void
+    {
+        $david = $this->contact('David', 'Wallace');
+        $david->update(['is_deceased' => true]);
+        $this->birthday($david, '1958-09-06');
+
+        $this->assertSame([], $this->days($this->page(kind: VaultReminderDates::BIRTHDAYS)));
+    }
+
+    #[Test]
     public function it_lists_a_birthday_with_a_reminder_once(): void
     {
         $this->birthdayReminder($this->contact('Michael', 'Scott'), '1964-09-07');

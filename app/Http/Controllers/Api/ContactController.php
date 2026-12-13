@@ -48,6 +48,7 @@ class ContactController extends Controller
         $validated = $request->validate([
             'filter' => ['nullable', 'string', Rule::in(ContactGroupingEnum::values())],
             'query' => ['nullable', 'string', 'max:255'],
+            'deceased' => ['nullable', 'string', Rule::in([Contact::LIVING, Contact::DECEASED])],
             'sort' => ['nullable', 'string', Rule::in(ContactSortEnum::values())],
             'direction' => ['nullable', 'string', Rule::enum(SortDirectionEnum::class)],
             'categories' => ['array'],
@@ -70,6 +71,7 @@ class ContactController extends Controller
             ->where('vault_id', $vault->id)
             ->inGrouping(ContactGroupingEnum::fromValueOrEveryone($validated['filter'] ?? null))
             ->matchingSearch($validated['query'] ?? '')
+            ->inLifeState($validated['deceased'] ?? null)
             ->when($categoryIds !== [], fn (Builder $query): Builder => $query->holdingAnyCategory($categoryIds, $this->reachesSensitiveFields($request->user())))
             ->sortedBy(
                 ContactSortEnum::fromValueOrName($validated['sort'] ?? null),

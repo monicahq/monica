@@ -110,6 +110,10 @@
                       @endif
                     @endif
 
+                    @if ($row['deceased'] !== null)
+                      <x-badge class="shrink-0">{{ $row['deceased'] }}</x-badge>
+                    @endif
+
                     @if ($row['hasEnded'])
                       <x-badge class="shrink-0">{{ __('Ended') }}</x-badge>
                     @endif

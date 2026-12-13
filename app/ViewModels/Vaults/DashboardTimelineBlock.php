@@ -15,7 +15,6 @@ use App\Enums\VaultColourEnum;
 use App\Helpers\AvailableLocales;
 use App\Helpers\LifeEventTimeline;
 use App\Models\Contact;
-use App\Models\LifeEvent;
 use App\Models\LifeEventType;
 use App\Models\Section;
 use App\Models\User;
@@ -23,6 +22,7 @@ use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Collection as SupportCollection;
+use stdClass;
 
 class DashboardTimelineBlock
 {
@@ -100,7 +100,7 @@ class DashboardTimelineBlock
         $spansYears = $isUpcoming || $this->selectedSlice() === LifeEventTimeline::PAST;
 
         foreach ($this->lifeEvents() as $lifeEvent) {
-            $date = $lifeEvent->happened_on;
+            $date = $lifeEvent->happenedOn;
             $key = $this->groupOf($lifeEvent);
 
             if ($key === "{$date->year}-sometime") {
@@ -262,7 +262,7 @@ class DashboardTimelineBlock
     /** @return Collection<int, LifeEventType> */
     private function types(): Collection
     {
-        return once(fn (): Collection => LifeEventTimeline::typesIn($this->vault));
+        return once(fn (): Collection => LifeEventTimeline::typesIn($this->vault)->keyBy('id'));
     }
 
     private function chosenContact(): ?Contact
@@ -281,23 +281,33 @@ class DashboardTimelineBlock
      * The life events of the page. A later page also fetches the last one of the previous page, to
      * know which month it continues, and every page one more, to know whether another follows.
      *
-     * @return Collection<int, LifeEvent>
+     * @return SupportCollection<int, DashboardTimelineEvent>
      */
-    private function fetched(): Collection
+    private function fetched(): SupportCollection
     {
         if ($this->holdsNothing()) {
-            return new Collection;
+            return collect();
         }
 
-        return once(fn (): Collection => $this->timeline()
+        return once(fn (): SupportCollection => $this->timeline()
             ->query($this->selectedSlice())
             ->select(['life_events.id', 'life_events.uuid', 'life_events.life_event_type_id', 'life_events.title', 'life_events.happened_on', 'life_events.date_precision', 'life_events.user_was_there'])
             ->offset(max(0, ($this->page - 1) * self::PER_PAGE - 1))
             ->limit(self::PER_PAGE + ($this->page > 1 ? 2 : 1))
-            ->get());
+            ->toBase()
+            ->get()
+            ->map(fn (stdClass $row): DashboardTimelineEvent => new DashboardTimelineEvent(
+                id: (int) $row->id,
+                uuid: $row->uuid,
+                typeId: (int) $row->life_event_type_id,
+                title: $row->title,
+                happenedOn: CarbonImmutable::parse($row->happened_on),
+                precision: DatePrecisionEnum::from($row->date_precision),
+                userWasThere: (bool) $row->user_was_there,
+            )));
     }
 
-    /** @return list<LifeEvent> */
+    /** @return list<DashboardTimelineEvent> */
     private function lifeEvents(): array
     {
         return array_values($this->fetched()->slice($this->page > 1 ? 1 : 0, self::PER_PAGE)->all());
@@ -311,30 +321,49 @@ class DashboardTimelineBlock
     private function people(): SupportCollection
     {
         return once(function (): SupportCollection {
-            $ids = array_map(fn (LifeEvent $lifeEvent): int => $lifeEvent->id, $this->lifeEvents());
+            $ids = array_map(fn (DashboardTimelineEvent $lifeEvent): int => $lifeEvent->id, $this->lifeEvents());
 
             if ($ids === []) {
                 return collect();
             }
 
-            return Contact::query()
+            $rows = Contact::query()
                 ->join('life_event_participants', 'life_event_participants.participant_id', '=', 'contacts.id')
                 ->where('life_event_participants.participant_type', new Contact()->getMorphClass())
                 ->whereIn('life_event_participants.life_event_id', $ids)
                 ->orderBy('life_event_participants.position')
-                ->select('contacts.*', 'life_event_participants.life_event_id as timeline_life_event_id')
-                ->get()
-                ->groupBy('timeline_life_event_id');
+                ->toBase()
+                ->get([
+                    'life_event_participants.life_event_id',
+                    'contacts.id', 'contacts.account_id', 'contacts.uuid', 'contacts.slug',
+                    'contacts.is_me', 'contacts.is_partial', 'contacts.name_order', 'contacts.formatted_name',
+                    'contacts.first_name', 'contacts.middle_name', 'contacts.last_name', 'contacts.nickname', 'contacts.maiden_name',
+                ]);
+
+            // A contact can appear in many entries. Share one model across the page.
+            $contacts = [];
+            $people = [];
+            $contact = new Contact;
+
+            foreach ($rows as $row) {
+                $eventId = $row->life_event_id;
+                unset($row->life_event_id);
+                $contacts[$row->id] ??= $contact->newFromBuilder((array) $row);
+                $people[$eventId] ??= new Collection;
+                $people[$eventId]->push($contacts[$row->id]);
+            }
+
+            return collect($people);
         });
     }
 
     /** @return array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool} */
-    private function entry(LifeEvent $lifeEvent): array
+    private function entry(DashboardTimelineEvent $lifeEvent): array
     {
-        $type = $this->types()->firstWhere('id', $lifeEvent->life_event_type_id);
+        $type = $this->types()->get($lifeEvent->typeId);
         $icon = $type?->icon;
         $people = $this->people()->get($lifeEvent->id, new Collection);
-        $others = $people->reject(fn (Contact $contact): bool => $lifeEvent->user_was_there && $contact->is_me);
+        $others = $people->reject(fn (Contact $contact): bool => $lifeEvent->userWasThere && $contact->is_me);
         $editable = $people->first(fn (Contact $contact): bool => ! $contact->is_partial);
 
         return [
@@ -344,26 +373,26 @@ class DashboardTimelineBlock
             'title' => $lifeEvent->title ?? (string) $type?->name,
             'typeName' => (string) $type?->name,
             'date' => $this->dateOf($lifeEvent),
-            'relative' => $lifeEvent->date_precision === DatePrecisionEnum::Day ? $this->relative($lifeEvent->happened_on) : null,
+            'relative' => $lifeEvent->precision === DatePrecisionEnum::Day ? $this->relative($lifeEvent->happenedOn) : null,
             'with' => $others->map(fn (Contact $contact): array => [
                 'name' => $contact->name,
                 'url' => $contact->is_partial ? null : route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
             ])->values()->all(),
-            'userWasThere' => $lifeEvent->user_was_there,
+            'userWasThere' => $lifeEvent->userWasThere,
             'editUrl' => $editable === null
                 ? null
-                : route('contacts.lifeEvents.edit', ['vault' => $this->vault, 'contact' => $editable, 'lifeEvent' => $lifeEvent]),
-            'detailsUrl' => route('vaults.lifeEvents.show', ['vault' => $this->vault, 'lifeEvent' => $lifeEvent]),
+                : route('contacts.lifeEvents.edit', ['vault' => $this->vault, 'contact' => $editable, 'lifeEvent' => $lifeEvent->uuid]),
+            'detailsUrl' => route('vaults.lifeEvents.show', ['vault' => $this->vault, 'lifeEvent' => $lifeEvent->uuid]),
             'detailsId' => "life-event-details-{$lifeEvent->uuid}",
             'isJustAdded' => $lifeEvent->id === $this->justAddedId,
         ];
     }
 
-    private function dateOf(LifeEvent $lifeEvent): string
+    private function dateOf(DashboardTimelineEvent $lifeEvent): string
     {
-        $day = $lifeEvent->happened_on;
+        $day = $lifeEvent->happenedOn;
 
-        return match ($lifeEvent->date_precision) {
+        return match ($lifeEvent->precision) {
             DatePrecisionEnum::Day => DateFormatEnum::write($day, $this->dayFormat()),
             DatePrecisionEnum::Month => DateFormatEnum::write($day, 'F'),
             DatePrecisionEnum::Year => (string) $day->year,
@@ -401,14 +430,14 @@ class DashboardTimelineBlock
 
         $last = $this->fetched()->first();
 
-        return $last instanceof LifeEvent ? $this->groupOf($last) : null;
+        return $last instanceof DashboardTimelineEvent ? $this->groupOf($last) : null;
     }
 
-    private function groupOf(LifeEvent $lifeEvent): string
+    private function groupOf(DashboardTimelineEvent $lifeEvent): string
     {
-        return in_array($lifeEvent->date_precision, [DatePrecisionEnum::Day, DatePrecisionEnum::Month], true)
-            ? $lifeEvent->happened_on->format('Y-m')
-            : "{$lifeEvent->happened_on->year}-sometime";
+        return in_array($lifeEvent->precision, [DatePrecisionEnum::Day, DatePrecisionEnum::Month], true)
+            ? $lifeEvent->happenedOn->format('Y-m')
+            : "{$lifeEvent->happenedOn->year}-sometime";
     }
 
     /** @return list<string> */

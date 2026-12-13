@@ -82,6 +82,28 @@ class FieldControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_label_list_of_an_email_field(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$template, $row] = $this->templateCarryingASection($user);
+        $labels = ValueList::factory()->create(['account_id' => $user->account_id]);
+
+        $this->actingAs($user)->post(route('settings.fields.create', [$template, $row]), [
+            'type' => FieldTypeEnum::Email->value,
+            'label' => 'Email',
+            'value_list_id' => $labels->id,
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('fields', [
+            'label' => 'Email',
+            'type' => FieldTypeEnum::Email->value,
+            'value_list_id' => $labels->id,
+        ]);
+    }
+
+    #[Test]
     public function it_explains_why_a_choice_field_needs_a_list(): void
     {
         Queue::fake();

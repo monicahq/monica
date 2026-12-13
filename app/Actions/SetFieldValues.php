@@ -270,7 +270,8 @@ class SetFieldValues
             return;
         }
 
-        if ($rule instanceof Reminder && $rule->is_active && $rule->field_value_id === $value->id) {
+        if ($rule instanceof Reminder && $rule->field_value_id === $value->id
+            && ($rule->is_active || $rule->inactive_reason === ReminderInactiveReasonEnum::ContactDeceased)) {
             $this->changeTheRule($field, $rule);
 
             return;

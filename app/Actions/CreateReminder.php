@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\ReminderCadenceEnum;
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\ReminderIsNotValid;
@@ -42,6 +43,7 @@ class CreateReminder
         private readonly ?string $name = null,
         private readonly int $frequencyInterval = 1,
         private readonly ?string $timezone = null,
+        private readonly ?ReminderInactiveReasonEnum $inactiveReason = null,
     ) {}
 
     public function execute(): Reminder
@@ -93,7 +95,7 @@ class CreateReminder
             throw new ReminderIsNotValid(__('This kind of field holds no date to be reminded of.'));
         }
 
-        if ($this->fieldValue->value_date === null) {
+        if ($this->fieldValue->value_date === null && $this->inactiveReason === null) {
             throw new ReminderIsNotValid(__('There is no date here to be reminded of.'));
         }
 
@@ -109,7 +111,7 @@ class CreateReminder
             throw new ReminderIsNotValid(__('This is not a time zone the application knows.'));
         }
 
-        if (! ReminderSchedule::hasADateLeft($this->candidate())) {
+        if ($this->inactiveReason === null && ! ReminderSchedule::hasADateLeft($this->candidate())) {
             throw new ReminderIsNotValid(__('This date has already passed, so a reminder sent once would never arrive.'));
         }
     }
@@ -141,7 +143,9 @@ class CreateReminder
             'frequency_interval' => $this->cadence->recurs() ? $this->frequencyInterval : 1,
             'time_of_day' => $this->timeOfDay,
             'timezone' => $this->zone(),
-            'is_active' => true,
+            'is_active' => $this->inactiveReason === null,
+            'inactive_reason' => $this->inactiveReason,
+            'deactivated_at' => $this->inactiveReason === null ? null : now(),
             'created_by_user_id' => $this->user->id,
         ]);
     }

@@ -27,7 +27,7 @@ In het gratis pakket van monicahq.com telt elke persoon in je lijst met personen
 
 ::::steps
 :::step title="Open het formulier voor een nieuwe persoon"
-Kies op het dashboard van je kluis **Persoonlijk** de optie **Voeg de eerste persoon toe**. Zodra de kluis iemand bevat, staat er op de knop **Iemand toevoegen**.
+Kies op het dashboard van je kluis **Persoonlijk** de optie **Iemand toevoegen**. Die staat boven de tijdlijn, naast **Een activiteit toevoegen**.
 :::
 
 :::step title="Vul haar naam in"

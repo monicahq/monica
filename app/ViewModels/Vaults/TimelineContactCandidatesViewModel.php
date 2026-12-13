@@ -28,7 +28,7 @@ class TimelineContactCandidatesViewModel
      * The people of the vault matching what was typed who took part in a life event of it, since
      * nobody else can narrow the timeline.
      *
-     * @return list<array{uuid: string, name: string}>
+     * @return list<array{uuid: string, name: string, isDeceased: bool}>
      */
     public function candidates(): array
     {
@@ -46,7 +46,7 @@ class TimelineContactCandidatesViewModel
             ->orderBy('sort_key')
             ->limit(self::CANDIDATE_LIMIT)
             ->get()
-            ->map(fn (Contact $contact): array => ['uuid' => $contact->uuid, 'name' => $contact->name])
+            ->map(fn (Contact $contact): array => ['uuid' => $contact->uuid, 'name' => $contact->name, 'isDeceased' => $contact->is_deceased])
             ->values()
             ->all();
     }

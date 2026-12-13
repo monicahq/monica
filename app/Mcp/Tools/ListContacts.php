@@ -12,6 +12,7 @@ namespace App\Mcp\Tools;
 use App\Enums\ContactGroupingEnum;
 use App\Enums\ContactSortEnum;
 use App\Enums\SortDirectionEnum;
+use App\Models\Contact;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
 use Laravel\Mcp\Request;
@@ -56,6 +57,7 @@ class ListContacts extends Tool
             'sort' => $schema->string()->enum(ContactSortEnum::values())->description('What the list is ordered by.'),
             'direction' => $schema->string()->enum(SortDirectionEnum::values())->description('The direction of the order.'),
             'categories' => $schema->array()->items($schema->integer())->description('The ids of contact categories, as list-contact-categories gives them; only the people holding any of them.'),
+            'deceased' => $schema->string()->enum([Contact::LIVING, Contact::DECEASED])->description('Limit the list to living or deceased contacts.'),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),
             'per_page' => $schema->integer()->description("How many contacts a page holds: {$default} unless asked, {$maximum} at most."),
         ];

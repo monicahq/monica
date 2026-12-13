@@ -231,6 +231,10 @@ class RelationshipFormViewModel
             return __('Archived');
         }
 
+        if ($contact->is_deceased) {
+            return __('Deceased');
+        }
+
         if ($contact->is_partial) {
             return __('Written down through a relationship, with no record of their own');
         }

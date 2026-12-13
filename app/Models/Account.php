@@ -537,6 +537,20 @@ class Account extends Model
     }
 
     /**
+     * Get whether the account is on the free plan: metered, and holding no
+     * full access. A self hosted account is never on it, since nothing meters
+     * it.
+     */
+    public function isOnFreePlan(): bool
+    {
+        if (! $this->isMetered()) {
+            return false;
+        }
+
+        return ! $this->hasFullAccess();
+    }
+
+    /**
      * Get how full access is held, null on the free offer. Each of the three is
      * written down, so none of them is guessed at.
      */

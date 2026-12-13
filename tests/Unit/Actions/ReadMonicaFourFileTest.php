@@ -16,6 +16,7 @@ use App\Enums\DatePrecisionEnum;
 use App\Exceptions\ImportFileIsNotReadable;
 use App\Models\AccountImport;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -142,6 +143,10 @@ class ReadMonicaFourFileTest extends TestCase
         foreach ($items as $item) {
             $this->assertIsString($item->payload['created_at'] ?? null, "The {$item->kind} {$item->source_uuid} lost its creation date.");
         }
+
+        $contact = $import->items()->where('kind', 'contact')->get()->firstOrFail(fn ($item): bool => ! empty($item->payload['tasks'] ?? []));
+        $this->assertSame('2019-09-06T11:19:13.000000Z', $contact->payload['tasks'][0]['created_at']);
+        $this->assertSame('2019-09-06T15:02:04.000000Z', $contact->payload['tasks'][0]['updated_at']);
     }
 
     #[Test]
@@ -168,6 +173,47 @@ class ReadMonicaFourFileTest extends TestCase
         $this->assertSame(DatePrecisionEnum::Unknown->value, $lifeEvents['death']->payload['date_precision']);
         $this->assertSame('2010-01-01T00:00:00Z', $lifeEvents['death']->payload['created_at']);
         $this->assertSame(DatePrecisionEnum::Year->value, $lifeEvents['first_meeting']->payload['date_precision']);
+    }
+
+    #[Test]
+    public function it_marks_a_dead_contact_as_deceased_with_what_the_file_knows_of_the_date(): void
+    {
+        $import = $this->importHolding([
+            'version' => ReadMonicaFourFile::VERSION,
+            'account' => ['data' => [['type' => 'contact', 'values' => [
+                [
+                    'uuid' => '10000000-0000-4000-8000-000000000009',
+                    'properties' => [
+                        'first_name' => 'Creed',
+                        'is_dead' => true,
+                        'deceased_date' => ['is_age_based' => false, 'is_year_unknown' => true, 'date' => '1900-11-01T00:00:00Z'],
+                        'deceased_reminder' => ['uuid' => '50000000-0000-4000-8000-000000000001', 'properties' => []],
+                    ],
+                ],
+                [
+                    'uuid' => '10000000-0000-4000-8000-000000000010',
+                    'properties' => ['first_name' => 'Ed', 'is_dead' => true, 'deceased_date' => ['is_age_based' => true, 'is_year_unknown' => false, 'date' => '2003-01-01T00:00:00Z']],
+                ],
+                [
+                    'uuid' => '10000000-0000-4000-8000-000000000011',
+                    'properties' => ['first_name' => 'Todd', 'is_dead' => true],
+                ],
+                [
+                    'uuid' => '10000000-0000-4000-8000-000000000012',
+                    'properties' => ['first_name' => 'Toby', 'is_dead' => false],
+                ],
+            ]]]],
+        ]);
+
+        new ReadMonicaFourFile(import: $import)->execute();
+
+        $deaths = $import->items()->where('kind', 'deceased')->get()->keyBy('source_uuid');
+
+        $this->assertCount(3, $deaths);
+        $this->assertSame(['day' => 1, 'month' => 11, 'year' => null], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000009']->payload, ['day', 'month', 'year'])));
+        $this->assertSame('50000000-0000-4000-8000-000000000001', $deaths['10000000-0000-4000-8000-000000000009']->payload['remembrance_reminder']);
+        $this->assertSame(['day' => null, 'month' => null, 'year' => 2003], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000010']->payload, ['day', 'month', 'year'])));
+        $this->assertSame(['day' => null, 'month' => null, 'year' => null], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000011']->payload, ['day', 'month', 'year'])));
     }
 
     #[Test]
