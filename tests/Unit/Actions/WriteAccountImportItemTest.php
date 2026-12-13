@@ -254,6 +254,20 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_a_note_body_as_written_through_an_import(): void
+    {
+        $import = $this->started();
+        $dwight = $this->itemOfDwight($import);
+        $body = "    \$award = 'Hottest';\n\nsecond line\n\n";
+        $dwight->update(['payload' => [...$dwight->payload, 'notes' => [['body' => $body], ['body' => "  \n\t "]]]]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertContains($body, $this->notesOf($this->contactCalled($import, 'Dwight')));
+        $this->assertSame(1, $dwight->refresh()->payload['written']['notes']);
+    }
+
+    #[Test]
     public function it_does_not_count_a_value_it_could_not_write_inside_a_contact(): void
     {
         Field::query()->where('account_id', $this->michael->account_id)->where('key', 'note')->update(['key' => 'note_elsewhere']);

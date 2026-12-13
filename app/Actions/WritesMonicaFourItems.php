@@ -281,7 +281,7 @@ trait WritesMonicaFourItems
     private function writeTheNotes(Contact $contact, array $fields, array $properties): void
     {
         foreach ((array) $this->payload('notes', []) as $note) {
-            $body = $this->text($note['body'] ?? null);
+            $body = $this->text($note['body'] ?? null, keepAsWritten: true);
 
             if ($body !== null && $this->addANote($contact, $fields, $body, $note['created_at'] ?? null, $note['updated_at'] ?? null)) {
                 $this->countWritten('notes');
@@ -715,6 +715,7 @@ trait WritesMonicaFourItems
         bool $yearIsUnknown = false,
         ?CarbonImmutable $createdAt = null,
         ?CarbonImmutable $updatedAt = null,
+        bool $keepValueAsWritten = false,
     ): bool {
         $field = $fields[$path] ?? null;
 
@@ -727,7 +728,7 @@ trait WritesMonicaFourItems
         }
 
         try {
-            DB::transaction(function () use ($record, $field, $value, $valueListItem, $labelWording, $file, $relatedContact, $yearIsUnknown, $createdAt, $updatedAt): void {
+            DB::transaction(function () use ($record, $field, $value, $valueListItem, $labelWording, $file, $relatedContact, $yearIsUnknown, $createdAt, $updatedAt, $keepValueAsWritten): void {
                 $this->lastRow = $field->parent_field_id === null
                     ? null
                     : new CreateFieldValueRow(user: $this->user, valuable: $record, field: $field->parent, writesToTheJournal: false)->execute();
@@ -744,6 +745,7 @@ trait WritesMonicaFourItems
                     relatedContact: $relatedContact,
                     yearIsUnknown: $yearIsUnknown,
                     writesToTheJournal: false,
+                    keepValueAsWritten: $keepValueAsWritten,
                 )->execute();
 
                 if ($createdAt instanceof CarbonImmutable) {
@@ -837,9 +839,10 @@ trait WritesMonicaFourItems
     }
 
     /** @param array<string, Field> $fields */
+    // Callers pass finished text; note bodies keep their leading and trailing whitespace.
     private function addANote(Contact $contact, array $fields, string $text, mixed $createdAt = null, mixed $updatedAt = null): bool
     {
-        if (! $this->setValue($contact, $fields, 'notes/note', value: $text, createdAt: $this->dateOf($createdAt), updatedAt: $this->dateOf($updatedAt))) {
+        if (! $this->setValue($contact, $fields, 'notes/note', value: $text, createdAt: $this->dateOf($createdAt), updatedAt: $this->dateOf($updatedAt), keepValueAsWritten: true)) {
             $this->valuesNotWritten++;
 
             return false;
