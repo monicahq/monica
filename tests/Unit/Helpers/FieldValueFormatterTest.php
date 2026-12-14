@@ -419,6 +419,16 @@ class FieldValueFormatterTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_a_possession_year_without_a_thousands_separator(): void
+    {
+        $user = User::factory()->create(['number_format' => NumberFormatEnum::CommaAndDot]);
+
+        $this->assertEquals('2023', new FieldValueFormatter($user)->formatPossessionValue(
+            $this->possessionValue($user, PossessionFieldKindEnum::Year, '2023'),
+        ));
+    }
+
+    #[Test]
     public function it_writes_a_possession_date_in_the_format_of_the_user(): void
     {
         $user = User::factory()->create(['date_format' => DateFormatEnum::DayFirst]);

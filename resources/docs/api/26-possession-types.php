@@ -58,7 +58,7 @@ $fieldAttributes = static fn (string $prefix): array => [
     ['name' => "{$prefix}[]", 'type' => 'object', 'description' => 'One field.'],
     ['name' => "{$prefix}[].id", 'type' => 'uuid', 'description' => 'The id of the field.'],
     ['name' => "{$prefix}[].name", 'type' => 'string', 'description' => 'What the field is called, such as Serial number.'],
-    ['name' => "{$prefix}[].kind", 'type' => 'string', 'description' => 'What the field holds: text, number, date, boolean, select, or rating from one to five.'],
+    ['name' => "{$prefix}[].kind", 'type' => 'string', 'description' => 'What the field holds: text, number, year, date, boolean, select, or rating from one to five.'],
     ['name' => "{$prefix}[].options", 'type' => 'array', 'description' => 'The choices of a select field, in order, or null for every other kind.'],
     ['name' => "{$prefix}[].options[]", 'type' => 'string', 'description' => 'One choice.'],
     ['name' => "{$prefix}[].position", 'type' => 'integer', 'description' => 'Its place among its siblings, counting from 1.'],
@@ -110,7 +110,7 @@ $nameRefusal = 'Up to 255 characters. Markup and surrounding blank space are str
 
 $fieldBody = [
     ['name' => 'name', 'type' => 'string', 'required' => true, 'description' => "What the field is called. {$nameRefusal}", 'example' => 'Condition'],
-    ['name' => 'kind', 'type' => 'string', 'required' => true, 'description' => 'One of text, number, date, boolean, select or rating.', 'example' => 'select'],
+    ['name' => 'kind', 'type' => 'string', 'required' => true, 'description' => 'One of text, number, year, date, boolean, select or rating.', 'example' => 'select'],
     ['name' => 'options', 'type' => 'array', 'required' => false, 'description' => 'The choices of a select field, in order, at most 200 of up to 255 characters each. Blank ones are dropped and a repeated one is refused. Ignored for every other kind.', 'example' => ['New', 'Used', 'Broken']],
 ];
 

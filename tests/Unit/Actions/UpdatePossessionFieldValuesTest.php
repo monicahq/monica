@@ -47,11 +47,12 @@ class UpdatePossessionFieldValuesTest extends TestCase
                 $fields['convertible']->uuid => true,
                 $fields['fuel']->uuid => 'Petrol',
                 $fields['rating']->uuid => '4',
+                $fields['built']->uuid => ' 2003 ',
             ],
         )->execute();
 
         $this->assertSame(
-            ['PA-1234', '120000.5', '2003-05-01', '1', 'Petrol', '4'],
+            ['PA-1234', '120000.5', '2003-05-01', '1', 'Petrol', '4', '2003'],
             array_map(
                 fn (PossessionField $field): ?string => PossessionFieldValue::query()
                     ->where('possession_id', $sebring->id)
@@ -85,13 +86,14 @@ class UpdatePossessionFieldValuesTest extends TestCase
                     $fields['convertible']->uuid => 'perhaps',
                     $fields['fuel']->uuid => 'Steam',
                     $fields['rating']->uuid => 6,
+                    $fields['built']->uuid => '2003.5',
                 ],
             )->execute();
 
             $this->fail('The values were accepted.');
         } catch (ValidationException $e) {
             $this->assertSame(
-                ["values.{$fields['mileage']->uuid}", "values.{$fields['registration']->uuid}", "values.{$fields['convertible']->uuid}", "values.{$fields['fuel']->uuid}", "values.{$fields['rating']->uuid}"],
+                ["values.{$fields['mileage']->uuid}", "values.{$fields['registration']->uuid}", "values.{$fields['convertible']->uuid}", "values.{$fields['fuel']->uuid}", "values.{$fields['rating']->uuid}", "values.{$fields['built']->uuid}"],
                 array_keys($e->errors()),
             );
         }
@@ -185,6 +187,7 @@ class UpdatePossessionFieldValuesTest extends TestCase
             'convertible' => $field('Convertible', PossessionFieldKindEnum::Boolean),
             'fuel' => $field('Fuel', PossessionFieldKindEnum::Select, ['Petrol', 'Diesel']),
             'rating' => $field('How Michael rates it', PossessionFieldKindEnum::Rating),
+            'built' => $field('Year built', PossessionFieldKindEnum::Year),
         ];
 
         $sebring = Possession::factory()->create([

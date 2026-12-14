@@ -131,7 +131,7 @@ $possessionAttributes = [
     ['name' => 'values[]', 'type' => 'object', 'description' => 'One value.'],
     ['name' => 'values[].field_id', 'type' => 'uuid', 'description' => 'The id of the field, which is the key to send when writing its value.'],
     ['name' => 'values[].name', 'type' => 'string', 'description' => 'What the field is called.'],
-    ['name' => 'values[].kind', 'type' => 'string', 'description' => 'What the field holds: text, number, date, boolean, select or rating.'],
+    ['name' => 'values[].kind', 'type' => 'string', 'description' => 'What the field holds: text, number, year, date, boolean, select or rating.'],
     ['name' => 'values[].group', 'type' => 'string', 'description' => 'The name of the group the field sits in, or null when it stands alone.'],
     ['name' => 'values[].value', 'type' => 'string', 'description' => 'The value, as the kind of the field reads it: a string for text, a date written as 2005-03-24 and a choice, a number for a number, an integer from 1 to 5 for a rating, and true or false for a boolean.'],
     ['name' => 'acquisition', 'type' => 'object', 'description' => 'How the thing was acquired, read from its acquisition transaction: the earliest purchase, exchange, gift received or inheritance. Each part is null without one. Change it through the transactions, since none of it can be written here.'],
@@ -319,7 +319,7 @@ return [
             'rateLimit' => $rateLimit,
             'pathParams' => [$vaultParam, $possessionParam],
             'bodyParams' => [
-                ['name' => 'values', 'type' => 'object', 'required' => true, 'description' => 'The values to write, keyed by the field_id of each field. Text takes up to 2,000 characters, a number takes a number, a date is written as 2005-03-24, a boolean takes true or false, a select field takes one of its own choices, and a rating takes an integer from 1 to 5.', 'example' => [$paymentId => 'Card', $conditionId => 'Used', $serialId => 'SG-2005-0324']],
+                ['name' => 'values', 'type' => 'object', 'required' => true, 'description' => 'The values to write, keyed by the field_id of each field. Text takes up to 2,000 characters, a number takes a number, a year takes a whole number from 1 to 9999, a date is written as 2005-03-24, a boolean takes true or false, a select field takes one of its own choices, and a rating takes an integer from 1 to 5.', 'example' => [$paymentId => 'Card', $conditionId => 'Used', $serialId => 'SG-2005-0324']],
             ],
             'returns' => 'The possession object as it now reads. A vault or a possession of another account answers 404.',
             'response' => ['data' => $mug],
