@@ -21,6 +21,7 @@ use App\Models\Reminder;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use stdClass;
 
 /**
  * What the contact page says about a death: the badge beside the name, and the three dialogs that
@@ -162,8 +163,12 @@ class ContactDeceasedBlock
             ->where('account_id', $this->user->account_id)
             ->where('is_active', true)
             ->orderBy('position')
-            ->get()
-            ->map(fn (LifeEventType $type): array => ['uuid' => $type->uuid, 'name' => $type->name])
+            ->toBase()
+            ->get(['uuid', 'name', 'name_translation_key'])
+            ->map(fn (stdClass $type): array => [
+                'uuid' => $type->uuid,
+                'name' => $type->name ?? __((string) $type->name_translation_key),
+            ])
             ->all());
     }
 
