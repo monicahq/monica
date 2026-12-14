@@ -39,7 +39,7 @@
             autofocus
           />
         @elseif ($value['holdsACurrency'])
-          @if ($value['currencyCode'] === null)
+          @if ($value['writtenLabel'] !== null)
             <input type="hidden" name="label" value="{{ $value['writtenLabel'] }}" />
           @endif
 

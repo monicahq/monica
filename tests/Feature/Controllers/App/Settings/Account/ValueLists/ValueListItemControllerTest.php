@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Settings\Account\ValueLists;
 
+use App\Enums\CurrencyEnum;
 use App\Enums\ValueListEnum;
 use App\Models\User;
 use App\Models\ValueList;
@@ -145,6 +146,23 @@ class ValueListItemControllerTest extends TestCase
 
         $this->actingAs($user)->post(route('settings.valueListItems.create', $list->id), ['label' => 'Schrute bucks'])
             ->assertSessionHasErrors(['currency_code' => 'Pick a currency from the list.'], errorBag: "newValue{$list->id}");
+    }
+
+    #[Test]
+    public function it_keeps_the_written_name_of_a_currency_when_its_form_is_saved(): void
+    {
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+        $rupiah = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Rupiah', 'currency_code' => 'IDR']);
+        $dollar = ValueListItem::factory()->supplied(CurrencyEnum::UsDollar)->create(['account_id' => $user->account_id, 'value_list_id' => $list->id]);
+
+        $this->actingAs($user)->get(route('settings.valueListItems.edit', $rupiah->id))
+            ->assertOk()
+            ->assertSee('name="label" value="Rupiah"', escape: false);
+
+        $this->actingAs($user)->get(route('settings.valueListItems.edit', $dollar->id))
+            ->assertOk()
+            ->assertDontSee('name="label"', escape: false);
     }
 
     #[Test]
