@@ -49,9 +49,9 @@ install in the repository (`.github/actions/js`, the three Dockerfiles) runs `bu
 
 ## R7. Two inventories, one statement each, matched
 
-**Decision**: one `actions/attest` step for the build origin of both archives (the commit already pinned
+**Decision**: one `actions/attest` step for the build origin of the archive (the commit already pinned
 in `docker.yml`, v4.2.2), then one step per inventory with `sbom-path`, the application archive as
-subject. The publish job verifies each archive, then asks for the CycloneDX statements of the
+subject. The publish job verifies the archive, then asks for the CycloneDX statements of the
 application archive as JSON and fails unless each inventory's `serialNumber` is in one of them.
 **Why**: both statements carry the same predicate type, so a check by type passes when one exists, and a
 count of two fails a re-run of `attest`, which adds statements (FR-009). **To check on the first release**:

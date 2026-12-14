@@ -399,14 +399,13 @@ Drie dingen zijn goed om te weten over een nieuwe instantie:
 
 ## Een release-archief controleren
 
-Elke release op GitHub bevat twee archieven en twee inventarissen. `monica-v1.2.3.tar.bz2` is de applicatie en `monica-assets-v1.2.3.tar.bz2` bevat de gebouwde assets. `monica-v1.2.3.php.cdx.json` en `monica-v1.2.3.js.cdx.json` noemen de PHP-pakketten en de JavaScript-pakketten die in de applicatie zijn opgenomen, met hun versies en licenties. Beide inventarissen hebben het CycloneDX-formaat, dat beveiligingstools kunnen lezen.
+Elke release op GitHub bevat één archief en twee inventarissen. `monica-v1.2.3.tar.bz2` is de applicatie. `monica-v1.2.3.php.cdx.json` en `monica-v1.2.3.js.cdx.json` noemen de PHP-pakketten en de JavaScript-pakketten die in de applicatie zijn opgenomen, met hun versies en licenties. Beide inventarissen hebben het CycloneDX-formaat, dat beveiligingstools kunnen lezen.
 
-Elk archief wordt gedekt door een ondertekende verklaring van GitHub. Daarin staat welke repository en welke workflow het bestand hebben gebouwd, zodat je een echte release kunt onderscheiden van een gewijzigde kopie. Elke inventaris zit in een ondertekende verklaring over het applicatiearchief. Je controleert die met de [GitHub CLI](https://cli.github.com). Vervang `v1.2.3` door de release die je hebt gedownload.
+Het archief wordt gedekt door een ondertekende verklaring van GitHub. Daarin staat welke repository en welke workflow het bestand hebben gebouwd, zodat je een echte release kunt onderscheiden van een gewijzigde kopie. Elke inventaris zit in een ondertekende verklaring over het applicatiearchief. Je controleert die met de [GitHub CLI](https://cli.github.com). Vervang `v1.2.3` door de release die je hebt gedownload.
 
 ```bash
 gh release download v1.2.3 --repo monicahq/monica
 gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
-gh attestation verify monica-assets-v1.2.3.tar.bz2 --repo monicahq/monica
 ```
 
 Elke opdracht meldt dat het bestand geverifieerd is, en mislukt als dat niet zo is. Een mislukking betekent dat het bestand niet door de release is gebouwd, dus installeer het niet.

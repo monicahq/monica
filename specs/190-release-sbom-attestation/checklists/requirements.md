@@ -34,5 +34,5 @@
 - The subject is a build pipeline, so “PHP packages” and “GPG signature” name
   what the release already ships, not a choice of implementation. The inventory format and the tools
   are left to the plan.
-- “Release attestation” is read as a build origin statement over the archives. `/speckit-clarify` can
+- “Release attestation” is read as a build origin statement over the archive. `/speckit-clarify` can
   overturn it if immutable releases were meant.

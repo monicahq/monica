@@ -27,10 +27,21 @@ jobs:
       new_release_version: ${{ steps.semantic.outputs.new_release_version }}
 
     steps:
+      - name: Generate GH token
+        id: generate_token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+
       - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # Get all tags
+          token: ${{ steps.generate_token.outputs.token }}
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -41,8 +52,7 @@ jobs:
         uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
         id: semantic
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_TOKEN_RELEASE: ${{ secrets.GH_TOKEN_RELEASE }}
+          GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
         with:
           semantic_version: ${{ env.semantic_version }}
           extra_plugins: |
@@ -89,12 +99,10 @@ jobs:
         with:
           name: release-files
 
-      - name: Attest build provenance of the archives
+      - name: Attest build provenance of the archive
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
-          subject-path: |
-            monica-v${{ needs.semantic.outputs.new_release_version }}.tar.bz2
-            monica-assets-v${{ needs.semantic.outputs.new_release_version }}.tar.bz2
+          subject-path: monica-v${{ needs.semantic.outputs.new_release_version }}.tar.bz2
 
       - name: Attest PHP inventory
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
@@ -134,12 +142,9 @@ jobs:
           set -eo pipefail
 
           package=monica-$RELEASE_VERSION
-          assets=monica-assets-$RELEASE_VERSION
 
-          for f in "$package.tar.bz2" "$assets.tar.bz2"; do
-            echo "Verifying build provenance of '$f'…"
-            gh attestation verify "$f" --repo "$GITHUB_REPOSITORY"
-          done
+          echo "Verifying build provenance of '$package.tar.bz2'…"
+          gh attestation verify "$package.tar.bz2" --repo "$GITHUB_REPOSITORY"
 
           gh attestation verify "$package.tar.bz2" --repo "$GITHUB_REPOSITORY" \
             --predicate-type https://cyclonedx.org/bom --format json > "$RUNNER_TEMP/inventories.json"
@@ -164,10 +169,9 @@ jobs:
           set -eo pipefail
 
           package=monica-$RELEASE_VERSION
-          assets=monica-assets-$RELEASE_VERSION
 
           if [ -n "${GPG_FINGERPRINT:-}" -a -n "${GPG_PASSPHRASE:-}" ]; then
-              for f in "$package.tar.bz2" "$package.tar.bz2.sha512" "$assets.tar.bz2" "$assets.tar.bz2.sha512"; do
+              for f in "$package.tar.bz2" "$package.tar.bz2.sha512"; do
                   echo "Signing '$f'…"
                   echo "$GPG_PASSPHRASE" | gpg --batch --yes --passphrase-fd 0 --pinentry-mode=loopback --local-user $GPG_FINGERPRINT --sign --armor --detach-sig --output "$f.asc" "$f"
                   echo -e "\nSigned with key fingerprint $GPG_FINGERPRINT" >> "$f.asc"
@@ -183,9 +187,8 @@ jobs:
           set -eo pipefail
 
           package=monica-$RELEASE_VERSION
-          assets=monica-assets-$RELEASE_VERSION
 
-          for f in "$package.tar.bz2"{,.asc,.sha512,.sha512.asc} "$assets.tar.bz2"{,.asc,.sha512,.sha512.asc} "$package.php.cdx.json" "$package.js.cdx.json"; do
+          for f in "$package.tar.bz2"{,.asc,.sha512,.sha512.asc} "$package.php.cdx.json" "$package.js.cdx.json"; do
             echo "Uploading release file '$f'…"
             gh release upload "$RELEASE_VERSION" "$f" --clobber
           done

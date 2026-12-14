@@ -6,7 +6,7 @@
 repo php/pie comme exemple”, in particular its
 [build-assets.yml](https://github.com/php/pie/blob/1.7.x/.github/workflows/build-assets.yml).
 
-A release publishes two archives, the application and its built assets, each with a checksum and,
+A release publishes one archive, the application, with a checksum and,
 when the signing key is present, a GPG signature. Neither says what the archive contains nor proves
 which build produced it. The Docker images already carry both.
 
@@ -42,7 +42,7 @@ compare their packages with the lock files of the tagged commit.
 
 1. **Given** a published release, **Then** a PHP inventory and a JavaScript inventory are among its files.
 2. **Given** the two inventories, **Then** they list every PHP package shipped in the archive and every
-   JavaScript package compiled into the built assets, each with its exact version and licence.
+   JavaScript package compiled into the application, each with its exact version and licence.
 3. **Given** either inventory, **Then** it lists no package used for development or for building only.
 4. **Given** an inventory and the archive, **When** Oscar verifies them together, **Then** the check
    confirms the inventory was produced by the same build for that exact archive.
@@ -70,19 +70,19 @@ Jim cuts a release. Either every file of it is proven and inventoried, or the ru
 
 ### Functional Requirements
 
-- **FR-001**: Every release MUST carry a signed statement of build origin for each of its two archives,
+- **FR-001**: Every release MUST carry a signed statement of build origin for its archive,
   naming the repository, the workflow and the commit, verifiable by anybody without a shared secret.
 - **FR-002**: The statement MUST be bound to the archive's content, so that it holds for the published
   bytes and for nothing else.
 - **FR-003**: Every release MUST publish, among its files, two machine readable inventories of the
   application archive, one for PHP and one for JavaScript, in one format common scanners read.
 - **FR-004**: The inventories MUST list the production PHP packages and the JavaScript packages compiled
-  into the built assets, with exact versions and licences, and MUST leave out development only packages.
+  into the application, with exact versions and licences, and MUST leave out development only packages.
 - **FR-005**: Each inventory MUST be bound to the application archive by a signed statement, as FR-001
   binds the build origin.
 - **FR-006**: In a public repository, the proofs MUST be produced and checked by the run itself before the
-  archives are published, and the run MUST fail when one of them cannot be produced or does not hold.
-- **FR-007**: The archives, checksums and GPG signatures a release publishes today MUST stay, under the
+  archive is published, and the run MUST fail when one of them cannot be produced or does not hold.
+- **FR-007**: The archive, checksum and GPG signatures a release publishes today MUST stay, under the
   same names.
 - **FR-008**: The release workflow MUST be granted only the extra rights the proofs need, and only in
   the job that produces them, which MUST NOT be the job holding the right to write to the release.
@@ -91,13 +91,13 @@ Jim cuts a release. Either every file of it is proven and inventoried, or the ru
 
 ### Key Entities
 
-- **Release archive**: the application archive and the assets archive of one version.
+- **Release archive**: the application archive of one version.
 - **Build origin statement**: says which repository, workflow and commit produced one archive.
 - **Inventory**: the PHP or the JavaScript packages inside the application archive, with versions and licences.
 
 ## Success Criteria *(mandatory)*
 
-- **SC-001**: Both archives of every release cut after this change verify against the repository.
+- **SC-001**: The archive of every release cut after this change verify against the repository.
 - **SC-002**: Somebody who has never verified a release does it in under two minutes from the
   documentation, with one command per archive.
 - **SC-003**: The inventories name every production PHP package and every JavaScript package compiled in.
@@ -107,7 +107,7 @@ Jim cuts a release. Either every file of it is proven and inventoried, or the ru
 
 ## Assumptions
 
-- “Release attestation” means a build origin statement over the release archives, as the Docker image
+- “Release attestation” means a build origin statement over the release archive, as the Docker image
   build already produces for its images. Making GitHub releases immutable is a separate decision.
 - Two inventory files in CycloneDX JSON, not merged: PHP by the CycloneDX Composer plugin, as the example
   does, and JavaScript by Trivy from `bun.lock`. The packages the browser receives (Alpine and its three

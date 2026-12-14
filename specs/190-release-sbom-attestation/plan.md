@@ -4,9 +4,9 @@
 
 ## Summary
 
-The `package` job of `release.yml` becomes a reusable workflow, `package.yml`, that builds the two
-archives and writes two CycloneDX inventories of the application archive: PHP with the CycloneDX
-Composer plugin, JavaScript with Trivy. `release.yml` then attests the build origin of both archives and
+The `package` job of `release.yml` becomes a reusable workflow, `package.yml`, that builds the
+archive and writes two CycloneDX inventories of the application archive: PHP with the CycloneDX
+Composer plugin, JavaScript with Trivy. `release.yml` then attests the build origin of the archive and
 binds each inventory to the application archive in one job, and verifies, signs and uploads in another.
 `static.yml` calls the same build for every pull request, so the inventory tools run before a release
 does. Decisions in [research.md](research.md), checks in [quickstart.md](quickstart.md).
@@ -35,9 +35,9 @@ does. Decisions in [research.md](research.md), checks in [quickstart.md](quickst
 
 | File | Status |
 | --- | --- |
-| `monica-vX.tar.bz2`, `monica-assets-vX.tar.bz2`, each with `.sha512`, `.asc`, `.sha512.asc` | Unchanged |
+| `monica-vX.tar.bz2`, with `.sha512`, `.asc`, `.sha512.asc` | Unchanged |
 | `monica-vX.php.cdx.json` | New: production PHP packages |
-| `monica-vX.js.cdx.json` | New: JavaScript packages compiled into the assets |
+| `monica-vX.js.cdx.json` | New: JavaScript packages compiled into the application |
 
 ## Files
 
@@ -45,7 +45,7 @@ does. Decisions in [research.md](research.md), checks in [quickstart.md](quickst
 .github/workflows/package.yml   new, workflow_call, inputs version and ref, contents: read
                                 the build steps of today's package job, minus GPG and upload
                                 + PHP inventory (R4), JavaScript inventory (R5)
-                                + one artifact holding archives, checksums and inventories
+                                + one artifact holding the archive, checksum and inventories
 .github/workflows/release.yml   package: calls package.yml with the new version and its tag
                                 attest: new, public only, id-token and attestations write (R7, R9)
                                 publish: new, contents: write; verify, count, GPG, upload --clobber (R7, R10)

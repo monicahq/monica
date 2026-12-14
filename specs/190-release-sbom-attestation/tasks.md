@@ -10,8 +10,8 @@
 
 ## Phase 2: Foundational
 
-- [X] T002 Create `.github/workflows/package.yml` on `workflow_call` with optional inputs `version` (default `0.0.0`) and `ref` (default the caller's), `permissions: contents: read`, and one job holding the two checkouts, the PHP and JS setup and the “Create package” and “Create assets” steps of the `package` job of `.github/workflows/release.yml`, unchanged in what they build (research R1)
-- [X] T003 In `.github/workflows/package.yml` replace the `package` and `assets` artifacts with one artifact `release-files` holding both archives and both `.sha512` files, with `if-no-files-found: error`
+- [X] T002 Create `.github/workflows/package.yml` on `workflow_call` with optional inputs `version` (default `0.0.0`) and `ref` (default the caller's), `permissions: contents: read`, and one job holding the two checkouts, the PHP and JS setup and the “Create package” step of the `package` job of `.github/workflows/release.yml`, unchanged in what they build (research R1)
+- [X] T003 In `.github/workflows/package.yml` replace the `package` and `assets` artifacts with one artifact `release-files` holding the archive and its `.sha512` file, with `if-no-files-found: error`
 - [X] T004 In `.github/workflows/release.yml` make `package` call `./.github/workflows/package.yml` with the new version and its tag, and add a `publish` job (`needs: [semantic, package]`, `permissions: contents: write`) that checks out the repository for `.github/actions/gpg`, downloads `release-files`, then runs today's “Import GPG key”, “Sign files” and “Publish package” steps on the downloaded files (research R1, R3, R10)
 - [X] T005 In `.github/workflows/release.yml` make `docker-workflow` need `publish`
 - [X] T006 [P] In `.github/workflows/static.yml` add a `package` job calling `./.github/workflows/package.yml` without inputs (research R2)
@@ -20,8 +20,8 @@
 
 **Independent test**: quickstart, “After the first release”, the first two commands and the altered archive.
 
-- [X] T007 [US1] In `.github/workflows/release.yml` add an `attest` job (`needs: [semantic, package]`, `if` the repository is public, `permissions: contents: read, id-token: write, attestations: write`) that downloads `release-files` and runs `actions/attest`, at the commit `docker.yml` pins, with both archives as `subject-path` (research R7, R9)
-- [X] T008 [US1] In `.github/workflows/release.yml` make `publish` need `attest` and still run when `attest` was skipped but not when it failed, and add before the GPG step a step, public only, running `gh attestation verify` on each archive against `${{ github.repository }}` (research R7, R9)
+- [X] T007 [US1] In `.github/workflows/release.yml` add an `attest` job (`needs: [semantic, package]`, `if` the repository is public, `permissions: contents: read, id-token: write, attestations: write`) that downloads `release-files` and runs `actions/attest`, at the commit `docker.yml` pins, with the archive as `subject-path` (research R7, R9)
+- [X] T008 [US1] In `.github/workflows/release.yml` make `publish` need `attest` and still run when `attest` was skipped but not when it failed, and add before the GPG step a step, public only, running `gh attestation verify` on the archive against `${{ github.repository }}` (research R7, R9)
 
 ## Phase 4: User Story 2, know what is inside a release (P2)
 
@@ -42,7 +42,7 @@
 
 ## Phase 6: Polish
 
-- [X] T016 [P] Add the section “Check a release archive” at the end of `docs/portal/en/14-run-your-own-instance/3-install.md` with the `writer` skill: that each release carries two archives and two inventories, one `gh attestation verify` command per archive, and where the inventories are (research R11, FR-010)
+- [X] T016 [P] Add the section “Check a release archive” at the end of `docs/portal/en/14-run-your-own-instance/3-install.md` with the `writer` skill: that each release carries one archive and two inventories, the `gh attestation verify` command for the archive, and where the inventories are (research R11, FR-010)
 - [X] T017 Translate that section into `docs/portal/fr_FR/14-run-your-own-instance/3-install.md` and `docs/portal/nl_NL/14-run-your-own-instance/3-install.md`, following `.claude/rules/translations.md`
 - [ ] T018 Run the `definition-of-done` skill, and state in the pull request description that the `attest` and `publish` jobs of `.github/workflows/release.yml` ship without a test, as accepted in plan.md (Constitution Check, III)
 - [ ] T019 After the first release cut with this change, run quickstart “After the first release” and “The documentation”
@@ -57,5 +57,5 @@
 
 ## Implementation strategy
 
-Phases 1 and 2 change nothing a release publishes. US1 alone is a complete increment: both archives
+Phases 1 and 2 change nothing a release publishes. US1 alone is a complete increment: the archive
 proven. US2 adds the inventories on top of it. T006 and T016 can run beside anything.

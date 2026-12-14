@@ -399,14 +399,13 @@ Trois choses méritent d’être connues sur une nouvelle instance :
 
 ## Vérifier une archive de version
 
-Chaque version publiée sur GitHub contient deux archives et deux inventaires. `monica-v1.2.3.tar.bz2` est l’application et `monica-assets-v1.2.3.tar.bz2` contient ses ressources compilées. `monica-v1.2.3.php.cdx.json` et `monica-v1.2.3.js.cdx.json` listent les paquets PHP et les paquets JavaScript intégrés à l’application, avec leurs versions et leurs licences. Les deux inventaires sont au format CycloneDX, que les outils de sécurité savent lire.
+Chaque version publiée sur GitHub contient une archive et deux inventaires. `monica-v1.2.3.tar.bz2` est l’application. `monica-v1.2.3.php.cdx.json` et `monica-v1.2.3.js.cdx.json` listent les paquets PHP et les paquets JavaScript intégrés à l’application, avec leurs versions et leurs licences. Les deux inventaires sont au format CycloneDX, que les outils de sécurité savent lire.
 
-Chaque archive est couverte par une déclaration signée par GitHub. Elle indique quel dépôt et quel workflow ont produit le fichier, ce qui permet de distinguer une version authentique d’une copie modifiée. Chaque inventaire est porté par une déclaration signée qui concerne l’archive de l’application. Vous la vérifiez avec la [CLI GitHub](https://cli.github.com). Remplacez `v1.2.3` par la version que vous avez téléchargée.
+L’archive est couverte par une déclaration signée par GitHub. Elle indique quel dépôt et quel workflow ont produit le fichier, ce qui permet de distinguer une version authentique d’une copie modifiée. Chaque inventaire est porté par une déclaration signée qui concerne l’archive de l’application. Vous la vérifiez avec la [CLI GitHub](https://cli.github.com). Remplacez `v1.2.3` par la version que vous avez téléchargée.
 
 ```bash
 gh release download v1.2.3 --repo monicahq/monica
 gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
-gh attestation verify monica-assets-v1.2.3.tar.bz2 --repo monicahq/monica
 ```
 
 Chaque commande indique que le fichier est vérifié, et échoue dans le cas contraire. Un échec signifie que le fichier n’est pas celui que la version a produit : ne l’installez pas.
