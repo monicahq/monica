@@ -9,7 +9,7 @@
 --}}
 @php
   $valueErrors = $errors->getBag('value'.$value['id']);
-  $isEditing = $value['isEditing'] || $valueErrors->has('label') || $valueErrors->has('country_code');
+  $isEditing = $value['isEditing'] || $valueErrors->has('label') || $valueErrors->has('country_code') || $valueErrors->has('currency_code');
   $rowId = 'value-'.$value['id'];
 @endphp
 
@@ -26,7 +26,7 @@
     <div class="min-w-0 flex-1">
       <x-form method="put" :action="route('settings.valueListItems.update', $value['id'])" :x-target="$target" class="flex flex-wrap items-start gap-3">
         @if ($value['holdsACountry'])
-          <x-country-picker
+          <x-code-picker
             :id="'value-'.$value['id'].'-country-code'"
             name="country_code"
             typed-name="label"
@@ -35,6 +35,23 @@
             :value="$value['writtenLabel'] === null ? ($value['countryCode'] ?? '') : 'written'"
             :hint="__('Pick a country, or type a name for a place not in the list.')"
             :error="[...$valueErrors->get('country_code'), ...$valueErrors->get('label')]"
+            class="w-full max-w-80"
+            autofocus
+          />
+        @elseif ($value['holdsACurrency'])
+          @if ($value['currencyCode'] === null)
+            <input type="hidden" name="label" value="{{ $value['writtenLabel'] }}" />
+          @endif
+
+          <x-code-picker
+            of="currencies"
+            :id="'value-'.$value['id'].'-currency-code'"
+            name="currency_code"
+            :label="__('Currency')"
+            :value="$value['currencyCode'] ?? ''"
+            :placeholder="__('Choose a currency')"
+            :hint="$value['currencyCode'] === null ? __('Pick the currency “:name” stands for, so possessions can count in it.', ['name' => $value['label']]) : null"
+            :error="[...$valueErrors->get('currency_code'), ...$valueErrors->get('label')]"
             class="w-full max-w-80"
             autofocus
           />

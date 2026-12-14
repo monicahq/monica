@@ -13,7 +13,6 @@ use App\Actions\AttachPossessionTransactionDocument;
 use App\Actions\CreatePossessionTransaction;
 use App\Actions\DestroyPossessionTransaction;
 use App\Actions\UpdatePossessionTransaction;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Exceptions\NotEnoughStorageLeft;
 use App\Helpers\FlagState;
@@ -59,7 +58,7 @@ class PossessionTransactionController extends Controller
             fees: isset($validated['fees']) ? (string) $validated['fees'] : null,
             shipping: isset($validated['shipping']) ? (string) $validated['shipping'] : null,
             enteredTotal: isset($validated['entered_total']) ? (string) $validated['entered_total'] : null,
-            currency: CurrencyEnum::tryFrom($validated['currency'] ?? ''),
+            currency: $validated['currency'] ?? null,
             reference: $validated['reference'] ?? null,
             sourceUrl: $validated['source_url'] ?? null,
             note: $validated['note'] ?? null,
@@ -117,7 +116,7 @@ class PossessionTransactionController extends Controller
             fees: isset($validated['fees']) ? (string) $validated['fees'] : null,
             shipping: isset($validated['shipping']) ? (string) $validated['shipping'] : null,
             enteredTotal: isset($validated['entered_total']) ? (string) $validated['entered_total'] : null,
-            currency: CurrencyEnum::tryFrom($validated['currency'] ?? ''),
+            currency: $validated['currency'] ?? null,
             reference: $validated['reference'] ?? null,
             sourceUrl: $validated['source_url'] ?? null,
             note: $validated['note'] ?? null,
@@ -155,7 +154,7 @@ class PossessionTransactionController extends Controller
             'fees' => ['nullable', 'numeric', 'min:0'],
             'shipping' => ['nullable', 'numeric', 'min:0'],
             'entered_total' => ['nullable', 'numeric', 'min:0'],
-            'currency' => ['nullable', Rule::enum(CurrencyEnum::class)],
+            'currency' => ['nullable', 'string', 'size:3'],
             'reference' => ['nullable', 'string', 'max:255'],
             'source_url' => ['nullable', 'url', 'max:2048'],
             'note' => ['nullable', 'string', 'max:5000'],

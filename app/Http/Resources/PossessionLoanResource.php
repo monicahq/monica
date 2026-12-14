@@ -41,7 +41,7 @@ class PossessionLoanResource extends JsonResource
                 'condition_out_id' => $this->conditionOut?->uuid,
                 'condition_back_id' => $this->conditionBack?->uuid,
                 'deposit_amount' => $this->deposit_amount,
-                'deposit_currency' => $this->deposit_currency?->value,
+                'deposit_currency' => $this->deposit_currency,
                 'purpose' => $this->purpose,
                 'is_in_provenance' => $this->is_in_provenance,
                 'created_at' => $this->created_at->timestamp,

@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreatePossession;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionFieldKindEnum;
 use App\Enums\PossessionStatusEnum;
 use App\Enums\UserActionEnum;
@@ -198,6 +197,7 @@ class CreatePossessionTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
         $possession = new CreatePossession(
@@ -206,7 +206,7 @@ class CreatePossessionTest extends TestCase
             possessionType: PossessionType::factory()->create(['account_id' => $user->account_id]),
             name: 'Porcelain cat',
             declaredValue: '120.5',
-            declaredValueCurrency: CurrencyEnum::UsDollar,
+            declaredValueCurrency: 'usd',
         )->execute();
 
         $this->assertDatabaseHas('possessions', [
@@ -223,13 +223,14 @@ class CreatePossessionTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
 
         $possession = new CreatePossession(
             user: $user,
             vault: Vault::factory()->create(['account_id' => $user->account_id]),
             possessionType: PossessionType::factory()->create(['account_id' => $user->account_id]),
             name: 'Chrysler Sebring',
-            declaredValueCurrency: CurrencyEnum::UsDollar,
+            declaredValueCurrency: 'usd',
         )->execute();
 
         $this->assertDatabaseHas('possessions', [
@@ -243,11 +244,12 @@ class CreatePossessionTest extends TestCase
     public function it_refuses_a_negative_value_and_a_value_without_currency(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $type = PossessionType::factory()->create(['account_id' => $user->account_id]);
 
         $cases = [
-            'declared_value' => ['declaredValue' => '-1', 'declaredValueCurrency' => CurrencyEnum::Euro],
+            'declared_value' => ['declaredValue' => '-1', 'declaredValueCurrency' => 'eur'],
             'declared_value_currency' => ['declaredValue' => '10'],
         ];
 
@@ -348,5 +350,29 @@ class CreatePossessionTest extends TestCase
             name: 'Chili pot',
             tagNames: [str_repeat('a', 51)],
         )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $car = PossessionType::factory()->create(['account_id' => $user->account_id]);
+
+        try {
+            new CreatePossession(
+                user: $user,
+                vault: $vault,
+                possessionType: $car,
+                name: 'Chrysler Sebring',
+                declaredValue: '1000',
+                declaredValueCurrency: 'idr',
+            )->execute();
+
+            $this->fail('A currency the account does not offer was taken.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('declared_value_currency', $e->errors());
+        }
     }
 }

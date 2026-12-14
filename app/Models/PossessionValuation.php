@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionValuationConfidenceEnum;
 use App\Enums\PossessionValuationTypeEnum;
 use App\Models\Concerns\HasUuids;
@@ -50,7 +49,7 @@ use Override;
  * @property CarbonImmutable $valued_on
  * @property PossessionValuationConfidenceEnum $confidence
  * @property string $amount
- * @property CurrencyEnum $currency
+ * @property string $currency
  * @property string|null $valuer
  * @property string|null $method
  * @property string|null $reference_number
@@ -98,7 +97,6 @@ class PossessionValuation extends Model
             'valued_on' => 'immutable_date',
             'confidence' => PossessionValuationConfidenceEnum::class,
             'amount' => 'decimal:2',
-            'currency' => CurrencyEnum::class,
         ];
     }
 

@@ -12,7 +12,6 @@ namespace App\Http\Controllers\App\Vaults;
 use App\Actions\CreatePossessionMaintenanceRecord;
 use App\Actions\DestroyPossessionMaintenanceRecord;
 use App\Actions\UpdatePossessionMaintenanceRecord;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Models\Possession;
@@ -50,7 +49,7 @@ class PossessionMaintenanceRecordController extends Controller
             performedOn: CarbonImmutable::parse($validated['performed_on']),
             performedBy: $validated['performed_by'] ?? null,
             cost: isset($validated['cost']) ? (string) $validated['cost'] : null,
-            currency: isset($validated['currency']) ? CurrencyEnum::from($validated['currency']) : null,
+            currency: $validated['currency'] ?? null,
             conditionBefore: $this->condition($validated['condition_before'] ?? null),
             conditionAfter: $this->condition($validated['condition_after'] ?? null),
             nextDueOn: isset($validated['next_due_on']) ? CarbonImmutable::parse($validated['next_due_on']) : null,
@@ -89,7 +88,7 @@ class PossessionMaintenanceRecordController extends Controller
             performedOn: CarbonImmutable::parse($validated['performed_on']),
             performedBy: $validated['performed_by'] ?? null,
             cost: isset($validated['cost']) ? (string) $validated['cost'] : null,
-            currency: isset($validated['currency']) ? CurrencyEnum::from($validated['currency']) : null,
+            currency: $validated['currency'] ?? null,
             conditionBefore: $this->condition($validated['condition_before'] ?? null),
             conditionAfter: $this->condition($validated['condition_after'] ?? null),
             nextDueOn: isset($validated['next_due_on']) ? CarbonImmutable::parse($validated['next_due_on']) : null,
@@ -133,7 +132,7 @@ class PossessionMaintenanceRecordController extends Controller
             'performed_by' => ['nullable', 'string', 'max:255'],
             'performed_on' => ['required', 'date'],
             'cost' => ['nullable', 'numeric', 'min:0'],
-            'currency' => ['nullable', Rule::enum(CurrencyEnum::class)],
+            'currency' => ['nullable', 'string', 'size:3'],
             'condition_before' => ['nullable', 'uuid'],
             'condition_after' => ['nullable', 'uuid'],
             'next_due_on' => ['nullable', 'date'],

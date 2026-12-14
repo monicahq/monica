@@ -47,6 +47,7 @@ class PossessionValuationControllerTest extends TestCase
         Storage::fake('local');
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
 
@@ -106,6 +107,25 @@ class PossessionValuationControllerTest extends TestCase
             ->assertSessionHas('status');
 
         $this->assertModelMissing($valuation);
+    }
+
+    #[Test]
+    public function it_shows_a_currency_the_account_does_not_offer_refused_beside_the_field(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
+
+        $this->actingAs($user)->post(route('possessions.valuations.create', [$vault, $dundie]), [
+            'type' => 'own_estimate',
+            'confidence' => 'unknown',
+            'valued_on' => '2026-03-14',
+            'amount' => '9750000',
+            'currency' => 'idr',
+        ])->assertSessionHasErrors(['currency' => 'Pick one of the currencies of your Currencies list.']);
+
+        $this->assertDatabaseCount('possession_valuations', 0);
     }
 
     #[Test]

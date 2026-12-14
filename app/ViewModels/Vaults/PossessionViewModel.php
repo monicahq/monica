@@ -221,8 +221,8 @@ class PossessionViewModel
         $formatter = new PossessionValueFormatter($this->user);
 
         return ['source' => $source, 'change' => match (bccomp($difference, '0', 2)) {
-            1 => __('Up :amount from the previous estimate', ['amount' => $formatter->formatExact($difference, $current->currency->value)]),
-            -1 => __('Down :amount from the previous estimate', ['amount' => $formatter->formatExact(mb_ltrim($difference, '-'), $current->currency->value)]),
+            1 => __('Up :amount from the previous estimate', ['amount' => $formatter->formatExact($difference, $current->currency)]),
+            -1 => __('Down :amount from the previous estimate', ['amount' => $formatter->formatExact(mb_ltrim($difference, '-'), $current->currency)]),
             default => __('Unchanged from the previous estimate'),
         }];
     }
@@ -260,7 +260,7 @@ class PossessionViewModel
         if ($insurance instanceof PossessionInsuranceRecord) {
             $facts[] = ['label' => __('Insured'), 'value' => __(':insurer, :value', [
                 'insurer' => $insurance->insurer,
-                'value' => new PossessionValueFormatter($this->user)->formatExact($insurance->insured_value, $insurance->currency->value),
+                'value' => new PossessionValueFormatter($this->user)->formatExact($insurance->insured_value, $insurance->currency),
             ])];
         }
 

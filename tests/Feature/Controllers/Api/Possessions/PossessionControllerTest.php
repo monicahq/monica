@@ -442,6 +442,7 @@ class PossessionControllerTest extends TestCase
     private function scranton(): array
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
 
         return [$user, Vault::factory()->create(['account_id' => $user->account_id])];
     }

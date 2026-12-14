@@ -49,8 +49,8 @@ class ValueListControllerTest extends TestCase
             'attributes' => [
                 'name' => 'Departments',
                 'items' => [
-                    ['id' => $departments->items()->where('label', 'Sales')->value('id'), 'label' => 'Sales', 'country_code' => null, 'is_active' => true, 'position' => 1],
-                    ['id' => $departments->items()->where('label', 'Accounting')->value('id'), 'label' => 'Accounting', 'country_code' => null, 'is_active' => true, 'position' => 2],
+                    ['id' => $departments->items()->where('label', 'Sales')->value('id'), 'label' => 'Sales', 'country_code' => null, 'currency_code' => null, 'is_active' => true, 'position' => 1],
+                    ['id' => $departments->items()->where('label', 'Accounting')->value('id'), 'label' => 'Accounting', 'country_code' => null, 'currency_code' => null, 'is_active' => true, 'position' => 2],
                 ],
             ],
         ]);

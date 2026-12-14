@@ -22,7 +22,7 @@ class ValueListsViewModel
     ) {}
 
     /**
-     * @return array<int, array{id: int, name: string, description: ?string, allowsUserValues: bool, addValueReason: ?string, canBeDeleted: bool, deleteReason: ?string, countLabel: string, values: array<int, array{id: int, label: string, isActive: bool, canBeDeleted: bool, usageLabel: string, isEditing: bool, editUrl: string, holdsACountry: bool, countryCode: ?string, writtenLabel: ?string}>, holdsCountries: bool}>
+     * @return array<int, array{id: int, name: string, description: ?string, allowsUserValues: bool, addValueReason: ?string, canBeDeleted: bool, deleteReason: ?string, countLabel: string, values: array<int, array{id: int, label: string, isActive: bool, canBeDeleted: bool, usageLabel: string, isEditing: bool, editUrl: string, holdsACountry: bool, countryCode: ?string, holdsACurrency: bool, currencyCode: ?string, writtenLabel: ?string}>, holdsCountries: bool, holdsCurrencies: bool}>
      */
     public function lists(): array
     {
@@ -42,6 +42,7 @@ class ValueListsViewModel
                 'deleteReason' => $this->reason('delete', $list),
                 'countLabel' => $this->countLabel($list->items->count()),
                 'holdsCountries' => $list->key === ValueListEnum::Countries->value,
+                'holdsCurrencies' => $list->key === ValueListEnum::Currencies->value,
                 'values' => $list->items
                     ->map(fn (ValueListItem $item): array => [
                         'id' => $item->id,
@@ -53,6 +54,8 @@ class ValueListsViewModel
                         'editUrl' => route('settings.valueListItems.edit', $item->id),
                         'holdsACountry' => $list->key === ValueListEnum::Countries->value,
                         'countryCode' => $list->key === ValueListEnum::Countries->value ? $item->countryCode() : null,
+                        'holdsACurrency' => $list->key === ValueListEnum::Currencies->value,
+                        'currencyCode' => $list->key === ValueListEnum::Currencies->value ? $item->currencyCode() : null,
                         'writtenLabel' => $item->getRawOriginal('label'),
                     ])
                     ->all(),

@@ -28,6 +28,7 @@ class ValueListItemResource extends JsonResource
             'attributes' => [
                 'label' => $this->label,
                 'country_code' => $this->valueList->key === ValueListEnum::Countries->value ? $this->countryCode() : null,
+                'currency_code' => $this->valueList->key === ValueListEnum::Currencies->value ? $this->currencyCode() : null,
                 'is_active' => $this->is_active,
                 'position' => $this->position,
             ],

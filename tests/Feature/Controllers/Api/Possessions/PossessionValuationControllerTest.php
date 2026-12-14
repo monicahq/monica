@@ -71,6 +71,23 @@ class PossessionValuationControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        [$user, $vault, $dundie] = $this->scranton();
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->slug}/possessions/{$dundie->uuid}/valuations", [
+            'type' => 'appraisal',
+            'valued_on' => '2026-03-14',
+            'amount' => 9750000,
+            'currency' => 'IDR',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['currency' => 'Pick one of the currencies of your Currencies list.']);
+    }
+
+    #[Test]
     public function it_refuses_a_valuation_without_its_required_fields(): void
     {
         [$user, $vault, $dundie] = $this->scranton();
@@ -147,6 +164,7 @@ class PossessionValuationControllerTest extends TestCase
     private function scranton(): array
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
         return [$user, $vault, Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Dundie award'])];

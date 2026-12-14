@@ -126,6 +126,28 @@ class ValueListItemControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_adds_a_currency_picked_from_the_list_and_refuses_a_typed_name_on_the_form(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+
+        $this->actingAs($user)->get(route('settings.valueLists.index'))
+            ->assertOk()
+            ->assertSee('id="list-'.$list->id.'-currency-code"', escape: false)
+            ->assertSee('Why pick a currency rather than type a name?');
+
+        $this->actingAs($user)->post(route('settings.valueListItems.create', $list->id), ['currency_code' => 'idr'])
+            ->assertRedirect(route('settings.valueLists.index'));
+
+        $this->assertDatabaseHas('value_list_items', ['value_list_id' => $list->id, 'label' => null, 'currency_code' => 'IDR']);
+
+        $this->actingAs($user)->post(route('settings.valueListItems.create', $list->id), ['label' => 'Schrute bucks'])
+            ->assertSessionHasErrors(['currency_code' => 'Pick a currency from the list.'], errorBag: "newValue{$list->id}");
+    }
+
+    #[Test]
     public function it_opens_the_form_renaming_one_value(): void
     {
         $user = User::factory()->create();

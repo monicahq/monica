@@ -1,4 +1,4 @@
-{{-- A field that picks a currency from a list of flags and codes, the chosen one ticked. --}}
+{{-- A field picking one of the account's currencies from flags and codes, the chosen one ticked. --}}
 {{--
   SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
@@ -8,7 +8,8 @@
   @var string|null $name
   @var string|null $label
   @var bool $optional
-  @var \App\Enums\CurrencyEnum|null $value
+  @var array<int, array{value: string, code: string, name: string, flag: string|null}> $options
+  @var string|null $value
   @var string|array<int, string>|null $error
 --}}
 @props([
@@ -16,26 +17,40 @@
   'name' => null,
   'label' => null,
   'optional' => false,
+  'options' => [],
   'value' => null,
   'error' => null,
 ])
 
 @php
-  $currencies = \App\Enums\CurrencyEnum::cases();
   $flag = 'inline-block h-3.5 w-5 shrink-0 rounded-sm bg-cover inset-ring inset-ring-hairline-strong';
   $errorId = $error ? $id.'-error' : null;
-  $options = collect($currencies)->map(fn ($currency) => [
-    'value' => $currency->value,
-    'code' => $currency->code(),
-    'flag' => $currency->flag(),
-  ])->all();
+  $chosen = collect($options)->firstWhere('value', mb_strtolower((string) $value));
+  $value = $chosen['value'] ?? null;
 @endphp
+
+@if ($options === [])
+  <div {{ $attributes->class(['flex flex-col gap-1.5']) }}>
+    @if ($label)
+      <x-label :for="$id" :value="$label" :optional="$optional" id="{{ $id }}-label" />
+    @endif
+
+    <input type="hidden" name="{{ $name ?? $id }}" value="" />
+
+    <p id="{{ $id }}" class="text-sm text-pretty text-muted">
+      {{ __('Your Currencies list holds no currency in use.') }}
+      <a href="{{ route('settings.valueLists.index') }}" class="focus-ring rounded-sm text-ink underline underline-offset-2">{{ __('Add one to your value lists') }}</a>
+    </p>
+
+    <x-error :id="$errorId" :messages="$error" />
+  </div>
+@else
 
 <div
   x-data="{
     open: false,
     options: @js($options),
-    value: @js($value?->value),
+    value: @js($value),
     active: 0,
     get chosen() { return this.options.find((option) => option.value === this.value) ?? null },
     show() {
@@ -64,7 +79,7 @@
     <x-label :for="$id" :value="$label" :optional="$optional" id="{{ $id }}-label" />
   @endif
 
-  <input type="hidden" name="{{ $name ?? $id }}" :value="value ?? ''" value="{{ $value?->value }}" />
+  <input type="hidden" name="{{ $name ?? $id }}" :value="value ?? ''" value="{{ $value }}" />
 
   <div class="relative">
     <button
@@ -84,12 +99,12 @@
     >
       <template x-if="chosen">
         <span class="flex items-center gap-2.5">
-          <span class="{{ $flag }}" :style="`background: ${chosen.flag}`" aria-hidden="true"></span>
+          <span class="{{ $flag }}" :class="chosen.flag ? '' : 'bg-hover'" :style="chosen.flag ? `background: ${chosen.flag}` : ''" aria-hidden="true"></span>
           <span x-text="chosen.code"></span>
         </span>
       </template>
       <span x-show="! chosen" class="text-placeholder">{{ __('Choose a currency') }}</span>
-      <noscript>{{ $value?->code() }}</noscript>
+      <noscript>{{ $chosen['code'] ?? '' }}</noscript>
 
       <x-icon
         name="chevron-down"
@@ -120,22 +135,26 @@
       @keydown.tab="hide(false)"
       class="absolute top-full start-0 z-20 mt-1.5 max-h-72 w-full min-w-44 overflow-y-auto overscroll-contain rounded-lg border border-hairline bg-canvas p-1 shadow-pop focus:outline-none"
     >
-      @foreach ($currencies as $index => $currency)
+      @foreach ($options as $index => $option)
         <li
           id="{{ $id }}-option-{{ $index }}"
           role="option"
-          aria-label="{{ __($currency->label()) }}"
-          :aria-selected="value === '{{ $currency->value }}' ? 'true' : 'false'"
-          aria-selected="{{ $value === $currency ? 'true' : 'false' }}"
+          aria-label="{{ $option['name'] }}"
+          :aria-selected="value === '{{ $option['value'] }}' ? 'true' : 'false'"
+          aria-selected="{{ $value === $option['value'] ? 'true' : 'false' }}"
           @mousemove="active = {{ $index }}"
           :class="active === {{ $index }} ? 'bg-hover' : ''"
           class="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-ink"
         >
-          <span class="flex w-3.5 items-center justify-center" :class="value === '{{ $currency->value }}' ? '' : 'opacity-0'" aria-hidden="true">
+          <span class="flex w-3.5 items-center justify-center" :class="value === '{{ $option['value'] }}' ? '' : 'opacity-0'" aria-hidden="true">
             <x-icon name="check" :size="13" :stroke-width="1.9" />
           </span>
-          <span class="{{ $flag }}" style="background: {{ $currency->flag() }};" aria-hidden="true"></span>
-          <span aria-hidden="true">{{ $currency->code() }}</span>
+          @if ($option['flag'] === null)
+            <span class="{{ $flag }} bg-hover" aria-hidden="true"></span>
+          @else
+            <span class="{{ $flag }}" style="background: {{ $option['flag'] }};" aria-hidden="true"></span>
+          @endif
+          <span aria-hidden="true">{{ $option['code'] }}</span>
         </li>
       @endforeach
     </ul>
@@ -143,3 +162,4 @@
 
   <x-error :id="$errorId" :messages="$error" />
 </div>
+@endif

@@ -9,30 +9,36 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Views\Components;
 
-use App\Enums\CurrencyEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class CurrencyPickerTest extends TestCase
 {
+    private const array OPTIONS = [
+        ['value' => 'usd', 'code' => 'USD', 'name' => 'US dollar', 'flag' => 'us'],
+        ['value' => 'chf', 'code' => 'CHF', 'name' => 'Swiss franc', 'flag' => 'ch'],
+        ['value' => 'idr', 'code' => 'IDR', 'name' => 'Indonesian Rupiah (IDR)', 'flag' => null],
+    ];
+
     #[Test]
-    public function it_offers_every_currency_as_an_option_named_in_full(): void
+    public function it_offers_every_currency_it_is_given_as_an_option_named_in_full(): void
     {
-        $rendered = $this->blade('<x-currency-picker id="currency" label="Currency" />');
+        $rendered = $this->blade('<x-currency-picker id="currency" label="Currency" :options="$options" />', ['options' => self::OPTIONS]);
 
         $rendered->assertSee('role="listbox"', escape: false);
         $rendered->assertSee('aria-haspopup="listbox"', escape: false);
         $rendered->assertSee('aria-expanded="false"', escape: false);
         $rendered->assertSee('aria-labelledby="currency-label currency"', escape: false);
-        $this->assertSame(count(CurrencyEnum::cases()), mb_substr_count((string) $rendered, 'role="option"'));
+        $rendered->assertSee('Indonesian Rupiah (IDR)');
+        $this->assertSame(3, mb_substr_count((string) $rendered, 'role="option"'));
     }
 
     #[Test]
     public function it_marks_the_chosen_currency_and_submits_it(): void
     {
         $rendered = $this->blade(
-            '<x-currency-picker id="tx-currency" name="currency" label="Currency" :value="$value" />',
-            ['value' => CurrencyEnum::SwissFranc],
+            '<x-currency-picker id="tx-currency" name="currency" label="Currency" :options="$options" :value="$value" />',
+            ['options' => self::OPTIONS, 'value' => 'chf'],
         );
 
         $rendered->assertSee('name="currency"', escape: false);
@@ -43,9 +49,23 @@ class CurrencyPickerTest extends TestCase
     #[Test]
     public function it_points_the_control_at_its_error_without_a_state_its_role_does_not_carry(): void
     {
-        $this->blade('<x-currency-picker id="currency" label="Currency" error="Choose the currency of these amounts." />')
+        $this->blade(
+            '<x-currency-picker id="currency" label="Currency" :options="$options" error="Choose the currency of these amounts." />',
+            ['options' => self::OPTIONS],
+        )
             ->assertSee('aria-describedby="currency-error"', escape: false)
             ->assertSee('Choose the currency of these amounts.')
             ->assertDontSee('aria-invalid', escape: false);
+    }
+
+    #[Test]
+    public function it_sends_somebody_with_no_currency_in_use_to_their_value_lists(): void
+    {
+        $rendered = $this->blade('<x-currency-picker id="currency" name="currency" label="Currency" :options="[]" />');
+
+        $rendered->assertSee('Your Currencies list holds no currency in use.');
+        $rendered->assertSee(route('settings.valueLists.index'), escape: false);
+        $rendered->assertSee('name="currency" value=""', escape: false);
+        $rendered->assertDontSee('role="listbox"', escape: false);
     }
 }

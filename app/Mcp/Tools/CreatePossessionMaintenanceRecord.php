@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Mcp\Tools;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -55,7 +54,7 @@ class CreatePossessionMaintenanceRecord extends Tool
             'performed_by' => $schema->string()->description('Who did the job, a person or a workshop, as text.'),
             'performed_on' => $schema->string()->description('The day the job was done, as YYYY-MM-DD, not after today.')->required(),
             'cost' => $schema->number()->description('What the job cost, 0 or more. Needs a currency.'),
-            'currency' => $schema->string()->enum(array_column(CurrencyEnum::cases(), 'value'))->description('The currency of the cost.'),
+            'currency' => $schema->string()->description('The currency of the cost: a code from list-currencies, one of the account\'s currencies.'),
             'condition_before_id' => $schema->string()->description('The id of the condition the possession was in before the job, as list-possession-conditions gives it.'),
             'condition_after_id' => $schema->string()->description('The id of the condition the possession was in after the job, as list-possession-conditions gives it.'),
             'next_due_on' => $schema->string()->description('The day the job should be done again, as YYYY-MM-DD, not before the job.'),

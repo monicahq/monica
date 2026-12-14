@@ -12,6 +12,7 @@ namespace App\Actions;
 use App\Enums\UserActionEnum;
 use App\Enums\ValueListEnum;
 use App\Helpers\CountryCodes;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
 use App\Models\User;
@@ -36,6 +37,7 @@ class CreateValueListItem
         private ?string $colour = null,
         private ?string $icon = null,
         private ?string $countryCode = null,
+        private ?string $currencyCode = null,
     ) {}
 
     public function execute(): ValueListItem
@@ -55,6 +57,7 @@ class CreateValueListItem
         $this->colour = mb_strtolower(TextSanitizer::nullablePlainText($this->colour) ?? '') ?: null;
         $this->icon = TextSanitizer::nullablePlainText($this->icon);
         $this->countryCode = mb_strtoupper(TextSanitizer::nullablePlainText($this->countryCode) ?? '') ?: null;
+        $this->currencyCode = mb_strtoupper(TextSanitizer::nullablePlainText($this->currencyCode) ?? '') ?: null;
     }
 
     private function validate(): void
@@ -65,11 +68,13 @@ class CreateValueListItem
 
         $this->user->authorize('addItem', $this->valueList);
 
+        $this->validateCurrency();
+
         if ($this->countryCode !== null && $this->valueList->key !== ValueListEnum::Countries->value) {
             throw new InvalidArgumentException('Only a country carries a country code.');
         }
 
-        if ($this->label === null && $this->countryCode === null) {
+        if ($this->label === null && $this->countryCode === null && $this->currencyCode === null) {
             throw new InvalidArgumentException('A value needs a label, or a country picked from the list.');
         }
 
@@ -99,6 +104,48 @@ class CreateValueListItem
         }
     }
 
+    private function validateCurrency(): void
+    {
+        $holdsCurrencies = $this->valueList->key === ValueListEnum::Currencies->value;
+
+        if ($this->currencyCode !== null && ! $holdsCurrencies) {
+            throw new InvalidArgumentException('Only a currency carries a currency code.');
+        }
+
+        if (! $holdsCurrencies) {
+            return;
+        }
+
+        if ($this->currencyCode === null) {
+            $this->refuseAValueWithoutACurrency();
+
+            return;
+        }
+
+        if (! in_array($this->currencyCode, CurrencyCodes::known(), true)) {
+            throw new InvalidArgumentException("{$this->currencyCode} is not a currency code.");
+        }
+
+        $isAlreadyOnTheList = ValueListItem::query()
+            ->where('value_list_id', $this->valueList->id)
+            ->where('is_active', true)
+            ->get()
+            ->contains(fn (ValueListItem $item): bool => $item->currencyCode() === $this->currencyCode);
+
+        if ($isAlreadyOnTheList) {
+            throw ValidationException::withMessages([
+                'currency_code' => __('This currency is already on the list.'),
+            ]);
+        }
+    }
+
+    private function refuseAValueWithoutACurrency(): void
+    {
+        throw ValidationException::withMessages([
+            'currency_code' => __('Pick a currency from the list.'),
+        ]);
+    }
+
     private function create(): void
     {
         $positions = ValueListItem::query()
@@ -109,6 +156,7 @@ class CreateValueListItem
             'account_id' => $this->user->account_id,
             'key' => null,
             'country_code' => $this->countryCode,
+            'currency_code' => $this->currencyCode,
             'label' => $this->label,
             'label_translation_key' => null,
             'description' => $this->description,

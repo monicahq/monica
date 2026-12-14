@@ -1,10 +1,11 @@
-{{-- A field picking a country: the favourites first, then every country, filtered as you type. --}}
+{{-- A field picking a country or a currency: favourites first, then every one, filtered as you type. --}}
 {{--
   SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
   @var string $id
+  @var string $of
   @var string $name
   @var string $label
   @var array<int, array{value: string, label: string, submits?: string, typed?: string}> $extras
@@ -19,6 +20,7 @@
 --}}
 @props([
   'id',
+  'of' => 'countries',
   'name',
   'label',
   'extras' => [],
@@ -33,27 +35,42 @@
 ])
 
 @php
-  $countries = collect(\App\Helpers\CountryCodes::all(app()->getLocale()))
-      ->map(fn (string $country, string $code): array => ['value' => $code, 'label' => $country])
+  $codes = match ($of) {
+      'currencies' => \App\Helpers\CurrencyCodes::all(app()->getLocale()),
+      default => \App\Helpers\CountryCodes::all(app()->getLocale()),
+  };
+  $options = collect($codes)
+      ->map(fn (string $name, string $code): array => ['value' => $code, 'label' => $name])
       ->values()
       ->all();
   $errorId = $error ? $id.'-error' : null;
   $describedBy = collect([$hint !== null ? $id.'-hint' : null, $errorId])->filter()->implode(' ');
-  $labels = [
-      'favourites' => __('Favourites'),
-      'all' => __('All countries'),
-      'noMatch' => __('No country matches'),
-      'count' => __('Number of matching countries: :number'),
-      'add' => __('Add “:name”'),
-  ];
+  $labels = match ($of) {
+      'currencies' => [
+          'favourites' => __('Favourites'),
+          'all' => __('All currencies'),
+          'noMatch' => __('No currency matches'),
+          'count' => __('Number of matching currencies: :number'),
+          'add' => __('Add “:name”'),
+          'search' => __('Search the currencies'),
+      ],
+      default => [
+          'favourites' => __('Favourites'),
+          'all' => __('All countries'),
+          'noMatch' => __('No country matches'),
+          'count' => __('Number of matching countries: :number'),
+          'add' => __('Add “:name”'),
+          'search' => __('Search the countries'),
+      ],
+  };
 @endphp
 
 <div
-  x-data="countryPicker({
+  x-data="codePicker({
     id: @js($id),
     extras: @js($extras),
     favourites: @js($favourites),
-    countries: @js($countries),
+    options: @js($options),
     labels: @js($labels),
     value: @js((string) $value),
     acceptsATypedName: @js($typedName !== null),
@@ -92,8 +109,8 @@
       @endif
 
       <optgroup label="{{ $labels['all'] }}">
-        @foreach ($countries as $country)
-          <option value="{{ $country['value'] }}" @selected($country['value'] === (string) $value)>{{ $country['label'] }}</option>
+        @foreach ($options as $option)
+          <option value="{{ $option['value'] }}" @selected($option['value'] === (string) $value)>{{ $option['label'] }}</option>
         @endforeach
       </optgroup>
     </select>
@@ -104,7 +121,7 @@
   </noscript>
 
   <div x-cloak>
-    <x-searchable-list :id="$id" :label-id="$id.'-label'" :search-label="__('Search the countries')" :invalid="$errorId !== null" :described-by="$describedBy">
+    <x-searchable-list :id="$id" :label-id="$id.'-label'" :search-label="$labels['search']" :invalid="$errorId !== null" :described-by="$describedBy">
       <x-slot:trigger :x-autofocus="$autofocus" class="focus-ring-field relative flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md border border-hairline-strong bg-input pe-8.5 ps-3 text-start text-[16px] text-ink transition duration-(--duration-fast) ease-out hover:border-muted-soft data-invalid:border-error data-invalid:ring-[3px] data-invalid:ring-error/20 sm:text-base">
         <span class="truncate" :class="chosenLabel === '' && 'text-muted'" x-text="chosenLabel === '' ? @js($placeholder ?? '') : chosenLabel"></span>
 

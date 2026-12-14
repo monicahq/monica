@@ -16,6 +16,7 @@ use App\Models\Possession;
 use App\Models\PossessionInsuranceRecord;
 use App\Models\PossessionValuation;
 use App\Models\User;
+use App\Models\ValueListItem;
 use App\Models\Vault;
 use App\ViewModels\Vaults\PossessionValuationViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -158,11 +159,24 @@ class PossessionValuationViewModelTest extends TestCase
     {
         [$user, $dundie] = $this->dundie();
 
-        $this->assertSame('usd', new PossessionValuationViewModel(user: $user, possession: $dundie)->preselectedCurrency()?->value);
+        $this->assertSame('usd', new PossessionValuationViewModel(user: $user, possession: $dundie)->preselectedCurrency());
 
         PossessionValuation::factory()->create(['possession_id' => $dundie->id, 'currency' => 'gbp']);
 
-        $this->assertSame('gbp', new PossessionValuationViewModel(user: $user, possession: $dundie->fresh())->preselectedCurrency()?->value);
+        $this->assertSame('gbp', new PossessionValuationViewModel(user: $user, possession: $dundie->fresh())->preselectedCurrency());
+    }
+
+    #[Test]
+    public function a_new_valuation_leaves_out_a_currency_the_account_stopped_offering(): void
+    {
+        [$user, $dundie] = $this->dundie();
+        $this->offerSuppliedCurrencies($user);
+        ValueListItem::query()->where('account_id', $user->account_id)->where('key', 'gbp')->update(['is_active' => false]);
+
+        $offered = array_column(new PossessionValuationViewModel(user: $user, possession: $dundie)->currencies(), 'value');
+
+        $this->assertContains('usd', $offered);
+        $this->assertNotContains('gbp', $offered);
     }
 
     /** @return array{0: User, 1: Possession} */

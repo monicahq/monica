@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Helpers;
 
-use App\Enums\CurrencyEnum;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -21,7 +20,7 @@ class PossessionDeclaredValue
     public const string MAX_DECLARED_VALUE = '9999999999.99';
 
     /** @return array{declared_value: ?string, declared_value_currency: ?string} */
-    public static function from(?string $declaredValue, ?CurrencyEnum $declaredValueCurrency): array
+    public static function from(?string $declaredValue, ?string $declaredValueCurrency): array
     {
         $declaredValue = $declaredValue === null || mb_trim($declaredValue) === '' ? null : mb_trim($declaredValue);
 
@@ -35,7 +34,7 @@ class PossessionDeclaredValue
 
         return [
             'declared_value' => $declaredValue === null ? null : number_format((float) $declaredValue, 2, '.', ''),
-            'declared_value_currency' => $declaredValue === null ? null : $declaredValueCurrency?->value,
+            'declared_value_currency' => $declaredValue === null ? null : $declaredValueCurrency,
         ];
     }
 }
