@@ -1,7 +1,7 @@
 ---
 id: customise.possession-loans
 title: සන්තකයක් කා සතුදැයි සටහන් කරන්න
-description: යමෙකුට ණයට දුන් හෝ ඔහුගෙන් ණයට ගත් සන්තකයක් සටහන් කර, එය දැන් කා සතුදැයි බලා, එය ආපසු දුන් ලෙස සලකුණු කරන්න.
+description: යමෙකුට ණයට දුන් හෝ යමෙකුගෙන් ණයට ගත් සන්තකයක් සටහන් කර, එය දැන් කා සතුදැයි බලා, එය ආපසු දුන් ලෙස සලකුණු කරන්න.
 slug: santhakayak-ka-sathudayi-satahan-karanna
 section: achchu-saha-abhiruchikaranaya
 last_updated: 2026-11-20
