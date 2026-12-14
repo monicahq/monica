@@ -78,7 +78,9 @@ const passkey = (config) => {
 
             try {
                 const passkeys = await this.passkeys();
-                const { redirect } = await passkeys.verify({ remember: true });
+                // The box lives in the password form above, which this button sits outside of.
+                const remember = document.getElementById('remember')?.checked ?? false;
+                const { redirect } = await passkeys.verify({ remember });
 
                 window.location = redirect ?? config.redirectUrl;
             } catch (error) {
