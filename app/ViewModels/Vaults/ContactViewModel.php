@@ -842,10 +842,9 @@ class ContactViewModel
     }
 
     /**
-     * Last seen: when the user last met this person in person, worded no more precisely than it is
-     * known, and linked to the life event it comes from.
+     * Last seen: when the user last met this person in person, worded no more precisely than it is known.
      *
-     * @return array{icon: string, label: string, value: string, reminder: null, joinsPrevious: true, url?: string}
+     * @return array{icon: string, label: string, value: string, reminder: null, joinsPrevious: true}
      */
     private function lastSeenFact(): array
     {
@@ -867,7 +866,6 @@ class ContactViewModel
             'value' => (string) $value,
             'reminder' => null,
             'joinsPrevious' => true,
-            ...($lifeEvent === null ? [] : ['url' => route('vaults.lifeEvents.show', ['vault' => $this->vault, 'lifeEvent' => $lifeEvent])]),
         ];
     }
 

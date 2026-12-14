@@ -889,7 +889,7 @@ class ContactViewModelTest extends TestCase
     }
 
     #[Test]
-    public function the_header_words_last_seen_no_more_precisely_than_it_is_known_and_links_to_the_meeting(): void
+    public function the_header_words_last_seen_no_more_precisely_than_it_is_known_without_a_link(): void
     {
         $user = User::factory()->create();
         $version = $this->version($user, ['Health' => ['Ongoing' => ['Knee']]]);
@@ -901,7 +901,7 @@ class ContactViewModelTest extends TestCase
 
         $this->assertStringContainsString('2025', $fact['value']);
         $this->assertStringNotContainsString('ago', $fact['value']);
-        $this->assertSame(route('vaults.lifeEvents.show', ['vault' => $contact->vault, 'lifeEvent' => $lifeEvent]), $fact['url']);
+        $this->assertArrayNotHasKey('url', $fact);
     }
 
     #[Test]
