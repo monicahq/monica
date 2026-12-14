@@ -134,6 +134,8 @@ use App\Http\Controllers\App\Support\SupportMessageController;
 use App\Http\Controllers\App\Support\SupportRequestConfirmationController;
 use App\Http\Controllers\App\Support\SupportRequestController;
 use App\Http\Controllers\App\Support\SupportSolutionController;
+use App\Http\Controllers\App\Testimonials\TestimonialController;
+use App\Http\Controllers\App\Testimonials\TestimonialPhotoController;
 use App\Http\Controllers\App\Vaults\AbsorbedContactController;
 use App\Http\Controllers\App\Vaults\ContactAvatarController;
 use App\Http\Controllers\App\Vaults\ContactCategoryController;
@@ -786,6 +788,13 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     });
 
     Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
+
+    Route::get('settings/testimonials', [TestimonialController::class, 'index'])->name('settings.testimonials.index');
+    Route::post('settings/testimonials', [TestimonialController::class, 'create'])->middleware('throttle:testimonials')->name('settings.testimonials.create');
+    Route::get('settings/testimonials/edit', [TestimonialController::class, 'edit'])->name('settings.testimonials.edit');
+    Route::put('settings/testimonials', [TestimonialController::class, 'update'])->middleware('throttle:testimonials')->name('settings.testimonials.update');
+    Route::delete('settings/testimonials', [TestimonialController::class, 'destroy'])->name('settings.testimonials.destroy');
+    Route::get('settings/testimonials/photo', [TestimonialPhotoController::class, 'show'])->name('settings.testimonials.photo.show');
 
     Route::get('settings/account/profile', [ProfileController::class, 'index'])->name('settings.profile.index');
     Route::put('settings/account/profile', [ProfileController::class, 'update'])->name('settings.profile.update');

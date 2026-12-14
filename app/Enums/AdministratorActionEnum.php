@@ -48,6 +48,10 @@ enum AdministratorActionEnum: string implements Translatable
     case ChangelogCommentReplied = 'changelog_comment_replied';
     case AgentFeedbackStatusChanged = 'agent_feedback_status_changed';
     case AgentFeedbackNoteAdded = 'agent_feedback_note_added';
+    case TestimonialApproved = 'testimonial_approved';
+    case TestimonialRejected = 'testimonial_rejected';
+    case TestimonialPublished = 'testimonial_published';
+    case TestimonialRemovalConfirmed = 'testimonial_removal_confirmed';
 
     public function description(): string
     {
@@ -86,6 +90,10 @@ enum AdministratorActionEnum: string implements Translatable
             self::ChangelogCommentReplied => 'Replied to the comment of :name on “:title”',
             self::AgentFeedbackStatusChanged => 'Moved the agent feedback report :reference to :status',
             self::AgentFeedbackNoteAdded => 'Left a note on the agent feedback report :reference',
+            self::TestimonialApproved => 'Approved the testimonial :reference',
+            self::TestimonialRejected => 'Rejected the testimonial :reference',
+            self::TestimonialPublished => 'Marked the testimonial :reference as published',
+            self::TestimonialRemovalConfirmed => 'Confirmed the removal of the testimonial :reference',
         };
     }
 
@@ -106,6 +114,7 @@ enum AdministratorActionEnum: string implements Translatable
             self::PreviewListEntryAdmitted, self::PreviewListEntryRemoved => 'profile',
             self::ChangelogCommentReviewed, self::ChangelogCommentHidden, self::ChangelogCommentShown, self::ChangelogCommentReplied => 'journal',
             self::AgentFeedbackStatusChanged, self::AgentFeedbackNoteAdded => 'memory',
+            self::TestimonialApproved, self::TestimonialRejected, self::TestimonialPublished, self::TestimonialRemovalConfirmed => 'journal',
         };
     }
 
@@ -145,7 +154,11 @@ enum AdministratorActionEnum: string implements Translatable
             self::PreviewListEntryAdmitted,
             self::PreviewListEntryRemoved,
             self::AgentFeedbackStatusChanged,
-            self::AgentFeedbackNoteAdded => false,
+            self::AgentFeedbackNoteAdded,
+            self::TestimonialApproved,
+            self::TestimonialRejected,
+            self::TestimonialPublished,
+            self::TestimonialRemovalConfirmed => false,
         };
     }
 

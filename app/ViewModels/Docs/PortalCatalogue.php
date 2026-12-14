@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\ViewModels\Docs;
 
 use App\Helpers\SupportAvailability;
+use App\Helpers\TestimonialAvailability;
 use Symfony\Component\Finder\Finder;
 
 class PortalCatalogue
@@ -107,6 +108,10 @@ class PortalCatalogue
             }
 
             if ($frontmatter['requires'] === 'support' && ! SupportAvailability::isEnabled()) {
+                continue;
+            }
+
+            if ($frontmatter['requires'] === 'testimonials' && ! TestimonialAvailability::isEnabled()) {
                 continue;
             }
 

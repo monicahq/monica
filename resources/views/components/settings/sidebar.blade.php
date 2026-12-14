@@ -21,6 +21,7 @@
         ['key' => 'security', 'label' => __('Security and access'), 'icon' => 'lock', 'url' => route('settings.security.index')],
         ['key' => 'preferences', 'label' => __('Preferences'), 'icon' => 'settings', 'url' => route('settings.preferences.index')],
         ['key' => 'notifications', 'label' => __('Notifications'), 'icon' => 'bell', 'url' => route('settings.notifications.index')],
+        ...(\App\Helpers\TestimonialAvailability::isOffered() || $user->testimonials()->exists() ? [['key' => 'testimonials', 'label' => __('Testimonials'), 'icon' => 'journal', 'url' => route('settings.testimonials.index')]] : []),
         ['key' => 'logs', 'label' => __('Logs'), 'icon' => 'timeline', 'url' => route('settings.logs.index')],
         ['key' => 'export', 'label' => __('Export'), 'icon' => 'download', 'url' => route('settings.accountExports.index')],
         ['key' => 'import', 'label' => __('Import'), 'icon' => 'upload', 'url' => route('settings.accountImports.index')],

@@ -80,9 +80,10 @@ abstract class TestCase extends BaseTestCase
             Feature::define($flag, true);
         }
 
-        // Support and What's new ship switched off. The suite exercises them switched on; a test of each switch turns it off.
+        // Support, What's new and testimonials ship switched off. The suite exercises them switched on; a test of each switch turns it off.
         config(['monica.support_enabled' => true]);
         config(['monica.changelog_enabled' => true]);
+        config(['monica.testimonials_enabled' => true]);
 
         // Measurements are collected rather than sent. The address only lets them through the helper's own check.
         Measurement::fake();

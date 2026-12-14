@@ -16,11 +16,13 @@ use App\Mcp\Tools\AddSupportNote;
 use App\Mcp\Tools\AddTemplateSection;
 use App\Mcp\Tools\AnswerGroupReminderOccurrence;
 use App\Mcp\Tools\AnswerReminderOccurrence;
+use App\Mcp\Tools\ApproveTestimonial;
 use App\Mcp\Tools\CancelContactRhythmSnooze;
 use App\Mcp\Tools\ChangeAgentFeedbackStatus;
 use App\Mcp\Tools\ChangeContactTemplate;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
 use App\Mcp\Tools\ChangeTemplateOfRecords;
+use App\Mcp\Tools\ConfirmTestimonialRemoval;
 use App\Mcp\Tools\CreateContact;
 use App\Mcp\Tools\CreateContactRelationship;
 use App\Mcp\Tools\CreateContactReminder;
@@ -148,6 +150,8 @@ use App\Mcp\Tools\GetSupportRequest;
 use App\Mcp\Tools\GetTemplate;
 use App\Mcp\Tools\GetTemplateChange;
 use App\Mcp\Tools\GetTemplateVersion;
+use App\Mcp\Tools\GetTestimonial;
+use App\Mcp\Tools\GetTestimonialForReview;
 use App\Mcp\Tools\ImportPossessionType;
 use App\Mcp\Tools\LinkSupportIssue;
 use App\Mcp\Tools\ListAgentFeedback;
@@ -201,6 +205,7 @@ use App\Mcp\Tools\ListSupportQueue;
 use App\Mcp\Tools\ListSupportRequests;
 use App\Mcp\Tools\ListTemplates;
 use App\Mcp\Tools\ListTemplateVersions;
+use App\Mcp\Tools\ListTestimonialQueue;
 use App\Mcp\Tools\ListTrash;
 use App\Mcp\Tools\ListValueLists;
 use App\Mcp\Tools\ListVaultReminderOccurrences;
@@ -211,7 +216,9 @@ use App\Mcp\Tools\MovePossession;
 use App\Mcp\Tools\PreviewContactTemplateChange;
 use App\Mcp\Tools\PreviewTemplateChange;
 use App\Mcp\Tools\PublishTemplateVersion;
+use App\Mcp\Tools\PublishTestimonial;
 use App\Mcp\Tools\ReactivateContactReminder;
+use App\Mcp\Tools\RejectTestimonial;
 use App\Mcp\Tools\RemoveContactDeceasedStatus;
 use App\Mcp\Tools\RemoveGroupFile;
 use App\Mcp\Tools\RemoveGroupMember;
@@ -220,6 +227,7 @@ use App\Mcp\Tools\ReplaceLifeEventTypeFields;
 use App\Mcp\Tools\RestoreGroup;
 use App\Mcp\Tools\RestoreLifeEvent;
 use App\Mcp\Tools\RestoreTrashItem;
+use App\Mcp\Tools\ReviseTestimonial;
 use App\Mcp\Tools\SaveSupportReplyDraft;
 use App\Mcp\Tools\SearchKnowledge;
 use App\Mcp\Tools\SearchRecords;
@@ -253,6 +261,7 @@ use App\Mcp\Tools\SetValueListItemPosition;
 use App\Mcp\Tools\SnoozeContactRhythm;
 use App\Mcp\Tools\SolveSupportRequest;
 use App\Mcp\Tools\SubmitFeedback;
+use App\Mcp\Tools\SubmitTestimonial;
 use App\Mcp\Tools\UnlinkSupportIssue;
 use App\Mcp\Tools\UpdateContactDeath;
 use App\Mcp\Tools\UpdateContactName;
@@ -297,6 +306,7 @@ use App\Mcp\Tools\UpdateTemplateSection;
 use App\Mcp\Tools\UpdateValueList;
 use App\Mcp\Tools\UpdateValueListItem;
 use App\Mcp\Tools\UpdateVault;
+use App\Mcp\Tools\WithdrawTestimonial;
 use Laravel\Mcp\Server;
 use Laravel\Mcp\Server\Attributes\Instructions;
 use Laravel\Mcp\Server\Attributes\Name;
@@ -698,6 +708,16 @@ class MonicaServer extends Server
         ChangeSupportRequestStatus::class,
         LinkSupportIssue::class,
         UnlinkSupportIssue::class,
+        GetTestimonial::class,
+        SubmitTestimonial::class,
+        ReviseTestimonial::class,
+        WithdrawTestimonial::class,
+        ListTestimonialQueue::class,
+        GetTestimonialForReview::class,
+        ApproveTestimonial::class,
+        RejectTestimonial::class,
+        PublishTestimonial::class,
+        ConfirmTestimonialRemoval::class,
         SubmitFeedback::class,
         ListAgentFeedback::class,
         GetAgentFeedback::class,

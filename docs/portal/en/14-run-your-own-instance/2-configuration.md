@@ -4,7 +4,7 @@ title: Configuration reference
 description: Look up every setting an instance reads from its environment, with its default, what it does, and whether the admin space can change it.
 slug: configuration-reference
 section: run-your-own-instance
-last_updated: 2026-12-06
+last_updated: 2026-12-14
 ---
 
 # Configuration reference
@@ -84,6 +84,7 @@ Passkeys rely on `PASSKEYS_USER_HANDLE_SECRET`, which takes the value of `APP_KE
 | `MONICA_SEARCH_ENGINE_INDEXING` | `true` | Whether search engines may list the pages anybody can read: this guide, the developer documentation and the marketplace. Every other page is left out whatever this says. | No |
 | `MONICA_SUPPORT_ENABLED` | `false` | Whether people may write to the administrators from inside Monica. | No |
 | `MONICA_CHANGELOG_ENABLED` | `false` | Whether the instance shows What’s new, with its votes and comments. | Yes |
+| `TESTIMONIALS_ENABLED` | `false` | Whether people may share a testimonial for the administrators to review and publish on the website. | Yes |
 
 ## Database
 
