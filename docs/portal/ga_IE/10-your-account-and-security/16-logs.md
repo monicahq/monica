@@ -2,7 +2,7 @@
 id: account.logs
 title: Léigh do ghníomhaíocht agus na ríomhphoist a seoladh chugat
 description: Seiceáil cad a rinneadh i do chuntas agus cé acu a seachadadh, a preab nó a marcáladh mar dhramhphost na ríomhphoist a sheol Monica chugat.
-slug: logaí
+slug: logai
 section: do-chuntas-agus-slandail
 last_updated: 2026-09-29
 ---
