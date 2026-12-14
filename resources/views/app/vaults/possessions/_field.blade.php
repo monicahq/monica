@@ -13,6 +13,10 @@
     <x-input type="number" step="any" :id="$field['id']" :name="$field['inputName']" :label="$field['name']" :value="$field['old']" :error="$error" />
     @break
 
+  @case(\App\Enums\PossessionFieldKindEnum::Year)
+    <x-input type="number" step="1" min="1" max="{{ \App\Enums\PossessionFieldKindEnum::MAX_YEAR }}" :id="$field['id']" :name="$field['inputName']" :label="$field['name']" :value="$field['old']" :error="$error" />
+    @break
+
   @case(\App\Enums\PossessionFieldKindEnum::Date)
     <x-input type="date" :id="$field['id']" :name="$field['inputName']" :label="$field['name']" :value="$field['old']" :error="$error" />
     @break
