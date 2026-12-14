@@ -1,0 +1,73 @@
+---
+id: concepts.model
+title: Hogyan épül fel a Monica
+description: Értsd meg, hogyan illeszkednek össze a fiókok, a széfek, a névjegyek, a profilok és a sablonok, és mi mihez tartozik a Monicában.
+slug: hogyan-epul-fel-a-monica
+section: kezdd-itt
+last_updated: 2026-09-29
+---
+
+# Hogyan épül fel a Monica
+
+Hol él minden, amit rögzítesz, és mi mihez tartozik.
+
+Erre az oldalra nincs szükséged a Monica használatához. Akkor olvasd el, ha tudni szeretnéd, miért így vannak elrendezve a dolgok, vagy mielőtt második széfet állítasz be.
+
+## A teljes kép
+
+Minden, amit rögzítesz, egyetlen fiókon belül van, így:
+
+- **A fiókod**, amely csak a tiéd.
+  - **Széfek**, egy vagy több. A Monica a **Személyes** széffel indít.
+    - **Névjegyek**: az általad rögzített emberek, például Rachel Green és Ross Geller.
+    - **Profilok**: olyan dolgok rekordjai, amelyek nem emberek, például egy házi kedvenc.
+- **Sablonok**, amelyek minden névjegynek és minden profilnak megadják a füleit, szakaszait és mezőit.
+
+Az alábbi részek sorra veszik ezeket.
+
+## A fiókod csak a tiéd
+
+Egy fiók pontosan egy embert fogad be. Nincsenek tagok, meghívók és szerepkörök: senki más nem jelentkezik be a fiókodba, és senki más nem látja a széfjeidet. Ha valaki más is használni szeretné a Monicát, létrehoz magának egy saját fiókot.
+
+A Monica a körülötted lévő emberekről alkotott *saját* nézeted feljegyzése. Rachel Green azért szerepel a fiókodban, mert felírtad. Nem értesül róla, és nincs hozzáférése ahhoz, amit írtál.
+
+Ugyanez igaz annak is, aki a használt Monicát üzemelteti. Egy példánynak van rendszergazdája, aki magára a példányra ügyel: a fiókjaira, a tárhelyére és a beállításaira. A rendszergazda képernyői soha nem mutatják meg, mi van a széfjeidben.
+
+## A széfek rekeszek
+
+Egy széf az életed egy részének embereit fogja össze. A barátaidat és a családodat tarthatod a **Személyes** széfben, a munkán keresztül megismert embereket pedig egy másodikban.
+
+A széf a rendszerezés eszköze, nem zár. Senkit nem tart távol, mert eleve senki más nincs a fiókodban. Akkor használj második széfet, ha az életed két részét szeretnéd szétválasztva látni a képernyőn: minden széfnek saját emberlistája, saját emlékeztetői és saját beállításai vannak.
+
+Minden névjegy pontosan egy széfben él. A Monica még nem tudja áthelyezni a névjegyet egyik széfből a másikba, ezért válaszd ki a széfet, mielőtt felveszel valakit.
+
+## Névjegyek és profilok
+
+A **névjegy** egy személy. Minden névjegynek saját oldala van, és ide kerül minden, amit tudsz róla: a születésnapja, az e-mail-címe, hogyan kapcsolódik másokhoz, és mi történt vele.
+
+A **profil** olyasvalaminek a rekordja, ami nem személy, például egy házi kedvenc. A Monica egyfajta profilt készít elő neked, az **Állatok** fajtát, és létrehozhatsz másfélét is, például cégeknek vagy helyeknek, amelyekre emlékezni szeretnél.
+
+A különbség a kapcsolatoknál számít. Ross lehet Rachel **barátja**, mert mindketten emberek. A kapcsolatok csak névjegyeket kötnek össze, ezért egy profil soha nem jelenik meg egy névjegy **Kapcsolatok** fülén.
+
+## A sablonok alakítják az oldalakat
+
+A sablon dönti el, mit tartalmaz egy oldal: milyen füleket, milyen szakaszokat mutat egy-egy fül, és milyen mezőket kínál egy-egy szakasz. A Monica kettővel indít: az **Egyszerű névjegy** az embereknek, az **Egyszerű állat** a házi kedvenceknek.
+
+Amikor megnyitottad Rachel oldalát itt: @doc(start.first-contact), az **Általános** és az **Elérési módok** fül az **Egyszerű névjegyből** származott. Az **Áttekintés** és a **Kapcsolatok** fül mindig ott van, bármi legyen a sablon.
+
+Módosíthatsz egy sablont, vagy építhetsz sajátot, hogy az tartalmazza azt, ami fontos neked. A módosítás soha nem változtatja meg a sablont már használó oldalakat, amíg úgy nem döntesz, hogy alkalmazod. A Monica a sablon minden közzétett verzióját úgy őrzi meg, ahogy volt, és minden névjegy a saját verzióján marad, amíg át nem teszed egy újabbra. Ezért alakíthatod át a sablonjaidat anélkül, hogy valaha elveszítenéd vagy észrevétlenül átrendeznéd azt, amit már leírtál.
+
+## Ami rögzített, és amit módosíthatsz
+
+A Monicában néhány fogalom rögzített, mert a termék többi része rájuk támaszkodik: a fiók, a széf, a névjegy, a kapcsolat, a tevékenység és az emlékeztető. Egy névjegynek például mindig van neve, amely a megszokott részekből áll.
+
+Minden más a tiéd, sablonokon keresztül alakíthatod. A születésnap és a nem nincsenek beépítve: ezek közönséges mezők, amelyeket az **Egyszerű névjegy** biztosít, és eltávolíthatod őket, vagy hozzáadhatsz saját mezőket.
+
+## A névjegy, amely téged jelképez
+
+A Monicában létezik egy olyan névjegy, amely téged képvisel, ez az Én névjegy. Egyelőre egyetlen képernyő sem hozza létre, ezért ma nem látod a széfedben.
+
+## Következő lépések
+
+- Ha még nem tetted meg, @doc(start.first-contact, "rögzítsd az első személyt").
+- Térj vissza @doc(portal.introduction, "az útmutató elejére"), hogy kiválaszd, merre tovább.
