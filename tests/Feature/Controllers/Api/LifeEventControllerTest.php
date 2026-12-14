@@ -675,6 +675,26 @@ class LifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_takes_the_booleans_laravel_accepts_for_the_in_person_answer(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+        $body = ['life_event_type' => $meal->uuid, 'happened_on' => '2026-10-09', 'participants' => [$jim->uuid], 'user_was_there' => true];
+
+        Sanctum::actingAs($user);
+
+        foreach ([[1, true], ['1', true], [0, false], ['0', false]] as [$sent, $stored]) {
+            $created = $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'is_in_person' => $sent])
+                ->assertCreated()->assertJsonPath('data.attributes.is_in_person', $stored);
+
+            $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/life-events/{$created->json('data.id')}", ['is_in_person' => ! $stored ? 1 : '0'])
+                ->assertOk()->assertJsonPath('data.attributes.is_in_person', ! $stored);
+        }
+    }
+
+    #[Test]
     public function it_keeps_clears_or_replaces_the_answer_on_update(): void
     {
         Queue::fake();

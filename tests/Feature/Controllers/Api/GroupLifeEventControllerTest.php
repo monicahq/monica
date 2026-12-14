@@ -132,6 +132,27 @@ class GroupLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_takes_the_booleans_laravel_accepts_for_the_in_person_answer(): void
+    {
+        Queue::fake();
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $me = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Angela']);
+        $dinner = $this->lifeEventTypeAsking($user, 'Dinner');
+
+        Sanctum::actingAs($user);
+
+        foreach ([[1, true], ['0', false]] as [$sent, $stored]) {
+            $this->json('POST', "/api/v1/vaults/{$vault->uuid}/groups/{$group->uuid}/life-events", [
+                'life_event_type' => $dinner->uuid,
+                'happened_on' => '2026-10-09',
+                'participants' => [$angela->uuid, $me->uuid],
+                'is_in_person' => $sent,
+            ])->assertCreated()->assertJsonPath('data.attributes.is_in_person', $stored);
+        }
+    }
+
+    #[Test]
     public function it_records_an_activity_holding_a_file_sent_as_multipart(): void
     {
         Queue::fake();

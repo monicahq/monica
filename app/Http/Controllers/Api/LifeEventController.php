@@ -135,7 +135,7 @@ class LifeEventController extends Controller
                 values: $values ?? [],
                 createdFrom: request()->attributes->get('log_source') === LogSourceEnum::Mcp ? LifeEventSourceEnum::Mcp : LifeEventSourceEnum::Api,
                 userWasThere: isset($validated['user_was_there']) ? (bool) $validated['user_was_there'] : null,
-                inPerson: $validated['is_in_person'] ?? null,
+                inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
                 suggestInPerson: ! array_key_exists('is_in_person', $validated),
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
@@ -207,7 +207,7 @@ class LifeEventController extends Controller
                 keptFieldIds: $hiddenFieldIds,
                 removesAFileSentEmpty: true,
                 changesInPerson: array_key_exists('is_in_person', $validated),
-                inPerson: $validated['is_in_person'] ?? null,
+                inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);

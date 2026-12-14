@@ -18,10 +18,10 @@
   $choice = 'flex h-7.5 cursor-pointer items-center rounded-md border border-hairline px-3 text-[13px] font-medium text-body hover:bg-hover has-checked:border-ink has-checked:bg-card has-checked:text-ink has-focus-visible:ring-[3px] has-focus-visible:ring-focus-ring/45';
 @endphp
 
-<div x-show="meetingEligible()" x-cloak {{ $attributes }}>
+<div x-show="meetingEligible() || meetingNote !== ''" x-cloak {{ $attributes }}>
   <input type="hidden" name="is_in_person" x-bind:value="meetingMode" x-bind:disabled="! meetingEligible() || ! meetingTouched" />
 
-  <fieldset class="flex flex-col gap-2" aria-describedby="meeting-mode-note">
+  <fieldset class="flex flex-col gap-2" aria-describedby="meeting-mode-note" x-show="meetingEligible()">
     <legend class="flex items-center gap-1.5 text-[13px] font-medium text-ink">
       {{ __('We met in person') }}
 
@@ -42,7 +42,7 @@
             value="{{ $value }}"
             class="sr-only"
             x-model="meetingMode"
-            x-on:change="meetingTouched = true"
+            x-on:click="meetingTouched = true"
           />
           {{ $label }}
         </label>
@@ -61,5 +61,7 @@
     <x-error id="meeting-mode-error" :messages="$error" />
   </fieldset>
 
-  <p id="meeting-mode-note" class="mt-1 text-xs text-muted" role="status" aria-live="polite" x-text="meetingNote"></p>
+  <p class="text-xs text-muted" x-show="meetingNote !== ''" x-text="meetingNote" aria-hidden="true"></p>
 </div>
+
+<p id="meeting-mode-note" class="sr-only" role="status" aria-live="polite" x-text="meetingNote"></p>

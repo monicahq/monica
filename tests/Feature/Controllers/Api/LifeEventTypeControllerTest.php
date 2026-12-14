@@ -266,6 +266,25 @@ class LifeEventTypeControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_takes_the_booleans_laravel_accepts_for_the_default_mode(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+
+        Sanctum::actingAs($user);
+
+        foreach ([[1, true], ['0', false]] as [$sent, $stored]) {
+            $id = $this->json('POST', '/api/v1/life-event-types', ['life_event_category_id' => $category->uuid, 'name' => "Dinner {$sent}", 'is_in_person' => $sent])
+                ->assertCreated()->assertJsonPath('data.attributes.is_in_person', $stored)->json('data.id');
+
+            $this->json('PUT', "/api/v1/life-event-types/{$id}", ['is_in_person' => $stored ? '0' : 1])
+                ->assertOk()->assertJsonPath('data.attributes.is_in_person', ! $stored);
+        }
+    }
+
+    #[Test]
     public function it_updates_a_life_event_type(): void
     {
         Queue::fake();

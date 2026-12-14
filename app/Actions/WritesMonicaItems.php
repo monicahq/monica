@@ -198,7 +198,9 @@ trait WritesMonicaItems
         $pages = $file['life_event_type']['pages'];
         $earlier = $this->latestCopyOf('life_event_type', (string) $this->payload('type'));
 
-        if (! $earlier instanceof StructureVersion && $this->holdsEveryField($this->ownLifeEventType(), $pages)) {
+        $own = $this->ownLifeEventType();
+
+        if (! $earlier instanceof StructureVersion && $this->holdsEveryField($own, $pages) && $this->suggestsTheSameMode($own, $document)) {
             return;
         }
 
@@ -221,6 +223,20 @@ trait WritesMonicaItems
 
         $this->record = $version;
         $this->keptPayload = $this->whatTheCopyMade($version, $pages, $valueLists, $entityTypes);
+    }
+
+    /**
+     * A type is only reused when the file does not say what it suggests, or says what the type already suggests.
+     *
+     * @param  array<array-key, mixed>  $document
+     */
+    private function suggestsTheSameMode(?LifeEventType $own, array $document): bool
+    {
+        $type = $document['life_event_type'] ?? [];
+
+        return ! is_array($type)
+            || ! array_key_exists('is_in_person', $type)
+            || $type['is_in_person'] === $own?->is_in_person;
     }
 
     private function ownLifeEventType(): ?LifeEventType

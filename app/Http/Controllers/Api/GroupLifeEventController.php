@@ -132,7 +132,7 @@ class GroupLifeEventController extends Controller
                 values: $values ?? [],
                 createdFrom: LifeEventSourceEnum::Group,
                 group: $group,
-                inPerson: $validated['is_in_person'] ?? null,
+                inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
                 suggestInPerson: ! array_key_exists('is_in_person', $validated),
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
