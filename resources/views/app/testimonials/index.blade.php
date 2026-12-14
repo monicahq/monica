@@ -17,7 +17,7 @@
   @if ($testimonial === null)
     <x-page-header
       :title="__('Share your experience')"
-      :description="__('Tell us how you use Monica and what you like about it. We may feature your testimonial on our website.')"
+      :description="__('Enjoying Monica? We’d love to feature your testimonial on our website. A few words about how you use Monica can help others see how it might fit into their lives. Thanks for helping us spread the word!')"
     />
 
     @if ($errors->has('testimonial'))
