@@ -65,13 +65,13 @@ class WelcomeTest extends TestCase
     #[Test]
     public function it_says_the_user_guide_is_in_english_when_it_is_not_written_in_the_language_of_the_reader(): void
     {
-        app()->setLocale('de_DE');
+        app()->setLocale('it_IT');
         $michael = User::factory()->create();
 
         $rendered = (string) new Welcome()->toMail($michael)->render();
 
         $this->assertStringContainsString(route('docs.portal.index', ['locale' => 'en']), $rendered);
-        $this->assertStringContainsString('(auf Englisch)', $rendered);
+        $this->assertStringContainsString('(in inglese)', $rendered);
     }
 
     #[Test]

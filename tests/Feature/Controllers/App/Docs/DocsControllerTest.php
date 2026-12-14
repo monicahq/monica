@@ -39,10 +39,10 @@ class DocsControllerTest extends TestCase
         $this->get('/docs/fr_FR/heberger-votre-propre-instance')->assertOk();
         $french->assertSee('href="'.route('docs.portal.show', ['locale' => 'fr_FR', 'section' => 'heberger-votre-propre-instance']).'"', escape: false);
 
-        $german = $this->withSession(['locale' => 'de_DE'])->get(route('docs.index'));
+        $italian = $this->withSession(['locale' => 'it_IT'])->get(route('docs.index'));
 
-        $german->assertSee('href="'.route('docs.portal.index', ['locale' => 'en']).'"', escape: false);
-        $german->assertSee('href="'.route('docs.portal.show', ['locale' => 'en', 'section' => 'run-your-own-instance']).'"', escape: false);
+        $italian->assertSee('href="'.route('docs.portal.index', ['locale' => 'en']).'"', escape: false);
+        $italian->assertSee('href="'.route('docs.portal.show', ['locale' => 'en', 'section' => 'run-your-own-instance']).'"', escape: false);
     }
 
     #[Test]
