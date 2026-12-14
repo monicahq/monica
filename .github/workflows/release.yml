@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Semantic release
     if: github.event_name != 'pull_request'
+    environment: monica-release
     outputs:
       new_release_published: ${{ steps.semantic.outputs.new_release_published }}
       new_release_version: ${{ steps.semantic.outputs.new_release_version }}
