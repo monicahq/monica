@@ -41,7 +41,7 @@ return new class extends Migration
             $table->timestamp('author_deleted_at')->nullable()->comment('when the account of the author was deleted');
             $table->timestamps();
 
-            $table->index(['moderation_status', 'publication_status', 'submitted_at']);
+            $table->index(['moderation_status', 'publication_status', 'submitted_at'], 'testimonials_review_queue_index');
         });
     }
 };
