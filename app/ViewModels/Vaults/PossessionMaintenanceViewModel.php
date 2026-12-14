@@ -103,7 +103,7 @@ class PossessionMaintenanceViewModel
      * What the form starts with: the record being edited, else a repair done today in the currency of
      * the declared value.
      *
-     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, currency: ?string, currencies: list<array{value: string, code: string, name: string, flag: ?string}>, today: string}
+     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, currency: ?string, currencies: list<array{value: string, code: string, name: ?string}>, today: string}
      */
     public function form(): array
     {

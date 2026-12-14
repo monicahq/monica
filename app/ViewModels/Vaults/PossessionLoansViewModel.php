@@ -133,7 +133,7 @@ class PossessionLoansViewModel
      * What the form starts with: the loan being edited, the same loan marked as returned today, or a
      * new loan lent out today.
      *
-     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, title: string, submitLabel: string, contactName: string, currency: ?string, currencies: list<array{value: string, code: string, name: string, flag: ?string}>, values: array<string, string>}
+     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, title: string, submitLabel: string, contactName: string, currency: ?string, currencies: list<array{value: string, code: string, name: ?string}>, values: array<string, string>}
      */
     public function form(): array
     {

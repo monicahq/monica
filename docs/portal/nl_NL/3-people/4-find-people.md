@@ -4,7 +4,7 @@ title: Personen vinden in een kluis
 description: Zoek de personen in een kluis op naam of bijnaam, filter en sorteer de lijst, kies welke kolommen hij toont en werk met meerdere personen tegelijk.
 slug: personen-vinden-in-een-kluis
 section: personen
-last_updated: 2026-11-25
+last_updated: 2026-12-14
 ---
 
 # Personen vinden in een kluis
@@ -23,13 +23,18 @@ Zoeken kijkt alleen naar namen en bijnamen, in de kluis waarin je zit. Het kijkt
 
 ## De lijst filteren
 
-De knoppen boven de lijst bepalen wie hij toont:
+De menu’s boven de lijst bepalen wie hij toont. Open er een en kies wat je wilt: de lijst verandert meteen, en het menu toont je keuze.
 
-- **Iedereen** toont elk volledig contact in de kluis. Favorieten komen eerst, onder een eigen kop, daarna **Alle anderen**.
-- **Favorieten** toont alleen de personen die je als favoriet hebt gemarkeerd.
-- **Gedeeltelijke contacten** toont de personen die je via iemand anders kent en van de hoofdlijst houdt. Ze staan nergens anders in de lijst. @doc(contacts.add) legt gedeeltelijke contacten uit.
+- **Tonen** kiest tussen **Iedereen**, **Favorieten** en **Gedeeltelijke contacten**. **Iedereen** toont elk volledig contact in de kluis, favorieten eerst onder een eigen kop, daarna **Alle anderen**. **Gedeeltelijke contacten** toont de personen die je via iemand anders kent en van de hoofdlijst houdt. @doc(contacts.add) legt gedeeltelijke contacten uit.
+- **Status** kiest tussen **In leven en overleden**, **In leven** en **Overleden**.
+- **Categorie** verschijnt als iemand in de lijst een categorie heeft. Kies een categorie om de personen met die categorie te tonen, en kies er nog een om die toe te voegen: de lijst toont dan de personen met een van beide. Kies een gekozen categorie opnieuw om hem weg te halen, of **Elke categorie** om ze allemaal weg te halen.
+- **Groep** verschijnt als de kluis een groep bevat. Het werkt zoals **Categorie** en toont de personen die vandaag lid zijn van de groep. Wie een groep heeft verlaten, wordt niet getoond.
 
-Zoeken werkt binnen het filter dat je hebt gekozen. Om een gedeeltelijk contact op naam te vinden, kies je eerst **Gedeeltelijke contacten**.
+De menu’s beperken de lijst samen: een groep en een categorie tonen alleen de personen die in beide zitten. Zodra je iets hebt gekozen, zet **Leegmaken** alle menu’s terug en blijft je zoekopdracht staan.
+
+Zoeken werkt binnen de filters die je hebt gekozen. Om een gedeeltelijk contact op naam te vinden, kies je eerst **Gedeeltelijke contacten**.
+
+De **Statistieken** over de personen in de kluis staan in het menu naast **Iemand toevoegen**.
 
 ## De lijst sorteren
 

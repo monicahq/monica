@@ -189,7 +189,7 @@ class PossessionValuationViewModel
             ?? $this->possession->declared_value_currency;
     }
 
-    /** @return list<array{value: string, code: string, name: string, flag: ?string}> */
+    /** @return list<array{value: string, code: string, name: ?string}> */
     public function currencies(): array
     {
         return CurrencyCodes::pickerOptions($this->user->account_id);

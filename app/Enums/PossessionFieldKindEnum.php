@@ -16,6 +16,7 @@ enum PossessionFieldKindEnum: string implements Translatable
 {
     case Text = 'text';
     case Number = 'number';
+    case Year = 'year';
     case Date = 'date';
     case Boolean = 'boolean';
     case Select = 'select';
@@ -23,11 +24,14 @@ enum PossessionFieldKindEnum: string implements Translatable
 
     public const int MAX_RATING = 5;
 
+    public const int MAX_YEAR = 9999;
+
     public function label(): string
     {
         return match ($this) {
             self::Text => 'Text',
             self::Number => 'Number',
+            self::Year => 'Year',
             self::Date => 'Date',
             self::Boolean => 'Yes or no',
             self::Select => 'Choice from a list',

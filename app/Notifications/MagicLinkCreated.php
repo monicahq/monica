@@ -28,6 +28,7 @@ class MagicLinkCreated extends Notification implements HasEmailType, ShouldQueue
         public readonly MagicLink $magicLink,
         public readonly string $token,
         public readonly int $minutes,
+        public readonly bool $remember = true,
     ) {
         $this->onQueue('high');
     }
@@ -62,6 +63,7 @@ class MagicLinkCreated extends Notification implements HasEmailType, ShouldQueue
             $this->magicLink->expires_at,
             [
                 'token' => $this->token,
+                'remember' => (int) $this->remember,
             ]
         );
     }

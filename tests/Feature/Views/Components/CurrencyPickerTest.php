@@ -9,28 +9,34 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Views\Components;
 
+use Dom\HTMLDocument;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 class CurrencyPickerTest extends TestCase
 {
     private const array OPTIONS = [
-        ['value' => 'usd', 'code' => 'USD', 'name' => 'US dollar', 'flag' => 'us'],
-        ['value' => 'chf', 'code' => 'CHF', 'name' => 'Swiss franc', 'flag' => 'ch'],
-        ['value' => 'idr', 'code' => 'IDR', 'name' => 'Indonesian Rupiah (IDR)', 'flag' => null],
+        ['value' => 'chf', 'code' => 'CHF', 'name' => 'Swiss franc'],
+        ['value' => 'idr', 'code' => 'IDR', 'name' => 'Indonesian rupiah'],
+        ['value' => 'xad', 'code' => 'XAD', 'name' => null],
     ];
 
     #[Test]
     public function it_offers_every_currency_it_is_given_as_an_option_named_in_full(): void
     {
         $rendered = $this->blade('<x-currency-picker id="currency" label="Currency" :options="$options" />', ['options' => self::OPTIONS]);
+        $document = HTMLDocument::createFromString((string) $rendered, LIBXML_NOERROR);
+        $labels = [];
+
+        foreach ($document->querySelectorAll('[role="option"]') as $option) {
+            $labels[] = mb_trim((string) preg_replace('/\s+/', ' ', $option->textContent));
+        }
 
         $rendered->assertSee('role="listbox"', escape: false);
         $rendered->assertSee('aria-haspopup="listbox"', escape: false);
         $rendered->assertSee('aria-expanded="false"', escape: false);
         $rendered->assertSee('aria-labelledby="currency-label currency"', escape: false);
-        $rendered->assertSee('Indonesian Rupiah (IDR)');
-        $this->assertSame(3, mb_substr_count((string) $rendered, 'role="option"'));
+        $this->assertSame(['CHF Swiss franc', 'IDR Indonesian rupiah', 'XAD'], $labels);
     }
 
     #[Test]

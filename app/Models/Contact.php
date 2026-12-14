@@ -83,6 +83,11 @@ use Override;
  * is what the page calls Last in touch: the latest one already past whose type
  * updates it, so news about the contact does not count as having seen them.
  *
+ * Last seen is derived the same way, from the life events the user was at and marked as met in
+ * person. `last_seen_from` and `last_seen_to` bound the possible day of the latest such meeting, so a
+ * meeting known only as April 2025 never turns into a day. `last_seen_life_event_id` is the meeting
+ * the page links to. Both bounds null with a source means a meeting without a usable date.
+ *
  * @property int $id
  * @property string $uuid
  * @property string $slug
@@ -116,6 +121,9 @@ use Override;
  * @property string $avatar_colour
  * @property CarbonImmutable|null $last_life_event_at
  * @property CarbonImmutable|null $last_interaction_at
+ * @property CarbonImmutable|null $last_seen_from
+ * @property CarbonImmutable|null $last_seen_to
+ * @property int|null $last_seen_life_event_id
  * @property int $life_event_count
  * @property CarbonImmutable|null $last_consulted_at
  * @property string|null $dav_uri
@@ -424,6 +432,8 @@ class Contact extends Model
             'is_favourite' => 'boolean',
             'last_life_event_at' => 'datetime',
             'last_interaction_at' => 'datetime',
+            'last_seen_from' => 'date',
+            'last_seen_to' => 'date',
             'life_event_count' => 'integer',
             'last_consulted_at' => 'datetime',
             'deleted_with_vault' => 'boolean',
@@ -777,6 +787,34 @@ class Contact extends Model
     }
 
     /**
+     * Get the life event Last seen points to. A row that is gone reads as no link.
+     *
+     * @return BelongsTo<LifeEvent, $this>
+     */
+    public function lastSeenLifeEvent(): BelongsTo
+    {
+        return $this->belongsTo(LifeEvent::class, 'last_seen_life_event_id');
+    }
+
+    /** The smallest calendar unit holding every day the last meeting may have been on, null when no date is known. */
+    public function lastSeenPrecision(): ?DatePrecisionEnum
+    {
+        $from = $this->last_seen_from;
+        $to = $this->last_seen_to;
+
+        if ($from === null || $to === null) {
+            return null;
+        }
+
+        return match (true) {
+            $from->isSameDay($to) => DatePrecisionEnum::Day,
+            $from->isSameMonth($to) => DatePrecisionEnum::Month,
+            $from->year === $to->year => DatePrecisionEnum::Year,
+            default => DatePrecisionEnum::Decade,
+        };
+    }
+
+    /**
      * Scope the query to the contacts the main lists show: the ones that are
      * neither archived nor still waiting to be filled in.
      *
@@ -918,6 +956,23 @@ class Contact extends Model
                     $chosen->orWhereJsonContains('field_values.value_list_item_ids', $itemId);
                 }
             }));
+    }
+
+    /**
+     * Scope the query to the current members of any of the given groups.
+     *
+     * Somebody who left a group is no longer one of its people, and a deleted group or membership
+     * counts for nothing.
+     *
+     * @param  Builder<$this>  $query
+     * @param  array<int, int>  $groupIds
+     */
+    public function scopeInAnyGroup(Builder $query, array $groupIds): void
+    {
+        $query->whereHas('groupMembers', fn (Builder $members): Builder => $members
+            ->whereNull('left_on')
+            ->whereIn('group_id', $groupIds)
+            ->whereHas('group'));
     }
 
     /**

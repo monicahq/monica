@@ -4,7 +4,7 @@ title: Find people in a vault
 description: Search the people in a vault by name or nickname, filter the list, sort it, choose which columns it shows and act on several people at once.
 slug: find-people
 section: people
-last_updated: 2026-11-25
+last_updated: 2026-12-14
 ---
 
 # Find people in a vault
@@ -23,13 +23,18 @@ Search looks at names and nicknames only, in the vault you are in. It does not l
 
 ## Filter the list
 
-The buttons above the list choose who it shows:
+The menus above the list choose who it shows. Open one, then pick what you want: the list changes at once, and the menu reads back your choice.
 
-- **Everybody** shows every full contact in the vault. Favourites come first, under their own heading, then **Everybody else**.
-- **Favourites** shows only the people you marked as favourites.
-- **Partial contacts** shows the people you know through somebody else and keep off the main list. They appear nowhere else in the list. @doc(contacts.add) explains partial contacts.
+- **Show** chooses between **Everybody**, **Favourites** and **Partial contacts**. **Everybody** shows every full contact in the vault, favourites first under their own heading, then **Everybody else**. **Partial contacts** shows the people you know through somebody else and keep off the main list. @doc(contacts.add) explains partial contacts.
+- **Status** chooses between **Living and deceased**, **Living** and **Deceased**.
+- **Category** appears when somebody in the list holds a category. Pick a category to show the people holding it, and pick another to add it: the list then shows the people holding any of them. Pick a chosen category again to remove it, or **Any category** to remove them all.
+- **Group** appears when the vault holds a group. It works like **Category**, and shows the people who are members of the group today. Somebody who left a group is not shown.
 
-Search works inside the filter you chose. To find a partial contact by name, choose **Partial contacts** first.
+The menus narrow the list together: a group and a category show only the people in both. When you have chosen something, **Clear** puts every menu back as it was and keeps your search.
+
+Search works inside the filters you chose. To find a partial contact by name, choose **Partial contacts** first.
+
+**Statistics** about the people in the vault are in the menu next to **Add somebody**.
 
 ## Sort the list
 

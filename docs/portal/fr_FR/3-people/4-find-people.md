@@ -4,7 +4,7 @@ title: Retrouver des personnes dans un coffre
 description: Cherchez les personnes d’un coffre par nom ou surnom, filtrez la liste, triez-la, choisissez ses colonnes et agissez sur plusieurs personnes à la fois.
 slug: retrouver-des-personnes-dans-un-coffre
 section: personnes
-last_updated: 2026-11-25
+last_updated: 2026-12-14
 ---
 
 # Retrouver des personnes dans un coffre
@@ -23,13 +23,18 @@ La recherche ne regarde que les noms et les surnoms, dans le coffre où vous êt
 
 ## Filtrer la liste
 
-Les boutons au-dessus de la liste choisissent qui elle affiche :
+Les menus au-dessus de la liste choisissent qui elle affiche. Ouvrez-en un, puis choisissez ce que vous voulez : la liste change aussitôt, et le menu indique votre choix.
 
-- **Tout le monde** affiche tous les contacts complets du coffre. Les favoris viennent d’abord, sous leur propre titre, puis **Tous les autres**.
-- **Favoris** n’affiche que les personnes que vous avez marquées comme favoris.
-- **Contacts partiels** affiche les personnes que vous connaissez à travers quelqu’un d’autre et que vous gardez hors de la liste principale. Elles n’apparaissent nulle part ailleurs dans la liste. @doc(contacts.add) explique les contacts partiels.
+- **Afficher** choisit entre **Tout le monde**, **Favoris** et **Contacts partiels**. **Tout le monde** affiche tous les contacts complets du coffre, les favoris d’abord sous leur propre titre, puis **Tous les autres**. **Contacts partiels** affiche les personnes que vous connaissez à travers quelqu’un d’autre et que vous gardez hors de la liste principale. @doc(contacts.add) explique les contacts partiels.
+- **Statut** choisit entre **Vivant·es et décédé·es**, **Vivant·e** et **Décédé·e**.
+- **Catégorie** apparaît quand quelqu’un dans la liste porte une catégorie. Choisissez une catégorie pour afficher les personnes qui la portent, et choisissez-en une autre pour l’ajouter : la liste affiche alors les personnes qui portent l’une ou l’autre. Choisissez de nouveau une catégorie retenue pour la retirer, ou **Toute catégorie** pour toutes les retirer.
+- **Groupe** apparaît quand le coffre contient un groupe. Il fonctionne comme **Catégorie**, et affiche les personnes qui sont membres du groupe aujourd’hui. Quelqu’un qui a quitté un groupe n’apparaît pas.
 
-La recherche s’applique au filtre que vous avez choisi. Pour trouver un contact partiel par son nom, choisissez d’abord **Contacts partiels**.
+Les menus restreignent la liste ensemble : un groupe et une catégorie n’affichent que les personnes qui sont dans les deux. Dès que vous avez choisi quelque chose, **Vider** remet tous les menus comme au départ et garde votre recherche.
+
+La recherche s’applique aux filtres que vous avez choisis. Pour trouver un contact partiel par son nom, choisissez d’abord **Contacts partiels**.
+
+Les **Statistiques** sur les personnes du coffre se trouvent dans le menu à côté de **Ajouter quelqu’un**.
 
 ## Trier la liste
 

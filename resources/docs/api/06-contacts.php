@@ -96,6 +96,7 @@ $contact = [
         'last_life_event_at' => null,
         'created_at' => 1756252800,
         'last_interaction_at' => null,
+        'last_seen' => null,
         'last_consulted_at' => 1756339200,
         'updated_at' => 1756339200,
     ],
@@ -138,6 +139,7 @@ $otherContact = [
         'last_life_event_at' => 1756166400,
         'created_at' => 1756080000,
         'last_interaction_at' => 1756166400,
+        'last_seen' => null,
         'last_consulted_at' => null,
         'updated_at' => 1756080000,
     ],
@@ -232,6 +234,12 @@ $listParams = [
         'required' => false,
         'description' => 'Narrow the list to the people holding any of these categories, by the ids the list of categories below gives. It narrows together with the filter. An id that is not one of your contact categories answers 422.',
     ],
+    [
+        'name' => 'groups[]',
+        'type' => 'uuid',
+        'required' => false,
+        'description' => 'Narrow the list to the people who are current members of any of these groups of the vault, by the ids the list of groups gives. Somebody who left a group is not one of its members. It narrows together with every other filter. An id that is not a group of this vault answers 422.',
+    ],
 ];
 
 $nameRepresentationFields = [
@@ -287,6 +295,7 @@ $contactAttributes = [
     ['name' => 'categories[].label', 'type' => 'string', 'description' => 'What the category is called, in the language of the request for a category the application supplied.'],
     ['name' => 'last_life_event_at', 'type' => 'timestamp', 'description' => 'When the contact last took part in a life event, as a count of seconds since 1970, or null when they never have. It says nothing about whether you were there.'],
     ['name' => 'last_interaction_at', 'type' => 'timestamp', 'description' => 'The Last in touch date: the day of the latest life event the contact took part in that has already happened and whose nature has updates_last_in_touch, as a count of seconds since 1970, or null when there is none. This is what Last in touch and Last spoke read.'],
+    ['name' => 'last_seen', 'type' => 'object', 'description' => 'When the person the key belongs to last met the contact in person, or null when no meeting is recorded or for their own contact. from and to are the first and last day the latest meeting may have been on, as year, month and day, and precision is day, month, year or decade, the smallest of them holding both. A meeting known only as a month gives that whole month. from, to and precision are null when the latest recorded meeting has no date. life_event is the id of that meeting. A change of a life event works it out again at once, and a day or a period ending is taken in the next morning.'],
     ['name' => 'last_consulted_at', 'type' => 'timestamp', 'description' => 'When the contact was last consulted on their own, as a count of seconds since 1970, or null when they never have been: their page opened in Monica, the contact read through this endpoint, or read by an assistant connected over MCP. Listing contacts does not change it.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the contact was written down, as a count of seconds since 1970 rather than a written date.'],
     ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When the contact last changed, as a count of seconds. Equal to created_at until it first changes.'],

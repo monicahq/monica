@@ -1,0 +1,107 @@
+---
+id: start.create-account
+title: Gumawa ng account
+description: Mag-sign up gamit ang passkey o password, kumpirmahin ang email address mo, at buksan ang unang kaban na inihahanda ng Monica para sa iyo.
+slug: gumawa-ng-account
+section: simulan-dito
+last_updated: 2026-09-29
+---
+
+# Gumawa ng account
+
+Mag-sign up, kumpirmahin ang email address mo, at buksan ang kabang inihahanda ng Monica para sa iyo.
+
+Isang tao lang ang laman ng account: ikaw. Walang ibang sasali rito, at sa iyo lang ang lahat ng itinatala mo rito. Kung may iba pang gustong gumamit ng Monica, gagawa sila ng sarili nilang account.
+
+## Bago ka magsimula
+
+Kailangan mo ng email address na mabubuksan mo ngayon. Magpapadala ang Monica ng link doon, at magagamit mo lang ang account mo kapag nasundan mo na ang link na iyon.
+
+Pumunta sa monicahq.com, o sa address ng instance na ginagamit mo kung may nagpapatakbo ng Monica para sa iyo.
+
+## Piliin kung paano ka magsa-sign in
+
+Dalawang paraan ng pag-sign in ang iniaalok ng Monica, at ang una ang nakikita sa form sa simula.
+
+- **Isang passkey.** Ina-unlock ito ng device mo gamit ang fingerprint mo, ang mukha mo o ang PIN ng device mo. Wala kang kailangang tandaan at wala kang kailangang i-type. Kailangan ng passkey ng ligtas na koneksyon: kung sinasabi ng form na **Ang mga passkey ay nangangailangan ng ligtas na koneksyon**, hindi nagsisimula sa `https` ang address, at password ang gagamitin sa paggawa ng account.
+- **Isang password.** Hindi bababa sa 8 character.
+
+Maaari mong idagdag ang isa pang paraan mamaya, mula sa **Mga setting**, sa ilalim ng **Seguridad at akseso**.
+
+## Punan ang form
+
+::::steps
+:::step title="Buksan ang form"
+Sa screen ng sign in, sa ilalim ng **Bago sa Monica?**, piliin ang **Gumawa ng account**.
+:::
+
+:::step title="Ilagay ang pangalan at email address mo"
+Punan ang **Pangalan**, **Apelyido** at **Email address**. Tinatanggihan ng Monica ang mga address mula sa mga disposable na serbisyo ng email, dahil kailangan ka nitong maabot mamaya.
+
+::screenshot{label="Ang form na Gumawa ng account, handa para sa passkey" src="1-auth.register.new.webp"}
+:::
+
+:::step title="Pumili ng password, kung gusto mo"
+Para gumamit ng password sa halip na passkey, piliin ang **Iba pang opsyon**, saka punan ang **Password** at **Kumpirmahin ang password**. Para bumalik sa passkey, piliin ang **Gumamit na lamang ng passkey**.
+:::
+
+:::step title="Sumang-ayon sa mga tuntunin"
+Lagyan ng tsek ang kahon na nagsasabing sumasang-ayon ka sa mga tuntunin ng paggamit at sa patakaran sa privacy. Hindi magagamit ang button sa ibaba hangga’t hindi mo ito ginagawa.
+:::
+
+:::step title="Gawin ang account"
+Piliin ang **Gumawa ng passkey**, o ang **Susunod na hakbang: patunayan ang email address mo** kung password ang pinili mo.
+:::
+::::
+
+May mga instance na humihiling din ng maikling pagsusuri na tao ka bago gumana ang button.
+
+## Gawin ang passkey mo
+
+Kung passkey ang pinili mo, sasabihin ng susunod na screen ang **Isang huling bagay** at ang pangalan mo. Piliin ang **Gumawa ng passkey**, at hayaang hingin ng device mo ang fingerprint, mukha o PIN mo. Kapag sinabi nitong nagawa na ang passkey, piliin ang **Magpatuloy**.
+
+:::note
+Kung isasara mo ang prompt ng device mo, nariyan pa rin ang account mo, pero sign in link na lang na ipinapadala sa email ang makakaabot dito. Piliin muli ang **Gumawa ng passkey**, o ang **Magtakda na lamang ng password**.
+:::
+
+## Kumpirmahin ang email address mo
+
+Ipinapakita na ngayon ng Monica ang **Kumpirmahin ang email address mo**, at nagpapadala ito sa iyo ng email na may parehong subject.
+
+::::steps
+:::step title="Buksan ang email"
+Buksan ang email mula sa Monica. Kung wala pang dumating pagkalipas ng isang minuto, tingnan ang spam folder mo, saka piliin ang **Ipadala muli ang email** kung wala rin doon.
+:::
+
+:::step title="Sundan ang link"
+Piliin ang **Kumpirmahin ang email address ko** sa email. Gumagana ang link sa loob ng isang oras, mula sa kahit anong browser at sa kahit anong device.
+:::
+
+:::step title="Tingnan ang kumpirmasyon"
+Magbubukas ang Monica at sasabihing **Nakumpirma ang email address mo**.
+:::
+::::
+
+Hangga’t hindi mo nakukumpirma ang address, ipinapakita ng Monica ang screen ng kumpirmasyon sa halip na ang account mo. Kung hindi na gumagana ang link, mag-sign in at piliin ang **Ipadala muli ang email** para sa bago.
+
+## Basahin ang welcome letter
+
+Sa unang pagpasok mo, magpapakita ang Monica ng maikling liham mula sa amin. Basahin ito, saka piliin ang **Papasukin mo ako**. Minsan lang ito lumalabas.
+
+## Buksan ang kabang Personal mo
+
+Mapupunta ka sa **Ang mga kaban mo**. May isa nang kabang ginawa ang Monica para sa iyo, na may pangalang **Personal**. Ang kaban ay kompartimento para sa isang bahagi ng buhay mo, at nasa isa sa mga ito ang bawat taong itatala mo. Mas detalyadong ipinapaliwanag ng @doc(concepts.model) ang mga kaban.
+
+Buksan ang **Personal**. Walang laman ang dashboard nito sa ngayon, at normal iyon: wala pang tao rito.
+
+:::note
+Pagkatapos mong mag-sign up, inihahanda ng Monica ang mga template at listahan mo sa background. Kung sa unang minuto ay sinasabi ng form para sa bagong tao na walang template ang kaban na masisimulan ng mga bagong contact, maghintay sandali at buksan ito muli.
+:::
+
+## Mag-sign up gamit ang ibang serbisyo
+
+Kung inaalok ng screen ng sign in ang **Magpatuloy gamit ang** GitHub, Google, Apple, Microsoft, Facebook o ibang serbisyo, magagamit mo ang account na iyon sa halip na ang form. Sa unang beses, gagawin ng Monica ang account mo mula sa pangalan at email address na ibinabahagi ng serbisyo, saka ka nito hihilingang kumpirmahin ang address gaya ng nasa itaas. Lumalabas lang ang mga button na ito kapag inaalok ito ng instance.
+
+## Mga susunod na hakbang
+
+Handa na ang account mo. Ngayon, @doc(start.first-contact, "itala ang una mong tao").

@@ -11,6 +11,7 @@ import focus from '@alpinejs/focus';
 import anchor from '@alpinejs/anchor';
 import ajax from '@imacrayon/alpine-ajax';
 
+import acquisitionChart from './acquisition-chart';
 import apiChangelog from './api-changelog';
 import confirmPassword from './confirm-password';
 import contactListColumns from './contact-list-columns';
@@ -28,6 +29,7 @@ import fieldReminder from './field-reminder';
 import headerMenu from './header-menu';
 import importContactPicker from './import-contact-picker';
 import knowledgeNoteEditor from './knowledge-note-editor';
+import groupComposer from './group-composer';
 import lifeEventPanel from './life-event-panel';
 import lifeEventTypeFields from './life-event-type-fields';
 import mcpDocs from './mcp-docs';
@@ -66,6 +68,7 @@ window.addEventListener('touchstart', leaveTurboLinksToTurbo, { capture: true, p
 // The docs offer each page as Markdown. Turbo would fetch it as a page, get text back, then load it a second time.
 Turbo.config.drive.unvisitableExtensions.add('.md');
 
+Alpine.data('acquisitionChart', acquisitionChart);
 Alpine.data('apiChangelog', apiChangelog);
 Alpine.data('carddavDocs', (options) => mcpDocs({ ...options, endpoint: '/dav' }));
 Alpine.data('confirmPassword', confirmPassword);
@@ -84,6 +87,7 @@ Alpine.data('fieldReminder', fieldReminder);
 Alpine.data('headerMenu', headerMenu);
 Alpine.data('importContactPicker', importContactPicker);
 Alpine.data('knowledgeNoteEditor', knowledgeNoteEditor);
+Alpine.data('groupComposer', groupComposer);
 Alpine.data('lifeEventPanel', lifeEventPanel);
 Alpine.data('lifeEventTypeFields', lifeEventTypeFields);
 Alpine.data('mcpDocs', mcpDocs);

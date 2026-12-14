@@ -49,11 +49,11 @@ class PurgeOrphanedFiles implements ShouldQueue
                 continue;
             }
 
-            $inUse = RecordSnapshot::fileIdsInUse($account);
+            $inUse = array_fill_keys(RecordSnapshot::fileIdsInUse($account), true);
             $count = 0;
 
             foreach ((clone $orphans)->where('account_id', $accountId)->lazyById() as $file) {
-                if (in_array($file->id, $inUse, true)) {
+                if (isset($inUse[$file->id])) {
                     continue;
                 }
 

@@ -13,9 +13,11 @@ use App\Actions\CreateLifeEvent;
 use App\Enums\LifeEventSourceEnum;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\TooManyRepetitions;
+use App\Helpers\MeetingMode;
 use App\Http\Controllers\Controller;
 use App\Models\Contact;
 use App\Models\Group;
@@ -24,6 +26,7 @@ use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class GroupLifeEventController extends Controller
 {
@@ -36,6 +39,7 @@ class GroupLifeEventController extends Controller
             'narrative' => ['nullable', 'string', 'max:65535'],
             'participants' => ['required', 'array', 'min:1'],
             'participants.*' => ['integer', 'distinct'],
+            'is_in_person' => ['nullable', Rule::in(['yes', 'no', 'unspecified'])],
         ], [
             'participants.required' => __('Tick at least one person who was there.'),
             'participants.min' => __('Tick at least one person who was there.'),
@@ -64,7 +68,11 @@ class GroupLifeEventController extends Controller
                 participants: array_slice($people, 1),
                 createdFrom: LifeEventSourceEnum::Group,
                 group: $group,
+                inPerson: MeetingMode::answer($validated['is_in_person'] ?? null),
+                suggestInPerson: ! $request->has('is_in_person'),
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            return back()->withInput()->withErrors(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|TooManyRepetitions $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
         }

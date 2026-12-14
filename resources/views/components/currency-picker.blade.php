@@ -1,4 +1,4 @@
-{{-- A field picking one of the account's currencies from flags and codes, the chosen one ticked. --}}
+{{-- A field picking one of the account's currencies by code and name. --}}
 {{--
   SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
@@ -8,7 +8,7 @@
   @var string|null $name
   @var string|null $label
   @var bool $optional
-  @var array<int, array{value: string, code: string, name: string, flag: string|null}> $options
+  @var array<int, array{value: string, code: string, name: string|null}> $options
   @var string|null $value
   @var string|array<int, string>|null $error
 --}}
@@ -23,7 +23,6 @@
 ])
 
 @php
-  $flag = 'inline-block h-3.5 w-5 shrink-0 rounded-sm bg-cover inset-ring inset-ring-hairline-strong';
   $errorId = $error ? $id.'-error' : null;
   $chosen = collect($options)->firstWhere('value', mb_strtolower((string) $value));
   $value = $chosen['value'] ?? null;
@@ -98,13 +97,10 @@
       class="focus-ring-field flex h-9 w-full cursor-pointer items-center gap-2.5 rounded-md border border-hairline-strong bg-input pe-8.5 ps-3 text-start text-[16px] text-ink transition duration-(--duration-fast) ease-out hover:border-muted-soft data-invalid:border-error data-invalid:ring-[3px] data-invalid:ring-error/20 sm:text-base"
     >
       <template x-if="chosen">
-        <span class="flex items-center gap-2.5">
-          <span class="{{ $flag }}" :class="chosen.flag ? '' : 'bg-hover'" :style="chosen.flag ? `background: ${chosen.flag}` : ''" aria-hidden="true"></span>
-          <span x-text="chosen.code"></span>
-        </span>
+        <span dir="ltr" x-text="chosen.code"></span>
       </template>
       <span x-show="! chosen" class="text-placeholder">{{ __('Choose a currency') }}</span>
-      <noscript>{{ $chosen['code'] ?? '' }}</noscript>
+      <noscript><bdi dir="ltr">{{ $chosen['code'] ?? '' }}</bdi></noscript>
 
       <x-icon
         name="chevron-down"
@@ -133,28 +129,25 @@
       @keydown.space.prevent="choose(active)"
       @keydown.escape.prevent.stop="hide()"
       @keydown.tab="hide(false)"
-      class="absolute top-full start-0 z-20 mt-1.5 max-h-72 w-full min-w-44 overflow-y-auto overscroll-contain rounded-lg border border-hairline bg-canvas p-1 shadow-pop focus:outline-none"
+      class="focus-ring-inset absolute top-full start-0 z-20 mt-1.5 max-h-72 w-full overflow-y-auto overscroll-contain rounded-lg border border-hairline bg-canvas p-1 shadow-pop motion-reduce:transition-none!"
     >
       @foreach ($options as $index => $option)
         <li
           id="{{ $id }}-option-{{ $index }}"
           role="option"
-          aria-label="{{ $option['name'] }}"
           :aria-selected="value === '{{ $option['value'] }}' ? 'true' : 'false'"
           aria-selected="{{ $value === $option['value'] ? 'true' : 'false' }}"
           @mousemove="active = {{ $index }}"
           :class="active === {{ $index }} ? 'bg-hover' : ''"
           class="flex cursor-pointer items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-ink"
         >
-          <span class="flex w-3.5 items-center justify-center" :class="value === '{{ $option['value'] }}' ? '' : 'opacity-0'" aria-hidden="true">
+          <span class="flex w-3.5 shrink-0 items-center justify-center" :class="value === '{{ $option['value'] }}' ? '' : 'opacity-0'" aria-hidden="true">
             <x-icon name="check" :size="13" :stroke-width="1.9" />
           </span>
-          @if ($option['flag'] === null)
-            <span class="{{ $flag }} bg-hover" aria-hidden="true"></span>
-          @else
-            <span class="{{ $flag }}" style="background: {{ $option['flag'] }};" aria-hidden="true"></span>
+          <x-badge tone="info" dir="ltr" class="w-10 shrink-0 justify-center">{{ $option['code'] }}</x-badge>
+          @if($option['name'] !== null)
+            <span class="min-w-0 wrap-anywhere">{{ $option['name'] }}</span>
           @endif
-          <span aria-hidden="true">{{ $option['code'] }}</span>
         </li>
       @endforeach
     </ul>

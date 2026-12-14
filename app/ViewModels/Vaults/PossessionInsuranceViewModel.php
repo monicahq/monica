@@ -180,7 +180,7 @@ class PossessionInsuranceViewModel
      * What the form starts with: the record being edited, else an active record in the currency last
      * used.
      *
-     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, isListedIndividually: bool, currency: ?string, currencies: list<array{value: string, code: string, name: string, flag: ?string}>}
+     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, isListedIndividually: bool, currency: ?string, currencies: list<array{value: string, code: string, name: ?string}>}
      */
     public function form(): array
     {

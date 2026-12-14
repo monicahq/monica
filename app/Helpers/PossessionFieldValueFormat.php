@@ -15,8 +15,8 @@ use DateTimeImmutable;
 
 /**
  * How a value of a possession field is checked, stored and read back. It is stored as text,
- * normalised by the kind of the field: text and choices as written, a number as a decimal string, a
- * date as Y-m-d, yes or no as 1 or 0, a rating as 1 to 5.
+ * normalised by the kind of the field: text and choices as written, a number as a decimal string, a year
+ * as a whole number from 1 to 9999, a date as Y-m-d, yes or no as 1 or 0, a rating as 1 to 5.
  */
 class PossessionFieldValueFormat
 {
@@ -39,6 +39,7 @@ class PossessionFieldValueFormat
         return match ($field->kind) {
             PossessionFieldKindEnum::Text => __('Write at most :max characters in :name.', ['max' => self::MAX_TEXT_LENGTH, 'name' => $field->name]),
             PossessionFieldKindEnum::Number => __(':name takes a number.', ['name' => $field->name]),
+            PossessionFieldKindEnum::Year => __(':name takes a year, like 2005.', ['name' => $field->name]),
             PossessionFieldKindEnum::Date => __(':name takes a date written as year, month and day, like 2005-03-24.', ['name' => $field->name]),
             PossessionFieldKindEnum::Boolean => __(':name takes yes or no.', ['name' => $field->name]),
             PossessionFieldKindEnum::Select => __(':name takes one of its own choices.', ['name' => $field->name]),
@@ -54,6 +55,7 @@ class PossessionFieldValueFormat
         return match ($field->kind) {
             PossessionFieldKindEnum::Text => self::text($value),
             PossessionFieldKindEnum::Number => self::number($value),
+            PossessionFieldKindEnum::Year => self::year($value),
             PossessionFieldKindEnum::Date => self::date($value),
             PossessionFieldKindEnum::Boolean => self::boolean($value),
             PossessionFieldKindEnum::Select => self::choice($field, $value),
@@ -69,7 +71,7 @@ class PossessionFieldValueFormat
         return match ($kind) {
             PossessionFieldKindEnum::Number => str_contains($value, '.') || str_contains($value, 'E') ? (float) $value : (int) $value,
             PossessionFieldKindEnum::Boolean => $value === '1',
-            PossessionFieldKindEnum::Rating => (int) $value,
+            PossessionFieldKindEnum::Year, PossessionFieldKindEnum::Rating => (int) $value,
             default => $value,
         };
     }
@@ -94,6 +96,17 @@ class PossessionFieldValueFormat
         $number = $value + 0;
 
         return is_finite($number) ? (string) $number : null;
+    }
+
+    private static function year(mixed $value): ?string
+    {
+        $year = filter_var($value, FILTER_VALIDATE_INT);
+
+        if (is_bool($value) || $year === false || $year < 1 || $year > PossessionFieldKindEnum::MAX_YEAR) {
+            return null;
+        }
+
+        return (string) $year;
     }
 
     private static function date(mixed $value): ?string

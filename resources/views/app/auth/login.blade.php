@@ -59,7 +59,15 @@
 
     <div class="flex flex-col gap-2">
       @foreach ($viewModel->providersToOffer() as $provider)
-        <x-button.secondary :href="$provider['url']" data-turbo="false" data-no-instant class="w-full">
+        {{-- The box is in the password form above; the provider's screen cannot see it, so the address carries it. --}}
+        <x-button.secondary
+          :href="$provider['url']"
+          data-turbo="false"
+          data-no-instant
+          class="w-full"
+          x-data="{}"
+          @click="const url = new URL($el.href); url.searchParams.set('remember', document.getElementById('remember').checked ? 1 : 0); $el.href = url"
+        >
           {{ __('Continue with :provider', ['provider' => $provider['name']]) }}
         </x-button.secondary>
       @endforeach

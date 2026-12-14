@@ -14,6 +14,7 @@ use App\Models\GroupMember;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 
 class ContactGroupsBlock
 {
@@ -22,6 +23,19 @@ class ContactGroupsBlock
         private readonly Vault $vault,
         private readonly Contact $contact,
     ) {}
+
+    /** @return Collection<int, GroupMember> */
+    public function records(): Collection
+    {
+        return once(fn (): Collection => GroupMember::query()
+            ->where('contact_id', $this->contact->id)
+            ->whereHas('group', fn (Builder $query): Builder => $query->where('vault_id', $this->vault->id))
+            ->with('group')
+            ->orderByRaw('case when left_on is null then 0 else 1 end')
+            ->orderByDesc('left_on')
+            ->orderBy('id')
+            ->get());
+    }
 
     /**
      * The groups the contact is in today, then those they left, the most recent departure first. A
@@ -34,14 +48,7 @@ class ContactGroupsBlock
         return once(function (): array {
             $period = new GroupPeriod($this->user);
 
-            return GroupMember::query()
-                ->where('contact_id', $this->contact->id)
-                ->whereHas('group', fn (Builder $query): Builder => $query->where('vault_id', $this->vault->id))
-                ->with('group')
-                ->orderByRaw('case when left_on is null then 0 else 1 end')
-                ->orderByDesc('left_on')
-                ->orderBy('id')
-                ->get()
+            return $this->records()
                 ->map(fn (GroupMember $membership): array => [
                     'name' => $membership->group->name,
                     'url' => route('groups.show', ['vault' => $this->vault, 'group' => $membership->group]),

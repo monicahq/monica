@@ -55,6 +55,7 @@ class LifeEventControllerTest extends TestCase
             'narrative',
             'location',
             'user_was_there',
+            'is_in_person',
             'participants',
             'entity_participants',
             'fields',
@@ -647,6 +648,91 @@ class LifeEventControllerTest extends TestCase
         $this->json('GET', "/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}")
             ->assertOk()
             ->assertJsonPath('data.attributes.group', null);
+    }
+
+    #[Test]
+    public function it_follows_the_write_matrix_for_the_in_person_answer(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+        $meal->update(['is_in_person' => true]);
+        $body = ['life_event_type' => $meal->uuid, 'happened_on' => '2026-10-09', 'participants' => [$jim->uuid], 'user_was_there' => true];
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", $body)
+            ->assertCreated()->assertJsonPath('data.attributes.is_in_person', true);
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'is_in_person' => null])
+            ->assertCreated()->assertJsonPath('data.attributes.is_in_person', null);
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'is_in_person' => false])
+            ->assertCreated()->assertJsonPath('data.attributes.is_in_person', false);
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'is_in_person' => 'maybe'])
+            ->assertUnprocessable()->assertJsonValidationErrors(['is_in_person']);
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'user_was_there' => false, 'participants' => [$jim->uuid], 'is_in_person' => true])
+            ->assertUnprocessable()->assertJsonValidationErrors(['is_in_person']);
+    }
+
+    #[Test]
+    public function it_takes_the_booleans_laravel_accepts_for_the_in_person_answer(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+        $body = ['life_event_type' => $meal->uuid, 'happened_on' => '2026-10-09', 'participants' => [$jim->uuid], 'user_was_there' => true];
+
+        Sanctum::actingAs($user);
+
+        foreach ([[1, true], ['1', true], [0, false], ['0', false]] as [$sent, $stored]) {
+            $created = $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'is_in_person' => $sent])
+                ->assertCreated()->assertJsonPath('data.attributes.is_in_person', $stored);
+
+            $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/life-events/{$created->json('data.id')}", ['is_in_person' => ! $stored ? 1 : '0'])
+                ->assertOk()->assertJsonPath('data.attributes.is_in_person', ! $stored);
+        }
+    }
+
+    #[Test]
+    public function it_keeps_clears_or_replaces_the_answer_on_update(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+        $lifeEvent = $this->recorded($user, $vault, $jim, $meal);
+        $lifeEvent->update(['is_in_person' => true, 'user_was_there' => true]);
+        $url = "/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}";
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', $url, ['title' => 'Dinner'])->assertOk()->assertJsonPath('data.attributes.is_in_person', true);
+        $this->json('PUT', $url, ['is_in_person' => false])->assertOk()->assertJsonPath('data.attributes.is_in_person', false);
+        $this->json('PUT', $url, ['is_in_person' => null])->assertOk()->assertJsonPath('data.attributes.is_in_person', null);
+    }
+
+    #[Test]
+    public function it_filters_the_list_by_mode_before_counting_and_leaves_it_alone_without_a_filter(): void
+    {
+        [$user, $vault, $jim] = $this->office();
+        $this->lifeEventOn($vault, '2026-03-01', [$jim], 'Yes')->update(['is_in_person' => true]);
+        $this->lifeEventOn($vault, '2026-03-02', [$jim], 'No')->update(['is_in_person' => false]);
+        $this->lifeEventOn($vault, '2026-03-03', [$jim], 'Unsaid');
+        $other = Vault::factory()->create(['account_id' => $user->account_id]);
+        $this->lifeEventOn($other, '2026-03-04', [], 'Elsewhere')->update(['is_in_person' => true]);
+
+        Sanctum::actingAs($user);
+
+        $list = "/api/v1/vaults/{$vault->uuid}/life-events";
+
+        $this->json('GET', $list)->assertOk()->assertJsonPath('meta.total', 3);
+        $this->json('GET', $list, ['in_person' => 'true', 'per_page' => 1])->assertOk()
+            ->assertJsonPath('meta.total', 1)->assertJsonPath('data.0.attributes.title', 'Yes');
+        $this->json('GET', $list, ['in_person' => 'false'])->assertOk()->assertJsonPath('data.0.attributes.title', 'No');
+        $this->json('GET', $list, ['in_person' => 'unspecified'])->assertOk()
+            ->assertJsonCount(1, 'data')->assertJsonPath('data.0.attributes.title', 'Unsaid');
+        $this->json('GET', $list, ['in_person' => 'sometimes'])->assertUnprocessable()->assertJsonValidationErrors(['in_person']);
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact, 3: Contact} */

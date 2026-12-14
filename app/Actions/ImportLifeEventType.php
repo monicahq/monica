@@ -93,6 +93,7 @@ class ImportLifeEventType
                 'description' => TextSanitizer::nullablePlainText($payload['description']),
                 'icon' => $payload['icon'],
                 'colour' => $payload['colour'],
+                'is_in_person' => $payload['is_in_person'],
                 'is_system' => false,
                 'is_active' => true,
                 'position' => ($positions->max() ?? 0) + 1,

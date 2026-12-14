@@ -31,7 +31,7 @@ class PreviewListEntryController extends Controller
         abort_unless(config('monica.preview_list_enabled') && ! config('monica.registration_enabled'), 404);
 
         $rules = [
-            'email' => ['required', 'string', 'email', 'max:255', 'disposable_email'],
+            'email' => ['required', 'string', 'email:rfc,filter', 'max:255', 'disposable_email'],
         ];
 
         if (config('turnstile.enabled')) {

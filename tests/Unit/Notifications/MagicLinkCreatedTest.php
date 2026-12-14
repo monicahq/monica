@@ -38,6 +38,19 @@ class MagicLinkCreatedTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_the_choice_to_be_remembered_into_the_signed_address(): void
+    {
+        $michael = User::factory()->create();
+        $link = $this->link();
+
+        $kept = (string) new MagicLinkCreated(magicLink: $link, token: self::TOKEN, minutes: 5, remember: true)->toMail($michael)->actionUrl;
+        $dropped = (string) new MagicLinkCreated(magicLink: $link, token: self::TOKEN, minutes: 5, remember: false)->toMail($michael)->actionUrl;
+
+        $this->assertStringContainsString('remember=1', $kept);
+        $this->assertStringContainsString('remember=0', $dropped);
+    }
+
+    #[Test]
     public function it_signs_the_link_so_it_cannot_be_forged(): void
     {
         $michael = User::factory()->create();

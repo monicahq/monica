@@ -2,7 +2,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import meetingModeState from './meeting-mode';
+
 const lifeEventPanel = (projection) => ({
+    ...meetingModeState(projection.meeting),
+    subjectIsMe: projection.subjectIsMe,
     open: projection.open,
     step: projection.step,
     category: projection.category,
@@ -25,6 +29,8 @@ const lifeEventPanel = (projection) => ({
     flashTimer: null,
 
     init() {
+        this.watchMeetingEligibility();
+
         if (this.open && this.step === 'pick') {
             this.focusOn('life-event-type-search');
         }
@@ -42,6 +48,14 @@ const lifeEventPanel = (projection) => ({
     adding: false,
     changing: false,
     dropNote: '',
+
+    meetingEligible() {
+        if (!this.userWasThere) {
+            return false;
+        }
+
+        return this.people.length > 0 || (this.subject !== null && !this.subjectIsMe);
+    },
 
     get presenceLine() {
         if (!this.userWasThere) {
@@ -107,6 +121,7 @@ const lifeEventPanel = (projection) => ({
         this.step = 'details';
         this.changing = false;
         this.query = '';
+        this.followMeetingSuggestion(id);
         this.focusOn('life-event-date');
 
         if (sameType) {
@@ -243,6 +258,7 @@ const lifeEventPanel = (projection) => ({
         this.adding = false;
         this.changing = false;
         this.dropNote = '';
+        this.resetMeetingMode();
         this.$nextTick(() => this.$refs.addButton?.focus());
     },
 });

@@ -52,6 +52,25 @@ class PossessionTypeEnumTest extends TestCase
     }
 
     #[Test]
+    public function a_field_named_for_a_year_holds_a_year(): void
+    {
+        $years = [];
+
+        foreach (PossessionTypeEnum::cases() as $case) {
+            foreach ($case->blocks() as $block) {
+                foreach ($block['fields'] as $field) {
+                    if (preg_match('/year|vintage/i', $field['name']) === 1) {
+                        $years[] = $field['kind'];
+                    }
+                }
+            }
+        }
+
+        $this->assertNotEmpty($years);
+        $this->assertEquals([PossessionFieldKindEnum::Year], array_values(array_unique($years, SORT_REGULAR)));
+    }
+
+    #[Test]
     public function only_the_first_block_stands_alone_and_only_a_select_carries_options(): void
     {
         foreach (PossessionTypeEnum::cases() as $case) {
