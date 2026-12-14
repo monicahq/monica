@@ -12,7 +12,6 @@ namespace App\Http\Controllers\Api\Possessions;
 use App\Actions\CreatePossessionLoan;
 use App\Actions\DestroyPossessionLoan;
 use App\Actions\UpdatePossessionLoan;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionLoanDirectionEnum;
 use App\Enums\PossessionLoanStatusEnum;
 use App\Exceptions\VaultHasNoContactDefault;
@@ -83,7 +82,7 @@ class PossessionLoanController extends Controller
                 conditionOut: $this->condition($request, $validated['condition_out_id'] ?? null),
                 conditionBack: $this->condition($request, $validated['condition_back_id'] ?? null),
                 depositAmount: isset($validated['deposit_amount']) ? (string) $validated['deposit_amount'] : null,
-                depositCurrency: CurrencyEnum::tryFrom((string) ($validated['deposit_currency'] ?? '')),
+                depositCurrency: $validated['deposit_currency'] ?? null,
                 purpose: $validated['purpose'] ?? null,
                 isInProvenance: (bool) ($validated['is_in_provenance'] ?? false),
             )->execute();
@@ -129,7 +128,7 @@ class PossessionLoanController extends Controller
             conditionBack: $condition('condition_back_id', $record->conditionBack),
             depositAmount: $kept('deposit_amount') === null ? null : (string) $kept('deposit_amount'),
             depositCurrency: array_key_exists('deposit_currency', $validated)
-                ? CurrencyEnum::tryFrom((string) $validated['deposit_currency'])
+                ? $validated['deposit_currency']
                 : $record->deposit_currency,
             purpose: $kept('purpose'),
             isInProvenance: (bool) $kept('is_in_provenance'),
@@ -160,7 +159,7 @@ class PossessionLoanController extends Controller
             'condition_out_id' => ['nullable', 'uuid', Rule::exists('possession_conditions', 'uuid')->where('account_id', $request->user()->account_id)],
             'condition_back_id' => ['nullable', 'uuid', Rule::exists('possession_conditions', 'uuid')->where('account_id', $request->user()->account_id)],
             'deposit_amount' => ['nullable', 'numeric', 'min:0', 'max:9999999999.99'],
-            'deposit_currency' => ['nullable', Rule::enum(CurrencyEnum::class)],
+            'deposit_currency' => ['nullable', 'string', 'size:3'],
             'purpose' => ['nullable', 'string', 'max:5000'],
             'is_in_provenance' => ['sometimes', 'boolean'],
         ];

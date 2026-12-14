@@ -22,6 +22,7 @@ use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
+use App\Models\Group;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\Section;
@@ -167,8 +168,8 @@ class ContactControllerTest extends TestCase
 
         $this->actingAs($user)->get(route('contacts.index', ['vault' => $vault, 'filter' => 'all', 'categories' => [$sales->id]]))
             ->assertOk()
-            ->assertSee('Categories')
-            ->assertSee('name="categories[]"', false)
+            ->assertSee('Category')
+            ->assertSee('role="menuitemradio"', false)
             ->assertSee('Halpert')
             ->assertDontSee('Flenderson');
     }
@@ -183,6 +184,28 @@ class ContactControllerTest extends TestCase
 
         $this->actingAs($user)->get(route('contacts.index', ['vault' => $vault, 'filter' => 'all', 'categories' => [$elsewhere->id]]))
             ->assertSessionHasErrors('categories.0');
+    }
+
+    #[Test]
+    public function it_refuses_a_group_of_another_vault(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $elsewhere = Group::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+
+        $this->actingAs($user)->get(route('contacts.index', ['vault' => $vault, 'filter' => 'all', 'groups' => [$elsewhere->uuid]]))
+            ->assertSessionHasErrors('groups.0');
+    }
+
+    #[Test]
+    public function it_keeps_the_groups_chosen_when_it_redirects_the_bare_address(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $party = Group::factory()->create(['vault_id' => $vault->id]);
+
+        $this->actingAs($user)->get(route('contacts.index', ['vault' => $vault, 'groups' => [$party->uuid]]))
+            ->assertRedirect(route('contacts.index', ['vault' => $vault, 'filter' => 'all', 'sort' => 'name', 'direction' => 'asc', 'groups' => [$party->uuid]]));
     }
 
     #[Test]

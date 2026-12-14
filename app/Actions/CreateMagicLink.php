@@ -29,6 +29,7 @@ class CreateMagicLink
 
     public function __construct(
         private string $email,
+        private readonly bool $remember = true,
     ) {}
 
     public function execute(): User
@@ -72,6 +73,7 @@ class CreateMagicLink
             magicLink: $this->magicLink,
             token: $this->token,
             minutes: $this->minutes(),
+            remember: $this->remember,
         ));
     }
 

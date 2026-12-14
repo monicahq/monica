@@ -215,4 +215,30 @@ class UpdatePossessionLoanTest extends TestCase
             startedOn: CarbonImmutable::parse('2024-06-12'),
         )->execute();
     }
+
+    #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+        $loan = PossessionLoan::factory()->active()->create(['possession_id' => $possession->id, 'started_on' => '2024-06-12']);
+
+        try {
+            new UpdatePossessionLoan(
+                user: $user,
+                loan: $loan,
+                direction: PossessionLoanDirectionEnum::Lent,
+                status: PossessionLoanStatusEnum::Active,
+                startedOn: CarbonImmutable::parse('2024-06-12'),
+                contact: $loan->contact,
+                depositAmount: '50',
+                depositCurrency: 'idr',
+            )->execute();
+
+            $this->fail('A currency the account does not offer was taken.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('deposit_currency', $e->errors());
+        }
+    }
 }

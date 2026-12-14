@@ -165,6 +165,7 @@ use App\Mcp\Tools\ListContactReminders;
 use App\Mcp\Tools\ListContacts;
 use App\Mcp\Tools\ListContactSummaries;
 use App\Mcp\Tools\ListCountries;
+use App\Mcp\Tools\ListCurrencies;
 use App\Mcp\Tools\ListEmailsSent;
 use App\Mcp\Tools\ListEntities;
 use App\Mcp\Tools\ListEntityTypes;
@@ -620,6 +621,7 @@ class MonicaServer extends Server
         UpdateNotificationPreferences::class,
         ListContactCategories::class,
         ListCountries::class,
+        ListCurrencies::class,
         ListValueLists::class,
         CreateValueList::class,
         UpdateValueList::class,

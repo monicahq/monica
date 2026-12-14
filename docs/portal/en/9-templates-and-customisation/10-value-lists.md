@@ -4,7 +4,7 @@ title: Change the choices a list offers
 description: Add, rename or retire the choices a field offers, such as contact categories and phone labels.
 slug: value-lists
 section: templates-and-customisation
-last_updated: 2026-11-21
+last_updated: 2026-12-14
 ---
 
 # Change the choices a list offers
@@ -35,6 +35,20 @@ For a place that is not a country, such as a region you want to treat as one, ty
 
 :::note
 An address saved before you could pick from every country keeps the country it holds, shown as it was written, until you pick another one.
+:::
+
+## Pick the currencies you count in
+
+Every amount you record on a @doc(customise.possessions, "possession"), from its declared value to a loan deposit, is counted in a currency. Your **Currencies** list decides which ones you are offered, in its order, so the currencies you use every day stay at the top and the ones you never use stay out of the way.
+
+Say Ross bought a mask in rupiah on a dig in Indonesia. In **Currencies**, choose **Add a value**, start typing `rupiah` in **Currency**, pick **Indonesian Rupiah**, and choose **Add**. From then on every amount of a possession can be counted in it. Any currency in use today can be added, and each one only once.
+
+A currency is picked rather than typed because Monica has to know which currency a value stands for: it names it in the language of whoever reads it and writes amounts the way that currency is written. A value you typed as a name before you could pick a currency says so when you edit it, and asks which currency it stands for. Until you pick one, possessions cannot be counted in it.
+
+Choosing **Stop offering** on a currency keeps it out of new amounts. Every amount already counted in it keeps it, and editing that record still offers it.
+
+:::note
+Amounts are never converted. A vault holding euros and dollars shows one total in each.
 :::
 
 ## Retire a value

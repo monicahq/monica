@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Mcp\Tools;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -58,7 +57,7 @@ class CreatePossessionTransaction extends Tool
             'fees' => $schema->number()->description('The fees paid, 0 or more.'),
             'shipping' => $schema->number()->description('The shipping paid, 0 or more.'),
             'entered_total' => $schema->number()->description('The total, when it is not the sum of the amount, the tax, the fees and the shipping.'),
-            'currency' => $schema->string()->enum(array_column(CurrencyEnum::cases(), 'value'))->description('The currency of every figure. Required with any figure.'),
+            'currency' => $schema->string()->description('The currency of every figure: a code from list-currencies, one of the account\'s currencies. Required with any figure.'),
             'reference' => $schema->string()->description('An invoice, receipt or deed number.'),
             'source_url' => $schema->string()->description('A full web address where the transaction can be checked.'),
             'note' => $schema->string()->description('Anything worth remembering about the transaction.'),

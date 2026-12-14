@@ -14,6 +14,7 @@ id                          int                             primary key
 account_id                  int                             account the item belongs to
 value_list_id               int                             list the item belongs to
 key                         string (64)                     stable identifier for a supplied item, such as an ISO code, null for a user made one
+currency_code               string (3)                      upper case ISO 4217 code of a currency somebody picked on the Currencies list, null everywhere else
 label                       string (255)                    label the user gave the item, null when it falls back to its translation key
 label_translation_key       string (255)                    translation key of a supplied label
 description                 string (255)                    clarification shown next to the label when the label alone is ambiguous
@@ -40,6 +41,7 @@ deleted_at                  datetime
 - Deleting an item is only allowed when `usage_count` is zero. Otherwise the user is offered disabling instead, with the count shown.
 - Position is user controlled and must survive an item being disabled and re-enabled.
 - `usage_count` is maintained on write. Counting on read means aggregating the value table, which is the largest table in the product.
+- An item of the Currencies list stands for one currency: a supplied one by its `key` (`usd`), a picked one by `currency_code`. A currency appears once among the active items, and the active ones are what every currency picker of Possessions offers (specs/189).
 
 ## Not done yet
 

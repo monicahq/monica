@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInVault;
@@ -49,7 +48,7 @@ use Override;
  * @property string|null $coverage
  * @property string $insured_value
  * @property string|null $excess
- * @property CurrencyEnum $currency
+ * @property string $currency
  * @property CarbonImmutable|null $starts_on
  * @property CarbonImmutable|null $ends_on
  * @property bool $is_listed_individually
@@ -101,7 +100,6 @@ class PossessionInsuranceRecord extends Model
             'status' => PossessionInsuranceStatusEnum::class,
             'insured_value' => 'decimal:2',
             'excess' => 'decimal:2',
-            'currency' => CurrencyEnum::class,
             'starts_on' => 'immutable_date',
             'ends_on' => 'immutable_date',
             'is_listed_individually' => 'boolean',

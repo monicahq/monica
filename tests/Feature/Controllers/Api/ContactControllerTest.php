@@ -20,6 +20,8 @@ use App\Models\ContactListColumn;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\File;
+use App\Models\Group;
+use App\Models\GroupMember;
 use App\Models\StructureVersion;
 use App\Models\Template;
 use App\Models\User;
@@ -31,6 +33,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
+use Laravel\Pennant\Feature;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -386,6 +389,55 @@ class ContactControllerTest extends TestCase
         $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts?categories[]={$elsewhere->id}")
             ->assertUnprocessable()
             ->assertJsonValidationErrors('categories.0');
+    }
+
+    #[Test]
+    public function it_narrows_the_list_to_the_current_members_of_the_groups_asked(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $party = Group::factory()->create(['vault_id' => $vault->id]);
+        $angela = GroupMember::factory()->create(['group_id' => $party->id])->contact;
+        GroupMember::factory()->former()->create(['group_id' => $party->id]);
+        Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts?groups[]={$party->uuid}")
+            ->assertOk()
+            ->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $angela->uuid);
+    }
+
+    #[Test]
+    public function it_refuses_a_group_of_another_vault(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $elsewhere = Group::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts?groups[]={$elsewhere->uuid}")
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('groups.0');
+    }
+
+    #[Test]
+    public function it_ignores_the_groups_asked_while_groups_are_withdrawn(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $party = Group::factory()->create(['vault_id' => $vault->id]);
+        Contact::factory()->count(2)->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+        Feature::for($user->account)->deactivate('groups');
+        Feature::flushCache();
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts?groups[]={$party->uuid}")
+            ->assertOk()
+            ->assertJsonCount(2, 'data');
     }
 
     #[Test]

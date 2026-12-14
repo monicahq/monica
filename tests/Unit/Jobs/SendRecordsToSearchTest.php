@@ -38,4 +38,14 @@ class SendRecordsToSearchTest extends TestCase
         $payload = json_decode(DB::table('jobs')->sole()->payload, true);
         $this->assertSame(SendRecordsToSearch::class, $payload['displayName']);
     }
+
+    #[Test]
+    public function it_may_be_attempted_again_when_the_queue_delivers_it_twice(): void
+    {
+        $pam = Contact::factory()->create(['first_name' => 'Pam']);
+
+        $job = new SendRecordsToSearch(Contact::query()->whereKey($pam->id)->get());
+
+        $this->assertGreaterThan(1, $job->tries);
+    }
 }

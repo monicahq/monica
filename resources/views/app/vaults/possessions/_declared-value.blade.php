@@ -19,6 +19,6 @@
       optional
     />
 
-    <x-currency-picker id="declared_value_currency" :label="__('Currency')" :value="$viewModel->currency()" :error="$errors->get('declared_value_currency')" />
+    <x-currency-picker id="declared_value_currency" :label="__('Currency')" :options="$viewModel->currencies()" :value="$viewModel->currency()" :error="$errors->get('declared_value_currency')" />
   </div>
 </x-page-section>

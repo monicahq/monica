@@ -4,7 +4,7 @@ title: Add something you own
 description: Record something you own in a vault, with its type, where it is kept, what it is worth and its tags.
 slug: possessions
 section: templates-and-customisation
-last_updated: 2026-11-20
+last_updated: 2026-12-14
 ---
 
 # Add something you own
@@ -71,7 +71,7 @@ Choose a place under **Location**. Each place is shown with the places it sits i
 
 ## Say what it is worth
 
-Under **What it is worth**, **Declared value** is what it would cost to replace today, in the currency you pick; the currency starts as the one of your language. Once the possession is added, what it is worth on a given day is better recorded as a @doc(customise.possession-valuations, "valuation"), which then takes the place of the declared value.
+Under **What it is worth**, **Declared value** is what it would cost to replace today, in the currency you pick. The currencies offered are the ones of your @doc(customise.value-lists, "Currencies list"), and the first one is the currency of your language when the list holds it. To count in another currency, add it to that list first. Once the possession is added, what it is worth on a given day is better recorded as a @doc(customise.possession-valuations, "valuation"), which then takes the place of the declared value.
 
 How you got it is not asked here. Once the possession is added, record the purchase, gift or inheritance as a @doc(customise.possession-transactions, "transaction").
 

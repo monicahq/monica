@@ -1102,6 +1102,12 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('GET', '/api/v1/countries');
             }),
 
+            'currencies-index' => $this->asSomebody(function (User $user): TestResponse {
+                $this->offerSuppliedCurrencies($user);
+
+                return $this->json('GET', '/api/v1/currencies');
+            }),
+
             'languages-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/languages')),
 
             'timezones-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/timezones')),
@@ -1601,6 +1607,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             }),
 
             'possessions-create' => $this->asSomebody(function (User $user): TestResponse {
+                $this->offerSuppliedCurrencies($user);
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
                 $type = $this->officeEquipment($user);
                 $scranton = Location::factory()->create(['account_id' => $user->account_id, 'name' => 'Dunder Mifflin Scranton']);
@@ -1674,6 +1681,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             }),
 
             'possession-transactions-create' => $this->asSomebody(function (User $user): TestResponse {
+                $this->offerSuppliedCurrencies($user);
                 $mug = $this->worldsBestBossMug($user);
 
                 return $this->json('POST', "/api/v1/vaults/{$mug->vault->slug}/possessions/{$mug->uuid}/transactions", [
@@ -1731,6 +1739,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             }),
 
             'possession-insurance-records-create' => $this->asSomebody(function (User $user): TestResponse {
+                $this->offerSuppliedCurrencies($user);
                 $mug = $this->worldsBestBossMug($user);
 
                 return $this->json('POST', "/api/v1/vaults/{$mug->vault->slug}/possessions/{$mug->uuid}/insurance-records", [
@@ -1776,6 +1785,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             }),
 
             'possession-valuations-create' => $this->asSomebody(function (User $user): TestResponse {
+                $this->offerSuppliedCurrencies($user);
                 $mug = $this->worldsBestBossMug($user);
 
                 return $this->json('POST', "/api/v1/vaults/{$mug->vault->slug}/possessions/{$mug->uuid}/valuations", [

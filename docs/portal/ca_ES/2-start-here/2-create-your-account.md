@@ -1,0 +1,107 @@
+---
+id: start.create-account
+title: Crea el teu compte
+description: Registra’t amb una clau d’accés o una contrasenya, confirma la teva adreça de correu i obre la primera caixa forta que Monica et prepara.
+slug: crea-el-teu-compte
+section: comenca-aqui
+last_updated: 2026-09-29
+---
+
+# Crea el teu compte
+
+Registra’t, confirma la teva adreça de correu i obre la caixa forta que Monica et prepara.
+
+Un compte té una sola persona: tu. Ningú més s’hi uneix, i tot el que hi registres és només teu. Si algú altre vol fer servir Monica, es crea un compte propi.
+
+## Abans de començar
+
+Necessites una adreça de correu que puguis obrir ara. Monica hi envia un enllaç, i només pots fer servir el compte després de seguir-lo.
+
+Vés a monicahq.com, o a l’adreça de la instància que fas servir si algú altre gestiona Monica per a tu.
+
+## Tria com iniciaràs la sessió
+
+Monica ofereix dues maneres d’iniciar la sessió, i el formulari comença per la primera.
+
+- **Una clau d’accés.** El teu dispositiu la desbloqueja amb l’empremta digital, la cara o el PIN del dispositiu. No cal recordar res ni escriure res. Una clau d’accés necessita una connexió segura: si el formulari diu **Les claus d’accés necessiten una connexió segura**, l’adreça no comença per `https`, i el compte es crea amb una contrasenya.
+- **Una contrasenya.** Almenys 8 caràcters.
+
+Pots afegir l’altra manera més tard, des de **Configuració**, a **Seguretat i accés**.
+
+## Omple el formulari
+
+::::steps
+:::step title="Obre el formulari"
+A la pantalla d’inici de sessió, sota **Ets nou a Monica?**, tria **Crea un compte**.
+:::
+
+:::step title="Escriu el teu nom i la teva adreça de correu"
+Omple **Nom**, **Cognom** i **Adreça de correu**. Monica rebutja les adreces de serveis de correu d’un sol ús, perquè necessita poder-te localitzar més tard.
+
+::screenshot{label="El formulari Crea el teu compte, a punt per a una clau d’accés" src="1-auth.register.new.webp"}
+:::
+
+:::step title="Tria una contrasenya, si en vols una"
+Per fer servir una contrasenya en lloc d’una clau d’accés, tria **Altres opcions** i omple **Contrasenya** i **Confirma la contrasenya**. Per tornar a una clau d’accés, tria **Fes servir una clau d’accés**.
+:::
+
+:::step title="Accepta les condicions"
+Marca la casella que diu que estàs d’acord amb les condicions d’ús i la política de privadesa. El botó de sota no està disponible fins que ho fas.
+:::
+
+:::step title="Crea el compte"
+Tria **Crea una clau d’accés**, o **Pas següent: valida la teva adreça de correu** si has triat una contrasenya.
+:::
+::::
+
+Algunes instàncies també et demanen que completis una breu comprovació que ets una persona abans que el botó funcioni.
+
+## Crea la teva clau d’accés
+
+Si has triat una clau d’accés, la pantalla següent diu **Una última cosa** i el teu nom. Tria **Crea una clau d’accés** i deixa que el dispositiu et demani l’empremta digital, la cara o el PIN. Quan digui que la clau d’accés s’ha creat, tria **Continua**.
+
+:::note
+Si descartes l’avís del dispositiu, el compte existeix igualment, però només s’hi pot arribar amb un enllaç d’inici de sessió enviat per correu. Torna a triar **Crea una clau d’accés**, o **Estableix una contrasenya**.
+:::
+
+## Confirma la teva adreça de correu
+
+Ara Monica mostra **Confirma la teva adreça de correu**, i t’envia un correu amb el mateix assumpte.
+
+::::steps
+:::step title="Obre el correu"
+Obre el correu de Monica. Si al cap d’un minut no ha arribat res, mira a la carpeta de correu brossa i, si tampoc hi és, tria **Torna a enviar el correu**.
+:::
+
+:::step title="Segueix l’enllaç"
+Tria **Confirma la meva adreça de correu** al correu. L’enllaç funciona durant una hora, des de qualsevol navegador i en qualsevol dispositiu.
+:::
+
+:::step title="Comprova la confirmació"
+Monica s’obre i diu **La teva adreça de correu està confirmada.**
+:::
+::::
+
+Mentre no confirmis l’adreça, Monica mostra la pantalla de confirmació en lloc del teu compte. Si l’enllaç ha deixat de funcionar, inicia la sessió i tria **Torna a enviar el correu** per obtenir-ne un de nou.
+
+## Llegeix la carta de benvinguda
+
+La primera vegada que entres, Monica mostra una breu carta nostra. Llegeix-la i tria **Deixa’m entrar**. Només apareix una vegada.
+
+## Obre la teva caixa forta Personal
+
+Arribes a **Les teves caixes fortes**. Monica ja t’ha creat una caixa forta, anomenada **Personal**. Una caixa forta és un compartiment per a una part de la teva vida, i cada persona que registres viu en una. @doc(concepts.model) explica amb més detall les caixes fortes.
+
+Obre **Personal**. El tauler és buit per ara, com és d’esperar: encara no hi ha ningú.
+
+:::note
+Just després de registrar-te, Monica prepara en segon pla les teves plantilles i llistes. Si, durant el primer minut, el formulari d’una persona nova diu que la caixa forta no té cap plantilla de la qual parteixin els contactes nous, espera un moment i torna’l a obrir.
+:::
+
+## Registra’t amb un altre servei
+
+Si la pantalla d’inici de sessió ofereix **Continua amb** GitHub, Google, Apple, Microsoft, Facebook o un altre servei, pots fer servir aquest compte en lloc del formulari. La primera vegada, Monica crea el teu compte a partir del nom i l’adreça de correu que comparteix el servei, i després et demana que confirmis l’adreça com s’ha explicat abans. Aquests botons només apareixen quan la instància els ofereix.
+
+## Pas següent
+
+El teu compte és a punt. Ara @doc(start.first-contact, "registra la primera persona").

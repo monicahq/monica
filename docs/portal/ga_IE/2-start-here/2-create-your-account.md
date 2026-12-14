@@ -1,0 +1,107 @@
+---
+id: start.create-account
+title: Cruthaigh do chuntas
+description: Cláraigh le paseochair nó le pasfhocal, deimhnigh do sheoladh ríomhphoist, agus oscail an chéad taisceadán a ullmhaíonn Monica duit.
+slug: cruthaigh-do-chuntas
+section: tosaigh-anseo
+last_updated: 2026-09-29
+---
+
+# Cruthaigh do chuntas
+
+Cláraigh, deimhnigh do sheoladh ríomhphoist, agus oscail an taisceadán a ullmhaíonn Monica duit.
+
+Tá duine amháin i gcuntas: tusa. Ní thagann aon duine eile isteach ann, agus is leatsa amháin gach a dtaifeadann tú ann. Má theastaíonn ó dhuine éigin eile Monica a úsáid, cruthaíonn sé cuntas dá chuid féin.
+
+## Sula dtosaíonn tú
+
+Teastaíonn seoladh ríomhphoist uait ar féidir leat é a oscailt anois. Seolann Monica nasc chuige, agus ní úsáideann tú do chuntas ach tar éis duit an nasc sin a leanúint.
+
+Téigh chuig monicahq.com, nó chuig seoladh an ásc a úsáideann tú má ritheann duine éigin Monica duit.
+
+## Roghnaigh conas a shíneoidh tú isteach
+
+Tugann Monica dhá bhealach chun síniú isteach, agus tosaíonn an fhoirm leis an gcéad cheann.
+
+- **Paseochair.** Díghlasálann do ghléas í le do mhéarloirg, le d’aghaidh nó le PIN do ghléis. Níl aon rud le cuimhneamh ná le clóscríobh. Teastaíonn ceangal slán ó phaseochair: má deir an fhoirm **Teastaíonn ceangal slán ó phaseochracha**, ní thosaíonn an seoladh le `https`, agus cruthaítear an cuntas le pasfhocal ina ionad.
+- **Pasfhocal.** 8 gcarachtar ar a laghad.
+
+Is féidir leat an bealach eile a chur leis níos déanaí, ó **Socruithe**, faoi **Slándáil agus rochtain**.
+
+## Líon isteach an fhoirm
+
+::::steps
+:::step title="Oscail an fhoirm"
+Ar an scáileán síniú isteach, faoi **Nua ar Monica?**, roghnaigh **Cruthaigh cuntas**.
+:::
+
+:::step title="Cuir isteach d’ainm agus do sheoladh ríomhphoist"
+Líon isteach **Céadainm**, **Sloinne** agus **Seoladh ríomhphoist**. Diúltaíonn Monica do sheoltaí ó sheirbhísí ríomhphoist indiúscartha, toisc go gcaithfidh sí teacht ort níos déanaí.
+
+::screenshot{label="Foirm Cruthaigh do chuntas, réidh le haghaidh paseochair" src="1-auth.register.new.webp"}
+:::
+
+:::step title="Roghnaigh pasfhocal, más mian leat ceann"
+Chun pasfhocal a úsáid in ionad paseochair, roghnaigh **Roghanna eile**, ansin líon isteach **Pasfhocal** agus **Deimhnigh an pasfhocal**. Chun dul ar ais chuig paseochair, roghnaigh **Úsáid paseochair ina ionad**.
+:::
+
+:::step title="Aontaigh leis na coinníollacha"
+Cuir tic sa bhosca a deir go n-aontaíonn tú leis na coinníollacha úsáide agus leis an bpolasaí príobháideachta. Fanann an cnaipe thíos as feidhm go dtí go ndéanann tú sin.
+:::
+
+:::step title="Cruthaigh an cuntas"
+Roghnaigh **Cruthaigh paseochair**, nó **An chéad chéim eile: bailíochtaigh do sheoladh ríomhphoist** má roghnaigh tú pasfhocal.
+:::
+::::
+
+Iarrann roinnt ásc ort seiceáil ghearr a dhéanamh freisin gur duine tú sula n-oibríonn an cnaipe.
+
+## Cruthaigh do phaseochair
+
+Má roghnaigh tú paseochair, deir an chéad scáileán eile **Rud amháin deireanach** agus d’ainm. Roghnaigh **Cruthaigh paseochair**, agus lig do do ghléas d’fhiafraí de do mhéarloirg, d’aghaidh nó de do PIN. Nuair a deir sé go bhfuil an phaseochair cruthaithe, roghnaigh **Leanúint ar aghaidh**.
+
+:::note
+Má dhúnann tú leid do ghléis, tá do chuntas ann fós, ach ní shroicheann aon rud é ach nasc síniú isteach a sheoltar trí ríomhphost. Roghnaigh **Cruthaigh paseochair** arís, nó **Socraigh pasfhocal ina ionad**.
+:::
+
+## Deimhnigh do sheoladh ríomhphoist
+
+Taispeánann Monica **Deimhnigh do sheoladh ríomhphoist** anois, agus seolann sí ríomhphost chugat leis an ábhar céanna.
+
+::::steps
+:::step title="Oscail an ríomhphost"
+Oscail an ríomhphost ó Monica. Mura bhfuil aon rud tagtha tar éis nóiméid, féach i d’fhillteán turscair, ansin roghnaigh **Seol an ríomhphost arís** mura bhfuil sé ansin ach an oiread.
+:::
+
+:::step title="Lean an nasc"
+Roghnaigh **Deimhnigh mo sheoladh ríomhphoist** sa ríomhphost. Oibríonn an nasc ar feadh uaire an chloig, ó aon bhrabhsálaí agus ar aon ghléas.
+:::
+
+:::step title="Seiceáil an deimhniú"
+Osclaíonn Monica agus deir sí **Tá do sheoladh ríomhphoist deimhnithe.**
+:::
+::::
+
+Go dtí go ndeimhníonn tú an seoladh, taispeánann Monica an scáileán deimhnithe in ionad do chuntais. Má stad an nasc ag obair, sínigh isteach agus roghnaigh **Seol an ríomhphost arís** chun ceann nua a fháil.
+
+## Léigh an litir fáilte
+
+An chéad uair a thagann tú isteach, taispeánann Monica litir ghearr uainn. Léigh í, ansin roghnaigh **Lig isteach mé**. Ní fheictear í ach uair amháin.
+
+## Oscail do thaisceadán Pearsanta
+
+Tagann tú ar **Do thaisceadáin**. Tá taisceadán amháin cruthaithe ag Monica duit cheana, darb ainm **Pearsanta**. Is urrann é taisceadán do chuid amháin de do shaol, agus maireann gach duine a thaifeadann tú i gceann acu. Míníonn @doc(concepts.model) taisceadáin níos mine.
+
+Oscail **Pearsanta**. Tá a phainéal folamh go fóill, agus is mar a bhíonn súil leis: níl aon duine ann go fóill.
+
+:::note
+Díreach tar éis duit clárú, ullmhaíonn Monica do theimpléid agus do liostaí sa chúlra. Má deir an fhoirm do dhuine nua, sa chéad nóiméad, nach bhfuil aon teimpléad ag an taisceadán as a dtosaíonn teagmhálaithe nua, fan nóiméad agus oscail í arís.
+:::
+
+## Cláraigh le seirbhís eile
+
+Má thairgeann an scáileán síniú isteach **Lean ar aghaidh le** GitHub, Google, Apple, Microsoft, Facebook nó seirbhís eile, is féidir leat an cuntas sin a úsáid in ionad na foirme. An chéad uair, cruthaíonn Monica do chuntas ón ainm agus ón seoladh ríomhphoist a chomhroinneann an tseirbhís, ansin iarrann sí ort an seoladh a dheimhniú mar a thuairiscítear thuas. Ní fheictear na cnaipí seo ach nuair a thairgeann an t-ásc iad.
+
+## An chéad chéim eile
+
+Tá do chuntas réidh. Anois, @doc(start.first-contact, "taifead do chéad duine").

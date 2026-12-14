@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Models\Possession;
 use App\Models\PossessionTransaction;
@@ -37,7 +36,7 @@ class PossessionTransactionFactory extends Factory
             'fees' => null,
             'shipping' => null,
             'entered_total' => null,
-            'currency' => CurrencyEnum::UsDollar,
+            'currency' => 'usd',
             'reference' => null,
             'source_url' => null,
             'note' => null,

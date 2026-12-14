@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Database\Factories;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Models\Possession;
 use App\Models\PossessionInsuranceRecord;
@@ -35,7 +34,7 @@ class PossessionInsuranceRecordFactory extends Factory
             'coverage' => null,
             'insured_value' => '500.00',
             'excess' => null,
-            'currency' => CurrencyEnum::UsDollar,
+            'currency' => 'usd',
             'starts_on' => '2026-01-01',
             'ends_on' => '2027-01-01',
             'is_listed_individually' => false,

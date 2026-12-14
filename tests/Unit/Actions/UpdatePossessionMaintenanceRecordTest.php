@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\UpdatePossessionMaintenanceRecord;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
@@ -23,6 +22,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -38,7 +38,7 @@ class UpdatePossessionMaintenanceRecordTest extends TestCase
         $user = User::factory()->create();
         $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id, 'name' => 'Watercolour of the office']);
         $worn = PossessionCondition::factory()->create(['account_id' => $user->account_id]);
-        $record = PossessionMaintenanceRecord::factory()->create(['possession_id' => $possession->id, 'condition_before_id' => $worn->id, 'cost' => '30.00', 'currency' => CurrencyEnum::UsDollar]);
+        $record = PossessionMaintenanceRecord::factory()->create(['possession_id' => $possession->id, 'condition_before_id' => $worn->id, 'cost' => '30.00', 'currency' => 'usd']);
 
         new UpdatePossessionMaintenanceRecord(
             user: $user,
@@ -47,7 +47,7 @@ class UpdatePossessionMaintenanceRecordTest extends TestCase
             title: 'Reframing',
             performedOn: CarbonImmutable::parse('2026-04-02'),
             cost: '45',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
         )->execute();
 
         $this->assertDatabaseHas('possession_maintenance_records', [
@@ -81,5 +81,30 @@ class UpdatePossessionMaintenanceRecordTest extends TestCase
             title: 'New gasket',
             performedOn: CarbonImmutable::parse('2026-03-12'),
         )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+        $record = PossessionMaintenanceRecord::factory()->create(['possession_id' => $possession->id, 'cost' => '30.00', 'currency' => 'usd']);
+
+        try {
+            new UpdatePossessionMaintenanceRecord(
+                user: $user,
+                record: $record,
+                type: PossessionMaintenanceTypeEnum::Conservation,
+                title: 'Reframing',
+                performedOn: CarbonImmutable::parse('2026-04-02'),
+                cost: '45',
+                currency: 'idr',
+            )->execute();
+
+            $this->fail('A currency the account does not offer was taken.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('currency', $e->errors());
+        }
     }
 }

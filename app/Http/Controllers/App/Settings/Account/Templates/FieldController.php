@@ -242,7 +242,7 @@ class FieldController extends Controller
 
     private function valueList(Request $request, FieldTypeEnum $type): ?ValueList
     {
-        if (! $type->usesValueList()) {
+        if (! $type->usesValueList() && ! $type->usesALabelList()) {
             return null;
         }
 

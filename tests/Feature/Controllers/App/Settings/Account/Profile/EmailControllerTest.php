@@ -50,6 +50,19 @@ class EmailControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_an_address_without_a_domain_extension(): void
+    {
+        $user = User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
+
+        $response = $this->withConfirmedPassword()->actingAs($user)->put(route('settings.email.update'), [
+            'email' => 'jim.halpert@dundermifflin',
+        ]);
+
+        $response->assertSessionHasErrors('email');
+        $this->assertEquals('michael.scott@dundermifflin.com', $user->refresh()->email);
+    }
+
+    #[Test]
     public function it_accepts_the_address_the_user_already_signs_in_with(): void
     {
         Queue::fake();

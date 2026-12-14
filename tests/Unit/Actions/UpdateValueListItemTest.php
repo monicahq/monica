@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\UpdateValueListItem;
+use App\Enums\CurrencyEnum;
 use App\Enums\PhoneLabelEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\ValueListEnum;
@@ -208,5 +209,61 @@ class UpdateValueListItemTest extends TestCase
         $this->expectException(ValidationException::class);
 
         new UpdateValueListItem(user: $user, item: $item, label: 'Nagoya', countryCode: 'JP')->execute();
+    }
+
+    #[Test]
+    public function it_gives_a_typed_currency_its_code_or_leaves_it_typed(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+        $rupiah = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Rupiah', 'currency_code' => null]);
+        $bucks = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Schrute bucks', 'currency_code' => null]);
+
+        new UpdateValueListItem(user: $user, item: $rupiah, label: null, currencyCode: 'idr')->execute();
+        new UpdateValueListItem(user: $user, item: $bucks, label: 'Stanley nickels')->execute();
+
+        $this->assertDatabaseHas('value_list_items', ['id' => $rupiah->id, 'label' => null, 'currency_code' => 'IDR']);
+        $this->assertDatabaseHas('value_list_items', ['id' => $bucks->id, 'label' => 'Stanley nickels', 'currency_code' => null]);
+        Queue::assertPushedOn(
+            queue: 'low',
+            job: LogUserAction::class,
+            callback: fn (LogUserAction $job): bool => ($job->changes['currency_code'] ?? null) === ['before' => null, 'after' => 'IDR'],
+        );
+    }
+
+    #[Test]
+    public function it_renames_a_supplied_currency_without_asking_for_its_code_again(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+        $dollar = ValueListItem::factory()->supplied(CurrencyEnum::UsDollar)->create(['account_id' => $user->account_id, 'value_list_id' => $list->id]);
+
+        new UpdateValueListItem(user: $user, item: $dollar, label: 'Greenback')->execute();
+
+        $this->assertEquals('USD', $dollar->refresh()->currencyCode());
+    }
+
+    #[Test]
+    public function it_refuses_to_take_its_currency_off_a_picked_one_or_to_give_it_one_another_value_carries(): void
+    {
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+        ValueListItem::factory()->supplied(CurrencyEnum::Euro)->create(['account_id' => $user->account_id, 'value_list_id' => $list->id]);
+        $rupiah = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => null, 'currency_code' => 'IDR']);
+
+        foreach ([['label' => 'Rupiah', 'currencyCode' => null], ['label' => null, 'currencyCode' => 'EUR']] as $attempt) {
+            try {
+                new UpdateValueListItem(user: $user, item: $rupiah, label: $attempt['label'], currencyCode: $attempt['currencyCode'])->execute();
+                $this->fail('The currency was changed.');
+            } catch (ValidationException $e) {
+                $this->assertArrayHasKey('currency_code', $e->errors());
+            }
+        }
+
+        $this->assertDatabaseHas('value_list_items', ['id' => $rupiah->id, 'currency_code' => 'IDR']);
     }
 }

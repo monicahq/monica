@@ -1,0 +1,73 @@
+---
+id: concepts.model
+title: Hoe Monica is opgebouwd
+description: Begrijp hoe accounts, kluizen, contacten, profielen en sjablonen in elkaar passen en wat in Monica bij wat hoort.
+slug: hoe-monica-is-opgebouwd
+section: begin-hier
+last_updated: 2026-09-29
+---
+
+# Hoe Monica is opgebouwd
+
+Waar alles wat je vastlegt staat, en wat bij wat hoort.
+
+Je hebt deze pagina niet nodig om Monica te gebruiken. Lees hem als je wilt weten waarom dingen zo zijn ingedeeld, of voordat je een tweede kluis instelt.
+
+## Het hele plaatje
+
+Alles wat je vastlegt staat in één account, zo:
+
+- **Je account**, dat alleen van jou is.
+  - **Kluizen**, een of meer. Monica zet **Persoonlijk** voor je klaar.
+    - **Contacten**: de personen die je vastlegt, zoals Rachel Green en Ross Geller.
+    - **Profielen**: records van dingen die geen personen zijn, zoals een huisdier.
+- **Sjablonen**, die elk contact en elk profiel zijn tabbladen, secties en velden geven.
+
+De onderstaande delen behandelen elk daarvan afzonderlijk.
+
+## Je account is alleen van jou
+
+Een account bevat precies één persoon. Er zijn geen leden, geen uitnodigingen en geen rollen: niemand anders meldt zich aan bij je account, en niemand anders ziet je kluizen. Wil iemand anders Monica gebruiken, dan maakt die persoon een eigen account aan.
+
+Monica is een verslag van *jouw* kijk op de mensen om je heen. Rachel Green staat in je account omdat je haar hebt genoteerd. Ze krijgt daar geen bericht van en heeft geen toegang tot wat je hebt geschreven.
+
+Hetzelfde geldt voor wie de Monica beheert die je gebruikt. Een instantie heeft een beheerder, die de instantie zelf beheert: de accounts, de opslag en de instellingen. De schermen van de beheerder tonen nooit wat er in je kluizen staat.
+
+## Kluizen zijn aparte vakken
+
+Een kluis groepeert de personen van één onderdeel van je leven. Je kunt je vrienden en familie in **Persoonlijk** bewaren, en de mensen die je via je werk ontmoet in een tweede kluis.
+
+Een kluis is een manier om te ordenen, geen slot. Hij houdt niemand buiten, want er is toch al niemand anders in je account. Gebruik een tweede kluis als je twee delen van je leven op het scherm gescheiden wilt houden: elke kluis heeft zijn eigen lijst met personen, zijn eigen herinneringen en zijn eigen instellingen.
+
+Elk contact staat in precies één kluis. Monica kan een contact nog niet van de ene kluis naar de andere verplaatsen, dus kies de kluis voordat je iemand toevoegt.
+
+## Contacten en profielen
+
+Een **contact** is een persoon. Elk contact heeft een eigen pagina, en daar komt alles op wat je over die persoon weet: de verjaardag, het e-mailadres, hoe de persoon met anderen verbonden is en wat er is gebeurd.
+
+Een **profiel** is een record van iets dat geen persoon is, zoals een huisdier. Monica zet één soort profiel voor je klaar, **Dieren**, en je kunt andere soorten aanmaken, bijvoorbeeld voor bedrijven of plaatsen die je wilt onthouden.
+
+Het verschil is belangrijk voor relaties. Ross kan Rachels **vriend** zijn, omdat beiden personen zijn. Relaties verbinden alleen contacten, dus een profiel verschijnt nooit op het tabblad **Relaties** van een contact.
+
+## Sjablonen geven elke pagina vorm
+
+Een sjabloon bepaalt wat een pagina bevat: welke tabbladen hij heeft, welke secties elk tabblad toont en welke velden elke sectie biedt. Monica levert twee sjablonen mee, **Basiscontact** voor personen en **Basisdier** voor huisdieren.
+
+Toen je Rachels pagina opende in @doc(start.first-contact), kwamen de tabbladen **Algemeen** en **Manieren om contact te houden** uit **Basiscontact**. De tabbladen **Overzicht** en **Relaties** zijn er altijd, wat het sjabloon ook is.
+
+Je kunt een sjabloon wijzigen, of een eigen sjabloon maken, zodat het bevat wat voor jou belangrijk is. Een wijziging verandert de pagina’s die het sjabloon al gebruiken niet, tot je ervoor kiest de wijziging toe te passen. Monica bewaart elke gepubliceerde versie van een sjabloon zoals die was, en elk contact blijft op zijn versie staan totdat je het naar een nieuwere versie verplaatst. Zo kun je je sjablonen herindelen zonder ooit iets van wat je al hebt geschreven kwijt te raken of ongemerkt te verschuiven.
+
+## Wat vaststaat en wat je kunt wijzigen
+
+Sommige begrippen in Monica staan vast, omdat de rest van het product erop leunt: het account, de kluis, het contact, de relatie, de activiteit en de herinnering. Een contact heeft bijvoorbeeld altijd een naam die uit de gebruikelijke delen bestaat.
+
+Al het andere kun je zelf vormgeven met sjablonen. Een verjaardag of een geslacht is niet ingebouwd: het zijn gewone velden die **Basiscontact** toevallig meelevert, en je kunt ze verwijderen of velden van jezelf toevoegen.
+
+## Het contact dat jou voorstelt
+
+Monica kent het idee van een contact dat jou voorstelt. Er is nog geen scherm dat het aanmaakt, dus je ziet het vandaag nog niet in je kluis.
+
+## Volgende stappen
+
+- Heb je dat nog niet gedaan, @doc(start.first-contact, "leg je eerste persoon vast").
+- Ga terug naar @doc(portal.introduction, "het begin van de gids") om te kiezen waar je daarna heen wilt.

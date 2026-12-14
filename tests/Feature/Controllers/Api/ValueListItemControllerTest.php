@@ -27,7 +27,7 @@ class ValueListItemControllerTest extends TestCase
     private array $jsonStructure = [
         'type',
         'id',
-        'attributes' => ['label', 'country_code', 'is_active', 'position'],
+        'attributes' => ['label', 'country_code', 'currency_code', 'is_active', 'position'],
     ];
 
     #[Test]
@@ -76,6 +76,47 @@ class ValueListItemControllerTest extends TestCase
         $this->json('POST', "/api/v1/value-lists/{$countries->id}/items", ['country_code' => 'jp'])
             ->assertCreated()
             ->assertJsonPath('data.attributes.country_code', 'JP');
+    }
+
+    #[Test]
+    public function it_adds_a_currency_by_its_code(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $currencies = ValueList::factory()->supplied(ValueListEnum::Currencies)->create(['account_id' => $user->account_id]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/value-lists/{$currencies->id}/items", ['currency_code' => 'idr'])
+            ->assertCreated()
+            ->assertJsonPath('data.attributes.currency_code', 'IDR')
+            ->assertJsonPath('data.attributes.country_code', null);
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_code_that_is_unknown_already_listed_or_on_another_list(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $currencies = ValueList::factory()->supplied(ValueListEnum::Currencies)->create(['account_id' => $user->account_id]);
+        ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $currencies->id, 'currency_code' => 'IDR']);
+        $suppliers = ValueList::factory()->create(['account_id' => $user->account_id]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/value-lists/{$currencies->id}/items", ['currency_code' => 'FRF'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('currency_code');
+
+        $this->json('POST', "/api/v1/value-lists/{$currencies->id}/items", ['currency_code' => 'idr'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['currency_code' => 'This currency is already on the list.']);
+
+        $this->json('POST', "/api/v1/value-lists/{$suppliers->id}/items", ['label' => 'Staples', 'currency_code' => 'USD'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('currency_code');
     }
 
     #[Test]

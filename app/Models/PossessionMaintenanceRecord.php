@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInVault;
@@ -52,7 +51,7 @@ use Override;
  * @property string|null $performed_by
  * @property CarbonImmutable $performed_on
  * @property string|null $cost
- * @property CurrencyEnum|null $currency
+ * @property string|null $currency
  * @property int|null $condition_before_id
  * @property int|null $condition_after_id
  * @property CarbonImmutable|null $next_due_on
@@ -99,7 +98,6 @@ class PossessionMaintenanceRecord extends Model
             'type' => PossessionMaintenanceTypeEnum::class,
             'performed_on' => 'immutable_date',
             'cost' => 'decimal:2',
-            'currency' => CurrencyEnum::class,
             'next_due_on' => 'immutable_date',
         ];
     }

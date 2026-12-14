@@ -117,6 +117,24 @@ class MeEmailControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_an_address_without_a_domain_extension(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('PUT', '/api/v1/me/email', [
+            'email' => 'jim.halpert@dundermifflin',
+            'password' => 'password',
+        ]);
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['email']);
+        $this->assertSame('michael.scott@dundermifflin.com', $user->refresh()->email);
+    }
+
+    #[Test]
     public function it_refuses_an_address_another_user_already_signs_in_with(): void
     {
         Queue::fake();

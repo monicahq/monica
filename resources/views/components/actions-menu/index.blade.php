@@ -29,6 +29,7 @@
     'wide' => 'w-64',
     'columns' => 'max-h-105 w-90 max-w-[calc(100vw-48px)] overflow-y-auto',
     'full' => 'start-0 max-h-95 overflow-y-auto',
+    'filter' => 'max-h-[min(24rem,calc(50dvh-3rem))] w-64 max-w-[calc(100vw-2rem)] overflow-y-auto',
     default => 'w-50',
   };
 
@@ -78,15 +79,26 @@
         <x-icon :name="$text === null ? 'menu' : 'plus'" :size="15" :stroke-width="1.6" />
       @endisset
 
-      {{ $text }}
+      @if ($width === 'filter')
+        <span class="min-w-0 max-w-44 truncate"><span class="sr-only">{{ $label }}: </span>{{ $text }}</span>
+
+        <x-icon name="chevron-down" :size="14" :stroke-width="1.7" class="shrink-0 text-muted motion-safe:transition-transform" ::class="menuOpen && 'rotate-180'" />
+      @else
+        {{ $text }}
+      @endif
     </x-button>
   @endif
 
   <div
     x-cloak
     x-show="menuOpen"
+    @if ($width === 'filter') x-anchor.fixed.bottom-start.offset.6="$refs.menuTrigger" @endif
     role="menu"
-    class="absolute top-[calc(100%+6px)] {{ $side }} z-40 flex {{ $panel }} flex-col rounded-lg border border-hairline bg-canvas p-1 shadow-pop"
+    @class([
+      'z-40 flex flex-col rounded-lg border border-hairline bg-canvas p-1 shadow-pop',
+      $panel,
+      "absolute top-[calc(100%+6px)] {$side}" => $width !== 'filter',
+    ])
   >
     {{ $slot }}
   </div>

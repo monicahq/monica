@@ -9,10 +9,10 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionStatusEnum;
 use App\Enums\VaultColourEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\LocaleCollation;
 use App\Helpers\LocationTree;
 use App\Models\Location;
@@ -239,19 +239,27 @@ class PossessionFormViewModel
 
     /**
      * The currency of the declared value: the one chosen before a refused save, else the one of the
-     * possession being edited, else the one of the reader's language, else the US dollar.
+     * possession being edited, else the one of the reader's language when the account offers it, else
+     * the first one it offers.
      */
-    public function currency(): CurrencyEnum
+    public function currency(): ?string
     {
-        $chosen = CurrencyEnum::tryFrom((string) old('declared_value_currency', $this->possession->declared_value_currency ?? ''));
+        $chosen = (string) old('declared_value_currency', $this->possession->declared_value_currency ?? '');
 
-        if ($chosen !== null) {
-            return $chosen;
+        if ($chosen !== '') {
+            return mb_strtolower($chosen);
         }
 
+        $offered = CurrencyCodes::offeredTo($this->user->account_id);
         $suggested = AvailableLocales::details($this->user->locale ?? app()->getLocale())['currency'] ?? null;
 
-        return CurrencyEnum::tryFrom(is_string($suggested) ? $suggested : '') ?? CurrencyEnum::UsDollar;
+        return is_string($suggested) && in_array($suggested, $offered, true) ? $suggested : ($offered[0] ?? null);
+    }
+
+    /** @return list<array{value: string, code: string, name: ?string}> */
+    public function currencies(): array
+    {
+        return CurrencyCodes::pickerOptions($this->user->account_id, $this->possession?->declared_value_currency);
     }
 
     /** @return list<string> */

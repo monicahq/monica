@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreatePossessionInsuranceRecord;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
@@ -36,6 +35,7 @@ class CreatePossessionInsuranceRecordTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $possession = Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Dundie award']);
 
@@ -45,7 +45,7 @@ class CreatePossessionInsuranceRecordTest extends TestCase
             insurer: ' <b>Sabre Insurance</b> ',
             status: PossessionInsuranceStatusEnum::Active,
             insuredValue: '500',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
             policyNumber: 'SAB-2026-0042',
             coverage: 'Theft, fire and accidental damage',
             excess: '50',
@@ -89,6 +89,7 @@ class CreatePossessionInsuranceRecordTest extends TestCase
     public function it_refuses_a_negative_insured_value(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
 
         $this->expectException(ValidationException::class);
@@ -99,7 +100,7 @@ class CreatePossessionInsuranceRecordTest extends TestCase
             insurer: 'Sabre Insurance',
             status: PossessionInsuranceStatusEnum::Active,
             insuredValue: '-1',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
         )->execute();
     }
 
@@ -107,6 +108,7 @@ class CreatePossessionInsuranceRecordTest extends TestCase
     public function it_refuses_a_period_ending_before_it_starts(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
 
         try {
@@ -116,7 +118,7 @@ class CreatePossessionInsuranceRecordTest extends TestCase
                 insurer: 'Sabre Insurance',
                 status: PossessionInsuranceStatusEnum::Active,
                 insuredValue: '500',
-                currency: CurrencyEnum::UsDollar,
+                currency: 'usd',
                 startsOn: CarbonImmutable::parse('2027-01-01'),
                 endsOn: CarbonImmutable::parse('2026-01-01'),
             )->execute();
@@ -131,6 +133,7 @@ class CreatePossessionInsuranceRecordTest extends TestCase
     public function it_refuses_an_insurer_left_blank_by_its_markup(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
 
         try {
@@ -140,7 +143,7 @@ class CreatePossessionInsuranceRecordTest extends TestCase
                 insurer: '<b></b>',
                 status: PossessionInsuranceStatusEnum::Active,
                 insuredValue: '500',
-                currency: CurrencyEnum::UsDollar,
+                currency: 'usd',
             )->execute();
 
             $this->fail('A record without an insurer was recorded.');
@@ -160,7 +163,30 @@ class CreatePossessionInsuranceRecordTest extends TestCase
             insurer: 'Sabre Insurance',
             status: PossessionInsuranceStatusEnum::Active,
             insuredValue: '500',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
         )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+
+        try {
+            new CreatePossessionInsuranceRecord(
+                user: $user,
+                possession: $possession,
+                insurer: 'Sabre Insurance',
+                status: PossessionInsuranceStatusEnum::Active,
+                insuredValue: '500',
+                currency: 'idr',
+            )->execute();
+
+            $this->fail('A currency the account does not offer was taken.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('currency', $e->errors());
+        }
     }
 }

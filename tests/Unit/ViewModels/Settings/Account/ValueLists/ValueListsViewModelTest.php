@@ -161,4 +161,23 @@ class ValueListsViewModelTest extends TestCase
         $this->assertSame(['Lituanie', 'LT', null], [$values[0]['label'], $values[0]['countryCode'], $values[0]['writtenLabel']]);
         $this->assertSame(['Schrute Farms', null, 'Schrute Farms'], [$values[1]['label'], $values[1]['countryCode'], $values[1]['writtenLabel']]);
     }
+
+    #[Test]
+    public function it_gives_each_currency_its_code_and_leaves_a_typed_one_without(): void
+    {
+        $user = User::factory()->create();
+        $currencies = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+        ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $currencies->id, 'key' => 'usd', 'label' => null, 'label_translation_key' => 'US dollar (USD)', 'position' => 1]);
+        ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $currencies->id, 'label' => null, 'currency_code' => 'IDR', 'position' => 2]);
+        ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $currencies->id, 'label' => 'Schrute bucks', 'position' => 3]);
+
+        $list = new ValueListsViewModel(user: $user)->lists()[0];
+
+        $this->assertTrue($list['holdsCurrencies']);
+        $this->assertFalse($list['holdsCountries']);
+        $this->assertSame(
+            [['US dollar (USD)', 'USD'], ['Indonesian Rupiah (IDR)', 'IDR'], ['Schrute bucks', null]],
+            array_map(fn (array $value): array => [$value['label'], $value['currencyCode']], $list['values']),
+        );
+    }
 }

@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInVault;
@@ -54,7 +53,7 @@ use Override;
  * @property string|null $fees
  * @property string|null $shipping
  * @property string|null $entered_total
- * @property CurrencyEnum|null $currency
+ * @property string|null $currency
  * @property string|null $reference
  * @property string|null $source_url
  * @property string|null $note
@@ -108,7 +107,6 @@ class PossessionTransaction extends Model
             'fees' => 'decimal:2',
             'shipping' => 'decimal:2',
             'entered_total' => 'decimal:2',
-            'currency' => CurrencyEnum::class,
         ];
     }
 

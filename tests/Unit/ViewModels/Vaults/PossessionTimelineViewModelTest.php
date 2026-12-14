@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionProvenanceDatePrecisionEnum;
 use App\Enums\PossessionTimelineSectionEnum;
 use App\Enums\PossessionTransactionTypeEnum;
@@ -38,11 +37,11 @@ class PossessionTimelineViewModelTest extends TestCase
     {
         [$user, $costume] = $this->armadillo();
         $dwight = Contact::factory()->create(['account_id' => $costume->account_id, 'vault_id' => $costume->vault_id, 'first_name' => 'Dwight', 'last_name' => 'Schrute']);
-        PossessionTransaction::factory()->create(['possession_id' => $costume->id, 'type' => PossessionTransactionTypeEnum::Purchase, 'counterparty' => 'Party City', 'occurred_on' => '2025-06-28', 'amount' => '45.00', 'currency' => CurrencyEnum::UsDollar]);
-        PossessionValuation::factory()->create(['possession_id' => $costume->id, 'valued_on' => '2025-07-01', 'amount' => '45.00', 'currency' => CurrencyEnum::UsDollar]);
-        PossessionValuation::factory()->create(['possession_id' => $costume->id, 'valued_on' => '2026-10-26', 'amount' => '70.00', 'currency' => CurrencyEnum::UsDollar]);
+        PossessionTransaction::factory()->create(['possession_id' => $costume->id, 'type' => PossessionTransactionTypeEnum::Purchase, 'counterparty' => 'Party City', 'occurred_on' => '2025-06-28', 'amount' => '45.00', 'currency' => 'usd']);
+        PossessionValuation::factory()->create(['possession_id' => $costume->id, 'valued_on' => '2025-07-01', 'amount' => '45.00', 'currency' => 'usd']);
+        PossessionValuation::factory()->create(['possession_id' => $costume->id, 'valued_on' => '2026-10-26', 'amount' => '70.00', 'currency' => 'usd']);
         PossessionLoan::factory()->returned()->create(['possession_id' => $costume->id, 'contact_id' => $dwight->id, 'started_on' => '2026-10-12', 'returned_on' => '2026-11-02']);
-        PossessionMaintenanceRecord::factory()->create(['possession_id' => $costume->id, 'title' => 'Cleaning', 'performed_on' => '2026-09-14', 'cost' => '18.00', 'currency' => CurrencyEnum::UsDollar]);
+        PossessionMaintenanceRecord::factory()->create(['possession_id' => $costume->id, 'title' => 'Cleaning', 'performed_on' => '2026-09-14', 'cost' => '18.00', 'currency' => 'usd']);
         PossessionProvenanceEvent::factory()->create(['possession_id' => $costume->id, 'title' => 'Previously owned by Jan Levinson', 'date_precision' => PossessionProvenanceDatePrecisionEnum::Circa, 'occurred_on' => '2024-01-01']);
 
         $all = collect($this->viewModel($user, $costume)->groups())->flatMap(fn (array $group): array => $group['entries']);

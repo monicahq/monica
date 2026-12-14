@@ -12,7 +12,6 @@ namespace App\Http\Controllers\Api\Possessions;
 use App\Actions\CreatePossessionMaintenanceRecord;
 use App\Actions\DestroyPossessionMaintenanceRecord;
 use App\Actions\UpdatePossessionMaintenanceRecord;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\PossessionMaintenanceRecordResource;
@@ -62,7 +61,7 @@ class PossessionMaintenanceRecordController extends Controller
             performedOn: CarbonImmutable::parse($validated['performed_on']),
             performedBy: $validated['performed_by'] ?? null,
             cost: isset($validated['cost']) ? (string) $validated['cost'] : null,
-            currency: isset($validated['currency']) ? CurrencyEnum::from($validated['currency']) : null,
+            currency: $validated['currency'] ?? null,
             conditionBefore: $this->condition($request, $validated['condition_before_id'] ?? null),
             conditionAfter: $this->condition($request, $validated['condition_after_id'] ?? null),
             nextDueOn: isset($validated['next_due_on']) ? CarbonImmutable::parse($validated['next_due_on']) : null,
@@ -94,7 +93,7 @@ class PossessionMaintenanceRecordController extends Controller
             performedOn: CarbonImmutable::parse($kept('performed_on') ?? $record->performed_on),
             performedBy: $kept('performed_by'),
             cost: $kept('cost'),
-            currency: CurrencyEnum::tryFrom((string) $kept('currency')),
+            currency: $kept('currency'),
             conditionBefore: array_key_exists('condition_before_id', $validated) ? $this->condition($request, $validated['condition_before_id']) : $record->conditionBefore,
             conditionAfter: array_key_exists('condition_after_id', $validated) ? $this->condition($request, $validated['condition_after_id']) : $record->conditionAfter,
             nextDueOn: $kept('next_due_on') === null ? null : CarbonImmutable::parse($kept('next_due_on')),
@@ -125,7 +124,7 @@ class PossessionMaintenanceRecordController extends Controller
             'performed_by' => ['nullable', 'string', 'max:255'],
             'performed_on' => [$required, 'date_format:Y-m-d'],
             'cost' => ['nullable', 'numeric', 'min:0'],
-            'currency' => ['nullable', Rule::enum(CurrencyEnum::class)],
+            'currency' => ['nullable', 'string', 'size:3'],
             'condition_before_id' => ['nullable', 'uuid'],
             'condition_after_id' => ['nullable', 'uuid'],
             'next_due_on' => ['nullable', 'date_format:Y-m-d'],
