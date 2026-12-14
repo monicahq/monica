@@ -64,4 +64,4 @@
   <p class="text-xs text-muted" x-show="meetingNote !== ''" x-text="meetingNote" aria-hidden="true"></p>
 </div>
 
-<p id="meeting-mode-note" class="sr-only" role="status" aria-live="polite" x-text="meetingNote"></p>
+<output id="meeting-mode-note" class="sr-only" aria-live="polite" x-text="meetingNote"></output>

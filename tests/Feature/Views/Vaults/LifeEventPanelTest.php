@@ -91,7 +91,7 @@ class LifeEventPanelTest extends TestCase
         $response->assertSee('No, remotely');
         $response->assertSee('Not specified');
         $response->assertSee('name="is_in_person"', escape: false);
-        $response->assertSee('role="status"', escape: false);
+        $response->assertSee('<output id="meeting-mode-note"', escape: false);
         $response->assertSee('aria-live="polite"', escape: false);
     }
 

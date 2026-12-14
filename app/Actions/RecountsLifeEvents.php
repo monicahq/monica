@@ -206,7 +206,7 @@ trait RecountsLifeEvents
             }
 
             $end = $meeting->ended_on === null ? $start : CarbonImmutable::parse($meeting->ended_on)->startOfDay();
-            $day = $end->greaterThan($start) ? ($end->lessThan($today) ? $end : $today) : $start;
+            $day = $end->greaterThan($start) ? $end->min($today) : $start;
 
             return [$day, $day];
         }
