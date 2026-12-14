@@ -308,12 +308,17 @@ class RollBackAccountImport
 
     private function removeTheCategoriesItAdded(): void
     {
-        $added = AccountImportItem::query()
+        $ids = AccountImportItem::query()
             ->where('account_import_id', $this->import->id)
             ->whereNotNull('payload->value_list_items')
-            ->select(['id', 'payload'])
-            ->lazyById(500)
-            ->flatMap(fn (AccountImportItem $item): array => (array) ($item->payload['value_list_items'] ?? []));
+            ->pluck('id');
+        $added = [];
+
+        foreach ($ids->chunk(500) as $chunk) {
+            foreach (AccountImportItem::query()->whereIn('id', $chunk)->select(['id', 'payload'])->get() as $item) {
+                array_push($added, ...(array) ($item->payload['value_list_items'] ?? []));
+            }
+        }
 
         ValueListItem::withTrashed()
             ->whereIn('id', $added)
