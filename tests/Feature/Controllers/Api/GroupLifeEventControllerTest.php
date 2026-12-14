@@ -107,6 +107,52 @@ class GroupLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_follows_the_write_matrix_and_filters_the_history_by_mode(): void
+    {
+        Queue::fake();
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Angela']);
+        $dinner = $this->lifeEventTypeAsking($user, 'Dinner');
+        $dinner->update(['is_in_person' => true]);
+        $url = "/api/v1/vaults/{$vault->uuid}/groups/{$group->uuid}/life-events";
+        $body = ['life_event_type' => $dinner->uuid, 'happened_on' => '2026-10-09', 'participants' => [$angela->uuid]];
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', $url, [...$body, 'title' => 'Told about'])->assertCreated()->assertJsonPath('data.attributes.is_in_person', null);
+        $this->json('POST', $url, [...$body, 'title' => 'Together', 'participants' => [$angela->uuid, Contact::query()->where('is_me', true)->value('uuid')]])
+            ->assertCreated()->assertJsonPath('data.attributes.is_in_person', true);
+        $this->json('POST', $url, [...$body, 'title' => 'Wrong', 'is_in_person' => true])->assertUnprocessable()->assertJsonValidationErrors(['is_in_person']);
+
+        $this->json('GET', $url, ['in_person' => 'true'])->assertOk()->assertJsonPath('meta.total', 1)->assertJsonPath('data.0.attributes.title', 'Together');
+        $this->json('GET', $url, ['in_person' => 'unspecified'])->assertOk()->assertJsonPath('data.0.attributes.title', 'Told about');
+        $this->json('GET', $url)->assertOk()->assertJsonPath('meta.total', 2);
+        $this->json('GET', $url, ['in_person' => 'sometimes'])->assertUnprocessable();
+    }
+
+    #[Test]
+    public function it_takes_the_booleans_laravel_accepts_for_the_in_person_answer(): void
+    {
+        Queue::fake();
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $me = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Angela']);
+        $dinner = $this->lifeEventTypeAsking($user, 'Dinner');
+
+        Sanctum::actingAs($user);
+
+        foreach ([[1, true], ['0', false]] as [$sent, $stored]) {
+            $this->json('POST', "/api/v1/vaults/{$vault->uuid}/groups/{$group->uuid}/life-events", [
+                'life_event_type' => $dinner->uuid,
+                'happened_on' => '2026-10-09',
+                'participants' => [$angela->uuid, $me->uuid],
+                'is_in_person' => $sent,
+            ])->assertCreated()->assertJsonPath('data.attributes.is_in_person', $stored);
+        }
+    }
+
+    #[Test]
     public function it_records_an_activity_holding_a_file_sent_as_multipart(): void
     {
         Queue::fake();

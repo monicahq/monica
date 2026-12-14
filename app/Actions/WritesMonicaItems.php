@@ -198,7 +198,9 @@ trait WritesMonicaItems
         $pages = $file['life_event_type']['pages'];
         $earlier = $this->latestCopyOf('life_event_type', (string) $this->payload('type'));
 
-        if (! $earlier instanceof StructureVersion && $this->holdsEveryField($this->ownLifeEventType(), $pages)) {
+        $own = $this->ownLifeEventType();
+
+        if (! $earlier instanceof StructureVersion && $this->holdsEveryField($own, $pages) && $this->suggestsTheSameMode($own, $document)) {
             return;
         }
 
@@ -221,6 +223,20 @@ trait WritesMonicaItems
 
         $this->record = $version;
         $this->keptPayload = $this->whatTheCopyMade($version, $pages, $valueLists, $entityTypes);
+    }
+
+    /**
+     * A type is only reused when the file does not say what it suggests, or says what the type already suggests.
+     *
+     * @param  array<array-key, mixed>  $document
+     */
+    private function suggestsTheSameMode(?LifeEventType $own, array $document): bool
+    {
+        $type = $document['life_event_type'] ?? [];
+
+        return ! is_array($type)
+            || ! array_key_exists('is_in_person', $type)
+            || $type['is_in_person'] === $own?->is_in_person;
     }
 
     private function ownLifeEventType(): ?LifeEventType
@@ -425,11 +441,12 @@ trait WritesMonicaItems
             participants: $participants->slice(1)->values()->all(),
             createdFrom: LifeEventSourceEnum::Import,
             userWasThere: is_bool($this->payload('user_was_there')) ? $this->payload('user_was_there') : null,
+            datePrecision: DatePrecisionEnum::tryFrom((string) $this->payload('date_precision')) ?? DatePrecisionEnum::Day,
+            inPerson: is_bool($this->payload('is_in_person')) ? $this->payload('is_in_person') : null,
+            endedOn: is_string($this->payload('ended_on')) ? CarbonImmutable::parse($this->payload('ended_on')) : null,
         )->execute();
 
         $lifeEvent->forceFill([
-            'ended_on' => $this->payload('ended_on'),
-            'date_precision' => DatePrecisionEnum::tryFrom((string) $this->payload('date_precision')) ?? DatePrecisionEnum::Day,
             'happened_at_time' => $this->payload('happened_at_time'),
             'timezone' => $this->payload('timezone'),
             'latitude' => $this->payload('latitude'),

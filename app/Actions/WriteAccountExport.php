@@ -472,6 +472,7 @@ class WriteAccountExport
                 'narrative' => $lifeEvent->narrative,
                 'location' => $lifeEvent->location,
                 'user_was_there' => $lifeEvent->user_was_there,
+                'is_in_person' => $lifeEvent->is_in_person,
                 'latitude' => $lifeEvent->latitude,
                 'longitude' => $lifeEvent->longitude,
                 'is_shareable' => $lifeEvent->is_shareable,

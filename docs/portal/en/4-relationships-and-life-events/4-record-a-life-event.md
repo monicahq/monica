@@ -38,6 +38,8 @@ Turned on, it also puts the event on your own page, the contact that represents 
 Only a life event you were there for moves **Last in touch** on the pages of the people in it, and only when its type says so. @doc(customise.life-event-types, "Life event types") explains the rule. When you keep in touch with somebody, this is also what moves their next suggested moment, as @doc(life-events.keep-in-touch) explains.
 
 On your own page, **I was there** is on and cannot be turned off, since an event about you is one you were at.
+
+When you were there with somebody else, **We met in person** asks whether you saw them in person. It starts on what the type usually does, so recording a meal or a call needs no extra action, and you can change it. @doc(customise.life-event-types, "Life event types") explains **Last seen**.
 :::
 
 :::step title="Say who was there"

@@ -35,6 +35,7 @@ $lifeEvent = [
         'narrative' => 'Michael insisted on paying, then asked for the receipt.',
         'location' => 'Scranton',
         'user_was_there' => true,
+        'is_in_person' => true,
         'participants' => [
             ['id' => '0d3f9b2e-6a41-4c7d-9e58-2b1a7c4e6f90', 'name' => 'Pam Beesly', 'position' => 0, 'role' => null, 'notes' => null],
             ['id' => 'e5a8c1f3-7b29-4d06-8a4e-5c2d9f1b3a67', 'name' => 'Jim Halpert', 'position' => 1, 'role' => null, 'notes' => null],
@@ -79,6 +80,7 @@ $lifeEventAttributes = [
     ['name' => 'narrative', 'type' => 'string', 'description' => 'What was written about it, or null.'],
     ['name' => 'location', 'type' => 'string', 'description' => 'Where it happened, or null.'],
     ['name' => 'user_was_there', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to was there. When it is true, the contact that represents them is one of the participants, and when it is false it is not. A life event counts towards the Last in touch date of its participants only when they were and its type updates that date.'],
+    ['name' => 'is_in_person', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to met the participants in person: true, false, or null when unspecified, which is not the same as false. It is null unless they were there with somebody else, and only a life event with true sets Last seen on the contacts who took part.'],
     ['name' => 'participants', 'type' => 'array', 'description' => 'The contacts who were there, in order. The first is the person the life event is recorded for.'],
     ['name' => 'participants[]', 'type' => 'object', 'description' => 'One contact who was there.'],
     ['name' => 'participants[].id', 'type' => 'uuid', 'description' => 'The id of the contact.'],
@@ -112,6 +114,7 @@ $writeParams = [
     ['name' => 'location', 'type' => 'string', 'required' => false, 'description' => 'Where it happened, up to 255 characters.', 'example' => 'Scranton'],
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'required' => false, 'description' => 'How long it lasted, from 1 to 525,600 minutes (one year).', 'example' => 60],
     ['name' => 'user_was_there', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the person the key belongs to was there, rather than told about it. True adds the contact that represents them to the participants, and false takes it out, even when it is among the participants sent. Left out of a new life event, it is true exactly when that contact is among the participants; left out of an update, it keeps what is stored. False on a life event recorded for that contact answers 422. A life event counts towards the Last in touch date of its participants only when it is true and its type updates that date.', 'example' => true],
+    ['name' => 'is_in_person', 'type' => 'boolean', 'required' => false, 'description' => 'Whether they met the participants in person. Left out of a new life event, it takes the suggestion of its type when they were there with somebody else. Left out of a change, it keeps the saved answer. null clears it. true when they were not there with somebody else answers 422, and false then is stored as null.', 'example' => 'true'],
     ['name' => 'fields', 'type' => 'object', 'required' => false, 'description' => 'The values of the custom fields its type asks for, keyed by field id. A text field takes a string, a select field the id of its choice, a multiple select field a list of them, a date a year, a month and a day. A repeating group takes a list of repetitions, each holding its id when it already exists and its values keyed by the ids of the fields inside the group. A file field takes a file, sent as multipart form data.', 'example' => ['412' => 'Chicken parm']],
 ];
 
@@ -142,6 +145,7 @@ return [
                 ['name' => 'contact', 'type' => 'string', 'required' => false, 'description' => 'Only the life events this contact took part in, named by its slug or its id. A contact of another vault answers 404.'],
                 ['name' => 'life_event_type', 'type' => 'string', 'required' => false, 'description' => 'Only the life events of this type, named by its id. A type deleted since still narrows the list to the life events recorded as it. A type of another account answers 404.'],
                 ['name' => 'slice', 'type' => 'string', 'required' => false, 'description' => 'upcoming, for the life events dated today or later, the nearest first, past, for every life event before today, the most recent first, or a year such as 2024, for that year up to yesterday, the most recent first. Today is the key owner’s, in their time zone. Any other value answers 422.', 'example' => '2024'],
+                ['name' => 'in_person', 'type' => 'string', 'required' => false, 'description' => 'true, for the life events recorded as met in person, false, for those recorded as not, or unspecified, for those with no answer. Applied before the count and the pages. Any other value answers 422.', 'example' => 'true'],
                 ['name' => 'page', 'type' => 'integer', 'required' => false, 'description' => 'Which page to answer with.', 'default' => '1', 'example' => 2],
                 ['name' => 'per_page', 'type' => 'integer', 'required' => false, 'description' => 'How many records one page holds, between 1 and 100. A number outside the range is brought back into it rather than refused.', 'default' => '25', 'example' => 10],
             ],

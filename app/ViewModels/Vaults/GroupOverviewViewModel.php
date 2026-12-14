@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
+use App\Helpers\MeetingMode;
 use App\Models\Group;
 use App\Models\GroupFile;
 use App\Models\GroupMember;
@@ -83,7 +84,7 @@ class GroupOverviewViewModel
      * The life event types somebody may record an activity as, in the order the type picker shows
      * them, the first one chosen unless the form came back refused.
      *
-     * @return list<array{id: int, name: string, category: string}>
+     * @return list<array{id: int, name: string, category: string, inPerson: string}>
      */
     public function types(): array
     {
@@ -94,7 +95,7 @@ class GroupOverviewViewModel
             ->orderBy('position')
             ->get()
             ->flatMap(fn (LifeEventCategory $category): array => $category->lifeEventTypes
-                ->map(fn (LifeEventType $type): array => ['id' => $type->id, 'name' => $type->name, 'category' => $category->name])
+                ->map(fn (LifeEventType $type): array => ['id' => $type->id, 'name' => $type->name, 'category' => $category->name, 'inPerson' => MeetingMode::key($type->is_in_person)])
                 ->all())
             ->values()
             ->all());
@@ -111,6 +112,27 @@ class GroupOverviewViewModel
         return $this->types()[0]['id'] ?? null;
     }
 
+    /** @return array<string, mixed> what the writing box needs to run, kind, addresses and the meeting question included */
+    public function composer(): array
+    {
+        $participants = $this->participants();
+
+        return [
+            'kind' => $this->kind(),
+            'noteUrl' => $this->noteUrl(),
+            'lifeEventUrl' => $this->lifeEventUrl(),
+            'typeId' => (string) $this->chosenTypeId(),
+            'ticked' => array_map(strval(...), array_column(array_filter($participants, fn (array $participant): bool => $participant['isTicked']), 'id')),
+            'meId' => (string) (collect($participants)->firstWhere('isMe', true)['id'] ?? ''),
+            'meeting' => MeetingMode::projection(
+                editing: false,
+                saved: null,
+                suggestions: array_column($this->types(), 'inPerson', 'id'),
+                typeId: $this->chosenTypeId(),
+            ),
+        ];
+    }
+
     public function today(): string
     {
         return now($this->user->timezone)->toDateString();
@@ -120,7 +142,7 @@ class GroupOverviewViewModel
      * Who may be ticked as having been there: the people in the group today, ticked, then those who
      * left, not ticked. A form that came back refused keeps what was ticked.
      *
-     * @return list<array{id: int, name: string, isTicked: bool, isCurrent: bool}>
+     * @return list<array{id: int, name: string, isTicked: bool, isCurrent: bool, isMe: bool}>
      */
     public function participants(): array
     {
@@ -140,6 +162,7 @@ class GroupOverviewViewModel
                 'name' => $membership->contact->name,
                 'isTicked' => $ticked === null ? $membership->isCurrent() : in_array($membership->contact_id, $ticked, true),
                 'isCurrent' => $membership->isCurrent(),
+                'isMe' => $membership->contact->is_me,
             ])
             ->values()
             ->all();

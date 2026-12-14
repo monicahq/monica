@@ -17,6 +17,7 @@ use App\Enums\LifeEventSourceEnum;
 use App\Enums\LogSourceEnum;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -43,6 +44,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -56,6 +58,7 @@ class LifeEventController extends Controller
             'contact' => ['nullable', 'string'],
             'life_event_type' => ['nullable', 'string'],
             'slice' => ['nullable', 'string', 'regex:/^(upcoming|past|\d{4})$/'],
+            'in_person' => ['nullable', 'string', Rule::in(['true', 'false', 'unspecified'])],
         ]);
 
         $contact = isset($validated['contact'])
@@ -79,6 +82,7 @@ class LifeEventController extends Controller
         );
 
         $lifeEvents = $timeline->query($validated['slice'] ?? LifeEventTimeline::EVERYTHING)
+            ->when(isset($validated['in_person']), fn (Builder $query) => $query->metInPerson($validated['in_person']))
             ->with(LifeEventResource::RELATIONS)
             ->paginate($perPage);
 
@@ -131,7 +135,11 @@ class LifeEventController extends Controller
                 values: $values ?? [],
                 createdFrom: request()->attributes->get('log_source') === LogSourceEnum::Mcp ? LifeEventSourceEnum::Mcp : LifeEventSourceEnum::Api,
                 userWasThere: isset($validated['user_was_there']) ? (bool) $validated['user_was_there'] : null,
+                inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
+                suggestInPerson: ! array_key_exists('is_in_person', $validated),
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
         } catch (AuthorizationException $e) {
@@ -198,7 +206,11 @@ class LifeEventController extends Controller
                 values: $values,
                 keptFieldIds: $hiddenFieldIds,
                 removesAFileSentEmpty: true,
+                changesInPerson: array_key_exists('is_in_person', $validated),
+                inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
         } catch (AuthorizationException $e) {
@@ -264,6 +276,7 @@ class LifeEventController extends Controller
             'location' => [...$sometimes, 'nullable', 'string', 'max:255'],
             'duration_in_minutes' => [...$sometimes, 'nullable', 'integer', 'min:1', 'max:'.Duration::LONGEST_IN_MINUTES],
             'user_was_there' => [...$sometimes, 'boolean'],
+            'is_in_person' => ['sometimes', 'nullable', 'boolean'],
             'fields' => ['nullable', 'array'],
         ];
     }

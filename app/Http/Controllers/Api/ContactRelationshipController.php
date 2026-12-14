@@ -47,7 +47,7 @@ class ContactRelationshipController extends Controller
 
         $relationships = Relationship::query()
             ->forContact($contact)
-            ->with(['vault', 'relationshipType', 'contactA', 'contactB'])
+            ->with(['vault', 'relationshipType', 'contactA.avatar', 'contactB.avatar'])
             ->orderBy('id')
             ->paginate($perPage);
 
@@ -216,7 +216,7 @@ class ContactRelationshipController extends Controller
         return Relationship::query()
             ->forContact($contact)
             ->where('uuid', $uuid)
-            ->with(['vault', 'relationshipType', 'contactA', 'contactB'])
+            ->with(['vault', 'relationshipType', 'contactA.avatar', 'contactB.avatar'])
             ->firstOrFail();
     }
 

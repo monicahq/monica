@@ -75,6 +75,7 @@ class LifeEventResource extends JsonResource
                 'narrative' => $this->narrative,
                 'location' => $this->location,
                 'user_was_there' => $this->user_was_there,
+                'is_in_person' => $this->is_in_person,
                 'participants' => $this->participants
                     ->filter(fn (LifeEventParticipant $participation): bool => $participation->participant instanceof Contact)
                     ->map(fn (LifeEventParticipant $participation): array => [

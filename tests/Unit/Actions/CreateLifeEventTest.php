@@ -13,6 +13,7 @@ use App\Actions\CreateLifeEvent;
 use App\Enums\FieldTypeEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\UserActionEnum;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -614,6 +615,60 @@ class CreateLifeEventTest extends TestCase
             'last_life_event_at' => null,
             'last_interaction_at' => null,
         ]);
+    }
+
+    #[Test]
+    public function it_takes_the_suggestion_of_the_type_only_when_asked_and_only_when_somebody_else_was_there(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $jim = $this->contactOn($vault, 'Jim');
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+        $meal->update(['is_in_person' => true]);
+
+        $record = fn (bool $wasThere, ?bool $answer, bool $suggest): ?bool => new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $meal,
+            happenedOn: CarbonImmutable::parse('2026-07-03'),
+            userWasThere: $wasThere,
+            inPerson: $answer,
+            suggestInPerson: $suggest,
+        )->execute()->is_in_person;
+
+        $this->assertTrue($record(true, null, true));
+        $this->assertNull($record(true, null, false));
+        $this->assertFalse($record(true, false, false));
+        $this->assertNull($record(true, null, false));
+        $this->assertNull($record(false, null, true));
+    }
+
+    #[Test]
+    public function it_refuses_to_say_it_was_in_person_when_the_user_was_not_there_with_somebody_else(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $jim = $this->contactOn($vault, 'Jim');
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+
+        $this->expectException(LifeEventCannotBeInPerson::class);
+
+        new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $meal,
+            happenedOn: CarbonImmutable::parse('2026-07-03'),
+            userWasThere: false,
+            inPerson: true,
+        )->execute();
     }
 
     private function contactOn(Vault $vault, string $firstName): Contact

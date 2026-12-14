@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Enums\VaultColourEnum;
+use App\Helpers\MeetingMode;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValue;
@@ -390,6 +391,13 @@ class LifeEventFormBlock
             ] : null,
             'subject' => $this->subject() instanceof Contact ? ['id' => $this->subject()->id, 'name' => $this->contactName()] : null,
             'userWasThere' => $this->userWasThere(),
+            'subjectIsMe' => $this->presenceRefusal() !== null,
+            'meeting' => MeetingMode::projection(
+                editing: $this->isEditing(),
+                saved: $this->lifeEvent?->is_in_person,
+                suggestions: collect($categories)->flatMap(fn (array $category): array => $category['types'])->pluck('inPerson', 'id')->all(),
+                typeId: $oldType?->id,
+            ),
             'duration' => $this->duration(),
             'people' => $this->oldParticipants(),
             'date' => (string) old('happened_on', $defaultDate),
@@ -462,6 +470,7 @@ class LifeEventFormBlock
             'categoryName' => $category->name,
             'icon' => in_array($type->icon, Section::ICONS, true) ? (string) $type->icon : Section::DEFAULT_ICON,
             'colour' => $type->colour,
+            'inPerson' => MeetingMode::key($type->is_in_person),
             'fieldCountLabel' => $fieldCount === 0 ? __('No extra fields') : trans_choice(':count field|:count fields', $fieldCount),
             'fieldsUrl' => route('contacts.lifeEventFields.index', [
                 'vault' => $this->vault,

@@ -36,6 +36,7 @@ $lifeEvent = [
         'narrative' => 'Angela went through every receipt twice.',
         'location' => 'Conference room',
         'user_was_there' => true,
+        'is_in_person' => true,
         'participants' => [
             ['id' => '0d3f9b2e-6a41-4c7d-9e58-2b1a7c4e6f90', 'name' => 'Angela Martin', 'position' => 0, 'role' => null, 'notes' => null],
             ['id' => 'e5a8c1f3-7b29-4d06-8a4e-5c2d9f1b3a67', 'name' => 'Phyllis Vance', 'position' => 1, 'role' => null, 'notes' => null],
@@ -80,6 +81,7 @@ $lifeEventAttributes = [
     ['name' => 'narrative', 'type' => 'string', 'description' => 'What was written about it, or null.'],
     ['name' => 'location', 'type' => 'string', 'description' => 'Where it happened, or null.'],
     ['name' => 'user_was_there', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to was there. A life event recorded on a group starts as true exactly when the contact that represents them is among the participants sent, and the life events endpoints can change it.'],
+    ['name' => 'is_in_person', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to met the participants in person: true, false, or null when unspecified, which is not the same as false. It is null unless they were there with somebody else, and only a life event with true sets Last seen on the contacts who took part.'],
     ['name' => 'participants', 'type' => 'array', 'description' => 'The contacts who were there, in order. The first is the person the life event is recorded for.'],
     ['name' => 'participants[]', 'type' => 'object', 'description' => 'One contact who was there.'],
     ['name' => 'participants[].id', 'type' => 'uuid', 'description' => 'The id of the contact.'],
@@ -112,6 +114,7 @@ $writeParams = [
     ['name' => 'narrative', 'type' => 'string', 'required' => false, 'description' => 'What happened, up to 65,535 characters.', 'example' => 'Angela went through every receipt twice.'],
     ['name' => 'location', 'type' => 'string', 'required' => false, 'description' => 'Where it happened, up to 255 characters.', 'example' => 'Conference room'],
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'required' => false, 'description' => 'How long it lasted, from 1 to 525,600 minutes (one year).', 'example' => 90],
+    ['name' => 'is_in_person', 'type' => 'boolean', 'required' => false, 'description' => 'Whether they met the participants in person. Left out of a new life event, it takes the suggestion of its type when they were there with somebody else. Left out of a change, it keeps the saved answer. null clears it. true when they were not there with somebody else answers 422, and false then is stored as null.', 'example' => 'true'],
     ['name' => 'fields', 'type' => 'object', 'required' => false, 'description' => 'The values of the custom fields its type asks for, keyed by field id, in the same way as when a life event is recorded. A file field takes a file, sent as multipart form data under fields[id]: a file while file upload is unavailable to your account, too large, of a kind the field does not accept, or one that does not fit in the storage left answers 422 on that field.', 'example' => ['412' => 'Party budget']],
 ];
 
@@ -136,6 +139,7 @@ return [
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $groupIdentifier,
             'queryParams' => [
+                ['name' => 'in_person', 'type' => 'string', 'required' => false, 'description' => 'true, for the life events recorded as met in person, false, for those recorded as not, or unspecified, for those with no answer. Applied before the count and the pages. Any other value answers 422.', 'example' => 'true'],
                 ['name' => 'page', 'type' => 'integer', 'required' => false, 'description' => 'Which page to answer with.', 'default' => '1', 'example' => 2],
                 ['name' => 'per_page', 'type' => 'integer', 'required' => false, 'description' => 'How many records one page holds, between 1 and 100. A number outside the range is brought back into it rather than refused.', 'default' => '25', 'example' => 10],
             ],
