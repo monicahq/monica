@@ -6,14 +6,14 @@
 {{-- @var \App\ViewModels\Admin\OverviewViewModel $viewModel --}}
 @use('App\Enums\EmailDeliveryStatusEnum')
 <x-admin-layout :title="__('Overview')">
-  <x-page-header :title="__('Overview')">
+  <x-page-header :title="__('Overview')" :description="__('Who is joining, what the instance holds and whether its emails arrive.')">
     <x-slot:actions>
       <span class="flex items-center gap-1.5 font-mono text-xs text-muted">
         <x-icon name="clock" :size="15" />
         <x-timestamp :at="$viewModel->countedAtMoment()">{{ __('Counted at :time', ['time' => $viewModel->countedAt()]) }}</x-timestamp>
       </span>
 
-      <x-button.secondary :href="route('admin.overview.index')" data-turbo="true" size="small">{{ __('Count again') }}</x-button.secondary>
+      <x-button.secondary :href="route('admin.overview.index', ['period' => $viewModel->period()])" data-turbo="true" size="small">{{ __('Count again') }}</x-button.secondary>
     </x-slot:actions>
   </x-page-header>
 
@@ -23,91 +23,113 @@
     </x-notice>
   @endif
 
-  <x-page-section :title="__('What the instance holds')">
-    <dl class="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-hairline bg-hairline shadow-panel min-[22.5rem]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-      @foreach ([
-        ['label' => __('Accounts'), 'value' => $viewModel->accountCount(), 'icon' => 'profile'],
-        ['label' => __('People'), 'value' => $viewModel->userCount(), 'icon' => 'people'],
-        ['label' => __('Vaults'), 'value' => $viewModel->vaultCount(), 'icon' => 'vault'],
-        ['label' => __('Contacts'), 'value' => $viewModel->contactCount(), 'icon' => 'relationship'],
-        ['label' => __('Storage held'), 'value' => $viewModel->storageUsed(), 'icon' => 'layers'],
-        ['label' => __('Emails sent'), 'value' => $viewModel->emailsSentCount(), 'icon' => 'mail'],
-      ] as $figure)
-        <div class="flex flex-col gap-1.5 bg-canvas p-4">
-          <dt>
-            <x-caption tone="muted" class="flex items-center gap-1.5">
-              <x-icon :name="$figure['icon']" :size="15" />
-              {{ $figure['label'] }}
-            </x-caption>
-          </dt>
+  <x-panel>
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-3">
+      @if ($viewModel->nothingWaits())
+        <span aria-hidden="true" class="flex size-9 shrink-0 items-center justify-center rounded-full border border-success-edge bg-success-tint text-success">
+          <x-icon name="check" :size="16" :stroke-width="1.8" />
+        </span>
+      @endif
 
-          <dd class="text-[22px] font-semibold tracking-[-0.02em] whitespace-nowrap text-ink tabular-nums">{{ $figure['value'] }}</dd>
-        </div>
-      @endforeach
-    </dl>
+      <div class="min-w-0 flex-1 basis-60">
+        <h2 class="text-card-title text-ink">{{ $viewModel->moderationTitle() }}</h2>
+        <p class="text-sm text-pretty text-muted">{{ $viewModel->moderationBody() }}</p>
+      </div>
 
-    <p class="text-xs text-muted">{{ __('All time, since the instance was installed.') }}</p>
-  </x-page-section>
+      <x-button.secondary :href="route('admin.moderation.index')" data-turbo="true" size="small">{{ __('Open moderation') }}</x-button.secondary>
+    </div>
+  </x-panel>
+
+  @include('app.admin.overview._acquisition', ['acquisition' => $viewModel->acquisition()])
 
   <div class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-6">
-    <x-panel :title="__('Waiting for you')" :subtitle="__('Submissions people sent in that need a decision')" icon="tasks">
-      <div class="flex flex-wrap items-center gap-4">
-        <span aria-hidden="true" class="text-[22px] font-semibold text-ink tabular-nums">{{ $viewModel->awaitingModeration() }}</span>
+    <x-panel :title="__('Activity')" :subtitle="__('Who used the instance lately')" icon="activity">
+      @php
+        $sentence = $viewModel->signedInSentence();
+      @endphp
 
-        <span class="text-body">{{ $viewModel->moderationSentence() }}</span>
+      <div class="space-y-3">
+        <p class="flex flex-wrap items-baseline gap-x-2 text-body">
+          @if ($sentence['before'] !== '')
+            <span>{{ $sentence['before'] }}</span>
+          @endif
 
-        <x-link :href="route('admin.moderation.index')" class="ms-auto">{{ __('Open moderation') }}</x-link>
+          <span class="text-[28px] leading-tight font-semibold text-ink tabular-nums">{{ $viewModel->signedInRecently() }}</span>
+
+          <span>{{ mb_trim($sentence['after']) }}</span>
+        </p>
+
+        <span
+          role="meter"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="{{ $viewModel->signedInShare() }}"
+          aria-label="{{ $viewModel->signedInShareSentence() }}"
+          class="block h-2.5 w-full overflow-hidden rounded-full bg-hairline-soft"
+        >
+          <span class="block h-full rounded-full bg-ink" style="width: {{ $viewModel->signedInShare() }}%"></span>
+        </span>
+
+        <p class="text-sm text-muted">{{ $viewModel->signedInShareSentence() }}</p>
       </div>
     </x-panel>
 
-    <x-panel :title="__('Coming and going')" :subtitle="__('Who used the instance lately')" icon="activity">
-      <dl class="grid grid-cols-2 gap-4">
-        <div class="flex flex-col-reverse gap-0.5">
-          <dt class="text-body">{{ $viewModel->signedInLabel() }}</dt>
-          <dd class="text-[22px] font-semibold text-ink tabular-nums">{{ $viewModel->signedInRecently() }}</dd>
+    <x-panel :title="__('Email delivery')" :subtitle="__('What the mail provider reported back')" icon="mail">
+      @php
+        $hatch = 'bg-[repeating-linear-gradient(-45deg,var(--muted-soft)_0_4px,var(--hairline-strong)_4px_8px)]';
+
+        $statuses = [
+          [EmailDeliveryStatusEnum::Delivered, __('Delivered'), 'bg-success'],
+          [EmailDeliveryStatusEnum::Bounced, __('Bounced'), 'bg-error'],
+          [EmailDeliveryStatusEnum::Complained, __('Marked as spam'), 'bg-warning'],
+          [EmailDeliveryStatusEnum::Sent, __('On its way'), $hatch],
+        ];
+      @endphp
+
+      <div class="space-y-3">
+        @if ($viewModel->deliveredShare() === null)
+          <p class="text-body">{{ __('No email sent yet.') }}</p>
+        @else
+          <p class="flex flex-wrap items-baseline gap-x-2 text-body">
+            <span class="text-[28px] leading-tight font-semibold text-ink tabular-nums">{{ $viewModel->deliveredShare() }}</span>
+
+            <span>{{ $viewModel->deliveredSentence() }}</span>
+          </p>
+        @endif
+
+        <div role="img" aria-label="{{ $viewModel->emailSummary() }}" class="flex h-2.5 overflow-hidden rounded-full bg-hairline-soft">
+          @foreach ($statuses as [$status, $label, $fill])
+            @if ($viewModel->emailShares()[$status->value] > 0)
+              <span class="{{ $fill }}" style="width: {{ $viewModel->emailShares()[$status->value] }}%"></span>
+            @endif
+          @endforeach
         </div>
 
-        <div class="flex flex-col-reverse gap-0.5">
-          <dt class="text-body">{{ $viewModel->newAccountsLabel() }}</dt>
-          <dd class="text-[22px] font-semibold text-ink tabular-nums">{{ $viewModel->accountsCreatedRecently() }}</dd>
-        </div>
-      </dl>
+        <dl class="grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+          @foreach ($statuses as [$status, $label, $fill])
+            <div class="flex items-center justify-between gap-3">
+              <dt class="flex items-center gap-2 text-body">
+                <span aria-hidden="true" class="size-2.5 shrink-0 rounded-full {{ $fill }}"></span>
+                {{ $label }}
+              </dt>
+
+              <dd class="font-semibold text-ink tabular-nums">{{ $viewModel->emailCountLabel($status) }}</dd>
+            </div>
+          @endforeach
+        </dl>
+      </div>
     </x-panel>
   </div>
 
-  <x-panel :title="__('Where the emails got to')" :subtitle="__('Every email the instance has sent, by what the mail provider reported back')" icon="mail">
-    @php
-      $hatch = 'bg-[repeating-linear-gradient(-45deg,var(--muted-soft)_0_4px,var(--hairline-strong)_4px_8px)]';
+  <x-panel :title="__('What the instance holds')" :subtitle="__('All time, since the instance was installed.')" icon="layers" flush>
+    <dl class="grid grid-cols-2 gap-px bg-hairline sm:grid-cols-3 lg:grid-cols-6">
+      @foreach ($viewModel->holds() as $figure)
+        <div class="min-w-0 space-y-1 bg-canvas p-4">
+          <dt class="text-sm text-muted">{{ $figure['label'] }}</dt>
 
-      $statuses = [
-        [EmailDeliveryStatusEnum::Delivered, __('Delivered'), 'bg-success'],
-        [EmailDeliveryStatusEnum::Bounced, __('Bounced'), 'bg-error'],
-        [EmailDeliveryStatusEnum::Complained, __('Marked as spam'), 'bg-warning'],
-        [EmailDeliveryStatusEnum::Sent, __('On its way'), $hatch],
-      ];
-    @endphp
-
-    <div class="flex flex-col gap-4">
-      <div role="img" aria-label="{{ $viewModel->emailSummary() }}" class="flex h-2.5 overflow-hidden rounded-xs bg-hairline-soft">
-        @foreach ($statuses as [$status, $label, $fill])
-          @if ($viewModel->emailShares()[$status->value] > 0)
-            <span class="{{ $fill }}" style="width: {{ $viewModel->emailShares()[$status->value] }}%"></span>
-          @endif
-        @endforeach
-      </div>
-
-      <dl class="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-4">
-        @foreach ($statuses as [$status, $label, $fill])
-          <div class="flex flex-col gap-1">
-            <dt class="flex items-center gap-2 text-body">
-              <span aria-hidden="true" class="size-2.5 shrink-0 rounded-xs {{ $fill }}"></span>
-              {{ $label }}
-            </dt>
-
-            <dd class="text-lg font-semibold text-ink tabular-nums">{{ $viewModel->emailsSentByStatus()[$status->value] }}</dd>
-          </div>
-        @endforeach
-      </dl>
-    </div>
+          <dd class="text-[22px] font-semibold tracking-[-0.02em] text-ink tabular-nums [overflow-wrap:anywhere]">{{ $figure['value'] }}</dd>
+        </div>
+      @endforeach
+    </dl>
   </x-panel>
 </x-admin-layout>
