@@ -29,7 +29,7 @@ gh attestation verify check/monica-vX.tar.bz2 --repo monicahq/monica --predicate
 
 | Check | Expected |
 | --- | --- |
-| The first two commands | Pass, naming `monicahq/monica`, `release.yml` and the tagged commit (SC-001) |
+| The second command | Passes, naming `monicahq/monica`, `release.yml` and the tagged commit (SC-001) |
 | The third command | `2`, or more after a re-run of `attest` |
 | One byte appended to a copy of an archive, then verified | Fails (SC-004) |
 | The release page | Today's four files and the two inventories, one of each (FR-007, FR-009) |
