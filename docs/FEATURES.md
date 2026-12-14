@@ -296,3 +296,4 @@ A chronological list of every feature and improvement shipped during development
 * API/MCP: A contact carries is_deceased and deceased_on, can be marked as deceased, have the date changed and the status removed, and a reminder suspended by a death can be reactivated, through the API and the MCP server.
 * Imports: An export carries the deceased state and the reminders it suspended, a Monica 4 import marks a dead contact as deceased, and contacts imported from Monica 4 before this are marked from their imported death.
 * Settings/value lists: The Currencies list picks any currency in use today from the standard, named in the reader's language, and every amount of a possession is counted in one of its currencies, in list order. `GET /currencies` and the list-currencies tool give the same list.
+* Possessions: The currency picker shows each code with its localized name when available, and shows only the selected code beside the amount.

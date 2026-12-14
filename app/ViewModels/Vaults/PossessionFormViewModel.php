@@ -256,7 +256,7 @@ class PossessionFormViewModel
         return is_string($suggested) && in_array($suggested, $offered, true) ? $suggested : ($offered[0] ?? null);
     }
 
-    /** @return list<array{value: string, code: string, name: string, flag: ?string}> */
+    /** @return list<array{value: string, code: string, name: ?string}> */
     public function currencies(): array
     {
         return CurrencyCodes::pickerOptions($this->user->account_id, $this->possession?->declared_value_currency);

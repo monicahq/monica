@@ -97,15 +97,18 @@ class CurrencyCodesTest extends TestCase
     }
 
     #[Test]
-    public function it_names_each_option_and_draws_a_flag_only_for_a_supplied_currency(): void
+    public function it_offers_localized_names_without_repeating_the_currency_code(): void
     {
-        app()->setLocale('en');
+        app()->setLocale('fr_FR');
         $user = $this->scrantonCurrencies();
 
+        $options = CurrencyCodes::pickerOptions($user->account_id, kept: 'XAD');
+
         $this->assertSame([
-            ['value' => 'usd', 'code' => 'USD', 'name' => 'US dollar (USD)', 'flag' => CurrencyEnum::UsDollar->flag()],
-            ['value' => 'idr', 'code' => 'IDR', 'name' => 'Indonesian Rupiah (IDR)', 'flag' => null],
-        ], CurrencyCodes::pickerOptions($user->account_id));
+            ['value' => 'usd', 'code' => 'USD', 'name' => 'Dollar des États-Unis'],
+            ['value' => 'idr', 'code' => 'IDR', 'name' => 'Roupie indonésienne'],
+            ['value' => 'xad', 'code' => 'XAD', 'name' => null],
+        ], $options);
     }
 
     private function scrantonCurrencies(): User

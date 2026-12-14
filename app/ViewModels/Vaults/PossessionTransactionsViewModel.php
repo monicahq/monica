@@ -173,7 +173,7 @@ class PossessionTransactionsViewModel
      * What the form starts with: the transaction being edited, else what was typed before a refusal,
      * else a purchase in the currency last used.
      *
-     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, currency: ?string, currencies: list<array{value: string, code: string, name: string, flag: ?string}>}
+     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, currency: ?string, currencies: list<array{value: string, code: string, name: ?string}>}
      */
     public function form(): array
     {

@@ -115,15 +115,21 @@ class CurrencyCodes
         return $code;
     }
 
-    /** @return list<array{value: string, code: string, name: string, flag: ?string}> */
+    /** @return list<array{value: string, code: string, name: ?string}> */
     public static function pickerOptions(int $accountId, ?string $kept = null): array
     {
-        return array_map(fn (string $code): array => [
-            'value' => $code,
-            'code' => mb_strtoupper($code),
-            'name' => self::label($code),
-            'flag' => CurrencyEnum::tryFrom($code)?->flag(),
-        ], self::offeredTo($accountId, $kept));
+        $locale = app()->getLocale();
+
+        return array_map(function (string $code) use ($locale): array {
+            $upper = mb_strtoupper($code);
+            $name = self::nameOf($code, $locale);
+
+            return [
+                'value' => $code,
+                'code' => $upper,
+                'name' => $name === $upper ? null : $name,
+            ];
+        }, self::offeredTo($accountId, $kept));
     }
 
     /**
