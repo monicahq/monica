@@ -2,7 +2,7 @@
 id: customise.value-lists
 title: Breyttu valkostunum sem listi býður upp á
 description: Bættu við, endurnefndu eða hættu að bjóða valkosti sem reitur býður upp á, svo sem flokka tengiliða og merkingar símanúmera.
-slug: breyttu-valkostunum-sem-listi-byður-upp-a
+slug: breyttu-valkostunum-sem-listi-bydur-upp-a
 section: snidmat-og-sersnid
 last_updated: 2026-12-14
 ---
