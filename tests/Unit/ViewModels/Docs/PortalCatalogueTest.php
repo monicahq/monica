@@ -211,7 +211,7 @@ class PortalCatalogueTest extends TestCase
     #[Test]
     public function it_finds_a_page_for_the_reader_in_english_when_their_language_has_no_portal(): void
     {
-        app()->setLocale('fr_FR');
+        app()->setLocale('de_DE');
 
         $page = PortalCatalogue::pageForReader('account.profile');
 
