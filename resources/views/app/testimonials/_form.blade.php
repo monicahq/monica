@@ -38,7 +38,6 @@
           id="body"
           :label="__('Your testimonial')"
           :value="$viewModel->form()['body']"
-          :placeholder="__('What do you like about Monica?')"
           :help="__('Plain text, up to :maximum characters.', ['maximum' => number_format(\App\Models\Testimonial::MAXIMUM_BODY_LENGTH)])"
           :error="$errors->get('body')"
           :rows="7"
