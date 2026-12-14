@@ -123,6 +123,19 @@ class InstanceSettingEnumTest extends TestCase
     }
 
     #[Test]
+    public function it_lets_an_administrator_switch_testimonials_with_the_variable_the_brief_names(): void
+    {
+        $setting = InstanceSettingEnum::TestimonialsEnabled;
+
+        $this->assertEquals('monica.testimonials_enabled', $setting->configKey());
+        $this->assertEquals('TESTIMONIALS_ENABLED', $setting->environmentVariable());
+        $this->assertEquals(InstanceSettingKindEnum::Boolean, $setting->kind());
+        $this->assertEquals(InstanceSettingGroupEnum::Testimonials, $setting->group());
+        $this->assertEquals('switchedOff', $setting->warnsWhen());
+        $this->assertFalse($setting->fixedAtDeployment());
+    }
+
+    #[Test]
     public function it_says_the_apple_settings_have_no_provider_when_its_package_is_absent(): void
     {
         config(['monica.sso_installed' => ['github', 'google']]);

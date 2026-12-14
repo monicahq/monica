@@ -12,6 +12,7 @@ namespace App\ViewModels\Admin;
 use App\Enums\AgentFeedbackStatusEnum;
 use App\Enums\ChangelogCommentStatusEnum;
 use App\Enums\SupportRequestStatusEnum;
+use App\Helpers\TestimonialQueue;
 use App\Models\AgentFeedbackReport;
 use App\Models\ChangelogComment;
 use App\Models\SupportRequest;
@@ -26,6 +27,11 @@ class AdminNavigationViewModel
     public function changelogToReviewCount(): int
     {
         return ChangelogComment::query()->where('status', ChangelogCommentStatusEnum::New->value)->count();
+    }
+
+    public function testimonialsWaitingCount(): int
+    {
+        return TestimonialQueue::waitingCount();
     }
 
     public function newAgentFeedbackCount(): int

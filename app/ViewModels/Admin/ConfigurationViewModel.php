@@ -11,10 +11,13 @@ namespace App\ViewModels\Admin;
 
 use App\Enums\InstanceSettingEnum;
 use App\Enums\InstanceSettingGroupEnum;
+use App\Enums\TestimonialModerationStatusEnum;
+use App\Enums\TestimonialPublicationStatusEnum;
 use App\Helpers\InstanceSettings;
 use App\Helpers\TelegramWebhook;
 use App\Models\InstanceSetting;
 use App\Models\TelegramWebhookRegistration;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\ViewModels\Auth\ConfirmPasswordViewModel;
 
@@ -79,7 +82,45 @@ class ConfigurationViewModel
             $described['warning'] = null;
         }
 
+        if ($setting === InstanceSettingEnum::TestimonialsEnabled) {
+            $described['warning'] = $this->testimonialsWarning($described['warning']);
+        }
+
         return $described;
+    }
+
+    /**
+     * Switching testimonials off strands what was written, so the warning says how much there is
+     * and that all of it is kept. With nothing written there is nothing to warn about.
+     */
+    private function testimonialsWarning(?string $warning): ?string
+    {
+        $total = Testimonial::query()->count();
+
+        if ($total === 0) {
+            return null;
+        }
+
+        $pending = Testimonial::query()
+            ->where('moderation_status', TestimonialModerationStatusEnum::Pending)
+            ->count();
+        $published = Testimonial::query()
+            ->where('publication_status', TestimonialPublicationStatusEnum::Published)
+            ->count();
+        $approved = Testimonial::query()
+            ->where('moderation_status', TestimonialModerationStatusEnum::Approved)
+            ->where('publication_status', TestimonialPublicationStatusEnum::Unpublished)
+            ->count();
+
+        return implode(' ', [
+            $warning,
+            trans_choice(':count testimonial already written is kept, and its author can still read and withdraw it.|:count testimonials already written are kept, and their authors can still read and withdraw them.', $total),
+            __('Waiting for review: :pending. Approved: :approved. Published: :published.', [
+                'pending' => $pending,
+                'approved' => $approved,
+                'published' => $published,
+            ]),
+        ]);
     }
 
     private function telegramRegistrationHolds(): bool

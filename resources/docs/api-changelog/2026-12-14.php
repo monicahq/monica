@@ -11,6 +11,19 @@ return [
     'date' => '2026-12-14',
     'entries' => [
         [
+            'id' => 'testimonials',
+            'kind' => 'Added',
+            'group' => 'Testimonials',
+            'title' => 'Share a testimonial, and moderate the ones people shared',
+            'summary' => 'A user writes one testimonial about Monica with GET, POST and DELETE on /testimonial, edits it with POST /testimonial/revisions and reads its photo. An administrator holding a key with the administration scope lists the testimonials in five views, reads one, approves or rejects it, marks it as published once it is on the website, and confirms the removal of one its author withdrew. Everything exists only while testimonials are switched on for the instance, apart from reading and withdrawing a testimonial that already exists, and the administrator side.',
+            'why' => 'Whatever a person does for their testimonial on the screens, an application can do too, so the interface is not the only way to share, moderate or take back words about Monica.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'testimonial', 'change' => 'Added', 'endpoints' => ['GET /testimonial', 'POST /testimonial', 'DELETE /testimonial', 'POST /testimonial/revisions', 'GET /testimonial/photo']],
+                ['field' => 'admin testimonials', 'change' => 'Added', 'endpoints' => ['GET /admin/testimonials', 'GET /admin/testimonials/{testimonial}', 'POST /admin/testimonials/{testimonial}/approval', 'POST /admin/testimonials/{testimonial}/rejection', 'POST /admin/testimonials/{testimonial}/publication', 'DELETE /admin/testimonials/{testimonial}', 'GET /admin/testimonials/{testimonial}/photo']],
+            ],
+        ],
+        [
             'id' => 'relationship-people-avatar',
             'kind' => 'Added',
             'group' => 'Relationships',

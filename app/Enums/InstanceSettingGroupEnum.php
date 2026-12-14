@@ -22,6 +22,7 @@ enum InstanceSettingGroupEnum: string implements Translatable
     case Files = 'files';
     case Api = 'api';
     case WhatsNew = 'whats_new';
+    case Testimonials = 'testimonials';
     case OutboundServices = 'outbound_services';
 
     public function label(): string
@@ -35,6 +36,7 @@ enum InstanceSettingGroupEnum: string implements Translatable
             self::Files => 'Files',
             self::Api => 'API',
             self::WhatsNew => 'What’s new',
+            self::Testimonials => 'Testimonials',
             self::OutboundServices => 'Outbound services',
         };
     }

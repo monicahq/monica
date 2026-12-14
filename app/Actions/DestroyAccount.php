@@ -10,18 +10,24 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\MeasurementEnum;
+use App\Enums\TestimonialPublicationStatusEnum;
 use App\Exceptions\AccountDeletionFailed;
 use App\Exceptions\ProviderUnreachable;
 use App\Helpers\Measurement;
+use App\Helpers\TestimonialAvailability;
 use App\Models\Account;
 use App\Models\AccountExport;
 use App\Models\AccountImport;
 use App\Models\File;
 use App\Models\SupportAttachment;
+use App\Models\Testimonial;
 use App\Models\User;
+use App\Notifications\TestimonialRemovalRequested;
 use Exception;
 use Illuminate\Contracts\Filesystem\Filesystem;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
 use RuntimeException;
@@ -44,6 +50,10 @@ use Throwable;
  * contact, an entity or a published listing version, and that the database refuses to orphan, are
  * removed first and in this order, because the cascade from the account removes both sides of those
  * links in an order MySQL does not promise.
+ *
+ * The testimonials of the person are the one thing that does not simply go with the account. An
+ * unpublished one is deleted with its photo. A published one waits, with no link left to the
+ * account, in the queue of the administrators until it is off the website.
  */
 class DestroyAccount
 {
@@ -61,8 +71,11 @@ class DestroyAccount
         $this->stopTheSubscription();
 
         $directories = $this->directoriesHoldingFiles();
+        $publishedTestimonials = $this->publishedTestimonials();
 
         $this->destroy();
+
+        $this->notifyAboutTestimonials($publishedTestimonials);
 
         Measurement::count(MeasurementEnum::AccountDeleted, ['requested_by' => $this->byAdministrator ? 'administrator' : 'owner']);
 
@@ -109,6 +122,10 @@ class DestroyAccount
 
         $directories = [];
 
+        foreach ($this->unpublishedTestimonials() as $testimonial) {
+            $directories[] = ['disk' => (string) $testimonial->photo_disk, 'directory' => Testimonial::directoryFor($testimonial->uuid)];
+        }
+
         foreach ($accountDisks as $disk) {
             $directories[] = ['disk' => (string) $disk, 'directory' => File::directoryFor($this->account->id, null)];
         }
@@ -120,10 +137,26 @@ class DestroyAccount
         return $directories;
     }
 
+    /** @return Collection<int, Testimonial> */
+    private function unpublishedTestimonials(): Collection
+    {
+        if ($this->user === null) {
+            return new Collection;
+        }
+
+        return Testimonial::query()
+            ->where('user_id', $this->user->id)
+            ->where('publication_status', TestimonialPublicationStatusEnum::Unpublished)
+            ->whereNotNull('photo_path')
+            ->get();
+    }
+
     private function destroy(): void
     {
         try {
             DB::transaction(function (): void {
+                $this->settleTestimonials();
+
                 DB::table('marketplace_installations')
                     ->whereIn('marketplace_listing_id', DB::table('marketplace_listings')->where('account_id', $this->account->id)->select('id'))
                     ->delete();
@@ -142,6 +175,63 @@ class DestroyAccount
             report($exception);
 
             throw new AccountDeletionFailed(__('Something went wrong, so nothing was deleted. Please try again in a moment.'), 0, $exception);
+        }
+    }
+
+    /**
+     * The testimonials on the website that nobody has asked to remove yet, which the administrators
+     * have to be told about.
+     *
+     * @return Collection<int, Testimonial>
+     */
+    private function publishedTestimonials(): Collection
+    {
+        if ($this->user === null) {
+            return new Collection;
+        }
+
+        return Testimonial::query()
+            ->where('user_id', $this->user->id)
+            ->where('publication_status', TestimonialPublicationStatusEnum::Published)
+            ->get();
+    }
+
+    /**
+     * Delete the testimonials that never reached the website, and hand the others to the
+     * administrators with no link to this account left.
+     */
+    private function settleTestimonials(): void
+    {
+        if ($this->user === null) {
+            return;
+        }
+
+        Testimonial::query()
+            ->where('user_id', $this->user->id)
+            ->where('publication_status', TestimonialPublicationStatusEnum::Unpublished)
+            ->delete();
+
+        foreach (Testimonial::query()->where('user_id', $this->user->id)->get() as $testimonial) {
+            $testimonial->update([
+                'user_id' => null,
+                'publication_status' => TestimonialPublicationStatusEnum::RemovalRequested,
+                'consent_revoked_at' => $testimonial->consent_revoked_at ?? now(),
+                'withdrawn_at' => $testimonial->withdrawn_at ?? now(),
+                'author_deleted_at' => now(),
+            ]);
+        }
+    }
+
+    /** @param  Collection<int, Testimonial>  $testimonials */
+    private function notifyAboutTestimonials(Collection $testimonials): void
+    {
+        foreach ($testimonials as $testimonial) {
+            Notification::send(TestimonialAvailability::administrators(), new TestimonialRemovalRequested(
+                reference: $testimonial->reference,
+                displayName: $testimonial->display_name,
+                accountDeleted: true,
+                url: route('admin.testimonials.index', ['view' => 'removals']),
+            ));
         }
     }
 

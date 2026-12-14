@@ -1,15 +1,15 @@
 ---
 id: admin.other-areas
 title: Other areas of the admin space
-description: Look up what the support, agent reports, changelog feedback and billing areas are for, what switches each one on, and what you can do there.
+description: Look up what the support, agent reports, changelog feedback, testimonials and billing areas are for, what switches each one on, and what you can do there.
 slug: other-admin-areas
 section: run-your-own-instance
-last_updated: 2026-12-06
+last_updated: 2026-12-14
 ---
 
 # Other areas of the admin space
 
-Four areas of the admin space matter only on some instances. For each one, this page says what it is for, what switches it on and what you can do there.
+Five areas of the admin space matter only on some instances. For each one, this page says what it is for, what switches it on and what you can do there.
 
 *For administrators of an instance.*
 
@@ -54,6 +54,23 @@ Four areas of the admin space matter only on some instances. For each one, this 
 - **Reply.** A reply to a public comment is shown under it for everyone, signed with your name and an **Administrator** badge. A reply to a private comment is emailed to its author, and nobody else sees it. Replying also marks the comment as reviewed.
 - **Hide.** **Hide from What’s new** takes a public comment off the page for everybody but its author. **Show it again** puts it back. Hiding a comment also marks it as reviewed. A private comment cannot be hidden, since nobody else sees it.
 - **Read the votes.** **Votes** lists the changes published in the last 30 days with how many people like or dislike each one.
+
+## Testimonials
+
+**For:** reading the testimonials people wrote about Monica and deciding which ones go on the website.
+
+**Switched on by:** `TESTIMONIALS_ENABLED=true`, off by default, or the **Testimonials** setting in **Instance settings** (see @doc(admin.configuration)). Switching it off stops new testimonials and edits, and warns you first with how many exist. Nothing is deleted: authors can still read and withdraw theirs, and you can still decide, publish and confirm removals.
+
+**What you can do:**
+
+- **Read the queue.** The views are **Pending review**, **Approved**, **Published**, **Rejected** and **Removal requests**, oldest first. The sidebar counts what waits: pending testimonials plus removal requests.
+- **Approve.** It makes the testimonial available to publish and emails its author. It does not publish it.
+- **Reject.** A reason is required and the author reads it. They can edit the testimonial and send it again. You can never change the wording yourself.
+- **Copy what goes on the website.** **For the website** holds the quote, the display name, the website and the photo file name, and nothing about the account. **Download photo** gives you the photo.
+- **Mark as published.** Do it once the testimonial is on the website. Publishing is manual. It is refused while an earlier version of the same author still waits to be removed.
+- **Confirm a removal.** When an author withdraws a published testimonial or deletes their account, it appears in **Removal requests** and you are emailed. Remove it from the website, then choose **Confirm removal**. The text, the history and the photo are deleted for good.
+
+Every decision is written in the **Administrator log**, with a reference and never the name of the author.
 
 ## Billing
 

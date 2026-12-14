@@ -45,6 +45,11 @@ use App\Http\Controllers\App\Admin\SupportStatusController;
 use App\Http\Controllers\App\Admin\TelegramRegistrationCheckController;
 use App\Http\Controllers\App\Admin\TelegramRegistrationController;
 use App\Http\Controllers\App\Admin\TelegramWebhookSecretController;
+use App\Http\Controllers\App\Admin\TestimonialApprovalController;
+use App\Http\Controllers\App\Admin\TestimonialController;
+use App\Http\Controllers\App\Admin\TestimonialPhotoController;
+use App\Http\Controllers\App\Admin\TestimonialPublicationController;
+use App\Http\Controllers\App\Admin\TestimonialRejectionController;
 use App\Http\Controllers\App\Admin\UserActivationController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Nightwatch\Http\Middleware\Sample;
@@ -58,6 +63,14 @@ Route::middleware(['administrator', Sample::always()])->group(function (): void 
     Route::get('admin/moderation/{version}', [ModerationController::class, 'show'])->whereNumber('version')->name('admin.moderation.show');
     Route::post('admin/moderation/{version}/approval', [ModerationApprovalController::class, 'create'])->whereNumber('version')->name('admin.moderation.approval.create');
     Route::post('admin/moderation/{version}/rejection', [ModerationRejectionController::class, 'create'])->whereNumber('version')->name('admin.moderation.rejection.create');
+
+    Route::get('admin/testimonials/{view?}', [TestimonialController::class, 'index'])->whereIn('view', ['pending', 'approved', 'published', 'rejected', 'removals'])->name('admin.testimonials.index');
+    Route::get('admin/testimonials/{testimonial}', [TestimonialController::class, 'show'])->whereUuid('testimonial')->name('admin.testimonials.show');
+    Route::delete('admin/testimonials/{testimonial}', [TestimonialController::class, 'destroy'])->whereUuid('testimonial')->name('admin.testimonials.destroy');
+    Route::post('admin/testimonials/{testimonial}/approval', [TestimonialApprovalController::class, 'create'])->whereUuid('testimonial')->name('admin.testimonials.approval.create');
+    Route::post('admin/testimonials/{testimonial}/rejection', [TestimonialRejectionController::class, 'create'])->whereUuid('testimonial')->name('admin.testimonials.rejection.create');
+    Route::post('admin/testimonials/{testimonial}/publication', [TestimonialPublicationController::class, 'create'])->whereUuid('testimonial')->name('admin.testimonials.publication.create');
+    Route::get('admin/testimonials/{testimonial}/photo', [TestimonialPhotoController::class, 'show'])->whereUuid('testimonial')->name('admin.testimonials.photo.show');
 
     Route::middleware(['support'])->group(function (): void {
         Route::get('admin/support', [SupportController::class, 'index'])->name('admin.support.index');
