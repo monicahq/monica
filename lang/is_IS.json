@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count svar geymt|:count svör geymd",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count meðfylgjandi skjal eyðist með henni. Það er ekki hægt að afturkalla.|:count meðfylgjandi skjöl eyðast með henni. Það er ekki hægt að afturkalla.",
     ":count awaiting an answer|:count awaiting an answer": ":count bíður svars|:count bíða svars",
+    ":count category|:count categories": ":count flokkur|:count flokkar",
     ":count change|:count changes": ":count breyting|:count breytingar",
     ":count comment on :changes|:count comments on :changes": ":count athugasemd, breytingar: :changes|:count athugasemdir, breytingar: :changes",
     ":count comment to review|:count comments to review": ":count athugasemd til yfirferðar|:count athugasemdir til yfirferðar",

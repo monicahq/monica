@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": "เก็บคำตอบไว้ :count รายการ",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": "เอกสารแนบ :count รายการจะถูกลบไปด้วย ย้อนกลับไม่ได้",
     ":count awaiting an answer|:count awaiting an answer": "รอคำตอบ :count รายการ",
+    ":count category|:count categories": ":count หมวดหมู่",
     ":count change|:count changes": "การเปลี่ยนแปลง :count รายการ",
     ":count comment on :changes|:count comments on :changes": "ความคิดเห็นเกี่ยวกับ :changes :count รายการ",
     ":count comment to review|:count comments to review": "ความคิดเห็นที่ต้องตรวจสอบ :count รายการ",

@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count उत्तर सहेजा गया|:count उत्तर सहेजे गए",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count संलग्न दस्तावेज़ इसके साथ हट जाता है। यह वापस नहीं लिया जा सकता।|:count संलग्न दस्तावेज़ इसके साथ हट जाते हैं। यह वापस नहीं लिया जा सकता।",
     ":count awaiting an answer|:count awaiting an answer": ":count उत्तर की प्रतीक्षा में|:count उत्तर की प्रतीक्षा में",
+    ":count category|:count categories": ":count श्रेणी|:count श्रेणियाँ",
     ":count change|:count changes": ":count बदलाव|:count बदलाव",
     ":count comment on :changes|:count comments on :changes": ":count टिप्पणी :changes पर|:count टिप्पणियाँ :changes पर",
     ":count comment to review|:count comments to review": ":count टिप्पणी समीक्षा के लिए|:count टिप्पणियाँ समीक्षा के लिए",

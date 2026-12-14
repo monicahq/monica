@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count Antwort gespeichert|:count Antworten gespeichert",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count angehängtes Dokument wird mit gelöscht. Das lässt sich nicht rückgängig machen.|:count angehängte Dokumente werden mit gelöscht. Das lässt sich nicht rückgängig machen.",
     ":count awaiting an answer|:count awaiting an answer": ":count wartet auf eine Antwort|:count warten auf eine Antwort",
+    ":count category|:count categories": ":count Kategorie|:count Kategorien",
     ":count change|:count changes": ":count Änderung|:count Änderungen",
     ":count comment on :changes|:count comments on :changes": ":count Kommentar zu :changes|:count Kommentare zu :changes",
     ":count comment to review|:count comments to review": ":count Kommentar zur Prüfung|:count Kommentare zur Prüfung",

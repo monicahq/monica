@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count zapisana odpowiedź|:count zapisane odpowiedzi|:count zapisanych odpowiedzi",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": "Razem z nim zostanie usunięty :count załączony dokument. Nie można tego cofnąć.|Razem z nim zostaną usunięte :count załączone dokumenty. Nie można tego cofnąć.|Razem z nim zostanie usuniętych :count załączonych dokumentów. Nie można tego cofnąć.",
     ":count awaiting an answer|:count awaiting an answer": ":count czeka na odpowiedź|:count czekają na odpowiedź|:count czeka na odpowiedź",
+    ":count category|:count categories": ":count kategoria|:count kategorie|:count kategorii",
     ":count change|:count changes": ":count zmiana|:count zmiany|:count zmian",
     ":count comment on :changes|:count comments on :changes": ":count komentarz, zmiany: :changes|:count komentarze, zmiany: :changes|:count komentarzy, zmiany: :changes",
     ":count comment to review|:count comments to review": ":count komentarz do sprawdzenia|:count komentarze do sprawdzenia|:count komentarzy do sprawdzenia",

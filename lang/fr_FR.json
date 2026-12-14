@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count réponse conservée|:count réponses conservées",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count document joint est supprimé avec elle. C’est irréversible.|:count documents joints sont supprimés avec elle. C’est irréversible.",
     ":count awaiting an answer|:count awaiting an answer": ":count en attente de réponse|:count en attente de réponse",
+    ":count category|:count categories": ":count catégorie|:count catégories",
     ":count change|:count changes": ":count modification|:count modifications",
     ":count comment on :changes|:count comments on :changes": ":count commentaire sur :changes|:count commentaires sur :changes",
     ":count comment to review|:count comments to review": ":count commentaire à examiner|:count commentaires à examiner",

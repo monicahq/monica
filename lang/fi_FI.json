@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count vastaus tallessa|:count vastausta tallessa",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count liitetty asiakirja poistetaan sen mukana. Sitä ei voi peruuttaa.|:count liitettyä asiakirjaa poistetaan sen mukana. Sitä ei voi peruuttaa.",
     ":count awaiting an answer|:count awaiting an answer": ":count odottaa vastausta|:count odottaa vastausta",
+    ":count category|:count categories": ":count luokka|:count luokkaa",
     ":count change|:count changes": ":count muutos|:count muutosta",
     ":count comment on :changes|:count comments on :changes": ":count kommentti, muutokset: :changes|:count kommenttia, muutokset: :changes",
     ":count comment to review|:count comments to review": ":count tarkistettava kommentti|:count tarkistettavaa kommenttia",

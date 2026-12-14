@@ -381,7 +381,7 @@ class ContactsViewModel
         }
 
         return [
-            'label' => $this->chosenLabel(__('Any category'), $chosenLabels, count($this->categoryIds), ':count category|:count categories'),
+            'label' => $this->chosenLabel(__('Any category'), $chosenLabels, count($this->categoryIds), trans_choice(':count category|:count categories', count($this->categoryIds))),
             'entries' => $entries,
         ];
     }
@@ -432,7 +432,7 @@ class ContactsViewModel
         }
 
         return [
-            'label' => $this->chosenLabel(__('Any group'), $chosenLabels, count($this->groupIds), ':count group|:count groups'),
+            'label' => $this->chosenLabel(__('Any group'), $chosenLabels, count($this->groupIds), trans_choice(':count group|:count groups', count($this->groupIds))),
             'entries' => $entries,
         ];
     }
@@ -448,7 +448,7 @@ class ContactsViewModel
             return $chosenLabels[0];
         }
 
-        return trans_choice($several, $chosen);
+        return $several;
     }
 
     /** @return Collection<int, Group> */

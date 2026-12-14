@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count resposta guardada|:count respostas guardadas",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count documento anexado é excluído junto com ele. Não é possível desfazer.|:count documentos anexados são excluídos junto com ele. Não é possível desfazer.",
     ":count awaiting an answer|:count awaiting an answer": ":count aguardando resposta|:count aguardando resposta",
+    ":count category|:count categories": ":count categoria|:count categorias",
     ":count change|:count changes": ":count alteração|:count alterações",
     ":count comment on :changes|:count comments on :changes": ":count comentário em :changes|:count comentários em :changes",
     ":count comment to review|:count comments to review": ":count comentário para revisar|:count comentários para revisar",

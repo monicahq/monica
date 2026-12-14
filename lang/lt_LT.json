@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count atsakymas išsaugotas|:count atsakymai išsaugoti|:count atsakymų išsaugota",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count pridėtas dokumentas bus ištrintas kartu. To atšaukti nebus galima.|:count pridėti dokumentai bus ištrinti kartu. To atšaukti nebus galima.|:count pridėtų dokumentų bus ištrinta kartu. To atšaukti nebus galima.",
     ":count awaiting an answer|:count awaiting an answer": ":count laukia atsakymo|:count laukia atsakymo|:count laukia atsakymo",
+    ":count category|:count categories": ":count kategorija|:count kategorijos|:count kategorijų",
     ":count change|:count changes": ":count pakeitimas|:count pakeitimai|:count pakeitimų",
     ":count comment on :changes|:count comments on :changes": ":count komentaras, pakeitimai: :changes|:count komentarai, pakeitimai: :changes|:count komentarų, pakeitimai: :changes",
     ":count comment to review|:count comments to review": ":count komentaras peržiūrai|:count komentarai peržiūrai|:count komentarų peržiūrai",

@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count javob saqlandi",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": "Biriktirilgan :count hujjat ham u bilan birga oʻchiriladi. Buni qaytarib boʻlmaydi.",
     ":count awaiting an answer|:count awaiting an answer": ":count javob kutilmoqda",
+    ":count category|:count categories": ":count ta turkum",
     ":count change|:count changes": ":count ta oʻzgarish",
     ":count comment on :changes|:count comments on :changes": ":changes boʻyicha :count ta izoh",
     ":count comment to review|:count comments to review": "Koʻrib chiqiladigan :count ta izoh",

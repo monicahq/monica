@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count sagot na nakatago|:count sagot na nakatago",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count nakalakip na dokumento ay mabubura kasama nito. Hindi ito mababawi.|:count nakalakip na dokumento ay mabubura kasama nito. Hindi ito mababawi.",
     ":count awaiting an answer|:count awaiting an answer": ":count naghihintay ng sagot|:count naghihintay ng sagot",
+    ":count category|:count categories": ":count kategorya|:count kategorya",
     ":count change|:count changes": ":count pagbabago|:count pagbabago",
     ":count comment on :changes|:count comments on :changes": ":count komento sa :changes|:count komento sa :changes",
     ":count comment to review|:count comments to review": ":count komentong susuriin|:count komentong susuriin",

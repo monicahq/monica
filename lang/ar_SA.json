@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": "أُبقي على :count إجابة|{1}أُبقي على إجابة واحدة|{2}أُبقي على إجابتين|أُبقي على :count إجابات|أُبقي على :count إجابةً|أُبقي على :count إجابة",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": "يُحذف معه :count مرفق. لا يمكن التراجع عن ذلك.|{1}يُحذف معه مرفق واحد. لا يمكن التراجع عن ذلك.|{2}يُحذف معه مرفقان. لا يمكن التراجع عن ذلك.|يُحذف معه :count مرفقات. لا يمكن التراجع عن ذلك.|يُحذف معه :count مرفقًا. لا يمكن التراجع عن ذلك.|يُحذف معه :count مرفق. لا يمكن التراجع عن ذلك.",
     ":count awaiting an answer|:count awaiting an answer": ":count بانتظار إجابة|{1}واحد بانتظار إجابة|{2}اثنان بانتظار إجابة|:count بانتظار إجابة|:count بانتظار إجابة|:count بانتظار إجابة",
+    ":count category|:count categories": ":count فئة|{1}فئة واحدة|{2}فئتان|:count فئات|:count فئةً|:count فئة",
     ":count change|:count changes": ":count تغيير|{1}تغيير واحد|{2}تغييران|:count تغييرات|:count تغييرًا|:count تغيير",
     ":count comment on :changes|:count comments on :changes": ":count تعليق على :changes|{1}تعليق واحد على :changes|{2}تعليقان على :changes|:count تعليقات على :changes|:count تعليقًا على :changes|:count تعليق على :changes",
     ":count comment to review|:count comments to review": ":count تعليق للمراجعة|{1}تعليق واحد للمراجعة|{2}تعليقان للمراجعة|:count تعليقات للمراجعة|:count تعليقًا للمراجعة|:count تعليق للمراجعة",

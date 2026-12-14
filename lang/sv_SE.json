@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count sparat svar|:count sparade svar",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count bifogat dokument tas bort tillsammans med den. Det går inte att ångra.|:count bifogade dokument tas bort tillsammans med den. Det går inte att ångra.",
     ":count awaiting an answer|:count awaiting an answer": ":count väntar på svar|:count väntar på svar",
+    ":count category|:count categories": ":count kategori|:count kategorier",
     ":count change|:count changes": ":count ändring|:count ändringar",
     ":count comment on :changes|:count comments on :changes": ":count kommentar på :changes|:count kommentarer på :changes",
     ":count comment to review|:count comments to review": ":count kommentar att granska|:count kommentarer att granska",

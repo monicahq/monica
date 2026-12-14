@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": "已保留 :count 条回答",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count 个附件文档也会一并删除。此操作无法撤销。",
     ":count awaiting an answer|:count awaiting an answer": ":count 条待回答",
+    ":count category|:count categories": ":count 个分类",
     ":count change|:count changes": ":count 项更改",
     ":count comment on :changes|:count comments on :changes": ":changes 的评论 :count 条",
     ":count comment to review|:count comments to review": "待审核评论 :count 条",

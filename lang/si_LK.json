@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": "පිළිතුරු :count ක් තබා ඇත",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": "අමුණා ඇති ලේඛන :count ද සමඟ මැකේ. එය පෙරළිය නොහැක.",
     ":count awaiting an answer|:count awaiting an answer": "පිළිතුරක් එනතුරු :count ක් රැඳී ඇත",
+    ":count category|:count categories": "ප්‍රවර්ග :count",
     ":count change|:count changes": "වෙනස්කම් :count",
     ":count comment on :changes|:count comments on :changes": ":changes ගැන අදහස් :count",
     ":count comment to review|:count comments to review": "සමාලෝචනය කළ යුතු අදහස් :count",

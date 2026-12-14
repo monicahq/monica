@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count antwoord bewaard|:count antwoorden bewaard",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count bijgevoegd document wordt mee verwijderd. Dit kan niet ongedaan worden gemaakt.|:count bijgevoegde documenten worden mee verwijderd. Dit kan niet ongedaan worden gemaakt.",
     ":count awaiting an answer|:count awaiting an answer": ":count wacht op een antwoord|:count wachten op een antwoord",
+    ":count category|:count categories": ":count categorie|:count categorieën",
     ":count change|:count changes": ":count wijziging|:count wijzigingen",
     ":count comment on :changes|:count comments on :changes": ":count reactie op :changes|:count reacties op :changes",
     ":count comment to review|:count comments to review": ":count reactie om te beoordelen|:count reacties om te beoordelen",

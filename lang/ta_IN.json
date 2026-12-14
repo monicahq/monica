@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count பதில் வைக்கப்பட்டது|:count பதில்கள் வைக்கப்பட்டன",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": "இணைக்கப்பட்ட :count ஆவணமும் இதனுடன் அழிக்கப்படும். இதைத் திரும்பப் பெற முடியாது.|இணைக்கப்பட்ட :count ஆவணங்களும் இதனுடன் அழிக்கப்படும். இதைத் திரும்பப் பெற முடியாது.",
     ":count awaiting an answer|:count awaiting an answer": ":count பதிலுக்காகக் காத்திருக்கிறது|:count பதிலுக்காகக் காத்திருக்கின்றன",
+    ":count category|:count categories": ":count வகைப்பாடு|:count வகைப்பாடுகள்",
     ":count change|:count changes": ":count மாற்றம்|:count மாற்றங்கள்",
     ":count comment on :changes|:count comments on :changes": ":count கருத்து :changes மீது|:count கருத்துகள் :changes மீது",
     ":count comment to review|:count comments to review": ":count கருத்து மதிப்பாய்வுக்கு|:count கருத்துகள் மதிப்பாய்வுக்கு",

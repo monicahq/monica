@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count ответ сохранён|:count ответа сохранены|:count ответов сохранено",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": "Вместе с ним будет удалён :count прикреплённый документ. Это нельзя отменить.|Вместе с ним будут удалены :count прикреплённых документа. Это нельзя отменить.|Вместе с ним будут удалены :count прикреплённых документов. Это нельзя отменить.",
     ":count awaiting an answer|:count awaiting an answer": ":count ждёт ответа|:count ждут ответа|:count ждут ответа",
+    ":count category|:count categories": ":count категория|:count категории|:count категорий",
     ":count change|:count changes": ":count изменение|:count изменения|:count изменений",
     ":count comment on :changes|:count comments on :changes": ":count комментарий, изменения: :changes|:count комментария, изменения: :changes|:count комментариев, изменения: :changes",
     ":count comment to review|:count comments to review": ":count комментарий на проверку|:count комментария на проверку|:count комментариев на проверку",

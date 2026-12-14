@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": "保存された回答:count件",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": "添付されている:count件のドキュメントも一緒に削除されます。元に戻すことはできません。",
     ":count awaiting an answer|:count awaiting an answer": "回答待ち:count件",
+    ":count category|:count categories": ":count個のカテゴリ",
     ":count change|:count changes": ":count件の変更",
     ":count comment on :changes|:count comments on :changes": ":changesへのコメント:count件",
     ":count comment to review|:count comments to review": "確認待ちのコメント:count件",

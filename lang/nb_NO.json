@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count lagret svar|:count lagrede svar",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count vedlagt dokument slettes sammen med den. Det kan ikke angres.|:count vedlagte dokumenter slettes sammen med den. Det kan ikke angres.",
     ":count awaiting an answer|:count awaiting an answer": ":count venter på svar|:count venter på svar",
+    ":count category|:count categories": ":count kategori|:count kategorier",
     ":count change|:count changes": ":count endring|:count endringer",
     ":count comment on :changes|:count comments on :changes": ":count kommentar på :changes|:count kommentarer på :changes",
     ":count comment to review|:count comments to review": ":count kommentar til gjennomgang|:count kommentarer til gjennomgang",

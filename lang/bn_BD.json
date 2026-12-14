@@ -61,6 +61,7 @@
     ":count answer kept|:count answers kept": ":count উত্তর রাখা হয়েছে|:count উত্তর রাখা হয়েছে",
     ":count attached document goes with it. This cannot be undone.|:count attached documents go with it. This cannot be undone.": ":count সংযুক্ত নথিও এর সঙ্গে মুছে যায়। এটি ফেরানো যায় না।|:count সংযুক্ত নথিও এর সঙ্গে মুছে যায়। এটি ফেরানো যায় না।",
     ":count awaiting an answer|:count awaiting an answer": ":count উত্তরের অপেক্ষায়|:count উত্তরের অপেক্ষায়",
+    ":count category|:count categories": ":count শ্রেণি|:count শ্রেণি",
     ":count change|:count changes": ":count পরিবর্তন|:count পরিবর্তন",
     ":count comment on :changes|:count comments on :changes": ":count মন্তব্য :changes-এ|:count মন্তব্য :changes-এ",
     ":count comment to review|:count comments to review": ":count মন্তব্য পর্যালোচনার জন্য|:count মন্তব্য পর্যালোচনার জন্য",
