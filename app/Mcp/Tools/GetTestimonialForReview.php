@@ -11,8 +11,6 @@ namespace App\Mcp\Tools;
 
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
-use Laravel\Mcp\Request;
-use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Tool;
 use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
@@ -25,29 +23,9 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 #[IsOpenWorld(false)]
 class GetTestimonialForReview extends Tool
 {
-    use MirrorsAnApiCapability;
+    use HandlesTestimonialReview;
 
     protected string $mirrors = 'api.v1.admin.testimonials.show';
-
-    public function shouldRegister(Request $request): bool
-    {
-        return $this->administersInstance($request);
-    }
-
-    public function handle(Request $request): Response
-    {
-        if (! $this->administersInstance($request)) {
-            throw $this->doesNotExist(__('That testimonial does not exist.'));
-        }
-
-        $validated = $request->validate([
-            'testimonial' => ['required', 'string'],
-        ]);
-
-        $testimonial = $this->testimonial($validated['testimonial']);
-
-        return $this->answerThroughApi($request, $testimonial->uuid);
-    }
 
     /** @return array<string, Type> */
     public function schema(JsonSchema $schema): array

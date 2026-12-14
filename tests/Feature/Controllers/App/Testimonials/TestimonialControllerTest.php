@@ -13,6 +13,7 @@ use App\Models\Administrator;
 use App\Models\Testimonial;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -112,9 +113,10 @@ class TestimonialControllerTest extends TestCase
                 'display_name' => 'Pam B.',
                 'body' => 'Words',
                 'website' => 'javascript:alert(1)',
+                'photo' => UploadedFile::fake()->create('large.jpg', 2049, 'image/jpeg'),
                 'consent' => '1',
             ])
-            ->assertSessionHasErrors('website');
+            ->assertSessionHasErrors(['website', 'photo']);
     }
 
     #[Test]

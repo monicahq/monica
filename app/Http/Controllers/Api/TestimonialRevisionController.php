@@ -12,6 +12,7 @@ namespace App\Http\Controllers\Api;
 use App\Actions\ReviseTestimonial;
 use App\Exceptions\TestimonialIsRefused;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\TestimonialRules;
 use App\Http\Resources\TestimonialResource;
 use App\Models\Testimonial;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -23,14 +24,7 @@ class TestimonialRevisionController extends Controller
 {
     public function create(Request $request): JsonResponse
     {
-        $validated = $request->validate([
-            'display_name' => ['required', 'string', 'max:'.Testimonial::MAXIMUM_NAME_LENGTH],
-            'body' => ['required', 'string', 'max:'.Testimonial::MAXIMUM_BODY_LENGTH],
-            'website' => ['nullable', 'string', 'url:http,https', 'max:2048'],
-            'photo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:'.Testimonial::MAXIMUM_PHOTO_SIZE_IN_KILOBYTES],
-            'remove_photo' => ['nullable', 'boolean'],
-            'consent' => ['accepted'],
-        ]);
+        $validated = $request->validate(TestimonialRules::revision());
 
         $testimonial = Testimonial::query()
             ->where('user_id', $request->user()->id)
