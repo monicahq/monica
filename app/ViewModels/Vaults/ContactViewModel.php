@@ -12,6 +12,7 @@ namespace App\ViewModels\Vaults;
 use App\Actions\ChangeContactTemplate;
 use App\Enums\DateFormatEnum;
 use App\Enums\DefaultFieldEnum;
+use App\Enums\FieldTypeEnum;
 use App\Enums\KeepInTouchDigestEnum;
 use App\Enums\RhythmFrequencyEnum;
 use App\Enums\VaultColourEnum;
@@ -44,6 +45,7 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
+use stdClass;
 
 class ContactViewModel
 {
@@ -78,13 +80,18 @@ class ContactViewModel
     /** @return Collection<int, FieldValue> */
     private function values(): Collection
     {
-        return once(fn (): Collection => $this->contact
-            ->fieldValues()
-            ->attached()
-            ->whereNull('field_value_row_id')
-            ->with(['field', 'valueListItem', 'file.vault', 'relatedContact.vault', 'relatedEntity.vault', 'relatedEntity.entityType'])
-            ->get()
-            ->keyBy('field_id'));
+        return once(function (): Collection {
+            $fields = $this->visibleFields()->keyBy('id');
+
+            return $this->contact->fieldValues()
+                ->attached()
+                ->whereNull('field_value_row_id')
+                ->whereIn('field_id', $fields->keys())
+                ->with(['valueListItem', 'file.vault', 'relatedContact.vault', 'relatedEntity.vault', 'relatedEntity.entityType'])
+                ->get()
+                ->each(fn (FieldValue $value) => $value->setRelation('field', $fields->get($value->field_id)))
+                ->keyBy('field_id');
+        });
     }
 
     private function valueOf(Field $field): ?string
@@ -547,22 +554,24 @@ class ContactViewModel
         return once(fn (): int => $this->contact->fieldValues()->where('is_detached', true)->count());
     }
 
+    /** @return Collection<int, StructureVersionSection> */
+    private function selectedSections(): Collection
+    {
+        return once(function (): Collection {
+            $page = $this->selectedPage();
+
+            return $page === null ? collect() : $this->contact->structureVersion->assembly()
+                ->where('structure_version_page_id', $page->id)
+                ->get();
+        });
+    }
+
     /** @return array<int, array<string, mixed>> */
     public function sections(): array
     {
-        return once(function (): array {
-            $page = $this->selectedPage();
-
-            if ($page === null) {
-                return [];
-            }
-
-            return $this->contact->structureVersion->assembly
-                ->where('structure_version_page_id', $page->id)
-                ->values()
-                ->map(fn (StructureVersionSection $row): array => $this->blockFor($row))
-                ->all();
-        });
+        return once(fn (): array => $this->selectedSections()
+            ->map(fn (StructureVersionSection $row): array => $this->blockFor($row))
+            ->all());
     }
 
     /**
@@ -900,11 +909,49 @@ class ContactViewModel
         return $facts;
     }
 
+    /**
+     * Count fields and locate highlights without loading every tab’s sections and choice lists.
+     * Keep the same ordering as StructureVersion::assembly() and SectionVersion::fields().
+     *
+     * @return Collection<int, stdClass>
+     */
+    private function fieldIndex(): Collection
+    {
+        return once(fn (): Collection => Field::query()
+            ->join('structure_version_sections as slots', 'slots.section_version_id', '=', 'fields.section_version_id')
+            ->where('slots.structure_version_id', $this->contact->structure_version_id)
+            ->whereNull('fields.parent_field_id')
+            ->orderBy('slots.structure_version_page_id')
+            ->orderBy('slots.position')
+            ->orderBy('fields.position')
+            ->toBase()
+            ->get(['fields.id', 'fields.type', 'fields.is_highlighted', 'slots.structure_version_page_id'])
+            ->filter(fn (stdClass $row): bool => FieldTypeEnum::from($row->type)->storesValue()));
+    }
+
+    /** @return Collection<int, Field> */
+    private function visibleFields(): Collection
+    {
+        return once(function (): Collection {
+            $fields = $this->selectedSections()
+                ->flatMap(fn (StructureVersionSection $row): Collection => $this->storedFields($row->sectionVersion->fields))
+                ->keyBy('id');
+            $ids = $this->fieldIndex()
+                ->filter(fn (stdClass $row): bool => $row->is_highlighted || $fields->has($row->id))
+                ->pluck('id');
+            $missing = $ids->diff($fields->keys());
+            if ($missing->isNotEmpty()) {
+                $fields = $fields->union(Field::query()->findMany($missing)->keyBy('id'));
+            }
+
+            return $ids->map(fn (int $id): ?Field => $fields->get($id))->filter();
+        });
+    }
+
     /** @return Collection<int, Field> */
     private function highlightedFields(): Collection
     {
-        return once(fn (): Collection => $this->contact->structureVersion->assembly
-            ->flatMap(fn (StructureVersionSection $row): Collection => $this->storedFields($row->sectionVersion->fields))
+        return once(fn (): Collection => $this->visibleFields()
             ->filter(fn (Field $field): bool => $field->is_highlighted
                 && (! $this->contact->is_deceased || $field->key !== DefaultFieldEnum::Birthday->value))
             ->values());
@@ -1094,9 +1141,7 @@ class ContactViewModel
 
     private function fieldsOn(StructureVersionPage $page): int
     {
-        return $this->contact->structureVersion->assembly
-            ->where('structure_version_page_id', $page->id)
-            ->sum(fn (StructureVersionSection $row): int => $this->storedFields($row->sectionVersion->fields)->count());
+        return $this->fieldIndex()->where('structure_version_page_id', $page->id)->count();
     }
 
     /**
@@ -1194,6 +1239,7 @@ class ContactViewModel
             justAddedId: $this->lifeEventJustAddedId,
             editingId: $this->editingLifeEvent?->id,
             editedId: $this->lifeEventEditedId,
+            groups: $this->groups(),
         ));
     }
 

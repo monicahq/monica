@@ -48,6 +48,32 @@ class ContactViewModelTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function overview_counts_fields_but_only_loads_highlighted_fields_and_their_values(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, ['Work' => ['Job' => ['Employer', 'Position', 'Heading']]]);
+        $employer = $this->fieldCalled($version, 'Employer');
+        $employer->update(['is_highlighted' => true]);
+        $this->fieldCalled($version, 'Heading')->update(['type' => FieldTypeEnum::Heading]);
+        $contact = $this->contact($user, $version);
+        $this->write($contact, $employer, 'Dunder Mifflin');
+        $this->write($contact, $this->fieldCalled($version, 'Position'), 'Manager');
+
+        $loaded = [];
+        Field::retrieved(function (Field $field) use (&$loaded): void {
+            $loaded[] = $field->id;
+        });
+        FieldValue::retrieved(function (FieldValue $value) use (&$loaded): void {
+            $loaded[] = $value->field_id;
+        });
+
+        $view = new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact);
+        $this->assertSame(2, $view->pages()[1]['count']);
+        $this->assertSame('Dunder Mifflin', $view->headerFacts()[0]['value']);
+        $this->assertSame([$employer->id, $employer->id], $loaded);
+    }
+
+    #[Test]
     public function the_tabs_are_the_overview_and_then_the_pages_of_the_version(): void
     {
         $user = User::factory()->create();

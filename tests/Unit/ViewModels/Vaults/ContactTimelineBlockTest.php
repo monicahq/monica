@@ -18,6 +18,7 @@ use App\Models\Group;
 use App\Models\GroupMember;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
+use App\Models\LifeEventType;
 use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Vaults\ContactTimelineBlock;
@@ -31,6 +32,27 @@ use Tests\TestCase;
 class ContactTimelineBlockTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_renders_a_full_page_without_hydrating_events_types_or_participations(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        for ($i = 0; $i <= ContactTimelineBlock::PER_PAGE; $i++) {
+            $this->lifeEventWith($jim, '2026-07-03', "Lunch $i");
+        }
+
+        $loaded = [];
+        foreach ([LifeEvent::class, LifeEventParticipant::class, LifeEventType::class] as $model) {
+            $model::retrieved(function ($record) use (&$loaded): void {
+                $loaded[] = $record::class;
+            });
+        }
+
+        $block = $this->block($user, $vault, $jim);
+        $this->assertCount(ContactTimelineBlock::PER_PAGE, $block->years()[0]['entries']);
+        $this->assertNotNull($block->nextPageUrl());
+        $this->assertSame([], $loaded);
+    }
 
     #[Test]
     public function it_lists_the_years_newest_first_and_the_dates_newest_first_within_one(): void
