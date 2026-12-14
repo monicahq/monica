@@ -89,6 +89,46 @@ class MagicLinkControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_does_not_remember_somebody_whose_link_was_asked_for_without_the_box(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $url = $this->signedUrlFor($this->linkFor($user), remember: false);
+
+        $this->get($url)
+            ->assertRedirect(route('home.index'))
+            ->assertCookieMissing(Auth::guard('web')->getRecallerName());
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    #[Test]
+    public function it_carries_the_choice_to_the_challenge_of_somebody_who_uses_two_factor(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->twoFactor()->create();
+        $url = $this->signedUrlFor($this->linkFor($user), remember: false);
+
+        $this->get($url)->assertSessionHas('twoFactor.remember', false);
+    }
+
+    #[Test]
+    public function it_sends_the_choice_made_on_the_request_screen_with_the_link(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
+
+        $this->post(route('auth.magicLink.create'), ['email' => 'michael.scott@dundermifflin.com']);
+        Notification::assertSentTo($user, MagicLinkCreated::class, fn (MagicLinkCreated $n): bool => $n->remember === false);
+
+        $this->post(route('auth.magicLink.create'), ['email' => 'michael.scott@dundermifflin.com', 'remember' => 'on']);
+        Notification::assertSentTo($user, MagicLinkCreated::class, fn (MagicLinkCreated $n): bool => $n->remember === true);
+    }
+
+    #[Test]
     public function it_sends_somebody_who_uses_two_factor_to_the_challenge(): void
     {
         Queue::fake();
@@ -203,14 +243,15 @@ class MagicLinkControllerTest extends TestCase
         ], $overrides));
     }
 
-    private function signedUrlFor(MagicLink $link, ?CarbonInterface $expiration = null): string
+    private function signedUrlFor(MagicLink $link, ?CarbonInterface $expiration = null, ?bool $remember = null): string
     {
         return URL::temporarySignedRoute(
             'auth.magicLink.show',
             $expiration ?? $link->expires_at,
-            [
+            array_filter([
                 'token' => self::TOKEN,
-            ],
+                'remember' => $remember === null ? null : (int) $remember,
+            ], fn (mixed $value): bool => $value !== null),
         );
     }
 }
