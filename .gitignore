@@ -202,3 +202,6 @@ specs/.trace.jsonl
 _ide_helper.php
 Thumbs.db
 app/Scratch.php
+
+# Amp writes the public URLs of the orb services it starts here
+/.amp/portals/*
