@@ -176,11 +176,17 @@ class OverviewAcquisitionTest extends TestCase
     #[Test]
     public function it_groups_the_thousands_of_a_figure_as_the_administrator_reads_them(): void
     {
-        Account::factory()->count(1200)->create(['created_at' => now()]);
-
         $michael = $this->viewer()->forceFill(['number_format' => NumberFormatEnum::DotAndComma]);
 
-        $this->assertSame('1.200', new OverviewAcquisition(user: $michael, period: '7')->newAccountsLabel());
+        $chart = new class($michael, '7') extends OverviewAcquisition
+        {
+            public function newAccounts(): int
+            {
+                return 1200;
+            }
+        };
+
+        $this->assertSame('1.200', $chart->newAccountsLabel());
     }
 
     private function viewer(string $timezone = 'UTC'): User

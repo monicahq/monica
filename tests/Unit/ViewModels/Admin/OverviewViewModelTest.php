@@ -182,9 +182,18 @@ class OverviewViewModelTest extends TestCase
     #[Test]
     public function it_shares_the_accounts_that_signed_in_without_rounding_a_visitor_down_to_nothing(): void
     {
-        Account::factory()->count(999)->create();
-        User::factory()->create(['last_login_at' => now()->subDay()]);
-        $viewModel = new OverviewViewModel(user: $this->viewer());
+        $viewModel = new class($this->viewer()) extends OverviewViewModel
+        {
+            public function accountCount(): int
+            {
+                return 1000;
+            }
+
+            public function signedInRecently(): int
+            {
+                return 1;
+            }
+        };
 
         $this->assertSame(1, $viewModel->signedInShare());
         $this->assertSame('That is 1% of the 1,000 accounts on this instance.', $viewModel->signedInShareSentence());
@@ -193,11 +202,11 @@ class OverviewViewModelTest extends TestCase
     #[Test]
     public function it_rounds_the_share_of_accounts_that_signed_in_to_the_nearest_percent(): void
     {
-        Account::factory()->count(217)->create();
-        User::factory()->count(29)->create(['last_login_at' => now()->subDay()]);
+        Account::factory()->create();
+        User::factory()->count(2)->create(['last_login_at' => now()->subDay()]);
         $viewModel = new OverviewViewModel(user: $this->viewer());
 
-        $this->assertSame(12, $viewModel->signedInShare());
+        $this->assertSame(67, $viewModel->signedInShare());
     }
 
     #[Test]
@@ -221,25 +230,47 @@ class OverviewViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_sign_in_figure_in_the_arabic_singular_and_dual_forms(): void
+    {
+        app()->setLocale('ar_SA');
+
+        foreach ([1, 2] as $count) {
+            User::factory()->create(['last_login_at' => now()->subDay()]);
+            $view = new OverviewViewModel(user: $this->viewer());
+
+            $this->assertSame($count, $view->signedInRecently());
+            $this->assertSame('', $view->signedInSentence()['before']);
+            $this->assertStringContainsString('الحسابات', $view->signedInSentence()['after']);
+        }
+    }
+
+    #[Test]
     public function it_reads_the_share_of_emails_delivered_to_one_decimal(): void
     {
-        EmailSent::factory()->count(700)->delivered()->create();
+        EmailSent::factory()->count(2)->delivered()->create();
         EmailSent::factory()->bounced()->create();
-        EmailSent::factory()->create();
 
         $viewModel = new OverviewViewModel(user: $this->viewer());
 
-        $this->assertSame('99.7%', $viewModel->deliveredShare());
-        $this->assertSame('of the 702 emails sent were delivered', $viewModel->deliveredSentence());
+        $this->assertSame('66.6%', $viewModel->deliveredShare());
+        $this->assertSame('of the 3 emails sent were delivered', $viewModel->deliveredSentence());
     }
 
     #[Test]
     public function it_never_reads_a_hundred_percent_while_an_email_did_not_arrive(): void
     {
-        EmailSent::factory()->count(4999)->delivered()->create();
-        EmailSent::factory()->bounced()->create();
+        $viewModel = new class($this->viewer()) extends OverviewViewModel
+        {
+            public function emailsSentByStatus(): array
+            {
+                return [
+                    EmailDeliveryStatusEnum::Delivered->value => 4999,
+                    EmailDeliveryStatusEnum::Bounced->value => 1,
+                ];
+            }
+        };
 
-        $this->assertSame('99.9%', new OverviewViewModel(user: $this->viewer())->deliveredShare());
+        $this->assertSame('99.9%', $viewModel->deliveredShare());
     }
 
     #[Test]
@@ -259,17 +290,15 @@ class OverviewViewModelTest extends TestCase
     #[Test]
     public function it_lists_what_the_instance_holds_in_order_with_grouped_thousands(): void
     {
-        $michael = User::factory()->create();
-        $vault = Vault::factory()->create(['account_id' => $michael->account_id]);
-        $template = Template::factory()->create(['account_id' => $michael->account_id]);
-        $version = StructureVersion::factory()->published()->create(['structure_id' => $template->structure->id]);
-        Contact::factory()->count(1200)->create([
-            'account_id' => $michael->account_id,
-            'vault_id' => $vault->id,
-            'structure_version_id' => $version->id,
-        ]);
-
-        $holds = new OverviewViewModel(user: $this->viewer()->forceFill(['number_format' => NumberFormatEnum::CommaAndDot]))->holds();
+        $viewer = $this->viewer()->forceFill(['number_format' => NumberFormatEnum::CommaAndDot]);
+        $viewModel = new class($viewer) extends OverviewViewModel
+        {
+            public function contactCount(): int
+            {
+                return 1200;
+            }
+        };
+        $holds = $viewModel->holds();
 
         $this->assertSame(['Accounts', 'People', 'Vaults', 'Contacts', 'Storage held', 'Emails sent'], array_column($holds, 'label'));
         $this->assertSame('1,200', $holds[3]['value']);

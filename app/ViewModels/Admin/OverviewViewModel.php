@@ -142,6 +142,10 @@ class OverviewViewModel
             'days' => self::SIGNED_IN_DAYS,
         ]);
 
+        if (! str_contains($sentence, self::COUNT_MARK)) {
+            return ['before' => '', 'after' => $sentence];
+        }
+
         [$before, $after] = explode(self::COUNT_MARK, $sentence, 2);
 
         return ['before' => $before, 'after' => $after];
