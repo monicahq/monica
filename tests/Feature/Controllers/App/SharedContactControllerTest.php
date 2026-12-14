@@ -14,6 +14,7 @@ use App\Enums\VersionStatusEnum;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\LifeEvent;
 use App\Models\Section;
 use App\Models\SectionVersion;
 use App\Models\ShareLink;
@@ -46,6 +47,21 @@ class SharedContactControllerTest extends TestCase
             ->assertSee('Michael Scott')
             ->assertSee('Facts')
             ->assertSee('Scranton');
+    }
+
+    #[Test]
+    public function it_shows_nothing_of_where_or_when_the_user_last_met_the_contact(): void
+    {
+        $contact = $this->sharedContact();
+        $meeting = LifeEvent::factory()->create(['vault_id' => $contact->vault_id, 'account_id' => $contact->account_id, 'is_in_person' => true]);
+        $contact->forceFill(['last_seen_from' => '2025-04-01', 'last_seen_to' => '2025-04-30', 'last_seen_life_event_id' => $meeting->id])->save();
+        $this->linkOnto($contact);
+
+        $this->get(route('share.show', ['token' => self::TOKEN]))
+            ->assertStatus(200)
+            ->assertDontSee('Last seen')
+            ->assertDontSee('April 2025')
+            ->assertDontSee($meeting->uuid);
     }
 
     #[Test]

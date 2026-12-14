@@ -135,6 +135,7 @@ class MarketplacePayload
             'colour' => $lifeEventType->colour,
             'category' => $lifeEventType->lifeEventCategory->name,
             'category_key' => $lifeEventType->lifeEventCategory->key,
+            'is_in_person' => $lifeEventType->is_in_person,
             'version_number' => $version->version_number,
             'pages' => $this->pages($version),
         ];

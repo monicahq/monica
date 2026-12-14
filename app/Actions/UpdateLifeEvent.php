@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\UserActionEnum;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -41,6 +42,8 @@ class UpdateLifeEvent
      * @param  array<int, int>  $removedFieldIds  the file fields somebody removed, whose file goes with them
      * @param  array<int, int>  $keptFieldIds  the fields whose value stays as it is whatever $values says, such as the sensitive ones the caller cannot see
      * @param  bool  $removesAFileSentEmpty  whether a file field sent empty loses its file and one left out keeps it, as the API asks
+     * @param  bool  $changesInPerson  whether the caller sent an answer at all, so that leaving it out keeps what is saved and sending null clears it
+     * @param  bool|null  $inPerson  the new answer, which is only kept when the user was there with somebody else
      */
     public function __construct(
         private readonly User $user,
@@ -59,6 +62,8 @@ class UpdateLifeEvent
         private readonly array $removedFieldIds = [],
         private readonly array $keptFieldIds = [],
         private readonly bool $removesAFileSentEmpty = false,
+        private readonly bool $changesInPerson = false,
+        private readonly ?bool $inPerson = null,
     ) {}
 
     public function execute(): LifeEvent
@@ -84,6 +89,8 @@ class UpdateLifeEvent
             ]);
 
             $this->syncParticipants();
+
+            $this->lifeEvent->update(['is_in_person' => $this->inPersonAnswer()]);
 
             FieldValue::query()
                 ->where('valuable_type', $this->lifeEvent->getMorphClass())
@@ -170,6 +177,26 @@ class UpdateLifeEvent
         }
 
         $this->version = $version;
+    }
+
+    /** The saved answer survives a change of type and of people, and is dropped once the user is no longer there with somebody else. */
+    private function inPersonAnswer(): ?bool
+    {
+        $metSomebody = $this->userWasThere
+            && Contact::query()
+                ->whereKey($this->contactIds())
+                ->where('is_me', false)
+                ->exists();
+
+        if (! $metSomebody) {
+            if ($this->changesInPerson && $this->inPerson === true) {
+                throw new LifeEventCannotBeInPerson(__('You can only say you met in person when you were there with somebody else.'));
+            }
+
+            return null;
+        }
+
+        return $this->changesInPerson ? $this->inPerson : $this->lifeEvent->is_in_person;
     }
 
     private function moveToTheNewType(): void

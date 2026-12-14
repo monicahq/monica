@@ -68,6 +68,49 @@ class ContactLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_takes_the_suggestion_of_the_type_unless_the_form_answers(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $dinner = $this->lifeEventTypeAsking($user, 'Dinner');
+        $dinner->update(['is_in_person' => true]);
+        $post = fn (array $extra, string $title) => $this->actingAs($user)->post($this->url($vault, $jim), [
+            'life_event_type_id' => $dinner->id,
+            'happened_on' => '2026-07-03',
+            'user_was_there' => '1',
+            'title' => $title,
+            ...$extra,
+        ]);
+
+        $post([], 'Suggested')->assertSessionHasNoErrors();
+        $post(['is_in_person' => 'no'], 'Remote')->assertSessionHasNoErrors();
+        $post(['is_in_person' => 'unspecified'], 'Unsaid')->assertSessionHasNoErrors();
+
+        $mode = fn (string $title): ?bool => LifeEvent::query()->where('title', $title)->sole()->is_in_person;
+
+        $this->assertTrue($mode('Suggested'));
+        $this->assertFalse($mode('Remote'));
+        $this->assertNull($mode('Unsaid'));
+    }
+
+    #[Test]
+    public function it_refuses_yes_when_the_user_was_not_there_with_somebody_else(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $dinner = $this->lifeEventTypeAsking($user, 'Dinner');
+
+        $this->actingAs($user)
+            ->post($this->url($vault, $jim), ['life_event_type_id' => $dinner->id, 'happened_on' => '2026-07-03', 'is_in_person' => 'yes'])
+            ->assertSessionHasErrors('is_in_person');
+
+        $this->assertDatabaseCount('life_events', 0);
+    }
+
+    #[Test]
     public function it_names_the_user_last_on_the_timeline_when_the_user_was_there(): void
     {
         Queue::fake();

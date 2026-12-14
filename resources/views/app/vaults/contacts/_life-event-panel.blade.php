@@ -267,6 +267,13 @@
           </div>
         </div>
 
+        <x-meeting-mode
+          type-id="type ? type.id : 0"
+          :labels="\App\Helpers\MeetingMode::labels()"
+          :error="$errors->get('is_in_person')"
+          class="border-b border-hairline-soft px-4 py-3.5"
+        />
+
         @foreach ($form->pieces() as $piece => $copy)
           <fieldset
             data-piece="{{ $piece }}"

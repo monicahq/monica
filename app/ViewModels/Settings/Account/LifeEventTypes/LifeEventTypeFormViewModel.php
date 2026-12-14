@@ -12,6 +12,7 @@ namespace App\ViewModels\Settings\Account\LifeEventTypes;
 use App\Enums\FieldTypeEnum;
 use App\Enums\VaultColourEnum;
 use App\Helpers\FieldSettingsCatalogue;
+use App\Helpers\MeetingMode;
 use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\LifeEventCategory;
@@ -201,6 +202,28 @@ class LifeEventTypeFormViewModel
         }
 
         return $this->lifeEventType->updates_last_in_touch ?? true;
+    }
+
+    /** @return 'yes'|'no'|'unspecified' */
+    public function inPersonChoice(): string
+    {
+        $old = old('is_in_person');
+
+        if (in_array($old, ['yes', 'no', 'unspecified'], true)) {
+            return $old;
+        }
+
+        return MeetingMode::key($this->lifeEventType?->is_in_person);
+    }
+
+    /** @return array<string, string> */
+    public function inPersonChoices(): array
+    {
+        return [
+            'yes' => __('Yes, in person'),
+            'no' => __('No, remotely'),
+            'unspecified' => __('It depends on the event'),
+        ];
     }
 
     public function availabilityHelp(): string

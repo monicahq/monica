@@ -56,6 +56,7 @@ class UpdateLifeEvent extends Tool
             'location' => $schema->string()->nullable()->description('Where it happened.'),
             'duration_in_minutes' => $schema->integer()->nullable()->description('How long it lasted, in minutes.'),
             'user_was_there' => $schema->boolean()->description('Whether the person you are working for was there. True adds the contact that represents them to the participants, false takes it out. A life event recorded for that contact cannot say they were not. A life event counts towards Last in touch only when they were and its type says so.'),
+            'is_in_person' => $schema->boolean()->nullable()->description('Whether the person you are working for met the participants in person. Only meaningful when they were there with somebody else. Left out on a new life event, it takes the suggestion of its type; left out on a change, it keeps the saved answer; null clears it. Unspecified is not the same as remote.'),
             'fields' => $schema->object()->nullable()->description('Custom field values, keyed by the field id get-life-event gives. A repeating group takes a list of repetitions, each as {id, values}: the id is the row get-life-event gives, and the values are keyed by the ids of the fields inside the group.'),
         ];
     }

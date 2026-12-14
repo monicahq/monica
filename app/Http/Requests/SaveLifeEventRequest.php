@@ -11,6 +11,7 @@ namespace App\Http\Requests;
 
 use App\Helpers\Duration;
 use App\Helpers\FieldValueRules;
+use App\Helpers\MeetingMode;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\LifeEvent;
@@ -19,6 +20,7 @@ use App\Models\StructureVersion;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Override;
 
@@ -29,7 +31,7 @@ class SaveLifeEventRequest extends FormRequest
         return true;
     }
 
-    /** @return array<string, array<int, string>> */
+    /** @return array<string, array<int, mixed>> */
     public function rules(): array
     {
         $rules = [
@@ -42,6 +44,7 @@ class SaveLifeEventRequest extends FormRequest
             'location' => ['nullable', 'string', 'max:255'],
             'duration_in_minutes' => ['nullable', 'integer', 'min:1', 'max:'.Duration::LONGEST_IN_MINUTES],
             'user_was_there' => ['nullable', 'boolean'],
+            'is_in_person' => ['nullable', Rule::in(['yes', 'no', 'unspecified'])],
         ];
 
         if (! $this->route('lifeEvent') instanceof LifeEvent) {
@@ -53,6 +56,17 @@ class SaveLifeEventRequest extends FormRequest
             'kept_files' => ['nullable', 'array'],
             'kept_files.*' => ['integer'],
         ];
+    }
+
+    /** Whether the form asked the question at all, so that leaving it out keeps what is saved or takes the type's suggestion. */
+    public function answersInPerson(): bool
+    {
+        return $this->has('is_in_person');
+    }
+
+    public function inPerson(): ?bool
+    {
+        return MeetingMode::answer($this->validated('is_in_person'));
     }
 
     public function lifeEventType(): LifeEventType

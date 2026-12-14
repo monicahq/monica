@@ -13,7 +13,9 @@ use App\Actions\CreateLifeEvent;
 use App\Actions\ReplaceLifeEventTypeFields;
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\LifeEvent;
 use App\Models\LifeEventCategory;
+use App\Models\LifeEventParticipant;
 use App\Models\LifeEventType;
 use App\Models\User;
 use App\Models\Vault;
@@ -342,6 +344,32 @@ class LifeEventFormBlockTest extends TestCase
         $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Jim']);
 
         return [$user, $vault, $jim];
+    }
+
+    #[Test]
+    public function it_starts_a_new_life_event_on_what_its_type_suggests_and_an_old_one_on_what_is_saved(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+        $meal = LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id, 'name' => 'Meal', 'is_in_person' => true]);
+        $call = LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id, 'name' => 'Call', 'is_in_person' => false]);
+        LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id, 'name' => 'Game']);
+
+        $new = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, isAskedFor: true)->projection()['meeting'];
+
+        $this->assertFalse($new['touched']);
+        $this->assertSame('yes', $new['suggestions']->{$meal->id});
+        $this->assertSame('no', $new['suggestions']->{$call->id});
+
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $vault->id, 'life_event_type_id' => $meal->id, 'is_in_person' => null]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $jim->id, 'position' => 0]);
+
+        $old = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent)->projection()['meeting'];
+
+        $this->assertSame('unspecified', $old['mode']);
+        $this->assertSame('unspecified', $old['saved']);
+        $this->assertTrue($old['editing']);
+        $this->assertTrue($old['touched']);
     }
 
     private function block(User $user, Vault $vault, Contact $contact): LifeEventFormBlock
