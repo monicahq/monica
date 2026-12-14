@@ -105,7 +105,7 @@ $sharedBodyParams = [
     ['name' => 'condition_out_id', 'type' => 'uuid', 'required' => false, 'description' => 'The id of a possession condition of the account, the one it left in.'],
     ['name' => 'condition_back_id', 'type' => 'uuid', 'required' => false, 'description' => 'The id of a possession condition of the account, the one it came back in. Kept only for a returned loan.'],
     ['name' => 'deposit_amount', 'type' => 'number', 'required' => false, 'description' => 'A deposit left against the loan, from 0 to 9,999,999,999.99.'],
-    ['name' => 'deposit_currency', 'type' => 'string', 'required' => false, 'description' => 'The currency of the deposit, as a lowercase ISO code. Required with a deposit.'],
+    ['name' => 'deposit_currency', 'type' => 'string', 'required' => false, 'description' => 'The currency of the deposit: a code from List currencies, one of the currencies of the account, in any case and stored in lower case. Any other code answers 422 with “Pick one of the currencies of your Currencies list.”, except, on an update, the code the record already holds. Required with a deposit.'],
     ['name' => 'purpose', 'type' => 'string', 'required' => false, 'description' => 'Why it was lent or borrowed, up to 5,000 characters. Markup is stripped.'],
     ['name' => 'is_in_provenance', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the loan records a change of custody in the provenance when it starts and another when it ends. False when left out.'],
 ];

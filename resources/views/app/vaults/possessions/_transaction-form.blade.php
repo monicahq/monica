@@ -8,7 +8,7 @@
   $form = $viewModel->form();
   $labels = $viewModel->counterpartyLabels();
   $value = fn (string $key, string $default = ''): string => (string) old($key, $form['values'][$key] ?? $default);
-  $currency = \App\Enums\CurrencyEnum::tryFrom((string) old('currency')) ?? $form['currency'];
+  $currency = old('currency') ?: $form['currency'];
   $type = $value('type', 'purchase');
 @endphp
 
@@ -87,7 +87,7 @@
 
       <div class="grid grid-cols-[repeat(auto-fit,minmax(12.5rem,1fr))] gap-4">
         <x-input type="number" min="0" step="0.01" id="tx-total" name="entered_total" :label="__('Total')" optional :help="__('Leave empty to add the four figures above together.')" :error="$errors->get('entered_total')" :value="$value('entered_total')" x-model="total" />
-        <x-currency-picker id="tx-currency" name="currency" :label="__('Currency')" :value="$currency" :error="$errors->get('currency')" />
+        <x-currency-picker id="tx-currency" name="currency" :label="__('Currency')" :options="$form['currencies']" :value="$currency" :error="$errors->get('currency')" />
         <x-input id="tx-reference" name="reference" :label="__('Reference number')" optional :value="$value('reference')" :placeholder="__('Invoice 4021')" :error="$errors->get('reference')" />
       </div>
 

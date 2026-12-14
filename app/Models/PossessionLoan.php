@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionLoanDirectionEnum;
 use App\Enums\PossessionLoanStatusEnum;
 use App\Models\Concerns\HasUuids;
@@ -61,7 +60,7 @@ use Override;
  * @property int|null $condition_out_id
  * @property int|null $condition_back_id
  * @property string|null $deposit_amount
- * @property CurrencyEnum|null $deposit_currency
+ * @property string|null $deposit_currency
  * @property string|null $purpose
  * @property bool $is_in_provenance
  * @property int|null $departure_provenance_event_id
@@ -118,7 +117,6 @@ class PossessionLoan extends Model
             'due_on' => 'immutable_date',
             'returned_on' => 'immutable_date',
             'deposit_amount' => 'decimal:2',
-            'deposit_currency' => CurrencyEnum::class,
             'is_in_provenance' => 'boolean',
         ];
     }

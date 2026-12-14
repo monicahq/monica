@@ -306,7 +306,7 @@ class PossessionProvenanceViewModel
             return null;
         }
 
-        return new PossessionValueFormatter($this->user)->formatExact($transaction->total(), $transaction->currency?->value);
+        return new PossessionValueFormatter($this->user)->formatExact($transaction->total(), $transaction->currency);
     }
 
     private function writeDate(CarbonInterface $date): string

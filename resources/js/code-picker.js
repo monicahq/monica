@@ -13,15 +13,15 @@ const fold = (text) =>
 const typedOption = 'typed-name';
 
 /**
- * An option may say what the form receives in place of its value (`submits`) and which name goes with
+ * Picks one code, a country or a currency, from `options`. An option may say what the form receives in place of its value (`submits`) and which name goes with
  * it (`typed`), which is how a favourite written by hand keeps both its name and its country.
  */
-const countryPicker = (options) =>
+const codePicker = (options) =>
     searchableList({
         id: options.id,
         extras: options.extras,
         favourites: options.favourites.map((favourite) => ({ ...favourite, folded: fold(favourite.label) })),
-        countries: options.countries.map((country) => ({ ...country, folded: fold(country.label) })),
+        options: options.options.map((option) => ({ ...option, folded: fold(option.label) })),
         labels: options.labels,
         acceptsATypedName: options.acceptsATypedName,
         valueOfATypedName: options.valueOfATypedName,
@@ -29,7 +29,7 @@ const countryPicker = (options) =>
         typed: '',
 
         get chosenOption() {
-            return [...this.extras, ...this.favourites, ...this.countries].find((option) => option.value === this.value);
+            return [...this.extras, ...this.favourites, ...this.options].find((option) => option.value === this.value);
         },
 
         get chosenLabel() {
@@ -60,14 +60,14 @@ const countryPicker = (options) =>
             const query = fold(this.query.trim());
             const matches = (option) => query === '' || option.folded.includes(query);
             const favourites = this.favourites.filter(matches);
-            const countries = this.countries.filter(matches);
-            const namesACountry = [...favourites, ...countries].some((option) => option.folded === query);
-            const offersTheTypedName = this.acceptsATypedName && query !== '' && !namesACountry;
+            const all = this.options.filter(matches);
+            const namesAnOption = [...favourites, ...all].some((option) => option.folded === query);
+            const offersTheTypedName = this.acceptsATypedName && query !== '' && !namesAnOption;
 
             return [
                 { key: 'extras', items: query === '' ? this.extras : [] },
                 { key: 'favourites', items: favourites },
-                { key: 'all', items: countries },
+                { key: 'all', items: all },
                 { key: 'typed', items: offersTheTypedName ? [{ value: typedOption, label: this.labels.add.replace(':name', this.query.trim()) }] : [] },
             ].filter((group) => group.items.length > 0);
         },
@@ -92,4 +92,4 @@ const countryPicker = (options) =>
         },
     });
 
-export default countryPicker;
+export default codePicker;

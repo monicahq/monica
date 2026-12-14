@@ -9,11 +9,11 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\DateFormatEnum;
 use App\Enums\PossessionValuationConfidenceEnum;
 use App\Enums\PossessionValuationTypeEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\FlagState;
 use App\Helpers\PossessionValueFormatter;
 use App\Models\File;
@@ -109,7 +109,7 @@ class PossessionValuationViewModel
                     'amount' => $this->money($valuation->amount, $valuation->currency),
                     'change' => match (true) {
                         ! $previous instanceof PossessionValuation => __('First valuation'),
-                        $previous->currency !== $valuation->currency => __('In :currency', ['currency' => mb_strtoupper($valuation->currency->value)]),
+                        $previous->currency !== $valuation->currency => __('In :currency', ['currency' => mb_strtoupper($valuation->currency)]),
                         default => __(':change from the previous', ['change' => $this->changeText($valuation, $previous)]),
                     },
                     'parts' => [
@@ -183,10 +183,16 @@ class PossessionValuationViewModel
      * The currency a new valuation starts in: the one of the current valuation, else the one of the
      * declared value, else none, so a currency is never guessed from the language.
      */
-    public function preselectedCurrency(): ?CurrencyEnum
+    public function preselectedCurrency(): ?string
     {
         return $this->possession->currentValuation()->currency
-            ?? CurrencyEnum::tryFrom((string) $this->possession->declared_value_currency);
+            ?? $this->possession->declared_value_currency;
+    }
+
+    /** @return list<array{value: string, code: string, name: string, flag: ?string}> */
+    public function currencies(): array
+    {
+        return CurrencyCodes::pickerOptions($this->user->account_id);
     }
 
     /**
@@ -203,7 +209,7 @@ class PossessionValuationViewModel
         return [
             'date' => $current?->valued_on->toDateString(),
             'amount' => $current?->amount,
-            'currency' => $current?->currency->value,
+            'currency' => $current?->currency,
             'empty' => __('Enter an amount to see how this changes the current value.'),
             'first' => __('This becomes the current value.'),
             'earlier' => $current instanceof PossessionValuation
@@ -235,7 +241,7 @@ class PossessionValuationViewModel
         };
     }
 
-    private function difference(string $amount, CurrencyEnum $currency, string $other, CurrencyEnum $otherCurrency): ?string
+    private function difference(string $amount, string $currency, string $other, string $otherCurrency): ?string
     {
         if ($currency !== $otherCurrency) {
             return null;
@@ -256,9 +262,9 @@ class PossessionValuationViewModel
         ];
     }
 
-    private function money(string $amount, CurrencyEnum $currency): string
+    private function money(string $amount, string $currency): string
     {
-        return new PossessionValueFormatter($this->user)->formatExact($amount, $currency->value);
+        return new PossessionValueFormatter($this->user)->formatExact($amount, $currency);
     }
 
     private function writeDate(CarbonInterface $date): string

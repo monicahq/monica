@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Enums\PossessionValuationTypeEnum;
@@ -213,7 +212,7 @@ class PossessionViewModelTest extends TestCase
 
         $this->assertNotContains('Insured', $labels);
 
-        PossessionInsuranceRecord::factory()->create(['possession_id' => $dundie->id, 'insurer' => 'Sabre Insurance', 'insured_value' => '500.00', 'currency' => CurrencyEnum::UsDollar]);
+        PossessionInsuranceRecord::factory()->create(['possession_id' => $dundie->id, 'insurer' => 'Sabre Insurance', 'insured_value' => '500.00', 'currency' => 'usd']);
 
         $facts = array_column(new PossessionViewModel(user: $user, possession: $dundie->fresh())->facts(), 'value', 'label');
 

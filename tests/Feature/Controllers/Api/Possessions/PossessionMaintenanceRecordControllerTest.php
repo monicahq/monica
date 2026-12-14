@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api\Possessions;
 
-use App\Enums\CurrencyEnum;
 use App\Models\Possession;
 use App\Models\PossessionCondition;
 use App\Models\PossessionMaintenanceRecord;
@@ -148,7 +147,7 @@ class PossessionMaintenanceRecordControllerTest extends TestCase
             'possession_id' => $dundie->id,
             'title' => 'Reframing',
             'cost' => '30.00',
-            'currency' => CurrencyEnum::UsDollar,
+            'currency' => 'usd',
             'condition_after_id' => $likeNew->id,
         ]);
 
@@ -196,6 +195,7 @@ class PossessionMaintenanceRecordControllerTest extends TestCase
     private function scranton(): array
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
         return [$user, $vault, Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Dundie award'])];

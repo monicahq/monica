@@ -13,6 +13,7 @@ use App\Actions\CreateValueListItem;
 use App\Actions\DestroyValueListItem;
 use App\Actions\UpdateValueListItem;
 use App\Helpers\CountryCodes;
+use App\Helpers\CurrencyCodes;
 use App\Http\Controllers\Controller;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
@@ -28,12 +29,16 @@ class ValueListItemController extends Controller
 {
     public function create(Request $request, ValueList $valueList): RedirectResponse
     {
-        $request->merge(['country_code' => mb_strtoupper($request->string('country_code')->trim()->value()) ?: null]);
+        $request->merge([
+            'country_code' => mb_strtoupper($request->string('country_code')->trim()->value()) ?: null,
+            'currency_code' => mb_strtoupper($request->string('currency_code')->trim()->value()) ?: null,
+        ]);
 
         $bag = "newValue{$valueList->id}";
         $validated = $request->validateWithBag($bag, [
-            'label' => ['nullable', 'required_without:country_code', 'string', 'max:255'],
-            'country_code' => ['nullable', 'required_without:label', 'string', 'size:2', Rule::in(CountryCodes::known())],
+            'label' => ['nullable', 'required_without_all:country_code,currency_code', 'string', 'max:255'],
+            'country_code' => ['nullable', 'string', 'size:2', Rule::in(CountryCodes::known())],
+            'currency_code' => ['nullable', 'string', 'size:3', Rule::in(CurrencyCodes::known())],
         ]);
 
         try {
@@ -42,6 +47,7 @@ class ValueListItemController extends Controller
                 valueList: $valueList,
                 label: $validated['label'] ?? null,
                 countryCode: $validated['country_code'] ?? null,
+                currencyCode: $validated['currency_code'] ?? null,
             )->execute();
         } catch (ValidationException $e) {
             throw $e->errorBag($bag);
@@ -66,12 +72,16 @@ class ValueListItemController extends Controller
 
     public function update(Request $request, ValueListItem $valueListItem): RedirectResponse
     {
-        $request->merge(['country_code' => mb_strtoupper($request->string('country_code')->trim()->value()) ?: null]);
+        $request->merge([
+            'country_code' => mb_strtoupper($request->string('country_code')->trim()->value()) ?: null,
+            'currency_code' => mb_strtoupper($request->string('currency_code')->trim()->value()) ?: null,
+        ]);
 
         $bag = "value{$valueListItem->id}";
         $validated = $request->validateWithBag($bag, [
-            'label' => ['nullable', 'required_without:country_code', 'string', 'max:255'],
-            'country_code' => ['nullable', 'required_without:label', 'string', 'size:2', Rule::in(CountryCodes::known())],
+            'label' => ['nullable', 'required_without_all:country_code,currency_code', 'string', 'max:255'],
+            'country_code' => ['nullable', 'string', 'size:2', Rule::in(CountryCodes::known())],
+            'currency_code' => ['nullable', 'string', 'size:3', Rule::in(CurrencyCodes::known())],
         ]);
 
         try {
@@ -83,6 +93,7 @@ class ValueListItemController extends Controller
                 colour: $valueListItem->colour,
                 icon: $valueListItem->icon,
                 countryCode: $validated['country_code'] ?? null,
+                currencyCode: $validated['currency_code'] ?? null,
             )->execute();
         } catch (ValidationException $e) {
             throw $e->errorBag($bag);

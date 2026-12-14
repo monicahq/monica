@@ -50,6 +50,7 @@ class PossessionLoanControllerTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $mug = Possession::factory()->create(['vault_id' => $vault->id]);
         $dwight = Contact::factory()->create(['vault_id' => $vault->id]);

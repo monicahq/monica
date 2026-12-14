@@ -34,7 +34,7 @@ class PossessionInsuranceRecordResource extends JsonResource
                 'coverage' => $this->coverage,
                 'insured_value' => $this->insured_value,
                 'excess' => $this->excess,
-                'currency' => $this->currency->value,
+                'currency' => $this->currency,
                 'starts_on' => $this->starts_on?->format('Y-m-d'),
                 'ends_on' => $this->ends_on?->format('Y-m-d'),
                 'is_listed_individually' => $this->is_listed_individually,

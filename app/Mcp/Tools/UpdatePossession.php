@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Mcp\Tools;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionStatusEnum;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -58,7 +57,7 @@ class UpdatePossession extends Tool
             'quantity' => $schema->integer()->description('How many, from 1 to 1,000,000.'),
             'is_featured' => $schema->boolean()->description('Whether it is shown among the main possessions. A possession that becomes featured is placed last. A possession that stops being featured leaves the order.'),
             'declared_value' => $schema->number()->nullable()->description('What it would cost to replace today, 0 or more, with two decimals.'),
-            'declared_value_currency' => $schema->string()->nullable()->enum(array_column(CurrencyEnum::cases(), 'value'))->description('The currency of the declared value. Required when declared_value is given.'),
+            'declared_value_currency' => $schema->string()->nullable()->description('The currency of the declared value: a code from list-currencies, one of the account\'s currencies. Required when declared_value is given.'),
             'tags' => $schema->array()->items($schema->string())->nullable()->description('The names of all its tags, replacing the tags it carries. A name matching a tag of the account, ignoring case, reuses that tag. Any other name creates a tag.'),
         ];
     }

@@ -67,6 +67,7 @@ use App\Http\Controllers\Api\ContactTemplateController;
 use App\Http\Controllers\Api\ContactTemplatePreviewController;
 use App\Http\Controllers\Api\ContactVCardController;
 use App\Http\Controllers\Api\CountryController;
+use App\Http\Controllers\Api\CurrencyController;
 use App\Http\Controllers\Api\EmailSentController;
 use App\Http\Controllers\Api\EntityController;
 use App\Http\Controllers\Api\EntityFileContentController;
@@ -412,6 +413,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('relationship-types/{relationshipType}/position', [RelationshipTypePositionController::class, 'update'])->where('relationshipType', '[0-9a-fA-F-]{36}')->name('relationshipTypes.position.update');
 
         Route::match(['GET', 'QUERY'], 'countries', [CountryController::class, 'index'])->name('countries');
+        Route::match(['GET', 'QUERY'], 'currencies', [CurrencyController::class, 'index'])->name('currencies');
         Route::match(['GET', 'QUERY'], 'languages', [LanguageController::class, 'index'])->name('languages');
         Route::match(['GET', 'QUERY'], 'timezones', [TimezoneController::class, 'index'])->name('timezones');
         Route::match(['GET', 'QUERY'], 'value-lists', [ValueListController::class, 'index'])->name('valueLists');

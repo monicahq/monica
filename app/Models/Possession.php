@@ -361,7 +361,7 @@ class Possession extends Model
         $valuation = $this->currentValuation();
 
         if ($valuation instanceof PossessionValuation) {
-            return ['amount' => $valuation->amount, 'currency' => $valuation->currency->value, 'isValuation' => true];
+            return ['amount' => $valuation->amount, 'currency' => $valuation->currency, 'isValuation' => true];
         }
 
         if ($this->declared_value === null || $this->declared_value_currency === null) {

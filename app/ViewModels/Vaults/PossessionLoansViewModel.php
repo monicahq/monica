@@ -9,11 +9,11 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\DateFormatEnum;
 use App\Enums\PossessionLoanDirectionEnum;
 use App\Enums\PossessionLoanStatusEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\PossessionValueFormatter;
 use App\Models\Possession;
 use App\Models\PossessionCondition;
@@ -133,7 +133,7 @@ class PossessionLoansViewModel
      * What the form starts with: the loan being edited, the same loan marked as returned today, or a
      * new loan lent out today.
      *
-     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, title: string, submitLabel: string, contactName: string, currency: ?CurrencyEnum, values: array<string, string>}
+     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, title: string, submitLabel: string, contactName: string, currency: ?string, currencies: list<array{value: string, code: string, name: string, flag: ?string}>, values: array<string, string>}
      */
     public function form(): array
     {
@@ -148,7 +148,8 @@ class PossessionLoansViewModel
                 'title' => __('New loan'),
                 'submitLabel' => __('Add loan'),
                 'contactName' => '',
-                'currency' => CurrencyEnum::tryFrom((string) $this->possession->declared_value_currency),
+                'currency' => $this->possession->declared_value_currency,
+                'currencies' => CurrencyCodes::pickerOptions($this->user->account_id),
                 'values' => [
                     'direction' => PossessionLoanDirectionEnum::Lent->value,
                     'status' => PossessionLoanStatusEnum::Active->value,
@@ -167,7 +168,8 @@ class PossessionLoansViewModel
             'title' => __('Edit loan'),
             'submitLabel' => __('Save changes'),
             'contactName' => (string) $editing->contactName(),
-            'currency' => $editing->deposit_currency ?? CurrencyEnum::tryFrom((string) $this->possession->declared_value_currency),
+            'currency' => $editing->deposit_currency ?? $this->possession->declared_value_currency,
+            'currencies' => CurrencyCodes::pickerOptions($this->user->account_id, $editing->deposit_currency),
             'values' => array_map(fn (?string $value): string => (string) $value, [
                 'contact_id' => $editing->contactName() === null ? null : $editing->contact?->uuid,
                 'direction' => $editing->direction->value,
@@ -242,7 +244,7 @@ class PossessionLoansViewModel
                     : $this->fact(__('Due back'), $dueBack),
                 $this->fact(__('Deposit'), $loan->deposit_amount === null
                     ? null
-                    : new PossessionValueFormatter($this->user)->formatExact($loan->deposit_amount, $loan->deposit_currency?->value)),
+                    : new PossessionValueFormatter($this->user)->formatExact($loan->deposit_amount, $loan->deposit_currency)),
             ],
             'canReturn' => ! $isReturned,
             'returnUrl' => route('possessions.loans.return.new', [$this->possession->vault, $this->possession, $loan]),

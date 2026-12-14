@@ -20,7 +20,7 @@ import keepInTouchBoard from './keep-in-touch-board';
 import keepInTouchStrip from './keep-in-touch-strip';
 import contactNameEditor from './contact-name-editor';
 import contactSelection from './contact-selection';
-import countryPicker from './country-picker';
+import codePicker from './code-picker';
 import dateWithoutYear from './date-without-year';
 import deceasedDialog from './deceased-dialog';
 import docsPageActions from './docs-page-actions';
@@ -71,7 +71,7 @@ Alpine.data('carddavDocs', (options) => mcpDocs({ ...options, endpoint: '/dav' }
 Alpine.data('confirmPassword', confirmPassword);
 Alpine.data('contactNameEditor', contactNameEditor);
 Alpine.data('contactSelection', contactSelection);
-Alpine.data('countryPicker', countryPicker);
+Alpine.data('codePicker', codePicker);
 Alpine.data('contactListColumns', contactListColumns);
 Alpine.data('dateWithoutYear', dateWithoutYear);
 Alpine.data('deceasedDialog', deceasedDialog);

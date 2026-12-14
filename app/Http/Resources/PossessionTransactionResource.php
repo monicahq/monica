@@ -40,7 +40,7 @@ class PossessionTransactionResource extends JsonResource
                 'entered_total' => $this->entered_total,
                 'total' => $this->total(),
                 'total_source' => $this->totalSource(),
-                'currency' => $this->currency?->value,
+                'currency' => $this->currency,
                 'reference' => $this->reference,
                 'source_url' => $this->source_url,
                 'note' => $this->note,
