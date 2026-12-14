@@ -10,7 +10,7 @@ requires: support
 
 # Yordam soʻrash
 
-Nimadir buzilgan, tushunarsiz yoki yetishmayotgan boʻlsa, Monicaâni tark etmay, uni boshqaradigan odamlarga yozishingiz mumkin. Xostlangan versiyada bu biz. Kimdir siz uchun yuritadigan nusxada esa uni boshqaradigan kishi.
+Nimadir buzilgan, tushunarsiz yoki yetishmayotgan boʻlsa, Monica’ni tark etmay, uni boshqaradigan odamlarga yozishingiz mumkin. Xostlangan versiyada bu biz. Kimdir siz uchun yuritadigan nusxada esa uni boshqaradigan kishi.
 
 Suratingiz ostidagi menyuni oching va **Yordam va qoʻllab-quvvatlash** ni tanlang. Bu band boʻlmasa, bu nusxani hali hech kim boshqarmaydi, demak yozadigan odam yoʻq.
 

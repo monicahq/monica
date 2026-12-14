@@ -1,7 +1,7 @@
 ---
 id: import.monica-classic
 title: Monica Classic’dan koʻchish
-description: Monica Classic’dan maʼlumotlaringizni JSON fayl sifatida eksport qiling, uni Monicaâda oʻqing, u tushadigan seyfni tanlang va nimalar kelganini tekshiring.
+description: Monica Classic’dan maʼlumotlaringizni JSON fayl sifatida eksport qiling, uni Monica’da oʻqing, u tushadigan seyfni tanlang va nimalar kelganini tekshiring.
 slug: monica-classicdan-kochish
 section: shu-yerdan-boshlang
 last_updated: 2026-12-11
@@ -9,9 +9,9 @@ last_updated: 2026-12-11
 
 # Monica Classic’dan koʻchish
 
-Monica Classic’da, yaʼni Monicaâning avvalgi versiyasida yozgan odamlaringizni shu versiyaga olib oʻting.
+Monica Classic’da, yaʼni Monica’ning avvalgi versiyasida yozgan odamlaringizni shu versiyaga olib oʻting.
 
-Monica Classic Monica 4 deb ham ataladi va import ekranlari shu nomdan foydalanadi. Koʻchish ikki qadamdan iborat: maʼlumotlaringizni Monica Classic’dan bitta fayl sifatida eksport qilasiz, soʻng bu faylni shu yerda import qilasiz. Faylda nima borligini koʻrib, qayerga tushishini tanlamaguningizcha Monicaâga hech narsa yozilmaydi, shuning uchun avval faylni oʻqib, keyin qaror qilishingiz mumkin.
+Monica Classic Monica 4 deb ham ataladi va import ekranlari shu nomdan foydalanadi. Koʻchish ikki qadamdan iborat: maʼlumotlaringizni Monica Classic’dan bitta fayl sifatida eksport qilasiz, soʻng bu faylni shu yerda import qilasiz. Faylda nima borligini koʻrib, qayerga tushishini tanlamaguningizcha Monica’ga hech narsa yozilmaydi, shuning uchun avval faylni oʻqib, keyin qaror qilishingiz mumkin.
 
 ## Boshlashdan oldin
 
@@ -49,13 +49,13 @@ Xatdagi **Eksportni yuklab olish** ni yoki **Maʼlumotlarni eksport qilish** ekr
 Fayl shifrlanmagan. Unda Monica Classic hisobingizdagi hamma narsa bor, shuning uchun uni qoʻlga kiritgan har kim hammasini oʻqiy oladi. Import tugagach, uni oʻchiring.
 :::
 
-## Faylni Monicaâda oʻqing
+## Faylni Monica’da oʻqing
 
 Monica avval butun faylni oʻqiydi va unda nima borligini aytadi. Bu qadam hech narsa yozmaydi.
 
 ::::steps
 :::step title="Importni oching"
-Monicaâda sozlamalaringizni oching va **Import qilish** ni tanlang.
+Monica’da sozlamalaringizni oching va **Import qilish** ni tanlang.
 :::
 
 :::step title="Faylni tanlang"
@@ -75,8 +75,8 @@ Monica faylni oʻqiy olmasa, sababini aytadi va hech narsa yozilmaydi. Eng keng 
 
 **Nega baʼzi narsalar koʻchib oʻtmaydi** ostida Monica sababni va har bir sabab nechta narsani qamrab olishini aytadi. Eng koʻp uchraydigan ikkitasi:
 
-- **Boshqa tomondan koʻrilgan oʻsha munosabat bir marta koʻchib oʻtdi.** Monica Classic har bir munosabatni ikki marta, har bir odam tomonidan bir martadan yozgan. Ross Emmaning ota-onasi, Emma esa Rossâning farzandi: Monica buni bir marta yozadi va u ikkala sahifada koʻrinadi.
-- **Bu turdagi hech narsa seyfda saqlanmaydi.** Baʼzi narsalar undagi odamlarga emas, Monica Classic hisobiga tegishli edi, masalan uning boshqa foydalanuvchilari, oʻzgarishlar tarixi va eslatma qoidalari. Monicaâda ular uchun seyfda joy yoʻq.
+- **Boshqa tomondan koʻrilgan oʻsha munosabat bir marta koʻchib oʻtdi.** Monica Classic har bir munosabatni ikki marta, har bir odam tomonidan bir martadan yozgan. Ross Emmaning ota-onasi, Emma esa Ross’ning farzandi: Monica buni bir marta yozadi va u ikkala sahifada koʻrinadi.
+- **Bu turdagi hech narsa seyfda saqlanmaydi.** Baʼzi narsalar undagi odamlarga emas, Monica Classic hisobiga tegishli edi, masalan uning boshqa foydalanuvchilari, oʻzgarishlar tarixi va eslatma qoidalari. Monica’da ular uchun seyfda joy yoʻq.
 
 Boshlashdan oldin bu roʻyxatni oʻqing. Siz uchun muhim narsa unda boʻlsa ham, faylni saqlab, keyinroq qaror qilishingiz mumkin.
 
@@ -121,5 +121,5 @@ Importni u ishlab turganida **Importni toʻxtatish** bilan toʻxtatsangiz, Monic
 ## Keyin nima qilish kerak
 
 - Seyfdagi odamlaringizni @doc(contacts.list) koʻrsatganidek koʻrib chiqing.
-- Oʻsha odam Monicaâda allaqachon boʻlgan boʻlsa, @doc(duplicates.review) uni siz uchun topadi.
+- Oʻsha odam Monica’da allaqachon boʻlgan boʻlsa, @doc(duplicates.review) uni siz uchun topadi.
 - Olib oʻtgan odamlaringiz qanday tartiblanganini koʻrish uchun @doc(concepts.model) ni oʻqing.

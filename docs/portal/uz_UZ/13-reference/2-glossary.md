@@ -11,7 +11,7 @@ last_updated: 2026-11-23
 
 | Soʻz | Nimani anglatadi |
 | --- | --- |
-| **Hisob** | Monicaâda saqlagan hamma narsangiz. U bitta odamga, sizga tegishli va unga boshqa hech kim qoʻshilmaydi. @doc(concepts.model) sahifasiga qarang. |
+| **Hisob** | Monica’da saqlagan hamma narsangiz. U bitta odamga, sizga tegishli va unga boshqa hech kim qoʻshilmaydi. @doc(concepts.model) sahifasiga qarang. |
 | **Administrator** | Monica nusxasiga qaraydigan kishi: uning hisoblari, xotira va sozlamalari. Administrator seyflaringiz ichini hech qachon koʻrmaydi. @doc(concepts.privacy) sahifasiga qarang. |
 | **Endi soʻralmaydigan savollarga javoblar** | Kontakt shabloni endi oʻz ichiga olmaydigan maydonga yozganlaringiz. Koʻzdan chetda saqlanadi, hech qachon oʻchirilmaydi. Chetga qoʻyilgan javoblar deb ham ataladi. @doc(contacts.edit) sahifasiga qarang. |
 | **Kontakt** | Yozib olgan odamingiz. Har birining oʻz sahifasi bor. |
@@ -29,7 +29,7 @@ last_updated: 2026-11-23
 | **Profil** | Odam boʻlmagan narsaning yozuvi, masalan, uy hayvoni. @doc(profiles.add) sahifasiga qarang. |
 | **Profil turi** | Profilning bir turi, masalan, **Hayvonlar**. Profil xili deb ham ataladi. @doc(customise.profile-types) sahifasiga qarang. |
 | **Munosabat** | Ikki odam bir-biri bilan qanday bogʻlangani, masalan, **Doʻst** yoki **Ota-ona / farzand**. @doc(relationships.add) sahifasiga qarang. |
-| **Eslatma** | Monicaâga biror narsa haqida, kun va vaqtda, sizga aytishni buyuradigan qoida. U tushadigan har bir kun siz javob beradigan sanadir. @doc(reminders.create) sahifasiga qarang. |
+| **Eslatma** | Monica’ga biror narsa haqida, kun va vaqtda, sizga aytishni buyuradigan qoida. U tushadigan har bir kun siz javob beradigan sanadir. @doc(reminders.create) sahifasiga qarang. |
 | **Boʻlim** | Sahifadagi maydonlar guruhi, masalan, **Kontakt maʻlumotlari**. |
 | **Maxfiy maydon** | Siz koʻrsatmaguningizcha ekranda yashirin turadigan va qoʻshmasangiz ulashish havolalaridan chiqarib qoldiriladigan maydon. @doc(concepts.privacy) sahifasiga qarang. |
 | **Ulashish havolasi** | Bitta kontakt sahifasiga xos, shaxsiy, faqat oʻqish uchun manzil. @doc(sharing.create-link) sahifasiga qarang. |

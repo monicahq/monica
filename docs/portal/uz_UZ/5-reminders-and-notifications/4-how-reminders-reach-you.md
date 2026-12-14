@@ -13,7 +13,7 @@ Sizga aynan qachon, qaysi kanalda xabar beriladi va nima eslatmani ushlab turish
 
 ## Eslatma va uning sanalari
 
-Eslatma bu qoida: «Chandlerâning tugʻilgan kuni, har yili 8-aprelda, Nyu-York vaqti bilan 9:00 da». Qoida toʻgʻri keladigan har bir kun oʻz sanasi boʻlib, unga alohida javob berasiz. Takrorlanadigan eslatmaning koʻp sanasi bor, bir marta boʻladigan eslatmada esa bitta sana.
+Eslatma bu qoida: «Chandler’ning tugʻilgan kuni, har yili 8-aprelda, Nyu-York vaqti bilan 9:00 da». Qoida toʻgʻri keladigan har bir kun oʻz sanasi boʻlib, unga alohida javob berasiz. Takrorlanadigan eslatmaning koʻp sanasi bor, bir marta boʻladigan eslatmada esa bitta sana.
 
 Monica har bir kelajak sanani bir vaqtda saqlamaydi. Har kecha u oldinda turgan oylarga, standart boʻyicha 90 kunga, toʻgʻri keladigan sanalarni rejalashtiradi va vaqt oʻtishi bilan yana qoʻshadi. Shuning uchun seyfning **Eslatmalar** boʻlimi keyingi oʻn yilni emas, keyingi bir necha oyni koʻrsatadi.
 
@@ -27,13 +27,13 @@ Kundan oldin hech narsa yuborilmaydi. Monica sizni tugʻilgan kundan bir hafta o
 
 ## Nega eslatma oʻz vaqt mintaqasini saqlaydi
 
-Har bir eslatma uni qoʻshganingizda tanlagan vaqt mintaqasida oʻrnatiladi va shunda qoladi. Nyu-Yorkdan Londonga koʻchsangiz, Chandlerâning tugʻilgan kuni eslatmasi baribir Nyu-York vaqti bilan 9:00 da keladi, bu Londonda 14:00. Monica buni joyga bogʻliq sana siz sayohat qilganingiz yoki sozlamani oʻzgartirganingiz tufayli siljib ketmasligi uchun qiladi. Unga boshqa mintaqa berish uchun eslatmani tahrirlang.
+Har bir eslatma uni qoʻshganingizda tanlagan vaqt mintaqasida oʻrnatiladi va shunda qoladi. Nyu-Yorkdan Londonga koʻchsangiz, Chandler’ning tugʻilgan kuni eslatmasi baribir Nyu-York vaqti bilan 9:00 da keladi, bu Londonda 14:00. Monica buni joyga bogʻliq sana siz sayohat qilganingiz yoki sozlamani oʻzgartirganingiz tufayli siljib ketmasligi uchun qiladi. Unga boshqa mintaqa berish uchun eslatmani tahrirlang.
 
 ## Kanal ishlamay qolganda
 
 Kanal bildirishnomani qabul qilmasa, Monica qayta urinadi, standart boʻyicha jami uch martagacha. Agar shu kanalda ketma-ket bir necha marta, standart boʻyicha besh marta, hech narsa oʻtmasa, Monica kanalni oʻchiradi va sizga **Telegram oʻchirildi** mavzusi bilan, yoki ishlamay qolgan kanal nomi bilan, elektron xat yuboradi va nima qaytganini aytadi. Hech narsa yoʻqolmaydi: sozlamalarni toʻgʻrilang, kanalni qayta yoqing, u yana bildirishnomalarni yetkazadi. Qayerdaligini @doc(notifications.channels) koʻrsatadi.
 
-Bu sahifadagi sonlar standart qiymatlar. Siz foydalanayotgan Monicaâni ishga tushirgan kishi ularni oʻzgartirishi mumkin.
+Bu sahifadagi sonlar standart qiymatlar. Siz foydalanayotgan Monica’ni ishga tushirgan kishi ularni oʻzgartirishi mumkin.
 
 ## Tinch soatlar va kunlik xulosa
 

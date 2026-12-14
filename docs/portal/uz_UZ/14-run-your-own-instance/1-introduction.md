@@ -27,14 +27,14 @@ Nusxa siz `MONICA_SELF_HOSTED` ni `true` qilib belgilamaguningizcha oʻzi joylas
 
 Bu sahifalar ikki kishiga murojaat qiladi, ular koʻpincha bir kishi boʻladi.
 
-- **Operator** serverni ishga tushiradi: Monicaâni oʻrnatadi, muhitini sozlaydi, uni ishlab turadigan va zaxiralangan holda saqlaydi.
+- **Operator** serverni ishga tushiradi: Monica’ni oʻrnatadi, muhitini sozlaydi, uni ishlab turadigan va zaxiralangan holda saqlaydi.
 - **Administrator** nusxada hisobga ega va administrator huquqiga ega. U Monica ichidagi administrator maydonida ishlaydi va hech qachon buyruq qatoriga muhtoj boʻlmaydi.
 
 Har bir sahifa birinchi xatboshisi ostida ikkisidan qaysi biriga moʻljallanganini aytadi.
 
 ## Nusxa nimadan iborat
 
-- **Veb-ilova.** Monicaâning oʻzi, PHP’da yozilgan, brauzerga, API’ga va u bilan sinxronlanadigan telefonlarga javob beradi.
+- **Veb-ilova.** Monica’ning oʻzi, PHP’da yozilgan, brauzerga, API’ga va u bilan sinxronlanadigan telefonlarga javob beradi.
 - **Maʼlumotlar bazasi.** SQLite, MySQL, MariaDB yoki PostgreSQL. Unda odamlar yozgan hamma narsa saqlanadi.
 - **Navbat ishchisi.** Fonda ish bajaradigan jarayon, masalan elektron xat yuborish, shunda ekranda hech kim kutib turmaydi.
 - **Rejalashtiruvchi.** Belgilangan vaqtlarda ishni boshlaydigan jarayon. U har besh daqiqada muddati kelgan bildirishnomalarni yetkazadi va har kecha tartibga keltiradi.
@@ -48,7 +48,7 @@ Monica GNU Affero General Public License 3-versiya yoki undan keyingi versiyasi 
 
 ## Nusxangizni sozlash
 
-1. @doc(hosting.configuration). Monicaâga muhit orqali beradigan har bir sozlama.
+1. @doc(hosting.configuration). Monica’ga muhit orqali beradigan har bir sozlama.
 2. @doc(hosting.install). Nusxani Docker Compose bilan yoki manba kodidan oʻrnating.
 
 ## Nusxangizni boshqarish

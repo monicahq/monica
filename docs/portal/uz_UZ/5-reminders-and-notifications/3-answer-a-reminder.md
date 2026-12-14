@@ -1,7 +1,7 @@
 ---
 id: reminders.answer
 title: Eslatmaga javob berish
-description: Eslatma kuni kelganda esladingizmi yoki unutdingizmi, Monicaâga ayting va nima muddati oʻtganini yoki yaqinlashayotganini toping.
+description: Eslatma kuni kelganda esladingizmi yoki unutdingizmi, Monica’ga ayting va nima muddati oʻtganini yoki yaqinlashayotganini toping.
 slug: eslatmaga-javob-berish
 section: eslatmalar-va-bildirishnomalar
 last_updated: 2026-11-13
@@ -9,14 +9,14 @@ last_updated: 2026-11-13
 
 # Eslatmaga javob berish
 
-Eslatma kuni kelganda, uning mavzusidagi ishni bajarganingiz yoki bajarmaganingizni Monicaâga ayting. Javobingiz oʻsha sanani yopadi, u uchun hali yuborilishi kutilayotgan hamma narsani toʻxtatadi va saqlanadi, shunda vaqt oʻtishi bilan kimlar bilan aloqada boʻlayotganingizni koʻra olasiz.
+Eslatma kuni kelganda, uning mavzusidagi ishni bajarganingiz yoki bajarmaganingizni Monica’ga ayting. Javobingiz oʻsha sanani yopadi, u uchun hali yuborilishi kutilayotgan hamma narsani toʻxtatadi va saqlanadi, shunda vaqt oʻtishi bilan kimlar bilan aloqada boʻlayotganingizni koʻra olasiz.
 
 ## Eslatmalar qayerda kutadi
 
 Eslatma toʻgʻri keladigan har bir sana javobingizni uch joyda kutadi:
 
 - **Kontaktning sahifasida.** **Umumiy koʻrinish** yorligʻidagi **Eslatmalar** paneli uning sanalarini **Hammasi**, **Muddati oʻtgan**, **Bugun** va **Yaqinlashayotgan** ostida roʻyxatlaydi.
-- **Kontaktning eslatmalar sahifasida.** Shu panelning pastidagi **Chandlerâning barcha eslatmalari** ni tanlang. U allaqachon javob berilgan sanalarning **Tarix** ini qoʻshadi va oxirgi 12 oyda ulardan nechtasini esladingiz, nechtasini unutganingizni koʻrsatadi.
+- **Kontaktning eslatmalar sahifasida.** Shu panelning pastidagi **Chandler’ning barcha eslatmalari** ni tanlang. U allaqachon javob berilgan sanalarning **Tarix** ini qoʻshadi va oxirgi 12 oyda ulardan nechtasini esladingiz, nechtasini unutganingizni koʻrsatadi.
 - **Seyfda.** Seyfning yon panelida **Eslatmalar** ni tanlang. **Yaqinlashmoqda** seyfdagi hali kelmagan har bir sanani, avval muddati oʻtganlarini roʻyxatlaydi. **Nima boʻyicha guruhlangan** ostida **U qachon yuborilishi** yoki **Kontakt** ni tanlang.
 
 ::screenshot{label="Seyfning Eslatmalar ekrani Yaqinlashmoqda yorligʻida: Chandler Bing haqidagi muddati oʻtgan bitta eslatma Esladim va Unutdim tugmalari bilan, soʻng yaqinlashayotgan eslatmalar" src="1-reminders.index.webp"}
@@ -25,7 +25,7 @@ Seyfning **Eslatmalar** boʻlimida yana ikki yorliq bor. **Yuborilgan** allaqach
 
 ## Yordamchidan nima yaqinlashayotganini soʻrang
 
-Monicaâga ulangan yordamchi seyf boshqaruv paneli bergan savolga bir yoʻla javob bera oladi: «Doʻstlar seyfimda bugun va shu hafta nimani eslab qolishim kerak?» U seyfdagi har bir kontakt va guruh uchun nima muddati oʻtganini, nima bugunga toʻgʻri kelishini va keyingi yetti kunda nima kelishini roʻyxatlaydi. Uzoqroq muddatni, bir yilgacha, soʻrang va u uzoqroqqa qaraydi.
+Monica’ga ulangan yordamchi seyf boshqaruv paneli bergan savolga bir yoʻla javob bera oladi: «Doʻstlar seyfimda bugun va shu hafta nimani eslab qolishim kerak?» U seyfdagi har bir kontakt va guruh uchun nima muddati oʻtganini, nima bugunga toʻgʻri kelishini va keyingi yetti kunda nima kelishini roʻyxatlaydi. Uzoqroq muddatni, bir yilgacha, soʻrang va u uzoqroqqa qaraydi.
 
 Faqat tugʻilgan kunlar haqida soʻrash uchun shuni ayting: «Bugun kimning tugʻilgan kuni va kimniki yaqinlashmoqda?» Shunda yordamchi hech kim eslatma soʻramagan tugʻilgan kunlarni ham topadi va tugʻilgan yili maʼlum boʻlsa, har bir odam necha yoshga toʻlishini aytadi. Maxfiy deb belgilangan maydonga yozilgan tugʻilgan kun yordamchidan yashirin qoladi.
 

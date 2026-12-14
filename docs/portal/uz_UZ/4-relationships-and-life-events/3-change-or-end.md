@@ -15,7 +15,7 @@ Munosabatlar oʻzgaradi. Ross va Rachel 1995-yil noyabrdan birga edi va 1997-yil
 
 ::::steps
 :::step title="Munosabatlar yorligʻini oching"
-Rossâning sahifasida **Munosabatlar** yorligʻini tanlang.
+Ross’ning sahifasida **Munosabatlar** yorligʻini tanlang.
 :::
 
 :::step title="Boshqaruv tugmalarini koʻrsating"
@@ -23,7 +23,7 @@ Munosabat joylashgan guruh yonida, masalan **Sevgi** yonida, **Boshqarish** ni t
 :::
 
 :::step title="Qatorni tahrirlang"
-Rachelâning qatorida **Tahrirlash** ni tanlang. **Bu munosabatni tahrirlash** ekrani ochiladi.
+Rachel’ning qatorida **Tahrirlash** ni tanlang. **Bu munosabatni tahrirlash** ekrani ochiladi.
 :::
 ::::
 
@@ -45,7 +45,7 @@ Rachelâning qatorida **Tahrirlash** ni tanlang. **Bu munosabatni tahrirlash
 :::
 ::::
 
-Monica **Munosabat o‘zgartirildi.** deb xabar beradi. Endi Rachelâning qatorida **Tugagan** va ikkala sana koʻrinadi, ikkala sahifada ham.
+Monica **Munosabat o‘zgartirildi.** deb xabar beradi. Endi Rachel’ning qatorida **Tugagan** va ikkala sana koʻrinadi, ikkala sahifada ham.
 
 Ikkala sana ixtiyoriy, tugash sanasi esa boshlanish sanasidan oldin boʻlishi mumkin emas. **Tugagan sana** faqat **Bu munosabat tugagan** belgilangan boʻlsa hisobga olinadi: belgini olib tashlasangiz, Monica tugash sanasini tozalaydi va munosabatni yana joriy deb hisoblaydi.
 
@@ -53,7 +53,7 @@ Ikkala sana ixtiyoriy, tugash sanasi esa boshlanish sanasidan oldin boʻlishi mu
 
 ## Turni yoki yoʻnalishni oʻzgartiring
 
-**Munosabat** maydonida boshqa turni yoki xuddi shu turni teskari oʻqilgan holda tanlang. Har bir tanlov jumla sifatida yoziladi, masalan **Ross Geller Rachel Greenning turmush oʻrtogʻi**, shunda saqlashdan oldin kim qaysi rolda ekanini koʻrasiz. Keyinroq yana sodir boʻlgan munosabatni, masalan Ross va Rachelâning 2004-yilda yana birga boʻlishini, ikkinchi munosabat sifatida yozgan yaxshi: shunda har bir davr oʻz sanalarini saqlaydi.
+**Munosabat** maydonida boshqa turni yoki xuddi shu turni teskari oʻqilgan holda tanlang. Har bir tanlov jumla sifatida yoziladi, masalan **Ross Geller Rachel Greenning turmush oʻrtogʻi**, shunda saqlashdan oldin kim qaysi rolda ekanini koʻrasiz. Keyinroq yana sodir boʻlgan munosabatni, masalan Ross va Rachel’ning 2004-yilda yana birga boʻlishini, ikkinchi munosabat sifatida yozgan yaxshi: shunda har bir davr oʻz sanalarini saqlaydi.
 
 ## Bilmagan odamingizni nomlang
 

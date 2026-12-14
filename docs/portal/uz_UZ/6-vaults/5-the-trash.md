@@ -63,7 +63,7 @@ Butunlay oʻchirilgan narsani na siz, na biz qayta tikla olamiz. Butunlay oʻchi
 
 ## API yoki yordamchi orqali
 
-Chiqindi qutisi yorligʻi qiladigan hamma narsani API orqali va Monicaâga ulangan yordamchi orqali ham qilish mumkin: chiqindi qutisini roʻyxatlash, biror narsani qayta tiklash, uni butunlay oʻchirish va chiqindi qutisini boʻshatish.
+Chiqindi qutisi yorligʻi qiladigan hamma narsani API orqali va Monica’ga ulangan yordamchi orqali ham qilish mumkin: chiqindi qutisini roʻyxatlash, biror narsani qayta tiklash, uni butunlay oʻchirish va chiqindi qutisini boʻshatish.
 
 ## Keyingi qadamlar
 

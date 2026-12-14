@@ -9,7 +9,7 @@ last_updated: 2026-09-29
 
 # Odamlar
 
-Monicaâda yozgan har bir odam kontakt boʻladi va uning oʻz sahifasi bor. Bu sahifalarda kontaktlar bilan kundalik ishlar bayon qilingan. Har bir kontakt seyfda turadi, ikkalasi bir-biriga qanday mos kelishini @doc(concepts.model) tushuntiradi.
+Monica’da yozgan har bir odam kontakt boʻladi va uning oʻz sahifasi bor. Bu sahifalarda kontaktlar bilan kundalik ishlar bayon qilingan. Har bir kontakt seyfda turadi, ikkalasi bir-biriga qanday mos kelishini @doc(concepts.model) tushuntiradi.
 
 1. @doc(contacts.add). Kimnidir yozing, toʻliq kontakt yoki toʻliqsiz kontakt sifatida.
 2. @doc(contacts.edit). Boʻlimni toʻldiring, ikkinchi telefon raqamini qoʻshing yoki ismni tuzating.

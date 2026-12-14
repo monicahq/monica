@@ -1,7 +1,7 @@
 ---
 id: templates.introduction
 title: Shablonlar va moslashtirish
-description: Monicaâni eslab qolmoqchi boʻlgan narsangizga moslash sahifalarini toping, shablonlardan munosabat va faoliyat turlarigacha.
+description: Monica’ni eslab qolmoqchi boʻlgan narsangizga moslash sahifalarini toping, shablonlardan munosabat va faoliyat turlarigacha.
 slug: shablonlar-va-moslashtirish
 section: shablonlar-va-moslashtirish
 last_updated: 2026-11-25

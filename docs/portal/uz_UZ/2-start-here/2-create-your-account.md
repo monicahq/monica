@@ -11,13 +11,13 @@ last_updated: 2026-09-29
 
 Roʻyxatdan oʻting, elektron pochta manzilingizni tasdiqlang va Monica siz uchun tayyorlagan seyfni oching.
 
-Hisobda bitta odam boʻladi: siz. Unga boshqa hech kim qoʻshilmaydi va unda yozgan hamma narsangiz faqat sizniki. Agar boshqa kishi Monicaâdan foydalanmoqchi boʻlsa, u oʻz hisobini yaratadi.
+Hisobda bitta odam boʻladi: siz. Unga boshqa hech kim qoʻshilmaydi va unda yozgan hamma narsangiz faqat sizniki. Agar boshqa kishi Monica’dan foydalanmoqchi boʻlsa, u oʻz hisobini yaratadi.
 
 ## Boshlashdan oldin
 
 Hozir ocha oladigan elektron pochta manzili kerak. Monica unga havola yuboradi va hisobingizdan faqat shu havolaga oʻtganingizdan keyin foydalana olasiz.
 
-monicahq.com saytiga kiring, yoki Monicaâni sizga boshqa kishi yuritayotgan boʻlsa, foydalanadigan nusxangiz manziliga kiring.
+monicahq.com saytiga kiring, yoki Monica’ni sizga boshqa kishi yuritayotgan boʻlsa, foydalanadigan nusxangiz manziliga kiring.
 
 ## Qanday kirishni tanlang
 
@@ -32,7 +32,7 @@ Ikkinchi yoʻlni keyin **Sozlamalar** ichidagi **Xavfsizlik va huquqlar** boʻli
 
 ::::steps
 :::step title="Shaklni oching"
-Kirish ekranida **Monicaâda yangimisiz?** ostidan **Hisob yaratish** ni tanlang.
+Kirish ekranida **Monica’da yangimisiz?** ostidan **Hisob yaratish** ni tanlang.
 :::
 
 :::step title="Ismingiz va elektron pochta manzilingizni kiriting"
@@ -70,7 +70,7 @@ Endi Monica **Elektron pochta manzilingizni tasdiqlang** ni koʻrsatadi va xuddi
 
 ::::steps
 :::step title="Xatni oching"
-Monicaâdan kelgan xatni oching. Bir daqiqadan keyin ham hech narsa kelmasa, spam jildini koʻring, u yerda ham boʻlmasa **Xatni yana yuborish** ni tanlang.
+Monica’dan kelgan xatni oching. Bir daqiqadan keyin ham hech narsa kelmasa, spam jildini koʻring, u yerda ham boʻlmasa **Xatni yana yuborish** ni tanlang.
 :::
 
 :::step title="Havolaga oʻting"

@@ -1,7 +1,7 @@
 ---
 id: sharing.introduction
 title: Ulashish, eksport va sinxronlash
-description: Ulashish havolalari, vCard fayllari, Markdown hujjatlari va sinxronlashni, kontaktlarni Monicaâdan olib chiqishning toʻrt usulini solishtiring va kerakligini tanlang.
+description: Ulashish havolalari, vCard fayllari, Markdown hujjatlari va sinxronlashni, kontaktlarni Monica’dan olib chiqishning toʻrt usulini solishtiring va kerakligini tanlang.
 slug: ulashish-eksport-va-sinxronlash
 section: ulashish-eksport-va-sinxronlash
 last_updated: 2026-11-13
@@ -9,7 +9,7 @@ last_updated: 2026-11-13
 
 # Ulashish, eksport va sinxronlash
 
-Yozgan narsangizni Monicaâdan olib chiqishning toʻrt usuli bor, har biri boshqa ehtiyoj uchun:
+Yozgan narsangizni Monica’dan olib chiqishning toʻrt usuli bor, har biri boshqa ehtiyoj uchun:
 
 - **Ulashish havolasi** bir kishiga bitta kontakt sahifasini hisobsiz, oʻz brauzerida oʻqishga imkon beradi. U nimani koʻrsatishini siz tanlaysiz va uni istalgan vaqtda toʻxtatishingiz mumkin. Kimgadir kutilmagan ziyofat uchun Joey’ning maʼlumotlari kerak boʻlganda foydalaning.
 - **vCard fayli** bu istalgan manzillar kitobi import qila oladigan bitta kontakt nusxasi. Kontaktni bir marta topshirish uchun foydalaning.

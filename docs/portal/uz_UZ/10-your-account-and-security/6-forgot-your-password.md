@@ -9,7 +9,7 @@ last_updated: 2026-11-20
 
 # Parolni unutganingizda yangisini tanlash
 
-Monicaâdan elektron pochta orqali havola soʻrang va u bilan yangi parol tanlang.
+Monica’dan elektron pochta orqali havola soʻrang va u bilan yangi parol tanlang.
 
 Faqat kirmoqchi boʻlsangiz, sizni tizimga kiritadigan havola tezroq: @doc(signin.magic-link) sahifasiga qarang.
 

@@ -9,7 +9,7 @@ last_updated: 2026-11-20
 
 # Kontaktni vCard sifatida eksport qilish
 
-vCard `.vcf` bilan tugaydigan kichik fayl boʻlib, uni istalgan manzillar kitobi oʻqiy oladi: telefondagi kontaktlar ilovasi, elektron pochta dasturi yoki Monicaâning boshqa nusxasi. Kontaktni bir marta topshirmoqchi boʻlsangiz yoki odamni oʻchirishdan oldin uning nusxasini saqlamoqchi boʻlsangiz, eksport qiling.
+vCard `.vcf` bilan tugaydigan kichik fayl boʻlib, uni istalgan manzillar kitobi oʻqiy oladi: telefondagi kontaktlar ilovasi, elektron pochta dasturi yoki Monica’ning boshqa nusxasi. Kontaktni bir marta topshirmoqchi boʻlsangiz yoki odamni oʻchirishdan oldin uning nusxasini saqlamoqchi boʻlsangiz, eksport qiling.
 
 ## Kontaktni eksport qiling
 
@@ -31,7 +31,7 @@ Faylni kontaktni olishi kerak boʻlgan qurilmada yoki dasturda oching. Koʻpchil
 
 ## Fayl nimani oʻz ichiga oladi
 
-Fayl manzillar kitobi tushunadigan narsani oʻz ichiga oladi: ism, laqab, tugʻilgan kun, elektron pochta manzillari, telefon raqamlari, pochta manzillari, veb-sayt va surat. Monicaâda yozgan boshqa hamma narsa, masalan qaydlar, munosabatlar va faoliyatlar, Monicaâda qoladi.
+Fayl manzillar kitobi tushunadigan narsani oʻz ichiga oladi: ism, laqab, tugʻilgan kun, elektron pochta manzillari, telefon raqamlari, pochta manzillari, veb-sayt va surat. Monica’da yozgan boshqa hamma narsa, masalan qaydlar, munosabatlar va faoliyatlar, Monica’da qoladi.
 
 :::warning
 Fayl siz maxfiy deb belgilagan maydonlarni ham oʻz ichiga oladi. Uni olgan har kim ularni oʻqiy oladi. Faqat baʼzi tafsilotlarni ulashish uchun buning oʻrniga @doc(sharing.create-link, "ulashish havolasidan") foydalaning.
@@ -45,4 +45,4 @@ Kontaktlar faylini olib kirish uchun @doc(import.vcard) ga amal qiling. Kontaktl
 
 ## Keyingi qadamlar
 
-- Uzluksiz sinxronlash uchun @doc(integrations.overview, "Monicaâni boshqa vositalarga ulang").
+- Uzluksiz sinxronlash uchun @doc(integrations.overview, "Monica’ni boshqa vositalarga ulang").

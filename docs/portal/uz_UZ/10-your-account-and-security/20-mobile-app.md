@@ -1,21 +1,21 @@
 ---
 id: security.mobile-app
-title: Monicaâdan telefoningizda foydalanish
+title: Monica’dan telefoningizda foydalanish
 description: Android yoki iOSdagi Monica ilovasidan kiring va telefonni yoʻqotsangiz, uni uzing.
 slug: mobil-ilova
 section: hisobingiz-va-xavfsizlik
 last_updated: 2026-11-27
 ---
 
-# Monicaâdan telefoningizda foydalanish
+# Monica’dan telefoningizda foydalanish
 
-Android va iOS uchun Monica ilovasi shu veb-saytdagi hisobingizning oʻzidan foydalanadi. Parolingizni ilovaga hech qachon yozmaysiz: u telefoningiz brauzerida Monicaâning kirish sahifasini ochadi va siz u yerda har doimgidek, parol, kirish kaliti, elektron pochta orqali yuborilgan havola yoki tashqi provayder bilan, ikkinchi bosqichingiz boʻlsa, uni ham qoʻshib kirasiz.
+Android va iOS uchun Monica ilovasi shu veb-saytdagi hisobingizning oʻzidan foydalanadi. Parolingizni ilovaga hech qachon yozmaysiz: u telefoningiz brauzerida Monica’ning kirish sahifasini ochadi va siz u yerda har doimgidek, parol, kirish kaliti, elektron pochta orqali yuborilgan havola yoki tashqi provayder bilan, ikkinchi bosqichingiz boʻlsa, uni ham qoʻshib kirasiz.
 
 ## Ilovadan kirish
 
 ::::steps
 :::step title="Monica nusxangizni tanlang"
-Oʻzgartirmasangiz, ilova app.monicahq.com ga ulanadi. Siz yoki taniganingiz Monicaâni oʻz serverida yuritsa, ilova sozlamalarini oching va uning manzilini, masalan, monica.example.com ni yozing. Ilova uni saqlashdan oldin u ishlay oladigan Monica ekanini tekshiradi.
+Oʻzgartirmasangiz, ilova app.monicahq.com ga ulanadi. Siz yoki taniganingiz Monica’ni oʻz serverida yuritsa, ilova sozlamalarini oching va uning manzilini, masalan, monica.example.com ni yozing. Ilova uni saqlashdan oldin u ishlay oladigan Monica ekanini tekshiradi.
 :::
 
 :::step title="Kiring"

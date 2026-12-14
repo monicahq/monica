@@ -13,7 +13,7 @@ Monica muhitdan oʻqiydigan har bir sozlama: nima qilishi, standart qiymati va a
 
 *Oʻzi joylashtirilgan nusxa operatorlari uchun.*
 
-## Sozlama Monicaâga qanday yetib boradi
+## Sozlama Monica’ga qanday yetib boradi
 
 Monica sozlamalarini muhit oʻzgaruvchilaridan oʻqiydi. Serverda ularni oʻrnatish papkasining ildizidagi `.env` nomli faylga yozasiz, `.env.example` nusxasidan boshlab. Konteynerda ularni konteynerga berasiz.
 
@@ -214,7 +214,7 @@ Har bir provayder yana qaytish manzilini oʻqiydi, uni kamdan-kam belgilashga to
 | `MONICA_NOTIFICATION_PROOF_RESEND_SECONDS` | `60` | Kodni yana soʻrashdan oldin kishi qancha kutadi. | Yoʻq |
 | `TELEGRAM_BOT_TOKEN` | Yoʻq | Nusxangiz Telegram botining tokeni, BotFatherdan. | Ha |
 | `TELEGRAM_BOT_URL` | Yoʻq | Botning ommaviy manzili, masalan `https://t.me/YourBot`. | Ha |
-| `TELEGRAM_BOT_WEBHOOK_SECRET` | Yoʻq | Chaqiruv haqiqatan Telegramâdan kelganini isbotlovchi maxfiy qiymat. Uni `openssl rand -hex 32` bilan yarating. | Ha |
+| `TELEGRAM_BOT_WEBHOOK_SECRET` | Yoʻq | Chaqiruv haqiqatan Telegram’dan kelganini isbotlovchi maxfiy qiymat. Uni `openssl rand -hex 32` bilan yarating. | Ha |
 | `VONAGE_KEY`, `VONAGE_SECRET` | Yoʻq | Matnli xabarlar uchun Vonage hisobingizning kirish maʼlumotlari. Yuborilgani uchun nusxani ishga tushirgan kishi toʻlaydi. | Ha |
 | `VONAGE_SMS_FROM` | Yoʻq | Qabul qiluvchi koʻradigan joʻnatuvchi. Ayrim mamlakatlar haqiqiy raqam boʻlmagan hamma narsani rad etadi. | Ha |
 
@@ -262,7 +262,7 @@ Tizimni tanlagandan keyin `php artisan monica:rebuild-search-index` ni ishga tus
 | `SENTRY_TRACES_SAMPLE_RATE`, `SENTRY_PROFILES_SAMPLE_RATE` | Yoʻq | Kuzatiladigan va profillanadigan soʻrovlar ulushi. Ular boʻsh turganda hech narsa kuzatilmaydi. |
 | `NIGHTWATCH_ENABLED`, `NIGHTWATCH_TOKEN` | `false`, yoʻq | Laravel Nightwatch nusxani kuzatadimi va Nightwatch hisobingizning tokeni. U yoqilgan paytda ilova yonida `php artisan nightwatch:agent` ni ishga tushiring. |
 | `NIGHTWATCH_REQUEST_SAMPLE_RATE` | `1.0` | Nightwatch kuzatadigan soʻrovlar ulushi. |
-| `NIGHTWATCH_CAPTURE_REQUEST_PAYLOAD` | `false` | Shakl olib kelgan narsa kuzatuvda saqlanadimi. Uni oʻchiq qoldiring: Monicaâga yuborilgan shakl bu kishining manzillar daftaridir. |
+| `NIGHTWATCH_CAPTURE_REQUEST_PAYLOAD` | `false` | Shakl olib kelgan narsa kuzatuvda saqlanadimi. Uni oʻchiq qoldiring: Monica’ga yuborilgan shakl bu kishining manzillar daftaridir. |
 
 Bularning hech birini administrator maydonidan oʻzgartirib boʻlmaydi.
 
@@ -276,7 +276,7 @@ Toʻrtta chegara va `CASHIER_CURRENCY` administrator maydonining **Nusxa sozlama
 
 ## Faqat ishlab chiqish uchun sozlamalar
 
-Bular Monicaâning oʻzi ustida ishlaydigan odamlar uchun mavjud. Odamlar foydalanadigan nusxada ularni belgilamang.
+Bular Monica’ning oʻzi ustida ishlaydigan odamlar uchun mavjud. Odamlar foydalanadigan nusxada ularni belgilamang.
 
 `APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_ALIGN`, `LOCALIZATION_FILTER_ENABLED`, `LOCALIZATION_INLINE`, `LANG_PUBLISHER_ALIGN`, `LANG_PUBLISHER_INLINE`, `VENDOR_PATH`, `TRANSLATION_GOOGLE_ENABLED`, `TRANSLATION_GOOGLE_PRIORITY`, `TRANSLATION_DEEPL_ENABLED`, `TRANSLATION_DEEPL_KEY`, `TRANSLATION_DEEPL_PRIORITY`, `TRANSLATION_YANDEX_ENABLED`, `TRANSLATION_YANDEX_KEY`, `TRANSLATION_YANDEX_FOLDER_ID`, `TRANSLATION_YANDEX_PRIORITY`.
 

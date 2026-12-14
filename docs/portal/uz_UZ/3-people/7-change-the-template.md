@@ -71,7 +71,7 @@ Shablonni almashtirish yozganingizni emas, sahifani oʻzgartiradi. Hamma narsa q
 
 Javob yangi shablonning mos maydoniga koʻchadi. Maydon bir xil savolni bir xil usulda bersa mos keladi: bir xil maydon, bir xil turdagi, masalan sana uchun sana. Monica avval bir xil boʻlimdan qaraydi, keyin shablonning boshqa joyidan.
 
-Rachelâning **Oddiy kontakt** da yozilgan tugʻilgan kuni, **Hamkasb** da tugʻilgan kun maydoni boʻlsa, oʻsha maydonda chiqadi. Uning eslatmasi tegmasdan ishlashda davom etadi.
+Rachel’ning **Oddiy kontakt** da yozilgan tugʻilgan kuni, **Hamkasb** da tugʻilgan kun maydoni boʻlsa, oʻsha maydonda chiqadi. Uning eslatmasi tegmasdan ishlashda davom etadi.
 
 ### Yangi shablonda joyi yoʻq javoblar
 

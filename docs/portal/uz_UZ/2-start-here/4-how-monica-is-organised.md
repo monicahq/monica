@@ -1,7 +1,7 @@
 ---
 id: concepts.model
 title: Monica qanday tartiblangan
-description: Hisoblar, seyflar, kontaktlar, profillar va shablonlar bir-biriga qanday mos kelishini va Monicaâda nima nimaga tegishli ekanini tushuning.
+description: Hisoblar, seyflar, kontaktlar, profillar va shablonlar bir-biriga qanday mos kelishini va Monica’da nima nimaga tegishli ekanini tushuning.
 slug: monica-qanday-tartiblangan
 section: shu-yerdan-boshlang
 last_updated: 2026-09-29
@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Yozgan hamma narsangiz qayerda turadi va nima nimaga tegishli.
 
-Monicaâdan foydalanish uchun bu sahifa shart emas. Narsalar nega shunday joylashganini bilmoqchi boʻlsangiz yoki ikkinchi seyfni sozlashdan oldin oʻqing.
+Monica’dan foydalanish uchun bu sahifa shart emas. Narsalar nega shunday joylashganini bilmoqchi boʻlsangiz yoki ikkinchi seyfni sozlashdan oldin oʻqing.
 
 ## Umumiy manzara
 
@@ -27,11 +27,11 @@ Quyidagi boʻlimlar ularning har birini navbat bilan koʻrib chiqadi.
 
 ## Hisobingiz faqat sizniki
 
-Hisobda aynan bitta odam boʻladi. Aʼzolar, taklifnomalar va rollar yoʻq: hisobingizga boshqa hech kim kirmaydi va seyflaringizni boshqa hech kim koʻrmaydi. Agar boshqa kishi Monicaâdan foydalanmoqchi boʻlsa, u oʻz hisobini yaratadi.
+Hisobda aynan bitta odam boʻladi. Aʼzolar, taklifnomalar va rollar yoʻq: hisobingizga boshqa hech kim kirmaydi va seyflaringizni boshqa hech kim koʻrmaydi. Agar boshqa kishi Monica’dan foydalanmoqchi boʻlsa, u oʻz hisobini yaratadi.
 
 Monica atrofingizdagi odamlarga *sizning* qarashingiz yozuvidir. Rachel Green hisobingizda bor, chunki siz uni yozib qoʻygansiz. Unga aytilmaydi va yozganingizga kirish huquqi yoʻq.
 
-Siz foydalanayotgan Monicaâni yuritayotgan kishiga ham shu narsa tegishli. Nusxaning administratori bor, u nusxaning oʻzini boshqaradi: hisoblarini, xotirasini va sozlamalarini. Administrator ekranlari seyflaringiz ichida nima borligini hech qachon koʻrsatmaydi.
+Siz foydalanayotgan Monica’ni yuritayotgan kishiga ham shu narsa tegishli. Nusxaning administratori bor, u nusxaning oʻzini boshqaradi: hisoblarini, xotirasini va sozlamalarini. Administrator ekranlari seyflaringiz ichida nima borligini hech qachon koʻrsatmaydi.
 
 ## Seyflar boʻlmalardir
 
@@ -39,7 +39,7 @@ Seyf hayotingizning bir qismidagi odamlarni guruhlaydi. Doʻstlaringiz va oilang
 
 Seyf tashkil etish usuli, qulf emas. U hech kimni toʻsmaydi, chunki hisobingizda boshqa hech kim yoʻq. Hayotingizning ikki qismini ekranda alohida saqlamoqchi boʻlganingizda ikkinchi seyfdan foydalaning: har bir seyfning oʻz odamlar roʻyxati, oʻz eslatmalari va oʻz sozlamalari bor.
 
-Har bir kontakt aynan bitta seyfda turadi. Monicaâda kontaktni bir seyfdan boshqasiga koʻchirishning yoʻli hali yoʻq, shuning uchun kimnidir qoʻshishdan oldin seyfni tanlang.
+Har bir kontakt aynan bitta seyfda turadi. Monica’da kontaktni bir seyfdan boshqasiga koʻchirishning yoʻli hali yoʻq, shuning uchun kimnidir qoʻshishdan oldin seyfni tanlang.
 
 ## Kontaktlar va profillar
 
@@ -47,7 +47,7 @@ Har bir kontakt aynan bitta seyfda turadi. Monicaâda kontaktni bir seyfdan 
 
 **Profil** odam boʻlmagan narsaning yozuvidir, masalan uy hayvoni. Monica siz uchun bitta profil turini tayyorlaydi, **Hayvonlar**, boshqa turlarni ham yaratishingiz mumkin, masalan eslab qolmoqchi boʻlgan kompaniyalar yoki joylar uchun.
 
-Farq munosabatlar uchun muhim. Ross Rachelâning **doʻsti** boʻla oladi, chunki ikkalasi odam. Munosabatlar faqat kontaktlarni bogʻlaydi, shuning uchun profil kontaktning **Munosabatlar** yorligʻida hech qachon chiqmaydi.
+Farq munosabatlar uchun muhim. Ross Rachel’ning **doʻsti** boʻla oladi, chunki ikkalasi odam. Munosabatlar faqat kontaktlarni bogʻlaydi, shuning uchun profil kontaktning **Munosabatlar** yorligʻida hech qachon chiqmaydi.
 
 ## Shablonlar har bir sahifani shakllantiradi
 
@@ -59,13 +59,13 @@ Shablonni oʻzgartirishingiz yoki sizga muhim narsani saqlash uchun oʻzingiznik
 
 ## Nima oʻzgarmaydi va nimani oʻzgartira olasiz
 
-Monicaâdagi baʼzi tushunchalar qatʼiy, chunki mahsulotning qolgan qismi ularga tayanadi: hisob, seyf, kontakt, munosabat, faoliyat va eslatma. Masalan, kontaktning nomi har doim odatiy qismlardan iborat boʻladi.
+Monica’dagi baʼzi tushunchalar qatʼiy, chunki mahsulotning qolgan qismi ularga tayanadi: hisob, seyf, kontakt, munosabat, faoliyat va eslatma. Masalan, kontaktning nomi har doim odatiy qismlardan iborat boʻladi.
 
 Qolgan hamma narsani shablonlar orqali oʻzingiz shakllantirasiz. Tugʻilgan kun yoki jins oʻrnatilgan emas: ular **Oddiy kontakt** taqdim etadigan oddiy maydonlar, ularni olib tashlashingiz yoki oʻzingizning maydonlaringizni qoʻshishingiz mumkin.
 
 ## Sizni ifodalovchi kontakt
 
-Monicaâda sizni ifodalovchi kontakt tushunchasi bor, u Men kontakti deb ataladi. Uni hali hech bir ekran yaratmaydi, shuning uchun hozir seyfingizda uni koʻrmaysiz.
+Monica’da sizni ifodalovchi kontakt tushunchasi bor, u Men kontakti deb ataladi. Uni hali hech bir ekran yaratmaydi, shuning uchun hozir seyfingizda uni koʻrmaysiz.
 
 ## Keyingi qadamlar
 

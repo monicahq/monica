@@ -65,7 +65,7 @@ Sahifani Rachel koʻradigan koʻrinishda koʻrish uchun **Uni tashrifchi sifatid
 
 Har bir havola oʻz tashriflari roʻyxatini saqlaydi: sana, vaqt va taxminan qayerdan kelgani bilan. Notoʻgʻri parollar ham u yerda koʻrinadi. Havola ortida hisob boʻlmagani uchun tashrifchi haqida boshqa hech narsa yozilmaydi.
 
-Monica har bir tashrifni saqlaydi. Monicaângizni boshqaradigan kishi bir necha kundan eski tashriflarni olib tashlashni tanlashi mumkin. Shunda roʻyxat tashriflar qancha saqlanishini aytadi, havola necha marta ochilgani esa saqlanib qoladi.
+Monica har bir tashrifni saqlaydi. Monica’ngizni boshqaradigan kishi bir necha kundan eski tashriflarni olib tashlashni tanlashi mumkin. Shunda roʻyxat tashriflar qancha saqlanishini aytadi, havola necha marta ochilgani esa saqlanib qoladi.
 
 ## Havola nimani koʻrsatishini oʻzgartiring
 

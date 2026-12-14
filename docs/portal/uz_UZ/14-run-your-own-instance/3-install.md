@@ -1,13 +1,13 @@
 ---
 id: hosting.install
-title: Monicaâni oʻrnatish
+title: Monica’ni oʻrnatish
 description: Monica nusxasini nashr etilgan tasvirdan Docker Compose bilan yoki oʻzingiz boshqaradigan serverda manba kodidan oʻrnating, soʻng birinchi hisobni yarating.
 slug: monicani-ornatish
 section: oz-monica-nusxangizni-ishga-tushiring
 last_updated: 2026-12-13
 ---
 
-# Monicaâni oʻrnatish
+# Monica’ni oʻrnatish
 
 Bu sahifa sizni boʻsh serverdan kira oladigan nusxagacha olib boradi. U yerga yetishning uch yoʻlini koʻrsatadi: loyiha nashr etgan tasvirdan Docker Compose bilan, manba kodidan oʻzingiz sozlagan serverda yoki hosting provayderi orqali.
 
@@ -15,13 +15,13 @@ Bu sahifa sizni boʻsh serverdan kira oladigan nusxagacha olib boradi. U yerga y
 
 ## Oʻrnatish yoʻlini tanlang
 
-Bularning hammasi bir xil Monicaâni beradi. Ular sizga nimani kuzatish kerakligi bilan farq qiladi.
+Bularning hammasi bir xil Monica’ni beradi. Ular sizga nimani kuzatish kerakligi bilan farq qiladi.
 
-- **Docker Compose.** Tasvirda PHP, veb-server va Monicaâning oʻzi bor. Ikki fayl yozasiz va toʻrtta konteynerni ishga tushirasiz. Serveringizda Docker allaqachon ishlayotgan boʻlsa yoki PHPni oʻzingiz oʻrnatishni xohlamasangiz, shuni tanlang.
+- **Docker Compose.** Tasvirda PHP, veb-server va Monica’ning oʻzi bor. Ikki fayl yozasiz va toʻrtta konteynerni ishga tushirasiz. Serveringizda Docker allaqachon ishlayotgan boʻlsa yoki PHPni oʻzingiz oʻrnatishni xohlamasangiz, shuni tanlang.
 - **Manba kodidan.** PHP, veb-server va maʼlumotlar bazasini oʻrnatasiz, soʻng kodni olib, uni qurasiz. Serverda PHP ilovalarini allaqachon ishlatsangiz va Monica ularning yonida tursin desangiz, shuni tanlang.
-- **Hosting provayderidan.** Ayrim provayderlar Monicaâning tayyor joylashtirilishini taklif qiladi. Fayllarni oʻzingiz yozmaysiz, lekin bu sozlamani Monica jamoasi emas, provayder qoʻllab-quvvatlaydi. Bunday variantni taklif qiladigan provayderlar:
+- **Hosting provayderidan.** Ayrim provayderlar Monica’ning tayyor joylashtirilishini taklif qiladi. Fayllarni oʻzingiz yozmaysiz, lekin bu sozlamani Monica jamoasi emas, provayder qoʻllab-quvvatlaydi. Bunday variantni taklif qiladigan provayderlar:
   - [Weeny Cloud](https://weeny.cloud/deploy/monica) Docker Compose versiyasini maʼlumotlar bazasi, navbat ishchisi va rejalashtiruvchisi bilan ishga tushiradi va sizga shaxsiy HTTPS manzilini beradi.
-  - [Pethost](https://pethost.dev/templates/monica/) Monicaâni PostgreSQL, navbat ishchisi va rejalashtiruvchi bilan ishga tushiradi. U nusxa ishga tushishidan oldin administrator hisobingizni yaratadi va ommaviy roʻyxatdan oʻtishni yopiq saqlaydi.
+  - [Pethost](https://pethost.dev/templates/monica/) Monica’ni PostgreSQL, navbat ishchisi va rejalashtiruvchi bilan ishga tushiradi. U nusxa ishga tushishidan oldin administrator hisobingizni yaratadi va ommaviy roʻyxatdan oʻtishni yopiq saqlaydi.
 
 ## Boshlashdan oldin
 
@@ -41,7 +41,7 @@ Kalit nusxasini serverdan tashqarida saqlang. Uni yoʻqotsangiz, Monica shifrlag
 
 ## Docker Compose bilan oʻrnatish
 
-Serverda Compose plagini bilan Docker kerak. Loyiha tasvirini GitHub konteyner reyestrida `ghcr.io/monicahq/monica` sifatida nashr etadi. Bu sahifa `main-apache` yorligʻidan foydalanadi, unda Monicaâning joriy versiyasi Apache veb-serveri bilan bor.
+Serverda Compose plagini bilan Docker kerak. Loyiha tasvirini GitHub konteyner reyestrida `ghcr.io/monicahq/monica` sifatida nashr etadi. Bu sahifa `main-apache` yorligʻidan foydalanadi, unda Monica’ning joriy versiyasi Apache veb-serveri bilan bor.
 
 Nusxa toʻrtta konteynerdan iborat, hammasi bitta faylda tasvirlangan:
 
@@ -175,12 +175,12 @@ monica.example.com {
 :::
 ::::
 
-`https://monica.example.com` ni oching. Monicaâning kirish ekranini koʻrishingiz kerak.
+`https://monica.example.com` ni oching. Monica’ning kirish ekranini koʻrishingiz kerak.
 
 ### Ikki fayl nimani hal qiladi
 
 - **`MONICA_SELF_HOSTED=true`** seyflar, kontaktlar va xotira boʻyicha chegaralarni olib tashlaydi. Usiz monicahq.com dagi bepul tarif chegaralari har bir hisobga qoʻllanadi.
-- **`APP_TRUSTED_PROXIES=*`** Monicaâga teskari proksi har bir soʻrov haqida aytganiga ishonishni buyuradi. Bu yerda xavfsiz, chunki port faqat serverning oʻzi uchun ochiq, shuning uchun konteynerga faqat sizning proksingiz yetib bora oladi. Portni kengroq ochsangiz, oʻrniga proksingiz manzilini bering.
+- **`APP_TRUSTED_PROXIES=*`** Monica’ga teskari proksi har bir soʻrov haqida aytganiga ishonishni buyuradi. Bu yerda xavfsiz, chunki port faqat serverning oʻzi uchun ochiq, shuning uchun konteynerga faqat sizning proksingiz yetib bora oladi. Portni kengroq ochsangiz, oʻrniga proksingiz manzilini bering.
 - **`QUEUE_CONNECTION=database`** fondagi ishni `queue` konteyneriga topshiradi. Tasvirning oʻzi bu ishni odamlar ekranda kutib turganda bajargan boʻlardi.
 - **`storage` volyumi** odamlar biriktirgan fayllarni va Monica oʻzi uchun yaratadigan kalitlarni saqlaydi. `database` volyumi qolgan hamma narsani saqlaydi. Ikkalasidan birini olib tashlash maʼlumotlarni yoʻq qiladi.
 
@@ -190,7 +190,7 @@ monica.example.com {
 
 `.env` dagi sozlamani oʻzgartirganingizda `docker compose up -d` ni yana ishga tushiring. Compose konteynerlarni yangi qiymatlar bilan qayta yaratadi.
 
-Monicaâning buyrugʻini, masalan administrator tayinlaydigan buyruqni ishga tushirish uchun uni `app` konteynerida ishga tushiring:
+Monica’ning buyrugʻini, masalan administrator tayinlaydigan buyruqni ishga tushirish uchun uni `app` konteynerida ishga tushiring:
 
 ```
 docker compose exec app php artisan monica:list-flags
@@ -202,7 +202,7 @@ docker compose exec app php artisan monica:list-flags
 
 | Dastur | Versiya | Nima uchun kerak |
 | --- | --- | --- |
-| PHP | 8.4 yoki undan keyingisi, PHP-FPM bilan | Monicaâni ishga tushiradi |
+| PHP | 8.4 yoki undan keyingisi, PHP-FPM bilan | Monica’ni ishga tushiradi |
 | Composer | 2 | PHP paketlarini oʻrnatadi |
 | Bun | `package.json` dagi `packageManager` ostida nomlangan versiya | Uslublar va skriptlarni bir marta quradi |
 | Git | Har qanday yaqinda chiqqan versiya | Kodni oladi |
@@ -211,7 +211,7 @@ docker compose exec app php artisan monica:list-flags
 
 PHPga kengaytmalar ham kerak, ular orasida `bcmath`, `curl`, `intl`, `mbstring` va `sodium` bor. Bu roʻyxatni qoʻlda tekshirish shart emas: quyidagi qadamlardagi buyruq yetishmayotganlarini nomlaydi. Composer yana uchtasini tekshirmaydi, ular nashr etilgan tasvirda bor, shuning uchun ularni ham oʻrnating: `gd`, `zip` va maʼlumotlar bazangizning PDO drayveri (`pdo_sqlite`, `pdo_mysql` yoki `pdo_pgsql`). `php -m` PHPingizda nima borligini koʻrsatadi.
 
-Qadamlar Monicaâni `/var/www/monica` ga oʻrnatadi va veb-server `www-data` foydalanuvchisi sifatida ishlaydi deb faraz qiladi. Ikkalasini ham serveringizga moslang.
+Qadamlar Monica’ni `/var/www/monica` ga oʻrnatadi va veb-server `www-data` foydalanuvchisi sifatida ishlaydi deb faraz qiladi. Ikkalasini ham serveringizga moslang.
 
 ::::steps
 :::step title="Kodni oling"
@@ -292,7 +292,7 @@ Bundan keyin har bir `php artisan` buyrugʻini shu foydalanuvchi sifatida, oldig
 Monica konfiguratsiyasini kompilyatsiya qiladi. `.env` ni har tahrirlaganingizda `sudo -u www-data php artisan monica:setup --build --force` ni yana ishga tushiring, soʻng navbat ishchisini qayta ishga tushiring.
 :::
 
-### Veb-serverni Monicaâga yoʻnaltiring
+### Veb-serverni Monica’ga yoʻnaltiring
 
 Veb-server `public` papkasini va boshqa hech qaysisini xizmat qilishi, fayl boʻlmagan har bir soʻrovni `index.php` ga yuborishi kerak. PHP-FPM bilan nginx uchun sayt shunday koʻrinadi:
 
@@ -358,7 +358,7 @@ systemctl enable --now monica-queue
 * * * * * cd /var/www/monica && php artisan schedule:run >> /dev/null 2>&1
 ```
 
-`https://monica.example.com` ni oching. Monicaâning kirish ekranini koʻrishingiz kerak.
+`https://monica.example.com` ni oching. Monica’ning kirish ekranini koʻrishingiz kerak.
 
 ## Oʻrnatishdan keyin
 
@@ -388,7 +388,7 @@ Manba kodidan oʻrnatilganda jurnal `storage/logs/laravel.log` fayli. `Confirm m
 :::
 ::::
 
-Bu standart qiymatlar Monicaâni oʻzingiz oʻrnatganingizda qoʻllanadi. Hosting provayderingiz ularni oʻzgartirgan boʻlishi mumkin.
+Bu standart qiymatlar Monica’ni oʻzingiz oʻrnatganingizda qoʻllanadi. Hosting provayderingiz ularni oʻzgartirgan boʻlishi mumkin.
 
 - **Unga yetib kelgan har kim roʻyxatdan oʻta oladi.** Roʻyxatdan oʻtish standart holatda ochiq. Administrator uni administrator maydonidan yopadi: @doc(admin.configuration) ga qarang.
 - **U elektron xat yubormaydi**, siz `MAIL_MAILER` va unga mos sozlamalarni belgilamaguningizcha. @doc(hosting.configuration) ning Elektron pochta qismi ularni sanab beradi.

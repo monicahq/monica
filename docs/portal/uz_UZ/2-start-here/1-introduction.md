@@ -9,7 +9,7 @@ last_updated: 2026-11-27
 
 # Shu yerdan boshlang
 
-Uchta sahifa sizni hech narsadan har kuni ishlatsa boʻladigan Monicaâgacha olib boradi. Birinchi marta ularni tartib bilan oʻqing.
+Uchta sahifa sizni hech narsadan har kuni ishlatsa boʻladigan Monica’gacha olib boradi. Birinchi marta ularni tartib bilan oʻqing.
 
 1. @doc(start.create-account). Roʻyxatdan oʻting, elektron pochta manzilingizni tasdiqlang va Monica siz uchun tayyorlagan seyfni oching.
 2. @doc(start.first-contact). Rachel Green’ni qoʻshing, uning tugʻilgan kunini va elektron pochta manzilini kiriting, uni Ross Geller bilan bogʻlang va uning tugʻilgan kun eslatmasi paydo boʻlishini koʻring.
@@ -19,4 +19,4 @@ Oxirida sizda hisob, yillik tugʻilgan kun eslatmali birinchi odam va Monica qan
 
 Hisobingiz allaqachon boʻlsa, @doc(start.first-contact) sahifasidan boshlang.
 
-Agar Monica Classic, yaʼni Monicaâning avvalgi versiyasidan foydalangan boʻlsangiz, @doc(import.monica-classic) u yerda yozgan odamlaringizni bunga koʻchiradi.
+Agar Monica Classic, yaʼni Monica’ning avvalgi versiyasidan foydalangan boʻlsangiz, @doc(import.monica-classic) u yerda yozgan odamlaringizni bunga koʻchiradi.

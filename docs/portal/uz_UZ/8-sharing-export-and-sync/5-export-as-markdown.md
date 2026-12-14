@@ -54,4 +54,4 @@ Har bir eksport, yuklab olingan, nusxalangan yoki olingan boʻlsin, hisobingiz j
 ## Keyingi qadamlar
 
 - Uni manzillar kitobiga qoʻyish uchun buning oʻrniga @doc(export.vcard, "kontaktni vCard sifatida eksport qiling").
-- Yordamchi seyflaringizni bevosita oʻqisin uchun @doc(integrations.overview, "Monicaâni boshqa vositalarga ulang").
+- Yordamchi seyflaringizni bevosita oʻqisin uchun @doc(integrations.overview, "Monica’ni boshqa vositalarga ulang").

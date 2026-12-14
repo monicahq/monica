@@ -15,7 +15,7 @@ Bayroq hali yaratilayotgan imkoniyatni siz yoqmaguningizcha koʻzdan uzoqda saql
 
 ## Bayroq nima
 
-Monicaâning ayrim qismlari tugallanmasdan chiqadi. Ularning har biri bayroq ortida turadi va bayroq administrator yoqmaguncha oʻchiq. Imkoniyatni avval oʻz hisobingizda sinab koʻrishingiz, unga ishonch hosil qilgach hammaga berishingiz mumkin.
+Monica’ning ayrim qismlari tugallanmasdan chiqadi. Ularning har biri bayroq ortida turadi va bayroq administrator yoqmaguncha oʻchiq. Imkoniyatni avval oʻz hisobingizda sinab koʻrishingiz, unga ishonch hosil qilgach hammaga berishingiz mumkin.
 
 :::note
 Yangi nusxada `mcp-server` dan boshqa har bir bayroq har bir hisob uchun oʻchiq. Boshqalarning ortidagi imkoniyatlar siz ularni yoqmaguningizcha nusxangizdagi hamma uchun yoʻq.
@@ -23,7 +23,7 @@ Yangi nusxada `mcp-server` dan boshqa har bir bayroq har bir hisob uchun oʻchiq
 
 Bayroq faqat tayyorlik haqida, boshqa hech narsa haqida emas. U hech qachon tarifga bogʻliq emas va oʻzi joylashtirilgan nusxada boshqa joydagi kabi ishlaydi.
 
-Bayroqlar vaqtinchalik. Imkoniyat tugagach, Monicaâning yangi versiyasi uni hammaga beradi va uning bayrogʻi yoʻqoladi. Shuning uchun roʻyxat versiyadan versiyaga oʻzgaradi va boʻsh boʻlishi mumkin. Yozilayotgan paytda unda `groups`, `carddav` va `vcard-export` kabi nomlar bor. Ularni faqat misol deb oling.
+Bayroqlar vaqtinchalik. Imkoniyat tugagach, Monica’ning yangi versiyasi uni hammaga beradi va uning bayrogʻi yoʻqoladi. Shuning uchun roʻyxat versiyadan versiyaga oʻzgaradi va boʻsh boʻlishi mumkin. Yozilayotgan paytda unda `groups`, `carddav` va `vcard-export` kabi nomlar bor. Ularni faqat misol deb oling.
 
 ## Bayroq oʻchiq boʻlganda odamlar nimani koʻradi
 

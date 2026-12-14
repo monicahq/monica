@@ -11,7 +11,7 @@ last_updated: 2026-12-07
 
 Faoliyat bu muayyan sanada, koʻpincha boshqa odamlar bilan sodir boʻlgan voqea: toʻy, koʻchish, yangi ish, sayohat. Uni bir marta yozasiz va u ishtirok etgan har bir kishining xronologiyasida koʻrinadi.
 
-Aytaylik, Monica va Chandler 2001-yil 17-mayda Manxettendagi bazm zalida, barcha doʻstlari ishtirokida turmush qurishdi. Toʻyni Chandlerâning sahifasidan qoʻshasiz, mehmonlarni roʻyxatga olasiz va u ularning har birining sahifasida koʻrinadi. Bu qanday ishlashi @doc(life-events.timeline) sahifasida tushuntirilgan.
+Aytaylik, Monica va Chandler 2001-yil 17-mayda Manxettendagi bazm zalida, barcha doʻstlari ishtirokida turmush qurishdi. Toʻyni Chandler’ning sahifasidan qoʻshasiz, mehmonlarni roʻyxatga olasiz va u ularning har birining sahifasida koʻrinadi. Bu qanday ishlashi @doc(life-events.timeline) sahifasida tushuntirilgan.
 
 ## Faoliyat qoʻshish
 
@@ -19,7 +19,7 @@ Faoliyat qoʻshish ikki qadamdan iborat: nima boʻlganini tanlash, soʻng tafsil
 
 ::::steps
 :::step title="Panelni oching"
-Chandlerâning sahifasida, **Umumiy koʻrinish** yorligʻida, **Xronologiya** ustidagi **Faoliyat qoʻshish** ni tanlang.
+Chandler’ning sahifasida, **Umumiy koʻrinish** yorligʻida, **Xronologiya** ustidagi **Faoliyat qoʻshish** ni tanlang.
 :::
 
 :::step title="Nima boʻlganini tanlang"
@@ -47,7 +47,7 @@ Oʻz sahifangizda **Men ham boʻlganman** yoqilgan va uni oʻchirib boʻlmaydi, 
 :::step title="Saqlamoqchi boʻlgan tafsilotlarni qoʻshing"
 **Tafsilot qoʻshish** ostida nimani saqlamoqchi ekaningizni tanlang: xronologiya koʻrsatadigan sarlavha **Xulosa**, **Tavsif**, **Joy**, **Davomiylik** va turning maydonlari, masalan nikoh uchun **Marosim turi**. Har biri oʻz qatorida ochiladi, qator oxiridagi xoch esa uni olib tashlaydi. **Davomiylik** daqiqalarda yoki soatlarda raqam qabul qiladi. Bir necha variant taklif qiladigan maydon ularni yonma-yon koʻrsatadi: bittasini tanlang, tozalash uchun yana bosing. Bu yerdagi hamma narsa ixtiyoriy.
 
-::screenshot{label="Monica va Chandlerâning toʻyi uchun faoliyat paneli: Nikoh turi, sana, Kimlar bor edi ostidagi mehmonlar hamda Xulosa, Tavsif va Joy tafsilotlari" src="1-contacts.lifeEvents.edit.webp"}
+::screenshot{label="Monica va Chandler’ning toʻyi uchun faoliyat paneli: Nikoh turi, sana, Kimlar bor edi ostidagi mehmonlar hamda Xulosa, Tavsif va Joy tafsilotlari" src="1-contacts.lifeEvents.edit.webp"}
 :::
 
 :::step title="Xronologiyaga qoʻshing"

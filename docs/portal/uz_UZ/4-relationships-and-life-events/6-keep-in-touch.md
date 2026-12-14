@@ -13,7 +13,7 @@ Kimdir bilan qanchalik tez-tez uchrashmoqchi ekaningizni tanlang, Monica esa qay
 
 ## Aloqada boʻlish nima qiladi
 
-Hayot band, oylar sezmasdan oʻtib ketishi mumkin. Aytaylik, Phoebe Buffay bilan taxminan oyda bir marta uchrashmoqchisiz. Buni Monicaâga bir marta aytasiz, shundan soʻng Monica sanani siz uchun kuzatib boradi. Uni oxirgi marta koʻrganingizdan bir oy oʻtganda, Phoebe qayta bogʻlanmoqchi boʻlishingiz mumkin boʻlgan odamlar orasida paydo boʻladi.
+Hayot band, oylar sezmasdan oʻtib ketishi mumkin. Aytaylik, Phoebe Buffay bilan taxminan oyda bir marta uchrashmoqchisiz. Buni Monica’ga bir marta aytasiz, shundan soʻng Monica sanani siz uchun kuzatib boradi. Uni oxirgi marta koʻrganingizdan bir oy oʻtganda, Phoebe qayta bogʻlanmoqchi boʻlishingiz mumkin boʻlgan odamlar orasida paydo boʻladi.
 
 Aloqada boʻlish bitta savolga javob beradi: **bu odam bilan qachon qayta bogʻlanishim kerak?** U **Oxirgi aloqa** ga tayanadi, u esa boshqa savolga javob beradi: **uni oxirgi marta qachon koʻrganman?** Monica Oxirgi aloqani siz yozgan @doc(life-events.record, "faoliyatlar") asosida hisoblaydi, shuning uchun Aloqada boʻlish sizdan hech narsani ikki marta yozishni soʻramaydi. Nima boʻlayotganini odatdagidek yozib borasiz, tavsiyalar esa shunga ergashadi.
 
@@ -33,7 +33,7 @@ Oyna **Oxirgi aloqa** qachon boʻlganini va **Keyingi tavsiya etilgan vaqt** ni 
 :::
 
 :::step title="Saqlang"
-**Aloqada boʻlishni boshlash** ni tanlang. Phoebeâning ismi yonidagi tugma endi qanchalik tez-tez ekanini, masalan **Har oy** ni aytadi.
+**Aloqada boʻlishni boshlash** ni tanlang. Phoebe’ning ismi yonidagi tugma endi qanchalik tez-tez ekanini, masalan **Har oy** ni aytadi.
 :::
 ::::
 
@@ -47,7 +47,7 @@ Davriylikni keyinroq oʻzgartirish uchun tugmani yana tanlang yoki tasmada **Tah
 
 ## Keyingi vaqt qanday hisoblanadi
 
-Monica davriyligingizni oxirgi aloqa kuniga qoʻshadi. Phoebeâni 3-martda oxirgi marta koʻrgansiz va har oy aloqada boʻlasiz, shuning uchun keyingi tavsiya etilgan vaqt 3-aprel.
+Monica davriyligingizni oxirgi aloqa kuniga qoʻshadi. Phoebe’ni 3-martda oxirgi marta koʻrgansiz va har oy aloqada boʻlasiz, shuning uchun keyingi tavsiya etilgan vaqt 3-aprel.
 
 Boshlaganingizdan beri hech qachon aloqada boʻlmagan boʻlsangiz, Monica buning oʻrniga Aloqada boʻlishni yoqqan kuningizdan hisoblaydi. Joey Tribbiani uchun uni bugun, har ikki haftada deb yoqsangiz, Joey ikki haftadan keyin tavsiya etiladi.
 
@@ -55,8 +55,8 @@ Bundan bir necha narsa kelib chiqadi:
 
 - **Faqat faoliyatlar uni siljitadi.** Oxirgi aloqa bu sanaladigan turdagi, siz ishtirok etgan eng soʻnggi faoliyat sanasi. Birini yozsangiz, keyingi vaqt oʻzi siljiydi. Qaysi turlar sanalishini @doc(customise.life-event-types, "Faoliyat turlari") tushuntiradi.
 - **Oylar taqvimga amal qiladi.** 31-yanvardan bir oy keyin fevralning oxirgi kuni boʻladi, hech qachon 3-mart emas.
-- **Oʻtkazib yuborilgan vaqtlar toʻplanmaydi.** Phoebeâni besh oydan beri koʻrmagan boʻlsangiz, u besh marta emas, bir marta tavsiya etiladi.
-- **Davriylikni oʻzgartirish oʻsha kundan qayta hisoblaydi.** Phoebeâni har oydan har uch oyga oʻzgartirsangiz, keyingi vaqt uni oxirgi marta koʻrganingizdan uch oy keyinga siljiydi.
+- **Oʻtkazib yuborilgan vaqtlar toʻplanmaydi.** Phoebe’ni besh oydan beri koʻrmagan boʻlsangiz, u besh marta emas, bir marta tavsiya etiladi.
+- **Davriylikni oʻzgartirish oʻsha kundan qayta hisoblaydi.** Phoebe’ni har oydan har uch oyga oʻzgartirsangiz, keyingi vaqt uni oxirgi marta koʻrganingizdan uch oy keyinga siljiydi.
 - **Kelajakdagi voqea oʻz kunida hisobga olinadi.** Kelasi juma uchun rejalashtirilgan kechki ovqat Oxirgi aloqani oʻsha juma kelganda siljitadi, undan oldin emas.
 
 ## Tavsiyani keyinga qoldirish

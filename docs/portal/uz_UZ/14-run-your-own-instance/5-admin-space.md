@@ -15,7 +15,7 @@ Administrator maydoni nusxaning butunini boshqaradigan joy: undagi hisoblar, oda
 
 ## Nusxa, seyflar emas
 
-Monicaâdagi har kimning oʻz hisobi bor va unda saqlagani faqat uniki. Administrator oʻz hisobidan tashqari yana bitta vakolatga ega: nusxani boshqarish. Bu Monicaâdagi yagona yuqori vakolat.
+Monica’dagi har kimning oʻz hisobi bor va unda saqlagani faqat uniki. Administrator oʻz hisobidan tashqari yana bitta vakolatga ega: nusxani boshqarish. Bu Monica’dagi yagona yuqori vakolat.
 
 Yuqori paneldagi **Administrator maydoni** tugmasi bilan kirasiz va **Administrator maydonidan chiqish** bilan oʻz hisobingizga qaytasiz. Ichkarida boʻlganingizda banner eslatib turadi: «Siz nusxaga qarayapsiz, oʻz hisobingizga emas. Bu yerda oʻzgartirgan hamma narsa nusxadagi har bir hisobga taalluqli.»
 

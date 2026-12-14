@@ -15,7 +15,7 @@ Bu qoʻllanma misol sifatida Rachel Green’dan foydalanadi. Xohlasangiz, oʻz h
 
 ## Nimani oʻrganasiz
 
-Monicaâdagi har bir odamning sahifasi bor, u yorliqlarga boʻlingan, har bir yorliqda **Shaxsiy maʻlumotlar** yoki **Kontakt maʻlumotlari** kabi boʻlimlar turadi. Boʻlimni biror narsani bilganingizda toʻldirasiz, bilmasangiz boʻsh qoldirasiz. Shu jarayonda yozgan sanangiz qanday eslatmaga aylanishini koʻrasiz.
+Monica’dagi har bir odamning sahifasi bor, u yorliqlarga boʻlingan, har bir yorliqda **Shaxsiy maʻlumotlar** yoki **Kontakt maʻlumotlari** kabi boʻlimlar turadi. Boʻlimni biror narsani bilganingizda toʻldirasiz, bilmasangiz boʻsh qoldirasiz. Shu jarayonda yozgan sanangiz qanday eslatmaga aylanishini koʻrasiz.
 
 ## Boshlashdan oldin
 
@@ -63,7 +63,7 @@ Rachel sahifasining tepasidan **Umumiy** yorligʻini tanlang. Unda **Shaxsiy ma�
 :::step title="Eslatma soʻrang"
 **Menga bu sanani eslatib turing** ni belgilang. **Takrorlanadi** ni **Har yili** da qoldiring. Vaqtni, vaqt mintaqasini va eslatma nima deyishini **Unda yoziladi** ichida ham tanlashingiz mumkin.
 
-::screenshot{label="Rachelâning Shaxsiy maʼlumotlar boʻlimi tahrirlash rejimida, tugʻilgan kuni va har yili takrorlanadigan Menga bu sanani eslatib turing belgilangan" src="2-contacts.sections.edit.webp"}
+::screenshot{label="Rachel’ning Shaxsiy maʼlumotlar boʻlimi tahrirlash rejimida, tugʻilgan kuni va har yili takrorlanadigan Menga bu sanani eslatib turing belgilangan" src="2-contacts.sections.edit.webp"}
 :::
 
 :::step title="Boʻlimni saqlang"
@@ -71,7 +71,7 @@ Rachel sahifasining tepasidan **Umumiy** yorligʻini tanlang. Unda **Shaxsiy ma�
 :::
 ::::
 
-**Natijani tekshiring.** **Shaxsiy maʻlumotlar** endi Rachelâning tugʻilgan kunini koʻrsatadi.
+**Natijani tekshiring.** **Shaxsiy maʻlumotlar** endi Rachel’ning tugʻilgan kunini koʻrsatadi.
 
 ## 3-qadam: Uning elektron pochta manzilini qoʻshing
 
@@ -105,11 +105,11 @@ Rachel yolgʻiz yashamaydi. Uni Ross bilan bogʻlash ularning bir-birini qanday 
 :::
 
 :::step title="Ikkinchi odamni nomlang"
-**Uning ismini bilaman** ni tanlang, soʻng **Ism** ga `Ross`, **Familiya** ga `Geller` ni yozing. Ross Monicaâda oldindan boʻlishi shart emas: bu shakl uni sizning oʻrningizga yozib qoʻyadi.
+**Uning ismini bilaman** ni tanlang, soʻng **Ism** ga `Ross`, **Familiya** ga `Geller` ni yozing. Ross Monica’da oldindan boʻlishi shart emas: bu shakl uni sizning oʻrningizga yozib qoʻyadi.
 :::
 
-:::step title="Rossâga oʻz sahifasini bering"
-**Bu odam uchun kontakt yaratish** ni belgilang, shunda Ross ham Rachel kabi odamlar roʻyxatingizda chiqadi. Belgilamasangiz, Rossâning sahifasi baribir boʻladi, lekin u shu roʻyxatdan va bepul tarif hisobidan tashqarida qoladi.
+:::step title="Ross’ga oʻz sahifasini bering"
+**Bu odam uchun kontakt yaratish** ni belgilang, shunda Ross ham Rachel kabi odamlar roʻyxatingizda chiqadi. Belgilamasangiz, Ross’ning sahifasi baribir boʻladi, lekin u shu roʻyxatdan va bepul tarif hisobidan tashqarida qoladi.
 :::
 
 :::step title="Munosabatni qoʻshing"
@@ -117,7 +117,7 @@ Rachel yolgʻiz yashamaydi. Uni Ross bilan bogʻlash ularning bir-birini qanday 
 :::
 ::::
 
-**Natijani tekshiring.** Monica **Munosabat yozib qoʻyildi** deydi va Rossâni Rachelâning **Munosabatlar** yorligʻida koʻrsatadi. Munosabatni Ross tomonidan qayta qoʻshish shart emas: u ikkala sahifadan bir vaqtda koʻrinadi.
+**Natijani tekshiring.** Monica **Munosabat yozib qoʻyildi** deydi va Ross’ni Rachel’ning **Munosabatlar** yorligʻida koʻrsatadi. Munosabatni Ross tomonidan qayta qoʻshish shart emas: u ikkala sahifadan bir vaqtda koʻrinadi.
 
 ## 5-qadam: Eslatmani toping
 
@@ -127,7 +127,7 @@ Rachel yolgʻiz yashamaydi. Uni Ross bilan bogʻlash ularning bir-birini qanday 
 :::
 
 :::step title="Seyfga qarang"
-Seyfning yon panelida **Eslatmalar** ni tanlang. **Yaqinlashmoqda** yorligʻida Rachelâning tugʻilgan kuni Monica shu seyfda sizga eslatadigan hamma narsa orasida turadi.
+Seyfning yon panelida **Eslatmalar** ni tanlang. **Yaqinlashmoqda** yorligʻida Rachel’ning tugʻilgan kuni Monica shu seyfda sizga eslatadigan hamma narsa orasida turadi.
 
 ::screenshot{label="Seyfning Eslatmalar ekrani Yaqinlashmoqda yorligʻida, seyfning yon panelida Eslatmalar tanlangan" src="3-reminders.index.webp"}
 :::
@@ -141,7 +141,7 @@ Biror qadam koʻrganingizga mos kelmasa:
 
 - **Menga bu sanani eslatib turing katakchasi yoʻq.** U faqat sana maydonlarida, boʻlim tahrirlash rejimida turganda chiqadi. Avval **Shaxsiy maʻlumotlar** ichida **Tahrirlash** ni tanlang.
 - **Hech qanday eslatma koʻrinmayapti.** **Shaxsiy maʻlumotlar** ni yana oching va **Menga bu sanani eslatib turing** belgilanganini tekshiring. Boʻlimni katakcha belgilanmagan holda saqlash eslatmani olib tashlaydi, sanani esa qoldiradi.
-- **Ross odamlar roʻyxatingizda yoʻq.** **Bu odam uchun kontakt yaratish** belgilanmagan. Uning sahifasi baribir mavjud, Rachelâning **Munosabatlar** yorligʻi unga olib boradi.
+- **Ross odamlar roʻyxatingizda yoʻq.** **Bu odam uchun kontakt yaratish** belgilanmagan. Uning sahifasi baribir mavjud, Rachel’ning **Munosabatlar** yorligʻi unga olib boradi.
 
 ## Keyingi qadamlar
 

@@ -11,17 +11,17 @@ last_updated: 2026-11-26
 
 Ikki odam qanday bogʻlanganini yozib qoʻying, shunda ularning har bir sahifasi ikkinchisini koʻrsatadi.
 
-Aytaylik, Ross Emmaning ota-onasi ekanini qayd etmoqchisiz. Munosabatni istalgan sahifadan bir marta qoʻshasiz, Monica esa uni ikkala sahifada koʻrsatadi: Ross Emmaning **ota-onasi**, Emma esa Rossâning **farzandi** sifatida chiqadi.
+Aytaylik, Ross Emmaning ota-onasi ekanini qayd etmoqchisiz. Munosabatni istalgan sahifadan bir marta qoʻshasiz, Monica esa uni ikkala sahifada koʻrsatadi: Ross Emmaning **ota-onasi**, Emma esa Ross’ning **farzandi** sifatida chiqadi.
 
 ## Boshlashdan oldin
 
-Ikki odamdan kamida bittasi Monicaâda boʻlishi kerak. Ikkinchisi allaqachon shu yerda boʻlishi mumkin, yoki uni munosabat shaklining oʻzidan yozib qoʻyishingiz mumkin. Odamni qanday qoʻshish @doc(contacts.add) sahifasida tushuntirilgan.
+Ikki odamdan kamida bittasi Monica’da boʻlishi kerak. Ikkinchisi allaqachon shu yerda boʻlishi mumkin, yoki uni munosabat shaklining oʻzidan yozib qoʻyishingiz mumkin. Odamni qanday qoʻshish @doc(contacts.add) sahifasida tushuntirilgan.
 
 ## Munosabat qoʻshish
 
 ::::steps
 :::step title="Shaklni oching"
-Rossâning sahifasida **Munosabatlar** yorligʻini, soʻng **Munosabat qoʻshish** tugmasini tanlang. **Umumiy koʻrinish** yorligʻida **Yaqin oila** ichidagi **Qo’shish** ham xuddi shu shaklni ochadi.
+Ross’ning sahifasida **Munosabatlar** yorligʻini, soʻng **Munosabat qoʻshish** tugmasini tanlang. **Umumiy koʻrinish** yorligʻida **Yaqin oila** ichidagi **Qo’shish** ham xuddi shu shaklni ochadi.
 :::
 
 :::step title="Turni tanlang"
@@ -29,7 +29,7 @@ Rossâning sahifasida **Munosabatlar** yorligʻini, soʻng **Munosabat qoʻs
 :::
 
 :::step title="Kim qaysi rolda ekanini tekshiring"
-Shakl Rossâni birinchi rolga, **Ota-ona** ga qoʻyadi va ikkinchi rolni, **Farzand** ni kim egallashini soʻraydi. Agar aksincha boʻlsa, **Ikkala rolni almashtirish** ni tanlang. **Aka-uka yoki opa-singil** yoki **Doʻst** kabi ikki tomondan bir xil oʻqiladigan turlarda almashtiradigan narsa yoʻq.
+Shakl Ross’ni birinchi rolga, **Ota-ona** ga qoʻyadi va ikkinchi rolni, **Farzand** ni kim egallashini soʻraydi. Agar aksincha boʻlsa, **Ikkala rolni almashtirish** ni tanlang. **Aka-uka yoki opa-singil** yoki **Doʻst** kabi ikki tomondan bir xil oʻqiladigan turlarda almashtiradigan narsa yoʻq.
 
 ::screenshot{label="Ross Geller uchun Munosabat qoʻshish shakli: Ota-ona ↔ Farzand tanlangan, Ross ota-ona, Ikkala rolni almashtirish tugmasi va farzand kimligini aytishning uch yoʻli" src="1-contacts.relationships.new.webp"}
 :::
@@ -47,9 +47,9 @@ Monica **Munosabat yozib qoʻyildi.** deb xabar beradi va uni **Munosabatlar** y
 
 ## Ikkinchi odamni nomlashning uch yoʻli
 
-- **Allaqachon yozib qoʻyilgan odamni tanlang.** Seyfdan ism boʻyicha qidirib, odamni tanlang. Ikkinchi odam allaqachon Monicaâda boʻlsa, shuni ishlating.
+- **Allaqachon yozib qoʻyilgan odamni tanlang.** Seyfdan ism boʻyicha qidirib, odamni tanlang. Ikkinchi odam allaqachon Monica’da boʻlsa, shuni ishlating.
 - **Uning ismini bilaman.** Ismini, bilsangiz familiyasini ham yozing. Monica odamni sizning oʻrningizga yozib qoʻyadi.
-- **Uning ismini bilmayman.** Monica faqat rolni yozadi, boshqa hech narsani, masalan «ismi nomaʼlum ota-ona». Kimdir borligini bilib, kimligini bilmasangiz, masalan Chandlerâning buvisi boʻlsa, shuni ishlating.
+- **Uning ismini bilmayman.** Monica faqat rolni yozadi, boshqa hech narsani, masalan «ismi nomaʼlum ota-ona». Kimdir borligini bilib, kimligini bilmasangiz, masalan Chandler’ning buvisi boʻlsa, shuni ishlating.
 
 Oxirgi ikki variantda shakl **Bu odam uchun kontakt yaratish** ni ham taklif qiladi:
 

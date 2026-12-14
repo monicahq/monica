@@ -62,7 +62,7 @@ Nima qila olishingiz qiymatni biror narsa ishlatishiga bogʻliq. Har bir qiymat 
 
 Oʻz roʻyxatingizni yaratish uchun **Roʻyxat qoʻshish** ni tanlang, masalan kimdir bilan qanday tanishganingiz. Shablondagi maydon keyin tanlovlarini undan olishi mumkin, buni @doc(templates.change) koʻrsatadi.
 
-Oʻzingiz yaratgan roʻyxatning nomini oʻzgartirish yoki uni oʻchirish mumkin, oʻchirish uning qiymatlarini ham oʻchiradi. Birini oʻchirishdan oldin, shablonlaringizdagi hech bir maydon undan tanlamasligini tekshiring: Monica buni siz uchun tekshirmaydi. Hisobingiz bilan kelgan roʻyxatlarni oʻchirib boʻlmaydi, chunki Monicaâning oʻzi ulardan oʻqiydi.
+Oʻzingiz yaratgan roʻyxatning nomini oʻzgartirish yoki uni oʻchirish mumkin, oʻchirish uning qiymatlarini ham oʻchiradi. Birini oʻchirishdan oldin, shablonlaringizdagi hech bir maydon undan tanlamasligini tekshiring: Monica buni siz uchun tekshirmaydi. Hisobingiz bilan kelgan roʻyxatlarni oʻchirib boʻlmaydi, chunki Monica’ning oʻzi ulardan oʻqiydi.
 
 ## Keyingi qadamlar
 

@@ -74,7 +74,7 @@ Oʻzi joylashtirilgan nusxada bepul tarif chegaralari hech kimga qoʻllanmaydi, 
 
 ## Hisobni faolsizlantiring
 
-Faolsizlantirish hech narsani oʻchirmasdan kishining Monicaâdan foydalanishini toʻxtatadi. Kimnidir chetlatish kerak boʻlsa va uni qayta kiritishni xohlashingiz mumkin boʻlsa, undan foydalaning.
+Faolsizlantirish hech narsani oʻchirmasdan kishining Monica’dan foydalanishini toʻxtatadi. Kimnidir chetlatish kerak boʻlsa va uni qayta kiritishni xohlashingiz mumkin boʻlsa, undan foydalaning.
 
 :::warning
 Faolsizlantirish kishini darhol, har bir qurilmada va har bir kalit orqali chetlatadi. Hech narsa oʻchirilmaydi va uni istalgan vaqt bekor qilishingiz mumkin.
@@ -119,4 +119,4 @@ Hisob sahifasining pastida **Bu hisobni oʻchirish** ostida **Hisobni oʻchirish
 :::
 ::::
 
-Administrator jurnali hisob raqamini saqlaydi va kimniki boʻlgani haqida boshqa hech narsa saqlamaydi. Biror narsa xato ketsa, masalan obunani toʻxtatish uchun Stripeâga yetib boʻlmasa, hech narsa oʻchirilmaydi va dialog qayta urinib koʻrishni aytadi.
+Administrator jurnali hisob raqamini saqlaydi va kimniki boʻlgani haqida boshqa hech narsa saqlamaydi. Biror narsa xato ketsa, masalan obunani toʻxtatish uchun Stripe’ga yetib boʻlmasa, hech narsa oʻchirilmaydi va dialog qayta urinib koʻrishni aytadi.

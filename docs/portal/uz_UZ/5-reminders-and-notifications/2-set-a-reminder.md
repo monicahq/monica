@@ -1,7 +1,7 @@
 ---
 id: reminders.create
 title: Eslatma oʻrnatish
-description: Monicaâdan odam haqida siz tanlagan kun va vaqtda, bir marta yoki takrorlanadigan jadval boʻyicha xabar berishni soʻrang.
+description: Monica’dan odam haqida siz tanlagan kun va vaqtda, bir marta yoki takrorlanadigan jadval boʻyicha xabar berishni soʻrang.
 slug: eslatma-ornatish
 section: eslatmalar-va-bildirishnomalar
 last_updated: 2026-12-03
@@ -9,9 +9,9 @@ last_updated: 2026-12-03
 
 # Eslatma oʻrnatish
 
-Monicaâdan odamga oid biror narsa haqida siz tanlagan kuni, bir marta yoki qayta-qayta xabar berishni soʻrang.
+Monica’dan odamga oid biror narsa haqida siz tanlagan kuni, bir marta yoki qayta-qayta xabar berishni soʻrang.
 
-Aytaylik, Joeyâning kelasi hafta tinglovi bor va undan qanday oʻtganini soʻrashni unutmaslikni istaysiz. Joeyâning sahifasida eslatma qoʻshasiz, Monica esa sizga oʻsha kuni xabar beradi.
+Aytaylik, Joey’ning kelasi hafta tinglovi bor va undan qanday oʻtganini soʻrashni unutmaslikni istaysiz. Joey’ning sahifasida eslatma qoʻshasiz, Monica esa sizga oʻsha kuni xabar beradi.
 
 Bu yerda qoʻshgan eslatmangiz kontaktga tegishli. Monica sizga aynan oʻsha kuni, siz tanlagan vaqtda, yoqib qoʻygan har bir kanalda bir marta xabar beradi. U kundan oldin hech narsa yubormaydi.
 
@@ -25,13 +25,13 @@ Qolgan hamma narsa uchun quyidagi qadamlardan foydalaning.
 
 ::::steps
 :::step title="Shaklni oching"
-Joeyâning sahifasida **Umumiy koʻrinish** yorligʻini tanlang. **Eslatmalar** panelida **Qo’shish** ni tanlang. Panelda qisqa shakl ochiladi.
+Joey’ning sahifasida **Umumiy koʻrinish** yorligʻini tanlang. **Eslatmalar** panelida **Qo’shish** ni tanlang. Panelda qisqa shakl ochiladi.
 
-Toʻliq shakl uchun panel pastidagi **Joeyâning barcha eslatmalari** ni, soʻng **Eslatma qoʻshish** ni tanlang.
+Toʻliq shakl uchun panel pastidagi **Joey’ning barcha eslatmalari** ni, soʻng **Eslatma qoʻshish** ni tanlang.
 :::
 
 :::step title="Nima haqida ekanini ayting"
-**U nima deyishi kerakligi** maydoniga `Joeyâdan tinglov qanday oʻtganini soʻrang` deb yozing. Bu siz oladigan bildirishnomaning matni.
+**U nima deyishi kerakligi** maydoniga `Joey’dan tinglov qanday oʻtganini soʻrang` deb yozing. Bu siz oladigan bildirishnomaning matni.
 
 ::screenshot{label="Eslatma qoʻshish shakli: U nima deyishi kerakligi, Sana, Mahalliy vaqt, Qanchalik tez-tez va Vaqt mintaqasi" src="1-contacts.reminders.new.webp"}
 :::

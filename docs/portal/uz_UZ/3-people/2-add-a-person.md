@@ -59,7 +59,7 @@ Toʻliqsiz kontakt:
 - **Hamma** va **Saralanganlar** roʻyxatlarida chiqmaydi, faqat **Toʻliqsiz kontaktlar** ostida koʻrinadi;
 - monicahq.com dagi bepul tarif hisobiga kirmaydi.
 
-Koʻpgina toʻliqsiz kontaktlar Monicaâda hali yoʻq odamni bogʻlaganingizda va **Bu odam uchun kontakt yaratish** ni oʻchirib qoldirganingizda siz uchun yaratiladi. Toʻliqsiz kontakt sahifasi buni tepadagi tasmada aytadi. Uni keyinroq toʻliq kontakt qilish uchun oʻsha tasmadan **Toʻliq kontakt qilish** ni tanlang va tasdiqlang. Bepul tarifda buning uchun unda joy qolgan boʻlishi kerak.
+Koʻpgina toʻliqsiz kontaktlar Monica’da hali yoʻq odamni bogʻlaganingizda va **Bu odam uchun kontakt yaratish** ni oʻchirib qoldirganingizda siz uchun yaratiladi. Toʻliqsiz kontakt sahifasi buni tepadagi tasmada aytadi. Uni keyinroq toʻliq kontakt qilish uchun oʻsha tasmadan **Toʻliq kontakt qilish** ni tanlang va tasdiqlang. Bepul tarifda buning uchun unda joy qolgan boʻlishi kerak.
 
 Toʻliq kontaktni yana toʻliqsiz qilish ham mumkin. Qanday qilinishini @doc(contacts.edit) tushuntiradi.
 

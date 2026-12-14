@@ -17,7 +17,7 @@ Hisob bitta odamga tegishli. Unga boshqa hech kim kirmaydi va seyflaringizga hec
 
 ## Monica nusxangiz administratori nimani koʻradi
 
-Monicaâning har bir nusxasida, monicahq.com ham shunday, unga qaraydigan administratorlar bor: uning hisoblari, xotira va sozlamalari. Ularning ekranlari hisob nima ekanini koʻrsatadi, seyflar ichida nima borligini hech qachon:
+Monica’ning har bir nusxasida, monicahq.com ham shunday, unga qaraydigan administratorlar bor: uning hisoblari, xotira va sozlamalari. Ularning ekranlari hisob nima ekanini koʻrsatadi, seyflar ichida nima borligini hech qachon:
 
 - **Ular koʻradi:** ismingiz va elektron pochta manzilingiz, hisob qachon yaratilgani va oxirgi marta qachon kirilgani, qanday kirishingiz va ikki bosqichli tasdiqlash yoqilgani, nechta seyf va kontaktingiz borligi hamda qancha xotiradan foydalanayotganingiz.
 - **Ular oʻz ekranlari orqali hech qachon koʻrmaydi:** kontaktlaringizni, ular haqida yozganlaringizni, eslatmalaringizni yoki fayllaringizni.

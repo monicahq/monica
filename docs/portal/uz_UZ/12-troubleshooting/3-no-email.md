@@ -9,7 +9,7 @@ last_updated: 2026-09-29
 
 # Xatlar kelmayapti
 
-Monicaâdan kutgan xat kelmadi: kirish havolasi, parol havolasi, tasdiqlash yoki eslatma.
+Monica’dan kutgan xat kelmadi: kirish havolasi, parol havolasi, tasdiqlash yoki eslatma.
 
 ## Oʻz tomoningizda tekshiring
 
@@ -25,7 +25,7 @@ Kira olsangiz, sozlamalaringizni oching, **Jurnallar** ni tanlang va **Yuborilga
 - **Xat Yetkazildi deb roʻyxatda.** Pochta provayderingiz uni qabul qilgan. Spamga yana qarang yoki pochta provayderingizdan soʻrang.
 - **U Qaytib keldi deb roʻyxatda.** Uni yetkazib boʻlmadi. Profilingizdagi manzilni tekshiring.
 - **U Yoʻlda deb roʻyxatda.** Monica uni yubordi. Baʼzi nusxalar keyin nima boʻlganini hech qachon bilmaydi, shuning uchun yetib kelgan xat uchun ham shunday qolishi mumkin.
-- **U umuman roʻyxatda yoʻq.** U hech qachon yuborilmagan. Keyingi boʻlim Monicaângizni boshqaradigan kishi uchun.
+- **U umuman roʻyxatda yoʻq.** U hech qachon yuborilmagan. Keyingi boʻlim Monica’ngizni boshqaradigan kishi uchun.
 
 ## Nusxani boshqaradigan kishi uchun
 

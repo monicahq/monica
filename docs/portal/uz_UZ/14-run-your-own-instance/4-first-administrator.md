@@ -41,7 +41,7 @@ php artisan monica:make-administrator --email=monica.geller@centralperk.example
 :::
 
 :::step title="Administrator maydonini oching"
-Monicaâni brauzeringizda qayta yuklang. Yuqori panelda, **Hisob sozlamalari** yonida endi **Administrator maydoni** tugmasi turadi. Uni tanlang.
+Monica’ni brauzeringizda qayta yuklang. Yuqori panelda, **Hisob sozlamalari** yonida endi **Administrator maydoni** tugmasi turadi. Uni tanlang.
 :::
 ::::
 

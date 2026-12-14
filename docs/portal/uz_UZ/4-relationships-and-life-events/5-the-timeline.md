@@ -13,12 +13,12 @@ Nega bitta faoliyat bir nechta sahifada koʻrinadi, xronologiya nimani va qaysi 
 
 ## Bitta voqea, undagi har bir odamning koʻzi bilan
 
-Monica va Chandler turmush qurganda doʻstlari ham u yerda edi. Monicaâda toʻy bitta faoliyat, uning **Kimlar bor edi** ostida esa Monica, Chandler va har bir mehmon yozilgan. U har bir sahifaga nusxalanmaydi: har bir kishining xronologiyasi aynan bir xil voqeani oʻqiydi.
+Monica va Chandler turmush qurganda doʻstlari ham u yerda edi. Monica’da toʻy bitta faoliyat, uning **Kimlar bor edi** ostida esa Monica, Chandler va har bir mehmon yozilgan. U har bir sahifaga nusxalanmaydi: har bir kishining xronologiyasi aynan bir xil voqeani oʻqiydi.
 
 Bu ataylab shunday qilingan. Fakt bir marta yozilsa, u ham sodir boʻlgan kunni, ham unda qatnashgan odamlarning yozuvlarini toʻldirishi kerak, bir narsani ikki marta kiritishingiz esa hech qachon shart boʻlmasligi kerak, deb hisoblaymiz. Shunday qilib:
 
 - Toʻyni undagi odamlarning istalgan sahifasidan bir marta qoʻshasiz.
-- Chandlerâning sahifasidan kiritgan oʻzgarishingiz Rachelâning sahifasida ham koʻrinadi.
+- Chandler’ning sahifasidan kiritgan oʻzgarishingiz Rachel’ning sahifasida ham koʻrinadi.
 - Uni bitta sahifadan oʻchirish har bir sahifadan olib tashlaydi.
 
 Yozuv yana kimlar boʻlganini aytadi. **Monica, Ross, Rachel bilan** boshqa odamlarni sanab oʻtadi. Har bir ism shu odamning sahifasiga olib boradi, odamlar roʻyxatingizda oʻrni yoʻq toʻliqsiz kontakt bundan mustasno. **Men ham boʻlganman** yoqilgan boʻlgani uchun ishtirok etgan boʻlsangiz, siz oxirida turasiz: **Monica, Ross, Rachel va siz bilan**. Faqat eshitgan faoliyatingizda siz koʻrsatilmaysiz. Guruh xronologiyasi sizni nomlamaydi.
@@ -39,7 +39,7 @@ Chapda davrlarning qisqa roʻyxati turadi: avval bugundan boshlab rejalashtirilg
 
 Roʻyxat ustidagi ikki tanlov uni toraytiradi. **Istalgan kishi bilan** ism yozib, faqat shu odam ishtirok etgan faoliyatlarni qoldirishga imkon beradi. **Barcha faoliyat turlari** faqat bitta turni, masalan toʻyni qoldiradi. Har bir davr yonidagi sonlar bu tanlovlarga ergashadi, shuning uchun qaysi yillarda nimadir borligini darhol koʻrasiz. **Filtrlarni tozalash** ikkalasini ham joyiga qaytaradi.
 
-Har bir yozuv sarlavhasini, sanasini va kimlar boʻlganini koʻrsatadi. Qolganini oʻqish uchun yozuvdagi **Batafsil** ni tanlang. Uning ostida siz yozgan hamma narsa bilan panel ochiladi: tur va uning turkumi, tavsif, vaqt va qancha davom etgani, joy, tegishli boʻlgan guruh, turining siz toʻldirgan har bir maydoni, unga biriktirilgan fayllar va ishtirok etgan har bir odam, uning roli va u siz bilan qanday bogʻlanganligi. Monica bu tafsilotlarni faqat siz soʻraganingizda oʻqiydi, shuning uchun yuzlab faoliyati bor seyf ham xuddi shunday tez ochiladi. Panelni yigʻish uchun **Batafsilni yashirish** yoki **Yopish** ni tanlang. Masalan, Monica va Chandlerâning toʻyi Manxettendagi bazm zalida boʻlib oʻtganini, Joey nikohni oʻtkazganini va yana kimlar boʻlganini oʻqish uchun toʻy yozuvidagi **Batafsil** ni tanlang.
+Har bir yozuv sarlavhasini, sanasini va kimlar boʻlganini koʻrsatadi. Qolganini oʻqish uchun yozuvdagi **Batafsil** ni tanlang. Uning ostida siz yozgan hamma narsa bilan panel ochiladi: tur va uning turkumi, tavsif, vaqt va qancha davom etgani, joy, tegishli boʻlgan guruh, turining siz toʻldirgan har bir maydoni, unga biriktirilgan fayllar va ishtirok etgan har bir odam, uning roli va u siz bilan qanday bogʻlanganligi. Monica bu tafsilotlarni faqat siz soʻraganingizda oʻqiydi, shuning uchun yuzlab faoliyati bor seyf ham xuddi shunday tez ochiladi. Panelni yigʻish uchun **Batafsilni yashirish** yoki **Yopish** ni tanlang. Masalan, Monica va Chandler’ning toʻyi Manxettendagi bazm zalida boʻlib oʻtganini, Joey nikohni oʻtkazganini va yana kimlar boʻlganini oʻqish uchun toʻy yozuvidagi **Batafsil** ni tanlang.
 
 Boshqaruv paneli faqat faoliyatlarni koʻrsatadi. Birini oʻzgartirish yoki oʻchirish uchun yozuvdagi **Tahrirlash** ni tanlang: u ishtirok etgan odamning sahifasini ochadi.
 
@@ -57,7 +57,7 @@ Ikki qisqa yorliq oʻz oʻzgarishlaringizni topishga yordam beradi: **Hozirgina 
 
 ## Faoliyatlar va munosabatlar
 
-Munosabat va faoliyat har xil narsani yozadi. Ross va Rachelâning turmush oʻrtoqlar ekani munosabat. Ularning belgilangan kuni birga koʻchib oʻtgani esa faoliyat. Munosabatni qoʻshish, oʻzgartirish yoki tugatish xronologiyaga hech narsa qoʻymaydi, shuning uchun uni esda saqlamoqchi boʻlsangiz, kunning oʻzini faoliyat sifatida yozing.
+Munosabat va faoliyat har xil narsani yozadi. Ross va Rachel’ning turmush oʻrtoqlar ekani munosabat. Ularning belgilangan kuni birga koʻchib oʻtgani esa faoliyat. Munosabatni qoʻshish, oʻzgartirish yoki tugatish xronologiyaga hech narsa qoʻymaydi, shuning uchun uni esda saqlamoqchi boʻlsangiz, kunning oʻzini faoliyat sifatida yozing.
 
 ## Keyingi qadamlar
 

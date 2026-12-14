@@ -29,7 +29,7 @@ Bildirishnomani tanlang. Monica uni oʻqilgan deb belgilaydi va sizni u nima haq
 
 ## Bildirishnomalar qancha saqlanadi
 
-Monica ilovadagi har bir bildirishnomani standart boʻyicha 12 oy saqlaydi, soʻng olib tashlaydi. Monicaângizni ishga tushirgan kishi bu muddatni oʻzgartirishi mumkin.
+Monica ilovadagi har bir bildirishnomani standart boʻyicha 12 oy saqlaydi, soʻng olib tashlaydi. Monica’ngizni ishga tushirgan kishi bu muddatni oʻzgartirishi mumkin.
 
 ## Keyingi qadamlar
 

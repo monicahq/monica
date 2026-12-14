@@ -86,12 +86,12 @@ Telegram ogohlantirishi faqat bot roʻyxatdan oʻtgan va yangilangan paytda koʻ
 
 ## Telegram boti paneli
 
-Odamlar Telegramâni bot bilan gaplashib ulaydi, Telegram esa ular aytganini nusxangiz manzilini bilgandan keyingina uzatadi. **Telegram boti** paneli Telegramâga shu manzilni aytadi.
+Odamlar Telegram’ni bot bilan gaplashib ulaydi, Telegram esa ular aytganini nusxangiz manzilini bilgandan keyingina uzatadi. **Telegram boti** paneli Telegram’ga shu manzilni aytadi.
 
 Panel bot roʻyxatdan oʻtganmi va qachondan beri ekanini hamda **Telegramga berilgan manzil** ni koʻrsatadi. Roʻyxatdan oʻtkazishdan keyin biror narsa oʻzgargan boʻlsa (nusxa manzili, bot tokeni yoki maxfiy qiymat), u roʻyxatdan oʻtkazish eskirganini aytadi va uni yana qilishni soʻraydi.
 
 :::note
-Telegramâga `laravel-notification-channels/telegram` paketi kerak, Docker tasvirida u yoʻq. Usiz uchta Telegram sozlamasi faqat oʻqish uchun va panel tugmalari hech narsa qilmaydi.
+Telegram’ga `laravel-notification-channels/telegram` paketi kerak, Docker tasvirida u yoʻq. Usiz uchta Telegram sozlamasi faqat oʻqish uchun va panel tugmalari hech narsa qilmaydi.
 :::
 
 1. **Chiquvchi xizmatlar** ostida botingiz tokenini saqlang.
@@ -104,7 +104,7 @@ Telegramâga `laravel-notification-channels/telegram` paketi kerak, Docker t
 
 ## Endi ishlatilmaydigan qiymatlar
 
-Monicaâning yangiroq versiyasi sozlamani olib tashlaganda, siz u uchun saqlagan qiymat saqlanib qoladi va uni endi hech narsa oʻqimaydi. Monica uni saqlaydi va **Endi ishlatilmaydi** ostida nomi bilan roʻyxatlaydi, shunda yangilash hech qachon qarorlaringizdan birini jimgina olib tashlamaydi.
+Monica’ning yangiroq versiyasi sozlamani olib tashlaganda, siz u uchun saqlagan qiymat saqlanib qoladi va uni endi hech narsa oʻqimaydi. Monica uni saqlaydi va **Endi ishlatilmaydi** ostida nomi bilan roʻyxatlaydi, shunda yangilash hech qachon qarorlaringizdan birini jimgina olib tashlamaydi.
 
 Ekranni tartibga solish uchun **Olib tashlash** ni, soʻng **Olib tashlash** ni tanlang va bu siz ekaningizni tasdiqlang. Bu nusxaning ishlashini oʻzgartirmaydi.
 

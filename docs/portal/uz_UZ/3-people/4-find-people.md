@@ -40,7 +40,7 @@ Seyfdagi odamlar haqidagi **Statistika** **Kimnidir qoʻshish** yonidagi menyuda
 
 Ustun sarlavhasini tanlasangiz, shu boʻyicha tartiblanadi: ular koʻrsatilgan boʻlsa, **Nom**, **Taxallus**, **Oxirgi suhbat** yoki **Qoʻshildi**. Tartibni teskari qilish uchun xuddi shu sarlavhani yana tanlang. Tartiblangan sarlavha oʻq bilan belgilanadi.
 
-**Nom** boʻyicha tartiblash Monicaâni oʻqiydigan tilingizga amal qiladi. Koʻp tillar odamlarni familiya boʻyicha tartiblaydi. Island, singal, tamil va vetnam tillari ularni berilgan ism boʻyicha tartiblaydi. Golland, nemis, fransuz, ispan va portugal tillari van Gogh yoki de la Cruz kabi familiyani van, de yoki la kabi kichik soʻz boʻlmagan birinchi soʻzi ostida joylashtiradi. Yapon tili kimnidir ismi hiragana yoki katakanada yozilgan boʻlsa, uning talaffuzi boʻyicha tartiblaydi. Tilni qanday oʻzgartirishni @doc(account.preferences) tushuntiradi.
+**Nom** boʻyicha tartiblash Monica’ni oʻqiydigan tilingizga amal qiladi. Koʻp tillar odamlarni familiya boʻyicha tartiblaydi. Island, singal, tamil va vetnam tillari ularni berilgan ism boʻyicha tartiblaydi. Golland, nemis, fransuz, ispan va portugal tillari van Gogh yoki de la Cruz kabi familiyani van, de yoki la kabi kichik soʻz boʻlmagan birinchi soʻzi ostida joylashtiradi. Yapon tili kimnidir ismi hiragana yoki katakanada yozilgan boʻlsa, uning talaffuzi boʻyicha tartiblaydi. Tilni qanday oʻzgartirishni @doc(account.preferences) tushuntiradi.
 
 Monica filtringiz va tartibingizni eslab qoladi va roʻyxatni keyingi safar ham shunday ochadi.
 

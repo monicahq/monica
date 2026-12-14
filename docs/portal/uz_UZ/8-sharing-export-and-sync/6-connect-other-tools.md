@@ -1,13 +1,13 @@
 ---
 id: integrations.overview
-title: Monicaâni boshqa vositalarga ulash
+title: Monica’ni boshqa vositalarga ulash
 description: Boshqa dasturlar yozuvlaringizga yetishi uchun telefon sinxronlash, API va AI yordamchi orasidan tanlang.
 slug: monicani-boshqa-vositalarga-ulash
 section: ulashish-eksport-va-sinxronlash
 last_updated: 2026-09-29
 ---
 
-# Monicaâni boshqa vositalarga ulash
+# Monica’ni boshqa vositalarga ulash
 
 Monica boshqa dasturlarga yozganlaringizga yetishning uch usulini taklif qiladi. Ular kim foydalanishi va nima qila olishi bilan farq qiladi. Quyidagi qoʻllanmalarda tafsilotlar bor, bu sahifa esa birini tanlashga yordam beradi.
 
@@ -15,7 +15,7 @@ Monica boshqa dasturlarga yozganlaringizga yetishning uch usulini taklif qiladi.
 
 Monica kontaktlaringizni allaqachon foydalanayotgan kontaktlar va taqvim ilovalarida koʻrish uchun foydalaning.
 
-- **Kontaktlar** ikki tomonga sinxronlanadi. Har bir seyf manzillar kitobi sifatida koʻrinadi. Telefonda qoʻshgan odamingiz Monicaâda paydo boʻladi, Monicaâdagi oʻzgarish esa telefoningizga yetadi.
+- **Kontaktlar** ikki tomonga sinxronlanadi. Har bir seyf manzillar kitobi sifatida koʻrinadi. Telefonda qoʻshgan odamingiz Monica’da paydo boʻladi, Monica’dagi oʻzgarish esa telefoningizga yetadi.
 - **Taqvimlar** faqat oʻqish uchun. Har bir seyf takrorlanadigan sanalar, masalan tugʻilgan kunlar, taqvimini va vazifalar roʻyxatini qoʻllaydigan ilovalar uchun javob kutayotgan eslatmalar roʻyxatini taklif qiladi.
 
 Uni [CardDAV va CalDAV](/docs/carddav) bilan sozlang.
@@ -28,7 +28,7 @@ Yozuvlaringizni oʻqiydigan yoki oʻzgartiradigan dastur yozganingizda, masalan 
 
 ## AI yordamchi: MCP
 
-Claude yoki ChatGPT kabi yordamchi suhbatda odamlarni qidirishi, qoʻshishi yoki shablonlaringizni shakllantirishi uchun foydalaning. Yordamchi API kaliti bilan yoki Monicaâga sizning nomingizdan kirish orqali ulanadi. Yordamchini istalgan vaqt sozlamalaringizdan uzishingiz mumkin.
+Claude yoki ChatGPT kabi yordamchi suhbatda odamlarni qidirishi, qoʻshishi yoki shablonlaringizni shakllantirishi uchun foydalaning. Yordamchi API kaliti bilan yoki Monica’ga sizning nomingizdan kirish orqali ulanadi. Yordamchini istalgan vaqt sozlamalaringizdan uzishingiz mumkin.
 
 [MCP qoʻllanmasiga](/docs/mcp) amal qiling.
 

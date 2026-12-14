@@ -9,7 +9,7 @@ last_updated: 2026-10-29
 
 # Sizga qanday xabar berilishini tanlash
 
-Kanal bu Monicaâning sizga yetib borish usuli. Muddati yetgan har bir eslatma yoqib qoʻygan har bir kanalda bir marta yuboriladi, shuning uchun kanallaringizni har bir eslatma uchun emas, bir marta tanlaysiz.
+Kanal bu Monica’ning sizga yetib borish usuli. Muddati yetgan har bir eslatma yoqib qoʻygan har bir kanalda bir marta yuboriladi, shuning uchun kanallaringizni har bir eslatma uchun emas, bir marta tanlaysiz.
 
 Ularni koʻrish uchun sozlamalaringizni oching va **Bildirishnomalar** ni tanlang.
 
@@ -17,12 +17,12 @@ Ularni koʻrish uchun sozlamalaringizni oching va **Bildirishnomalar** ni tanlan
 
 ## Kanallar
 
-- **Ilovada.** Siz turgan sahifaning pastki oʻng burchagida karta paydo boʻladi va siz uni yopmaguningizcha turadi. U sizga faqat Monicaâdan foydalanayotganingizda yetib keladi. U boshidan yoqilgan.
+- **Ilovada.** Siz turgan sahifaning pastki oʻng burchagida karta paydo boʻladi va siz uni yopmaguningizcha turadi. U sizga faqat Monica’dan foydalanayotganingizda yetib keladi. U boshidan yoqilgan.
 - **Elektron pochta.** Har bir bildirishnoma uchun bitta xat, tizimga kirishda ishlatadigan manzilingizga yuboriladi. U boshidan yoqilgan.
 - **Telegram.** Monica boti bilan suhbatdagi xabar.
 - **SMS.** Siz bergan telefon raqamiga qisqa matnli xabar.
 
-Telegram va SMS faqat Monicaângizni ishga tushirgan kishi ularni sozlagan boʻlsa koʻrinadi. Ularni koʻrmasangiz, nusxangiz ularni taklif qilmaydi.
+Telegram va SMS faqat Monica’ngizni ishga tushirgan kishi ularni sozlagan boʻlsa koʻrinadi. Ularni koʻrmasangiz, nusxangiz ularni taklif qilmaydi.
 
 Har bir kanal muddati yetgan eslatmalarni va, soʻragan boʻlsangiz, kunlik xulosani yetkazadi.
 
@@ -40,7 +40,7 @@ Elektron pochta kanali faqat eslatmalarni va kunlik xulosani yetkazadi. Hisobing
 
 Kanalda **Sinov yuborish** ni tanlang. Monica **Sinov xabari yoʻlda.** deb aytadi va faqat shu kanalda bittasini yuboradi. Kanal uni rad etsa, Monica nima qaytganini koʻrsatadi.
 
-## Telegramâni ulash
+## Telegram’ni ulash
 
 ::::steps
 :::step title="Ulanishni boshlang"
@@ -48,7 +48,7 @@ Kanalda **Sinov yuborish** ni tanlang. Monica **Sinov xabari yoʻlda.** deb ayta
 :::
 
 :::step title="Suhbatni boshlang"
-Telegramâda bot bilan suhbatni boshlang. Bot Monicaâga qayerga yuborishni aytadi, shuning uchun hech narsa yozish shart emas.
+Telegram’da bot bilan suhbatni boshlang. Bot Monica’ga qayerga yuborishni aytadi, shuning uchun hech narsa yozish shart emas.
 :::
 
 :::step title="Ulanishni tekshiring"
@@ -86,7 +86,7 @@ Faqat oʻzingizga tegishli raqamdan foydalaning. Undagi xabarlarni oʻqiy oladig
 
 ## Raqamni yoki Telegram suhbatini olib tashlash
 
-Telefonni almashtirsangiz yoki Telegramâdan foydalanishni toʻxtatsangiz, kanal ostidagi **Sozlamani olib tashlash** ni tanlang. Monica tasdiqlashni soʻraydi, soʻng raqamni oʻchiradi yoki suhbatni unutadi va kanalni oʻchiradi. U yerga boshqa hech narsa yuborilmaydi, hatto kutayotgan bildirishnoma ham. Kanaldan yana foydalanish uchun uni boshidan sozlang.
+Telefonni almashtirsangiz yoki Telegram’dan foydalanishni toʻxtatsangiz, kanal ostidagi **Sozlamani olib tashlash** ni tanlang. Monica tasdiqlashni soʻraydi, soʻng raqamni oʻchiradi yoki suhbatni unutadi va kanalni oʻchiradi. U yerga boshqa hech narsa yuborilmaydi, hatto kutayotgan bildirishnoma ham. Kanaldan yana foydalanish uchun uni boshidan sozlang.
 
 Hisobingizda SMS endi taklif qilinmasa, raqamingiz saqlanayotganini aytadigan xabar **Raqamni olib tashlash** ni taklif qiladi.
 

@@ -39,4 +39,4 @@ Skript, telefon yoki yordamchi sizning nomingizdan bir daqiqada 60 tadan koʻp s
 
 ## Raqamlar boshqacha boʻlganda
 
-Monicaângizni boshqaradigan kishi boshqa cheklovlar oʻrnatishi mumkin. Shunda koʻrgan xabaringiz sizga tegishli raqamni aytadi.
+Monica’ngizni boshqaradigan kishi boshqa cheklovlar oʻrnatishi mumkin. Shunda koʻrgan xabaringiz sizga tegishli raqamni aytadi.

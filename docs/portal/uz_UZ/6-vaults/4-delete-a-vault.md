@@ -12,7 +12,7 @@ last_updated: 2026-11-18
 Endi kerak boʻlmagan seyfni undagi hamma narsa bilan olib tashlang.
 
 :::warning
-Seyfni oʻchirish undagi har bir kontaktni va har bir profilni, ular haqida yozilgan hamma narsa bilan oʻchiradi. Monicaâda seyfni qaytaradigan hech narsa yoʻq, shuning uchun buni ortga qaytarib boʻlmaydi.
+Seyfni oʻchirish undagi har bir kontaktni va har bir profilni, ular haqida yozilgan hamma narsa bilan oʻchiradi. Monica’da seyfni qaytaradigan hech narsa yoʻq, shuning uchun buni ortga qaytarib boʻlmaydi.
 :::
 
 ## Seyf bilan nima ketadi
@@ -66,4 +66,4 @@ Oxirgi seyfingizni oʻchirishingiz mumkin. Tasdiqlash hisobingizda keyin hech na
 ## Keyingi qadamlar
 
 - Qaytadan boshlash uchun @doc(vaults.create, "seyf yarating").
-- Seyflar Monicaâning qolgan qismi bilan qanday uygʻunlashishi haqida @doc(concepts.model) sahifasini oʻqing.
+- Seyflar Monica’ning qolgan qismi bilan qanday uygʻunlashishi haqida @doc(concepts.model) sahifasini oʻqing.

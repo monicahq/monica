@@ -47,7 +47,7 @@ Monica ilova uzilganini aytadi. Boshqa telefonlaringiz, yordamchilaringiz va API
 
 ## Yordamchi muammo haqida xabar berganda
 
-Monicaâning vositasi ishlamasa, yoʻq boʻlsa yoki yordamchini adashtirsa, yordamchi Monica nusxangiz administratorlariga hisobot yuborishi mumkin, shunda ular vositani tuzatadi. Undan soʻrovingizni oʻz soʻzlari bilan tasvirlash va seyflaringizdagi ismlar, sanalar va boshqa tafsilotlarni qoldirish soʻraladi. Hisobotda u qaysi hisobdan kelgani aytiladi.
+Monica’ning vositasi ishlamasa, yoʻq boʻlsa yoki yordamchini adashtirsa, yordamchi Monica nusxangiz administratorlariga hisobot yuborishi mumkin, shunda ular vositani tuzatadi. Undan soʻrovingizni oʻz soʻzlari bilan tasvirlash va seyflaringizdagi ismlar, sanalar va boshqa tafsilotlarni qoldirish soʻraladi. Hisobotda u qaysi hisobdan kelgani aytiladi.
 
 Har bir hisobot hisobingiz jurnalida, chaqiruv esa integratsiya faoliyatingizda koʻrinadi.
 

@@ -1,7 +1,7 @@
 ---
 id: security.suspicious-activity
 title: Xat kimdir tizimga kirganini aytadi
-description: Monicaâdan kelgan xavfsizlik xatining mavzusini toping, uning nimani anglatishini bilib oling va kirish siz emas boʻlsa, nima qilishni koʻring.
+description: Monica’dan kelgan xavfsizlik xatining mavzusini toping, uning nimani anglatishini bilib oling va kirish siz emas boʻlsa, nima qilishni koʻring.
 slug: nimadir-notogri-korinsa
 section: hisobingiz-va-xavfsizlik
 last_updated: 2026-10-29
@@ -17,7 +17,7 @@ Kimdir manzilingizni va notoʻgʻri parolni yozdi. Bu siz boʻlsangiz, eʼtibor 
 
 ## Siz Monica ga parolsiz kirdingiz
 
-Kimdir manzilingizga yuborilgan kirish havolasidan foydalandi. Bu siz boʻlmasangiz, buni qilgan kishi pochta qutingizga kira oladi. Avval elektron pochta hisobingizni himoyalang, soʻng Monicaâdagi parolingizni oʻzgartiring.
+Kimdir manzilingizga yuborilgan kirish havolasidan foydalandi. Bu siz boʻlmasangiz, buni qilgan kishi pochta qutingizga kira oladi. Avval elektron pochta hisobingizni himoyalang, soʻng Monica’dagi parolingizni oʻzgartiring.
 
 ## Siz Monica ga kirish kaliti bilan kirdingiz
 
@@ -25,7 +25,7 @@ Kirish kaliti orqali kirildi. Bu siz boʻlmasangiz, tanimaydigan kirish kalitlar
 
 ## Siz Monica ga Google bilan kirdingiz
 
-Xizmat nomi oʻzgaradi: GitHub, Google, Apple, Microsoft, Facebook yoki Monica nusxangiz taklif qiladigan boshqa xizmat. Bu siz boʻlmasangiz, shu xizmatdagi hisobingizni himoyalang, soʻng uni Monicaâdan uzing, buni @doc(signin.provider) koʻrsatadi.
+Xizmat nomi oʻzgaradi: GitHub, Google, Apple, Microsoft, Facebook yoki Monica nusxangiz taklif qiladigan boshqa xizmat. Bu siz boʻlmasangiz, shu xizmatdagi hisobingizni himoyalang, soʻng uni Monica’dan uzing, buni @doc(signin.provider) koʻrsatadi.
 
 ## Monica hisobingizga yangi joydan kirish
 

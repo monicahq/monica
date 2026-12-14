@@ -9,7 +9,7 @@ last_updated: 2026-12-12
 
 # Seyflar
 
-Seyf hayotingizning bir qismini saqlaydi. Monicaâda yozgan hamma narsangiz seyfda turadi: uning odamlari, ularning munosabatlari, faoliyatlari va eslatmalari. Monica sizni bitta seyf bilan boshlaydi, **Shaxsiy**, va koʻp odamlarga boshqasi kerak boʻlmaydi.
+Seyf hayotingizning bir qismini saqlaydi. Monica’da yozgan hamma narsangiz seyfda turadi: uning odamlari, ularning munosabatlari, faoliyatlari va eslatmalari. Monica sizni bitta seyf bilan boshlaydi, **Shaxsiy**, va koʻp odamlarga boshqasi kerak boʻlmaydi.
 
 Hayotingizning ikki qismi ekranda alohida turishi kerak boʻlsa, ikkinchi seyf foydali boʻladi. Doʻstlar va oilani **Shaxsiy** seyfda, ish orqali tanishgan odamlarni **Ish** nomli seyfda saqlashingiz mumkin. Har bir seyfning oʻz odamlar roʻyxati, oʻz eslatmalari va oʻz sozlamalari bor, bir seyfdagi qidiruv boshqasiga yetib bormaydi. Seyf tartiblash usulidir, qulf emas: hisobingizda kiritmaslik kerak boʻlgan boshqa hech kim yoʻq. @doc(concepts.model) bu gʻoyani toʻliq tushuntiradi.
 

@@ -14,11 +14,11 @@ Nima notoʻgʻri ketganini oʻzingiz ishlatadigan soʻzlar bilan toping va uni h
 - **Monica meni kiritmayapti.** @doc(troubleshoot.cannot-sign-in)
 - **Ikki bosqichli kodlarim bor telefonni yoʻqotdim.** @doc(security.recovery-codes)
 - **Parolimni unutdim.** @doc(signin.forgot-password)
-- **Monicaâdan elektron xat kelmadi.** @doc(troubleshoot.no-email)
+- **Monica’dan elektron xat kelmadi.** @doc(troubleshoot.no-email)
 - **Elektron xatda kimdir tizimga kirgani aytilgan.** @doc(security.suspicious-activity)
 - **Eslatma menga yetib kelmadi.** @doc(troubleshoot.reminder-not-received)
 - **Monica boshqa qoʻsha olmasligimni aytyapti.** @doc(troubleshoot.limit-reached)
 - **Oʻzim qoʻshgan odamni topa olmayapman.** @doc(contacts.list) sahifasida qidiruv va filtrlar bayon qilingan. Toʻliqsiz kontakt faqat **Toʻliqsiz kontaktlar** ostida koʻrinadi.
-- **Bir odam Monicaâda ikki marta bor.** @doc(duplicates.merge)
+- **Bir odam Monica’da ikki marta bor.** @doc(duplicates.merge)
 - **Shablonni oʻzgartirganimdan keyin kontaktimda eski boʻlimlar turibdi.** @doc(templates.apply-new-version)
 - **Ulashish havolasi endi ochilmayapti.** Uning muddati tugagan yoki u bekor qilingan. @doc(sharing.create-link) sahifasiga qarang.
