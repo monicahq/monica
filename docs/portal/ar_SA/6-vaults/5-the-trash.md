@@ -3,7 +3,7 @@ id: vaults.trash
 title: استعد ما حذفته
 description: اعثر على ما حذفته من خزنة في سلة مهملاتها، وأعده مع كل ما ذهب معه، أو احذفه نهائيًا قبل انقضاء 30 يومًا.
 slug: istaid-ma-hadhaftahu
-section: al-khazain
+section: al-khaznat
 last_updated: 2026-11-25
 ---
 

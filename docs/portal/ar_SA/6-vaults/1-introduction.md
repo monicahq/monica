@@ -3,7 +3,7 @@ id: vaults.introduction
 title: الخزنات
 description: تعرّف على ما تحتويه الخزنة، ومتى تفيد خزنة ثانية، ولماذا ينبغي اختيار الخزنة قبل إضافة شخص.
 slug: al-khaznat
-section: al-khazain
+section: al-khaznat
 last_updated: 2026-12-12
 ---
 

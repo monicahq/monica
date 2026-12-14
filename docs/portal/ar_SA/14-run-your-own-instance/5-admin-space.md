@@ -3,7 +3,7 @@ id: admin.overview
 title: ما الغرض من مساحة المسؤول
 description: افهم ما يستطيع المسؤول فعله في مساحة المسؤول، وما يضمه كل قسم، وما يبقى بعيدًا عن منال المسؤول، وكيف يُسجَّل كل إجراء.
 slug: masahat-al-masul
-section: tashghil-nuskhatika-al-khassa
+section: shaghghil-nuskhatak-al-khassa
 last_updated: 2026-12-06
 ---
 

@@ -3,7 +3,7 @@ id: admin.other-areas
 title: أقسام أخرى في مساحة المسؤول
 description: اعرف فيم تُستخدم أقسام الدعم وتقارير الوكلاء وملاحظات سجل التغييرات والفوترة، وما الذي يفعّل كلًّا منها، وما تستطيع فعله فيها.
 slug: aqsam-ukhra-fi-masahat-al-masul
-section: tashghil-nuskhatika-al-khassa
+section: shaghghil-nuskhatak-al-khassa
 last_updated: 2026-12-06
 ---
 

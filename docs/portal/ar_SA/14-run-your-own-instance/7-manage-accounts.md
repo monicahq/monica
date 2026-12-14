@@ -3,7 +3,7 @@ id: admin.accounts
 title: أدر الحسابات
 description: اعثر على حساب من مساحة المسؤول، وغيّر حد تخزينه أو وصوله مدى الحياة، وامنع صاحبه من تسجيل الدخول، وفعّل علمًا له، أو احذفه نهائيًا.
 slug: adir-al-hisabat
-section: tashghil-nuskhatika-al-khassa
+section: shaghghil-nuskhatak-al-khassa
 last_updated: 2026-12-05
 ---
 

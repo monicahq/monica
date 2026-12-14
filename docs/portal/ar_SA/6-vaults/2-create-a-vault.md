@@ -3,7 +3,7 @@ id: vaults.create
 title: أنشئ خزنة
 description: ابدأ خزنة جديدة لجزء آخر من حياتك، مثل العمل، وتعرّف على ما تسمح به الخطة المجانية.
 slug: ansha-khazna
-section: al-khazain
+section: al-khaznat
 last_updated: 2026-09-29
 ---
 

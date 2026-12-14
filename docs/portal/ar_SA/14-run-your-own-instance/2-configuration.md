@@ -3,7 +3,7 @@ id: hosting.configuration
 title: مرجع الإعدادات
 description: ابحث عن كل إعداد تقرؤه النسخة من بيئتها، مع قيمته الافتراضية وما يفعله وهل تستطيع مساحة المسؤول تغييره.
 slug: marja-al-iaddadat
-section: tashghil-nuskhatika-al-khassa
+section: shaghghil-nuskhatak-al-khassa
 last_updated: 2026-12-06
 ---
 

@@ -3,7 +3,7 @@ id: hosting.introduction
 title: شغّل نسختك الخاصة
 description: تعرّف على مكوّنات نسخة Monica، وما الذي يتغير حين تشغّل نسختك بنفسك، وأي صفحة تقرأ لكل مهمة.
 slug: shaghghil-nuskhatak-al-khassa
-section: tashghil-nuskhatika-al-khassa
+section: shaghghil-nuskhatak-al-khassa
 last_updated: 2026-12-06
 ---
 

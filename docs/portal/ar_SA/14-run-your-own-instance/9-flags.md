@@ -3,7 +3,7 @@ id: admin.flags
 title: فعّل الأعلام وعطّلها
 description: تعرّف على ما هو العلم، وفعّل علمًا أو عطّله لكل الحسابات أو لحساب واحد، من مساحة المسؤول أو من سطر الأوامر.
 slug: faaal-al-aalam
-section: tashghil-nuskhatika-al-khassa
+section: shaghghil-nuskhatak-al-khassa
 last_updated: 2026-12-05
 ---
 

@@ -3,7 +3,7 @@ id: vaults.settings
 title: تغيير اسم الخزنة ولونها وقالبها الافتراضي وأقسامها
 description: أعد تسمية خزنة، وغيّر لونها ووصفها، واختر القالب الذي تبدأ منه جهات الاتصال الجديدة فيها، واختر الأقسام التي تعرضها.
 slug: ibdadat-al-khazna
-section: al-khazain
+section: al-khaznat
 last_updated: 2026-11-25
 ---
 

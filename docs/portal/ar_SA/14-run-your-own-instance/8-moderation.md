@@ -3,7 +3,7 @@ id: admin.moderation
 title: راجع مقترحات السوق
 description: اقرأ ما أرسله شخص إلى السوق، وأدرجه في الفهرس أو ارفضه مع ذكر السبب، واعرف ما يُبلَّغ به المؤلف.
 slug: rajia-muqtarahat-al-suq
-section: tashghil-nuskhatika-al-khassa
+section: shaghghil-nuskhatak-al-khassa
 last_updated: 2026-12-05
 ---
 

@@ -3,7 +3,7 @@ id: hosting.install
 title: ثبّت Monica
 description: ثبّت نسخة من Monica باستخدام Docker Compose من الصورة المنشورة، أو من المصادر على خادم تديره بنفسك، ثم أنشئ أول حساب.
 slug: thabbit-monica
-section: tashghil-nuskhatika-al-khassa
+section: shaghghil-nuskhatak-al-khassa
 last_updated: 2026-12-13
 ---
 

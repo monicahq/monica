@@ -3,7 +3,7 @@ id: admin.first-administrator
 title: اجعل نفسك المسؤول
 description: عيّن أول مسؤول لنسختك من سطر الأوامر، ثم امنح صلاحية المسؤول واسحبها من مساحة المسؤول.
 slug: ijal-nafsak-al-masul
-section: tashghil-nuskhatika-al-khassa
+section: shaghghil-nuskhatak-al-khassa
 last_updated: 2026-12-05
 ---
 

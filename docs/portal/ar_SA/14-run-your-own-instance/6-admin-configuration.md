@@ -3,7 +3,7 @@ id: admin.configuration
 title: غيّر إعدادات النسخة من مساحة المسؤول
 description: غيّر إعدادًا في نسختك من مساحة المسؤول، وأعده إلى قيمة النشر، واقرأ التحذيرات، وسجّل بوت Telegram.
 slug: ghayyir-iaddadat-al-nuskha
-section: tashghil-nuskhatika-al-khassa
+section: shaghghil-nuskhatak-al-khassa
 last_updated: 2026-12-05
 ---
 

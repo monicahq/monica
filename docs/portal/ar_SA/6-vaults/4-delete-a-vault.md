@@ -3,7 +3,7 @@ id: vaults.delete
 title: احذف خزنة
 description: تعرّف على ما يزيله حذف الخزنة معها، وما ينبغي التحقق منه أولًا، وخطوات حذفها نهائيًا.
 slug: ihdhif-khazna
-section: al-khazain
+section: al-khaznat
 last_updated: 2026-11-18
 ---
 
