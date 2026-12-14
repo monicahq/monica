@@ -246,7 +246,7 @@ Ang mga key na pumipirma sa mga token ng mga nakakonektang assistant ay dalawang
 | `TYPESENSE_HOST`, `TYPESENSE_PORT`, `TYPESENSE_PROTOCOL`, `TYPESENSE_API_KEY` | `localhost`, `8108`, `http`, isang placeholder | Ang Typesense server at ang key nito. |
 | `ALGOLIA_APP_ID`, `ALGOLIA_SECRET` | Wala | Ang mga identifier ng Algolia application mo. |
 
-Pagkatapos pumili ng engine, patakbuhin ang `php artisan monica:rebuild-search-index`. Kailangan ng client package ang Meilisearch, Typesense at Algolia, at wala ni isa sa mga ito ang nailabas na container image. Walang isa man sa mga setting na ito ang mababago mula sa espasyo ng admin.
+Pagkatapos pumili ng engine, patakbuhin ang `php artisan monica:rebuild-search-index`. Kailangan ng client package ang Meilisearch, Typesense at Algolia, at wala ni isa sa mga ito sa nailabas na container image. Walang isa man sa mga setting na ito ang mababago mula sa espasyo ng admin.
 
 ## Mga log at ulat ng error
 
