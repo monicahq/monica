@@ -23,12 +23,6 @@
     @if ($errors->has('testimonial'))
       <x-notice tone="danger" class="mt-6">{{ $errors->first('testimonial') }}</x-notice>
     @endif
-
-    <x-notice tone="quiet" icon="link" :title="__('Where it appears')" class="mt-6">
-      {{ __('If it is approved, your testimonial can be shown on :destination. It stays private until then, and nothing goes public without your agreement below.', ['destination' => $destination]) }}
-    </x-notice>
-
-    @include('app.testimonials._form', ['viewModel' => $viewModel, 'method' => 'post', 'action' => route('settings.testimonials.create'), 'submitLabel' => __('Submit testimonial'), 'editing' => false])
   @else
     @php
       $standing = $viewModel->standing();
@@ -104,5 +98,17 @@
         </x-slot:trigger>
       </x-delete-section>
     @endunless
+  @endif
+
+  @if ($testimonial === null || ($testimonial->isInTheRemovalQueue() && $viewModel->isOffered()))
+    @if ($testimonial !== null)
+      <h2 class="mt-8 text-lg font-semibold">{{ __('Share your experience') }}</h2>
+    @endif
+
+    <x-notice tone="quiet" icon="link" :title="__('Where it appears')" class="mt-6">
+      {{ __('If it is approved, your testimonial can be shown on :destination. It stays private until then, and nothing goes public without your agreement below.', ['destination' => $destination]) }}
+    </x-notice>
+
+    @include('app.testimonials._form', ['viewModel' => $viewModel, 'method' => 'post', 'action' => route('settings.testimonials.create'), 'submitLabel' => __('Submit testimonial'), 'editing' => false])
   @endif
 </x-settings.page>

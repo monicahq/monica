@@ -55,7 +55,11 @@ class TestimonialController extends Controller
 
     public function destroy(Request $request): Response
     {
-        new WithdrawTestimonial(user: $request->user(), testimonial: $this->testimonial($request))->execute();
+        try {
+            new WithdrawTestimonial(user: $request->user(), testimonial: $this->testimonial($request))->execute();
+        } catch (TestimonialIsRefused $e) {
+            throw ValidationException::withMessages(['testimonial' => $e->getMessage()]);
+        }
 
         return response()->noContent();
     }

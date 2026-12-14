@@ -109,6 +109,19 @@ class TestimonialControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_second_withdrawal_while_removal_is_pending(): void
+    {
+        Queue::fake();
+        $author = User::factory()->create();
+        $testimonial = Testimonial::factory()->published()->create(['user_id' => $author->id]);
+        Sanctum::actingAs($author);
+
+        $this->json('DELETE', '/api/v1/testimonial')->assertNoContent();
+        $this->json('DELETE', '/api/v1/testimonial')->assertUnprocessable()->assertJsonValidationErrors('testimonial');
+        $this->assertTrue($testimonial->refresh()->isInTheRemovalQueue());
+    }
+
+    #[Test]
     public function it_withdraws_a_testimonial(): void
     {
         Queue::fake();

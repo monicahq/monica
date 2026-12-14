@@ -181,6 +181,22 @@ class TestimonialControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_offers_a_fresh_form_while_removal_is_pending(): void
+    {
+        $this->instanceRunBy();
+        $author = User::factory()->create();
+        Testimonial::factory()->removalRequested()->create(['user_id' => $author->id, 'body' => 'Withdrawn words']);
+
+        $response = $this->actingAs($author)->get(route('settings.testimonials.index'))
+            ->assertOk()
+            ->assertSee('Waiting to be removed')
+            ->assertSee('Submit testimonial')
+            ->assertDontSee('Withdraw testimonial');
+
+        $this->assertDoesNotMatchRegularExpression('/<textarea[^>]*>[^<]*Withdrawn words/', $response->getContent());
+    }
+
+    #[Test]
     public function it_offers_no_withdrawal_once_the_testimonial_waits_for_removal(): void
     {
         $pam = User::factory()->create();

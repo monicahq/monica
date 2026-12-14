@@ -82,6 +82,10 @@ class TestimonialViewModel
     {
         $testimonial = $this->testimonial();
 
+        if ($testimonial?->isInTheRemovalQueue()) {
+            $testimonial = null;
+        }
+
         return [
             'display_name' => old('display_name', $testimonial->display_name ?? $this->user->name),
             'body' => old('body', $testimonial->body ?? ''),
