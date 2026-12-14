@@ -85,7 +85,7 @@ class PortalCatalogueTest extends TestCase
         app()->setLocale('fr_FR');
         $this->assertSame('fr_FR', PortalCatalogue::localeForReader());
 
-        app()->setLocale('it_IT');
+        app()->setLocale('xx');
         $this->assertSame('en', PortalCatalogue::localeForReader());
     }
 
@@ -221,7 +221,7 @@ class PortalCatalogueTest extends TestCase
     #[Test]
     public function it_finds_a_page_for_the_reader_in_english_when_their_language_has_no_portal(): void
     {
-        app()->setLocale('it_IT');
+        app()->setLocale('xx');
 
         $page = PortalCatalogue::pageForReader('account.profile');
 

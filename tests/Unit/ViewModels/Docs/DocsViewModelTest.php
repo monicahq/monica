@@ -41,7 +41,7 @@ class DocsViewModelTest extends TestCase
         app()->setLocale('fr_FR');
         $this->assertSame(route('docs.portal.index', ['locale' => 'fr_FR']), new DocsViewModel()->areas()[0]['url']);
 
-        app()->setLocale('it_IT');
+        app()->setLocale('xx');
         $this->assertSame(route('docs.portal.index', ['locale' => 'en']), new DocsViewModel()->areas()[0]['url']);
     }
 
