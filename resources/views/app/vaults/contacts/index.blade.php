@@ -7,7 +7,12 @@
 @php
   $vault = $viewModel->vault();
   $ceiling = $viewModel->ceilingMessage();
-  $categories = $viewModel->categories();
+  $filterMenus = array_filter([
+    ['key' => 'scope', 'title' => __('Show'), 'icon' => 'people', 'menu' => $viewModel->scopeMenu()],
+    ['key' => 'status', 'title' => __('Status'), 'icon' => 'heart', 'menu' => $viewModel->lifeStateMenu()],
+    ['key' => 'category', 'title' => __('Category'), 'icon' => 'tag', 'menu' => $viewModel->categoryMenu()],
+    ['key' => 'group', 'title' => __('Group'), 'icon' => 'family', 'menu' => $viewModel->groupMenu()],
+  ], fn (array $filterMenu): bool => $filterMenu['menu'] !== null);
   $menuCategories = $viewModel->menuCategories();
   $categoryChange = $viewModel->categoryChange();
 @endphp
@@ -24,10 +29,6 @@
     <h1 class="min-w-0 text-page-title text-ink">{{ $viewModel->title() }}</h1>
 
     <div class="flex items-center gap-2">
-      <x-button :href="route('contacts.statistics.index', $vault)" type="button" variant="secondary" size="small" data-turbo="true" class="max-sm:hidden">
-        {{ __('Statistics') }}
-      </x-button>
-
       <x-button
         :href="$ceiling === null ? $viewModel->newContactUrl() : null"
         type="button"
@@ -44,7 +45,7 @@
       </x-button>
 
       <x-actions-menu :label="__('More actions for people')">
-        <x-actions-menu.item :href="route('contacts.statistics.index', $vault)" data-turbo="true" class="sm:hidden">
+        <x-actions-menu.item :href="route('contacts.statistics.index', $vault)" data-turbo="true">
           {{ __('Statistics') }}
         </x-actions-menu.item>
         <x-actions-menu.item :href="route('vaults.duplicates.index', $vault)" data-turbo="true">
@@ -95,23 +96,41 @@
     @endif
 
     <div x-show="count === 0" class="flex flex-col gap-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div class="flex items-center gap-2 sm:flex-wrap max-sm:-mx-4 max-sm:-my-1 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-1 max-sm:[scrollbar-width:none]">
-          @foreach ($viewModel->filters() as $filter)
-            <x-chip
-              :href="$filter['url']"
-              :selected="$filter['isCurrent']"
-              :icon="$filter['icon']"
-              :count="$filter['count']"
-              x-target.push="contacts"
-            >{{ $filter['label'] }}</x-chip>
-          @endforeach
-        </div>
+      <div class="flex flex-wrap items-center gap-2">
+        @foreach ($filterMenus as $filterMenu)
+          <x-actions-menu :label="$filterMenu['title']" :text="$filterMenu['menu']['label']" width="filter" align="left">
+            <x-slot:glyph>
+              <x-icon :name="$filterMenu['icon']" :size="15" :stroke-width="1.5" class="shrink-0 text-muted max-sm:hidden" />
+            </x-slot:glyph>
 
-        <div class="ms-auto flex min-w-0 items-center justify-end gap-2 max-sm:w-full">
+            <div role="group" aria-labelledby="contact-filter-{{ $filterMenu['key'] }}">
+              <x-caption tone="muted" id="contact-filter-{{ $filterMenu['key'] }}" class="block px-2.5 pt-2 pb-1.5">{{ $filterMenu['title'] }}</x-caption>
+
+              @foreach ($filterMenu['menu']['entries'] as $entry)
+                <x-actions-menu.item :href="$entry['url']" :checked="$entry['checked']" x-target.push="contacts">
+                  <span class="min-w-0 flex-1 truncate">{{ $entry['label'] }}</span>
+
+                  @if ($entry['count'] !== null)
+                    <span class="text-xs text-muted tabular-nums">{{ $entry['count'] }}</span>
+                  @endif
+
+                  <span @class(['flex w-4 shrink-0 justify-center', 'invisible' => ! $entry['checked']]) aria-hidden="true">
+                    <x-icon name="check" :size="15" :stroke-width="2" />
+                  </span>
+                </x-actions-menu.item>
+              @endforeach
+            </div>
+          </x-actions-menu>
+        @endforeach
+
+        @if ($viewModel->hasFilters())
+          <x-button :href="$viewModel->clearUrl()" type="button" variant="ghost" size="small" x-target.push="contacts">{{ __('Clear') }}</x-button>
+        @endif
+
+        <div class="flex min-w-0 items-center gap-2 max-sm:w-full sm:ms-auto sm:max-w-80 sm:min-w-48 sm:flex-1">
           <x-icon-button :href="$viewModel->customiseUrl()" icon="layers" :label="__('Customise view')" align="right" data-turbo="true" />
 
-          <form method="get" action="{{ $viewModel->searchUrl() }}" x-target.push="contacts" role="search" class="min-w-0 flex-1 sm:w-72 sm:flex-none">
+          <form method="get" action="{{ $viewModel->searchUrl() }}" x-target.push="contacts" role="search" class="min-w-0 flex-1">
             <input type="hidden" name="sort" value="{{ $viewModel->sort() }}" />
             <input type="hidden" name="direction" value="{{ $viewModel->direction() }}" />
             @if ($viewModel->size() !== $viewModel->defaultSize())
@@ -119,6 +138,9 @@
             @endif
             @foreach ($viewModel->categoryIds() as $categoryId)
               <input type="hidden" name="categories[]" value="{{ $categoryId }}" />
+            @endforeach
+            @foreach ($viewModel->groupUuids() as $groupUuid)
+              <input type="hidden" name="groups[]" value="{{ $groupUuid }}" />
             @endforeach
             @if ($viewModel->lifeState() !== null)
               <input type="hidden" name="deceased" value="{{ $viewModel->lifeState() }}" />
@@ -142,12 +164,6 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="{{ __('Living or deceased') }}">
-        @foreach ($viewModel->lifeStates() as $state)
-          <x-chip :href="$state['url']" :selected="$state['isCurrent']" x-target.push="contacts">{{ $state['label'] }}</x-chip>
-        @endforeach
-      </div>
-
       @if ($viewModel->templateChips() !== [])
         <div class="flex flex-wrap items-center gap-2" aria-label="{{ __('Filters') }}" role="group">
           @foreach ($viewModel->templateChips() as $chip)
@@ -160,39 +176,6 @@
 
           <x-link :href="$viewModel->clearFiltersUrl()" x-target.push="contacts" class="text-sm focus-ring">{{ __('Clear filters') }}</x-link>
         </div>
-      @endif
-
-      @if ($categories !== [])
-        <form method="get" action="{{ $viewModel->searchUrl() }}" x-target.push="contacts" class="flex flex-wrap items-end gap-x-3 gap-y-2">
-          <input type="hidden" name="sort" value="{{ $viewModel->sort() }}" />
-          <input type="hidden" name="direction" value="{{ $viewModel->direction() }}" />
-          @if ($viewModel->query() !== '')
-            <input type="hidden" name="query" value="{{ $viewModel->query() }}" />
-          @endif
-          @if ($viewModel->lifeState() !== null)
-            <input type="hidden" name="deceased" value="{{ $viewModel->lifeState() }}" />
-          @endif
-          @if ($viewModel->size() !== $viewModel->defaultSize())
-            <input type="hidden" name="size" value="{{ $viewModel->size() }}" />
-          @endif
-          @foreach ($viewModel->templateFilterParameters() as $parameter => $value)
-            @if ($value !== null)
-              <input type="hidden" name="{{ $parameter }}" value="{{ $value }}" />
-            @endif
-          @endforeach
-
-          <fieldset class="flex min-w-0 flex-wrap items-center gap-2">
-            <legend class="mb-2 text-label text-ink">{{ __('Categories') }}</legend>
-
-            @foreach ($categories as $category)
-              <x-option-row chip :id="'category-'.$category['id']" name="categories[]" :value="$category['id']" :checked="$category['isChosen']">
-                {{ $category['label'] }} <span class="text-muted">{{ $category['count'] }}</span>
-              </x-option-row>
-            @endforeach
-          </fieldset>
-
-          <x-button type="submit" variant="secondary" size="small">{{ __('Show these people') }}</x-button>
-        </form>
       @endif
     </div>
 

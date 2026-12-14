@@ -232,6 +232,12 @@ $listParams = [
         'required' => false,
         'description' => 'Narrow the list to the people holding any of these categories, by the ids the list of categories below gives. It narrows together with the filter. An id that is not one of your contact categories answers 422.',
     ],
+    [
+        'name' => 'groups[]',
+        'type' => 'uuid',
+        'required' => false,
+        'description' => 'Narrow the list to the people who are current members of any of these groups of the vault, by the ids the list of groups gives. Somebody who left a group is not one of its members. It narrows together with every other filter. An id that is not a group of this vault answers 422.',
+    ],
 ];
 
 $nameRepresentationFields = [
