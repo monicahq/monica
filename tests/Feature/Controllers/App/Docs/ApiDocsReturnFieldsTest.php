@@ -2734,8 +2734,16 @@ class ApiDocsReturnFieldsTest extends TestCase
 
             'relationships-create' => $this->asSomebody(function (User $user): TestResponse {
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-                $jim = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
-                $pam = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+                $jim = Contact::factory()->create([
+                    'vault_id' => $vault->id,
+                    'account_id' => $user->account_id,
+                    'avatar_file_id' => File::factory()->image()->used()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id])->id,
+                ]);
+                $pam = Contact::factory()->create([
+                    'vault_id' => $vault->id,
+                    'account_id' => $user->account_id,
+                    'avatar_file_id' => File::factory()->image()->used()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id])->id,
+                ]);
                 $type = RelationshipType::factory()->create(['account_id' => $user->account_id]);
 
                 return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/{$jim->uuid}/relationships", [
@@ -3617,7 +3625,14 @@ class ApiDocsReturnFieldsTest extends TestCase
     {
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
-        return Relationship::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+        $relationship = Relationship::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+        foreach ([$relationship->contactA, $relationship->contactB] as $contact) {
+            $contact->update([
+                'avatar_file_id' => File::factory()->image()->used()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id])->id,
+            ]);
+        }
+
+        return $relationship;
     }
 
     private function aGroup(User $user): Group

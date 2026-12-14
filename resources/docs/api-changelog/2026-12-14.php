@@ -11,6 +11,21 @@ return [
     'date' => '2026-12-14',
     'entries' => [
         [
+            'id' => 'relationship-people-avatar',
+            'kind' => 'Added',
+            'group' => 'Relationships',
+            'title' => 'The picture and the colour of each person of a relationship',
+            'summary' => 'Both people of a relationship, contact_a and contact_b, now carry avatar_colour and avatar, as a contact does. avatar holds the id and the url of the picture, or is null when the person is drawn as their initials.',
+            'why' => 'An application listing the relationships of a contact could only draw initials: it had to read every linked contact one by one to learn whether they have a picture.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'contact_a.avatar_colour', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/relationships', 'POST /vaults/{vault}/contacts/{contact}/relationships', 'GET /vaults/{vault}/contacts/{contact}/relationships/{relationship}', 'PUT /vaults/{vault}/contacts/{contact}/relationships/{relationship}']],
+                ['field' => 'contact_a.avatar', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/relationships', 'POST /vaults/{vault}/contacts/{contact}/relationships', 'GET /vaults/{vault}/contacts/{contact}/relationships/{relationship}', 'PUT /vaults/{vault}/contacts/{contact}/relationships/{relationship}']],
+                ['field' => 'contact_b.avatar_colour', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/relationships', 'POST /vaults/{vault}/contacts/{contact}/relationships', 'GET /vaults/{vault}/contacts/{contact}/relationships/{relationship}', 'PUT /vaults/{vault}/contacts/{contact}/relationships/{relationship}']],
+                ['field' => 'contact_b.avatar', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/relationships', 'POST /vaults/{vault}/contacts/{contact}/relationships', 'GET /vaults/{vault}/contacts/{contact}/relationships/{relationship}', 'PUT /vaults/{vault}/contacts/{contact}/relationships/{relationship}']],
+            ],
+        ],
+        [
             'id' => 'currencies-of-the-account',
             'kind' => 'Added',
             'group' => 'Possessions',
