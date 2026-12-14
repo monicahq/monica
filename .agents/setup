@@ -1,0 +1,62 @@
+#!/usr/bin/env bash
+
+# SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Prepares a fresh Debian machine to build, test and run Monica: PHP and its extensions, Composer,
+# the Composer and Bun dependencies, a local .env on SQLite, and the built assets the views need.
+# It may run again on a machine that already has them, so every step skips what is in place.
+set -euo pipefail
+
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+step() {
+  printf '\n==> %s\n' "$1"
+  SECONDS=0
+}
+
+done_in() {
+  printf '    done in %ss\n' "$SECONDS"
+}
+
+step 'PHP 8.4 and the extensions composer.lock asks for'
+php_packages=(php8.4-cli php8.4-intl php8.4-mbstring php8.4-xml php8.4-sqlite3 php8.4-curl php8.4-bcmath php8.4-zip php8.4-gd)
+missing=()
+for package in "${php_packages[@]}"; do
+  dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -q 'install ok installed' || missing+=("$package")
+done
+if ((${#missing[@]})); then
+  sudo apt-get update -qq
+  sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends "${missing[@]}"
+fi
+php -v | head -n 1
+done_in
+
+step 'Composer'
+if ! command -v composer >/dev/null; then
+  curl --compressed -fsSL https://getcomposer.org/download/latest-stable/composer.phar -o /tmp/composer.phar
+  sudo install -m 0755 /tmp/composer.phar /usr/local/bin/composer
+  rm -f /tmp/composer.phar
+fi
+composer --version --no-ansi
+done_in
+
+step 'Composer dependencies'
+composer install --no-interaction --no-progress --prefer-dist
+done_in
+
+step 'Bun dependencies'
+bun install --frozen-lockfile
+done_in
+
+step 'Local environment on SQLite'
+[ -f .env ] || cp -- .env.example .env
+grep -q '^APP_KEY=base64:' .env || php artisan key:generate --no-interaction
+[ -f database/database.sqlite ] || touch database/database.sqlite
+php artisan migrate --force --no-interaction
+done_in
+
+step 'Assets for @vite'
+bun run build
+done_in
