@@ -20,6 +20,7 @@ use App\Models\AccountImport;
 use App\Models\AccountImportItem;
 use App\Models\User;
 use App\Models\Vault;
+use Generator;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -158,7 +159,7 @@ class StartAccountImport
             $joiningMe[] = $this->meSourceUuid;
         }
 
-        foreach ($this->import->items()->reorder()->where('kind', 'contact')->whereNull('outcome')->select(['id', 'source_uuid', 'payload'])->lazyById(500) as $item) {
+        foreach ($this->itemsStillToWrite('contact') as $item) {
             $payload = $item->payload ?? [];
             $avatar = $payload['avatar_file'] ?? $payload['properties']['avatar_photo'] ?? null;
             $isCounted = ! (bool) ($payload['properties']['is_partial'] ?? false) && ! in_array($item->source_uuid, $joiningMe, true);
@@ -207,7 +208,7 @@ class StartAccountImport
 
         $fileSizes = [];
 
-        foreach ($this->import->items()->reorder()->where('kind', 'file')->whereNull('outcome')->select(['id', 'source_uuid', 'payload'])->lazyById(500) as $item) {
+        foreach ($this->itemsStillToWrite('file') as $item) {
             $fileSizes[(string) $item->source_uuid] = (int) ($item->payload['size_in_bytes'] ?? 0);
         }
 
@@ -219,6 +220,17 @@ class StartAccountImport
                 'size' => StorageSize::readable($bytes),
                 'left' => StorageSize::readable(max(0, $storageLimit - $account->storage_used_in_bytes)),
             ]));
+        }
+    }
+
+    /** @return Generator<int, AccountImportItem> */
+    private function itemsStillToWrite(string $kind): Generator
+    {
+        // Selecting the payloads in the filtering query makes MySQL sort them, which runs out of sort memory on large ones.
+        $ids = $this->import->items()->reorder()->where('kind', $kind)->whereNull('outcome')->pluck('id');
+
+        foreach ($ids->chunk(500) as $chunk) {
+            yield from AccountImportItem::query()->whereIn('id', $chunk)->select(['id', 'source_uuid', 'payload'])->get();
         }
     }
 
