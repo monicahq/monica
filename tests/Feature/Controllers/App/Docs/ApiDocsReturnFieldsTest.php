@@ -2246,6 +2246,16 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('PUT', "/api/v1/relationship-types/{$type->uuid}/position", ['position' => 1]);
             }),
 
+            'contacts-resolve' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $this->twoContactsToMergeIn($vault);
+
+                return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/resolve", [
+                    'type' => 'email',
+                    'value' => 'jim@dundermifflin.com',
+                ]);
+            }),
+
             'contacts-index' => $this->asSomebody(function (User $user): TestResponse {
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
                 $this->contactWithAPicture($vault)->update(['nickname' => 'Big Tuna']);

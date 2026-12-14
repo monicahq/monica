@@ -33,6 +33,8 @@ enum IntegrationOperationEnum: string implements Translatable
     // A POST route whose name does not say what it does: a proof or a test sent to a channel changes no record.
     /** @var array<string, self|null> */
     private const array POST_ROUTES = [
+        'api.v1.contacts.resolve' => self::Read,
+        'api.contacts.resolve' => self::Read,
         'api.v1.possessionTypes.import' => self::Create,
         'api.v1.contacts.avatar.update' => self::Update,
         'api.v1.me.photo.update' => self::Update,

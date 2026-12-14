@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Helpers\ContactResolutionPrivacy;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Gate;
@@ -29,15 +30,15 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
 
         $isLocal = $this->app->environment('local');
 
-        Telescope::filter(fn (IncomingEntry $entry): bool => $isLocal ||
+        Telescope::filter(fn (IncomingEntry $entry): bool => ! ContactResolutionPrivacy::protects(request()) && ($isLocal ||
             $entry->isReportableException() ||
             $entry->isFailedRequest() ||
             $entry->isFailedJob() ||
             $entry->isScheduledTask() ||
-            $entry->hasMonitoredTag()
+            $entry->hasMonitoredTag())
         );
 
-        Telescope::filterBatch(fn (Collection $entries): bool => $entries->contains(fn (IncomingEntry $entry): bool => $isLocal ||
+        Telescope::filterBatch(fn (Collection $entries): bool => ! ContactResolutionPrivacy::protects(request()) && $entries->contains(fn (IncomingEntry $entry): bool => $isLocal ||
                 $entry->isReportableException() ||
                 $entry->isFailedJob() ||
                 $entry->isScheduledTask() ||

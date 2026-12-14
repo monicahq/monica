@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Helpers\ContactIdentifierNormalizer;
 use Carbon\CarbonImmutable;
 use Database\Factories\FieldValueFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -46,6 +47,7 @@ use Override;
  * @property int $field_id
  * @property string $field_key
  * @property int|null $field_value_row_id
+ * @property string|null $resolution_key
  * @property string|null $value_string
  * @property string|null $value_text
  * @property string|null $value_number
@@ -106,6 +108,29 @@ class FieldValue extends Model
 {
     /** @use HasFactory<FieldValueFactory> */
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        self::saving(function (self $value): void {
+            if (! $value->isDirty(['value_string', 'field_id', 'valuable_type'])) {
+                return;
+            }
+
+            if ($value->valuable_type !== (new Contact)->getMorphClass() || $value->value_string === null) {
+                if ($value->resolution_key !== null) {
+                    $value->resolution_key = null;
+                }
+
+                return;
+            }
+
+            $type = $value->isDirty('field_id') && $value->exists
+                ? $value->field()->firstOrFail()->type
+                : $value->field->type;
+
+            $value->resolution_key = ContactIdentifierNormalizer::storedKey($type->value, $value->value_string);
+        });
+    }
 
     /**
      * The record a value belongs to, touched whenever the value is saved or

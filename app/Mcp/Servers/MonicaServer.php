@@ -224,6 +224,7 @@ use App\Mcp\Tools\RemoveGroupFile;
 use App\Mcp\Tools\RemoveGroupMember;
 use App\Mcp\Tools\RemoveTemplateSection;
 use App\Mcp\Tools\ReplaceLifeEventTypeFields;
+use App\Mcp\Tools\ResolveContact;
 use App\Mcp\Tools\RestoreGroup;
 use App\Mcp\Tools\RestoreLifeEvent;
 use App\Mcp\Tools\RestoreTrashItem;
@@ -452,6 +453,7 @@ class MonicaServer extends Server
         ListEmailsSent::class,
         GetEmailSent::class,
         ListContacts::class,
+        ResolveContact::class,
         ListContactSummaries::class,
         SearchRecords::class,
         ListEntityTypes::class,

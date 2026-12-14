@@ -675,6 +675,36 @@ return [
     'description' => 'The people a vault holds, their names, their pictures and the template version each one is read through.',
     'sections' => [
         [
+            'id' => 'contacts-resolve',
+            'title' => 'Resolve a contact',
+            'label' => 'Resolve a contact',
+            'method' => 'POST',
+            'path' => '/vaults/{vault}/contacts/resolve',
+            'examplePath' => '/vaults/'.$vaultId.'/contacts/resolve',
+            'description' => 'Find contacts by exact email address or phone number in one vault.',
+            'body' => [
+                'Email matching trims surrounding whitespace and ignores case. Phone matching uses E.164. Supply a country code with a national phone number.',
+                'Secondary values are included. Deleted contacts and fields hidden from the credential are excluded.',
+                'The endpoint also accepts the same request at /api/vaults/{vault}/contacts/resolve.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => [$vaultParam],
+            'bodyParams' => [
+                ['name' => 'type', 'type' => 'string', 'required' => true, 'description' => 'email or phone.', 'example' => 'email'],
+                ['name' => 'value', 'type' => 'string', 'required' => true, 'description' => 'The identifier to resolve.', 'example' => 'thomas@example.com'],
+                ['name' => 'country', 'type' => 'string', 'required' => false, 'description' => 'Two-letter ISO country code for a national phone number.'],
+            ],
+            'returnFields' => [
+                ['name' => 'status', 'type' => 'string', 'description' => 'matched, ambiguous, or not_found.'],
+                ['name' => 'contacts', 'type' => 'array', 'description' => 'Distinct matching contacts.'],
+                ['name' => 'contacts[]', 'type' => 'object', 'description' => 'One matching contact.'],
+                ['name' => 'contacts[].id', 'type' => 'uuid', 'description' => 'Public contact ID.'],
+                ['name' => 'contacts[].name', 'type' => 'string', 'description' => 'Contact display name.'],
+            ],
+            'returns' => 'The resolution status and matching contact IDs and names.',
+            'response' => ['status' => 'matched', 'contacts' => [['id' => $contactId, 'name' => 'Thomas Martin']]],
+        ],
+        [
             'id' => 'contacts-index',
             'returnFields' => [
                 ...ApiDocsFields::page('contact', 'contact', 'contacts', $contactAttributes, webLink: $webLink),

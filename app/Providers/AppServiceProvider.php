@@ -11,6 +11,7 @@ namespace App\Providers;
 
 use App\Actions\VerifyPasskey;
 use App\Enums\SsoProviderEnum;
+use App\Helpers\ContactResolutionPrivacy;
 use App\Helpers\CountryCodes;
 use App\Helpers\FlagState;
 use App\Helpers\InstanceSettings;
@@ -425,6 +426,11 @@ class AppServiceProvider extends ServiceProvider
         Nightwatch::rejectCacheKeys(['/@/']);
 
         Nightwatch::redactRequests(function (RequestRecord $request): void {
+            if (ContactResolutionPrivacy::protects(request())) {
+                $request->payload->replace([]);
+                $request->url = strtok($request->url, '?') ?: '';
+            }
+
             $request->url = preg_replace(
                 ['/[A-Za-z0-9]{64}/', '/([?&](?:code|query|signature)=)[^&]*/'],
                 ['***', '$1***'],
