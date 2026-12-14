@@ -58,8 +58,9 @@
             <x-chip
               :count="$lane['count']"
               :selected="$lane['lane'] === \App\Enums\KeepInTouchLaneEnum::Undecided"
-              x-bind:aria-pressed="phoneLane === @js($lane['lane']->value) ? 'true' : 'false'"
-              @click="phoneLane = @js($lane['lane']->value)"
+              value="{{ $lane['lane']->value }}"
+              x-bind:aria-pressed="phoneLane === $el.value"
+              @click="phoneLane = $el.value"
               class="shrink-0"
             >{{ $lane['title'] }}</x-chip>
           @endforeach
