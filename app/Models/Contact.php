@@ -921,6 +921,23 @@ class Contact extends Model
     }
 
     /**
+     * Scope the query to the current members of any of the given groups.
+     *
+     * Somebody who left a group is no longer one of its people, and a deleted group or membership
+     * counts for nothing.
+     *
+     * @param  Builder<$this>  $query
+     * @param  array<int, int>  $groupIds
+     */
+    public function scopeInAnyGroup(Builder $query, array $groupIds): void
+    {
+        $query->whereHas('groupMembers', fn (Builder $members): Builder => $members
+            ->whereNull('left_on')
+            ->whereIn('group_id', $groupIds)
+            ->whereHas('group'));
+    }
+
+    /**
      * Scope the query to the people a search term reaches.
      *
      * The term meets `search_key` folded for the language given, minus what that
