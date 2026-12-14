@@ -425,11 +425,12 @@ trait WritesMonicaItems
             participants: $participants->slice(1)->values()->all(),
             createdFrom: LifeEventSourceEnum::Import,
             userWasThere: is_bool($this->payload('user_was_there')) ? $this->payload('user_was_there') : null,
+            datePrecision: DatePrecisionEnum::tryFrom((string) $this->payload('date_precision')) ?? DatePrecisionEnum::Day,
+            inPerson: is_bool($this->payload('is_in_person')) ? $this->payload('is_in_person') : null,
+            endedOn: is_string($this->payload('ended_on')) ? CarbonImmutable::parse($this->payload('ended_on')) : null,
         )->execute();
 
         $lifeEvent->forceFill([
-            'ended_on' => $this->payload('ended_on'),
-            'date_precision' => DatePrecisionEnum::tryFrom((string) $this->payload('date_precision')) ?? DatePrecisionEnum::Day,
             'happened_at_time' => $this->payload('happened_at_time'),
             'timezone' => $this->payload('timezone'),
             'latitude' => $this->payload('latitude'),

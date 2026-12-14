@@ -37,6 +37,7 @@ class LifeEventTypeControllerTest extends TestCase
                 'is_system',
                 'is_active',
                 'updates_last_in_touch',
+                'is_in_person',
                 'created_at',
                 'updated_at',
             ],
@@ -242,6 +243,26 @@ class LifeEventTypeControllerTest extends TestCase
             'life_event_category_id' => $category->uuid,
             'name' => 'Board game night',
         ])->assertNotFound();
+    }
+
+    #[Test]
+    public function it_sets_keeps_and_clears_the_default_mode_without_touching_events(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+
+        Sanctum::actingAs($user);
+
+        $created = $this->json('POST', '/api/v1/life-event-types', ['life_event_category_id' => $category->uuid, 'name' => 'Dinner', 'is_in_person' => true]);
+        $created->assertCreated()->assertJsonPath('data.attributes.is_in_person', true);
+        $id = $created->json('data.id');
+
+        $this->json('PUT', "/api/v1/life-event-types/{$id}", ['name' => 'Supper'])->assertOk()->assertJsonPath('data.attributes.is_in_person', true);
+        $this->json('PUT', "/api/v1/life-event-types/{$id}", ['is_in_person' => false])->assertOk()->assertJsonPath('data.attributes.is_in_person', false);
+        $this->json('PUT', "/api/v1/life-event-types/{$id}", ['is_in_person' => null])->assertOk()->assertJsonPath('data.attributes.is_in_person', null);
+        $this->json('PUT', "/api/v1/life-event-types/{$id}", ['is_in_person' => 'depends'])->assertUnprocessable();
     }
 
     #[Test]

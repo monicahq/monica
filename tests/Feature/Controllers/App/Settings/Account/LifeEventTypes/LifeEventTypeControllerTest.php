@@ -264,6 +264,36 @@ class LifeEventTypeControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_saves_the_default_mode_and_keeps_it_when_the_form_leaves_it_out(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+        $type = LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id]);
+        $update = fn (array $extra) => $this->actingAs($user)->put(route('settings.lifeEventTypes.update', $type), [
+            'name' => 'Dinner',
+            'life_event_category_id' => $category->id,
+            ...$extra,
+        ])->assertRedirect(route('settings.lifeEventTypes.category', $category));
+
+        $update(['is_in_person' => 'yes']);
+        $this->assertTrue($type->refresh()->is_in_person);
+
+        $update([]);
+        $this->assertTrue($type->refresh()->is_in_person);
+
+        $update(['is_in_person' => 'no']);
+        $this->assertFalse($type->refresh()->is_in_person);
+
+        $update(['is_in_person' => 'unspecified']);
+        $this->assertNull($type->refresh()->is_in_person);
+
+        $this->actingAs($user)->put(route('settings.lifeEventTypes.update', $type), ['name' => 'Dinner', 'life_event_category_id' => $category->id, 'is_in_person' => 'maybe'])
+            ->assertSessionHasErrors('is_in_person');
+    }
+
+    #[Test]
     public function it_refuses_a_type_with_no_name(): void
     {
         Queue::fake();

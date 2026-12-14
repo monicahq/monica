@@ -80,6 +80,40 @@ class UpdateLifeEventTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_clears_or_replaces_the_answer_and_drops_it_with_the_user(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim, $pam] = $this->office();
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $call = $this->lifeEventTypeAsking($user, 'Call');
+        $lifeEvent = $this->record($user, $vault, $jim, $lunch, participants: [$pam]);
+        $lifeEvent->update(['is_in_person' => true]);
+
+        $edit = fn (array $arguments = []): LifeEvent => new UpdateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEvent: $lifeEvent,
+            lifeEventType: $arguments['type'] ?? $lunch,
+            happenedOn: CarbonImmutable::parse('2026-06-01'),
+            userWasThere: $arguments['wasThere'] ?? true,
+            participants: [$pam],
+            changesInPerson: $arguments['changes'] ?? false,
+            inPerson: $arguments['answer'] ?? null,
+        )->execute();
+
+        $this->assertTrue($edit()->is_in_person);
+        $this->assertTrue($edit(['type' => $call])->is_in_person);
+        $this->assertFalse($edit(['changes' => true, 'answer' => false])->is_in_person);
+        $this->assertNull($edit(['changes' => true, 'answer' => null])->is_in_person);
+
+        $edit(['changes' => true, 'answer' => true]);
+        $this->assertNull($edit(['wasThere' => false])->is_in_person);
+        $this->assertNull($edit()->is_in_person);
+    }
+
+    #[Test]
     public function it_recounts_everybody_added_or_taken_off(): void
     {
         Queue::fake();

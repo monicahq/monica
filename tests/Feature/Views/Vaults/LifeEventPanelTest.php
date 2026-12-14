@@ -75,6 +75,26 @@ class LifeEventPanelTest extends TestCase
         $response->assertSee('Catch-up');
     }
 
+    #[Test]
+    public function it_asks_whether_we_met_in_person_with_three_named_choices_and_a_status_for_the_change(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+
+        $response = $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk();
+
+        $response->assertSee('We met in person');
+        $response->assertSee('Yes, in person');
+        $response->assertSee('No, remotely');
+        $response->assertSee('Not specified');
+        $response->assertSee('name="is_in_person"', escape: false);
+        $response->assertSee('role="status"', escape: false);
+        $response->assertSee('aria-live="polite"', escape: false);
+    }
+
     /** @return array{0: User, 1: Vault, 2: Contact} */
     private function jim(): array
     {

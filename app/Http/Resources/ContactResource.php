@@ -78,6 +78,7 @@ class ContactResource extends JsonResource
                     ->all(),
                 'last_life_event_at' => $this->last_life_event_at?->timestamp,
                 'last_interaction_at' => $this->last_interaction_at?->timestamp,
+                'last_seen' => $this->lastSeen(),
                 'last_consulted_at' => $this->last_consulted_at?->timestamp,
                 'created_at' => $this->created_at->timestamp,
                 'updated_at' => $this->updated_at?->timestamp,
@@ -86,6 +87,23 @@ class ContactResource extends JsonResource
                 'self' => route('api.v1.contacts.show', [$this->vault, $this->resource]),
                 'web' => route('contacts.show', [$this->vault, $this->resource]),
             ],
+        ];
+    }
+
+    /** @return array{from: ?string, to: ?string, precision: ?string, life_event: string}|null */
+    private function lastSeen(): ?array
+    {
+        $lifeEvent = $this->is_me ? null : $this->lastSeenLifeEvent;
+
+        if ($lifeEvent === null) {
+            return null;
+        }
+
+        return [
+            'from' => $this->last_seen_from?->format('Y-m-d'),
+            'to' => $this->last_seen_to?->format('Y-m-d'),
+            'precision' => $this->lastSeenPrecision()?->value,
+            'life_event' => $lifeEvent->uuid,
         ];
     }
 

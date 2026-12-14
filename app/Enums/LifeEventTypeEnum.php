@@ -141,6 +141,17 @@ enum LifeEventTypeEnum: string implements Translatable
         ], true);
     }
 
+    /** Whether a life event of this type usually happens in person: true yes, false remotely, null it depends. */
+    public function inPersonDefault(): ?bool
+    {
+        return match ($this) {
+            self::Meal, self::Restaurant, self::Visit, self::TimeTogether, self::Concert,
+            self::Cinema, self::Trip, self::Holiday, self::Hike, self::Excursion => true,
+            self::Call, self::Message => false,
+            default => null,
+        };
+    }
+
     public function icon(): string
     {
         return match ($this) {

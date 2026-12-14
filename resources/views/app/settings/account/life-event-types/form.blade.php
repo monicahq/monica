@@ -125,7 +125,7 @@
         </div>
     </x-page-section>
 
-    <x-page-section :title="__('Last in touch')">
+    <x-page-section :title="__('Interaction')">
       <x-slot:help>
         <x-help
           :label="__('Help about Last in touch')"
@@ -148,6 +148,19 @@
         </label>
 
         <p id="updates-last-in-touch-help" class="ps-13.5 text-sm text-pretty text-muted">{{ __('When you record this life event with somebody, its date becomes the one their page shows under Last in touch.') }}</p>
+      </div>
+
+      <div class="mt-5 max-w-130">
+        <x-select
+          id="is_in_person"
+          name="is_in_person"
+          :label="__('Does this usually happen in person?')"
+          :help="__('You can change this when recording an event.')"
+        >
+          @foreach ($viewModel->inPersonChoices() as $value => $label)
+            <option value="{{ $value }}" @selected($viewModel->inPersonChoice() === $value)>{{ $label }}</option>
+          @endforeach
+        </x-select>
       </div>
     </x-page-section>
 

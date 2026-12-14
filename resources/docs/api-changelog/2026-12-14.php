@@ -26,6 +26,36 @@ return [
             ],
         ],
         [
+            'id' => 'life-events-in-person',
+            'kind' => 'Added',
+            'group' => 'Life events',
+            'title' => 'Say whether you met in person, and read when you last saw a contact',
+            'summary' => 'A life event type carries is_in_person, the answer it suggests: true, false or null when it depends. A life event carries is_in_person too, true, false or null for unspecified, which is not false. A life event recorded or changed through the API reads and writes it, and the life event lists of a vault and of a group take in_person=true, false or unspecified. A contact carries last_seen, the days its latest meeting in person may have been on, its precision and the life event it comes from. Left out of a new life event, the answer takes the suggestion of its type when the person was there with somebody else. Left out of a change, it keeps the saved answer.',
+            'why' => 'A call every day and a dinner three years ago looked the same under Last in touch, so nothing told you who you had not seen for a long time.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'is_in_person', 'change' => 'Added', 'endpoints' => [
+                    'GET /life-event-types',
+                    'GET /life-event-types/{lifeEventType}',
+                    'POST /life-event-types',
+                    'PUT /life-event-types/{lifeEventType}',
+                    'GET /vaults/{vault}/life-events',
+                    'GET /vaults/{vault}/life-events/{lifeEvent}',
+                    'POST /vaults/{vault}/life-events',
+                    'PUT /vaults/{vault}/life-events/{lifeEvent}',
+                    'POST /vaults/{vault}/groups/{group}/life-events',
+                ]],
+                ['field' => 'in_person', 'change' => 'Added', 'endpoints' => [
+                    'GET /vaults/{vault}/life-events',
+                    'GET /vaults/{vault}/groups/{group}/life-events',
+                ]],
+                ['field' => 'last_seen', 'change' => 'Added', 'endpoints' => [
+                    'GET /vaults/{vault}/contacts',
+                    'GET /vaults/{vault}/contacts/{contact}',
+                ]],
+            ],
+        ],
+        [
             'id' => 'currencies-of-the-account',
             'kind' => 'Added',
             'group' => 'Possessions',

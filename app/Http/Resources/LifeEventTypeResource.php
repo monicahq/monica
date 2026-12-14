@@ -34,6 +34,7 @@ class LifeEventTypeResource extends JsonResource
                 'is_system' => $this->is_system,
                 'is_active' => $this->is_active,
                 'updates_last_in_touch' => $this->updates_last_in_touch,
+                'is_in_person' => $this->is_in_person,
                 'created_at' => $this->created_at->timestamp,
                 'updated_at' => $this->updated_at?->timestamp,
             ],

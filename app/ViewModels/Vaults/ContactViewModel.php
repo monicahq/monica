@@ -11,6 +11,7 @@ namespace App\ViewModels\Vaults;
 
 use App\Actions\ChangeContactTemplate;
 use App\Enums\DateFormatEnum;
+use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultFieldEnum;
 use App\Enums\KeepInTouchDigestEnum;
 use App\Enums\RhythmFrequencyEnum;
@@ -831,6 +832,36 @@ class ContactViewModel
         return $this->rhythmJustSnoozed && $this->keepInTouch()?->snoozedUntil() !== null;
     }
 
+    /**
+     * Last seen: when the user last met this person in person, worded no more precisely than it is
+     * known, and linked to the life event it comes from.
+     *
+     * @return array{icon: string, label: string, value: string, reminder: null, joinsPrevious: true, url?: string}
+     */
+    private function lastSeenFact(): array
+    {
+        $contact = $this->contact;
+        $lifeEvent = $contact->last_seen_life_event_id === null ? null : $contact->lastSeenLifeEvent;
+        $from = $lifeEvent === null ? null : $contact->last_seen_from;
+
+        $value = match ($lifeEvent === null ? null : $contact->lastSeenPrecision()) {
+            DatePrecisionEnum::Day => $from?->isToday() ? __('today') : $from?->diffForHumans(),
+            DatePrecisionEnum::Month => $from?->translatedFormat('F Y'),
+            DatePrecisionEnum::Year => (string) $from?->year,
+            DatePrecisionEnum::Decade => (intdiv((int) $from?->year, 10) * 10).'–'.(intdiv((int) $from?->year, 10) * 10 + 9),
+            default => $lifeEvent === null ? __('No recorded meeting') : __('Meeting recorded, date unknown'),
+        };
+
+        return [
+            'icon' => 'people',
+            'label' => __('Last seen'),
+            'value' => (string) $value,
+            'reminder' => null,
+            'joinsPrevious' => true,
+            ...($lifeEvent === null ? [] : ['url' => route('vaults.lifeEvents.show', ['vault' => $this->vault, 'lifeEvent' => $lifeEvent])]),
+        ];
+    }
+
     private function writeDay(CarbonInterface $day): string
     {
         $format = $this->user->date_format->value
@@ -839,7 +870,7 @@ class ContactViewModel
         return DateFormatEnum::write($day, $format);
     }
 
-    /** @return array<int, array{icon: string, label: string, value: string, reminder: string|null, url?: string}> */
+    /** @return array<int, array{icon: string, label: string, value: string, reminder: string|null, url?: string, joinsPrevious?: bool}> */
     public function headerFacts(): array
     {
         $facts = $this->highlightedFields()
@@ -876,6 +907,10 @@ class ContactViewModel
             'value' => $this->contact->last_interaction_at?->diffForHumans() ?? __('never'),
             'reminder' => null,
         ];
+
+        if (! $this->contact->is_me) {
+            $facts[] = $this->lastSeenFact();
+        }
 
         $awaiting = $this->awaitingAnswer();
 

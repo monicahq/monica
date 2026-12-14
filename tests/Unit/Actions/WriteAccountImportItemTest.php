@@ -435,6 +435,47 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_answer_the_precision_and_the_end_day_and_works_last_seen_out_at_once(): void
+    {
+        Queue::fake();
+        $this->travelTo(CarbonImmutable::parse('2026-12-14 10:00'));
+
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $dwight = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Dwight', lastName: 'Schrute')->execute();
+        $lunch = $this->lifeEventTypeAsking($this->michael, 'Lunch');
+
+        new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $jim, lifeEventType: $lunch, happenedOn: CarbonImmutable::parse('2026-04-15'), title: 'April', userWasThere: true, datePrecision: DatePrecisionEnum::Month, inPerson: true)->execute();
+        new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $dwight, lifeEventType: $lunch, happenedOn: CarbonImmutable::parse('2026-05-04'), title: 'Trip', userWasThere: true, inPerson: true, endedOn: CarbonImmutable::parse('2026-05-07'))->execute();
+        new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $dwight, lifeEventType: $lunch, happenedOn: CarbonImmutable::parse('2026-06-01'), title: 'Remote', userWasThere: true, inPerson: false)->execute();
+        new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $dwight, lifeEventType: $lunch, happenedOn: CarbonImmutable::parse('2026-06-02'), title: 'Unsaid', userWasThere: true)->execute();
+
+        $pam = $this->accountHolder('Pam', 'Beesly');
+        $import = $this->readMonicaImport($pam, $this->exported($scranton));
+        new StartAccountImport(user: $pam, import: $import, vaultName: 'Scranton')->execute();
+
+        $this->writeEveryItem($import);
+
+        $vaultId = $import->refresh()->vault_id;
+        $event = fn (string $title): LifeEvent => LifeEvent::query()->where('vault_id', $vaultId)->where('title', $title)->sole();
+
+        $this->assertTrue($event('April')->is_in_person);
+        $this->assertSame(DatePrecisionEnum::Month, $event('April')->date_precision);
+        $this->assertTrue($event('Trip')->is_in_person);
+        $this->assertSame('2026-05-07', $event('Trip')->ended_on?->toDateString());
+        $this->assertFalse($event('Remote')->is_in_person);
+        $this->assertNull($event('Unsaid')->is_in_person);
+
+        $importedJim = Contact::query()->where('vault_id', $vaultId)->where('first_name', 'Jim')->sole();
+        $importedDwight = Contact::query()->where('vault_id', $vaultId)->where('first_name', 'Dwight')->sole();
+        $this->assertSame('2026-04-01', $importedJim->last_seen_from?->toDateString());
+        $this->assertSame('2026-04-30', $importedJim->last_seen_to?->toDateString());
+        $this->assertSame($event('April')->id, $importedJim->last_seen_life_event_id);
+        $this->assertSame('2026-05-07', $importedDwight->last_seen_to?->toDateString());
+        $this->assertSame($event('Trip')->id, $importedDwight->last_seen_life_event_id);
+    }
+
+    #[Test]
     public function it_takes_the_user_as_absent_from_a_life_event_of_an_older_export_that_does_not_list_them(): void
     {
         Queue::fake();

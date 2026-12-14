@@ -39,6 +39,8 @@ class UpdateLifeEventType
         private readonly ?string $icon = null,
         private readonly ?string $colour = null,
         private readonly ?bool $updatesLastInTouch = null,
+        private readonly bool $changesIsInPerson = false,
+        private readonly ?bool $isInPerson = null,
     ) {}
 
     public function execute(): LifeEventType
@@ -106,6 +108,11 @@ class UpdateLifeEventType
         $this->lifeEventType->icon = $this->icon;
         $this->lifeEventType->colour = $this->colour;
         $this->lifeEventType->updates_last_in_touch = $this->updatesLastInTouch ?? $this->lifeEventType->updates_last_in_touch;
+
+        if ($this->changesIsInPerson) {
+            $this->lifeEventType->is_in_person = $this->isInPerson;
+        }
+
         $this->lifeEventType->save();
     }
 

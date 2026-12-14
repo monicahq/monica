@@ -4,7 +4,7 @@ title: Add your own life event types
 description: Add the life event types you need, such as a Thanksgiving dinner, with an icon, a colour and a category.
 slug: life-event-types
 section: templates-and-customisation
-last_updated: 2026-11-29
+last_updated: 2026-12-14
 ---
 
 # Add your own life event types
@@ -55,6 +55,20 @@ Every contact page shows **Last in touch**: the day of the latest life event you
 - A type you add updates it until you switch it off.
 
 A life event dated in the future counts from its day. When you change **I was there** on a life event you recorded, Monica works the date out again for everybody in it. When you change the switch on a type, Monica works the date out again for everybody who took part in a life event of that type, which takes a moment.
+
+## In person
+
+Every contact page also shows **Last seen**: the latest life event you answered **Yes** to when Monica asked **We met in person**. Last in touch counts a call and a dinner alike. Last seen counts only the times you were together.
+
+The question appears when you were there with somebody else. It starts on what the type usually does, which you set under **Interaction**, in **Does this usually happen in person?**:
+
+- **Yes, in person.** The types that came with your account for a meal, a visit, a trip or a concert start here.
+- **No, remotely.** A **Call** or a **Message** starts here.
+- **It depends on the event.** A **Meeting**, a **Game** or a type you add starts here, and the question starts on **Not specified**.
+
+You can change the answer on each life event. **Not specified** is not the same as **No**: it means you did not say. Changing the setting of a type never changes the life events already recorded, and Monica does not guess for the ones you recorded before. Open an old life event and choose **Use the suggestion for this type** to classify it.
+
+Last seen is worded as precisely as you know the date. A meeting you only know as April 2025 reads **April 2025**. When no life event qualifies, the page says **No recorded meeting**, since Monica may not hold the whole history of the relationship. A life event dated in the future counts from its day, and a trip counts up to its last day so far. Last seen is not a Last in touch rule: a type with **Updates “Last in touch”** switched off still counts when you answer **Yes**.
 
 ## Stop offering a type, or delete it
 
