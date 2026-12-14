@@ -29,7 +29,7 @@ class DocsViewModel
                 'kind' => __('Guide'),
                 'title' => __('Using Monica'),
                 'description' => __('What each part of the product is for, from your first contact to reminders, templates and sharing a contact with someone.'),
-                'url' => route('docs.portal.index', ['locale' => 'en']),
+                'url' => route('docs.portal.index', ['locale' => PortalCatalogue::localeForReader()]),
                 'hue' => 255,
             ],
             [

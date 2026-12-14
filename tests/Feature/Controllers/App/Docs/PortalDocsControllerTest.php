@@ -25,6 +25,24 @@ class PortalDocsControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_the_chrome_of_a_page_in_the_language_of_the_reader(): void
+    {
+        $response = $this->withSession(['locale' => 'fr_FR'])->get('/docs/fr_FR/pour-commencer/enregistrer-votre-premiere-personne');
+
+        $response->assertOk();
+
+        foreach (['Search documentation', 'Previous', 'Next', 'On this page', 'Last updated:', 'Copy for LLM', 'View as Markdown', 'Edit page', 'Report issue'] as $english) {
+            $translated = __($english);
+
+            $this->assertNotSame($english, $translated, "'{$english}' is not translated in French.");
+            $response->assertSee(e($translated), false);
+        }
+
+        $response->assertDontSee('>Previous<', false);
+        $response->assertDontSee('>On this page<', false);
+    }
+
+    #[Test]
     public function it_shows_the_index_page_of_a_section_at_the_address_of_the_section(): void
     {
         $response = $this->get('/docs/en/start-here');

@@ -80,6 +80,16 @@ class PortalCatalogueTest extends TestCase
     }
 
     #[Test]
+    public function it_gives_the_guide_in_the_language_of_the_reader_when_it_exists_and_in_english_otherwise(): void
+    {
+        app()->setLocale('fr_FR');
+        $this->assertSame('fr_FR', PortalCatalogue::localeForReader());
+
+        app()->setLocale('de_DE');
+        $this->assertSame('en', PortalCatalogue::localeForReader());
+    }
+
+    #[Test]
     public function it_knows_nothing_of_a_language_without_a_folder(): void
     {
         $catalogue = new PortalCatalogue(locale: 'xx');

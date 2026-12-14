@@ -34,6 +34,12 @@ class PortalCatalogue
         return array_map(basename(...), $directories);
     }
 
+    /** The language of the user's guide: the one the reader uses when the guide is written in it, English otherwise. */
+    public static function localeForReader(): string
+    {
+        return in_array(app()->getLocale(), self::locales(), true) ? app()->getLocale() : 'en';
+    }
+
     /** @return array{id: string, title: string, description: string, slug: string, section: string, last_updated: ?string, requires: ?string}|null */
     public static function frontmatter(string $contents): ?array
     {
