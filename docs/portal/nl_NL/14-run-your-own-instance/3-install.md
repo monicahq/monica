@@ -401,7 +401,7 @@ Drie dingen zijn goed om te weten over een nieuwe instantie:
 
 Elke release op GitHub bevat twee archieven en twee inventarissen. `monica-v1.2.3.tar.bz2` is de applicatie en `monica-assets-v1.2.3.tar.bz2` bevat de gebouwde assets. `monica-v1.2.3.php.cdx.json` en `monica-v1.2.3.js.cdx.json` noemen de PHP-pakketten en de JavaScript-pakketten die in de applicatie zijn opgenomen, met hun versies en licenties. Beide inventarissen hebben het CycloneDX-formaat, dat beveiligingstools kunnen lezen.
 
-Elk archief en elke inventaris wordt gedekt door een ondertekende verklaring van GitHub. Daarin staat welke repository en welke workflow het bestand hebben gebouwd, zodat je een echte release kunt onderscheiden van een gewijzigde kopie. Je controleert die met de [GitHub CLI](https://cli.github.com). Vervang `v1.2.3` door de release die je hebt gedownload.
+Elk archief wordt gedekt door een ondertekende verklaring van GitHub. Daarin staat welke repository en welke workflow het bestand hebben gebouwd, zodat je een echte release kunt onderscheiden van een gewijzigde kopie. Elke inventaris zit in een ondertekende verklaring over het applicatiearchief. Je controleert die met de [GitHub CLI](https://cli.github.com). Vervang `v1.2.3` door de release die je hebt gedownload.
 
 ```bash
 gh release download v1.2.3 --repo monicahq/monica
@@ -411,10 +411,13 @@ gh attestation verify monica-assets-v1.2.3.tar.bz2 --repo monicahq/monica
 
 Elke opdracht meldt dat het bestand geverifieerd is, en mislukt als dat niet zo is. Een mislukking betekent dat het bestand niet door de release is gebouwd, dus installeer het niet.
 
-Om te controleren dat een inventaris bij het applicatiearchief hoort, vraag je de verklaringen over de inhoud op.
+Om te controleren dat een inventaris degene is die de release heeft gebouwd, vergelijk je hem met de verklaringen over het applicatiearchief. De opdracht geeft `true` terug als het bestand met een ervan overeenkomt. Herhaal haar met het bestand `.js.cdx.json` voor de JavaScript-inventaris.
 
 ```bash
-gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica --predicate-type https://cyclonedx.org/bom
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
 ```
 
 :::note
