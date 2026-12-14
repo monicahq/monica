@@ -29,7 +29,7 @@ class TestimonialApprovalController extends Controller
         ]);
 
         try {
-            new ApproveTestimonial(
+            $testimonial = new ApproveTestimonial(
                 administrator: $request->user(),
                 testimonial: $testimonial,
                 version: (int) $validated['version'],

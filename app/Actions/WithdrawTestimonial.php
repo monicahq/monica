@@ -35,19 +35,27 @@ class WithdrawTestimonial
 
     public function __construct(
         private readonly User $user,
-        private readonly Testimonial $testimonial,
+        private Testimonial $testimonial,
     ) {}
 
     public function execute(): void
     {
-        $this->validate();
-        $this->wasPublished = $this->testimonial->isPublished();
+        DB::transaction(function (): void {
+            $this->testimonial = Testimonial::query()->lockForUpdate()->findOrFail($this->testimonial->id);
+            $this->validate();
+            $this->wasPublished = $this->testimonial->isPublished();
+
+            if ($this->wasPublished) {
+                $this->queueForRemoval();
+            } else {
+                $this->testimonial->delete();
+            }
+        });
 
         if ($this->wasPublished) {
-            $this->queueForRemoval();
             $this->notify();
         } else {
-            $this->destroy();
+            $this->testimonial->removePhoto();
         }
 
         $this->log();
@@ -66,25 +74,17 @@ class WithdrawTestimonial
 
     private function queueForRemoval(): void
     {
-        DB::transaction(function (): void {
-            $this->testimonial->update([
-                'publication_status' => TestimonialPublicationStatusEnum::RemovalRequested,
-                'consent_revoked_at' => now(),
-                'withdrawn_at' => now(),
-            ]);
+        $this->testimonial->update([
+            'publication_status' => TestimonialPublicationStatusEnum::RemovalRequested,
+            'consent_revoked_at' => now(),
+            'withdrawn_at' => now(),
+        ]);
 
-            TestimonialEvent::query()->create([
-                'testimonial_id' => $this->testimonial->id,
-                'kind' => TestimonialEventKindEnum::Withdrawn,
-                'actor_name' => null,
-            ]);
-        });
-    }
-
-    private function destroy(): void
-    {
-        $this->testimonial->removePhoto();
-        $this->testimonial->delete();
+        TestimonialEvent::query()->create([
+            'testimonial_id' => $this->testimonial->id,
+            'kind' => TestimonialEventKindEnum::Withdrawn,
+            'actor_name' => null,
+        ]);
     }
 
     private function notify(): void

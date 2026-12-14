@@ -3256,7 +3256,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             'admin-testimonials-publication-create' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
                 $testimonial = Testimonial::factory()->approved()->create();
 
-                return $this->withToken($token)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/publication");
+                return $this->withToken($token)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/publication", ['version' => 1]);
             }),
 
             'testimonial-destroy' => $this->asSomebody(function (User $user): TestResponse {

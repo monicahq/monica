@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\ApproveTestimonial;
 use App\Actions\PublishTestimonial;
 use App\Actions\RejectTestimonial;
+use App\Actions\WithdrawTestimonial;
 use App\Enums\AdministratorActionEnum;
 use App\Enums\TestimonialEventKindEnum;
 use App\Enums\TestimonialModerationStatusEnum;
@@ -124,7 +125,7 @@ class ModerateTestimonialTest extends TestCase
         Queue::fake();
         $testimonial = Testimonial::factory()->approved()->create();
 
-        new PublishTestimonial(administrator: $this->administrator(), testimonial: $testimonial)->execute();
+        new PublishTestimonial(administrator: $this->administrator(), testimonial: $testimonial, version: 1)->execute();
 
         $testimonial->refresh();
         $this->assertSame(TestimonialPublicationStatusEnum::Published, $testimonial->publication_status);
@@ -140,7 +141,7 @@ class ModerateTestimonialTest extends TestCase
 
         foreach ([Testimonial::factory()->pending()->create(), Testimonial::factory()->approved()->create(['user_id' => $pam->id])] as $testimonial) {
             try {
-                new PublishTestimonial(administrator: $this->administrator(), testimonial: $testimonial)->execute();
+                new PublishTestimonial(administrator: $this->administrator(), testimonial: $testimonial, version: 1)->execute();
                 $this->fail('A testimonial that could not be published was published.');
             } catch (AuthorizationException) {
                 $this->assertNull($testimonial->fresh()->published_at);
@@ -153,7 +154,51 @@ class ModerateTestimonialTest extends TestCase
     {
         $this->expectException(ModelNotFoundException::class);
 
-        new PublishTestimonial(administrator: User::factory()->create(), testimonial: Testimonial::factory()->approved()->create())->execute();
+        new PublishTestimonial(administrator: User::factory()->create(), testimonial: Testimonial::factory()->approved()->create(), version: 1)->execute();
+    }
+
+    #[Test]
+    public function it_refuses_decisions_when_the_version_changes_after_loading(): void
+    {
+        Queue::fake();
+        Notification::fake();
+        $administrator = $this->administrator();
+        $pending = Testimonial::factory()->pending()->create();
+        $approved = Testimonial::factory()->approved()->create();
+        foreach ([$pending, $approved] as $record) {
+            Testimonial::query()->whereKey($record->id)->update(['version' => 2, 'body' => 'Revised text']);
+        }
+
+        foreach ([
+            new ApproveTestimonial($administrator, $pending, 1),
+            new RejectTestimonial($administrator, $pending, 1, 'Too short.'),
+            new PublishTestimonial($administrator, $approved, 1),
+        ] as $decision) {
+            try {
+                $decision->execute();
+                $this->fail('A decision on an outdated version succeeded.');
+            } catch (TestimonialIsRefused) {
+                $this->assertSame(TestimonialModerationStatusEnum::Pending, $pending->fresh()->moderation_status);
+                $this->assertSame(TestimonialPublicationStatusEnum::Unpublished, $approved->fresh()->publication_status);
+            }
+        }
+        Notification::assertNothingSent();
+    }
+
+    #[Test]
+    public function it_queues_withdrawal_when_publication_finishes_after_loading(): void
+    {
+        Queue::fake();
+        Notification::fake();
+        $author = User::factory()->create();
+        $testimonial = Testimonial::factory()->approved()->create(['user_id' => $author->id]);
+        $withdrawal = new WithdrawTestimonial($author, $testimonial);
+
+        new PublishTestimonial($this->administrator(), Testimonial::query()->findOrFail($testimonial->id), 1)->execute();
+        $withdrawal->execute();
+
+        $this->assertSame(TestimonialPublicationStatusEnum::RemovalRequested, $testimonial->refresh()->publication_status);
+        $this->assertNotNull($testimonial->consent_revoked_at);
     }
 
     private function administrator(): User

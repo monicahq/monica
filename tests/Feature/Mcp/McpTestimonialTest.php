@@ -105,7 +105,7 @@ class McpTestimonialTest extends TestCase
         MonicaServer::actingAs($jan)->tool(ListTestimonialQueue::class)->assertOk()->assertSee($pending->uuid);
         MonicaServer::actingAs($jan)->tool(GetTestimonialForReview::class, ['testimonial' => $pending->uuid])->assertOk()->assertSee('for_the_website');
         MonicaServer::actingAs($jan)->tool(ApproveTestimonial::class, ['testimonial' => $pending->uuid, 'version' => 1])->assertOk()->assertSee('approved');
-        MonicaServer::actingAs($jan)->tool(PublishTestimonial::class, ['testimonial' => $pending->uuid])->assertOk()->assertSee('published');
+        MonicaServer::actingAs($jan)->tool(PublishTestimonial::class, ['testimonial' => $pending->uuid, 'version' => 1])->assertOk()->assertSee('published');
     }
 
     #[Test]

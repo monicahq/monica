@@ -54,6 +54,7 @@ class PublishTestimonial extends Tool
     {
         return [
             'testimonial' => $schema->string()->description('The id of the testimonial, as list-testimonial-queue gives it.')->required(),
+            'version' => $schema->integer()->description('The version you put on the website, as get-testimonial-for-review gives it.')->required(),
         ];
     }
 }

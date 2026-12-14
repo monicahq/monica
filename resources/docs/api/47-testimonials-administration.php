@@ -194,6 +194,7 @@ return [
             'method' => 'POST',
             'path' => '/admin/testimonials/{testimonial}/publication',
             'examplePath' => '/admin/testimonials/'.$testimonialId.'/publication',
+            'bodyParams' => [$versionParam],
             'description' => 'Record that an approved testimonial is now on the website. Nothing is published by this call: add it to the website by hand first.',
             'body' => [$administrationNote, 'Only an approved, unpublished testimonial can be marked. While an earlier version of the same author still waits for its removal, it answers 422 on testimonial.'],
             'rateLimit' => $rateLimit,

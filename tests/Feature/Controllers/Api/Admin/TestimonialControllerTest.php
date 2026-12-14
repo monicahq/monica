@@ -62,6 +62,10 @@ class TestimonialControllerTest extends TestCase
         $this->withToken($key)->json('POST', "/api/v1/admin/testimonials/{$first->uuid}/approval", ['version' => 1])
             ->assertOk()->assertJsonPath('data.attributes.moderation_status', 'approved');
         $this->withToken($key)->json('POST', "/api/v1/admin/testimonials/{$first->uuid}/publication")
+            ->assertUnprocessable()->assertJsonValidationErrors('version');
+        $this->withToken($key)->json('POST', "/api/v1/admin/testimonials/{$first->uuid}/publication", ['version' => 2])
+            ->assertUnprocessable()->assertJsonValidationErrors('testimonial');
+        $this->withToken($key)->json('POST', "/api/v1/admin/testimonials/{$first->uuid}/publication", ['version' => 1])
             ->assertOk()->assertJsonPath('data.attributes.publication_status', 'published');
         $this->withToken($key)->json('POST', "/api/v1/admin/testimonials/{$second->uuid}/rejection", ['version' => 1, 'reason' => 'Too short.'])
             ->assertOk()->assertJsonPath('data.attributes.rejection_reason', 'Too short.');
@@ -75,7 +79,7 @@ class TestimonialControllerTest extends TestCase
 
         $this->withToken($key)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/approval", ['version' => 1])->assertUnprocessable()->assertJsonValidationErrors('testimonial');
         $this->withToken($key)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/rejection", ['version' => 2])->assertUnprocessable()->assertJsonValidationErrors('reason');
-        $this->withToken($key)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/publication")->assertUnprocessable()->assertJsonValidationErrors('testimonial');
+        $this->withToken($key)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/publication", ['version' => 2])->assertUnprocessable()->assertJsonValidationErrors('testimonial');
     }
 
     #[Test]

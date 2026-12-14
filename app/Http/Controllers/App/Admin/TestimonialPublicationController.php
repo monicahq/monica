@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\App\Admin;
 
 use App\Actions\PublishTestimonial;
+use App\Exceptions\TestimonialIsRefused;
 use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -22,9 +23,17 @@ class TestimonialPublicationController extends Controller
     {
         $record = Testimonial::query()->where('uuid', $testimonial)->firstOrFail();
 
+        $validated = $request->validate([
+            'version' => ['required', 'integer', 'min:1'],
+        ]);
+
         try {
-            new PublishTestimonial(administrator: $request->user(), testimonial: $record)->execute();
-        } catch (AuthorizationException $e) {
+            new PublishTestimonial(
+                administrator: $request->user(),
+                testimonial: $record,
+                version: (int) $validated['version'],
+            )->execute();
+        } catch (AuthorizationException|TestimonialIsRefused $e) {
             return back()->withErrors(['testimonial' => $e->getMessage()]);
         }
 

@@ -31,13 +31,12 @@ class ApproveTestimonial
 {
     public function __construct(
         private readonly User $administrator,
-        private readonly Testimonial $testimonial,
+        private Testimonial $testimonial,
         private readonly int $version,
     ) {}
 
     public function execute(): Testimonial
     {
-        $this->validate();
         $this->approve();
         $this->log();
         $this->notify();
@@ -64,6 +63,9 @@ class ApproveTestimonial
     private function approve(): void
     {
         DB::transaction(function (): void {
+            $this->testimonial = Testimonial::query()->lockForUpdate()->findOrFail($this->testimonial->id);
+            $this->validate();
+
             $this->testimonial->update([
                 'moderation_status' => TestimonialModerationStatusEnum::Approved,
                 'rejection_reason' => null,

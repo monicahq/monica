@@ -12,6 +12,7 @@ namespace App\Actions;
 use App\Enums\AdministratorActionEnum;
 use App\Enums\TestimonialEventKindEnum;
 use App\Enums\TestimonialPublicationStatusEnum;
+use App\Exceptions\TestimonialIsRefused;
 use App\Jobs\LogAdministratorAction;
 use App\Models\Testimonial;
 use App\Models\TestimonialEvent;
@@ -27,12 +28,12 @@ class PublishTestimonial
 {
     public function __construct(
         private readonly User $administrator,
-        private readonly Testimonial $testimonial,
+        private Testimonial $testimonial,
+        private readonly int $version,
     ) {}
 
     public function execute(): Testimonial
     {
-        $this->validate();
         $this->publish();
         $this->log();
 
@@ -45,12 +46,19 @@ class PublishTestimonial
             throw new ModelNotFoundException;
         }
 
+        if ($this->testimonial->version !== $this->version) {
+            throw new TestimonialIsRefused(__('The author edited this testimonial after you opened it. Read it again before deciding.'));
+        }
+
         $this->administrator->authorize('publish', $this->testimonial);
     }
 
     private function publish(): void
     {
         DB::transaction(function (): void {
+            $this->testimonial = Testimonial::query()->lockForUpdate()->findOrFail($this->testimonial->id);
+            $this->validate();
+
             $this->testimonial->update([
                 'publication_status' => TestimonialPublicationStatusEnum::Published,
                 'published_at' => now(),

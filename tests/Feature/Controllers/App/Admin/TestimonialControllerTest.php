@@ -144,11 +144,11 @@ class TestimonialControllerTest extends TestCase
         $administrator = $this->administrator();
 
         $this->actingAs($administrator)
-            ->post(route('admin.testimonials.publication.create', $approved))
+            ->post(route('admin.testimonials.publication.create', $approved), ['version' => 1])
             ->assertRedirect(route('admin.testimonials.show', ['testimonial' => $approved->uuid, 'view' => 'published']));
 
         $this->actingAs($administrator)
-            ->post(route('admin.testimonials.publication.create', $pending))
+            ->post(route('admin.testimonials.publication.create', $pending), ['version' => 1])
             ->assertSessionHasErrors('testimonial');
     }
 

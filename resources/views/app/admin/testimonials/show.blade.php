@@ -103,6 +103,7 @@
 
           @if ($publication->allowed())
             <x-form method="post" :action="route('admin.testimonials.publication.create', $testimonial)">
+              <input type="hidden" name="version" value="{{ $testimonial->version }}" />
               <x-button>{{ __('Mark as published') }}</x-button>
             </x-form>
           @else

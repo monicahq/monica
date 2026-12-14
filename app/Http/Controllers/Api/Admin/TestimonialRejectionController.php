@@ -30,7 +30,7 @@ class TestimonialRejectionController extends Controller
         ]);
 
         try {
-            new RejectTestimonial(
+            $testimonial = new RejectTestimonial(
                 administrator: $request->user(),
                 testimonial: $testimonial,
                 version: (int) $validated['version'],

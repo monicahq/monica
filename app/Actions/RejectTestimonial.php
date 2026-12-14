@@ -35,7 +35,7 @@ class RejectTestimonial
 
     public function __construct(
         private readonly User $administrator,
-        private readonly Testimonial $testimonial,
+        private Testimonial $testimonial,
         private readonly int $version,
         private readonly string $reason,
     ) {}
@@ -43,7 +43,6 @@ class RejectTestimonial
     public function execute(): Testimonial
     {
         $this->sanitize();
-        $this->validate();
         $this->reject();
         $this->log();
         $this->notify();
@@ -79,6 +78,9 @@ class RejectTestimonial
     private function reject(): void
     {
         DB::transaction(function (): void {
+            $this->testimonial = Testimonial::query()->lockForUpdate()->findOrFail($this->testimonial->id);
+            $this->validate();
+
             $this->testimonial->update([
                 'moderation_status' => TestimonialModerationStatusEnum::Rejected,
                 'rejection_reason' => $this->cleanReason,

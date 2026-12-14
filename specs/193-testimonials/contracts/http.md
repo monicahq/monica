@@ -23,7 +23,7 @@ Fields of the form: `display_name`, `body`, `website`, `photo`, `remove_photo`, 
 | GET | `admin/testimonials/{testimonial}` | `admin.testimonials.show` | Review, details, activity, the block for the website |
 | POST | `admin/testimonials/{testimonial}/approval` | `admin.testimonials.approval.create` | ApproveTestimonial, `version` |
 | POST | `admin/testimonials/{testimonial}/rejection` | `admin.testimonials.rejection.create` | RejectTestimonial, `version`, `reason` |
-| POST | `admin/testimonials/{testimonial}/publication` | `admin.testimonials.publication.create` | PublishTestimonial |
+| POST | `admin/testimonials/{testimonial}/publication` | `admin.testimonials.publication.create` | PublishTestimonial, `version` |
 | DELETE | `admin/testimonials/{testimonial}` | `admin.testimonials.destroy` | ConfirmTestimonialRemoval |
 | GET | `admin/testimonials/{testimonial}/photo` | `admin.testimonials.photo.show` | Downloads the photo as `{slug}.webp` |
 
@@ -47,7 +47,7 @@ A refusal comes back as `back()->withErrors()`. The sidebar entry "Testimonials"
 | GET | `testimonials/{testimonial}` | | 200, with `author`, `events[]`, `for_the_website` |
 | POST | `testimonials/{testimonial}/approval` | `version` | 200, resource |
 | POST | `testimonials/{testimonial}/rejection` | `version`, `reason` | 200, resource |
-| POST | `testimonials/{testimonial}/publication` | | 200, resource |
+| POST | `testimonials/{testimonial}/publication` | `version` | 200, resource |
 | DELETE | `testimonials/{testimonial}` | | 204 |
 | GET | `testimonials/{testimonial}/photo` | | 200, file |
 

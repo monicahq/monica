@@ -99,7 +99,7 @@ class ReviseTestimonialTest extends TestCase
 
         $this->expectException(AuthorizationException::class);
 
-        new PublishTestimonial(administrator: $jan, testimonial: $revised)->execute();
+        new PublishTestimonial(administrator: $jan, testimonial: $revised, version: $revised->version)->execute();
     }
 
     #[Test]

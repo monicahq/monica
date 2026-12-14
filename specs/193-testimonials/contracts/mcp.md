@@ -12,7 +12,7 @@ Each tool uses `MirrorsAnApiCapability`, names the API route it mirrors and hold
 | `GetTestimonialForReview` | `GET admin/testimonials/{testimonial}` | same |
 | `ApproveTestimonial` | `POST admin/testimonials/{testimonial}/approval` | same |
 | `RejectTestimonial` | `POST admin/testimonials/{testimonial}/rejection` | same |
-| `PublishTestimonial` | `POST admin/testimonials/{testimonial}/publication` | same |
+| `PublishTestimonial` | `POST admin/testimonials/{testimonial}/publication` with `version` | same |
 | `ConfirmTestimonialRemoval` | `DELETE admin/testimonials/{testimonial}` | same |
 
 `shouldRegister()` on the four user tools is also false while the setting is off and the user has no testimonial, so a switched off instance lists none of them. Each tool is added to `MonicaServer::$tools`; `McpCatalogueTest` proves every tool names a registered route.
