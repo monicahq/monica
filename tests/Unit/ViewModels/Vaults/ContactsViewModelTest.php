@@ -20,6 +20,8 @@ use App\Models\ContactListColumn;
 use App\Models\ContactNameRepresentation;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\Group;
+use App\Models\GroupMember;
 use App\Models\Section;
 use App\Models\StructureVersion;
 use App\Models\Template;
@@ -33,6 +35,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -52,12 +55,12 @@ class ContactsViewModelTest extends TestCase
         $this->contact($vault, 'Bob', 'Vance', ['is_partial' => true]);
         $this->contact($vault, 'Holly', 'Flax', ['is_partial' => true, 'is_favourite' => true]);
 
-        $chips = collect(new ContactsViewModel(user: $user, vault: $vault)->filters())
-            ->mapWithKeys(fn (array $chip): array => [$chip['key'] => $chip['count']]);
+        $chips = collect(new ContactsViewModel(user: $user, vault: $vault)->scopeMenu()['entries'])
+            ->pluck('count', 'label');
 
-        $this->assertEquals(2, $chips['all']);
-        $this->assertEquals(1, $chips['favourites']);
-        $this->assertEquals(2, $chips['names-only']);
+        $this->assertEquals(2, $chips['Everybody']);
+        $this->assertEquals(1, $chips['Favourites']);
+        $this->assertEquals(2, $chips['Partial contacts']);
     }
 
     #[Test]
@@ -68,12 +71,12 @@ class ContactsViewModelTest extends TestCase
 
         $this->contact($vault, 'Michael', 'Scott');
 
-        $chips = collect(new ContactsViewModel(user: $user, vault: $vault)->filters())
-            ->mapWithKeys(fn (array $chip): array => [$chip['key'] => $chip['count']]);
+        $chips = collect(new ContactsViewModel(user: $user, vault: $vault)->scopeMenu()['entries'])
+            ->pluck('count', 'label');
 
-        $this->assertEquals(1, $chips['all']);
-        $this->assertNull($chips['favourites']);
-        $this->assertNull($chips['names-only']);
+        $this->assertEquals(1, $chips['Everybody']);
+        $this->assertNull($chips['Favourites']);
+        $this->assertNull($chips['Partial contacts']);
     }
 
     #[Test]
@@ -105,12 +108,12 @@ class ContactsViewModelTest extends TestCase
             direction: SortDirectionEnum::Descending,
         );
 
-        $favourites = collect($viewModel->filters())->firstWhere('key', 'favourites');
+        $favourites = collect($viewModel->scopeMenu()['entries'])->firstWhere('label', 'Favourites');
 
         $this->assertStringContainsString('query=schrute', $favourites['url']);
         $this->assertStringContainsString('sort=added', $favourites['url']);
         $this->assertStringContainsString('direction=desc', $favourites['url']);
-        $this->assertFalse($favourites['isCurrent']);
+        $this->assertFalse($favourites['checked']);
     }
 
     #[Test]
@@ -147,7 +150,7 @@ class ContactsViewModelTest extends TestCase
         $this->assertCount(20, $second->groups()[0]['people']);
         $this->assertStringContainsString('size=100', (string) $second->contacts()->previousPageUrl());
         $this->assertStringContainsString('direction=desc', (string) $second->contacts()->previousPageUrl());
-        $this->assertStringContainsString('size=100', $second->filters()[0]['url']);
+        $this->assertStringContainsString('size=100', $second->scopeMenu()['entries'][0]['url']);
         $this->assertStringContainsString('size=100', $second->headings()[0]['url']);
 
         $this->app['request']->merge(['page' => 1, 'size' => 'all']);
@@ -599,10 +602,14 @@ class ContactsViewModelTest extends TestCase
 
         $this->assertSame([$jim->id], $viewModel->contacts()->pluck('id')->all());
         $this->assertSame(
-            [['label' => 'Sales', 'count' => 1, 'isChosen' => true], ['label' => 'Accounting', 'count' => 1, 'isChosen' => false]],
-            array_map(fn (array $category): array => array_diff_key($category, ['id' => true]), $viewModel->categories()),
+            [['Any category', null, false], ['Sales', 1, true], ['Accounting', 1, false]],
+            array_map(fn (array $entry): array => [$entry['label'], $entry['count'], $entry['checked']], $viewModel->categoryMenu()['entries']),
         );
-        $this->assertStringContainsString('categories%5B0%5D='.$sales->id, collect($viewModel->filters())->firstWhere('key', 'all')['url']);
+        $this->assertSame('Sales', $viewModel->categoryMenu()['label']);
+        $this->assertStringNotContainsString('categories', $viewModel->categoryMenu()['entries'][1]['url']);
+        $this->assertStringContainsString('categories%5B1%5D='.$accounting->id, $viewModel->categoryMenu()['entries'][2]['url']);
+        $this->assertSame('2 categories', new ContactsViewModel(user: $user, vault: $vault, categoryIds: [$sales->id, $accounting->id])->categoryMenu()['label']);
+        $this->assertStringContainsString('categories%5B0%5D='.$sales->id, $viewModel->scopeMenu()['entries'][0]['url']);
         $this->assertStringContainsString('categories%5B0%5D='.$sales->id, (string) $viewModel->headings()[0]['url']);
     }
 
@@ -622,10 +629,114 @@ class ContactsViewModelTest extends TestCase
         $this->assertSame([$david->id], $deceased->contacts()->pluck('id')->all());
         $this->assertSame([$jim->id], $living->contacts()->pluck('id')->all());
         $this->assertTrue(collect($deceased->groups())->flatMap(fn (array $group): array => $group['people'])->sole()['isDeceased']);
-        $this->assertSame([false, false, true], array_column($deceased->lifeStates(), 'isCurrent'));
-        $this->assertStringContainsString('deceased=deceased', collect($deceased->filters())->firstWhere('key', 'all')['url']);
+        $this->assertSame([false, false, true], array_column($deceased->lifeStateMenu()['entries'], 'checked'));
+        $this->assertSame('Deceased', $deceased->lifeStateMenu()['label']);
+        $this->assertSame('Living and deceased', $everybody->lifeStateMenu()['label']);
+        $this->assertStringContainsString('deceased=deceased', $deceased->scopeMenu()['entries'][0]['url']);
         $this->assertStringContainsString('deceased=deceased', (string) $deceased->headings()[0]['url']);
-        $this->assertStringNotContainsString('deceased=', $deceased->lifeStates()[0]['url']);
+        $this->assertStringNotContainsString('deceased=', $deceased->lifeStateMenu()['entries'][0]['url']);
+    }
+
+    #[Test]
+    public function it_narrows_to_the_members_of_the_groups_chosen_and_counts_them_within_the_grouping(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $jim = $this->contact($vault, 'Jim', 'Halpert');
+        $pam = $this->contact($vault, 'Pam', 'Beesly', ['is_favourite' => true]);
+        $ryan = $this->contact($vault, 'Ryan', 'Howard');
+        $party = Group::factory()->create(['vault_id' => $vault->id, 'name' => 'Party planning committee']);
+        $branch = Group::factory()->create(['vault_id' => $vault->id, 'name' => 'Scranton branch']);
+        GroupMember::factory()->create(['group_id' => $party->id, 'contact_id' => $pam->id]);
+        GroupMember::factory()->create(['group_id' => $branch->id, 'contact_id' => $pam->id]);
+        GroupMember::factory()->create(['group_id' => $branch->id, 'contact_id' => $jim->id]);
+        GroupMember::factory()->former()->create(['group_id' => $branch->id, 'contact_id' => $ryan->id]);
+
+        $one = new ContactsViewModel(user: $user, vault: $vault, groupIds: [$party->id]);
+        $both = new ContactsViewModel(user: $user, vault: $vault, groupIds: [$party->id, $branch->id]);
+        $favourites = new ContactsViewModel(user: $user, vault: $vault, grouping: ContactGroupingEnum::Favourites);
+
+        $this->assertSame([$pam->id], $one->contacts()->pluck('id')->all());
+        $this->assertSame('Party planning committee', $one->groupMenu()['label']);
+        $this->assertSame(
+            [['Any group', null, false], ['Party planning committee', 1, true], ['Scranton branch', 2, false]],
+            array_map(fn (array $entry): array => [$entry['label'], $entry['count'], $entry['checked']], $one->groupMenu()['entries']),
+        );
+        $this->assertStringNotContainsString('groups', $one->groupMenu()['entries'][1]['url']);
+        $this->assertStringContainsString($party->uuid, $one->groupMenu()['entries'][2]['url']);
+        $this->assertStringContainsString($branch->uuid, $one->groupMenu()['entries'][2]['url']);
+        $this->assertStringContainsString($party->uuid, (string) $one->headings()[0]['url']);
+        $this->assertSame([$party->uuid], $one->groupUuids());
+
+        $this->assertEqualsCanonicalizing([$pam->id, $jim->id], $both->contacts()->pluck('id')->all());
+        $this->assertSame('2 groups', $both->groupMenu()['label']);
+        $this->assertStringNotContainsString('groups', $both->groupMenu()['entries'][0]['url']);
+
+        $this->assertSame([1, 1], array_column(array_slice($favourites->groupMenu()['entries'], 1), 'count'));
+    }
+
+    #[Test]
+    public function it_narrows_to_the_people_matching_both_a_group_and_a_category(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $list = ValueList::factory()->supplied(ValueListEnum::ContactCategories)->create(['account_id' => $user->account_id]);
+        $sales = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Sales']);
+        $field = Field::factory()->create(['type' => FieldTypeEnum::Multiselect, 'value_list_id' => $list->id]);
+        $jim = $this->contact($vault, 'Jim', 'Halpert');
+        $dwight = $this->contact($vault, 'Dwight', 'Schrute');
+        $pam = $this->contact($vault, 'Pam', 'Beesly');
+        $this->hold($jim, $field, [$sales->id]);
+        $this->hold($dwight, $field, [$sales->id]);
+        $branch = Group::factory()->create(['vault_id' => $vault->id]);
+        GroupMember::factory()->create(['group_id' => $branch->id, 'contact_id' => $jim->id]);
+        GroupMember::factory()->create(['group_id' => $branch->id, 'contact_id' => $pam->id]);
+
+        $viewModel = new ContactsViewModel(user: $user, vault: $vault, categoryIds: [$sales->id], groupIds: [$branch->id]);
+
+        $this->assertSame([$jim->id], $viewModel->contacts()->pluck('id')->all());
+    }
+
+    #[Test]
+    public function it_offers_no_group_menu_without_a_group_or_while_groups_are_withdrawn(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+
+        $this->assertNull(new ContactsViewModel(user: $user, vault: $vault)->groupMenu());
+
+        Group::factory()->create(['vault_id' => $vault->id]);
+        $this->assertNotNull(new ContactsViewModel(user: $user, vault: $vault)->groupMenu());
+
+        Feature::for($user->account)->deactivate('groups');
+        Feature::flushCache();
+
+        $this->assertNull(new ContactsViewModel(user: $user, vault: $vault)->groupMenu());
+    }
+
+    #[Test]
+    public function it_clears_every_dropdown_and_keeps_the_search_and_the_sort(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+
+        $narrowed = new ContactsViewModel(
+            user: $user,
+            vault: $vault,
+            query: 'schrute',
+            grouping: ContactGroupingEnum::Favourites,
+            sort: ContactSortEnum::Added,
+            direction: SortDirectionEnum::Descending,
+            categoryIds: [7],
+            lifeState: Contact::DECEASED,
+        );
+
+        $this->assertFalse(new ContactsViewModel(user: $user, vault: $vault, query: 'schrute')->hasFilters());
+        $this->assertTrue($narrowed->hasFilters());
+        $this->assertSame(
+            route('contacts.index', ['vault' => $vault, 'filter' => 'all', 'query' => 'schrute', 'sort' => 'added', 'direction' => 'desc']),
+            $narrowed->clearUrl(),
+        );
     }
 
     #[Test]

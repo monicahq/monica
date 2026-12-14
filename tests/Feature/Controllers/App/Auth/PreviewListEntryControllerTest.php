@@ -94,6 +94,15 @@ class PreviewListEntryControllerTest extends TestCase
         $this->assertDatabaseCount('preview_list_entries', 0);
     }
 
+    #[Test]
+    public function it_refuses_an_address_without_a_domain_extension(): void
+    {
+        $this->post(route('auth.previewList.create'), ['email' => 'jim.halpert@dundermifflin'])
+            ->assertSessionHasErrors('email');
+
+        $this->assertDatabaseCount('preview_list_entries', 0);
+    }
+
     /** @return array<string, array{bool, bool}> */
     public static function closedCombinations(): array
     {

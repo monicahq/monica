@@ -47,7 +47,7 @@ class MeEmailController extends Controller
         }
 
         $validated = $request->validate([
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique('users')->ignore($user->id)],
+            'email' => ['required', 'string', 'lowercase', 'email:rfc,filter', 'max:255', Rule::unique('users')->ignore($user->id)],
         ]);
 
         new UpdateUserProfile(

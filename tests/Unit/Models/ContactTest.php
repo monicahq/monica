@@ -25,6 +25,8 @@ use App\Models\ContactNameRepresentation;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
+use App\Models\Group;
+use App\Models\GroupMember;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\Relationship;
@@ -1361,6 +1363,36 @@ class ContactTest extends TestCase
         $this->assertEqualsCanonicalizing(
             [$jim->id, $pam->id],
             Contact::query()->holdingAnyCategory([$sales->id, $finerThings->id], true)->pluck('id')->all(),
+        );
+    }
+
+    #[Test]
+    public function it_narrows_to_the_current_members_of_any_of_the_given_groups(): void
+    {
+        $vault = Vault::factory()->create();
+        $party = Group::factory()->create(['vault_id' => $vault->id]);
+        $branch = Group::factory()->create(['vault_id' => $vault->id]);
+        $closed = Group::factory()->create(['vault_id' => $vault->id]);
+
+        $angela = Contact::factory()->create(['vault_id' => $vault->id]);
+        $phyllis = Contact::factory()->create(['vault_id' => $vault->id]);
+        $ryan = Contact::factory()->create(['vault_id' => $vault->id]);
+        $toby = Contact::factory()->create(['vault_id' => $vault->id]);
+        $kevin = Contact::factory()->create(['vault_id' => $vault->id]);
+        Contact::factory()->create(['vault_id' => $vault->id]);
+
+        GroupMember::factory()->former()->create(['group_id' => $party->id, 'contact_id' => $angela->id]);
+        GroupMember::factory()->create(['group_id' => $party->id, 'contact_id' => $angela->id]);
+        GroupMember::factory()->create(['group_id' => $branch->id, 'contact_id' => $angela->id]);
+        GroupMember::factory()->create(['group_id' => $branch->id, 'contact_id' => $phyllis->id]);
+        GroupMember::factory()->former()->create(['group_id' => $party->id, 'contact_id' => $ryan->id]);
+        GroupMember::factory()->create(['group_id' => $party->id, 'contact_id' => $toby->id])->delete();
+        GroupMember::factory()->create(['group_id' => $closed->id, 'contact_id' => $kevin->id]);
+        $closed->delete();
+
+        $this->assertEqualsCanonicalizing(
+            [$angela->id, $phyllis->id],
+            Contact::query()->inAnyGroup([$party->id, $branch->id, $closed->id])->pluck('id')->all(),
         );
     }
 

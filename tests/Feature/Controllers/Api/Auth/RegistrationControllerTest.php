@@ -93,6 +93,18 @@ class RegistrationControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_an_address_without_a_domain_extension(): void
+    {
+        Queue::fake();
+
+        $response = $this->json('POST', '/api/v1/register', $this->payload(['email' => 'jim.halpert@dundermifflin']));
+
+        $response->assertUnprocessable();
+        $response->assertJsonValidationErrors(['email']);
+        $this->assertDatabaseCount('users', 0);
+    }
+
+    #[Test]
     public function it_validates_the_required_fields(): void
     {
         Queue::fake();
