@@ -113,7 +113,7 @@ COPY --chown=root:root . .
 COPY --chown=www-data:www-data resources/docker/.env.docker .env
 RUN set -eux; \
     \
-    chown --recursive www-data:www-data storage bootstrap/cache
+    chown --recursive www-data:www-data storage bootstrap/cache; \
     ln -s $(pwd)/storage/app/public public/storage
 
 RUN set -eux; \
