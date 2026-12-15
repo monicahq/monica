@@ -2,19 +2,10 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-FROM php:8.5-apache AS runtime
-
-# entrypoint.sh dependencies
-RUN set -ex; \
-    \
-    apt-get update; \
-    apt-get install --yes --no-install-recommends \
-        bash \
-    ; \
-    rm -rf /var/lib/apt/lists/*
+FROM php:8.5-apache-trixie AS runtime
 
 # Install required PHP extensions
-RUN set -ex; \
+RUN set -eux; \
     \
     savedAptMark="$(apt-mark showmanual)"; \
     \
@@ -30,13 +21,15 @@ RUN set -ex; \
         libpng-dev \
         libpq-dev \
         libssl-dev \
+        libtool \
         libwebp-dev \
         libxml2-dev \
         libzip-dev \
+        unzip \
     ; \
     \
     debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; \
-    if [ ! -e /usr/include/gmp.h ]; then ln -s "/usr/include/$debMultiarch/gmp.h" /usr/include/gmp.h; fi;\
+    if [ ! -e /usr/include/gmp.h ]; then ln -s /usr/include/$debMultiarch/gmp.h /usr/include/gmp.h; fi;\
     docker-php-ext-configure intl; \
     docker-php-ext-configure gd --with-jpeg --with-freetype --with-webp; \
     docker-php-ext-configure gmp; \
@@ -51,36 +44,35 @@ RUN set -ex; \
         soap \
         zip \
     ; \
+	curl -fsSL https://github.com/php/pie/releases/download/1.6.4/pie.phar -o /tmp/pie.phar; \
+	echo '16e87b4e3870dc3045690afaf0b6833dab4af23b418cebd121aedb96ffe1946d /tmp/pie.phar' | sha256sum --strict --check -; \
     \
-# pecl will claim success even if one install fails, so we need to perform each install separately
-    pecl install APCu; \
-    pecl install memcached; \
-    pecl install --configureoptions 'enable-redis-zstd="yes" enable-redis-lz4="yes"' \
-        redis; \
-    pecl install excimer; \
-    \
+    php /tmp/pie.phar install --no-cache \
+        apcu/apcu:5.1.28 \
+        php-memcached/php-memcached:3.4.0 \
+        phpredis/phpredis:6.3.0 \
+        --enable-redis-zstd --enable-redis-lz4 --with-liblz4=/usr \
+    ; \
+    rm -f /tmp/pie.phar; \
     docker-php-ext-enable \
         apcu \
         memcached \
         redis \
-        excimer \
     ; \
-    rm -r /tmp/pear; \
     \
 # reset apt-mark's "manual" list so that "purge --auto-remove" will remove all build dependencies
     apt-mark auto '.*' > /dev/null; \
     apt-mark manual $savedAptMark; \
     ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so \
-        | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; \
-            gsub("^/(usr/)?", "", so); print so }' \
+		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' \
         | sort -u \
-        | xargs -r dpkg-query -S \
+        | xargs -r dpkg-query --search \
         | cut -d: -f1 \
         | sort -u \
         | xargs -rt apt-mark manual; \
     \
     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; \
-    rm -rf /var/lib/apt/lists/*
+    apt-get distclean
 
 # Opcache
 ENV PHP_OPCACHE_VALIDATE_TIMESTAMPS="0" \
@@ -90,7 +82,7 @@ ENV PHP_OPCACHE_VALIDATE_TIMESTAMPS="0" \
 # Limits
 ENV PHP_MEMORY_LIMIT="512M" \
     PHP_UPLOAD_LIMIT="512M"
-RUN set -ex; \
+RUN set -eux; \
     \
     { \
         echo '[opcache]'; \
@@ -112,17 +104,7 @@ RUN set -ex; \
         echo 'post_max_size=${PHP_UPLOAD_LIMIT}'; \
     } > "${PHP_INI_DIR}/conf.d/limits.ini";
 
-ARG UID=1000
-ARG GID=1000
-RUN set -ex; \
-    \
-    groupadd --gid "${GID}" monica || true; \
-    useradd --uid "${UID}" --gid "${GID}" --create-home monica; \
-    mkdir --parents /var/www/html; \
-    chown monica:monica /var/www/html;
-ENV HOME=/home/monica
-
-RUN set -ex; \
+RUN set -eux; \
     \
     a2enmod headers rewrite remoteip; \
     { \
@@ -135,7 +117,7 @@ RUN set -ex; \
 
 # set apache config LimitRequestBody
 ENV APACHE_BODY_LIMIT=1073741824
-RUN set -ex; \
+RUN set -eux; \
     \
     { \
         echo 'LimitRequestBody ${APACHE_BODY_LIMIT}'; \
@@ -144,33 +126,20 @@ RUN set -ex; \
     \
     APACHE_DOCUMENT_ROOT=/var/www/html/public; \
     sed -ri -e "s!/var/www/html!${APACHE_DOCUMENT_ROOT}!g" "${APACHE_CONFDIR}"/sites-available/*.conf; \
-    sed -ri -e "s!/var/www/!${APACHE_DOCUMENT_ROOT}!g" "${APACHE_CONFDIR}/apache2.conf" \
-        "${APACHE_CONFDIR}"/conf-available/*.conf; \
-    \
-    mkdir -p \
-        /var/run/apache2 \
-        /var/lock/apache2; \
-    chown -R monica:monica \
-        /var/run/apache2 \
-        /var/lock/apache2 \
-        /var/log/apache2
-
-# envvars reads the two below with := , so an environment already carrying them wins. Apache cannot
-# change user once it has started as one, and telling it which user that is keeps it from warning.
-ENV APACHE_RUN_USER=monica
-ENV APACHE_RUN_GROUP=monica
+    sed -ri -e "s!/var/www/!${APACHE_DOCUMENT_ROOT}!g" "${APACHE_CONFDIR}/apache2.conf" "${APACHE_CONFDIR}"/conf-available/*.conf
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY resources/docker/*.sh /usr/local/bin/
 
 WORKDIR /var/www/html
-USER monica
 
 # The application, then the environment it runs on when nothing supplies one.
-COPY --chown=monica:monica . .
-COPY --chown=monica:monica resources/docker/.env.docker .env
+COPY --chown=root:roo . .
+COPY --chown=www-data:www-data resources/docker/.env.docker .env
+RUN chown --recursive www-data:www-data storage bootstrap/cache
 
-RUN set -ex; \
+RUN set -eux; \
+    export COMPOSER_ALLOW_SUPERUSER=1; \
     \
     composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader; \
     composer dump-autoload --no-dev --no-interaction; \
@@ -181,7 +150,7 @@ RUN php artisan view:cache
 FROM runtime AS assets
 
 COPY --from=oven/bun:1.4.5-debian /usr/local/bin/bun /usr/local/bin/bun
-RUN set -ex; \
+RUN set -eux; \
     \
     bun install --ignore-scripts --frozen-lockfile --silent; \
     bun run build
@@ -189,6 +158,8 @@ RUN set -ex; \
 FROM runtime AS final
 
 COPY --from=assets /var/www/html/public/build /var/www/html/public/build
+
+USER www-data
 
 ENTRYPOINT ["entrypoint.sh"]
 CMD ["apache2-foreground"]

@@ -2,10 +2,10 @@
 #
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-FROM php:8.5-fpm-alpine AS runtime
+FROM php:8.5-fpm-alpine3.25 AS runtime
 
 # entrypoint.sh dependencies
-RUN set -ex; \
+RUN set -eux; \
     \
     apk add --no-cache \
         bash \
@@ -13,11 +13,10 @@ RUN set -ex; \
     rm -rf /etc/apk/cache/*
 
 # Install required PHP extensions
-RUN set -ex; \
+RUN set -eux; \
     \
     apk add --no-cache --virtual .build-deps \
         $PHPIZE_DEPS \
-        autoconf \
         freetype-dev \
         gmp-dev \
         icu-dev \
@@ -25,11 +24,13 @@ RUN set -ex; \
         libpng-dev \
         libpq-dev \
         libmemcached-dev \
+        libtool \
         libwebp-dev \
         libxml2-dev \
         libzip-dev \
         lz4-dev \
         postgresql-dev \
+        unzip \
     ; \
     \
     docker-php-ext-configure intl; \
@@ -46,20 +47,21 @@ RUN set -ex; \
         soap \
         zip \
     ; \
-# pecl will claim success even if one install fails, so we need to perform each install separately
-    pecl install APCu; \
-    pecl install memcached; \
-    pecl install --configureoptions 'enable-redis-zstd="yes" enable-redis-lz4="yes"' \
-        redis; \
-    pecl install excimer; \
+	curl -fsSL https://github.com/php/pie/releases/download/1.6.4/pie.phar -o /tmp/pie.phar; \
+	echo '16e87b4e3870dc3045690afaf0b6833dab4af23b418cebd121aedb96ffe1946d /tmp/pie.phar' | sha256sum -c -; \
     \
+    php /tmp/pie.phar install --no-cache \
+        apcu/apcu:5.1.28 \
+        php-memcached/php-memcached:3.4.0 \
+        phpredis/phpredis:6.3.0 \
+        --enable-redis-zstd --enable-redis-lz4 --with-liblz4=/usr \
+    ; \
+    rm -f /tmp/pie.phar; \
     docker-php-ext-enable \
         apcu \
         memcached \
         redis \
-        excimer \
     ; \
-    rm -r /tmp/pear; \
     \
     runDeps="$( \
         scanelf --needed --nobanner --format '%n#p' --recursive /usr/local/lib/php/extensions \
@@ -68,8 +70,7 @@ RUN set -ex; \
             | awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' \
     )"; \
     apk add --no-network --virtual .monica-phpext-rundeps $runDeps; \
-    apk del --no-network .build-deps; \
-    rm -rf /etc/apk/cache/*
+    apk del --no-network .build-deps
 
 # Opcache
 ENV PHP_OPCACHE_VALIDATE_TIMESTAMPS="0" \
@@ -79,7 +80,7 @@ ENV PHP_OPCACHE_VALIDATE_TIMESTAMPS="0" \
 # Limits
 ENV PHP_MEMORY_LIMIT="512M" \
     PHP_UPLOAD_LIMIT="512M"
-RUN set -ex; \
+RUN set -eux; \
     \
     { \
         echo '[opcache]'; \
@@ -101,36 +102,19 @@ RUN set -ex; \
         echo 'post_max_size=${PHP_UPLOAD_LIMIT}'; \
     } > "${PHP_INI_DIR}/conf.d/limits.ini";
 
-ARG UID=1000
-ARG GID=1000
-RUN set -ex; \
-    \
-    apk add --no-cache --virtual .create-user-deps \
-        shadow \
-    ; \
-    \
-    groupadd --gid "${GID}" monica; \
-    useradd --uid "${UID}" --gid "${GID}" --create-home monica; \
-    mkdir -p /var/www/html; \
-    chown monica:monica /var/www/html; \
-    \
-    apk del --no-network .create-user-deps; \
-    rm -rf /etc/apk/cache/*
-
-ENV HOME=/home/monica
-
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY resources/docker/*.sh \
     /usr/local/bin/
 
 WORKDIR /var/www/html
-USER monica
 
 # The application, then the environment it runs on when nothing supplies one.
-COPY --chown=monica:monica . .
-COPY --chown=monica:monica resources/docker/.env.docker .env
+COPY --chown=root:root . .
+COPY --chown=www-data:www-data resources/docker/.env.docker .env
+RUN chown --recursive www-data:www-data storage bootstrap/cache
 
-RUN set -ex; \
+RUN set -eux; \
+    export COMPOSER_ALLOW_SUPERUSER=1; \
     \
     composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader; \
     composer dump-autoload --no-dev --no-interaction; \
@@ -141,7 +125,7 @@ RUN php artisan view:cache
 FROM runtime AS assets
 
 COPY --from=oven/bun:1.4.5-alpine /usr/local/bin/bun /usr/local/bin/bun
-RUN set -ex; \
+RUN set -eux; \
     \
     bun install --ignore-scripts --frozen-lockfile --silent; \
     bun run build
@@ -149,6 +133,8 @@ RUN set -ex; \
 FROM runtime AS final
 
 COPY --from=assets /var/www/html/public/build /var/www/html/public/build
+
+USER www-data
 
 ENTRYPOINT ["entrypoint.sh"]
 CMD ["php-fpm"]
