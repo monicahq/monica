@@ -16,6 +16,7 @@ use App\Models\PossessionType;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
@@ -65,5 +66,30 @@ class PossessionFieldValueControllerTest extends TestCase
         ])
             ->assertUnprocessable()
             ->assertJsonValidationErrors(["values.{$mileage->uuid}"]);
+    }
+
+    #[Test]
+    public function it_refuses_a_non_uuid_field_key_without_querying_it(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $car = PossessionType::factory()->create(['account_id' => $user->account_id]);
+        $plate = PossessionField::factory()->create(['possession_type_id' => $car->id]);
+        $sebring = Possession::factory()->create(['vault_id' => $vault->id, 'possession_type_id' => $car->id]);
+
+        Sanctum::actingAs($user);
+        DB::enableQueryLog();
+
+        $response = $this->json('PUT', "/api/v1/vaults/{$vault->slug}/possessions/{$sebring->uuid}/values", [
+            'values' => [$plate->uuid => 'DUNDER', 'not-a-uuid' => 'Apple'],
+        ]);
+
+        $fieldQueries = array_filter(DB::getQueryLog(), fn (array $query): bool => str_contains($query['query'], 'possession_fields'));
+        DB::disableQueryLog();
+
+        $response->assertUnprocessable()
+            ->assertJsonValidationErrors(['values.not-a-uuid' => 'This field is not a field of the type of this possession.']);
+        $this->assertSame([[$car->id, $plate->uuid]], array_column($fieldQueries, 'bindings'));
+        $this->assertDatabaseMissing('possession_field_values', ['possession_id' => $sebring->id]);
     }
 }
