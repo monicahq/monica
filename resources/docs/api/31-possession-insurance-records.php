@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\ViewModels\Docs\ApiDocsFields;
 use App\ViewModels\Docs\ApiDocsViewModel;
 
@@ -165,7 +170,7 @@ return [
                 ['name' => 'insurer', 'type' => 'string', 'required' => true, 'description' => 'Who insures the possession, up to 255 characters. Markup is stripped.', 'example' => 'Sabre Insurance'],
                 ['name' => 'status', 'type' => 'string', 'required' => true, 'description' => 'Where the policy stands: active, pending, expired or cancelled.', 'example' => 'active'],
                 ['name' => 'insured_value', 'type' => 'number', 'required' => true, 'description' => "The value the possession is insured for. {$figure}", 'example' => 500],
-                ['name' => 'currency', 'type' => 'string', 'required' => true, 'description' => 'The currency of the insured value and the excess: usd, eur, gbp, cad, aud, chf, jpy, brl, inr or cny.', 'example' => 'usd'],
+                ['name' => 'currency', 'type' => 'string', 'required' => true, 'description' => 'The currency of the insured value and the excess: a code from List currencies, one of the currencies of the account, in any case and stored in lower case. Any other code answers 422 with “Pick one of the currencies of your Currencies list.”, except, on an update, the code the record already holds.', 'example' => 'usd'],
                 ...$optionalParams,
             ],
             'returns' => 'The insurance record object that was added.',
@@ -190,7 +195,7 @@ return [
                 ['name' => 'insurer', 'type' => 'string', 'required' => false, 'description' => 'Who insures the possession, up to 255 characters.'],
                 ['name' => 'status', 'type' => 'string', 'required' => false, 'description' => 'Where the policy stands: active, pending, expired or cancelled.', 'example' => 'expired'],
                 ['name' => 'insured_value', 'type' => 'number', 'required' => false, 'description' => "The value the possession is insured for. {$figure}"],
-                ['name' => 'currency', 'type' => 'string', 'required' => false, 'description' => 'The currency of the insured value and the excess.'],
+                ['name' => 'currency', 'type' => 'string', 'required' => false, 'description' => 'The currency of the insured value and the excess: a code from List currencies, one of the currencies of the account, in any case and stored in lower case. Any other code answers 422 with “Pick one of the currencies of your Currencies list.”, except, on an update, the code the record already holds.'],
                 ...$optionalParams,
             ],
             'returns' => 'The insurance record object as it now reads. A record of another possession or of another account answers 404.',

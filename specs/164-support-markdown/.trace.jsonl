@@ -1,0 +1,14 @@
+{"at":"2026-11-26T13:32:41.494Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":488,"in_bytes":25,"ms":27}
+{"at":"2026-11-26T13:32:54.260Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":629,"in_bytes":25,"ms":20}
+{"at":"2026-11-26T13:32:56.919Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":629,"in_bytes":21,"ms":21}
+{"at":"2026-11-26T13:37:11.719Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":776,"in_bytes":22,"ms":22}
+{"at":"2026-11-26T13:40:20.373Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":776,"in_bytes":25,"ms":21}
+{"at":"2026-11-26T13:40:29.863Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":776,"in_bytes":21,"ms":21}
+{"at":"2026-11-26T13:42:11.588Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":776,"in_bytes":22,"ms":23}
+{"at":"2026-11-26T13:43:48.767Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":923,"in_bytes":25,"ms":21}
+{"at":"2026-11-26T13:43:51.829Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":923,"in_bytes":22,"ms":27}
+{"at":"2026-11-26T13:44:33.412Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":1083,"in_bytes":23,"ms":20}
+{"at":"2026-11-26T13:48:22.626Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":1231,"in_bytes":25,"ms":21}
+{"at":"2026-11-26T13:48:25.704Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":1231,"in_bytes":26,"ms":21}
+{"at":"2026-11-26T13:59:53.456Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":5631,"in_bytes":27,"ms":20}
+{"at":"2026-11-26T17:22:29.795Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/164-support-markdown","files":[".spec-context.json"],"bytes":5631,"in_bytes":24,"ms":12}

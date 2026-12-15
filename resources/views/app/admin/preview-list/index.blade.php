@@ -1,4 +1,8 @@
 {{-- The addresses waiting for an account while registration is closed, and the way to let them in. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\PreviewListViewModel $viewModel --}}
 <x-admin-layout :title="__('Waiting list')">
   <x-page-header :title="__('Waiting list')" :description="__('Addresses left by visitors while registration is closed. Admitting one emails a link that lets that person, and nobody else, create an account.')" />
@@ -15,7 +19,7 @@
   @endif
 
   @if ($viewModel->waitingCount() > 0)
-    <x-panel :title="__('Admit the oldest')" :subtitle="trans_choice('[0,*]:count addresses are waiting. The oldest are admitted first.', $viewModel->waitingCount())">
+    <x-panel :title="__('Admit the oldest')" :subtitle="trans_choice(':count address is waiting. The oldest are admitted first.|:count addresses are waiting. The oldest are admitted first.', $viewModel->waitingCount())">
       <x-form method="post" :action="route('admin.previewList.oldestAdmissions.create')" class="flex flex-col gap-3 sm:flex-row sm:items-end">
         <x-input
           type="number"

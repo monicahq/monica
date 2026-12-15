@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Auth;
 
 use App\Models\PreviewListEntry;
@@ -84,6 +89,15 @@ class PreviewListEntryControllerTest extends TestCase
     public function it_refuses_something_that_is_not_an_email_address(): void
     {
         $this->post(route('auth.previewList.create'), ['email' => 'kelly'])
+            ->assertSessionHasErrors('email');
+
+        $this->assertDatabaseCount('preview_list_entries', 0);
+    }
+
+    #[Test]
+    public function it_refuses_an_address_without_a_domain_extension(): void
+    {
+        $this->post(route('auth.previewList.create'), ['email' => 'jim.halpert@dundermifflin'])
             ->assertSessionHasErrors('email');
 
         $this->assertDatabaseCount('preview_list_entries', 0);

@@ -2,10 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Jobs;
 
 use App\Actions\WriteAccountExport;
 use App\Enums\AccountExportStatusEnum;
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Models\AccountExport;
 use App\Notifications\AccountExportFailed;
 use App\Notifications\AccountExportReady;
@@ -101,8 +108,10 @@ class BuildAccountExport implements ShouldQueue
             return;
         }
 
+        Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'account_export', 'outcome' => 'succeeded']);
+
         $this->export->user->notify(new AccountExportReady(
-            url: route('settings.accountImports.index'),
+            url: route('settings.accountExports.index'),
         ));
     }
 
@@ -117,10 +126,12 @@ class BuildAccountExport implements ShouldQueue
             return;
         }
 
+        Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'account_export', 'outcome' => 'failed']);
+
         Storage::disk($this->export->disk)->deleteDirectory($this->export->directory());
 
         $this->export->user->notify(new AccountExportFailed(
-            url: route('settings.accountImports.index'),
+            url: route('settings.accountExports.index'),
         ));
     }
 }

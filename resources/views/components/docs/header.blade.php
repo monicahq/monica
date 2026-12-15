@@ -1,6 +1,13 @@
 {{-- The top bar of every documentation page, drawn as the public marketing site draws its own. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 @php
   use App\Helpers\MarketingSite;
+  use App\ViewModels\Docs\PortalCatalogue;
+
+  $guideLocale = PortalCatalogue::localeForReader();
 
   $navLink = 'flex items-center gap-1 rounded-md px-2.5 py-2 text-base font-medium text-body no-underline transition-colors duration-(--duration-fast) ease-out hover:bg-hover hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink focus-ring';
   $summary = "{$navLink} cursor-pointer list-none [&::-webkit-details-marker]:hidden";
@@ -79,7 +86,7 @@
       'body' => __('Everything you need to set up Monica and get the most out of it.'),
       'href' => route('docs.index'),
       'items' => [
-        ['icon' => 'check-circle', 'title' => __('Getting started'), 'href' => route('docs.portal.index', ['locale' => 'en'])],
+        ['icon' => 'check-circle', 'title' => __('Getting started'), 'href' => route('docs.portal.index', ['locale' => $guideLocale])],
         ['icon' => 'settings', 'title' => __('Self-hosting'), 'href' => $repository],
         ['icon' => 'key', 'title' => __('API reference'), 'href' => route('docs.api.index')],
       ],
@@ -170,7 +177,7 @@
               </div>
             </div>
 
-            <aside class="flex min-w-0 flex-[1_1_300px] flex-col border-hairline bg-card p-6 max-lg:border-t lg:border-s">
+            <div class="flex min-w-0 flex-[1_1_300px] flex-col border-hairline bg-card p-6 max-lg:border-t lg:border-s">
               <a href="{{ MarketingSite::url('mcpServer') }}" class="{{ $card }} flex flex-1 flex-wrap content-between gap-4">
                 <span class="flex min-w-0 flex-[1_1_240px] flex-col gap-1.5">
                   <span class="{{ $caption }}">{{ __('New') }}</span>
@@ -186,7 +193,7 @@
                   <x-icon name="arrow-right" :size="15" />
                 </span>
               </a>
-            </aside>
+            </div>
           </div>
         </div>
       </details>
@@ -246,8 +253,8 @@
               </div>
             </div>
 
-            <aside class="flex min-w-0 flex-[1_1_300px] flex-col border-hairline bg-card p-6 max-lg:border-t lg:border-s">
-              <a href="{{ $repository }}" class="{{ $card }} flex flex-1 flex-col gap-1.5">
+            <div class="flex min-w-0 flex-[1_1_300px] flex-col border-hairline bg-card p-6 max-lg:border-t lg:border-s">
+              <a href="{{ PortalCatalogue::pageForReader('hosting.introduction')?->url() ?? route('docs.portal.index', ['locale' => $guideLocale]) }}" class="{{ $card }} flex flex-1 flex-col gap-1.5">
                 <span class="{{ $caption }}">{{ __('Start here') }}</span>
                 <span class="text-lede-sm leading-snug font-semibold tracking-[-0.015em] text-balance">{{ __('Install Monica on your own server') }}</span>
                 <span class="text-base text-pretty text-body">{{ __('Your data stays on a machine you control. One Docker command, about ten minutes.') }}</span>
@@ -257,7 +264,7 @@
                   <x-icon name="arrow-right" :size="15" />
                 </span>
               </a>
-            </aside>
+            </div>
           </div>
         </div>
       </details>

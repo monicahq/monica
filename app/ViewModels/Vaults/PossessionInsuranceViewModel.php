@@ -2,12 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\DateFormatEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\FieldValueFormatter;
 use App\Helpers\PossessionValueFormatter;
 use App\Models\Possession;
@@ -60,7 +65,7 @@ class PossessionInsuranceViewModel
         }
 
         return [
-            'insured' => $this->money($current->insured_value, $current->currency->value),
+            'insured' => $this->money($current->insured_value, $current->currency),
             'insuredNote' => $current->is_listed_individually
                 ? __(':insurer, listed individually', ['insurer' => $current->insurer])
                 : __(':insurer, under general contents', ['insurer' => $current->insurer]),
@@ -87,7 +92,7 @@ class PossessionInsuranceViewModel
         $value = $this->possession->currentValue();
         $replacements = [
             'insurer' => $current->insurer,
-            'insured' => $this->money($current->insured_value, $current->currency->value),
+            'insured' => $this->money($current->insured_value, $current->currency),
             'worth' => $this->money((string) $value['amount'], $value['currency'] ?? null),
         ];
 
@@ -129,7 +134,7 @@ class PossessionInsuranceViewModel
                 'tone' => $record->status->tone(),
                 'icon' => $record->status->icon(),
                 'coverage' => $record->coverage,
-                'value' => $this->money($record->insured_value, $record->currency->value),
+                'value' => $this->money($record->insured_value, $record->currency),
                 'parts' => [
                     ['label' => __('Policy number'), 'value' => $record->policy_number ?? __('Not given yet'), 'isSet' => $record->policy_number !== null, 'isCode' => true, 'sub' => null],
                     ['label' => __('Period'), 'value' => $this->period($record), 'isSet' => true, 'isCode' => false, 'sub' => $this->renewalSub($record)],
@@ -164,18 +169,18 @@ class PossessionInsuranceViewModel
      * The currency a new record starts in: the one of the latest record, else the one of the declared
      * value, else none, so a currency is never guessed from the language.
      */
-    public function preselectedCurrency(): ?CurrencyEnum
+    public function preselectedCurrency(): ?string
     {
         $latest = $this->possession->insuranceRecords->sortByDesc('id')->first();
 
-        return $latest->currency ?? CurrencyEnum::tryFrom((string) $this->possession->declared_value_currency);
+        return $latest->currency ?? $this->possession->declared_value_currency;
     }
 
     /**
      * What the form starts with: the record being edited, else an active record in the currency last
      * used.
      *
-     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, isListedIndividually: bool, currency: ?CurrencyEnum}
+     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, isListedIndividually: bool, currency: ?string, currencies: list<array{value: string, code: string, name: ?string}>}
      */
     public function form(): array
     {
@@ -190,6 +195,7 @@ class PossessionInsuranceViewModel
                 'values' => ['status' => PossessionInsuranceStatusEnum::Active->value],
                 'isListedIndividually' => false,
                 'currency' => $this->preselectedCurrency(),
+                'currencies' => CurrencyCodes::pickerOptions($this->user->account_id),
             ];
         }
 
@@ -214,6 +220,7 @@ class PossessionInsuranceViewModel
             ]),
             'isListedIndividually' => $editing->is_listed_individually,
             'currency' => $editing->currency,
+            'currencies' => CurrencyCodes::pickerOptions($this->user->account_id, $editing->currency),
         ];
     }
 
@@ -226,7 +233,7 @@ class PossessionInsuranceViewModel
     {
         $value = $this->possession->currentValue();
 
-        if ($value === null || $value['currency'] !== $current->currency->value) {
+        if ($value === null || $value['currency'] !== $current->currency) {
             return null;
         }
 
@@ -243,7 +250,7 @@ class PossessionInsuranceViewModel
             return __('No value recorded yet.');
         }
 
-        if ($value['currency'] !== $current->currency->value) {
+        if ($value['currency'] !== $current->currency) {
             return __('In another currency than the insurance, so not compared');
         }
 
@@ -253,7 +260,7 @@ class PossessionInsuranceViewModel
             return __('Insured for at least what it is worth');
         }
 
-        return __(':amount more than it is insured for', ['amount' => $this->money($shortfall, $current->currency->value)]);
+        return __(':amount more than it is insured for', ['amount' => $this->money($shortfall, $current->currency)]);
     }
 
     private function renewalNote(PossessionInsuranceRecord $current): string
@@ -325,7 +332,7 @@ class PossessionInsuranceViewModel
             return __('None');
         }
 
-        return $this->money($record->excess, $record->currency->value);
+        return $this->money($record->excess, $record->currency);
     }
 
     private function money(string $amount, ?string $currency): string

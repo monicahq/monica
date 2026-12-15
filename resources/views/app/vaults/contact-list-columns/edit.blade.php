@@ -1,4 +1,8 @@
 {{-- Which columns the list of people in a vault shows, what they are called and in what order. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactListColumnsViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();

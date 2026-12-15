@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\AddSectionToStructureVersion;
@@ -41,6 +46,33 @@ class ImportLifeEventTypeTest extends TestCase
         $this->assertInstanceOf(LifeEventType::class, $lifeEventType);
         $this->assertEquals('Restaurant', $lifeEventType->name);
         $this->assertEquals('Leisure and culture', $lifeEventType->lifeEventCategory->name);
+    }
+
+    #[Test]
+    public function it_keeps_the_suggested_answer_of_the_file_and_leaves_a_file_without_one_unspecified(): void
+    {
+        Queue::fake();
+
+        $installer = User::factory()->create();
+        LifeEventCategory::factory()->create(['account_id' => $installer->account_id, 'name' => 'Leisure and culture']);
+        $original = $this->original();
+
+        $copyOf = function (?bool $answer, bool $writesIt) use ($installer, $original): ?bool {
+            $file = StructureFile::ofLifeEventType($original);
+
+            if ($writesIt) {
+                $file['life_event_type']['is_in_person'] = $answer;
+            } else {
+                unset($file['life_event_type']['is_in_person']);
+            }
+
+            return new ImportLifeEventType(user: $installer, raw: json_encode($file, JSON_THROW_ON_ERROR))->execute()->is_in_person;
+        };
+
+        $this->assertTrue($copyOf(true, true));
+        $this->assertFalse($copyOf(false, true));
+        $this->assertNull($copyOf(null, true));
+        $this->assertNull($copyOf(null, false));
     }
 
     #[Test]

@@ -1,4 +1,8 @@
 {{-- Where somebody who already has an account signs back in. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Auth\LoginViewModel $viewModel --}}
 <x-auth-page
   :title="__('Welcome back')"
@@ -55,7 +59,15 @@
 
     <div class="flex flex-col gap-2">
       @foreach ($viewModel->providersToOffer() as $provider)
-        <x-button.secondary :href="$provider['url']" data-turbo="false" data-no-instant class="w-full">
+        {{-- The box is in the password form above; the provider's screen cannot see it, so the address carries it. --}}
+        <x-button.secondary
+          :href="$provider['url']"
+          data-turbo="false"
+          data-no-instant
+          class="w-full"
+          x-data="{}"
+          @click="const url = new URL($el.href); url.searchParams.set('remember', document.getElementById('remember').checked ? 1 : 0); $el.href = url"
+        >
           {{ __('Continue with :provider', ['provider' => $provider['name']]) }}
         </x-button.secondary>
       @endforeach
@@ -82,13 +94,12 @@
               {{ __('Sign in with a passkey') }}
             </x-button.secondary>
 
-            <p
+            <output
               x-text="message"
-              role="status"
               aria-live="polite"
-              class="text-center text-sm empty:hidden"
+              class="block text-center text-sm empty:hidden"
               x-bind:class="failed ? 'text-error' : 'text-body'"
-            ></p>
+            ></output>
           </div>
         </div>
       @else

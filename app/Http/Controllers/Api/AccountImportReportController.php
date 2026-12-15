@@ -2,12 +2,19 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Enums\AccountImportOutcomeEnum;
+use App\Enums\AccountImportSourceEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AccountImportItemResource;
 use App\Models\AccountImport;
+use App\Models\AccountImportItem;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -27,8 +34,12 @@ class AccountImportReportController extends Controller
 
         $items = $import->items()
             ->where('outcome', AccountImportOutcomeEnum::LeftOut)
-            ->select(['id', 'kind', 'source_uuid', 'reason'])
+            ->select(['id', 'kind', 'source_uuid', 'name', 'position', 'reason'])
             ->paginate($perPage);
+
+        foreach ($items->items() as $item) {
+            $item->setAttribute('card_number', $import->source_format === AccountImportSourceEnum::VCard ? $item->position % AccountImportItem::RANK_SPAN : null);
+        }
 
         return response()->json([
             'data' => AccountImportItemResource::collection($items->items())->resolve(),

@@ -1,4 +1,8 @@
 {{-- The provider half of the security screen: which ones sign you in, and how to change that. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Security\SecurityViewModel $viewModel --}}
 @forelse ($viewModel->providers() as $provider)
   <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">

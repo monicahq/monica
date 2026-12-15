@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Enums\DateFormatEnum;
@@ -301,7 +306,7 @@ class PossessionProvenanceViewModel
             return null;
         }
 
-        return new PossessionValueFormatter($this->user)->formatExact($transaction->total(), $transaction->currency?->value);
+        return new PossessionValueFormatter($this->user)->formatExact($transaction->total(), $transaction->currency);
     }
 
     private function writeDate(CarbonInterface $date): string

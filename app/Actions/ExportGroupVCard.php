@@ -2,9 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
+use App\Enums\MeasurementEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Http\Dav\GroupVCard;
 use App\Http\Dav\VCardMerger;
 use App\Jobs\LogUserAction;
@@ -38,6 +45,8 @@ class ExportGroupVCard
             ->prepend($groupCard->serialize());
 
         $this->log();
+
+        $cards->each(fn () => Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'vcard_export', 'outcome' => 'succeeded']));
 
         return $cards->implode('');
     }

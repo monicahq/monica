@@ -1,4 +1,8 @@
-export default (projection) => ({
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+const recordPicker = (projection) => ({
     url: projection.url,
     listId: projection.listId,
     chosen: projection.chosen,
@@ -37,3 +41,5 @@ export default (projection) => ({
         this.$dispatch('record-chosen', { uuid: '', name: '' });
     },
 });
+
+export default recordPicker;

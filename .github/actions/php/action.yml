@@ -15,6 +15,7 @@ inputs:
     options:
       - sqlite
       - mysql
+      - mariadb
       - pgsql
   coverage:
     description: Enable code coverage
@@ -34,7 +35,7 @@ runs:
       uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2.40.0
       with:
         php-version: ${{ inputs.php-version }}
-        extensions: mbstring, dom, fileinfo, ${{ inputs.connection }}
+        extensions: mbstring, dom, fileinfo, ${{ case(inputs.connection == 'mariadb', 'mysql', inputs.connection) }}
         coverage: ${{ case(inputs.coverage == 'true', 'pcov', 'none') }}
         ini-values: ${{ case(inputs.coverage == 'true', format('pcov.directory={0}, pcov.exclude="~vendor~"', github.workspace), '') }}
 

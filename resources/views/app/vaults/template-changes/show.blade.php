@@ -1,4 +1,8 @@
 {{-- Step three of a change of template: how far the move is, then what became of each record. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\TemplateChangeViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();
@@ -18,7 +22,7 @@
 
   <div id="template-change-result" x-merge="update" class="flex max-w-reading flex-col gap-6">
     <div class="flex flex-col gap-2.5">
-      <p id="template-change-status" role="status" class="sr-only">{{ $viewModel->isRunning() ? '' : $viewModel->summary() }}</p>
+      <output id="template-change-status" class="sr-only">{{ $viewModel->isRunning() ? '' : $viewModel->summary() }}</output>
 
       @if ($viewModel->isRunning())
         <p class="text-sm text-ink">{{ $viewModel->progressSentence() }}</p>

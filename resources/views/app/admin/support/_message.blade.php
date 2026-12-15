@@ -1,4 +1,8 @@
 {{-- One entry of a support thread as the administrators read it: a message, a reply or a note. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array{id: string, author: string, kind: string, when: string, body: string, files: list<array{name: string, size: string, url: string}>} $message --}}
 <article
   aria-labelledby="message-{{ $message['id'] }} message-{{ $message['id'] }}-kind"

@@ -1,4 +1,8 @@
 {{-- Every email we sent to the person signed in, a page at a time. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Logs\EmailsSentViewModel $viewModel --}}
 <x-settings.page
   :title="__('Emails sent')"

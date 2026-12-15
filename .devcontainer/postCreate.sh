@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 DATABASE=database/database.sqlite
 
 SELF_PATH=$(cd -P -- "$(dirname -- "$0")" && /bin/pwd -P)
@@ -37,7 +41,7 @@ install_meilisearch() {
         aarch64|arm64) ARCH=aarch64 ;;
         *) ARCH=amd64 ;;
     esac
-    sudo curl -fsSL -o /usr/local/bin/meilisearch "https://github.com/meilisearch/meilisearch/releases/download/v1.58.0/meilisearch-linux-$ARCH"
+    sudo curl -fsSL -o /usr/local/bin/meilisearch "https://github.com/meilisearch/meilisearch/releases/download/v1.60.0/meilisearch-linux-$ARCH"
     sudo chmod +x /usr/local/bin/meilisearch
     setenv "SCOUT_DRIVER" "meilisearch"
     setenv "MEILISEARCH_HOST" "http://127.0.0.1:7700"

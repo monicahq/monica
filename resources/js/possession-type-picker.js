@@ -1,6 +1,10 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import searchableList from './searchable-list';
 
-export default (options) =>
+const possessionTypePicker = (options) =>
     searchableList({
         id: 'possession-type',
         types: options.types.map((type) => ({ ...type, value: type.uuid })),
@@ -51,3 +55,5 @@ export default (options) =>
             }
         },
     });
+
+export default possessionTypePicker;

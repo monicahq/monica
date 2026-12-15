@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
@@ -20,6 +25,7 @@ class CancelReminderOccurrences
         private readonly Reminder $reminder,
         private readonly ReminderOccurrenceCancelledReasonEnum $reason,
         private readonly bool $includePast,
+        private readonly bool $includeRestOfToday = false,
     ) {}
 
     public function execute(): int
@@ -28,7 +34,9 @@ class CancelReminderOccurrences
             ->where('reminder_id', $this->reminder->id)
             ->active();
 
-        if (! $this->includePast) {
+        if ($this->includeRestOfToday) {
+            $query->where('scheduled_for', '>=', now());
+        } elseif (! $this->includePast) {
             $query->where('local_date', '>=', CarbonImmutable::now($this->reminder->timezone)->addDay()->toDateString());
         }
 

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\DestroyContactAvatar;
@@ -13,6 +18,7 @@ use App\Models\Contact;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use InvalidArgumentException;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class ContactAvatarController extends Controller
@@ -52,7 +58,7 @@ class ContactAvatarController extends Controller
                 contact: $contact,
                 upload: $validated['avatar'],
             )->execute();
-        } catch (NotEnoughStorageLeft $e) {
+        } catch (NotEnoughStorageLeft|InvalidArgumentException $e) {
             throw ValidationException::withMessages(['avatar' => $e->getMessage()]);
         }
 

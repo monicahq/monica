@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Docs;
 
 use Carbon\CarbonImmutable;
@@ -128,7 +133,7 @@ class PortalDocsViewModel
 
     public function lastUpdatedLabel(): ?string
     {
-        return $this->lastUpdated()?->locale($this->locale())->isoFormat('LL');
+        return $this->lastUpdated()?->locale(app()->getLocale())->isoFormat('LL');
     }
 
     /** @return array{lead: ?string, blocks: list<array{type: string, html?: string, title?: ?string, screenshot?: array{label: string, src: ?string}, steps?: list<array{title: ?string, html: string, screenshot: ?array{label: string, src: ?string}}>}>, contents: list<array{id: string, label: string}>} */

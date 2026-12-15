@@ -2,17 +2,24 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreatePossessionValuation;
-use App\Enums\CurrencyEnum;
+use App\Actions\CreateValueListItem;
 use App\Enums\PossessionValuationConfidenceEnum;
 use App\Enums\PossessionValuationTypeEnum;
 use App\Enums\UserActionEnum;
+use App\Enums\ValueListEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Possession;
 use App\Models\PossessionValuation;
 use App\Models\User;
+use App\Models\ValueList;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -32,6 +39,7 @@ class CreatePossessionValuationTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $possession = Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Dundie award']);
 
@@ -41,7 +49,7 @@ class CreatePossessionValuationTest extends TestCase
             type: PossessionValuationTypeEnum::Appraisal,
             valuedOn: CarbonImmutable::parse('2026-03-14'),
             amount: ' 650 ',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
             confidence: PossessionValuationConfidenceEnum::Certain,
             valuer: ' <b>Scranton Jewelers</b> ',
             method: 'Inspection and comparable sales',
@@ -79,6 +87,7 @@ class CreatePossessionValuationTest extends TestCase
     public function its_confidence_is_unknown_unless_chosen(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
 
         $valuation = new CreatePossessionValuation(
@@ -87,7 +96,7 @@ class CreatePossessionValuationTest extends TestCase
             type: PossessionValuationTypeEnum::OwnEstimate,
             valuedOn: CarbonImmutable::parse('2026-03-14'),
             amount: '20',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
         )->execute();
 
         $this->assertEquals(PossessionValuationConfidenceEnum::Unknown, $valuation->confidence);
@@ -97,6 +106,7 @@ class CreatePossessionValuationTest extends TestCase
     public function it_refuses_a_negative_amount(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
 
         try {
@@ -106,7 +116,7 @@ class CreatePossessionValuationTest extends TestCase
                 type: PossessionValuationTypeEnum::OwnEstimate,
                 valuedOn: CarbonImmutable::parse('2026-03-14'),
                 amount: '-1',
-                currency: CurrencyEnum::UsDollar,
+                currency: 'usd',
             )->execute();
 
             $this->fail('A negative amount was recorded.');
@@ -119,6 +129,7 @@ class CreatePossessionValuationTest extends TestCase
     public function it_refuses_a_malformed_source_link(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
 
         try {
@@ -128,7 +139,7 @@ class CreatePossessionValuationTest extends TestCase
                 type: PossessionValuationTypeEnum::ComparableListing,
                 valuedOn: CarbonImmutable::parse('2026-03-14'),
                 amount: '650',
-                currency: CurrencyEnum::UsDollar,
+                currency: 'usd',
                 sourceUrl: 'dunder mifflin',
             )->execute();
 
@@ -149,7 +160,56 @@ class CreatePossessionValuationTest extends TestCase
             type: PossessionValuationTypeEnum::OwnEstimate,
             valuedOn: CarbonImmutable::parse('2026-03-14'),
             amount: '650',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
         )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+
+        try {
+            new CreatePossessionValuation(
+                user: $user,
+                possession: $possession,
+                type: PossessionValuationTypeEnum::Appraisal,
+                valuedOn: CarbonImmutable::parse('2026-03-14'),
+                amount: '650',
+                currency: 'idr',
+            )->execute();
+
+            $this->fail('A currency the account does not offer was taken.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('currency', $e->errors());
+        }
+    }
+
+    #[Test]
+    public function it_takes_a_currency_once_the_account_lists_it(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+
+        new CreateValueListItem(
+            user: $user,
+            valueList: ValueList::query()->where('account_id', $user->account_id)->where('key', ValueListEnum::Currencies->value)->sole(),
+            label: null,
+            currencyCode: 'IDR',
+        )->execute();
+
+        $valuation = new CreatePossessionValuation(
+            user: $user,
+            possession: $possession,
+            type: PossessionValuationTypeEnum::Appraisal,
+            valuedOn: CarbonImmutable::parse('2026-03-14'),
+            amount: '9750000',
+            currency: 'IDR',
+        )->execute();
+
+        $this->assertSame('idr', $valuation->refresh()->currency);
     }
 }

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\AddSectionToStructureVersion;
@@ -17,6 +22,7 @@ use App\Actions\GenerateReminderOccurrences;
 use App\Actions\PublishStructureVersion;
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
+use App\Actions\ReadVCardFile;
 use App\Actions\RollBackAccountImport;
 use App\Actions\SetFieldValue;
 use App\Actions\SetVaultDefaultTemplate;
@@ -43,6 +49,7 @@ use App\Models\FieldValue;
 use App\Models\File;
 use App\Models\Group;
 use App\Models\GroupMember;
+use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
 use App\Models\LifeEventType;
 use App\Models\Log;
@@ -114,6 +121,28 @@ class RollBackAccountImportTest extends TestCase
         $paths->each(fn (string $path) => Storage::disk('local')->assertMissing($path));
         Storage::disk('local')->assertMissing($import->directory());
         Queue::assertNotPushed(DetectDuplicateContacts::class);
+    }
+
+    #[Test]
+    public function it_removes_the_contacts_of_a_vcard_import_with_their_photos_and_gives_the_storage_back(): void
+    {
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id]);
+        Storage::disk('local')->put($import->path, (string) file_get_contents(base_path('tests/Fixtures/Imports/vcard-many.vcf')));
+        new ReadVCardFile(import: $import)->execute();
+        $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
+        new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin')->execute();
+        $import->refresh();
+        $vaultId = $import->vault_id;
+        $paths = File::query()->where('account_id', $this->michael->account_id)->pluck('path');
+        Queue::fake();
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertNotEmpty($paths);
+        $paths->each(fn (string $path) => Storage::disk('local')->assertMissing($path));
+        $this->assertSame(0, Contact::withTrashed()->where('vault_id', $vaultId)->count());
+        $this->assertSame(0, Account::query()->findOrFail($this->michael->account_id)->storage_used_in_bytes);
+        $this->assertSame(AccountImportStatusEnum::RolledBack, $import->refresh()->status);
     }
 
     #[Test]
@@ -198,6 +227,26 @@ class RollBackAccountImportTest extends TestCase
         $this->assertSame(0, Vault::withTrashed()->whereIn('id', $import->created_vault_ids)->count());
         $this->assertSame($before, $this->whatTheAccountHolds($pam));
         $this->assertSame(AccountImportStatusEnum::RolledBack, $import->refresh()->status);
+    }
+
+    #[Test]
+    public function it_erases_the_label_the_integration_activity_kept_of_a_record_it_removes(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        $call = IntegrationCall::factory()->create([
+            'account_id' => $this->michael->account_id,
+            'user_id' => $this->michael->id,
+            'subject_type' => $imported->getMorphClass(),
+            'subject_id' => $imported->id,
+            'subject_label' => 'Jan Levinson',
+        ]);
+        Queue::fake();
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertDatabaseHas('integration_calls', ['id' => $call->id, 'subject_label' => null]);
     }
 
     #[Test]

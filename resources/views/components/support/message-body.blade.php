@@ -1,4 +1,8 @@
 {{-- The text of one support message, its Markdown drawn through the only renderer allowed to draw it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var string $markdown --}}
 @props([
   'markdown',

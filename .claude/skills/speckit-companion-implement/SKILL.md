@@ -5,7 +5,7 @@ compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: alfredoperez
   source: companion:commands/speckit.companion.implement.md
-  version: 0.29.0
+  version: 0.30.0
 user-invocable: true
 disable-model-invocation: false
 ---

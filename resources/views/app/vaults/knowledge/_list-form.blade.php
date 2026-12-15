@@ -1,4 +1,8 @@
 {{-- The form changing a Knowledge list itself: its title, its folder and its description. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\KnowledgeListViewModel $viewModel --}}
 <x-form method="put" :action="$viewModel->updateUrl()" class="flex flex-col gap-4">
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\StructureAppliesToEnum;
@@ -88,6 +93,7 @@ class ImportLifeEventType
                 'description' => TextSanitizer::nullablePlainText($payload['description']),
                 'icon' => $payload['icon'],
                 'colour' => $payload['colour'],
+                'is_in_person' => $payload['is_in_person'],
                 'is_system' => false,
                 'is_active' => true,
                 'position' => ($positions->max() ?? 0) + 1,

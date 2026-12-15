@@ -2,12 +2,18 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Models;
 
 use App\Casts\CollationKey;
 use App\Enums\ContactGroupingEnum;
 use App\Enums\ContactNameKindEnum;
 use App\Enums\ContactSortEnum;
+use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultFieldEnum;
 use App\Enums\NameOrderEnum;
 use App\Enums\RelationshipBehaviorEnum;
@@ -34,6 +40,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
@@ -76,6 +83,11 @@ use Override;
  * is what the page calls Last in touch: the latest one already past whose type
  * updates it, so news about the contact does not count as having seen them.
  *
+ * Last seen is derived the same way, from the life events the user was at and marked as met in
+ * person. `last_seen_from` and `last_seen_to` bound the possible day of the latest such meeting, so a
+ * meeting known only as April 2025 never turns into a day. `last_seen_life_event_id` is the meeting
+ * the page links to. Both bounds null with a source means a meeting without a usable date.
+ *
  * @property int $id
  * @property string $uuid
  * @property string $slug
@@ -99,21 +111,32 @@ use Override;
  * @property bool $is_me
  * @property bool $is_partial
  * @property bool $is_archived
+ * @property bool $is_deceased
+ * @property CarbonImmutable|null $deceased_on
+ * @property DatePrecisionEnum|null $deceased_date_precision
+ * @property bool $deceased_year_is_unknown
+ * @property int|null $remembrance_reminder_id
  * @property bool $is_favourite
  * @property int|null $avatar_file_id
  * @property string $avatar_colour
  * @property CarbonImmutable|null $last_life_event_at
  * @property CarbonImmutable|null $last_interaction_at
+ * @property CarbonImmutable|null $last_seen_from
+ * @property CarbonImmutable|null $last_seen_to
+ * @property int|null $last_seen_life_event_id
  * @property int $life_event_count
  * @property CarbonImmutable|null $last_consulted_at
  * @property string|null $dav_uri
  * @property string|null $vcard
  * @property array<string, list<string>>|null $vcard_owned_values
+ * @property string|null $vcard_uid
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property CarbonImmutable|null $deleted_at
  * @property bool $deleted_with_vault
  * @property-read Account $account
+ * @property-read ContactRhythm|null $rhythm
+ * @property-read Reminder|null $remembranceReminder
  * @property-read Vault $vault
  * @property-read StructureVersion $structureVersion
  * @property-read File|null $avatar
@@ -135,6 +158,11 @@ use Override;
     'is_me',
     'is_partial',
     'is_archived',
+    'is_deceased',
+    'deceased_on',
+    'deceased_date_precision',
+    'deceased_year_is_unknown',
+    'remembrance_reminder_id',
     'is_favourite',
     'avatar_file_id',
     'avatar_colour',
@@ -145,6 +173,7 @@ use Override;
     'dav_uri',
     'vcard',
     'vcard_owned_values',
+    'vcard_uid',
 ])]
 #[Hidden([
     'search_name',
@@ -186,6 +215,11 @@ class Contact extends Model
     public const int SLUG_LENGTH = 128;
 
     public const string SLUG_WHEN_EMPTY = 'contact';
+
+    /** The life state of the people the contacts list and the API list are narrowed to. */
+    public const string LIVING = 'living';
+
+    public const string DECEASED = 'deceased';
 
     /**
      * The columns the readable address is built from, and so the ones whose change rebuilds it.
@@ -393,9 +427,15 @@ class Contact extends Model
             'is_me' => 'boolean',
             'is_partial' => 'boolean',
             'is_archived' => 'boolean',
+            'is_deceased' => 'boolean',
+            'deceased_on' => 'date',
+            'deceased_date_precision' => DatePrecisionEnum::class,
+            'deceased_year_is_unknown' => 'boolean',
             'is_favourite' => 'boolean',
             'last_life_event_at' => 'datetime',
             'last_interaction_at' => 'datetime',
+            'last_seen_from' => 'date',
+            'last_seen_to' => 'date',
             'life_event_count' => 'integer',
             'last_consulted_at' => 'datetime',
             'vcard_owned_values' => 'array',
@@ -458,6 +498,39 @@ class Contact extends Model
     public function avatar(): BelongsTo
     {
         return $this->belongsTo(File::class, 'avatar_file_id');
+    }
+
+    /**
+     * Get how often the user wants to see this contact, when Keep in touch is on for them.
+     *
+     * @return HasOne<ContactRhythm, $this>
+     */
+    public function rhythm(): HasOne
+    {
+        return $this->hasOne(ContactRhythm::class);
+    }
+
+    /**
+     * Get the yearly reminder on the anniversary of the death, made when the contact was marked as deceased.
+     *
+     * @return BelongsTo<Reminder, $this>
+     */
+    public function remembranceReminder(): BelongsTo
+    {
+        return $this->belongsTo(Reminder::class, 'remembrance_reminder_id');
+    }
+
+    public function ownedRemembranceReminder(): ?Reminder
+    {
+        $reminder = $this->remembranceReminder;
+
+        if ($reminder?->remindable_type !== $this->getMorphClass()
+            || $reminder->remindable_id !== $this->id || $reminder->vault_id !== $this->vault_id
+            || $reminder->account_id !== $this->account_id) {
+            return null;
+        }
+
+        return $reminder;
     }
 
     /**
@@ -717,6 +790,34 @@ class Contact extends Model
     }
 
     /**
+     * Get the life event Last seen points to. A row that is gone reads as no link.
+     *
+     * @return BelongsTo<LifeEvent, $this>
+     */
+    public function lastSeenLifeEvent(): BelongsTo
+    {
+        return $this->belongsTo(LifeEvent::class, 'last_seen_life_event_id');
+    }
+
+    /** The smallest calendar unit holding every day the last meeting may have been on, null when no date is known. */
+    public function lastSeenPrecision(): ?DatePrecisionEnum
+    {
+        $from = $this->last_seen_from;
+        $to = $this->last_seen_to;
+
+        if ($from === null || $to === null) {
+            return null;
+        }
+
+        return match (true) {
+            $from->isSameDay($to) => DatePrecisionEnum::Day,
+            $from->isSameMonth($to) => DatePrecisionEnum::Month,
+            $from->year === $to->year => DatePrecisionEnum::Year,
+            default => DatePrecisionEnum::Decade,
+        };
+    }
+
+    /**
      * Scope the query to the contacts the main lists show: the ones that are
      * neither archived nor still waiting to be filled in.
      *
@@ -725,6 +826,20 @@ class Contact extends Model
     public function scopeListed(Builder $query): void
     {
         $query->where('is_archived', false)->where('is_partial', false);
+    }
+
+    /**
+     * Scope the query to the living or to the deceased, or to everybody when no state is given.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeInLifeState(Builder $query, ?string $state): void
+    {
+        if ($state === null) {
+            return;
+        }
+
+        $query->where('is_deceased', $state === self::DECEASED);
     }
 
     /**
@@ -844,6 +959,23 @@ class Contact extends Model
                     $chosen->orWhereJsonContains('field_values.value_list_item_ids', $itemId);
                 }
             }));
+    }
+
+    /**
+     * Scope the query to the current members of any of the given groups.
+     *
+     * Somebody who left a group is no longer one of its people, and a deleted group or membership
+     * counts for nothing.
+     *
+     * @param  Builder<$this>  $query
+     * @param  array<int, int>  $groupIds
+     */
+    public function scopeInAnyGroup(Builder $query, array $groupIds): void
+    {
+        $query->whereHas('groupMembers', fn (Builder $members): Builder => $members
+            ->whereNull('left_on')
+            ->whereIn('group_id', $groupIds)
+            ->whereHas('group'));
     }
 
     /**

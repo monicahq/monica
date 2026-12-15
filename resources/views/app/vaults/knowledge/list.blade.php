@@ -1,4 +1,8 @@
 {{-- One list of a vault's Knowledge: its description, a table of its items, and the ways to change them. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\KnowledgeListViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();

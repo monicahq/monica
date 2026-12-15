@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\Security;
 
 use App\Models\OAuthConnection;
@@ -26,7 +31,7 @@ class OAuthConnectionControllerTest extends TestCase
         $response = $this->withConfirmedPassword()->actingAs($user)
             ->delete(route('settings.oauthConnections.destroy', $connection->id));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#connected-apps');
         $response->assertSessionHas('status', 'Pixel 9 is disconnected.');
         $this->assertNotNull($connection->refresh()->ended_at);
     }

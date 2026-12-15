@@ -2,10 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Listeners;
 
 use App\Actions\CreateEmailSent;
 use App\Contracts\HasEmailType;
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Models\User;
 use Illuminate\Mail\SentMessage;
 use Illuminate\Notifications\Events\NotificationSent;
@@ -18,6 +25,10 @@ class RecordEmailSent
         if ($event->channel !== 'mail') {
             return;
         }
+
+        Measurement::count(MeasurementEnum::EmailSent, [
+            'type' => $event->notification instanceof HasEmailType ? $event->notification->emailType() : 'other',
+        ]);
 
         if (! $event->notification instanceof HasEmailType) {
             return;

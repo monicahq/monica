@@ -1,4 +1,8 @@
 {{-- One person's line: who is recorded as their parent, who they are with, and who their children are. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\FamilyTreeBlock $tree --}}
 @php
   $node = fn (array $person, int $size = 36, bool $isSubject = false): array => [

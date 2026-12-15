@@ -27,7 +27,7 @@ On monicahq.com’s free plan, each person in your list of people counts toward 
 
 ::::steps
 :::step title="Open the form for a new person"
-On the dashboard of your **Personal** vault, choose **Add the first person**. Once the vault holds somebody, the button reads **Add somebody**.
+On the dashboard of your **Personal** vault, choose **Add somebody**. It sits above the timeline, next to **Add a life event**.
 :::
 
 :::step title="Enter her name"
@@ -57,7 +57,7 @@ In **Personal details**, choose **Edit**.
 :::
 
 :::step title="Enter the date"
-In **Birthday**, enter 5 May 1969. If you know the day but not the year, enter any year and tick **I do not know the year**.
+In **Birthday**, enter 5 May 1969. If you know the day but not the year, tick **I do not know the year**, then pick the month and the day.
 :::
 
 :::step title="Ask for a reminder"

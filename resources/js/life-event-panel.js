@@ -1,4 +1,12 @@
-export default (projection) => ({
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+import meetingModeState from './meeting-mode';
+
+const lifeEventPanel = (projection) => ({
+    ...meetingModeState(projection.meeting),
+    subjectIsMe: projection.subjectIsMe,
     open: projection.open,
     step: projection.step,
     category: projection.category,
@@ -21,6 +29,8 @@ export default (projection) => ({
     flashTimer: null,
 
     init() {
+        this.watchMeetingEligibility();
+
         if (this.open && this.step === 'pick') {
             this.focusOn('life-event-type-search');
         }
@@ -39,6 +49,14 @@ export default (projection) => ({
     changing: false,
     dropNote: '',
 
+    meetingEligible() {
+        if (!this.userWasThere) {
+            return false;
+        }
+
+        return this.people.length > 0 || (this.subject !== null && !this.subjectIsMe);
+    },
+
     get presenceLine() {
         if (!this.userWasThere) {
             return this.copy.toldAbout;
@@ -48,13 +66,13 @@ export default (projection) => ({
     },
 
     get durationInMinutes() {
-        const amount = parseInt(this.durationAmount, 10);
+        const amount = Number.parseInt(this.durationAmount, 10);
 
         if (Number.isNaN(amount)) {
             return '';
         }
 
-        return this.durationUnit === 'hours' ? amount * 60 : amount;
+        return String(this.durationUnit === 'hours' ? amount * 60 : amount);
     },
 
     get searching() {
@@ -103,6 +121,7 @@ export default (projection) => ({
         this.step = 'details';
         this.changing = false;
         this.query = '';
+        this.followMeetingSuggestion(id);
         this.focusOn('life-event-date');
 
         if (sameType) {
@@ -228,7 +247,7 @@ export default (projection) => ({
         this.step = 'pick';
         this.type = null;
         this.subject = projection.subject;
-        this.userWasThere = false;
+        this.userWasThere = projection.userWasThere;
         this.durationUnit = 'hours';
         this.durationAmount = '';
         this.people = [];
@@ -239,6 +258,9 @@ export default (projection) => ({
         this.adding = false;
         this.changing = false;
         this.dropNote = '';
+        this.resetMeetingMode();
         this.$nextTick(() => this.$refs.addButton?.focus());
     },
 });
+
+export default lifeEventPanel;

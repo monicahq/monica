@@ -1,4 +1,8 @@
 {{-- The column of folders beside every Knowledge screen, and the way to add a note, a list or a folder. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\KnowledgeFolderTreeBlock $tree --}}
 @php
   $folders = $tree->folders();
@@ -39,7 +43,7 @@
         </button>
       </x-form>
 
-      <div class="my-1 h-px bg-hairline" role="separator"></div>
+      <hr class="my-1 border-hairline" />
 
       <x-modal.form :title="__('New folder')" :confirm="__('Add the folder')" method="post" :action="$tree->newFolderUrl()">
         <x-slot:trigger>

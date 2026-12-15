@@ -1,4 +1,8 @@
 {{-- Where a paying or formerly paying account stands: its access, what may be done, and what it uses. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Billing\BillingViewModel $viewModel --}}
 @php
   $summary = $viewModel->summary();

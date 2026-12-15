@@ -2,12 +2,19 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateAccount;
 use App\Enums\DefaultTemplateEnum;
+use App\Enums\MeasurementEnum;
 use App\Enums\StructureAppliesToEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\LogUserAction;
@@ -25,6 +32,7 @@ use App\Models\PreviewListEntry;
 use App\Models\Template;
 use App\Models\User;
 use App\Notifications\VerifyEmail;
+use App\Notifications\Welcome;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -64,6 +72,7 @@ class CreateAccountTest extends TestCase
 
         $this->assertTrue(Hash::check('thatswhatshesaid', $user->password));
         $this->assertTrue($user->is($user->account->user));
+        $this->assertSame([['measurement' => MeasurementEnum::AccountCreated, 'attributes' => ['method' => 'password']]], Measurement::counted());
 
         Queue::assertPushedOn(
             queue: 'low',
@@ -283,6 +292,7 @@ class CreateAccountTest extends TestCase
         $this->assertTrue($user->usesPasswordlessSignIn());
         $this->assertFalse($user->usesSingleSignOn());
         $this->assertDatabaseHas('users', ['email' => 'michael.scott@dundermifflin.com', 'password' => null]);
+        $this->assertSame(['method' => 'passkey'], Measurement::counted(MeasurementEnum::AccountCreated)[0]['attributes']);
     }
 
     #[Test]
@@ -329,5 +339,27 @@ class CreateAccountTest extends TestCase
 
         $this->assertFalse($user->hasVerifiedEmail());
         Notification::assertSentTo($user, VerifyEmail::class);
+    }
+
+    #[Test]
+    public function it_welcomes_the_new_user_by_email_five_minutes_later(): void
+    {
+        $this->freezeTime();
+        Queue::fake();
+        Notification::fake();
+
+        $user = new CreateAccount(
+            firstName: 'Kelly',
+            lastName: 'Kapoor',
+            email: 'kelly.kapoor@dundermifflin.com',
+            password: 'customerservice',
+        )->execute();
+
+        Notification::assertSentToTimes($user, Welcome::class, 1);
+        Notification::assertSentTo(
+            $user,
+            Welcome::class,
+            fn (Welcome $notification): bool => $notification->delay->equalTo(now()->addMinutes(5)),
+        );
     }
 }

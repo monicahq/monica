@@ -1,4 +1,8 @@
 {{-- The page of one possession: where it is kept, its tags, and its Overview. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();

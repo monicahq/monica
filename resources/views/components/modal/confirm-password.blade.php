@@ -1,5 +1,9 @@
 {{-- The card that asks for a credential before a sensitive change. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var bool $offersPassword
   @var bool $offersPasskey
   @var string|null $description
@@ -64,13 +68,12 @@
             <x-button.ghost size="small">{{ __('Send me a link to confirm') }}</x-button.ghost>
           </x-form>
 
-          <p
+          <output
             x-text="message"
-            role="status"
             aria-live="polite"
-            class="text-sm empty:hidden"
+            class="block text-sm empty:hidden"
             x-bind:class="failed ? 'text-error' : 'text-body'"
-          ></p>
+          ></output>
         </div>
       </div>
 

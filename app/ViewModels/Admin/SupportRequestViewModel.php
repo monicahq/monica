@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Admin;
 
 use App\Enums\SupportRequestStatusEnum;
@@ -87,6 +92,23 @@ class SupportRequestViewModel
             ])
             ->values()
             ->all();
+    }
+
+    /** @return array{body: string, author: string, when: string, savedAt: string}|null */
+    public function draft(): ?array
+    {
+        $draft = $this->supportRequest->replyDraft;
+
+        if ($draft === null) {
+            return null;
+        }
+
+        return [
+            'body' => $draft->body,
+            'author' => $draft->author_name,
+            'when' => $this->moment($draft->updated_at),
+            'savedAt' => $draft->updated_at->toIso8601String(),
+        ];
     }
 
     /** @return list<array{reference: string, url: string, destroyUrl: string}> */

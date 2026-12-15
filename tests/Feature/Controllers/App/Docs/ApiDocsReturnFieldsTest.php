@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Docs;
 
 use App\Actions\CreateLifeEvent;
@@ -41,6 +46,7 @@ use App\Models\ChangelogVote;
 use App\Models\Contact;
 use App\Models\ContactDuplicateCandidate;
 use App\Models\ContactListColumn;
+use App\Models\ContactRhythm;
 use App\Models\EmailSent;
 use App\Models\Entity;
 use App\Models\EntityType;
@@ -51,6 +57,7 @@ use App\Models\Group;
 use App\Models\GroupFile;
 use App\Models\GroupMember;
 use App\Models\GroupNote;
+use App\Models\IntegrationCall;
 use App\Models\KnowledgeFolder;
 use App\Models\KnowledgeList;
 use App\Models\KnowledgeListCell;
@@ -62,7 +69,6 @@ use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
 use App\Models\Location;
 use App\Models\Log;
-use App\Models\McpCall;
 use App\Models\Notification;
 use App\Models\NotificationChannel;
 use App\Models\NotificationPreference;
@@ -96,11 +102,13 @@ use App\Models\StructureVersionSection;
 use App\Models\SupportAttachment;
 use App\Models\SupportIssueLink;
 use App\Models\SupportMessage;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\SupportStatusChange;
 use App\Models\Template;
 use App\Models\TemplateChange;
 use App\Models\TemplateChangeItem;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
@@ -590,14 +598,34 @@ class ApiDocsReturnFieldsTest extends TestCase
                 'shows_vault_list' => false,
             ])),
 
+            'me-preferences-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/preferences', [
+                'time_format' => '12',
+            ])),
+
             'me-contact-list-view-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/contact-list-view', [
                 'grouping' => 'favourites',
                 'sort' => 'last-spoke',
                 'direction' => 'desc',
             ])),
 
+            'me-dashboard-sections-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/dashboard-sections', [
+                'expanded' => ['attention', 'favourites'],
+            ])),
             'me-welcome-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/welcome')),
             'me-full-access-offer-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/full-access-offer')),
+            'me-destroy' => $this->asSomebody(fn (User $user): TestResponse => $this->json('DELETE', '/api/v1/me', ['password' => 'password'])),
+            'me-email-update' => $this->asSomebody(fn (User $user): TestResponse => $this->json('PUT', '/api/v1/me/email', [
+                'email' => 'prison.mike@dundermifflin.com',
+                'password' => 'password',
+            ])),
+            'me-photo-update' => $this->asSomebody(function (User $user): TestResponse {
+                Storage::fake('local');
+
+                return $this->json('POST', '/api/v1/me/photo', [
+                    'photo' => UploadedFile::fake()->image('michael.jpg', 400, 400),
+                ]);
+            }),
+            'me-photo-destroy' => $this->asSomebody(fn (User $user): TestResponse => $this->json('DELETE', '/api/v1/me/photo')),
 
             'api-keys-index' => $this->asSomebody(function (User $user): TestResponse {
                 $user->createToken('Dundie awards bot');
@@ -665,6 +693,29 @@ class ApiDocsReturnFieldsTest extends TestCase
                 $call = $this->anMcpCall($user);
 
                 return $this->json('GET', "/api/v1/mcp-calls/{$call->uuid}");
+            }),
+
+            'integration-calls-index' => $this->asSomebody(function (User $user): TestResponse {
+                $this->anMcpCall($user);
+                IntegrationCall::factory()->overOAuth()->overRest()->create(['account_id' => $user->account_id, 'user_id' => $user->id, 'http_status' => 200]);
+
+                return $this->json('GET', '/api/v1/integration-calls');
+            }),
+
+            'integration-calls-show' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $call = IntegrationCall::factory()->invalidParameters()->overOAuth()->overRest()->create([
+                    'account_id' => $user->account_id,
+                    'user_id' => $user->id,
+                    'http_status' => 422,
+                    'vault_id' => $vault->id,
+                    'subject_type' => $vault->getMorphClass(),
+                    'subject_id' => $vault->id,
+                    'parameters' => '{"vault":"0f7e2c1a-6b3d-4e59-8a21-5c9d3b7e1f60"}',
+                ]);
+                Log::factory()->create(['account_id' => $user->account_id, 'user_id' => $user->id, 'integration_call_id' => $call->id]);
+
+                return $this->json('GET', "/api/v1/integration-calls/{$call->uuid}");
             }),
 
             'emails-sent-index' => $this->asSomebody(function (User $user): TestResponse {
@@ -756,6 +807,7 @@ class ApiDocsReturnFieldsTest extends TestCase
                     'quiet_hours_end' => '08:00',
                     'delivery_mode' => 'immediate',
                     'timezone' => 'America/New_York',
+                    'keep_in_touch_digest' => 'weekly',
                 ]);
             }),
 
@@ -1049,6 +1101,16 @@ class ApiDocsReturnFieldsTest extends TestCase
 
                 return $this->json('GET', '/api/v1/countries');
             }),
+
+            'currencies-index' => $this->asSomebody(function (User $user): TestResponse {
+                $this->offerSuppliedCurrencies($user);
+
+                return $this->json('GET', '/api/v1/currencies');
+            }),
+
+            'languages-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/languages')),
+
+            'timezones-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/timezones')),
 
             'fields-position-update' => $this->asSomebody(function (User $user): TestResponse {
                 [$template, , $row] = $this->aPlacement($user);
@@ -1545,6 +1607,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             }),
 
             'possessions-create' => $this->asSomebody(function (User $user): TestResponse {
+                $this->offerSuppliedCurrencies($user);
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
                 $type = $this->officeEquipment($user);
                 $scranton = Location::factory()->create(['account_id' => $user->account_id, 'name' => 'Dunder Mifflin Scranton']);
@@ -1618,6 +1681,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             }),
 
             'possession-transactions-create' => $this->asSomebody(function (User $user): TestResponse {
+                $this->offerSuppliedCurrencies($user);
                 $mug = $this->worldsBestBossMug($user);
 
                 return $this->json('POST', "/api/v1/vaults/{$mug->vault->slug}/possessions/{$mug->uuid}/transactions", [
@@ -1675,6 +1739,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             }),
 
             'possession-insurance-records-create' => $this->asSomebody(function (User $user): TestResponse {
+                $this->offerSuppliedCurrencies($user);
                 $mug = $this->worldsBestBossMug($user);
 
                 return $this->json('POST', "/api/v1/vaults/{$mug->vault->slug}/possessions/{$mug->uuid}/insurance-records", [
@@ -1720,6 +1785,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             }),
 
             'possession-valuations-create' => $this->asSomebody(function (User $user): TestResponse {
+                $this->offerSuppliedCurrencies($user);
                 $mug = $this->worldsBestBossMug($user);
 
                 return $this->json('POST', "/api/v1/vaults/{$mug->vault->slug}/possessions/{$mug->uuid}/valuations", [
@@ -2180,6 +2246,16 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('PUT', "/api/v1/relationship-types/{$type->uuid}/position", ['position' => 1]);
             }),
 
+            'contacts-resolve' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $this->twoContactsToMergeIn($vault);
+
+                return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/resolve", [
+                    'type' => 'email',
+                    'value' => 'jim@dundermifflin.com',
+                ]);
+            }),
+
             'contacts-index' => $this->asSomebody(function (User $user): TestResponse {
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
                 $this->contactWithAPicture($vault)->update(['nickname' => 'Big Tuna']);
@@ -2388,6 +2464,29 @@ class ApiDocsReturnFieldsTest extends TestCase
                 $contact = $this->contactWithAPicture($vault);
 
                 return $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/partial", ['partial' => true]);
+            }),
+
+            'contacts-deceased-create' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $contact = $this->contactWithAPicture($vault);
+
+                return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/deceased", ['day' => 4, 'month' => 3, 'year' => 2024]);
+            }),
+
+            'contacts-deceased-update' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $contact = $this->contactWithAPicture($vault);
+                $contact->update(['is_deceased' => true]);
+
+                return $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/deceased", ['day' => 4, 'month' => 3, 'year' => 2024]);
+            }),
+
+            'contacts-deceased-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $contact = $this->contactWithAPicture($vault);
+                $contact->update(['is_deceased' => true]);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/deceased");
             }),
 
             'contacts-avatar-update' => $this->asSomebody(function (User $user): TestResponse {
@@ -2602,6 +2701,13 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('DELETE', "/api/v1/vaults/{$reminder->vault->uuid}/contacts/{$reminder->remindable->uuid}/reminders/{$reminder->uuid}");
             }),
 
+            'reminders-activation-update' => $this->asSomebody(function (User $user): TestResponse {
+                $reminder = $this->aManualReminder($user);
+                $reminder->update(['is_active' => false, 'inactive_reason' => ReminderInactiveReasonEnum::ContactDeceased]);
+
+                return $this->json('PUT', "/api/v1/vaults/{$reminder->vault->uuid}/contacts/{$reminder->remindable->uuid}/reminders/{$reminder->uuid}/activation");
+            }),
+
             'reminder-occurrences-index' => $this->asSomebody(function (User $user): TestResponse {
                 $reminder = $this->aManualReminder($user);
                 ReminderOccurrence::factory()->past()->remembered()->create(['reminder_id' => $reminder->id]);
@@ -2639,8 +2745,16 @@ class ApiDocsReturnFieldsTest extends TestCase
 
             'relationships-create' => $this->asSomebody(function (User $user): TestResponse {
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-                $jim = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
-                $pam = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+                $jim = Contact::factory()->create([
+                    'vault_id' => $vault->id,
+                    'account_id' => $user->account_id,
+                    'avatar_file_id' => File::factory()->image()->used()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id])->id,
+                ]);
+                $pam = Contact::factory()->create([
+                    'vault_id' => $vault->id,
+                    'account_id' => $user->account_id,
+                    'avatar_file_id' => File::factory()->image()->used()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id])->id,
+                ]);
                 $type = RelationshipType::factory()->create(['account_id' => $user->account_id]);
 
                 return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/{$jim->uuid}/relationships", [
@@ -2741,6 +2855,62 @@ class ApiDocsReturnFieldsTest extends TestCase
                 $group->delete();
 
                 return $this->json('DELETE', "/api/v1/vaults/{$group->vault->uuid}/trash");
+            }),
+
+            'keep-in-touch-index' => $this->asSomebody(function (User $user): TestResponse {
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$jim->vault->uuid}/keep-in-touch");
+            }),
+
+            'keep-in-touch-lanes-show' => $this->asSomebody(function (User $user): TestResponse {
+                $jim = $this->aContactToKeepInTouchWith($user);
+                $lane = $jim->rhythm->frequency->value;
+
+                return $this->json('GET', "/api/v1/vaults/{$jim->vault->uuid}/keep-in-touch/lanes/{$lane}");
+            }),
+
+            'contact-rhythm-show' => $this->asSomebody(function (User $user): TestResponse {
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm");
+            }),
+
+            'contact-rhythm-create' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $jim = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+
+                return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/{$jim->uuid}/rhythm", ['frequency' => 'days', 'days' => 45]);
+            }),
+
+            'contact-rhythm-update' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm", ['frequency' => 'quarterly']);
+            }),
+
+            'contact-rhythm-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm");
+            }),
+
+            'contact-rhythm-snooze-update' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+
+                return $this->json('PUT', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm/snooze", ['until' => now()->addWeek()->toDateString()]);
+            }),
+
+            'contact-rhythm-snooze-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                Queue::fake();
+                $jim = $this->aContactToKeepInTouchWith($user);
+                $jim->rhythm->update(['snoozed_until' => now()->addWeek()->toDateString()]);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$jim->vault->uuid}/contacts/{$jim->uuid}/rhythm/snooze");
             }),
 
             'group-members-index' => $this->asSomebody(function (User $user): TestResponse {
@@ -2979,6 +3149,7 @@ class ApiDocsReturnFieldsTest extends TestCase
             'admin-support-requests-show' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
                 $supportRequest = $this->aSupportRequest(User::factory()->create());
                 SupportIssueLink::factory()->create(['support_request_id' => $supportRequest->id]);
+                SupportReplyDraft::factory()->create(['support_request_id' => $supportRequest->id]);
 
                 return $this->withToken($token)->json('GET', "/api/v1/admin/support-requests/{$supportRequest->uuid}");
             }),
@@ -3020,6 +3191,94 @@ class ApiDocsReturnFieldsTest extends TestCase
                 $issueLink = SupportIssueLink::factory()->create(['support_request_id' => $supportRequest->id]);
 
                 return $this->withToken($token)->json('DELETE', "/api/v1/admin/support-requests/{$supportRequest->uuid}/issue-links/{$issueLink->uuid}");
+            }),
+
+            'admin-support-request-draft-update' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $supportRequest = $this->aSupportRequest(User::factory()->create());
+
+                return $this->withToken($token)->json('PUT', "/api/v1/admin/support-requests/{$supportRequest->uuid}/draft", [
+                    'body' => 'Hi Michael. Your reminders leave at the right hour now.',
+                ]);
+            }),
+
+            'admin-support-request-draft-send-create' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $supportRequest = $this->aSupportRequest(User::factory()->create());
+                SupportReplyDraft::factory()->create(['support_request_id' => $supportRequest->id]);
+
+                return $this->withToken($token)->json('POST', "/api/v1/admin/support-requests/{$supportRequest->uuid}/draft/send");
+            }),
+
+            'admin-support-request-draft-destroy' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $supportRequest = $this->aSupportRequest(User::factory()->create());
+                SupportReplyDraft::factory()->create(['support_request_id' => $supportRequest->id]);
+
+                return $this->withToken($token)->json('DELETE', "/api/v1/admin/support-requests/{$supportRequest->uuid}/draft");
+            }),
+
+            'testimonial-show' => $this->asSomebody(function (User $user): TestResponse {
+                Testimonial::factory()->pending()->create(['user_id' => $user->id]);
+
+                return $this->json('GET', '/api/v1/testimonial');
+            }),
+
+            'testimonial-create' => $this->asSomebody(fn (User $user): TestResponse => $this->json('POST', '/api/v1/testimonial', [
+                'display_name' => 'Pam B.',
+                'body' => 'I keep a note on everyone I care about.',
+                'website' => 'https://pam.example',
+                'consent' => true,
+            ])),
+
+            'testimonial-revisions-create' => $this->asSomebody(function (User $user): TestResponse {
+                Testimonial::factory()->rejected()->create(['user_id' => $user->id]);
+
+                return $this->json('POST', '/api/v1/testimonial/revisions', [
+                    'display_name' => 'Pam B.',
+                    'body' => 'I keep a note on everyone I care about.',
+                    'consent' => true,
+                ]);
+            }),
+
+            'admin-testimonials-index' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                Testimonial::factory()->pending()->create();
+
+                return $this->withToken($token)->json('GET', '/api/v1/admin/testimonials');
+            }),
+
+            'admin-testimonials-show' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $testimonial = Testimonial::factory()->approved()->create();
+                $testimonial->events()->create(['kind' => 'submitted']);
+
+                return $this->withToken($token)->json('GET', "/api/v1/admin/testimonials/{$testimonial->uuid}");
+            }),
+
+            'admin-testimonials-approval-create' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $testimonial = Testimonial::factory()->pending()->create();
+
+                return $this->withToken($token)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/approval", ['version' => 1]);
+            }),
+
+            'admin-testimonials-rejection-create' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $testimonial = Testimonial::factory()->pending()->create();
+
+                return $this->withToken($token)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/rejection", ['version' => 1, 'reason' => 'Please say more about how you use it.']);
+            }),
+
+            'admin-testimonials-publication-create' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $testimonial = Testimonial::factory()->approved()->create();
+
+                return $this->withToken($token)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/publication", ['version' => 1]);
+            }),
+
+            'testimonial-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                Testimonial::factory()->pending()->create(['user_id' => $user->id]);
+
+                return $this->json('DELETE', '/api/v1/testimonial');
+            }),
+
+            'admin-testimonials-destroy' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $testimonial = Testimonial::factory()->removalRequested()->create();
+
+                return $this->withToken($token)->json('DELETE', "/api/v1/admin/testimonials/{$testimonial->uuid}");
             }),
 
             'admin-agent-feedback-index' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
@@ -3443,7 +3702,14 @@ class ApiDocsReturnFieldsTest extends TestCase
     {
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
-        return Relationship::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+        $relationship = Relationship::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+        foreach ([$relationship->contactA, $relationship->contactB] as $contact) {
+            $contact->update([
+                'avatar_file_id' => File::factory()->image()->used()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id])->id,
+            ]);
+        }
+
+        return $relationship;
     }
 
     private function aGroup(User $user): Group
@@ -3491,6 +3757,19 @@ class ApiDocsReturnFieldsTest extends TestCase
                 'vault_id' => $vault->id,
             ])->id,
         ]);
+    }
+
+    private function aContactToKeepInTouchWith(User $user): Contact
+    {
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create([
+            'vault_id' => $vault->id,
+            'account_id' => $user->account_id,
+            'last_interaction_at' => now()->subMonths(3),
+        ]);
+        ContactRhythm::factory()->create(['contact_id' => $jim->id, 'started_on' => now()->subMonths(4)->toDateString()]);
+
+        return $jim->load('rhythm');
     }
 
     private function asSomebody(callable $call): TestResponse
@@ -3557,18 +3836,17 @@ class ApiDocsReturnFieldsTest extends TestCase
         ]);
     }
 
-    private function anMcpCall(User $user): McpCall
+    private function anMcpCall(User $user): IntegrationCall
     {
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $contact = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
 
-        return McpCall::factory()->invalidParameters()->create([
+        return IntegrationCall::factory()->invalidParameters()->create([
             'account_id' => $user->account_id,
             'user_id' => $user->id,
             'vault_id' => $vault->id,
             'subject_type' => $contact->getMorphClass(),
             'subject_id' => $contact->id,
-            'response' => '{"content":[],"isError":true}',
         ]);
     }
 

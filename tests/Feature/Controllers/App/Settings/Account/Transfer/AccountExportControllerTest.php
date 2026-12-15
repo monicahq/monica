@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\Transfer;
 
 use App\Enums\AccountExportStatusEnum;
@@ -37,11 +42,12 @@ class AccountExportControllerTest extends TestCase
     public function it_shows_the_export_form_with_its_warning(): void
     {
         $this->actingAs($this->pam)->withConfirmedPassword()
-            ->get(route('settings.accountImports.index'))
+            ->get(route('settings.accountExports.index'))
             ->assertOk()
             ->assertSee('Prepare the export')
             ->assertSee('sensitive fields included')
-            ->assertSee('name="vault"', false);
+            ->assertSee('name="vault"', false)
+            ->assertDontSee('Read this file');
     }
 
     #[Test]
@@ -49,7 +55,7 @@ class AccountExportControllerTest extends TestCase
     {
         $this->actingAs($this->pam)->withConfirmedPassword()
             ->post(route('settings.accountExports.create'), ['vault' => $this->scranton->id])
-            ->assertRedirect(route('settings.accountImports.index'))
+            ->assertRedirect(route('settings.accountExports.index'))
             ->assertSessionHas('status');
 
         $this->assertSame([$this->scranton->id], AccountExport::query()->where('user_id', $this->pam->id)->firstOrFail()->vault_ids);
@@ -73,7 +79,7 @@ class AccountExportControllerTest extends TestCase
 
         $this->actingAs($this->pam)->withConfirmedPassword()
             ->post(route('settings.accountExports.create'), ['vault' => ''])
-            ->assertRedirect(route('settings.accountImports.index'))
+            ->assertRedirect(route('settings.accountExports.index'))
             ->assertSessionHas('error', 'An export is already being prepared.');
     }
 }

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Database\Seeders;
 
 use App\Actions\ActivateFlag;
@@ -38,7 +43,6 @@ use App\Actions\UpdateKnowledgeListColumn;
 use App\Actions\UpdateRelationship;
 use App\Enums\AddressLabelEnum;
 use App\Enums\ContactCategoryEnum;
-use App\Enums\CurrencyEnum;
 use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultFieldEnum;
 use App\Enums\EmailLabelEnum;
@@ -68,6 +72,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Collection;
 use Laravel\Pennant\Feature;
+use LogicException;
 
 class ExampleAccountSeeder extends Seeder
 {
@@ -331,7 +336,7 @@ class ExampleAccountSeeder extends Seeder
                 quantity: $example['quantity'],
                 isFeatured: $example['featured'],
                 declaredValue: $example['declared_value'],
-                declaredValueCurrency: $example['declared_value'] === null ? null : CurrencyEnum::UsDollar,
+                declaredValueCurrency: $example['declared_value'] === null ? null : 'usd',
                 values: $values,
                 tagNames: $example['tags'],
             )->execute();
@@ -346,7 +351,7 @@ class ExampleAccountSeeder extends Seeder
                     occurredOn: CarbonImmutable::parse($example['purchase']['date']),
                     counterparty: $example['purchase']['counterparty'],
                     amount: $example['purchase']['amount'],
-                    currency: CurrencyEnum::UsDollar,
+                    currency: 'usd',
                 )->execute();
             }
 
@@ -359,7 +364,7 @@ class ExampleAccountSeeder extends Seeder
                     insurer: $insurance['insurer'],
                     status: $insurance['status'],
                     insuredValue: $insurance['insured_value'],
-                    currency: CurrencyEnum::UsDollar,
+                    currency: 'usd',
                     policyNumber: $insurance['policy_number'],
                     coverage: $insurance['coverage'],
                     excess: $insurance['excess'],
@@ -378,7 +383,7 @@ class ExampleAccountSeeder extends Seeder
                     performedOn: CarbonImmutable::parse($maintenance['performed_on']),
                     performedBy: $maintenance['performed_by'],
                     cost: $maintenance['cost'],
-                    currency: $maintenance['cost'] === null ? null : CurrencyEnum::UsDollar,
+                    currency: $maintenance['cost'] === null ? null : 'usd',
                     conditionBefore: $maintenance['condition_before'] === null ? null : $conditions[__($maintenance['condition_before']->label(), [], $locale)],
                     conditionAfter: $maintenance['condition_after'] === null ? null : $conditions[__($maintenance['condition_after']->label(), [], $locale)],
                     nextDueOn: $maintenance['next_due_on'] === null ? null : CarbonImmutable::parse($maintenance['next_due_on']),
@@ -393,7 +398,7 @@ class ExampleAccountSeeder extends Seeder
                     type: $valuation['type'],
                     valuedOn: CarbonImmutable::parse($valuation['valued_on']),
                     amount: $valuation['amount'],
-                    currency: CurrencyEnum::UsDollar,
+                    currency: 'usd',
                     confidence: $valuation['confidence'],
                     valuer: $valuation['valuer'],
                     method: $valuation['method'],
@@ -630,7 +635,7 @@ class ExampleAccountSeeder extends Seeder
         if (is_array($value)) {
             $valueList = ValueList::query()->where('key', $field->valueList()->value)->first();
             if ($valueList === null) {
-                throw new \Exception('Value list not found for field: '.$field->value);
+                throw new LogicException('Value list not found for field: '.$field->value);
             }
             $valueListItem = $valueList->items()->where('key', $value[1])->first();
             $value = $value[0];

@@ -15,7 +15,7 @@ Identify the dependency, then choose the first option that applies. A framework 
 
 ## Framework fakes
 
-- Create each fake inside the test method that needs it. Do not create fakes in `setUp()`.
+- Create each fake inside the test method that needs it. Do not create fakes in `setUp()`, except the global fakes of the base `TestCase` in `rules/performance.md`.
 - Pass class names to `Event::fake()` and `Queue::fake()` when you know which classes the code dispatches. A fake without class names can hide an unexpected dispatch.
 - Use a fake without class names only when the test asserts the complete result, including a call to `assertNothingPushed()`.
 - Write one assertion for each fake. The assertion states that the code dispatches the item, or that the code does not dispatch the item.

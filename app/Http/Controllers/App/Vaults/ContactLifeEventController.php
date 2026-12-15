@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreateLifeEvent;
@@ -9,6 +14,7 @@ use App\Actions\DestroyLifeEvent;
 use App\Actions\UpdateLifeEvent;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -23,6 +29,7 @@ use App\Models\LifeEventParticipant;
 use App\Models\Vault;
 use App\ViewModels\Vaults\ContactViewModel;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -73,9 +80,15 @@ class ContactLifeEventController extends Controller
                 participants: $request->participants($contact)->all(),
                 values: $values,
                 userWasThere: $request->boolean('user_was_there'),
+                inPerson: $request->inPerson(),
+                suggestInPerson: ! $request->answersInPerson(),
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            return back()->withInput()->withErrors(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            return back()->withInput()->withErrors(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             return back()->withInput()->withErrors(['fields' => $e->getMessage()]);
         }
@@ -145,9 +158,15 @@ class ContactLifeEventController extends Controller
                 participants: $request->participants($contact)->all(),
                 values: $values,
                 removedFieldIds: $removedFieldIds,
+                changesInPerson: $request->answersInPerson(),
+                inPerson: $request->inPerson(),
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            return redirect()->to($editUrl)->withInput()->withErrors(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             return redirect()->to($editUrl)->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            return redirect()->to($editUrl)->withInput()->withErrors(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             return redirect()->to($editUrl)->withInput()->withErrors(['fields' => $e->getMessage()]);
         }

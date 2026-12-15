@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Jobs;
 
 use App\Actions\DestroyFile;
@@ -44,11 +49,11 @@ class PurgeOrphanedFiles implements ShouldQueue
                 continue;
             }
 
-            $inUse = RecordSnapshot::fileIdsInUse($account);
+            $inUse = array_fill_keys(RecordSnapshot::fileIdsInUse($account), true);
             $count = 0;
 
             foreach ((clone $orphans)->where('account_id', $accountId)->lazyById() as $file) {
-                if (in_array($file->id, $inUse, true)) {
+                if (isset($inUse[$file->id])) {
                     continue;
                 }
 

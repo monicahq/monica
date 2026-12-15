@@ -1,4 +1,8 @@
 {{-- Whether signing in shows the list of vaults, or opens the default vault straight away. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var bool $showsVaultList --}}
 <x-page-section :title="__('Vaults')">
   <x-slot:help>

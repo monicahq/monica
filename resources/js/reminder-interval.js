@@ -1,9 +1,13 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The line "Every [n] weeks" around the interval input. The wordings arrive already translated, one
  * per plural category, with `:n` where the number goes, so the words before and after the input
  * follow the reader's language rather than English order.
  */
-export default (config) => ({
+const reminderInterval = (config) => ({
     interval: config.interval,
 
     parts(cadence) {
@@ -21,3 +25,5 @@ export default (config) => ({
         return { before: before.trim(), after: after.trim() };
     },
 });
+
+export default reminderInterval;

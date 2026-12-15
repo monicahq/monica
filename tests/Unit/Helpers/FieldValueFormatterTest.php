@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Helpers;
 
 use App\Enums\DateFormatEnum;
@@ -410,6 +415,16 @@ class FieldValueFormatterTest extends TestCase
 
         $this->assertEquals('1,250.5', new FieldValueFormatter($user)->formatPossessionValue(
             $this->possessionValue($user, PossessionFieldKindEnum::Number, '1250.5'),
+        ));
+    }
+
+    #[Test]
+    public function it_writes_a_possession_year_without_a_thousands_separator(): void
+    {
+        $user = User::factory()->create(['number_format' => NumberFormatEnum::CommaAndDot]);
+
+        $this->assertEquals('2023', new FieldValueFormatter($user)->formatPossessionValue(
+            $this->possessionValue($user, PossessionFieldKindEnum::Year, '2023'),
         ));
     }
 

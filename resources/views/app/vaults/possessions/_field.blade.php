@@ -1,4 +1,8 @@
 {{-- The control one field of a possession type is filled in with, chosen by the kind of the field. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array{uuid: string, id: string, name: string, kind: \App\Enums\PossessionFieldKindEnum, options: list<string>, inputName: string, errorKey: string, old: string} $field --}}
 @php
   $error = $errors->get($field['errorKey']);
@@ -7,6 +11,10 @@
 @switch($field['kind'])
   @case(\App\Enums\PossessionFieldKindEnum::Number)
     <x-input type="number" step="any" :id="$field['id']" :name="$field['inputName']" :label="$field['name']" :value="$field['old']" :error="$error" />
+    @break
+
+  @case(\App\Enums\PossessionFieldKindEnum::Year)
+    <x-input type="number" step="1" min="1" max="{{ \App\Enums\PossessionFieldKindEnum::MAX_YEAR }}" :id="$field['id']" :name="$field['inputName']" :label="$field['name']" :value="$field['old']" :error="$error" />
     @break
 
   @case(\App\Enums\PossessionFieldKindEnum::Date)

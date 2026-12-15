@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\CreateLifeEvent;
@@ -9,6 +14,7 @@ use App\Enums\ApiKeyScopeEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -24,9 +30,11 @@ use App\Models\LifeEvent;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -41,8 +49,13 @@ class GroupLifeEventController extends Controller
             (int) config('monica.api_maximum_items_per_page'),
         ));
 
+        $validated = $request->validate([
+            'in_person' => ['nullable', 'string', Rule::in(['true', 'false', 'unspecified'])],
+        ]);
+
         $lifeEvents = LifeEvent::query()
             ->where('group_id', $group->id)
+            ->when(isset($validated['in_person']), fn (Builder $query) => $query->metInPerson($validated['in_person']))
             ->with(LifeEventResource::RELATIONS)
             ->orderByDesc('happened_on')
             ->orderByDesc('id')
@@ -79,6 +92,7 @@ class GroupLifeEventController extends Controller
             'narrative' => ['nullable', 'string', 'max:65535'],
             'location' => ['nullable', 'string', 'max:255'],
             'duration_in_minutes' => ['nullable', 'integer', 'min:1', 'max:'.Duration::LONGEST_IN_MINUTES],
+            'is_in_person' => ['sometimes', 'nullable', 'boolean'],
             'fields' => ['nullable', 'array'],
         ]);
 
@@ -93,11 +107,11 @@ class GroupLifeEventController extends Controller
 
         $values = null;
 
-        if ($request->input('fields') !== null) {
+        if ($request->input('fields') !== null || $request->file('fields') !== null) {
             $fields = $lifeEventType->structure?->publishedVersion?->inputFields() ?? new Collection;
 
             $values = $request->validate(
-                FieldValueRules::withoutFiles($fields, $vault),
+                FieldValueRules::for($fields, $vault),
                 [],
                 $fields->mapWithKeys(fn (Field $field): array => ["fields.{$field->id}" => mb_strtolower($field->label)])->all(),
             )['fields'] ?? [];
@@ -118,7 +132,11 @@ class GroupLifeEventController extends Controller
                 values: $values ?? [],
                 createdFrom: LifeEventSourceEnum::Group,
                 group: $group,
+                inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
+                suggestInPerson: ! array_key_exists('is_in_person', $validated),
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {

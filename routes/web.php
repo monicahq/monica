@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\Enums\ContactGroupingEnum;
 use App\Enums\PossessionTimelineSectionEnum;
 use App\Enums\SsoProviderEnum;
@@ -40,6 +45,7 @@ use App\Http\Controllers\App\Settings\Account\Billing\SubscriptionController;
 use App\Http\Controllers\App\Settings\Account\Billing\SubscriptionPortalController;
 use App\Http\Controllers\App\Settings\Account\EntityTypes\EntityTypeController;
 use App\Http\Controllers\App\Settings\Account\EntityTypes\EntityTypePositionController;
+use App\Http\Controllers\App\Settings\Account\KeepInTouch\KeepInTouchController;
 use App\Http\Controllers\App\Settings\Account\LifeEventTypes\LifeEventCategoryActivationController;
 use App\Http\Controllers\App\Settings\Account\LifeEventTypes\LifeEventCategoryController;
 use App\Http\Controllers\App\Settings\Account\LifeEventTypes\LifeEventCategoryPositionController;
@@ -77,6 +83,7 @@ use App\Http\Controllers\App\Settings\Account\RelationshipTypes\RelationshipCate
 use App\Http\Controllers\App\Settings\Account\RelationshipTypes\RelationshipTypeController;
 use App\Http\Controllers\App\Settings\Account\RelationshipTypes\RelationshipTypePositionController;
 use App\Http\Controllers\App\Settings\Account\Security\ApiKeyController;
+use App\Http\Controllers\App\Settings\Account\Security\IntegrationCallController;
 use App\Http\Controllers\App\Settings\Account\Security\McpCallController;
 use App\Http\Controllers\App\Settings\Account\Security\OAuthConnectionController;
 use App\Http\Controllers\App\Settings\Account\Security\OtherSessionController;
@@ -127,10 +134,13 @@ use App\Http\Controllers\App\Support\SupportMessageController;
 use App\Http\Controllers\App\Support\SupportRequestConfirmationController;
 use App\Http\Controllers\App\Support\SupportRequestController;
 use App\Http\Controllers\App\Support\SupportSolutionController;
+use App\Http\Controllers\App\Testimonials\TestimonialController;
+use App\Http\Controllers\App\Testimonials\TestimonialPhotoController;
 use App\Http\Controllers\App\Vaults\AbsorbedContactController;
 use App\Http\Controllers\App\Vaults\ContactAvatarController;
 use App\Http\Controllers\App\Vaults\ContactCategoryController;
 use App\Http\Controllers\App\Vaults\ContactController;
+use App\Http\Controllers\App\Vaults\ContactDeceasedController;
 use App\Http\Controllers\App\Vaults\ContactDeletionController;
 use App\Http\Controllers\App\Vaults\ContactDuplicateController;
 use App\Http\Controllers\App\Vaults\ContactDuplicateDismissalController;
@@ -138,6 +148,8 @@ use App\Http\Controllers\App\Vaults\ContactDuplicateSearchController;
 use App\Http\Controllers\App\Vaults\ContactFavouriteController;
 use App\Http\Controllers\App\Vaults\ContactFieldRowController;
 use App\Http\Controllers\App\Vaults\ContactGroupController;
+use App\Http\Controllers\App\Vaults\ContactImportController;
+use App\Http\Controllers\App\Vaults\ContactKeepInTouchController;
 use App\Http\Controllers\App\Vaults\ContactLifeEventCandidateController;
 use App\Http\Controllers\App\Vaults\ContactLifeEventController;
 use App\Http\Controllers\App\Vaults\ContactLifeEventFieldController;
@@ -148,13 +160,17 @@ use App\Http\Controllers\App\Vaults\ContactMergeController;
 use App\Http\Controllers\App\Vaults\ContactNameController;
 use App\Http\Controllers\App\Vaults\ContactPartialController;
 use App\Http\Controllers\App\Vaults\ContactRelationshipController;
+use App\Http\Controllers\App\Vaults\ContactReminderActivationController;
 use App\Http\Controllers\App\Vaults\ContactReminderController;
 use App\Http\Controllers\App\Vaults\ContactReminderFormController;
+use App\Http\Controllers\App\Vaults\ContactRhythmController;
+use App\Http\Controllers\App\Vaults\ContactRhythmSnoozeController;
 use App\Http\Controllers\App\Vaults\ContactSectionController;
 use App\Http\Controllers\App\Vaults\ContactShareLinkController;
 use App\Http\Controllers\App\Vaults\ContactStructureVersionController;
 use App\Http\Controllers\App\Vaults\ContactTemplateController;
 use App\Http\Controllers\App\Vaults\ContactVCardController;
+use App\Http\Controllers\App\Vaults\DashboardSectionController;
 use App\Http\Controllers\App\Vaults\EntityController;
 use App\Http\Controllers\App\Vaults\FieldChoiceController;
 use App\Http\Controllers\App\Vaults\FileController;
@@ -168,6 +184,8 @@ use App\Http\Controllers\App\Vaults\GroupNoteController;
 use App\Http\Controllers\App\Vaults\GroupReminderController;
 use App\Http\Controllers\App\Vaults\GroupRestorationController;
 use App\Http\Controllers\App\Vaults\GroupVCardController;
+use App\Http\Controllers\App\Vaults\KeepInTouchLaneController;
+use App\Http\Controllers\App\Vaults\KeepInTouchUndoController;
 use App\Http\Controllers\App\Vaults\KnowledgeController;
 use App\Http\Controllers\App\Vaults\KnowledgeFolderController;
 use App\Http\Controllers\App\Vaults\KnowledgeFolderPositionController;
@@ -204,6 +222,7 @@ use App\Http\Controllers\App\Vaults\TemplateChangeController;
 use App\Http\Controllers\App\Vaults\TemplateChangePreviewController;
 use App\Http\Controllers\App\Vaults\VaultController;
 use App\Http\Controllers\App\Vaults\VaultDefaultTemplateController;
+use App\Http\Controllers\App\Vaults\VaultKeepInTouchController;
 use App\Http\Controllers\App\Vaults\VaultLifeEventCandidateController;
 use App\Http\Controllers\App\Vaults\VaultLifeEventController;
 use App\Http\Controllers\App\Vaults\VaultReminderController;
@@ -320,12 +339,19 @@ Route::middleware(['portal.timing', 'searchable'])->group(function (): void {
 // Redirect .well-known urls (https://en.wikipedia.org/wiki/List_of_/.well-known/_services_offered_by_webservers)
 Route::get('/.well-known/security.txt', fn () => redirect('/security.txt', 301));
 Route::get('/.well-known/passkey-endpoints', fn () => response()->json([
-    'enroll' => route('settings.security.index'),
-    'manage' => route('settings.security.index'),
+    'enroll' => route('settings.security.index').'#passkeys',
+    'manage' => route('settings.security.index').'#passkeys',
 ]));
 Route::get('/.well-known/webauthn', fn () => response()->json([
     'origins' => config('passkeys.allowed_origins'),
 ]));
+Route::get('/.well-known/openai-apps-challenge', function () {
+    $token = config('services.openai.apps_challenge_token');
+
+    abort_if(blank($token), 404);
+
+    return response($token, 200, ['Content-Type' => 'text/plain']);
+});
 Route::middleware(['flag:carddav'])->group(function (): void {
     Route::match(['GET', 'HEAD', 'PROPFIND', 'OPTIONS'], '/.well-known/carddav', fn () => redirect('/dav', 301));
     Route::match(['GET', 'HEAD', 'PROPFIND', 'OPTIONS'], '/.well-known/caldav', fn () => redirect('/dav', 301));
@@ -365,6 +391,10 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::get('vaults/{vault}', [VaultController::class, 'show'])->name('vaults.show');
     Route::put('vaults/{vault}', [VaultController::class, 'update'])->name('vaults.update');
     Route::delete('vaults/{vault}', [VaultController::class, 'destroy'])->name('vaults.destroy');
+    Route::put('vaults/{vault}/dashboard/sections/{section}', [DashboardSectionController::class, 'update'])->where('section', '[a-z_]+')->name('vaults.dashboard.sections.update');
+    Route::get('vaults/{vault}/keep-in-touch', [VaultKeepInTouchController::class, 'index'])->name('vaults.keepInTouch.index');
+    Route::get('vaults/{vault}/keep-in-touch/lanes/{lane}', [KeepInTouchLaneController::class, 'show'])->where('lane', '[a-z_]+')->name('vaults.keepInTouch.lanes.show');
+    Route::put('vaults/{vault}/keep-in-touch/undo', [KeepInTouchUndoController::class, 'update'])->name('vaults.keepInTouch.undo');
 
     Route::get('vaults/{vault}/life-events/new', [VaultLifeEventController::class, 'new'])->name('vaults.lifeEvents.new');
     Route::post('vaults/{vault}/life-events', [VaultLifeEventController::class, 'create'])->name('vaults.lifeEvents.create');
@@ -438,6 +468,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::post('vaults/{vault}/contacts/template-changes', [TemplateChangeController::class, 'create'])->name('contacts.templateChanges.create');
     Route::get('vaults/{vault}/contacts/template-changes/{templateChange}', [TemplateChangeController::class, 'show'])->whereUuid('templateChange')->name('contacts.templateChanges.show');
     Route::get('vaults/{vault}/contacts/new', [ContactController::class, 'new'])->name('contacts.new');
+    Route::get('vaults/{vault}/contacts/import', [ContactImportController::class, 'new'])->name('contacts.imports.new');
     Route::post('vaults/{vault}/contacts', [ContactController::class, 'create'])->name('contacts.create');
     Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/deletion', [ContactDeletionController::class, 'show'])->name('contacts.deletion.show');
     Route::delete('vaults/{vault}/contacts', [ContactDeletionController::class, 'destroy'])->name('contacts.deletion.destroy');
@@ -468,6 +499,18 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
 
     Route::put('vaults/{vault}/contacts/{contact}/partial', [ContactPartialController::class, 'update'])
         ->name('contacts.partial.update');
+
+    Route::get('vaults/{vault}/contacts/{contact}/deceased/life-events', [ContactDeceasedController::class, 'index'])
+        ->name('contacts.deceased.lifeEvents');
+
+    Route::post('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'create'])
+        ->name('contacts.deceased.create');
+
+    Route::put('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'update'])
+        ->name('contacts.deceased.update');
+
+    Route::delete('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'destroy'])
+        ->name('contacts.deceased.destroy');
 
     Route::delete('vaults/{vault}/contacts/{contact}', [ContactController::class, 'destroy'])
         ->name('contacts.destroy');
@@ -583,6 +626,9 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::delete('vaults/{vault}/contacts/{contact}/reminders/{reminder}', [ContactReminderController::class, 'destroy'])
         ->whereUuid('reminder')
         ->name('contacts.reminders.destroy');
+    Route::put('vaults/{vault}/contacts/{contact}/reminders/{reminder}/activation', [ContactReminderActivationController::class, 'update'])
+        ->whereUuid('reminder')
+        ->name('contacts.reminders.activation.update');
     Route::get('vaults/{vault}/contacts/{contact}/reminders/{filter?}', [ContactReminderController::class, 'index'])
         ->whereIn('filter', ['all', 'overdue', 'today', 'upcoming', 'history'])
         ->name('contacts.reminders.index');
@@ -591,6 +637,12 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
         ->name('contacts.vcard.show');
     Route::get('vaults/{vault}/contacts/{contact}/markdown', [ContactMarkdownController::class, 'show'])
         ->name('contacts.markdown.show');
+    Route::put('vaults/{vault}/contacts/{contact}/keep-in-touch', [ContactKeepInTouchController::class, 'update'])->name('contacts.keepInTouch.update');
+    Route::post('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'create'])->name('contacts.rhythm.create');
+    Route::put('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'update'])->name('contacts.rhythm.update');
+    Route::delete('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'destroy'])->name('contacts.rhythm.destroy');
+    Route::put('vaults/{vault}/contacts/{contact}/rhythm/snooze', [ContactRhythmSnoozeController::class, 'update'])->name('contacts.rhythm.snooze.update');
+    Route::delete('vaults/{vault}/contacts/{contact}/rhythm/snooze', [ContactRhythmSnoozeController::class, 'destroy'])->name('contacts.rhythm.snooze.destroy');
 
     Route::get('vaults/{vault}/contacts/{contact}/{page?}', [ContactController::class, 'show'])
         ->missing(fn (Request $request): Response => new AbsorbedContactController()->show($request))
@@ -737,6 +789,13 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
 
     Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
 
+    Route::get('settings/testimonials', [TestimonialController::class, 'index'])->name('settings.testimonials.index');
+    Route::post('settings/testimonials', [TestimonialController::class, 'create'])->middleware('throttle:testimonials')->name('settings.testimonials.create');
+    Route::get('settings/testimonials/edit', [TestimonialController::class, 'edit'])->name('settings.testimonials.edit');
+    Route::put('settings/testimonials', [TestimonialController::class, 'update'])->middleware('throttle:testimonials')->name('settings.testimonials.update');
+    Route::delete('settings/testimonials', [TestimonialController::class, 'destroy'])->name('settings.testimonials.destroy');
+    Route::get('settings/testimonials/photo', [TestimonialPhotoController::class, 'show'])->name('settings.testimonials.photo.show');
+
     Route::get('settings/account/profile', [ProfileController::class, 'index'])->name('settings.profile.index');
     Route::put('settings/account/profile', [ProfileController::class, 'update'])->name('settings.profile.update');
 
@@ -764,6 +823,8 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::get('settings/account/logs/emails', [EmailSentController::class, 'index'])->name('settings.emailsSent.index');
 
     Route::get('settings/account/preferences', [PreferenceController::class, 'index'])->name('settings.preferences.index');
+    Route::get('settings/account/keep-in-touch', [KeepInTouchController::class, 'index'])->name('settings.keepInTouch.index');
+    Route::put('settings/account/keep-in-touch', [KeepInTouchController::class, 'update'])->name('settings.keepInTouch.update');
     Route::put('settings/account/preferences', [PreferenceController::class, 'update'])->name('settings.preferences.update');
     Route::put('settings/account/preferences/timezone', [TimezoneController::class, 'update'])->name('settings.timezone.update');
     Route::put('settings/account/preferences/vault-list', [VaultListController::class, 'update'])->name('settings.vaultList.update');
@@ -876,6 +937,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::post('settings/account/templates/import/check', [TemplateImportCheckController::class, 'create'])->middleware('throttle:20,1')->name('settings.templateImportCheck.create');
     Route::post('settings/account/templates/import', [TemplateImportController::class, 'create'])->middleware('throttle:20,1')->name('settings.templateImport.create');
 
+    Route::get('settings/account/exports', [AccountExportController::class, 'index'])->name('settings.accountExports.index');
     Route::get('settings/account/imports', [AccountImportController::class, 'index'])->name('settings.accountImports.index');
 
     /*
@@ -891,6 +953,8 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
         Route::get('settings/account/imports/{accountImport}', [AccountImportController::class, 'show'])->name('settings.accountImports.show');
         Route::put('settings/account/imports/{accountImport}', [AccountImportController::class, 'update'])->name('settings.accountImports.update');
         Route::delete('settings/account/imports/{accountImport}', [AccountImportController::class, 'destroy'])->name('settings.accountImports.destroy');
+
+        Route::post('vaults/{vault}/contacts/import', [ContactImportController::class, 'create'])->middleware('throttle:20,1')->name('contacts.imports.create');
     });
 
     Route::get('settings/account/templates/{template}/pages/{structureVersionPage}/sections/import', [SectionImportController::class, 'new'])->name('settings.sectionImport.new');
@@ -932,7 +996,8 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
 
     Route::get('settings/account/security', [SecurityController::class, 'index'])->name('settings.security.index');
     Route::delete('settings/account/security/other-sessions', [OtherSessionController::class, 'destroy'])->name('settings.otherSessions.destroy');
-    Route::get('settings/account/security/mcp-history', [McpCallController::class, 'index'])->middleware(['flag:mcp-server'])->name('settings.mcpCalls.index');
+    Route::get('settings/account/security/integration-activity', [IntegrationCallController::class, 'index'])->name('settings.integrationCalls.index');
+    Route::get('settings/account/security/mcp-history', [McpCallController::class, 'index'])->name('settings.mcpCalls.index');
 
     /*
      * Everything that decides how somebody signs in, or hands out access outliving the session.

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Enums\ReminderCadenceEnum;
@@ -206,6 +211,7 @@ class FieldReminderBlock
             ReminderInactiveReasonEnum::RecordArchived => __('This reminder is stopped because this record is archived.'),
             ReminderInactiveReasonEnum::RecordDeleted => __('This reminder is stopped because this record was deleted.'),
             ReminderInactiveReasonEnum::FieldRemoved => __('This reminder is stopped because this field has left the structure. Put the field back and the reminder starts again.'),
+            ReminderInactiveReasonEnum::ContactDeceased => __('This reminder is suspended because this person was marked as deceased.'),
             null => __('This reminder is stopped.'),
         };
     }

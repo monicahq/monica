@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\Security;
 
 use App\Models\User;
@@ -27,7 +32,7 @@ class SessionControllerTest extends TestCase
             ->withConfirmedPassword()
             ->delete(route('settings.sessions.destroy', $sessionId));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#devices');
         $response->assertSessionHas('status', 'The device is signed out.');
         $this->assertDatabaseMissing('sessions', ['id' => $sessionId]);
     }
@@ -56,7 +61,7 @@ class SessionControllerTest extends TestCase
             ->withConfirmedPassword()
             ->delete(route('settings.sessions.destroy', $sessionId));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#devices');
         $response->assertSessionHas('error', 'This is the device you are on. Sign out to end it.');
         $this->assertDatabaseHas('sessions', ['id' => $sessionId]);
     }

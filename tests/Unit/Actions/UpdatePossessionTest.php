@@ -2,10 +2,14 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\UpdatePossession;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionFieldKindEnum;
 use App\Enums\PossessionStatusEnum;
 use App\Enums\UserActionEnum;
@@ -167,6 +171,7 @@ class UpdatePossessionTest extends TestCase
     public function it_changes_its_declared_value_and_clears_it_when_left_out(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $possession = Possession::factory()->create(['vault_id' => $vault->id]);
 
@@ -175,7 +180,7 @@ class UpdatePossessionTest extends TestCase
             possession: $possession,
             name: 'Wedding gift',
             declaredValue: '80',
-            declaredValueCurrency: CurrencyEnum::Euro,
+            declaredValueCurrency: 'eur',
         )->execute();
 
         $this->assertDatabaseHas('possessions', ['id' => $possession->id, 'declared_value' => '80.00', 'declared_value_currency' => 'eur']);
@@ -262,5 +267,27 @@ class UpdatePossessionTest extends TestCase
             status: $possession->status,
             quantity: $possession->quantity,
         )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id, 'name' => 'Chrysler Sebring']);
+
+        try {
+            new UpdatePossession(
+                user: $user,
+                possession: $possession,
+                name: 'Chrysler Sebring',
+                declaredValue: '1000',
+                declaredValueCurrency: 'idr',
+            )->execute();
+
+            $this->fail('A currency the account does not offer was taken.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('declared_value_currency', $e->errors());
+        }
     }
 }

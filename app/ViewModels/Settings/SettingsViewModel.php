@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Settings;
 
 use App\Enums\TimeFormatEnum;
@@ -122,6 +127,13 @@ class SettingsViewModel
                 'icon' => 'organization',
                 'meta' => $this->entityTypeCount(),
                 'url' => route('settings.entityTypes.index'),
+            ],
+            [
+                'title' => __('Keep in touch'),
+                'description' => __('The email that suggests who to reconnect with, and how often it arrives.'),
+                'icon' => 'reload',
+                'meta' => null,
+                'url' => route('settings.keepInTouch.index'),
             ],
             [
                 'title' => __('Relationship types'),

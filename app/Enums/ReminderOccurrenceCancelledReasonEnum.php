@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Enums;
 
 enum ReminderOccurrenceCancelledReasonEnum: string
@@ -13,6 +18,7 @@ enum ReminderOccurrenceCancelledReasonEnum: string
     case ValueCleared = 'value_cleared';
     case SourceChanged = 'source_changed';
     case RuleChanged = 'rule_changed';
+    case ContactDeceased = 'contact_deceased';
 
     public function isReversible(): bool
     {
@@ -21,6 +27,7 @@ enum ReminderOccurrenceCancelledReasonEnum: string
             self::RecordArchived,
             self::RecordDeleted,
             self::FieldRemoved,
+            self::ContactDeceased,
         ], true);
     }
 
@@ -31,6 +38,7 @@ enum ReminderOccurrenceCancelledReasonEnum: string
             ReminderInactiveReasonEnum::RecordArchived => self::RecordArchived,
             ReminderInactiveReasonEnum::RecordDeleted => self::RecordDeleted,
             ReminderInactiveReasonEnum::FieldRemoved => self::FieldRemoved,
+            ReminderInactiveReasonEnum::ContactDeceased => self::ContactDeceased,
         };
     }
 

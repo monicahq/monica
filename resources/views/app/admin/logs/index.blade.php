@@ -1,4 +1,8 @@
 {{-- Everything anybody with the administrator capacity has done to this instance, newest first. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\AdministratorLogsViewModel $viewModel --}}
 <x-admin-layout :title="__('Administrator log')">
   <div class="mx-auto flex w-full max-w-240 flex-col gap-6">

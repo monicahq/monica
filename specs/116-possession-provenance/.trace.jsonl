@@ -1,0 +1,12 @@
+{"at":"2026-11-12T15:28:21.567Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":484,"in_bytes":25,"ms":25}
+{"at":"2026-11-12T15:30:57.121Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":625,"in_bytes":25,"ms":17}
+{"at":"2026-11-12T15:30:59.886Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":625,"in_bytes":21,"ms":20}
+{"at":"2026-11-12T15:32:54.825Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":772,"in_bytes":22,"ms":19}
+{"at":"2026-11-12T15:34:14.296Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":919,"in_bytes":25,"ms":17}
+{"at":"2026-11-12T15:34:17.716Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":919,"in_bytes":22,"ms":18}
+{"at":"2026-11-12T15:34:47.042Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":1079,"in_bytes":23,"ms":17}
+{"at":"2026-11-12T15:34:58.848Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":1227,"in_bytes":25,"ms":17}
+{"at":"2026-11-12T15:35:03.151Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":1227,"in_bytes":26,"ms":19}
+{"at":"2026-11-12T16:02:06.264Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":6152,"in_bytes":27,"ms":17}
+{"at":"2026-11-12T16:12:57.104Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":6152,"in_bytes":25,"ms":10}
+{"at":"2026-11-12T16:13:05.359Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/116-possession-provenance","files":[".spec-context.json"],"bytes":6152,"in_bytes":24,"ms":10}

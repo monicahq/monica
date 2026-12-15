@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Tools;
 
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -40,8 +45,9 @@ class CreateValueListItem extends Tool
     {
         return [
             'value_list' => $schema->integer()->description('The id of the value list, as list-value-lists gives it.')->required(),
-            'label' => $schema->string()->description('The wording of the value, up to 255 characters. Required, except on the countries list, where country_code may stand in its place.'),
+            'label' => $schema->string()->description('The wording of the value, up to 255 characters. Required, except on the countries list, where country_code may stand in its place, and on the currencies list, where currency_code may.'),
             'country_code' => $schema->string()->description('On the countries list only: a two letter country code, as list-countries gives it. Refused on any other list.'),
+            'currency_code' => $schema->string()->description('On the currencies list only: a three letter ISO 4217 currency code, such as IDR. Required there for a new value; refused on any other list and when the code is already on the list.'),
         ];
     }
 }

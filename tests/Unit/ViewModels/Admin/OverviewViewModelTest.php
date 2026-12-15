@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Admin;
 
 use App\Enums\EmailDeliveryStatusEnum;
+use App\Enums\NumberFormatEnum;
 use App\Enums\TimeFormatEnum;
 use App\Models\Account;
 use App\Models\Contact;
@@ -69,16 +75,6 @@ class OverviewViewModelTest extends TestCase
     }
 
     #[Test]
-    public function it_counts_the_accounts_opened_over_the_last_month(): void
-    {
-        Account::factory()->create(['created_at' => now()->subDays(2)]);
-        Account::factory()->create(['created_at' => now()->subDays(29)]);
-        Account::factory()->create(['created_at' => now()->subDays(60)]);
-
-        $this->assertEquals(2, new OverviewViewModel(user: $this->viewer())->accountsCreatedRecently());
-    }
-
-    #[Test]
     public function it_counts_the_submissions_nobody_has_decided(): void
     {
         MarketplaceListingVersion::factory()->count(2)->create();
@@ -99,7 +95,6 @@ class OverviewViewModelTest extends TestCase
         $this->assertEquals(0, $viewModel->vaultCount());
         $this->assertEquals(0, $viewModel->contactCount());
         $this->assertEquals(0, $viewModel->signedInRecently());
-        $this->assertEquals(0, $viewModel->accountsCreatedRecently());
         $this->assertEquals(0, $viewModel->awaitingModeration());
         $this->assertEquals('0 B', $viewModel->storageUsed());
     }
@@ -166,7 +161,11 @@ class OverviewViewModelTest extends TestCase
     #[Test]
     public function it_says_the_queue_is_empty_rather_than_counting_nothing(): void
     {
-        $this->assertSame('Nothing in the moderation queue right now.', new OverviewViewModel(user: $this->viewer())->moderationSentence());
+        $viewModel = new OverviewViewModel(user: $this->viewer());
+
+        $this->assertTrue($viewModel->nothingWaits());
+        $this->assertSame('Nothing is waiting for you', $viewModel->moderationTitle());
+        $this->assertStringContainsString('The moderation queue is empty', $viewModel->moderationBody());
     }
 
     #[Test]
@@ -174,16 +173,135 @@ class OverviewViewModelTest extends TestCase
     {
         MarketplaceListingVersion::factory()->count(2)->create();
 
-        $this->assertSame('2 marketplace submissions are waiting for a decision.', new OverviewViewModel(user: $this->viewer())->moderationSentence());
+        $viewModel = new OverviewViewModel(user: $this->viewer());
+
+        $this->assertFalse($viewModel->nothingWaits());
+        $this->assertSame('2 marketplace submissions are waiting for a decision.', $viewModel->moderationTitle());
     }
 
     #[Test]
-    public function it_names_the_period_each_recent_figure_covers(): void
+    public function it_shares_the_accounts_that_signed_in_without_rounding_a_visitor_down_to_nothing(): void
+    {
+        $viewModel = new class($this->viewer()) extends OverviewViewModel
+        {
+            public function accountCount(): int
+            {
+                return 1000;
+            }
+
+            public function signedInRecently(): int
+            {
+                return 1;
+            }
+        };
+
+        $this->assertSame(1, $viewModel->signedInShare());
+        $this->assertSame('That is 1% of the 1,000 accounts on this instance.', $viewModel->signedInShareSentence());
+    }
+
+    #[Test]
+    public function it_rounds_the_share_of_accounts_that_signed_in_to_the_nearest_percent(): void
+    {
+        Account::factory()->create();
+        User::factory()->count(2)->create(['last_login_at' => now()->subDay()]);
+        $viewModel = new OverviewViewModel(user: $this->viewer());
+
+        $this->assertSame(67, $viewModel->signedInShare());
+    }
+
+    #[Test]
+    public function it_claims_no_share_when_nobody_signed_in(): void
     {
         $viewModel = new OverviewViewModel(user: $this->viewer());
 
-        $this->assertSame('signed in, last 7 days', $viewModel->signedInLabel());
-        $this->assertSame('signed up, last 30 days', $viewModel->newAccountsLabel());
+        $this->assertSame(0, $viewModel->signedInShare());
+        $this->assertSame('Nobody signed in during that time.', $viewModel->signedInShareSentence());
+    }
+
+    #[Test]
+    public function it_cuts_the_sentence_around_the_figure_of_people_who_signed_in(): void
+    {
+        User::factory()->count(2)->create(['last_login_at' => now()->subDay()]);
+
+        $sentence = new OverviewViewModel(user: $this->viewer())->signedInSentence();
+
+        $this->assertSame('', $sentence['before']);
+        $this->assertSame(' accounts signed in during the last 7 days', $sentence['after']);
+    }
+
+    #[Test]
+    public function it_keeps_the_sign_in_figure_in_the_arabic_singular_and_dual_forms(): void
+    {
+        app()->setLocale('ar_SA');
+
+        foreach ([1, 2] as $count) {
+            User::factory()->create(['last_login_at' => now()->subDay()]);
+            $view = new OverviewViewModel(user: $this->viewer());
+
+            $this->assertSame($count, $view->signedInRecently());
+            $this->assertSame('', $view->signedInSentence()['before']);
+            $this->assertStringContainsString('الحسابات', $view->signedInSentence()['after']);
+        }
+    }
+
+    #[Test]
+    public function it_reads_the_share_of_emails_delivered_to_one_decimal(): void
+    {
+        EmailSent::factory()->count(2)->delivered()->create();
+        EmailSent::factory()->bounced()->create();
+
+        $viewModel = new OverviewViewModel(user: $this->viewer());
+
+        $this->assertSame('66.6%', $viewModel->deliveredShare());
+        $this->assertSame('of the 3 emails sent were delivered', $viewModel->deliveredSentence());
+    }
+
+    #[Test]
+    public function it_never_reads_a_hundred_percent_while_an_email_did_not_arrive(): void
+    {
+        $viewModel = new class($this->viewer()) extends OverviewViewModel
+        {
+            public function emailsSentByStatus(): array
+            {
+                return [
+                    EmailDeliveryStatusEnum::Delivered->value => 4999,
+                    EmailDeliveryStatusEnum::Bounced->value => 1,
+                ];
+            }
+        };
+
+        $this->assertSame('99.9%', $viewModel->deliveredShare());
+    }
+
+    #[Test]
+    public function it_reads_a_hundred_percent_when_every_email_arrived(): void
+    {
+        EmailSent::factory()->count(3)->delivered()->create();
+
+        $this->assertSame('100.0%', new OverviewViewModel(user: $this->viewer())->deliveredShare());
+    }
+
+    #[Test]
+    public function it_reads_no_share_before_any_email_was_sent(): void
+    {
+        $this->assertNull(new OverviewViewModel(user: $this->viewer())->deliveredShare());
+    }
+
+    #[Test]
+    public function it_lists_what_the_instance_holds_in_order_with_grouped_thousands(): void
+    {
+        $viewer = $this->viewer()->forceFill(['number_format' => NumberFormatEnum::CommaAndDot]);
+        $viewModel = new class($viewer) extends OverviewViewModel
+        {
+            public function contactCount(): int
+            {
+                return 1200;
+            }
+        };
+        $holds = $viewModel->holds();
+
+        $this->assertSame(['Accounts', 'People', 'Vaults', 'Contacts', 'Storage held', 'Emails sent'], array_column($holds, 'label'));
+        $this->assertSame('1,200', $holds[3]['value']);
     }
 
     #[Test]

@@ -1,4 +1,8 @@
 {{-- One agent feedback report in the list: its status, title, badges, who it came from and the tool. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array{url: string, title: string, statusLabel: string, statusIcon: string, severityLabel: string, severityTone: string, kindLabel: string, meta: string, tool: string|null, noteCount: int} $row --}}
 <div class="grid grid-cols-[20px_minmax(0,1fr)_auto] items-start gap-3 border-b border-hairline-soft px-4 py-3 last:border-b-0 hover:bg-hover">
   <span class="flex pt-0.75 text-ink">

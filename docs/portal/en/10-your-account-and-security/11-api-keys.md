@@ -15,7 +15,7 @@ An API key lets a script, an AI assistant or the contacts app on your phone act 
 
 ::::steps
 :::step title="Open your security settings"
-Open your settings, choose **Security and access**, and under **API keys** choose **Create key**.
+Open your settings, choose **Security and access**, open **API keys** under **What acts as you**, and choose **Create key**.
 
 ::screenshot{label="The API keys section of the security settings, with a Create key button and no keys yet" src="1-settings.security.index.webp"}
 :::
@@ -45,7 +45,7 @@ A key never expires on its own. The list shows when each key was created and las
 
 ## Use it on your phone
 
-The **Contacts and calendar applications** section, under the keys, shows the address. In the contacts app of your phone or computer, use that address, your email address, and an API key as the password. Your account password does not work there. [CardDAV and CalDAV](/docs/carddav) walks through each device.
+Open **Contacts and calendar applications**, after **API keys**, to see the address. In the contacts app of your phone or computer, use that address, your email address, and an API key as the password. Your account password does not work there. [CardDAV and CalDAV](/docs/carddav) walks through each device.
 
 For scripts, the [API reference](/docs/api) explains how to send the key.
 

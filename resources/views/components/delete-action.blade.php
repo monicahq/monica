@@ -1,5 +1,9 @@
 {{-- The button that destroys something, with the card that asks first and the warning that cannot be left out. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $title
   @var string $confirm
   @var string $action

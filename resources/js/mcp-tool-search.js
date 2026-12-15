@@ -1,9 +1,13 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The search over the MCP tools: what the reader typed, and which tools it
  * finds by name or by what they do. Every tool link is rendered by the server
  * and carries what it is found by, so the families work without JavaScript.
  */
-export default () => ({
+const mcpToolSearch = () => ({
     query: '',
 
     get searching() {
@@ -35,3 +39,5 @@ export default () => ({
         return this.matchCount === 1 ? '1 tool found.' : `${this.matchCount} tools found.`;
     },
 });
+
+export default mcpToolSearch;

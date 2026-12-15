@@ -2,8 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources;
 
+use App\Enums\DashboardSectionEnum;
+use App\Helpers\FlagState;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -33,14 +40,21 @@ class UserResource extends JsonResource
                 'contact_list_grouping' => $this->contact_list_grouping,
                 'contact_list_sort' => $this->contact_list_sort,
                 'contact_list_direction' => $this->contact_list_direction,
+                'dashboard_expanded_sections' => array_map(fn (DashboardSectionEnum $section): string => $section->value, $this->expandedDashboardSections()),
+                'uses_readable_addresses' => $this->uses_readable_addresses,
                 'shows_vault_list' => $this->shows_vault_list,
                 'welcomed_at' => $this->welcomed_at?->timestamp,
                 'full_access_offer_dismissed_at' => $this->full_access_offer_dismissed_at?->timestamp,
+                'has_photo' => $this->hasPhoto(),
+                'has_password' => $this->password !== null,
+                'uploads_available' => FlagState::isOn('file-upload', $this->account),
+                'has_subscription' => $this->account->subscription()?->valid() === true,
                 'created_at' => $this->created_at->timestamp,
                 'updated_at' => $this->updated_at?->timestamp,
             ],
             'links' => [
                 'self' => route('api.v1.me'),
+                'photo' => $this->hasPhoto() ? route('api.v1.me.photo.show', ['size' => User::PHOTO_SIZE]) : null,
             ],
         ];
     }

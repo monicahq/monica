@@ -1,4 +1,8 @@
 {{-- The portrait of somebody, with the star that marks them as a favourite. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactViewModel $viewModel --}}
 <div
   id="contact-favourite"

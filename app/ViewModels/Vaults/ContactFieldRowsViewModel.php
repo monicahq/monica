@@ -2,12 +2,18 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Enums\DateFormatEnum;
 use App\Enums\FieldTypeEnum;
 use App\Helpers\AvailableLocales;
 use App\Helpers\FieldValueFormatter;
+use App\Helpers\SupportMarkdown;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValueRow;
@@ -115,7 +121,7 @@ class ContactFieldRowsViewModel
         ];
     }
 
-    /** @return array<int, array{id: int, shown: array<int, string>, hidden: array<int, string>, addedLine: string}> */
+    /** @return array<int, array{id: int, shownHtml: string, hiddenHtml: string, addedLine: string}> */
     public function noteEntries(): array
     {
         $entries = [];
@@ -131,21 +137,21 @@ class ContactFieldRowsViewModel
         return $entries;
     }
 
-    /** @return array{id: int, shown: array<int, string>, hidden: array<int, string>, addedLine: string}|null */
+    /** @return array{id: int, shownHtml: string, hiddenHtml: string, addedLine: string}|null */
     public function shapeNote(FieldValueRow $row): ?array
     {
-        $text = trim((string) $row->values->first()?->value_text);
+        $text = (string) $row->values->first()?->value_text;
 
-        if ($text === '') {
+        if (trim($text) === '') {
             return null;
         }
 
-        $paragraphs = preg_split('/\R\s*\R/u', $text) ?: [$text];
+        [$shownHtml, $hiddenHtml] = SupportMarkdown::splitAfterBlocks($text, 2);
 
         return [
             'id' => $row->id,
-            'shown' => array_slice($paragraphs, 0, 2),
-            'hidden' => array_slice($paragraphs, 2),
+            'shownHtml' => $shownHtml,
+            'hiddenHtml' => $hiddenHtml,
             'addedLine' => __('Added :date', [
                 'date' => DateFormatEnum::write($row->created_at->setTimezone($this->user->timezone), $this->dateFormat()),
             ]),

@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionFieldKindEnum;
 use App\Models\Location;
 use App\Models\Possession;
@@ -13,6 +17,7 @@ use App\Models\PossessionFieldValue;
 use App\Models\PossessionTag;
 use App\Models\PossessionType;
 use App\Models\User;
+use App\Models\ValueListItem;
 use App\Models\Vault;
 use App\ViewModels\Vaults\PossessionFormViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -96,11 +101,11 @@ class PossessionFormViewModelTest extends TestCase
         [$user, $vault] = $this->scranton();
         $user->update(['locale' => 'fr_FR']);
 
-        $this->assertSame(CurrencyEnum::Euro, new PossessionFormViewModel(user: $user, vault: $vault)->currency());
+        $this->assertSame('eur', new PossessionFormViewModel(user: $user, vault: $vault)->currency());
 
         $user->update(['locale' => 'en']);
 
-        $this->assertSame(CurrencyEnum::PoundSterling, new PossessionFormViewModel(user: $user, vault: $vault)->currency());
+        $this->assertSame('gbp', new PossessionFormViewModel(user: $user, vault: $vault)->currency());
     }
 
     #[Test]
@@ -123,7 +128,7 @@ class PossessionFormViewModelTest extends TestCase
         $this->assertSame('Porcelain cat', $viewModel->name());
         $this->assertSame($vehicle->uuid, $viewModel->chosenType());
         $this->assertSame('Vehicle', $viewModel->fieldsBlock()?->typeName());
-        $this->assertSame(CurrencyEnum::SwissFranc, $viewModel->currency());
+        $this->assertSame('chf', $viewModel->currency());
         $this->assertSame(['insured', 'fragile'], $viewModel->chosenTags());
         $this->assertSame(['insured'], $viewModel->accountTags());
     }
@@ -139,7 +144,7 @@ class PossessionFormViewModelTest extends TestCase
             'description' => 'Bought from a lot in Scranton',
             'current_location_id' => $warehouse->id,
             'declared_value' => '4500',
-            'declared_value_currency' => CurrencyEnum::PoundSterling->value,
+            'declared_value_currency' => 'gbp',
             'is_featured' => true,
             'position' => 1,
         ]);
@@ -155,7 +160,7 @@ class PossessionFormViewModelTest extends TestCase
         $this->assertSame('Bought from a lot in Scranton', $viewModel->description());
         $this->assertSame($warehouse->uuid, $viewModel->chosenLocation());
         $this->assertSame('4500.00', $viewModel->declaredValue());
-        $this->assertSame(CurrencyEnum::PoundSterling, $viewModel->currency());
+        $this->assertSame('gbp', $viewModel->currency());
         $this->assertSame(['insured'], $viewModel->chosenTags());
         $this->assertTrue($viewModel->isFeatured());
         $this->assertSame($sebring->possessionType->uuid, $viewModel->chosenType());
@@ -197,10 +202,32 @@ class PossessionFormViewModelTest extends TestCase
         $this->assertSame(route('possessions.index', $vault), $viewModel->cancelUrl());
     }
 
+    #[Test]
+    public function it_starts_in_the_first_currency_offered_when_the_language_has_none_on_the_list(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $user->update(['locale' => 'fr_FR']);
+        ValueListItem::query()->where('account_id', $user->account_id)->whereIn('key', ['usd', 'eur'])->update(['is_active' => false]);
+
+        $this->assertSame('gbp', new PossessionFormViewModel(user: $user, vault: $vault)->currency());
+    }
+
+    #[Test]
+    public function it_offers_the_currencies_of_the_account_and_the_one_the_possession_holds(): void
+    {
+        [$user, $vault] = $this->scranton();
+        ValueListItem::query()->where('account_id', $user->account_id)->where('key', '!=', 'usd')->update(['is_active' => false]);
+        $sebring = Possession::factory()->create(['vault_id' => $vault->id, 'declared_value' => '1000.00', 'declared_value_currency' => 'chf']);
+
+        $this->assertSame(['usd'], array_column(new PossessionFormViewModel(user: $user, vault: $vault)->currencies(), 'value'));
+        $this->assertSame(['usd', 'chf'], array_column(new PossessionFormViewModel(user: $user, vault: $vault, possession: $sebring)->currencies(), 'value'));
+    }
+
     /** @return array{0: User, 1: Vault} */
     private function scranton(): array
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
 
         return [$user, Vault::factory()->create(['account_id' => $user->account_id])];
     }

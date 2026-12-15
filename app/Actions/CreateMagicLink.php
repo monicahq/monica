@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\UserActionEnum;
@@ -24,6 +29,7 @@ class CreateMagicLink
 
     public function __construct(
         private string $email,
+        private readonly bool $remember = true,
     ) {}
 
     public function execute(): User
@@ -67,6 +73,7 @@ class CreateMagicLink
             magicLink: $this->magicLink,
             token: $this->token,
             minutes: $this->minutes(),
+            remember: $this->remember,
         ));
     }
 

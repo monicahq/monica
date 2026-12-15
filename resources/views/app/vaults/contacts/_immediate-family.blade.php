@@ -1,10 +1,14 @@
 {{-- The people closest to somebody: their parents and children written down, and whoever they are with now. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ImmediateFamilyBlock $family --}}
 @php
   $lists = [
     ['label' => __('Parents'), 'people' => $family->parents(), 'count' => $family->parentCount(), 'empty' => $family->noParentsLine()],
     ['label' => __('Children'), 'people' => $family->children(), 'count' => $family->childCount(), 'empty' => $family->noChildrenLine()],
-    ['label' => __('Current partner'), 'people' => $family->currentPartners(), 'count' => $family->currentPartnerCount(), 'empty' => $family->noPartnerLine()],
+    ['label' => $family->partnerHeading(), 'people' => $family->currentPartners(), 'count' => $family->currentPartnerCount(), 'empty' => $family->noPartnerLine()],
   ];
 @endphp
 <x-panel
@@ -111,6 +115,10 @@
 
                     <span class="min-w-0 flex-1 truncate text-sm text-body">{{ $person['name'] }}</span>
 
+                    @if ($person['deceased'] !== null)
+                      <x-badge class="shrink-0">{{ $person['deceased'] }}</x-badge>
+                    @endif
+
                     <span class="shrink-0 text-xs text-muted">{{ $person['note'] }}</span>
                   </div>
                 @else
@@ -131,6 +139,10 @@
                         <x-icon name="gift" :size="13" :stroke-width="1.5" />
                         <span aria-hidden="true">{{ $person['age'] }}</span>
                       </span>
+                    @endif
+
+                    @if ($person['deceased'] !== null)
+                      <x-badge class="shrink-0">{{ $person['deceased'] }}</x-badge>
                     @endif
                   </a>
                 @endif

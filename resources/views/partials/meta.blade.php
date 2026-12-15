@@ -1,5 +1,9 @@
 {{-- What every layout opens its <head> with: charset, csrf token, title, robots, previews and icons. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string|null $title
   @var string|null $description
   @var bool|null $error
@@ -44,6 +48,10 @@
 
       if (theme === 'dark' || (! theme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
         document.documentElement.classList.add('dark');
+      }
+
+      if (localStorage.getItem('keep-in-touch-strip-collapsed') === 'true') {
+        document.documentElement.classList.add('keep-in-touch-collapsed');
       }
     } catch (e) {}
   })();

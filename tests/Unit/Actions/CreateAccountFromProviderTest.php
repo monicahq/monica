@@ -2,10 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateAccountFromProvider;
+use App\Enums\MeasurementEnum;
 use App\Enums\SsoProviderEnum;
+use App\Helpers\Measurement;
 use App\Jobs\LogUserAction;
 use App\Models\User;
 use App\Notifications\VerifyEmail;
@@ -62,6 +69,7 @@ class CreateAccountFromProviderTest extends TestCase
         $this->assertNull($user->password);
         $this->assertNull($user->password_changed_at);
         $this->assertTrue($user->usesSingleSignOn());
+        $this->assertSame(['method' => 'provider'], Measurement::counted(MeasurementEnum::AccountCreated)[0]['attributes']);
     }
 
     #[Test]

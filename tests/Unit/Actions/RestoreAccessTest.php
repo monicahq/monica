@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\RestoreAccess;
@@ -50,6 +55,7 @@ class RestoreAccessTest extends TestCase
         $this->assertDatabaseHas('stripe_orders', ['id' => $order->id, 'stripe_status' => StripeOrder::PAID]);
         $this->assertSame(1, StripeOrder::query()->count());
         Notification::assertSentToTimes($michael, AccessUnlocked::class, 1);
+        Notification::assertSentTo($michael, AccessUnlocked::class, fn (AccessUnlocked $notification): bool => $notification->restored);
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::FullAccessRestored
             && $job->isAbout($payment));

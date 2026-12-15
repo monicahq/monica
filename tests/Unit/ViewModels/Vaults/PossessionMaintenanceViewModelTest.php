@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use App\Models\Possession;
 use App\Models\PossessionCondition;
@@ -34,7 +38,7 @@ class PossessionMaintenanceViewModelTest extends TestCase
             'title' => 'Re-plating',
             'performed_by' => 'Scranton Trophy and Engraving',
             'cost' => '40.00',
-            'currency' => CurrencyEnum::UsDollar,
+            'currency' => 'usd',
             'condition_before_id' => $worn->id,
             'condition_after_id' => $likeNew->id,
             'next_due_on' => '2027-03-12',

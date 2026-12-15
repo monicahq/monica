@@ -1,0 +1,12 @@
+{"at":"2026-11-20T17:54:29.665Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":521,"in_bytes":25,"ms":28}
+{"at":"2026-11-20T17:55:41.443Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":662,"in_bytes":25,"ms":20}
+{"at":"2026-11-20T17:55:44.481Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":662,"in_bytes":21,"ms":21}
+{"at":"2026-11-20T17:56:31.826Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":809,"in_bytes":22,"ms":23}
+{"at":"2026-11-20T17:57:05.783Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":956,"in_bytes":25,"ms":20}
+{"at":"2026-11-20T17:57:09.421Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":956,"in_bytes":22,"ms":21}
+{"at":"2026-11-20T17:57:42.509Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":1116,"in_bytes":23,"ms":19}
+{"at":"2026-11-20T17:58:03.447Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":1264,"in_bytes":25,"ms":20}
+{"at":"2026-11-20T17:58:06.673Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":1264,"in_bytes":26,"ms":21}
+{"at":"2026-11-20T18:00:20.958Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":2841,"in_bytes":27,"ms":20}
+{"at":"2026-11-23T13:50:18.701Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":2841,"in_bytes":25,"ms":13}
+{"at":"2026-11-23T13:50:26.518Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/144-nightwatch-ip-redaction","files":[".spec-context.json"],"bytes":2841,"in_bytes":24,"ms":13}

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Models\Possession;
@@ -40,6 +45,7 @@ class PossessionMaintenanceRecordControllerTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
         $worn = PossessionCondition::factory()->create(['account_id' => $user->account_id]);
@@ -115,6 +121,7 @@ class PossessionMaintenanceRecordControllerTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
         $record = PossessionMaintenanceRecord::factory()->create(['possession_id' => $dundie->id]);

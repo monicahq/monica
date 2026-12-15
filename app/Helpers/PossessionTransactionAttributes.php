@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
@@ -18,14 +22,14 @@ class PossessionTransactionAttributes
 {
     /**
      * @param  array{amount: ?string, tax: ?string, fees: ?string, shipping: ?string, entered_total: ?string}  $figures
-     * @return array{type: PossessionTransactionTypeEnum, occurred_on: ?CarbonImmutable, counterparty: ?string, amount: ?string, tax: ?string, fees: ?string, shipping: ?string, entered_total: ?string, currency: ?CurrencyEnum, reference: ?string, source_url: ?string, note: ?string}
+     * @return array{type: PossessionTransactionTypeEnum, occurred_on: ?CarbonImmutable, counterparty: ?string, amount: ?string, tax: ?string, fees: ?string, shipping: ?string, entered_total: ?string, currency: ?string, reference: ?string, source_url: ?string, note: ?string}
      */
     public static function from(
         PossessionTransactionTypeEnum $type,
         ?CarbonImmutable $occurredOn,
         ?string $counterparty,
         array $figures,
-        ?CurrencyEnum $currency,
+        ?string $currency,
         ?string $reference,
         ?string $sourceUrl,
         ?string $note,

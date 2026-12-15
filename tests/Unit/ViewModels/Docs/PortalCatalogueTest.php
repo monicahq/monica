@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Docs;
 
 use App\ViewModels\Docs\PortalCatalogue;
@@ -72,6 +77,16 @@ class PortalCatalogueTest extends TestCase
         $this->assertSame('portal.introduction', $catalogue->previous($page)?->id);
         $this->assertSame('start.create-account', $catalogue->next($page)?->id);
         $this->assertNull($catalogue->previous($catalogue->root()));
+    }
+
+    #[Test]
+    public function it_gives_the_guide_in_the_language_of_the_reader_when_it_exists_and_in_english_otherwise(): void
+    {
+        app()->setLocale('fr_FR');
+        $this->assertSame('fr_FR', PortalCatalogue::localeForReader());
+
+        app()->setLocale('xx');
+        $this->assertSame('en', PortalCatalogue::localeForReader());
     }
 
     #[Test]
@@ -206,7 +221,7 @@ class PortalCatalogueTest extends TestCase
     #[Test]
     public function it_finds_a_page_for_the_reader_in_english_when_their_language_has_no_portal(): void
     {
-        app()->setLocale('fr_FR');
+        app()->setLocale('xx');
 
         $page = PortalCatalogue::pageForReader('account.profile');
 

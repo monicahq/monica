@@ -1,4 +1,8 @@
 {{-- What somebody sees when the address they asked for leads nowhere. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 <x-error-page
   :title="__('Page not found')"
   :heading="__('We’re sorry, but the page you’re looking for doesn’t exist.')"

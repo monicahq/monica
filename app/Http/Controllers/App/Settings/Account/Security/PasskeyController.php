@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Settings\Account\Security;
 
 use App\Actions\UpdatePasskey;
@@ -24,7 +29,7 @@ class PasskeyController extends Controller
             name: $validated['name'],
         )->execute();
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('passkeys')
             ->with('status', __('Your passkey is renamed.'));
     }
 }

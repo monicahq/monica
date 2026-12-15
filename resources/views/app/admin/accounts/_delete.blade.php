@@ -1,4 +1,8 @@
 {{-- Deleting an account and everything in it, from the admin space. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\AccountViewModel $viewModel --}}
 <x-delete-section :title="__('Delete this account')">
   <p>{{ __('The account goes with everything in it: :vaults, :contacts, every file it stored, every key and every session. Nothing can be recovered afterwards.', ['vaults' => $viewModel->vaultsLine(), 'contacts' => $viewModel->contactsLine()]) }}</p>

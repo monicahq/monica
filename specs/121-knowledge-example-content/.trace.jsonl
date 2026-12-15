@@ -1,0 +1,13 @@
+{"at":"2026-11-12T21:15:08.151Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":489,"in_bytes":25,"ms":25}
+{"at":"2026-11-12T21:22:01.801Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":630,"in_bytes":25,"ms":17}
+{"at":"2026-11-12T21:22:04.934Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":630,"in_bytes":21,"ms":19}
+{"at":"2026-11-12T21:23:06.420Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":777,"in_bytes":22,"ms":19}
+{"at":"2026-11-12T21:23:06.476Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":924,"in_bytes":22,"ms":18}
+{"at":"2026-11-12T21:23:16.295Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":1084,"in_bytes":23,"ms":17}
+{"at":"2026-11-12T21:23:16.353Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":1232,"in_bytes":26,"ms":18}
+{"at":"2026-11-12T21:32:47.432Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":2482,"in_bytes":27,"ms":17}
+{"at":"2026-11-13T14:01:19.587Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":2482,"in_bytes":25,"ms":10}
+{"at":"2026-11-13T14:01:59.693Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":2482,"in_bytes":24,"ms":11}
+{"at":"2026-11-13T16:32:31.319Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":2809,"in_bytes":11,"ms":19}
+{"at":"2026-11-13T16:33:46.159Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":2809,"in_bytes":25,"ms":9}
+{"at":"2026-11-13T16:33:53.112Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/121-knowledge-example-content","files":[".spec-context.json"],"bytes":2809,"in_bytes":24,"ms":10}

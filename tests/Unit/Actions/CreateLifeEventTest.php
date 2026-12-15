@@ -2,12 +2,18 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateLifeEvent;
 use App\Enums\FieldTypeEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\UserActionEnum;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -17,6 +23,7 @@ use App\Models\StructureVersionSection;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -166,6 +173,7 @@ class CreateLifeEventTest extends TestCase
             lifeEventType: $this->lifeEventTypeAsking($user, 'Wedding'),
             happenedOn: CarbonImmutable::parse('2026-10-10'),
             participants: [$pam],
+            userWasThere: true,
         )->execute();
 
         foreach ([$jim, $pam] as $person) {
@@ -451,6 +459,216 @@ class CreateLifeEventTest extends TestCase
         )->execute();
 
         $this->assertEquals('2026-11-03', $jim->refresh()->last_interaction_at?->toDateString());
+    }
+
+    #[Test]
+    public function it_adds_the_users_own_contact_last_when_the_user_was_there(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $michael = $this->meOn($vault);
+        $jim = $this->contactOn($vault, 'Jim');
+        $pam = $this->contactOn($vault, 'Pam');
+
+        $lifeEvent = new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $this->lifeEventTypeAsking($user, 'Lunch'),
+            happenedOn: CarbonImmutable::parse('2026-10-10'),
+            participants: [$pam],
+            userWasThere: true,
+        )->execute();
+
+        $this->assertDatabaseHas('life_events', ['id' => $lifeEvent->id, 'user_was_there' => true, 'participant_count' => 3]);
+        $this->assertDatabaseHas('life_event_participants', ['life_event_id' => $lifeEvent->id, 'participant_id' => $michael->id, 'position' => 2]);
+        $this->assertEquals(1, $michael->refresh()->life_event_count);
+        $this->assertEquals('2026-10-10', $michael->last_life_event_at?->toDateString());
+    }
+
+    #[Test]
+    public function it_leaves_the_users_own_contact_out_when_the_user_was_not_there(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $michael = $this->meOn($vault);
+        $jim = $this->contactOn($vault, 'Jim');
+
+        $lifeEvent = new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $this->lifeEventTypeAsking($user, 'Lunch'),
+            happenedOn: CarbonImmutable::parse('2026-10-10'),
+            participants: [$michael],
+            userWasThere: false,
+        )->execute();
+
+        $this->assertDatabaseHas('life_events', ['id' => $lifeEvent->id, 'user_was_there' => false, 'participant_count' => 1]);
+        $this->assertDatabaseMissing('life_event_participants', ['life_event_id' => $lifeEvent->id, 'participant_id' => $michael->id]);
+        $this->assertEquals(0, $michael->refresh()->life_event_count);
+    }
+
+    #[Test]
+    public function it_takes_the_user_as_there_when_nobody_said_and_their_own_contact_is_among_the_people(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $michael = $this->meOn($vault);
+        $jim = $this->contactOn($vault, 'Jim');
+
+        $lifeEvent = new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $this->lifeEventTypeAsking($user, 'Lunch'),
+            happenedOn: CarbonImmutable::parse('2026-10-10'),
+            participants: [$michael],
+        )->execute();
+
+        $this->assertTrue($lifeEvent->user_was_there);
+        $this->assertDatabaseHas('life_event_participants', ['life_event_id' => $lifeEvent->id, 'participant_id' => $michael->id, 'position' => 1]);
+    }
+
+    #[Test]
+    public function it_takes_the_user_as_there_when_nobody_said_and_the_life_event_is_about_them(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $michael = $this->meOn($vault);
+
+        $lifeEvent = new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $michael,
+            lifeEventType: $this->lifeEventTypeAsking($user, 'Reflection'),
+            happenedOn: CarbonImmutable::parse('2026-10-10'),
+        )->execute();
+
+        $this->assertTrue($lifeEvent->user_was_there);
+        $this->assertDatabaseHas('life_events', ['id' => $lifeEvent->id, 'participant_count' => 1]);
+    }
+
+    #[Test]
+    public function it_takes_the_user_as_absent_when_nobody_said_and_their_own_contact_is_not_among_the_people(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $michael = $this->meOn($vault);
+        $jim = $this->contactOn($vault, 'Jim');
+
+        $lifeEvent = new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $this->lifeEventTypeAsking($user, 'Lunch'),
+            happenedOn: CarbonImmutable::parse('2026-10-10'),
+        )->execute();
+
+        $this->assertFalse($lifeEvent->user_was_there);
+        $this->assertDatabaseMissing('life_event_participants', ['life_event_id' => $lifeEvent->id, 'participant_id' => $michael->id]);
+    }
+
+    #[Test]
+    public function it_refuses_to_say_the_user_missed_a_life_event_about_their_own_contact(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $michael = $this->meOn($vault);
+
+        $this->expectException(AuthorizationException::class);
+        $this->expectExceptionMessage('This is the contact that represents you, so you were there.');
+
+        try {
+            new CreateLifeEvent(
+                user: $user,
+                vault: $vault,
+                contact: $michael,
+                lifeEventType: $this->lifeEventTypeAsking($user, 'Reflection'),
+                happenedOn: CarbonImmutable::parse('2026-10-10'),
+                userWasThere: false,
+            )->execute();
+        } finally {
+            $this->assertDatabaseCount('life_events', 0);
+        }
+    }
+
+    private function meOn(Vault $vault): Contact
+    {
+        return Contact::factory()->me()->create([
+            'account_id' => $vault->account_id,
+            'vault_id' => $vault->id,
+            'first_name' => 'Michael',
+            'life_event_count' => 0,
+            'last_life_event_at' => null,
+            'last_interaction_at' => null,
+        ]);
+    }
+
+    #[Test]
+    public function it_takes_the_suggestion_of_the_type_only_when_asked_and_only_when_somebody_else_was_there(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $jim = $this->contactOn($vault, 'Jim');
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+        $meal->update(['is_in_person' => true]);
+
+        $record = fn (bool $wasThere, ?bool $answer, bool $suggest): ?bool => new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $meal,
+            happenedOn: CarbonImmutable::parse('2026-07-03'),
+            userWasThere: $wasThere,
+            inPerson: $answer,
+            suggestInPerson: $suggest,
+        )->execute()->is_in_person;
+
+        $this->assertTrue($record(true, null, true));
+        $this->assertNull($record(true, null, false));
+        $this->assertFalse($record(true, false, false));
+        $this->assertNull($record(true, null, false));
+        $this->assertNull($record(false, null, true));
+    }
+
+    #[Test]
+    public function it_refuses_to_say_it_was_in_person_when_the_user_was_not_there_with_somebody_else(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $jim = $this->contactOn($vault, 'Jim');
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+
+        $this->expectException(LifeEventCannotBeInPerson::class);
+
+        new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEventType: $meal,
+            happenedOn: CarbonImmutable::parse('2026-07-03'),
+            userWasThere: false,
+            inPerson: true,
+        )->execute();
     }
 
     private function contactOn(Vault $vault, string $firstName): Contact

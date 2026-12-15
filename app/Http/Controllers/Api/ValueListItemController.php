@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\CreateValueListItem;
@@ -9,6 +14,7 @@ use App\Actions\DestroyValueListItem;
 use App\Actions\UpdateValueListItem;
 use App\Enums\ValueListEnum;
 use App\Helpers\CountryCodes;
+use App\Helpers\CurrencyCodes;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ValueListItemResource;
 use App\Models\ValueList;
@@ -33,6 +39,7 @@ class ValueListItemController extends Controller
                 valueList: $valueList,
                 label: $validated['label'] ?? null,
                 countryCode: $validated['country_code'] ?? null,
+                currencyCode: $validated['currency_code'] ?? null,
             )->execute();
         } catch (AuthorizationException $e) {
             throw ValidationException::withMessages(['valueList' => $e->getMessage()]);
@@ -55,6 +62,7 @@ class ValueListItemController extends Controller
             colour: $item->colour,
             icon: $item->icon,
             countryCode: $validated['country_code'] ?? null,
+            currencyCode: $validated['currency_code'] ?? null,
         )->execute();
 
         return new ValueListItemResource($item->refresh()->setRelation('valueList', $valueList))->response()->setStatusCode(200);
@@ -76,17 +84,28 @@ class ValueListItemController extends Controller
         return response()->noContent(204);
     }
 
-    /** @return array{label?: string|null, country_code?: string|null} */
+    /** @return array{label?: string|null, country_code?: string|null, currency_code?: string|null} */
     private function validated(Request $request, ValueList $valueList): array
     {
-        $request->merge(['country_code' => mb_strtoupper($request->string('country_code')->trim()->value()) ?: null]);
+        $request->merge([
+            'country_code' => mb_strtoupper($request->string('country_code')->trim()->value()) ?: null,
+            'currency_code' => mb_strtoupper($request->string('currency_code')->trim()->value()) ?: null,
+        ]);
 
         $holdsCountries = $valueList->key === ValueListEnum::Countries->value;
+        $holdsCurrencies = $valueList->key === ValueListEnum::Currencies->value;
 
         return $request->validate([
-            'label' => ['nullable', $holdsCountries ? 'required_without:country_code' : 'required', 'string', 'max:255'],
+            'label' => ['nullable', match (true) {
+                $holdsCountries => 'required_without:country_code',
+                $holdsCurrencies => 'required_without:currency_code',
+                default => 'required',
+            }, 'string', 'max:255'],
             'country_code' => $holdsCountries
                 ? ['nullable', 'required_without:label', 'string', 'size:2', Rule::in(CountryCodes::known())]
+                : ['prohibited'],
+            'currency_code' => $holdsCurrencies
+                ? ['nullable', 'string', 'size:3', Rule::in(CurrencyCodes::known())]
                 : ['prohibited'],
         ]);
     }

@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Tools;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionValuationConfidenceEnum;
 use App\Enums\PossessionValuationTypeEnum;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -50,7 +54,7 @@ class CreatePossessionValuation extends Tool
             'valued_on' => $schema->string()->description('The day the estimate applies to, as YYYY-MM-DD.')->required(),
             'confidence' => $schema->string()->enum(array_column(PossessionValuationConfidenceEnum::cases(), 'value'))->description('How sure somebody is of the figure. Unknown when left out.'),
             'amount' => $schema->number()->description('What the possession is worth, 0 or more.')->required(),
-            'currency' => $schema->string()->enum(array_column(CurrencyEnum::cases(), 'value'))->description('The currency of the amount.')->required(),
+            'currency' => $schema->string()->description('The currency of the amount: a code from list-currencies, one of the account\'s currencies.')->required(),
             'valuer' => $schema->string()->description('Who estimated it: a jeweller, an auction house, the owner.'),
             'method' => $schema->string()->description('How it was estimated, such as comparable sales.'),
             'reference_number' => $schema->string()->description('The reference of the appraisal, the listing or the offer.'),

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Auth;
 
 use App\Actions\JoinPreviewList;
@@ -26,7 +31,7 @@ class PreviewListEntryController extends Controller
         abort_unless(config('monica.preview_list_enabled') && ! config('monica.registration_enabled'), 404);
 
         $rules = [
-            'email' => ['required', 'string', 'email', 'max:255', 'disposable_email'],
+            'email' => ['required', 'string', 'email:rfc,filter', 'max:255', 'disposable_email'],
         ];
 
         if (config('turnstile.enabled')) {

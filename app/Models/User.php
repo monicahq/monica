@@ -2,10 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Models;
 
 use App\Actions\SendEmailVerification;
 use App\Contracts\CarriesOnAccountChannel;
+use App\Enums\DashboardSectionEnum;
 use App\Enums\DateFormatEnum;
 use App\Enums\NameOrderEnum;
 use App\Enums\NumberFormatEnum;
@@ -61,6 +67,7 @@ use Override;
  * @property string|null $contact_list_grouping
  * @property string|null $contact_list_sort
  * @property string|null $contact_list_direction
+ * @property list<string>|null $dashboard_expanded_sections
  * @property bool $uses_readable_addresses
  * @property bool $shows_vault_list
  * @property CarbonImmutable|null $last_login_at
@@ -155,6 +162,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
             'number_format' => NumberFormatEnum::class,
             'uses_readable_addresses' => 'boolean',
             'shows_vault_list' => 'boolean',
+            'dashboard_expanded_sections' => 'array',
             'last_login_at' => 'datetime',
             'is_active' => 'boolean',
             'password' => 'hashed',
@@ -206,6 +214,16 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     public function supportRequests(): HasMany
     {
         return $this->hasMany(SupportRequest::class);
+    }
+
+    /**
+     * Get the testimonials the user wrote.
+     *
+     * @return HasMany<Testimonial, $this>
+     */
+    public function testimonials(): HasMany
+    {
+        return $this->hasMany(Testimonial::class);
     }
 
     /**
@@ -326,11 +344,24 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
             return false;
         }
 
-        if (! $this->account->isMetered()) {
-            return false;
-        }
+        return $this->account->isOnFreePlan();
+    }
 
-        return ! $this->account->hasFullAccess();
+    /**
+     * Get the sections of the vault dashboard the user keeps expanded, in the
+     * order they stand on the screen. A value no section answers to any more
+     * is left out.
+     *
+     * @return list<DashboardSectionEnum>
+     */
+    public function expandedDashboardSections(): array
+    {
+        $stored = $this->dashboard_expanded_sections ?? [];
+
+        return array_values(array_filter(
+            DashboardSectionEnum::cases(),
+            fn (DashboardSectionEnum $section): bool => in_array($section->value, $stored, true),
+        ));
     }
 
     /**

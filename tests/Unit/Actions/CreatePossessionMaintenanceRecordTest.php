@@ -2,10 +2,14 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreatePossessionMaintenanceRecord;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
@@ -33,6 +37,7 @@ class CreatePossessionMaintenanceRecordTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $possession = Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Dundie award']);
         $worn = PossessionCondition::factory()->create(['account_id' => $user->account_id, 'name' => 'Worn']);
@@ -46,7 +51,7 @@ class CreatePossessionMaintenanceRecordTest extends TestCase
             performedOn: CarbonImmutable::parse('2026-03-12'),
             performedBy: 'Scranton Trophy and Engraving',
             cost: '40',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
             conditionBefore: $worn,
             conditionAfter: $likeNew,
             nextDueOn: CarbonImmutable::parse('2027-03-12'),
@@ -82,6 +87,7 @@ class CreatePossessionMaintenanceRecordTest extends TestCase
     public function it_refuses_a_negative_cost(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
 
         $this->expectException(ValidationException::class);
@@ -93,7 +99,7 @@ class CreatePossessionMaintenanceRecordTest extends TestCase
             title: 'New gasket',
             performedOn: CarbonImmutable::parse('2026-03-12'),
             cost: '-1',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
         )->execute();
     }
 
@@ -196,5 +202,29 @@ class CreatePossessionMaintenanceRecordTest extends TestCase
             performedOn: CarbonImmutable::parse('2026-03-12'),
             conditionAfter: $condition,
         )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+
+        try {
+            new CreatePossessionMaintenanceRecord(
+                user: $user,
+                possession: $possession,
+                type: PossessionMaintenanceTypeEnum::Restoration,
+                title: 'Re-plating',
+                performedOn: CarbonImmutable::parse('2026-03-12'),
+                cost: '40',
+                currency: 'idr',
+            )->execute();
+
+            $this->fail('A currency the account does not offer was taken.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('currency', $e->errors());
+        }
     }
 }

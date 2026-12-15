@@ -1,4 +1,8 @@
 {{-- The home of the settings: what belongs to you, what belongs to the account, and the way out. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\SettingsViewModel $viewModel --}}
 <x-settings.page
   :title="__('Settings')"

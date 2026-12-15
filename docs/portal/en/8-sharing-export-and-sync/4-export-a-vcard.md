@@ -40,9 +40,8 @@ The file includes fields you marked sensitive. Anybody who receives it can read 
 ## What is not available
 
 - **One contact at a time.** There is no way yet to export a whole vault or your whole account from the web.
-- **No import from a file.** You cannot yet upload a vCard or a spreadsheet to add people from the web.
 
-To bring contacts in from a phone, or keep a phone and a vault in step all the time, set up [CardDAV and CalDAV](/docs/carddav). It works in both directions.
+To bring a file of contacts in, follow @doc(import.vcard). To bring contacts in from a phone, or keep a phone and a vault in step all the time, set up [CardDAV and CalDAV](/docs/carddav). It works in both directions.
 
 ## Next steps
 

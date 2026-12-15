@@ -1,0 +1,10 @@
+{"at":"2026-11-12T19:01:40.524Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/120-api-changelog","files":[".spec-context.json"],"bytes":475,"in_bytes":25,"ms":24}
+{"at":"2026-11-12T19:01:58.901Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/120-api-changelog","files":[".spec-context.json"],"bytes":616,"in_bytes":25,"ms":17}
+{"at":"2026-11-12T19:02:02.644Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/120-api-changelog","files":[".spec-context.json"],"bytes":616,"in_bytes":21,"ms":18}
+{"at":"2026-11-12T19:04:58.509Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/120-api-changelog","files":[".spec-context.json"],"bytes":763,"in_bytes":22,"ms":20}
+{"at":"2026-11-12T19:05:11.784Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/120-api-changelog","files":[".spec-context.json"],"bytes":910,"in_bytes":22,"ms":18}
+{"at":"2026-11-12T19:05:48.460Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/120-api-changelog","files":[".spec-context.json"],"bytes":1070,"in_bytes":23,"ms":18}
+{"at":"2026-11-12T19:06:26.639Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/120-api-changelog","files":[".spec-context.json"],"bytes":1218,"in_bytes":26,"ms":18}
+{"at":"2026-11-12T19:18:35.088Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/120-api-changelog","files":[".spec-context.json"],"bytes":6820,"in_bytes":27,"ms":18}
+{"at":"2026-11-12T21:13:47.483Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/120-api-changelog","files":[".spec-context.json"],"bytes":6820,"in_bytes":25,"ms":10}
+{"at":"2026-11-12T21:14:00.320Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/120-api-changelog","files":[".spec-context.json"],"bytes":6820,"in_bytes":24,"ms":10}

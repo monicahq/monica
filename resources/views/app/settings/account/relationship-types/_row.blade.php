@@ -1,4 +1,8 @@
 {{-- One kind of link, on the list that groups and orders them. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array $type --}}
 <x-sortable-row
   :row-id="$type['id']"

@@ -1,5 +1,9 @@
 {{-- The panels of one person an Alpine Ajax request targets, without the page around them. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Vaults\ContactViewModel $viewModel
   @var list<string> $targets
 --}}
@@ -9,6 +13,14 @@
 
 @if (in_array('contact-facts', $targets, true))
   @include('app.vaults.contacts._facts', ['viewModel' => $viewModel])
+@endif
+
+@if (in_array('contact-rhythm-button', $targets, true))
+  @include('app.vaults.contacts._rhythm-button', ['viewModel' => $viewModel])
+@endif
+
+@if (in_array('contact-keep-in-touch', $targets, true))
+  @include('app.vaults.contacts._keep-in-touch', ['viewModel' => $viewModel])
 @endif
 
 @if (in_array('contact-timeline', $targets, true))

@@ -1,5 +1,9 @@
 {{-- The page a failed request answers with: what went wrong, the way on, and the name of the instance. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $title
   @var string $heading
   @var string|null $line

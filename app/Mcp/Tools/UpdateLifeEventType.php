@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Tools;
 
 use App\Enums\VaultColourEnum;
@@ -53,6 +58,7 @@ class UpdateLifeEventType extends Tool
             'icon' => $schema->string()->nullable()->enum(Section::ICONS)->description('The icon shown next to it.'),
             'colour' => $schema->string()->nullable()->enum(VaultColourEnum::values())->description('The colour it is drawn in.'),
             'updates_last_in_touch' => $schema->boolean()->description('Whether its life events set Last in touch on the contacts they are recorded with. Changing it works the date out again for everybody who took part in one.'),
+            'is_in_person' => $schema->boolean()->nullable()->description('Whether its life events usually happen in person: true, false for remotely, null when it depends on the event. It only suggests the answer when a life event is recorded and never changes the ones already recorded.'),
         ];
     }
 }

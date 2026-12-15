@@ -1,9 +1,13 @@
 {{-- The form recording a maintenance record of a possession: one job done on it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionMaintenanceViewModel $viewModel --}}
 @php
   $form = $viewModel->form();
   $value = fn (string $key, string $default = ''): string => (string) old($key, $form['values'][$key] ?? $default);
-  $currency = \App\Enums\CurrencyEnum::tryFrom((string) old('currency')) ?? $form['currency'];
+  $currency = old('currency') ?: $form['currency'];
   $conditions = $viewModel->conditions();
 @endphp
 
@@ -40,7 +44,7 @@
 
     <div class="grid grid-cols-[repeat(auto-fit,minmax(9.375rem,1fr))] gap-4">
       <x-input type="number" min="0" step="0.01" id="mnt-cost" name="cost" :label="__('Cost')" optional :value="$value('cost')" :error="$errors->get('cost')" />
-      <x-currency-picker id="mnt-currency" name="currency" :label="__('Currency')" optional :value="$currency" :error="$errors->get('currency')" />
+      <x-currency-picker id="mnt-currency" name="currency" :label="__('Currency')" optional :options="$form['currencies']" :value="$currency" :error="$errors->get('currency')" />
     </div>
 
     <div class="grid grid-cols-[repeat(auto-fit,minmax(12.5rem,1fr))] gap-4">

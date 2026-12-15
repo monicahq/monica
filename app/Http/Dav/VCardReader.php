@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Dav;
 
 use App\Actions\UpdateContactNameRepresentations;
@@ -74,6 +79,16 @@ class VCardReader
         }
 
         return null;
+    }
+
+    public function valuesWithNoField(): int
+    {
+        $understood = ['VERSION', 'PRODID', 'UID', 'REV', 'N', 'FN', 'NICKNAME', 'PHOTO', 'CATEGORIES', 'EMAIL', 'TEL', 'URL', 'ADR', 'BDAY', 'X-ABDATE', 'X-ABLABEL'];
+
+        return count(array_filter(
+            $this->card->children(),
+            fn (mixed $child): bool => $child instanceof Property && ! in_array(mb_strtoupper($child->name), $understood, true),
+        ));
     }
 
     public function photo(): ?string

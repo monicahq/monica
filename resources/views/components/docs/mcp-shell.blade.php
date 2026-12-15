@@ -1,5 +1,9 @@
 {{-- The frame of every MCP documentation page: the bar, the tool search and the families. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Docs\McpDocsViewModel $viewModel
   @var string $crumb
   @var string|null $current
@@ -57,16 +61,17 @@
             class="min-w-0 flex-1 border-0 bg-transparent text-nav text-ink outline-none placeholder:text-muted"
           >
         </label>
-        <p role="status" class="sr-only" x-text="status"></p>
+        <output class="sr-only" x-text="status"></output>
 
         <div class="ms-auto flex gap-2">
           <x-button variant="secondary" :href="route('docs.mcp.markdown.index')">View as Markdown</x-button>
-          <x-button variant="secondary" :href="route('settings.security.index')">Get an API key</x-button>
+          <x-button variant="secondary" :href="route('settings.security.index').'#api-keys'">Get an API key</x-button>
         </div>
       </div>
 
       <div class="grid flex-1 items-start gap-x-8 md:grid-cols-[272px_minmax(0,1fr)] xl:grid-cols-[272px_minmax(0,1fr)_248px]">
         <aside
+          aria-label="Sidebar"
           class="hidden self-stretch border-hairline px-4 pt-7 pb-12 md:block md:border-e print:hidden"
           :class="searching && '!block'"
         >
@@ -141,7 +146,7 @@
           </div>
         </main>
 
-        <aside class="sticky top-0 hidden max-h-screen flex-col gap-6 self-start overflow-y-auto pt-10 pe-7 pb-12 ps-1 xl:flex print:hidden">
+        <aside aria-label="About this page" class="sticky top-0 hidden max-h-screen flex-col gap-6 self-start overflow-y-auto pt-10 pe-7 pb-12 ps-1 xl:flex print:hidden">
           <x-docs.page-meta
             :updated="$viewModel->lastUpdated()"
             :edit-url="$viewModel->editUrl()"

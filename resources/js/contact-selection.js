@@ -1,9 +1,13 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The people ticked on one page of the contact list, and the toolbar that acts on them. The count is
  * worded in the reader's language from wordings the server translated, one per plural category, so
  * nothing here compares a number to one.
  */
-export default (config) => ({
+const contactSelection = (config) => ({
     selected: [],
     category: null,
     list: null,
@@ -123,3 +127,5 @@ export default (config) => ({
         this.$nextTick(() => form.requestSubmit());
     },
 });
+
+export default contactSelection;

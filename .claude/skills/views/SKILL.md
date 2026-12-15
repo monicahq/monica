@@ -17,8 +17,8 @@ description: Conventions for defining views. Use when the user wants to create o
   call into a local variable, building a route, mapping a state to a tone and a label. It MUST NOT
   query the database, call an Action, or decide anything the product cares about. It turns a value
   that was already computed into what the screen shows. The same rule applies inside a component.
-- Every view and component opens with the `{{-- --}}` line and `@var` block described in
-  [code-style.md](../../rules/code-style.md).
+- Every view and component opens with the `{{-- --}}` line, the licence notice and the `@var` block
+  described in [code-style.md](../../rules/code-style.md).
 - When passing variables to a partial using `@include`, you MUST explicitly pass all required variables. Relying on the parent scope is not enough, even though Blade makes those variables reachable, because a partial that names what it needs can be read on its own.
 
 ```blade
@@ -104,7 +104,7 @@ screen in Arabic and look at it. Nothing else catches a physical class.
   `AdminLayout`, `GuestLayout`, `MarketplaceLayout`), or a component that needs logic of its own
   (`NotificationBar`, `Breadcrumb\Vault`, `Vault\Sidebar`).
 - Every template, a component included, MUST open with a one line `{{-- --}}` comment saying what the
-  view is, before the `@var` block. The rule and its examples are in
+  view is, then the licence notice, before the `@var` block. The rule and its examples are in
   [code-style.md](../../rules/code-style.md).
 - Extract a component when the same markup stands in three files, or in two when it carries an
   accessibility contract. The rule is in [components.md](../../rules/components.md).

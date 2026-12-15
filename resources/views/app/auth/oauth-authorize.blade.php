@@ -1,4 +1,8 @@
 {{-- Where somebody decides whether an app may reach their account through OAuth. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Auth\OAuthAuthorizationViewModel $viewModel --}}
 <x-auth-page
   :title="$viewModel->title()"

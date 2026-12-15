@@ -1,5 +1,9 @@
 {{-- The GitHub issues a support request waits on, and the field that links another one. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $uuid
   @var list<array{reference: string, url: string, destroyUrl: string}> $issueLinks
 --}}

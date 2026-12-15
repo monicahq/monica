@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Models\Possession;
@@ -39,6 +44,7 @@ class PossessionInsuranceRecordControllerTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
 
@@ -84,6 +90,7 @@ class PossessionInsuranceRecordControllerTest extends TestCase
     public function it_shows_the_action_refusal_beside_the_field(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
 

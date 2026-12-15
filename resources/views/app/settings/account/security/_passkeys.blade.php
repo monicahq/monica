@@ -1,4 +1,8 @@
 {{-- The passkeys on the account, and the way to add one. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Security\SecurityViewModel $viewModel --}}
 @php($passkeys = $viewModel->passkeys())
 
@@ -10,7 +14,7 @@
   @else
     <div
       x-data="passkey({{ \Illuminate\Support\Js::from([
-        'redirectUrl' => route('settings.security.index'),
+        'redirectUrl' => route('settings.security.index').'#passkeys',
         'text' => [
           'cancelled' => __('No passkey was added. The prompt was dismissed.'),
           'alreadyRegistered' => __('This device already has a passkey here.'),
@@ -36,21 +40,19 @@
         </div>
       </div>
 
-      <p
+      <output
         x-text="message"
-        role="status"
         aria-live="polite"
-        class="px-4 text-sm empty:hidden"
+        class="block px-4 text-sm empty:hidden"
         x-bind:class="failed ? 'text-error py-2.5 border-b border-hairline' : 'text-body py-2.5 border-b border-hairline'"
-      ></p>
+      ></output>
 
-      <p
+      <output
         x-cloak
         x-show="! supported"
-        role="status"
         aria-live="polite"
-        class="border-b border-hairline px-4 py-2.5 text-sm text-body"
-      >{{ __('This browser cannot use passkeys. You can still sign in with your password or a link sent by email.') }}</p>
+        class="block border-b border-hairline px-4 py-2.5 text-sm text-body"
+      >{{ __('This browser cannot use passkeys. You can still sign in with your password or a link sent by email.') }}</output>
     </div>
 
     @forelse ($passkeys->passkeys() as $passkey)

@@ -1,4 +1,8 @@
 {{-- One person, and everything written down about them. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();
@@ -26,12 +30,20 @@
       <div class="flex flex-wrap items-center gap-3">
         <h1 class="text-page-title text-balance text-ink">{{ $viewModel->title() }}</h1>
 
+        @if (! $viewModel->deceased()->isDeceased())
+          @include('app.vaults.contacts._rhythm-button', ['viewModel' => $viewModel])
+        @endif
+
         @if ($viewModel->isMe())
           <x-badge tone="accent">{{ __('You') }}</x-badge>
         @endif
 
         @if ($viewModel->isPartial())
           <x-badge tone="warning">{{ __('Partial contact') }}</x-badge>
+        @endif
+
+        @if ($viewModel->deceased()->badge() !== null)
+          <x-badge>{{ $viewModel->deceased()->badge() }}</x-badge>
         @endif
       </div>
 
@@ -62,7 +74,7 @@
             {{ __('Merge') }}
           </x-actions-menu.item>
 
-          <div role="separator" class="-mx-1 my-1 h-px bg-hairline"></div>
+          <hr class="-mx-1 my-1 border-hairline" />
 
           <x-actions-menu.item :href="$viewModel->markdownUrl()" download data-no-instant>
             {{ __('Export as Markdown') }}
@@ -81,9 +93,11 @@
           <x-actions-menu.item :href="$viewModel->versionHistoryUrl()" data-turbo="true">
             {{ __('Version history') }}
           </x-actions-menu.item>
+
+          @include('app.vaults.contacts._deceased', ['deceased' => $viewModel->deceased()])
         </x-actions-menu>
 
-        <p role="status" class="text-sm text-muted" x-text="message"></p>
+        <output class="block text-sm text-muted" x-text="message"></output>
       </div>
     </div>
 
@@ -136,6 +150,8 @@
   @elseif ($viewModel->onOverview())
     <div class="grid items-start gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
       <div class="flex flex-col gap-5">
+        @include('app.vaults.contacts._keep-in-touch', ['viewModel' => $viewModel])
+
         @include('app.vaults.contacts._timeline-section', ['viewModel' => $viewModel])
       </div>
 

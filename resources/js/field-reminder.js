@@ -1,4 +1,8 @@
-export default (config) => ({
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+const fieldReminder = (config) => ({
     on: config.on,
     repeat: config.repeat,
     time: config.time,
@@ -95,3 +99,5 @@ export default (config) => ({
         return this.escape(config.words.next).replace(':when', `<strong class="font-semibold text-ink">${this.escape(when)}</strong>`);
     },
 });
+
+export default fieldReminder;

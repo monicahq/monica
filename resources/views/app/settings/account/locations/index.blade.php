@@ -1,4 +1,8 @@
 {{-- The places of the account, as a tree, with the form that adds or changes one above it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Locations\LocationsViewModel $viewModel --}}
 <x-settings.page
   :title="$viewModel->title()"

@@ -1,5 +1,9 @@
 {{-- One change of the API changelog, at /docs/api/changelog/{entry}, open to anybody. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array $navigation
   @var \App\ViewModels\Docs\ApiChangelogEntry $entry
   @var list<\App\ViewModels\Docs\ApiChangelogEntry> $sameRelease

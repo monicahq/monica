@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\Enums\VaultColourEnum;
 use App\Models\Section;
 use App\ViewModels\Docs\ApiDocsFields;
@@ -960,6 +965,7 @@ return [
                 ['name' => 'data[].attributes.items[].id', 'type' => 'integer', 'description' => 'The id of the choice, which is what a field offering this list stores as its value.'],
                 ['name' => 'data[].attributes.items[].label', 'type' => 'string', 'description' => 'What the choice says.'],
                 ['name' => 'data[].attributes.items[].country_code', 'type' => 'string', 'description' => 'For a choice of the Countries list, its two letter ISO 3166 code, which picks the layout an address in that country is shown in. Null on every other list, and on a country nobody gave a code yet.'],
+                ['name' => 'data[].attributes.items[].currency_code', 'type' => 'string', 'description' => 'For a choice of the Currencies list, its three letter ISO 4217 code in upper case, which is what makes it a currency possessions can be counted in. Null on every other list, and on a currency typed as a name.'],
                 ['name' => 'data[].attributes.items[].is_active', 'type' => 'boolean', 'description' => 'Whether the choice is still offered. A choice no longer offered stays on every record that already has it.'],
                 ['name' => 'data[].attributes.items[].position', 'type' => 'integer', 'description' => 'Its place in the list, counting from 1.'],
                 ['name' => 'meta', 'type' => 'object', 'description' => 'Where you are in the collection.'],
@@ -987,9 +993,9 @@ return [
                         'attributes' => [
                             'name' => 'Genders',
                             'items' => [
-                                ['id' => 11, 'label' => 'Woman', 'country_code' => null, 'is_active' => true, 'position' => 1],
-                                ['id' => 12, 'label' => 'Man', 'country_code' => null, 'is_active' => true, 'position' => 2],
-                                ['id' => 13, 'label' => 'Non-binary', 'country_code' => null, 'is_active' => true, 'position' => 3],
+                                ['id' => 11, 'label' => 'Woman', 'country_code' => null, 'currency_code' => null, 'is_active' => true, 'position' => 1],
+                                ['id' => 12, 'label' => 'Man', 'country_code' => null, 'currency_code' => null, 'is_active' => true, 'position' => 2],
+                                ['id' => 13, 'label' => 'Non-binary', 'country_code' => null, 'currency_code' => null, 'is_active' => true, 'position' => 3],
                             ],
                         ],
                     ],
@@ -1064,6 +1070,7 @@ return [
                 ['name' => 'data.attributes', 'type' => 'object', 'description' => 'What the value holds.'],
                 ['name' => 'data.attributes.label', 'type' => 'string', 'description' => 'What the value says.'],
                 ['name' => 'data.attributes.country_code', 'type' => 'string', 'description' => 'On the Countries list, its two letter code. Null on every other list.'],
+                ['name' => 'data.attributes.currency_code', 'type' => 'string', 'description' => 'On the Currencies list, its three letter code in upper case. Null on every other list.'],
                 ['name' => 'data.attributes.is_active', 'type' => 'boolean', 'description' => 'Whether the value is offered.'],
                 ['name' => 'data.attributes.position', 'type' => 'integer', 'description' => 'Its place in the list, counting from 1.'],
             ],
@@ -1075,14 +1082,15 @@ return [
             'description' => 'Add a value at the end of a value list.',
             'pathParams' => [['name' => 'valueList', 'type' => 'integer', 'required' => true, 'description' => 'The id of the value list, as List value lists gives it.']],
             'bodyParams' => [
-                ['name' => 'label', 'type' => 'string', 'required' => false, 'description' => 'What the value says, up to 255 characters. Required, except on the Countries list, where country_code may stand in its place.', 'example' => 'Staples'],
+                ['name' => 'label', 'type' => 'string', 'required' => false, 'description' => 'What the value says, up to 255 characters. Required, except on the Countries list, where country_code may stand in its place, and on the Currencies list, where currency_code does.', 'example' => 'Staples'],
                 ['name' => 'country_code', 'type' => 'string', 'required' => false, 'description' => 'On the Countries list only, a two letter ISO 3166 code from List countries. Refused on any other list.'],
+                ['name' => 'currency_code', 'type' => 'string', 'required' => false, 'description' => 'On the Currencies list only, a three letter ISO 4217 code in any case, such as IDR. A new value of that list takes one, and a code already on the list answers 422 with “This currency is already on the list.” Refused on any other list.'],
             ],
             'body' => ['A list that takes no choices of its own answers 422 on valueList with This value list does not take choices of its own.'],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'returns' => 'The new value. A list of another account, a list that belongs to one field, and a value of another list answer 404.',
             'responseStatus' => 201,
-            'response' => ['data' => ['type' => 'value_list_item', 'id' => 87, 'attributes' => ['label' => 'Staples', 'country_code' => null, 'is_active' => true, 'position' => 1]]],
+            'response' => ['data' => ['type' => 'value_list_item', 'id' => 87, 'attributes' => ['label' => 'Staples', 'country_code' => null, 'currency_code' => null, 'is_active' => true, 'position' => 1]]],
         ],
         [
             'id' => 'value-list-items-update',
@@ -1093,6 +1101,7 @@ return [
                 ['name' => 'data.attributes', 'type' => 'object', 'description' => 'What the value holds.'],
                 ['name' => 'data.attributes.label', 'type' => 'string', 'description' => 'What the value says.'],
                 ['name' => 'data.attributes.country_code', 'type' => 'string', 'description' => 'On the Countries list, its two letter code. Null on every other list.'],
+                ['name' => 'data.attributes.currency_code', 'type' => 'string', 'description' => 'On the Currencies list, its three letter code in upper case. Null on every other list.'],
                 ['name' => 'data.attributes.is_active', 'type' => 'boolean', 'description' => 'Whether the value is offered.'],
                 ['name' => 'data.attributes.position', 'type' => 'integer', 'description' => 'Its place in the list, counting from 1.'],
             ],
@@ -1104,12 +1113,13 @@ return [
             'description' => 'Rename a value. Everything that already has it shows the new wording straight away.',
             'pathParams' => [['name' => 'valueList', 'type' => 'integer', 'required' => true, 'description' => 'The id of the value list, as List value lists gives it.'], ['name' => 'valueListItem', 'type' => 'integer', 'required' => true, 'description' => 'The id of the value, as List value lists gives it among the items of its list.']],
             'bodyParams' => [
-                ['name' => 'label', 'type' => 'string', 'required' => false, 'description' => 'What the value says, up to 255 characters. Required, except on the Countries list, where country_code may stand in its place.', 'example' => 'Staples'],
+                ['name' => 'label', 'type' => 'string', 'required' => false, 'description' => 'What the value says, up to 255 characters. Required, except on the Countries list, where country_code may stand in its place, and on the Currencies list, where currency_code does.', 'example' => 'Staples'],
                 ['name' => 'country_code', 'type' => 'string', 'required' => false, 'description' => 'On the Countries list only, a two letter ISO 3166 code from List countries. Refused on any other list.'],
+                ['name' => 'currency_code', 'type' => 'string', 'required' => false, 'description' => 'On the Currencies list only, a three letter ISO 4217 code in any case, such as IDR. A new value of that list takes one, and a code already on the list answers 422 with “This currency is already on the list.” Refused on any other list.'],
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'returns' => 'The value as it now reads. A list of another account, a list that belongs to one field, and a value of another list answer 404.',
-            'response' => ['data' => ['type' => 'value_list_item', 'id' => 87, 'attributes' => ['label' => 'Staples', 'country_code' => null, 'is_active' => true, 'position' => 1]]],
+            'response' => ['data' => ['type' => 'value_list_item', 'id' => 87, 'attributes' => ['label' => 'Staples', 'country_code' => null, 'currency_code' => null, 'is_active' => true, 'position' => 1]]],
         ],
         [
             'id' => 'value-list-items-destroy',
@@ -1134,6 +1144,7 @@ return [
                 ['name' => 'data.attributes', 'type' => 'object', 'description' => 'What the value holds.'],
                 ['name' => 'data.attributes.label', 'type' => 'string', 'description' => 'What the value says.'],
                 ['name' => 'data.attributes.country_code', 'type' => 'string', 'description' => 'On the Countries list, its two letter code. Null on every other list.'],
+                ['name' => 'data.attributes.currency_code', 'type' => 'string', 'description' => 'On the Currencies list, its three letter code in upper case. Null on every other list.'],
                 ['name' => 'data.attributes.is_active', 'type' => 'boolean', 'description' => 'Whether the value is offered.'],
                 ['name' => 'data.attributes.position', 'type' => 'integer', 'description' => 'Its place in the list, counting from 1.'],
             ],
@@ -1147,7 +1158,7 @@ return [
             'bodyParams' => [['name' => 'is_active', 'type' => 'boolean', 'required' => true, 'description' => 'True to offer the value, false to stop offering it.', 'example' => false]],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'returns' => 'The value as it now stands. A list of another account, a list that belongs to one field, and a value of another list answer 404.',
-            'response' => ['data' => ['type' => 'value_list_item', 'id' => 87, 'attributes' => ['label' => 'Staples', 'country_code' => null, 'is_active' => false, 'position' => 1]]],
+            'response' => ['data' => ['type' => 'value_list_item', 'id' => 87, 'attributes' => ['label' => 'Staples', 'country_code' => null, 'currency_code' => null, 'is_active' => false, 'position' => 1]]],
         ],
         [
             'id' => 'value-list-items-position',
@@ -1158,6 +1169,7 @@ return [
                 ['name' => 'data.attributes', 'type' => 'object', 'description' => 'What the value holds.'],
                 ['name' => 'data.attributes.label', 'type' => 'string', 'description' => 'What the value says.'],
                 ['name' => 'data.attributes.country_code', 'type' => 'string', 'description' => 'On the Countries list, its two letter code. Null on every other list.'],
+                ['name' => 'data.attributes.currency_code', 'type' => 'string', 'description' => 'On the Currencies list, its three letter code in upper case. Null on every other list.'],
                 ['name' => 'data.attributes.is_active', 'type' => 'boolean', 'description' => 'Whether the value is offered.'],
                 ['name' => 'data.attributes.position', 'type' => 'integer', 'description' => 'Its place in the list, counting from 1.'],
             ],
@@ -1171,7 +1183,7 @@ return [
             'bodyParams' => [['name' => 'position', 'type' => 'integer', 'required' => true, 'description' => 'The place to move it to, counting from 1. A place past the end puts it last.', 'example' => 1]],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'returns' => 'The value in its new place. A list of another account, a list that belongs to one field, and a value of another list answer 404.',
-            'response' => ['data' => ['type' => 'value_list_item', 'id' => 87, 'attributes' => ['label' => 'Staples', 'country_code' => null, 'is_active' => true, 'position' => 1]]],
+            'response' => ['data' => ['type' => 'value_list_item', 'id' => 87, 'attributes' => ['label' => 'Staples', 'country_code' => null, 'currency_code' => null, 'is_active' => true, 'position' => 1]]],
         ],
         [
             'id' => 'countries-index',
@@ -1199,6 +1211,61 @@ return [
                     ['code' => 'CA', 'name' => 'Canada', 'favourite_id' => 13],
                     ['code' => 'AF', 'name' => 'Afghanistan', 'favourite_id' => null],
                     ['code' => 'US', 'name' => 'United States', 'favourite_id' => 12],
+                ],
+            ],
+        ],
+        [
+            'id' => 'languages-index',
+            'returnFields' => [
+                ['name' => 'data', 'type' => 'array', 'description' => 'Every language of the instance.'],
+                ['name' => 'data[]', 'type' => 'object', 'description' => 'One language.'],
+                ['name' => 'data[].code', 'type' => 'string', 'description' => 'What the locale of a user takes, such as fr_FR.'],
+                ['name' => 'data[].label', 'type' => 'string', 'description' => 'Its name, written in the language itself, such as Français.'],
+                ['name' => 'data[].region', 'type' => 'string', 'description' => 'The region it is written for, in that language, such as France.'],
+                ['name' => 'data[].date_format', 'type' => 'string', 'description' => 'The date format a user of this language gets while their own date_format is null: one of d/m/Y, m/d/Y, Y-m-d or j F Y.'],
+                ['name' => 'data[].number_format', 'type' => 'string', 'description' => 'The number format a user of this language gets while their own number_format is null: one of comma_dot, dot_comma, space_comma or no_separator.'],
+                ['name' => 'data[].is_default', 'type' => 'boolean', 'description' => 'Whether it is the language this request is answered in: the one asked for with Accept-Language, otherwise the locale of the user, otherwise the language of the instance. A user whose locale is null reads in this one. True for exactly one.'],
+            ],
+            'title' => 'List languages',
+            'label' => 'List languages',
+            'method' => 'GET',
+            'path' => '/languages',
+            'description' => 'List the languages the instance speaks, in the order the Language menu of the Preferences screen offers them.',
+            'body' => [
+                'Each one carries the date and number formats it follows, so a screen can show what Follow the language means for it.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'returns' => 'Every language, not paged, the same for every account.',
+            'response' => [
+                'data' => [
+                    ['code' => 'en', 'label' => 'English', 'region' => 'United Kingdom', 'date_format' => 'd/m/Y', 'number_format' => 'comma_dot', 'is_default' => true],
+                    ['code' => 'fr_FR', 'label' => 'Français', 'region' => 'France', 'date_format' => 'd/m/Y', 'number_format' => 'space_comma', 'is_default' => false],
+                ],
+            ],
+        ],
+        [
+            'id' => 'timezones-index',
+            'returnFields' => [
+                ['name' => 'data', 'type' => 'array', 'description' => 'Every zone of the search, ordered by city.'],
+                ['name' => 'data[]', 'type' => 'object', 'description' => 'One zone.'],
+                ['name' => 'data[].timezone', 'type' => 'string', 'description' => 'Its IANA identifier, which Set your time zone takes.'],
+                ['name' => 'data[].city', 'type' => 'string', 'description' => 'The city the zone is named after.'],
+                ['name' => 'data[].country', 'type' => 'string', 'description' => 'The country of that city, in the language of the request.'],
+            ],
+            'title' => 'List time zones',
+            'label' => 'List time zones',
+            'method' => 'GET',
+            'path' => '/timezones',
+            'description' => 'List the time zones the search of the Preferences screen finds, with the city and the country each one is found by.',
+            'body' => [
+                'Every zone listed is one Set your time zone accepts. The language comes from the Accept-Language header.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'returns' => 'Every zone, not paged, the same for every account.',
+            'response' => [
+                'data' => [
+                    ['timezone' => 'Europe/Amsterdam', 'city' => 'Amsterdam', 'country' => 'Netherlands'],
+                    ['timezone' => 'Europe/Lisbon', 'city' => 'Lisbon', 'country' => 'Portugal'],
                 ],
             ],
         ],

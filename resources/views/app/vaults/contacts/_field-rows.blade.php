@@ -1,5 +1,9 @@
 {{-- The rows of a repeated field, a page at a time, on the record and on the page Load more fetches. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\Models\Field $field
   @var array<int, array{id: int, fields: array<int, array<string, mixed>>}> $rows
   @var array<int, array<string, mixed>>|null $notes

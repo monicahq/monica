@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The connection guides: the address the reader types, the client tab
  * they chose, the section they are reading, and what the last copy did.
@@ -6,7 +10,7 @@
  * reads right without JavaScript. Typing another one swaps it in the shown
  * text and in what the copy buttons put on the clipboard.
  */
-export default ({ instance, server, tabs, sections, endpoint = '/mcp' }) => ({
+const mcpDocs = ({ instance, server, tabs, sections, endpoint = '/mcp' }) => ({
     address: instance,
     tab: tabs[0],
     current: sections[0],
@@ -89,3 +93,5 @@ export default ({ instance, server, tabs, sections, endpoint = '/mcp' }) => ({
         this.select(tabs[targets[event.key]]);
     },
 });
+
+export default mcpDocs;

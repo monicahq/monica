@@ -2,12 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api\Possessions;
 
 use App\Actions\CreatePossession;
 use App\Actions\DestroyPossession;
 use App\Actions\UpdatePossession;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionStatusEnum;
 use App\Helpers\LocationTree;
 use App\Http\Controllers\Controller;
@@ -98,7 +102,7 @@ class PossessionController extends Controller
     {
         $vault = $this->vault($request, $vault);
         $validated = $request->validate([
-            ...$this->rules($request, $vault),
+            ...$this->rules($request),
             'type_id' => ['bail', 'required', 'uuid', Rule::exists('possession_types', 'uuid')->where('account_id', $request->user()->account_id)],
         ]);
 
@@ -114,7 +118,7 @@ class PossessionController extends Controller
             quantity: (int) ($validated['quantity'] ?? 1),
             isFeatured: $request->boolean('is_featured'),
             declaredValue: isset($validated['declared_value']) ? (string) $validated['declared_value'] : null,
-            declaredValueCurrency: CurrencyEnum::tryFrom($validated['declared_value_currency'] ?? ''),
+            declaredValueCurrency: $validated['declared_value_currency'] ?? null,
             tagNames: $validated['tags'] ?? [],
         )->execute();
 
@@ -125,7 +129,7 @@ class PossessionController extends Controller
     {
         $vault = $this->vault($request, $vault);
         $record = $this->possession($vault, $possession);
-        $validated = $request->validate($this->rules($request, $vault, isCreating: false));
+        $validated = $request->validate($this->rules($request, isCreating: false));
         $declaredValue = array_key_exists('declared_value', $validated) ? $validated['declared_value'] : $record->declared_value;
         $declaredValueCurrency = array_key_exists('declared_value_currency', $validated) ? $validated['declared_value_currency'] : $record->declared_value_currency;
 
@@ -140,7 +144,7 @@ class PossessionController extends Controller
             quantity: (int) ($validated['quantity'] ?? $record->quantity),
             isFeatured: array_key_exists('is_featured', $validated) ? (bool) $validated['is_featured'] : $record->is_featured,
             declaredValue: $declaredValue === null ? null : (string) $declaredValue,
-            declaredValueCurrency: CurrencyEnum::tryFrom($declaredValueCurrency ?? ''),
+            declaredValueCurrency: $declaredValueCurrency,
             tagNames: array_key_exists('tags', $validated) ? $validated['tags'] ?? [] : null,
         )->execute();
 
@@ -160,7 +164,7 @@ class PossessionController extends Controller
     }
 
     /** @return array<string, array<int, mixed>> */
-    private function rules(Request $request, Vault $vault, bool $isCreating = true): array
+    private function rules(Request $request, bool $isCreating = true): array
     {
         $optionalOnUpdate = $isCreating ? 'nullable' : 'sometimes';
 
@@ -176,7 +180,7 @@ class PossessionController extends Controller
             'acquired_from_id' => ['prohibited'],
             'acquired_on' => ['prohibited'],
             'declared_value' => ['nullable', 'numeric'],
-            'declared_value_currency' => ['nullable', 'required_with:declared_value', Rule::enum(CurrencyEnum::class)],
+            'declared_value_currency' => ['nullable', 'required_with:declared_value', 'string', 'size:3'],
             'tags' => ['nullable', 'array'],
             'tags.*' => ['string', 'max:50'],
         ];

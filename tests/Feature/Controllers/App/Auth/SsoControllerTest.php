@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Auth;
 
 use App\Enums\SsoProviderEnum;
@@ -50,6 +55,57 @@ class SsoControllerTest extends TestCase
             ->assertCookie(Auth::guard('web')->getRecallerName());
 
         $this->assertAuthenticatedAs($user);
+    }
+
+    #[Test]
+    public function it_does_not_remember_somebody_who_left_the_box_empty(): void
+    {
+        Queue::fake();
+        Notification::fake();
+        $this->offer('github');
+
+        $user = User::factory()->has(ProviderConnection::factory()->state(['provider' => SsoProviderEnum::GitHub, 'sso_id' => '108120124']))->create();
+        $this->mockRoundTrip('github');
+
+        $this->get(route('auth.sso.redirect', ['provider' => 'github', 'remember' => 0]));
+
+        $this->get(route('auth.sso.callback', ['provider' => 'github']))
+            ->assertRedirect(route('home.index'))
+            ->assertCookieMissing(Auth::guard('web')->getRecallerName());
+
+        $this->assertAuthenticatedAs($user);
+    }
+
+    #[Test]
+    public function it_remembers_somebody_who_ticked_the_box(): void
+    {
+        Queue::fake();
+        Notification::fake();
+        $this->offer('github');
+
+        User::factory()->has(ProviderConnection::factory()->state(['provider' => SsoProviderEnum::GitHub, 'sso_id' => '108120124']))->create();
+        $this->mockRoundTrip('github');
+
+        $this->get(route('auth.sso.redirect', ['provider' => 'github', 'remember' => 1]));
+
+        $this->get(route('auth.sso.callback', ['provider' => 'github']))
+            ->assertCookie(Auth::guard('web')->getRecallerName());
+    }
+
+    #[Test]
+    public function it_carries_the_choice_to_the_challenge_of_somebody_who_uses_two_factor(): void
+    {
+        Queue::fake();
+        Notification::fake();
+        $this->offer('github');
+
+        User::factory()->twoFactor()->has(ProviderConnection::factory()->state(['provider' => SsoProviderEnum::GitHub, 'sso_id' => '108120124']))->create();
+        $this->mockRoundTrip('github');
+
+        $this->get(route('auth.sso.redirect', ['provider' => 'github', 'remember' => 0]));
+
+        $this->get(route('auth.sso.callback', ['provider' => 'github']))
+            ->assertSessionHas('twoFactor.remember', false);
     }
 
     #[Test]
@@ -300,6 +356,20 @@ class SsoControllerTest extends TestCase
     {
         $driver = Mockery::mock();
         $driver->shouldReceive('redirect')->andReturn(redirect('https://github.com/login/oauth/authorize'));
+        Socialite::shouldReceive('driver')->with($provider)->andReturn($driver);
+    }
+
+    /** One driver for both legs: Mockery answers with the first expectation that matches. */
+    private function mockRoundTrip(string $provider): void
+    {
+        $driver = Mockery::mock();
+        $driver->shouldReceive('redirect')->andReturn(redirect('https://github.com/login/oauth/authorize'));
+        $driver->shouldReceive('user')->andReturn(new ProviderUser()->map([
+            'id' => '108120124',
+            'email' => 'michael.scott@dundermifflin.com',
+            'name' => 'Michael Scott',
+            'nickname' => 'mscott',
+        ]));
         Socialite::shouldReceive('driver')->with($provider)->andReturn($driver);
     }
 

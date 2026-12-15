@@ -1,0 +1,8 @@
+BEGIN:VCARD
+VERSION:3.0
+UID:jim-halpert-0001
+FN:Jim Halpert
+N:Halpert;Jim;;;
+TEL;TYPE=CELL:+1 570 555 0101
+EMAIL;TYPE=WORK:jim@dundermifflin.com
+END:VCARD

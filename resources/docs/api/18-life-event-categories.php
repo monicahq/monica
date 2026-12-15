@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\ViewModels\Docs\ApiDocsFields;
 use App\ViewModels\Docs\ApiDocsViewModel;
 
@@ -54,6 +59,7 @@ $typeOfCategory = [
         'is_system' => true,
         'is_active' => true,
         'updates_last_in_touch' => true,
+        'is_in_person' => true,
         'created_at' => 1756252800,
         'updated_at' => 1756252800,
     ],
@@ -135,6 +141,7 @@ return [
                 ['name' => 'is_system', 'type' => 'boolean', 'description' => 'Whether the product supplied the nature, which governs deletion and nothing else.'],
                 ['name' => 'is_active', 'type' => 'boolean', 'description' => 'Whether the nature is offered when a life event is recorded.'],
                 ['name' => 'updates_last_in_touch', 'type' => 'boolean', 'description' => 'Whether a life event of this nature sets the Last in touch date of the contacts it is recorded with.'],
+                ['name' => 'is_in_person', 'type' => 'boolean', 'description' => 'Whether a life event of this nature usually happens in person: true, false for remotely, or null when it depends.'],
                 ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the nature was added, as a count of seconds since 1970.'],
                 ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When it last changed, as a count of seconds, or null.'],
             ]),

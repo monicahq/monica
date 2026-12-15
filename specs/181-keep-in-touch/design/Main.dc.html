@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A — Keep in touch in the contact meta row</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./ds/monica/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#09090b}a:hover{color:#09090b}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; padding: 40px 48px; background: var(--page); font-family: var(--font-sans); color: var(--ink); display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; gap: 24px; align-items: flex-start">
+    <div style="width: 72px; height: 72px; flex: none; border-radius: 9999px; border: 1px solid var(--hairline); background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; color: var(--body)">LG</div>
+    <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+      <h1 class="mn-page-title" style="margin: 0">Lorraine del Giacco</h1>
+      <div class="mn-sm" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; color: var(--muted)">
+        <span>Category <span style="color: var(--ink); font-weight: 600">Not recorded</span></span>
+        <span>Birthday <span style="color: var(--ink); font-weight: 600">Not recorded</span></span>
+        <span>Last in touch <span style="color: var(--ink); font-weight: 600">1 day ago</span></span>
+        <button class="mn-btn mn-btn-secondary mn-btn-small mn-focusable" aria-expanded="true" style="gap: 8px">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"></path><path d="M13.5 2.5v2.5H11"></path></svg>
+          Keep in touch <span style="color: var(--muted); font-weight: 400">every month · next in 4 weeks</span>
+        </button>
+        <span>Reminders <span style="color: var(--ink); font-weight: 600">none waiting</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 48px; align-items: flex-start; padding-left: 96px">
+    <div class="mn-pop" style="width: 380px; flex: none">
+      <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span class="mn-card-title">Keep in touch</span>
+          <span class="mn-badge mn-badge-info">Upcoming</span>
+        </div>
+        <div class="mn-field">
+          <label class="mn-label" for="freq">How often do you want to reconnect?</label>
+          <select id="freq" class="mn-control mn-control-small mn-select"><option>Every month</option></select>
+        </div>
+        <div class="mn-sm" style="display: grid; grid-template-columns: 130px 1fr; gap: 8px 12px">
+          <span style="color: var(--muted)">Last in touch</span><span>6 December 2026 · 1 day ago</span>
+          <span style="color: var(--muted)">Next suggested</span><span>6 January 2027 · in 4 weeks</span>
+        </div>
+      </div>
+      <div class="mn-panel-footer" style="display: flex; gap: 8px; align-items: center">
+        <button class="mn-btn mn-btn-primary mn-btn-small mn-focusable">Add a life event</button>
+        <button class="mn-btn mn-btn-secondary mn-btn-small mn-focusable">Snooze</button>
+        <button class="mn-btn mn-btn-ghost mn-btn-small mn-focusable" style="margin-left: auto">Turn off</button>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 18px; min-width: 0">
+      <span class="mn-caption">The same item in other states</span>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span class="mn-xs" style="color: var(--muted)">Due today</span>
+        <button class="mn-btn mn-btn-secondary mn-btn-small" style="align-self: flex-start">Keep in touch <span style="color: var(--muted); font-weight: 400">time to reconnect</span> <span class="mn-badge mn-badge-neutral">Today</span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span class="mn-xs" style="color: var(--muted)">Overdue</span>
+        <button class="mn-btn mn-btn-secondary mn-btn-small" style="align-self: flex-start">Keep in touch <span style="color: var(--muted); font-weight: 400">it's been a while</span> <span class="mn-badge mn-badge-warning">3 weeks past</span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span class="mn-xs" style="color: var(--muted)">Snoozed</span>
+        <button class="mn-btn mn-btn-secondary mn-btn-small" style="align-self: flex-start">Keep in touch <span style="color: var(--muted); font-weight: 400">snoozed until 14 December</span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span class="mn-xs" style="color: var(--muted)">Not set up</span>
+        <span class="mn-sm" style="color: var(--muted)">Keep in touch <a class="mn-link" href="#">Choose a rhythm</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

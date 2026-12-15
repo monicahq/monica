@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Docs;
 
 use App\Http\Middleware\InsertServerGenerationTime;
@@ -17,6 +22,24 @@ class PortalDocsControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('aria-label="Documentation"', false);
+    }
+
+    #[Test]
+    public function it_writes_the_chrome_of_a_page_in_the_language_of_the_reader(): void
+    {
+        $response = $this->withSession(['locale' => 'fr_FR'])->get('/docs/fr_FR/pour-commencer/enregistrer-votre-premiere-personne');
+
+        $response->assertOk();
+
+        foreach (['Search documentation', 'Previous', 'Next', 'On this page', 'Last updated:', 'Copy for LLM', 'View as Markdown', 'Edit page', 'Report issue'] as $english) {
+            $translated = __($english);
+
+            $this->assertNotSame($english, $translated, "'{$english}' is not translated in French.");
+            $response->assertSee(e($translated), false);
+        }
+
+        $response->assertDontSee('>Previous<', false);
+        $response->assertDontSee('>On this page<', false);
     }
 
     #[Test]

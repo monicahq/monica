@@ -2,9 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
+use App\Enums\MeasurementEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CheckLastLogin;
 use App\Jobs\LogUserAction;
 use App\Models\User;
@@ -39,6 +46,7 @@ class AttemptLogin
         $this->attempt();
         $this->stamp();
         $this->log();
+        $this->measure();
 
         return $this->user;
     }
@@ -55,6 +63,7 @@ class AttemptLogin
         }
 
         event(new Lockout(request()));
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'password', 'outcome' => 'refused']);
 
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
@@ -98,6 +107,8 @@ class AttemptLogin
 
     private function fail(?User $candidate): void
     {
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'password', 'outcome' => 'refused']);
+
         if ($candidate !== null) {
             $candidate->notify(new LoginFailed);
         }
@@ -125,6 +136,15 @@ class AttemptLogin
             user: $this->user,
             action: UserActionEnum::UserLogin,
         );
+    }
+
+    private function measure(): void
+    {
+        if ($this->user->usesTwoFactorAuthentication()) {
+            return;
+        }
+
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'password', 'outcome' => 'accepted']);
     }
 
     private function throttleKey(): string

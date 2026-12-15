@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Settings\Account\LifeEventTypes;
 
 use App\Actions\ActivateLifeEventType;
@@ -13,6 +18,7 @@ use App\Actions\UpdateLifeEventType;
 use App\Enums\FieldTypeEnum;
 use App\Enums\VaultColourEnum;
 use App\Exceptions\AcceptedFileKindIsNotValid;
+use App\Helpers\MeetingMode;
 use App\Http\Controllers\Controller;
 use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
@@ -81,6 +87,7 @@ class LifeEventTypeController extends Controller
                     icon: $validated['icon'] ?? null,
                     colour: $validated['colour'] ?? null,
                     updatesLastInTouch: $request->boolean('updates_last_in_touch', true),
+                    isInPerson: $this->inPerson($request),
                 )->execute();
 
                 new ReplaceLifeEventTypeFields(
@@ -134,6 +141,8 @@ class LifeEventTypeController extends Controller
                     icon: $validated['icon'] ?? null,
                     colour: $validated['colour'] ?? null,
                     updatesLastInTouch: $request->has('updates_last_in_touch') ? $request->boolean('updates_last_in_touch') : null,
+                    changesIsInPerson: $request->has('is_in_person'),
+                    isInPerson: $this->inPerson($request),
                 )->execute();
 
                 new ReplaceLifeEventTypeFields(
@@ -265,6 +274,11 @@ class LifeEventTypeController extends Controller
             ->findOrFail($id);
     }
 
+    private function inPerson(Request $request): ?bool
+    {
+        return MeetingMode::answer($request->input('is_in_person'));
+    }
+
     /** @return array<string, array<int, mixed>> */
     private function rules(Request $request): array
     {
@@ -279,6 +293,7 @@ class LifeEventTypeController extends Controller
             'colour' => ['nullable', 'string', Rule::in(VaultColourEnum::values())],
             'is_active' => ['nullable', 'boolean'],
             'updates_last_in_touch' => ['nullable', 'boolean'],
+            'is_in_person' => ['nullable', Rule::in(['yes', 'no', 'unspecified'])],
 
             'groups' => ['nullable', 'array'],
             'groups.*.placement_id' => ['nullable', 'integer'],

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\ViewModels\Docs\ApiDocsFields;
 use App\ViewModels\Docs\ApiDocsViewModel;
 
@@ -27,6 +32,11 @@ $relationship = [
             'name' => 'Jim Halpert',
             'is_partial' => false,
             'role' => 'partner',
+            'avatar_colour' => '#0ea5e9',
+            'avatar' => [
+                'id' => '5a9d3e17-8c42-4b60-b7f1-2e6d04a9c385',
+                'url' => $base.'/vaults/'.$vaultSlug.'/files/5a9d3e17-8c42-4b60-b7f1-2e6d04a9c385',
+            ],
         ],
         'contact_b' => [
             'id' => 'e8a41c06-7f25-4b93-8d0e-52c9b7f1a364',
@@ -34,6 +44,11 @@ $relationship = [
             'name' => 'Pam Beesly',
             'is_partial' => false,
             'role' => 'partner',
+            'avatar_colour' => '#22c55e',
+            'avatar' => [
+                'id' => '3f6c1d90-4b27-4e85-a1c3-9d720f5b8e46',
+                'url' => $base.'/vaults/'.$vaultSlug.'/files/3f6c1d90-4b27-4e85-a1c3-9d720f5b8e46',
+            ],
         ],
         'status' => 'current',
         'started_on' => '2007-05-10',
@@ -68,6 +83,10 @@ $person = fn (string $side, string $role): array => [
     ['name' => "{$side}.name", 'type' => 'string', 'description' => 'The name of the contact, as it is shown.'],
     ['name' => "{$side}.is_partial", 'type' => 'boolean', 'description' => 'True for somebody who exists only through a relationship and has no record of their own.'],
     ['name' => "{$side}.role", 'type' => 'string', 'description' => "The role this person holds, which is the type's {$role}."],
+    ['name' => "{$side}.avatar_colour", 'type' => 'string', 'description' => 'The background the initials of this person are drawn on, as a hex colour. It is the colour the contact itself reports.'],
+    ['name' => "{$side}.avatar", 'type' => 'object', 'description' => 'The picture of this person, with its id and url, or null when the person is drawn as their initials. Somebody who exists only through a relationship has none.'],
+    ['name' => "{$side}.avatar.id", 'type' => 'uuid', 'description' => 'The id of the picture file.'],
+    ['name' => "{$side}.avatar.url", 'type' => 'string', 'description' => 'The address the picture is shown at.'],
 ];
 
 $relationshipAttributes = [

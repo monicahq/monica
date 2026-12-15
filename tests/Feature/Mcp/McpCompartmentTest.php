@@ -2,21 +2,35 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Mcp;
 
 use App\Mcp\Servers\MonicaServer;
 use App\Mcp\Tools\AddSupportNote;
+use App\Mcp\Tools\ApproveTestimonial;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
+use App\Mcp\Tools\ConfirmTestimonialRemoval;
 use App\Mcp\Tools\CreateContact;
+use App\Mcp\Tools\DiscardSupportReplyDraft;
 use App\Mcp\Tools\GetContact;
 use App\Mcp\Tools\GetSupportQueueRequest;
+use App\Mcp\Tools\GetTestimonialForReview;
 use App\Mcp\Tools\LinkSupportIssue;
 use App\Mcp\Tools\ListContacts;
 use App\Mcp\Tools\ListSupportQueue;
 use App\Mcp\Tools\ListTemplateVersions;
+use App\Mcp\Tools\ListTestimonialQueue;
 use App\Mcp\Tools\ListVaults;
+use App\Mcp\Tools\PublishTestimonial;
+use App\Mcp\Tools\RejectTestimonial;
 use App\Mcp\Tools\RemoveTemplateSection;
+use App\Mcp\Tools\SaveSupportReplyDraft;
 use App\Mcp\Tools\SendSupportReply;
+use App\Mcp\Tools\SendSupportReplyDraft;
 use App\Mcp\Tools\SetContactFavourite;
 use App\Mcp\Tools\UnlinkSupportIssue;
 use App\Models\Contact;
@@ -185,7 +199,7 @@ class McpCompartmentTest extends TestCase
     public static function registeredTools(): array
     {
         $tools = new ReflectionClass(MonicaServer::class)->getDefaultProperties()['tools'];
-        $administration = [GetSupportQueueRequest::class, SendSupportReply::class, AddSupportNote::class, ChangeSupportRequestStatus::class, ListSupportQueue::class, LinkSupportIssue::class, UnlinkSupportIssue::class];
+        $administration = [GetSupportQueueRequest::class, SendSupportReply::class, AddSupportNote::class, ChangeSupportRequestStatus::class, ListSupportQueue::class, LinkSupportIssue::class, UnlinkSupportIssue::class, SaveSupportReplyDraft::class, SendSupportReplyDraft::class, DiscardSupportReplyDraft::class, ListTestimonialQueue::class, GetTestimonialForReview::class, ApproveTestimonial::class, RejectTestimonial::class, PublishTestimonial::class, ConfirmTestimonialRemoval::class];
 
         return collect($tools)
             ->reject(fn (string $tool): bool => in_array($tool, $administration, true))

@@ -1,4 +1,8 @@
 {{-- The band over a partial contact, offering to make them a full contact. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array{title: string, body: string, url: string, confirmTitle: string, confirmBody: string, refusal: string|null} $promotion --}}
 <section aria-labelledby="contact-promotion-title" class="border-b border-warning-edge bg-warning-tint print:hidden">
   <div class="mx-auto flex w-full max-w-350 flex-wrap items-center gap-x-3.5 gap-y-3 px-4 py-3.5 sm:px-6">

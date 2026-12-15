@@ -1,5 +1,9 @@
 {{-- The shell of every screen a visitor signs in through: one centred column over a landscape. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $title
   @var string|null $description
   @var \Illuminate\View\ComponentSlot|null $landscape

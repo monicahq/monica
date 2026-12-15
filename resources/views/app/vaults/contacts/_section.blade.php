@@ -1,5 +1,9 @@
 {{-- One block of the record, in one of its two states. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array<string, mixed> $section
   @var \App\ViewModels\Vaults\ContactViewModel $viewModel
 --}}
@@ -10,6 +14,7 @@
   :icon="$section['icon']"
   :tint="$section['tint']"
   flush
+  :clip="! $section['isEditing']"
   class="dim-when-busy"
 >
   <x-slot:action>
@@ -30,7 +35,7 @@
       :action="$section['saveUrl']"
       :upload="$section['holdsAFile']"
       :x-target="$section['regionId'].' contact-facts'"
-      class="flex flex-col gap-5 bg-page p-4.5"
+      class="flex flex-col gap-5 rounded-b-lg bg-page p-4.5"
     >
       @if ($errors->has('fields'))
         <x-notice tone="danger">{{ $errors->first('fields') }}</x-notice>

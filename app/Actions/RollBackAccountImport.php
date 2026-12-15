@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\AccountImportOutcomeEnum;
@@ -18,6 +23,7 @@ use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\Group;
+use App\Models\IntegrationCall;
 use App\Models\KnowledgeFolder;
 use App\Models\KnowledgeList;
 use App\Models\KnowledgeNote;
@@ -70,6 +76,7 @@ class RollBackAccountImport
                 return false;
             }
 
+            $this->eraseTheLabelsOfTheRecords();
             $this->removeWhatWentIntoMe();
             $this->removeTheRecords();
             $this->removeTheOwnTypes();
@@ -113,6 +120,19 @@ class RollBackAccountImport
         foreach (Vault::query()->whereKey($this->import->vaultIds())->get() as $vault) {
             DetectDuplicateContacts::dispatch($vault)->onQueue('low');
         }
+    }
+
+    private function eraseTheLabelsOfTheRecords(): void
+    {
+        IntegrationCall::query()
+            ->where('account_id', $this->import->account_id)
+            ->whereNotNull('subject_label')
+            ->whereExists(fn ($query) => $query->select(DB::raw(1))
+                ->from('account_import_items')
+                ->where('account_import_id', $this->import->id)
+                ->whereColumn('account_import_items.record_type', 'integration_calls.subject_type')
+                ->whereColumn('account_import_items.record_id', 'integration_calls.subject_id'))
+            ->update(['subject_label' => null]);
     }
 
     private function removeWhatWentIntoMe(): void
@@ -224,6 +244,10 @@ class RollBackAccountImport
             $class::withdrawFromSearch($class::withTrashed()->where('vault_id', $vault->id));
         }
 
+        IntegrationCall::query()
+            ->where('vault_id', $vault->id)
+            ->update(['vault_name' => null, 'subject_label' => null]);
+
         $vault->forceDelete();
     }
 
@@ -284,12 +308,17 @@ class RollBackAccountImport
 
     private function removeTheCategoriesItAdded(): void
     {
-        $added = AccountImportItem::query()
+        $ids = AccountImportItem::query()
             ->where('account_import_id', $this->import->id)
             ->whereNotNull('payload->value_list_items')
-            ->select(['id', 'payload'])
-            ->lazyById(500)
-            ->flatMap(fn (AccountImportItem $item): array => (array) ($item->payload['value_list_items'] ?? []));
+            ->pluck('id');
+        $added = [];
+
+        foreach ($ids->chunk(500) as $chunk) {
+            foreach (AccountImportItem::query()->whereIn('id', $chunk)->select(['id', 'payload'])->get() as $item) {
+                array_push($added, ...(array) ($item->payload['value_list_items'] ?? []));
+            }
+        }
 
         ValueListItem::withTrashed()
             ->whereIn('id', $added)

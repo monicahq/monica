@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources;
 
 use App\Models\File;
@@ -27,7 +32,7 @@ class PossessionValuationResource extends JsonResource
                 'valued_on' => $this->valued_on->format('Y-m-d'),
                 'confidence' => $this->confidence->value,
                 'amount' => $this->amount,
-                'currency' => $this->currency->value,
+                'currency' => $this->currency,
                 'is_current' => $this->possession->currentValuation()?->is($this->resource) ?? false,
                 'valuer' => $this->valuer,
                 'method' => $this->method,

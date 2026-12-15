@@ -1,5 +1,9 @@
 {{-- One field inside a frozen section, with the fields a repeater holds under it. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array $field
   @var bool $nested
 --}}

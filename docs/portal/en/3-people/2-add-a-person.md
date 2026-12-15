@@ -4,7 +4,7 @@ title: Add a person
 description: Write somebody down in a vault as a full contact or a partial one, so you have a page to keep what you know about them.
 slug: add-a-person
 section: people
-last_updated: 2026-11-23
+last_updated: 2026-12-12
 ---
 
 # Add a person
@@ -21,7 +21,7 @@ Open the vault the person belongs in. A contact stays in the vault you add them 
 
 ::::steps
 :::step title="Open the form"
-In the vault’s sidebar, choose **People**, then **Add somebody**. In a vault that holds nobody yet, the dashboard offers **Add the first person** instead.
+In the vault’s sidebar, choose **People**, then **Add somebody**. The dashboard of the vault has **Add somebody** too, at its top.
 :::
 
 :::step title="Enter the name"

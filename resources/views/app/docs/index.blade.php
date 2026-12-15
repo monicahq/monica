@@ -1,4 +1,8 @@
 {{-- The way into the documentation, at /docs, open to anybody. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Docs\DocsViewModel $viewModel --}}
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="{{ \App\Helpers\AvailableLocales::direction(app()->getLocale()) }}">
@@ -28,7 +32,7 @@
                 <x-icon name="chevron-right" :size="16" />
               </x-button>
 
-              <x-button :href="route('settings.security.index')" variant="ghost">{{ __('Get an API key') }}</x-button>
+              <x-button :href="route('settings.security.index').'#api-keys'" variant="ghost">{{ __('Get an API key') }}</x-button>
             </div>
           </div>
 

@@ -2,15 +2,21 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources;
 
-use App\Models\McpCall;
+use App\Enums\IntegrationConnectionTypeEnum;
+use App\Models\IntegrationCall;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Str;
 use Override;
 
-/** @mixin McpCall */
+/** @mixin IntegrationCall */
 class McpCallResource extends JsonResource
 {
     /** @return array<string, mixed> */
@@ -25,10 +31,10 @@ class McpCallResource extends JsonResource
                 'duration_in_milliseconds' => $this->duration_in_milliseconds,
                 'connection' => [
                     'type' => $this->connection_type->value,
-                    'id' => $this->connection_id,
+                    'id' => $this->connection_type === IntegrationConnectionTypeEnum::OauthClient ? $this->client_id : $this->connection_id,
                     'name' => $this->connection_name,
                 ],
-                'tool' => $this->tool,
+                'tool' => $this->operation_name,
                 'operation' => $this->operation?->value,
                 'vault' => $this->vault_name === null ? null : [
                     'id' => $this->vault?->uuid,
@@ -43,7 +49,7 @@ class McpCallResource extends JsonResource
                     'code' => $this->error_code,
                     'message' => $this->error_message,
                 ],
-                'json_rpc_id' => $this->json_rpc_id,
+                'json_rpc_id' => $this->external_request_id,
                 'ip_address' => $this->ip_address,
                 'parameters' => $this->parameters,
                 'parameters_truncated' => $this->parameters_truncated,

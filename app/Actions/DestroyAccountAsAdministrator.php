@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\AdministratorActionEnum;
@@ -39,7 +44,7 @@ class DestroyAccountAsAdministrator
     private function destroy(): void
     {
         try {
-            new DestroyAccount(account: $this->account)->execute();
+            new DestroyAccount(account: $this->account, byAdministrator: true)->execute();
         } catch (ProviderUnreachable $exception) {
             throw new ProviderUnreachable(__('We could not reach Stripe to stop their subscription, so nothing was deleted. Please try again in a moment.'), 0, $exception);
         }

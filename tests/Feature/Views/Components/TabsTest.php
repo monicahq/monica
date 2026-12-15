@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Views\Components;
 
 use PHPUnit\Framework\Attributes\Test;
@@ -14,6 +19,16 @@ class TabsTest extends TestCase
     {
         $this->blade('<x-tabs><x-tabs.item href="/general">General</x-tabs.item></x-tabs>')
             ->assertSee('role="tablist"', escape: false);
+    }
+
+    #[Test]
+    public function a_column_of_tabs_says_it_runs_vertically(): void
+    {
+        $this->blade('<x-tabs orientation="vertical"><x-tabs.item>Timeline</x-tabs.item></x-tabs>')
+            ->assertSee('aria-orientation="vertical"', escape: false);
+
+        $this->blade('<x-tabs><x-tabs.item>Timeline</x-tabs.item></x-tabs>')
+            ->assertDontSee('aria-orientation', escape: false);
     }
 
     #[Test]

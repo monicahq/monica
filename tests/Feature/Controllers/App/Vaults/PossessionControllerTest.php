@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Enums\PossessionFieldKindEnum;
@@ -307,6 +312,7 @@ class PossessionControllerTest extends TestCase
     private function scranton(): array
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
 
         return [$user, Vault::factory()->create(['account_id' => $user->account_id])];
     }

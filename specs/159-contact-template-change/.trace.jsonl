@@ -1,0 +1,12 @@
+{"at":"2026-11-25T13:55:11.721Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":499,"in_bytes":25,"ms":28}
+{"at":"2026-11-25T14:01:56.919Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":640,"in_bytes":25,"ms":20}
+{"at":"2026-11-25T14:02:01.321Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":640,"in_bytes":21,"ms":21}
+{"at":"2026-11-25T14:06:12.735Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":787,"in_bytes":22,"ms":22}
+{"at":"2026-11-25T14:08:30.971Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":934,"in_bytes":25,"ms":24}
+{"at":"2026-11-25T14:08:36.002Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":934,"in_bytes":22,"ms":21}
+{"at":"2026-11-25T14:10:20.303Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":1094,"in_bytes":23,"ms":21}
+{"at":"2026-11-25T14:10:41.604Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":1242,"in_bytes":25,"ms":20}
+{"at":"2026-11-25T14:10:45.772Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":1242,"in_bytes":26,"ms":21}
+{"at":"2026-11-25T14:35:32.488Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":8967,"in_bytes":27,"ms":22}
+{"at":"2026-11-25T17:30:24.091Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":8967,"in_bytes":25,"ms":12}
+{"at":"2026-11-25T17:30:34.286Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/159-contact-template-change","files":[".spec-context.json"],"bytes":8967,"in_bytes":24,"ms":14}

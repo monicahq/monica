@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\CreateLifeEvent;
@@ -12,6 +17,7 @@ use App\Enums\LifeEventSourceEnum;
 use App\Enums\LogSourceEnum;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -30,6 +36,7 @@ use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -37,6 +44,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
 
@@ -50,6 +58,7 @@ class LifeEventController extends Controller
             'contact' => ['nullable', 'string'],
             'life_event_type' => ['nullable', 'string'],
             'slice' => ['nullable', 'string', 'regex:/^(upcoming|past|\d{4})$/'],
+            'in_person' => ['nullable', 'string', Rule::in(['true', 'false', 'unspecified'])],
         ]);
 
         $contact = isset($validated['contact'])
@@ -73,6 +82,7 @@ class LifeEventController extends Controller
         );
 
         $lifeEvents = $timeline->query($validated['slice'] ?? LifeEventTimeline::EVERYTHING)
+            ->when(isset($validated['in_person']), fn (Builder $query) => $query->metInPerson($validated['in_person']))
             ->with(LifeEventResource::RELATIONS)
             ->paginate($perPage);
 
@@ -108,7 +118,7 @@ class LifeEventController extends Controller
 
         $lifeEventType = $this->lifeEventType($request, $validated['life_event_type']);
         $people = $this->participants($vault, $validated['participants']);
-        $values = $this->values($request, $vault, $lifeEventType->structure?->publishedVersion);
+        $values = $this->values($request, $vault, $lifeEventType->structure?->publishedVersion, keepsTheFilesLeftOut: false);
 
         try {
             $lifeEvent = new CreateLifeEvent(
@@ -124,10 +134,16 @@ class LifeEventController extends Controller
                 participants: array_slice($people, 1),
                 values: $values ?? [],
                 createdFrom: request()->attributes->get('log_source') === LogSourceEnum::Mcp ? LifeEventSourceEnum::Mcp : LifeEventSourceEnum::Api,
-                userWasThere: (bool) ($validated['user_was_there'] ?? true),
+                userWasThere: isset($validated['user_was_there']) ? (bool) $validated['user_was_there'] : null,
+                inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
+                suggestInPerson: ! array_key_exists('is_in_person', $validated),
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            throw ValidationException::withMessages(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
@@ -160,7 +176,7 @@ class LifeEventController extends Controller
             ? $lifeEvent->structureVersion
             : $lifeEventType->structure?->publishedVersion;
 
-        $values = $this->values($request, $vault, $version);
+        $values = $this->values($request, $vault, $version, keepsTheFilesLeftOut: $version?->id === $lifeEvent->structure_version_id);
 
         $hiddenFieldIds = $this->reachesSensitiveFields($request->user()) ? [] : ($version?->inputFields() ?? new Collection)
             ->filter(fn (Field $field): bool => $field->is_sensitive && ! array_key_exists($field->id, $values ?? []))
@@ -189,9 +205,16 @@ class LifeEventController extends Controller
                 participants: array_slice($people, 1),
                 values: $values,
                 keptFieldIds: $hiddenFieldIds,
+                removesAFileSentEmpty: true,
+                changesInPerson: array_key_exists('is_in_person', $validated),
+                inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            throw ValidationException::withMessages(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
@@ -253,6 +276,7 @@ class LifeEventController extends Controller
             'location' => [...$sometimes, 'nullable', 'string', 'max:255'],
             'duration_in_minutes' => [...$sometimes, 'nullable', 'integer', 'min:1', 'max:'.Duration::LONGEST_IN_MINUTES],
             'user_was_there' => [...$sometimes, 'boolean'],
+            'is_in_person' => ['sometimes', 'nullable', 'boolean'],
             'fields' => ['nullable', 'array'],
         ];
     }
@@ -299,16 +323,23 @@ class LifeEventController extends Controller
     }
 
     /** @return array<int, mixed>|null */
-    private function values(Request $request, Vault $vault, ?StructureVersion $version): ?array
+    private function values(Request $request, Vault $vault, ?StructureVersion $version, bool $keepsTheFilesLeftOut): ?array
     {
-        if ($request->input('fields') === null) {
+        if ($request->input('fields') === null && $request->file('fields') === null) {
             return null;
         }
 
         $fields = $version?->inputFields() ?? new Collection;
+        $rules = FieldValueRules::for($fields, $vault);
+
+        foreach ($keepsTheFilesLeftOut ? $fields : [] as $field) {
+            if ($field->type->holdsAFile()) {
+                $rules["fields.{$field->id}"] = ['sometimes', ...$rules["fields.{$field->id}"] ?? []];
+            }
+        }
 
         return $request->validate(
-            FieldValueRules::withoutFiles($fields, $vault),
+            $rules,
             [],
             $fields->mapWithKeys(fn (Field $field): array => ["fields.{$field->id}" => mb_strtolower($field->label)])->all(),
         )['fields'] ?? [];

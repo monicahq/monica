@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Auth;
 
 use App\Actions\ConnectProviderToUser;
@@ -27,6 +32,9 @@ class SsoController extends Controller
      */
     public const string CONNECT_INTENT = 'sso.connect';
 
+    /** The session key holding whether the sign in screen's "remember me" box was ticked. */
+    private const string REMEMBER = 'sso.remember';
+
     /**
      * What the relay puts in front of the name it encrypts, so that the callback
      * accepts no ciphertext but its own, and the relay, which encrypts whatever
@@ -37,6 +45,10 @@ class SsoController extends Controller
     public function redirect(Request $request): SymfonyRedirectResponse
     {
         $request->session()->forget(self::CONNECT_INTENT);
+
+        // Kept across the provider's screens for the callback. An address without the box, such as an
+        // old bookmark, keeps remembering as it always did.
+        $request->session()->put(self::REMEMBER, $request->boolean('remember', true));
 
         try {
             return Socialite::driver($this->provider($request)->value)->redirect();
@@ -99,7 +111,7 @@ class SsoController extends Controller
             return $this->refuse(true, $exception->getMessage());
         }
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('providers')
             ->with('status', __(':provider now signs you in.', ['provider' => $provider->brandName()]));
     }
 
@@ -115,16 +127,18 @@ class SsoController extends Controller
             return $this->refuse(false, $exception->getMessage());
         }
 
+        $remember = (bool) $request->session()->pull(self::REMEMBER, true);
+
         if ($user->usesTwoFactorAuthentication()) {
             $request->session()->put('twoFactor.user.id', $user->id);
-            $request->session()->put('twoFactor.remember', true);
+            $request->session()->put('twoFactor.remember', $remember);
             $request->session()->put('twoFactor.signInMethod', SignInMethodEnum::Provider->value);
             $request->session()->put('twoFactor.provider', $provider->value);
 
             return redirect()->route('auth.twoFactor.new');
         }
 
-        Auth::guard('web')->login($user, remember: true);
+        Auth::guard('web')->login($user, remember: $remember);
         $request->session()->regenerate();
 
         return redirect()->intended(route('home.index'));
@@ -133,7 +147,7 @@ class SsoController extends Controller
     private function refuse(bool $connecting, string $message): RedirectResponse
     {
         if ($connecting) {
-            return redirect()->route('settings.security.index')->withErrors(['provider' => $message]);
+            return redirect()->route('settings.security.index')->withFragment('providers')->withErrors(['provider' => $message]);
         }
 
         return redirect()->route('auth.login.new')->withErrors(['email' => $message]);

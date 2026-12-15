@@ -1,4 +1,8 @@
 {{-- Everything written in a vault, or in every vault, that holds the words somebody typed. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\SearchViewModel $viewModel --}}
 @php
   $status = $viewModel->status();
@@ -63,7 +67,7 @@
     </form>
 
     @if ($status === \App\Actions\SearchRecords::TOO_SHORT)
-      <p role="status" aria-live="polite" class="text-sm text-muted">{{ __('Type at least two letters or digits to search.') }}</p>
+      <output aria-live="polite" class="block text-sm text-muted">{{ __('Type at least two letters or digits to search.') }}</output>
     @endif
 
     @if ($status === \App\Actions\SearchRecords::UNAVAILABLE)
@@ -83,7 +87,7 @@
     @if ($status === \App\Actions\SearchRecords::SEARCHED)
       <section x-data="{ shown: 'all' }" aria-label="{{ __('Results') }}" class="flex flex-col gap-5">
         <div class="flex flex-col gap-3">
-          <p role="status" aria-live="polite" class="text-sm text-muted">{{ $viewModel->countLine() }}</p>
+          <output aria-live="polite" class="block text-sm text-muted">{{ $viewModel->countLine() }}</output>
 
           @if ($groups !== [])
             <div role="group" aria-label="{{ __('Show') }}" class="flex flex-wrap gap-2">

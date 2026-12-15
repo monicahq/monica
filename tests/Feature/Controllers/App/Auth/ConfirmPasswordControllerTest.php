@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Auth;
 
 use App\Enums\UserActionEnum;
@@ -110,10 +115,10 @@ class ConfirmPasswordControllerTest extends TestCase
         $this->actingAs($user)->post(route('auth.confirmPassword.create'), ['password' => 'dundermifflin']);
 
         $this->actingAs($user)->post(route('settings.apiKeys.create'), ['name' => 'Sabre'])
-            ->assertRedirect(route('settings.security.index'));
+            ->assertRedirect(route('settings.security.index').'#api-keys');
 
         $this->actingAs($user)->post(route('settings.apiKeys.create'), ['name' => 'Athlead'])
-            ->assertRedirect(route('settings.security.index'));
+            ->assertRedirect(route('settings.security.index').'#api-keys');
 
         $this->assertSame(2, $user->tokens()->count());
     }

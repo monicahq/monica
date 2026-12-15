@@ -1,10 +1,14 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * One menu of the documentation header, a native <details> that already opens and closes on a
  * click, a tap and the keyboard. This adds what a menu is expected to do beyond that: Escape and a
  * click elsewhere close it, and a mouse resting on it opens it, closing a moment after the mouse
  * leaves so the pointer can cross the gap to the panel. Only one menu stays open at a time.
  */
-export default () => ({
+const headerMenu = () => ({
     menu: null,
     hovered: false,
     timer: null,
@@ -109,3 +113,5 @@ export default () => ({
         this.hovered = false;
     },
 });
+
+export default headerMenu;

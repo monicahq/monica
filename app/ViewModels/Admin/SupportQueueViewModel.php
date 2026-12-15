@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Admin;
 
 use App\Enums\SupportCategoryEnum;
@@ -103,7 +108,7 @@ class SupportQueueViewModel
         )->withQueryString());
     }
 
-    /** @return list<array{uuid: string, url: string, reference: string, subject: string, categoryLabel: string, lastLine: string, name: string, access: string, age: string}> */
+    /** @return list<array{uuid: string, url: string, reference: string, subject: string, categoryLabel: string, lastLine: string, hasDraft: bool, name: string, access: string, age: string}> */
     public function rows(): array
     {
         return collect($this->requests()->items())
@@ -122,6 +127,7 @@ class SupportQueueViewModel
                     'subject' => $supportRequest->subject,
                     'categoryLabel' => __($supportRequest->category->shortLabel()),
                     'lastLine' => $lastLine,
+                    'hasDraft' => (bool) $supportRequest->reply_draft_exists,
                     'name' => $supportRequest->user->name ?? __('Deleted user'),
                     'access' => __($supportRequest->account->accessKind()?->label() ?? 'Free plan'),
                     'age' => $supportRequest->created_at->diffForHumans(),

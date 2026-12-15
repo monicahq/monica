@@ -1,5 +1,9 @@
 {{-- The two faces of billing: what the account is on, and what it paid. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $current
   @var int $paymentCount
 --}}

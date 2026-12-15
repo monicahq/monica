@@ -1,5 +1,9 @@
 {{-- An inline message attached to the thing it is about, rather than a banner at the top. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $tone
   @var string|null $title
   @var string|null $icon

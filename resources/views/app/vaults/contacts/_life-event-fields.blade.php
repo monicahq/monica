@@ -1,5 +1,9 @@
 {{-- The custom fields of the life event type being recorded, and the details still on offer. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\Models\LifeEventType|null $lifeEventType
   @var array<int, array{id: int, label: string, field: \App\Models\Field, rawValue: \App\Models\FieldValue|null, hasOldValue: bool}> $fields
   @var \App\Models\Vault $vault

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Enums\DateFormatEnum;
@@ -11,6 +16,7 @@ use App\Helpers\AvailableLocales;
 use App\Helpers\Duration;
 use App\Helpers\FieldValueFormatter;
 use App\Helpers\FlagState;
+use App\Models\Account;
 use App\Models\Contact;
 use App\Models\FieldValue;
 use App\Models\GroupMember;
@@ -21,9 +27,10 @@ use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
+use Illuminate\Contracts\Pagination\Paginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Pagination\Paginator;
+use stdClass;
 
 class ContactTimelineBlock
 {
@@ -38,13 +45,14 @@ class ContactTimelineBlock
         private readonly ?int $editingId = null,
         private readonly ?int $editedId = null,
         private readonly int $perPage = self::PER_PAGE,
+        private readonly ?ContactGroupsBlock $groups = null,
     ) {}
 
-    /** @return array<int, array{year: int, countLabel: string, showsHeading: bool, entries: array<int, array{kind: string, id: int|string, icon: string, tint: string, title: string, date: string, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string|null, deleteLine: string|null}>}> */
+    /** @return array<int, array{year: int, countLabel: string, showsHeading: bool, entries: array<int, array{kind: string, id: int|string, icon: string, tint: string, title: string, date: string, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, userWasThere: bool, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string|null, deleteLine: string|null}>}> */
     public function years(): array
     {
         return once(function (): array {
-            $continuedYear = $this->yearThePreviousPageEndedIn();
+            $continuedYear = $this->previousPageEnd()?->year;
             $dated = [];
 
             foreach ($this->paginator()->items() as $lifeEvent) {
@@ -104,31 +112,68 @@ class ContactTimelineBlock
         return __('Life events, things you did together and changes to :name’s relationships land here, newest first.', ['name' => $this->contact->first_name ?? $this->contact->name]);
     }
 
-    /** @return Paginator<int, LifeEvent> */
+    /** @return Paginator<int, stdClass> */
     private function paginator(): Paginator
     {
-        return once(fn (): Paginator => $this->query()
-            ->with([
-                'lifeEventType',
-                'group',
-                'participants.participant',
-                'fieldValues' => fn ($query) => $query
-                    ->attached()
-                    ->whereNull('field_value_row_id')
-                    ->with(['field', 'valueListItem', 'file']),
-            ])
-            ->orderByDesc('happened_on')
-            ->orderByDesc('id')
-            ->simplePaginate($this->perPage, ['*'], 'timelinePage', $this->page));
+        return once(function (): Paginator {
+            // Keep deleted types for historical labels, but only link live groups.
+            $page = $this->query()
+                ->join('life_event_types as types', 'types.id', '=', 'life_events.life_event_type_id')
+                ->leftJoin('groups as event_groups', 'event_groups.id', '=', 'life_events.group_id')
+                ->orderByDesc('life_events.happened_on')
+                ->orderByDesc('life_events.id')
+                ->toBase()
+                ->simplePaginate($this->perPage, [
+                    'life_events.id', 'life_events.uuid', 'life_events.happened_on', 'life_events.title', 'life_events.user_was_there',
+                    'life_events.duration_in_minutes', 'life_events.location', 'life_events.narrative',
+                    'types.icon', 'types.colour', 'types.name as type_name', 'types.name_translation_key',
+                    'event_groups.name as group_name', 'event_groups.deleted_at as group_deleted_at',
+                    'event_groups.slug as group_slug', 'event_groups.uuid as group_uuid',
+                ], 'timelinePage', $this->page);
+
+            if ($page->isEmpty()) {
+                return $page;
+            }
+
+            // Only fetch details for visible entries, excluding the pagination lookahead.
+            $ids = array_column($page->items(), 'id');
+            $people = Contact::query()
+                ->join('life_event_participants as p', 'p.participant_id', '=', 'contacts.id')
+                ->where('p.participant_type', $this->contact->getMorphClass())
+                ->whereIn('p.life_event_id', $ids)
+                ->orderBy('p.position')
+                ->toBase()
+                ->get(['p.life_event_id', 'contacts.id', 'contacts.is_me', 'contacts.slug', 'contacts.uuid',
+                    'contacts.is_partial', 'contacts.first_name', 'contacts.middle_name', 'contacts.last_name',
+                    'contacts.formatted_name', 'contacts.nickname', 'contacts.maiden_name', 'contacts.name_order'])
+                ->groupBy('life_event_id');
+
+            $values = FieldValue::query()
+                ->where('valuable_type', (new LifeEvent)->getMorphClass())
+                ->whereIn('valuable_id', $ids)
+                ->attached()
+                ->whereNull('field_value_row_id')
+                ->with(['field', 'valueListItem', 'file'])
+                ->get()
+                ->groupBy('valuable_id');
+
+            foreach ($page->items() as $event) {
+                $event->happened_on = CarbonImmutable::parse($event->happened_on);
+                $event->people = $people->get($event->id, collect());
+                $event->fieldValues = $values->get($event->id, collect());
+            }
+
+            return $page;
+        });
     }
 
     /** @return Builder<LifeEvent> */
     private function query(): Builder
     {
         return LifeEvent::query()
-            ->where('account_id', $this->contact->account_id)
-            ->where('vault_id', $this->vault->id)
-            ->whereIn('id', LifeEventParticipant::query()
+            ->where('life_events.account_id', $this->contact->account_id)
+            ->where('life_events.vault_id', $this->vault->id)
+            ->whereIn('life_events.id', LifeEventParticipant::query()
                 ->select('life_event_id')
                 ->where('participant_type', $this->contact->getMorphClass())
                 ->where('participant_id', $this->contact->id));
@@ -150,54 +195,67 @@ class ContactTimelineBlock
      * A later page carries on the list where the previous one stopped, so a
      * year the previous page was already in does not get its heading twice.
      */
-    private function yearThePreviousPageEndedIn(): ?int
+    private function previousPageEnd(): ?CarbonImmutable
     {
-        if ($this->page === 1) {
-            return null;
-        }
+        return once(function (): ?CarbonImmutable {
+            if ($this->page === 1) {
+                return null;
+            }
 
-        return $this->query()
-            ->orderByDesc('happened_on')
-            ->orderByDesc('id')
-            ->skip(($this->page - 1) * $this->perPage - 1)
-            ->first()
-            ?->happened_on->year;
+            $date = $this->query()
+                ->orderByDesc('happened_on')
+                ->orderByDesc('id')
+                ->skip(($this->page - 1) * $this->perPage - 1)
+                ->toBase()
+                ->value('happened_on');
+
+            return $date === null ? null : CarbonImmutable::parse($date);
+        });
     }
 
-    /** @return array{kind: string, id: int, icon: string, tint: string, title: string, date: string, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string, deleteLine: string} */
-    private function entry(LifeEvent $lifeEvent): array
+    /** @return array{kind: string, id: int, icon: string, tint: string, title: string, date: string, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, userWasThere: bool, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string, deleteLine: string} */
+    private function entry(stdClass $lifeEvent): array
     {
-        $icon = $lifeEvent->lifeEventType->icon;
+        $icon = $lifeEvent->icon;
+        $userWasThere = $lifeEvent->user_was_there && ! $this->contact->is_me;
+        $readable = Account::buildsReadableAddressesFor($this->contact->account_id);
+        $names = [];
+        $others = [];
 
-        $others = $lifeEvent->participants
-            ->map(fn (LifeEventParticipant $participant): mixed => $participant->participant)
-            ->filter(fn (mixed $participant): bool => $participant instanceof Contact && $participant->id !== $this->contact->id)
-            ->map(fn (Contact $participant): array => [
-                'name' => $participant->first_name ?? $participant->name,
-                'url' => $participant->is_partial
+        foreach ($lifeEvent->people as $person) {
+            // Let Contact handle name order and unnamed contacts when no first name exists.
+            $name = $person->first_name ?? (new Contact)->setRawAttributes((array) $person)->name;
+            $names[] = $name;
+            if ($person->id === $this->contact->id || ($userWasThere && $person->is_me)) {
+                continue;
+            }
+
+            $others[] = [
+                'name' => $name,
+                'url' => $person->is_partial
                     ? null
-                    : route('contacts.show', ['vault' => $this->vault, 'contact' => $participant]),
-            ])
-            ->values()
-            ->all();
+                    : route('contacts.show', ['vault' => $this->vault, 'contact' => $readable ? $person->slug : $person->uuid]),
+            ];
+        }
 
         return [
             'kind' => 'lifeEvent',
             'id' => $lifeEvent->id,
             'icon' => in_array($icon, Section::ICONS, true) ? $icon : Section::DEFAULT_ICON,
-            'tint' => VaultColourEnum::tintFor($lifeEvent->lifeEventType->colour),
-            'title' => $lifeEvent->name,
+            'tint' => VaultColourEnum::tintFor($lifeEvent->colour),
+            'title' => $lifeEvent->title ?? $lifeEvent->type_name ?? __((string) $lifeEvent->name_translation_key),
             'date' => $this->write($lifeEvent->happened_on, $this->withoutTheYear($this->dateFormat())),
             'details' => $this->detailsOf($lifeEvent),
             'narrative' => $lifeEvent->narrative,
             'with' => $others,
-            'group' => $this->groupOf($lifeEvent),
+            'userWasThere' => $userWasThere,
+            'group' => $this->groupOf($lifeEvent, $readable),
             'isJustAdded' => $lifeEvent->id === $this->justAddedId,
             'isEditing' => $lifeEvent->id === $this->editingId,
             'isEdited' => $lifeEvent->id === $this->editedId && $lifeEvent->id !== $this->editingId,
-            'editUrl' => route('contacts.lifeEvents.edit', ['vault' => $this->vault, 'contact' => $this->contact, 'lifeEvent' => $lifeEvent]),
-            'destroyUrl' => route('contacts.lifeEvents.destroy', ['vault' => $this->vault, 'contact' => $this->contact, 'lifeEvent' => $lifeEvent]),
-            'deleteLine' => __('It is removed from the timeline of :names and waits 30 days in the trash of this vault, where it can be restored. The people stay.', ['names' => $this->namesOf($lifeEvent)]),
+            'editUrl' => route('contacts.lifeEvents.edit', ['vault' => $this->vault, 'contact' => $this->contact, 'lifeEvent' => $lifeEvent->uuid]),
+            'destroyUrl' => route('contacts.lifeEvents.destroy', ['vault' => $this->vault, 'contact' => $this->contact, 'lifeEvent' => $lifeEvent->uuid]),
+            'deleteLine' => __('It is removed from the timeline of :names and waits 30 days in the trash of this vault, where it can be restored. The people stay.', ['names' => $this->namesOf($names)]),
         ];
     }
 
@@ -207,35 +265,29 @@ class ContactTimelineBlock
      *
      * @return array{name: string, url: string}|null
      */
-    private function groupOf(LifeEvent $lifeEvent): ?array
+    private function groupOf(stdClass $lifeEvent, bool $readable): ?array
     {
-        $group = $lifeEvent->group;
-
-        if ($group === null || $group->trashed() || ! FlagState::isOn('groups', $this->user->account)) {
+        if ($lifeEvent->group_name === null || $lifeEvent->group_deleted_at !== null || ! FlagState::isOn('groups', $this->user->account)) {
             return null;
         }
 
         return [
-            'name' => $group->name,
-            'url' => route('groups.show', ['vault' => $this->vault, 'group' => $group]),
+            'name' => $lifeEvent->group_name,
+            'url' => route('groups.show', ['vault' => $this->vault, 'group' => $readable ? $lifeEvent->group_slug : $lifeEvent->group_uuid]),
         ];
     }
 
     /**
      * The first names of everybody who was there, the contact whose page this
      * is included, as one list.
+     *
+     * @param  list<string>  $names
      */
-    private function namesOf(LifeEvent $lifeEvent): string
+    private function namesOf(array $names): string
     {
-        $names = $lifeEvent->participants
-            ->map(fn (LifeEventParticipant $participant): mixed => $participant->participant)
-            ->filter(fn (mixed $participant): bool => $participant instanceof Contact)
-            ->map(fn (Contact $participant): string => $participant->first_name ?? $participant->name)
-            ->values();
-
-        return $names->count() > 1
-            ? __(':names and :last', ['names' => $names->slice(0, -1)->implode(__(', ')), 'last' => $names->last()])
-            : (string) $names->first();
+        return count($names) > 1
+            ? __(':names and :last', ['names' => implode(__(', '), array_slice($names, 0, -1)), 'last' => end($names)])
+            : ($names[0] ?? '');
     }
 
     /**
@@ -245,7 +297,7 @@ class ContactTimelineBlock
      *
      * @return array<int, string>
      */
-    private function detailsOf(LifeEvent $lifeEvent): array
+    private function detailsOf(stdClass $lifeEvent): array
     {
         $details = [];
 
@@ -282,6 +334,12 @@ class ContactTimelineBlock
      */
     private function memberships(): Collection
     {
+        if ($this->groups !== null) {
+            return once(fn (): Collection => $this->groups->records()
+                ->filter(fn (GroupMember $member): bool => $member->joined_on !== null || $member->left_on !== null)
+                ->sortBy('id'));
+        }
+
         return once(fn (): Collection => GroupMember::query()
             ->where('contact_id', $this->contact->id)
             ->where(fn (Builder $query): Builder => $query->whereNotNull('joined_on')->orWhereNotNull('left_on'))
@@ -306,7 +364,7 @@ class ContactTimelineBlock
 
             $items = $this->paginator()->items();
             $from = $this->paginator()->hasMorePages() && $items !== [] ? end($items)->happened_on->toDateString() : null;
-            $until = $this->page === 1 ? null : $this->dateThePreviousPageEndedOn();
+            $until = $this->previousPageEnd()?->toDateString();
             $period = new GroupPeriod($this->user);
             $entries = [];
 
@@ -353,16 +411,6 @@ class ContactTimelineBlock
 
             return $entries;
         });
-    }
-
-    private function dateThePreviousPageEndedOn(): ?string
-    {
-        return $this->query()
-            ->orderByDesc('happened_on')
-            ->orderByDesc('id')
-            ->skip(($this->page - 1) * $this->perPage - 1)
-            ->first()
-            ?->happened_on->toDateString();
     }
 
     private function write(CarbonInterface $date, string $format): string

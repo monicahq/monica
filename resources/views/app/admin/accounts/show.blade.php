@@ -1,4 +1,8 @@
 {{-- One account, as the operator sees it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\AccountViewModel $viewModel --}}
 <x-admin-layout :title="$viewModel->title()">
   <div class="mx-auto flex w-full max-w-240 flex-col gap-8">

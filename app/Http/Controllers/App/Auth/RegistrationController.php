@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Auth;
 
 use App\Actions\CreateAccount;
@@ -38,7 +43,7 @@ class RegistrationController extends Controller
         $rules = [
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class, 'disposable_email'],
+            'email' => ['required', 'string', 'email:rfc,filter', 'max:255', 'unique:'.User::class, 'disposable_email'],
             'password' => ['required', 'string', 'max:255', 'confirmed', Password::default()],
             'timezone' => ['nullable', 'string', 'timezone:all'],
             'terms' => ['accepted'],

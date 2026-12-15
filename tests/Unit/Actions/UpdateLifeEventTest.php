@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateLifeEvent;
@@ -19,6 +24,7 @@ use App\Models\LifeEventType;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
@@ -71,6 +77,40 @@ class UpdateLifeEventTest extends TestCase
         $this->assertTrue($lifeEvent->refresh()->user_was_there);
         $this->assertEquals('2026-06-01', $jim->refresh()->last_interaction_at?->toDateString());
         $this->assertEquals('2026-06-01', $pam->refresh()->last_interaction_at?->toDateString());
+    }
+
+    #[Test]
+    public function it_keeps_clears_or_replaces_the_answer_and_drops_it_with_the_user(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim, $pam] = $this->office();
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $call = $this->lifeEventTypeAsking($user, 'Call');
+        $lifeEvent = $this->record($user, $vault, $jim, $lunch, participants: [$pam]);
+        $lifeEvent->update(['is_in_person' => true]);
+
+        $edit = fn (array $arguments = []): LifeEvent => new UpdateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEvent: $lifeEvent,
+            lifeEventType: $arguments['type'] ?? $lunch,
+            happenedOn: CarbonImmutable::parse('2026-06-01'),
+            userWasThere: $arguments['wasThere'] ?? true,
+            participants: [$pam],
+            changesInPerson: $arguments['changes'] ?? false,
+            inPerson: $arguments['answer'] ?? null,
+        )->execute();
+
+        $this->assertTrue($edit()->is_in_person);
+        $this->assertTrue($edit(['type' => $call])->is_in_person);
+        $this->assertFalse($edit(['changes' => true, 'answer' => false])->is_in_person);
+        $this->assertNull($edit(['changes' => true, 'answer' => null])->is_in_person);
+
+        $edit(['changes' => true, 'answer' => true]);
+        $this->assertNull($edit(['wasThere' => false])->is_in_person);
+        $this->assertNull($edit()->is_in_person);
     }
 
     #[Test]
@@ -227,6 +267,22 @@ class UpdateLifeEventTest extends TestCase
     }
 
     #[Test]
+    public function it_lets_a_file_sent_empty_go_when_asked(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        [$user, $vault, $jim] = $this->office();
+        $party = $this->lifeEventTypeAsking($user, 'Party', ['Invitation' => FieldTypeEnum::File]);
+        $invitation = $party->structure->publishedVersion->inputFields()->firstOrFail();
+        $lifeEvent = $this->record($user, $vault, $jim, $party, values: [$invitation->id => UploadedFile::fake()->create('invitation.pdf', 4, 'application/pdf')]);
+
+        $this->update($user, $vault, $jim, $lifeEvent, $party, '2026-07-03', values: [$invitation->id => null], removesAFileSentEmpty: true);
+
+        $this->assertDatabaseMissing('field_values', ['valuable_id' => $lifeEvent->id, 'field_id' => $invitation->id]);
+    }
+
+    #[Test]
     public function it_keeps_a_type_that_was_switched_off_since(): void
     {
         Queue::fake();
@@ -270,6 +326,61 @@ class UpdateLifeEventTest extends TestCase
         $this->update($user, $vault, $jim, $lifeEvent, $call, '2026-08-30');
 
         $this->assertEquals($group->id, $lifeEvent->refresh()->group_id);
+    }
+
+    #[Test]
+    public function it_adds_the_users_own_contact_when_the_user_was_there_after_all(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->office();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $lifeEvent = $this->record($user, $vault, $jim, $lunch);
+
+        $this->update($user, $vault, $jim, $lifeEvent, $lunch, '2026-06-01', userWasThere: true);
+
+        $this->assertDatabaseHas('life_event_participants', ['life_event_id' => $lifeEvent->id, 'participant_id' => $michael->id, 'position' => 1]);
+        $this->assertEquals(2, $lifeEvent->refresh()->participant_count);
+        $this->assertEquals(1, $michael->refresh()->life_event_count);
+    }
+
+    #[Test]
+    public function it_takes_the_users_own_contact_off_when_the_user_was_not_there_after_all(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->office();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $lifeEvent = $this->record($user, $vault, $jim, $lunch, participants: [$michael]);
+
+        $this->update($user, $vault, $jim, $lifeEvent, $lunch, '2026-06-01', participants: [$michael], userWasThere: false);
+
+        $this->assertDatabaseMissing('life_event_participants', ['life_event_id' => $lifeEvent->id, 'participant_id' => $michael->id]);
+        $this->assertEquals(1, $lifeEvent->refresh()->participant_count);
+        $this->assertEquals(0, $michael->refresh()->life_event_count);
+        $this->assertNull($michael->last_life_event_at);
+        $this->assertNull($michael->last_interaction_at);
+    }
+
+    #[Test]
+    public function it_refuses_to_say_the_user_missed_a_life_event_about_their_own_contact(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->office();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $lifeEvent = $this->record($user, $vault, $michael, $lunch, participants: [$jim]);
+
+        $this->expectException(AuthorizationException::class);
+
+        try {
+            $this->update($user, $vault, $jim, $lifeEvent, $lunch, '2026-06-01', userWasThere: false);
+        } finally {
+            $this->assertTrue($lifeEvent->refresh()->user_was_there);
+        }
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact, 3: Contact, 4: Contact} */
@@ -325,7 +436,7 @@ class UpdateLifeEventTest extends TestCase
      * @param  array<int, int>  $removedFieldIds
      * @param  array<int, int>  $keptFieldIds
      */
-    private function update(User $user, Vault $vault, Contact $contact, LifeEvent $lifeEvent, LifeEventType $type, string $on, ?string $title = null, array $participants = [], ?array $values = [], array $removedFieldIds = [], array $keptFieldIds = [], bool $userWasThere = true): LifeEvent
+    private function update(User $user, Vault $vault, Contact $contact, LifeEvent $lifeEvent, LifeEventType $type, string $on, ?string $title = null, array $participants = [], ?array $values = [], array $removedFieldIds = [], array $keptFieldIds = [], bool $userWasThere = true, bool $removesAFileSentEmpty = false): LifeEvent
     {
         return new UpdateLifeEvent(
             user: $user,
@@ -340,6 +451,7 @@ class UpdateLifeEventTest extends TestCase
             values: $values,
             removedFieldIds: $removedFieldIds,
             keptFieldIds: $keptFieldIds,
+            removesAFileSentEmpty: $removesAFileSentEmpty,
         )->execute();
     }
 }

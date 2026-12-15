@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Settings\Account\Security;
 
 use App\Helpers\DeviceDescription;
@@ -43,10 +48,5 @@ class SessionListViewModel
         [$current, $others] = $sessions->partition(fn (array $session): bool => $session['isCurrent']);
 
         return $current->concat($others)->values()->all();
-    }
-
-    public function header(): string
-    {
-        return trans_choice('Signed in on :count device|Signed in on :count devices', count($this->sessions()));
     }
 }

@@ -1,8 +1,13 @@
 {{-- One link: its address, what it shows, and every time it was opened. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ShareLinkViewModel $viewModel --}}
 @php
   $url = session('shareLinkUrl');
   $visits = $viewModel->visits();
+  $retention = $viewModel->visitsRetention();
 @endphp
 <x-shell :title="$viewModel->title()" wide>
   <x-slot:breadcrumb>
@@ -72,6 +77,10 @@
         @endforelse
 
         <x-slot:footer>
+          @if ($retention !== null)
+            <p class="mb-3 text-pretty text-muted last:mb-0">{{ $retention }}</p>
+          @endif
+
           <x-pagination :paginator="$visits" :size="$viewModel->size()" :default="$viewModel->defaultSize()" id="visits" />
         </x-slot:footer>
       </x-panel>

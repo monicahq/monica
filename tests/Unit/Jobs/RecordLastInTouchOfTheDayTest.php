@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Jobs;
 
 use App\Actions\CreateLifeEvent;
@@ -35,6 +40,7 @@ class RecordLastInTouchOfTheDayTest extends TestCase
             contact: $jim,
             lifeEventType: $this->lifeEventTypeAsking($user, 'Meal'),
             happenedOn: CarbonImmutable::parse('2026-11-21'),
+            userWasThere: true,
         )->execute();
 
         new RecordLastInTouchOfTheDay()->handle();

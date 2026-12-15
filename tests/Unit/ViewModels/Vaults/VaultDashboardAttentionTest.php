@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Enums\ReminderAnswerEnum;
@@ -75,6 +80,25 @@ class VaultDashboardAttentionTest extends TestCase
         $bands = new VaultDashboardAttention(user: $user, vault: $vault)->bands();
 
         $this->assertSame(['sun'], array_column($bands, 'icon'));
+    }
+
+    #[Test]
+    public function it_names_the_first_people_overdue_first_and_marks_what_is_not_merely_upcoming(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-09-04 12:00:00', 'UTC'));
+        $user = User::factory()->create(['timezone' => 'UTC']);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        $this->deadline($this->onceIn($user, $vault, '2026-09-09'), '2026-09-09');
+        $this->deadline($this->onceIn($user, $vault, '2026-09-01'), '2026-09-01');
+        $this->deadline($this->onceIn($user, $vault, '2026-09-10'), '2026-09-10');
+
+        $people = new VaultDashboardAttention(user: $user, vault: $vault)->people(2);
+
+        $this->assertCount(2, $people);
+        $this->assertSame(['Stanley Hudson', 'Stanley Hudson'], array_column($people, 'name'));
+        $this->assertSame([true, false], array_column($people, 'isUrgent'));
+        $this->assertNotNull($people[0]['url']);
     }
 
     private function onceIn(User $user, Vault $vault, string $startsOn): Reminder

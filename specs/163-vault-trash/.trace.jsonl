@@ -1,0 +1,12 @@
+{"at":"2026-11-25T21:22:05.895Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":475,"in_bytes":25,"ms":27}
+{"at":"2026-11-25T21:22:42.815Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":616,"in_bytes":25,"ms":20}
+{"at":"2026-11-25T21:22:44.983Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":616,"in_bytes":21,"ms":21}
+{"at":"2026-11-25T21:28:18.455Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":763,"in_bytes":22,"ms":22}
+{"at":"2026-11-25T21:29:58.170Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":910,"in_bytes":25,"ms":21}
+{"at":"2026-11-25T21:30:02.037Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":910,"in_bytes":22,"ms":22}
+{"at":"2026-11-25T21:30:56.411Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":1070,"in_bytes":23,"ms":20}
+{"at":"2026-11-25T21:34:14.760Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":1218,"in_bytes":25,"ms":20}
+{"at":"2026-11-25T21:34:18.462Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":1218,"in_bytes":26,"ms":20}
+{"at":"2026-11-25T22:12:33.812Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":8068,"in_bytes":27,"ms":20}
+{"at":"2026-11-26T13:24:59.667Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":8068,"in_bytes":25,"ms":13}
+{"at":"2026-11-26T13:25:08.153Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/163-vault-trash","files":[".spec-context.json"],"bytes":8068,"in_bytes":24,"ms":13}

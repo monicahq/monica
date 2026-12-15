@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources\Admin;
 
 use App\Helpers\SupportRequestFacts;
@@ -45,6 +50,7 @@ class SupportRequestResource extends JsonResource
                 'opened_at' => $this->created_at->timestamp,
                 'last_activity_at' => $this->last_activity_at->timestamp,
                 'solved_at' => $this->solved_at?->timestamp,
+                'has_draft' => $this->whenHas('reply_draft_exists', fn (mixed $exists): bool => (bool) $exists),
                 'messages' => $this->whenLoaded('messages', fn (): array => $this->messages
                     ->map(fn (SupportMessage $message): array => new SupportMessageResource($message)->resolve($request))
                     ->values()
@@ -63,6 +69,9 @@ class SupportRequestResource extends JsonResource
                     ->map(fn (SupportIssueLink $issueLink): array => new SupportIssueLinkResource($issueLink)->resolve($request))
                     ->values()
                     ->all()),
+                'reply_draft' => $this->whenLoaded('replyDraft', fn (): ?array => $this->replyDraft === null
+                    ? null
+                    : new SupportReplyDraftResource($this->replyDraft)->resolve($request)),
             ],
             'links' => [
                 'self' => route('api.v1.admin.supportRequests.show', $this->uuid),

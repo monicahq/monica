@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\Profile;
 
 use App\Models\User;
@@ -42,6 +47,19 @@ class EmailControllerTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors('email');
+    }
+
+    #[Test]
+    public function it_refuses_an_address_without_a_domain_extension(): void
+    {
+        $user = User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
+
+        $response = $this->withConfirmedPassword()->actingAs($user)->put(route('settings.email.update'), [
+            'email' => 'jim.halpert@dundermifflin',
+        ]);
+
+        $response->assertSessionHasErrors('email');
+        $this->assertEquals('michael.scott@dundermifflin.com', $user->refresh()->email);
     }
 
     #[Test]

@@ -1,4 +1,8 @@
 {{-- How to connect an assistant to Monica over MCP, at /docs/mcp, open to anybody. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Docs\McpDocsViewModel $viewModel --}}
 @use('App\ViewModels\Docs\McpDocsViewModel')
 @use('Illuminate\Support\Str')
@@ -45,7 +49,7 @@
             <span class="sr-only">the server address</span>
           </button>
         </div>
-        <p role="status" aria-live="polite" class="text-sm text-body empty:hidden" x-text="label('server', '')"></p>
+        <output aria-live="polite" class="block text-sm text-body empty:hidden" x-text="label('server', '')"></output>
       </div>
     </section>
 
@@ -119,7 +123,7 @@
                       <span class="sr-only">{{ $item['block']['label'] }}</span>
                     </button>
                   </div>
-                  <p role="status" aria-live="polite" class="px-4 pt-2 text-sm text-body empty:hidden" x-text="label('{{ $key }}', '')"></p>
+                  <output aria-live="polite" class="block px-4 pt-2 text-sm text-body empty:hidden" x-text="label('{{ $key }}', '')"></output>
                   <x-scroll-region labelledby="block-{{ $key }}-label" class="px-4 py-3.5">
                     @foreach ($item['block']['lines'] as $line)
                       <div class="font-mono text-xs leading-[1.75] whitespace-pre">@foreach ($line['parts'] as $part)<span class="{{ $part['colour'] === 'brand' ? 'text-ink' : 'text-muted' }}" @if (str_contains($part['text'], $server)) x-text="swap({{ Js::from($part['text']) }})" @endif>{{ $part['text'] }}</span>@endforeach</div>

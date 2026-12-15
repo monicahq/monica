@@ -1,4 +1,8 @@
 {{-- One date this vault's owner answered, with the answer they gave. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ReminderRow $row --}}
 <div class="flex w-full flex-wrap items-center gap-x-4 gap-y-2.5 border-b border-hairline px-4 py-3.5 last:border-b-0">
   <div class="flex min-w-0 flex-1 flex-col gap-1">

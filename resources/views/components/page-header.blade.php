@@ -1,5 +1,9 @@
 {{-- The title of a screen, the line under it that says what the screen is for, and what you may do there. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string|null $title
   @var string|null $description
   @var \Illuminate\View\ComponentSlot|null $actions

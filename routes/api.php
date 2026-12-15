@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\Http\Controllers\Api\AccountExportController;
 use App\Http\Controllers\Api\AccountExportDownloadController;
 use App\Http\Controllers\Api\AccountImportContactController;
@@ -13,8 +18,15 @@ use App\Http\Controllers\Api\Admin\AgentFeedbackStatusController as AdminAgentFe
 use App\Http\Controllers\Api\Admin\SupportIssueLinkController as AdminSupportIssueLinkController;
 use App\Http\Controllers\Api\Admin\SupportNoteController as AdminSupportNoteController;
 use App\Http\Controllers\Api\Admin\SupportReplyController as AdminSupportReplyController;
+use App\Http\Controllers\Api\Admin\SupportReplyDraftController as AdminSupportReplyDraftController;
+use App\Http\Controllers\Api\Admin\SupportReplyDraftSendController as AdminSupportReplyDraftSendController;
 use App\Http\Controllers\Api\Admin\SupportRequestController as AdminSupportRequestController;
 use App\Http\Controllers\Api\Admin\SupportStatusController as AdminSupportStatusController;
+use App\Http\Controllers\Api\Admin\TestimonialApprovalController as AdminTestimonialApprovalController;
+use App\Http\Controllers\Api\Admin\TestimonialController as AdminTestimonialController;
+use App\Http\Controllers\Api\Admin\TestimonialPhotoController as AdminTestimonialPhotoController;
+use App\Http\Controllers\Api\Admin\TestimonialPublicationController as AdminTestimonialPublicationController;
+use App\Http\Controllers\Api\Admin\TestimonialRejectionController as AdminTestimonialRejectionController;
 use App\Http\Controllers\Api\AgentFeedbackController;
 use App\Http\Controllers\Api\ApiKeyController;
 use App\Http\Controllers\Api\Auth\LoginController;
@@ -31,11 +43,13 @@ use App\Http\Controllers\Api\CheckoutSessionController;
 use App\Http\Controllers\Api\ContactAvatarController;
 use App\Http\Controllers\Api\ContactCategoryController;
 use App\Http\Controllers\Api\ContactController;
+use App\Http\Controllers\Api\ContactDeceasedController;
 use App\Http\Controllers\Api\ContactDeletionController;
 use App\Http\Controllers\Api\ContactDuplicateController;
 use App\Http\Controllers\Api\ContactDuplicateDismissalController;
 use App\Http\Controllers\Api\ContactEntityController;
 use App\Http\Controllers\Api\ContactFavouriteController;
+use App\Http\Controllers\Api\ContactFileContentController;
 use App\Http\Controllers\Api\ContactGroupController;
 use App\Http\Controllers\Api\ContactListColumnController;
 use App\Http\Controllers\Api\ContactMarkdownController;
@@ -46,8 +60,12 @@ use App\Http\Controllers\Api\ContactNameRepresentationController;
 use App\Http\Controllers\Api\ContactPagesController;
 use App\Http\Controllers\Api\ContactPartialController;
 use App\Http\Controllers\Api\ContactRelationshipController;
+use App\Http\Controllers\Api\ContactReminderActivationController;
 use App\Http\Controllers\Api\ContactReminderController;
 use App\Http\Controllers\Api\ContactReminderOccurrenceController;
+use App\Http\Controllers\Api\ContactResolutionController;
+use App\Http\Controllers\Api\ContactRhythmController;
+use App\Http\Controllers\Api\ContactRhythmSnoozeController;
 use App\Http\Controllers\Api\ContactSectionController;
 use App\Http\Controllers\Api\ContactStructureVersionController;
 use App\Http\Controllers\Api\ContactSummaryController;
@@ -55,8 +73,10 @@ use App\Http\Controllers\Api\ContactTemplateController;
 use App\Http\Controllers\Api\ContactTemplatePreviewController;
 use App\Http\Controllers\Api\ContactVCardController;
 use App\Http\Controllers\Api\CountryController;
+use App\Http\Controllers\Api\CurrencyController;
 use App\Http\Controllers\Api\EmailSentController;
 use App\Http\Controllers\Api\EntityController;
+use App\Http\Controllers\Api\EntityFileContentController;
 use App\Http\Controllers\Api\EntityTypeActivationController;
 use App\Http\Controllers\Api\EntityTypeController;
 use App\Http\Controllers\Api\EntityTypePositionController;
@@ -73,17 +93,21 @@ use App\Http\Controllers\Api\GroupReminderController;
 use App\Http\Controllers\Api\GroupReminderOccurrenceAnswerController;
 use App\Http\Controllers\Api\GroupReminderOccurrenceController;
 use App\Http\Controllers\Api\GroupRestorationController;
+use App\Http\Controllers\Api\IntegrationCallController;
+use App\Http\Controllers\Api\KeepInTouchLaneController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeFolderController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeListColumnController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeListController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeListItemController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeNoteController;
 use App\Http\Controllers\Api\Knowledge\KnowledgeSearchController;
+use App\Http\Controllers\Api\LanguageController;
 use App\Http\Controllers\Api\LifeEventCategoryActivationController;
 use App\Http\Controllers\Api\LifeEventCategoryController;
 use App\Http\Controllers\Api\LifeEventCategoryPositionController;
 use App\Http\Controllers\Api\LifeEventCategoryTypeController;
 use App\Http\Controllers\Api\LifeEventController;
+use App\Http\Controllers\Api\LifeEventFileContentController;
 use App\Http\Controllers\Api\LifeEventRestorationController;
 use App\Http\Controllers\Api\LifeEventSliceController;
 use App\Http\Controllers\Api\LifeEventTypeActivationController;
@@ -95,7 +119,11 @@ use App\Http\Controllers\Api\LogController;
 use App\Http\Controllers\Api\McpCallController;
 use App\Http\Controllers\Api\MeContactListViewController;
 use App\Http\Controllers\Api\MeController;
+use App\Http\Controllers\Api\MeDashboardSectionController;
+use App\Http\Controllers\Api\MeEmailController;
 use App\Http\Controllers\Api\MeFullAccessOfferController;
+use App\Http\Controllers\Api\MePhotoController;
+use App\Http\Controllers\Api\MePreferencesController;
 use App\Http\Controllers\Api\MeTimezoneController;
 use App\Http\Controllers\Api\MeVaultListController;
 use App\Http\Controllers\Api\MeWelcomeController;
@@ -159,6 +187,10 @@ use App\Http\Controllers\Api\TemplateChangePreviewController;
 use App\Http\Controllers\Api\TemplateController;
 use App\Http\Controllers\Api\TemplateDuplicateController;
 use App\Http\Controllers\Api\TemplatePositionController;
+use App\Http\Controllers\Api\TestimonialController;
+use App\Http\Controllers\Api\TestimonialPhotoController;
+use App\Http\Controllers\Api\TestimonialRevisionController;
+use App\Http\Controllers\Api\TimezoneController;
 use App\Http\Controllers\Api\TrashController;
 use App\Http\Controllers\Api\TrashItemController;
 use App\Http\Controllers\Api\TrashRestorationController;
@@ -167,10 +199,15 @@ use App\Http\Controllers\Api\ValueListItemActivationController;
 use App\Http\Controllers\Api\ValueListItemController;
 use App\Http\Controllers\Api\ValueListItemPositionController;
 use App\Http\Controllers\Api\VaultController;
+use App\Http\Controllers\Api\VaultKeepInTouchController;
 use App\Http\Controllers\Api\VaultReminderController;
 use App\Http\Controllers\Api\VaultReminderOccurrenceController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Nightwatch\Http\Middleware\Sample;
+
+Route::post('vaults/{vault}/contacts/resolve', [ContactResolutionController::class, 'show'])
+    ->middleware(['auth:sanctum,api', 'api.token'])
+    ->name('api.contacts.resolve');
 
 Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::match(['GET', 'QUERY'], 'status', [StatusController::class, 'show'])->middleware(['throttle:60,1', Sample::rate(0.01)])->name('status');
@@ -178,16 +215,27 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::post('register', [RegistrationController::class, 'store'])->middleware(['registration', 'throttle:6,1'])->name('register');
     Route::post('login', [LoginController::class, 'store'])->middleware('throttle:6,1')->name('login');
 
-    Route::middleware(['auth:sanctum,api', 'api.token', 'query.body'])->group(function (): void {
+    Route::middleware(['auth:sanctum,api', 'api.token', 'query.body', 'api.record'])->group(function (): void {
         Route::delete('logout', [LoginController::class, 'destroy'])->name('logout');
 
         Route::match(['GET', 'QUERY'], 'me', [MeController::class, 'show'])->name('me');
         Route::put('me', [MeController::class, 'update'])->name('me.update');
+        Route::put('me/preferences', [MePreferencesController::class, 'update'])->name('me.preferences.update');
         Route::put('me/timezone', [MeTimezoneController::class, 'update'])->name('me.timezone.update');
         Route::put('me/vault-list', [MeVaultListController::class, 'update'])->name('me.vaultList.update');
         Route::put('me/contact-list-view', [MeContactListViewController::class, 'update'])->name('me.contactListView.update');
+        Route::put('me/dashboard-sections', [MeDashboardSectionController::class, 'update'])->name('me.dashboardSections.update');
         Route::put('me/welcome', [MeWelcomeController::class, 'update'])->name('me.welcome.update');
         Route::put('me/full-access-offer', [MeFullAccessOfferController::class, 'update'])->name('me.fullAccessOffer.update');
+        Route::match(['GET', 'QUERY'], 'me/photo/{size}', [MePhotoController::class, 'show'])->whereNumber('size')->name('me.photo.show');
+        Route::post('me/photo', [MePhotoController::class, 'update'])->middleware('flag:file-upload')->name('me.photo.update');
+        Route::delete('me/photo', [MePhotoController::class, 'destroy'])->name('me.photo.destroy');
+
+        // The current password travels with the request, so these share the limit of the web's password check
+        Route::middleware(['throttle:confirm-password'])->group(function (): void {
+            Route::put('me/email', [MeEmailController::class, 'update'])->name('me.email.update');
+            Route::delete('me', [MeController::class, 'destroy'])->name('me.destroy');
+        });
 
         // What's new, switched on per instance
         Route::middleware(['changelog'])->group(function (): void {
@@ -221,10 +269,29 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
             Route::match(['GET', 'QUERY'], 'admin/support-requests', [AdminSupportRequestController::class, 'index'])->name('admin.supportRequests');
             Route::match(['GET', 'QUERY'], 'admin/support-requests/{supportRequest}', [AdminSupportRequestController::class, 'show'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.show');
             Route::post('admin/support-requests/{supportRequest}/replies', [AdminSupportReplyController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.replies.create');
+            Route::put('admin/support-requests/{supportRequest}/draft', [AdminSupportReplyDraftController::class, 'update'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.draft.update');
+            Route::delete('admin/support-requests/{supportRequest}/draft', [AdminSupportReplyDraftController::class, 'destroy'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.draft.destroy');
+            Route::post('admin/support-requests/{supportRequest}/draft/send', [AdminSupportReplyDraftSendController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.draft.send.create');
             Route::post('admin/support-requests/{supportRequest}/notes', [AdminSupportNoteController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.notes.create');
             Route::put('admin/support-requests/{supportRequest}/status', [AdminSupportStatusController::class, 'update'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.status.update');
             Route::post('admin/support-requests/{supportRequest}/issue-links', [AdminSupportIssueLinkController::class, 'create'])->where('supportRequest', '[0-9a-fA-F-]{36}')->name('admin.supportRequests.issueLinks.create');
             Route::delete('admin/support-requests/{supportRequest}/issue-links/{issueLink}', [AdminSupportIssueLinkController::class, 'destroy'])->where(['supportRequest' => '[0-9a-fA-F-]{36}', 'issueLink' => '[0-9a-fA-F-]{36}'])->name('admin.supportRequests.issueLinks.destroy');
+        });
+
+        Route::match(['GET', 'QUERY'], 'testimonial', [TestimonialController::class, 'show'])->name('testimonial');
+        Route::post('testimonial', [TestimonialController::class, 'create'])->middleware('throttle:testimonials')->name('testimonial.create');
+        Route::post('testimonial/revisions', [TestimonialRevisionController::class, 'create'])->middleware('throttle:testimonials')->name('testimonial.revisions.create');
+        Route::delete('testimonial', [TestimonialController::class, 'destroy'])->name('testimonial.destroy');
+        Route::match(['GET', 'QUERY'], 'testimonial/photo', [TestimonialPhotoController::class, 'show'])->name('testimonial.photo.show');
+
+        Route::middleware(['administrator', 'administration'])->group(function (): void {
+            Route::match(['GET', 'QUERY'], 'admin/testimonials', [AdminTestimonialController::class, 'index'])->name('admin.testimonials');
+            Route::match(['GET', 'QUERY'], 'admin/testimonials/{testimonial}', [AdminTestimonialController::class, 'show'])->whereUuid('testimonial')->name('admin.testimonials.show');
+            Route::post('admin/testimonials/{testimonial}/approval', [AdminTestimonialApprovalController::class, 'create'])->whereUuid('testimonial')->name('admin.testimonials.approval.create');
+            Route::post('admin/testimonials/{testimonial}/rejection', [AdminTestimonialRejectionController::class, 'create'])->whereUuid('testimonial')->name('admin.testimonials.rejection.create');
+            Route::post('admin/testimonials/{testimonial}/publication', [AdminTestimonialPublicationController::class, 'create'])->whereUuid('testimonial')->name('admin.testimonials.publication.create');
+            Route::delete('admin/testimonials/{testimonial}', [AdminTestimonialController::class, 'destroy'])->whereUuid('testimonial')->name('admin.testimonials.destroy');
+            Route::match(['GET', 'QUERY'], 'admin/testimonials/{testimonial}/photo', [AdminTestimonialPhotoController::class, 'show'])->whereUuid('testimonial')->name('admin.testimonials.photo.show');
         });
 
         Route::post('agent-feedback', [AgentFeedbackController::class, 'create'])->middleware('throttle:10,1')->name('agentFeedback.create');
@@ -264,6 +331,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'logs', [LogController::class, 'index'])->name('logs');
         Route::match(['GET', 'QUERY'], 'logs/{log}', [LogController::class, 'show'])->where('log', '[1-9][0-9]*')->name('logs.show');
 
+        Route::match(['GET', 'QUERY'], 'integration-calls', [IntegrationCallController::class, 'index'])->name('integrationCalls');
+        Route::match(['GET', 'QUERY'], 'integration-calls/{integrationCall}', [IntegrationCallController::class, 'show'])->whereUuid('integrationCall')->name('integrationCalls.show');
         Route::match(['GET', 'QUERY'], 'mcp-calls', [McpCallController::class, 'index'])->middleware('flag:mcp-server')->name('mcpCalls');
         Route::match(['GET', 'QUERY'], 'mcp-calls/{mcpCall}', [McpCallController::class, 'show'])->middleware('flag:mcp-server')->where('mcpCall', '[0-9a-fA-F-]{36}')->name('mcpCalls.show');
 
@@ -289,6 +358,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/entities/{entity}', [EntityController::class, 'show'])->where('entity', '[0-9a-fA-F-]{36}')->name('entities.show');
         Route::put('vaults/{vault}/entities/{entity}', [EntityController::class, 'update'])->where('entity', '[0-9a-fA-F-]{36}')->name('entities.update');
         Route::delete('vaults/{vault}/entities/{entity}', [EntityController::class, 'destroy'])->where('entity', '[0-9a-fA-F-]{36}')->name('entities.destroy');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/entities/{entity}/files/{file}/content', [EntityFileContentController::class, 'show'])->middleware('flag:file-upload')->where(['entity' => '[0-9a-fA-F-]{36}', 'file' => '[0-9a-fA-F-]{36}'])->name('entities.files.content.show');
 
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/trash', [TrashController::class, 'index'])->name('trash');
         Route::delete('vaults/{vault}/trash', [TrashController::class, 'destroy'])->name('trash.empty');
@@ -372,6 +442,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('relationship-types/{relationshipType}/position', [RelationshipTypePositionController::class, 'update'])->where('relationshipType', '[0-9a-fA-F-]{36}')->name('relationshipTypes.position.update');
 
         Route::match(['GET', 'QUERY'], 'countries', [CountryController::class, 'index'])->name('countries');
+        Route::match(['GET', 'QUERY'], 'currencies', [CurrencyController::class, 'index'])->name('currencies');
+        Route::match(['GET', 'QUERY'], 'languages', [LanguageController::class, 'index'])->name('languages');
+        Route::match(['GET', 'QUERY'], 'timezones', [TimezoneController::class, 'index'])->name('timezones');
         Route::match(['GET', 'QUERY'], 'value-lists', [ValueListController::class, 'index'])->name('valueLists');
         Route::post('value-lists', [ValueListController::class, 'create'])->name('valueLists.create');
         Route::put('value-lists/{valueList}', [ValueListController::class, 'update'])->where('valueList', '[1-9][0-9]*')->name('valueLists.update');
@@ -499,6 +572,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/vcard', [ContactVCardController::class, 'show'])->middleware('flag:vcard-export')->name('contacts.vcard.show');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/markdown', [ContactMarkdownController::class, 'show'])->name('contacts.markdown.show');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/pages', [ContactPagesController::class, 'show'])->name('contacts.pages.show');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/files/{file}/content', [ContactFileContentController::class, 'show'])->middleware('flag:file-upload')->where('file', '[0-9a-fA-F-]{36}')->name('contacts.files.content.show');
+        Route::post('vaults/{vault}/contacts/resolve', [ContactResolutionController::class, 'show'])
+            ->withoutMiddleware('api.record')->name('contacts.resolve');
         Route::post('vaults/{vault}/contacts', [ContactController::class, 'create'])->name('contacts.create');
         Route::delete('vaults/{vault}/contacts', [ContactDeletionController::class, 'destroy'])->name('contacts.deletion.destroy');
         Route::put('vaults/{vault}/contacts/categories', [ContactCategoryController::class, 'update'])->name('contacts.categories.update');
@@ -512,6 +588,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('vaults/{vault}/contacts/{contact}/name-representations', [ContactNameRepresentationController::class, 'update'])->name('contacts.nameRepresentations.update');
 
         Route::put('vaults/{vault}/contacts/{contact}/favourite', [ContactFavouriteController::class, 'update'])->name('contacts.favourite.update');
+        Route::post('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'create'])->name('contacts.deceased.create');
+        Route::put('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'update'])->name('contacts.deceased.update');
+        Route::delete('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'destroy'])->name('contacts.deceased.destroy');
         Route::put('vaults/{vault}/contacts/{contact}/partial', [ContactPartialController::class, 'update'])->name('contacts.partial.update');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/avatar', [ContactAvatarController::class, 'show'])->name('contacts.avatar.show');
         Route::post('vaults/{vault}/contacts/{contact}/avatar', [ContactAvatarController::class, 'update'])->middleware('flag:file-upload')->name('contacts.avatar.update');
@@ -528,6 +607,15 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/template-changes/{templateChange}', [TemplateChangeController::class, 'show'])->where('templateChange', '[0-9a-fA-F-]{36}')->name('templateChanges.show');
         Route::put('vaults/{vault}/contacts/{contact}/sections/{section}', [ContactSectionController::class, 'update'])->name('contacts.sections.update');
 
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/keep-in-touch', [VaultKeepInTouchController::class, 'index'])->name('keepInTouch');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/keep-in-touch/lanes/{lane}', [KeepInTouchLaneController::class, 'show'])->where('lane', '[a-z_]+')->name('keepInTouch.lanes.show');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'show'])->name('contacts.rhythm.show');
+        Route::post('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'create'])->name('contacts.rhythm.create');
+        Route::put('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'update'])->name('contacts.rhythm.update');
+        Route::delete('vaults/{vault}/contacts/{contact}/rhythm', [ContactRhythmController::class, 'destroy'])->name('contacts.rhythm.destroy');
+        Route::put('vaults/{vault}/contacts/{contact}/rhythm/snooze', [ContactRhythmSnoozeController::class, 'update'])->name('contacts.rhythm.snooze.update');
+        Route::delete('vaults/{vault}/contacts/{contact}/rhythm/snooze', [ContactRhythmSnoozeController::class, 'destroy'])->name('contacts.rhythm.snooze.destroy');
+
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/reminders', [ContactReminderController::class, 'index'])->name('contacts.reminders');
         Route::post('vaults/{vault}/contacts/{contact}/reminders', [ContactReminderController::class, 'create'])->name('contacts.reminders.create');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/reminders/{reminder}', [ContactReminderController::class, 'show'])
@@ -539,6 +627,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::delete('vaults/{vault}/contacts/{contact}/reminders/{reminder}', [ContactReminderController::class, 'destroy'])
             ->where('reminder', '[0-9a-fA-F-]{36}')
             ->name('contacts.reminders.destroy');
+        Route::put('vaults/{vault}/contacts/{contact}/reminders/{reminder}/activation', [ContactReminderActivationController::class, 'update'])
+            ->where('reminder', '[0-9a-fA-F-]{36}')
+            ->name('contacts.reminders.activation.update');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/reminder-occurrences', [ContactReminderOccurrenceController::class, 'index'])->name('contacts.reminderOccurrences');
         Route::put('vaults/{vault}/contacts/{contact}/reminder-occurrences/{occurrence}/answer', [ReminderOccurrenceAnswerController::class, 'update'])
             ->where('occurrence', '[0-9a-fA-F-]{36}')
@@ -564,6 +655,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::post('vaults/{vault}/life-events', [LifeEventController::class, 'create'])->name('lifeEvents.create');
         Route::put('vaults/{vault}/life-events/{lifeEvent}', [LifeEventController::class, 'update'])->where('lifeEvent', '[0-9a-fA-F-]{36}')->name('lifeEvents.update');
         Route::delete('vaults/{vault}/life-events/{lifeEvent}', [LifeEventController::class, 'destroy'])->where('lifeEvent', '[0-9a-fA-F-]{36}')->name('lifeEvents.destroy');
+        Route::match(['GET', 'QUERY'], 'vaults/{vault}/life-events/{lifeEvent}/files/{file}/content', [LifeEventFileContentController::class, 'show'])->middleware('flag:file-upload')->where(['lifeEvent' => '[0-9a-fA-F-]{36}', 'file' => '[0-9a-fA-F-]{36}'])->name('lifeEvents.files.content.show');
         Route::put('vaults/{vault}/life-events/{lifeEvent}/restoration', [LifeEventRestorationController::class, 'update'])->where('lifeEvent', '[0-9a-fA-F-]{36}')->name('lifeEvents.restoration.update');
 
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/groups', [GroupController::class, 'index'])->middleware('flag:groups')->name('groups');

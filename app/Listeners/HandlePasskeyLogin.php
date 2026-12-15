@@ -2,10 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Listeners;
 
+use App\Enums\MeasurementEnum;
 use App\Enums\SignInMethodEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CheckLastLogin;
 use App\Jobs\LogUserAction;
 use App\Models\Passkey;
@@ -56,6 +63,8 @@ class HandlePasskeyLogin
             ip: request()->ip() ?? '',
             method: SignInMethodEnum::Passkey,
         ));
+
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'passkey', 'outcome' => 'accepted']);
     }
 
     private function recordConfirmation(User $user, Passkey $passkey): void

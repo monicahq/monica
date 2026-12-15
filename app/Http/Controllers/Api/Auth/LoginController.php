@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api\Auth;
 
 use App\Actions\AttemptLogin;
@@ -10,6 +15,8 @@ use App\Actions\DestroyApiKey;
 use App\Actions\EndOAuthConnection;
 use App\Actions\RevokeOAuthAccessToken;
 use App\Actions\VerifyTwoFactorCode;
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Helpers\TextSanitizer;
 use App\Http\Controllers\Controller;
 use App\Models\User;
@@ -95,10 +102,16 @@ class LoginController extends Controller
         }
 
         if ($code === null || $code === '') {
+            Measurement::count(MeasurementEnum::SignIn, ['method' => 'password', 'outcome' => 'refused']);
+
             return false;
         }
 
-        return new VerifyTwoFactorCode(user: $user, code: $code)->execute();
+        $verified = new VerifyTwoFactorCode(user: $user, code: $code)->execute();
+
+        Measurement::count(MeasurementEnum::SignIn, ['method' => 'password', 'outcome' => $verified ? 'accepted' : 'refused']);
+
+        return $verified;
     }
 
     private function keyName(?string $deviceName): string

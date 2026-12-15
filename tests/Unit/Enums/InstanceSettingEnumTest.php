@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Enums;
 
 use App\Enums\InstanceSettingEnum;
@@ -114,6 +119,19 @@ class InstanceSettingEnumTest extends TestCase
         $this->assertEquals('monica.changelog_enabled', $setting->configKey());
         $this->assertEquals('MONICA_CHANGELOG_ENABLED', $setting->environmentVariable());
         $this->assertEquals(InstanceSettingKindEnum::Boolean, $setting->kind());
+        $this->assertFalse($setting->fixedAtDeployment());
+    }
+
+    #[Test]
+    public function it_lets_an_administrator_switch_testimonials_with_the_variable_the_brief_names(): void
+    {
+        $setting = InstanceSettingEnum::TestimonialsEnabled;
+
+        $this->assertEquals('monica.testimonials_enabled', $setting->configKey());
+        $this->assertEquals('TESTIMONIALS_ENABLED', $setting->environmentVariable());
+        $this->assertEquals(InstanceSettingKindEnum::Boolean, $setting->kind());
+        $this->assertEquals(InstanceSettingGroupEnum::Testimonials, $setting->group());
+        $this->assertEquals('switchedOff', $setting->warnsWhen());
         $this->assertFalse($setting->fixedAtDeployment());
     }
 

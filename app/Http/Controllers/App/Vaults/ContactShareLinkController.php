@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreateShareLink;
@@ -57,7 +62,7 @@ class ContactShareLinkController extends Controller
     {
         abort_unless($contact->isReachableThrough($request->user(), $vault), 404);
 
-        $validated = $request->validate($this->rules($contact));
+        $validated = $request->validate($this->rules());
 
         $shareLink = new CreateShareLink(
             user: $request->user(),
@@ -118,7 +123,7 @@ class ContactShareLinkController extends Controller
         abort_unless($contact->isReachableThrough($request->user(), $vault), 404);
         abort_unless($this->isOn($shareLink, $contact), 404);
 
-        $validated = $request->validate($this->rules($contact, editing: true));
+        $validated = $request->validate($this->rules(editing: true));
 
         try {
             new UpdateShareLink(
@@ -172,7 +177,7 @@ class ContactShareLinkController extends Controller
     }
 
     /** @return array<string, array<int, string>> */
-    private function rules(Contact $contact, bool $editing = false): array
+    private function rules(bool $editing = false): array
     {
         $spans = array_map(fn (ShareLinkExpiryEnum $case): string => $case->value, ShareLinkExpiryEnum::cases());
 

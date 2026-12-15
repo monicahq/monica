@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\ViewModels\Docs\ApiDocsFields;
 use App\ViewModels\Docs\ApiDocsViewModel;
 
@@ -105,7 +110,7 @@ $reminderAttributes = [
     ['name' => 'time', 'type' => 'string', 'description' => 'The local hour it is told at, on the day itself.'],
     ['name' => 'timezone', 'type' => 'string', 'description' => 'The time zone that hour is read in, fixed when the reminder was made.'],
     ['name' => 'is_active', 'type' => 'boolean', 'description' => 'Whether it still produces dates. A reminder about an archived contact, or one whose date was cleared, stops and says why.'],
-    ['name' => 'inactive_reason', 'type' => 'string', 'description' => 'Why it stopped: value_cleared, record_archived, record_deleted or field_removed. Null while it is active.'],
+    ['name' => 'inactive_reason', 'type' => 'string', 'description' => 'Why it stopped: value_cleared, record_archived, record_deleted, field_removed, or contact_deceased when it was suspended as the contact was marked as deceased. Null while it is active.'],
     ['name' => 'next_date', 'type' => 'string', 'description' => 'The next date it comes due, or null when nothing is ahead of it.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the reminder was made, as a count of seconds since 1970.'],
 ];
@@ -227,7 +232,7 @@ return [
             'method' => 'DELETE',
             'path' => '/vaults/{vault}/contacts/{contact}/reminders/{reminder}',
             'examplePath' => '/vaults/'.$vaultSlug.'/contacts/'.$contactSlug.'/reminders/'.$reminderId,
-            'description' => 'Stop a reminder for good. There is no pause: deleting is the only way to stop one.',
+            'description' => 'Stop a reminder for good. Deleting is the only way to stop one yourself, apart from suspending it when the contact is marked as deceased.',
             'body' => [
                 'Nothing further is delivered, and the dates still waiting for an answer are dropped. The answers already given stay, and are still read from the dates endpoint.',
             ],
@@ -235,6 +240,23 @@ return [
             'pathParams' => $reminderIdentifier,
             'returns' => 'Nothing at all.',
             'responseStatus' => 204,
+        ],
+        [
+            'id' => 'reminders-activation-update',
+            'returnFields' => ApiDocsFields::one('reminder', 'reminder', $reminderAttributes),
+            'title' => 'Reactivate a suspended reminder',
+            'label' => 'Reactivate a reminder',
+            'method' => 'PUT',
+            'path' => '/vaults/{vault}/contacts/{contact}/reminders/{reminder}/activation',
+            'examplePath' => '/vaults/'.$vaultSlug.'/contacts/'.$contactSlug.'/reminders/'.$reminderId.'/activation',
+            'description' => 'Bring back one reminder that was suspended when its contact was marked as deceased.',
+            'body' => [
+                'The contact can stay marked as deceased: a reminder brought back here produces dates again from now on. Only a reminder whose inactive_reason is contact_deceased can be reactivated.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => $reminderIdentifier,
+            'returns' => 'The reminder object as it stands now. A reminder belonging to somebody else, or about another contact, answers 404. A reminder stopped for another reason answers 422 under reminder.',
+            'response' => ['data' => $reminder],
         ],
         [
             'id' => 'reminder-occurrences-index',

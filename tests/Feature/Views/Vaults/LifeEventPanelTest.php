@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Views\Vaults;
 
 use App\Actions\CreateLifeEvent;
@@ -68,6 +73,26 @@ class LifeEventPanelTest extends TestCase
         $response->assertSee('aria-labelledby="life-event-field-'.$occasion->id.'-label"', escape: false);
         $response->assertSee('Not recorded');
         $response->assertSee('Catch-up');
+    }
+
+    #[Test]
+    public function it_asks_whether_we_met_in_person_with_three_named_choices_and_a_status_for_the_change(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+
+        $response = $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk();
+
+        $response->assertSee('We met in person');
+        $response->assertSee('Yes, in person');
+        $response->assertSee('No, remotely');
+        $response->assertSee('Not specified');
+        $response->assertSee('name="is_in_person"', escape: false);
+        $response->assertSee('<output id="meeting-mode-note"', escape: false);
+        $response->assertSee('aria-live="polite"', escape: false);
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact} */

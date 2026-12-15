@@ -1,4 +1,9 @@
 {{-- Laravel's notification email, published so every line of it goes through the translations. --}}
+{{--
+  SPDX-FileCopyrightText: Taylor Otwell
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: MIT AND AGPL-3.0-or-later
+--}}
 <x-mail::message>
 @if (! empty($greeting))
 # {{ $greeting }}

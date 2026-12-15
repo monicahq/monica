@@ -2,16 +2,27 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
+use App\Enums\CountryEnum;
+use App\Enums\DefaultFieldEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\NameOrderEnum;
 use App\Enums\ValueListEnum;
 use App\Enums\VersionStatusEnum;
+use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\RecordContactVisit;
 use App\Models\Contact;
+use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\FieldValueRow;
+use App\Models\Group;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\Section;
@@ -157,8 +168,8 @@ class ContactControllerTest extends TestCase
 
         $this->actingAs($user)->get(route('contacts.index', ['vault' => $vault, 'filter' => 'all', 'categories' => [$sales->id]]))
             ->assertOk()
-            ->assertSee('Categories')
-            ->assertSee('name="categories[]"', false)
+            ->assertSee('Category')
+            ->assertSee('role="menuitemradio"', false)
             ->assertSee('Halpert')
             ->assertDontSee('Flenderson');
     }
@@ -173,6 +184,28 @@ class ContactControllerTest extends TestCase
 
         $this->actingAs($user)->get(route('contacts.index', ['vault' => $vault, 'filter' => 'all', 'categories' => [$elsewhere->id]]))
             ->assertSessionHasErrors('categories.0');
+    }
+
+    #[Test]
+    public function it_refuses_a_group_of_another_vault(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $elsewhere = Group::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+
+        $this->actingAs($user)->get(route('contacts.index', ['vault' => $vault, 'filter' => 'all', 'groups' => [$elsewhere->uuid]]))
+            ->assertSessionHasErrors('groups.0');
+    }
+
+    #[Test]
+    public function it_keeps_the_groups_chosen_when_it_redirects_the_bare_address(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $party = Group::factory()->create(['vault_id' => $vault->id]);
+
+        $this->actingAs($user)->get(route('contacts.index', ['vault' => $vault, 'groups' => [$party->uuid]]))
+            ->assertRedirect(route('contacts.index', ['vault' => $vault, 'filter' => 'all', 'sort' => 'name', 'direction' => 'asc', 'groups' => [$party->uuid]]));
     }
 
     #[Test]
@@ -475,7 +508,94 @@ class ContactControllerTest extends TestCase
             ->assertSee('x-data="contactMarkdownCopy(', false)
             ->assertSee('Export as Markdown')
             ->assertSee('Copy as Markdown')
-            ->assertSee('role="status"', false);
+            ->assertSee('<output', false);
+    }
+
+    #[Test]
+    public function it_draws_the_markdown_of_a_note_on_the_contact_page(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        new CreateDefaultTemplate(user: $user)->handle();
+
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $michael = Contact::factory()->create([
+            'vault_id' => $vault->id,
+            'account_id' => $user->account_id,
+            'structure_version_id' => Template::query()->where('account_id', $user->account_id)->sole()->structure->published_version_id,
+        ]);
+
+        $notes = Field::query()->where('account_id', $user->account_id)->where('key', DefaultFieldEnum::Notes->value)->sole();
+        $note = $notes->children->firstWhere('key', DefaultFieldEnum::Note->value);
+        $text = "**Email history**\n\n**Who:** Pam\n- Call\n- Write\n\n<script>alert(1)</script>\n\n[Call](javascript:alert(1))";
+
+        $row = FieldValueRow::factory()->create([
+            'valuable_id' => $michael->id,
+            'field_id' => $notes->id,
+            'position' => 1,
+        ]);
+
+        FieldValue::factory()->create([
+            'valuable_id' => $michael->id,
+            'field_id' => $note->id,
+            'field_value_row_id' => $row->id,
+            'value_string' => null,
+            'value_text' => $text,
+        ]);
+
+        $this->actingAs($user)->get(route('contacts.show', [$vault, $michael, 'page' => 'general']))
+            ->assertStatus(200)
+            ->assertSee('<strong>Email history</strong>', escape: false)
+            ->assertSee('<strong>Who:</strong> Pam', escape: false)
+            ->assertSee('<li>Call</li>', escape: false)
+            ->assertSee('&lt;script&gt;', escape: false)
+            ->assertDontSee('<script>alert(1)</script>', escape: false)
+            ->assertDontSee('javascript:', escape: false)
+            ->assertDontSee('**Email history**');
+    }
+
+    #[Test]
+    public function it_offers_to_keep_in_touch_and_draws_the_strip_once_it_is_on(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $michael = $this->contact($vault, 'Michael', 'Scott');
+        $url = route('contacts.show', ['vault' => $vault, 'contact' => $michael]);
+
+        $this->actingAs($user)->get($url)
+            ->assertStatus(200)
+            ->assertSee('action="'.route('contacts.rhythm.create', ['vault' => $vault, 'contact' => $michael]).'"', false)
+            ->assertSee('x-data="contactRhythmDialog(', false)
+            ->assertSee('How often?')
+            ->assertDontSee('id="contact-keep-in-touch-title"', false);
+
+        ContactRhythm::factory()->create(['contact_id' => $michael->id]);
+
+        $this->actingAs($user)->get($url)
+            ->assertStatus(200)
+            ->assertSee('id="contact-keep-in-touch-title"', false)
+            ->assertSee('aria-controls="contact-keep-in-touch-track"', false)
+            ->assertSee('Stop keeping in touch with Michael Scott?');
+    }
+
+    #[Test]
+    public function it_keeps_the_keep_in_touch_button_on_the_own_contact_and_says_why_it_is_refused(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $michael = $this->contact($vault, 'Michael', 'Scott');
+        $michael->update(['is_me' => true]);
+
+        $this->actingAs($user)->get(route('contacts.show', ['vault' => $vault, 'contact' => $michael]))
+            ->assertStatus(200)
+            ->assertSee('aria-describedby="contact-rhythm-refusal"', false)
+            ->assertSee('This is the contact that represents you, so there is nobody to reconnect with.')
+            ->assertDontSee('How often?');
     }
 
     #[Test]
@@ -749,6 +869,32 @@ class ContactControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_fills_a_section_in_in_the_same_number_of_queries_however_many_addresses_it_asks_for(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $user->account->features()->active('marketplace');
+        $user->account->features()->active('vcard-export');
+        $user->account->features()->active('groups');
+        $user->account->hasFullAccess();
+
+        $countries = ValueList::factory()->supplied(ValueListEnum::Countries)->create(['account_id' => $user->account_id]);
+        ValueListItem::factory()->supplied(CountryEnum::Canada)->create([
+            'account_id' => $user->account_id,
+            'value_list_id' => $countries->id,
+        ]);
+
+        $few = $this->contactOnAVersionOf($user, $vault, sections: 1, addressFields: 1);
+        $many = $this->contactOnAVersionOf($user, $vault, sections: 1, addressFields: 5);
+
+        $this->assertSame(
+            $this->queriesEditing($user, $vault, $few),
+            $this->queriesEditing($user, $vault, $many),
+            'Offering the countries must not cost a query per address.',
+        );
+    }
+
+    #[Test]
     public function it_reads_a_record_in_the_same_number_of_queries_whatever_its_structure_holds(): void
     {
         Queue::fake();
@@ -812,7 +958,7 @@ class ContactControllerTest extends TestCase
             ->assertSee(route('contacts.partial.update', ['vault' => $vault, 'contact' => $holly]));
     }
 
-    private function contactOnAVersionOf(User $user, Vault $vault, int $sections, int $choiceFields = 0): Contact
+    private function contactOnAVersionOf(User $user, Vault $vault, int $sections, int $choiceFields = 0, int $addressFields = 0): Contact
     {
         $template = Template::factory()->create(['account_id' => $user->account_id]);
         $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
@@ -842,6 +988,14 @@ class ContactControllerTest extends TestCase
                     'type' => FieldTypeEnum::Select,
                     'value_list_id' => $list->id,
                     'position' => $choice + 3,
+                ]);
+            }
+
+            for ($address = 1; $address <= $addressFields; $address++) {
+                Field::factory()->create([
+                    'section_version_id' => $sectionVersion->id,
+                    'type' => FieldTypeEnum::Address,
+                    'position' => $choiceFields + $address + 3,
                 ]);
             }
 

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources;
 
 use App\Enums\ValueListEnum;
@@ -29,6 +34,7 @@ class ValueListResource extends JsonResource
                         'id' => $item->id,
                         'label' => $item->label,
                         'country_code' => $this->key === ValueListEnum::Countries->value ? $item->countryCode() : null,
+                        'currency_code' => $this->key === ValueListEnum::Currencies->value ? $item->currencyCode() : null,
                         'is_active' => $item->is_active,
                         'position' => $item->position,
                     ])

@@ -2,8 +2,14 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Tools;
 
+use App\Models\Contact;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
 use Laravel\Mcp\Request;
@@ -45,6 +51,7 @@ class ListContactSummaries extends Tool
             'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
             'filter' => $schema->string()->enum(['partial', 'full'])->description('partial keeps only the people without a record of their own; full keeps only the contacts with one. Both when left out.'),
             'archived' => $schema->string()->enum(['excluded', 'included'])->description('included adds the archived contacts. excluded when left out.'),
+            'deceased' => $schema->string()->enum([Contact::LIVING, Contact::DECEASED])->description('Limit the list to living or deceased contacts.'),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),
             'per_page' => $schema->integer()->description("How many contacts a page holds: {$default} unless asked, {$maximum} at most."),
         ];

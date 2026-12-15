@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
 use App\Enums\FieldTypeEnum;
@@ -219,7 +224,7 @@ class StructureFileReader
     {
         $lifeEventType = StructureFileValues::object($node, 'life_event_type', [
             'name', 'name_translation_key', 'description', 'icon', 'colour',
-            'category', 'category_key', 'version_number', 'pages',
+            'category', 'category_key', 'is_in_person', 'version_number', 'pages',
         ], ['pages']);
 
         $pages = $this->pages($lifeEventType['pages'], 'life_event_type.pages');
@@ -247,6 +252,7 @@ class StructureFileReader
             'colour' => $colour === null ? null : mb_strtolower($colour),
             'category' => StructureFileValues::nullableString($lifeEventType, 'category', 'life_event_type', 255),
             'category_key' => StructureFileValues::identifier($lifeEventType, 'category_key', 'life_event_type', 64),
+            'is_in_person' => StructureFileValues::nullableBoolean($lifeEventType, 'is_in_person', 'life_event_type'),
             'version_number' => StructureFileValues::integer($lifeEventType, 'version_number', 'life_event_type', 1, 9999, 1),
             'pages' => $pages,
         ];

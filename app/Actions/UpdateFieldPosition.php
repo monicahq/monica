@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\UserActionEnum;
@@ -40,11 +45,14 @@ class UpdateFieldPosition
 
     private function update(): void
     {
+        $sectionVersion = $this->field->sectionVersion;
+
         $siblings = Field::query()
             ->where('section_version_id', $this->field->section_version_id)
             ->where('parent_field_id', $this->field->parent_field_id)
             ->orderBy('position')
             ->get()
+            ->each->setRelation('sectionVersion', $sectionVersion)
             ->reject(fn (Field $field): bool => $field->is($this->field))
             ->values();
 

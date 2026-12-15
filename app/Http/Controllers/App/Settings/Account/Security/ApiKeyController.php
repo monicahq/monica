@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Settings\Account\Security;
 
 use App\Actions\CreateApiKey;
@@ -46,7 +51,7 @@ class ApiKeyController extends Controller
             return back()->withErrors(['administration' => $e->getMessage()])->withInput();
         }
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('api-keys')
             ->with('apiKey', $apiKey)
             ->with('status', __('Your API key is ready.'))
             ->with('status_description', __('Copy it now. It is not shown again.'));
@@ -59,7 +64,7 @@ class ApiKeyController extends Controller
             apiKeyId: $apiKey,
         )->execute();
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('api-keys')
             ->with('status', __('The API key is revoked.'))
             ->with('status_description', __('Anything still using it stops working.'));
     }

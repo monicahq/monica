@@ -1,4 +1,8 @@
 {{-- Whether the search engine answers, and what each index holds beside what the instance holds. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\SearchEngineViewModel $viewModel --}}
 <x-admin-layout :title="__('Search engine')">
   <x-modal.confirm-password

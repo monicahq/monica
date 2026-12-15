@@ -1,10 +1,14 @@
 {{-- The form recording a loan of a possession, editing one, or marking one as returned. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionLoansViewModel $viewModel --}}
 @php
   $form = $viewModel->form();
   $value = fn (string $key, string $default = ''): string => (string) old($key, $form['values'][$key] ?? $default);
   $conditions = $viewModel->conditions();
-  $currency = \App\Enums\CurrencyEnum::tryFrom((string) old('deposit_currency')) ?? $form['currency'];
+  $currency = old('deposit_currency') ?: $form['currency'];
   $isCreatingContact = (bool) old('new_contact', false);
   $isInProvenance = (bool) old('is_in_provenance', $value('is_in_provenance') === '1');
 @endphp
@@ -121,7 +125,7 @@
 
       <div class="grid grid-cols-[repeat(auto-fit,minmax(9.375rem,1fr))] gap-4">
         <x-input type="number" min="0" step="0.01" id="loan-deposit" name="deposit_amount" :label="__('Deposit')" optional :value="$value('deposit_amount')" :error="$errors->get('deposit_amount')" />
-        <x-currency-picker id="loan-deposit-currency" name="deposit_currency" :label="__('Currency')" optional :value="$currency" :error="$errors->get('deposit_currency')" />
+        <x-currency-picker id="loan-deposit-currency" name="deposit_currency" :label="__('Currency')" optional :options="$form['currencies']" :value="$currency" :error="$errors->get('deposit_currency')" />
       </div>
 
       <x-textarea id="loan-purpose" name="purpose" :label="__('Purpose')" optional :rows="2" :value="$value('purpose')" :placeholder="__('An exhibition, a repair off site, a loan to a friend')" :error="$errors->get('purpose')" />

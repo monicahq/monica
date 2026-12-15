@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\ViewModels\Docs\ApiDocsFields;
 use App\ViewModels\Docs\ApiDocsViewModel;
 
@@ -30,13 +35,14 @@ $lifeEvent = [
         'narrative' => 'Michael insisted on paying, then asked for the receipt.',
         'location' => 'Scranton',
         'user_was_there' => true,
+        'is_in_person' => true,
         'participants' => [
             ['id' => '0d3f9b2e-6a41-4c7d-9e58-2b1a7c4e6f90', 'name' => 'Pam Beesly', 'position' => 0, 'role' => null, 'notes' => null],
             ['id' => 'e5a8c1f3-7b29-4d06-8a4e-5c2d9f1b3a67', 'name' => 'Jim Halpert', 'position' => 1, 'role' => null, 'notes' => null],
         ],
         'entity_participants' => [],
         'fields' => [
-            ['field_id' => '412', 'key' => 'dish', 'label' => 'Dish', 'type' => 'text', 'row' => null, 'value' => 'Chicken parm', 'is_hidden' => false],
+            ['field_id' => '412', 'key' => 'dish', 'label' => 'Dish', 'type' => 'text', 'row' => null, 'value' => 'Chicken parm', 'is_hidden' => false, 'file' => null],
         ],
         'created_from' => 'api',
         'deleted_at' => null,
@@ -73,7 +79,8 @@ $lifeEventAttributes = [
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'description' => 'How long it lasted, in minutes, or null.'],
     ['name' => 'narrative', 'type' => 'string', 'description' => 'What was written about it, or null.'],
     ['name' => 'location', 'type' => 'string', 'description' => 'Where it happened, or null.'],
-    ['name' => 'user_was_there', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to was there. A life event counts towards the Last in touch date of its participants only when they were and its type updates that date.'],
+    ['name' => 'user_was_there', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to was there. When it is true, the contact that represents them is one of the participants, and when it is false it is not. A life event counts towards the Last in touch date of its participants only when they were and its type updates that date.'],
+    ['name' => 'is_in_person', 'type' => 'boolean', 'description' => 'Whether the person the key belongs to met the participants in person: true, false, or null when unspecified, which is not the same as false. It is null unless they were there with somebody else, and only a life event with true sets Last seen on the contacts who took part.'],
     ['name' => 'participants', 'type' => 'array', 'description' => 'The contacts who were there, in order. The first is the person the life event is recorded for.'],
     ['name' => 'participants[]', 'type' => 'object', 'description' => 'One contact who was there.'],
     ['name' => 'participants[].id', 'type' => 'uuid', 'description' => 'The id of the contact.'],
@@ -91,6 +98,7 @@ $lifeEventAttributes = [
     ['name' => 'fields[].row', 'type' => 'integer', 'description' => 'For a field inside a repeating group, the id of the repetition it belongs to, which is the id an update keeps that repetition by. Null otherwise.'],
     ['name' => 'fields[].value', 'type' => 'string', 'description' => 'The value, written as the contact page shows it. A file field gives the name of the file. Null when hidden.'],
     ['name' => 'fields[].is_hidden', 'type' => 'boolean', 'description' => 'Whether the value was held back because the field is sensitive and the key does not hold the sensitive-fields scope.'],
+    ['name' => 'fields[].file', 'type' => 'object', 'description' => 'For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a life event\'s file answers at with a key. Null for any other field, and when hidden.', 'opaque' => true],
     ['name' => 'created_from', 'type' => 'string', 'description' => 'Where it was written from: contact, dashboard, group, api, mcp, day, import or module.'],
     ['name' => 'deleted_at', 'type' => 'timestamp', 'description' => 'When it was deleted, as a count of seconds since 1970, or null.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When it was written down, as a count of seconds since 1970.'],
@@ -105,8 +113,9 @@ $writeParams = [
     ['name' => 'narrative', 'type' => 'string', 'required' => false, 'description' => 'What happened, up to 65,535 characters.', 'example' => 'Michael insisted on paying, then asked for the receipt.'],
     ['name' => 'location', 'type' => 'string', 'required' => false, 'description' => 'Where it happened, up to 255 characters.', 'example' => 'Scranton'],
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'required' => false, 'description' => 'How long it lasted, from 1 to 525,600 minutes (one year).', 'example' => 60],
-    ['name' => 'user_was_there', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the person the key belongs to was there, rather than told about it. Left out of a new life event, it is true. A life event counts towards the Last in touch date of its participants only when it is true and its type updates that date.', 'example' => true],
-    ['name' => 'fields', 'type' => 'object', 'required' => false, 'description' => 'The values of the custom fields its type asks for, keyed by field id. A text field takes a string, a select field the id of its choice, a multiple select field a list of them, a date a year, a month and a day. A repeating group takes a list of repetitions, each holding its id when it already exists and its values keyed by the ids of the fields inside the group. A file field cannot be written here and answers 422.', 'example' => ['412' => 'Chicken parm']],
+    ['name' => 'user_was_there', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the person the key belongs to was there, rather than told about it. True adds the contact that represents them to the participants, and false takes it out, even when it is among the participants sent. Left out of a new life event, it is true exactly when that contact is among the participants; left out of an update, it keeps what is stored. False on a life event recorded for that contact answers 422. A life event counts towards the Last in touch date of its participants only when it is true and its type updates that date.', 'example' => true],
+    ['name' => 'is_in_person', 'type' => 'boolean', 'required' => false, 'description' => 'Whether they met the participants in person. Left out of a new life event, it takes the suggestion of its type when they were there with somebody else. Left out of a change, it keeps the saved answer. null clears it. true when they were not there with somebody else answers 422, and false then is stored as null.', 'example' => 'true'],
+    ['name' => 'fields', 'type' => 'object', 'required' => false, 'description' => 'The values of the custom fields its type asks for, keyed by field id. A text field takes a string, a select field the id of its choice, a multiple select field a list of them, a date a year, a month and a day. A repeating group takes a list of repetitions, each holding its id when it already exists and its values keyed by the ids of the fields inside the group. A file field takes a file, sent as multipart form data.', 'example' => ['412' => 'Chicken parm']],
 ];
 
 $fieldIdsNote = 'The ids of the custom fields come from GET /life-event-types/{lifeEventType}/fields for a new life event, and from the fields of the life event itself once it exists. A field key cannot stand for an id, since a key is only unique inside its group.';
@@ -136,6 +145,7 @@ return [
                 ['name' => 'contact', 'type' => 'string', 'required' => false, 'description' => 'Only the life events this contact took part in, named by its slug or its id. A contact of another vault answers 404.'],
                 ['name' => 'life_event_type', 'type' => 'string', 'required' => false, 'description' => 'Only the life events of this type, named by its id. A type deleted since still narrows the list to the life events recorded as it. A type of another account answers 404.'],
                 ['name' => 'slice', 'type' => 'string', 'required' => false, 'description' => 'upcoming, for the life events dated today or later, the nearest first, past, for every life event before today, the most recent first, or a year such as 2024, for that year up to yesterday, the most recent first. Today is the key owner’s, in their time zone. Any other value answers 422.', 'example' => '2024'],
+                ['name' => 'in_person', 'type' => 'string', 'required' => false, 'description' => 'true, for the life events recorded as met in person, false, for those recorded as not, or unspecified, for those with no answer. Applied before the count and the pages. Any other value answers 422.', 'example' => 'true'],
                 ['name' => 'page', 'type' => 'integer', 'required' => false, 'description' => 'Which page to answer with.', 'default' => '1', 'example' => 2],
                 ['name' => 'per_page', 'type' => 'integer', 'required' => false, 'description' => 'How many records one page holds, between 1 and 100. A number outside the range is brought back into it rather than refused.', 'default' => '25', 'example' => 10],
             ],
@@ -212,6 +222,7 @@ return [
             'body' => [
                 $fieldIdsNote,
                 'A refusal names what it is about: life_event_type, happened_on, participants, a field under fields, or fields as a whole when a required field is left empty.',
+                'A file, an image or an avatar field takes a file sent as multipart form data under fields[id], or fields[id][n][values][child id] inside a repeating group. Anything else sent for it answers 422 on that field, and so does a file while file upload is unavailable to your account, a file over the size the instance allows, a kind the field does not accept, or one that does not fit in the storage left.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $vaultIdentifier,
@@ -230,7 +241,8 @@ return [
             'examplePath' => '/vaults/'.$vaultSlug.'/life-events/'.$lifeEventId,
             'description' => 'Change what a life event says: its type, its date, its text and who was there.',
             'body' => [
-                'An attribute left out keeps its value. The title, the narrative, the location and the duration are cleared by null, and the type, the date and the participants cannot be null. Whether you were there keeps its value when left out, and changing it works the Last in touch date out again for every participant. Leave fields out and every custom field value stays as it is. Send fields and it replaces the whole set, so a field missing from it is cleared, and a repetition sent without its id replaces the one it stood for. A sensitive field the key cannot see keeps its value unless it is sent.',
+                'An attribute left out keeps its value. The title, the narrative, the location and the duration are cleared by null, and the type, the date and the participants cannot be null. Whether you were there keeps its value when left out, and changing it works the Last in touch date out again for every participant. Leave fields out and every custom field value stays as it is. Send fields and it replaces the whole set, so a field missing from it is cleared, apart from a file field, and a repetition sent without its id replaces the one it stood for. A sensitive field the key cannot see keeps its value unless it is sent.',
+                'A file, an image or an avatar field takes a file sent as multipart form data under fields[id], or fields[id][n][values][child id] inside a repeating group. Anything else sent for it answers 422 on that field, and so does a file while file upload is unavailable to your account, a file over the size the instance allows, a kind the field does not accept, or one that does not fit in the storage left. PHP reads an uploaded file on a POST and on nothing else, so send an update carrying a file as a POST with a _method field set to PUT: it answers exactly as the PUT does. A file field left out keeps its file, one sent empty loses it, and a new file replaces the one it held.',
                 'The first participant has to stay the person the life event is recorded for, and anything else answers 422. To record it for somebody else, delete it and record it again.',
                 'A life event keeps the version of its type\'s fields it was written with while its type stays the same. Choosing another type moves it to that type\'s fields and lets the old values go.',
             ],
@@ -269,6 +281,29 @@ return [
             'pathParams' => $lifeEventIdentifier,
             'returns' => 'The life event object, restored.',
             'response' => ['data' => $lifeEvent],
+        ],
+        [
+            'id' => 'life-events-files-content-show',
+            'flag' => ['file-upload'],
+            'title' => 'Read the content of a life event\'s file',
+            'label' => 'Read the content of a life event\'s file',
+            'method' => 'GET',
+            'path' => '/vaults/{vault}/life-events/{lifeEvent}/files/{file}/content',
+            'examplePath' => '/vaults/'.$vaultSlug.'/life-events/'.$lifeEventId.'/files/e1c5a8f2-7d49-4b03-a6e8-5f2b9c1d7a40/content',
+            'description' => 'Return a file held by a field of the life event, byte for byte. A life event recorded on a group is read here too.',
+            'body' => [
+                'Files need file upload to be available to your account. Until it is, this endpoint answers 404.',
+                'This endpoint does not answer in JSON. The body is the file, sent with the type and the name it was uploaded with. Images are marked to display in place and every other type is marked as a download. The address of each file is given in fields[].file.content by Get a life event.',
+                'The file of a field marked sensitive is sent only to a token carrying the sensitive fields scope, as its value is on the life event.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => [
+                ...$lifeEventIdentifier,
+                ['name' => 'file', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the file, as fields[].file.id gives it on the life event.'],
+            ],
+            'returns' => 'The file. A file no field of this life event holds, the file of a sensitive field asked without the scope, a file whose content is no longer stored, a life event belonging to somebody else, or one reached through the wrong vault answers 404.',
+            'responseMediaType' => 'application/octet-stream',
+            'responseIsFile' => true,
         ],
     ],
 ];

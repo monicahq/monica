@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Models;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionLoanDirectionEnum;
 use App\Enums\PossessionLoanStatusEnum;
 use App\Models\Concerns\HasUuids;
@@ -56,7 +60,7 @@ use Override;
  * @property int|null $condition_out_id
  * @property int|null $condition_back_id
  * @property string|null $deposit_amount
- * @property CurrencyEnum|null $deposit_currency
+ * @property string|null $deposit_currency
  * @property string|null $purpose
  * @property bool $is_in_provenance
  * @property int|null $departure_provenance_event_id
@@ -113,7 +117,6 @@ class PossessionLoan extends Model
             'due_on' => 'immutable_date',
             'returned_on' => 'immutable_date',
             'deposit_amount' => 'decimal:2',
-            'deposit_currency' => CurrencyEnum::class,
             'is_in_provenance' => 'boolean',
         ];
     }

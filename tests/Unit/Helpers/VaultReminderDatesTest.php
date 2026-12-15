@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Helpers;
 
 use App\Actions\GenerateReminderOccurrences;
@@ -166,6 +171,16 @@ class VaultReminderDatesTest extends TestCase
         $this->assertTrue($dwight->is($dates->items()[0]->subject));
         $this->assertSame('2026-09-06', $dates->items()[0]->date->toDateString());
         $this->assertSame(52, $dates->items()[0]->age);
+    }
+
+    #[Test]
+    public function it_leaves_out_the_birthday_of_a_deceased_contact(): void
+    {
+        $david = $this->contact('David', 'Wallace');
+        $david->update(['is_deceased' => true]);
+        $this->birthday($david, '1958-09-06');
+
+        $this->assertSame([], $this->days($this->page(kind: VaultReminderDates::BIRTHDAYS)));
     }
 
     #[Test]

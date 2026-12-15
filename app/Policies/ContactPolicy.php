@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Policies;
 
 use App\Models\Contact;
@@ -29,6 +34,53 @@ class ContactPolicy
     {
         if ($contact->is_me) {
             return Response::deny(__('This is the contact that represents you, and it stays. Everything on the record is written from its point of view.'));
+        }
+
+        return Response::allow();
+    }
+
+    public function recordAbsence(User $user, Contact $contact): Response
+    {
+        if ($contact->is_me) {
+            return Response::deny(__('This is the contact that represents you, so you were there.'));
+        }
+
+        return Response::allow();
+    }
+
+    public function markAsDeceased(User $user, Contact $contact): Response
+    {
+        if ($contact->is_me) {
+            return Response::deny(__('This is the contact that represents you.'));
+        }
+
+        if ($contact->is_deceased) {
+            return Response::deny(__(':name is already marked as deceased.', ['name' => $contact->name]));
+        }
+
+        return Response::allow();
+    }
+
+    public function keepInTouch(User $user, Contact $contact): Response
+    {
+        if ($contact->is_me) {
+            return Response::deny(__('This is the contact that represents you, so there is nobody to reconnect with.'));
+        }
+
+        if ($contact->is_archived) {
+            return Response::deny(__(':name is archived, so Monica does not suggest reconnecting with them.', ['name' => $contact->name]));
+        }
+
+        if ($contact->is_partial) {
+            return Response::deny(__(':name is a partial contact. Fill them in first to keep in touch with them.', ['name' => $contact->name]));
+        }
+
+        if ($contact->is_deceased) {
+            return Response::deny(__(':name is marked as deceased, so Keep in touch is paused. Their setting is kept.', ['name' => $contact->name]));
+        }
+
+        if ($contact->trashed()) {
+            return Response::deny(__(':name is in the trash.', ['name' => $contact->name]));
         }
 
         return Response::allow();

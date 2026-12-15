@@ -1,4 +1,8 @@
 {{-- Sending a record of an entity type to the vault's trash. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\EntityFormViewModel $viewModel --}}
 <x-delete-section :title="__('Delete :name', ['name' => $viewModel->name()])">
   <p>{{ __('It goes to the trash of this vault, where it waits 30 days before it is deleted for good.') }}</p>

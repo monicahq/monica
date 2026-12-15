@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
@@ -19,7 +24,7 @@ class LogController extends Controller
         ));
 
         $logs = $request->user()->account->logs()
-            ->with('user')
+            ->with(['user', 'integrationCall:id,uuid'])
             ->orderByDesc('id')
             ->paginate($perPage);
 
@@ -36,7 +41,7 @@ class LogController extends Controller
     public function show(Request $request, int $log): JsonResponse
     {
         $entry = $request->user()->account->logs()
-            ->with('user')
+            ->with(['user', 'integrationCall:id,uuid'])
             ->findOrFail($log);
 
         return new LogResource($entry)->response()->setStatusCode(200);

@@ -1,4 +1,8 @@
 {{-- What a visitor sees at the root address while registration is closed: a way onto the waiting list. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 <x-auth-page
   :title="__(':app is opening soon', ['app' => config('app.name')])"
   :description="__(':app keeps track of the people who matter to you. Leave your email address and we will write to you when you can create your account.', ['app' => config('app.name')])"

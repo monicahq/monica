@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Database\Factories;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionValuationConfidenceEnum;
 use App\Enums\PossessionValuationTypeEnum;
 use App\Models\Possession;
@@ -29,7 +33,7 @@ class PossessionValuationFactory extends Factory
             'valued_on' => '2026-03-14',
             'confidence' => PossessionValuationConfidenceEnum::Unknown,
             'amount' => '650.00',
-            'currency' => CurrencyEnum::UsDollar,
+            'currency' => 'usd',
             'valuer' => null,
             'method' => null,
             'reference_number' => null,

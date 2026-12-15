@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Features
 
 A chronological list of every feature and improvement shipped during development. Newest entries go at the end.
@@ -270,3 +275,32 @@ A chronological list of every feature and improvement shipped during development
 * Account settings: The files of a deleted account are removed from the disk only once the account itself is gone, and a file that stays behind is reported.
 * Life events: A life event records whether you were there, through an "I was there" switch that starts off, and only one you were there for moves Last in touch, in the panel, the API and the MCP server.
 * Life events: The details of the life event panel are laid out one per line, with a duration in minutes or hours and short choice lists as buttons, and the other people are added under Who else was there, with nobody chosen in advance on the dashboard.
+* Hosting: An instance connected to Sentry counts accounts created and deleted, sign-ins accepted and refused, emails sent, assistant tool calls, and account imports, account exports and vCard exports, without sending anything personal.
+* Hosting: The Docker image includes the Excimer extension, so setting a profiling share in Sentry shows where a slow request or job spends its time.
+* Hosting: The example environment file lists the Sentry settings, and a monitoring page explains what is measured and how to turn on profiling.
+* Admin/support: An administrator can keep a reply to a support request as a draft, shared by the administrators, then send it or discard it. The person who asked sees nothing and is not emailed until it is sent, and the queue marks the requests holding one. The API and the MCP server can save, send and discard a draft too.
+* Life events: A contact’s timeline and the vault timeline name you last in the list of people when you were there, as in With Dwight and you, without adding your own contact to the life event.
+* Keep in touch: A contact can carry a rhythm, from every week to every year or a number of days, and Monica suggests reconnecting once that long has passed since Last in touch, or since the rhythm started.
+* Keep in touch: A suggestion can be snoozed until tomorrow, for a week, for a month or until a chosen day, without changing Last in touch or the rhythm.
+* Keep in touch: Each vault has a Keep in touch page listing who needs attention, who is upcoming and everybody with a rhythm, with snooze, frequency and turn off on each row, and its dashboard has a Keep in touch tab.
+* Keep in touch: A daily or weekly email lists the people who need attention across the vaults, chosen on the new Last in touch settings screen, and never sent when nobody needs attention.
+* API/MCP: Rhythms, snoozes and the Keep in touch list can be read and changed through the API and the MCP server, and the notification preferences carry the Keep in touch email.
+* Vaults/keep in touch: Each vault has a Keep in touch board above People, with one column per rhythm and one for the people not decided yet, where a person is moved by dragging their card or with its Move button, and the last move can be undone.
+* Keep in touch: A span longer than two years now reads in years rather than in months.
+* API/MCP: One lane of the Keep in touch board can be listed, with the count of every lane, through the API and the MCP server.
+* Contacts: A contact can be marked as deceased from the menu of their page, with what is known of the date, a choice to keep or suspend each reminder, an optional life event and an optional reminder on the anniversary, and nothing about them is deleted or archived.
+* Contacts: The date of death can be changed, which moves the anniversary reminder, and the deceased status can be removed, which reactivates the reminders the death suspended.
+* Contacts: A deceased contact shows their age at death on their page when the years are known. The Deceased mark also appears in the list of people, in search, in relationships, in the family tree and in contact pickers. The list of people can be filtered by living or deceased contacts.
+* Reminders: A reminder suspended when its contact was marked as deceased is listed with the reason on the contact page and the reminders screen, and can be reactivated on its own.
+* Keep in touch: A deceased contact is left out of every Keep in touch list, count and email, and their rhythm comes back if the status is removed.
+* API/MCP: A contact carries is_deceased and deceased_on, can be marked as deceased, have the date changed and the status removed, and a reminder suspended by a death can be reactivated, through the API and the MCP server.
+* Imports: An export carries the deceased state and the reminders it suspended, a Monica 4 import marks a dead contact as deceased, and contacts imported from Monica 4 before this are marked from their imported death.
+* Settings/value lists: The Currencies list picks any currency in use today from the standard, named in the reader's language, and every amount of a possession is counted in one of its currencies, in list order. `GET /currencies` and the list-currencies tool give the same list.
+* Possessions: The currency picker shows each code with its localized name when available, and shows only the selected code beside the amount.
+* Life events: A life event you were at with somebody else records whether you met in person, suggested by its type and never applied to life events recorded before. Every contact page shows Last seen, the day of the latest such meeting at the precision it is known to, linked to the life event, beside Last in touch. The API, the MCP server, exports and imports carry the answer, the default of each type and Last seen.
+* Admin/configuration: Testimonials can be switched on or off in Instance settings, off by default through TESTIMONIALS_ENABLED, with a warning that says how many testimonials exist and that all are kept before it is switched off.
+* Settings/testimonials: A person can share one testimonial with a display name, an optional website and photo and an agreement for publication on monicahq.com, follow it from review to the website, edit and resubmit it, and withdraw it at any time.
+* Admin/testimonials: Administrators review testimonials in five views, approve or reject with a reason the author reads, copy what the website may show, mark one as published and confirm the removal of one its author withdrew.
+* Account deletion: Deleting an account deletes its unpublished testimonials with their photos, and leaves a published one in the removal queue with no link left to the account.
+* API/MCP: Testimonials, their moderation and their removal can be done through the API and the MCP server.
+* Contacts: Resolve people in a vault by exact email address or phone number through REST, MCP, or the command line.

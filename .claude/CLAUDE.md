@@ -104,7 +104,7 @@ the rule.
   grouped like the controllers (`Vaults`, `Settings`, `Marketplace`, `Admin`, `Auth`). A rich page
   keeps one main view model and delegates its blocks to small objects next to it
   (`MarketplaceStatistics`).
-- `app/View/Components`: the five layout classes (`Shell`, `AccountLayout`, `AdminLayout`, `GuestLayout`, `MarketplaceLayout`), and `NotificationBar`, `Breadcrumb\Vault` and `Vault\Sidebar`. Every other component under `resources/views/components` is anonymous, with `@props`.
+- `app/View/Components`: the five layout classes (`Shell`, `AccountLayout`, `AdminLayout`, `GuestLayout`, `MarketplaceLayout`), and `NotificationBar`, `NavDrawer\FullAccessOffer` and `Vault\Sidebar`. Every other component under `resources/views/components` is anonymous, with `@props`.
 - `resources/views`: `app` for the logged in screens, `components` for shared UI, `layouts` and `partials` for the shell, `shared` for what a private link opens, `vendor` for the views a package publishes, which is where the email templates live.
 - `resources/css` and `resources/js`: the Tailwind theme and the Alpine setup.
 - `routes`: `web.php` (logged in), `api.php` (the JSON API), `ai.php` (the MCP server), `administrator.php`, `auth.php`, `console.php`.
@@ -336,7 +336,7 @@ Read `.claude/rules/code-style.md`, `.claude/rules/testing.md` and the project s
 | `Route::resource()` and `apiResource()` | One named route per line. Zero `Route::resource` |
 | Route names in `snake_case` with dots | camelCase segments: `contacts.shareLinks.create` |
 | Form Request classes for validation | Inline `$request->validate()`. Two Form Requests in the application |
-| `foreignId()->constrained()`, reversible `down()`, never touch a shipped migration | `foreignIdFor(Model::class)->constrained()` and never `$table->foreign()`, `up()` only, and a migration already in `main` is never edited, since the application is in production |
+| `foreignId()->constrained()`, reversible `down()`, never touch a shipped migration | `foreignIdFor(Model::class)->constrained()` and never `$table->foreign()`, `up()` only, and a migration already in `main` is never edited, apart from its licence notice, since the application is in production |
 | `LazilyRefreshDatabase`, `assertModelExists()` | `RefreshDatabase`, `assertDatabaseHas()` for values |
 | Blade components over `@include`, view composers, `compact()` | `@include` with every variable named, view models, zero `compact()` |
 | `Str`, `Arr` and shorter syntax such as `$request->name` | Fine, except `Model::query()` is always spelled out, and request input is read with `$request->string(...)` |

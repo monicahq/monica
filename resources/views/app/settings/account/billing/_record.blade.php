@@ -1,4 +1,8 @@
 {{-- The newest payments on record, and the way to every invoice. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Billing\BillingViewModel $viewModel --}}
 <section aria-labelledby="billing-record" class="grid gap-8 border-t border-hairline pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-12">
   <div class="flex flex-col gap-3">

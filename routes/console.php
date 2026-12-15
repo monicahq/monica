@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\Jobs\DeliverDueNotifications;
 use App\Jobs\DetectDuplicateContacts;
 use App\Jobs\GenerateDueReminderOccurrences;
@@ -10,6 +15,7 @@ use App\Jobs\PurgeExpiredAccountExports;
 use App\Jobs\PurgeOrphanedFiles;
 use App\Jobs\PurgeVaultTrash;
 use App\Jobs\RecordLastInTouchOfTheDay;
+use App\Jobs\SendKeepInTouchDigests;
 use App\Jobs\SendNotificationDigests;
 use Illuminate\Support\Facades\Schedule;
 
@@ -45,3 +51,4 @@ Schedule::job(new GenerateDueReminderOccurrences, 'low')->dailyAt('02:30')->sent
 Schedule::job(new DeliverDueNotifications, 'high')->everyFiveMinutes()->sentryMonitor();
 
 Schedule::job(new SendNotificationDigests, 'low')->hourly()->sentryMonitor();
+Schedule::job(new SendKeepInTouchDigests, 'low')->hourly()->sentryMonitor();

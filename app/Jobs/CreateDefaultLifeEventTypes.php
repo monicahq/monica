@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Jobs;
 
 use App\Enums\DefaultPageEnum;
@@ -104,6 +109,7 @@ class CreateDefaultLifeEventTypes implements ShouldQueue
             'is_system' => true,
             'is_active' => true,
             'updates_last_in_touch' => $case->updatesLastInTouch(),
+            'is_in_person' => $case->inPersonDefault(),
             'position' => $this->positions[$key],
         ]);
 

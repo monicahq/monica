@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Models\Contact;
@@ -224,6 +229,10 @@ class RelationshipFormViewModel
     {
         if ($contact->is_archived) {
             return __('Archived');
+        }
+
+        if ($contact->is_deceased) {
+            return __('Deceased');
         }
 
         if ($contact->is_partial) {

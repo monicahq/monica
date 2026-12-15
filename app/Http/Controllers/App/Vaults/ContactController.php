@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreateContact;
@@ -14,12 +19,14 @@ use App\Enums\SortDirectionEnum;
 use App\Enums\ValueListEnum;
 use App\Exceptions\VaultHasNoContactDefault;
 use App\Helpers\AlpineAjaxTargets;
+use App\Helpers\FlagState;
 use App\Helpers\PageSize;
 use App\Helpers\RecordKind;
 use App\Helpers\TemplateFilter;
 use App\Http\Controllers\Controller;
 use App\Jobs\RecordContactVisit;
 use App\Models\Contact;
+use App\Models\Group;
 use App\Models\StructureVersion;
 use App\Models\ValueList;
 use App\Models\Vault;
@@ -51,16 +58,24 @@ class ContactController extends Controller
                 'sort' => $sort->value,
                 'direction' => $direction->value,
                 'categories' => $request->input('categories'),
+                'groups' => $request->input('groups'),
                 'template' => $request->input('template'),
                 'version' => $request->input('version'),
                 'change' => $request->input('change'),
             ]);
         }
 
+        $filtersByGroup = FlagState::isOn('groups', $user->account);
+
         $validated = $request->validate([
             'template' => ['nullable', 'string', 'uuid'],
             'version' => ['nullable', 'integer', 'min:1'],
             'change' => ['nullable', 'string', 'uuid'],
+            'deceased' => ['nullable', 'string', Rule::in([Contact::LIVING, Contact::DECEASED])],
+            ...$filtersByGroup ? [
+                'groups' => ['array'],
+                'groups.*' => ['string', 'uuid', Rule::exists('groups', 'uuid')->where('vault_id', $vault->id)->whereNull('deleted_at')],
+            ] : [],
             'categories' => ['array'],
             'categories.*' => ['integer', Rule::exists('value_list_items', 'id')
                 ->where('account_id', $user->account_id)
@@ -96,6 +111,12 @@ class ContactController extends Controller
                     change: $validated['change'] ?? null,
                 ),
                 categoryChange: $request->session()->get('contactCategoryChange'),
+                lifeState: $validated['deceased'] ?? null,
+                groupIds: ($validated['groups'] ?? []) === [] ? [] : Group::query()
+                    ->where('vault_id', $vault->id)
+                    ->whereIn('uuid', $validated['groups'])
+                    ->pluck('id')
+                    ->all(),
             ),
         ]);
     }
@@ -116,6 +137,7 @@ class ContactController extends Controller
             lifeEventEditedId: $request->session()->get('lifeEventEdited'),
             deletedLifeEventUuid: $request->session()->get('lifeEventDeleted'),
             deletedLifeEventLine: $request->session()->get('lifeEventDeletedLine'),
+            rhythmJustSnoozed: $request->session()->get('rhythmSnoozed') === true,
         );
 
         $targets = AlpineAjaxTargets::from($request);

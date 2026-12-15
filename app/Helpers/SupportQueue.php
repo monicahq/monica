@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
 use App\Enums\SupportCategoryEnum;
@@ -68,6 +73,7 @@ class SupportQueue
     public function query(): Builder
     {
         return $this->filtered()
+            ->withExists('replyDraft')
             ->when($this->view !== self::ALL, fn (Builder $query): Builder => $query->where('status', $this->view))
             ->orderBy('created_at')
             ->orderBy('id');

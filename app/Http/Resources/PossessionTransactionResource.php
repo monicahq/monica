@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources;
 
 use App\Models\File;
@@ -35,7 +40,7 @@ class PossessionTransactionResource extends JsonResource
                 'entered_total' => $this->entered_total,
                 'total' => $this->total(),
                 'total_source' => $this->totalSource(),
-                'currency' => $this->currency?->value,
+                'currency' => $this->currency,
                 'reference' => $this->reference,
                 'source_url' => $this->source_url,
                 'note' => $this->note,

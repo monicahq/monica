@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Tools;
 
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -47,7 +52,8 @@ class CreateLifeEvent extends Tool
             'narrative' => $schema->string()->description('What happened.'),
             'location' => $schema->string()->description('Where it happened.'),
             'duration_in_minutes' => $schema->integer()->description('How long it lasted, in minutes.'),
-            'user_was_there' => $schema->boolean()->description('Whether the person you are working for was there. Without it, they are taken to have been there. A life event counts towards Last in touch only when they were and its type says so.'),
+            'user_was_there' => $schema->boolean()->description('Whether the person you are working for was there. True adds the contact that represents them to the participants, false takes it out. Without it, they were there exactly when that contact is among the participants. A life event recorded for that contact cannot say they were not. A life event counts towards Last in touch only when they were and its type says so.'),
+            'is_in_person' => $schema->boolean()->nullable()->description('Whether the person you are working for met the participants in person. Only meaningful when they were there with somebody else. Left out on a new life event, it takes the suggestion of its type; left out on a change, it keeps the saved answer; null clears it. Unspecified is not the same as remote.'),
             'fields' => $schema->object()->description('The values of the custom fields, keyed by the field id get-life-event-type-fields gives. A select field takes the id of its choice.'),
         ];
     }

@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Database\Factories;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Models\Possession;
 use App\Models\PossessionTransaction;
@@ -32,7 +36,7 @@ class PossessionTransactionFactory extends Factory
             'fees' => null,
             'shipping' => null,
             'entered_total' => null,
-            'currency' => CurrencyEnum::UsDollar,
+            'currency' => 'usd',
             'reference' => null,
             'source_url' => null,
             'note' => null,

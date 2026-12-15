@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Actions\DestroyContacts;
@@ -13,15 +18,19 @@ use App\Enums\ValueListEnum;
 use App\Helpers\ContactListCatalogue;
 use App\Helpers\ContactListCells;
 use App\Helpers\CountedPhraseWordings;
+use App\Helpers\FlagState;
 use App\Helpers\PageSize;
 use App\Helpers\TemplateFilter;
 use App\Models\Contact;
 use App\Models\ContactListColumn;
+use App\Models\Group;
+use App\Models\GroupMember;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class ContactsViewModel
@@ -36,6 +45,7 @@ class ContactsViewModel
 
     /**
      * @param  list<int>  $categoryIds
+     * @param  list<int>  $groupIds
      * @param  array{category: string|null, changed: int, unchanged: list<string>, previous: array<string, list<int>>}|null  $categoryChange
      */
     public function __construct(
@@ -49,6 +59,8 @@ class ContactsViewModel
         private readonly array $categoryIds = [],
         private readonly TemplateFilter $templateFilter = new TemplateFilter,
         private readonly ?array $categoryChange = null,
+        private readonly ?string $lifeState = null,
+        private readonly array $groupIds = [],
     ) {}
 
     public function size(): int|string
@@ -142,7 +154,7 @@ class ContactsViewModel
 
     /**
      * @param  list<list<string>>  $cells
-     * @return array{uuid: string, name: string, isFavourite: bool, isArchived: bool, showsStar: bool, avatarUrl: string|null, url: string, cells: list<array{values: list<string>, whenEmpty: string, moreLabel: string|null}>}
+     * @return array{uuid: string, name: string, isFavourite: bool, isArchived: bool, isDeceased: bool, showsStar: bool, avatarUrl: string|null, url: string, cells: list<array{values: list<string>, whenEmpty: string, moreLabel: string|null}>}
      */
     private function rowFor(Contact $contact, array $cells): array
     {
@@ -153,6 +165,7 @@ class ContactsViewModel
             'name' => $contact->name,
             'isFavourite' => $contact->is_favourite,
             'isArchived' => $contact->is_archived,
+            'isDeceased' => $contact->is_deceased,
             'showsStar' => $contact->is_favourite && ! $this->splitsFavourites(),
             'avatarUrl' => $contact->avatar === null
                 ? null
@@ -273,6 +286,8 @@ class ContactsViewModel
                 'direction' => ($isCurrent ? $otherWay : $firstWay)->value,
                 'size' => $this->sizeInUrl(),
                 'categories' => $this->categoryIds === [] ? null : $this->categoryIds,
+                'groups' => $this->groupsInUrl($this->groupIds),
+                'deceased' => $this->lifeState,
                 ...$this->templateFilter->parameters(),
             ]),
             'ariaSort' => $isCurrent ? $ariaSort : null,
@@ -285,34 +300,190 @@ class ContactsViewModel
     }
 
     /**
-     * @return array<int, array{key: string, label: string, icon: string, count: int|null, url: string, isCurrent: bool}>
+     * The menu choosing who is listed: everybody, the favourites or the partial contacts.
+     *
+     * @return array{label: string, entries: list<array{label: string, count: int|null, url: string, checked: bool}>}
      */
-    public function filters(): array
+    public function scopeMenu(): array
     {
-        return array_map(fn (ContactGroupingEnum $grouping): array => [
-            'key' => $grouping->value,
-            'label' => __($grouping->label()),
-            'icon' => $grouping->icon(),
-            'count' => $this->countOf($grouping) === 0 ? null : $this->countOf($grouping),
-            'url' => $this->url(grouping: $grouping),
-            'isCurrent' => $grouping === $this->grouping,
-        ], ContactGroupingEnum::cases());
+        return [
+            'label' => __($this->grouping->label()),
+            'entries' => array_map(fn (ContactGroupingEnum $grouping): array => [
+                'label' => __($grouping->label()),
+                'count' => $this->countOf($grouping) === 0 ? null : $this->countOf($grouping),
+                'url' => $this->url(['grouping' => $grouping]),
+                'checked' => $grouping === $this->grouping,
+            ], ContactGroupingEnum::cases()),
+        ];
     }
 
     /**
-     * The categories somebody in the grouping holds, offered to narrow the list, with how many
-     * people hold each and whether the list is narrowed to it.
+     * The menu choosing the living, the deceased or both.
      *
-     * @return list<array{id: int, label: string, count: int, isChosen: bool}>
+     * @return array{label: string, entries: list<array{label: string, count: int|null, url: string, checked: bool}>}
      */
-    public function categories(): array
+    public function lifeStateMenu(): array
     {
-        return array_map(fn (array $held): array => [
-            'id' => $held['item']->id,
-            'label' => $held['item']->label,
-            'count' => $held['contacts'],
-            'isChosen' => in_array($held['item']->id, $this->categoryIds, true),
-        ], $this->vault->categoriesHeldByContacts($this->grouping, reachesSensitiveFields: true));
+        $entries = [];
+
+        foreach ([[null, __('Living and deceased')], [Contact::LIVING, __('Living')], [Contact::DECEASED, __('Deceased')]] as [$state, $label]) {
+            $entries[] = [
+                'label' => $label,
+                'count' => null,
+                'url' => $this->url(['lifeState' => $state]),
+                'checked' => $state === $this->lifeState,
+            ];
+        }
+
+        return [
+            'label' => collect($entries)->firstWhere('checked', true)['label'] ?? $entries[0]['label'],
+            'entries' => $entries,
+        ];
+    }
+
+    /**
+     * The menu narrowing the list to categories, offered while somebody in the grouping holds one
+     * or one is chosen. Each category is picked and unpicked on its own, and several chosen list
+     * the people holding any of them.
+     *
+     * @return array{label: string, entries: list<array{label: string, count: int|null, url: string, checked: bool}>}|null
+     */
+    public function categoryMenu(): ?array
+    {
+        $held = $this->vault->categoriesHeldByContacts($this->grouping, reachesSensitiveFields: true);
+
+        if ($held === [] && $this->categoryIds === []) {
+            return null;
+        }
+
+        $entries = [[
+            'label' => __('Any category'),
+            'count' => null,
+            'url' => $this->url(['categoryIds' => []]),
+            'checked' => $this->categoryIds === [],
+        ]];
+        $chosenLabels = [];
+
+        foreach ($held as $category) {
+            $id = $category['item']->id;
+            $isChosen = in_array($id, $this->categoryIds, true);
+
+            if ($isChosen) {
+                $chosenLabels[] = $category['item']->label;
+            }
+
+            $entries[] = [
+                'label' => $category['item']->label,
+                'count' => $category['contacts'],
+                'url' => $this->url(['categoryIds' => $isChosen ? array_values(array_diff($this->categoryIds, [$id])) : [...$this->categoryIds, $id]]),
+                'checked' => $isChosen,
+            ];
+        }
+
+        return [
+            'label' => $this->chosenLabel(__('Any category'), $chosenLabels, count($this->categoryIds), trans_choice(':count category|:count categories', count($this->categoryIds))),
+            'entries' => $entries,
+        ];
+    }
+
+    /**
+     * The menu narrowing the list to the current members of groups of the vault, offered while the
+     * vault holds a group. Several chosen list the members of any of them.
+     *
+     * @return array{label: string, entries: list<array{label: string, count: int|null, url: string, checked: bool}>}|null
+     */
+    public function groupMenu(): ?array
+    {
+        if ($this->vaultGroups()->isEmpty()) {
+            return null;
+        }
+
+        $counts = GroupMember::query()
+            ->whereNull('left_on')
+            ->whereIn('group_id', $this->vaultGroups()->modelKeys())
+            ->whereIn('contact_id', Contact::query()->where('vault_id', $this->vault->id)->inGrouping($this->grouping)->select('id'))
+            ->toBase()
+            ->select('group_id')
+            ->selectRaw('count(distinct contact_id) as aggregate')
+            ->groupBy('group_id')
+            ->pluck('aggregate', 'group_id');
+
+        $entries = [[
+            'label' => __('Any group'),
+            'count' => null,
+            'url' => $this->url(['groupIds' => []]),
+            'checked' => $this->groupIds === [],
+        ]];
+        $chosenLabels = [];
+
+        foreach ($this->vaultGroups() as $group) {
+            $isChosen = in_array($group->id, $this->groupIds, true);
+
+            if ($isChosen) {
+                $chosenLabels[] = $group->name;
+            }
+
+            $entries[] = [
+                'label' => $group->name,
+                'count' => (int) ($counts[$group->id] ?? 0),
+                'url' => $this->url(['groupIds' => $isChosen ? array_values(array_diff($this->groupIds, [$group->id])) : [...$this->groupIds, $group->id]]),
+                'checked' => $isChosen,
+            ];
+        }
+
+        return [
+            'label' => $this->chosenLabel(__('Any group'), $chosenLabels, count($this->groupIds), trans_choice(':count group|:count groups', count($this->groupIds))),
+            'entries' => $entries,
+        ];
+    }
+
+    /** @param  list<string>  $chosenLabels */
+    private function chosenLabel(string $none, array $chosenLabels, int $chosen, string $several): string
+    {
+        if ($chosen === 0) {
+            return $none;
+        }
+
+        if ($chosen === 1 && count($chosenLabels) === 1) {
+            return $chosenLabels[0];
+        }
+
+        return $several;
+    }
+
+    /** @return Collection<int, Group> */
+    private function vaultGroups(): Collection
+    {
+        return once(fn (): Collection => FlagState::isOn('groups', $this->user->account)
+            ? Group::query()->where('vault_id', $this->vault->id)->orderBy('name')->get(['id', 'uuid', 'name'])
+            : new Collection);
+    }
+
+    /**
+     * @param  list<int>  $groupIds
+     * @return list<string>|null
+     */
+    private function groupsInUrl(array $groupIds): ?array
+    {
+        $uuids = $this->vaultGroups()->whereIn('id', $groupIds)->pluck('uuid')->values()->all();
+
+        return $uuids === [] ? null : $uuids;
+    }
+
+    /** @return list<string> */
+    public function groupUuids(): array
+    {
+        return $this->groupsInUrl($this->groupIds) ?? [];
+    }
+
+    public function hasFilters(): bool
+    {
+        return $this->grouping !== ContactGroupingEnum::Everyone || $this->lifeState !== null || $this->categoryIds !== [] || $this->groupIds !== [];
+    }
+
+    public function clearUrl(): string
+    {
+        return $this->url(['grouping' => ContactGroupingEnum::Everyone, 'lifeState' => null, 'categoryIds' => [], 'groupIds' => []]);
     }
 
     /** @return list<int> */
@@ -426,7 +597,9 @@ class ContactsViewModel
             ->where('vault_id', $this->vault->id)
             ->inGrouping($this->grouping)
             ->matchingSearch($this->query)
+            ->inLifeState($this->lifeState)
             ->when($this->categoryIds !== [], fn (Builder $query): Builder => $query->holdingAnyCategory($this->categoryIds, true))
+            ->when($this->groupIds !== [], fn (Builder $query): Builder => $query->inAnyGroup($this->groupIds))
             ->when($this->templateFilter->isActive(), fn (Builder $query): Builder => $this->templateFilter->apply($query));
     }
 
@@ -529,19 +702,24 @@ class ContactsViewModel
 
     private function isNarrowed(): bool
     {
-        return $this->searchTerm() !== '' || $this->grouping !== ContactGroupingEnum::Everyone || $this->categoryIds !== [] || $this->templateFilter->isActive();
+        return $this->searchTerm() !== '' || $this->grouping !== ContactGroupingEnum::Everyone || $this->categoryIds !== [] || $this->templateFilter->isActive() || $this->lifeState !== null || $this->groupIds !== [];
     }
 
-    private function url(?ContactGroupingEnum $grouping = null): string
+    /** @param  array{grouping?: ContactGroupingEnum, lifeState?: string|null, categoryIds?: list<int>, groupIds?: list<int>}  $changes */
+    private function url(array $changes = []): string
     {
+        $categoryIds = array_key_exists('categoryIds', $changes) ? $changes['categoryIds'] : $this->categoryIds;
+
         return route('contacts.index', [
             'vault' => $this->vault,
-            'filter' => ($grouping ?? $this->grouping)->value,
+            'filter' => ($changes['grouping'] ?? $this->grouping)->value,
             'query' => $this->query === '' ? null : $this->query,
             'sort' => $this->sort->value,
             'direction' => $this->direction->value,
             'size' => $this->sizeInUrl(),
-            'categories' => $this->categoryIds === [] ? null : $this->categoryIds,
+            'categories' => $categoryIds === [] ? null : $categoryIds,
+            'groups' => $this->groupsInUrl(array_key_exists('groupIds', $changes) ? $changes['groupIds'] : $this->groupIds),
+            'deceased' => array_key_exists('lifeState', $changes) ? $changes['lifeState'] : $this->lifeState,
             ...$this->templateFilter->parameters(),
         ]);
     }
@@ -564,9 +742,16 @@ class ContactsViewModel
                 'sort' => $this->sort->value,
                 'direction' => $this->direction->value,
                 'categories' => $this->categoryIds === [] ? null : $this->categoryIds,
+                'groups' => $this->groupsInUrl($this->groupIds),
+                'deceased' => $this->lifeState,
                 ...$chip['parameters'],
             ]),
         ], $this->templateFilter->chips());
+    }
+
+    public function lifeState(): ?string
+    {
+        return $this->lifeState;
     }
 
     public function clearFiltersUrl(): string

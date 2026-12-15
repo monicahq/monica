@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Tools;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionLoanDirectionEnum;
 use App\Enums\PossessionLoanStatusEnum;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -59,7 +63,7 @@ class CreatePossessionLoan extends Tool
             'condition_out_id' => $schema->string()->description('The id of the condition it left in, as list-possession-conditions gives it.'),
             'condition_back_id' => $schema->string()->description('The id of the condition it came back in, as list-possession-conditions gives it.'),
             'deposit_amount' => $schema->number()->description('A deposit left against the loan, 0 or more.'),
-            'deposit_currency' => $schema->string()->enum(array_column(CurrencyEnum::cases(), 'value'))->description('The currency of the deposit.'),
+            'deposit_currency' => $schema->string()->description('The currency of the deposit: a code from list-currencies, one of the account\'s currencies.'),
             'purpose' => $schema->string()->description('Why it was lent or borrowed.'),
             'is_in_provenance' => $schema->boolean()->description('Whether the loan records changes of custody in the provenance.'),
         ];

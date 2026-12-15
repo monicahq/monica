@@ -1,5 +1,9 @@
 {{-- A list of labels that becomes a box for a wording of your own when the open one is picked. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \Illuminate\Support\Collection<int, \App\Models\ValueListItem>|array<int, \App\Models\ValueListItem> $items
   @var string $id
   @var string $name

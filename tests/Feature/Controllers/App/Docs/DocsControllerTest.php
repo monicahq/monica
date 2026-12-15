@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Docs;
 
 use App\Models\User;
@@ -22,6 +27,17 @@ class DocsControllerTest extends TestCase
         $response->assertSee(route('docs.api.index'), escape: false);
         $response->assertSee(route('auth.register.new'), escape: false);
         $response->assertSee(route('auth.login.new'), escape: false);
+    }
+
+    #[Test]
+    public function it_opens_the_guide_in_the_language_of_the_reader(): void
+    {
+        $french = $this->withSession(['locale' => 'fr_FR'])->get(route('docs.index'));
+
+        $french->assertSee('href="'.route('docs.portal.index', ['locale' => 'fr_FR']).'"', escape: false);
+        $french->assertDontSee('href="'.route('docs.portal.index', ['locale' => 'en']).'"', escape: false);
+        $this->get('/docs/fr_FR/heberger-votre-propre-instance')->assertOk();
+        $french->assertSee('href="'.route('docs.portal.show', ['locale' => 'fr_FR', 'section' => 'heberger-votre-propre-instance']).'"', escape: false);
     }
 
     #[Test]

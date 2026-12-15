@@ -2,12 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\DateFormatEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\FlagState;
 use App\Helpers\PossessionValueFormatter;
 use App\Models\File;
@@ -154,21 +159,21 @@ class PossessionTransactionsViewModel
      * The currency a new transaction starts in: the one of the latest transaction, else the one of
      * the declared value, else none, so a currency is never guessed from the language.
      */
-    public function preselectedCurrency(): ?CurrencyEnum
+    public function preselectedCurrency(): ?string
     {
         $latest = $this->possession->transactions
             ->filter(fn (PossessionTransaction $transaction): bool => $transaction->currency !== null)
             ->sortByDesc('id')
             ->first();
 
-        return $latest->currency ?? CurrencyEnum::tryFrom((string) $this->possession->declared_value_currency);
+        return $latest->currency ?? $this->possession->declared_value_currency;
     }
 
     /**
      * What the form starts with: the transaction being edited, else what was typed before a refusal,
      * else a purchase in the currency last used.
      *
-     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, currency: ?CurrencyEnum}
+     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, currency: ?string, currencies: list<array{value: string, code: string, name: ?string}>}
      */
     public function form(): array
     {
@@ -182,6 +187,7 @@ class PossessionTransactionsViewModel
                 'cancelUrl' => null,
                 'values' => [],
                 'currency' => $this->preselectedCurrency(),
+                'currencies' => CurrencyCodes::pickerOptions($this->user->account_id),
             ];
         }
 
@@ -204,6 +210,7 @@ class PossessionTransactionsViewModel
                 'note' => $editing->note,
             ]),
             'currency' => $editing->currency,
+            'currencies' => CurrencyCodes::pickerOptions($this->user->account_id, $editing->currency),
         ];
     }
 
@@ -266,7 +273,7 @@ class PossessionTransactionsViewModel
         );
 
         $note = trans_choice(':count fee, tax or shipping, in :currency|:count fees, taxes and shipping, in :currency', $counted->count(), [
-            'currency' => $currency?->code() ?? '',
+            'currency' => mb_strtoupper((string) $currency),
         ]);
 
         if ($leftOut > 0) {
@@ -301,14 +308,14 @@ class PossessionTransactionsViewModel
     }
 
     /** @return array{label: string, value: string, isSet: bool} */
-    private function part(string $label, ?string $figure, ?CurrencyEnum $currency): array
+    private function part(string $label, ?string $figure, ?string $currency): array
     {
         return ['label' => $label, 'value' => $this->money($figure, $currency), 'isSet' => $figure !== null];
     }
 
-    private function money(?string $amount, ?CurrencyEnum $currency): string
+    private function money(?string $amount, ?string $currency): string
     {
-        return new PossessionValueFormatter($this->user)->formatExact($amount, $currency?->value);
+        return new PossessionValueFormatter($this->user)->formatExact($amount, $currency);
     }
 
     private function stamp(PossessionTransaction $transaction): string

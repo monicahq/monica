@@ -1,4 +1,9 @@
 {{-- The plain text half of the same wrapper, for a reader whose client shows no html. --}}
+{{--
+  SPDX-FileCopyrightText: Taylor Otwell
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: MIT AND AGPL-3.0-or-later
+--}}
 <x-mail::layout>
     <x-slot:header>
         <x-mail::header :url="config('app.url')">

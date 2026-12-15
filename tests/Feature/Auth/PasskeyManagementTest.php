@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Auth;
 
 use App\Enums\UserActionEnum;
@@ -30,7 +35,7 @@ class PasskeyManagementTest extends TestCase
             'name' => 'Michael MacBook',
         ]);
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#passkeys');
         $response->assertSessionHas('status');
         $this->assertEquals('Michael MacBook', $passkey->refresh()->name);
     }

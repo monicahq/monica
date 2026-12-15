@@ -2,12 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionLoanDirectionEnum;
 use App\Enums\PossessionLoanStatusEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\PossessionLoanAttributes;
 use App\Helpers\PossessionLoanProvenance;
 use App\Jobs\LogUserAction;
@@ -41,7 +46,7 @@ class UpdatePossessionLoan
         private readonly ?PossessionCondition $conditionOut = null,
         private readonly ?PossessionCondition $conditionBack = null,
         private readonly ?string $depositAmount = null,
-        private readonly ?CurrencyEnum $depositCurrency = null,
+        private ?string $depositCurrency = null,
         private readonly ?string $purpose = null,
         private readonly bool $isInProvenance = false,
     ) {}
@@ -60,6 +65,13 @@ class UpdatePossessionLoan
         if ($this->loan->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This loan is in another account.');
         }
+
+        $this->depositCurrency = CurrencyCodes::takeOffered(
+            accountId: $this->user->account_id,
+            code: $this->depositCurrency,
+            kept: $this->loan->deposit_currency,
+            field: 'deposit_currency',
+        );
 
         if ($this->contact instanceof Contact) {
             PossessionLoanAttributes::ensureContactOfTheVault($this->loan->possession, $this->contact);

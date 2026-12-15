@@ -2,12 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\DateFormatEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\PossessionValueFormatter;
 use App\Models\Possession;
 use App\Models\PossessionCondition;
@@ -54,7 +59,7 @@ class PossessionMaintenanceViewModel
                 'typeTint' => $record->type->colour()->tint(),
                 'title' => $record->title,
                 'isOverdue' => $overdue?->is($record) ?? false,
-                'cost' => $record->cost === null ? __('No cost') : $this->money($record->cost, $record->currency?->value),
+                'cost' => $record->cost === null ? __('No cost') : $this->money($record->cost, $record->currency),
                 'hasCost' => $record->cost !== null,
                 'parts' => [
                     ['label' => __('Performed by'), 'value' => $record->performed_by ?? __('Not recorded'), 'isSet' => $record->performed_by !== null],
@@ -98,7 +103,7 @@ class PossessionMaintenanceViewModel
      * What the form starts with: the record being edited, else a repair done today in the currency of
      * the declared value.
      *
-     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, currency: ?CurrencyEnum, today: string}
+     * @return array{isEditing: bool, action: string, method: string, cancelUrl: ?string, values: array<string, string>, currency: ?string, currencies: list<array{value: string, code: string, name: ?string}>, today: string}
      */
     public function form(): array
     {
@@ -112,7 +117,8 @@ class PossessionMaintenanceViewModel
                 'method' => 'post',
                 'cancelUrl' => null,
                 'values' => ['type' => PossessionMaintenanceTypeEnum::Repair->value, 'performed_on' => $today],
-                'currency' => CurrencyEnum::tryFrom((string) $this->possession->declared_value_currency),
+                'currency' => $this->possession->declared_value_currency,
+                'currencies' => CurrencyCodes::pickerOptions($this->user->account_id),
                 'today' => $today,
             ];
         }
@@ -133,7 +139,8 @@ class PossessionMaintenanceViewModel
                 'next_due_on' => $editing->next_due_on?->toDateString(),
                 'description' => $editing->description,
             ]),
-            'currency' => $editing->currency ?? CurrencyEnum::tryFrom((string) $this->possession->declared_value_currency),
+            'currency' => $editing->currency ?? $this->possession->declared_value_currency,
+            'currencies' => CurrencyCodes::pickerOptions($this->user->account_id, $editing->currency),
             'today' => $today,
         ];
     }

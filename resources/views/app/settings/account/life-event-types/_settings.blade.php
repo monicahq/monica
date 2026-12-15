@@ -1,5 +1,9 @@
 {{-- How a field of one kind is checked, shown while that kind is the one picked for the row. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $reference
   @var string $kind
   @var list<array<string, mixed>> $settings

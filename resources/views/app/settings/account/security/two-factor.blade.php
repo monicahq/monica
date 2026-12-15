@@ -1,10 +1,14 @@
 {{-- Setting two factor up: pair an authenticator app, then type back what it is showing. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Security\TwoFactorEnrolmentViewModel $viewModel --}}
 <x-settings.page
   :title="__('Two-factor authentication')"
   :user="$viewModel->user()"
   current="security"
-  :back-href="route('settings.security.index')"
+  :back-href="route('settings.security.index').'#two-factor'"
   :back-label="__('Back to security')"
 >
   <x-page-header :title="__('Turn on two-factor authentication')" :description="__('Two steps, and you are done. Nothing changes on your account until the code below is accepted, so you cannot lock yourself out here.')" />
@@ -47,7 +51,7 @@
 
         <x-slot:footer>
           <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-            <x-button.secondary size="small" :href="route('settings.security.index')" data-turbo="true">{{ __('Cancel') }}</x-button.secondary>
+            <x-button.secondary size="small" :href="route('settings.security.index').'#two-factor'" data-turbo="true">{{ __('Cancel') }}</x-button.secondary>
 
             <x-button size="small">{{ __('Turn it on') }}</x-button>
           </div>

@@ -1,9 +1,13 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The tools of one family: which rows are unfolded to show their
  * parameters. A link to a tool, from the contents or from elsewhere, unfolds
  * its row on arrival. Each row copies its tool as Markdown.
  */
-export default (names) => ({
+const mcpTools = (names) => ({
     open: [],
     copied: null,
     failed: null,
@@ -61,3 +65,5 @@ export default (names) => ({
         this.open = this.allOpen ? [] : [...names];
     },
 });
+
+export default mcpTools;

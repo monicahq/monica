@@ -1,4 +1,8 @@
 {{-- One location in the tree, its controls, and the locations inside it one level down. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array $row --}}
 <li>
   <div

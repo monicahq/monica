@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flow 2 — Set up Keep in touch</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./ds/monica/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#09090b}a:hover{color:#09090b}
+</style>
+</helmet>
+<div style="position: relative; width: 1160px; height: 720px; box-sizing: border-box; padding: 40px 48px; background: var(--page); font-family: var(--font-sans); color: var(--ink); overflow: hidden">
+  <div style="display: flex; gap: 24px; align-items: flex-start">
+    <div style="width: 72px; height: 72px; flex: none; border-radius: 9999px; border: 1px solid var(--hairline); background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; color: var(--body)">LG</div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <h1 class="mn-page-title" style="margin: 0">Lorraine del Giacco</h1>
+        <span class="mn-btn mn-btn-secondary mn-btn-small">Keep in touch</span>
+      </div>
+      <div class="mn-sm" style="display: flex; gap: 24px; color: var(--muted)">
+        <span>Category <span style="color: var(--ink); font-weight: 600">Not recorded</span></span>
+        <span>Birthday <span style="color: var(--ink); font-weight: 600">Not recorded</span></span>
+        <span>Last in touch <span style="color: var(--ink); font-weight: 600">1 day ago</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; inset: 0; background: rgb(9 9 11 / 0.5); display: flex; align-items: center; justify-content: center">
+    <div role="dialog" aria-labelledby="kit-title" class="mn-pop" style="width: 520px; overflow: hidden">
+      <div class="mn-panel-header" style="justify-content: space-between">
+        <h2 id="kit-title" class="mn-card-title" style="margin: 0">Keep in touch with Lorraine</h2>
+        <a href="Flow1.dc.html" class="mn-btn mn-btn-ghost mn-btn-small" aria-label="Close" style="width: 32px; padding: 0">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg>
+        </a>
+      </div>
+      <div style="padding: 16px; display: flex; flex-direction: column; gap: 16px">
+        <span class="mn-sm" style="color: var(--body)">Choose how often you would like to reconnect. Monica suggests a moment based on Last in touch, from the life events you share.</span>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend class="mn-label" style="margin-bottom: 8px">How often?</legend>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <label class="mn-option-row"><input type="radio" name="f" class="mn-sr"><span class="mn-mark" style="width: 16px; height: 16px; border-radius: 9999px"></span>Every week</label>
+            <label class="mn-option-row"><input type="radio" name="f" class="mn-sr"><span class="mn-mark" style="width: 16px; height: 16px; border-radius: 9999px"></span>Every two weeks</label>
+            <label class="mn-option-row"><input type="radio" name="f" class="mn-sr" checked><span class="mn-mark" style="width: 16px; height: 16px; border-radius: 9999px"></span>Every month</label>
+            <label class="mn-option-row"><input type="radio" name="f" class="mn-sr"><span class="mn-mark" style="width: 16px; height: 16px; border-radius: 9999px"></span>Every three months</label>
+            <label class="mn-option-row"><input type="radio" name="f" class="mn-sr"><span class="mn-mark" style="width: 16px; height: 16px; border-radius: 9999px"></span>Every six months</label>
+            <label class="mn-option-row"><input type="radio" name="f" class="mn-sr"><span class="mn-mark" style="width: 16px; height: 16px; border-radius: 9999px"></span>Every year</label>
+          </div>
+          <label class="mn-option-row"><input type="radio" name="f" class="mn-sr"><span class="mn-mark" style="width: 16px; height: 16px; border-radius: 9999px"></span>Every <input class="mn-control mn-control-small" aria-label="Number of days" placeholder="45" style="width: 72px"> days</label>
+        </fieldset>
+        <div class="mn-notice mn-notice-quiet mn-sm" style="flex-direction: column; gap: 2px">
+          <span>Last in touch <span style="font-weight: 600">6 December 2026</span></span>
+          <span style="color: var(--muted)">Next suggested moment: <span style="color: var(--ink); font-weight: 600">6 January 2027</span></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 16px; border-top: 1px solid var(--hairline)">
+          <span class="mn-label">How you'll be told</span>
+          <span class="mn-sm" style="color: var(--body)">When it's time to reconnect, you'll receive an email digest that includes Lorraine.</span>
+        </div>
+      </div>
+      <div class="mn-panel-footer" style="display: flex; justify-content: flex-end; gap: 8px">
+        <a href="Flow1.dc.html" class="mn-btn mn-btn-secondary mn-btn-small">Cancel</a>
+        <a href="Flow3.dc.html" class="mn-btn mn-btn-primary mn-btn-small">Start keeping in touch</a>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

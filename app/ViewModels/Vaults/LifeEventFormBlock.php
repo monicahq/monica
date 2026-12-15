@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Enums\VaultColourEnum;
+use App\Helpers\MeetingMode;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValue;
@@ -233,11 +239,42 @@ class LifeEventFormBlock
      */
     public function userWasThere(): bool
     {
+        if ($this->presenceRefusal() !== null) {
+            return true;
+        }
+
         if (old('life_event_type_id') !== null) {
             return (bool) old('user_was_there');
         }
 
         return $this->lifeEvent->user_was_there ?? false;
+    }
+
+    /**
+     * Why the switch cannot be turned off, when the life event is about the
+     * user's own contact, and null when it can.
+     */
+    public function presenceRefusal(): ?string
+    {
+        return once(function (): ?string {
+            $firstParticipantId = $this->lifeEvent?->participants()
+                ->where('participant_type', Contact::class)
+                ->orderBy('position')
+                ->value('participant_id');
+
+            $subjects = collect([$this->subject(), $firstParticipantId === null ? null : Contact::query()->find($firstParticipantId)])
+                ->filter(fn (?Contact $contact): bool => $contact instanceof Contact);
+
+            foreach ($subjects as $subject) {
+                $response = $this->user->inspect('recordAbsence', $subject);
+
+                if ($response->denied()) {
+                    return $response->message();
+                }
+            }
+
+            return null;
+        });
     }
 
     /**
@@ -295,6 +332,7 @@ class LifeEventFormBlock
         return Contact::query()
             ->where('vault_id', $this->vault->id)
             ->whereKeyNot($this->subject()->id ?? 0)
+            ->where('is_me', false)
             ->whereIn('id', $ids)
             ->get()
             ->sortBy(fn (Contact $contact): int|false => array_search($contact->id, array_values($ids)))
@@ -353,6 +391,13 @@ class LifeEventFormBlock
             ] : null,
             'subject' => $this->subject() instanceof Contact ? ['id' => $this->subject()->id, 'name' => $this->contactName()] : null,
             'userWasThere' => $this->userWasThere(),
+            'subjectIsMe' => $this->presenceRefusal() !== null,
+            'meeting' => MeetingMode::projection(
+                editing: $this->isEditing(),
+                saved: $this->lifeEvent?->is_in_person,
+                suggestions: collect($categories)->flatMap(fn (array $category): array => $category['types'])->pluck('inPerson', 'id')->all(),
+                typeId: $oldType?->id,
+            ),
             'duration' => $this->duration(),
             'people' => $this->oldParticipants(),
             'date' => (string) old('happened_on', $defaultDate),
@@ -425,6 +470,7 @@ class LifeEventFormBlock
             'categoryName' => $category->name,
             'icon' => in_array($type->icon, Section::ICONS, true) ? (string) $type->icon : Section::DEFAULT_ICON,
             'colour' => $type->colour,
+            'inPerson' => MeetingMode::key($type->is_in_person),
             'fieldCountLabel' => $fieldCount === 0 ? __('No extra fields') : trans_choice(':count field|:count fields', $fieldCount),
             'fieldsUrl' => route('contacts.lifeEventFields.index', [
                 'vault' => $this->vault,

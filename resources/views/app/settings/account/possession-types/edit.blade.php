@@ -1,4 +1,8 @@
 {{-- One possession type: its name, colour and icon, and the groups and fields its things carry. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\PossessionTypes\PossessionTypeViewModel $viewModel --}}
 @php
   $kinds = $viewModel->kinds();
@@ -16,7 +20,7 @@
     </x-slot:actions>
   </x-page-header>
 
-  <p id="possession-type-saved" class="sr-only" role="status" x-merge="update">{{ session('saved') }}</p>
+  <output id="possession-type-saved" class="sr-only" x-merge="update">{{ session('saved') }}</output>
 
   <x-page-section :title="__('Name, colour and icon')">
     <div id="possession-type-identity" class="flex flex-col gap-5">

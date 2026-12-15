@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature;
 
 use App\Http\Middleware\EnsurePasswordIsConfirmedWhenThereIsOne;
@@ -27,6 +32,7 @@ use Illuminate\Auth\Middleware\RedirectIfAuthenticated;
 use Illuminate\Auth\Middleware\RequirePassword;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Routing\Middleware\ThrottleRequests;
 use Illuminate\Routing\Route as RoutingRoute;
 use Illuminate\Support\Facades\Route;
 use Laravel\Passkeys\Passkey as PackagePasskey;
@@ -109,6 +115,7 @@ class RouteProtectionTest extends TestCase
             'settings.accountImports.show' => ['settings.accountImports.show'],
             'settings.accountImports.update' => ['settings.accountImports.update'],
             'settings.accountImports.destroy' => ['settings.accountImports.destroy'],
+            'contacts.imports.create' => ['contacts.imports.create'],
             'settings.password.create' => ['settings.password.create'],
             'settings.password.update' => ['settings.password.update'],
             'settings.password.destroy' => ['settings.password.destroy'],
@@ -136,6 +143,20 @@ class RouteProtectionTest extends TestCase
             'admin.configuration.telegram.secret.create' => ['admin.configuration.telegram.secret.create'],
             'admin.flags.activation.create' => ['admin.flags.activation.create'],
             'admin.flags.activation.destroy' => ['admin.flags.activation.destroy'],
+        ];
+    }
+
+    /**
+     * A token carries no session to hold a fresh confirmation, so these API routes take the current
+     * password in the body, check it themselves, and share the limit of the web's password check.
+     *
+     * @return array<string, array{string}>
+     */
+    public static function apiRoutesAskingForThePassword(): array
+    {
+        return [
+            'api.v1.me.email.update' => ['api.v1.me.email.update'],
+            'api.v1.me.destroy' => ['api.v1.me.destroy'],
         ];
     }
 
@@ -218,6 +239,19 @@ class RouteProtectionTest extends TestCase
             $middleware->contains(fn (string $class): bool => str_starts_with($class, RequirePassword::class)
                 || $class === EnsurePasswordIsConfirmedWhenThereIsOne::class),
             "The route `{$name}` no longer asks for the password again.",
+        );
+    }
+
+    #[Test]
+    #[DataProvider('apiRoutesAskingForThePassword')]
+    public function a_sensitive_api_route_limits_how_often_the_password_can_be_tried(string $name): void
+    {
+        $middleware = collect(app('router')->gatherRouteMiddleware(Route::getRoutes()->getByName($name)));
+
+        $this->assertTrue(
+            $middleware->contains(fn (string $class): bool => str_starts_with($class, ThrottleRequests::class)
+                && str_ends_with($class, ':confirm-password')),
+            "The route `{$name}` no longer limits how often the password can be tried.",
         );
     }
 

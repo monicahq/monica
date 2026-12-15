@@ -1,4 +1,8 @@
 {{-- The profiles that name somebody, such as the animal they look after, each leading to its page. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactProfilesBlock $profiles --}}
 <x-panel :title="__('Profiles')" icon="pet" :flush="true">
   <ul role="list" class="list-none">

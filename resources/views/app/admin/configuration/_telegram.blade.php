@@ -1,4 +1,8 @@
 {{-- The Telegram block of the configuration screen: registering the bot with Telegram. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\TelegramRegistrationPanel $panel --}}
 <x-page-section
   :title="__('Telegram bot')"
@@ -6,13 +10,13 @@
 >
   <div class="flex flex-col gap-3 rounded-lg border border-hairline bg-card px-4 py-3.5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
     <div class="min-w-0 space-y-1 sm:max-w-md">
-      <p role="status" class="text-label text-ink">
+      <output class="block text-label text-ink">
         @if ($panel->registration())
           <x-timestamp :at="$panel->registration()->registered_at">{{ $panel->statusSentence() }}</x-timestamp>
         @else
           {{ $panel->statusSentence() }}
         @endif
-      </p>
+      </output>
 
       <p class="flex flex-wrap items-baseline gap-1.5">
         <x-caption>{{ __('Address given to Telegram') }}</x-caption>

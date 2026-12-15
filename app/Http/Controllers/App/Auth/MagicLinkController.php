@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Auth;
 
 use App\Actions\ConsumeMagicLink;
@@ -31,7 +36,7 @@ class MagicLinkController extends Controller
         ]);
 
         try {
-            new CreateMagicLink(email: $validated['email'])->execute();
+            new CreateMagicLink(email: $validated['email'], remember: $request->boolean('remember'))->execute();
         } catch (ModelNotFoundException) {
             // An unknown address gets the same answer, so the screen never says who has an account.
         }
@@ -53,15 +58,19 @@ class MagicLinkController extends Controller
                 ->withErrors(['email' => __('That link no longer works. Ask for another one.')]);
         }
 
+        // The address is signed, so the choice made when asking for the link cannot be changed in
+        // the email. A link sent before the box existed carries none and keeps remembering.
+        $remember = $request->boolean('remember', true);
+
         if ($user->usesTwoFactorAuthentication()) {
             $request->session()->put('twoFactor.user.id', $user->id);
-            $request->session()->put('twoFactor.remember', true);
+            $request->session()->put('twoFactor.remember', $remember);
             $request->session()->put('twoFactor.signInMethod', SignInMethodEnum::EmailLink->value);
 
             return redirect()->route('auth.twoFactor.new');
         }
 
-        Auth::guard('web')->login($user, remember: true);
+        Auth::guard('web')->login($user, remember: $remember);
 
         $request->session()->regenerate();
 

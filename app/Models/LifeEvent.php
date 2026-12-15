@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Models;
 
 use App\Enums\DateFormatEnum;
@@ -18,6 +23,7 @@ use Database\Factories\LifeEventFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -53,6 +59,10 @@ use Override;
  * not seeing them, so a life event counts towards their Last in touch only when the user was there
  * and its type updates Last in touch.
  *
+ * `is_in_person` is the one answer to "did we meet in person?" for the whole life event: true, false,
+ * or null when nobody said. It is copied from the type's suggestion when the life event is recorded and
+ * never follows the type afterwards. Only the user's own presence with somebody else makes it a question.
+ *
  * @property int $id
  * @property string $uuid
  * @property int $account_id
@@ -77,6 +87,7 @@ use Override;
  * @property int|null $created_by_user_id
  * @property int $participant_count
  * @property bool $user_was_there
+ * @property bool|null $is_in_person
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
  * @property CarbonImmutable|null $deleted_at
@@ -117,6 +128,7 @@ use Override;
     'created_by_user_id',
     'participant_count',
     'user_was_there',
+    'is_in_person',
 ])]
 #[Hidden([
     'search_name',
@@ -152,6 +164,7 @@ class LifeEvent extends Model
             'is_shareable' => 'boolean',
             'narrative_is_shareable' => 'boolean',
             'user_was_there' => 'boolean',
+            'is_in_person' => 'boolean',
         ];
     }
 
@@ -214,6 +227,20 @@ class LifeEvent extends Model
     public function createdBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by_user_id');
+    }
+
+    /**
+     * Scope the query to the life events recorded as in person, remote or unspecified.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeMetInPerson(Builder $query, string $mode): void
+    {
+        match ($mode) {
+            'true' => $query->where('is_in_person', true),
+            'false' => $query->where('is_in_person', false),
+            default => $query->whereNull('is_in_person'),
+        };
     }
 
     /**

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Views\Components;
 
 use PHPUnit\Framework\Attributes\Test;
@@ -40,6 +45,16 @@ class ActionsMenuTest extends TestCase
         $rendered->assertSee(':aria-expanded="menuOpen ? \'true\' : \'false\'"', escape: false);
         $rendered->assertSee('@keydown.escape.window="if (menuOpen) { menuOpen = false; $refs.menuTrigger.focus() }"', escape: false);
         $rendered->assertSee('Basic contact');
+    }
+
+    #[Test]
+    public function it_anchors_a_filter_menu_to_its_trigger_so_it_stays_on_screen(): void
+    {
+        $filter = $this->blade('<x-actions-menu label="Show" text="Everybody" width="filter" align="left" />');
+        $default = $this->blade('<x-actions-menu label="More actions" />');
+
+        $filter->assertSee('x-anchor.fixed.bottom-start.offset.6="$refs.menuTrigger"', escape: false);
+        $default->assertDontSee('x-anchor', escape: false);
     }
 
     #[Test]

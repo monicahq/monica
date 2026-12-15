@@ -2,11 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\PossessionInsuranceRecordAttributes;
 use App\Jobs\LogUserAction;
 use App\Models\Possession;
@@ -29,7 +34,7 @@ class CreatePossessionInsuranceRecord
         private readonly string $insurer,
         private readonly PossessionInsuranceStatusEnum $status,
         private readonly string $insuredValue,
-        private readonly CurrencyEnum $currency,
+        private string $currency,
         private readonly ?string $policyNumber = null,
         private readonly ?string $coverage = null,
         private readonly ?string $excess = null,
@@ -56,6 +61,13 @@ class CreatePossessionInsuranceRecord
         if ($this->possession->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This possession is in another account.');
         }
+
+        $this->currency = CurrencyCodes::takeOffered(
+            accountId: $this->user->account_id,
+            code: $this->currency,
+            kept: null,
+            field: 'currency',
+        );
     }
 
     private function create(): void

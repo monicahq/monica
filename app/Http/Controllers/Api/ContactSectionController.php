@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\SetFieldValues;
@@ -44,7 +49,7 @@ class ContactSectionController extends Controller
             ->filter(fn (Field $field): bool => $field->type->hasAnInput())
             ->values();
 
-        $fieldRules = FieldValueRules::withoutFiles($fields, $vault);
+        $fieldRules = FieldValueRules::for($fields, $vault);
 
         foreach ($fields as $field) {
             $fieldRules["fields.{$field->id}"] = ['sometimes', ...$fieldRules["fields.{$field->id}"] ?? []];
@@ -118,6 +123,7 @@ class ContactSectionController extends Controller
                 keptFieldIds: $keptFieldIds,
                 newChoices: $validated['new_choices'] ?? [],
                 keptReminderFieldIds: array_values(array_diff($dateFieldIds, array_keys($reminders))),
+                removesAFileSentEmpty: true,
             )->execute();
         } catch (AuthorizationException|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder|ValueListItemIsStopped $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);

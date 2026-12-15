@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import 'instant.page';
 
 import * as Turbo from '@hotwired/turbo';
@@ -7,19 +11,25 @@ import focus from '@alpinejs/focus';
 import anchor from '@alpinejs/anchor';
 import ajax from '@imacrayon/alpine-ajax';
 
+import acquisitionChart from './acquisition-chart';
 import apiChangelog from './api-changelog';
 import confirmPassword from './confirm-password';
 import contactListColumns from './contact-list-columns';
 import contactMarkdownCopy from './contact-markdown-copy';
+import contactRhythmDialog from './contact-rhythm-dialog';
+import keepInTouchBoard from './keep-in-touch-board';
+import keepInTouchStrip from './keep-in-touch-strip';
 import contactNameEditor from './contact-name-editor';
 import contactSelection from './contact-selection';
-import countryPicker from './country-picker';
-import dashboardTabs from './dashboard-tabs';
+import codePicker from './code-picker';
+import dateWithoutYear from './date-without-year';
+import deceasedDialog from './deceased-dialog';
 import docsPageActions from './docs-page-actions';
 import fieldReminder from './field-reminder';
 import headerMenu from './header-menu';
 import importContactPicker from './import-contact-picker';
 import knowledgeNoteEditor from './knowledge-note-editor';
+import groupComposer from './group-composer';
 import lifeEventPanel from './life-event-panel';
 import lifeEventTypeFields from './life-event-type-fields';
 import mcpDocs from './mcp-docs';
@@ -33,8 +43,10 @@ import recordPicker from './record-picker';
 import relationshipForm from './relationship-form';
 import reminderInterval from './reminder-interval';
 import searchShortcut from './search-shortcut';
+import securityRows from './security-rows';
 import tagInput from './tag-input';
 import timezonePicker from './timezone-picker';
+import userDateInput from './user-date-input';
 
 window.Turbo = Turbo;
 
@@ -56,20 +68,26 @@ window.addEventListener('touchstart', leaveTurboLinksToTurbo, { capture: true, p
 // The docs offer each page as Markdown. Turbo would fetch it as a page, get text back, then load it a second time.
 Turbo.config.drive.unvisitableExtensions.add('.md');
 
+Alpine.data('acquisitionChart', acquisitionChart);
 Alpine.data('apiChangelog', apiChangelog);
 Alpine.data('carddavDocs', (options) => mcpDocs({ ...options, endpoint: '/dav' }));
 Alpine.data('confirmPassword', confirmPassword);
 Alpine.data('contactNameEditor', contactNameEditor);
 Alpine.data('contactSelection', contactSelection);
-Alpine.data('countryPicker', countryPicker);
+Alpine.data('codePicker', codePicker);
 Alpine.data('contactListColumns', contactListColumns);
-Alpine.data('dashboardTabs', dashboardTabs);
+Alpine.data('dateWithoutYear', dateWithoutYear);
+Alpine.data('deceasedDialog', deceasedDialog);
 Alpine.data('contactMarkdownCopy', contactMarkdownCopy);
+Alpine.data('contactRhythmDialog', contactRhythmDialog);
+Alpine.data('keepInTouchBoard', keepInTouchBoard);
+Alpine.data('keepInTouchStrip', keepInTouchStrip);
 Alpine.data('docsPageActions', docsPageActions);
 Alpine.data('fieldReminder', fieldReminder);
 Alpine.data('headerMenu', headerMenu);
 Alpine.data('importContactPicker', importContactPicker);
 Alpine.data('knowledgeNoteEditor', knowledgeNoteEditor);
+Alpine.data('groupComposer', groupComposer);
 Alpine.data('lifeEventPanel', lifeEventPanel);
 Alpine.data('lifeEventTypeFields', lifeEventTypeFields);
 Alpine.data('mcpDocs', mcpDocs);
@@ -83,6 +101,7 @@ Alpine.data('recordPicker', recordPicker);
 Alpine.data('relationshipForm', relationshipForm);
 Alpine.data('reminderInterval', reminderInterval);
 Alpine.data('searchShortcut', searchShortcut);
+Alpine.data('securityRows', securityRows);
 Alpine.data('tagInput', tagInput);
 Alpine.data('timezonePicker', timezonePicker);
 
@@ -163,7 +182,7 @@ window.copyText = async (text) => {
         copied = false;
     }
 
-    document.body.removeChild(area);
+    area.remove();
 
     return copied;
 };
@@ -233,4 +252,6 @@ Alpine.store('theme', {
 
 // Started at once rather than on turbo:load, which only fires once every image has loaded. Alpine
 // watches the document, so it also sets up the body a Turbo visit swaps in.
+userDateInput();
+
 Alpine.start();

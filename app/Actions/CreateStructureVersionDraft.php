@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\UserActionEnum;
@@ -85,19 +90,23 @@ class CreateStructureVersionDraft
 
             $pages = $this->copyThePages();
 
-            $this->structureVersion->assembly->each(function (StructureVersionSection $row) use ($pages): void {
-                $this->draft->assembly()->create([
-                    'account_id' => $row->account_id,
-                    'structure_version_page_id' => $pages[$row->structure_version_page_id],
-                    'section_version_id' => $row->section_version_id,
-                    'position' => $row->position,
-                    'title_override' => $row->title_override,
-                    'shows_title' => $row->shows_title,
-                    'is_collapsed_by_default' => $row->is_collapsed_by_default,
-                ]);
+            $assembly = $this->structureVersion->assembly;
+            $now = now();
 
-                SectionVersion::query()->whereKey($row->section_version_id)->increment('usage_count');
-            });
+            StructureVersionSection::query()->insert($assembly->map(fn (StructureVersionSection $row): array => [
+                'account_id' => $row->account_id,
+                'structure_version_id' => $this->draft->id,
+                'structure_version_page_id' => $pages[$row->structure_version_page_id],
+                'section_version_id' => $row->section_version_id,
+                'position' => $row->position,
+                'title_override' => $row->title_override,
+                'shows_title' => $row->shows_title,
+                'is_collapsed_by_default' => $row->is_collapsed_by_default,
+                'created_at' => $now,
+                'updated_at' => $now,
+            ])->all());
+
+            SectionVersion::query()->whereIn('id', $assembly->pluck('section_version_id'))->increment('usage_count');
         });
     }
 

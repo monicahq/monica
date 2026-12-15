@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Settings\Account\Security;
 
 use App\Actions\ConfirmTwoFactorAuthentication;
@@ -22,7 +27,7 @@ class TwoFactorController extends Controller
         )->execute();
 
         if ($enrolment === null) {
-            return redirect()->route('settings.security.index');
+            return redirect()->route('settings.security.index')->withFragment('two-factor');
         }
 
         return view('app.settings.account.security.two-factor', [
@@ -52,7 +57,7 @@ class TwoFactorController extends Controller
         }
 
         if (! $turnsTwoFactorOn) {
-            return redirect()->route('settings.security.index')
+            return redirect()->route('settings.security.index')->withFragment('two-factor')
                 ->with('status', __('Two-factor authentication is on.'))
                 ->with('status_description', __('We will ask for a code the next time you sign in.'));
         }
@@ -70,12 +75,12 @@ class TwoFactorController extends Controller
         )->execute();
 
         if ($request->user()->usesTwoFactorAuthentication()) {
-            return redirect()->route('settings.security.index')
+            return redirect()->route('settings.security.index')->withFragment('two-factor')
                 ->with('status', __('The authenticator app is removed.'))
                 ->with('status_description', __('Your security keys still answer the second step when you sign in.'));
         }
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('two-factor')
             ->with('status', __('Two-factor authentication is off.'))
             ->with('status_description', __('Your password is now all it takes to sign in.'));
     }

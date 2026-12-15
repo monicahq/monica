@@ -1,4 +1,8 @@
 {{-- Everything the account describes a record with, split into what it built and what we supplied. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Templates\TemplatesViewModel $viewModel --}}
 <x-settings.page
   :title="__('Templates')"

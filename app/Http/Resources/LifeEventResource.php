@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources;
 
 use App\Helpers\FieldValueFormatter;
@@ -70,6 +75,7 @@ class LifeEventResource extends JsonResource
                 'narrative' => $this->narrative,
                 'location' => $this->location,
                 'user_was_there' => $this->user_was_there,
+                'is_in_person' => $this->is_in_person,
                 'participants' => $this->participants
                     ->filter(fn (LifeEventParticipant $participation): bool => $participation->participant instanceof Contact)
                     ->map(fn (LifeEventParticipant $participation): array => [
@@ -102,6 +108,7 @@ class LifeEventResource extends JsonResource
                         'row' => $value->field_value_row_id,
                         'value' => $value->field->is_sensitive && ! $this->withSensitive ? null : $formatter->format($value),
                         'is_hidden' => $value->field->is_sensitive && ! $this->withSensitive,
+                        'file' => $value->field->is_sensitive && ! $this->withSensitive ? null : $this->file($value),
                     ])
                     ->values()
                     ->all(),
@@ -114,6 +121,25 @@ class LifeEventResource extends JsonResource
                 'self' => route('api.v1.lifeEvents.show', [$this->vault, $this->resource]),
                 'web' => $this->webLocation(),
             ],
+        ];
+    }
+
+    /** @return array{id: string, name: string, url: string, mime_type: string, size: int, content: string}|null */
+    private function file(FieldValue $value): ?array
+    {
+        $file = $value->file;
+
+        if ($file === null || ! $value->field->type->holdsAFile()) {
+            return null;
+        }
+
+        return [
+            'id' => $file->uuid,
+            'name' => $file->original_name,
+            'url' => route('files.show', ['vault' => $this->vault, 'file' => $file]),
+            'mime_type' => $file->mime_type,
+            'size' => $file->size_in_bytes,
+            'content' => route('api.v1.lifeEvents.files.content.show', [$this->vault, $this->resource, $file->uuid]),
         ];
     }
 

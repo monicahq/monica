@@ -1,5 +1,9 @@
 {{-- Everybody one person is connected to, gathered under the kind of connection it is. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Vaults\RelationshipsBlock $relationships
   @var \App\ViewModels\Vaults\FamilyTreeBlock $tree
 --}}
@@ -104,6 +108,10 @@
                           <span aria-hidden="true">{{ $row['age'] }}</span>
                         </span>
                       @endif
+                    @endif
+
+                    @if ($row['deceased'] !== null)
+                      <x-badge class="shrink-0">{{ $row['deceased'] }}</x-badge>
                     @endif
 
                     @if ($row['hasEnded'])

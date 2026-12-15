@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Notifications;
 
 use App\Enums\EmailType;
@@ -30,6 +35,19 @@ class MagicLinkCreatedTest extends TestCase
             '/magic-link/'.self::TOKEN,
             (string) $message->actionUrl,
         );
+    }
+
+    #[Test]
+    public function it_writes_the_choice_to_be_remembered_into_the_signed_address(): void
+    {
+        $michael = User::factory()->create();
+        $link = $this->link();
+
+        $kept = (string) new MagicLinkCreated(magicLink: $link, token: self::TOKEN, minutes: 5, remember: true)->toMail($michael)->actionUrl;
+        $dropped = (string) new MagicLinkCreated(magicLink: $link, token: self::TOKEN, minutes: 5, remember: false)->toMail($michael)->actionUrl;
+
+        $this->assertStringContainsString('remember=1', $kept);
+        $this->assertStringContainsString('remember=0', $dropped);
     }
 
     #[Test]

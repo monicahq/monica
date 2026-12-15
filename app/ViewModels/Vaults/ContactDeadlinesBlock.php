@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Enums\ReminderCadenceEnum;
@@ -71,6 +76,11 @@ class ContactDeadlinesBlock
     public function blankLine(): string
     {
         return __('Ask to be told about a date on their page, such as a birthday.');
+    }
+
+    public function suspended(): SuspendedRemindersBlock
+    {
+        return once(fn (): SuspendedRemindersBlock => new SuspendedRemindersBlock(vault: $this->vault, contact: $this->contact));
     }
 
     public function remindersUrl(): string

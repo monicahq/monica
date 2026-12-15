@@ -2,10 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Admin;
 
 use App\Enums\InstanceSettingEnum;
 use App\Helpers\InstanceSettings;
+use App\Jobs\LogAdministratorAction;
 use App\Models\Administrator;
 use App\Models\InstanceSetting;
 use App\Models\User;
@@ -72,6 +78,52 @@ class InstanceSettingControllerTest extends TestCase
         InstanceSettings::apply();
 
         $this->assertSame(30, config('monica.free_contact_limit'));
+    }
+
+    #[Test]
+    public function it_lets_an_administrator_switch_testimonials_off_and_journals_it(): void
+    {
+        Queue::fake();
+
+        $response = $this->actingAs($this->administrator())
+            ->put('/admin/configuration/'.InstanceSettingEnum::TestimonialsEnabled->value, ['value' => '0']);
+
+        $response->assertRedirect(route('admin.configuration.index'));
+        $this->assertDatabaseHas('instance_settings', ['name' => 'testimonials_enabled']);
+        Queue::assertPushed(LogAdministratorAction::class);
+
+        InstanceSettings::apply();
+
+        $this->assertFalse(config('monica.testimonials_enabled'));
+    }
+
+    #[Test]
+    public function it_names_the_environment_variable_testimonials_are_switched_with(): void
+    {
+        $this->actingAs($this->administrator())
+            ->get(route('admin.configuration.index'))
+            ->assertOk()
+            ->assertSee('TESTIMONIALS_ENABLED');
+    }
+
+    #[Test]
+    public function it_hands_testimonials_back_to_the_environment_variable_when_reverted(): void
+    {
+        Queue::fake();
+        config()->set('monica.testimonials_enabled', false);
+        InstanceSettings::stashDeploymentValues();
+        InstanceSetting::factory()->create([
+            'name' => InstanceSettingEnum::TestimonialsEnabled->value,
+            'value' => '1',
+        ]);
+
+        $this->actingAs($this->administrator())
+            ->delete('/admin/configuration/'.InstanceSettingEnum::TestimonialsEnabled->value)
+            ->assertRedirect(route('admin.configuration.index'));
+
+        InstanceSettings::apply();
+
+        $this->assertFalse(config('monica.testimonials_enabled'));
     }
 
     #[Test]

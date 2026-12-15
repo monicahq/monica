@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Settings\Account\Security;
 
 use App\Actions\DestroyUserPassword;
@@ -32,7 +37,7 @@ class PasswordController extends Controller
 
         $request->session()->forget('auth.password_confirmed_at');
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('password')
             ->with('status', __('Your password is changed.'))
             ->with('status_description', __('Use it the next time you sign in.'));
     }
@@ -56,7 +61,7 @@ class PasswordController extends Controller
 
         $this->keepThisBrowserRemembered($request);
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('password')
             ->with('status', __('Your password is set.'))
             ->with('status_description', __('You can sign in with it, or with any passkey you hold.'));
     }
@@ -71,7 +76,7 @@ class PasswordController extends Controller
 
         $request->session()->forget('auth.password_confirmed_at');
 
-        return redirect()->route('settings.security.index')
+        return redirect()->route('settings.security.index')->withFragment('password')
             ->with('status', __('Your password is removed.'))
             ->with('status_description', __('Your passkeys, and a link sent to your email address, are what sign you in now.'));
     }

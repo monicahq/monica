@@ -284,7 +284,12 @@ def _emit(output, envelope, native_event=""):
     if envelope == "hook_specific_output":
         sys.stdout.write(json.dumps({"decision": "allow", "hook_specific_output": {"additional_context": output}}) + "\n")
         return
-    sys.stdout.write(output)
+    # Hook hosts decode stdout as UTF-8; Python's text stream may use the
+    # Windows code page instead and reject characters outside it.
+    if hasattr(sys.stdout, "buffer"):
+        sys.stdout.buffer.write(output.encode("utf-8"))
+    else:
+        sys.stdout.write(output)
 
 
 def main():

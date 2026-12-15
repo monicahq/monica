@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\UserActionEnum;
@@ -10,6 +15,7 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Group;
+use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
 use App\Models\ShareLink;
 use App\Models\StructureVersion;
@@ -53,6 +59,10 @@ class DestroyVault
         $wasDefault = $this->vault->is_default;
 
         DB::transaction(function () use ($wasDefault): void {
+            IntegrationCall::query()
+                ->where('vault_id', $this->vault->id)
+                ->update(['vault_name' => null, 'subject_label' => null]);
+
             $this->vault->is_default = false;
             $this->vault->save();
             $this->vault->delete();

@@ -2,12 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreatePossession;
 use App\Actions\DestroyPossession;
 use App\Actions\UpdatePossession;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Models\Location;
@@ -55,7 +59,7 @@ class PossessionController extends Controller
             'location' => ['nullable', 'uuid'],
             'status' => ['nullable', Rule::enum(PossessionStatusEnum::class)],
             'declared_value' => ['nullable', 'numeric'],
-            'declared_value_currency' => ['nullable', Rule::enum(CurrencyEnum::class)],
+            'declared_value_currency' => ['nullable', 'string', 'size:3'],
             'tags' => ['nullable', 'array'],
             'tags.*' => ['nullable', 'string'],
             'is_featured' => ['nullable', 'boolean'],
@@ -90,7 +94,7 @@ class PossessionController extends Controller
             status: PossessionStatusEnum::tryFrom($validated['status'] ?? '') ?? PossessionStatusEnum::Owned,
             isFeatured: $request->boolean('is_featured'),
             declaredValue: isset($validated['declared_value']) ? (string) $validated['declared_value'] : null,
-            declaredValueCurrency: CurrencyEnum::tryFrom($validated['declared_value_currency'] ?? ''),
+            declaredValueCurrency: $validated['declared_value_currency'] ?? null,
             values: $validated['values'] ?? [],
             tagNames: $validated['tags'] ?? [],
         )->execute();
@@ -130,7 +134,7 @@ class PossessionController extends Controller
             'location' => ['nullable', 'uuid'],
             'status' => ['nullable', Rule::enum(PossessionStatusEnum::class)],
             'declared_value' => ['nullable', 'numeric'],
-            'declared_value_currency' => ['nullable', Rule::enum(CurrencyEnum::class)],
+            'declared_value_currency' => ['nullable', 'string', 'size:3'],
             'tags' => ['nullable', 'array'],
             'tags.*' => ['nullable', 'string'],
             'is_featured' => ['nullable', 'boolean'],
@@ -157,7 +161,7 @@ class PossessionController extends Controller
             quantity: $possession->quantity,
             isFeatured: $request->boolean('is_featured'),
             declaredValue: isset($validated['declared_value']) ? (string) $validated['declared_value'] : null,
-            declaredValueCurrency: CurrencyEnum::tryFrom($validated['declared_value_currency'] ?? ''),
+            declaredValueCurrency: $validated['declared_value_currency'] ?? null,
             tagNames: $validated['tags'] ?? [],
             values: $validated['values'] ?? [],
         )->execute();

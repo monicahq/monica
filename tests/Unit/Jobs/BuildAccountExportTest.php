@@ -2,9 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Jobs;
 
 use App\Enums\AccountExportStatusEnum;
+use App\Enums\MeasurementEnum;
+use App\Helpers\Measurement;
 use App\Jobs\BuildAccountExport;
 use App\Models\AccountExport;
 use App\Models\User;
@@ -42,7 +49,8 @@ class BuildAccountExportTest extends TestCase
         $this->assertSame(Storage::disk('local')->size($export->path), $export->size_in_bytes);
         $this->assertEqualsWithDelta(now()->timestamp, $export->ready_at?->timestamp, 2);
         $this->assertEqualsWithDelta(now()->addDays(7)->timestamp, $export->expires_at?->timestamp, 2);
-        Notification::assertSentTo($pam, AccountExportReady::class, fn (AccountExportReady $notification): bool => $notification->url === route('settings.accountImports.index'));
+        Notification::assertSentTo($pam, AccountExportReady::class, fn (AccountExportReady $notification): bool => $notification->url === route('settings.accountExports.index'));
+        $this->assertSame([['measurement' => MeasurementEnum::DataTransferred, 'attributes' => ['kind' => 'account_export', 'outcome' => 'succeeded']]], Measurement::counted(MeasurementEnum::DataTransferred));
     }
 
     #[Test]
@@ -115,7 +123,8 @@ class BuildAccountExportTest extends TestCase
         new BuildAccountExport(export: $export)->failed(new RuntimeException('The disk is full.'));
 
         $this->assertSame(AccountExportStatusEnum::Failed, $export->refresh()->status);
-        Notification::assertSentTo($dwight, AccountExportFailed::class, fn (AccountExportFailed $notification): bool => $notification->url === route('settings.accountImports.index'));
+        $this->assertSame([['measurement' => MeasurementEnum::DataTransferred, 'attributes' => ['kind' => 'account_export', 'outcome' => 'failed']]], Measurement::counted(MeasurementEnum::DataTransferred));
+        Notification::assertSentTo($dwight, AccountExportFailed::class, fn (AccountExportFailed $notification): bool => $notification->url === route('settings.accountExports.index'));
     }
 
     #[Test]

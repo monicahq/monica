@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
 use App\Exceptions\StructureFileIsNotReadable;
@@ -185,6 +190,18 @@ class StructureFileValues
         }
 
         if (! is_bool($value)) {
+            self::refuse(__('The file holds something other than a yes or a no at :path.', ['path' => "{$path}.{$key}"]));
+        }
+
+        return $value;
+    }
+
+    /** @param  array<string, mixed>  $node */
+    public static function nullableBoolean(array $node, string $key, string $path): ?bool
+    {
+        $value = $node[$key] ?? null;
+
+        if ($value !== null && ! is_bool($value)) {
             self::refuse(__('The file holds something other than a yes or a no at :path.', ['path' => "{$path}.{$key}"]));
         }
 

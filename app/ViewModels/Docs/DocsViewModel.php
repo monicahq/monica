@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Docs;
 
 use App\Helpers\FlagState;
@@ -24,7 +29,7 @@ class DocsViewModel
                 'kind' => __('Guide'),
                 'title' => __('Using Monica'),
                 'description' => __('What each part of the product is for, from your first contact to reminders, templates and sharing a contact with someone.'),
-                'url' => route('docs.portal.index', ['locale' => 'en']),
+                'url' => route('docs.portal.index', ['locale' => PortalCatalogue::localeForReader()]),
                 'hue' => 255,
             ],
             [

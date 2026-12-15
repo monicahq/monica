@@ -1,4 +1,8 @@
 {{-- The recovery codes standing in for a lost phone or key, while two-factor authentication is on. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Security\SecurityViewModel $viewModel --}}
 <x-row
   :title="__('Recovery codes')"

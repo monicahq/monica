@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Tools;
 
 use App\Enums\ApiKeyScopeEnum;
@@ -10,6 +15,7 @@ use App\Helpers\RecordKind;
 use App\Helpers\SupportAvailability;
 use App\Helpers\TrashItem;
 use App\Helpers\VaultTrash;
+use App\Http\Middleware\TrimStrings;
 use App\Http\Resources\GroupFileResource;
 use App\Http\Resources\GroupMembershipResource;
 use App\Http\Resources\GroupNoteResource;
@@ -57,9 +63,11 @@ use App\Models\StructureVersion;
 use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
 use App\Models\SupportIssueLink;
+use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\Template;
 use App\Models\TemplateChange;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
@@ -69,7 +77,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
-use Illuminate\Foundation\Http\Middleware\TrimStrings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Pagination\PaginationState;
@@ -115,7 +122,7 @@ trait MirrorsAnApiCapability
         $route = Route::getRoutes()->getByName($this->mirrors);
         [$controller, $method] = explode('@', $route->getActionName());
 
-        $httpRequest = HttpRequest::create('/', $route->methods()[0], $request->all());
+        $httpRequest = HttpRequest::create($route->uri(), $route->methods()[0], $request->all());
         $httpRequest->setUserResolver(fn (): User => $this->user($request));
         new TrimStrings()->handle($httpRequest, fn (HttpRequest $request): HttpRequest => $request);
         new ConvertEmptyStringsToNull()->handle($httpRequest, fn (HttpRequest $request): HttpRequest => $request);
@@ -848,6 +855,17 @@ trait MirrorsAnApiCapability
         return $this->found($supportRequest);
     }
 
+    protected function testimonial(string $address): Testimonial
+    {
+        $testimonial = Str::isUuid($address) ? Testimonial::query()->where('uuid', $address)->first() : null;
+
+        if ($testimonial === null) {
+            throw $this->doesNotExist(__('That testimonial does not exist.'));
+        }
+
+        return $this->found($testimonial);
+    }
+
     protected function supportIssueLink(SupportRequest $supportRequest, string $address): SupportIssueLink
     {
         $issueLink = Str::isUuid($address) ? $supportRequest->activeIssueLinks()->where('uuid', $address)->first() : null;
@@ -857,6 +875,17 @@ trait MirrorsAnApiCapability
         }
 
         return $this->found($issueLink);
+    }
+
+    protected function supportReplyDraft(SupportRequest $supportRequest): SupportReplyDraft
+    {
+        $draft = $supportRequest->replyDraft()->first();
+
+        if ($draft === null) {
+            throw $this->doesNotExist(__('That support request holds no draft reply.'));
+        }
+
+        return $draft;
     }
 
     protected function agentFeedbackReport(string $address): AgentFeedbackReport

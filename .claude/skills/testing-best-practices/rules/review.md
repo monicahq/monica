@@ -28,7 +28,7 @@ Report each finding. Do not delete or rewrite a test without the user's approval
 ## Data and determinism
 
 - [ ] Each test creates its mutable records directly or through a helper that it calls, and every created record arranges the behavior or supports an assertion.
-- [ ] `setUp()` holds configuration only.
+- [ ] `setUp()` holds configuration only, apart from the global fakes of the base `TestCase` from `rules/performance.md`.
 - [ ] Each factory state and each relationship gives the meaning of the data.
 - [ ] Each call to `make()` is in a test that does not need the database.
 - [ ] Each test controls time, randomness, sleep, and outbound HTTP.

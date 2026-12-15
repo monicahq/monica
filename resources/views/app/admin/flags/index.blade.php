@@ -1,4 +1,8 @@
 {{-- The flags this instance declares, and whether each is on for every account. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\FlagsViewModel $viewModel --}}
 <x-admin-layout :title="__('Feature flags')">
   <x-modal.confirm-password

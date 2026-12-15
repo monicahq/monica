@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Enums;
 
 use App\Contracts\Translatable;
@@ -21,6 +26,20 @@ enum ReminderCadenceEnum: string implements Translatable
             self::Weekly => 'every week',
             self::Monthly => 'every month',
             self::Yearly => 'every year',
+        };
+    }
+
+    public function wording(int $interval): string
+    {
+        if ($interval === 0) {
+            return '';
+        }
+
+        return match ($this) {
+            self::Once => __('One time'),
+            self::Weekly => trans_choice('{1}Every week|Every :count weeks', $interval),
+            self::Monthly => trans_choice('{1}Every month|Every :count months', $interval),
+            self::Yearly => trans_choice('{1}Every year|Every :count years', $interval),
         };
     }
 

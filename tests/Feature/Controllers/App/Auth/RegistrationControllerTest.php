@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Auth;
 
 use App\Http\Middleware\EnsureRegistrationIsEnabled;
@@ -121,6 +126,16 @@ class RegistrationControllerTest extends TestCase
 
         $response->assertSessionHasErrors('email');
         $this->assertGuest();
+    }
+
+    #[Test]
+    public function it_refuses_an_email_address_without_a_domain_extension(): void
+    {
+        $response = $this->post(route('auth.register.create'), $this->validPayload(['email' => 'jim.halpert@dundermifflin']));
+
+        $response->assertSessionHasErrors('email');
+        $this->assertGuest();
+        $this->assertEquals(0, User::query()->count());
     }
 
     #[Test]

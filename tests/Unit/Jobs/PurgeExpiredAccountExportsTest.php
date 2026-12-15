@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Jobs;
 
 use App\Enums\AccountExportStatusEnum;
@@ -83,7 +88,7 @@ class PurgeExpiredAccountExportsTest extends TestCase
         $this->assertSame(AccountExportStatusEnum::Failed, $stuck->refresh()->status);
         $this->assertSame(AccountExportStatusEnum::Preparing, $running->refresh()->status);
         Storage::disk('local')->assertMissing($stuck->directory());
-        Notification::assertSentTo($michael, AccountExportFailed::class, fn (AccountExportFailed $notification): bool => $notification->url === route('settings.accountImports.index'));
+        Notification::assertSentTo($michael, AccountExportFailed::class, fn (AccountExportFailed $notification): bool => $notification->url === route('settings.accountExports.index'));
         Notification::assertSentTimes(AccountExportFailed::class, 1);
     }
 

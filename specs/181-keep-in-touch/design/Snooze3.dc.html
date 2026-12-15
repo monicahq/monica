@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snooze 3 — Snoozed</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./ds/monica/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#09090b}a:hover{color:#09090b}
+</style>
+</helmet>
+<div style="position: relative; width: 1160px; height: 720px; box-sizing: border-box; padding: 40px 48px; background: var(--page); font-family: var(--font-sans); color: var(--ink); display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; gap: 24px; align-items: flex-start">
+    <div style="width: 72px; height: 72px; flex: none; border-radius: 9999px; border: 1px solid var(--hairline); background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; color: var(--body)">LG</div>
+    <div style="display: flex; flex-direction: column; gap: 12px; min-width: 0">
+      <div style="display: flex; align-items: center; gap: 16px">
+        <h1 class="mn-page-title" style="margin: 0">Lorraine del Giacco</h1>
+        <span class="mn-btn mn-btn-secondary mn-btn-small"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9"></path><path d="M13.5 2.5v2.5H11"></path></svg> Keep in touch <span style="color: var(--muted); font-weight: 400">every month</span></span>
+      </div>
+      <div class="mn-sm" style="display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted)">
+        <span>Category <span style="color: var(--ink); font-weight: 600">Not recorded</span></span>
+        <span>Birthday <span style="color: var(--ink); font-weight: 600">Not recorded</span></span>
+        <span>Last in touch <span style="color: var(--ink); font-weight: 600">6 weeks ago</span></span>
+        <span>Reminders <span style="color: var(--ink); font-weight: 600">none waiting</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div style="width: 720px; display: flex; flex-direction: column; gap: 20px">
+    <section class="mn-panel">
+      <div class="mn-panel-body" style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span class="mn-card-title" style="flex: 1">Keep in touch <span style="font-weight: 400; color: var(--muted)">· every month</span></span>
+          <span class="mn-badge mn-badge-neutral">Snoozed until 27 January</span>
+          <a href="Snooze1.dc.html" class="mn-btn mn-btn-ghost mn-btn-small mn-focusable">Cancel snooze</a>
+        </div>
+        <div style="position: relative; height: 56px">
+          <div style="position: absolute; left: 0; width: 60%; top: 22px; height: 4px; border-radius: 9999px; background: var(--ink-soft)"></div>
+          <div style="position: absolute; left: 60%; width: 27%; top: 23px; border-top: 2px dashed var(--muted-soft)"></div>
+          <div style="position: absolute; left: 87%; right: 0; top: 23px; border-top: 2px dotted var(--muted-soft)"></div>
+          <div style="position: absolute; left: 0; top: 17px; width: 14px; height: 14px; border-radius: 9999px; background: var(--ink); border: 2px solid var(--canvas); box-sizing: border-box"></div>
+          <div style="position: absolute; left: 60%; top: 17px; width: 14px; height: 14px; margin-left: -7px; border-radius: 9999px; background: var(--canvas); border: 2px solid var(--muted-soft); box-sizing: border-box"></div>
+          <div style="position: absolute; left: 87%; top: 14px; width: 2px; height: 20px; margin-left: -1px; background: var(--ink)"></div>
+          <span class="mn-xs" style="position: absolute; left: 87%; top: -4px; transform: translateX(-50%); font-weight: 600">Today</span>
+          <div style="position: absolute; right: 0; top: 17px; width: 14px; height: 14px; border-radius: 9999px; background: var(--canvas); border: 2px solid var(--ink); box-sizing: border-box"></div>
+          <span class="mn-xs" style="position: absolute; left: 0; top: 40px; color: var(--muted)">Last in touch · 6 December</span>
+          <span class="mn-xs" style="position: absolute; left: 60%; top: 40px; transform: translateX(-50%); color: var(--muted)">Suggested · 6 January</span>
+          <span class="mn-xs" style="position: absolute; right: 0; top: 40px; color: var(--ink)">Back on 27 January</span>
+        </div>
+      </div>
+    </section>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px">
+      <h2 class="mn-section-title" style="margin: 0">Timeline</h2>
+      <button class="mn-btn mn-btn-secondary mn-focusable">Add a life event</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span class="mn-card-title">Journée au spa BALNEA <span style="font-weight: 400; color: var(--muted)">· 6 December</span></span>
+      <span class="mn-sm" style="color: var(--body)">Lorraine et moi avons passé la journée au spa BALNEA. Nous avons mangé sur place et nous nous sommes baignés.</span>
+      <span class="mn-xs" style="color: var(--muted)">With you</span>
+    </div>
+  </div>
+  <div class="mn-toast" role="status" style="position: absolute; right: 32px; bottom: 32px; width: 340px">
+    <span class="mn-toast-mark" style="background: var(--hover); color: var(--ink)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span>
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+      <span class="mn-row-title">Snoozed until 27 January</span>
+      <span class="mn-sm" style="color: var(--muted)">Lorraine will come back to Needs attention then.</span>
+    </div>
+    <a href="Snooze1.dc.html" class="mn-link mn-sm">Undo</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

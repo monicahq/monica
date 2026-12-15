@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Enums;
 
 enum ReminderInactiveReasonEnum: string
@@ -10,6 +15,7 @@ enum ReminderInactiveReasonEnum: string
     case RecordArchived = 'record_archived';
     case RecordDeleted = 'record_deleted';
     case FieldRemoved = 'field_removed';
+    case ContactDeceased = 'contact_deceased';
 
     /** @return list<string> */
     public static function values(): array

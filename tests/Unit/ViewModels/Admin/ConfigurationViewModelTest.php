@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Admin;
 
 use App\Enums\InstanceSettingEnum;
@@ -9,6 +14,7 @@ use App\Enums\InstanceSettingGroupEnum;
 use App\Helpers\InstanceSettings;
 use App\Models\InstanceSetting;
 use App\Models\TelegramWebhookRegistration;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\ViewModels\Admin\ConfigurationViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -166,6 +172,34 @@ class ConfigurationViewModelTest extends TestCase
 
         $this->assertFalse($credentials->offersPassword());
         $this->assertFalse($credentials->offersPasskey());
+    }
+
+    #[Test]
+    public function it_warns_how_many_testimonials_are_kept_before_they_are_switched_off(): void
+    {
+        Testimonial::factory()->pending()->count(2)->create();
+        Testimonial::factory()->approved()->create();
+        Testimonial::factory()->published()->create();
+        Testimonial::factory()->rejected()->create();
+
+        $warning = $this->find(InstanceSettingEnum::TestimonialsEnabled)['warning'];
+
+        $this->assertStringContainsString('5 testimonials already written are kept', $warning);
+        $this->assertStringContainsString('Waiting for review: 2. Approved: 1. Published: 1.', $warning);
+    }
+
+    #[Test]
+    public function it_says_one_testimonial_in_the_singular(): void
+    {
+        Testimonial::factory()->pending()->create();
+
+        $this->assertStringContainsString('1 testimonial already written is kept', $this->find(InstanceSettingEnum::TestimonialsEnabled)['warning']);
+    }
+
+    #[Test]
+    public function it_has_nothing_to_warn_about_when_no_testimonial_was_written(): void
+    {
+        $this->assertNull($this->find(InstanceSettingEnum::TestimonialsEnabled)['warning']);
     }
 
     /** @return array<string, mixed> */

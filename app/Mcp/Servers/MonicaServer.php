@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Servers;
 
 use App\Mcp\Tools\AddAgentFeedbackNote;
@@ -11,13 +16,17 @@ use App\Mcp\Tools\AddSupportNote;
 use App\Mcp\Tools\AddTemplateSection;
 use App\Mcp\Tools\AnswerGroupReminderOccurrence;
 use App\Mcp\Tools\AnswerReminderOccurrence;
+use App\Mcp\Tools\ApproveTestimonial;
+use App\Mcp\Tools\CancelContactRhythmSnooze;
 use App\Mcp\Tools\ChangeAgentFeedbackStatus;
 use App\Mcp\Tools\ChangeContactTemplate;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
 use App\Mcp\Tools\ChangeTemplateOfRecords;
+use App\Mcp\Tools\ConfirmTestimonialRemoval;
 use App\Mcp\Tools\CreateContact;
 use App\Mcp\Tools\CreateContactRelationship;
 use App\Mcp\Tools\CreateContactReminder;
+use App\Mcp\Tools\CreateContactRhythm;
 use App\Mcp\Tools\CreateEntity;
 use App\Mcp\Tools\CreateEntityType;
 use App\Mcp\Tools\CreateGroup;
@@ -56,6 +65,7 @@ use App\Mcp\Tools\CreateValueListItem;
 use App\Mcp\Tools\DeleteContact;
 use App\Mcp\Tools\DeleteContactRelationship;
 use App\Mcp\Tools\DeleteContactReminder;
+use App\Mcp\Tools\DeleteContactRhythm;
 use App\Mcp\Tools\DeleteContacts;
 use App\Mcp\Tools\DeleteEntity;
 use App\Mcp\Tools\DeleteEntityType;
@@ -92,6 +102,7 @@ use App\Mcp\Tools\DeleteTemplateField;
 use App\Mcp\Tools\DeleteTrashItem;
 use App\Mcp\Tools\DeleteValueList;
 use App\Mcp\Tools\DeleteValueListItem;
+use App\Mcp\Tools\DiscardSupportReplyDraft;
 use App\Mcp\Tools\DuplicateTemplate;
 use App\Mcp\Tools\EmptyTrash;
 use App\Mcp\Tools\ExportPossessionType;
@@ -102,6 +113,7 @@ use App\Mcp\Tools\GetContactMarkdown;
 use App\Mcp\Tools\GetContactPages;
 use App\Mcp\Tools\GetContactRelationship;
 use App\Mcp\Tools\GetContactReminder;
+use App\Mcp\Tools\GetContactRhythm;
 use App\Mcp\Tools\GetEmailSent;
 use App\Mcp\Tools\GetEntity;
 use App\Mcp\Tools\GetEntityType;
@@ -118,6 +130,7 @@ use App\Mcp\Tools\GetLifeEventTypeFields;
 use App\Mcp\Tools\GetLocation;
 use App\Mcp\Tools\GetLog;
 use App\Mcp\Tools\GetMeContact;
+use App\Mcp\Tools\GetNotificationPreferences;
 use App\Mcp\Tools\GetPossession;
 use App\Mcp\Tools\GetPossessionCondition;
 use App\Mcp\Tools\GetPossessionInsuranceRecord;
@@ -137,6 +150,8 @@ use App\Mcp\Tools\GetSupportRequest;
 use App\Mcp\Tools\GetTemplate;
 use App\Mcp\Tools\GetTemplateChange;
 use App\Mcp\Tools\GetTemplateVersion;
+use App\Mcp\Tools\GetTestimonial;
+use App\Mcp\Tools\GetTestimonialForReview;
 use App\Mcp\Tools\ImportPossessionType;
 use App\Mcp\Tools\LinkSupportIssue;
 use App\Mcp\Tools\ListAgentFeedback;
@@ -150,6 +165,7 @@ use App\Mcp\Tools\ListContactReminders;
 use App\Mcp\Tools\ListContacts;
 use App\Mcp\Tools\ListContactSummaries;
 use App\Mcp\Tools\ListCountries;
+use App\Mcp\Tools\ListCurrencies;
 use App\Mcp\Tools\ListEmailsSent;
 use App\Mcp\Tools\ListEntities;
 use App\Mcp\Tools\ListEntityTypes;
@@ -160,6 +176,8 @@ use App\Mcp\Tools\ListGroupNotes;
 use App\Mcp\Tools\ListGroupReminderOccurrences;
 use App\Mcp\Tools\ListGroupReminders;
 use App\Mcp\Tools\ListGroups;
+use App\Mcp\Tools\ListKeepInTouch;
+use App\Mcp\Tools\ListKeepInTouchLane;
 use App\Mcp\Tools\ListKnowledge;
 use App\Mcp\Tools\ListLifeEventCategories;
 use App\Mcp\Tools\ListLifeEventCategoryTypes;
@@ -187,25 +205,35 @@ use App\Mcp\Tools\ListSupportQueue;
 use App\Mcp\Tools\ListSupportRequests;
 use App\Mcp\Tools\ListTemplates;
 use App\Mcp\Tools\ListTemplateVersions;
+use App\Mcp\Tools\ListTestimonialQueue;
 use App\Mcp\Tools\ListTrash;
 use App\Mcp\Tools\ListValueLists;
 use App\Mcp\Tools\ListVaultReminderOccurrences;
 use App\Mcp\Tools\ListVaultReminders;
 use App\Mcp\Tools\ListVaults;
+use App\Mcp\Tools\MarkContactAsDeceased;
 use App\Mcp\Tools\MovePossession;
 use App\Mcp\Tools\PreviewContactTemplateChange;
 use App\Mcp\Tools\PreviewTemplateChange;
 use App\Mcp\Tools\PublishTemplateVersion;
+use App\Mcp\Tools\PublishTestimonial;
+use App\Mcp\Tools\ReactivateContactReminder;
+use App\Mcp\Tools\RejectTestimonial;
+use App\Mcp\Tools\RemoveContactDeceasedStatus;
 use App\Mcp\Tools\RemoveGroupFile;
 use App\Mcp\Tools\RemoveGroupMember;
 use App\Mcp\Tools\RemoveTemplateSection;
 use App\Mcp\Tools\ReplaceLifeEventTypeFields;
+use App\Mcp\Tools\ResolveContact;
 use App\Mcp\Tools\RestoreGroup;
 use App\Mcp\Tools\RestoreLifeEvent;
 use App\Mcp\Tools\RestoreTrashItem;
+use App\Mcp\Tools\ReviseTestimonial;
+use App\Mcp\Tools\SaveSupportReplyDraft;
 use App\Mcp\Tools\SearchKnowledge;
 use App\Mcp\Tools\SearchRecords;
 use App\Mcp\Tools\SendSupportReply;
+use App\Mcp\Tools\SendSupportReplyDraft;
 use App\Mcp\Tools\SetContactCategories;
 use App\Mcp\Tools\SetContactFavourite;
 use App\Mcp\Tools\SetContactListColumns;
@@ -231,13 +259,17 @@ use App\Mcp\Tools\SetTemplatePosition;
 use App\Mcp\Tools\SetTemplateSectionPosition;
 use App\Mcp\Tools\SetValueListItemActivation;
 use App\Mcp\Tools\SetValueListItemPosition;
+use App\Mcp\Tools\SnoozeContactRhythm;
 use App\Mcp\Tools\SolveSupportRequest;
 use App\Mcp\Tools\SubmitFeedback;
+use App\Mcp\Tools\SubmitTestimonial;
 use App\Mcp\Tools\UnlinkSupportIssue;
+use App\Mcp\Tools\UpdateContactDeath;
 use App\Mcp\Tools\UpdateContactName;
 use App\Mcp\Tools\UpdateContactNameRepresentations;
 use App\Mcp\Tools\UpdateContactRelationship;
 use App\Mcp\Tools\UpdateContactReminder;
+use App\Mcp\Tools\UpdateContactRhythm;
 use App\Mcp\Tools\UpdateContactSection;
 use App\Mcp\Tools\UpdateEntity;
 use App\Mcp\Tools\UpdateEntityType;
@@ -254,6 +286,7 @@ use App\Mcp\Tools\UpdateLifeEvent;
 use App\Mcp\Tools\UpdateLifeEventCategory;
 use App\Mcp\Tools\UpdateLifeEventType;
 use App\Mcp\Tools\UpdateLocation;
+use App\Mcp\Tools\UpdateNotificationPreferences;
 use App\Mcp\Tools\UpdatePossession;
 use App\Mcp\Tools\UpdatePossessionCondition;
 use App\Mcp\Tools\UpdatePossessionField;
@@ -274,6 +307,7 @@ use App\Mcp\Tools\UpdateTemplateSection;
 use App\Mcp\Tools\UpdateValueList;
 use App\Mcp\Tools\UpdateValueListItem;
 use App\Mcp\Tools\UpdateVault;
+use App\Mcp\Tools\WithdrawTestimonial;
 use Laravel\Mcp\Server;
 use Laravel\Mcp\Server\Attributes\Instructions;
 use Laravel\Mcp\Server\Attributes\Name;
@@ -359,10 +393,25 @@ A reminder about a contact is told on its day and never ahead of it. Each date i
 the user to say whether they remembered it or forgot it, and answer-reminder-occurrence records that
 answer on their word only: remembered from the date's day, forgotten from the day after. An answer is
 final. A date nobody answered is not forgotten, and a notification sent or read is not remembered.
-There is no pause: delete-contact-reminder is the only way to stop a reminder, and the answers stay.
+There is no pause: delete-contact-reminder is the only way to stop a reminder, and the answers stay,
+except that marking a contact as deceased suspends the reminders chosen then, which
+reactivate-contact-reminder brings back one at a time.
 list-vault-reminders lists every reminder of a vault whatever its date; list-vault-reminder-occurrences
 lists only the dates falling in a window, 7 days ahead unless asked for more, so an empty answer from it
 never means the vault has no reminders.
+
+A contact can be marked as deceased with mark-contact-as-deceased, which deletes and archives nothing:
+it pauses Keep in touch, suspends the birthday reminder unless told to keep it, and keeps every other
+reminder unless told to suspend it. Change the date with update-contact-death, and undo it with
+remove-contact-deceased-status. A deceased contact carries is_deceased and deceased_on, and their age
+is the age at death. Never mark somebody as deceased on a guess: ask the user first.
+
+A rhythm says how often the user wants to be in touch with a contact. Its next suggested day is Last
+in touch plus the rhythm, or the day the rhythm started when nobody was ever in touch, and only a life
+event the user was at moves Last in touch: record one with create-life-event, never by changing the
+rhythm. A snooze hides a suggestion until a day and changes nothing else. To answer "who should I
+reconnect with", call list-keep-in-touch with its default view. To see everybody of a vault sorted by
+rhythm, including the people nobody chose a rhythm for, call list-keep-in-touch-lane for one lane.
 
 When a tool here fails, is missing or misleads you, tell the administrators of this instance with
 submit-feedback, once per task, paraphrasing what the person asked and leaving names, dates and other
@@ -404,6 +453,7 @@ class MonicaServer extends Server
         ListEmailsSent::class,
         GetEmailSent::class,
         ListContacts::class,
+        ResolveContact::class,
         ListContactSummaries::class,
         SearchRecords::class,
         ListEntityTypes::class,
@@ -543,6 +593,10 @@ class MonicaServer extends Server
         ChangeTemplateOfRecords::class,
         GetTemplateChange::class,
         SetContactFavourite::class,
+        MarkContactAsDeceased::class,
+        UpdateContactDeath::class,
+        RemoveContactDeceasedStatus::class,
+        ReactivateContactReminder::class,
         DeleteContact::class,
         DeleteContacts::class,
         GetContactListColumns::class,
@@ -556,8 +610,19 @@ class MonicaServer extends Server
         ListContactReminderOccurrences::class,
         ListVaultReminderOccurrences::class,
         ListVaultReminders::class,
+        ListKeepInTouch::class,
+        ListKeepInTouchLane::class,
+        GetContactRhythm::class,
+        CreateContactRhythm::class,
+        UpdateContactRhythm::class,
+        DeleteContactRhythm::class,
+        SnoozeContactRhythm::class,
+        CancelContactRhythmSnooze::class,
+        GetNotificationPreferences::class,
+        UpdateNotificationPreferences::class,
         ListContactCategories::class,
         ListCountries::class,
+        ListCurrencies::class,
         ListValueLists::class,
         CreateValueList::class,
         UpdateValueList::class,
@@ -638,10 +703,23 @@ class MonicaServer extends Server
         ListSupportQueue::class,
         GetSupportQueueRequest::class,
         SendSupportReply::class,
+        SaveSupportReplyDraft::class,
+        SendSupportReplyDraft::class,
+        DiscardSupportReplyDraft::class,
         AddSupportNote::class,
         ChangeSupportRequestStatus::class,
         LinkSupportIssue::class,
         UnlinkSupportIssue::class,
+        GetTestimonial::class,
+        SubmitTestimonial::class,
+        ReviseTestimonial::class,
+        WithdrawTestimonial::class,
+        ListTestimonialQueue::class,
+        GetTestimonialForReview::class,
+        ApproveTestimonial::class,
+        RejectTestimonial::class,
+        PublishTestimonial::class,
+        ConfirmTestimonialRemoval::class,
         SubmitFeedback::class,
         ListAgentFeedback::class,
         GetAgentFeedback::class,

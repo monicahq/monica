@@ -1,5 +1,9 @@
 {{-- One labelled value of a detail list. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $label
   @var string $labelStyle
   @var string $layout

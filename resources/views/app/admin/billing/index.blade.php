@@ -1,4 +1,8 @@
 {{-- Whether this instance can take a payment through Stripe, and what billing has brought in. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Admin\BillingStatusViewModel $viewModel --}}
 <x-admin-layout :title="__('Billing')">
   <x-page-header :title="__('Billing')" :description="__('Whether this instance can take a payment through Stripe, whether Stripe confirms what it charged, and what billing has brought in.')">

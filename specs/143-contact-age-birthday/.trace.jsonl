@@ -1,0 +1,14 @@
+{"at":"2026-11-20T15:52:59.560Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":495,"in_bytes":25,"ms":30}
+{"at":"2026-11-20T15:53:15.127Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":636,"in_bytes":25,"ms":20}
+{"at":"2026-11-20T15:53:18.114Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":636,"in_bytes":21,"ms":22}
+{"at":"2026-11-20T15:56:03.330Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":783,"in_bytes":22,"ms":24}
+{"at":"2026-11-20T16:00:37.550Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":930,"in_bytes":25,"ms":22}
+{"at":"2026-11-20T16:00:41.198Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":930,"in_bytes":22,"ms":23}
+{"at":"2026-11-20T16:01:46.967Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":1090,"in_bytes":23,"ms":20}
+{"at":"2026-11-20T16:01:59.826Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":1090,"in_bytes":25,"ms":21}
+{"at":"2026-11-20T16:02:06.022Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":1090,"in_bytes":22,"ms":21}
+{"at":"2026-11-20T16:02:13.650Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":1238,"in_bytes":25,"ms":20}
+{"at":"2026-11-20T16:02:18.315Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":1238,"in_bytes":26,"ms":21}
+{"at":"2026-11-20T16:11:33.333Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":6513,"in_bytes":27,"ms":23}
+{"at":"2026-11-20T17:53:08.703Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":6513,"in_bytes":25,"ms":13}
+{"at":"2026-11-20T17:53:35.271Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/143-contact-age-birthday","files":[".spec-context.json"],"bytes":6513,"in_bytes":24,"ms":12}

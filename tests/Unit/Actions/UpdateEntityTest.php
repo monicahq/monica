@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateEntity;
@@ -19,7 +24,9 @@ use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -82,6 +89,40 @@ class UpdateEntityTest extends TestCase
             'field_id' => $species->id,
             'value_string' => 'Goat',
         ]);
+    }
+
+    #[Test]
+    public function it_removes_a_file_sent_empty_when_asked(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Schrute Farms']);
+        $type = EntityType::factory()->create(['account_id' => $user->account_id, 'name_plural' => 'Animals']);
+        $version = $this->entityDefaultCarrying($vault, $type, [
+            'Animal details' => ['photo' => FieldTypeEnum::File],
+        ]);
+        $photo = $this->field($version, 'photo');
+
+        $entity = new CreateEntity(
+            user: $user,
+            vault: $vault,
+            entityType: $type,
+            name: 'Mose’s goat',
+            values: [$photo->id => UploadedFile::fake()->create('goat.pdf', 4, 'application/pdf')],
+        )->execute();
+
+        new UpdateEntity(
+            user: $user,
+            vault: $vault,
+            entity: $entity,
+            name: 'Mose’s goat',
+            values: [$photo->id => null],
+            removesAFileSentEmpty: true,
+        )->execute();
+
+        $this->assertDatabaseMissing('field_values', ['field_id' => $photo->id]);
     }
 
     #[Test]

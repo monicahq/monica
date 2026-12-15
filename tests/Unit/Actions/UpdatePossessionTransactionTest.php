@@ -2,10 +2,14 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\UpdatePossessionTransaction;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
@@ -42,7 +46,7 @@ class UpdatePossessionTransactionTest extends TestCase
             counterparty: 'Dundies Inc.',
             amount: '40',
             shipping: '6',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
         )->execute();
 
         $this->assertDatabaseHas('possession_transactions', [
@@ -88,5 +92,28 @@ class UpdatePossessionTransactionTest extends TestCase
             transaction: PossessionTransaction::factory()->create(),
             type: PossessionTransactionTypeEnum::Purchase,
         )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+        $transaction = PossessionTransaction::factory()->create(['possession_id' => $possession->id]);
+
+        try {
+            new UpdatePossessionTransaction(
+                user: $user,
+                transaction: $transaction,
+                type: PossessionTransactionTypeEnum::Purchase,
+                amount: '40',
+                currency: 'idr',
+            )->execute();
+
+            $this->fail('A currency the account does not offer was taken.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('currency', $e->errors());
+        }
     }
 }

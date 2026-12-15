@@ -1,5 +1,9 @@
 {{-- A field of notes, read as text across the width of its section. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array<string, mixed> $field
   @var array<string, mixed> $section
 --}}

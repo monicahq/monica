@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Actions\CreateLifeEvent;
@@ -60,6 +65,78 @@ class ContactLifeEventControllerTest extends TestCase
             ->assertRedirect(route('contacts.show', ['vault' => $vault, 'contact' => $jim]));
 
         $this->assertDatabaseHas('life_events', ['life_event_type_id' => $lunch->id, 'user_was_there' => true]);
+    }
+
+    #[Test]
+    public function it_takes_the_suggestion_of_the_type_unless_the_form_answers(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $dinner = $this->lifeEventTypeAsking($user, 'Dinner');
+        $dinner->update(['is_in_person' => true]);
+        $post = fn (array $extra, string $title) => $this->actingAs($user)->post($this->url($vault, $jim), [
+            'life_event_type_id' => $dinner->id,
+            'happened_on' => '2026-07-03',
+            'user_was_there' => '1',
+            'title' => $title,
+            ...$extra,
+        ]);
+
+        $post([], 'Suggested')->assertSessionHasNoErrors();
+        $post(['is_in_person' => 'no'], 'Remote')->assertSessionHasNoErrors();
+        $post(['is_in_person' => 'unspecified'], 'Unsaid')->assertSessionHasNoErrors();
+
+        $mode = fn (string $title): ?bool => LifeEvent::query()->where('title', $title)->sole()->is_in_person;
+
+        $this->assertTrue($mode('Suggested'));
+        $this->assertFalse($mode('Remote'));
+        $this->assertNull($mode('Unsaid'));
+    }
+
+    #[Test]
+    public function it_refuses_yes_when_the_user_was_not_there_with_somebody_else(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $dinner = $this->lifeEventTypeAsking($user, 'Dinner');
+
+        $this->actingAs($user)
+            ->post($this->url($vault, $jim), ['life_event_type_id' => $dinner->id, 'happened_on' => '2026-07-03', 'is_in_person' => 'yes'])
+            ->assertSessionHasErrors('is_in_person');
+
+        $this->assertDatabaseCount('life_events', 0);
+    }
+
+    #[Test]
+    public function it_names_the_user_last_on_the_timeline_when_the_user_was_there(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $dwight = $this->contactOn($vault, 'Dwight');
+        $pam = $this->contactOn($vault, 'Pam');
+
+        foreach ([[$dwight, true], [$pam, false]] as [$participant, $userWasThere]) {
+            new CreateLifeEvent(
+                user: $user,
+                vault: $vault,
+                contact: $jim,
+                lifeEventType: $this->lifeEventTypeAsking($user, 'Lunch'),
+                happenedOn: CarbonImmutable::parse('2026-06-01'),
+                participants: [$participant],
+                userWasThere: $userWasThere,
+            )->execute();
+        }
+
+        $this->actingAs($user)
+            ->get(route('contacts.show', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->assertSeeText('With Dwight and you')
+            ->assertSeeText('With Pam')
+            ->assertDontSeeText('With Pam and you');
     }
 
     #[Test]
@@ -130,6 +207,23 @@ class ContactLifeEventControllerTest extends TestCase
                 'happened_on' => '2026-07-03',
             ])
             ->assertSessionHasErrors(['life_event_type_id']);
+    }
+
+    #[Test]
+    public function it_says_so_when_the_user_says_they_missed_a_life_event_of_their_own(): void
+    {
+        [$user, $vault] = $this->jim();
+        $michael = $this->contactOn($vault, 'Michael');
+        $michael->update(['is_me' => true]);
+
+        $this->actingAs($user)
+            ->post($this->url($vault, $michael), [
+                'life_event_type_id' => $this->lifeEventTypeAsking($user, 'Reflection')->id,
+                'happened_on' => '2026-07-03',
+            ])
+            ->assertSessionHasErrors(['user_was_there' => 'This is the contact that represents you, so you were there.']);
+
+        $this->assertSame(0, LifeEvent::query()->count());
     }
 
     #[Test]

@@ -1,5 +1,9 @@
 {{-- One reminder on the list, drawn as an envelope: when it fires, who it is about, and what it says. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Vaults\ReminderRow $row
   @var bool $linkToReminder  false on the reminder's own screen, which is where this row is already
 --}}
@@ -93,7 +97,7 @@
       @endif
 
       @if ($isLink)
-        <div role="separator" class="my-1 h-px bg-hairline"></div>
+        <hr class="my-1 border-hairline" />
 
         <x-actions-menu.item :href="$row->reminderUrl()" data-turbo="true">
           <x-slot:icon>

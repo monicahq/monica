@@ -2,13 +2,20 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Jobs;
 
 use App\Actions\WriteAccountImportItem;
 use App\Enums\AccountImportOutcomeEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Enums\LogSourceEnum;
+use App\Enums\MeasurementEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
 use App\Models\Vault;
@@ -101,6 +108,8 @@ class WriteAccountImportBatch implements ShouldQueue
             return;
         }
 
+        Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'account_import', 'outcome' => 'failed']);
+
         RollBackAccountImportBatch::dispatch($this->import);
     }
 
@@ -186,6 +195,8 @@ class WriteAccountImportBatch implements ShouldQueue
         if (! $hasCompleted) {
             return;
         }
+
+        Measurement::count(MeasurementEnum::DataTransferred, ['kind' => 'account_import', 'outcome' => 'succeeded']);
 
         $this->import->refresh();
 

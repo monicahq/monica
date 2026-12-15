@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources;
 
 use App\Models\PossessionMaintenanceRecord;
@@ -30,7 +35,7 @@ class PossessionMaintenanceRecordResource extends JsonResource
                 'performed_by' => $this->performed_by,
                 'performed_on' => $this->performed_on->format('Y-m-d'),
                 'cost' => $this->cost,
-                'currency' => $this->currency?->value,
+                'currency' => $this->currency,
                 'condition_before' => $this->conditionBefore === null ? null : ['id' => $this->conditionBefore->uuid, 'name' => $this->conditionBefore->name],
                 'condition_after' => $this->conditionAfter === null ? null : ['id' => $this->conditionAfter->uuid, 'name' => $this->conditionAfter->name],
                 'next_due_on' => $this->next_due_on?->format('Y-m-d'),

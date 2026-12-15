@@ -1,4 +1,8 @@
 {{-- The form that names a template, and the same form that renames one. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Templates\TemplateFormViewModel $viewModel --}}
 @php
   $values = $viewModel->values();

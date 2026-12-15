@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Enums;
 
 use App\Contracts\Translatable;
@@ -134,6 +139,17 @@ enum LifeEventTypeEnum: string implements Translatable
             self::Memory,
             self::SpiritualEvent,
         ], true);
+    }
+
+    /** Whether a life event of this type usually happens in person: true yes, false remotely, null it depends. */
+    public function inPersonDefault(): ?bool
+    {
+        return match ($this) {
+            self::Meal, self::Restaurant, self::Visit, self::TimeTogether, self::Concert,
+            self::Cinema, self::Trip, self::Holiday, self::Hike, self::Excursion => true,
+            self::Call, self::Message => false,
+            default => null,
+        };
     }
 
     public function icon(): string

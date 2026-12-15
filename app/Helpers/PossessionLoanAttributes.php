@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionLoanDirectionEnum;
 use App\Enums\PossessionLoanStatusEnum;
 use App\Models\Contact;
@@ -25,7 +29,7 @@ use Illuminate\Validation\ValidationException;
 class PossessionLoanAttributes
 {
     /**
-     * @return array{direction: PossessionLoanDirectionEnum, status: PossessionLoanStatusEnum, started_on: CarbonImmutable, due_on: ?CarbonImmutable, returned_on: ?CarbonImmutable, condition_out_id: ?int, condition_back_id: ?int, deposit_amount: ?string, deposit_currency: ?CurrencyEnum, purpose: ?string, is_in_provenance: bool}
+     * @return array{direction: PossessionLoanDirectionEnum, status: PossessionLoanStatusEnum, started_on: CarbonImmutable, due_on: ?CarbonImmutable, returned_on: ?CarbonImmutable, condition_out_id: ?int, condition_back_id: ?int, deposit_amount: ?string, deposit_currency: ?string, purpose: ?string, is_in_provenance: bool}
      */
     public static function from(
         User $user,
@@ -37,7 +41,7 @@ class PossessionLoanAttributes
         ?PossessionCondition $conditionOut,
         ?PossessionCondition $conditionBack,
         ?string $depositAmount,
-        ?CurrencyEnum $depositCurrency,
+        ?string $depositCurrency,
         ?string $purpose,
         bool $isInProvenance,
     ): array {

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
 use App\Enums\ContactGroupingEnum;
@@ -40,10 +45,12 @@ class ReservedAddressWords
         return [
             'new',
             'me',
+            'resolve',
             'statistics',
             'template-changes',
             'deletion',
             'categories',
+            'import',
             ...ContactGroupingEnum::values(),
         ];
     }

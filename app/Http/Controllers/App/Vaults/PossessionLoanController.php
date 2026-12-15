@@ -2,12 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreatePossessionLoan;
 use App\Actions\DestroyPossessionLoan;
 use App\Actions\UpdatePossessionLoan;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionLoanDirectionEnum;
 use App\Enums\PossessionLoanStatusEnum;
 use App\Exceptions\VaultHasNoContactDefault;
@@ -56,7 +60,7 @@ class PossessionLoanController extends Controller
                 conditionOut: $this->condition($request, $validated['condition_out'] ?? null),
                 conditionBack: $this->condition($request, $validated['condition_back'] ?? null),
                 depositAmount: $validated['deposit_amount'] ?? null,
-                depositCurrency: CurrencyEnum::tryFrom((string) ($validated['deposit_currency'] ?? '')),
+                depositCurrency: $validated['deposit_currency'] ?? null,
                 purpose: $validated['purpose'] ?? null,
                 isInProvenance: $request->boolean('is_in_provenance'),
             )->execute();
@@ -100,7 +104,7 @@ class PossessionLoanController extends Controller
             conditionOut: $this->condition($request, $validated['condition_out'] ?? null),
             conditionBack: $this->condition($request, $validated['condition_back'] ?? null),
             depositAmount: $validated['deposit_amount'] ?? null,
-            depositCurrency: CurrencyEnum::tryFrom((string) ($validated['deposit_currency'] ?? '')),
+            depositCurrency: $validated['deposit_currency'] ?? null,
             purpose: $validated['purpose'] ?? null,
             isInProvenance: $request->boolean('is_in_provenance'),
         )->execute();
@@ -139,7 +143,7 @@ class PossessionLoanController extends Controller
             'condition_out' => ['nullable', 'uuid'],
             'condition_back' => ['nullable', 'uuid'],
             'deposit_amount' => ['nullable', 'numeric', 'min:0', 'max:9999999999.99'],
-            'deposit_currency' => ['nullable', Rule::enum(CurrencyEnum::class)],
+            'deposit_currency' => ['nullable', 'string', 'size:3'],
             'purpose' => ['nullable', 'string', 'max:5000'],
         ], [
             'started_on.required' => __('Say when the loan started.'),

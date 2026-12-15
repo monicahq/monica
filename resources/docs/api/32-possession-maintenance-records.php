@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\ViewModels\Docs\ApiDocsFields;
 use App\ViewModels\Docs\ApiDocsViewModel;
 
@@ -99,7 +104,7 @@ $condition = 'The id of one of the possession conditions of your account, or nul
 $optionalParams = [
     ['name' => 'performed_by', 'type' => 'string', 'required' => false, 'description' => 'The person or the workshop who did the job, up to 255 characters.', 'example' => 'Scranton Trophy and Engraving'],
     ['name' => 'cost', 'type' => 'number', 'required' => false, 'description' => 'What the job cost. Zero or more, up to 9999999999.99. A figure below zero is refused.', 'example' => 40],
-    ['name' => 'currency', 'type' => 'string', 'required' => false, 'description' => 'The currency of the cost: usd, eur, gbp, cad, aud, chf, jpy, brl, inr or cny. A cost sent without one is refused with “Choose the currency of the cost.”', 'example' => 'usd'],
+    ['name' => 'currency', 'type' => 'string', 'required' => false, 'description' => 'The currency of the cost: a code from List currencies, one of the currencies of the account, in any case and stored in lower case. Any other code answers 422 with “Pick one of the currencies of your Currencies list.”, except, on an update, the code the record already holds. A cost sent without one is refused with “Choose the currency of the cost.”', 'example' => 'usd'],
     ['name' => 'condition_before_id', 'type' => 'uuid', 'required' => false, 'description' => "The condition the possession was in before the job. {$condition}", 'example' => $wornId],
     ['name' => 'condition_after_id', 'type' => 'uuid', 'required' => false, 'description' => "The condition the possession was in after the job. {$condition}", 'example' => $likeNewId],
     ['name' => 'next_due_on', 'type' => 'string', 'required' => false, 'description' => 'The day the job should be done again, written as 2027-03-12. A day before the job is refused with “The next due date cannot come before the job.”', 'example' => '2027-03-12'],

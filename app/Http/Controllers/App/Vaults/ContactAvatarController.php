@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\DestroyContactAvatar;
@@ -12,6 +17,7 @@ use App\Models\Contact;
 use App\Models\Vault;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use InvalidArgumentException;
 
 class ContactAvatarController extends Controller
 {
@@ -30,7 +36,7 @@ class ContactAvatarController extends Controller
                 contact: $contact,
                 upload: $validated['avatar'],
             )->execute();
-        } catch (NotEnoughStorageLeft $e) {
+        } catch (NotEnoughStorageLeft|InvalidArgumentException $e) {
             return back()->withErrors(['avatar' => $e->getMessage()]);
         }
 

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Docs;
 
 use App\ViewModels\Docs\ApiChangelogViewModel;
@@ -28,6 +33,16 @@ class DocsViewModelTest extends TestCase
             route('docs.mcp.index'),
             route('docs.carddav.index'),
         ], array_values($urls));
+    }
+
+    #[Test]
+    public function it_links_the_guide_in_the_language_of_the_reader_when_it_exists_and_in_english_otherwise(): void
+    {
+        app()->setLocale('fr_FR');
+        $this->assertSame(route('docs.portal.index', ['locale' => 'fr_FR']), new DocsViewModel()->areas()[0]['url']);
+
+        app()->setLocale('xx');
+        $this->assertSame(route('docs.portal.index', ['locale' => 'en']), new DocsViewModel()->areas()[0]['url']);
     }
 
     #[Test]

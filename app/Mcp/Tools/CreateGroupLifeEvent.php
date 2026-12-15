@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Tools;
 
 use App\Helpers\FlagState;
@@ -67,6 +72,7 @@ class CreateGroupLifeEvent extends Tool
             'narrative' => $schema->string()->nullable()->description('What happened.'),
             'location' => $schema->string()->nullable()->description('Where it happened.'),
             'duration_in_minutes' => $schema->integer()->nullable()->description('How long it lasted, in minutes.'),
+            'is_in_person' => $schema->boolean()->nullable()->description('Whether the person you are working for met the participants in person. Only meaningful when they were there with somebody else. Left out on a new life event, it takes the suggestion of its type; left out on a change, it keeps the saved answer; null clears it. Unspecified is not the same as remote.'),
             'fields' => $schema->object()->description('The values of the custom fields, keyed by the field id get-life-event-type-fields gives. A select field takes the id of its choice.'),
         ];
     }

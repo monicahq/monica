@@ -1,4 +1,8 @@
 {{-- One row per template of a kind of record: how many records use it, their share, and the versions they are on. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\RecordStatisticsViewModel $viewModel --}}
 <x-page-section :title="__('Templates')">
   <div class="rounded-lg border border-hairline bg-card">

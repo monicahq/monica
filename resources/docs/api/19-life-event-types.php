@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 use App\ViewModels\Docs\ApiDocsFields;
 use App\ViewModels\Docs\ApiDocsViewModel;
 
@@ -20,6 +25,7 @@ $type = [
         'is_system' => true,
         'is_active' => true,
         'updates_last_in_touch' => true,
+        'is_in_person' => true,
         'created_at' => 1756252800,
         'updated_at' => 1756252800,
     ],
@@ -41,6 +47,7 @@ $otherType = [
         'is_system' => false,
         'is_active' => true,
         'updates_last_in_touch' => true,
+        'is_in_person' => true,
         'created_at' => 1756339200,
         'updated_at' => 1756425600,
     ],
@@ -68,6 +75,7 @@ $typeAttributes = [
     ['name' => 'is_system', 'type' => 'boolean', 'description' => 'Whether the product supplied the nature with the account. It governs one thing and one thing only: a supplied nature cannot be deleted. It may be renamed, redrawn, moved and retired like any other.'],
     ['name' => 'is_active', 'type' => 'boolean', 'description' => 'Whether the nature is offered when a life event is recorded. False takes it out of that choice and touches nothing already written.'],
     ['name' => 'updates_last_in_touch', 'type' => 'boolean', 'description' => 'Whether a life event of this nature sets last_interaction_at, the Last in touch date, on the contacts it is recorded with. True for a moment shared with them, such as a call or a meal, and false for news about one of them, such as a move.'],
+    ['name' => 'is_in_person', 'type' => 'boolean', 'description' => 'Whether its life events usually happen in person: true, false for remotely, or null when it depends on the event. It is only the answer suggested when a life event is recorded with it, and changing it never changes a life event already recorded.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the nature was added, as a count of seconds since 1970 rather than a written date.'],
     ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When it last changed, as a count of seconds. Equal to created_at until it first changes.'],
 ];
@@ -239,6 +247,7 @@ return [
                 ['name' => 'icon', 'type' => 'string', 'required' => false, 'description' => 'The glyph drawn beside the nature, from the catalogue the product ships. Anything else is refused.', 'example' => 'activity'],
                 ['name' => 'colour', 'type' => 'string', 'required' => false, 'description' => 'The tint the nature is drawn in, from the palette the product ships. Anything else is refused.', 'example' => 'bg-sky-500'],
                 ['name' => 'updates_last_in_touch', 'type' => 'boolean', 'required' => false, 'description' => 'Whether its life events set the Last in touch date of the contacts they are recorded with. Left out, it does.', 'example' => 'true'],
+                ['name' => 'is_in_person', 'type' => 'boolean', 'required' => false, 'description' => 'Whether its life events usually happen in person: true, false for remotely, or null when it depends on the event. Left out, it is null. It only suggests the answer when a life event is recorded.', 'example' => 'true'],
             ],
             'returns' => 'The life event type object that was added.',
             'responseStatus' => 201,
@@ -268,6 +277,7 @@ return [
                 ['name' => 'icon', 'type' => 'string', 'required' => false, 'description' => 'The glyph drawn beside the nature, from the catalogue the product ships. Anything else is refused.', 'example' => 'activity'],
                 ['name' => 'colour', 'type' => 'string', 'required' => false, 'description' => 'The tint the nature is drawn in, from the palette the product ships. Anything else is refused.', 'example' => 'bg-sky-500'],
                 ['name' => 'updates_last_in_touch', 'type' => 'boolean', 'required' => false, 'description' => 'Whether its life events set the Last in touch date of the contacts they are recorded with. Left out, it stays as it is. A change works the date out again for everybody who took part in one, shortly after the answer.', 'example' => 'false'],
+                ['name' => 'is_in_person', 'type' => 'boolean', 'required' => false, 'description' => 'Whether its life events usually happen in person. Left out, it stays as it is, and null clears it. It never changes the life events already recorded and never works Last in touch out again.', 'example' => 'false'],
             ],
             'returns' => 'The life event type object as it now reads.',
             'response' => ['data' => $otherType],

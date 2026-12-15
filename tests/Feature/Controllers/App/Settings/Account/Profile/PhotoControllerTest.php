@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\Profile;
 
 use App\Actions\UpdateUserPhoto;
@@ -171,5 +176,29 @@ class PhotoControllerTest extends TestCase
             ->get(route('settings.photo.show', ['user' => $user, 'size' => 999]));
 
         $response->assertNotFound();
+    }
+
+    #[Test]
+    public function it_refuses_an_image_too_large_to_process_in_the_memory_left(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $limit = (string) ini_get('memory_limit');
+
+        ini_set('memory_limit', (string) (memory_get_usage(true) + 64 * 1024 * 1024));
+
+        try {
+            $response = $this->actingAs($user)->post(route('settings.photo.update'), [
+                'photo' => UploadedFile::fake()->createWithContent('meredith.jpg', "\xFF\xD8\xFF\xC0\x00\x11\x08".pack('n', 8000).pack('n', 8000)."\x03\x01\x22\x00\x02\x11\x01\x03\x11\x01\xFF\xD9"),
+            ]);
+        } finally {
+            ini_set('memory_limit', $limit);
+        }
+
+        $response->assertSessionHasErrors(['photo' => 'This photo has too many pixels to be processed. Try a smaller one.']);
+
+        $this->assertFalse($user->refresh()->hasPhoto());
     }
 }

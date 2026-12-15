@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Enums\DateFormatEnum;
@@ -11,9 +16,12 @@ use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\VaultColourEnum;
 use App\Enums\VersionStatusEnum;
 use App\Models\Contact;
+use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
+use App\Models\LifeEvent;
+use App\Models\NotificationPreference;
 use App\Models\RecordSnapshot;
 use App\Models\Relationship;
 use App\Models\Reminder;
@@ -39,6 +47,32 @@ use Tests\TestCase;
 class ContactViewModelTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function overview_counts_fields_but_only_loads_highlighted_fields_and_their_values(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, ['Work' => ['Job' => ['Employer', 'Position', 'Heading']]]);
+        $employer = $this->fieldCalled($version, 'Employer');
+        $employer->update(['is_highlighted' => true]);
+        $this->fieldCalled($version, 'Heading')->update(['type' => FieldTypeEnum::Heading]);
+        $contact = $this->contact($user, $version);
+        $this->write($contact, $employer, 'Dunder Mifflin');
+        $this->write($contact, $this->fieldCalled($version, 'Position'), 'Manager');
+
+        $loaded = [];
+        Field::retrieved(function (Field $field) use (&$loaded): void {
+            $loaded[] = $field->id;
+        });
+        FieldValue::retrieved(function (FieldValue $value) use (&$loaded): void {
+            $loaded[] = $value->field_id;
+        });
+
+        $view = new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact);
+        $this->assertSame(2, $view->pages()[1]['count']);
+        $this->assertSame('Dunder Mifflin', $view->headerFacts()[0]['value']);
+        $this->assertSame([$employer->id, $employer->id], $loaded);
+    }
 
     #[Test]
     public function the_tabs_are_the_overview_and_then_the_pages_of_the_version(): void
@@ -310,6 +344,29 @@ class ContactViewModelTest extends TestCase
         CarbonImmutable::setTestNow('2026-11-20');
 
         $this->assertNull($this->birthdayLineOf($this->contactWithBirthday('1978-11-26', monthIsUnknown: true)));
+    }
+
+    #[Test]
+    public function the_header_gives_no_age_and_no_countdown_for_a_deceased_contact(): void
+    {
+        CarbonImmutable::setTestNow('2026-11-20');
+        $jim = $this->contactWithBirthday('1978-11-26');
+        $jim->update(['is_deceased' => true]);
+
+        $this->assertNull($this->birthdayLineOf($jim));
+    }
+
+    #[Test]
+    public function the_header_opens_with_the_date_of_death_of_a_deceased_contact(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, ['Health' => ['Ongoing' => ['Knee']]]);
+        $contact = $this->contact($user, $version, ['is_deceased' => true]);
+
+        $facts = new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact)->headerFacts();
+
+        $this->assertSame(['Date of birth', 'Date unknown'], [$facts[0]['label'], $facts[0]['value']]);
+        $this->assertSame(['Died', 'Date unknown'], [$facts[1]['label'], $facts[1]['value']]);
     }
 
     #[Test]
@@ -819,6 +876,91 @@ class ContactViewModelTest extends TestCase
     }
 
     #[Test]
+    public function the_header_says_no_meeting_is_recorded_rather_than_never_met(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, ['Health' => ['Ongoing' => ['Knee']]]);
+        $contact = $this->contact($user, $version);
+
+        $fact = collect(new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact)->headerFacts())->firstWhere('label', 'Last seen');
+
+        $this->assertSame('No recorded meeting', $fact['value']);
+        $this->assertArrayNotHasKey('url', $fact);
+    }
+
+    #[Test]
+    public function the_header_words_last_seen_no_more_precisely_than_it_is_known_without_a_link(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, ['Health' => ['Ongoing' => ['Knee']]]);
+        $contact = $this->contact($user, $version);
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $contact->vault_id, 'account_id' => $contact->account_id]);
+        $contact->forceFill(['last_seen_from' => '2025-04-01', 'last_seen_to' => '2025-04-30', 'last_seen_life_event_id' => $lifeEvent->id])->save();
+
+        $fact = collect(new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact->refresh())->headerFacts())->firstWhere('label', 'Last seen');
+
+        $this->assertStringContainsString('2025', $fact['value']);
+        $this->assertStringNotContainsString('ago', $fact['value']);
+        $this->assertArrayNotHasKey('url', $fact);
+    }
+
+    #[Test]
+    public function the_header_says_today_rather_than_a_number_of_hours_for_a_meeting_of_this_day(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-14 15:00:00');
+
+        $user = User::factory()->create();
+        $version = $this->version($user, ['Health' => ['Ongoing' => ['Knee']]]);
+        $contact = $this->contact($user, $version);
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $contact->vault_id, 'account_id' => $contact->account_id]);
+        $contact->forceFill(['last_seen_from' => '2026-12-14', 'last_seen_to' => '2026-12-14', 'last_seen_life_event_id' => $lifeEvent->id])->save();
+
+        $fact = collect(new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact->refresh())->headerFacts())->firstWhere('label', 'Last seen');
+
+        $this->assertSame('today', $fact['value']);
+    }
+
+    #[Test]
+    public function the_header_writes_a_decade_as_its_first_and_last_year(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, ['Health' => ['Ongoing' => ['Knee']]]);
+        $contact = $this->contact($user, $version);
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $contact->vault_id, 'account_id' => $contact->account_id]);
+        $contact->forceFill(['last_seen_from' => '1990-01-01', 'last_seen_to' => '1999-12-31', 'last_seen_life_event_id' => $lifeEvent->id])->save();
+
+        $fact = collect(new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact->refresh())->headerFacts())->firstWhere('label', 'Last seen');
+
+        $this->assertSame('1990–1999', $fact['value']);
+    }
+
+    #[Test]
+    public function the_header_says_a_meeting_is_recorded_when_it_has_no_date(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, ['Health' => ['Ongoing' => ['Knee']]]);
+        $contact = $this->contact($user, $version);
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $contact->vault_id, 'account_id' => $contact->account_id]);
+        $contact->forceFill(['last_seen_life_event_id' => $lifeEvent->id])->save();
+
+        $fact = collect(new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact->refresh())->headerFacts())->firstWhere('label', 'Last seen');
+
+        $this->assertSame('Meeting recorded, date unknown', $fact['value']);
+    }
+
+    #[Test]
+    public function the_header_shows_no_last_seen_on_the_users_own_contact(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->version($user, ['Health' => ['Ongoing' => ['Knee']]]);
+        $contact = $this->contact($user, $version, ['is_me' => true]);
+
+        $labels = array_column(new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact)->headerFacts(), 'label');
+
+        $this->assertNotContains('Last seen', $labels);
+    }
+
+    #[Test]
     public function the_header_leads_to_the_reminders_with_what_is_waiting_for_an_answer(): void
     {
         $user = User::factory()->create();
@@ -1073,8 +1215,8 @@ class ContactViewModelTest extends TestCase
         $this->assertFalse($field['notes']['showsLabel']);
         $this->assertCount(1, $field['notes']['entries']);
         $this->assertSame($row->id, $field['notes']['entries'][0]['id']);
-        $this->assertSame(['Allergic to strawberries.'], $field['notes']['entries'][0]['shown']);
-        $this->assertSame([], $field['notes']['entries'][0]['hidden']);
+        $this->assertSame('<p>Allergic to strawberries.</p>', $field['notes']['entries'][0]['shownHtml']);
+        $this->assertSame('', $field['notes']['entries'][0]['hiddenHtml']);
     }
 
     #[Test]
@@ -1206,8 +1348,8 @@ class ContactViewModelTest extends TestCase
 
         $entry = $this->sectionsOn($user, $contact, 'general')[0]['fields'][0]['notes']['entries'][0];
 
-        $this->assertSame(['Regional manager.', "World’s best boss mug.\nBought it himself."], $entry['shown']);
-        $this->assertSame(['Improv class.', 'Dinner party.', 'Scott’s Tots.'], $entry['hidden']);
+        $this->assertSame("<p>Regional manager.</p>\n<p>World’s best boss mug.<br />\nBought it himself.</p>", $entry['shownHtml']);
+        $this->assertSame("<p>Improv class.</p>\n<p>Dinner party.</p>\n<p>Scott’s Tots.</p>", $entry['hiddenHtml']);
     }
 
     #[Test]
@@ -1403,5 +1545,91 @@ class ContactViewModelTest extends TestCase
             'last_name' => 'Scott',
             ...$attributes,
         ]);
+    }
+
+    #[Test]
+    public function it_offers_every_rhythm_with_the_moment_it_would_suggest_from_last_in_touch(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-07 10:00:00');
+
+        $user = User::factory()->create(['date_format' => DateFormatEnum::YearFirst]);
+        $angela = Contact::factory()->create([
+            'vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id,
+            'last_interaction_at' => '2026-12-06 18:00:00',
+        ]);
+
+        $choices = new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela)->rhythmChoices();
+
+        $this->assertSame(
+            ['weekly', 'fortnightly', 'monthly', 'quarterly', 'half_yearly', 'yearly', 'days'],
+            array_column($choices, 'value'),
+        );
+        $this->assertSame(['monthly'], array_column(array_filter($choices, fn (array $choice): bool => $choice['checked']), 'value'));
+        $this->assertSame('2027-01-06', $choices[2]['next']);
+        $this->assertSame('2026-12-13', $choices[0]['next']);
+        $this->assertNull($choices[6]['next']);
+    }
+
+    #[Test]
+    public function it_counts_the_previews_from_the_day_the_rhythm_started_while_there_is_no_last_in_touch(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-07 10:00:00');
+
+        $user = User::factory()->create(['date_format' => DateFormatEnum::YearFirst]);
+        $angela = Contact::factory()->create([
+            'vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id,
+            'last_interaction_at' => null,
+        ]);
+        ContactRhythm::factory()->create(['contact_id' => $angela->id, 'started_on' => '2026-11-20']);
+
+        $viewModel = new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela->refresh());
+
+        $this->assertSame('2026-12-20', $viewModel->rhythmChoices()[2]['next']);
+        $this->assertSame('2026-11-20', $viewModel->rhythmFrom());
+    }
+
+    #[Test]
+    public function it_checks_the_rhythm_already_chosen_and_keeps_its_number_of_days(): void
+    {
+        $user = User::factory()->create();
+        $angela = Contact::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+        ContactRhythm::factory()->everyDays(10)->create(['contact_id' => $angela->id]);
+
+        $viewModel = new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela->refresh());
+
+        $this->assertSame(['days'], array_column(array_filter($viewModel->rhythmChoices(), fn (array $choice): bool => $choice['checked']), 'value'));
+        $this->assertSame(10, $viewModel->rhythmDays());
+        $this->assertNotNull($viewModel->keepInTouch());
+    }
+
+    #[Test]
+    public function it_draws_no_strip_for_somebody_keep_in_touch_does_not_apply_to(): void
+    {
+        $user = User::factory()->create();
+        $angela = Contact::factory()->create([
+            'vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id,
+            'first_name' => 'Angela',
+            'last_name' => 'Martin',
+            'is_archived' => true,
+        ]);
+        ContactRhythm::factory()->create(['contact_id' => $angela->id]);
+
+        $viewModel = new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela->refresh());
+
+        $this->assertNull($viewModel->keepInTouch());
+        $this->assertSame('Angela Martin is archived, so Monica does not suggest reconnecting with them.', $viewModel->keepInTouchRefusal());
+    }
+
+    #[Test]
+    public function it_says_the_email_includes_the_contact_only_while_the_account_receives_it(): void
+    {
+        $user = User::factory()->create();
+        $angela = Contact::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+
+        $this->assertFalse(new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela)->digestIncludesContact());
+
+        NotificationPreference::factory()->create(['account_id' => $user->account_id, 'keep_in_touch_digest' => 'weekly']);
+
+        $this->assertTrue(new ContactViewModel(user: $user, vault: $angela->vault, contact: $angela)->digestIncludesContact());
     }
 }

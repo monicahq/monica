@@ -1,7 +1,11 @@
 {{-- The records a picker offers for what was typed, each one a button that chooses it. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $id
-  @var list<array{uuid: string, name: string}> $candidates
+  @var list<array{uuid: string, name: string, isDeceased?: bool}> $candidates
   @var string|null $emptyLine
 --}}
 @props([
@@ -23,6 +27,10 @@
           <x-contact-avatar :name="$candidate['name']" :size="26" />
 
           <span class="min-w-0 flex-1 truncate text-sm font-semibold text-ink">{{ $candidate['name'] }}</span>
+
+          @if ($candidate['isDeceased'] ?? false)
+            <x-badge>{{ __('Deceased') }}</x-badge>
+          @endif
         </button>
       @endforeach
     </div>

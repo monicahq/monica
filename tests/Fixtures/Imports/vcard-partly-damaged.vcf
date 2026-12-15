@@ -1,0 +1,32 @@
+BEGIN:VCARD
+VERSION:3.0
+UID:oscar-martinez-0010
+FN:Oscar Martinez
+N:Martinez;Oscar;;;
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+NOTE:Left on the desk
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+UID:sales-team-0012
+KIND:group
+FN:Sales
+MEMBER:urn:uuid:jim
+END:VCARD
+BEGIN:VCARD
+VERSION:2.1
+UID:andre-latin-0013
+FN:André Muñoz
+N:Muñoz;André;;;
+END:VCARD
+begin:vcard
+version:3.0
+fn:Toby Flenderson
+n:Flenderson;Toby;;;
+end:vcard
+BEGIN:VCARD
+VERSION:3.0
+FN:Creed Bratton
+N:Bratton;Cre

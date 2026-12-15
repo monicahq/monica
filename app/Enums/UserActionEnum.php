@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Enums;
 
 use App\Contracts\Translatable;
@@ -145,6 +150,9 @@ enum UserActionEnum: string implements Translatable
     case SupportRequestOpened = 'support_request_opened';
     case SupportMessageAdded = 'support_message_added';
     case SupportRequestSolved = 'support_request_solved';
+    case TestimonialSubmitted = 'testimonial_submitted';
+    case TestimonialRevised = 'testimonial_revised';
+    case TestimonialWithdrawn = 'testimonial_withdrawn';
     case AgentFeedbackSubmitted = 'agent_feedback_submitted';
     case DefaultTemplateSeeded = 'default_template_seeded';
     case TemplateCreation = 'template_created';
@@ -190,9 +198,18 @@ enum UserActionEnum: string implements Translatable
     case ContactUnfavourited = 'contact_unfavourited';
     case ContactPromoted = 'contact_promoted';
     case ContactDemoted = 'contact_demoted';
+    case ContactMarkedAsDeceased = 'contact_marked_as_deceased';
+    case ContactDeathUpdate = 'contact_death_updated';
+    case ContactDeceasedStatusRemoval = 'contact_deceased_status_removed';
     case ContactDeletion = 'contact_deleted';
     case ContactRestoration = 'contact_restored';
     case ContactExported = 'contact_exported';
+    case ContactRhythmCreation = 'contact_rhythm_created';
+    case ContactRhythmUpdate = 'contact_rhythm_updated';
+    case ContactRhythmDeletion = 'contact_rhythm_deleted';
+    case ContactRhythmSnooze = 'contact_rhythm_snoozed';
+    case ContactRhythmSnoozeCancellation = 'contact_rhythm_snooze_cancelled';
+    case KeepInTouchDigestUpdate = 'keep_in_touch_digest_updated';
     case ContactExportedAsMarkdown = 'contact_exported_as_markdown';
     case EntityCreation = 'entity_created';
     case EntityNameUpdate = 'entity_name_updated';
@@ -460,6 +477,9 @@ enum UserActionEnum: string implements Translatable
             self::SupportRequestOpened => 'Asked the support team about :subject',
             self::SupportMessageAdded => 'Wrote to the support team about :subject',
             self::SupportRequestSolved => 'Marked the support request :subject as solved',
+            self::TestimonialSubmitted => 'Shared a testimonial and agreed to its publication on :destination',
+            self::TestimonialRevised => 'Edited their testimonial and agreed again to its publication on :destination',
+            self::TestimonialWithdrawn => 'Withdrew their testimonial',
             self::AgentFeedbackSubmitted => 'Sent the administrators a report about a tool: :title',
             self::DefaultTemplateSeeded => 'Set up the template :name the account starts with',
             self::TemplateCreation => 'Created the template :name',
@@ -513,8 +533,17 @@ enum UserActionEnum: string implements Translatable
             self::ContactUnfavourited => 'Unpinned the contact :name',
             self::ContactPromoted => 'Made :name a full contact',
             self::ContactDemoted => 'Made :name a partial contact',
+            self::ContactMarkedAsDeceased => 'Marked :name as deceased',
+            self::ContactDeathUpdate => 'Changed the date of death of :name',
+            self::ContactDeceasedStatusRemoval => 'Removed the deceased status of :name',
             self::ContactDeletion => 'Deleted the contact :name',
             self::ContactRestoration => 'Restored the contact :name',
+            self::ContactRhythmCreation => 'Started keeping in touch with :name (:frequency)',
+            self::ContactRhythmUpdate => 'Changed how often to keep in touch with :name (:frequency)',
+            self::ContactRhythmDeletion => 'Stopped keeping in touch with :name',
+            self::ContactRhythmSnooze => 'Snoozed keeping in touch with :name until :date',
+            self::ContactRhythmSnoozeCancellation => 'Cancelled the snooze of keeping in touch with :name',
+            self::KeepInTouchDigestUpdate => 'Set the keep in touch email (:frequency)',
             self::ContactExported => 'Exported the contact :name as a card',
             self::ContactExportedAsMarkdown => 'Exported the contact :name as Markdown',
             self::EntityCreation => 'Created the record :name',

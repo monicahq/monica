@@ -1,5 +1,9 @@
 {{-- One family of MCP tools: what each tool does and the parameters it takes. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Docs\McpDocsViewModel $viewModel
   @var array{slug: string, name: string, summary: string, tools: list<array{name: string, description: string, changesData: bool, params: list<array{name: string, type: string, required: bool, description: string, values: list<mixed>}>}>, previous: ?array{slug: string, name: string}, next: ?array{slug: string, name: string}} $family
 --}}

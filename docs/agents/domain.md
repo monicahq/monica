@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # Domain Docs
 
 This repository keeps its domain language and its decisions in places that already exist. There is no root `GLOSSARY.md` and no `docs/adr/`, and none should be created: a second home for a term or a decision is how the two drift apart.

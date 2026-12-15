@@ -1,4 +1,8 @@
 {{-- The fields a possession's type brings, replaced whenever another type is picked for a new one. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionTypeFieldsBlock|null $fieldsBlock --}}
 <div id="possession-type-fields" x-merge="replace" aria-live="polite" class="dim-when-busy">
   @if ($fieldsBlock === null)

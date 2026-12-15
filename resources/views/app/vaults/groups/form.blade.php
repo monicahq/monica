@@ -1,4 +1,8 @@
 {{-- The form that creates a group or changes its name, its description and its dates. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\GroupFormViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();

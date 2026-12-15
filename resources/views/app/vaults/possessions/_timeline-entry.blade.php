@@ -1,5 +1,9 @@
 {{-- One entry of a possession's timeline, on its rail, leading back to the section it was read from. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array{id: string, icon: string, colour: string, noun: string, date: string, title: string, url: string, badge: string|null, amount: string|null, amountNote: string|null, detail: string|null} $entry
   @var bool $isLast
 --}}

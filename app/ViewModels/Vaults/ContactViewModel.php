@@ -2,21 +2,35 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Actions\ChangeContactTemplate;
+use App\Enums\DateFormatEnum;
+use App\Enums\DatePrecisionEnum;
+use App\Enums\DefaultFieldEnum;
+use App\Enums\FieldTypeEnum;
+use App\Enums\KeepInTouchDigestEnum;
+use App\Enums\RhythmFrequencyEnum;
 use App\Enums\VaultColourEnum;
 use App\Enums\VersionStatusEnum;
 use App\Helpers\AvailableLocales;
 use App\Helpers\Birthday;
 use App\Helpers\FieldValueFormatter;
 use App\Helpers\FlagState;
+use App\Helpers\KeepInTouchSchedule;
 use App\Models\Contact;
 use App\Models\ContactMerge;
+use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\LifeEvent;
+use App\Models\NotificationPreference;
 use App\Models\RecordSnapshot;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
@@ -32,6 +46,7 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
+use stdClass;
 
 class ContactViewModel
 {
@@ -60,18 +75,24 @@ class ContactViewModel
         private readonly ?string $deletedLifeEventLine = null,
         private readonly bool $opensLifeEventPanel = false,
         private readonly bool $opensReminderForm = false,
+        private readonly bool $rhythmJustSnoozed = false,
     ) {}
 
     /** @return Collection<int, FieldValue> */
     private function values(): Collection
     {
-        return once(fn (): Collection => $this->contact
-            ->fieldValues()
-            ->attached()
-            ->whereNull('field_value_row_id')
-            ->with(['field', 'valueListItem', 'file.vault', 'relatedContact.vault', 'relatedEntity.vault', 'relatedEntity.entityType'])
-            ->get()
-            ->keyBy('field_id'));
+        return once(function (): Collection {
+            $fields = $this->visibleFields()->keyBy('id');
+
+            return $this->contact->fieldValues()
+                ->attached()
+                ->whereNull('field_value_row_id')
+                ->whereIn('field_id', $fields->keys())
+                ->with(['valueListItem', 'file.vault', 'relatedContact.vault', 'relatedEntity.vault', 'relatedEntity.entityType'])
+                ->get()
+                ->each(fn (FieldValue $value) => $value->setRelation('field', $fields->get($value->field_id)))
+                ->keyBy('field_id');
+        });
     }
 
     private function valueOf(Field $field): ?string
@@ -534,22 +555,24 @@ class ContactViewModel
         return once(fn (): int => $this->contact->fieldValues()->where('is_detached', true)->count());
     }
 
+    /** @return Collection<int, StructureVersionSection> */
+    private function selectedSections(): Collection
+    {
+        return once(function (): Collection {
+            $page = $this->selectedPage();
+
+            return $page === null ? collect() : $this->contact->structureVersion->assembly()
+                ->where('structure_version_page_id', $page->id)
+                ->get();
+        });
+    }
+
     /** @return array<int, array<string, mixed>> */
     public function sections(): array
     {
-        return once(function (): array {
-            $page = $this->selectedPage();
-
-            if ($page === null) {
-                return [];
-            }
-
-            return $this->contact->structureVersion->assembly
-                ->where('structure_version_page_id', $page->id)
-                ->values()
-                ->map(fn (StructureVersionSection $row): array => $this->blockFor($row))
-                ->all();
-        });
+        return once(fn (): array => $this->selectedSections()
+            ->map(fn (StructureVersionSection $row): array => $this->blockFor($row))
+            ->all());
     }
 
     /**
@@ -568,7 +591,7 @@ class ContactViewModel
         $drawable = ['notifications', 'contact-favourite', 'contact-facts'];
 
         if ($this->onOverview()) {
-            $drawable = [...$drawable, 'contact-timeline', 'contact-timeline-rows', 'contact-timeline-pagination', 'contact-reminder-panel'];
+            $drawable = [...$drawable, 'contact-keep-in-touch', 'contact-rhythm-button', 'contact-timeline', 'contact-timeline-rows', 'contact-timeline-pagination', 'contact-reminder-panel'];
         }
 
         $drawable = [...$drawable, ...array_column($this->sections(), 'regionId')];
@@ -649,6 +672,10 @@ class ContactViewModel
                 return null;
             }
 
+            if ($this->contact->is_deceased) {
+                return null;
+            }
+
             $birthday = new Birthday(value: $value, today: CarbonImmutable::now($this->user->timezone)->startOfDay());
             $age = $birthday->age();
             $upcoming = $birthday->isUpcoming() ? $this->upcomingLine($birthday, $age) : null;
@@ -703,7 +730,154 @@ class ContactViewModel
         ];
     }
 
-    /** @return array<int, array{icon: string, label: string, value: string, reminder: string|null, url?: string}> */
+    /**
+     * The rhythm the user keeps with this person, worked out for today, when Keep in touch is on and
+     * still applies to them.
+     */
+    public function keepInTouch(): ?KeepInTouchRow
+    {
+        return once(function (): ?KeepInTouchRow {
+            $rhythm = $this->contact->rhythm;
+
+            if ($rhythm === null || $this->keepInTouchRefusal() !== null) {
+                return null;
+            }
+
+            return new KeepInTouchRow(schedule: KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->user), user: $this->user);
+        });
+    }
+
+    /**
+     * Why Keep in touch cannot be offered for this person, in the policy's words, or null.
+     */
+    public function keepInTouchRefusal(): ?string
+    {
+        return once(function (): ?string {
+            $response = $this->user->inspect('keepInTouch', $this->contact);
+
+            return $response->allowed() ? null : (string) $response->message();
+        });
+    }
+
+    /**
+     * The choices of the rhythm dialog, each with the moment it would suggest, worked out from Last
+     * in touch or from today, the way the rhythm will once it is saved.
+     *
+     * @return list<array{value: string, label: string, next: string|null, checked: bool}>
+     */
+    public function rhythmChoices(): array
+    {
+        $current = $this->contact->rhythm->frequency ?? RhythmFrequencyEnum::Monthly;
+        $startedOn = $this->contact->rhythm?->started_on->toDateString()
+            ?? CarbonImmutable::now($this->user->timezone)->toDateString();
+
+        return array_map(function (RhythmFrequencyEnum $frequency) use ($current, $startedOn): array {
+            $next = null;
+
+            if ($frequency !== RhythmFrequencyEnum::Days) {
+                [$count, $unit] = $frequency->interval();
+                $preview = new KeepInTouchSchedule(
+                    rhythm: new ContactRhythm(['interval_count' => $count, 'interval_unit' => $unit, 'started_on' => $startedOn]),
+                    lastInTouchOn: $this->contact->last_interaction_at,
+                    today: CarbonImmutable::now($this->user->timezone),
+                );
+                $next = $this->writeDay($preview->nextOn());
+            }
+
+            return [
+                'value' => $frequency->value,
+                'label' => __($frequency->label()),
+                'next' => $next,
+                'checked' => $frequency === $current,
+            ];
+        }, RhythmFrequencyEnum::cases());
+    }
+
+    public function rhythmDays(): ?int
+    {
+        $rhythm = $this->contact->rhythm;
+
+        return $rhythm !== null && $rhythm->frequency === RhythmFrequencyEnum::Days ? $rhythm->interval_count : null;
+    }
+
+    /**
+     * The day a number of days is counted from in the dialog, for the preview drawn in the browser:
+     * Last in touch, else the day the rhythm started, else today.
+     */
+    public function rhythmFrom(): string
+    {
+        return $this->contact->last_interaction_at?->toDateString()
+            ?? $this->contact->rhythm?->started_on->toDateString()
+            ?? CarbonImmutable::now($this->user->timezone)->toDateString();
+    }
+
+    public function lastInTouchLine(): string
+    {
+        $last = $this->contact->last_interaction_at;
+
+        return $last === null ? __('Not yet') : $this->writeDay(CarbonImmutable::parse($last->toDateString()));
+    }
+
+    public function digestIncludesContact(): bool
+    {
+        return NotificationPreference::query()
+            ->where('account_id', $this->user->account_id)
+            ->where('keep_in_touch_digest', '!=', KeepInTouchDigestEnum::Off->value)
+            ->exists();
+    }
+
+    public function rhythmUrl(): string
+    {
+        return route('contacts.rhythm.update', ['vault' => $this->vault, 'contact' => $this->contact]);
+    }
+
+    public function snoozeUrl(): string
+    {
+        return route('contacts.rhythm.snooze.update', ['vault' => $this->vault, 'contact' => $this->contact]);
+    }
+
+    public function rhythmJustSnoozed(): bool
+    {
+        return $this->rhythmJustSnoozed && $this->keepInTouch()?->snoozedUntil() !== null;
+    }
+
+    /**
+     * Last seen: when the user last met this person in person, worded no more precisely than it is known.
+     *
+     * @return array{icon: string, label: string, value: string, reminder: null, joinsPrevious: true}
+     */
+    private function lastSeenFact(): array
+    {
+        $contact = $this->contact;
+        $lifeEvent = $contact->last_seen_life_event_id === null ? null : $contact->lastSeenLifeEvent;
+        $from = $lifeEvent === null ? null : $contact->last_seen_from;
+
+        $value = match ($lifeEvent === null ? null : $contact->lastSeenPrecision()) {
+            DatePrecisionEnum::Day => $from?->isToday() ? __('today') : $from?->diffForHumans(),
+            DatePrecisionEnum::Month => $from?->translatedFormat('F Y'),
+            DatePrecisionEnum::Year => (string) $from?->year,
+            DatePrecisionEnum::Decade => (intdiv((int) $from?->year, 10) * 10).'–'.(intdiv((int) $from?->year, 10) * 10 + 9),
+            default => $lifeEvent === null ? __('No recorded meeting') : __('Meeting recorded, date unknown'),
+        };
+
+        return [
+            'icon' => 'people',
+            'label' => __('Last seen'),
+            'value' => (string) $value,
+            'reminder' => null,
+            'joinsPrevious' => true,
+        ];
+    }
+
+    private function writeDay(CarbonInterface $day): string
+    {
+        $format = $this->user->date_format->value
+            ?? (string) AvailableLocales::details(app()->getLocale())['date_format'];
+
+        return DateFormatEnum::write($day, $format);
+    }
+
+    /** @return array<int, array{icon: string, label: string, value: string, reminder: string|null, url?: string, joinsPrevious?: bool}> */
     public function headerFacts(): array
     {
         $facts = $this->highlightedFields()
@@ -717,12 +891,33 @@ class ContactViewModel
             ])
             ->all();
 
+        if ($this->contact->is_deceased) {
+            array_unshift($facts, [
+                'icon' => 'calendar',
+                'label' => __('Died'),
+                'value' => $this->deceased()->diedLine(),
+                'reminder' => null,
+            ]);
+            $birthday = $this->contact->birthday;
+
+            array_unshift($facts, [
+                'icon' => 'calendar',
+                'label' => __('Date of birth'),
+                'value' => ($birthday === null ? null : $this->formatter()->format($birthday)) ?? __('Date unknown'),
+                'reminder' => null,
+            ]);
+        }
+
         $facts[] = [
             'icon' => 'timeline',
             'label' => __('Last in touch'),
             'value' => $this->contact->last_interaction_at?->diffForHumans() ?? __('never'),
             'reminder' => null,
         ];
+
+        if (! $this->contact->is_me) {
+            $facts[] = $this->lastSeenFact();
+        }
 
         $awaiting = $this->awaitingAnswer();
 
@@ -747,12 +942,51 @@ class ContactViewModel
         return $facts;
     }
 
+    /**
+     * Count fields and locate highlights without loading every tab’s sections and choice lists.
+     * Keep the same ordering as StructureVersion::assembly() and SectionVersion::fields().
+     *
+     * @return Collection<int, stdClass>
+     */
+    private function fieldIndex(): Collection
+    {
+        return once(fn (): Collection => Field::query()
+            ->join('structure_version_sections as slots', 'slots.section_version_id', '=', 'fields.section_version_id')
+            ->where('slots.structure_version_id', $this->contact->structure_version_id)
+            ->whereNull('fields.parent_field_id')
+            ->orderBy('slots.structure_version_page_id')
+            ->orderBy('slots.position')
+            ->orderBy('fields.position')
+            ->toBase()
+            ->get(['fields.id', 'fields.type', 'fields.is_highlighted', 'slots.structure_version_page_id'])
+            ->filter(fn (stdClass $row): bool => FieldTypeEnum::from($row->type)->storesValue()));
+    }
+
+    /** @return Collection<int, Field> */
+    private function visibleFields(): Collection
+    {
+        return once(function (): Collection {
+            $fields = $this->selectedSections()
+                ->flatMap(fn (StructureVersionSection $row): Collection => $this->storedFields($row->sectionVersion->fields))
+                ->keyBy('id');
+            $ids = $this->fieldIndex()
+                ->filter(fn (stdClass $row): bool => $row->is_highlighted || $fields->has($row->id))
+                ->pluck('id');
+            $missing = $ids->diff($fields->keys());
+            if ($missing->isNotEmpty()) {
+                $fields = $fields->union(Field::query()->findMany($missing)->keyBy('id'));
+            }
+
+            return $ids->map(fn (int $id): ?Field => $fields->get($id))->filter();
+        });
+    }
+
     /** @return Collection<int, Field> */
     private function highlightedFields(): Collection
     {
-        return once(fn (): Collection => $this->contact->structureVersion->assembly
-            ->flatMap(fn (StructureVersionSection $row): Collection => $this->storedFields($row->sectionVersion->fields))
-            ->filter(fn (Field $field): bool => $field->is_highlighted)
+        return once(fn (): Collection => $this->visibleFields()
+            ->filter(fn (Field $field): bool => $field->is_highlighted
+                && (! $this->contact->is_deceased || $field->key !== DefaultFieldEnum::Birthday->value))
             ->values());
     }
 
@@ -796,7 +1030,7 @@ class ContactViewModel
             ->all();
     }
 
-    /** @return array{showsLabel: bool, entries: array<int, array{id: int, shown: array<int, string>, hidden: array<int, string>, addedLine: string}>}|null */
+    /** @return array{showsLabel: bool, entries: array<int, array{id: int, shownHtml: string, hiddenHtml: string, addedLine: string}>}|null */
     private function notesOf(Field $field, StructureVersionSection $row): ?array
     {
         if (! $this->fieldRows($field)->readsAsNotes()) {
@@ -940,9 +1174,7 @@ class ContactViewModel
 
     private function fieldsOn(StructureVersionPage $page): int
     {
-        return $this->contact->structureVersion->assembly
-            ->where('structure_version_page_id', $page->id)
-            ->sum(fn (StructureVersionSection $row): int => $this->storedFields($row->sectionVersion->fields)->count());
+        return $this->fieldIndex()->where('structure_version_page_id', $page->id)->count();
     }
 
     /**
@@ -1011,6 +1243,15 @@ class ContactViewModel
         return $block->isEmpty() ? null : $block;
     }
 
+    public function deceased(): ContactDeceasedBlock
+    {
+        return once(fn (): ContactDeceasedBlock => new ContactDeceasedBlock(
+            user: $this->user,
+            vault: $this->vault,
+            contact: $this->contact,
+        ));
+    }
+
     public function deadlines(): ContactDeadlinesBlock
     {
         return once(fn (): ContactDeadlinesBlock => new ContactDeadlinesBlock(
@@ -1031,6 +1272,7 @@ class ContactViewModel
             justAddedId: $this->lifeEventJustAddedId,
             editingId: $this->editingLifeEvent?->id,
             editedId: $this->lifeEventEditedId,
+            groups: $this->groups(),
         ));
     }
 

@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\ReminderSourceEnum;
+use App\Helpers\DeathDate;
 use App\Helpers\StructureFile;
 use App\Models\AccountExport;
 use App\Models\Contact;
@@ -286,7 +292,7 @@ class WriteAccountExport
     {
         $contacts = Contact::query()
             ->where('vault_id', $vault->id)
-            ->with(['nameRepresentations', 'avatar', 'fieldValues' => fn ($query) => $query->attached()->with(['row', 'file'])])
+            ->with(['nameRepresentations', 'avatar', 'remembranceReminder', 'fieldValues' => fn ($query) => $query->attached()->with(['row', 'file'])])
             ->lazyById(self::CHUNK);
 
         foreach ($contacts as $contact) {
@@ -297,6 +303,9 @@ class WriteAccountExport
                 'is_partial' => $contact->is_partial,
                 'is_favourite' => $contact->is_favourite,
                 'is_archived' => $contact->is_archived,
+                'is_deceased' => $contact->is_deceased,
+                'deceased_on' => $contact->is_deceased ? $this->deathOf($contact) : null,
+                'remembrance_reminder' => $contact->ownedRemembranceReminder()?->uuid,
                 'nickname' => $contact->nickname,
                 'maiden_name' => $contact->maiden_name,
                 'name_representations' => $contact->nameRepresentations
@@ -462,6 +471,8 @@ class WriteAccountExport
                 'title' => $lifeEvent->title,
                 'narrative' => $lifeEvent->narrative,
                 'location' => $lifeEvent->location,
+                'user_was_there' => $lifeEvent->user_was_there,
+                'is_in_person' => $lifeEvent->is_in_person,
                 'latitude' => $lifeEvent->latitude,
                 'longitude' => $lifeEvent->longitude,
                 'is_shareable' => $lifeEvent->is_shareable,
@@ -507,8 +518,17 @@ class WriteAccountExport
                 'time_of_day' => $reminder->time_of_day,
                 'timezone' => $reminder->timezone,
                 'is_active' => $reminder->is_active,
+                'inactive_reason' => $reminder->inactive_reason?->value,
             ];
         }
+    }
+
+    /** @return array{day: ?int, month: ?int, year: ?int} */
+    private function deathOf(Contact $contact): array
+    {
+        $death = DeathDate::of($contact);
+
+        return ['day' => $death->day, 'month' => $death->month, 'year' => $death->year];
     }
 
     private function putFiles(): void

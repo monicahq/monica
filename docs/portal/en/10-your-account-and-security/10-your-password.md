@@ -9,7 +9,7 @@ last_updated: 2026-11-20
 
 # Change, set or remove your password
 
-Open your settings and choose **Security and access**. The **Password** section shows what applies to your account: a form to change it, a form to set one, or a way to remove it. Each change asks you to confirm it is you first, with your password, a passkey or a link Monica emails you, and after that Monica leaves you alone for three hours by default.
+Open your settings and choose **Security and access**. Under **Signing in**, open **Password**. It shows what applies to your account: a form to change it, a form to set one, or a way to remove it. Each change asks you to confirm it is you first, with your password, a passkey or a link Monica emails you, and after that Monica leaves you alone for three hours by default.
 
 Choose one you use nowhere else. A long password is better than a complicated one.
 
@@ -39,7 +39,7 @@ If you forgot the current password, follow @doc(signin.forgot-password) instead.
 
 ## Set a password
 
-An account created with an outside service or a passkey has no password. The section then says **This account has no password.** To add one, type it in **New password** and **Confirm new password**, at least 8 characters, and choose **Set a password**.
+An account created with an outside service or a passkey has no password. The **Password** line then says **Not set**, and once opened, **This account has no password.** To add one, type it in **New password** and **Confirm new password**, at least 8 characters, and choose **Set a password**.
 
 Monica says **Your password is set.** and emails you with the subject **A password was set on your Monica account**.
 

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Enums;
 
 use App\Enums\PossessionFieldKindEnum;
@@ -44,6 +49,25 @@ class PossessionTypeEnumTest extends TestCase
                 }
             }
         }
+    }
+
+    #[Test]
+    public function a_field_named_for_a_year_holds_a_year(): void
+    {
+        $years = [];
+
+        foreach (PossessionTypeEnum::cases() as $case) {
+            foreach ($case->blocks() as $block) {
+                foreach ($block['fields'] as $field) {
+                    if (preg_match('/year|vintage/i', $field['name']) === 1) {
+                        $years[] = $field['kind'];
+                    }
+                }
+            }
+        }
+
+        $this->assertNotEmpty($years);
+        $this->assertEquals([PossessionFieldKindEnum::Year], array_values(array_unique($years, SORT_REGULAR)));
     }
 
     #[Test]

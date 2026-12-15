@@ -1,4 +1,8 @@
 {{-- The box that writes something about the group: an activity with who was there, or a note. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\GroupOverviewViewModel $viewModel --}}
 @php
   $types = $viewModel->types();
@@ -10,7 +14,7 @@
 <section
   aria-labelledby="group-composer-title"
   class="overflow-hidden rounded-lg border border-hairline bg-canvas shadow-panel"
-  x-data="{ kind: @js($kind), noteUrl: @js($viewModel->noteUrl()), lifeEventUrl: @js($viewModel->lifeEventUrl()) }"
+  x-data="groupComposer(@js($viewModel->composer()))"
 >
   <h2 id="group-composer-title" class="sr-only">{{ __('Write something about the group') }}</h2>
 
@@ -39,7 +43,7 @@
           <x-notice id="group-activity-no-type">{{ __('There is no life event type to record an activity as. Add one in the settings first.') }}</x-notice>
         @else
           <div class="grid gap-3 sm:grid-cols-2">
-            <x-select id="group-activity-type" name="life_event_type_id" :label="__('What it was')" :error="$errors->get('life_event_type_id')" required>
+            <x-select id="group-activity-type" name="life_event_type_id" :label="__('What it was')" :error="$errors->get('life_event_type_id')" x-model="typeId" x-on:change="followMeetingSuggestion(typeId)" required>
               @foreach ($types as $type)
                 <option value="{{ $type['id'] }}" @selected($viewModel->chosenTypeId() === $type['id'])>{{ $type['name'] }}</option>
               @endforeach
@@ -64,6 +68,7 @@
               <div class="grid gap-x-4 gap-y-2 sm:grid-cols-2">
                 @foreach ($participants as $participant)
                   <x-checkbox
+                    x-model="ticked"
                     id="group-activity-participant-{{ $participant['id'] }}"
                     name="participants[]"
                     :value="$participant['id']"
@@ -77,6 +82,8 @@
 
             <x-error id="group-activity-participants-error" :messages="$errors->get('participants')" />
           </fieldset>
+
+          <x-meeting-mode type-id="typeId" :labels="\App\Helpers\MeetingMode::labels()" :error="$errors->get('is_in_person')" />
         @endif
       </fieldset>
 

@@ -1,10 +1,14 @@
 {{-- The security keys that answer the second step of signing in, and the way to add one. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Security\SecurityViewModel $viewModel --}}
 <div id="security-keys">
   @if ($viewModel->passkeysAreAvailable())
     <div
       x-data="passkey({{ \Illuminate\Support\Js::from([
-        'redirectUrl' => route('settings.security.index'),
+        'redirectUrl' => route('settings.security.index').'#two-factor',
         'routes' => [
           'options' => route('settings.securityKeyOptions.show'),
           'submit' => route('settings.securityKeys.create'),
@@ -35,13 +39,12 @@
         </x-slot:end>
       </x-row>
 
-      <p
+      <output
         x-text="message"
-        role="status"
         aria-live="polite"
-        class="px-4 text-sm empty:hidden"
+        class="block px-4 text-sm empty:hidden"
         x-bind:class="failed ? 'text-error py-2.5 border-b border-hairline' : 'text-body py-2.5 border-b border-hairline'"
-      ></p>
+      ></output>
 
       <p
         x-cloak

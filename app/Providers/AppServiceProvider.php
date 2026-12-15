@@ -2,10 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Providers;
 
 use App\Actions\VerifyPasskey;
 use App\Enums\SsoProviderEnum;
+use App\Helpers\ContactResolutionPrivacy;
 use App\Helpers\CountryCodes;
 use App\Helpers\FlagState;
 use App\Helpers\InstanceSettings;
@@ -14,6 +20,9 @@ use App\Helpers\MaterializedDatabaseEngine;
 use App\Http\Responses\PasskeyConfirmationResponse;
 use App\Http\Responses\PasskeyDeletedResponse;
 use App\Http\Responses\PasskeyLoginResponse;
+use App\Jobs\SendRecordsToSearch;
+use App\Jobs\WithdrawRecordsFromSearch;
+use App\Listeners\EraseIntegrationCallSubjectLabel;
 use App\Models\Account;
 use App\Models\OAuthConnection;
 use App\Models\Passkey;
@@ -69,8 +78,6 @@ use Laravel\Pennant\Feature;
 use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\Sanctum;
 use Laravel\Scout\EngineManager;
-use Laravel\Scout\Jobs\MakeSearchableUniquely;
-use Laravel\Scout\Jobs\RemoveFromSearchUniquely;
 use Laravel\Scout\Scout;
 use Monicahq\Cloudflare\Facades\CloudflareProxies;
 use Monicahq\Cloudflare\LaravelCloudflare;
@@ -144,6 +151,8 @@ class AppServiceProvider extends ServiceProvider
         $this->configureNightwatch();
         $this->configureSignInWithApple();
         $this->refuseDeactivatedUsers();
+
+        Event::listen('eloquent.deleted: *', [EraseIntegrationCallSubjectLabel::class, 'handle']);
     }
 
     /**
@@ -225,13 +234,14 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * A contact saved five times in a minute is sent to the search engine once: a sync already
-     * waiting on the queue for the same records absorbs the next. The database engine searches
+     * waiting on the queue for the same records absorbs the next. Neither leaves before the
+     * transaction commits. The database engine searches
      * what a record says, written to its own columns, rather than its raw columns.
      */
     private function configureSearch(): void
     {
-        Scout::makeSearchableUsing(MakeSearchableUniquely::class);
-        Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
+        Scout::makeSearchableUsing(SendRecordsToSearch::class);
+        Scout::removeFromSearchUsing(WithdrawRecordsFromSearch::class);
 
         $this->app->make(EngineManager::class)->extend('database', fn (): MaterializedDatabaseEngine => new MaterializedDatabaseEngine);
     }
@@ -352,6 +362,10 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by("support-minute:{$request->user()?->id}"),
             Limit::perDay(50)->by("support-day:{$request->user()?->id}"),
         ]);
+        RateLimiter::for('testimonials', fn (Request $request): array => [
+            Limit::perMinute(3)->by("testimonials-minute:{$request->user()?->id}"),
+            Limit::perHour(10)->by("testimonials-hour:{$request->user()?->id}"),
+        ]);
         RateLimiter::for('passkey', fn (Request $request): Limit => Limit::perMinute(self::MAX_LOGIN_ATTEMPTS)
             ->by($request->string('credential.id')->lower()->toString().'|'.$request->ip()));
         RateLimiter::for('confirm-password', fn (Request $request): Limit => Limit::perMinute(self::MAX_LOGIN_ATTEMPTS)
@@ -412,6 +426,11 @@ class AppServiceProvider extends ServiceProvider
         Nightwatch::rejectCacheKeys(['/@/']);
 
         Nightwatch::redactRequests(function (RequestRecord $request): void {
+            if (ContactResolutionPrivacy::protects(request())) {
+                $request->payload->replace([]);
+                $request->url = strtok($request->url, '?') ?: '';
+            }
+
             $request->url = preg_replace(
                 ['/[A-Za-z0-9]{64}/', '/([?&](?:code|query|signature)=)[^&]*/'],
                 ['***', '$1***'],

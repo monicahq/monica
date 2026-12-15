@@ -1,4 +1,8 @@
 {{-- One comment in the admin changelog, with its author, its replies and what an administrator may do. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array<string, mixed> $comment --}}
 <div x-data="{ replying: false }" class="flex flex-col gap-3">
   <article

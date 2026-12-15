@@ -1,4 +1,8 @@
 {{-- A drawing of what a notification looks like once this channel carries it, said in words in the panel beside it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array $channel --}}
 @php
   $on = $channel['is_enabled'];

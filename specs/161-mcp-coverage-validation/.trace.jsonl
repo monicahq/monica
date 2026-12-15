@@ -1,0 +1,12 @@
+{"at":"2026-11-25T17:35:25.492Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":507,"in_bytes":25,"ms":28}
+{"at":"2026-11-25T17:36:58.028Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":648,"in_bytes":25,"ms":21}
+{"at":"2026-11-25T17:37:01.855Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":648,"in_bytes":21,"ms":21}
+{"at":"2026-11-25T17:40:40.126Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":795,"in_bytes":22,"ms":23}
+{"at":"2026-11-25T17:42:28.428Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":942,"in_bytes":25,"ms":20}
+{"at":"2026-11-25T17:42:32.212Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":942,"in_bytes":22,"ms":21}
+{"at":"2026-11-25T17:43:17.798Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":1102,"in_bytes":23,"ms":19}
+{"at":"2026-11-25T17:43:34.430Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":1250,"in_bytes":25,"ms":20}
+{"at":"2026-11-25T17:43:38.014Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":1250,"in_bytes":26,"ms":22}
+{"at":"2026-11-25T18:02:44.124Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":7902,"in_bytes":27,"ms":22}
+{"at":"2026-11-25T19:45:55.376Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":7902,"in_bytes":25,"ms":12}
+{"at":"2026-11-25T19:46:07.097Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/161-mcp-coverage-validation","files":[".spec-context.json"],"bytes":7902,"in_bytes":24,"ms":13}

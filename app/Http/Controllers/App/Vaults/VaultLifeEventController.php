@@ -2,12 +2,18 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreateLifeEvent;
 use App\Enums\LifeEventSourceEnum;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -21,9 +27,12 @@ use App\Models\Vault;
 use App\ViewModels\Vaults\LifeEventDetailsViewModel;
 use App\ViewModels\Vaults\VaultDashboardViewModel;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class VaultLifeEventController extends Controller
@@ -54,13 +63,18 @@ class VaultLifeEventController extends Controller
     {
         $validated = [
             ...$request->validated(),
-            ...$request->validate(['contact_id' => ['required', 'integer']]),
+            ...$request->validate(['contact_id' => [Rule::requiredIf(! $request->boolean('user_was_there')), 'nullable', 'integer']]),
         ];
 
         try {
             $contact = Contact::query()
                 ->where('vault_id', $vault->id)
-                ->findOrFail($validated['contact_id']);
+                ->when(
+                    isset($validated['contact_id']),
+                    fn (Builder $query): Builder => $query->whereKey($validated['contact_id']),
+                    fn (Builder $query): Builder => $query->where('is_me', true),
+                )
+                ->firstOrFail();
         } catch (ModelNotFoundException) {
             abort(404);
         }
@@ -84,9 +98,15 @@ class VaultLifeEventController extends Controller
                 values: $values,
                 createdFrom: LifeEventSourceEnum::Dashboard,
                 userWasThere: $request->boolean('user_was_there'),
+                inPerson: $request->inPerson(),
+                suggestInPerson: ! $request->answersInPerson(),
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            return back()->withInput()->withErrors(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
+        } catch (AuthorizationException $e) {
+            return back()->withInput()->withErrors(['user_was_there' => $e->getMessage()]);
         } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             return back()->withInput()->withErrors(['fields' => $e->getMessage()]);
         }

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Choosing where you are: by typing a city, by asking the browser, or by
  * clicking the map.
@@ -8,7 +12,7 @@
  * rows only once a search reaches them: written out in the markup, the list
  * outweighed the rest of the screen several times over.
  */
-export default (bounds, zones) => ({
+const timezonePicker = (bounds, zones) => ({
     query: '',
     results: [],
     current: '',
@@ -107,3 +111,5 @@ export default (bounds, zones) => ({
         event.currentTarget.closest('form').requestSubmit();
     },
 });
+
+export default timezonePicker;

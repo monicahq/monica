@@ -1,4 +1,8 @@
 {{-- A note in the documentation: the icon owns a full height column on the left, then a title and a message. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var string $title --}}
 @props(['title'])
 

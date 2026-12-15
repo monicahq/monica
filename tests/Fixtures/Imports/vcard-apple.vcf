@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:3.0
+PRODID:-//Apple Inc.//iPhone OS 17.0//EN
+N:Bernard;Andy;;;
+FN:Andy Bernard
+ORG:Dunder Mifflin;Sales
+item1.EMAIL;type=INTERNET;type=pref:andy@dundermifflin.com
+item1.X-ABLabel:work
+TEL;type=CELL;type=VOICE;type=pref:(570) 555-0107
+item2.ADR;type=HOME;type=pref:;;1 Cornell Way;Scranton;PA;18505;United States
+item2.X-ABADR:us
+BDAY:1973-05-04
+PHOTO;ENCODING=b;TYPE=PNG:iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==
+UID:APPLE-0007
+END:VCARD

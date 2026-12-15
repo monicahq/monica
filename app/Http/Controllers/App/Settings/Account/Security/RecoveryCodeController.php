@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Settings\Account\Security;
 
 use App\Actions\RegenerateTwoFactorRecoveryCodes;
@@ -18,7 +23,7 @@ class RecoveryCodeController extends Controller
         $codes = $request->session()->get('recoveryCodes');
 
         if ($codes === null) {
-            return redirect()->route('settings.security.index');
+            return redirect()->route('settings.security.index')->withFragment('two-factor');
         }
 
         return view('app.settings.account.security.recovery-codes', [

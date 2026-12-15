@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\Security;
 
 use App\Enums\UserActionEnum;
@@ -36,7 +41,7 @@ class PasswordControllerTest extends TestCase
             'new_password_confirmation' => 'schrute-farms-2005',
         ]);
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#password');
         $response->assertSessionHas('status');
         $response->assertSessionHas('status_description');
 
@@ -125,7 +130,7 @@ class PasswordControllerTest extends TestCase
 
         $response = $this->withConfirmedPassword()->actingAs($user)->delete(route('settings.password.destroy'));
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#password');
         $response->assertSessionHas('status');
         $this->assertNull($user->refresh()->password);
     }
@@ -176,7 +181,7 @@ class PasswordControllerTest extends TestCase
             'new_password_confirmation' => 'thatswhatshesaid',
         ]);
 
-        $response->assertRedirect(route('settings.security.index'));
+        $response->assertRedirect(route('settings.security.index').'#password');
         $this->assertNotNull($user->refresh()->password);
         $this->assertNotNull($user->refresh()->password_changed_at);
     }

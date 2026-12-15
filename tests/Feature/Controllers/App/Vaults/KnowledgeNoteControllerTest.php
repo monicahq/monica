@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Models\KnowledgeFolder;
@@ -84,6 +89,26 @@ class KnowledgeNoteControllerTest extends TestCase
         $this->assertEquals('Nashua trip', $note->title);
         $this->assertNull($note->body);
         $this->assertEquals($travel->id, $note->knowledge_folder_id);
+    }
+
+    #[Test]
+    public function it_saves_the_text_of_a_note_as_written(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $note = KnowledgeNote::factory()->create([
+            'knowledge_folder_id' => KnowledgeFolder::factory()->create(['vault_id' => $vault->id])->id,
+            'body' => 'Old text',
+        ]);
+
+        $this->actingAs($user)->put(route('knowledge.notes.update', [$vault, $note]), [
+            'title' => 'Nashua trip',
+            'body' => "    Drive to Nashua\n\n",
+        ])->assertRedirect(route('knowledge.notes.show', [$vault, $note]));
+
+        $this->assertEquals("    Drive to Nashua\n\n", $note->refresh()->body);
     }
 
     #[Test]

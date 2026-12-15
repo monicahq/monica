@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C — Rhythm strip above the timeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./ds/monica/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#09090b}a:hover{color:#09090b}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; padding: 40px 48px; background: var(--page); font-family: var(--font-sans); color: var(--ink); display: flex; flex-direction: column; gap: 32px">
+
+  <div style="display: flex; flex-direction: column; gap: 10px; width: 720px">
+    <span class="mn-caption">Upcoming — sits above the Timeline heading</span>
+    <section class="mn-panel">
+      <div class="mn-panel-body" style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span class="mn-card-title" style="flex: 1">Keep in touch <span style="font-weight: 400; color: var(--muted)">· every month</span></span>
+          <span class="mn-badge mn-badge-info">Next in 11 days</span>
+          <button class="mn-btn mn-btn-ghost mn-btn-small mn-focusable">Edit</button>
+        </div>
+        <div style="position: relative; height: 56px">
+          <div style="position: absolute; left: 0; right: 0; top: 22px; height: 4px; border-radius: 9999px; background: var(--hairline-soft)"></div>
+          <div style="position: absolute; left: 0; width: 63%; top: 22px; height: 4px; border-radius: 9999px; background: var(--ink-soft)"></div>
+          <div style="position: absolute; left: 0; top: 17px; width: 14px; height: 14px; border-radius: 9999px; background: var(--ink); border: 2px solid var(--canvas); box-sizing: border-box"></div>
+          <div style="position: absolute; left: 63%; top: 14px; width: 2px; height: 20px; margin-left: -1px; background: var(--ink)"></div>
+          <span class="mn-xs" style="position: absolute; left: 63%; top: -4px; transform: translateX(-50%); font-weight: 600">Today</span>
+          <div style="position: absolute; right: 0; top: 17px; width: 14px; height: 14px; border-radius: 9999px; background: var(--canvas); border: 2px solid var(--muted-soft); box-sizing: border-box"></div>
+          <span class="mn-xs" style="position: absolute; left: 0; top: 40px; color: var(--muted)">Last in touch · 18 November</span>
+          <span class="mn-xs" style="position: absolute; right: 0; top: 40px; color: var(--muted)">Next suggested · 18 December</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 10px; width: 720px">
+    <span class="mn-caption">Overdue — the line keeps going past the suggested date</span>
+    <section class="mn-panel">
+      <div class="mn-panel-body" style="display: flex; flex-direction: column; gap: 18px">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <span class="mn-card-title" style="flex: 1">It's been a while <span style="font-weight: 400; color: var(--muted)">· every month</span></span>
+          <button class="mn-btn mn-btn-primary mn-btn-small mn-focusable">Add a life event</button>
+          <button class="mn-btn mn-btn-secondary mn-btn-small mn-focusable">Snooze</button>
+        </div>
+        <div style="position: relative; height: 56px">
+          <div style="position: absolute; left: 0; width: 48%; top: 22px; height: 4px; border-radius: 9999px; background: var(--ink-soft)"></div>
+          <div style="position: absolute; left: 48%; right: 0; top: 23px; border-top: 2px dashed var(--warning)"></div>
+          <div style="position: absolute; left: 0; top: 17px; width: 14px; height: 14px; border-radius: 9999px; background: var(--ink); border: 2px solid var(--canvas); box-sizing: border-box"></div>
+          <div style="position: absolute; left: 48%; top: 17px; width: 14px; height: 14px; margin-left: -7px; border-radius: 9999px; background: var(--canvas); border: 2px solid var(--warning); box-sizing: border-box"></div>
+          <div style="position: absolute; right: 0; top: 14px; width: 2px; height: 20px; background: var(--ink)"></div>
+          <span class="mn-xs" style="position: absolute; right: 0; top: -4px; font-weight: 600">Today</span>
+          <span class="mn-xs" style="position: absolute; left: 0; top: 40px; color: var(--muted)">Last in touch · 3 October</span>
+          <span class="mn-xs" style="position: absolute; left: 48%; top: 40px; transform: translateX(-50%); color: var(--warning)">Suggested · 3 November</span>
+          <span class="mn-xs" style="position: absolute; right: 0; top: 40px; color: var(--warning)">5 weeks past</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div style="display: flex; justify-content: space-between; align-items: center; width: 720px">
+    <h2 class="mn-section-title" style="margin: 0">Timeline</h2>
+    <button class="mn-btn mn-btn-secondary mn-focusable">Add a life event</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

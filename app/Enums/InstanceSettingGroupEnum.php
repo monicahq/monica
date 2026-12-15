@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Enums;
 
 use App\Contracts\Translatable;
@@ -17,6 +22,7 @@ enum InstanceSettingGroupEnum: string implements Translatable
     case Files = 'files';
     case Api = 'api';
     case WhatsNew = 'whats_new';
+    case Testimonials = 'testimonials';
     case OutboundServices = 'outbound_services';
 
     public function label(): string
@@ -30,6 +36,7 @@ enum InstanceSettingGroupEnum: string implements Translatable
             self::Files => 'Files',
             self::Api => 'API',
             self::WhatsNew => 'What’s new',
+            self::Testimonials => 'Testimonials',
             self::OutboundServices => 'Outbound services',
         };
     }

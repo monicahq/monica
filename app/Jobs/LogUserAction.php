@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Jobs;
 
 use App\Enums\LogSourceEnum;
@@ -16,8 +21,9 @@ use Illuminate\Foundation\Queue\Queueable;
 
 /**
  * Write down that something happened. Every action that changes state dispatches this, and the
- * address, the subject and the interface it came through are read in the constructor, since the
- * queue has no request behind it and half of what is worth recording is a deletion.
+ * address, the subject, the interface it came through and the external request behind it are read
+ * in the constructor, since the queue has no request behind it and half of what is worth recording
+ * is a deletion.
  */
 class LogUserAction implements ShouldQueueAfterCommit
 {
@@ -28,6 +34,8 @@ class LogUserAction implements ShouldQueueAfterCommit
     public LogSourceEnum $source;
 
     public ?string $sourceDetail;
+
+    public ?int $integrationCallId;
 
     public ?string $loggableType = null;
 
@@ -54,6 +62,7 @@ class LogUserAction implements ShouldQueueAfterCommit
         $this->ipAddress = $ipAddress ?? request()->ip();
         $this->source = $source ?? request()->attributes->get('log_source', LogSourceEnum::Web);
         $this->sourceDetail = $sourceDetail ?? request()->attributes->get('log_source_detail');
+        $this->integrationCallId = request()->attributes->get('integration_call')?->id;
 
         if ($loggable instanceof Model) {
             $this->loggableType = $loggable->getMorphClass();
@@ -81,6 +90,7 @@ class LogUserAction implements ShouldQueueAfterCommit
             'changes' => $this->changes,
             'source' => $this->source,
             'source_detail' => $this->sourceDetail,
+            'integration_call_id' => $this->integrationCallId,
             'ip_address' => $this->ipAddress,
         ]);
     }

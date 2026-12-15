@@ -1,4 +1,8 @@
 {{-- The Maintenance section of a possession: every job done on it, with the condition before and after. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionMaintenanceViewModel $viewModel --}}
 @php
   $page = $viewModel->page();

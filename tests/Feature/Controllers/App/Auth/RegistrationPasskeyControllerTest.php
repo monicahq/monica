@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Auth;
 
 use App\Http\Middleware\EnsureRegistrationIsEnabled;
@@ -69,6 +74,17 @@ class RegistrationPasskeyControllerTest extends TestCase
 
         $this->post(route('auth.registerPasskey.create'), $this->payload(['terms' => '']))
             ->assertSessionHasErrors('terms');
+
+        $this->assertDatabaseCount('users', 0);
+    }
+
+    #[Test]
+    public function it_refuses_an_email_address_without_a_domain_extension(): void
+    {
+        Queue::fake();
+
+        $this->post(route('auth.registerPasskey.create'), $this->payload(['email' => 'jim.halpert@dundermifflin']))
+            ->assertSessionHasErrors('email');
 
         $this->assertDatabaseCount('users', 0);
     }

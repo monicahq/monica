@@ -72,7 +72,17 @@ services:
         condition: service_healthy
 
   database:
-    image: mariadb:12
+    image: mariadb:lts
+    # Keeps the volume small. Tables are page compressed, the undo log lives in the system
+    # tablespace rather than in three files of 10 MB, and the system and temporary tablespaces grow
+    # 1 MB at a time rather than 64 MB. The redo log keeps its default size. A volume created before
+    # these settings keeps working: its undo files are folded into the system tablespace at the next
+    # start, and only the tables created afterwards are compressed.
+    command:
+      - --innodb-compression-default=ON
+      - --innodb-undo-tablespaces=0
+      - --innodb-autoextend-increment=1
+      - --innodb-temp-data-file-path=ibtmp1:1M:autoextend
     environment:
       MARIADB_DATABASE: monica
       MARIADB_USER: monica

@@ -1,5 +1,9 @@
 {{-- The plans somebody may take up: the subscription beside the one time fee, each sent to Stripe. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array<int, array{kind: \App\Enums\OfferKindEnum, price: string, amount: string, price_id: string, upgrade: bool}> $offers
   @var string|null $saving
 --}}

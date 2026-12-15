@@ -2,12 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreatePossessionInsuranceRecord;
 use App\Actions\DestroyPossessionInsuranceRecord;
 use App\Actions\UpdatePossessionInsuranceRecord;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Http\Controllers\Controller;
 use App\Models\Possession;
@@ -42,7 +46,7 @@ class PossessionInsuranceRecordController extends Controller
             insurer: $validated['insurer'],
             status: PossessionInsuranceStatusEnum::from($validated['status']),
             insuredValue: (string) $validated['insured_value'],
-            currency: CurrencyEnum::from($validated['currency']),
+            currency: $validated['currency'],
             policyNumber: $validated['policy_number'] ?? null,
             coverage: $validated['coverage'] ?? null,
             excess: isset($validated['excess']) ? (string) $validated['excess'] : null,
@@ -85,7 +89,7 @@ class PossessionInsuranceRecordController extends Controller
             insurer: $validated['insurer'],
             status: PossessionInsuranceStatusEnum::from($validated['status']),
             insuredValue: (string) $validated['insured_value'],
-            currency: CurrencyEnum::from($validated['currency']),
+            currency: $validated['currency'],
             policyNumber: $validated['policy_number'] ?? null,
             coverage: $validated['coverage'] ?? null,
             excess: isset($validated['excess']) ? (string) $validated['excess'] : null,
@@ -127,7 +131,7 @@ class PossessionInsuranceRecordController extends Controller
             'coverage' => ['nullable', 'string', 'max:255'],
             'insured_value' => ['required', 'numeric', 'min:0'],
             'excess' => ['nullable', 'numeric', 'min:0'],
-            'currency' => ['required', Rule::enum(CurrencyEnum::class)],
+            'currency' => ['required', 'string', 'size:3'],
             'starts_on' => ['nullable', 'date'],
             'ends_on' => ['nullable', 'date'],
             'is_listed_individually' => ['nullable', 'boolean'],

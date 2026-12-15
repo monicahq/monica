@@ -2,11 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\DatePrecisionEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\UserActionEnum;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -20,6 +26,7 @@ use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -29,13 +36,20 @@ use Illuminate\Support\Facades\DB;
  */
 class CreateLifeEvent
 {
+    use RecountsLifeEvents;
+
     private LifeEvent $lifeEvent;
 
     private StructureVersion $version;
 
+    private bool $wasThere;
+
     /**
      * @param  list<Contact>  $participants  the other people who were there, in the order they were chosen
      * @param  array<int, mixed>  $values  the custom field values, keyed by field id, uploads included
+     * @param  bool|null  $userWasThere  null when nobody said, and then the user was there when their own contact is among the people
+     * @param  bool|null  $inPerson  the answer to whether the user met the people in person, null for unspecified; only kept when the user was there with somebody else
+     * @param  bool  $suggestInPerson  whether to take the type's own suggestion when nobody answered, which only the ways in that ask the question do
      */
     public function __construct(
         private readonly User $user,
@@ -51,17 +65,21 @@ class CreateLifeEvent
         private readonly array $values = [],
         private readonly LifeEventSourceEnum $createdFrom = LifeEventSourceEnum::Contact,
         private readonly ?Group $group = null,
-        private readonly bool $userWasThere = true,
+        private readonly ?bool $userWasThere = null,
+        private readonly DatePrecisionEnum $datePrecision = DatePrecisionEnum::Day,
+        private readonly ?bool $inPerson = null,
+        private readonly bool $suggestInPerson = false,
+        private readonly ?CarbonImmutable $endedOn = null,
     ) {}
 
     public function execute(): LifeEvent
     {
         $this->validate();
 
-        $people = collect([$this->contact, ...$this->participants])->unique('id')->values();
+        $people = $this->people();
 
         DB::transaction(function () use ($people): void {
-            $this->create($people->count());
+            $this->create($people->count(), $people->contains(fn (Contact $person): bool => ! $person->is_me));
 
             foreach ($people as $position => $person) {
                 LifeEventParticipant::query()->create([
@@ -74,6 +92,10 @@ class CreateLifeEvent
             }
 
             $this->countOn($people->pluck('id')->all());
+
+            if ($this->lifeEvent->is_in_person === true) {
+                $this->recountLastSeenOf($people->pluck('id')->all());
+            }
 
             $this->version->increment('record_count');
 
@@ -108,6 +130,12 @@ class CreateLifeEvent
             }
         }
 
+        $this->wasThere = $this->userWasThere ?? collect([$this->contact, ...$this->participants])->contains(fn (Contact $person): bool => $person->is_me);
+
+        if (! $this->wasThere) {
+            $this->user->authorize('recordAbsence', $this->contact);
+        }
+
         if ($this->group instanceof Group && ($this->group->account_id !== $this->user->account_id || $this->group->vault_id !== $this->vault->id)) {
             throw new ModelNotFoundException('This group is in another vault.');
         }
@@ -129,7 +157,22 @@ class CreateLifeEvent
         $this->version = $version;
     }
 
-    private function create(int $participantCount): void
+    /** @return Collection<int, Contact> */
+    private function people(): Collection
+    {
+        $people = collect([$this->contact, ...$this->participants])
+            ->reject(fn (Contact $person): bool => $person->is_me && $person->id !== $this->contact->id);
+
+        $me = Contact::query()->where('vault_id', $this->vault->id)->where('is_me', true)->first();
+
+        if ($this->wasThere && $me instanceof Contact) {
+            $people->push($me);
+        }
+
+        return $people->unique('id')->values();
+    }
+
+    private function create(int $participantCount, bool $metSomebody): void
     {
         $this->lifeEvent = LifeEvent::query()->create([
             'account_id' => $this->user->account_id,
@@ -138,7 +181,7 @@ class CreateLifeEvent
             'structure_version_id' => $this->version->id,
             'group_id' => $this->group?->id,
             'happened_on' => $this->happenedOn->toDateString(),
-            'date_precision' => DatePrecisionEnum::Day,
+            'date_precision' => $this->datePrecision,
             'title' => $this->title,
             'narrative' => $this->narrative,
             'location' => $this->location,
@@ -146,8 +189,24 @@ class CreateLifeEvent
             'created_from' => $this->createdFrom,
             'created_by_user_id' => $this->user->id,
             'participant_count' => $participantCount,
-            'user_was_there' => $this->userWasThere,
+            'user_was_there' => $this->wasThere,
+            'is_in_person' => $this->inPersonAnswer($metSomebody),
+            'ended_on' => $this->endedOn?->toDateString(),
         ]);
+    }
+
+    /** Somebody else has to have been there with the user for the question to mean anything. */
+    private function inPersonAnswer(bool $metSomebody): ?bool
+    {
+        if (! $this->wasThere || ! $metSomebody) {
+            if ($this->inPerson === true && $this->createdFrom !== LifeEventSourceEnum::Import) {
+                throw new LifeEventCannotBeInPerson(__('You can only say you met in person when you were there with somebody else.'));
+            }
+
+            return null;
+        }
+
+        return $this->suggestInPerson ? $this->lifeEventType->is_in_person : $this->inPerson;
     }
 
     /** @param  array<int, int>  $contactIds */
@@ -162,7 +221,7 @@ class CreateLifeEvent
             ->where(fn (Builder $query): Builder => $query->whereNull('last_life_event_at')->orWhere('last_life_event_at', '<', $day))
             ->update(['last_life_event_at' => $day]);
 
-        if (! $this->userWasThere || ! $this->lifeEventType->updates_last_in_touch || $day->isFuture()) {
+        if (! $this->wasThere || ! $this->lifeEventType->updates_last_in_touch || $day->isFuture()) {
             return;
         }
 

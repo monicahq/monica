@@ -1,0 +1,44 @@
+---
+id: account.preferences
+title: Dilinizi, biçimlerinizi ve saat diliminizi seçin
+description: Monica’nın her cihazda sizin için kullandığı dili, saat ve tarih biçimlerini, sayı ayırıcılarını, saat dilimini ve kasa listesini belirleyin.
+slug: tercihleriniz
+section: hesabiniz-ve-guvenliginiz
+last_updated: 2026-11-18
+---
+
+# Dilinizi, biçimlerinizi ve saat diliminizi seçin
+
+Ayarlarınızı açın ve **Tercihler** seçeneğini seçin. Her seçenek seçer seçmez kaydedilir ve oturum açtığınız her cihazda sizi izler.
+
+::screenshot{label="Tercihler ekranı: Dil, Saat biçimi, Tarih biçimi, Sayı biçimi, Bağlantılar ve saat dilimi seçici" src="1-settings.preferences.index.webp"}
+
+## Dil ve biçimler
+
+- **Dil**, Monica’nın gösterildiği dildir. Monica 31 dil konuşur. Kişilerinizin adları da o dilin sıraladığı şekilde sıralanır.
+- **Saat biçimi** **24 saat** (14:00 gibi) ya da **12 saat** (2:00 PM gibi) olur.
+- **Tarih biçimi** gün, ay ve yılın sırasını belirler. Liste her seçeneği örnek bir tarih olarak gösterir, örneğin 21/09/2026. İlki dilinizin olağan sırasını izler.
+- **Sayı biçimi** bir sayıdaki ayırıcıları belirler. Liste her seçeneği bir örnek olarak gösterir, örneğin 1,234.56. İlki dilinizi izler.
+- **Bağlantılar**, bir kasanın ya da bir kişinin adresinin neyle yazılacağını belirler: **Okunabilir adlar**, örneğin `/vaults/personal/contacts/rachel-green`, ya da bir adla hiç değişmeyen bir harf ve rakam dizisi olan **Tanımlayıcılar**. Zaten kaydettiğiniz adresler her iki durumda da çalışmaya devam eder.
+
+Bölümün altındaki satır, saati ve tarihi Monica’nın nasıl yazacağını gösterir.
+
+## Saat dilimi
+
+Bulunduğunuz şehri ya da şehrin ülkesini arayın ve listeden seçin. Haritaya da tıklayabilir ya da tarayıcınızın bildirdiği saat dilimini almak için **Aygıtımı kullan** düğmesini seçebilirsiniz.
+
+Saat diliminiz, tarih ve saatlerin sizin için nasıl yazılacağını belirler. Önceden kurduğunuz hatırlatıcıları kaydırmaz: her biri, @doc(reminders.how-they-work) sayfasında anlatıldığı gibi oluşturulduğu saat dilimini korur.
+
+## Kasa listesi
+
+Oturum açtığınızda Monica **Kasalarınız** ekranını, her kasanız için bir kartla gösterir. Her şeyi tek bir kasada tutuyorsanız bu liste, her seferinde açtığınız tek bir kart içerir.
+
+**Kasalar** altında, atlamak için **Kasa listesini göster** seçeneğini kapatın. Oturum açmak, logoya tıklamak ve ayarlardan çıkmak sizi doğrudan varsayılan kasanıza götürür. Başka bir kasayı açmak için ekranın üstündeki, ayrıca **Yeni kasa** seçeneğini de sunan kasa değiştiriciyi kullanın.
+
+Liste kapalıyken varsayılan kasanız silinemez, çünkü Monica sizi oraya götürür. **Bu kasayı sil** düğmesi grileşir ve nedenini söyler. Silmek için önce **Kasa listesini göster** seçeneğini yeniden açın. Diğer kasalarınız yine silinebilir. Bir kasayı silmenin nelerin kaldırılmasına yol açtığını @doc(vaults.delete) sayfası anlatır.
+
+Hiç kasanız yoksa Monica, ilkini oluşturabilmeniz için yine de **Kasalarınız** ekranını gösterir.
+
+## Oturum açma ekranındaki dil
+
+Oturum açma ekranında seçtiğiniz dil, burada kaydedilenin üzerinde bile, o ekran ve ziyaretin geri kalanı için geçerlidir. Kalıcı olarak değiştirmek için burada değiştirin.

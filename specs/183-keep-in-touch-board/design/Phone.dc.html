@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keep in touch by rhythm, phone</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/monica/styles.css">
+<link rel="stylesheet" href="ds/monica/tokens/colors.css">
+<link rel="stylesheet" href="ds/monica/tokens/typography.css">
+<link rel="stylesheet" href="ds/monica/tokens/shape.css">
+<link rel="stylesheet" href="ds/monica/tokens/motion.css">
+<link rel="stylesheet" href="ds/monica/base.css">
+<link rel="stylesheet" href="ds/monica/components.css">
+<script src="ds/monica/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--page);font-family:var(--font-sans)}
+a{color:var(--ink)}a:hover{color:var(--ink)}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--page); overflow: hidden">
+  <header class="mn-bar" style="padding: 0 12px; gap: 8px">
+    <button type="button" aria-label="Open the navigation" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 0; background: none; color: var(--ink); border-radius: var(--radius-control)">
+      <x-import component-from-global-scope="MonicaDesignSystem_775829.Icon" name="menu" size="{{n16}}"></x-import>
+    </button>
+    <x-import component-from-global-scope="MonicaDesignSystem_775829.Breadcrumb" items="{{crumbs}}"></x-import>
+  </header>
+
+  <div style="padding: 20px 16px 12px; display: flex; flex-direction: column; gap: 4px">
+    <h1 class="mn-page-title" style="margin: 0">Keep in touch</h1>
+    <p class="mn-sm mn-body" style="margin: 0">Pick a column, then use Move on a person to put them in another one.</p>
+  </div>
+
+  <nav aria-label="Columns" style="display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px 14px; border-bottom: 1px solid var(--hairline)">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="9">
+      <div style="flex: none">
+        <x-import component-from-global-scope="MonicaDesignSystem_775829.Chip" selected="{{c.selected}}" count="{{c.count}}" on-click="{{c.pick}}">{{c.title}}</x-import>
+      </div>
+    </sc-for>
+  </nav>
+
+  <ul style="list-style: none; margin: 0; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; flex: 1">
+    <sc-for list="{{people}}" as="p" hint-placeholder-count="3">
+      <li style="position: relative; display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--hairline); border-radius: var(--radius-surface); background: var(--canvas); box-shadow: var(--shadow-panel)">
+        <div style="display: flex; align-items: center; gap: 12px">
+          <div style="flex: none; display: flex"><x-import component-from-global-scope="MonicaDesignSystem_775829.Avatar" name="{{p.name}}" size="{{n34}}"></x-import></div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+            <a href="#" class="mn-base" style="font-weight: var(--weight-heading); text-decoration: none">{{p.name}}</a>
+            <span class="mn-xs mn-muted">{{p.sub}}</span>
+          </div>
+          <x-import component-from-global-scope="MonicaDesignSystem_775829.Button" variant="secondary" size="small" type="button" aria-haspopup="menu" aria-expanded="{{p.open}}" aria-label="Move {{p.name}}" on-click="{{p.toggle}}">Move</x-import>
+        </div>
+        <sc-if value="{{p.hasBadge}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex"><x-import component-from-global-scope="MonicaDesignSystem_775829.Badge" tone="{{p.tone}}">{{p.badge}}</x-import></div>
+        </sc-if>
+        <sc-if value="{{p.menuOpen}}" hint-placeholder-val="{{ false }}">
+          <div role="menu" aria-label="Move {{p.name}} to" class="mn-panel" style="padding: 4px">
+            <p class="mn-caption" style="margin: 0; padding: 6px 10px 4px">Move to</p>
+            <sc-for list="{{p.targets}}" as="t" hint-placeholder-count="8">
+              <button type="button" role="menuitemradio" aria-checked="{{t.current}}" class="mn-menu-item" style="min-height: 44px" onClick="{{t.pick}}">{{t.title}}</button>
+            </sc-for>
+          </div>
+        </sc-if>
+      </li>
+    </sc-for>
+  </ul>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      col: 'weekly', menuFor: null,
+      people: [
+        { id: 1, name: 'Jim Halpert', col: 'weekly', sub: 'Last in touch 7 days ago', tone: 'neutral', badge: 'Due today' },
+        { id: 2, name: 'Pam Beesly', col: 'weekly', sub: 'Last in touch 11 days ago', tone: 'warning', badge: 'Overdue by 4 days' },
+        { id: 3, name: 'Dwight Schrute', col: 'weekly', sub: 'Last in touch 2 days ago', tone: 'info', badge: 'Next in 5 days' },
+        { id: 4, name: 'Oscar Martinez', col: 'monthly', sub: 'Last in touch 6 weeks ago', tone: 'warning', badge: 'Overdue by 2 weeks' },
+        { id: 5, name: 'Angela Martin', col: 'monthly', sub: 'Last in touch 4 days ago', tone: 'info', badge: 'Next in 4 weeks' },
+        { id: 6, name: 'Kevin Malone', col: 'undecided', sub: 'Last in touch 2 months ago' },
+        { id: 7, name: 'Todd Packer', col: 'dont', sub: 'Last in touch 2 years ago' }
+      ]
+    };
+  }
+
+  renderVals() {
+    const cols = [
+      ['undecided', 'Not decided yet', 133], ['dont', 'Don’t keep in touch', 2], ['weekly', 'Every week', 0],
+      ['fortnightly', 'Every two weeks', 2], ['monthly', 'Every month', 1], ['quarterly', 'Every three months', 2],
+      ['half', 'Every six months', 2], ['yearly', 'Every year', 2], ['other', 'Another rhythm', 2]
+    ];
+    const s = this.state;
+    return {
+      n16: 16, n34: 34,
+      crumbs: [{ label: 'Family', url: '#' }, { label: 'Keep in touch' }],
+      chips: cols.map(([id, title, extra]) => ({
+        title, selected: s.col === id,
+        count: String(s.people.filter((p) => p.col === id).length + extra),
+        pick: () => this.setState({ col: id, menuFor: null })
+      })),
+      people: s.people.filter((p) => p.col === s.col).map((p) => ({
+        name: p.name, sub: p.sub, hasBadge: !!p.badge, tone: p.tone || 'neutral', badge: p.badge || '',
+        menuOpen: s.menuFor === p.id, open: s.menuFor === p.id ? 'true' : 'false',
+        toggle: () => this.setState({ menuFor: s.menuFor === p.id ? null : p.id }),
+        targets: cols.filter(([id]) => id !== 'other').map(([id, title]) => ({
+          title, current: id === p.col ? 'true' : 'false',
+          pick: () => this.setState({ menuFor: null, people: s.people.map((q) => (q.id === p.id ? Object.assign({}, q, { col: id }, id === 'undecided' || id === 'dont' ? { badge: '' } : (q.badge ? {} : { tone: 'info', badge: 'Next suggested soon' })) : q)) })
+        }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

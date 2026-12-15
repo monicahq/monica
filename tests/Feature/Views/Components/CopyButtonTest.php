@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Views\Components;
 
 use PHPUnit\Framework\Attributes\Test;
@@ -24,7 +29,7 @@ class CopyButtonTest extends TestCase
     {
         $rendered = $this->blade(self::CALL);
 
-        $rendered->assertSee('role="status"', escape: false);
+        $rendered->assertSee('<output', escape: false);
         $rendered->assertSee('aria-live="polite"', escape: false);
         $rendered->assertSee("copied: 'Copied'", escape: false);
         $rendered->assertSee("failed: 'No luck.'", escape: false);

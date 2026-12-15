@@ -1,0 +1,12 @@
+{"at":"2026-11-18T20:39:41.312Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":483,"in_bytes":25,"ms":28}
+{"at":"2026-11-18T20:40:56.390Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":624,"in_bytes":25,"ms":20}
+{"at":"2026-11-18T20:40:59.510Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":624,"in_bytes":21,"ms":22}
+{"at":"2026-11-18T20:43:08.576Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":771,"in_bytes":22,"ms":24}
+{"at":"2026-11-18T20:45:48.950Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":918,"in_bytes":25,"ms":22}
+{"at":"2026-11-18T20:45:52.527Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":918,"in_bytes":22,"ms":21}
+{"at":"2026-11-18T20:46:26.878Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":1078,"in_bytes":23,"ms":20}
+{"at":"2026-11-18T20:48:13.160Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":1226,"in_bytes":25,"ms":20}
+{"at":"2026-11-18T20:48:16.485Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":1226,"in_bytes":26,"ms":22}
+{"at":"2026-11-18T20:59:14.710Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":7026,"in_bytes":27,"ms":22}
+{"at":"2026-11-18T21:33:56.470Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":7026,"in_bytes":25,"ms":12}
+{"at":"2026-11-18T21:34:03.945Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/132-skip-vault-list","files":[".spec-context.json"],"bytes":7026,"in_bytes":24,"ms":13}

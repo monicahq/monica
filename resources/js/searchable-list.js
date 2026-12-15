@@ -1,8 +1,12 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The state and keyboard route of x-searchable-list. The picker adds `id`, `value`, `labels` keyed by
  * group, a `groups` getter returning [{ key, items }] whose items carry a `value`, and `pick(value)`.
  */
-export default (picker) =>
+const searchableList = (picker) =>
     Object.defineProperties(
         {
             open: false,
@@ -85,3 +89,5 @@ export default (picker) =>
         },
         Object.getOwnPropertyDescriptors(picker),
     );
+
+export default searchableList;

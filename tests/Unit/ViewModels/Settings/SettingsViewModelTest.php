@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Settings;
 
 use App\Models\User;
@@ -41,7 +46,7 @@ class SettingsViewModelTest extends TestCase
 
         $this->assertCount(4, $sections[0]['rows']);
 
-        $this->assertCount(8, $sections[1]['rows']);
+        $this->assertCount(9, $sections[1]['rows']);
 
     }
 
@@ -54,6 +59,6 @@ class SettingsViewModelTest extends TestCase
 
         $sections = new SettingsViewModel(user: $user)->sections();
 
-        $this->assertCount(7, $sections[1]['rows']);
+        $this->assertCount(8, $sections[1]['rows']);
     }
 }

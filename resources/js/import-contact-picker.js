@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import searchableList from './searchable-list';
 
 const fold = (text) =>
@@ -6,7 +10,7 @@ const fold = (text) =>
         .normalize('NFD')
         .replace(/\p{Diacritic}/gu, '');
 
-export default (options) =>
+const importContactPicker = (options) =>
     searchableList({
         id: options.id,
         none: { value: '', label: options.labels.none, folded: fold(options.labels.none) },
@@ -45,3 +49,5 @@ export default (options) =>
             this.close();
         },
     });
+
+export default importContactPicker;

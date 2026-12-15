@@ -1,0 +1,10 @@
+{"at":"2026-11-25T19:51:22.502Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/162-contact-bulk-actions","files":[".spec-context.json"],"bytes":496,"in_bytes":25,"ms":29}
+{"at":"2026-11-25T19:57:41.218Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/162-contact-bulk-actions","files":[".spec-context.json"],"bytes":637,"in_bytes":21,"ms":22}
+{"at":"2026-11-25T20:01:14.008Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/162-contact-bulk-actions","files":[".spec-context.json"],"bytes":784,"in_bytes":22,"ms":21}
+{"at":"2026-11-25T20:02:08.984Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/162-contact-bulk-actions","files":[".spec-context.json"],"bytes":931,"in_bytes":22,"ms":20}
+{"at":"2026-11-25T20:03:05.670Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/162-contact-bulk-actions","files":[".spec-context.json"],"bytes":1091,"in_bytes":23,"ms":19}
+{"at":"2026-11-25T20:03:42.904Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/162-contact-bulk-actions","files":[".spec-context.json"],"bytes":1239,"in_bytes":25,"ms":19}
+{"at":"2026-11-25T20:03:47.312Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/162-contact-bulk-actions","files":[".spec-context.json"],"bytes":1239,"in_bytes":26,"ms":21}
+{"at":"2026-11-25T20:32:43.545Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/162-contact-bulk-actions","files":[".spec-context.json"],"bytes":6666,"in_bytes":27,"ms":21}
+{"at":"2026-11-25T21:19:18.154Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/162-contact-bulk-actions","files":[".spec-context.json"],"bytes":6666,"in_bytes":25,"ms":12}
+{"at":"2026-11-25T21:19:25.755Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/162-contact-bulk-actions","files":[".spec-context.json"],"bytes":6666,"in_bytes":24,"ms":12}

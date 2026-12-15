@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Models;
 
 use App\Enums\PossessionInsuranceStatusEnum;
@@ -356,7 +361,7 @@ class Possession extends Model
         $valuation = $this->currentValuation();
 
         if ($valuation instanceof PossessionValuation) {
-            return ['amount' => $valuation->amount, 'currency' => $valuation->currency->value, 'isValuation' => true];
+            return ['amount' => $valuation->amount, 'currency' => $valuation->currency, 'isValuation' => true];
         }
 
         if ($this->declared_value === null || $this->declared_value_currency === null) {

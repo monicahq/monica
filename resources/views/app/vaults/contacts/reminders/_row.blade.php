@@ -1,5 +1,9 @@
 {{-- One reminder about a contact: what it says, when, how often, and what may be done about it. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\ViewModels\Vaults\ReminderRow $row
   @var bool $answered  true in the history, where a row shows its answer and offers nothing
 --}}

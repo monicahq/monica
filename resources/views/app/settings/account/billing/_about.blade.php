@@ -1,4 +1,8 @@
 {{-- Why Monica asks for money, and where its source code is. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 <section aria-labelledby="billing-about" class="grid gap-8 border-t border-ink pt-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-12">
   <h2 id="billing-about" class="text-[32px] leading-[1.15] font-semibold tracking-[-0.035em] text-balance text-ink">{{ __('Your relationships are for the long run. We’re building Monica that way, too.') }}</h2>
 

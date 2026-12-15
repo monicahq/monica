@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api\Possessions;
 
 use App\Models\Possession;
@@ -63,6 +68,23 @@ class PossessionValuationControllerTest extends TestCase
             ->assertJsonPath('data.attributes.amount', '650.00')
             ->assertJsonPath('data.attributes.confidence', 'unknown')
             ->assertJsonPath('data.attributes.is_current', true);
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        [$user, $vault, $dundie] = $this->scranton();
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->slug}/possessions/{$dundie->uuid}/valuations", [
+            'type' => 'appraisal',
+            'valued_on' => '2026-03-14',
+            'amount' => 9750000,
+            'currency' => 'IDR',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['currency' => 'Pick one of the currencies of your Currencies list.']);
     }
 
     #[Test]
@@ -142,6 +164,7 @@ class PossessionValuationControllerTest extends TestCase
     private function scranton(): array
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
         return [$user, $vault, Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Dundie award'])];

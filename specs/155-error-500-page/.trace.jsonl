@@ -1,0 +1,13 @@
+{"at":"2026-11-24T21:18:46.469Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":472,"in_bytes":25,"ms":26}
+{"at":"2026-11-24T21:19:05.609Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":613,"in_bytes":25,"ms":21}
+{"at":"2026-11-24T21:19:08.777Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":613,"in_bytes":21,"ms":22}
+{"at":"2026-11-24T21:20:41.435Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":760,"in_bytes":22,"ms":22}
+{"at":"2026-11-24T21:21:35.829Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":907,"in_bytes":25,"ms":21}
+{"at":"2026-11-24T21:21:39.824Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":907,"in_bytes":22,"ms":25}
+{"at":"2026-11-24T21:22:16.098Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":1067,"in_bytes":23,"ms":20}
+{"at":"2026-11-24T21:22:34.791Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":1215,"in_bytes":25,"ms":21}
+{"at":"2026-11-24T21:22:38.256Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":1215,"in_bytes":26,"ms":22}
+{"at":"2026-11-24T21:28:36.095Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":5242,"in_bytes":27,"ms":21}
+{"at":"2026-11-24T22:02:21.474Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":5242,"in_bytes":25,"ms":13}
+{"at":"2026-11-24T22:03:22.665Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":5242,"in_bytes":25,"ms":12}
+{"at":"2026-11-24T22:04:03.066Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/155-error-500-page","files":[".spec-context.json"],"bytes":5242,"in_bytes":24,"ms":13}

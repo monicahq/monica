@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Enums;
 
 use App\Actions\ReadMonicaFile;
@@ -14,6 +19,7 @@ enum AccountImportSourceEnum: string implements Translatable
 {
     case MonicaFour = 'monica_4';
     case Monica = 'monica';
+    case VCard = 'vcard';
 
     public static function fromVersion(mixed $version): ?self
     {
@@ -29,6 +35,7 @@ enum AccountImportSourceEnum: string implements Translatable
         match ($this) {
             self::Monica => $visitor->visitMonica(),
             self::MonicaFour => $visitor->visitMonicaFour(),
+            self::VCard => $visitor->visitVCard(),
         };
     }
 
@@ -37,6 +44,7 @@ enum AccountImportSourceEnum: string implements Translatable
         return match ($this) {
             self::MonicaFour => 'Monica 4',
             self::Monica => 'Monica',
+            self::VCard => 'vCard',
         };
     }
 

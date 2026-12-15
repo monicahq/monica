@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\SubmitAgentFeedback;
@@ -43,7 +48,7 @@ class AgentFeedbackController extends Controller
         ]);
 
         $token = $request->user()->currentAccessToken();
-        $connectionName = request()->attributes->get('mcp_connection_name') ?? ($token instanceof PersonalAccessToken ? $token->name : null);
+        $connectionName = request()->attributes->get('integration_connection')->name ?? ($token instanceof PersonalAccessToken ? $token->name : null);
 
         $report = new SubmitAgentFeedback(
             user: $request->user(),

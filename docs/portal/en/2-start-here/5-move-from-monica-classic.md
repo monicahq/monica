@@ -4,7 +4,7 @@ title: Move from Monica Classic
 description: Export your data from Monica Classic as a JSON file, read it in Monica, choose the vault it goes into, and check what came over.
 slug: move-from-monica-classic
 section: start-here
-last_updated: 2026-11-27
+last_updated: 2026-12-11
 ---
 
 # Move from Monica Classic
@@ -54,12 +54,12 @@ The file is not encrypted. It holds everything in your Monica Classic account, s
 Monica reads the whole file first and tells you what it holds. This step writes nothing.
 
 ::::steps
-:::step title="Open Export and import"
-In Monica, open your settings and choose **Export and import**.
+:::step title="Open Import"
+In Monica, open your settings and choose **Import**.
 :::
 
 :::step title="Choose the file"
-Under **Import**, choose the `.json` file you downloaded in **The export file**, then choose **Read this file**. Monica asks for your password or your passkey first, because the file holds a whole account. The file can be up to 512 MB.
+Choose the `.json` file you downloaded in **The file to import**, then choose **Read this file**. Monica asks for your password or your passkey first, because the file holds a whole account. The file can be up to 512 MB.
 :::
 
 :::step title="Check what the file holds"
@@ -114,7 +114,7 @@ When the import is finished, the screen says **The import is finished** and show
 
 Under **Left out, and why**, Monica lists the things that did not come over, each with its reason. For example, a reminder for a single date that has already passed is left out, and so are photos and documents when this Monica does not keep files.
 
-Choose **Open the vault** to see your people. You can find the import again at any time under **Earlier imports**, on the **Export and import** screen.
+Choose **Open the vault** to see your people. You can find the import again at any time under **Earlier imports**, on the **Import** screen.
 
 If you stop an import while it is running, with **Stop the import**, Monica removes everything it had written so far, and your account is as it was before it started.
 

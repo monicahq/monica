@@ -11,7 +11,7 @@ last_updated: 2026-11-01
 
 A passkey is kept on your phone, your computer or a security key, and unlocked by your fingerprint, your face or the device’s PIN. There is nothing to type, so nothing can be phished. Once you add one, you can @doc(signin.passkey, "sign in with it").
 
-Passkeys need a secure connection, an address starting with `https`. Without one, the **Passkeys** section of your security settings says so, and offers nothing else.
+Passkeys need a secure connection, an address starting with `https`. Without one, the **Passkeys** line of your security settings says **Unavailable**, and once opened says why and offers nothing else.
 
 ## Add a passkey
 
@@ -21,7 +21,7 @@ Open your settings and choose **Security and access**.
 :::
 
 :::step title="Add it"
-Under **Passkeys**, choose **Add a passkey**. Monica asks you to confirm it is you first.
+Open **Passkeys**, under **Signing in**, and choose **Add a passkey**. Monica asks you to confirm it is you first.
 :::
 
 :::step title="Confirm on your device"

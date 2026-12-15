@@ -2,10 +2,14 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreatePossessionTransaction;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
@@ -31,6 +35,7 @@ class CreatePossessionTransactionTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $possession = Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Dundie award']);
 
@@ -43,7 +48,7 @@ class CreatePossessionTransactionTest extends TestCase
             amount: '40',
             tax: '3.2',
             shipping: '6',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
             reference: 'Invoice 4021',
             sourceUrl: 'https://dundies.example.com/orders/4021',
             note: 'For Kevin, the hottest in the office award.',
@@ -100,6 +105,7 @@ class CreatePossessionTransactionTest extends TestCase
     public function it_refuses_an_amount_below_zero(): void
     {
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
 
         $this->expectException(ValidationException::class);
@@ -109,7 +115,7 @@ class CreatePossessionTransactionTest extends TestCase
             possession: $possession,
             type: PossessionTransactionTypeEnum::Refund,
             amount: '-5',
-            currency: CurrencyEnum::UsDollar,
+            currency: 'usd',
         )->execute();
     }
 
@@ -143,5 +149,27 @@ class CreatePossessionTransactionTest extends TestCase
             possession: Possession::factory()->create(),
             type: PossessionTransactionTypeEnum::Purchase,
         )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_the_account_does_not_offer(): void
+    {
+        $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
+        $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+
+        try {
+            new CreatePossessionTransaction(
+                user: $user,
+                possession: $possession,
+                type: PossessionTransactionTypeEnum::Purchase,
+                amount: '40',
+                currency: 'idr',
+            )->execute();
+
+            $this->fail('A currency the account does not offer was taken.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('currency', $e->errors());
+        }
     }
 }

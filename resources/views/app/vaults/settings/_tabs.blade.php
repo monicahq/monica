@@ -1,5 +1,9 @@
 {{-- The two faces of the settings of a vault: what it is, and what was deleted from it. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var \App\Models\Vault $vault
   @var string $current
   @var int $trashCount

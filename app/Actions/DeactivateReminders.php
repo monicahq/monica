@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\ReminderInactiveReasonEnum;
@@ -51,9 +56,9 @@ class DeactivateReminders
     private function deactivate(): void
     {
         DB::transaction(function (): void {
-            $silenced = $this->rules()->get();
+            $silenced = $this->rules()->lockForUpdate()->get();
 
-            $this->count = $this->rules()->update([
+            $this->count = $this->rules()->whereKey($silenced->modelKeys())->update([
                 'is_active' => false,
                 'inactive_reason' => $this->reason,
                 'deactivated_at' => now(),

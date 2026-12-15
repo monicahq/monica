@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+
 # MCP tool annotations
 
 Every tool in `app/Mcp/Tools/` declares `IsReadOnly`, `IsDestructive` and
@@ -27,6 +32,9 @@ from its name or its API route's HTTP verb.
   user's private account. These are destructive, open-world writes. Internal
   administrator notes remain additive, closed-world writes; changing a support
   status without sending a message remains a destructive, closed-world write.
+  Saving or discarding a draft reply replaces or removes the one draft of a
+  request without reaching anybody, so both are destructive, closed-world
+  writes. Sending the draft is a reply, and is destructive and open-world.
 - A possession transaction records information. It does not execute a payment
   or contact a bank, so creation is additive and closed-world.
 

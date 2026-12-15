@@ -4,7 +4,7 @@ title: Share a contact with a link
 description: Make a private read only link to one contact that shows only what you choose, can expire and can be stopped at any time.
 slug: share-a-contact
 section: sharing-export-and-sync
-last_updated: 2026-09-29
+last_updated: 2026-12-05
 ---
 
 # Share a contact with a link
@@ -64,6 +64,8 @@ To see the page as Rachel will see it, choose **Open it as a visitor**.
 ## See who opened it
 
 Each link keeps a list of its visits, with the date, the time and roughly where each came from. Wrong passwords appear there too. Because there is no account behind the link, nothing else about the visitor is recorded.
+
+Monica keeps every visit. Whoever runs your Monica can choose to remove the visits older than a number of days. The list then says how long visits are kept, and the number of times the link was opened stays.
 
 ## Change what a link shows
 

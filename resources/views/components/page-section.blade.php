@@ -1,5 +1,9 @@
 {{-- One band of a screen: the name of what it holds, a line saying what it is for, and the thing itself. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string|null $title
   @var string|null $description
   @var string|null $icon

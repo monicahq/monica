@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Auth;
 
 use App\Models\User;
@@ -27,7 +32,7 @@ class PasskeyAccessibilityTest extends TestCase
         $response = $this->secure()->actingAs(User::factory()->create())
             ->get(route('settings.security.index'));
 
-        $response->assertSee('role="status"', escape: false);
+        $response->assertSee('<output', escape: false);
         $response->assertSee('aria-live="polite"', escape: false);
         $response->assertDontSee('x-show="message"', escape: false);
     }

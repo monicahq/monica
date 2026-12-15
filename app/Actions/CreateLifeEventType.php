@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\DefaultPageEnum;
@@ -40,6 +45,7 @@ class CreateLifeEventType
         private readonly ?string $icon = null,
         private readonly ?string $colour = null,
         private readonly bool $updatesLastInTouch = true,
+        private readonly ?bool $isInPerson = null,
     ) {}
 
     public function execute(): LifeEventType
@@ -84,6 +90,7 @@ class CreateLifeEventType
                 'is_system' => false,
                 'is_active' => true,
                 'updates_last_in_touch' => $this->updatesLastInTouch,
+                'is_in_person' => $this->isInPerson,
                 'position' => ($positions->max() ?? 0) + 1,
             ]);
 

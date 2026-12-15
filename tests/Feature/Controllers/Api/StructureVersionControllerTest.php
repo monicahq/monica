@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\FieldTypeEnum;
@@ -15,6 +20,7 @@ use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
@@ -220,8 +226,10 @@ class StructureVersionControllerTest extends TestCase
         Sanctum::actingAs($user);
 
         $queries = 0;
-        DB::listen(function () use (&$queries): void {
-            $queries++;
+        DB::listen(function (QueryExecuted $query) use (&$queries): void {
+            if (! str_contains($query->sql, 'integration_calls')) {
+                $queries++;
+            }
         });
 
         $this->json('GET', "/api/v1/templates/{$template->uuid}/versions/1")->assertOk();

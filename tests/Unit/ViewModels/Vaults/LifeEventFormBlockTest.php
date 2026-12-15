@@ -2,13 +2,20 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Actions\CreateLifeEvent;
 use App\Actions\ReplaceLifeEventTypeFields;
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\LifeEvent;
 use App\Models\LifeEventCategory;
+use App\Models\LifeEventParticipant;
 use App\Models\LifeEventType;
 use App\Models\User;
 use App\Models\Vault;
@@ -158,6 +165,7 @@ class LifeEventFormBlockTest extends TestCase
             durationInMinutes: 90,
             participants: [$pam],
             values: [$channel->id => 'Mobile'],
+            userWasThere: true,
         )->execute();
 
         $block = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent);
@@ -282,6 +290,43 @@ class LifeEventFormBlockTest extends TestCase
         $this->assertEquals(['unit' => 'hours', 'amount' => '2'], $projection['duration']);
     }
 
+    #[Test]
+    public function it_locks_the_switch_on_with_its_reason_on_the_users_own_contact(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+
+        $onMichael = $this->block($user, $vault, $michael);
+        $onJim = $this->block($user, $vault, $jim);
+
+        $this->assertSame('This is the contact that represents you, so you were there.', $onMichael->presenceRefusal());
+        $this->assertTrue($onMichael->projection()['userWasThere']);
+        $this->assertNull($onJim->presenceRefusal());
+        $this->assertFalse($onJim->projection()['userWasThere']);
+    }
+
+    #[Test]
+    public function it_locks_the_switch_when_correcting_a_life_event_about_the_user_from_another_page(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $michael = Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael']);
+        $lifeEvent = new CreateLifeEvent(
+            user: $user,
+            vault: $vault,
+            contact: $michael,
+            lifeEventType: $this->lifeEventTypeAsking($user, 'Lunch'),
+            happenedOn: CarbonImmutable::parse('2026-06-01'),
+            participants: [$jim],
+        )->execute();
+
+        $block = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent);
+
+        $this->assertNotNull($block->presenceRefusal());
+        $this->assertSame([], $block->oldParticipants());
+    }
+
     /** @param  array<string, mixed>  $input */
     private function withOldInput(array $input): void
     {
@@ -299,6 +344,32 @@ class LifeEventFormBlockTest extends TestCase
         $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Jim']);
 
         return [$user, $vault, $jim];
+    }
+
+    #[Test]
+    public function it_starts_a_new_life_event_on_what_its_type_suggests_and_an_old_one_on_what_is_saved(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+        $meal = LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id, 'name' => 'Meal', 'is_in_person' => true]);
+        $call = LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id, 'name' => 'Call', 'is_in_person' => false]);
+        LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id, 'name' => 'Game']);
+
+        $new = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, isAskedFor: true)->projection()['meeting'];
+
+        $this->assertFalse($new['touched']);
+        $this->assertSame('yes', $new['suggestions']->{$meal->id});
+        $this->assertSame('no', $new['suggestions']->{$call->id});
+
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $vault->id, 'life_event_type_id' => $meal->id, 'is_in_person' => null]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $jim->id, 'position' => 0]);
+
+        $old = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent)->projection()['meeting'];
+
+        $this->assertSame('unspecified', $old['mode']);
+        $this->assertSame('unspecified', $old['saved']);
+        $this->assertTrue($old['editing']);
+        $this->assertTrue($old['touched']);
     }
 
     private function block(User $user, Vault $vault, Contact $contact): LifeEventFormBlock

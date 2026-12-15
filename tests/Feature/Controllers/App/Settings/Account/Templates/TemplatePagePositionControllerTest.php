@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\Templates;
 
 use App\Models\StructureVersion;
@@ -29,7 +34,7 @@ class TemplatePagePositionControllerTest extends TestCase
         $events = StructureVersionPage::factory()->create(['structure_version_id' => $version->id]);
 
         $response = $this->actingAs($user)->put(route('settings.templatePagePosition.update', [$template, $events]), [
-            'position' => 1,
+            'position' => '1',
         ]);
 
         $response->assertRedirect(route('settings.templateBuilder.index', ['template' => $template, 'page' => $events->key]));

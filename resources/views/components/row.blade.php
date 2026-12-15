@@ -1,5 +1,9 @@
 {{-- One line of a list: a coloured mark, a name, a sentence, and whatever belongs at the far end. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string|null $title
   @var string|null $description
   @var string|null $icon

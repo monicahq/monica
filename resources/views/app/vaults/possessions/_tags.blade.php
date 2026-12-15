@@ -1,4 +1,8 @@
 {{-- The tags a new possession will carry, typed one by one, the account's own suggested as you type. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\PossessionFormViewModel $viewModel --}}
 <x-page-section :title="__('Tags')" :description="__('Free words to find things across types, like “insured” or “for the kids”.')">
   <div x-data="tagInput({ chosen: @js($viewModel->chosenTags()), suggestions: @js($viewModel->accountTags()) })" class="flex flex-col gap-2">

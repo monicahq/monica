@@ -2,11 +2,18 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\DefaultTemplateEnum;
+use App\Enums\MeasurementEnum;
 use App\Enums\SsoProviderEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\Measurement;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\LogUserAction;
@@ -21,6 +28,7 @@ use App\Jobs\SupplyContactTemplates;
 use App\Models\Account;
 use App\Models\PreviewListEntry;
 use App\Models\User;
+use App\Notifications\Welcome;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Facades\DB;
@@ -28,7 +36,7 @@ use Illuminate\Support\Facades\DB;
 /**
  * Create an account, the one user in it, the template a contact starts from and the first vault,
  * which holds the contact standing for that user, then ask an ordered chain of jobs for the rest of
- * what the account starts with.
+ * what the account starts with, and a welcome email five minutes later.
  */
 class CreateAccount
 {
@@ -60,8 +68,11 @@ class CreateAccount
 
         event(new Registered($this->user));
 
+        $this->user->notify(new Welcome()->delay(now()->addMinutes(5)));
+
         $this->seedTheAccount();
         $this->log();
+        $this->measure();
 
         return $this->user;
     }
@@ -142,5 +153,16 @@ class CreateAccount
             user: $this->user,
             action: UserActionEnum::AccountCreation,
         );
+    }
+
+    private function measure(): void
+    {
+        $method = match (true) {
+            $this->ssoProvider !== null => 'provider',
+            $this->password !== null => 'password',
+            default => 'passkey',
+        };
+
+        Measurement::count(MeasurementEnum::AccountCreated, ['method' => $method]);
     }
 }

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api;
 
 use App\Actions\CreateLifeEvent;
@@ -21,7 +26,9 @@ use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -48,6 +55,7 @@ class LifeEventControllerTest extends TestCase
             'narrative',
             'location',
             'user_was_there',
+            'is_in_person',
             'participants',
             'entity_participants',
             'fields',
@@ -282,7 +290,7 @@ class LifeEventControllerTest extends TestCase
         $response->assertCreated();
         $response->assertJsonStructure(['data' => $this->jsonStructure]);
         $response->assertJsonPath('data.attributes.created_from', 'api');
-        $response->assertJsonPath('data.attributes.user_was_there', true);
+        $response->assertJsonPath('data.attributes.user_was_there', false);
         $response->assertJsonPath('data.attributes.participants.0.name', $pam->name);
         $response->assertJsonPath('data.attributes.fields.0.value', 'Chicken parm');
         $this->assertDatabaseHas('life_events', ['vault_id' => $vault->id, 'title' => 'Lunch at Cugino’s', 'created_from' => 'api', 'participant_count' => 2]);
@@ -342,7 +350,7 @@ class LifeEventControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_refuses_a_value_for_a_file_field(): void
+    public function it_refuses_a_value_for_a_file_field_that_is_not_a_file(): void
     {
         [$user, $vault, $jim] = $this->office();
         $party = $this->lifeEventTypeAsking($user, 'Party', ['Invitation' => FieldTypeEnum::File]);
@@ -356,6 +364,78 @@ class LifeEventControllerTest extends TestCase
             'participants' => [$jim->uuid],
             'fields' => [$invitation->id => 'invitation.pdf'],
         ])->assertUnprocessable()->assertJsonValidationErrors(["fields.{$invitation->id}"]);
+    }
+
+    #[Test]
+    public function it_records_a_life_event_with_a_file_sent_as_multipart(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        [$user, $vault, $jim] = $this->office();
+        $party = $this->lifeEventTypeAsking($user, 'Party', ['Invitation' => FieldTypeEnum::File]);
+        $invitation = $party->structure->publishedVersion->inputFields()->firstOrFail();
+
+        Sanctum::actingAs($user);
+
+        $response = $this->post("/api/v1/vaults/{$vault->uuid}/life-events", [
+            'life_event_type' => $party->uuid,
+            'happened_on' => '2026-10-09',
+            'participants' => [$jim->uuid],
+            'fields' => [$invitation->id => UploadedFile::fake()->create('invitation.pdf', 4, 'application/pdf')],
+        ], ['Accept' => 'application/json']);
+
+        $lifeEvent = LifeEvent::query()->sole();
+        $file = FieldValue::query()->where('field_id', $invitation->id)->sole()->file;
+
+        $response->assertCreated();
+        $response->assertJsonPath('data.attributes.fields.0.file.name', 'invitation.pdf');
+        $response->assertJsonPath('data.attributes.fields.0.file.content', route('api.v1.lifeEvents.files.content.show', [$vault, $lifeEvent, $file->uuid]));
+    }
+
+    #[Test]
+    public function it_keeps_a_required_file_left_out_of_an_update_sent_as_a_post_that_declares_a_put(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        [$user, $vault, $jim] = $this->office();
+        $party = $this->lifeEventTypeAsking($user, 'Party', ['Invitation' => FieldTypeEnum::File, 'Theme' => FieldTypeEnum::Text]);
+        [$invitation, $theme] = $party->structure->publishedVersion->inputFields()->sortBy('position')->values()->all();
+        Field::query()->whereKey($invitation->id)->update(['is_required' => true]);
+        $lifeEvent = $this->recorded($user, $vault, $jim, $party, [$invitation->id => UploadedFile::fake()->create('invitation.pdf', 4, 'application/pdf')]);
+
+        Sanctum::actingAs($user);
+
+        $this->post("/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}", [
+            '_method' => 'PUT',
+            'title' => 'Dinner party',
+            'fields' => [$theme->id => 'Snip snap'],
+        ], ['Accept' => 'application/json'])->assertOk();
+
+        $this->assertDatabaseHas('life_events', ['id' => $lifeEvent->id, 'title' => 'Dinner party']);
+        $this->assertDatabaseHas('field_values', ['field_id' => $invitation->id, 'valuable_id' => $lifeEvent->id]);
+    }
+
+    #[Test]
+    public function it_removes_a_file_sent_empty_in_an_update(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        [$user, $vault, $jim] = $this->office();
+        $party = $this->lifeEventTypeAsking($user, 'Party', ['Invitation' => FieldTypeEnum::File]);
+        $invitation = $party->structure->publishedVersion->inputFields()->firstOrFail();
+        $lifeEvent = $this->recorded($user, $vault, $jim, $party, [$invitation->id => UploadedFile::fake()->create('invitation.pdf', 4, 'application/pdf')]);
+
+        Sanctum::actingAs($user);
+
+        $this->post("/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}", [
+            '_method' => 'PUT',
+            'fields' => [$invitation->id => ''],
+        ], ['Accept' => 'application/json'])->assertOk();
+
+        $this->assertDatabaseMissing('field_values', ['field_id' => $invitation->id, 'valuable_id' => $lifeEvent->id]);
     }
 
     #[Test]
@@ -373,6 +453,23 @@ class LifeEventControllerTest extends TestCase
             'happened_on' => '2026-10-09',
             'participants' => [$jim->uuid],
         ])->assertUnprocessable()->assertJsonValidationErrors(['life_event_type']);
+    }
+
+    #[Test]
+    public function it_refuses_to_say_the_user_missed_a_life_event_of_their_own(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        $jim->update(['is_me' => true]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [
+            'life_event_type' => $this->lifeEventTypeAsking($user, 'Reflection')->uuid,
+            'happened_on' => '2026-10-09',
+            'participants' => [$jim->uuid],
+            'user_was_there' => false,
+        ])->assertUnprocessable()->assertJsonValidationErrors(['user_was_there']);
     }
 
     #[Test]
@@ -551,6 +648,91 @@ class LifeEventControllerTest extends TestCase
         $this->json('GET', "/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}")
             ->assertOk()
             ->assertJsonPath('data.attributes.group', null);
+    }
+
+    #[Test]
+    public function it_follows_the_write_matrix_for_the_in_person_answer(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+        $meal->update(['is_in_person' => true]);
+        $body = ['life_event_type' => $meal->uuid, 'happened_on' => '2026-10-09', 'participants' => [$jim->uuid], 'user_was_there' => true];
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", $body)
+            ->assertCreated()->assertJsonPath('data.attributes.is_in_person', true);
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'is_in_person' => null])
+            ->assertCreated()->assertJsonPath('data.attributes.is_in_person', null);
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'is_in_person' => false])
+            ->assertCreated()->assertJsonPath('data.attributes.is_in_person', false);
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'is_in_person' => 'maybe'])
+            ->assertUnprocessable()->assertJsonValidationErrors(['is_in_person']);
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'user_was_there' => false, 'participants' => [$jim->uuid], 'is_in_person' => true])
+            ->assertUnprocessable()->assertJsonValidationErrors(['is_in_person']);
+    }
+
+    #[Test]
+    public function it_takes_the_booleans_laravel_accepts_for_the_in_person_answer(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+        $body = ['life_event_type' => $meal->uuid, 'happened_on' => '2026-10-09', 'participants' => [$jim->uuid], 'user_was_there' => true];
+
+        Sanctum::actingAs($user);
+
+        foreach ([[1, true], ['1', true], [0, false], ['0', false]] as [$sent, $stored]) {
+            $created = $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [...$body, 'is_in_person' => $sent])
+                ->assertCreated()->assertJsonPath('data.attributes.is_in_person', $stored);
+
+            $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/life-events/{$created->json('data.id')}", ['is_in_person' => ! $stored ? 1 : '0'])
+                ->assertOk()->assertJsonPath('data.attributes.is_in_person', ! $stored);
+        }
+    }
+
+    #[Test]
+    public function it_keeps_clears_or_replaces_the_answer_on_update(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        Contact::factory()->me()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+        $lifeEvent = $this->recorded($user, $vault, $jim, $meal);
+        $lifeEvent->update(['is_in_person' => true, 'user_was_there' => true]);
+        $url = "/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}";
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', $url, ['title' => 'Dinner'])->assertOk()->assertJsonPath('data.attributes.is_in_person', true);
+        $this->json('PUT', $url, ['is_in_person' => false])->assertOk()->assertJsonPath('data.attributes.is_in_person', false);
+        $this->json('PUT', $url, ['is_in_person' => null])->assertOk()->assertJsonPath('data.attributes.is_in_person', null);
+    }
+
+    #[Test]
+    public function it_filters_the_list_by_mode_before_counting_and_leaves_it_alone_without_a_filter(): void
+    {
+        [$user, $vault, $jim] = $this->office();
+        $this->lifeEventOn($vault, '2026-03-01', [$jim], 'Yes')->update(['is_in_person' => true]);
+        $this->lifeEventOn($vault, '2026-03-02', [$jim], 'No')->update(['is_in_person' => false]);
+        $this->lifeEventOn($vault, '2026-03-03', [$jim], 'Unsaid');
+        $other = Vault::factory()->create(['account_id' => $user->account_id]);
+        $this->lifeEventOn($other, '2026-03-04', [], 'Elsewhere')->update(['is_in_person' => true]);
+
+        Sanctum::actingAs($user);
+
+        $list = "/api/v1/vaults/{$vault->uuid}/life-events";
+
+        $this->json('GET', $list)->assertOk()->assertJsonPath('meta.total', 3);
+        $this->json('GET', $list, ['in_person' => 'true', 'per_page' => 1])->assertOk()
+            ->assertJsonPath('meta.total', 1)->assertJsonPath('data.0.attributes.title', 'Yes');
+        $this->json('GET', $list, ['in_person' => 'false'])->assertOk()->assertJsonPath('data.0.attributes.title', 'No');
+        $this->json('GET', $list, ['in_person' => 'unspecified'])->assertOk()
+            ->assertJsonCount(1, 'data')->assertJsonPath('data.0.attributes.title', 'Unsaid');
+        $this->json('GET', $list, ['in_person' => 'sometimes'])->assertUnprocessable()->assertJsonValidationErrors(['in_person']);
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact, 3: Contact} */

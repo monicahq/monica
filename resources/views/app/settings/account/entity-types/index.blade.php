@@ -1,4 +1,8 @@
 {{-- The kinds of profile the account keeps: contacts, and the types it made itself. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\EntityTypes\EntityTypesViewModel $viewModel --}}
 <x-settings.page
   :title="__('Contacts and more')"

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Actions\DestroyContact;
@@ -132,6 +137,25 @@ class RelationshipsBlockTest extends TestCase
 
         $this->assertSame(59, $rows['Ross Geller']['age']);
         $this->assertNull($rows['Monica Geller']['age']);
+    }
+
+    #[Test]
+    public function it_marks_somebody_who_has_died_and_gives_them_no_current_age(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $phoebe = $this->contactOn($vault, 'Phoebe', 'Buffay');
+        $lily = $this->contactOn($vault, 'Lily', 'Buffay');
+        $lily->update(['is_deceased' => true]);
+        $type = $this->typeOf($user, RelationshipTypeEnum::ParentChild, $this->categoryOf($user, 'Family', 1));
+
+        $this->birthday($lily, CarbonImmutable::parse('1945-05-01'));
+        $this->link($vault, $lily, $phoebe, $type);
+
+        $row = new RelationshipsBlock(vault: $vault, contact: $phoebe)->groups()[0]['rows'][0];
+
+        $this->assertSame('Deceased', $row['deceased']);
+        $this->assertNull($row['age']);
     }
 
     #[Test]

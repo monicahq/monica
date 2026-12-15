@@ -1,4 +1,21 @@
-export default (config) => {
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+// Going to the same address with another fragment only scrolls, so the screen would keep showing the
+// list from before the key was added. Reload it in that case.
+const navigate = (url) => {
+    const target = new URL(url, window.location.href);
+    const samePage = target.pathname === window.location.pathname && target.search === window.location.search;
+
+    window.location.assign(target);
+
+    if (samePage && target.hash !== '') {
+        window.location.reload();
+    }
+};
+
+const passkey = (config) => {
     // The client library is fetched only on screens that offer a passkey. It is requested as soon as the
     // component starts rather than on click, because Safari refuses a WebAuthn call made after the click
     // has waited on the network.
@@ -47,7 +64,7 @@ export default (config) => {
 
                 const added = await passkeys.register({ name: '_', routes: config.routes });
 
-                window.location = added?.redirect ?? config.redirectUrl;
+                navigate(added?.redirect ?? config.redirectUrl);
             } catch (error) {
                 this.announce(this.explain(error), true);
             } finally {
@@ -61,7 +78,9 @@ export default (config) => {
 
             try {
                 const passkeys = await this.passkeys();
-                const { redirect } = await passkeys.verify({ remember: true });
+                // The box lives in the password form above, which this button sits outside of.
+                const remember = document.getElementById('remember')?.checked ?? false;
+                const { redirect } = await passkeys.verify({ remember });
 
                 window.location = redirect ?? config.redirectUrl;
             } catch (error) {
@@ -139,3 +158,5 @@ export default (config) => {
         },
     };
 };
+
+export default passkey;

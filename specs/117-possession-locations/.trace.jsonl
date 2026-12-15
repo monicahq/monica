@@ -1,0 +1,11 @@
+{"at":"2026-11-12T16:16:58.470Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":483,"in_bytes":25,"ms":24}
+{"at":"2026-11-12T16:17:36.575Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":624,"in_bytes":25,"ms":17}
+{"at":"2026-11-12T16:17:40.220Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":624,"in_bytes":21,"ms":18}
+{"at":"2026-11-12T16:19:42.229Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":771,"in_bytes":22,"ms":19}
+{"at":"2026-11-12T16:19:42.286Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":918,"in_bytes":22,"ms":17}
+{"at":"2026-11-12T16:21:16.731Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":1078,"in_bytes":23,"ms":17}
+{"at":"2026-11-12T16:22:01.561Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":1226,"in_bytes":25,"ms":17}
+{"at":"2026-11-12T16:22:05.858Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":1226,"in_bytes":26,"ms":17}
+{"at":"2026-11-12T16:43:02.207Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":6501,"in_bytes":27,"ms":18}
+{"at":"2026-11-12T16:45:14.410Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":6501,"in_bytes":25,"ms":10}
+{"at":"2026-11-12T16:45:23.396Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/117-possession-locations","files":[".spec-context.json"],"bytes":6501,"in_bytes":24,"ms":9}

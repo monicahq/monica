@@ -1,4 +1,8 @@
 {{-- Where somebody asks for a link that signs them in without a password. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Auth\MagicLinkViewModel $viewModel --}}
 <x-auth-page
   :title="__('Get a link to sign in')"
@@ -18,6 +22,10 @@
         required
         autofocus
       />
+
+      <x-checkbox id="remember" class="w-fit" :checked="session()->hasOldInput() ? (bool) old('remember') : true">
+        {{ trans_choice('Remember me for :count day|Remember me for :count days', config('monica.remember_duration_days')) }}
+      </x-checkbox>
 
       <x-button class="w-full">{{ __('Email me a link') }}</x-button>
     </x-form>

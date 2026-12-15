@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\Templates;
 
 use App\Enums\FieldTypeEnum;
@@ -73,6 +78,28 @@ class FieldControllerTest extends TestCase
             'type' => FieldTypeEnum::Number->value,
             'label' => 'Weight',
             'key' => 'weight',
+        ]);
+    }
+
+    #[Test]
+    public function it_keeps_the_label_list_of_an_email_field(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$template, $row] = $this->templateCarryingASection($user);
+        $labels = ValueList::factory()->create(['account_id' => $user->account_id]);
+
+        $this->actingAs($user)->post(route('settings.fields.create', [$template, $row]), [
+            'type' => FieldTypeEnum::Email->value,
+            'label' => 'Email',
+            'value_list_id' => $labels->id,
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('fields', [
+            'label' => 'Email',
+            'type' => FieldTypeEnum::Email->value,
+            'value_list_id' => $labels->id,
         ]);
     }
 

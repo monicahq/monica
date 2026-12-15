@@ -1,4 +1,8 @@
 {{-- What somebody chose about how the application reads to them: language, clock, dates, numbers. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Preferences\PreferencesViewModel $viewModel --}}
 @php
   $rows = 'language-form time-format-form date-format-form number-format-form readable-addresses-form preview timezone-panel';

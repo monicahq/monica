@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Notifications;
 
 use App\Contracts\HasEmailType;
@@ -34,8 +39,8 @@ class AccountExportFailed extends Notification implements HasEmailType, ShouldQu
         return new MailMessage()
             ->subject(__('Your export failed'))
             ->greeting(__('There is nothing to download'))
-            ->line(__('The file could not be written, and nothing was kept. You can ask for a new export from the Export and import screen.'))
-            ->action(__('Open Export and import'), $this->url);
+            ->line(__('The file could not be written, and nothing was kept. You can ask for a new export from the Export screen.'))
+            ->action(__('Open the Export screen'), $this->url);
     }
 
     #[Override]

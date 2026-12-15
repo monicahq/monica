@@ -2,11 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api\Possessions;
 
 use App\Actions\CreatePossessionValuation;
 use App\Actions\DestroyPossessionValuation;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionValuationConfidenceEnum;
 use App\Enums\PossessionValuationTypeEnum;
 use App\Http\Controllers\Controller;
@@ -51,7 +55,7 @@ class PossessionValuationController extends Controller
             'valued_on' => ['required', 'date'],
             'confidence' => ['nullable', Rule::enum(PossessionValuationConfidenceEnum::class)],
             'amount' => ['required', 'numeric', 'min:0'],
-            'currency' => ['required', Rule::enum(CurrencyEnum::class)],
+            'currency' => ['required', 'string', 'size:3'],
             'valuer' => ['nullable', 'string', 'max:255'],
             'method' => ['nullable', 'string', 'max:255'],
             'reference_number' => ['nullable', 'string', 'max:255'],
@@ -65,7 +69,7 @@ class PossessionValuationController extends Controller
             type: PossessionValuationTypeEnum::from($validated['type']),
             valuedOn: CarbonImmutable::parse($validated['valued_on']),
             amount: (string) $validated['amount'],
-            currency: CurrencyEnum::from($validated['currency']),
+            currency: $validated['currency'],
             confidence: PossessionValuationConfidenceEnum::tryFrom($validated['confidence'] ?? '') ?? PossessionValuationConfidenceEnum::Unknown,
             valuer: $validated['valuer'] ?? null,
             method: $validated['method'] ?? null,

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\FieldTypeEnum;
@@ -26,6 +31,7 @@ use App\Models\ValueListItem;
 use DateTimeImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use InvalidArgumentException;
@@ -43,7 +49,10 @@ class SetFieldValue
 
     private mixed $columnValue = null;
 
-    /** @param  list<ValueListItem>  $valueListItems */
+    /**
+     * @param  list<ValueListItem>  $valueListItems
+     * @param  Collection<int, FieldValue>|null  $heldValues
+     */
     public function __construct(
         private readonly User $user,
         private readonly Contact|Entity|LifeEvent $valuable,
@@ -60,6 +69,7 @@ class SetFieldValue
         private readonly bool $monthIsUnknown = false,
         private readonly bool $writesToTheJournal = true,
         private readonly bool $validateNumberRange = false,
+        private readonly ?Collection $heldValues = null,
     ) {}
 
     public function execute(): FieldValue
@@ -286,6 +296,12 @@ class SetFieldValue
 
     private function readTheExistingValue(): void
     {
+        if ($this->heldValues instanceof Collection && ! $this->row instanceof FieldValueRow) {
+            $this->existing = $this->heldValues->get($this->field->id);
+
+            return;
+        }
+
         $this->existing = FieldValue::query()
             ->where('valuable_type', $this->valuable->getMorphClass())
             ->where('valuable_id', $this->valuable->id)
@@ -409,24 +425,26 @@ class SetFieldValue
             $this->moveTheFileCount();
             $this->moveTheChoiceCounts();
 
-            $this->fieldValue = FieldValue::query()->updateOrCreate(
-                [
+            $this->fieldValue = $this->existing instanceof FieldValue
+                ? clone $this->existing
+                : new FieldValue([
                     'valuable_type' => $this->valuable->getMorphClass(),
                     'valuable_id' => $this->valuable->id,
                     'field_id' => $this->field->id,
                     'field_value_row_id' => $this->row?->id,
-                ],
-                array_merge($this->emptyColumns(), $this->theLabel(), [
-                    'account_id' => $this->user->account_id,
-                    'vault_id' => $this->valuable->vault_id,
-                    'field_key' => $this->field->key,
-                    $this->column => $this->columnValue,
-                    'year_is_unknown' => $this->missesPart($this->yearIsUnknown),
-                    'month_is_unknown' => $this->missesPart($this->monthIsUnknown),
-                    'is_detached' => false,
-                    'detached_at' => null,
-                ]),
-            );
+                ]);
+
+            $this->fieldValue->setRelation('field', $this->field);
+            $this->fieldValue->fill(array_merge($this->emptyColumns(), $this->theLabel(), [
+                'account_id' => $this->user->account_id,
+                'vault_id' => $this->valuable->vault_id,
+                'field_key' => $this->field->key,
+                $this->column => $this->columnValue,
+                'year_is_unknown' => $this->missesPart($this->yearIsUnknown),
+                'month_is_unknown' => $this->missesPart($this->monthIsUnknown),
+                'is_detached' => false,
+                'detached_at' => null,
+            ]))->save();
         });
     }
 

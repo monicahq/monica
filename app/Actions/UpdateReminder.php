@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
 use App\Enums\ReminderCadenceEnum;
@@ -37,6 +42,8 @@ class UpdateReminder
         private readonly int $frequencyInterval = 1,
         private readonly ?string $timezone = null,
         private readonly ?string $startsOn = null,
+        private readonly bool $allowPastStart = false,
+        private readonly bool $includeRestOfToday = false,
     ) {}
 
     public function execute(): Reminder
@@ -99,6 +106,7 @@ class UpdateReminder
             reminder: $this->reminder,
             reason: ReminderOccurrenceCancelledReasonEnum::RuleChanged,
             includePast: false,
+            includeRestOfToday: $this->includeRestOfToday,
         )->execute();
     }
 
@@ -151,7 +159,7 @@ class UpdateReminder
 
         $today = CarbonImmutable::now($this->timezone ?? $this->reminder->timezone)->toDateString();
 
-        if ($this->startsOn !== null && $this->startsOn !== $this->reminder->starts_on?->format('Y-m-d') && $this->startsOn < $today) {
+        if (! $this->allowPastStart && $this->startsOn !== null && $this->startsOn !== $this->reminder->starts_on?->format('Y-m-d') && $this->startsOn < $today) {
             throw new ReminderIsNotValid(__('A reminder cannot start in the past.'), field: 'starts_on');
         }
 

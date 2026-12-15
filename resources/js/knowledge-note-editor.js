@@ -1,10 +1,14 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The editor of a Knowledge note. "Add a link", or Control K (Command K on an Apple device), opens a
  * small form taking a text and a web address, then writes `[text](address)` where the caret was,
  * around the words selected if there were any. The shortcut stops at the text, so inside a note it
  * adds a link rather than opening the vault search.
  */
-export default () => ({
+const knowledgeNoteEditor = () => ({
     linking: false,
     start: 0,
     end: 0,
@@ -61,3 +65,5 @@ export default () => ({
         this.askLink();
     },
 });
+
+export default knowledgeNoteEditor;

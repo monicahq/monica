@@ -2,12 +2,18 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api;
 
 use App\Models\Account;
 use App\Models\NotificationPreference;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -28,6 +34,7 @@ class NotificationPreferenceControllerTest extends TestCase
             'digest_time',
             'digest_weekdays',
             'timezone',
+            'keep_in_touch_digest',
         ],
         'links' => ['self'],
     ];
@@ -122,6 +129,22 @@ class NotificationPreferenceControllerTest extends TestCase
             'quiet_hours_start' => null,
             'quiet_hours_end' => '08:00',
         ]);
+    }
+
+    #[Test]
+    public function it_changes_the_keep_in_touch_email_alone(): void
+    {
+        Queue::fake();
+        $this->signedIn();
+
+        $this->json('PUT', route('api.v1.notificationPreferences.update'), ['keep_in_touch_digest' => 'weekly'])
+            ->assertOk()
+            ->assertJsonPath('data.attributes.keep_in_touch_digest', 'weekly')
+            ->assertJsonPath('data.attributes.delivery_mode', 'immediate');
+
+        $this->json('PUT', route('api.v1.notificationPreferences.update'), ['keep_in_touch_digest' => 'hourly'])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('keep_in_touch_digest');
     }
 
     private function signedIn(): User

@@ -2,13 +2,20 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\DestroyAccountAsAdministrator;
 use App\Enums\AdministratorActionEnum;
+use App\Enums\MeasurementEnum;
 use App\Exceptions\AccountDeletionFailed;
 use App\Exceptions\AdministratorCannotLockThemselvesOut;
 use App\Exceptions\ProviderUnreachable;
+use App\Helpers\Measurement;
 use App\Jobs\LogAdministratorAction;
 use App\Models\Account;
 use App\Models\User;
@@ -40,6 +47,7 @@ class DestroyAccountAsAdministratorTest extends TestCase
         $this->assertModelMissing($dwight);
         $this->assertModelMissing($farm);
         $this->assertDatabaseMissing('accounts', ['id' => $accountId]);
+        $this->assertSame(['requested_by' => 'administrator'], Measurement::counted(MeasurementEnum::AccountDeleted)[0]['attributes']);
 
         Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::AccountDestroyed
             && $job->administrator->is($michael)

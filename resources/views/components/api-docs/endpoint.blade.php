@@ -1,4 +1,8 @@
 {{-- One endpoint: what it does on the left, what to send and what comes back on the right. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Docs\ApiDocsSection $section --}}
 @props(['section'])
 

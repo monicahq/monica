@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources;
 
 use App\Enums\AccountImportReasonEnum;
@@ -25,6 +30,8 @@ class AccountImportItemResource extends JsonResource
             'attributes' => [
                 'kind' => $this->kind,
                 'source_uuid' => $this->source_uuid,
+                'name' => $this->name,
+                'card_number' => $this->resource->getAttribute('card_number'),
                 'reason' => $reason === null ? null : __($reason->label()),
             ],
         ];

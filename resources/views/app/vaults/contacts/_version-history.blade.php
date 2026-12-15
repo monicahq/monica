@@ -1,4 +1,8 @@
 {{-- Every template version this record has been on, newest first, with the way back to an older one. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactViewModel $viewModel --}}
 <div class="mx-auto flex w-full max-w-205 flex-col gap-6">
   <x-notice tone="info">

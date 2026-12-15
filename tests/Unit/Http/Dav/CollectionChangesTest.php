@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Http\Dav;
 
 use App\Http\Dav\CollectionChanges;
@@ -76,7 +81,7 @@ class CollectionChangesTest extends TestCase
     {
         $vault = $this->vault();
         $untouched = Contact::factory()->create($this->inVault($vault));
-        $changed = Contact::factory()->create($this->inVault($vault));
+        $changed = Contact::factory()->create($this->inVault($vault, ['first_name' => 'Jim']));
         $removed = Contact::factory()->create($this->inVault($vault));
 
         $this->travel(5)->seconds();

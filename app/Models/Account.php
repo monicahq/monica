@@ -2,10 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Models;
 
 use App\Enums\AccessKindEnum;
 use App\Enums\OfferKindEnum;
+use App\Enums\ValueListEnum;
 use App\Enums\VaultColourEnum;
 use App\Helpers\StripeCatalogue;
 use Carbon\CarbonImmutable;
@@ -306,6 +312,17 @@ class Account extends Model
     }
 
     /**
+     * Get the list of countries every address field offers. Loaded once, it stays on the account,
+     * so a form drawing several addresses reads it a single time.
+     *
+     * @return HasOne<ValueList, $this>
+     */
+    public function countryList(): HasOne
+    {
+        return $this->hasOne(ValueList::class)->where('key', ValueListEnum::Countries->value);
+    }
+
+    /**
      * Get the kinds of object the account invented for itself, beyond the
      * contacts every account has.
      *
@@ -440,13 +457,13 @@ class Account extends Model
     }
 
     /**
-     * Get every call an assistant made to a tool of the MCP server.
+     * Get every request an API key, a connected app or an assistant made on the account.
      *
-     * @return HasMany<McpCall, $this>
+     * @return HasMany<IntegrationCall, $this>
      */
-    public function mcpCalls(): HasMany
+    public function integrationCalls(): HasMany
     {
-        return $this->hasMany(McpCall::class);
+        return $this->hasMany(IntegrationCall::class);
     }
 
     /**
@@ -517,6 +534,20 @@ class Account extends Model
         }
 
         return $this->subscribed();
+    }
+
+    /**
+     * Get whether the account is on the free plan: metered, and holding no
+     * full access. A self hosted account is never on it, since nothing meters
+     * it.
+     */
+    public function isOnFreePlan(): bool
+    {
+        if (! $this->isMetered()) {
+            return false;
+        }
+
+        return ! $this->hasFullAccess();
     }
 
     /**

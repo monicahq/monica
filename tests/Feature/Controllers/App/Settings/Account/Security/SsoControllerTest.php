@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\Security;
 
 use App\Enums\SsoProviderEnum;
@@ -44,7 +49,7 @@ class SsoControllerTest extends TestCase
         $this->withConfirmedPassword()
             ->actingAs(User::factory()->create())
             ->get(route('settings.sso.redirect', ['provider' => 'github']))
-            ->assertRedirect(route('settings.security.index'))
+            ->assertRedirect(route('settings.security.index').'#providers')
             ->assertSessionHasErrors(['provider' => 'That did not work. Try again, or sign in another way.'])
             ->assertSessionMissing(AuthSsoController::CONNECT_INTENT);
     }
@@ -61,7 +66,7 @@ class SsoControllerTest extends TestCase
         $this->actingAs($user)
             ->withSession([AuthSsoController::CONNECT_INTENT => true])
             ->get(route('auth.sso.callback', ['provider' => 'github']))
-            ->assertRedirect(route('settings.security.index'))
+            ->assertRedirect(route('settings.security.index').'#providers')
             ->assertSessionHas('status');
 
         $this->assertDatabaseHas('provider_connections', ['user_id' => $user->id, 'provider' => 'github', 'sso_id' => '108120124']);
@@ -81,7 +86,7 @@ class SsoControllerTest extends TestCase
         $this->actingAs($user)
             ->withSession([AuthSsoController::CONNECT_INTENT => true])
             ->get(route('auth.sso.callback', ['provider' => 'github']))
-            ->assertRedirect(route('settings.security.index'))
+            ->assertRedirect(route('settings.security.index').'#providers')
             ->assertSessionHasErrors('provider');
 
         $this->assertDatabaseMissing('provider_connections', ['user_id' => $user->id]);
@@ -98,7 +103,7 @@ class SsoControllerTest extends TestCase
         $this->withConfirmedPassword()
             ->actingAs($user)
             ->delete(route('settings.sso.destroy', ['provider' => 'github']))
-            ->assertRedirect(route('settings.security.index'))
+            ->assertRedirect(route('settings.security.index').'#providers')
             ->assertSessionHas('status');
 
         $this->assertDatabaseMissing('provider_connections', ['user_id' => $user->id]);
@@ -115,7 +120,7 @@ class SsoControllerTest extends TestCase
         $this->withConfirmedPassword()
             ->actingAs($user)
             ->delete(route('settings.sso.destroy', ['provider' => 'google']))
-            ->assertRedirect(route('settings.security.index'))
+            ->assertRedirect(route('settings.security.index').'#providers')
             ->assertSessionHasErrors('provider');
 
         $this->assertDatabaseHas('provider_connections', ['user_id' => $user->id, 'provider' => 'google']);

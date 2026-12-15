@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Enums\RelationshipTypeEnum;
@@ -88,6 +93,19 @@ class RelationshipFormViewModelTest extends TestCase
             ->pluck('name');
 
         $this->assertEquals(['Dwight Schrute'], $names->all());
+    }
+
+    #[Test]
+    public function it_offers_somebody_who_has_died_and_notes_it(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $michael = $this->contactOn($vault, 'Michael', 'Scott');
+        $this->contactOn($vault, 'David', 'Wallace')->update(['is_deceased' => true]);
+
+        $candidate = new RelationshipFormViewModel(user: $user, vault: $vault, contact: $michael)->candidates()[0];
+
+        $this->assertSame(['David Wallace', 'Deceased'], [$candidate['name'], $candidate['note']]);
     }
 
     #[Test]

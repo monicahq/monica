@@ -1,5 +1,9 @@
 {{-- A primary button with the rest of what can be done hanging behind a chevron on its edge. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $label
   @var string|null $href
   @var bool $turbo

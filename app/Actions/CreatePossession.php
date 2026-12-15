@@ -2,11 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionStatusEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\FeaturedPossessionOrder;
 use App\Helpers\PossessionDeclaredValue;
 use App\Helpers\PossessionFieldValueFormat;
@@ -63,7 +68,7 @@ class CreatePossession
         private readonly int $quantity = 1,
         private readonly bool $isFeatured = false,
         private readonly ?string $declaredValue = null,
-        private readonly ?CurrencyEnum $declaredValueCurrency = null,
+        private ?string $declaredValueCurrency = null,
         private readonly array $values = [],
         private readonly array $tagNames = [],
     ) {}
@@ -100,6 +105,13 @@ class CreatePossession
         if ($this->location !== null && $this->location->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This location is in another account.');
         }
+
+        $this->declaredValueCurrency = CurrencyCodes::takeOffered(
+            accountId: $this->user->account_id,
+            code: $this->declaredValueCurrency,
+            kept: null,
+            field: 'declared_value_currency',
+        );
 
         if ($this->name === '') {
             throw ValidationException::withMessages(['name' => __('Write a name for this possession.')]);

@@ -1,4 +1,8 @@
 {{-- One thing that happened on the account, as a row in a list. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\Models\Log $log --}}
 <div class="flex w-full items-start gap-3 border-b border-hairline px-4 py-3.5 text-start transition-colors duration-(--duration-fast) ease-out last:border-b-0">
   <span class="flex size-8 shrink-0 items-center justify-center rounded-sm bg-forest-tint text-forest">
@@ -23,6 +27,12 @@
         <span class="font-mono text-xs whitespace-nowrap text-muted">{{ $log->ip_address }}</span>
       @else
         <span class="text-xs text-pretty text-muted">{{ __('No address, so this was the application itself') }}</span>
+      @endif
+
+      @if ($log->integrationCall !== null)
+        <span class="text-xs text-pretty text-muted" aria-hidden="true">·</span>
+
+        <x-link :href="route('settings.integrationCalls.index', ['request' => $log->integrationCall->uuid])" class="text-xs">{{ __('See the request') }}</x-link>
       @endif
     </p>
   </div>

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Settings\Account\Security;
 
 use App\Models\User;
@@ -94,19 +99,6 @@ class SessionListViewModelTest extends TestCase
 
         config(['session.driver' => 'database']);
         $this->assertTrue(new SessionListViewModel(user: $user, currentSessionId: 'scranton')->canList());
-    }
-
-    #[Test]
-    public function it_counts_the_devices_in_its_header(): void
-    {
-        $user = User::factory()->create();
-        $this->insertSession(id: 'scranton', user: $user, userAgent: self::CHROME_ON_MACOS, address: '10.0.0.1', minutesAgo: 5);
-
-        $this->assertSame('Signed in on 1 device', new SessionListViewModel(user: $user, currentSessionId: 'scranton')->header());
-
-        $this->insertSession(id: 'stamford', user: $user, userAgent: self::SAFARI_ON_IPHONE, address: '10.0.0.2', minutesAgo: 1);
-
-        $this->assertSame('Signed in on 2 devices', new SessionListViewModel(user: $user, currentSessionId: 'scranton')->header());
     }
 
     private function insertSession(string $id, User $user, ?string $userAgent, ?string $address, int $minutesAgo): void

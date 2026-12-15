@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateVault;
@@ -13,6 +18,7 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Group;
+use App\Models\IntegrationCall;
 use App\Models\ShareLink;
 use App\Models\StructureVersion;
 use App\Models\User;
@@ -52,6 +58,27 @@ class DestroyVaultTest extends TestCase
                 && $job->vault->id === $vault->id
                 && $job->parameters === ['name' => 'Schrute Farms'],
         );
+    }
+
+    #[Test]
+    public function it_erases_the_names_the_integration_activity_kept_of_the_vault_and_its_records(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Schrute Farms']);
+        Vault::factory()->default()->create(['account_id' => $user->account_id]);
+        $call = IntegrationCall::factory()->create([
+            'account_id' => $user->account_id,
+            'user_id' => $user->id,
+            'vault_id' => $vault->id,
+            'vault_name' => 'Schrute Farms',
+            'subject_label' => 'Mose Schrute',
+        ]);
+
+        new DestroyVault(user: $user, vault: $vault)->execute();
+
+        $this->assertDatabaseHas('integration_calls', ['id' => $call->id, 'vault_id' => $vault->id, 'vault_name' => null, 'subject_label' => null]);
     }
 
     #[Test]

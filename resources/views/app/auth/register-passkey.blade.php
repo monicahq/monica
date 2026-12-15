@@ -1,4 +1,8 @@
 {{-- Asks the device for the credential the new account will sign in with. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Auth\RegisterPasskeyViewModel $viewModel --}}
 <x-guest-layout :title="__('Create your passkey')">
   <div class="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-6 py-10">
@@ -48,13 +52,12 @@
               @click="register()"
             >{{ __('Create a passkey') }}</x-button>
 
-            <p
+            <output
               x-text="message"
-              role="status"
               aria-live="polite"
-              class="text-center text-sm text-pretty empty:hidden"
+              class="block text-center text-sm text-pretty empty:hidden"
               x-bind:class="failed ? 'text-error' : 'text-body'"
-            ></p>
+            ></output>
 
             <p class="text-center text-xs text-muted">
               <x-link turbo :href="route('settings.security.index')" class="font-semibold text-ink">{{ __('Set a password instead') }}</x-link>

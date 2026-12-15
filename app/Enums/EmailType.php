@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Enums;
 
 enum EmailType: string
@@ -38,4 +43,10 @@ enum EmailType: string
     case SupportMessageAdded = 'support_message_added';
     case SupportReplySent = 'support_reply_sent';
     case ChangelogReplySent = 'changelog_reply_sent';
+    case TestimonialSubmitted = 'testimonial_submitted';
+    case TestimonialRemovalRequested = 'testimonial_removal_requested';
+    case TestimonialApproved = 'testimonial_approved';
+    case TestimonialRejected = 'testimonial_rejected';
+    case Welcome = 'welcome';
+    case KeepInTouchDigest = 'keep_in_touch_digest';
 }

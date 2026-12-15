@@ -1,4 +1,8 @@
 {{-- One note of a vault's Knowledge, read with its Markdown drawn, or open in its editor. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\KnowledgeNoteViewModel $viewModel --}}
 @php
   $vault = $viewModel->vault();
@@ -128,12 +132,11 @@
             </div>
           </header>
 
-          <p
-            role="status"
+          <output
             x-cloak
-            :class="copyState === 'failed' ? 'text-sm text-error' : 'sr-only'"
+            :class="copyState === 'failed' ? 'block text-sm text-error' : 'sr-only'"
             x-text="{ copied: @js(__('Copied')), failed: @js(__('Could not copy. Download the file instead.')) }[copyState] ?? ''"
-          ></p>
+          ></output>
 
           @if ($viewModel->isEmpty())
             <p class="text-base text-muted">{{ __('This note is empty. Use Edit to write in it.') }}</p>

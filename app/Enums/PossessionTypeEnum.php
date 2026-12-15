@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Enums;
 
 use App\Contracts\Translatable;
@@ -146,7 +151,7 @@ enum PossessionTypeEnum: string implements Translatable
                 self::group('Release info', [
                     self::text('Artist'),
                     self::text('Album'),
-                    self::number('Release year'),
+                    self::year('Release year'),
                 ]),
                 self::group('Pressing details', [
                     self::text('Pressing/edition'),
@@ -160,7 +165,7 @@ enum PossessionTypeEnum: string implements Translatable
                     self::text('Artist'),
                     self::text('Album'),
                     self::text('Record label'),
-                    self::number('Release year'),
+                    self::year('Release year'),
                     self::select('Genre', ['Rock', 'Pop', 'Jazz', 'Classical', 'Hip hop', 'Electronic', 'Folk', 'Other']),
                 ]),
                 self::group('Extras', [
@@ -174,7 +179,7 @@ enum PossessionTypeEnum: string implements Translatable
                     self::text('Title'),
                     self::text('Director'),
                     self::text('Studio'),
-                    self::number('Release year'),
+                    self::year('Release year'),
                 ]),
                 self::group('Edition', [
                     self::select('Region code', ['1', '2', '3', '4', '5', '6', 'Region free']),
@@ -185,7 +190,7 @@ enum PossessionTypeEnum: string implements Translatable
             self::Coins => [
                 self::group('Identification', [
                     self::text('Denomination'),
-                    self::number('Year minted'),
+                    self::year('Year minted'),
                     self::text('Mint mark'),
                     self::text('Country'),
                 ]),
@@ -197,7 +202,7 @@ enum PossessionTypeEnum: string implements Translatable
             self::Stamps => [
                 self::group('Issue info', [
                     self::text('Country'),
-                    self::number('Year issued'),
+                    self::year('Year issued'),
                     self::text('Denomination'),
                 ]),
                 self::group('Condition', [
@@ -222,7 +227,7 @@ enum PossessionTypeEnum: string implements Translatable
                 self::group('Product info', [
                     self::text('Brand'),
                     self::text('Line/series'),
-                    self::number('Year'),
+                    self::year('Year'),
                     self::text('Scale'),
                 ]),
                 self::group('Condition', [
@@ -234,7 +239,7 @@ enum PossessionTypeEnum: string implements Translatable
                 self::group('Release info', [
                     self::select('Platform', ['PC', 'PS5', 'PS4', 'PS3', 'PS2', 'PS1', 'Xbox Series', 'Xbox One', 'Xbox 360', 'Xbox', 'Switch', 'Wii U', 'Wii', 'GameCube', 'N64', 'SNES', 'NES', 'Game Boy', 'DS', '3DS', 'Mega Drive', 'Dreamcast', 'Other']),
                     self::text('Publisher'),
-                    self::number('Release year'),
+                    self::year('Release year'),
                     self::select('Region', ['NTSC', 'PAL']),
                 ]),
                 self::group('Condition', [
@@ -259,7 +264,7 @@ enum PossessionTypeEnum: string implements Translatable
                 ]),
                 self::group('Origin', [
                     self::text('Producer/winery'),
-                    self::number('Vintage'),
+                    self::year('Vintage'),
                     self::text('Region'),
                     self::text('Varietal'),
                 ]),
@@ -269,7 +274,7 @@ enum PossessionTypeEnum: string implements Translatable
                     self::text('Make'),
                     self::text('Model'),
                     self::text('Trim'),
-                    self::number('Model year'),
+                    self::year('Model year'),
                     self::text('Registration number'),
                     self::date('First registration date'),
                 ]),
@@ -289,7 +294,7 @@ enum PossessionTypeEnum: string implements Translatable
                 self::group('Identification', [
                     self::text('Brand'),
                     self::text('Model'),
-                    self::number('Year'),
+                    self::year('Year'),
                     self::select('Use', ['City', 'Road', 'Gravel', 'Mountain', 'Cargo', 'BMX', 'Other']),
                 ]),
                 self::group('Equipment', [
@@ -324,7 +329,7 @@ enum PossessionTypeEnum: string implements Translatable
                     self::select('Category', ['Computer', 'Phone', 'Tablet', 'Monitor', 'Television', 'Audio', 'Network', 'Photography', 'Other']),
                     self::text('Brand'),
                     self::text('Model'),
-                    self::number('Year'),
+                    self::year('Year'),
                 ]),
                 self::group('Configuration', [
                     self::text('Processor'),
@@ -415,7 +420,7 @@ enum PossessionTypeEnum: string implements Translatable
                     self::text('Instrument'),
                     self::text('Brand'),
                     self::text('Model'),
-                    self::number('Year'),
+                    self::year('Year'),
                 ]),
                 self::group('Characteristics', [
                     self::text('Materials'),
@@ -432,7 +437,7 @@ enum PossessionTypeEnum: string implements Translatable
                 self::group('Creation', [
                     self::select('Category', ['Painting', 'Drawing', 'Photograph', 'Sculpture', 'Print', 'Decorative object', 'Other']),
                     self::text('Artist or maker'),
-                    self::number('Year of creation'),
+                    self::year('Year of creation'),
                     self::text('Technique'),
                     self::text('Materials'),
                 ]),
@@ -468,7 +473,7 @@ enum PossessionTypeEnum: string implements Translatable
             self::Homes => [
                 self::group('Building', [
                     self::select('Category', ['House', 'Apartment', 'Chalet', 'Other']),
-                    self::number('Year built'),
+                    self::year('Year built'),
                     self::number('Living area in m²'),
                     self::number('Land area in m²'),
                     self::number('Number of rooms'),
@@ -562,6 +567,12 @@ enum PossessionTypeEnum: string implements Translatable
     private static function number(string $name): array
     {
         return self::field($name, PossessionFieldKindEnum::Number);
+    }
+
+    /** @return array{name: string, kind: PossessionFieldKindEnum, options: list<string>} */
+    private static function year(string $name): array
+    {
+        return self::field($name, PossessionFieldKindEnum::Year);
     }
 
     /** @return array{name: string, kind: PossessionFieldKindEnum, options: list<string>} */

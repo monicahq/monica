@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Tools;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -54,7 +58,7 @@ class UpdatePossessionInsuranceRecord extends Tool
             'coverage' => $schema->string()->description('What the policy covers, such as theft, fire and accidental damage.'),
             'insured_value' => $schema->number()->description('The value the possession is insured for, 0 or more.'),
             'excess' => $schema->number()->description('What is paid before the insurer pays, 0 or more.'),
-            'currency' => $schema->string()->enum(array_column(CurrencyEnum::cases(), 'value'))->description('The currency of the insured value and the excess.'),
+            'currency' => $schema->string()->description('The currency of the insured value and the excess: a code from list-currencies, one of the account\'s currencies.'),
             'starts_on' => $schema->string()->description('The day the policy period starts, as YYYY-MM-DD.'),
             'ends_on' => $schema->string()->description('The day the policy period ends or renews, as YYYY-MM-DD, or null for a policy with no end date.'),
             'is_listed_individually' => $schema->boolean()->description('Whether the policy names this possession, rather than covering it under the general contents of the home.'),

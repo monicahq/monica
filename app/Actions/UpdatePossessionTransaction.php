@@ -2,11 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Actions;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\PossessionTransactionAttributes;
 use App\Jobs\LogUserAction;
 use App\Models\PossessionTransaction;
@@ -31,7 +36,7 @@ class UpdatePossessionTransaction
         private readonly ?string $fees = null,
         private readonly ?string $shipping = null,
         private readonly ?string $enteredTotal = null,
-        private readonly ?CurrencyEnum $currency = null,
+        private ?string $currency = null,
         private readonly ?string $reference = null,
         private readonly ?string $sourceUrl = null,
         private readonly ?string $note = null,
@@ -51,6 +56,13 @@ class UpdatePossessionTransaction
         if ($this->transaction->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This transaction is in another account.');
         }
+
+        $this->currency = CurrencyCodes::takeOffered(
+            accountId: $this->user->account_id,
+            code: $this->currency,
+            kept: $this->transaction->currency,
+            field: 'currency',
+        );
     }
 
     private function update(): void

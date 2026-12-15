@@ -78,7 +78,7 @@ guidelines, this file wins. The precedence order is in `CLAUDE.md`.
 
 The default is no comment. A comment earns its place only where something is complex or needs an
 explanation the code cannot give, and a class or a method that says what it does through its name and
-its signature gets none. Five exceptions, and nothing else.
+its signature gets none. Six exceptions, and nothing else.
 
 - **Docblocks that carry a type.** `@param`, `@return`, `@var`, `@template`, `@throws`, `@mixin`,
   `@use`: static analysis reads them and they stay. Write the tags and no prose above them. A
@@ -91,22 +91,41 @@ its signature gets none. Five exceptions, and nothing else.
 
 Blade is the fifth. Every template opens with one `{{-- --}}` comment of a single short line saying
 what the view is, on the very first line of the file and under 110 characters including the markers.
-Below it, and only below it, comes the `@var` block: one `@var` per prop for a component, the view
-model for a screen. Nothing else. A second sentence belongs in neither, and a template with props but
-nothing to say about itself is still missing its first line.
+Below it comes the licence notice, then the `@var` block: one `@var` per prop for a component, the
+view model for a screen. Nothing else. A second sentence belongs in neither, and a template with props
+but nothing to say about itself is still missing its first line.
 
 ```blade
 {{-- Where somebody lands after signing in: the compartments their account is divided into. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\VaultsViewModel $viewModel --}}
 ```
 
 ```blade
 {{-- A short word about the state or the kind of something. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var string $tone
   @var string|null $icon
 --}}
 ```
+
+The licence notice is the sixth, and every file Monica writes carries it, tests included: two
+`SPDX` lines naming the holder and the licence, exactly as above. Pint writes it into every PHP file
+after `declare(strict_types=1);`. A Blade template carries it as shown. A view published from Laravel
+under `resources/views/vendor` names Taylor Otwell as a second holder and declares
+`MIT AND AGPL-3.0-or-later`, as its neighbours do. A Markdown file carries it as
+an `<!-- -->` block on its first lines, or right after its front matter. A file that cannot hold a
+comment, or that another tool rewrites, is declared in `REUSE.toml` instead. So is everything under
+`.claude/`, `.github/`, `.specify/`, `spec/` and `specs/`, every file at the root of the repository,
+and `changelog/` and `docs/portal/`, whose readers would take the comment as content: none of those
+carries the notice. `reuse lint`, in the definition of done and in CI, fails on a file left without one.
 
 - Minimize comments by writing expressive code. Adding a comment should never be the first tactic to make code readable.
 - Comments often become outdated and mislead over time, so be critical about adding them.
@@ -115,7 +134,7 @@ nothing to say about itself is still missing its first line.
 - Format single-line comments with a space before the text.
 - Multi-line comments use `/*` with a single `*` on the first line.
 - Refactor comments into named functions when possible.
-- Never add comments to tests; the test names should be descriptive enough.
+- Never add comments to tests, apart from the licence notice; the test names should be descriptive enough.
 
 ## Attributes
 

@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Models\Contact;
@@ -16,7 +21,7 @@ class VaultLifeEventCandidateControllerTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
-    public function it_finds_everybody_in_the_vault_the_signed_in_person_included(): void
+    public function it_finds_everybody_in_the_vault_but_the_signed_in_person(): void
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
@@ -27,7 +32,7 @@ class VaultLifeEventCandidateControllerTest extends TestCase
         $this->actingAs($user)
             ->get(route('vaults.lifeEventCandidates.index', $vault))
             ->assertOk()
-            ->assertSee('Michael Scott')
+            ->assertDontSee('Michael Scott')
             ->assertSee('Pam Beesly')
             ->assertDontSee('Karen Filippelli');
     }

@@ -2,11 +2,20 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
+use App\Enums\InstanceSettingEnum;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\RecordVaultVisit;
+use App\Models\Contact;
+use App\Models\InstanceSetting;
 use App\Models\LifeEvent;
+use App\Models\LifeEventParticipant;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
@@ -56,32 +65,51 @@ class VaultControllerTest extends TestCase
             'account_id' => $user->account_id,
             'name' => 'Dunder Mifflin',
             'description' => 'Everybody at the Scranton branch',
-            'contact_count' => 148,
         ]);
 
         $this->actingAs($user)->get(route('vaults.show', $vault))
             ->assertStatus(200)
             ->assertSee('Dunder Mifflin')
-            ->assertSee('Everybody at the Scranton branch')
-            ->assertSee('148 people');
+            ->assertSee('Dashboard')
+            ->assertSee('href="'.route('contacts.new', $vault).'"', escape: false)
+            ->assertSee('Add somebody')
+            ->assertDontSee('Everybody at the Scranton branch');
     }
 
     #[Test]
-    public function it_ties_each_tab_to_its_panel_even_in_a_vault_without_the_signed_in_person(): void
+    public function it_refuses_to_add_somebody_on_the_timeline_at_the_contact_ceiling_and_says_why(): void
     {
+        InstanceSetting::factory()->create([
+            'name' => InstanceSettingEnum::FreeContactLimit->value,
+            'value' => '1',
+        ]);
+
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
 
-        $response = $this->actingAs($user)->get(route('vaults.show', $vault))
+        $this->actingAs($user)->get(route('vaults.show', $vault))
             ->assertOk()
-            ->assertSee('x-data="dashboardTabs"', escape: false)
-            ->assertSee('aria-label="What to show"', escape: false);
+            ->assertSee('aria-disabled="true"', escape: false)
+            ->assertSee('aria-describedby="contact-ceiling"', escape: false)
+            ->assertSee('id="contact-ceiling"', escape: false)
+            ->assertDontSee('href="'.route('contacts.new', $vault).'"', escape: false);
+    }
 
-        foreach (['timeline', 'attention', 'favourites', 'recent'] as $tab) {
-            $response
-                ->assertSee("aria-controls=\"dashboard-panel-{$tab}\"", escape: false)
-                ->assertSee("aria-labelledby=\"dashboard-tab-{$tab}\"", escape: false);
-        }
+    #[Test]
+    public function it_shows_the_side_sections_closed_with_a_way_to_open_each(): void
+    {
+        $user = User::factory()->create(['dashboard_expanded_sections' => ['favourites']]);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        $this->actingAs($user)->get(route('vaults.show', $vault))
+            ->assertOk()
+            ->assertSee('Needs your attention')
+            ->assertSee('action="'.route('vaults.dashboard.sections.update', ['vault' => $vault, 'section' => 'attention']).'"', escape: false)
+            ->assertSee('x-target="dashboard-section-attention"', escape: false)
+            ->assertSee('aria-expanded="false"', escape: false)
+            ->assertSee('aria-controls="dashboard-section-favourites-people"', escape: false)
+            ->assertDontSee('aria-controls="dashboard-section-attention-people"', escape: false);
     }
 
     #[Test]
@@ -103,6 +131,26 @@ class VaultControllerTest extends TestCase
             ->assertDontSee('Favourite people');
 
         Queue::assertNotPushed(RecordVaultVisit::class);
+    }
+
+    #[Test]
+    public function it_names_the_user_last_on_the_timeline_when_the_user_was_there(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Jim', 'last_name' => 'Halpert']);
+        $dwight = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight', 'last_name' => 'Schrute']);
+        $dundies = LifeEvent::factory()->create(['vault_id' => $vault->id, 'title' => 'Dundies', 'happened_on' => '2019-05-01']);
+        LifeEventParticipant::factory()->create(['life_event_id' => $dundies->id, 'participant_id' => $jim->id, 'position' => 0]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $dundies->id, 'participant_id' => $dwight->id, 'position' => 1]);
+
+        $this->actingAs($user)
+            ->withHeaders(['X-Alpine-Request' => 'true', 'X-Alpine-Target' => 'dashboard-timeline'])
+            ->get(route('vaults.show', ['vault' => $vault, 'slice' => '2019']))
+            ->assertOk()
+            ->assertSeeText('With Jim Halpert, Dwight Schrute and you');
     }
 
     #[Test]

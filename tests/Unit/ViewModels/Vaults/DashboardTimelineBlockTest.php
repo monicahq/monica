@@ -2,8 +2,14 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Actions\CreateLifeEvent;
 use App\Enums\DatePrecisionEnum;
 use App\Models\Contact;
 use App\Models\LifeEvent;
@@ -13,8 +19,10 @@ use App\Models\LifeEventType;
 use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Vaults\DashboardTimelineBlock;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Queue;
 use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -225,6 +233,64 @@ class DashboardTimelineBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_says_whether_the_user_was_there_and_names_the_users_own_contact_only_when_not(): void
+    {
+        $michael = Contact::factory()->create(['account_id' => $this->user->account_id, 'vault_id' => $this->vault->id, 'first_name' => 'Michael', 'last_name' => 'Scott', 'is_me' => true]);
+        $this->lifeEvent('2025-05-01', 'Dundies', [$this->jim, $michael]);
+        $this->lifeEvent('2025-04-01', 'Argument', [$this->jim, $this->dwight, $michael])->update(['user_was_there' => false]);
+
+        $entries = $this->block(slice: '2025')->months();
+
+        $this->assertTrue($entries[0]['entries'][0]['userWasThere']);
+        $this->assertSame(['Jim Halpert'], array_column($entries[0]['entries'][0]['with'], 'name'));
+        $this->assertFalse($entries[1]['entries'][0]['userWasThere']);
+        $this->assertSame(['Jim Halpert', 'Dwight Schrute', 'Michael Scott'], array_column($entries[1]['entries'][0]['with'], 'name'));
+    }
+
+    #[Test]
+    public function it_names_the_user_once_and_last_exactly_when_they_were_there(): void
+    {
+        Queue::fake();
+
+        $michael = Contact::factory()->me()->create(['account_id' => $this->user->account_id, 'vault_id' => $this->vault->id, 'first_name' => 'Michael', 'last_name' => 'Scott']);
+        $pam = $this->contactNamed('Pam', 'Beesly');
+        $lunch = $this->lifeEventTypeAsking($this->user, 'Lunch');
+        $record = fn (string $title, string $on, Contact $contact, array $participants, bool $userWasThere): LifeEvent => new CreateLifeEvent(
+            user: $this->user,
+            vault: $this->vault,
+            contact: $contact,
+            lifeEventType: $lunch,
+            happenedOn: CarbonImmutable::parse($on),
+            title: $title,
+            participants: $participants,
+            userWasThere: $userWasThere,
+        )->execute();
+
+        $record('Jim alone, there', '2025-06-06', $this->jim, [], true);
+        $record('Jim alone, not there', '2025-06-05', $this->jim, [], false);
+        $record('Jim and Pam, there', '2025-06-04', $this->jim, [$pam], true);
+        $record('Jim and Pam, not there', '2025-06-03', $this->jim, [$pam], false);
+        $record('About Michael, with Jim', '2025-06-02', $michael, [$this->jim], true);
+        $record('About Michael alone', '2025-06-01', $michael, [], true);
+
+        $entries = collect($this->block(slice: '2025')->months())->flatMap(fn (array $month): array => $month['entries'])->keyBy('title');
+
+        $this->assertSame([
+            'Jim alone, there' => [['Jim Halpert'], true],
+            'Jim alone, not there' => [['Jim Halpert'], false],
+            'Jim and Pam, there' => [['Jim Halpert', 'Pam Beesly'], true],
+            'Jim and Pam, not there' => [['Jim Halpert', 'Pam Beesly'], false],
+            'About Michael, with Jim' => [['Jim Halpert'], true],
+            'About Michael alone' => [[], true],
+        ], $entries->map(fn (array $entry): array => [array_column($entry['with'], 'name'), $entry['userWasThere']])->all());
+
+        $this->assertSame(
+            ['Jim alone, there', 'Jim and Pam, there', 'About Michael, with Jim', 'About Michael alone'],
+            collect($this->block(slice: '2025', contact: $michael->uuid)->months())->flatMap(fn (array $month): array => $month['entries'])->pluck('title')->all(),
+        );
+    }
+
+    #[Test]
     public function it_offers_the_details_of_every_entry_even_one_nobody_can_edit(): void
     {
         $golf = $this->lifeEvent('2025-05-01', 'Golf', [$this->jim]);
@@ -313,6 +379,29 @@ class DashboardTimelineBlockTest extends TestCase
         $block = new DashboardTimelineBlock(user: $this->user, vault: $this->vault, justAddedId: $lifeEvent->id);
 
         $this->assertTrue($block->months()[0]['entries'][0]['isJustAdded']);
+    }
+
+    #[Test]
+    public function it_loads_each_participant_only_once_across_the_page(): void
+    {
+        $this->lifeEvent('2025-05-01', 'Party', [$this->jim, $this->dwight]);
+        $this->lifeEvent('2025-05-02', 'Sale', [$this->dwight, $this->jim]);
+
+        $contacts = 0;
+        $events = 0;
+        Contact::retrieved(function () use (&$contacts): void {
+            $contacts++;
+        });
+        LifeEvent::retrieved(function () use (&$events): void {
+            $events++;
+        });
+
+        $entries = $this->block()->months()[0]['entries'];
+
+        $this->assertSame(['Dwight Schrute', 'Jim Halpert'], array_column($entries[0]['with'], 'name'));
+        $this->assertSame(['Jim Halpert', 'Dwight Schrute'], array_column($entries[1]['with'], 'name'));
+        $this->assertSame(2, $contacts);
+        $this->assertSame(0, $events);
     }
 
     #[Test]

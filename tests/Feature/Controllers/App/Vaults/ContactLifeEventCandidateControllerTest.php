@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Models\Contact;
@@ -32,6 +37,36 @@ class ContactLifeEventCandidateControllerTest extends TestCase
             ->assertSee('Pamela Morgan')
             ->assertDontSee('Pam Stamford')
             ->assertDontSee('Jim Halpert');
+    }
+
+    #[Test]
+    public function it_offers_somebody_who_has_died_and_says_so(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = $this->contactOn($vault, 'Jim', 'Halpert');
+        $this->contactOn($vault, 'David', 'Wallace')->update(['is_deceased' => true]);
+
+        $this->actingAs($user)
+            ->get(route('contacts.lifeEventCandidates.index', ['vault' => $vault, 'contact' => $jim, 'query' => 'wallace']))
+            ->assertOk()
+            ->assertSeeInOrder(['David Wallace', 'Deceased']);
+    }
+
+    #[Test]
+    public function it_leaves_out_the_signed_in_person(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = $this->contactOn($vault, 'Jim', 'Halpert');
+        $this->contactOn($vault, 'Michael', 'Scott')->update(['is_me' => true]);
+        $this->contactOn($vault, 'Michael', 'Klump');
+
+        $this->actingAs($user)
+            ->get(route('contacts.lifeEventCandidates.index', ['vault' => $vault, 'contact' => $jim, 'query' => 'michael']))
+            ->assertOk()
+            ->assertSee('Michael Klump')
+            ->assertDontSee('Michael Scott');
     }
 
     #[Test]

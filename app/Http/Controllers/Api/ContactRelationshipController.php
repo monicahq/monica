@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\CreateRelationship;
@@ -42,7 +47,7 @@ class ContactRelationshipController extends Controller
 
         $relationships = Relationship::query()
             ->forContact($contact)
-            ->with(['vault', 'relationshipType', 'contactA', 'contactB'])
+            ->with(['vault', 'relationshipType', 'contactA.avatar', 'contactB.avatar'])
             ->orderBy('id')
             ->paginate($perPage);
 
@@ -211,7 +216,7 @@ class ContactRelationshipController extends Controller
         return Relationship::query()
             ->forContact($contact)
             ->where('uuid', $uuid)
-            ->with(['vault', 'relationshipType', 'contactA', 'contactB'])
+            ->with(['vault', 'relationshipType', 'contactA.avatar', 'contactB.avatar'])
             ->firstOrFail();
     }
 

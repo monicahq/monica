@@ -1,4 +1,8 @@
 {{-- The password half of the security screen. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Settings\Account\Security\SecurityViewModel $viewModel --}}
 @if ($viewModel->usesPasswordlessSignIn())
 @else
@@ -6,9 +10,11 @@
     method="put"
     :action="route('settings.password.update')"
     id="password-form"
-    x-target="password-form"
+    x-target="password-form security-password-summary"
     class="dim-when-busy"
   >
+    <input type="hidden" name="section" value="password">
+
     <x-panel>
       <div class="flex flex-col gap-4.5">
         <div class="grid gap-4 sm:grid-cols-3">

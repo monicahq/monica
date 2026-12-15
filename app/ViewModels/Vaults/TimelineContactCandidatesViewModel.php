@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Models\Contact;
@@ -23,7 +28,7 @@ class TimelineContactCandidatesViewModel
      * The people of the vault matching what was typed who took part in a life event of it, since
      * nobody else can narrow the timeline.
      *
-     * @return list<array{uuid: string, name: string}>
+     * @return list<array{uuid: string, name: string, isDeceased: bool}>
      */
     public function candidates(): array
     {
@@ -41,7 +46,7 @@ class TimelineContactCandidatesViewModel
             ->orderBy('sort_key')
             ->limit(self::CANDIDATE_LIMIT)
             ->get()
-            ->map(fn (Contact $contact): array => ['uuid' => $contact->uuid, 'name' => $contact->name])
+            ->map(fn (Contact $contact): array => ['uuid' => $contact->uuid, 'name' => $contact->name, 'isDeceased' => $contact->is_deceased])
             ->values()
             ->all();
     }

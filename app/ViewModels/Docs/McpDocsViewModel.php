@@ -2,10 +2,16 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Docs;
 
 use App\Helpers\FlagState;
 use App\Helpers\SupportAvailability;
+use App\Helpers\TestimonialAvailability;
 use App\Mcp\Servers\MonicaServer;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
@@ -224,6 +230,8 @@ class McpDocsViewModel
         'Search' => 'Search finds the people, other records and life events of one vault, or of every vault of your account, from a few words.',
         'Contacts' => 'A contact is a person you record. Each has a page of their own, shaped by a template, holding what you know about them.',
         'Reminders' => 'A reminder is a rule telling Monica to tell you about something, on a day and at a time. Each day it falls on is a date you answer.',
+        'Keep in touch' => 'Keep in touch suggests when to reconnect with somebody, from how often you want to be in touch and the last life event you were at with them. A suggestion can be snoozed until a day.',
+        'Notification preferences' => 'Your notification preferences say when Monica tells you about your reminders, and how often it emails you the people you might want to reconnect with.',
         'Relationships' => 'A relationship is how two people are connected, such as a friend, a sibling or a parent and a child.',
         'Life events' => 'A life event is something that happened on a date, often with other people, such as a wedding, a move or a new job. Life events form the timeline of a contact.',
         'Groups' => 'A group gathers contacts of one vault that belong together, such as a household, a couple or a team, with its own notes, files and life events.',
@@ -241,6 +249,8 @@ class McpDocsViewModel
         'Account logs' => 'The account logs record every action that touched your account, and every email Monica sent you.',
         'Support' => 'A support request is a message to the people who run your Monica, about something broken, confusing or missing.',
         'Support queue' => 'The support queue holds the support requests of every account of the instance. Only an administrator of the instance can use it.',
+        'Testimonials' => 'A testimonial is a few words about Monica that you may share. The people who run your Monica read it, and nothing is published without the agreement you give with it.',
+        'Testimonial queue' => 'The testimonial queue holds the testimonials of every account of the instance, in five views. Only an administrator of the instance can use it.',
         'Feedback' => 'Feedback is how an assistant tells the people who run your Monica that a tool failed, was missing or misled it, with what it tried and the fix it suggests. It paraphrases your request and leaves the details of your vaults out, and you never see the report in Monica, only in your MCP history.',
         'Agent feedback queue' => 'The agent feedback queue holds the reports assistants sent with submit-feedback, from every account of the instance. Only an administrator of the instance can use it.',
     ];
@@ -249,8 +259,10 @@ class McpDocsViewModel
     public const array FAMILIES = [
         'Vaults' => ['list-vaults'],
         'Search' => ['search-records'],
-        'Contacts' => ['list-contacts', 'list-contact-summaries', 'list-contact-categories', 'get-contact', 'get-contact-markdown', 'get-contact-pages', 'get-me-contact', 'list-contact-name-representations', 'create-contact', 'update-contact-name', 'update-contact-name-representations', 'update-contact-section', 'preview-contact-template-change', 'change-contact-template', 'set-contact-favourite', 'delete-contact', 'get-contact-list-columns', 'set-contact-list-columns'],
-        'Reminders' => ['list-vault-reminders', 'list-vault-reminder-occurrences', 'list-contact-reminders', 'get-contact-reminder', 'list-contact-reminder-occurrences', 'list-group-reminders', 'get-group-reminder', 'list-group-reminder-occurrences', 'create-contact-reminder', 'update-contact-reminder', 'delete-contact-reminder', 'answer-reminder-occurrence', 'create-group-reminder', 'update-group-reminder', 'delete-group-reminder', 'answer-group-reminder-occurrence'],
+        'Contacts' => ['list-contacts', 'resolve-contact', 'list-contact-summaries', 'list-contact-categories', 'get-contact', 'get-contact-markdown', 'get-contact-pages', 'get-me-contact', 'list-contact-name-representations', 'create-contact', 'update-contact-name', 'update-contact-name-representations', 'update-contact-section', 'preview-contact-template-change', 'change-contact-template', 'set-contact-favourite', 'mark-contact-as-deceased', 'update-contact-death', 'remove-contact-deceased-status', 'delete-contact', 'get-contact-list-columns', 'set-contact-list-columns'],
+        'Reminders' => ['list-vault-reminders', 'list-vault-reminder-occurrences', 'list-contact-reminders', 'get-contact-reminder', 'list-contact-reminder-occurrences', 'list-group-reminders', 'get-group-reminder', 'list-group-reminder-occurrences', 'create-contact-reminder', 'update-contact-reminder', 'reactivate-contact-reminder', 'delete-contact-reminder', 'answer-reminder-occurrence', 'create-group-reminder', 'update-group-reminder', 'delete-group-reminder', 'answer-group-reminder-occurrence'],
+        'Keep in touch' => ['list-keep-in-touch', 'get-contact-rhythm', 'create-contact-rhythm', 'update-contact-rhythm', 'delete-contact-rhythm', 'snooze-contact-rhythm', 'cancel-contact-rhythm-snooze'],
+        'Notification preferences' => ['get-notification-preferences', 'update-notification-preferences'],
         'Relationships' => ['list-contact-relationships', 'get-contact-relationship', 'create-contact-relationship', 'update-contact-relationship', 'delete-contact-relationship'],
         'Life events' => ['list-life-events', 'list-life-event-slices', 'get-life-event', 'create-life-event', 'update-life-event', 'delete-life-event', 'restore-life-event'],
         'Groups' => ['list-groups', 'get-group', 'list-group-members', 'list-contact-groups', 'list-group-files', 'list-group-notes', 'get-group-note', 'list-group-life-events', 'create-group', 'update-group', 'delete-group', 'restore-group', 'add-group-member', 'update-group-member', 'remove-group-member', 'remove-group-file', 'create-group-note', 'update-group-note', 'delete-group-note', 'create-group-life-event'],
@@ -267,7 +279,9 @@ class McpDocsViewModel
         'Knowledge' => ['list-knowledge', 'search-knowledge', 'get-knowledge-note', 'get-knowledge-list', 'create-knowledge-folder', 'update-knowledge-folder', 'delete-knowledge-folder', 'create-knowledge-note', 'update-knowledge-note', 'delete-knowledge-note', 'create-knowledge-list', 'update-knowledge-list', 'delete-knowledge-list', 'create-knowledge-list-column', 'update-knowledge-list-column', 'delete-knowledge-list-column', 'create-knowledge-list-item', 'update-knowledge-list-item', 'delete-knowledge-list-item'],
         'Account logs' => ['list-logs', 'get-log', 'list-emails-sent', 'get-email-sent'],
         'Support' => ['list-support-requests', 'get-support-request', 'create-support-request', 'add-support-message', 'solve-support-request'],
-        'Support queue' => ['list-support-queue', 'get-support-queue-request', 'send-support-reply', 'add-support-note', 'change-support-request-status', 'link-support-issue', 'unlink-support-issue'],
+        'Support queue' => ['list-support-queue', 'get-support-queue-request', 'send-support-reply', 'add-support-note', 'change-support-request-status', 'save-support-reply-draft', 'send-support-reply-draft', 'discard-support-reply-draft', 'link-support-issue', 'unlink-support-issue'],
+        'Testimonials' => ['get-testimonial', 'submit-testimonial', 'revise-testimonial', 'withdraw-testimonial'],
+        'Testimonial queue' => ['list-testimonial-queue', 'get-testimonial-for-review', 'approve-testimonial', 'reject-testimonial', 'publish-testimonial', 'confirm-testimonial-removal'],
         'Feedback' => ['submit-feedback'],
         'Agent feedback queue' => ['list-agent-feedback', 'get-agent-feedback', 'add-agent-feedback-note', 'change-agent-feedback-status'],
     ];
@@ -288,10 +302,15 @@ class McpDocsViewModel
         $catalogue = self::catalogue();
         $groups = FlagState::isOn('groups', null);
         $support = SupportAvailability::isEnabled();
+        $testimonials = TestimonialAvailability::isEnabled();
         $families = [];
 
         foreach (self::FAMILIES as $name => $names) {
             if (in_array($name, ['Support', 'Support queue'], true) && ! $support) {
+                continue;
+            }
+
+            if (in_array($name, ['Testimonials', 'Testimonial queue'], true) && ! $testimonials) {
                 continue;
             }
 
@@ -394,7 +413,7 @@ class McpDocsViewModel
     {
         return [
             ['label' => 'API reference', 'url' => route('docs.api.index')],
-            ['label' => 'API keys and connected assistants', 'url' => route('settings.security.index')],
+            ['label' => 'API keys and connected assistants', 'url' => route('settings.security.index').'#api-keys'],
             ['label' => 'Logs', 'url' => route('settings.logs.index')],
         ];
     }

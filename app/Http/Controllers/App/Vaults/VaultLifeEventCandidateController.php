@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Http\Controllers\Controller;
@@ -22,12 +27,13 @@ class VaultLifeEventCandidateController extends Controller
             'listId' => 'life-event-candidates',
             'candidates' => Contact::query()
                 ->where('vault_id', $vault->id)
+                ->where('is_me', false)
                 ->whereKeyNot($except)
                 ->matchingSearch((string) $request->string('query'), $request->user()->locale)
                 ->orderBy('sort_key')
                 ->limit(self::LIMIT)
                 ->get()
-                ->map(fn (Contact $candidate): array => ['id' => $candidate->id, 'name' => $candidate->name])
+                ->map(fn (Contact $candidate): array => ['id' => $candidate->id, 'name' => $candidate->name, 'isDeceased' => $candidate->is_deceased])
                 ->all(),
         ]);
     }

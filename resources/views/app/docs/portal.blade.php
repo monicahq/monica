@@ -1,4 +1,8 @@
 {{-- One page of the product guide, at /docs/{locale}, open to anybody, with the list of pages beside it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Docs\PortalDocsViewModel $viewModel --}}
 @php
   $page = $viewModel->page;
@@ -36,7 +40,7 @@
       <div class="flex flex-1 flex-col lg:flex-row">
         <nav
           id="portal-pages"
-          aria-label="Documentation"
+          aria-label="{{ __('Documentation') }}"
           :data-open="open ? '' : null"
           class="hidden w-full shrink-0 border-b border-hairline bg-card px-4 pt-5 pb-8 data-open:block lg:block lg:w-65 lg:border-e lg:border-b-0 print:hidden"
         >
@@ -45,8 +49,8 @@
             <input
               type="search"
               x-model="query"
-              placeholder="Search documentation"
-              aria-label="Search documentation"
+              placeholder="{{ __('Search') }}"
+              aria-label="{{ __('Search documentation') }}"
               class="min-w-0 flex-1 border-0 bg-transparent p-0 text-[13.5px] text-ink outline-none placeholder:text-placeholder"
             >
           </label>
@@ -100,7 +104,7 @@
                             href="{{ $item->url() }}"
                             @if ($item === $page) aria-current="page" @endif
                             class="{{ $entry }} {{ $item === $page ? $entryCurrent : $entryIdle }}"
-                          >{{ $item === $section['index'] ? 'Introduction' : $item->title }}</a>
+                          >{{ $item === $section['index'] ? __('Introduction') : $item->title }}</a>
                         </li>
                       @endforeach
                     </ul>
@@ -121,7 +125,7 @@
               class="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-hairline px-2.5 text-sm font-medium text-ink hover:bg-hover focus-ring lg:hidden"
             >
               <x-icon name="menu" :size="15" />
-              Pages
+              {{ __('Pages') }}
             </button>
 
             <x-breadcrumb :items="$viewModel->breadcrumb()" />
@@ -149,14 +153,14 @@
                   @if ($block['type'] === 'prose')
                     <div class="{{ $blockProse }}">{!! $block['html'] !!}</div>
                   @elseif ($block['type'] === 'note')
-                    <x-docs.notice :title="$block['title'] ?? 'Note'" :class="$inlineCode.' '.$linkStyle">{!! $block['html'] !!}</x-docs.notice>
+                    <x-docs.notice :title="$block['title'] ?? __('Note')" :class="$inlineCode.' '.$linkStyle">{!! $block['html'] !!}</x-docs.notice>
                   @elseif ($block['type'] === 'warning')
-                    <x-notice tone="warning" :title="$block['title'] ?? 'Warning'" :class="$inlineCode.' '.$linkStyle">{!! $block['html'] !!}</x-notice>
+                    <x-notice tone="warning" :title="$block['title'] ?? __('Warning')" :class="$inlineCode.' '.$linkStyle">{!! $block['html'] !!}</x-notice>
                   @elseif ($block['type'] === 'screenshot')
                     @if ($block['screenshot']['src'] !== null)
                       <img src="{{ $block['screenshot']['src'] }}" alt="{{ $block['screenshot']['label'] }}" loading="lazy" class="{{ $image }}">
                     @else
-                      <div class="{{ $placeholder }}">Screenshot: {{ $block['screenshot']['label'] }}</div>
+                      <div class="{{ $placeholder }}">{{ __('Screenshot: :label', ['label' => $block['screenshot']['label']]) }}</div>
                     @endif
                   @elseif ($block['type'] === 'steps')
                     <x-docs.steps>
@@ -171,7 +175,7 @@
                           @if ($step['screenshot']['src'] ?? null)
                             <img src="{{ $step['screenshot']['src'] }}" alt="{{ $step['screenshot']['label'] }}" loading="lazy" class="mt-2 {{ $image }}">
                           @elseif ($step['screenshot'] !== null)
-                            <div class="mt-2 {{ $placeholder }}">Screenshot: {{ $step['screenshot']['label'] }}</div>
+                            <div class="mt-2 {{ $placeholder }}">{{ __('Screenshot: :label', ['label' => $step['screenshot']['label']]) }}</div>
                           @endif
                         </x-docs.step>
                       @endforeach
@@ -181,17 +185,17 @@
               </div>
 
               @if ($previous !== null || $next !== null)
-                <nav aria-label="Previous and next page" class="mt-18 grid gap-4 sm:grid-cols-2 print:hidden">
+                <nav aria-label="{{ __('Previous and next pages') }}" class="mt-18 grid gap-4 sm:grid-cols-2 print:hidden">
                   @if ($previous !== null)
                     <a href="{{ $previous->url() }}" rel="prev" class="block rounded-lg border border-hairline p-4 text-ink transition-colors duration-(--duration-fast) ease-out hover:bg-hover focus-ring">
-                      <span class="block text-[12.5px] text-muted">Previous</span>
+                      <span class="block text-[12.5px] text-muted">{{ __('Previous') }}</span>
                       <span class="mt-1 block font-semibold">← {{ $previous->title }}</span>
                     </a>
                   @endif
 
                   @if ($next !== null)
                     <a href="{{ $next->url() }}" rel="next" class="block rounded-lg border border-hairline p-4 text-end text-ink transition-colors duration-(--duration-fast) ease-out hover:bg-hover focus-ring sm:col-start-2">
-                      <span class="block text-[12.5px] text-muted">Next</span>
+                      <span class="block text-[12.5px] text-muted">{{ __('Next') }}</span>
                       <span class="mt-1 block font-semibold">{{ $next->title }} →</span>
                     </a>
                   @endif
@@ -202,7 +206,7 @@
                 @if ($updated = $viewModel->lastUpdated())
                   <span class="inline-flex items-center gap-2">
                     <x-icon name="clock" :size="15" />
-                    <span>Last updated: <time datetime="{{ $updated->toDateString() }}" class="font-medium text-ink">{{ $viewModel->lastUpdatedLabel() }}</time></span>
+                    <span>{{ __('Last updated:') }} <time datetime="{{ $updated->toDateString() }}" class="font-medium text-ink">{{ $viewModel->lastUpdatedLabel() }}</time></span>
                   </span>
 
                   <span aria-hidden="true" class="hidden text-muted-soft sm:inline">·</span>
@@ -210,7 +214,7 @@
 
                 <span class="inline-flex items-center gap-2">
                   <x-icon name="activity" :size="15" />
-                  <span>Server generation: <span class="rounded-xs border border-hairline bg-card px-1.5 py-px font-mono font-medium text-ink">{!! \App\Http\Middleware\InsertServerGenerationTime::MARKER !!}</span></span>
+                  <span>{{ __('Server generation:') }} <span class="rounded-xs border border-hairline bg-card px-1.5 py-px font-mono font-medium text-ink">{!! \App\Http\Middleware\InsertServerGenerationTime::MARKER !!}</span></span>
                 </span>
               </footer>
             </main>
@@ -223,7 +227,7 @@
               />
 
               @if ($viewModel->contents() !== [])
-                <x-caption id="on-this-page" tone="muted">On this page</x-caption>
+                <x-caption id="on-this-page" tone="muted">{{ __('On this page') }}</x-caption>
 
                 <nav aria-labelledby="on-this-page" class="flex flex-col gap-0.5 border-s border-hairline">
                   @foreach ($viewModel->contents() as $heading)

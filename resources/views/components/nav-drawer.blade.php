@@ -1,10 +1,16 @@
 {{-- The column of links beside a group of screens, which slides in as a drawer on a narrow window. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var list<array{title?: string, entries: list<array{key: string, label: string, icon: string, url: string, currentIsDescendant?: bool, count?: int, countLabel?: string}>}> $groups
   @var string $current
   @var string|null $leaveUrl
   @var string|null $leaveLabel
   @var string $label
+  @var bool $showsFullAccessOffer
+  @var \Illuminate\View\ComponentSlot|null $header
 --}}
 @props([
   'groups',
@@ -12,13 +18,18 @@
   'leaveUrl' => null,
   'leaveLabel' => null,
   'label',
+  'showsFullAccessOffer' => false,
 ])
 
 @php
   $item = 'flex min-h-8 items-center gap-2.5 rounded-md px-2 py-1.5 text-nav transition duration-(--duration-fast) ease-out max-lg:min-h-10';
 @endphp
 
-<x-nav-drawer.container :product-link="$leaveUrl !== null">
+<x-nav-drawer.container :product-link="$leaveUrl !== null" :shows-full-access-offer="$showsFullAccessOffer">
+  @isset($header)
+    <x-slot:header>{{ $header }}</x-slot:header>
+  @endisset
+
   @if ($leaveUrl !== null)
     <div class="mx-2 mb-1.5">
       <a
@@ -32,7 +43,7 @@
     </div>
   @endif
 
-  <nav aria-label="{{ $label }}" class="min-h-0 flex-1 space-y-px overflow-y-auto px-2 pt-1.5 pb-3">
+  <nav aria-label="{{ $label }}" class="flex-1 space-y-px px-2 pt-1.5 pb-3">
     @foreach ($groups as $group)
       @isset($group['title'])
         <h2 class="px-2 pt-4 pb-2.5 text-2xs font-medium tracking-caption text-muted-soft uppercase first:pt-1">{{ $group['title'] }}</h2>

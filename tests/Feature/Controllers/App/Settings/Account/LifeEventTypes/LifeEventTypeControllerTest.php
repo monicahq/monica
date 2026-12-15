@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\App\Settings\Account\LifeEventTypes;
 
 use App\Models\LifeEventCategory;
@@ -256,6 +261,36 @@ class LifeEventTypeControllerTest extends TestCase
         ])->assertRedirect(route('settings.lifeEventTypes.category', $category));
 
         $this->assertFalse($type->refresh()->updates_last_in_touch);
+    }
+
+    #[Test]
+    public function it_saves_the_default_mode_and_keeps_it_when_the_form_leaves_it_out(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+        $type = LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id]);
+        $update = fn (array $extra) => $this->actingAs($user)->put(route('settings.lifeEventTypes.update', $type), [
+            'name' => 'Dinner',
+            'life_event_category_id' => $category->id,
+            ...$extra,
+        ])->assertRedirect(route('settings.lifeEventTypes.category', $category));
+
+        $update(['is_in_person' => 'yes']);
+        $this->assertTrue($type->refresh()->is_in_person);
+
+        $update([]);
+        $this->assertTrue($type->refresh()->is_in_person);
+
+        $update(['is_in_person' => 'no']);
+        $this->assertFalse($type->refresh()->is_in_person);
+
+        $update(['is_in_person' => 'unspecified']);
+        $this->assertNull($type->refresh()->is_in_person);
+
+        $this->actingAs($user)->put(route('settings.lifeEventTypes.update', $type), ['name' => 'Dinner', 'life_event_category_id' => $category->id, 'is_in_person' => 'maybe'])
+            ->assertSessionHasErrors('is_in_person');
     }
 
     #[Test]

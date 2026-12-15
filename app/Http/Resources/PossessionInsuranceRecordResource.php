@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Resources;
 
 use App\Models\PossessionInsuranceRecord;
@@ -29,7 +34,7 @@ class PossessionInsuranceRecordResource extends JsonResource
                 'coverage' => $this->coverage,
                 'insured_value' => $this->insured_value,
                 'excess' => $this->excess,
-                'currency' => $this->currency->value,
+                'currency' => $this->currency,
                 'starts_on' => $this->starts_on?->format('Y-m-d'),
                 'ends_on' => $this->ends_on?->format('Y-m-d'),
                 'is_listed_individually' => $this->is_listed_individually,

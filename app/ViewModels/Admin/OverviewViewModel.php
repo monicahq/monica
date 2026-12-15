@@ -2,10 +2,17 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Admin;
 
 use App\Enums\EmailDeliveryStatusEnum;
 use App\Enums\MarketplaceVersionStatusEnum;
+use App\Enums\NumberFormatEnum;
+use App\Helpers\AvailableLocales;
 use App\Helpers\StorageSize;
 use App\Models\Account;
 use App\Models\Contact;
@@ -19,11 +26,22 @@ class OverviewViewModel
 {
     public const int SIGNED_IN_DAYS = 7;
 
-    public const int NEW_ACCOUNT_DAYS = 30;
+    private const string COUNT_MARK = "\u{E000}";
 
     public function __construct(
         private readonly User $user,
+        private readonly string $period = '30',
     ) {}
+
+    public function acquisition(): OverviewAcquisition
+    {
+        return once(fn (): OverviewAcquisition => new OverviewAcquisition(user: $this->user, period: $this->period));
+    }
+
+    public function period(): string
+    {
+        return $this->period;
+    }
 
     public function countedAtMoment(): CarbonImmutable
     {
@@ -72,13 +90,6 @@ class OverviewViewModel
             ->count());
     }
 
-    public function accountsCreatedRecently(): int
-    {
-        return once(fn (): int => Account::query()
-            ->where('created_at', '>=', now()->subDays(self::NEW_ACCOUNT_DAYS))
-            ->count());
-    }
-
     public function awaitingModeration(): int
     {
         return once(fn (): int => MarketplaceListingVersion::query()
@@ -86,23 +97,70 @@ class OverviewViewModel
             ->count());
     }
 
-    public function moderationSentence(): string
+    public function nothingWaits(): bool
     {
-        if ($this->awaitingModeration() === 0) {
-            return __('Nothing in the moderation queue right now.');
+        return $this->awaitingModeration() === 0;
+    }
+
+    public function moderationTitle(): string
+    {
+        if ($this->nothingWaits()) {
+            return __('Nothing is waiting for you');
         }
 
         return trans_choice(':count marketplace submission is waiting for a decision.|:count marketplace submissions are waiting for a decision.', $this->awaitingModeration());
     }
 
-    public function signedInLabel(): string
+    public function moderationBody(): string
     {
-        return trans_choice('signed in, last :count day|signed in, last :count days', self::SIGNED_IN_DAYS);
+        if ($this->nothingWaits()) {
+            return __('The moderation queue is empty. Submissions people send in will appear here when they need a decision.');
+        }
+
+        return __('Open the moderation queue to approve or reject them.');
     }
 
-    public function newAccountsLabel(): string
+    public function signedInShare(): int
     {
-        return trans_choice('signed up, last :count day|signed up, last :count days', self::NEW_ACCOUNT_DAYS);
+        if ($this->accountCount() === 0 || $this->signedInRecently() === 0) {
+            return 0;
+        }
+
+        return min(100, max(1, (int) round($this->signedInRecently() / $this->accountCount() * 100)));
+    }
+
+    /**
+     * The sentence the figure of people who signed in stands in, cut at the place of the figure, so
+     * the screen can print the figure large between the two halves wherever the language puts it.
+     *
+     * @return array{before: string, after: string}
+     */
+    public function signedInSentence(): array
+    {
+        $sentence = trans_choice(':count account signed in during the last :days days|:count accounts signed in during the last :days days', $this->signedInRecently(), [
+            'count' => self::COUNT_MARK,
+            'days' => self::SIGNED_IN_DAYS,
+        ]);
+
+        if (! str_contains($sentence, self::COUNT_MARK)) {
+            return ['before' => '', 'after' => $sentence];
+        }
+
+        [$before, $after] = explode(self::COUNT_MARK, $sentence, 2);
+
+        return ['before' => $before, 'after' => $after];
+    }
+
+    public function signedInShareSentence(): string
+    {
+        if ($this->signedInRecently() === 0) {
+            return __('Nobody signed in during that time.');
+        }
+
+        return trans_choice('That is :percent of the :count account on this instance.|That is :percent of the :count accounts on this instance.', $this->accountCount(), [
+            'percent' => $this->signedInShare().'%',
+            'count' => $this->numberFormat()->format($this->accountCount(), 0),
+        ]);
     }
 
     /** @return array<string, int> */
@@ -145,6 +203,46 @@ class OverviewViewModel
         );
     }
 
+    public function deliveredShare(): ?string
+    {
+        $total = $this->emailsSentCount();
+
+        if ($total === 0) {
+            return null;
+        }
+
+        $tenths = intdiv($this->emailsSentByStatus()[EmailDeliveryStatusEnum::Delivered->value] * 1000, $total);
+
+        return $this->numberFormat()->format($tenths / 10, 1).'%';
+    }
+
+    public function deliveredSentence(): string
+    {
+        return trans_choice('of the :count email sent was delivered|of the :count emails sent were delivered', $this->emailsSentCount(), [
+            'count' => $this->numberFormat()->format($this->emailsSentCount(), 0),
+        ]);
+    }
+
+    /** @return list<array{label: string, value: string}> */
+    public function holds(): array
+    {
+        $format = fn (int $number): string => $this->numberFormat()->format($number, 0);
+
+        return [
+            ['label' => __('Accounts'), 'value' => $format($this->accountCount())],
+            ['label' => __('People'), 'value' => $format($this->userCount())],
+            ['label' => __('Vaults'), 'value' => $format($this->vaultCount())],
+            ['label' => __('Contacts'), 'value' => $format($this->contactCount())],
+            ['label' => __('Storage held'), 'value' => $this->storageUsed()],
+            ['label' => __('Emails sent'), 'value' => $format($this->emailsSentCount())],
+        ];
+    }
+
+    public function emailCountLabel(EmailDeliveryStatusEnum $status): string
+    {
+        return $this->numberFormat()->format($this->emailsSentByStatus()[$status->value], 0);
+    }
+
     public function emailSummary(): string
     {
         if ($this->emailsSentCount() === 0) {
@@ -164,5 +262,12 @@ class OverviewViewModel
     public function isEmpty(): bool
     {
         return $this->accountCount() === 0;
+    }
+
+    private function numberFormat(): NumberFormatEnum
+    {
+        return $this->user->number_format
+            ?? NumberFormatEnum::tryFrom((string) AvailableLocales::details(app()->getLocale())['number_format'])
+            ?? NumberFormatEnum::CommaAndDot;
     }
 }

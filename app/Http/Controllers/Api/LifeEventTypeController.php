@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\Api;
 
 use App\Actions\CreateLifeEventType;
@@ -65,6 +70,7 @@ class LifeEventTypeController extends Controller
             icon: $validated['icon'] ?? null,
             colour: $validated['colour'] ?? null,
             updatesLastInTouch: $validated['updates_last_in_touch'] ?? true,
+            isInPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
         )->execute();
 
         return new LifeEventTypeResource($lifeEventType)->response()->setStatusCode(201);
@@ -85,6 +91,8 @@ class LifeEventTypeController extends Controller
             icon: array_key_exists('icon', $validated) ? $validated['icon'] : $type->icon,
             colour: array_key_exists('colour', $validated) ? $validated['colour'] : $type->colour,
             updatesLastInTouch: $validated['updates_last_in_touch'] ?? null,
+            changesIsInPerson: array_key_exists('is_in_person', $validated),
+            isInPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
         )->execute();
 
         return new LifeEventTypeResource($type->refresh())->response()->setStatusCode(200);
@@ -114,6 +122,7 @@ class LifeEventTypeController extends Controller
             'icon' => ['nullable', 'string', Rule::in(Section::ICONS)],
             'colour' => ['nullable', 'string', Rule::in(VaultColourEnum::values())],
             'updates_last_in_touch' => ['sometimes', 'boolean'],
+            'is_in_person' => ['sometimes', 'nullable', 'boolean'],
         ];
     }
 

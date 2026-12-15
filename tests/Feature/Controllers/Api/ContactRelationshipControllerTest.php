@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Controllers\Api;
 
 use App\Models\Contact;
+use App\Models\File;
 use App\Models\Relationship;
 use App\Models\RelationshipType;
 use App\Models\StructureVersion;
@@ -13,6 +19,7 @@ use App\Models\User;
 use App\Models\Vault;
 use App\Models\VaultDefaultTemplate;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
@@ -28,8 +35,8 @@ class ContactRelationshipControllerTest extends TestCase
         'id',
         'attributes' => [
             'relationship_type' => ['id', 'name', 'is_symmetric'],
-            'contact_a' => ['id', 'slug', 'name', 'is_partial', 'role'],
-            'contact_b' => ['id', 'slug', 'name', 'is_partial', 'role'],
+            'contact_a' => ['id', 'slug', 'name', 'is_partial', 'role', 'avatar_colour', 'avatar'],
+            'contact_b' => ['id', 'slug', 'name', 'is_partial', 'role', 'avatar_colour', 'avatar'],
             'status',
             'started_on',
             'ended_on',
@@ -56,6 +63,82 @@ class ContactRelationshipControllerTest extends TestCase
         $response->assertJsonStructure(['data' => ['*' => $this->jsonStructure], 'meta' => ['page', 'per_page', 'total']]);
         $response->assertJsonCount(2, 'data');
         $response->assertJsonPath('meta.total', 2);
+    }
+
+    #[Test]
+    public function it_gives_the_photo_and_the_colour_of_each_person_of_a_relationship(): void
+    {
+        [$user, $vault, $jim, $pam] = $this->jimAndPam();
+        $photo = File::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'mime_type' => 'image/webp']);
+        $pam->update(['avatar_file_id' => $photo->id]);
+        $relationship = Relationship::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'contact_a_id' => $jim->id, 'contact_b_id' => $pam->id]);
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$jim->uuid}/relationships/{$relationship->uuid}");
+
+        $response->assertOk();
+        $response->assertJsonPath('data.attributes.contact_a.avatar', null);
+        $response->assertJsonPath('data.attributes.contact_a.avatar_colour', $jim->avatar_colour);
+        $response->assertJsonPath('data.attributes.contact_b.avatar.id', $photo->uuid);
+        $response->assertJsonStructure(['data' => ['attributes' => ['contact_b' => ['avatar' => ['id', 'url']]]]]);
+        $response->assertJsonPath('data.attributes.contact_b.avatar_colour', $pam->avatar_colour);
+    }
+
+    #[Test]
+    public function it_gives_the_photo_of_the_people_of_a_new_relationship(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim, $pam] = $this->jimAndPam();
+        $photo = File::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'mime_type' => 'image/webp']);
+        $pam->update(['avatar_file_id' => $photo->id]);
+        $type = RelationshipType::factory()->create(['account_id' => $user->account_id]);
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/{$jim->uuid}/relationships", [
+            'relationship_type' => $type->uuid,
+            'other_contact' => $pam->slug,
+        ]);
+
+        $response->assertCreated();
+        $response->assertJsonStructure(['data' => $this->jsonStructure]);
+        $people = [$response->json('data.attributes.contact_a'), $response->json('data.attributes.contact_b')];
+        $pamAnswer = collect($people)->firstWhere('id', $pam->uuid);
+        $this->assertSame($photo->uuid, $pamAnswer['avatar']['id']);
+    }
+
+    #[Test]
+    public function it_does_not_read_a_photo_for_each_relationship_of_the_list(): void
+    {
+        [$user, $vault, $jim, $pam] = $this->jimAndPam();
+        $relate = function (int $count) use ($user, $vault, $jim): void {
+            foreach (range(1, $count) as $ignored) {
+                $other = Contact::factory()->create([
+                    'vault_id' => $vault->id,
+                    'account_id' => $user->account_id,
+                    'avatar_file_id' => File::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id])->id,
+                ]);
+                Relationship::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'contact_a_id' => $jim->id, 'contact_b_id' => $other->id]);
+            }
+        };
+        $countQueries = function () use ($vault, $jim): int {
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$jim->uuid}/relationships")->assertOk();
+
+            return count(DB::getQueryLog());
+        };
+
+        Sanctum::actingAs($user);
+        $relate(1);
+        // The first call of a test also loads the account: it is not counted.
+        $countQueries();
+        $withOne = $countQueries();
+        $relate(4);
+        $withFive = $countQueries();
+
+        $this->assertSame($withOne, $withFive);
     }
 
     #[Test]

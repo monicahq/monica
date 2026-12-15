@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\ViewModels\Vaults;
 
 use App\Enums\DateFormatEnum;
@@ -244,6 +249,10 @@ class ReminderViewModel
             ReminderInactiveReasonEnum::FieldRemoved => [
                 'title' => __('This reminder has no field to read'),
                 'body' => __('The field it reads has left the structure. Put the field back and this reminder starts again on its own.'),
+            ],
+            ReminderInactiveReasonEnum::ContactDeceased => [
+                'title' => __('This reminder is suspended'),
+                'body' => __('It was suspended when the person was marked as deceased. Reactivate it from their reminders to be reminded again.'),
             ],
             null => [
                 'title' => __('This reminder is stopped'),

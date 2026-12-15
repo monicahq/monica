@@ -1,4 +1,8 @@
 {{-- What may be done to the category the panel is showing: rename it, move it, switch it off, remove it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array $category --}}
 @php
   $renameErrors = $errors->getBag('category'.$category['id']);

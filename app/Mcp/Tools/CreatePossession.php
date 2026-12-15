@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Mcp\Tools;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionStatusEnum;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -51,7 +55,7 @@ class CreatePossession extends Tool
             'quantity' => $schema->integer()->description('How many, from 1 to 1,000,000. 1 when not given.'),
             'is_featured' => $schema->boolean()->description('Whether it is shown among the main possessions of the vault. A featured possession is placed last among them.'),
             'declared_value' => $schema->number()->description('What it would cost to replace today, 0 or more, with two decimals.'),
-            'declared_value_currency' => $schema->string()->enum(array_column(CurrencyEnum::cases(), 'value'))->description('The currency of the declared value. Required when declared_value is given.'),
+            'declared_value_currency' => $schema->string()->description('The currency of the declared value: a code from list-currencies, one of the account\'s currencies. Required when declared_value is given.'),
             'tags' => $schema->array()->items($schema->string())->description('The names of its tags. A name matching a tag of the account, ignoring case, reuses that tag. Any other name creates a tag.'),
         ];
     }

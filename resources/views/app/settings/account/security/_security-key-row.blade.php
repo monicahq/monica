@@ -1,5 +1,9 @@
 {{-- One security key, with the two things somebody can do to it. --}}
 {{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
   @var array{id: int, name: string, addedAt: string, lastUsedAt: ?string} $securityKey
   @var string $warning
 --}}
@@ -27,6 +31,8 @@
         x-show="renaming"
         class="flex flex-wrap items-center justify-end gap-2.5"
       >
+        <input type="hidden" name="section" value="two-factor">
+
         <x-input
           x-ref="name"
           :id="'security-key-name-'.$securityKey['id']"

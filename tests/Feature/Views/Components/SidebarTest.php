@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Tests\Feature\Views\Components;
 
 use App\Models\Contact;
@@ -58,6 +63,21 @@ class SidebarTest extends TestCase
     }
 
     #[Test]
+    public function the_vault_column_lists_keep_in_touch_above_people(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+        $rendered = $this->actingAs($user)->blade(
+            '<x-vault.sidebar :user="$user" :vault="$vault" current="keep-in-touch" />',
+            ['user' => $user, 'vault' => $vault],
+        );
+
+        $rendered->assertSeeInOrder([route('vaults.keepInTouch.index', $vault), route('contacts.index', $vault)], escape: false);
+        $rendered->assertSee('aria-current="page"', escape: false);
+    }
+
+    #[Test]
     public function the_vault_column_leaves_out_every_section_the_vault_hides(): void
     {
         $user = User::factory()->create();
@@ -75,6 +95,7 @@ class SidebarTest extends TestCase
         );
 
         $rendered->assertDontSee(route('contacts.index', $vault), escape: false);
+        $rendered->assertDontSee(route('vaults.keepInTouch.index', $vault), escape: false);
         $rendered->assertDontSee(route('groups.index', $vault), escape: false);
         $rendered->assertDontSee(route('possessions.index', $vault), escape: false);
         $rendered->assertDontSee(route('knowledge.index', $vault), escape: false);
@@ -164,7 +185,7 @@ class SidebarTest extends TestCase
     }
 
     #[Test]
-    public function neither_column_carries_the_account_or_the_theme_which_the_bar_holds(): void
+    public function the_columns_leave_the_account_controls_to_the_top_bar(): void
     {
         $user = User::factory()->create(['first_name' => 'Pam', 'last_name' => 'Beesly']);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
@@ -175,13 +196,32 @@ class SidebarTest extends TestCase
         ] as [$template, $data]) {
             $rendered = $this->actingAs($user)->blade($template, $data);
 
-            $rendered->assertDontSee('Pam Beesly');
+            $rendered->assertDontSee('id="shell-avatar"', escape: false);
             $rendered->assertDontSee(route('auth.login.destroy'), escape: false);
+            $rendered->assertDontSee('aria-controls="notification-bar-panel"', escape: false);
+            $rendered->assertDontSee('Switch between the light and dark theme');
         }
     }
 
     #[Test]
-    public function the_vault_column_offers_the_reminders_and_counts_what_awaits_an_answer(): void
+    public function the_vault_column_opens_on_the_vaults_of_the_account_and_no_other(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Dunder Mifflin']);
+        $other = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Vance Refrigeration']);
+        Vault::factory()->create(['name' => 'Sabre']);
+
+        $rendered = $this->actingAs($user)->blade(
+            '<x-vault.sidebar :user="$user" :vault="$vault" />',
+            ['user' => $user, 'vault' => $vault],
+        );
+
+        $rendered->assertSee(route('vaults.show', $other), escape: false);
+        $rendered->assertDontSee('Sabre');
+    }
+
+    #[Test]
+    public function the_vault_column_shows_reminders_without_a_count(): void
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
@@ -198,12 +238,11 @@ class SidebarTest extends TestCase
         );
 
         $rendered->assertSee(route('reminders.index', $vault), escape: false);
-        $rendered->assertSee('2');
-        $rendered->assertDontSee('>3<', escape: false);
+        $this->assertDoesNotMatchRegularExpression('/Reminders\s+\d+/', strip_tags((string) $rendered));
     }
 
     #[Test]
-    public function the_vault_column_offers_knowledge_and_counts_its_notes_and_lists(): void
+    public function the_vault_column_shows_knowledge_without_a_count(): void
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
@@ -221,7 +260,7 @@ class SidebarTest extends TestCase
             'href="'.route('knowledge.index', $vault).'"',
             'aria-current="page"',
         ], escape: false);
-        $this->assertMatchesRegularExpression('/Knowledge\s+3\s/', strip_tags((string) $rendered));
+        $this->assertDoesNotMatchRegularExpression('/Knowledge\s+3\s/', strip_tags((string) $rendered));
     }
 
     private function deadline(Reminder $rule, int $days): ReminderOccurrence

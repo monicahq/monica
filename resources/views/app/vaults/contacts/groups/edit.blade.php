@@ -1,4 +1,8 @@
 {{-- The groups somebody is in, ticked, with a way to start a new one with them in it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactGroupsFormViewModel $viewModel --}}
 @php
   $contact = $viewModel->contact();

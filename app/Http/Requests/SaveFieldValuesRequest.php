@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Requests;
 
 use App\Enums\FieldTypeEnum;
@@ -14,8 +19,8 @@ use App\Models\StructureVersionSection;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
+use LogicException;
 use Override;
-use RuntimeException;
 
 class SaveFieldValuesRequest extends FormRequest
 {
@@ -147,6 +152,6 @@ class SaveFieldValuesRequest extends FormRequest
 
         return $section instanceof StructureVersionSection
             ? $section
-            : throw new RuntimeException('This request has no section.');
+            : throw new LogicException('This request has no section.');
     }
 }

@@ -1,4 +1,8 @@
 {{-- One value list, and everything that can be done to it and to the values in it. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var array $list --}}
 @php
   $listErrors = $errors->getBag('list'.$list['id']);
@@ -22,6 +26,15 @@
             guide="customise.value-lists#choose-your-favourite-countries"
             align="right"
           >{{ __('A country picked from the list is named in the language of whoever reads it, and its addresses are laid out the way that country writes them. A name you type is shown exactly as written, and its addresses keep the order you typed.') }}</x-help>
+        @endif
+
+        @if ($list['holdsCurrencies'])
+          <x-help
+            :label="__('Help about the currencies')"
+            :title="__('Why pick a currency rather than type a name?')"
+            guide="customise.value-lists#pick-the-currencies-you-count-in"
+            align="right"
+          >{{ __('Every amount of your possessions is counted in one of the currencies of this list, so each one has to be a currency of the standard: it is then named in the language of whoever reads it and written the way it is written.') }}</x-help>
         @endif
 
         <x-button.ghost
@@ -119,7 +132,7 @@
           size="small"
           type="button"
           x-show="! adding"
-          @click="adding = true; $nextTick(() => (document.getElementById('list-{{ $list['id'] }}-country-code') ?? $refs.label).focus())"
+          @click="adding = true; $nextTick(() => (document.getElementById('list-{{ $list['id'] }}-country-code') ?? document.getElementById('list-{{ $list['id'] }}-currency-code') ?? $refs.label).focus())"
         >
           <x-slot:icon>
             <x-icon name="plus" :size="15" :stroke-width="1.6" />
@@ -137,7 +150,7 @@
           class="flex flex-wrap items-start gap-3 px-1 py-1"
         >
           @if ($list['holdsCountries'])
-            <x-country-picker
+            <x-code-picker
               :id="'list-'.$list['id'].'-country-code'"
               name="country_code"
               typed-name="label"
@@ -145,6 +158,16 @@
               :placeholder="__('Choose a country')"
               :hint="__('Pick a country, or type a name for a place not in the list.')"
               :error="[...$newValueErrors->get('country_code'), ...$newValueErrors->get('label')]"
+              class="w-full max-w-80"
+            />
+          @elseif ($list['holdsCurrencies'])
+            <x-code-picker
+              of="currencies"
+              :id="'list-'.$list['id'].'-currency-code'"
+              name="currency_code"
+              :label="__('Currency')"
+              :placeholder="__('Choose a currency')"
+              :error="[...$newValueErrors->get('currency_code'), ...$newValueErrors->get('label')]"
               class="w-full max-w-80"
             />
           @else

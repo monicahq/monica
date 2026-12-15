@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 FROM php:8.5-fpm AS runtime
 
 # entrypoint.sh dependencies
@@ -6,7 +10,6 @@ RUN set -ex; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         bash \
-        busybox-static \
     ; \
     rm -rf /var/lib/apt/lists/*
 
@@ -33,7 +36,7 @@ RUN set -ex; \
     ; \
     \
     debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; \
-    if [ ! -e /usr/include/gmp.h ]; then ln -s /usr/include/$debMultiarch/gmp.h /usr/include/gmp.h; fi;\
+    if [ ! -e /usr/include/gmp.h ]; then ln -s "/usr/include/$debMultiarch/gmp.h" /usr/include/gmp.h; fi;\
     docker-php-ext-configure intl; \
     docker-php-ext-configure gd --with-jpeg --with-freetype --with-webp; \
     docker-php-ext-configure gmp; \
@@ -54,11 +57,13 @@ RUN set -ex; \
     pecl install memcached; \
     pecl install --configureoptions 'enable-redis-zstd="yes" enable-redis-lz4="yes"' \
         redis; \
+    pecl install excimer; \
     \
     docker-php-ext-enable \
         apcu \
         memcached \
         redis \
+        excimer \
     ; \
     rm -r /tmp/pear; \
     \
@@ -66,7 +71,8 @@ RUN set -ex; \
     apt-mark auto '.*' > /dev/null; \
     apt-mark manual $savedAptMark; \
     ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so \
-        | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }' \
+        | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; \
+            gsub("^/(usr/)?", "", so); print so }' \
         | sort -u \
         | xargs -r dpkg-query -S \
         | cut -d: -f1 \
@@ -96,15 +102,15 @@ RUN set -ex; \
         echo 'opcache.max_wasted_percentage=${PHP_OPCACHE_MAX_WASTED_PERCENTAGE}'; \
         echo 'opcache.interned_strings_buffer=16'; \
         echo 'opcache.fast_shutdown=1'; \
-    } > ${PHP_INI_DIR}/conf.d/opcache-recommended.ini; \
+    } > "${PHP_INI_DIR}/conf.d/opcache-recommended.ini"; \
     \
-    echo 'apc.enable_cli=1' >> ${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini; \
+    echo 'apc.enable_cli=1' >> "${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini"; \
     \
     { \
         echo 'memory_limit=${PHP_MEMORY_LIMIT}'; \
         echo 'upload_max_filesize=${PHP_UPLOAD_LIMIT}'; \
         echo 'post_max_size=${PHP_UPLOAD_LIMIT}'; \
-    } > ${PHP_INI_DIR}/conf.d/limits.ini;
+    } > "${PHP_INI_DIR}/conf.d/limits.ini";
 
 ARG UID=1000
 ARG GID=1000
@@ -115,13 +121,6 @@ RUN set -ex; \
     mkdir --parents /var/www/html; \
     chown monica:monica /var/www/html;
 ENV HOME=/home/monica
-
-# Set crontab for schedules
-RUN set -ex; \
-    \
-    mkdir -p /var/spool/cron/crontabs; \
-    rm -f /var/spool/cron/crontabs/root; \
-    echo '* * * * * php /var/www/html/artisan schedule:run -v' > /var/spool/cron/crontabs/monica
 
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY resources/docker/*.sh \
@@ -139,6 +138,7 @@ RUN set -ex; \
     composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader; \
     composer dump-autoload --no-dev --no-interaction; \
     composer clear-cache
+
 RUN php artisan view:cache
 
 FROM runtime AS assets

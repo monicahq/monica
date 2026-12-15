@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Notifications;
 
 use App\Contracts\HasEmailType;
@@ -23,6 +28,7 @@ class MagicLinkCreated extends Notification implements HasEmailType, ShouldQueue
         public readonly MagicLink $magicLink,
         public readonly string $token,
         public readonly int $minutes,
+        public readonly bool $remember = true,
     ) {
         $this->onQueue('high');
     }
@@ -57,6 +63,7 @@ class MagicLinkCreated extends Notification implements HasEmailType, ShouldQueue
             $this->magicLink->expires_at,
             [
                 'token' => $this->token,
+                'remember' => (int) $this->remember,
             ]
         );
     }

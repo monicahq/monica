@@ -2,6 +2,11 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Http\Controllers\App\Settings\Account\Profile;
 
 use App\Actions\UpdateUserProfile;
@@ -15,7 +20,7 @@ class EmailController extends Controller
     public function update(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', Rule::unique('users')->ignore($request->user()->id)],
+            'email' => ['required', 'string', 'lowercase', 'email:rfc,filter', 'max:255', Rule::unique('users')->ignore($request->user()->id)],
         ]);
 
         new UpdateUserProfile(

@@ -1,4 +1,8 @@
 {{-- The second step of signing in, for somebody who enrolled in two factor authentication. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Auth\TwoFactorViewModel $viewModel --}}
 <x-auth-page
   :title="__('One more step')"
@@ -12,13 +16,12 @@
           {{ __('Use a security key or passkey') }}
         </x-button>
 
-        <p
+        <output
           x-text="message"
-          role="status"
           aria-live="polite"
-          class="text-center text-sm empty:hidden"
+          class="block text-center text-sm empty:hidden"
           x-bind:class="failed ? 'text-error' : 'text-body'"
-        ></p>
+        ></output>
       </div>
 
       <p x-cloak x-show="! supported" class="text-center text-sm text-body">

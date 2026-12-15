@@ -2,9 +2,15 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace Database\Factories;
 
 use App\Enums\ContactNameKindEnum;
+use App\Enums\DatePrecisionEnum;
 use App\Models\Contact;
 use App\Models\ContactNameRepresentation;
 use App\Models\StructureVersion;
@@ -99,6 +105,15 @@ class ContactFactory extends Factory
     {
         return $this->state(fn (array $attributes): array => [
             'is_archived' => true,
+        ]);
+    }
+
+    public function deceased(?string $on = null): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'is_deceased' => true,
+            'deceased_on' => $on,
+            'deceased_date_precision' => $on === null ? null : DatePrecisionEnum::Day,
         ]);
     }
 

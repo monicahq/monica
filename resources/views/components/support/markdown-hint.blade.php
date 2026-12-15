@@ -1,4 +1,8 @@
 {{-- The line under a support message box saying it accepts Markdown, and where the marks are explained. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var string $id --}}
 @props([
   'id',

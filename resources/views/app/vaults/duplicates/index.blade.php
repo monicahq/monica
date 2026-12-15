@@ -1,4 +1,8 @@
 {{-- The pairs of contacts in a vault that look like the same person, strongest resemblance first. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Vaults\ContactDuplicatesViewModel $viewModel --}}
 @php
   $pairs = $viewModel->pairs();

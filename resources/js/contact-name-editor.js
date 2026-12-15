@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 const PART_KEYS = ['prefix', 'given_name', 'additional_name', 'family_name', 'suffix'];
 
 const TEXT_KEYS = ['formatted_name', ...PART_KEYS];
@@ -33,7 +37,7 @@ const filled = (value) => typeof value === 'string' && value.trim() !== '';
  * The screen's submit button sits outside this component, so whether the form is held back is
  * announced with the `name-editor-busy` window event.
  */
-export default (config) => ({
+const contactNameEditor = (config) => ({
     rows: config.rows.length > 0 ? config.rows : [blank()],
     display: config.display ?? 0,
     hadName: config.hadName,
@@ -377,3 +381,5 @@ export default (config) => ({
         });
     },
 });
+
+export default contactNameEditor;

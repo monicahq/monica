@@ -8,23 +8,23 @@
         "dev": "vp dev"
     },
     "devDependencies": {
-        "@alpinejs/anchor": "^3.17.5",
-        "@alpinejs/focus": "^3.17.5",
-        "@alpinejs/morph": "^3.17.5",
+        "@alpinejs/anchor": "^3.17.6",
+        "@alpinejs/focus": "^3.17.6",
+        "@alpinejs/morph": "^3.17.6",
         "@hotwired/turbo": "^8.0.23",
         "@imacrayon/alpine-ajax": "^0.12.7",
         "@laravel/passkeys": "^0.4.1",
         "@tailwindcss/vite": "^4.3.5",
-        "alpinejs": "^3.17.5",
-        "concurrently": "^10.0.7",
+        "alpinejs": "^3.17.6",
+        "concurrently": "^10.1.0",
         "instant.page": "^5.2.0",
         "laravel-vite-plugin": "^3.2.1",
         "tailwindcss": "^4.3.5",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
-        "vite-plus": "^1.8.0"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000",
+        "vite-plus": "^1.9.0"
     },
     "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.2000"
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.5",

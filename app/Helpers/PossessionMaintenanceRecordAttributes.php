@@ -2,9 +2,13 @@
 
 declare(strict_types=1);
 
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
 namespace App\Helpers;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
@@ -18,7 +22,7 @@ use Illuminate\Validation\ValidationException;
 class PossessionMaintenanceRecordAttributes
 {
     /**
-     * @return array{type: PossessionMaintenanceTypeEnum, title: string, performed_by: ?string, performed_on: CarbonImmutable, cost: ?string, currency: ?CurrencyEnum, next_due_on: ?CarbonImmutable, description: ?string}
+     * @return array{type: PossessionMaintenanceTypeEnum, title: string, performed_by: ?string, performed_on: CarbonImmutable, cost: ?string, currency: ?string, next_due_on: ?CarbonImmutable, description: ?string}
      */
     public static function from(
         PossessionMaintenanceTypeEnum $type,
@@ -27,7 +31,7 @@ class PossessionMaintenanceRecordAttributes
         CarbonImmutable $today,
         ?string $performedBy,
         ?string $cost,
-        ?CurrencyEnum $currency,
+        ?string $currency,
         ?CarbonImmutable $nextDueOn,
         ?string $description,
     ): array {

@@ -1,6 +1,10 @@
 {{-- One person in the family tree: their face, their name, and whether they lead anywhere. --}}
 {{--
-  @var array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool} $node
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
+{{--
+  @var array{name: string, url: string|null, avatarUrl: string|null, isNameOnly: bool, isDeceased: bool, years: string|null} $node
   @var int $size
   @var bool $isSubject
   @var string $nameOnlyLine
@@ -33,6 +37,16 @@
       data-turbo="true"
       class="w-20 truncate rounded-sm text-center text-xs text-body no-underline focus-ring"
     >{{ $node['name'] }}</a>
+  @endif
+
+  @if ($node['isDeceased'])
+    <span class="w-20 truncate text-center text-xs text-muted">
+      @if ($node['years'] !== null)
+        <span class="sr-only">{{ __('Deceased') }},</span> {{ $node['years'] }}
+      @else
+        {{ __('Deceased') }}
+      @endif
+    </span>
   @endif
 
   @if ($isSubject)

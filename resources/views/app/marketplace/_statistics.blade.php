@@ -1,4 +1,8 @@
 {{-- The band across the top of the catalogue: four counts and a year of installations. --}}
+{{--
+  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-License-Identifier: AGPL-3.0-or-later
+--}}
 {{-- @var \App\ViewModels\Marketplace\MarketplaceStatistics $statistics --}}
 @php
   $months = $statistics->installationsPerMonth();
