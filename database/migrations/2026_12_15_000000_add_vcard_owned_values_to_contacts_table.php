@@ -16,7 +16,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('contacts', function (Blueprint $table): void {
-            $table->json('vcard_owned_values')->nullable()->after('vcard')->comment('comparable form of every owned value the contact held when a device last saved its card');
+            $table->json('vcard_owned_values')->nullable()->after('vcard')->comment('hashes of the comparable forms of owned values recorded when cards are saved or read');
         });
     }
 };
