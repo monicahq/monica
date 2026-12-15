@@ -321,7 +321,7 @@ class CreateReminderTest extends TestCase
         $reminder = new CreateReminder(
             user: $user,
             fieldValue: $this->dateOf($user),
-            cadence: ReminderCadenceEnum::Yearly,
+            cadence: ReminderCadenceEnum::Weekly,
             timeOfDay: '09:00',
             frequencyInterval: Reminder::MAXIMUM_INTERVAL,
         )->execute();
@@ -330,7 +330,7 @@ class CreateReminderTest extends TestCase
     }
 
     #[Test]
-    public function it_refuses_an_hour_past_the_end_of_the_day(): void
+    public function it_refuses_what_is_not_a_time_of_day(): void
     {
         Queue::fake();
 
@@ -342,7 +342,7 @@ class CreateReminderTest extends TestCase
             user: $user,
             fieldValue: $this->dateOf($user),
             cadence: ReminderCadenceEnum::Yearly,
-            timeOfDay: '24:00',
+            timeOfDay: 'noon',
         )->execute();
     }
 

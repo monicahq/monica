@@ -314,13 +314,7 @@ class ReminderScheduleTest extends TestCase
         $this->assertEquals([], $this->between($reminder, '2027-12-31', '2027-01-01'));
     }
 
-    /**
-     * Each expected day and instant is worked out from the calendar and the time zone rules, not read
-     * back from the code: the date the rule carries, its cadence and rhythm, its zone and hour, the day
-     * the search starts on, then the next day it falls on and that moment in UTC.
-     *
-     * @return array<string, array{string, ReminderCadenceEnum, int, string, string, string, string, string}>
-     */
+    /** @return array<string, array{string, ReminderCadenceEnum, int, string, string, string, string, string}> */
     public static function calendar(): array
     {
         return [
