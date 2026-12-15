@@ -4,7 +4,7 @@ title: Installera Monica
 description: Installera en instans av Monica med Docker Compose från den publicerade avbilden, eller från källkoden på en server som du hanterar, och skapa sedan det första kontot.
 slug: installera-monica
 section: kora-din-egen-instans
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Installera Monica
@@ -399,3 +399,29 @@ De här standardinställningarna gäller när du installerar Monica själv. Din 
 - @doc(admin.first-administrator) för att öppna administratörsytan.
 - @doc(hosting.configuration) för varje inställning och dess standardvärde.
 - @doc(admin.flags) för att slå på de funktioner som fortfarande byggs.
+
+## Kontrollera ett utgåvearkiv
+
+Varje utgåva på GitHub innehåller ett arkiv och två förteckningar. `monica-v1.2.3.tar.bz2` är applikationen. `monica-v1.2.3.php.cdx.json` och `monica-v1.2.3.js.cdx.json` listar de PHP-paket och JavaScript-paket som ingår i applikationen, med deras versioner och licenser. Båda förteckningarna har formatet CycloneDX, som säkerhetsverktyg kan läsa.
+
+Arkivet stöds av ett signerat intyg från GitHub. Det anger vilket repository och vilket workflow som byggde filen, så att du kan skilja en äkta utgåva från en kopia som någon har ändrat. Varje förteckning finns i ett signerat intyg om applikationsarkivet. Du kontrollerar den med [GitHub CLI](https://cli.github.com). Ersätt `v1.2.3` med den utgåva som du har hämtat.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Varje kommando skriver ut att filen är verifierad och misslyckas när den inte är det. Ett misslyckande betyder att filen inte är den som utgåvan byggde, så installera den inte.
+
+För att kontrollera att en förteckning är den som utgåvan byggde jämför du den med intygen om applikationsarkivet. Kommandot skriver ut `true` när filen matchar något av dem. Upprepa det med filen `.js.cdx.json` för JavaScript-förteckningen.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Intygen finns för utgåvor som byggts i det publika repositoryt. En utgåva som byggts någon annanstans, till exempel i din egen fork, innehåller filerna utan dem.
+:::

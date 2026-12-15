@@ -4,7 +4,7 @@ title: 安装 Monica
 description: 用已发布的镜像通过 Docker Compose 安装 Monica 实例，或在你管理的服务器上从源码安装，然后创建第一个账户。
 slug: anzhuang-monica
 section: yunxing-ni-ziji-de-shili
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # 安装 Monica
@@ -399,3 +399,29 @@ docker compose logs queue app
 - @doc(admin.first-administrator)，打开管理区。
 - @doc(hosting.configuration)，查看每一项设置及其默认值。
 - @doc(admin.flags)，开启仍在开发中的功能。
+
+## 检查发布版压缩包
+
+GitHub 上的每个发布版都附带一个压缩包和两份清单。`monica-v1.2.3.tar.bz2` 是应用本身。`monica-v1.2.3.php.cdx.json` 和 `monica-v1.2.3.js.cdx.json` 分别列出构成应用的 PHP 包和 JavaScript 包，以及它们的版本和许可证。两份清单都采用 CycloneDX 格式，安全工具可以读取。
+
+压缩包有 GitHub 签名的声明作为依据。声明说明了是哪个仓库、哪个工作流构建了这个文件，因此你可以分辨正版发布和被人改动过的副本。每份清单都包含在一份关于应用压缩包的签名声明中。你可以用 [GitHub CLI](https://cli.github.com) 来检查。请把 `v1.2.3` 换成你下载的发布版。
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+每条命令都会输出文件已通过验证，验证失败时则报错。失败意味着这个文件不是该发布版构建出来的文件，所以不要安装它。
+
+要检查某份清单是否由该发布版构建，请把它与关于应用压缩包的声明进行比对。文件与其中一份声明相符时，命令会输出 `true`。检查 JavaScript 清单时，用 `.js.cdx.json` 文件重复一遍。
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+只有在公开仓库中构建的发布版才有这些声明。在其他地方构建的发布版（例如在你自己的 fork 中）带有这些文件，但没有声明。
+:::

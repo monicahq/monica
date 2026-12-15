@@ -4,7 +4,7 @@ title: Instalar Monica
 description: Instale una instancia de Monica con Docker Compose a partir de la imagen publicada, o desde las fuentes en un servidor que administre, y cree después la primera cuenta.
 slug: instalar-monica
 section: ejecutar-su-propia-instancia
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Instalar Monica
@@ -399,3 +399,29 @@ Estos valores por defecto se aplican cuando instala Monica usted mismo. Su prove
 - @doc(admin.first-administrator) para abrir el espacio de administración.
 - @doc(hosting.configuration) para consultar cada ajuste y su valor por defecto.
 - @doc(admin.flags) para activar las funcionalidades que aún se están construyendo.
+
+## Comprobar un archivo comprimido de versión
+
+Cada versión publicada en GitHub incluye un archivo comprimido y dos inventarios. `monica-v1.2.3.tar.bz2` es la aplicación. `monica-v1.2.3.php.cdx.json` y `monica-v1.2.3.js.cdx.json` enumeran los paquetes de PHP y los paquetes de JavaScript que se incluyeron en la aplicación, con sus versiones y sus licencias. Ambos inventarios están en formato CycloneDX, que las herramientas de seguridad pueden leer.
+
+El archivo comprimido está respaldado por una declaración firmada por GitHub. Indica qué repositorio y qué workflow construyó el archivo, de modo que puede distinguir una versión genuina de una copia alterada. Cada inventario va dentro de una declaración firmada sobre el archivo comprimido de la aplicación. Lo comprueba con la [GitHub CLI](https://cli.github.com). Sustituya `v1.2.3` por la versión que descargó.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Cada comando indica que el archivo está verificado y falla cuando no lo está. Un fallo significa que el archivo no es el que construyó la versión, así que no lo instale.
+
+Para comprobar que un inventario es el que construyó la versión, compárelo con las declaraciones sobre el archivo comprimido de la aplicación. El comando imprime `true` cuando el archivo coincide con una de ellas. Repítalo con el archivo `.js.cdx.json` para el inventario de JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Las declaraciones existen para las versiones construidas en el repositorio público. Una versión construida en otro lugar, por ejemplo en su propio fork, incluye los archivos sin ellas.
+:::

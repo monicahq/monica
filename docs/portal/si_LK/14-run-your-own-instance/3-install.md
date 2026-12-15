@@ -4,7 +4,7 @@ title: Monica ස්ථාපනය කරන්න
 description: ප්‍රකාශිත රූපයෙන් Docker Compose සමඟ, නැතහොත් ඔබ කළමනාකරණය කරන සේවාදායකයක මූලාශ්‍රවලින් Monica නිදසුනක් ස්ථාපනය කර, පළමු ගිණුම සාදන්න.
 slug: monica-sthapanaya-karanna
 section: obema-awasthawak-dhawanaya-karanna
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Monica ස්ථාපනය කරන්න
@@ -399,3 +399,29 @@ docker compose logs queue app
 - පරිපාලන අවකාශය විවෘත කිරීමට @doc(admin.first-administrator).
 - සෑම සැකසුමක් සහ එහි පෙරනිමිය සඳහා @doc(hosting.configuration).
 - තවමත් ගොඩනඟමින් පවතින හැකියාවන් ක්‍රියාත්මක කිරීමට @doc(admin.flags).
+
+## නිකුතුවක සංරක්ෂිත ගොනුව පරීක්ෂා කරන්න
+
+GitHub හි සෑම නිකුතුවකම එක් සංරක්ෂිත ගොනුවක් සහ ද්‍රව්‍ය ලැයිස්තු දෙකක් ඇත. `monica-v1.2.3.tar.bz2` යනු යෙදුමයි. `monica-v1.2.3.php.cdx.json` සහ `monica-v1.2.3.js.cdx.json` මඟින් යෙදුමට ඇතුළත් වූ PHP පැකේජ සහ JavaScript පැකේජ ඒවායේ අනුවාද සහ බලපත්‍ර සමඟ ලැයිස්තුගත කරයි. ද්‍රව්‍ය ලැයිස්තු දෙකම ආරක්ෂණ මෙවලම්වලට කියවිය හැකි CycloneDX ආකෘතියෙන් ඇත.
+
+සංරක්ෂිත ගොනුවට GitHub විසින් අත්සන් කළ ප්‍රකාශයක සහාය ඇත. එය ගොනුව ගොඩනඟා ඇත්තේ කුමන ගබඩාවෙන් සහ කුමන workflow එකෙන්ද යන්න කියයි, එබැවින් සැබෑ නිකුතුවක් වෙනස් කළ පිටපතකින් වෙන්කර හඳුනාගත හැකිය. සෑම ද්‍රව්‍ය ලැයිස්තුවක්ම යෙදුමේ සංරක්ෂිත ගොනුව පිළිබඳ අත්සන් කළ ප්‍රකාශයක් තුළ ඇත. ඔබ එය [GitHub CLI](https://cli.github.com) සමඟ පරීක්ෂා කරයි. `v1.2.3` වෙනුවට ඔබ බාගත් නිකුතුව යොදන්න.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+සෑම විධානයක්ම ගොනුව සත්‍යාපිත බව මුද්‍රණය කරයි, නොවේ නම් අසාර්ථක වෙයි. අසාර්ථක වීමක් යනු ගොනුව නිකුතුව ගොඩනැඟූවක් නොවන බවයි, එබැවින් එය ස්ථාපනය නොකරන්න.
+
+ද්‍රව්‍ය ලැයිස්තුවක් නිකුතුව ගොඩනැඟූවක්දැයි පරීක්ෂා කිරීමට, එය යෙදුමේ සංරක්ෂිත ගොනුව පිළිබඳ ප්‍රකාශ සමඟ සසඳන්න. ගොනුව ඉන් එකකට ගැළපෙන විට විධානය `true` මුද්‍රණය කරයි. JavaScript ද්‍රව්‍ය ලැයිස්තුව සඳහා `.js.cdx.json` ගොනුව සමඟ එය නැවත කරන්න.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+ප්‍රකාශ පවතින්නේ පොදු ගබඩාවේ ගොඩනඟන ලද නිකුතු සඳහාය. වෙනත් තැනක, උදාහරණයක් ලෙස ඔබේම fork එකක, ගොඩනඟන ලද නිකුතුවක ගොනු ප්‍රකාශ නොමැතිව ඇත.
+:::

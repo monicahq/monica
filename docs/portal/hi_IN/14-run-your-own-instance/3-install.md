@@ -4,7 +4,7 @@ title: Monica इंस्टॉल करें
 description: प्रकाशित इमेज से Docker Compose के साथ, या अपने सँभाले सर्वर पर सोर्स से Monica का इंस्टेंस इंस्टॉल करें, फिर पहला खाता बनाएँ।
 slug: monica-install-karen
 section: apna-instance-chalayen
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Monica इंस्टॉल करें
@@ -399,3 +399,29 @@ docker compose logs queue app
 - @doc(admin.first-administrator), प्रशासन क्षेत्र खोलने के लिए।
 - @doc(hosting.configuration), हर सेटिंग और उसके डिफ़ॉल्ट के लिए।
 - @doc(admin.flags), उन क्षमताओं को चालू करने के लिए जो अभी बन रही हैं।
+
+## रिलीज़ आर्काइव जाँचें
+
+GitHub पर हर रिलीज़ के साथ एक आर्काइव और दो इन्वेंटरी होती हैं। `monica-v1.2.3.tar.bz2` एप्लिकेशन है। `monica-v1.2.3.php.cdx.json` और `monica-v1.2.3.js.cdx.json` उन PHP पैकेज और JavaScript पैकेज की सूची देती हैं जो एप्लिकेशन में शामिल हुए, उनके संस्करणों और लाइसेंस के साथ। दोनों इन्वेंटरी CycloneDX प्रारूप में हैं, जिसे सुरक्षा टूल पढ़ सकते हैं।
+
+आर्काइव के पीछे GitHub का हस्ताक्षरित कथन है। वह बताता है कि फ़ाइल किस रिपॉज़िटरी और किस वर्कफ़्लो ने बनाई, ताकि आप असली रिलीज़ और किसी के बदले हुए प्रतिलिपि में फ़र्क़ कर सकें। हर इन्वेंटरी एप्लिकेशन आर्काइव के बारे में हस्ताक्षरित कथन के भीतर रहती है। आप इसे [GitHub CLI](https://cli.github.com) से जाँचते हैं। `v1.2.3` की जगह वह रिलीज़ लिखें जो आपने डाउनलोड की।
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+हर कमांड बताती है कि फ़ाइल सत्यापित है, और सत्यापित न होने पर विफल होती है। विफलता का अर्थ है कि फ़ाइल वह नहीं है जो रिलीज़ ने बनाई, इसलिए उसे इंस्टॉल न करें।
+
+यह जाँचने के लिए कि इन्वेंटरी वही है जो रिलीज़ ने बनाई, उसकी तुलना एप्लिकेशन आर्काइव के कथनों से करें। फ़ाइल उनमें से किसी एक से मेल खाने पर कमांड `true` छापती है। JavaScript इन्वेंटरी के लिए इसे `.js.cdx.json` फ़ाइल के साथ दोहराएँ।
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+कथन उन रिलीज़ के लिए मौजूद हैं जो सार्वजनिक रिपॉज़िटरी में बनीं। कहीं और बनी रिलीज़, जैसे आपके अपने फ़ोर्क में, फ़ाइलें उनके बिना लाती है।
+:::

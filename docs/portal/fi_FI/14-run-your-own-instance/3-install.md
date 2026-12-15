@@ -4,7 +4,7 @@ title: Asenna Monica
 description: Asenna Monican instanssi Docker Composella julkaistusta kuvasta tai lähdekoodista palvelimella, jota hallitset, ja luo sitten ensimmäinen tili.
 slug: asenna-monica
 section: yllapida-omaa-instanssia
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Asenna Monica
@@ -399,3 +399,29 @@ Nämä oletukset pätevät, kun asennat Monican itse. Hosting-palvelusi saattaa 
 - @doc(admin.first-administrator) ylläpitoalueen avaamiseksi.
 - @doc(hosting.configuration) jokaiselle asetukselle ja sen oletukselle.
 - @doc(admin.flags) kytkeäksesi päälle ominaisuudet, jotka ovat vielä työn alla.
+
+## Tarkista julkaisuarkisto
+
+Jokaiseen GitHubin julkaisuun kuuluu yksi arkisto ja kaksi luetteloa. `monica-v1.2.3.tar.bz2` on sovellus. `monica-v1.2.3.php.cdx.json` ja `monica-v1.2.3.js.cdx.json` luettelevat sovellukseen päätyneet PHP-paketit ja JavaScript-paketit versioineen ja lisensseineen. Molemmat luettelot ovat CycloneDX-muodossa, jota tietoturvatyökalut osaavat lukea.
+
+Arkiston takana on GitHubin allekirjoittama lausuma. Se kertoo, mikä repositorio ja mikä työnkulku tuotti tiedoston, joten voit erottaa aidon julkaisun muutetusta kopiosta. Kumpikin luettelo kulkee allekirjoitetun lausuman mukana, joka koskee sovellusarkistoa. Tarkistat sen [GitHub CLI](https://cli.github.com) -työkalulla. Korvaa `v1.2.3` lataamallasi julkaisulla.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Jokainen komento ilmoittaa, että tiedosto on vahvistettu, ja epäonnistuu, jos ei ole. Epäonnistuminen tarkoittaa, ettei tiedosto ole se, jonka julkaisu tuotti, joten älä asenna sitä.
+
+Voit tarkistaa, että luettelo on julkaisun tuottama, vertaamalla sitä sovellusarkistoa koskeviin lausumiin. Komento tulostaa `true`, kun tiedosto vastaa jotakin niistä. Toista komento `.js.cdx.json`-tiedostolla JavaScript-luetteloa varten.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Lausumat on tehty julkisessa repositoriossa tuotetuille julkaisuille. Muualla, esimerkiksi omassa forkissasi, tuotettu julkaisu sisältää tiedostot ilman niitä.
+:::
