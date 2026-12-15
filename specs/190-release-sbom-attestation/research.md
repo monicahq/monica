@@ -39,6 +39,8 @@ request was closed unmerged); Syft. **To check on the pull request run**: licenc
 development package appears and the `vite` alias parses. If one fails, Trivy on a production only
 install replaces cdxgen.
 
+## R6. Nine packages become production dependencies
+
 **Decision**: `alpinejs`, `@alpinejs/anchor`, `@alpinejs/focus`, `@alpinejs/morph`, `@hotwired/turbo`,
 `@imacrayon/alpine-ajax`, `@laravel/passkeys`, `instant.page` and `tailwindcss` move to `dependencies`;
 `bun.lock` is regenerated. **Why**: they are what `resources/js` and `resources/css` import. Every
