@@ -21,6 +21,7 @@ use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
@@ -110,6 +111,35 @@ class UpdatePossessionFieldValuesTest extends TestCase
         $this->expectException(ValidationException::class);
 
         new UpdatePossessionFieldValues(user: $user, possession: $sebring, values: [$stranger->uuid => 'Dunder Mifflin'])->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_non_uuid_field_key_without_querying_it(): void
+    {
+        [$user, $sebring, $fields] = $this->sebring();
+        $plate = $fields['plate'];
+
+        DB::enableQueryLog();
+
+        try {
+            new UpdatePossessionFieldValues(
+                user: $user,
+                possession: $sebring,
+                values: [$plate->uuid => 'DUNDER', 'not-a-uuid' => 'Apple'],
+            )->execute();
+
+            $this->fail('The values were accepted.');
+        } catch (ValidationException $e) {
+            $this->assertSame([
+                'values.not-a-uuid' => ['This field is not a field of the type of this possession.'],
+            ], $e->errors());
+        } finally {
+            DB::disableQueryLog();
+        }
+
+        $fieldQueries = array_filter(DB::getQueryLog(), fn (array $query): bool => str_contains($query['query'], 'possession_fields'));
+        $this->assertSame([[$sebring->possession_type_id, $plate->uuid]], array_column($fieldQueries, 'bindings'));
+        $this->assertDatabaseMissing('possession_field_values', ['possession_id' => $sebring->id]);
     }
 
     #[Test]
