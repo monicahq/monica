@@ -45,6 +45,7 @@ class ReservedAddressWords
         return [
             'new',
             'me',
+            'resolve',
             'statistics',
             'template-changes',
             'deletion',

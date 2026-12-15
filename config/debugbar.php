@@ -27,6 +27,9 @@ return [
         'horizon*',
         'docs*',
         'dav*',
+        'api/vaults/*/contacts/resolve',
+        'api/v1/vaults/*/contacts/resolve',
+        'mcp',
     ],
 
     /*

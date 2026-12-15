@@ -16,6 +16,7 @@ use App\Enums\MeasurementEnum;
 use App\Helpers\IntegrationConnection;
 use App\Helpers\IntegrationPayload;
 use App\Helpers\Measurement;
+use App\Mcp\Tools\ResolveContact;
 use App\Models\IntegrationCall;
 use App\Models\User;
 use App\Models\Vault;
@@ -66,7 +67,7 @@ class RecordedCallTool implements Errable, Method
     {
         $name = $request->get('name');
         $tool = $context->tools()->first(fn (Tool $tool): bool => $tool->name() === $name);
-        $call = $this->open($request, is_string($name) ? $name : '', $tool);
+        $call = $tool instanceof ResolveContact ? null : $this->open($request, is_string($name) ? $name : '', $tool);
         $startedAt = hrtime(true);
 
         if ($tool === null) {

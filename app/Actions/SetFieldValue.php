@@ -434,6 +434,7 @@ class SetFieldValue
                     'field_value_row_id' => $this->row?->id,
                 ]);
 
+            $this->fieldValue->setRelation('field', $this->field);
             $this->fieldValue->fill(array_merge($this->emptyColumns(), $this->theLabel(), [
                 'account_id' => $this->user->account_id,
                 'vault_id' => $this->valuable->vault_id,

@@ -7,6 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+use App\Helpers\ContactResolutionPrivacy;
 use Symfony\Component\Console\Exception\NamespaceNotFoundException;
 
 /**
@@ -15,6 +16,8 @@ use Symfony\Component\Console\Exception\NamespaceNotFoundException;
  * @see https://docs.sentry.io/platforms/php/guides/laravel/configuration/options/
  */
 return [
+    'before_send' => [ContactResolutionPrivacy::class, 'filterSentry'],
+    'before_send_transaction' => [ContactResolutionPrivacy::class, 'filterSentry'],
 
     // @see https://docs.sentry.io/concepts/key-terms/dsn-explainer/
     'dsn' => env('SENTRY_LARAVEL_DSN', env('SENTRY_DSN')),

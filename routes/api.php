@@ -63,6 +63,7 @@ use App\Http\Controllers\Api\ContactRelationshipController;
 use App\Http\Controllers\Api\ContactReminderActivationController;
 use App\Http\Controllers\Api\ContactReminderController;
 use App\Http\Controllers\Api\ContactReminderOccurrenceController;
+use App\Http\Controllers\Api\ContactResolutionController;
 use App\Http\Controllers\Api\ContactRhythmController;
 use App\Http\Controllers\Api\ContactRhythmSnoozeController;
 use App\Http\Controllers\Api\ContactSectionController;
@@ -203,6 +204,10 @@ use App\Http\Controllers\Api\VaultReminderController;
 use App\Http\Controllers\Api\VaultReminderOccurrenceController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Nightwatch\Http\Middleware\Sample;
+
+Route::post('vaults/{vault}/contacts/resolve', [ContactResolutionController::class, 'show'])
+    ->middleware(['auth:sanctum,api', 'api.token'])
+    ->name('api.contacts.resolve');
 
 Route::prefix('v1')->name('api.v1.')->group(function (): void {
     Route::match(['GET', 'QUERY'], 'status', [StatusController::class, 'show'])->middleware(['throttle:60,1', Sample::rate(0.01)])->name('status');
@@ -568,6 +573,8 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/markdown', [ContactMarkdownController::class, 'show'])->name('contacts.markdown.show');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/pages', [ContactPagesController::class, 'show'])->name('contacts.pages.show');
         Route::match(['GET', 'QUERY'], 'vaults/{vault}/contacts/{contact}/files/{file}/content', [ContactFileContentController::class, 'show'])->middleware('flag:file-upload')->where('file', '[0-9a-fA-F-]{36}')->name('contacts.files.content.show');
+        Route::post('vaults/{vault}/contacts/resolve', [ContactResolutionController::class, 'show'])
+            ->withoutMiddleware('api.record')->name('contacts.resolve');
         Route::post('vaults/{vault}/contacts', [ContactController::class, 'create'])->name('contacts.create');
         Route::delete('vaults/{vault}/contacts', [ContactDeletionController::class, 'destroy'])->name('contacts.deletion.destroy');
         Route::put('vaults/{vault}/contacts/categories', [ContactCategoryController::class, 'update'])->name('contacts.categories.update');
