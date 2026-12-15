@@ -281,6 +281,7 @@ class ImportVCard
                 $values,
                 fillsEmptyFields: $this->contact === null,
                 fillableLines: $this->deviceLines($property, $lines, $previouslyHeld, $setAside),
+                setAside: $setAside,
             );
 
             foreach ($matched['pairs'] as $pair) {
@@ -322,13 +323,13 @@ class ImportVCard
             return false;
         }
 
-        return in_array(VCardFieldMatching::snapshotOfLine($property, $line), $previouslyHeld[$property] ?? [], true);
+        return VCardFieldMatching::lineMatchesSnapshots($property, $line, $previouslyHeld[$property] ?? []);
     }
 
     /** @param  array<string, list<string>>  $setAside */
     private function lineIsSetAside(string $property, Property $line, array $setAside): bool
     {
-        return in_array(VCardFieldMatching::snapshotOfLine($property, $line), $setAside[$property] ?? [], true);
+        return VCardFieldMatching::lineMatchesSnapshots($property, $line, $setAside[$property] ?? []);
     }
 
     /** @return array<string, list<string>> */

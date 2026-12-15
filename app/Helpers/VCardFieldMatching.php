@@ -48,9 +48,10 @@ class VCardFieldMatching
      * @param  array<int, Property>  $lines
      * @param  Collection<int, FieldValue>  $values
      * @param  list<Property>  $fillableLines
+     * @param  array<string, list<string>>  $setAside
      * @return array{pairs: list<array{field: Field, value: ?FieldValue, line: ?Property}>, withheld: list<Property>, unclaimed: list<Property>}
      */
-    public function match(string $property, array $lines, Collection $values, bool $fillsEmptyFields = false, array $fillableLines = []): array
+    public function match(string $property, array $lines, Collection $values, bool $fillsEmptyFields = false, array $fillableLines = [], array $setAside = []): array
     {
         $lines = array_values($lines);
         $free = array_keys($lines);
@@ -87,6 +88,11 @@ class VCardFieldMatching
             $pairs[] = ['field' => $entry['field'], 'value' => $entry['value'], 'line' => $line];
         }
 
+        $free = array_values(array_filter(
+            $free,
+            fn (int $index): bool => ! self::lineMatchesSnapshots($property, $lines[$index], $setAside[$property] ?? []),
+        ));
+
         if (! $fillsEmptyFields && $fillableLines !== []) {
             $fillable = [];
             $held = [];
@@ -119,7 +125,7 @@ class VCardFieldMatching
             return [
                 'pairs' => $pairs,
                 'withheld' => $withheld,
-                'unclaimed' => array_map(fn (int $index): Property => $lines[$index], array_values($free)),
+                'unclaimed' => array_map(fn (int $index): Property => $lines[$index], $free),
             ];
         }
 
@@ -159,7 +165,7 @@ class VCardFieldMatching
         return [
             'pairs' => $pairs,
             'withheld' => $withheld,
-            'unclaimed' => array_map(fn (int $index): Property => $lines[$index], array_values($free)),
+            'unclaimed' => array_map(fn (int $index): Property => $lines[$index], $free),
         ];
     }
 
@@ -262,14 +268,35 @@ class VCardFieldMatching
         return $held;
     }
 
-    public static function snapshotOfLine(string $property, Property $line): string
+    /** @param  list<string>  $snapshots */
+    public static function lineMatchesSnapshots(string $property, Property $line, array $snapshots): bool
     {
-        return self::snapshotOf($property, self::comparable($property, self::formOfLine($line)));
+        $comparable = self::comparable($property, self::formOfLine($line));
+
+        foreach (self::snapshotKeys() as $key) {
+            if (in_array(self::snapshotOf($property, $comparable, $key), $snapshots, true)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
-    private static function snapshotOf(string $property, string $comparable): string
+    private static function snapshotOf(string $property, string $comparable, ?string $key = null): string
     {
-        return hash_hmac('sha256', $property."\0".$comparable, (string) config('app.key'));
+        return hash_hmac('sha256', $property."\0".$comparable, $key ?? (string) config('app.key'));
+    }
+
+    /** @return list<string> */
+    private static function snapshotKeys(): array
+    {
+        $previous = config('app.previous_keys', []);
+        $previous = is_array($previous) ? $previous : [];
+
+        return array_values(array_unique(array_filter([
+            (string) config('app.key'),
+            ...array_map(strval(...), $previous),
+        ], fn (string $key): bool => $key !== '')));
     }
 
     /** @return string|array<int, string> */

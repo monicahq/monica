@@ -262,7 +262,7 @@ class VCardMerger
         $setAside = $this->setAsideSnapshots($contact);
 
         foreach ($matching->properties() as $property) {
-            $matched = $matching->match($property, array_values(iterator_to_array($card->select($property), false)), $values);
+            $matched = $matching->match($property, array_values(iterator_to_array($card->select($property), false)), $values, setAside: $setAside);
 
             foreach ($matched['withheld'] as $line) {
                 $card->remove($line);
@@ -270,8 +270,8 @@ class VCardMerger
 
             foreach ($matched['unclaimed'] as $line) {
                 if ($previouslyHeld !== null
-                    && in_array(VCardFieldMatching::snapshotOfLine($property, $line), $previouslyHeld[$property] ?? [], true)
-                    && ! in_array(VCardFieldMatching::snapshotOfLine($property, $line), $setAside[$property] ?? [], true)) {
+                    && VCardFieldMatching::lineMatchesSnapshots($property, $line, $previouslyHeld[$property] ?? [])
+                    && ! VCardFieldMatching::lineMatchesSnapshots($property, $line, $setAside[$property] ?? [])) {
                     $card->remove($line);
                 }
             }
