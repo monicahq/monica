@@ -28,7 +28,7 @@
 **Independent test**: quickstart, “Before a release: the pull request run”, then the third command after the first release.
 
 - [X] T009 [US2] In `.github/workflows/package.yml` add after “Create package” a step that allows and installs `cyclonedx/cyclonedx-php-composer:7.0.0` with `composer global`, then writes `monica-v<version>.php.cdx.json` with `composer CycloneDX:make-sbom --output-format=JSON --omit=dev` (research R4)
-- [X] T010 [US2] In `.github/workflows/package.yml` add `aquasecurity/setup-trivy` at `81e514348e19b6112ce2a7e3ecbafe19c1e1f567` (v0.3.1) with `version: v0.77.0`, then a step writing `monica-v<version>.js.cdx.json` with `trivy fs --format cyclonedx` on `bun.lock` alone (research R5)
+- [X] T010 [US2] In `.github/workflows/package.yml` add a step writing `monica-v<version>.js.cdx.json` with `npx @cyclonedx/cdxgen@12.9.3 -t bun --required-only` in a temporary folder holding only `package.json` and `bun.lock`, with `FETCH_LICENSE=true` (research R5)
 - [X] T011 [US2] In `.github/workflows/package.yml` add the two inventories to the `release-files` artifact
 - [ ] T012 [US2] Push the branch, open the pull request, download `release-files` from its `package` job and run the six checks of quickstart “Before a release”; settle the open checks of research R4 and R5, apply the named fallback where one fails, and replace each “To check” sentence of `specs/190-release-sbom-attestation/research.md` with its outcome
 - [X] T013 [US2] In `.github/workflows/release.yml` add to `attest` one `actions/attest` step per inventory, with `sbom-path` the inventory and `subject-path` the application archive (research R7)

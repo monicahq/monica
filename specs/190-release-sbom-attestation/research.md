@@ -26,20 +26,18 @@ No top level `permissions` in `release.yml`: it would cut the token the `semanti
 **Decision**: `composer global require cyclonedx/cyclonedx-php-composer:7.0.0` with its `allow-plugins`
 entry, then `composer CycloneDX:make-sbom --output-format=JSON --omit=dev`. It needs PHP 8.3 or later.
 **Why**: `composer.json` and `composer.lock` stay untouched. **Rejected**: `require-dev`, absent under
-`--no-dev`; a plain `require`, which puts the plugin in the archive's `vendor`. **To check on the pull
-request run**: a global plugin exposes the command. If not, require it after the archives are written.
+`--no-dev`; a plain `require`, which puts the plugin in the archive's `vendor`. **Checked on the pull
+request run**: the global plugin exposes the command, and the inventory holds the 162 packages of `composer.lock`.
 
-## R5. JavaScript inventory: Trivy on `bun.lock` alone
+## R5. JavaScript inventory: cdxgen on `package.json` and `bun.lock`
 
-**Decision**: `aquasecurity/setup-trivy` pinned by commit (v0.3.1, `81e5143`) with Trivy v0.77.0, then
-`trivy fs --format cyclonedx bun.lock`. **Why**: the target is the file, because the folder also holds
-`composer.lock` and `vendor`, which would put PHP packages in the JavaScript inventory. Trivy leaves
-development packages out by default. **Rejected**: `bun pm sbom` (its pull request was closed unmerged),
-Syft and cdxgen (a third vendor for no gain), `aquasecurity/trivy-action` (a wrapper around one command).
-**To check on the pull request run**: licences are present (documented for npm, not for Bun) and the
-`vite` alias to `npm:@voidzero-dev/vite-plus-core` parses. If either fails, cdxgen with `-t bun` replaces Trivy.
-
-## R6. Nine packages become production dependencies
+**Decision**: `npx @cyclonedx/cdxgen@12.9.3 -t bun --required-only` in a temporary folder holding only
+`package.json` and `bun.lock`, with `FETCH_LICENSE=true`. **Why**: the folder keeps `composer.lock`,
+`vendor` and `node_modules` out, and `--required-only` leaves development packages out. **Rejected**: Trivy
+v0.77.0, which wrote no licence for the 63 packages of the first run (FR-004); `bun pm sbom` (its pull
+request was closed unmerged); Syft. **To check on the pull request run**: licences are present, no
+development package appears and the `vite` alias parses. If one fails, Trivy on a production only
+install replaces cdxgen.
 
 **Decision**: `alpinejs`, `@alpinejs/anchor`, `@alpinejs/focus`, `@alpinejs/morph`, `@hotwired/turbo`,
 `@imacrayon/alpine-ajax`, `@laravel/passkeys`, `instant.page` and `tailwindcss` move to `dependencies`;

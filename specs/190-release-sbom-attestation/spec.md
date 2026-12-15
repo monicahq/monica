@@ -110,7 +110,7 @@ Jim cuts a release. Either every file of it is proven and inventoried, or the ru
 - “Release attestation” means a build origin statement over the release archive, as the Docker image
   build already produces for its images. Making GitHub releases immutable is a separate decision.
 - Two inventory files in CycloneDX JSON, not merged: PHP by the CycloneDX Composer plugin, as the example
-  does, and JavaScript by Trivy from `bun.lock`. The packages the browser receives (Alpine and its three
+  does, and JavaScript by cdxgen from `bun.lock`. The packages the browser receives (Alpine and its three
   plugins, Turbo, Alpine AJAX, Passkeys, instant.page, Tailwind CSS) move from development to production
   dependencies in `package.json`, so the JavaScript inventory lists them and leaves the build tools out.
 - The Docker workflow and the `monicahq/docker` repository are out of scope.

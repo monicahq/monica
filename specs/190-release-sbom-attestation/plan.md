@@ -6,7 +6,7 @@
 
 The `package` job of `release.yml` becomes a reusable workflow, `package.yml`, that builds the
 archive and writes two CycloneDX inventories of the application archive: PHP with the CycloneDX
-Composer plugin, JavaScript with Trivy. `release.yml` then attests the build origin of the archive and
+Composer plugin, JavaScript with cdxgen. `release.yml` then attests the build origin of the archive and
 binds each inventory to the application archive in one job, and verifies, signs and uploads in another.
 `static.yml` calls the same build for every pull request, so the inventory tools run before a release
 does. Decisions in [research.md](research.md), checks in [quickstart.md](quickstart.md).
@@ -14,7 +14,7 @@ does. Decisions in [research.md](research.md), checks in [quickstart.md](quickst
 | | |
 | --- | --- |
 | Language | GitHub Actions YAML, Bash |
-| Dependencies | `actions/attest` v4.2.2 (already pinned in `docker.yml`); `aquasecurity/setup-trivy` v0.3.1 with Trivy v0.77.0; `cyclonedx/cyclonedx-php-composer` 7.0.0, installed for the run only; `gh` on the runner |
+| Dependencies | `actions/attest` v4.2.2 (already pinned in `docker.yml`); `@cyclonedx/cdxgen` 12.9.3, run with `npx`; `cyclonedx/cyclonedx-php-composer` 7.0.0, installed for the run only; `gh` on the runner |
 | Storage | None. Statements in GitHub's attestation store, inventories on the release |
 | Testing | No PHPUnit applies. The build runs on every pull request; the proofs are checked by the release run itself, then by hand ([quickstart.md](quickstart.md)) |
 | Constraints | Every action pinned by commit, the two tools by exact version; SC-006, two minutes more at most |
