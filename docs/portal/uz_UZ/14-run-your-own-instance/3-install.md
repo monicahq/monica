@@ -4,7 +4,7 @@ title: Monica’ni oʻrnatish
 description: Monica nusxasini nashr etilgan tasvirdan Docker Compose bilan yoki oʻzingiz boshqaradigan serverda manba kodidan oʻrnating, soʻng birinchi hisobni yarating.
 slug: monicani-ornatish
 section: oz-monica-nusxangizni-ishga-tushiring
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Monica’ni oʻrnatish
@@ -399,3 +399,29 @@ Bu standart qiymatlar Monica’ni oʻzingiz oʻrnatganingizda qoʻllanadi. Hosti
 - @doc(admin.first-administrator) administrator maydonini ochish uchun.
 - @doc(hosting.configuration) har bir sozlama va uning standart qiymati uchun.
 - @doc(admin.flags) hali yaratilayotgan imkoniyatlarni yoqish uchun.
+
+## Nashr arxivini tekshirish
+
+GitHub’dagi har bir nashrda bitta arxiv va ikkita roʻyxat bor. `monica-v1.2.3.tar.bz2` ilovaning oʻzi. `monica-v1.2.3.php.cdx.json` va `monica-v1.2.3.js.cdx.json` ilovaga kirgan PHP paketlari va JavaScript paketlarini versiyalari va litsenziyalari bilan sanab beradi. Ikkala roʻyxat ham xavfsizlik vositalari oʻqiy oladigan CycloneDX formatida.
+
+Arxiv GitHub imzolagan bayonot bilan tasdiqlanadi. Bayonotda faylni qaysi repozitoriy va qaysi workflow yaratgani aytilgan, shuning uchun haqiqiy nashrni kimdir oʻzgartirgan nusxadan ajratib olasiz. Har bir roʻyxat ilova arxiviga oid imzolangan bayonot ichida keladi. Tekshirishni [GitHub CLI](https://cli.github.com) bilan bajarasiz. `v1.2.3` oʻrniga yuklab olgan nashringizni yozing.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Har bir buyruq fayl tekshirilganini chiqaradi, tekshirilmasa xato bilan tugaydi. Xato fayl nashr yaratgan fayl emasligini bildiradi, shuning uchun uni oʻrnatmang.
+
+Roʻyxat nashr yaratgan roʻyxat ekanini tekshirish uchun uni ilova arxiviga oid bayonotlar bilan solishtiring. Fayl ulardan biriga mos kelsa, buyruq `true` chiqaradi. JavaScript roʻyxati uchun buni `.js.cdx.json` fayli bilan takrorlang.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Bayonotlar ommaviy repozitoriyda yaratilgan nashrlar uchun mavjud. Boshqa joyda, masalan oʻzingizning fork’ingizda, yaratilgan nashrda fayllar bayonotlarsiz keladi.
+:::

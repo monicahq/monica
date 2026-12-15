@@ -4,7 +4,7 @@ title: Monica 설치하기
 description: 공개된 이미지를 사용하는 Docker Compose 또는 직접 관리하는 서버에서 소스로 Monica 인스턴스를 설치하고, 첫 번째 계정을 만드세요.
 slug: monica-seolchihagi
 section: jikjeop-inseuteonseu-unyeonghagi
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Monica 설치하기
@@ -399,3 +399,29 @@ Monica를 직접 설치하면 다음 기본값이 적용됩니다. 호스팅 제
 - 관리자 공간을 열려면 @doc(admin.first-administrator)을 보세요.
 - 모든 설정과 기본값은 @doc(hosting.configuration)에 있습니다.
 - 아직 만드는 중인 기능을 켜려면 @doc(admin.flags)를 보세요.
+
+## 릴리스 아카이브 확인
+
+GitHub의 모든 릴리스에는 아카이브 하나와 인벤토리 두 개가 들어 있습니다. `monica-v1.2.3.tar.bz2`가 애플리케이션입니다. `monica-v1.2.3.php.cdx.json`과 `monica-v1.2.3.js.cdx.json`은 애플리케이션에 들어간 PHP 패키지와 JavaScript 패키지를 버전 및 라이선스와 함께 나열합니다. 두 인벤토리 모두 보안 도구가 읽을 수 있는 CycloneDX 형식입니다.
+
+아카이브에는 GitHub가 서명한 증명이 붙어 있습니다. 어떤 저장소의 어떤 워크플로가 파일을 빌드했는지 알려 주므로, 진짜 릴리스와 누군가 변조한 사본을 구별할 수 있습니다. 각 인벤토리는 애플리케이션 아카이브에 대한 서명된 증명 안에 들어 있습니다. [GitHub CLI](https://cli.github.com)로 확인합니다. `v1.2.3`을 내려받은 릴리스로 바꾸세요.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+각 명령은 파일이 검증되었다고 출력하고, 검증되지 않으면 실패합니다. 실패는 그 파일이 릴리스가 빌드한 파일이 아니라는 뜻이므로 설치하지 마세요.
+
+인벤토리가 릴리스가 빌드한 것인지 확인하려면 애플리케이션 아카이브에 대한 증명과 비교합니다. 파일이 그중 하나와 일치하면 명령이 `true`를 출력합니다. JavaScript 인벤토리는 `.js.cdx.json` 파일로 같은 명령을 반복하세요.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+증명은 공개 저장소에서 빌드한 릴리스에만 있습니다. 직접 만든 포크처럼 다른 곳에서 빌드한 릴리스에는 파일만 들어 있고 증명은 없습니다.
+:::

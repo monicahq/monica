@@ -4,7 +4,7 @@ title: Installa Monica
 description: Installa un’istanza di Monica con Docker Compose dall’immagine pubblicata, oppure dai sorgenti su un server che gestisci, poi crea il primo account.
 slug: installa-monica
 section: gestisci-la-tua-istanza
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Installa Monica
@@ -399,3 +399,29 @@ Questi valori predefiniti si applicano quando installi Monica da te. Il tuo prov
 - @doc(admin.first-administrator) per aprire lo spazio di amministrazione.
 - @doc(hosting.configuration) per ogni impostazione e il suo valore predefinito.
 - @doc(admin.flags) per attivare le funzionalità ancora in costruzione.
+
+## Verifica un archivio di rilascio
+
+Ogni rilascio su GitHub contiene un archivio e due inventari. `monica-v1.2.3.tar.bz2` è l’applicazione. `monica-v1.2.3.php.cdx.json` e `monica-v1.2.3.js.cdx.json` elencano i pacchetti PHP e i pacchetti JavaScript inclusi nell’applicazione, con le loro versioni e le loro licenze. Entrambi gli inventari sono nel formato CycloneDX, che gli strumenti di sicurezza sanno leggere.
+
+L’archivio è coperto da una dichiarazione firmata da GitHub. Indica quale repository e quale workflow hanno prodotto il file, così puoi distinguere un rilascio autentico da una copia alterata. Ogni inventario è contenuto in una dichiarazione firmata che riguarda l’archivio dell’applicazione. Lo verifichi con la [GitHub CLI](https://cli.github.com). Sostituisci `v1.2.3` con il rilascio che hai scaricato.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Ogni comando stampa che il file è verificato e fallisce in caso contrario. Un errore significa che il file non è quello prodotto dal rilascio: non installarlo.
+
+Per verificare che un inventario sia quello prodotto dal rilascio, confrontalo con le dichiarazioni che riguardano l’archivio dell’applicazione. Il comando stampa `true` quando il file corrisponde a una di esse. Ripetilo con il file `.js.cdx.json` per l’inventario JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Le dichiarazioni esistono per i rilasci prodotti nel repository pubblico. Un rilascio prodotto altrove, ad esempio nel tuo fork, contiene i file senza di esse.
+:::

@@ -4,7 +4,7 @@ title: Cài đặt Monica
 description: Cài đặt một phiên bản Monica bằng Docker Compose từ image đã phát hành, hoặc từ mã nguồn trên một máy chủ do bạn quản lý, rồi tạo tài khoản đầu tiên.
 slug: cai-dat-monica
 section: tu-chay-phien-ban-rieng
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Cài đặt Monica
@@ -399,3 +399,29 @@ Các mặc định này áp dụng khi bạn tự cài Monica. Nhà cung cấp d
 - @doc(admin.first-administrator) để mở khu quản trị.
 - @doc(hosting.configuration) cho mọi thiết lập và giá trị mặc định của chúng.
 - @doc(admin.flags) để bật những tính năng còn đang được xây dựng.
+
+## Kiểm tra tệp nén của một bản phát hành
+
+Mỗi bản phát hành trên GitHub đều có một tệp nén và hai bản kê. `monica-v1.2.3.tar.bz2` là ứng dụng. `monica-v1.2.3.php.cdx.json` và `monica-v1.2.3.js.cdx.json` liệt kê các gói PHP và các gói JavaScript đã đi vào ứng dụng, cùng phiên bản và giấy phép của chúng. Cả hai bản kê đều ở định dạng CycloneDX, mà các công cụ bảo mật có thể đọc được.
+
+Tệp nén được bảo chứng bằng một bản xác nhận do GitHub ký. Bản xác nhận cho biết kho mã nào và workflow nào đã tạo ra tệp, nên bạn phân biệt được bản phát hành thật với một bản sao bị ai đó sửa. Mỗi bản kê nằm trong một bản xác nhận đã ký về tệp nén của ứng dụng. Bạn kiểm tra bằng [GitHub CLI](https://cli.github.com). Hãy thay `v1.2.3` bằng bản phát hành bạn đã tải về.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Mỗi lệnh in ra rằng tệp đã được xác minh, và báo lỗi khi tệp không đạt. Lỗi nghĩa là tệp không phải tệp mà bản phát hành đã tạo ra, vì vậy đừng cài đặt nó.
+
+Để kiểm tra một bản kê có đúng là bản kê mà bản phát hành đã tạo ra, hãy so sánh nó với các bản xác nhận về tệp nén của ứng dụng. Lệnh in ra `true` khi tệp khớp với một trong số đó. Lặp lại với tệp `.js.cdx.json` để kiểm tra bản kê JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Các bản xác nhận chỉ có cho những bản phát hành được tạo trong kho mã công khai. Một bản phát hành được tạo ở nơi khác, chẳng hạn trong fork của chính bạn, vẫn có các tệp nhưng không có bản xác nhận.
+:::

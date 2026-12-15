@@ -4,7 +4,7 @@ title: I-install ang Monica
 description: Mag-install ng instance ng Monica gamit ang Docker Compose mula sa nailabas na image, o mula sa mga source sa server na ikaw ang namamahala, saka gawin ang unang account.
 slug: i-install-ang-monica
 section: patakbuhin-ang-sarili-mong-instance
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # I-install ang Monica
@@ -399,3 +399,29 @@ Nalalapat ang mga default na ito kapag ikaw mismo ang nag-i-install ng Monica. M
 - @doc(admin.first-administrator) para buksan ang espasyo ng admin.
 - @doc(hosting.configuration) para sa bawat setting at default nito.
 - @doc(admin.flags) para i-on ang mga kakayahang ginagawa pa.
+
+## Suriin ang archive ng release
+
+Bawat release sa GitHub ay may isang archive at dalawang imbentaryo. Ang `monica-v1.2.3.tar.bz2` ang application. Inililista ng `monica-v1.2.3.php.cdx.json` at `monica-v1.2.3.js.cdx.json` ang mga PHP package at JavaScript package na isinama sa application, kasama ang mga bersyon at lisensya ng mga ito. Parehong nasa format na CycloneDX ang dalawang imbentaryo, na nababasa ng mga security tool.
+
+May lagdang pahayag mula sa GitHub na sumusuporta sa archive. Sinasabi nito kung aling repository at aling workflow ang bumuo sa file, kaya makikilala mo ang tunay na release mula sa kopyang binago ng iba. Ang bawat imbentaryo ay nakalakip sa isang lagdang pahayag tungkol sa archive ng application. Sinusuri mo ito gamit ang [GitHub CLI](https://cli.github.com). Palitan ang `v1.2.3` ng release na dinownload mo.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Iniuulat ng bawat command na na-verify ang file, at pumapalya ito kapag hindi. Ang pagpalya ay nangangahulugang hindi ang file ang binuo ng release, kaya huwag mo itong i-install.
+
+Para suriin na ang isang imbentaryo ang binuo ng release, ihambing ito sa mga pahayag tungkol sa archive ng application. Ipinapakita ng command ang `true` kapag tumugma ang file sa isa sa mga ito. Ulitin ito gamit ang file na `.js.cdx.json` para sa imbentaryo ng JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Umiiral ang mga pahayag para sa mga release na binuo sa pampublikong repository. Ang release na binuo sa ibang lugar, gaya ng sa sarili mong fork, ay may kasamang mga file na walang ganitong pahayag.
+:::

@@ -4,7 +4,7 @@ title: Instal·la Monica
 description: Instal·la una instància de Monica amb Docker Compose a partir de la imatge publicada, o des de les fonts en un servidor que gestiones, i després crea el primer compte.
 slug: installa-monica
 section: executa-la-teva-propia-instancia
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Instal·la Monica
@@ -399,3 +399,29 @@ Aquests valors per defecte s’apliquen quan instal·les Monica pel teu compte. 
 - @doc(admin.first-administrator) per obrir l’espai d’administració.
 - @doc(hosting.configuration) per a tots els paràmetres i el seu valor per defecte.
 - @doc(admin.flags) per activar les funcionalitats que encara s’estan construint.
+
+## Comprova un arxiu de versió
+
+Cada versió a GitHub porta un arxiu i dos inventaris. `monica-v1.2.3.tar.bz2` és l’aplicació. `monica-v1.2.3.php.cdx.json` i `monica-v1.2.3.js.cdx.json` llisten els paquets PHP i els paquets JavaScript que han entrat a l’aplicació, amb les seves versions i llicències. Tots dos inventaris tenen el format CycloneDX, que les eines de seguretat poden llegir.
+
+L’arxiu està avalat per una declaració signada per GitHub. Diu quin repositori i quin workflow han construït el fitxer, de manera que pots distingir una versió genuïna d’una còpia alterada. Cada inventari va dins d’una declaració signada sobre l’arxiu de l’aplicació. Ho comproves amb la [GitHub CLI](https://cli.github.com). Substitueix `v1.2.3` per la versió que has baixat.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Cada ordre imprimeix que el fitxer està verificat, i falla si no ho està. Un error vol dir que el fitxer no és el que va construir la versió, així que no l’instal·lis.
+
+Per comprovar que un inventari és el que va construir la versió, compara’l amb les declaracions sobre l’arxiu de l’aplicació. L’ordre imprimeix `true` quan el fitxer coincideix amb una d’elles. Repeteix-la amb el fitxer `.js.cdx.json` per a l’inventari de JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Les declaracions existeixen per a les versions construïdes al repositori públic. Una versió construïda en un altre lloc, com al teu propi fork, porta els fitxers sense elles.
+:::
