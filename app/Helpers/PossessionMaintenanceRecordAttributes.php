@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Helpers;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
@@ -23,7 +22,7 @@ use Illuminate\Validation\ValidationException;
 class PossessionMaintenanceRecordAttributes
 {
     /**
-     * @return array{type: PossessionMaintenanceTypeEnum, title: string, performed_by: ?string, performed_on: CarbonImmutable, cost: ?string, currency: ?CurrencyEnum, next_due_on: ?CarbonImmutable, description: ?string}
+     * @return array{type: PossessionMaintenanceTypeEnum, title: string, performed_by: ?string, performed_on: CarbonImmutable, cost: ?string, currency: ?string, next_due_on: ?CarbonImmutable, description: ?string}
      */
     public static function from(
         PossessionMaintenanceTypeEnum $type,
@@ -32,7 +31,7 @@ class PossessionMaintenanceRecordAttributes
         CarbonImmutable $today,
         ?string $performedBy,
         ?string $cost,
-        ?CurrencyEnum $currency,
+        ?string $currency,
         ?CarbonImmutable $nextDueOn,
         ?string $description,
     ): array {

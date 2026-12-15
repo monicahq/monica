@@ -12,7 +12,6 @@ namespace App\Http\Controllers\App\Vaults;
 use App\Actions\AttachPossessionValuationDocument;
 use App\Actions\CreatePossessionValuation;
 use App\Actions\DestroyPossessionValuation;
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionValuationConfidenceEnum;
 use App\Enums\PossessionValuationTypeEnum;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -47,7 +46,7 @@ class PossessionValuationController extends Controller
             'valued_on' => ['required', 'date'],
             'confidence' => ['required', Rule::enum(PossessionValuationConfidenceEnum::class)],
             'amount' => ['required', 'numeric', 'min:0'],
-            'currency' => ['required', Rule::enum(CurrencyEnum::class)],
+            'currency' => ['required', 'string', 'size:3'],
             'valuer' => ['nullable', 'string', 'max:255'],
             'method' => ['nullable', 'string', 'max:255'],
             'reference_number' => ['nullable', 'string', 'max:255'],
@@ -62,7 +61,7 @@ class PossessionValuationController extends Controller
             type: PossessionValuationTypeEnum::from($validated['type']),
             valuedOn: CarbonImmutable::parse($validated['valued_on']),
             amount: (string) $validated['amount'],
-            currency: CurrencyEnum::from($validated['currency']),
+            currency: $validated['currency'],
             confidence: PossessionValuationConfidenceEnum::from($validated['confidence']),
             valuer: $validated['valuer'] ?? null,
             method: $validated['method'] ?? null,

@@ -28,7 +28,7 @@ use Illuminate\Support\Collection;
  * most, and a thousand is still a single query and a sort.
  *
  * Who can be listed is the same rule `ContactPolicy::keepInTouch()` answers for one contact: not the
- * user's own contact, nobody archived, partial or in the trash. It is written as a query here because
+ * user's own contact, nobody archived, partial, deceased or in the trash. It is written as a query here because
  * a policy answers one record at a time.
  */
 class KeepInTouchList
@@ -61,7 +61,8 @@ class KeepInTouchList
                     ->when($vault !== null, fn (Builder $query): Builder => $query->where('vault_id', $vault?->id))
                     ->where('is_me', false)
                     ->where('is_archived', false)
-                    ->where('is_partial', false);
+                    ->where('is_partial', false)
+                    ->where('is_deceased', false);
             });
     }
 

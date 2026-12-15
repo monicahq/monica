@@ -36,6 +36,11 @@ class RelationshipResource extends JsonResource
                     'name' => $this->contactA->name,
                     'is_partial' => $this->contactA->is_partial,
                     'role' => $this->relationshipType->role_a,
+                    'avatar_colour' => $this->contactA->avatar_colour,
+                    'avatar' => $this->contactA->avatar === null ? null : [
+                        'id' => $this->contactA->avatar->uuid,
+                        'url' => route('files.show', ['vault' => $this->vault, 'file' => $this->contactA->avatar]),
+                    ],
                 ],
                 'contact_b' => [
                     'id' => $this->contactB->uuid,
@@ -43,6 +48,11 @@ class RelationshipResource extends JsonResource
                     'name' => $this->contactB->name,
                     'is_partial' => $this->contactB->is_partial,
                     'role' => $this->relationshipType->role_b,
+                    'avatar_colour' => $this->contactB->avatar_colour,
+                    'avatar' => $this->contactB->avatar === null ? null : [
+                        'id' => $this->contactB->avatar->uuid,
+                        'url' => route('files.show', ['vault' => $this->vault, 'file' => $this->contactB->avatar]),
+                    ],
                 ],
                 'status' => $this->status->value,
                 'started_on' => $this->started_on?->format('Y-m-d'),

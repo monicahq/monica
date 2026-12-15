@@ -10,11 +10,13 @@ declare(strict_types=1);
 namespace Tests;
 
 use App\Actions\AddSectionToStructureVersion;
+use App\Actions\CreateDefaultValueLists;
 use App\Actions\CreateStructureVersionDraft;
 use App\Actions\PublishStructureVersion;
 use App\Actions\ReplaceLifeEventTypeFields;
 use App\Enums\FieldTypeEnum;
 use App\Enums\SsoProviderEnum;
+use App\Enums\ValueListEnum;
 use App\Enums\VersionStatusEnum;
 use App\Helpers\Measurement;
 use App\Models\Account;
@@ -78,9 +80,10 @@ abstract class TestCase extends BaseTestCase
             Feature::define($flag, true);
         }
 
-        // Support and What's new ship switched off. The suite exercises them switched on; a test of each switch turns it off.
+        // Support, What's new and testimonials ship switched off. The suite exercises them switched on; a test of each switch turns it off.
         config(['monica.support_enabled' => true]);
         config(['monica.changelog_enabled' => true]);
+        config(['monica.testimonials_enabled' => true]);
 
         // Measurements are collected rather than sent. The address only lets them through the helper's own check.
         Measurement::fake();
@@ -482,6 +485,15 @@ abstract class TestCase extends BaseTestCase
         $user->save();
 
         return $user;
+    }
+
+    /**
+     * Give the account the Currencies list a new account starts with, since an amount is only taken in
+     * a currency the account offers.
+     */
+    protected function offerSuppliedCurrencies(User $user): void
+    {
+        new CreateDefaultValueLists(user: $user, lists: [ValueListEnum::Currencies])->execute();
     }
 
     /**

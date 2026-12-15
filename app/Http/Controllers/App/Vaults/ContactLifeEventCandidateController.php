@@ -35,7 +35,7 @@ class ContactLifeEventCandidateController extends Controller
                 ->orderBy('sort_key')
                 ->limit(self::LIMIT)
                 ->get()
-                ->map(fn (Contact $candidate): array => ['id' => $candidate->id, 'name' => $candidate->name])
+                ->map(fn (Contact $candidate): array => ['id' => $candidate->id, 'name' => $candidate->name, 'isDeceased' => $candidate->is_deceased])
                 ->all(),
         ]);
     }

@@ -86,6 +86,8 @@ $contact = [
         'is_archived' => false,
         'is_partial' => false,
         'is_me' => false,
+        'is_deceased' => false,
+        'deceased_on' => null,
         'age' => 36,
         'next_birthday_on' => '2026-03-14',
         'structure_version_id' => 4,
@@ -94,6 +96,7 @@ $contact = [
         'last_life_event_at' => null,
         'created_at' => 1756252800,
         'last_interaction_at' => null,
+        'last_seen' => null,
         'last_consulted_at' => 1756339200,
         'updated_at' => 1756339200,
     ],
@@ -126,6 +129,8 @@ $otherContact = [
         'is_archived' => false,
         'is_partial' => false,
         'is_me' => false,
+        'is_deceased' => false,
+        'deceased_on' => null,
         'age' => null,
         'next_birthday_on' => null,
         'structure_version_id' => 4,
@@ -134,6 +139,7 @@ $otherContact = [
         'last_life_event_at' => 1756166400,
         'created_at' => 1756080000,
         'last_interaction_at' => 1756166400,
+        'last_seen' => null,
         'last_consulted_at' => null,
         'updated_at' => 1756080000,
     ],
@@ -157,6 +163,14 @@ $contactParam = [
     'description' => 'The contact, named either by the readable name it reports as slug or by its id. Both answer. A readable name is rebuilt whenever the record is renamed, and the previous one stops answering, so a client that stores a reference stores the id. A name a record has released is never given to another. The contact has to be in the vault the path names: a contact of yours addressed through the wrong vault answers 404, the same as one that never existed. A contact absorbed by a merge answers 404 here, and the merge endpoints say what became of them.',
 ];
 
+$deceasedContact = [...$contact, 'attributes' => [...$contact['attributes'], 'is_deceased' => true, 'deceased_on' => ['day' => 4, 'month' => 3, 'year' => 2024], 'age' => 33, 'next_birthday_on' => null]];
+
+$deathParams = [
+    ['name' => 'day', 'type' => 'integer', 'required' => false, 'description' => 'The day of death, 1 to 31, or null when unknown. A day needs a month.', 'example' => 4],
+    ['name' => 'month', 'type' => 'integer', 'required' => false, 'description' => 'The month of death, 1 to 12, or null when unknown. A month needs a year.', 'example' => 3],
+    ['name' => 'year', 'type' => 'integer', 'required' => false, 'description' => 'The year of death, four digits, or null when unknown. Leaving all three out records a death whose date is unknown.', 'example' => 2024],
+];
+
 $identifier = [$vaultParam, $contactParam];
 
 $listParams = [
@@ -174,6 +188,13 @@ $listParams = [
         'required' => false,
         'description' => 'A search term, up to 255 characters. It is matched against the whole name, ignoring what the language of the account calls a minor difference, so elodie finds Élodie in French. It is also matched against the nickname as it was typed, ignoring case.',
         'example' => 'Dwight',
+    ],
+    [
+        'name' => 'deceased',
+        'type' => 'string',
+        'required' => false,
+        'description' => 'living leaves the deceased contacts out, deceased keeps only them. Everybody when left out. Any other value answers 422.',
+        'example' => 'living',
     ],
     [
         'name' => 'sort',
@@ -212,6 +233,12 @@ $listParams = [
         'type' => 'integer',
         'required' => false,
         'description' => 'Narrow the list to the people holding any of these categories, by the ids the list of categories below gives. It narrows together with the filter. An id that is not one of your contact categories answers 422.',
+    ],
+    [
+        'name' => 'groups[]',
+        'type' => 'uuid',
+        'required' => false,
+        'description' => 'Narrow the list to the people who are current members of any of these groups of the vault, by the ids the list of groups gives. Somebody who left a group is not one of its members. It narrows together with every other filter. An id that is not a group of this vault answers 422.',
     ],
 ];
 
@@ -256,8 +283,10 @@ $contactAttributes = [
     ['name' => 'is_archived', 'type' => 'boolean', 'description' => 'Whether the contact has been put away. An archived contact is left out of every list. Reading this is possible here; changing it is not, because no screen offers the gesture either.'],
     ['name' => 'is_partial', 'type' => 'boolean', 'description' => 'Whether the contact is somebody mentioned in a relationship and reduced to a first name. A partial contact is off every list until somebody fills them in, so it is listed by no filter at all.'],
     ['name' => 'is_me', 'type' => 'boolean', 'description' => 'Whether this contact represents you. Exactly one contact per vault is, it cannot be deleted, and nothing here hands the title to somebody else.'],
-    ['name' => 'age', 'type' => 'integer', 'description' => 'How old the contact is in whole years, on your current day in your time zone. Null when the birthday is not recorded, when its year or its month is unknown, or when its date lies in the future. Null too when the birthday field is sensitive and the key lacks the sensitive-fields ability. It is worked out on every read and never stored.'],
-    ['name' => 'next_birthday_on', 'type' => 'string', 'description' => 'The next birthday as a date written Y-m-d, on or after your current day in your time zone, so it is today\'s date on the birthday itself. A birthday on 29 February falls on 28 February in a year without one. Null when the birthday is not recorded, when its month is unknown, or when the birthday field is sensitive and the key lacks the sensitive-fields ability.'],
+    ['name' => 'is_deceased', 'type' => 'boolean', 'description' => 'Whether the contact is marked as deceased. Nothing about a deceased contact is deleted or archived: they stay in every list and search, and the deceased filter narrows a list to them or leaves them out.'],
+    ['name' => 'deceased_on', 'type' => 'object', 'description' => 'The date of death, as an object holding day, month and year, each an integer or null when unknown. Null for a living contact, and for a deceased contact whose date is entirely unknown.'],
+    ['name' => 'age', 'type' => 'integer', 'description' => 'How old the contact is in whole years, on your current day in your time zone, or for a deceased contact how old they were when they died. Age at death requires both years and uses the difference between them when it is unclear whether the birthday had passed. For a living contact, age is null when the birthday is absent, has no year or month, or is in the future. Null too when the birthday field is sensitive and the key lacks the sensitive-fields ability. It is worked out on every read and never stored.'],
+    ['name' => 'next_birthday_on', 'type' => 'string', 'description' => 'The next birthday as a date written Y-m-d, on or after your current day in your time zone, so it is today\'s date on the birthday itself. A birthday on 29 February falls on 28 February in a year without one. Null when the birthday is not recorded, when its month is unknown, when the contact is deceased, or when the birthday field is sensitive and the key lacks the sensitive-fields ability.'],
     ['name' => 'structure_version_id', 'type' => 'integer', 'description' => 'The published version of the template this contact renders from. It says what pages the contact has and what is written on them. Publishing a new version moves nobody: a contact stays on the version it points at until it is moved.'],
     ['name' => 'template_name', 'type' => 'string', 'description' => 'What that template is called, which is what the lists show beside a contact.'],
     ['name' => 'categories', 'type' => 'array', 'description' => 'The categories the contact holds, in the order of your list of contact categories. A category is a choice of that list held in any field of the template drawing on it. Empty when the contact holds none.'],
@@ -266,10 +295,23 @@ $contactAttributes = [
     ['name' => 'categories[].label', 'type' => 'string', 'description' => 'What the category is called, in the language of the request for a category the application supplied.'],
     ['name' => 'last_life_event_at', 'type' => 'timestamp', 'description' => 'When the contact last took part in a life event, as a count of seconds since 1970, or null when they never have. It says nothing about whether you were there.'],
     ['name' => 'last_interaction_at', 'type' => 'timestamp', 'description' => 'The Last in touch date: the day of the latest life event the contact took part in that has already happened and whose nature has updates_last_in_touch, as a count of seconds since 1970, or null when there is none. This is what Last in touch and Last spoke read.'],
+    ['name' => 'last_seen', 'type' => 'object', 'description' => 'When the person the key belongs to last met the contact in person, or null when no meeting is recorded or for their own contact. from and to are the first and last day the latest meeting may have been on, as year, month and day, and precision is day, month, year or decade, the smallest of them holding both. A meeting known only as a month gives that whole month. from, to and precision are null when the latest recorded meeting has no date. life_event is the id of that meeting. A change of a life event works it out again at once, and a day or a period ending is taken in the next morning.'],
     ['name' => 'last_consulted_at', 'type' => 'timestamp', 'description' => 'When the contact was last consulted on their own, as a count of seconds since 1970, or null when they never have been: their page opened in Monica, the contact read through this endpoint, or read by an assistant connected over MCP. Listing contacts does not change it.'],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the contact was written down, as a count of seconds since 1970 rather than a written date.'],
     ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When the contact last changed, as a count of seconds. Equal to created_at until it first changes.'],
 ];
+
+$deceasedContactAttributes = array_merge(...array_map(
+    fn (array $field): array => $field['name'] === 'deceased_on'
+        ? [
+            [...$field, 'description' => 'The date of death as its three parts. Null when the date is entirely unknown.'],
+            ['name' => 'deceased_on.day', 'type' => 'integer', 'description' => 'The day of the month, 1 to 31, or null when unknown.'],
+            ['name' => 'deceased_on.month', 'type' => 'integer', 'description' => 'The month, 1 to 12, or null when unknown.'],
+            ['name' => 'deceased_on.year', 'type' => 'integer', 'description' => 'The year, or null when unknown.'],
+        ]
+        : [$field],
+    $contactAttributes,
+));
 
 $freshContactAttributes = array_values(array_filter(
     array_map(
@@ -633,6 +675,36 @@ return [
     'description' => 'The people a vault holds, their names, their pictures and the template version each one is read through.',
     'sections' => [
         [
+            'id' => 'contacts-resolve',
+            'title' => 'Resolve a contact',
+            'label' => 'Resolve a contact',
+            'method' => 'POST',
+            'path' => '/vaults/{vault}/contacts/resolve',
+            'examplePath' => '/vaults/'.$vaultId.'/contacts/resolve',
+            'description' => 'Find contacts by exact email address or phone number in one vault.',
+            'body' => [
+                'Email matching trims surrounding whitespace and ignores case. Phone matching uses E.164. Supply a country code with a national phone number.',
+                'Secondary values are included. Deleted contacts and fields hidden from the credential are excluded.',
+                'The endpoint also accepts the same request at /api/vaults/{vault}/contacts/resolve.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => [$vaultParam],
+            'bodyParams' => [
+                ['name' => 'type', 'type' => 'string', 'required' => true, 'description' => 'email or phone.', 'example' => 'email'],
+                ['name' => 'value', 'type' => 'string', 'required' => true, 'description' => 'The identifier to resolve.', 'example' => 'thomas@example.com'],
+                ['name' => 'country', 'type' => 'string', 'required' => false, 'description' => 'Two-letter ISO country code for a national phone number.'],
+            ],
+            'returnFields' => [
+                ['name' => 'status', 'type' => 'string', 'description' => 'matched, ambiguous, or not_found.'],
+                ['name' => 'contacts', 'type' => 'array', 'description' => 'Distinct matching contacts.'],
+                ['name' => 'contacts[]', 'type' => 'object', 'description' => 'One matching contact.'],
+                ['name' => 'contacts[].id', 'type' => 'uuid', 'description' => 'Public contact ID.'],
+                ['name' => 'contacts[].name', 'type' => 'string', 'description' => 'Contact display name.'],
+            ],
+            'returns' => 'The resolution status and matching contact IDs and names.',
+            'response' => ['status' => 'matched', 'contacts' => [['id' => $contactId, 'name' => 'Thomas Martin']]],
+        ],
+        [
             'id' => 'contacts-index',
             'returnFields' => [
                 ...ApiDocsFields::page('contact', 'contact', 'contacts', $contactAttributes, webLink: $webLink),
@@ -681,6 +753,7 @@ return [
                 ['name' => 'data[].name', 'type' => 'string', 'description' => 'The name of the contact, written the way the people screen writes it. "Unnamed contact" when they have none.'],
                 ['name' => 'data[].is_partial', 'type' => 'boolean', 'description' => 'Whether the contact is partial: somebody mentioned in a relationship, without a record of their own.'],
                 ['name' => 'data[].is_archived', 'type' => 'boolean', 'description' => 'Whether the contact is archived. Always false unless archived contacts were asked for.'],
+                ['name' => 'data[].is_deceased', 'type' => 'boolean', 'description' => 'Whether the contact is marked as deceased.'],
                 ['name' => 'meta', 'type' => 'object', 'description' => 'Where you are in the collection.'],
                 ['name' => 'meta.page', 'type' => 'integer', 'description' => 'The page returned, starting at 1.'],
                 ['name' => 'meta.per_page', 'type' => 'integer', 'description' => 'How many contacts a page holds.'],
@@ -702,14 +775,15 @@ return [
             'queryParams' => [
                 ['name' => 'filter', 'type' => 'string', 'required' => false, 'description' => 'partial keeps only the partial contacts, full keeps only the others. Both when left out.', 'example' => 'partial'],
                 ['name' => 'archived', 'type' => 'string', 'required' => false, 'description' => 'included adds the archived contacts.', 'default' => 'excluded'],
+                ['name' => 'deceased', 'type' => 'string', 'required' => false, 'description' => 'living leaves the deceased contacts out, deceased keeps only them. Everybody when left out.'],
                 ['name' => 'page', 'type' => 'integer', 'required' => false, 'description' => 'The page to read, starting at 1.', 'default' => '1', 'example' => 2],
                 ['name' => 'per_page', 'type' => 'integer', 'required' => false, 'description' => 'How many contacts a page holds, five hundred at most.', 'default' => '100', 'example' => 10],
             ],
-            'returns' => 'A page of contact summaries, and how many there are in all. A filter or an archived value other than the ones above answers 422, naming the parameter. A vault belonging to somebody else answers 404.',
+            'returns' => 'A page of contact summaries, and how many there are in all. A filter, an archived or a deceased value other than the ones above answers 422, naming the parameter. A vault belonging to somebody else answers 404.',
             'response' => [
                 'data' => [
-                    ['id' => $contactId, 'name' => 'Pam Beesly', 'is_partial' => false, 'is_archived' => false],
-                    ['id' => $otherContactId, 'name' => 'Dwight Kurt Schrute', 'is_partial' => false, 'is_archived' => false],
+                    ['id' => $contactId, 'name' => 'Pam Beesly', 'is_partial' => false, 'is_archived' => false, 'is_deceased' => false],
+                    ['id' => $otherContactId, 'name' => 'Dwight Kurt Schrute', 'is_partial' => false, 'is_archived' => false, 'is_deceased' => false],
                 ],
                 'meta' => [
                     'page' => 1,
@@ -960,6 +1034,71 @@ return [
                 ['name' => 'partial', 'type' => 'boolean', 'required' => true, 'description' => 'True to make the contact partial, false to make them full.', 'example' => true],
             ],
             'returns' => 'The contact object as it now reads. A contact belonging to somebody else, or reached through the wrong vault, answers 404. Each of these answers 422 under partial, and leaves the contact as it was: the contact representing you, which stays a full contact; a contact already in the state you asked for; an archived contact; and, on the free plan, making a contact full when the account already holds every contact the plan allows.',
+            'response' => ['data' => $contact],
+        ],
+        [
+            'id' => 'contacts-deceased-create',
+            'returnFields' => ApiDocsFields::one('contact', 'contact', $deceasedContactAttributes, webLink: $webLink),
+            'title' => 'Mark a contact as deceased',
+            'label' => 'Mark as deceased',
+            'method' => 'POST',
+            'path' => '/vaults/{vault}/contacts/{contact}/deceased',
+            'examplePath' => '/vaults/'.$vaultId.'/contacts/'.$contactId.'/deceased',
+            'description' => 'Record that a contact has died, with what is known of the date, and decide in the same call what happens to their reminders.',
+            'body' => [
+                'Nothing about the contact is deleted or archived. Their information, relationships, life events and favourite mark all stay. Keep in touch is paused for them, its rhythm kept, and comes back if the status is removed.',
+                'Each active reminder about the contact is kept or suspended. The birthday reminder is suspended unless you keep it; every other reminder is kept unless you suspend it. Nothing is guessed from what a reminder says.',
+                'A life event recording the death can be written on the date of death, of a type you name or of a new type, and it does not move Last in touch. It needs at least the year. A reminder every year on the anniversary can be added, and needs the day and the month. Everything is applied together, or nothing is.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => $identifier,
+            'bodyParams' => [
+                ...$deathParams,
+                ['name' => 'reminders', 'type' => 'object', 'required' => false, 'description' => 'What happens to each active reminder, keyed by the id of the reminder, each keep or suspend. A reminder left out follows the default above.'],
+                ['name' => 'life_event', 'type' => 'object', 'required' => false, 'description' => 'Record the death as a life event: type, the id of an active life event type of your account, type_name, the name of a new type to create, or existing, the id of an existing life event involving the contact. Send one choice.'],
+                ['name' => 'remembrance', 'type' => 'boolean', 'required' => false, 'description' => 'True to add a reminder every year on the anniversary of the death.', 'example' => true],
+            ],
+            'returns' => 'The contact object as it now reads. A contact belonging to somebody else, or reached through the wrong vault, answers 404. Each of these answers 422 and changes nothing: the contact representing you, under deceased; a contact already marked as deceased, under deceased; a date in the future, before the birthday, or a day or a month without what it needs, under date; a life event or a remembrance reminder asked for without the parts of the date it needs. A reminder or a life event that does not belong to the contact, or a life event type outside the account, answers 404.',
+            'response' => ['data' => $deceasedContact],
+        ],
+        [
+            'id' => 'contacts-deceased-update',
+            'returnFields' => ApiDocsFields::one('contact', 'contact', $deceasedContactAttributes, webLink: $webLink),
+            'title' => 'Change the date of death',
+            'label' => 'Change the date of death',
+            'method' => 'PUT',
+            'path' => '/vaults/{vault}/contacts/{contact}/deceased',
+            'examplePath' => '/vaults/'.$vaultId.'/contacts/'.$contactId.'/deceased',
+            'description' => 'Change or clear what is known of the date of death of a contact marked as deceased.',
+            'body' => [
+                'A part left out keeps its value. Send null for a part to clear it. The reminder on the anniversary moves with the date, and is suspended when the day or the month is no longer known. A life event recording the death keeps its own date.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => $identifier,
+            'bodyParams' => $deathParams,
+            'returns' => 'The contact object as it now reads. A contact belonging to somebody else, or reached through the wrong vault, answers 404. A contact not marked as deceased answers 422 under deceased, and a date in the future, before the birthday, or a day or a month without what it needs answers 422 under date.',
+            'response' => ['data' => $deceasedContact],
+        ],
+        [
+            'id' => 'contacts-deceased-destroy',
+            'returnFields' => ApiDocsFields::one('contact', 'contact', $contactAttributes, webLink: $webLink),
+            'title' => 'Remove the deceased status',
+            'label' => 'Remove the deceased status',
+            'method' => 'DELETE',
+            'path' => '/vaults/{vault}/contacts/{contact}/deceased',
+            'examplePath' => '/vaults/'.$vaultId.'/contacts/'.$contactId.'/deceased',
+            'description' => 'Show a contact marked as deceased as living again.',
+            'body' => [
+                'The status and the date are cleared and Keep in touch comes back. The reminders suspended when the contact was marked as deceased are reactivated, all of them unless you name the ones to bring back. A reminder stopped for another reason stays stopped, and every life event stays.',
+                'The reminder on the anniversary of the death is suspended unless you ask to keep it.',
+            ],
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'pathParams' => $identifier,
+            'bodyParams' => [
+                ['name' => 'restore', 'type' => 'array', 'required' => false, 'description' => 'The ids of the reminders to reactivate, among those suspended when the contact was marked as deceased. An empty list reactivates none. Left out, every one of them is reactivated.'],
+                ['name' => 'suspend_remembrance', 'type' => 'boolean', 'required' => false, 'description' => 'False to keep the reminder on the anniversary of the death.', 'default' => 'true', 'example' => true],
+            ],
+            'returns' => 'The contact object as it now reads. A contact belonging to somebody else, or reached through the wrong vault, answers 404, and so does a reminder to restore that the death did not suspend. A contact not marked as deceased answers 422 under deceased.',
             'response' => ['data' => $contact],
         ],
         [

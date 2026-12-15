@@ -83,9 +83,10 @@ class KeepInTouchBoardTest extends TestCase
     }
 
     #[Test]
-    public function it_leaves_out_the_user_archived_partial_trashed_and_other_vaults(): void
+    public function it_leaves_out_the_user_archived_partial_deceased_trashed_and_other_vaults(): void
     {
         $this->person(firstName: 'Michael', attributes: ['is_me' => true]);
+        $this->person(firstName: 'David', attributes: ['is_deceased' => true]);
         $this->person(firstName: 'Toby', attributes: ['is_archived' => true]);
         $this->person(firstName: 'Roy', attributes: ['is_partial' => true]);
         $this->person(firstName: 'Jan')->delete();

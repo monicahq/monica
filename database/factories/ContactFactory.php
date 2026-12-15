@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Database\Factories;
 
 use App\Enums\ContactNameKindEnum;
+use App\Enums\DatePrecisionEnum;
 use App\Models\Contact;
 use App\Models\ContactNameRepresentation;
 use App\Models\StructureVersion;
@@ -104,6 +105,15 @@ class ContactFactory extends Factory
     {
         return $this->state(fn (array $attributes): array => [
             'is_archived' => true,
+        ]);
+    }
+
+    public function deceased(?string $on = null): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'is_deceased' => true,
+            'deceased_on' => $on,
+            'deceased_date_precision' => $on === null ? null : DatePrecisionEnum::Day,
         ]);
     }
 

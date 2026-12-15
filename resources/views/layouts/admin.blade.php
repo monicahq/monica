@@ -11,6 +11,8 @@
   $supportToHandle = \App\Helpers\SupportAvailability::isEnabled() ? $navigation->supportToHandleCount() : 0;
   $changelogToReview = \App\Helpers\ChangelogAvailability::isEnabled() ? $navigation->changelogToReviewCount() : 0;
   $newAgentFeedback = $navigation->newAgentFeedbackCount();
+  $testimonialsWaiting = $navigation->testimonialsWaitingCount();
+  $showsTestimonials = \App\Helpers\TestimonialAvailability::isEnabled() || \App\Models\Testimonial::query()->exists();
 
   $groups = [
     [
@@ -19,6 +21,7 @@
     [
       ['label' => __('Marketplace review'), 'route' => 'admin.moderation.index', 'section' => 'admin.moderation.*', 'icon' => 'tasks'],
       ...(\App\Helpers\SupportAvailability::isEnabled() ? [['label' => __('Support requests'), 'route' => 'admin.support.index', 'section' => 'admin.support.*', 'icon' => 'mail', 'count' => $supportToHandle, 'countLabel' => trans_choice(':count request to handle|:count requests to handle', $supportToHandle)]] : []),
+      ...($showsTestimonials ? [['label' => __('Testimonials'), 'route' => 'admin.testimonials.index', 'section' => 'admin.testimonials.*', 'icon' => 'journal', 'count' => $testimonialsWaiting, 'countLabel' => trans_choice(':count testimonial to handle|:count testimonials to handle', $testimonialsWaiting)]] : []),
       ['label' => __('Agent reports'), 'route' => 'admin.agentFeedback.index', 'section' => 'admin.agentFeedback.*', 'icon' => 'bug', 'count' => $newAgentFeedback, 'countLabel' => trans_choice(':count new report|:count new reports', $newAgentFeedback)],
       ...(\App\Helpers\ChangelogAvailability::isEnabled() ? [['label' => __('Changelog feedback'), 'route' => 'admin.changelog.index', 'section' => 'admin.changelog.*', 'icon' => 'journal', 'count' => $changelogToReview, 'countLabel' => trans_choice(':count comment to review|:count comments to review', $changelogToReview)]] : []),
       ['label' => __('Waiting list'), 'route' => 'admin.previewList.index', 'section' => 'admin.previewList.*', 'icon' => 'clock'],
@@ -80,7 +83,7 @@
         <div class="flex h-16 items-center gap-3 px-4 sm:gap-4 sm:px-5">
           <x-menu-button
             tone="inverted"
-            :description="$supportToHandle + $changelogToReview + $newAgentFeedback > 0 ? __('Something is waiting in the admin sections') : null"
+            :description="$supportToHandle + $changelogToReview + $newAgentFeedback + $testimonialsWaiting > 0 ? __('Something is waiting in the admin sections') : null"
           />
 
           <div class="flex min-w-0 items-center gap-3">

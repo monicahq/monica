@@ -4,7 +4,7 @@ title: What the admin space is for
 description: Understand what an administrator can do in the admin space, what each area holds, what stays out of reach, and how every action is recorded.
 slug: admin-space
 section: run-your-own-instance
-last_updated: 2026-12-06
+last_updated: 2026-12-14
 ---
 
 # What the admin space is for
@@ -49,12 +49,13 @@ The other areas are grouped by what you do there.
 
 ## Areas that appear only when switched on
 
-Two areas are absent until the capability behind them is on. Both are off by default.
+Three areas are absent until the capability behind them is on. All three are off by default.
 
 - **Support requests** appears under **To handle** when people may write to the administrators from inside Monica. You read each request there and reply to it. It is switched on with `MONICA_SUPPORT_ENABLED`.
 - **Changelog feedback** appears when the instance shows What’s new. It holds the comments and votes people left there. It is switched on with `MONICA_CHANGELOG_ENABLED`, or from **Instance settings**.
+- **Testimonials** appears under **To handle** when people may share a testimonial, and stays as long as one exists. You read each one, approve or reject it, mark it as published once it is on the website, and confirm the removal of one its author took back. It is switched on with `TESTIMONIALS_ENABLED`, or from **Instance settings**.
 
-While one of them is off, its screens answer "not found", even to an administrator. @doc(hosting.configuration) lists both settings.
+While one of them is off, its screens answer "not found", even to an administrator, except the testimonials ones, which keep working so that what was written can still be decided and removed. @doc(hosting.configuration) lists the settings.
 
 ## What an administrator can never do
 

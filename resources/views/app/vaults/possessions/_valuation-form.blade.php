@@ -6,7 +6,7 @@
 {{-- @var \App\ViewModels\Vaults\PossessionValuationViewModel $viewModel --}}
 @php
   $value = fn (string $key, string $default = ''): string => (string) old($key, $default);
-  $currency = \App\Enums\CurrencyEnum::tryFrom((string) old('currency')) ?? $viewModel->preselectedCurrency();
+  $currency = old('currency') ?: $viewModel->preselectedCurrency();
   $type = $value('type', 'own_estimate');
   $confidence = $value('confidence', 'unknown');
 @endphp
@@ -23,7 +23,7 @@
       preview: @js($viewModel->preview()),
       amount: @js($value('amount')),
       date: @js($value('valued_on')),
-      currency: @js($currency?->value),
+      currency: @js($currency),
       formatted(figure) {
         try {
           return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: (this.currency || '').toUpperCase() }).format(figure)
@@ -71,7 +71,7 @@
 
       <div class="grid grid-cols-[repeat(auto-fit,minmax(12.5rem,1fr))] gap-4">
         <x-input type="number" min="0" step="0.01" id="val-amount" name="amount" :label="__('Amount')" required :value="$value('amount')" :error="$errors->get('amount')" x-model="amount" />
-        <x-currency-picker id="val-currency" name="currency" :label="__('Currency')" :value="$currency" :error="$errors->get('currency')" />
+        <x-currency-picker id="val-currency" name="currency" :label="__('Currency')" :options="$viewModel->currencies()" :value="$currency" :error="$errors->get('currency')" />
       </div>
 
       <p class="flex items-start gap-2 rounded-md border border-hairline bg-card px-3 py-2.5 text-sm text-pretty text-body" aria-live="polite">

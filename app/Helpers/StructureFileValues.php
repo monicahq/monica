@@ -197,6 +197,18 @@ class StructureFileValues
     }
 
     /** @param  array<string, mixed>  $node */
+    public static function nullableBoolean(array $node, string $key, string $path): ?bool
+    {
+        $value = $node[$key] ?? null;
+
+        if ($value !== null && ! is_bool($value)) {
+            self::refuse(__('The file holds something other than a yes or a no at :path.', ['path' => "{$path}.{$key}"]));
+        }
+
+        return $value;
+    }
+
+    /** @param  array<string, mixed>  $node */
     public static function locale(array $node, string $path): ?string
     {
         $locale = self::nullableString($node, 'locale', $path, 12);

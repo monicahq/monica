@@ -44,6 +44,7 @@
         "laravel/telescope": "^5.25",
         "laravel/tinker": "^3.0",
         "league/flysystem-aws-s3-v3": "^3.35",
+        "moneyphp/money": "^4.10",
         "monicahq/laravel-cloudflare": "^4.1",
         "monicahq/laravel-sabre": "^2.0",
         "php-http/discovery": "^1.20",

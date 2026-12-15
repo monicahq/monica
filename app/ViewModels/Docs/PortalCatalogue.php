@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\ViewModels\Docs;
 
 use App\Helpers\SupportAvailability;
+use App\Helpers\TestimonialAvailability;
 use Symfony\Component\Finder\Finder;
 
 class PortalCatalogue
@@ -32,6 +33,12 @@ class PortalCatalogue
         $directories = glob(self::directory().'/*', GLOB_ONLYDIR) ?: [];
 
         return array_map(basename(...), $directories);
+    }
+
+    /** The language of the user's guide: the one the reader uses when the guide is written in it, English otherwise. */
+    public static function localeForReader(): string
+    {
+        return in_array(app()->getLocale(), self::locales(), true) ? app()->getLocale() : 'en';
     }
 
     /** @return array{id: string, title: string, description: string, slug: string, section: string, last_updated: ?string, requires: ?string}|null */
@@ -101,6 +108,10 @@ class PortalCatalogue
             }
 
             if ($frontmatter['requires'] === 'support' && ! SupportAvailability::isEnabled()) {
+                continue;
+            }
+
+            if ($frontmatter['requires'] === 'testimonials' && ! TestimonialAvailability::isEnabled()) {
                 continue;
             }
 

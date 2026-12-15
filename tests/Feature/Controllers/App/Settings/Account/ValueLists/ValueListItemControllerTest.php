@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Settings\Account\ValueLists;
 
+use App\Enums\CurrencyEnum;
 use App\Enums\ValueListEnum;
 use App\Models\User;
 use App\Models\ValueList;
@@ -123,6 +124,45 @@ class ValueListItemControllerTest extends TestCase
         $this->actingAs($user)->get(route('settings.valueListItems.edit', $woman->id))
             ->assertOk()
             ->assertDontSee('id="value-'.$woman->id.'-country-code"', escape: false);
+    }
+
+    #[Test]
+    public function it_adds_a_currency_picked_from_the_list_and_refuses_a_typed_name_on_the_form(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+
+        $this->actingAs($user)->get(route('settings.valueLists.index'))
+            ->assertOk()
+            ->assertSee('id="list-'.$list->id.'-currency-code"', escape: false)
+            ->assertSee('Why pick a currency rather than type a name?');
+
+        $this->actingAs($user)->post(route('settings.valueListItems.create', $list->id), ['currency_code' => 'idr'])
+            ->assertRedirect(route('settings.valueLists.index'));
+
+        $this->assertDatabaseHas('value_list_items', ['value_list_id' => $list->id, 'label' => null, 'currency_code' => 'IDR']);
+
+        $this->actingAs($user)->post(route('settings.valueListItems.create', $list->id), ['label' => 'Schrute bucks'])
+            ->assertSessionHasErrors(['currency_code' => 'Pick a currency from the list.'], errorBag: "newValue{$list->id}");
+    }
+
+    #[Test]
+    public function it_keeps_the_written_name_of_a_currency_when_its_form_is_saved(): void
+    {
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+        $rupiah = ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => 'Rupiah', 'currency_code' => 'IDR']);
+        $dollar = ValueListItem::factory()->supplied(CurrencyEnum::UsDollar)->create(['account_id' => $user->account_id, 'value_list_id' => $list->id]);
+
+        $this->actingAs($user)->get(route('settings.valueListItems.edit', $rupiah->id))
+            ->assertOk()
+            ->assertSee('name="label" value="Rupiah"', escape: false);
+
+        $this->actingAs($user)->get(route('settings.valueListItems.edit', $dollar->id))
+            ->assertOk()
+            ->assertDontSee('name="label"', escape: false);
     }
 
     #[Test]

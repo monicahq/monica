@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionStatusEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\FeaturedPossessionOrder;
 use App\Helpers\PossessionDeclaredValue;
 use App\Helpers\PossessionFieldValues;
@@ -60,7 +60,7 @@ class UpdatePossession
         private readonly int $quantity = 1,
         private readonly bool $isFeatured = false,
         private readonly ?string $declaredValue = null,
-        private readonly ?CurrencyEnum $declaredValueCurrency = null,
+        private ?string $declaredValueCurrency = null,
         private readonly ?array $tagNames = null,
         private readonly ?array $values = null,
     ) {}
@@ -93,6 +93,13 @@ class UpdatePossession
         if ($this->location !== null && $this->location->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This location is in another account.');
         }
+
+        $this->declaredValueCurrency = CurrencyCodes::takeOffered(
+            accountId: $this->user->account_id,
+            code: $this->declaredValueCurrency,
+            kept: $this->possession->declared_value_currency,
+            field: 'declared_value_currency',
+        );
 
         if ($this->name === '') {
             throw ValidationException::withMessages(['name' => __('Write a name for this possession.')]);

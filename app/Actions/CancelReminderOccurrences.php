@@ -25,6 +25,7 @@ class CancelReminderOccurrences
         private readonly Reminder $reminder,
         private readonly ReminderOccurrenceCancelledReasonEnum $reason,
         private readonly bool $includePast,
+        private readonly bool $includeRestOfToday = false,
     ) {}
 
     public function execute(): int
@@ -33,7 +34,9 @@ class CancelReminderOccurrences
             ->where('reminder_id', $this->reminder->id)
             ->active();
 
-        if (! $this->includePast) {
+        if ($this->includeRestOfToday) {
+            $query->where('scheduled_for', '>=', now());
+        } elseif (! $this->includePast) {
             $query->where('local_date', '>=', CarbonImmutable::now($this->reminder->timezone)->addDay()->toDateString());
         }
 

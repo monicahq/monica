@@ -3,7 +3,7 @@
   SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
-{{-- @var array{name: string, markedName: \Illuminate\Support\HtmlString, url: ?string, avatarUrl: ?string, isLifeEvent: bool, vault: ?string, isArchived: bool, date: ?string, matchedLabel: ?string, matchedExcerpt: ?\Illuminate\Support\HtmlString} $row --}}
+{{-- @var array{name: string, markedName: \Illuminate\Support\HtmlString, url: ?string, avatarUrl: ?string, isLifeEvent: bool, vault: ?string, isArchived: bool, isDeceased: bool, date: ?string, matchedLabel: ?string, matchedExcerpt: ?\Illuminate\Support\HtmlString} $row --}}
 @php
   $tag = $row['url'] !== null ? 'a' : 'div';
 @endphp
@@ -39,6 +39,10 @@
 
       @if ($row['isArchived'])
         <x-badge>{{ __('Archived') }}</x-badge>
+      @endif
+
+      @if ($row['isDeceased'])
+        <x-badge>{{ __('Deceased') }}</x-badge>
       @endif
     </span>
 

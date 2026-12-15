@@ -79,6 +79,17 @@ class RegistrationPasskeyControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_an_email_address_without_a_domain_extension(): void
+    {
+        Queue::fake();
+
+        $this->post(route('auth.registerPasskey.create'), $this->payload(['email' => 'jim.halpert@dundermifflin']))
+            ->assertSessionHasErrors('email');
+
+        $this->assertDatabaseCount('users', 0);
+    }
+
+    #[Test]
     public function it_shows_the_step_that_asks_the_device_for_a_credential(): void
     {
         Queue::fake();

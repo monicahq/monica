@@ -7,7 +7,7 @@
 @php
   $form = $viewModel->form();
   $value = fn (string $key, string $default = ''): string => (string) old($key, $form['values'][$key] ?? $default);
-  $currency = \App\Enums\CurrencyEnum::tryFrom((string) old('currency')) ?? $form['currency'];
+  $currency = old('currency') ?: $form['currency'];
   $status = $value('status', 'active');
   $isListedIndividually = session()->hasOldInput() ? (bool) old('is_listed_individually') : $form['isListedIndividually'];
 @endphp
@@ -53,7 +53,7 @@
 
     <div class="grid grid-cols-[repeat(auto-fit,minmax(9.375rem,1fr))] gap-4">
       <x-input type="number" min="0" step="0.01" id="ins-value" name="insured_value" :label="__('Insured value')" required :value="$value('insured_value')" :error="$errors->get('insured_value')" />
-      <x-currency-picker id="ins-currency" name="currency" :label="__('Currency')" :value="$currency" :error="$errors->get('currency')" />
+      <x-currency-picker id="ins-currency" name="currency" :label="__('Currency')" :options="$form['currencies']" :value="$currency" :error="$errors->get('currency')" />
       <x-input type="number" min="0" step="0.01" id="ins-excess" name="excess" :label="__('Excess')" optional :value="$value('excess')" :error="$errors->get('excess')" />
     </div>
 

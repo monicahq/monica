@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Models\Possession;
 use App\Models\PossessionInsuranceRecord;
@@ -70,7 +69,7 @@ class PossessionInsuranceViewModelTest extends TestCase
     public function it_compares_nothing_when_the_value_is_in_another_currency(): void
     {
         [$user, $dundie] = $this->dundie();
-        PossessionInsuranceRecord::factory()->create(['possession_id' => $dundie->id, 'insured_value' => '100.00', 'currency' => CurrencyEnum::Euro]);
+        PossessionInsuranceRecord::factory()->create(['possession_id' => $dundie->id, 'insured_value' => '100.00', 'currency' => 'eur']);
 
         $viewModel = new PossessionInsuranceViewModel(user: $user, possession: $dundie);
 
@@ -120,7 +119,7 @@ class PossessionInsuranceViewModelTest extends TestCase
         $form = new PossessionInsuranceViewModel(user: $user, possession: $dundie)->form();
 
         $this->assertFalse($form['isEditing']);
-        $this->assertSame(CurrencyEnum::UsDollar, $form['currency']);
+        $this->assertSame('usd', $form['currency']);
         $this->assertSame('active', $form['values']['status']);
     }
 

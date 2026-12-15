@@ -150,6 +150,9 @@ enum UserActionEnum: string implements Translatable
     case SupportRequestOpened = 'support_request_opened';
     case SupportMessageAdded = 'support_message_added';
     case SupportRequestSolved = 'support_request_solved';
+    case TestimonialSubmitted = 'testimonial_submitted';
+    case TestimonialRevised = 'testimonial_revised';
+    case TestimonialWithdrawn = 'testimonial_withdrawn';
     case AgentFeedbackSubmitted = 'agent_feedback_submitted';
     case DefaultTemplateSeeded = 'default_template_seeded';
     case TemplateCreation = 'template_created';
@@ -195,6 +198,9 @@ enum UserActionEnum: string implements Translatable
     case ContactUnfavourited = 'contact_unfavourited';
     case ContactPromoted = 'contact_promoted';
     case ContactDemoted = 'contact_demoted';
+    case ContactMarkedAsDeceased = 'contact_marked_as_deceased';
+    case ContactDeathUpdate = 'contact_death_updated';
+    case ContactDeceasedStatusRemoval = 'contact_deceased_status_removed';
     case ContactDeletion = 'contact_deleted';
     case ContactRestoration = 'contact_restored';
     case ContactExported = 'contact_exported';
@@ -471,6 +477,9 @@ enum UserActionEnum: string implements Translatable
             self::SupportRequestOpened => 'Asked the support team about :subject',
             self::SupportMessageAdded => 'Wrote to the support team about :subject',
             self::SupportRequestSolved => 'Marked the support request :subject as solved',
+            self::TestimonialSubmitted => 'Shared a testimonial and agreed to its publication on :destination',
+            self::TestimonialRevised => 'Edited their testimonial and agreed again to its publication on :destination',
+            self::TestimonialWithdrawn => 'Withdrew their testimonial',
             self::AgentFeedbackSubmitted => 'Sent the administrators a report about a tool: :title',
             self::DefaultTemplateSeeded => 'Set up the template :name the account starts with',
             self::TemplateCreation => 'Created the template :name',
@@ -524,6 +533,9 @@ enum UserActionEnum: string implements Translatable
             self::ContactUnfavourited => 'Unpinned the contact :name',
             self::ContactPromoted => 'Made :name a full contact',
             self::ContactDemoted => 'Made :name a partial contact',
+            self::ContactMarkedAsDeceased => 'Marked :name as deceased',
+            self::ContactDeathUpdate => 'Changed the date of death of :name',
+            self::ContactDeceasedStatusRemoval => 'Removed the deceased status of :name',
             self::ContactDeletion => 'Deleted the contact :name',
             self::ContactRestoration => 'Restored the contact :name',
             self::ContactRhythmCreation => 'Started keeping in touch with :name (:frequency)',

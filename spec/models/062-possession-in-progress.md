@@ -30,6 +30,7 @@ position                    int                             order among the feat
 ## Rules
 
 - A new possession is owned, counts one, and is not featured.
+- Every currency of a possession and of what it holds (transactions, insurance records, maintenance records, valuations, loans) is a lower case ISO 4217 code, one of the account's active Currencies items when it is set, or the one the record already holds (specs/189).
 - Featured possessions are ordered without a gap within their vault; a possession leaving the order, or deleted, closes the gap.
 - Deleting it deletes its values, its transactions, its insurance records, its maintenance records, its valuations, its provenance events, its location stays and its loans for good, and detaches their documents. Deleting its type deletes it and its values; a location any of its stays refers to cannot be deleted.
 - How, when and from whom it was acquired is read from its acquisition transaction, the earliest purchase, exchange, gift received or inheritance, undated ones first. It is never stored on the possession. Until specs/099 it was, in three columns, and each recorded acquisition became one transaction.

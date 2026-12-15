@@ -134,10 +134,13 @@ use App\Http\Controllers\App\Support\SupportMessageController;
 use App\Http\Controllers\App\Support\SupportRequestConfirmationController;
 use App\Http\Controllers\App\Support\SupportRequestController;
 use App\Http\Controllers\App\Support\SupportSolutionController;
+use App\Http\Controllers\App\Testimonials\TestimonialController;
+use App\Http\Controllers\App\Testimonials\TestimonialPhotoController;
 use App\Http\Controllers\App\Vaults\AbsorbedContactController;
 use App\Http\Controllers\App\Vaults\ContactAvatarController;
 use App\Http\Controllers\App\Vaults\ContactCategoryController;
 use App\Http\Controllers\App\Vaults\ContactController;
+use App\Http\Controllers\App\Vaults\ContactDeceasedController;
 use App\Http\Controllers\App\Vaults\ContactDeletionController;
 use App\Http\Controllers\App\Vaults\ContactDuplicateController;
 use App\Http\Controllers\App\Vaults\ContactDuplicateDismissalController;
@@ -157,6 +160,7 @@ use App\Http\Controllers\App\Vaults\ContactMergeController;
 use App\Http\Controllers\App\Vaults\ContactNameController;
 use App\Http\Controllers\App\Vaults\ContactPartialController;
 use App\Http\Controllers\App\Vaults\ContactRelationshipController;
+use App\Http\Controllers\App\Vaults\ContactReminderActivationController;
 use App\Http\Controllers\App\Vaults\ContactReminderController;
 use App\Http\Controllers\App\Vaults\ContactReminderFormController;
 use App\Http\Controllers\App\Vaults\ContactRhythmController;
@@ -496,6 +500,18 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::put('vaults/{vault}/contacts/{contact}/partial', [ContactPartialController::class, 'update'])
         ->name('contacts.partial.update');
 
+    Route::get('vaults/{vault}/contacts/{contact}/deceased/life-events', [ContactDeceasedController::class, 'index'])
+        ->name('contacts.deceased.lifeEvents');
+
+    Route::post('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'create'])
+        ->name('contacts.deceased.create');
+
+    Route::put('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'update'])
+        ->name('contacts.deceased.update');
+
+    Route::delete('vaults/{vault}/contacts/{contact}/deceased', [ContactDeceasedController::class, 'destroy'])
+        ->name('contacts.deceased.destroy');
+
     Route::delete('vaults/{vault}/contacts/{contact}', [ContactController::class, 'destroy'])
         ->name('contacts.destroy');
 
@@ -610,6 +626,9 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::delete('vaults/{vault}/contacts/{contact}/reminders/{reminder}', [ContactReminderController::class, 'destroy'])
         ->whereUuid('reminder')
         ->name('contacts.reminders.destroy');
+    Route::put('vaults/{vault}/contacts/{contact}/reminders/{reminder}/activation', [ContactReminderActivationController::class, 'update'])
+        ->whereUuid('reminder')
+        ->name('contacts.reminders.activation.update');
     Route::get('vaults/{vault}/contacts/{contact}/reminders/{filter?}', [ContactReminderController::class, 'index'])
         ->whereIn('filter', ['all', 'overdue', 'today', 'upcoming', 'history'])
         ->name('contacts.reminders.index');
@@ -769,6 +788,13 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     });
 
     Route::get('settings', [SettingsController::class, 'index'])->name('settings.index');
+
+    Route::get('settings/testimonials', [TestimonialController::class, 'index'])->name('settings.testimonials.index');
+    Route::post('settings/testimonials', [TestimonialController::class, 'create'])->middleware('throttle:testimonials')->name('settings.testimonials.create');
+    Route::get('settings/testimonials/edit', [TestimonialController::class, 'edit'])->name('settings.testimonials.edit');
+    Route::put('settings/testimonials', [TestimonialController::class, 'update'])->middleware('throttle:testimonials')->name('settings.testimonials.update');
+    Route::delete('settings/testimonials', [TestimonialController::class, 'destroy'])->name('settings.testimonials.destroy');
+    Route::get('settings/testimonials/photo', [TestimonialPhotoController::class, 'show'])->name('settings.testimonials.photo.show');
 
     Route::get('settings/account/profile', [ProfileController::class, 'index'])->name('settings.profile.index');
     Route::put('settings/account/profile', [ProfileController::class, 'update'])->name('settings.profile.update');

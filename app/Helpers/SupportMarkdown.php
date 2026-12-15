@@ -16,6 +16,8 @@ use League\CommonMark\Extension\ExternalLink\ExternalLinkExtension;
 use League\CommonMark\Extension\Strikethrough\StrikethroughExtension;
 use League\CommonMark\Extension\Table\TableExtension;
 use League\CommonMark\MarkdownConverter;
+use League\CommonMark\Parser\MarkdownParser;
+use League\CommonMark\Renderer\HtmlRenderer;
 
 /**
  * How the text of a support message is drawn. The settings that make it safe
@@ -33,6 +35,30 @@ class SupportMarkdown
             return '';
         }
 
+        return (string) new MarkdownConverter(self::environment())->convert($markdown);
+    }
+
+    /** @return array{0: string, 1: string} */
+    public static function splitAfterBlocks(string $markdown, int $count): array
+    {
+        $environment = self::environment();
+        $blocks = new MarkdownParser($environment)->parse($markdown)->children();
+
+        // Link definitions alone leave no visible blocks. Keep the original text readable.
+        if ($blocks === []) {
+            return [nl2br(e($markdown)), ''];
+        }
+
+        $renderer = new HtmlRenderer($environment);
+
+        return [
+            mb_trim($renderer->renderNodes(array_slice($blocks, 0, $count))),
+            mb_trim($renderer->renderNodes(array_slice($blocks, $count))),
+        ];
+    }
+
+    private static function environment(): Environment
+    {
         $environment = new Environment([
             'html_input' => 'escape',
             'allow_unsafe_links' => false,
@@ -59,7 +85,7 @@ class SupportMarkdown
         $environment->addExtension(new ExternalLinkExtension);
         $environment->addExtension(new SupportHeadingLevelExtension);
 
-        return (string) new MarkdownConverter($environment)->convert($markdown);
+        return $environment;
     }
 
     public static function plainText(?string $markdown): string

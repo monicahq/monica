@@ -29,6 +29,7 @@ class ContactSummaryController extends Controller
         $validated = $request->validate([
             'filter' => ['nullable', 'string', Rule::in(['partial', 'full'])],
             'archived' => ['nullable', 'string', Rule::in(['excluded', 'included'])],
+            'deceased' => ['nullable', 'string', Rule::in([Contact::LIVING, Contact::DECEASED])],
         ]);
 
         $filter = $validated['filter'] ?? null;
@@ -42,6 +43,7 @@ class ContactSummaryController extends Controller
             ->where('vault_id', $vault->id)
             ->when($filter !== null, fn (Builder $query): Builder => $query->where('is_partial', $filter === 'partial'))
             ->when(($validated['archived'] ?? 'excluded') === 'excluded', fn (Builder $query): Builder => $query->where('is_archived', false))
+            ->inLifeState($validated['deceased'] ?? null)
             ->sortedBy(ContactSortEnum::Name, SortDirectionEnum::Ascending)
             ->paginate($perPage);
 
@@ -51,6 +53,7 @@ class ContactSummaryController extends Controller
                 'name' => $contact->name,
                 'is_partial' => $contact->is_partial,
                 'is_archived' => $contact->is_archived,
+                'is_deceased' => $contact->is_deceased,
             ], $contacts->items()),
             'meta' => [
                 'page' => $contacts->currentPage(),

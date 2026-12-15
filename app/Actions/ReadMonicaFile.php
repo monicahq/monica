@@ -56,13 +56,13 @@ class ReadMonicaFile
 
     private const array LIFE_EVENT_KEYS = [
         'created_at', 'type', 'happened_on', 'ended_on', 'date_precision', 'happened_at_time', 'duration_in_minutes',
-        'timezone', 'title', 'narrative', 'location', 'user_was_there', 'latitude', 'longitude', 'is_shareable', 'narrative_is_shareable',
+        'timezone', 'title', 'narrative', 'location', 'user_was_there', 'is_in_person', 'latitude', 'longitude', 'is_shareable', 'narrative_is_shareable',
         'participants', 'structure',
     ];
 
     private const array REMINDER_KEYS = [
         'created_at', 'record', 'name', 'source', 'value', 'starts_on', 'cadence', 'frequency_interval', 'time_of_day',
-        'timezone', 'is_active',
+        'timezone', 'is_active', 'inactive_reason',
     ];
 
     private const array RELATIONSHIP_TYPE_KEYS = ['category', 'name', 'role_a', 'role_b', 'is_symmetric'];
@@ -235,6 +235,15 @@ class ReadMonicaFile
 
         if (($contact['is_archived'] ?? false) === true) {
             $this->add('archive', $uuid, ['contact' => $uuid]);
+        }
+
+        if (($contact['is_deceased'] ?? false) === true || isset($contact['remembrance_reminder'])) {
+            $this->add('deceased', $uuid, [
+                'contact' => $uuid,
+                'is_deceased' => ($contact['is_deceased'] ?? false) === true,
+                ...Arr::only((array) ($contact['deceased_on'] ?? []), ['day', 'month', 'year']),
+                'remembrance_reminder' => $contact['remembrance_reminder'] ?? null,
+            ]);
         }
     }
 

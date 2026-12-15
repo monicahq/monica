@@ -15,6 +15,7 @@ use App\Enums\LifeEventSourceEnum;
 use App\Enums\RelationshipCategoryEnum;
 use App\Enums\RelationshipStatusEnum;
 use App\Enums\ReminderCadenceEnum;
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
@@ -77,6 +78,7 @@ trait WritesMonicaItems
             'group' => $this->writeAMonicaGroup(),
             'me' => null,
             'archive' => $this->archive(),
+            'deceased' => $this->markAsDeceased(),
             default => $this->leaveOut(AccountImportReasonEnum::RefusedWhileWriting),
         };
     }
@@ -196,7 +198,9 @@ trait WritesMonicaItems
         $pages = $file['life_event_type']['pages'];
         $earlier = $this->latestCopyOf('life_event_type', (string) $this->payload('type'));
 
-        if (! $earlier instanceof StructureVersion && $this->holdsEveryField($this->ownLifeEventType(), $pages)) {
+        $own = $this->ownLifeEventType();
+
+        if (! $earlier instanceof StructureVersion && $this->holdsEveryField($own, $pages) && $this->suggestsTheSameMode($own, $document)) {
             return;
         }
 
@@ -219,6 +223,20 @@ trait WritesMonicaItems
 
         $this->record = $version;
         $this->keptPayload = $this->whatTheCopyMade($version, $pages, $valueLists, $entityTypes);
+    }
+
+    /**
+     * A type is only reused when the file does not say what it suggests, or says what the type already suggests.
+     *
+     * @param  array<array-key, mixed>  $document
+     */
+    private function suggestsTheSameMode(?LifeEventType $own, array $document): bool
+    {
+        $type = $document['life_event_type'] ?? [];
+
+        return ! is_array($type)
+            || ! array_key_exists('is_in_person', $type)
+            || $type['is_in_person'] === $own?->is_in_person;
     }
 
     private function ownLifeEventType(): ?LifeEventType
@@ -423,11 +441,12 @@ trait WritesMonicaItems
             participants: $participants->slice(1)->values()->all(),
             createdFrom: LifeEventSourceEnum::Import,
             userWasThere: is_bool($this->payload('user_was_there')) ? $this->payload('user_was_there') : null,
+            datePrecision: DatePrecisionEnum::tryFrom((string) $this->payload('date_precision')) ?? DatePrecisionEnum::Day,
+            inPerson: is_bool($this->payload('is_in_person')) ? $this->payload('is_in_person') : null,
+            endedOn: is_string($this->payload('ended_on')) ? CarbonImmutable::parse($this->payload('ended_on')) : null,
         )->execute();
 
         $lifeEvent->forceFill([
-            'ended_on' => $this->payload('ended_on'),
-            'date_precision' => DatePrecisionEnum::tryFrom((string) $this->payload('date_precision')) ?? DatePrecisionEnum::Day,
             'happened_at_time' => $this->payload('happened_at_time'),
             'timezone' => $this->payload('timezone'),
             'latitude' => $this->payload('latitude'),
@@ -489,6 +508,7 @@ trait WritesMonicaItems
         $interval = max(1, min(Reminder::MAXIMUM_INTERVAL, (int) $this->payload('frequency_interval', 1)));
         $timeOfDay = $this->text($this->payload('time_of_day')) ?? Reminder::DEFAULT_TIME;
         $timezone = $this->text($this->payload('timezone'));
+        $inactiveReason = ReminderInactiveReasonEnum::tryFrom((string) $this->payload('inactive_reason'));
 
         if ($this->payload('source') === ReminderSourceEnum::FieldValue->value) {
             $this->record = new CreateReminder(
@@ -499,6 +519,7 @@ trait WritesMonicaItems
                 name: $this->shortText($this->payload('name')),
                 frequencyInterval: $interval,
                 timezone: $timezone,
+                inactiveReason: $inactiveReason,
             )->execute();
 
             return;
@@ -512,7 +533,7 @@ trait WritesMonicaItems
             return;
         }
 
-        if ($cadence === ReminderCadenceEnum::Once && $startsOn->isBefore(today())) {
+        if ($inactiveReason === null && $cadence === ReminderCadenceEnum::Once && $startsOn->isBefore(CarbonImmutable::today($timezone ?? $this->user->timezone))) {
             $this->leaveOut(AccountImportReasonEnum::OneTimeReminderInThePast);
 
             return;
@@ -522,11 +543,13 @@ trait WritesMonicaItems
             user: $this->user,
             record: $record,
             name: $this->shortText($this->payload('name')) ?? __('Reminder'),
-            startsOn: $this->nextOccurrence($startsOn, $cadence, $interval)->format('Y-m-d'),
+            startsOn: $startsOn->toDateString(),
             cadence: $cadence,
             timeOfDay: $timeOfDay,
             frequencyInterval: $interval,
             timezone: $timezone,
+            allowPastStart: $cadence->recurs() || $inactiveReason !== null,
+            inactiveReason: $inactiveReason,
         )->execute();
     }
 

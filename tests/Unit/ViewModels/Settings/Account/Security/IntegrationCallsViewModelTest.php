@@ -118,6 +118,7 @@ class IntegrationCallsViewModelTest extends TestCase
     #[Test]
     public function it_names_the_app_behind_a_connection_and_says_when_it_is_no_longer_connected(): void
     {
+        $this->travelTo(CarbonImmutable::parse('2026-10-23 15:00:00', 'UTC'));
         $jim = User::factory()->create();
         $key = $jim->createToken('Beet farm sync');
 

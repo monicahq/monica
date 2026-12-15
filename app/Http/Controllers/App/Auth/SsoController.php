@@ -32,6 +32,9 @@ class SsoController extends Controller
      */
     public const string CONNECT_INTENT = 'sso.connect';
 
+    /** The session key holding whether the sign in screen's "remember me" box was ticked. */
+    private const string REMEMBER = 'sso.remember';
+
     /**
      * What the relay puts in front of the name it encrypts, so that the callback
      * accepts no ciphertext but its own, and the relay, which encrypts whatever
@@ -42,6 +45,10 @@ class SsoController extends Controller
     public function redirect(Request $request): SymfonyRedirectResponse
     {
         $request->session()->forget(self::CONNECT_INTENT);
+
+        // Kept across the provider's screens for the callback. An address without the box, such as an
+        // old bookmark, keeps remembering as it always did.
+        $request->session()->put(self::REMEMBER, $request->boolean('remember', true));
 
         try {
             return Socialite::driver($this->provider($request)->value)->redirect();
@@ -120,16 +127,18 @@ class SsoController extends Controller
             return $this->refuse(false, $exception->getMessage());
         }
 
+        $remember = (bool) $request->session()->pull(self::REMEMBER, true);
+
         if ($user->usesTwoFactorAuthentication()) {
             $request->session()->put('twoFactor.user.id', $user->id);
-            $request->session()->put('twoFactor.remember', true);
+            $request->session()->put('twoFactor.remember', $remember);
             $request->session()->put('twoFactor.signInMethod', SignInMethodEnum::Provider->value);
             $request->session()->put('twoFactor.provider', $provider->value);
 
             return redirect()->route('auth.twoFactor.new');
         }
 
-        Auth::guard('web')->login($user, remember: true);
+        Auth::guard('web')->login($user, remember: $remember);
         $request->session()->regenerate();
 
         return redirect()->intended(route('home.index'));

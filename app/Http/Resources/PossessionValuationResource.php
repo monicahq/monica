@@ -32,7 +32,7 @@ class PossessionValuationResource extends JsonResource
                 'valued_on' => $this->valued_on->format('Y-m-d'),
                 'confidence' => $this->confidence->value,
                 'amount' => $this->amount,
-                'currency' => $this->currency->value,
+                'currency' => $this->currency,
                 'is_current' => $this->possession->currentValuation()?->is($this->resource) ?? false,
                 'valuer' => $this->valuer,
                 'method' => $this->method,

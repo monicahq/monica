@@ -30,6 +30,17 @@ class DocsControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_opens_the_guide_in_the_language_of_the_reader(): void
+    {
+        $french = $this->withSession(['locale' => 'fr_FR'])->get(route('docs.index'));
+
+        $french->assertSee('href="'.route('docs.portal.index', ['locale' => 'fr_FR']).'"', escape: false);
+        $french->assertDontSee('href="'.route('docs.portal.index', ['locale' => 'en']).'"', escape: false);
+        $this->get('/docs/fr_FR/heberger-votre-propre-instance')->assertOk();
+        $french->assertSee('href="'.route('docs.portal.show', ['locale' => 'fr_FR', 'section' => 'heberger-votre-propre-instance']).'"', escape: false);
+    }
+
+    #[Test]
     public function it_does_not_offer_to_sign_in_to_somebody_signed_in(): void
     {
         $user = User::factory()->create(['first_name' => 'Dwight']);

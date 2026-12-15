@@ -11,6 +11,7 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\CreateValueListItem;
 use App\Enums\CountryEnum;
+use App\Enums\CurrencyEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\ValueListEnum;
 use App\Jobs\LogUserAction;
@@ -213,5 +214,68 @@ class CreateValueListItemTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         new CreateValueListItem(user: $user, valueList: $list, label: '  ', countryCode: null)->execute();
+    }
+
+    #[Test]
+    public function it_stores_a_picked_currency_in_capitals_without_a_label_of_its_own(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+
+        $item = new CreateValueListItem(user: $user, valueList: $list, label: null, currencyCode: 'idr')->execute();
+
+        $this->assertDatabaseHas('value_list_items', ['id' => $item->id, 'label' => null, 'country_code' => null, 'currency_code' => 'IDR']);
+        $this->assertEquals('Indonesian Rupiah (IDR)', $item->label);
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_code_on_a_list_that_holds_no_currencies(): void
+    {
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Countries->value]);
+
+        $this->expectException(InvalidArgumentException::class);
+
+        new CreateValueListItem(user: $user, valueList: $list, label: null, currencyCode: 'IDR')->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_value_of_the_currencies_list_that_names_no_currency(): void
+    {
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+
+        try {
+            new CreateValueListItem(user: $user, valueList: $list, label: 'Schrute bucks')->execute();
+            $this->fail('A typed name was added to the currencies.');
+        } catch (ValidationException $e) {
+            $this->assertEquals(['Pick a currency from the list.'], $e->errors()['currency_code']);
+        }
+
+        $this->expectException(InvalidArgumentException::class);
+
+        new CreateValueListItem(user: $user, valueList: $list, label: null, currencyCode: 'FRF')->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_currency_the_list_already_offers(): void
+    {
+        $user = User::factory()->create();
+        $list = ValueList::factory()->create(['account_id' => $user->account_id, 'key' => ValueListEnum::Currencies->value]);
+        ValueListItem::factory()->supplied(CurrencyEnum::UsDollar)->create(['account_id' => $user->account_id, 'value_list_id' => $list->id]);
+        ValueListItem::factory()->create(['account_id' => $user->account_id, 'value_list_id' => $list->id, 'label' => null, 'currency_code' => 'IDR']);
+
+        foreach (['USD', 'idr'] as $code) {
+            try {
+                new CreateValueListItem(user: $user, valueList: $list, label: null, currencyCode: $code)->execute();
+                $this->fail("{$code} was added twice.");
+            } catch (ValidationException $e) {
+                $this->assertEquals(['This currency is already on the list.'], $e->errors()['currency_code']);
+            }
+        }
+
+        $this->assertEquals(2, ValueListItem::query()->where('value_list_id', $list->id)->count());
     }
 }

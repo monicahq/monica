@@ -48,6 +48,16 @@ class ActionsMenuTest extends TestCase
     }
 
     #[Test]
+    public function it_anchors_a_filter_menu_to_its_trigger_so_it_stays_on_screen(): void
+    {
+        $filter = $this->blade('<x-actions-menu label="Show" text="Everybody" width="filter" align="left" />');
+        $default = $this->blade('<x-actions-menu label="More actions" />');
+
+        $filter->assertSee('x-anchor.fixed.bottom-start.offset.6="$refs.menuTrigger"', escape: false);
+        $default->assertDontSee('x-anchor', escape: false);
+    }
+
+    #[Test]
     public function it_reports_which_line_is_chosen_when_its_lines_are_choices(): void
     {
         $chosen = $this->blade('<x-actions-menu.item href="/one" :checked="true">Basic contact</x-actions-menu.item>');

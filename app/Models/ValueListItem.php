@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Helpers\CountryCodes;
+use App\Helpers\CurrencyCodes;
 use Carbon\CarbonImmutable;
 use Database\Factories\ValueListItemFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -36,6 +37,7 @@ use Override;
  * @property int $value_list_id
  * @property string|null $key
  * @property string|null $country_code
+ * @property string|null $currency_code
  * @property string $label
  * @property string|null $label_translation_key
  * @property string|null $description
@@ -56,6 +58,7 @@ use Override;
     'value_list_id',
     'key',
     'country_code',
+    'currency_code',
     'label',
     'label_translation_key',
     'description',
@@ -135,6 +138,19 @@ class ValueListItem extends Model
     }
 
     /**
+     * Get the currency this item stands for, as an upper case ISO 4217 code.
+     * A supplied currency keeps its code in `key`, one picked in the settings
+     * keeps it in `currency_code`. Null when the item names no currency of the
+     * standard, such as a value typed before currencies could be picked.
+     */
+    public function currencyCode(): ?string
+    {
+        $code = mb_strtoupper((string) ($this->currency_code ?? $this->key));
+
+        return in_array($code, CurrencyCodes::known(), true) ? $code : null;
+    }
+
+    /**
      * Whether the item reads as its country, in the reader's language. A
      * country whose label the account wrote reads as written instead, so it
      * does not stand for the plain country of the full list.
@@ -149,8 +165,8 @@ class ValueListItem extends Model
      * of its own until somebody gives it one, and reads in the language of
      * whoever is looking until then. Writing to it stores the label as given,
      * which is how a supplied item stops following the interface language.
-     * A country picked in the settings has neither label nor translation key,
-     * and reads as the country's name in the reader's language.
+     * A country or a currency picked in the settings has neither label nor
+     * translation key, and reads as its name in the reader's language.
      *
      * @return Attribute<string, string>
      */
@@ -163,7 +179,7 @@ class ValueListItem extends Model
 
     /**
      * Get the label of an item that has none of its own: its translation,
-     * or the name of its country.
+     * or the name of its country or of its currency.
      */
     private function unwrittenLabel(): string
     {
@@ -171,8 +187,18 @@ class ValueListItem extends Model
             return __($this->label_translation_key);
         }
 
-        $code = $this->countryCode();
+        $country = $this->countryCode();
 
-        return $code === null ? '' : (string) CountryCodes::nameOf($code, app()->getLocale());
+        if ($country !== null) {
+            return (string) CountryCodes::nameOf($country, app()->getLocale());
+        }
+
+        $currency = $this->currencyCode();
+
+        if ($currency === null) {
+            return '';
+        }
+
+        return __(':currency (:code)', ['currency' => CurrencyCodes::nameOf($currency, app()->getLocale()), 'code' => $currency]);
     }
 }

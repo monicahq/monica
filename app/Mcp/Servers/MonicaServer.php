@@ -16,11 +16,13 @@ use App\Mcp\Tools\AddSupportNote;
 use App\Mcp\Tools\AddTemplateSection;
 use App\Mcp\Tools\AnswerGroupReminderOccurrence;
 use App\Mcp\Tools\AnswerReminderOccurrence;
+use App\Mcp\Tools\ApproveTestimonial;
 use App\Mcp\Tools\CancelContactRhythmSnooze;
 use App\Mcp\Tools\ChangeAgentFeedbackStatus;
 use App\Mcp\Tools\ChangeContactTemplate;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
 use App\Mcp\Tools\ChangeTemplateOfRecords;
+use App\Mcp\Tools\ConfirmTestimonialRemoval;
 use App\Mcp\Tools\CreateContact;
 use App\Mcp\Tools\CreateContactRelationship;
 use App\Mcp\Tools\CreateContactReminder;
@@ -148,6 +150,8 @@ use App\Mcp\Tools\GetSupportRequest;
 use App\Mcp\Tools\GetTemplate;
 use App\Mcp\Tools\GetTemplateChange;
 use App\Mcp\Tools\GetTemplateVersion;
+use App\Mcp\Tools\GetTestimonial;
+use App\Mcp\Tools\GetTestimonialForReview;
 use App\Mcp\Tools\ImportPossessionType;
 use App\Mcp\Tools\LinkSupportIssue;
 use App\Mcp\Tools\ListAgentFeedback;
@@ -161,6 +165,7 @@ use App\Mcp\Tools\ListContactReminders;
 use App\Mcp\Tools\ListContacts;
 use App\Mcp\Tools\ListContactSummaries;
 use App\Mcp\Tools\ListCountries;
+use App\Mcp\Tools\ListCurrencies;
 use App\Mcp\Tools\ListEmailsSent;
 use App\Mcp\Tools\ListEntities;
 use App\Mcp\Tools\ListEntityTypes;
@@ -200,22 +205,30 @@ use App\Mcp\Tools\ListSupportQueue;
 use App\Mcp\Tools\ListSupportRequests;
 use App\Mcp\Tools\ListTemplates;
 use App\Mcp\Tools\ListTemplateVersions;
+use App\Mcp\Tools\ListTestimonialQueue;
 use App\Mcp\Tools\ListTrash;
 use App\Mcp\Tools\ListValueLists;
 use App\Mcp\Tools\ListVaultReminderOccurrences;
 use App\Mcp\Tools\ListVaultReminders;
 use App\Mcp\Tools\ListVaults;
+use App\Mcp\Tools\MarkContactAsDeceased;
 use App\Mcp\Tools\MovePossession;
 use App\Mcp\Tools\PreviewContactTemplateChange;
 use App\Mcp\Tools\PreviewTemplateChange;
 use App\Mcp\Tools\PublishTemplateVersion;
+use App\Mcp\Tools\PublishTestimonial;
+use App\Mcp\Tools\ReactivateContactReminder;
+use App\Mcp\Tools\RejectTestimonial;
+use App\Mcp\Tools\RemoveContactDeceasedStatus;
 use App\Mcp\Tools\RemoveGroupFile;
 use App\Mcp\Tools\RemoveGroupMember;
 use App\Mcp\Tools\RemoveTemplateSection;
 use App\Mcp\Tools\ReplaceLifeEventTypeFields;
+use App\Mcp\Tools\ResolveContact;
 use App\Mcp\Tools\RestoreGroup;
 use App\Mcp\Tools\RestoreLifeEvent;
 use App\Mcp\Tools\RestoreTrashItem;
+use App\Mcp\Tools\ReviseTestimonial;
 use App\Mcp\Tools\SaveSupportReplyDraft;
 use App\Mcp\Tools\SearchKnowledge;
 use App\Mcp\Tools\SearchRecords;
@@ -249,7 +262,9 @@ use App\Mcp\Tools\SetValueListItemPosition;
 use App\Mcp\Tools\SnoozeContactRhythm;
 use App\Mcp\Tools\SolveSupportRequest;
 use App\Mcp\Tools\SubmitFeedback;
+use App\Mcp\Tools\SubmitTestimonial;
 use App\Mcp\Tools\UnlinkSupportIssue;
+use App\Mcp\Tools\UpdateContactDeath;
 use App\Mcp\Tools\UpdateContactName;
 use App\Mcp\Tools\UpdateContactNameRepresentations;
 use App\Mcp\Tools\UpdateContactRelationship;
@@ -292,6 +307,7 @@ use App\Mcp\Tools\UpdateTemplateSection;
 use App\Mcp\Tools\UpdateValueList;
 use App\Mcp\Tools\UpdateValueListItem;
 use App\Mcp\Tools\UpdateVault;
+use App\Mcp\Tools\WithdrawTestimonial;
 use Laravel\Mcp\Server;
 use Laravel\Mcp\Server\Attributes\Instructions;
 use Laravel\Mcp\Server\Attributes\Name;
@@ -377,10 +393,18 @@ A reminder about a contact is told on its day and never ahead of it. Each date i
 the user to say whether they remembered it or forgot it, and answer-reminder-occurrence records that
 answer on their word only: remembered from the date's day, forgotten from the day after. An answer is
 final. A date nobody answered is not forgotten, and a notification sent or read is not remembered.
-There is no pause: delete-contact-reminder is the only way to stop a reminder, and the answers stay.
+There is no pause: delete-contact-reminder is the only way to stop a reminder, and the answers stay,
+except that marking a contact as deceased suspends the reminders chosen then, which
+reactivate-contact-reminder brings back one at a time.
 list-vault-reminders lists every reminder of a vault whatever its date; list-vault-reminder-occurrences
 lists only the dates falling in a window, 7 days ahead unless asked for more, so an empty answer from it
 never means the vault has no reminders.
+
+A contact can be marked as deceased with mark-contact-as-deceased, which deletes and archives nothing:
+it pauses Keep in touch, suspends the birthday reminder unless told to keep it, and keeps every other
+reminder unless told to suspend it. Change the date with update-contact-death, and undo it with
+remove-contact-deceased-status. A deceased contact carries is_deceased and deceased_on, and their age
+is the age at death. Never mark somebody as deceased on a guess: ask the user first.
 
 A rhythm says how often the user wants to be in touch with a contact. Its next suggested day is Last
 in touch plus the rhythm, or the day the rhythm started when nobody was ever in touch, and only a life
@@ -429,6 +453,7 @@ class MonicaServer extends Server
         ListEmailsSent::class,
         GetEmailSent::class,
         ListContacts::class,
+        ResolveContact::class,
         ListContactSummaries::class,
         SearchRecords::class,
         ListEntityTypes::class,
@@ -568,6 +593,10 @@ class MonicaServer extends Server
         ChangeTemplateOfRecords::class,
         GetTemplateChange::class,
         SetContactFavourite::class,
+        MarkContactAsDeceased::class,
+        UpdateContactDeath::class,
+        RemoveContactDeceasedStatus::class,
+        ReactivateContactReminder::class,
         DeleteContact::class,
         DeleteContacts::class,
         GetContactListColumns::class,
@@ -593,6 +622,7 @@ class MonicaServer extends Server
         UpdateNotificationPreferences::class,
         ListContactCategories::class,
         ListCountries::class,
+        ListCurrencies::class,
         ListValueLists::class,
         CreateValueList::class,
         UpdateValueList::class,
@@ -680,6 +710,16 @@ class MonicaServer extends Server
         ChangeSupportRequestStatus::class,
         LinkSupportIssue::class,
         UnlinkSupportIssue::class,
+        GetTestimonial::class,
+        SubmitTestimonial::class,
+        ReviseTestimonial::class,
+        WithdrawTestimonial::class,
+        ListTestimonialQueue::class,
+        GetTestimonialForReview::class,
+        ApproveTestimonial::class,
+        RejectTestimonial::class,
+        PublishTestimonial::class,
+        ConfirmTestimonialRemoval::class,
         SubmitFeedback::class,
         ListAgentFeedback::class,
         GetAgentFeedback::class,

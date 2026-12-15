@@ -30,7 +30,9 @@
       <div class="flex flex-wrap items-center gap-3">
         <h1 class="text-page-title text-balance text-ink">{{ $viewModel->title() }}</h1>
 
-        @include('app.vaults.contacts._rhythm-button', ['viewModel' => $viewModel])
+        @if (! $viewModel->deceased()->isDeceased())
+          @include('app.vaults.contacts._rhythm-button', ['viewModel' => $viewModel])
+        @endif
 
         @if ($viewModel->isMe())
           <x-badge tone="accent">{{ __('You') }}</x-badge>
@@ -38,6 +40,10 @@
 
         @if ($viewModel->isPartial())
           <x-badge tone="warning">{{ __('Partial contact') }}</x-badge>
+        @endif
+
+        @if ($viewModel->deceased()->badge() !== null)
+          <x-badge>{{ $viewModel->deceased()->badge() }}</x-badge>
         @endif
       </div>
 
@@ -87,6 +93,8 @@
           <x-actions-menu.item :href="$viewModel->versionHistoryUrl()" data-turbo="true">
             {{ __('Version history') }}
           </x-actions-menu.item>
+
+          @include('app.vaults.contacts._deceased', ['deceased' => $viewModel->deceased()])
         </x-actions-menu>
 
         <output class="block text-sm text-muted" x-text="message"></output>

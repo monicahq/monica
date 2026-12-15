@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Helpers;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use Carbon\CarbonImmutable;
 use Illuminate\Validation\ValidationException;
@@ -22,13 +21,13 @@ use Illuminate\Validation\ValidationException;
 class PossessionInsuranceRecordAttributes
 {
     /**
-     * @return array{insurer: string, status: PossessionInsuranceStatusEnum, policy_number: ?string, coverage: ?string, insured_value: string, excess: ?string, currency: CurrencyEnum, starts_on: ?CarbonImmutable, ends_on: ?CarbonImmutable, is_listed_individually: bool, contact_name: ?string, contact_email: ?string, contact_phone: ?string, note: ?string}
+     * @return array{insurer: string, status: PossessionInsuranceStatusEnum, policy_number: ?string, coverage: ?string, insured_value: string, excess: ?string, currency: string, starts_on: ?CarbonImmutable, ends_on: ?CarbonImmutable, is_listed_individually: bool, contact_name: ?string, contact_email: ?string, contact_phone: ?string, note: ?string}
      */
     public static function from(
         string $insurer,
         PossessionInsuranceStatusEnum $status,
         string $insuredValue,
-        CurrencyEnum $currency,
+        string $currency,
         ?string $policyNumber,
         ?string $coverage,
         ?string $excess,

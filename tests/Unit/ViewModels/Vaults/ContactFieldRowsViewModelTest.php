@@ -27,6 +27,7 @@ use App\ViewModels\Vaults\ContactFieldRowsViewModel;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class ContactFieldRowsViewModelTest extends TestCase
@@ -48,8 +49,8 @@ class ContactFieldRowsViewModelTest extends TestCase
 
         $this->assertTrue($first->readsAsNotes());
         $this->assertCount(10, $first->noteEntries());
-        $this->assertSame(['Note 25'], $first->noteEntries()[0]['shown']);
-        $this->assertSame(['Note 16'], $first->noteEntries()[9]['shown']);
+        $this->assertSame('<p>Note 25</p>', $first->noteEntries()[0]['shownHtml']);
+        $this->assertSame('<p>Note 16</p>', $first->noteEntries()[9]['shownHtml']);
         $this->assertSame(25, $first->rows()->total());
         $this->assertStringContainsString(route('contacts.fieldRows.index', ['vault' => $contact->vault, 'contact' => $contact, 'field' => $notes]), (string) $first->nextPageUrl());
         $this->assertStringContainsString('page=2', (string) $first->nextPageUrl());
@@ -58,7 +59,7 @@ class ContactFieldRowsViewModelTest extends TestCase
         $last = new ContactFieldRowsViewModel(user: $user, vault: $contact->vault, contact: $contact, field: $notes, page: 3);
 
         $this->assertCount(5, $last->noteEntries());
-        $this->assertSame(['Note 5'], $last->noteEntries()[0]['shown']);
+        $this->assertSame('<p>Note 5</p>', $last->noteEntries()[0]['shownHtml']);
         $this->assertNull($last->nextPageUrl());
         $this->assertTrue($last->showsEnd());
         $this->assertSame(5, $last->count());
@@ -136,7 +137,7 @@ class ContactFieldRowsViewModelTest extends TestCase
         $viewModel = new ContactFieldRowsViewModel(user: $user, vault: $michael->vault, contact: $michael, field: $notes);
 
         $this->assertCount(1, $viewModel->noteEntries());
-        $this->assertSame(['World’s best boss.'], $viewModel->noteEntries()[0]['shown']);
+        $this->assertSame('<p>World’s best boss.</p>', $viewModel->noteEntries()[0]['shownHtml']);
     }
 
     #[Test]
@@ -150,7 +151,70 @@ class ContactFieldRowsViewModelTest extends TestCase
 
         $viewModel = new ContactFieldRowsViewModel(user: $user, vault: $contact->vault, contact: $contact, field: $notes);
 
-        $this->assertSame(["Zakupy ą\nmleko", 'chleb'], $viewModel->noteEntries()[0]['shown']);
+        $this->assertSame("<p>Zakupy ą<br />\nmleko</p>\n<p>chleb</p>", $viewModel->noteEntries()[0]['shownHtml']);
+    }
+
+    #[Test]
+    public function it_draws_the_markdown_of_a_note_and_shows_html_and_unsafe_links_as_text(): void
+    {
+        $user = User::factory()->create();
+        $notes = $this->repeater($user, 'Notes', [FieldTypeEnum::Textarea]);
+        $contact = $this->contact($user, $notes);
+
+        $this->writeRow($contact, $notes, "**Email history**\n\n**Who:** Pam\n- Call\n- Write\n\n<script>alert(1)</script>\n\n[Call](javascript:alert(1))\n\n[Site](https://example.com)\n\n[Mail](mailto:pam@example.com)", CarbonImmutable::parse('2026-01-01'));
+
+        $viewModel = new ContactFieldRowsViewModel(user: $user, vault: $contact->vault, contact: $contact, field: $notes);
+
+        $entry = $viewModel->noteEntries()[0];
+
+        $this->assertStringContainsString('<strong>Email history</strong>', $entry['shownHtml']);
+        $this->assertStringContainsString('<strong>Who:</strong> Pam', $entry['shownHtml']);
+        $this->assertStringNotContainsString('<li>Call</li>', $entry['shownHtml']);
+        $this->assertStringContainsString('<li>Call</li>', $entry['hiddenHtml']);
+        $this->assertStringContainsString('&lt;script&gt;', $entry['hiddenHtml']);
+        $this->assertStringNotContainsString('<script>', $entry['hiddenHtml']);
+        $this->assertStringContainsString('<p>Call</p>', $entry['hiddenHtml']);
+        $this->assertStringContainsString('href="https://example.com"', $entry['hiddenHtml']);
+        $this->assertStringContainsString('href="mailto:pam@example.com"', $entry['hiddenHtml']);
+        $this->assertStringNotContainsString('javascript:', $entry['hiddenHtml'].$entry['shownHtml']);
+    }
+
+    #[Test]
+    public function it_keeps_a_fenced_code_block_with_a_blank_line_in_one_piece(): void
+    {
+        $user = User::factory()->create();
+        $notes = $this->repeater($user, 'Notes', [FieldTypeEnum::Textarea]);
+        $contact = $this->contact($user, $notes);
+
+        $this->writeRow($contact, $notes, "Intro\n\n```\nfirst\n\nsecond\n```\n\nAfter the code", CarbonImmutable::parse('2026-01-01'));
+
+        $viewModel = new ContactFieldRowsViewModel(user: $user, vault: $contact->vault, contact: $contact, field: $notes);
+
+        $entry = $viewModel->noteEntries()[0];
+
+        $this->assertStringContainsString('<pre>', $entry['shownHtml']);
+        $this->assertStringContainsString("first\n\nsecond", $entry['shownHtml']);
+        $this->assertStringNotContainsString('```', $entry['shownHtml'].$entry['hiddenHtml']);
+        $this->assertStringNotContainsString('After the code', $entry['shownHtml']);
+        $this->assertStringContainsString('<p>After the code</p>', $entry['hiddenHtml']);
+    }
+
+    #[Test]
+    #[TestWith(['[Pam]: <https://example.com>', '[Pam]: &lt;https://example.com&gt;', ''])]
+    #[TestWith(["<div>First</div>\n\nSecond\n\nThird", "&lt;div&gt;First&lt;/div&gt;\n<p>Second</p>", '<p>Third</p>'])]
+    #[TestWith(["    first\n    second", "<pre><code>first\nsecond\n</code></pre>", ''])]
+    public function it_preserves_note_content_when_rendering_the_preview(string $text, string $shown, string $hidden): void
+    {
+        $user = User::factory()->create();
+        $notes = $this->repeater($user, 'Notes', [FieldTypeEnum::Textarea]);
+        $contact = $this->contact($user, $notes);
+        $this->writeRow($contact, $notes, $text, CarbonImmutable::parse('2026-01-01'));
+
+        $viewModel = new ContactFieldRowsViewModel(user: $user, vault: $contact->vault, contact: $contact, field: $notes);
+        $entry = $viewModel->noteEntries()[0];
+
+        $this->assertSame($shown, $entry['shownHtml']);
+        $this->assertSame($hidden, $entry['hiddenHtml']);
     }
 
     /** @param  array<int, FieldTypeEnum>  $childTypes */

@@ -4,7 +4,7 @@ title: Install Monica
 description: Install an instance of Monica with Docker Compose from the published image, or from the sources on a server you manage, then create the first account.
 slug: install
 section: run-your-own-instance
-last_updated: 2026-12-05
+last_updated: 2026-12-14
 ---
 
 # Install Monica
@@ -21,6 +21,7 @@ All of these give you the same Monica. They differ in what you have to look afte
 - **From the sources.** You install PHP, a web server and a database, then fetch the code and build it. Choose it if you already run PHP applications on the server and want Monica next to them.
 - **From a hosting provider.** Some providers offer a ready made deployment of Monica. You do not write the files yourself, but the provider, not the Monica team, maintains that setup. Providers that offer one:
   - [Weeny Cloud](https://weeny.cloud/deploy/monica) runs the Docker Compose version with its database, queue worker and scheduler, and gives you a private HTTPS address.
+  - [Pethost](https://pethost.dev/templates/monica/) runs Monica with PostgreSQL, a queue worker and a scheduler. It creates your administrator account before the instance starts and keeps public registration closed.
 
 ## Before you start
 
@@ -361,7 +362,9 @@ Open `https://monica.example.com`. You should see the sign in screen of Monica.
 
 ## After the installation
 
-The instance runs, and nobody has an account on it yet.
+If your hosting provider has already created your administrator account, sign in with the email address and password you chose during setup. Skip the three steps below.
+
+If nobody has an account yet, follow these steps to create the first administrator.
 
 ::::steps
 :::step title="Create your account"
@@ -385,7 +388,7 @@ Follow @doc(admin.first-administrator). With Docker Compose, put `docker compose
 :::
 ::::
 
-Three things are worth knowing about a new instance:
+These defaults apply when you install Monica yourself. Your hosting provider may change them.
 
 - **Anybody who reaches it can sign up.** Registration is open by default. An administrator closes it from the admin space: see @doc(admin.configuration).
 - **It sends no email** until you set `MAIL_MAILER` and the settings that go with it. The Email part of @doc(hosting.configuration) lists them.
@@ -396,3 +399,29 @@ Three things are worth knowing about a new instance:
 - @doc(admin.first-administrator) to open the admin space.
 - @doc(hosting.configuration) for every setting and its default.
 - @doc(admin.flags) to switch on the capabilities that are still being built.
+
+## Check a release archive
+
+Every release on GitHub carries one archive and two inventories. `monica-v1.2.3.tar.bz2` is the application. `monica-v1.2.3.php.cdx.json` and `monica-v1.2.3.js.cdx.json` list the PHP packages and the JavaScript packages that went into the application, with their versions and licences. Both inventories are in the CycloneDX format, which security tools can read.
+
+The archive is backed by a signed statement from GitHub. It says which repository and which workflow built the file, so you can tell a genuine release from a copy somebody altered. Each inventory is carried inside a signed statement about the application archive. You check it with the [GitHub CLI](https://cli.github.com). Replace `v1.2.3` with the release you downloaded.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Each command prints that the file is verified, and fails when it is not. A failure means the file is not the one the release built, so do not install it.
+
+To check that an inventory is the one the release built, compare it with the statements about the application archive. The command prints `true` when the file matches one of them. Repeat it with the `.js.cdx.json` file for the JavaScript inventory.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+The statements exist for releases built in the public repository. A release built elsewhere, such as in your own fork, carries the files without them.
+:::

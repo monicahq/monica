@@ -41,6 +41,10 @@ use Override;
  * date their page shows; a move or a new job is news about one of them and
  * leaves it.
  *
+ * `is_in_person` says whether its life events usually happen in person: true, false, or null when it
+ * depends on the event. It is only the answer suggested when recording one, copied to the life event
+ * and never followed afterwards.
+ *
  * @property int $id
  * @property string $uuid
  * @property int $account_id
@@ -54,6 +58,7 @@ use Override;
  * @property bool $is_system
  * @property bool $is_active
  * @property bool $updates_last_in_touch
+ * @property bool|null $is_in_person
  * @property int $position
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
@@ -74,6 +79,7 @@ use Override;
     'is_system',
     'is_active',
     'updates_last_in_touch',
+    'is_in_person',
     'position',
 ])]
 class LifeEventType extends Model
@@ -97,6 +103,7 @@ class LifeEventType extends Model
             'is_system' => 'boolean',
             'is_active' => 'boolean',
             'updates_last_in_touch' => 'boolean',
+            'is_in_person' => 'boolean',
             'position' => 'integer',
         ];
     }

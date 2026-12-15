@@ -131,7 +131,7 @@ $possessionAttributes = [
     ['name' => 'values[]', 'type' => 'object', 'description' => 'One value.'],
     ['name' => 'values[].field_id', 'type' => 'uuid', 'description' => 'The id of the field, which is the key to send when writing its value.'],
     ['name' => 'values[].name', 'type' => 'string', 'description' => 'What the field is called.'],
-    ['name' => 'values[].kind', 'type' => 'string', 'description' => 'What the field holds: text, number, date, boolean, select or rating.'],
+    ['name' => 'values[].kind', 'type' => 'string', 'description' => 'What the field holds: text, number, year, date, boolean, select or rating.'],
     ['name' => 'values[].group', 'type' => 'string', 'description' => 'The name of the group the field sits in, or null when it stands alone.'],
     ['name' => 'values[].value', 'type' => 'string', 'description' => 'The value, as the kind of the field reads it: a string for text, a date written as 2005-03-24 and a choice, a number for a number, an integer from 1 to 5 for a rating, and true or false for a boolean.'],
     ['name' => 'acquisition', 'type' => 'object', 'description' => 'How the thing was acquired, read from its acquisition transaction: the earliest purchase, exchange, gift received or inheritance. Each part is null without one. Change it through the transactions, since none of it can be written here.'],
@@ -142,7 +142,7 @@ $possessionAttributes = [
     ['name' => 'acquisition.transaction_id', 'type' => 'uuid', 'description' => 'The id of the acquisition transaction, or null.'],
     ['name' => 'acquisition.declared_value', 'type' => 'object', 'description' => 'What it would cost to replace today, or null.'],
     ['name' => 'acquisition.declared_value.amount', 'type' => 'string', 'description' => 'The amount, a decimal with two digits after the point, such as 12.99.'],
-    ['name' => 'acquisition.declared_value.currency', 'type' => 'string', 'description' => 'The currency: usd, eur, gbp, cad, aud, chf, jpy, brl, inr or cny.'],
+    ['name' => 'acquisition.declared_value.currency', 'type' => 'string', 'description' => 'The currency, in lower case. Nothing is ever converted.'],
     ['name' => 'current_value', 'type' => 'object', 'description' => 'What the thing is worth now: its latest valuation, else its declared value, else null. Read from its valuations, so it cannot be written here.'],
     ['name' => 'current_value.amount', 'type' => 'string', 'description' => 'The amount, a decimal with two digits after the point, such as 15.00.'],
     ['name' => 'current_value.currency', 'type' => 'string', 'description' => 'The currency of the amount, in lower case. Nothing is ever converted.'],
@@ -177,7 +177,7 @@ $attributeBody = [
     ['name' => 'quantity', 'type' => 'integer', 'required' => false, 'description' => 'How many there are, between 1 and 1,000,000.', 'default' => '1', 'example' => 1],
     ['name' => 'is_featured', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the thing is featured. A possession becoming featured is placed last among the featured possessions of the vault.', 'default' => 'false', 'example' => true],
     ['name' => 'declared_value', 'type' => 'number', 'required' => false, 'description' => 'What it would cost to replace today, from 0 to 9999999999.99, kept with two decimals.', 'example' => 12.99],
-    ['name' => 'declared_value_currency', 'type' => 'string', 'required' => false, 'description' => 'The currency of the declared value: usd, eur, gbp, cad, aud, chf, jpy, brl, inr or cny. Required with a value, and dropped without one.', 'example' => 'usd'],
+    ['name' => 'declared_value_currency', 'type' => 'string', 'required' => false, 'description' => 'The currency of the declared value: a code from List currencies, one of the currencies of the account, in any case and stored in lower case. Any other code answers 422 with “Pick one of the currencies of your Currencies list.”, except, on an update, the code the record already holds. Required with a value, and dropped without one.', 'example' => 'usd'],
     ['name' => 'tags', 'type' => 'array', 'required' => false, 'description' => 'The names of the tags the thing carries, each up to 50 characters. A name matching a tag of the account, ignoring case, uses that tag; any other name creates a tag in the account.', 'example' => ['insured']],
 ];
 
@@ -319,10 +319,38 @@ return [
             'rateLimit' => $rateLimit,
             'pathParams' => [$vaultParam, $possessionParam],
             'bodyParams' => [
-                ['name' => 'values', 'type' => 'object', 'required' => true, 'description' => 'The values to write, keyed by the field_id of each field. Text takes up to 2,000 characters, a number takes a number, a date is written as 2005-03-24, a boolean takes true or false, a select field takes one of its own choices, and a rating takes an integer from 1 to 5.', 'example' => [$paymentId => 'Card', $conditionId => 'Used', $serialId => 'SG-2005-0324']],
+                ['name' => 'values', 'type' => 'object', 'required' => true, 'description' => 'The values to write, keyed by the field_id of each field. Text takes up to 2,000 characters, a number takes a number, a year takes a whole number from 1 to 9999, a date is written as 2005-03-24, a boolean takes true or false, a select field takes one of its own choices, and a rating takes an integer from 1 to 5.', 'example' => [$paymentId => 'Card', $conditionId => 'Used', $serialId => 'SG-2005-0324']],
             ],
             'returns' => 'The possession object as it now reads. A vault or a possession of another account answers 404.',
             'response' => ['data' => $mug],
+        ],
+        [
+            'id' => 'currencies-index',
+            'returnFields' => [
+                ['name' => 'data', 'type' => 'array', 'description' => 'The currencies the account counts in, in the order of its Currencies list.'],
+                ['name' => 'data[]', 'type' => 'object', 'description' => 'One currency.'],
+                ['name' => 'data[].code', 'type' => 'string', 'description' => 'Its ISO 4217 code in lower case, which is what every possession amount takes as its currency.'],
+                ['name' => 'data[].name', 'type' => 'string', 'description' => 'Its name in the language of the request, followed by its code.'],
+                ['name' => 'data[].position', 'type' => 'integer', 'description' => 'Its place in the Currencies list, counting from 1.'],
+                ['name' => 'data[].value_list_item_id', 'type' => 'integer', 'description' => 'The id of the value of the Currencies list standing for this currency.'],
+            ],
+            'title' => 'List currencies',
+            'label' => 'List currencies',
+            'method' => 'GET',
+            'path' => '/currencies',
+            'description' => 'List the currencies an amount of a possession can be counted in: the values in use of the Currencies list of the account.',
+            'body' => [
+                'A value of the Currencies list typed as a name, with no currency code, is not listed here. It is still listed by List value lists. A value no longer in use is left out, although a record already counted in it keeps it.',
+                'Add a currency with Add a value on the Currencies list, sending its currency_code. The language comes from the Accept-Language header.',
+            ],
+            'rateLimit' => $rateLimit,
+            'returns' => 'Every currency of the account, not paged. The currencies of another account are never included.',
+            'response' => [
+                'data' => [
+                    ['code' => 'usd', 'name' => 'US dollar (USD)', 'position' => 1, 'value_list_item_id' => 812],
+                    ['code' => 'idr', 'name' => 'Indonesian Rupiah (IDR)', 'position' => 11, 'value_list_item_id' => 940],
+                ],
+            ],
         ],
     ],
 ];

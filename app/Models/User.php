@@ -217,6 +217,16 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     }
 
     /**
+     * Get the testimonials the user wrote.
+     *
+     * @return HasMany<Testimonial, $this>
+     */
+    public function testimonials(): HasMany
+    {
+        return $this->hasMany(Testimonial::class);
+    }
+
+    /**
      * Get the OAuth access tokens the user granted to assistants. The API keys are the Sanctum
      * tokens behind tokens(); Passport's own trait cannot sit next to Sanctum's, so this relation
      * is declared here instead.

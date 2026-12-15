@@ -95,6 +95,12 @@ The API is publicly documented, versioned, authenticated by tokens with limitabl
 
 The API and MCP cover the inbound direction, where an external tool comes to query or modify Monica. The outbound direction, where Monica tells an external tool that something just happened, is handled by **webhooks** (section 14).
 
+**Contact resolution**
+
+An authorized caller can resolve an exact email address or phone number within one vault using REST, MCP, or CLI. Monica checks readable contact fields, including secondary values, and excludes deleted contacts. Email matches ignore case and surrounding whitespace. Phone matches use E.164 and require an explicit region for national request numbers. A stored value without reliable region context cannot contribute a match.
+
+A successful lookup returns `matched`, `ambiguous`, or `not_found` according to the count of distinct matching contacts. It returns public contact IDs and display names. Resolution is read only and does not retain request records or raw identifiers in application logs.
+
 ### 3.7. Multilingual from day one
 
 No text is hardcoded in a single language. That covers the obvious (the interface, emails, notifications) but also what is often forgotten: date and number formats, currencies, plurals, the order of given name and family name which varies by culture, and support for right to left languages.

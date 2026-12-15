@@ -9,10 +9,10 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionValuationConfidenceEnum;
 use App\Enums\PossessionValuationTypeEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\PossessionDeclaredValue;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
@@ -37,7 +37,7 @@ class CreatePossessionValuation
         private readonly PossessionValuationTypeEnum $type,
         private readonly CarbonImmutable $valuedOn,
         private readonly string $amount,
-        private readonly CurrencyEnum $currency,
+        private string $currency,
         private readonly PossessionValuationConfidenceEnum $confidence = PossessionValuationConfidenceEnum::Unknown,
         private readonly ?string $valuer = null,
         private readonly ?string $method = null,
@@ -60,6 +60,13 @@ class CreatePossessionValuation
         if ($this->possession->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This possession is in another account.');
         }
+
+        $this->currency = CurrencyCodes::takeOffered(
+            accountId: $this->user->account_id,
+            code: $this->currency,
+            kept: null,
+            field: 'currency',
+        );
 
         $amount = mb_trim($this->amount);
 

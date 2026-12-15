@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultFieldEnum;
 use App\Enums\RelationshipTypeEnum;
 use App\Models\Contact;
@@ -63,6 +64,38 @@ class ImmediateFamilyBlockTest extends TestCase
             ['Holly Flax', 'Jan Levinson'],
             array_column($block->currentPartners(), 'name'),
         );
+    }
+
+    #[Test]
+    public function it_marks_a_deceased_partner_without_a_current_age_and_drops_current_from_the_heading(): void
+    {
+        $vault = Vault::factory()->create();
+        $jan = $this->personIn($vault, 'Jan', 'Levinson');
+        $david = $this->personIn($vault, 'David', 'Wallace');
+        $david->update(['is_deceased' => true, 'deceased_on' => '2024-03-04', 'deceased_date_precision' => DatePrecisionEnum::Day]);
+        $this->birthday($david, '1958-06-12');
+        $this->romance($vault, $jan, $david);
+
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $jan);
+        $row = $block->currentPartners()[0];
+
+        $this->assertSame('Partner', $block->partnerHeading());
+        $this->assertSame('Deceased · 1958–2024', $row['deceased']);
+        $this->assertNull($row['age']);
+    }
+
+    #[Test]
+    public function it_keeps_current_partner_while_one_partner_is_living(): void
+    {
+        $vault = Vault::factory()->create();
+        $jan = $this->personIn($vault, 'Jan', 'Levinson');
+        $michael = $this->personIn($vault, 'Michael', 'Scott');
+        $this->romance($vault, $jan, $michael);
+
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $jan);
+
+        $this->assertSame('Current partner', $block->partnerHeading());
+        $this->assertNull($block->currentPartners()[0]['deceased']);
     }
 
     #[Test]

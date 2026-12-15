@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\NumberFormatEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Models\Possession;
@@ -33,7 +32,7 @@ class PossessionTransactionsViewModelTest extends TestCase
         $this->record($possession, PossessionTransactionTypeEnum::Fee, '2006-01-03', ['fees' => '85.00']);
         $this->record($possession, PossessionTransactionTypeEnum::Shipping, '2007-05-01', ['shipping' => '12.50']);
         $this->record($possession, PossessionTransactionTypeEnum::Refund, '2007-06-01', ['amount' => '2.50']);
-        $this->record($possession, PossessionTransactionTypeEnum::Tax, '2008-02-02', ['tax' => '9.00'], CurrencyEnum::Euro);
+        $this->record($possession, PossessionTransactionTypeEnum::Tax, '2008-02-02', ['tax' => '9.00'], 'eur');
         $this->record($possession, PossessionTransactionTypeEnum::Fee, '2001-01-01', ['fees' => '100.00']);
 
         $summary = new PossessionTransactionsViewModel(user: $user, possession: $possession)->summary();
@@ -64,11 +63,11 @@ class PossessionTransactionsViewModelTest extends TestCase
         [$user, $possession] = $this->scranton();
         $possession->update(['declared_value' => '50.00', 'declared_value_currency' => 'gbp']);
 
-        $this->assertSame(CurrencyEnum::PoundSterling, new PossessionTransactionsViewModel(user: $user, possession: $possession)->preselectedCurrency());
+        $this->assertSame('gbp', new PossessionTransactionsViewModel(user: $user, possession: $possession)->preselectedCurrency());
 
-        $this->record($possession, PossessionTransactionTypeEnum::Purchase, '2005-03-14', ['amount' => '40.00'], CurrencyEnum::SwissFranc);
+        $this->record($possession, PossessionTransactionTypeEnum::Purchase, '2005-03-14', ['amount' => '40.00'], 'chf');
 
-        $this->assertSame(CurrencyEnum::SwissFranc, new PossessionTransactionsViewModel(user: $user, possession: $possession->fresh())->preselectedCurrency());
+        $this->assertSame('chf', new PossessionTransactionsViewModel(user: $user, possession: $possession->fresh())->preselectedCurrency());
     }
 
     #[Test]
@@ -88,7 +87,7 @@ class PossessionTransactionsViewModelTest extends TestCase
     }
 
     /** @param  array<string, string>  $figures */
-    private function record(Possession $possession, PossessionTransactionTypeEnum $type, ?string $date, array $figures, CurrencyEnum $currency = CurrencyEnum::UsDollar, ?string $counterparty = null): void
+    private function record(Possession $possession, PossessionTransactionTypeEnum $type, ?string $date, array $figures, string $currency = 'usd', ?string $counterparty = null): void
     {
         PossessionTransaction::factory()->create([
             'possession_id' => $possession->id,

@@ -420,7 +420,7 @@
         @foreach (FieldValueFormatter::addressPartNames() as $part => $partName)
           <div @class(['sm:col-span-2' => $part === 'street'])>
             @if ($part === 'country')
-              <x-country-picker
+              <x-code-picker
                 :id="$id.'-country'"
                 :name="$name.'[country]'"
                 :typed-name="$name.'[country_name]'"

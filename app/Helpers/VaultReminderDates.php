@@ -107,7 +107,7 @@ class VaultReminderDates
         $lastDay = $today->addDays($days);
 
         $dates = self::until($vault, $today, $lastDay)
-            ->filter(fn (ReminderOccurrence $occurrence): bool => $kind === self::ALL || self::readsABirthday($occurrence->reminder))
+            ->filter(fn (ReminderOccurrence $occurrence): bool => $kind === self::ALL || (self::readsABirthday($occurrence->reminder) && ! $occurrence->reminder->remindable->is_deceased))
             ->map(fn (ReminderOccurrence $occurrence): VaultReminderDate => self::fromOccurrence($occurrence, $reachesSensitiveFields));
 
         if ($kind === self::BIRTHDAYS) {
@@ -174,7 +174,7 @@ class VaultReminderDates
             occurrence: $occurrence,
             subject: $rule?->remindable,
             date: $occurrence->local_date,
-            age: $rule instanceof Reminder && self::readsABirthday($rule)
+            age: $rule instanceof Reminder && self::readsABirthday($rule) && ! $rule->remindable->is_deceased
                 ? self::ageOn($rule->fieldValue, $occurrence->local_date, $reachesSensitiveFields)
                 : null,
         );
@@ -207,7 +207,7 @@ class VaultReminderDates
             ->where('vault_id', $vault->id)
             ->where('account_id', $vault->account_id)
             ->where('valuable_type', (new Contact)->getMorphClass())
-            ->whereIn('valuable_id', Contact::query()->where('vault_id', $vault->id)->listed()->select('id'))
+            ->whereIn('valuable_id', Contact::query()->where('vault_id', $vault->id)->listed()->where('is_deceased', false)->select('id'))
             ->where('field_key', DefaultFieldEnum::Birthday->value)
             ->whereNull('field_value_row_id')
             ->whereNotNull('value_date')

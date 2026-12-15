@@ -45,6 +45,7 @@ class PossessionTransactionControllerTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
 
@@ -73,6 +74,7 @@ class PossessionTransactionControllerTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
+        $this->offerSuppliedCurrencies($user);
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
 

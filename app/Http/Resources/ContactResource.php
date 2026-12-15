@@ -11,6 +11,7 @@ namespace App\Http\Resources;
 
 use App\Enums\ApiKeyScopeEnum;
 use App\Helpers\Birthday;
+use App\Helpers\DeathDate;
 use App\Models\Contact;
 use App\Models\ValueListItem;
 use Carbon\CarbonImmutable;
@@ -36,6 +37,7 @@ class ContactResource extends JsonResource
     public function toArray(Request $request): array
     {
         $birthday = $this->birthdayFor($request);
+        $death = DeathDate::of($this->resource);
 
         return [
             'type' => 'contact',
@@ -60,8 +62,14 @@ class ContactResource extends JsonResource
                 'is_archived' => $this->is_archived,
                 'is_partial' => $this->is_partial,
                 'is_me' => $this->is_me,
-                'age' => $birthday?->age(),
-                'next_birthday_on' => $birthday?->next()?->format('Y-m-d'),
+                'is_deceased' => $this->is_deceased,
+                'deceased_on' => $this->is_deceased && ! $death->isUnknown()
+                    ? ['day' => $death->day, 'month' => $death->month, 'year' => $death->year]
+                    : null,
+                'age' => $this->is_deceased
+                    ? $death->ageAt($birthday === null ? null : $this->birthday)
+                    : $birthday?->age(),
+                'next_birthday_on' => $this->is_deceased ? null : $birthday?->next()?->format('Y-m-d'),
                 'structure_version_id' => $this->structure_version_id,
                 'template_name' => $this->structureVersion->structure->owner->name,
                 'categories' => ($this->categories ?? $this->resource->heldCategories($this->reachesSensitiveFields($request)))
@@ -70,6 +78,7 @@ class ContactResource extends JsonResource
                     ->all(),
                 'last_life_event_at' => $this->last_life_event_at?->timestamp,
                 'last_interaction_at' => $this->last_interaction_at?->timestamp,
+                'last_seen' => $this->lastSeen(),
                 'last_consulted_at' => $this->last_consulted_at?->timestamp,
                 'created_at' => $this->created_at->timestamp,
                 'updated_at' => $this->updated_at?->timestamp,
@@ -78,6 +87,23 @@ class ContactResource extends JsonResource
                 'self' => route('api.v1.contacts.show', [$this->vault, $this->resource]),
                 'web' => route('contacts.show', [$this->vault, $this->resource]),
             ],
+        ];
+    }
+
+    /** @return array{from: ?string, to: ?string, precision: ?string, life_event: string}|null */
+    private function lastSeen(): ?array
+    {
+        $lifeEvent = $this->is_me ? null : $this->lastSeenLifeEvent;
+
+        if ($lifeEvent === null) {
+            return null;
+        }
+
+        return [
+            'from' => $this->last_seen_from?->format('Y-m-d'),
+            'to' => $this->last_seen_to?->format('Y-m-d'),
+            'precision' => $this->lastSeenPrecision()?->value,
+            'life_event' => $lifeEvent->uuid,
         ];
     }
 

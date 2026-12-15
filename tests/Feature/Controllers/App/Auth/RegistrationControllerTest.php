@@ -129,6 +129,16 @@ class RegistrationControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_an_email_address_without_a_domain_extension(): void
+    {
+        $response = $this->post(route('auth.register.create'), $this->validPayload(['email' => 'jim.halpert@dundermifflin']));
+
+        $response->assertSessionHasErrors('email');
+        $this->assertGuest();
+        $this->assertEquals(0, User::query()->count());
+    }
+
+    #[Test]
     public function it_stores_an_email_address_typed_with_capitals_in_lowercase(): void
     {
         Queue::fake();

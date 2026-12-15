@@ -20,11 +20,13 @@ use App\Enums\ValueListEnum;
 use App\Exceptions\VaultHasNoContactDefault;
 use App\Helpers\ContactListCatalogue;
 use App\Helpers\ContactListCells;
+use App\Helpers\FlagState;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ContactResource;
 use App\Jobs\RecordContactVisit;
 use App\Models\Contact;
 use App\Models\ContactListColumn;
+use App\Models\Group;
 use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\ValueList;
@@ -48,6 +50,11 @@ class ContactController extends Controller
         $validated = $request->validate([
             'filter' => ['nullable', 'string', Rule::in(ContactGroupingEnum::values())],
             'query' => ['nullable', 'string', 'max:255'],
+            'deceased' => ['nullable', 'string', Rule::in([Contact::LIVING, Contact::DECEASED])],
+            ...FlagState::isOn('groups', $vault->account) ? [
+                'groups' => ['array'],
+                'groups.*' => ['string', 'uuid', Rule::exists('groups', 'uuid')->where('vault_id', $vault->id)->whereNull('deleted_at')],
+            ] : [],
             'sort' => ['nullable', 'string', Rule::in(ContactSortEnum::values())],
             'direction' => ['nullable', 'string', Rule::enum(SortDirectionEnum::class)],
             'categories' => ['array'],
@@ -60,6 +67,11 @@ class ContactController extends Controller
         ]);
 
         $categoryIds = array_map(intval(...), $validated['categories'] ?? []);
+        $groupIds = ($validated['groups'] ?? []) === [] ? [] : Group::query()
+            ->where('vault_id', $vault->id)
+            ->whereIn('uuid', $validated['groups'])
+            ->pluck('id')
+            ->all();
 
         $perPage = max(1, min(
             (int) $request->query('per_page', (string) config('monica.api_default_items_per_page')),
@@ -70,12 +82,14 @@ class ContactController extends Controller
             ->where('vault_id', $vault->id)
             ->inGrouping(ContactGroupingEnum::fromValueOrEveryone($validated['filter'] ?? null))
             ->matchingSearch($validated['query'] ?? '')
+            ->inLifeState($validated['deceased'] ?? null)
             ->when($categoryIds !== [], fn (Builder $query): Builder => $query->holdingAnyCategory($categoryIds, $this->reachesSensitiveFields($request->user())))
+            ->when($groupIds !== [], fn (Builder $query): Builder => $query->inAnyGroup($groupIds))
             ->sortedBy(
                 ContactSortEnum::fromValueOrName($validated['sort'] ?? null),
                 SortDirectionEnum::fromValueOrAscending($validated['direction'] ?? null),
             )
-            ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'nameRepresentations', 'birthday.field'])
+            ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'nameRepresentations', 'birthday.field', 'lastSeenLifeEvent:id,uuid'])
             ->paginate($perPage);
 
         $categories = Contact::heldCategoriesOf($contacts->getCollection(), $this->reachesSensitiveFields($request->user()));
@@ -193,7 +207,7 @@ class ContactController extends Controller
         return Contact::query()
             ->where('vault_id', $vault->id)
             ->addressedBy($address)
-            ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'birthday.field'])
+            ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'birthday.field', 'lastSeenLifeEvent:id,uuid'])
             ->firstOrFail();
     }
 

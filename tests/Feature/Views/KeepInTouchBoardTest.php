@@ -33,6 +33,16 @@ class KeepInTouchBoardTest extends TestCase
     }
 
     #[Test]
+    public function the_phone_chips_select_their_lane_and_report_which_one_is_pressed(): void
+    {
+        [$response] = $this->board();
+
+        $response->assertSee('value="weekly"', escape: false);
+        $response->assertSee('@click="phoneLane = $el.value"', escape: false);
+        $response->assertSee('x-bind:aria-pressed="phoneLane === $el.value"', escape: false);
+    }
+
+    #[Test]
     public function each_card_has_a_move_menu_with_its_lane_checked_and_the_way_to_another_rhythm(): void
     {
         [$response, $jim] = $this->board();

@@ -9,9 +9,9 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
-use App\Enums\CurrencyEnum;
 use App\Enums\PossessionMaintenanceTypeEnum;
 use App\Enums\UserActionEnum;
+use App\Helpers\CurrencyCodes;
 use App\Helpers\PossessionMaintenanceRecordAttributes;
 use App\Jobs\LogUserAction;
 use App\Models\Possession;
@@ -37,7 +37,7 @@ class CreatePossessionMaintenanceRecord
         private readonly CarbonImmutable $performedOn,
         private readonly ?string $performedBy = null,
         private readonly ?string $cost = null,
-        private readonly ?CurrencyEnum $currency = null,
+        private ?string $currency = null,
         private readonly ?PossessionCondition $conditionBefore = null,
         private readonly ?PossessionCondition $conditionAfter = null,
         private readonly ?CarbonImmutable $nextDueOn = null,
@@ -66,6 +66,13 @@ class CreatePossessionMaintenanceRecord
         if ($this->conditionAfter instanceof PossessionCondition && $this->conditionAfter->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This possession condition is in another account.');
         }
+
+        $this->currency = CurrencyCodes::takeOffered(
+            accountId: $this->user->account_id,
+            code: $this->currency,
+            kept: null,
+            field: 'currency',
+        );
     }
 
     private function create(): void

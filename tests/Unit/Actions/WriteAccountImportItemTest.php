@@ -48,8 +48,10 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\LifeEvent;
+use App\Models\LifeEventType;
 use App\Models\Log;
 use App\Models\Relationship;
 use App\Models\RelationshipType;
@@ -434,6 +436,78 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_answer_the_precision_and_the_end_day_and_works_last_seen_out_at_once(): void
+    {
+        Queue::fake();
+        $this->travelTo(CarbonImmutable::parse('2026-12-14 10:00'));
+
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $dwight = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Dwight', lastName: 'Schrute')->execute();
+        $lunch = $this->lifeEventTypeAsking($this->michael, 'Lunch');
+
+        new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $jim, lifeEventType: $lunch, happenedOn: CarbonImmutable::parse('2026-04-15'), title: 'April', userWasThere: true, datePrecision: DatePrecisionEnum::Month, inPerson: true)->execute();
+        new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $dwight, lifeEventType: $lunch, happenedOn: CarbonImmutable::parse('2026-05-04'), title: 'Trip', userWasThere: true, inPerson: true, endedOn: CarbonImmutable::parse('2026-05-07'))->execute();
+        new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $dwight, lifeEventType: $lunch, happenedOn: CarbonImmutable::parse('2026-06-01'), title: 'Remote', userWasThere: true, inPerson: false)->execute();
+        new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $dwight, lifeEventType: $lunch, happenedOn: CarbonImmutable::parse('2026-06-02'), title: 'Unsaid', userWasThere: true)->execute();
+
+        $pam = $this->accountHolder('Pam', 'Beesly');
+        $import = $this->readMonicaImport($pam, $this->exported($scranton));
+        new StartAccountImport(user: $pam, import: $import, vaultName: 'Scranton')->execute();
+
+        $this->writeEveryItem($import);
+
+        $vaultId = $import->refresh()->vault_id;
+        $event = fn (string $title): LifeEvent => LifeEvent::query()->where('vault_id', $vaultId)->where('title', $title)->sole();
+
+        $this->assertTrue($event('April')->is_in_person);
+        $this->assertSame(DatePrecisionEnum::Month, $event('April')->date_precision);
+        $this->assertTrue($event('Trip')->is_in_person);
+        $this->assertSame('2026-05-07', $event('Trip')->ended_on?->toDateString());
+        $this->assertFalse($event('Remote')->is_in_person);
+        $this->assertNull($event('Unsaid')->is_in_person);
+
+        $importedJim = Contact::query()->where('vault_id', $vaultId)->where('first_name', 'Jim')->sole();
+        $importedDwight = Contact::query()->where('vault_id', $vaultId)->where('first_name', 'Dwight')->sole();
+        $this->assertSame('2026-04-01', $importedJim->last_seen_from?->toDateString());
+        $this->assertSame('2026-04-30', $importedJim->last_seen_to?->toDateString());
+        $this->assertSame($event('April')->id, $importedJim->last_seen_life_event_id);
+        $this->assertSame('2026-05-07', $importedDwight->last_seen_to?->toDateString());
+        $this->assertSame($event('Trip')->id, $importedDwight->last_seen_life_event_id);
+    }
+
+    #[Test]
+    public function it_does_not_reuse_a_type_that_suggests_another_mode_than_the_file_says(): void
+    {
+        Queue::fake();
+
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $theirs = LifeEventType::query()->where('account_id', $this->michael->account_id)->where('key', 'meal')->firstOr(fn (): LifeEventType => tap($this->lifeEventTypeAsking($this->michael, 'Meal'))->update(['key' => 'meal', 'is_system' => true]));
+        $theirs->update(['is_in_person' => false]);
+        new CreateLifeEvent(user: $this->michael, vault: $scranton, contact: $jim, lifeEventType: $theirs, happenedOn: CarbonImmutable::parse('2026-06-01'), title: 'Lunch')->execute();
+
+        $importing = fn (?bool $ownMode): array => (function () use ($scranton, $ownMode): array {
+            $pam = $this->accountHolder('Pam'.random_int(1, 9999), 'Beesly');
+            $own = LifeEventType::query()->where('account_id', $pam->account_id)->where('key', 'meal')->firstOr(fn (): LifeEventType => tap($this->lifeEventTypeAsking($pam, 'Meal'))->update(['key' => 'meal', 'is_system' => true]));
+            $own->update(['is_in_person' => $ownMode]);
+
+            $import = $this->readMonicaImport($pam, $this->exported($scranton));
+            new StartAccountImport(user: $pam, import: $import, vaultName: 'Scranton')->execute();
+            $this->writeEveryItem($import);
+
+            return [$own->refresh()->is_in_person, LifeEventType::query()->where('account_id', $pam->account_id)->count()];
+        })();
+
+        [$differentMode, $differentTypes] = $importing(true);
+        [$sameMode, $sameTypes] = $importing(false);
+
+        $this->assertTrue($differentMode);
+        $this->assertSame($sameTypes + 1, $differentTypes);
+        $this->assertFalse($sameMode);
+    }
+
+    #[Test]
     public function it_takes_the_user_as_absent_from_a_life_event_of_an_older_export_that_does_not_list_them(): void
     {
         Queue::fake();
@@ -474,6 +548,131 @@ class WriteAccountImportItemTest extends TestCase
             $this->assertInstanceOf(CarbonInterface::class, $createdAt);
             $this->assertSame('2009-03-26', $createdAt->format('Y-m-d'), $kind);
         }
+    }
+
+    #[Test]
+    public function it_keeps_when_each_note_was_created_in_a_monica_4_file(): void
+    {
+        $import = $this->started();
+        $this->writeEveryItem($import);
+
+        $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'Hosts the Dundies every year.')->sole();
+
+        $this->assertSame('2019-01-02', $note->created_at->format('Y-m-d'));
+        $this->assertSame('2019-01-02', $note->updated_at->format('Y-m-d'));
+        $row = FieldValueRow::query()->findOrFail($note->field_value_row_id);
+        $this->assertSame('2019-01-02', $row->created_at->format('Y-m-d'));
+        $this->assertSame('2019-01-02', $row->updated_at->format('Y-m-d'));
+
+        $mug = FieldValue::query()->where('field_key', 'note')->where('value_text', "World's best boss mug on the desk.")->sole();
+
+        $this->assertSame('2018-01-02', $mug->created_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_when_a_note_made_from_a_gift_was_created_in_a_monica_4_file(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['gifts'] ?? []));
+        $payload = $item->payload;
+        $payload['gifts'][0]['created_at'] = '2011-05-06T09:00:00Z';
+        $payload['gifts'][0]['updated_at'] = '2012-07-08T09:00:00Z';
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Gift: Oven mitt%')->firstOrFail();
+
+        $this->assertSame('2011-05-06', $note->created_at->format('Y-m-d'));
+        $this->assertSame('2012-07-08', $note->updated_at->format('Y-m-d'));
+        $row = FieldValueRow::query()->findOrFail($note->field_value_row_id);
+        $this->assertSame('2011-05-06', $row->created_at->format('Y-m-d'));
+        $this->assertSame('2012-07-08', $row->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_when_notes_made_from_a_debt_and_a_task_were_created_in_a_monica_4_file(): void
+    {
+        $import = $this->started();
+        $this->writeEveryItem($import);
+
+        $debt = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Debt: You owe 20.00 USD%')->sole();
+        $this->assertSame('2019-03-23', $debt->created_at->format('Y-m-d'));
+
+        $task = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Task: Plan the fun run%')->sole();
+        $this->assertSame('2019-09-06', $task->created_at->format('Y-m-d'));
+        $this->assertSame('2019-09-06', $task->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_when_a_note_made_from_contact_information_or_an_address_was_created_in_a_monica_4_file(): void
+    {
+        Field::query()->where('account_id', $this->michael->account_id)->where('key', 'email')->update(['key' => 'email_elsewhere']);
+        Field::query()->where('account_id', $this->michael->account_id)->where('key', 'address')->update(['key' => 'address_elsewhere']);
+
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['contact_fields'] ?? []) && ! empty($candidate->payload['addresses'] ?? []));
+        $payload = $item->payload;
+        $payload['contact_fields'][0]['created_at'] = '2013-04-05T09:00:00Z';
+        $payload['contact_fields'][0]['updated_at'] = '2014-06-07T09:00:00Z';
+        $payload['addresses'][0]['created_at'] = '2015-08-09T09:00:00Z';
+        $payload['addresses'][0]['updated_at'] = null;
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $email = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', '%michael@dundermifflin.test')->sole();
+        $this->assertSame('2013-04-05', $email->created_at->format('Y-m-d'));
+        $this->assertSame('2014-06-07', $email->updated_at->format('Y-m-d'));
+        $this->assertSame('2014-06-07', FieldValueRow::query()->findOrFail($email->field_value_row_id)->updated_at->format('Y-m-d'));
+
+        $address = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', '126 Kellum Court%')->sole();
+        $this->assertSame('2015-08-09', $address->created_at->format('Y-m-d'));
+        $this->assertSame('2015-08-09', $address->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_dates_a_day_rating_by_the_day_rated_even_when_written_later(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'journal_entry')->get()
+            ->firstOrFail(fn (AccountImportItem $entry): bool => $entry->payload['type'] === 'day');
+        $item->update(['payload' => [
+            ...$item->payload,
+            'date' => '2021-05-02T12:00:00Z',
+            'created_at' => '2021-05-04T12:00:00Z',
+        ]]);
+
+        $this->writeEveryItem($import);
+
+        $row = FieldValueRow::query()->findOrFail($item->refresh()->record_id);
+        $note = $row->values()->where('field_key', 'note')->sole();
+        $this->assertSame('2021-05-02', $row->created_at->toDateString());
+        $this->assertSame('2021-05-02', $note->created_at->toDateString());
+    }
+
+    #[Test]
+    public function it_dates_a_note_with_no_date_in_the_file_at_the_import(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['notes'] ?? []));
+        $payload = $item->payload;
+        $payload['notes'][0]['created_at'] = null;
+        $payload['notes'][0]['updated_at'] = null;
+        $payload['notes'][0]['body'] = 'Undated in the file.';
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'Undated in the file.')->sole();
+        $this->assertTrue($note->created_at->isToday());
+        $this->assertTrue($note->updated_at->isToday());
     }
 
     #[Test]

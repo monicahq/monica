@@ -20,6 +20,7 @@ use App\Exceptions\ImportExceedsALimit;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\WriteAccountImportBatch;
 use App\Models\AccountImport;
+use App\Models\AccountImportItem;
 use App\Models\Contact;
 use App\Models\User;
 use App\Models\Vault;
@@ -295,6 +296,39 @@ class StartAccountImportTest extends TestCase
         new StartAccountImport(user: $this->michael, import: $import, vault: $vault)->execute();
 
         $this->assertSame(AccountImportStatusEnum::Writing, $import->refresh()->status);
+    }
+
+    #[Test]
+    public function it_counts_the_contacts_beyond_the_first_batch_of_five_hundred(): void
+    {
+        config(['monica.self_hosted' => false, 'monica.free_contact_limit' => 500, 'monica.free_vault_limit' => 10]);
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id, 'status' => AccountImportStatusEnum::Read]);
+        AccountImportItem::factory()->count(501)->create(['account_import_id' => $import->id, 'account_id' => $this->michael->account_id, 'kind' => 'contact']);
+
+        try {
+            new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin')->execute();
+            $this->fail('The import was not refused.');
+        } catch (ImportExceedsALimit $exception) {
+            $this->assertStringContainsString('501 contacts', $exception->getMessage());
+        }
+    }
+
+    #[Test]
+    public function it_counts_the_files_beyond_the_first_batch_of_five_hundred(): void
+    {
+        config(['monica.self_hosted' => false, 'monica.free_contact_limit' => 100, 'monica.free_vault_limit' => 10]);
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id, 'status' => AccountImportStatusEnum::Read]);
+        AccountImportItem::factory()->count(501)->create([
+            'account_import_id' => $import->id,
+            'account_id' => $this->michael->account_id,
+            'kind' => 'file',
+            'payload' => ['size_in_bytes' => 1],
+        ]);
+        $this->michael->account->update(['storage_limit_in_bytes' => 500, 'storage_used_in_bytes' => 0]);
+
+        $this->expectException(ImportExceedsALimit::class);
+
+        new StartAccountImport(user: $this->michael, import: $import, vaultName: 'Dunder Mifflin')->execute();
     }
 
     #[Test]

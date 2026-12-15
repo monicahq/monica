@@ -232,4 +232,60 @@ class ContactPolicyTest extends TestCase
 
         $this->assertFalse(Gate::forUser(null)->allows('keepInTouch', $jim));
     }
+
+    #[Test]
+    public function it_refuses_keeping_in_touch_with_a_deceased_contact(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $david = Contact::factory()->deceased()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'David', 'last_name' => 'Wallace']);
+
+        $response = Gate::forUser($user)->inspect('keepInTouch', $david);
+
+        $this->assertTrue($response->denied());
+        $this->assertSame('David Wallace is marked as deceased, so Keep in touch is paused. Their setting is kept.', $response->message());
+    }
+
+    #[Test]
+    public function it_allows_marking_any_other_contact_as_deceased(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $david = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+
+        $this->assertTrue(Gate::forUser($user)->allows('markAsDeceased', $david));
+    }
+
+    #[Test]
+    public function it_refuses_marking_the_contact_representing_the_account_holder_as_deceased(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $me = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'is_me' => true]);
+
+        $response = Gate::forUser($user)->inspect('markAsDeceased', $me);
+
+        $this->assertTrue($response->denied());
+        $this->assertSame('This is the contact that represents you.', $response->message());
+    }
+
+    #[Test]
+    public function it_refuses_marking_a_contact_already_marked_as_deceased(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $david = Contact::factory()->deceased()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+
+        $this->assertTrue(Gate::forUser($user)->inspect('markAsDeceased', $david)->denied());
+    }
+
+    #[Test]
+    public function it_refuses_marking_as_deceased_when_nobody_is_signed_in(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $david = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+
+        $this->assertFalse(Gate::forUser(null)->allows('markAsDeceased', $david));
+    }
 }

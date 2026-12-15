@@ -167,7 +167,7 @@ class PossessionTimelineViewModel
         return [
             'title' => __($transaction->type->label()),
             'detail' => $this->joined([$counterparty, $transaction->note]),
-            'amount' => $transaction->total() === null ? null : $this->money($transaction->total(), $transaction->currency?->value),
+            'amount' => $transaction->total() === null ? null : $this->money($transaction->total(), $transaction->currency),
             'amountNote' => $transaction->total() === null ? null : __('Total'),
         ];
     }
@@ -178,7 +178,7 @@ class PossessionTimelineViewModel
         return [
             'title' => __('Covered by :insurer', ['insurer' => $record->insurer]),
             'detail' => $this->joined([$record->coverage, $record->note]),
-            'amount' => $this->money($record->insured_value, $record->currency->value),
+            'amount' => $this->money($record->insured_value, $record->currency),
             'amountNote' => __('Insured for'),
         ];
     }
@@ -189,7 +189,7 @@ class PossessionTimelineViewModel
         return [
             'title' => __($valuation->type->label()),
             'detail' => $this->joined([$valuation->valuer, $valuation->note]),
-            'amount' => $this->money($valuation->amount, $valuation->currency->value),
+            'amount' => $this->money($valuation->amount, $valuation->currency),
             'amountNote' => $this->changeFromThePrevious($valuation),
         ];
     }
@@ -206,8 +206,8 @@ class PossessionTimelineViewModel
         $difference = bcsub($valuation->amount, $previous->amount, 2);
 
         return match (bccomp($difference, '0', 2)) {
-            1 => __('Up :amount', ['amount' => $this->money($difference, $valuation->currency->value)]),
-            -1 => __('Down :amount', ['amount' => $this->money(mb_ltrim($difference, '-'), $valuation->currency->value)]),
+            1 => __('Up :amount', ['amount' => $this->money($difference, $valuation->currency)]),
+            -1 => __('Down :amount', ['amount' => $this->money(mb_ltrim($difference, '-'), $valuation->currency)]),
             default => __('Unchanged'),
         };
     }
@@ -229,7 +229,7 @@ class PossessionTimelineViewModel
         return [
             'title' => $record->title,
             'detail' => $this->joined([$record->performed_by, $record->description]),
-            'amount' => $record->cost === null ? null : $this->money($record->cost, $record->currency?->value),
+            'amount' => $record->cost === null ? null : $this->money($record->cost, $record->currency),
             'amountNote' => $record->cost === null ? null : __('Paid'),
         ];
     }

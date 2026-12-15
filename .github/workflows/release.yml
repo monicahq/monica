@@ -14,8 +14,6 @@ on:
   workflow_dispatch:
 
 env:
-  php-version: '8.5'
-  node-version: 24
   semantic_version: 26
   semantic_node_version: 24
 
@@ -24,15 +22,27 @@ jobs:
     runs-on: ubuntu-latest
     name: Semantic release
     if: github.event_name != 'pull_request'
+    environment: monica-release
     outputs:
       new_release_published: ${{ steps.semantic.outputs.new_release_published }}
       new_release_version: ${{ steps.semantic.outputs.new_release_version }}
 
     steps:
+      - name: Generate GH token
+        id: generate_token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-issues: write
+          permission-pull-requests: write
+
       - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # Get all tags
+          token: ${{ steps.generate_token.outputs.token }}
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -43,8 +53,7 @@ jobs:
         uses: cycjimmy/semantic-release-action@ad51787758d9654d5a75150a89a6fa9b3ccef95e # v8.1.4
         id: semantic
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_TOKEN_RELEASE: ${{ secrets.GH_TOKEN_RELEASE }}
+          GITHUB_TOKEN: ${{ steps.generate_token.outputs.token }}
         with:
           semantic_version: ${{ env.semantic_version }}
           extra_plugins: |
@@ -66,112 +75,88 @@ jobs:
 
   package:
     needs: semantic
-    runs-on: ubuntu-latest
     name: Package release
     if: needs.semantic.outputs.new_release_published == 'true'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/package.yml
+    with:
+      version: ${{ needs.semantic.outputs.new_release_version }}
+      ref: v${{ needs.semantic.outputs.new_release_version }}
+
+  attest:
+    needs: [semantic, package]
+    runs-on: ubuntu-latest
+    name: Attest release
+    if: needs.semantic.outputs.new_release_published == 'true' && github.event.repository.visibility == 'public'
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Download release files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+
+      - name: Attest build provenance of the archive
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: monica-v${{ needs.semantic.outputs.new_release_version }}.tar.bz2
+
+      - name: Attest PHP inventory
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: monica-v${{ needs.semantic.outputs.new_release_version }}.tar.bz2
+          sbom-path: monica-v${{ needs.semantic.outputs.new_release_version }}.php.cdx.json
+
+      - name: Attest JavaScript inventory
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: monica-v${{ needs.semantic.outputs.new_release_version }}.tar.bz2
+          sbom-path: monica-v${{ needs.semantic.outputs.new_release_version }}.js.cdx.json
+
+  publish:
+    needs: [semantic, package, attest]
+    runs-on: ubuntu-latest
+    name: Publish release files
+    # attest is skipped outside a public repository, and a failed attest must stop the release files.
+    if: ${{ !cancelled() && needs.semantic.outputs.new_release_published == 'true' && needs.package.result == 'success' && (needs.attest.result == 'success' || needs.attest.result == 'skipped') }}
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: v${{ needs.semantic.outputs.new_release_version }}
-
-      - name: Checkout sources
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
           path: actions
 
-      - name: Setup PHP
-        uses: ./actions/.github/actions/php
+      - name: Download release files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          php-version: ${{ env.php-version }}
-          option: '--no-dev'
+          name: release-files
 
-      - name: Setup JS environment
-        uses: ./actions/.github/actions/js
-        with:
-          node-version: ${{ env.node-version }}
-
-      - name: Create package
-        id: package
+      - name: Verify attestations
+        if: github.event.repository.visibility == 'public'
         run: |
           set -eo pipefail
-          ROOT=$(pwd)
 
-          echo -n "version: "
-          echo -n "$RELEASE_VERSION" | tee $ROOT/config/.version
-          echo -n -e "\ncommit: "
-          echo -n $GITHUB_SHA | tee $ROOT/config/.commit
-          echo -n -e "\nrelease: "
-          echo -n ${release:-$RELEASE_VERSION} | tee $ROOT/config/.release
-          echo ""
-
-          # PACKAGE
           package=monica-$RELEASE_VERSION
-          mkdir -p $package/database
-          ln -s $ROOT/.editorconfig $package/
-          ln -s $ROOT/.env.example $package/
-          ln -s $ROOT/.mcp.json $package/
-          ln -s $ROOT/.npmrc $package/
-          ln -s $ROOT/artisan $package/
-          ln -s $ROOT/boost.json $package/
-          ln -s $ROOT/bun.lock $package/
-          ln -s $ROOT/CODE_OF_CONDUCT.md $package/
-          ln -s $ROOT/composer.json $package/
-          ln -s $ROOT/composer.lock $package/
-          ln -s $ROOT/LICENSE.md $package/
-          ln -s $ROOT/LICENSES $package/
-          ln -s $ROOT/package.json $package/
-          ln -s $ROOT/README.md $package/
-          ln -s $ROOT/SECURITY.md $package/
-          ln -s $ROOT/vite.config.js $package/
-          ln -s $ROOT/.devcontainer $package/
-          ln -s $ROOT/app $package/
-          ln -s $ROOT/bootstrap $package/
-          ln -s $ROOT/changelog $package/
-          ln -s $ROOT/config $package/
-          ln -s $ROOT/lang $package/
-          ln -s $ROOT/public $package/
-          ln -s $ROOT/resources $package/
-          ln -s $ROOT/routes $package/
-          ln -s $ROOT/vendor $package/
 
-          ln -s $ROOT/database/factories $package/database/
-          ln -s $ROOT/database/migrations $package/database/
-          ln -s $ROOT/database/seeders $package/database/
+          echo "Verifying build provenance of '$package.tar.bz2'…"
+          gh attestation verify "$package.tar.bz2" --repo "$GITHUB_REPOSITORY"
 
-          mkdir -p $package/storage/app/private
-          mkdir -p $package/storage/app/public
-          mkdir -p $package/storage/logs
-          mkdir -p $package/storage/framework/cache
-          mkdir -p $package/storage/framework/views
-          mkdir -p $package/storage/framework/sessions
+          gh attestation verify "$package.tar.bz2" --repo "$GITHUB_REPOSITORY" \
+            --predicate-type https://cyclonedx.org/bom --format json > "$RUNNER_TEMP/inventories.json"
 
-          tar chfj $package.tar.bz2 --exclude .gitignore --exclude .gitkeep $package
-          sha512sum "$package.tar.bz2" > "$package.tar.bz2.sha512"
-
-          echo "file=$package.tar.bz2" >> $GITHUB_OUTPUT
-          echo "base=$package" >> $GITHUB_OUTPUT
+          for f in "$package.php.cdx.json" "$package.js.cdx.json"; do
+            echo "Verifying the inventory '$f'…"
+            serial=$(jq -er .serialNumber "$f")
+            jq -e --arg serial "$serial" 'any(.[]; .verificationResult.statement.predicate.serialNumber == $serial)' "$RUNNER_TEMP/inventories.json" > /dev/null
+          done
         env:
-          RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
-
-      - name: Create assets
-        id: assets
-        run: |
-          set -eo pipefail
-          ROOT=$(pwd)
-
-          assets=monica-assets-$RELEASE_VERSION
-          mkdir -p $assets/public
-          mkdir -p $assets/bootstrap
-          ln -s $ROOT/public/build $assets/public/
-
-          tar chfj $assets.tar.bz2 --exclude .gitignore --exclude .gitkeep $assets
-          sha512sum "$assets.tar.bz2" > "$assets.tar.bz2.sha512"
-
-          echo "file=$assets.tar.bz2" >> $GITHUB_OUTPUT
-          echo "base=$assets" >> $GITHUB_OUTPUT
-        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
 
       - name: Import GPG key
@@ -184,40 +169,37 @@ jobs:
         run: |
           set -eo pipefail
 
+          package=monica-$RELEASE_VERSION
+
           if [ -n "${GPG_FINGERPRINT:-}" -a -n "${GPG_PASSPHRASE:-}" ]; then
-              for f in {${{ steps.package.outputs.base }},${{ steps.assets.outputs.base }}}.tar.bz2{,.sha512}; do
+              for f in "$package.tar.bz2" "$package.tar.bz2.sha512"; do
                   echo "Signing '$f'…"
                   echo "$GPG_PASSPHRASE" | gpg --batch --yes --passphrase-fd 0 --pinentry-mode=loopback --local-user $GPG_FINGERPRINT --sign --armor --detach-sig --output "$f.asc" "$f"
                   echo -e "\nSigned with key fingerprint $GPG_FINGERPRINT" >> "$f.asc"
               done
           fi
         env:
+          RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
           GPG_FINGERPRINT: ${{ steps.import-gpg.outputs.fingerprint }}
 
       - name: Publish package
         run: |
-          for f in {${{ steps.package.outputs.file }},${{ steps.assets.outputs.file }}}{,.asc,.sha512,.sha512.asc}; do
+          set -eo pipefail
+
+          package=monica-$RELEASE_VERSION
+
+          for f in "$package.tar.bz2"{,.asc,.sha512,.sha512.asc} "$package.php.cdx.json" "$package.js.cdx.json"; do
             echo "Uploading release file '$f'…"
-            gh release upload "v${{ needs.semantic.outputs.new_release_version }}" "$f" --clobber
+            gh release upload "$RELEASE_VERSION" "$f" --clobber
           done
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Store package
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: package
-          path: ${{ steps.package.outputs.file }}
-
-      - name: Store assets
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: assets
-          path: ${{ steps.assets.outputs.file }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_VERSION: v${{ needs.semantic.outputs.new_release_version }}
 
   docker-workflow:
-    needs: [semantic, package]
+    needs: [semantic, publish]
     runs-on: ubuntu-latest
     name: Docker release create
     environment: monica-docker

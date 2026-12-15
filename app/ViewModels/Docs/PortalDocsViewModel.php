@@ -133,7 +133,7 @@ class PortalDocsViewModel
 
     public function lastUpdatedLabel(): ?string
     {
-        return $this->lastUpdated()?->locale($this->locale())->isoFormat('LL');
+        return $this->lastUpdated()?->locale(app()->getLocale())->isoFormat('LL');
     }
 
     /** @return array{lead: ?string, blocks: list<array{type: string, html?: string, title?: ?string, screenshot?: array{label: string, src: ?string}, steps?: list<array{title: ?string, html: string, screenshot: ?array{label: string, src: ?string}}>}>, contents: list<array{id: string, label: string}>} */
