@@ -196,6 +196,28 @@ Chun ordú de chuid Monica a rith, mar an ceann a ainmníonn riarthóir, rith sa
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Coinnigh Monica luchtaithe le FrankenPHP
+
+Tosaíonn an íomhá `main-apache` Monica arís do gach iarratas. Foilsíonn an tionscadal `main-frankenphp` freisin, a thosaíonn Monica uair amháin, a choinníonn i gcuimhne í agus a fhreagraíonn gach iarratas as sin. Roghnaigh é más mian leat an obair athfhillteach sin a spáráil don fhreastalaí. Fan le `main-apache` mura bhfuil aon chúis agat athrú: ritheann an dá cheann an Monica chéanna.
+
+Ní fhreagraíonn an íomhá seo ach don bhrabhsálaí. Coinníonn na coimeádáin `queue` agus `cron` an íomhá `main-apache`. I `compose.yaml`, tabhair an íomhá nua d’`app`, agus ainmnigh an íomhá a bhí ann roimhe sa dá cheann eile:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Ná hathraigh ach na línte `image` agus fág an chuid eile den chomhad mar atá. Ansin rith `docker compose up -d`. Fanann do chuid sonraí san áit a bhfuil siad, agus is féidir leat filleadh trí na seanlínte a athbhunú.
+
 ## Suiteáil ó na foinsí
 
 ### An méid a theastaíonn ón bhfreastalaí

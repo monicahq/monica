@@ -196,6 +196,28 @@ Norėdami paleisti Monica komandą, pavyzdžiui, tą, kuri paskiria administrato
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Palaikykite Monica įkeltą su FrankenPHP
+
+Vaizdas `main-apache` Monica paleidžia iš naujo kiekvienai užklausai. Projektas taip pat skelbia `main-frankenphp`, kuris Monica paleidžia vieną kartą, laiko atmintyje ir iš ten atsako į kiekvieną užklausą. Rinkitės jį, jei norite sutaupyti serveriui to pasikartojančio darbo. Jei neturite priežasties keisti, likite prie `main-apache`: abu vykdo tą pačią Monica.
+
+Šis vaizdas atsako tik naršyklei. Konteineriai `queue` ir `cron` lieka su vaizdu `main-apache`. Faile `compose.yaml` naują vaizdą skirkite `app`, o kituose dviejuose nurodykite ankstesnįjį:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Pakeiskite tik eilutes `image`, o likusią failo dalį palikite kaip yra. Tada paleiskite `docker compose up -d`. Jūsų duomenys lieka savo vietoje, o grįžti galite atkūrę ankstesnes eilutes.
+
 ## Diegimas iš šaltinio kodo
 
 ### Ko reikia serveriui

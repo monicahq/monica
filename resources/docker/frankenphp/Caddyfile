@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+#
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Octane's own Caddyfile, with four additions: trusted proxies, the trailing slash, .htaccess and REMOTE_ADDR.
+{
+	{$CADDY_GLOBAL_OPTIONS}
+
+	admin {$CADDY_SERVER_ADMIN_HOST}:{$CADDY_SERVER_ADMIN_PORT}
+
+	# Only a proxy on a private network may say who the visitor is, as in the apache image.
+	servers {
+		trusted_proxies static private_ranges
+		trusted_proxies_strict
+		client_ip_headers X-Real-IP X-Forwarded-For
+	}
+
+	frankenphp {
+		worker {
+			file "{$APP_PUBLIC_PATH}/frankenphp-worker.php"
+			{$CADDY_SERVER_WORKER_DIRECTIVE}
+			{$CADDY_SERVER_WATCH_DIRECTIVES}
+		}
+	}
+}
+
+{$CADDY_EXTRA_CONFIG}
+
+{$CADDY_SERVER_SERVER_NAME} {
+	log {
+		level {$CADDY_SERVER_LOG_LEVEL}
+
+		# Redact the authorization query parameter that can be set by Mercure...
+		format filter {
+			wrap {$CADDY_SERVER_LOGGER}
+			fields {
+				request>uri query {
+					replace authorization REDACTED
+				}
+			}
+		}
+	}
+
+	# Compressing the Mercure stream costs memory per subscriber and enables BREACH-style attacks...
+	@compressible not path /.well-known/mercure
+
+	route {
+		root * "{$APP_PUBLIC_PATH}"
+		encode @compressible zstd br gzip
+
+		# The trailing slash rule of public/.htaccess, which only Apache reads.
+		@trailingSlash {
+			not path /dav /dav/*
+			not file
+			vars_regexp trailing {http.request.uri} ^(/[^/\\?][^?]*)/(\?.*)?$
+		}
+		redir @trailingSlash {re.trailing.1}{re.trailing.2} 301
+
+		respond /.htaccess 403
+
+		# Mercure configuration is injected here...
+		{$CADDY_SERVER_EXTRA_DIRECTIVES}
+
+		php_server {
+			index frankenphp-worker.php
+			try_files {path} frankenphp-worker.php
+			env REMOTE_ADDR {client_ip}
+			# Required for the public/storage/ directory...
+			resolve_root_symlink
+		}
+	}
+}

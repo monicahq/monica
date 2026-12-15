@@ -178,6 +178,10 @@ dist
 .php-version
 .env.before_lerd
 
+# Octane writes these where it runs. Anchored, so that resources/docker/frankenphp stays tracked
+/frankenphp
+/public/frankenphp-worker.php
+
 # macOS
 .DS_Store
 

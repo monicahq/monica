@@ -196,6 +196,28 @@ monica.example.com {
 docker compose exec app php artisan monica:list-flags
 ```
 
+### FrankenPHP で Monica を読み込んだままにする
+
+`main-apache` イメージは、リクエストのたびに Monica を起動し直します。プロジェクトは `main-frankenphp` も公開しており、こちらは Monica を一度だけ起動してメモリに保持し、すべてのリクエストにそこから応答します。この繰り返しの処理をサーバーに省かせたい場合は、こちらを選んでください。変更する理由がなければ `main-apache` のままにしてください。どちらも同じ Monica を実行します。
+
+このイメージはブラウザへの応答だけを行います。`queue` コンテナと `cron` コンテナは `main-apache` イメージのままです。`compose.yaml` で、`app` に新しいイメージを指定し、ほかの 2 つには元のイメージを明記します。
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+`image` の行だけを変更し、ファイルのほかの部分はそのままにします。そのあと `docker compose up -d` を実行します。データはそのまま残り、元の行に戻せば元の構成に戻せます。
+
 ## ソースからインストールする
 
 ### サーバーに必要なもの

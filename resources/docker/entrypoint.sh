@@ -10,7 +10,7 @@
 
 set -Eeo pipefail
 
-if expr "$1" : "apache" 1>/dev/null || [[ "$1" = "php-fpm" ]]; then
+if expr "$1" : "apache" 1>/dev/null || [[ "$1" = "php-fpm" || "$*" == *octane:frankenphp* ]]; then
 
     # Ensure storage directories are present
     mkdir -p storage/{logs,app/public,framework/views,framework/cache,framework/sessions}

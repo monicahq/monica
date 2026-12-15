@@ -196,6 +196,28 @@ monica.example.com {
 docker compose exec app php artisan monica:list-flags
 ```
 
+### أبقِ Monica محمّلًا مع FrankenPHP
+
+تبدأ الصورة `main-apache` تشغيل Monica من جديد مع كل طلب. ينشر المشروع أيضًا `main-frankenphp`، التي تبدأ Monica مرة واحدة، وتُبقيه في الذاكرة، وتجيب عن كل طلب من هناك. اخترها إن أردت أن توفّر على الخادم هذا العمل المتكرر. ابقَ مع `main-apache` إن لم يكن لديك سبب للتغيير: كلتاهما تشغّل Monica نفسه.
+
+تجيب هذه الصورة المتصفح ولا شيء غيره. تبقى الحاويتان `queue` و`cron` على الصورة `main-apache`. في `compose.yaml`، أعطِ الصورة الجديدة للحاوية `app`، وسمِّ الصورة السابقة في الحاويتين الأخريين:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+غيّر أسطر `image` فقط واترك بقية الملف كما هي. ثم شغّل `docker compose up -d`. تبقى بياناتك حيث هي، ويمكنك العودة بإعادة الأسطر السابقة.
+
 ## التثبيت من المصادر
 
 ### ما يحتاجه الخادم

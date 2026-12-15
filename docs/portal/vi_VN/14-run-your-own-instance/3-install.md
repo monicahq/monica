@@ -196,6 +196,28 @@ Khi bạn đổi một thiết lập trong `.env`, hãy chạy lại `docker com
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Giữ Monica luôn được nạp với FrankenPHP
+
+Image `main-apache` khởi động lại Monica cho mỗi yêu cầu. Dự án cũng phát hành `main-frankenphp`, image này khởi động Monica một lần, giữ nó trong bộ nhớ và trả lời mọi yêu cầu từ đó. Hãy chọn nó nếu bạn muốn máy chủ khỏi phải làm đi làm lại việc này. Hãy giữ `main-apache` nếu bạn không có lý do để đổi: cả hai đều chạy cùng một Monica.
+
+Image này chỉ trả lời trình duyệt và không làm gì khác. Các container `queue` và `cron` vẫn dùng image `main-apache`. Trong `compose.yaml`, hãy gán image mới cho `app`, và ghi image cũ ở hai container còn lại:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Chỉ đổi các dòng `image` và giữ nguyên phần còn lại của tệp. Sau đó chạy `docker compose up -d`. Dữ liệu của bạn vẫn ở nguyên chỗ, và bạn có thể quay lại bằng cách khôi phục các dòng cũ.
+
 ## Cài đặt từ mã nguồn
 
 ### Máy chủ cần gì

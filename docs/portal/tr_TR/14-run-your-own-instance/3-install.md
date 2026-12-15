@@ -196,6 +196,28 @@ Bir yöneticiyi adlandıran komut gibi bir Monica komutunu çalıştırmak için
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Monica’yı FrankenPHP ile yüklü tutun
+
+`main-apache` imajı Monica’yı her istekte yeniden başlatır. Proje ayrıca `main-frankenphp` imajını yayımlar; bu imaj Monica’yı bir kez başlatır, bellekte tutar ve her isteğe oradan yanıt verir. Sunucuyu bu tekrarlanan işten kurtarmak istiyorsanız bunu seçin. Değiştirmek için bir nedeniniz yoksa `main-apache` ile kalın: ikisi de aynı Monica’yı çalıştırır.
+
+Bu imaj yalnızca tarayıcıya yanıt verir, başka bir şeye vermez. `queue` ve `cron` kapsayıcıları `main-apache` imajını korur. `compose.yaml` içinde yeni imajı `app` kapsayıcısına verin, diğer ikisinde eski imajı belirtin:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Yalnızca `image` satırlarını değiştirin, dosyanın geri kalanına dokunmayın. Ardından `docker compose up -d` komutunu çalıştırın. Verileriniz olduğu yerde kalır, eski satırları geri koyarak önceki duruma dönebilirsiniz.
+
 ## Kaynak koddan kurun
 
 ### Sunucunun ihtiyaç duyduğu şeyler

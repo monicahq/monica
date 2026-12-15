@@ -196,6 +196,28 @@ Monica’ning buyrugʻini, masalan administrator tayinlaydigan buyruqni ishga tu
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Monica’ni FrankenPHP bilan yuklangan holda saqlang
+
+`main-apache` tasviri har bir soʻrov uchun Monica’ni qaytadan ishga tushiradi. Loyiha `main-frankenphp` tasvirini ham nashr etadi, u Monica’ni bir marta ishga tushiradi, xotirada saqlaydi va har bir soʻrovga shu yerdan javob beradi. Serverni bu takroriy ishdan qutqarmoqchi boʻlsangiz, uni tanlang. Oʻzgartirishga sabab boʻlmasa, `main-apache` bilan qoling: ikkalasi ham bir xil Monica’ni ishga tushiradi.
+
+Bu tasvir faqat brauzerga javob beradi, boshqa hech narsaga emas. `queue` va `cron` konteynerlari `main-apache` tasvirini saqlab qoladi. `compose.yaml` da yangi tasvirni `app` ga bering, qolgan ikkitasida esa avvalgisini yozing:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Faqat `image` qatorlarini oʻzgartiring, faylning qolgan qismini oʻz holicha qoldiring. Keyin `docker compose up -d` ni ishga tushiring. Maʼlumotlaringiz oʻz joyida qoladi, avvalgi qatorlarni qaytarib, orqaga qaytishingiz mumkin.
+
 ## Manba kodidan oʻrnatish
 
 ### Serverga nima kerak
