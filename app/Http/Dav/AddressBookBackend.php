@@ -370,21 +370,38 @@ class AddressBookBackend implements BackendInterface, SyncSupport
      */
     private function recordServedValues(Contact $contact): void
     {
-        $served = new VCardFieldMatching($contact, preloaded: true)->heldComparables($contact->fieldValues);
+        $served = new VCardFieldMatching($contact, $this->reachesSensitiveFields, preloaded: true)->heldSnapshots($contact->fieldValues->where('is_detached', false)->values());
         $known = $contact->vcard_owned_values ?? [];
 
-        foreach ($served as $property => $comparables) {
-            $known[$property] = array_values(array_unique([...$known[$property] ?? [], ...$comparables]));
+        foreach ($served as $property => $snapshots) {
+            $known[$property] = array_values(array_unique([...$known[$property] ?? [], ...$snapshots]));
         }
 
         if ($known === ($contact->vcard_owned_values ?? [])) {
             return;
         }
 
-        DB::table('contacts')
-            ->where('id', $contact->id)
-            ->update(['vcard_owned_values' => json_encode($known, JSON_THROW_ON_ERROR)]);
-        $contact->vcard_owned_values = $known;
+        DB::transaction(function () use ($contact, $served): void {
+            $stored = DB::table('contacts')
+                ->where('id', $contact->id)
+                ->lockForUpdate()
+                ->value('vcard_owned_values');
+            $storedKnown = $stored === null ? [] : json_decode($stored, true, flags: JSON_THROW_ON_ERROR);
+            $known = $storedKnown;
+
+            foreach ($served as $property => $snapshots) {
+                $known[$property] = array_values(array_unique([...$known[$property] ?? [], ...$snapshots]));
+            }
+
+            if ($known === $storedKnown) {
+                return;
+            }
+
+            DB::table('contacts')
+                ->where('id', $contact->id)
+                ->update(['vcard_owned_values' => json_encode($known, JSON_THROW_ON_ERROR)]);
+            $contact->vcard_owned_values = $known;
+        });
     }
 
     private function etagOf(Contact $contact): string

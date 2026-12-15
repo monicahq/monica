@@ -72,7 +72,7 @@ class ImportVCard
         return DB::transaction(function () use ($reader, $previouslyHeld): Contact {
             $contact = $this->writeTheName($reader);
 
-            $deletedLines = $this->writeTheFields($reader, $contact, $previouslyHeld);
+            $deletedLines = $this->writeTheFields($reader, $contact, $previouslyHeld, $this->setAsideSnapshots($contact));
             $this->writeTheCategories($reader, $contact);
             $this->writeThePhoto($reader, $contact);
             $this->keepTheCard($contact, $reader, $deletedLines);
@@ -260,9 +260,10 @@ class ImportVCard
 
     /**
      * @param  array<string, list<string>>|null  $previouslyHeld
+     * @param  array<string, list<string>>  $setAside
      * @return list<Property>
      */
-    private function writeTheFields(VCardReader $reader, Contact $contact, ?array $previouslyHeld): array
+    private function writeTheFields(VCardReader $reader, Contact $contact, ?array $previouslyHeld, array $setAside): array
     {
         $deletedLines = [];
         $matching = new VCardFieldMatching($contact, $this->reachesSensitiveFields);
@@ -279,7 +280,7 @@ class ImportVCard
                 $lines,
                 $values,
                 fillsEmptyFields: $this->contact === null,
-                fillableLines: $this->deviceLines($property, $lines, $previouslyHeld),
+                fillableLines: $this->deviceLines($property, $lines, $previouslyHeld, $setAside),
             );
 
             foreach ($matched['pairs'] as $pair) {
@@ -287,7 +288,7 @@ class ImportVCard
             }
 
             foreach ($matched['unclaimed'] as $line) {
-                if ($this->lineWasHeld($property, $line, $previouslyHeld)) {
+                if ($this->lineWasHeld($property, $line, $previouslyHeld) && ! $this->lineIsSetAside($property, $line, $setAside)) {
                     $deletedLines[] = $line;
                 }
             }
@@ -299,9 +300,10 @@ class ImportVCard
     /**
      * @param  array<int, Property>  $lines
      * @param  array<string, list<string>>|null  $previouslyHeld
+     * @param  array<string, list<string>>  $setAside
      * @return list<Property>
      */
-    private function deviceLines(string $property, array $lines, ?array $previouslyHeld): array
+    private function deviceLines(string $property, array $lines, ?array $previouslyHeld, array $setAside): array
     {
         if ($previouslyHeld === null) {
             return array_values($lines);
@@ -309,7 +311,7 @@ class ImportVCard
 
         return array_values(array_filter(
             $lines,
-            fn (Property $line): bool => ! $this->lineWasHeld($property, $line, $previouslyHeld),
+            fn (Property $line): bool => ! $this->lineWasHeld($property, $line, $previouslyHeld) && ! $this->lineIsSetAside($property, $line, $setAside),
         ));
     }
 
@@ -320,7 +322,24 @@ class ImportVCard
             return false;
         }
 
-        return in_array(VCardFieldMatching::comparableOfLine($property, $line), $previouslyHeld[$property] ?? [], true);
+        return in_array(VCardFieldMatching::snapshotOfLine($property, $line), $previouslyHeld[$property] ?? [], true);
+    }
+
+    /** @param  array<string, list<string>>  $setAside */
+    private function lineIsSetAside(string $property, Property $line, array $setAside): bool
+    {
+        return in_array(VCardFieldMatching::snapshotOfLine($property, $line), $setAside[$property] ?? [], true);
+    }
+
+    /** @return array<string, list<string>> */
+    private function setAsideSnapshots(Contact $contact): array
+    {
+        $values = $contact->fieldValues()
+            ->with('field')
+            ->where('is_detached', true)
+            ->get();
+
+        return VCardFieldMatching::snapshotsOfValues($values);
     }
 
     private function writeSlot(Contact $contact, Field $field, ?FieldValue $held, ?Property $onTheCard): void
@@ -642,7 +661,7 @@ class ImportVCard
 
         $contact->dav_uri = $this->davUri ?? $contact->dav_uri;
         $contact->vcard = new VCardMerger()->forKeeping($card);
-        $contact->vcard_owned_values = new VCardFieldMatching($contact)->heldComparables($values);
+        $contact->vcard_owned_values = new VCardFieldMatching($contact, $this->reachesSensitiveFields)->heldSnapshots($values);
         $contact->vcard_uid = $this->identifierOfTheCard();
 
         if ($this->davUri === null && $this->contact === null) {

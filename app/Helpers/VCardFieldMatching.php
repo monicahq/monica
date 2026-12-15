@@ -215,27 +215,61 @@ class VCardFieldMatching
     }
 
     /**
-     * The values of every owned property the contact holds, in their comparable form.
+     * Snapshots of every owned property value the contact holds.
      *
      * @param  Collection<int, FieldValue>  $values
      * @return array<string, list<string>>
      */
-    public function heldComparables(Collection $values): array
+    public function heldSnapshots(Collection $values): array
     {
         $held = [];
 
         foreach ($this->properties() as $property) {
             foreach ($this->held($property, $values) as $entry) {
-                $held[$property][] = $entry['comparable'];
+                if (! $this->withholds($entry['field'])) {
+                    $held[$property][] = self::snapshotOf($property, $entry['comparable']);
+                }
             }
         }
 
         return $held;
     }
 
-    public static function comparableOfLine(string $property, Property $line): string
+    /**
+     * The values given, as snapshots, without regard to the structure the record now carries.
+     *
+     * @param  Collection<int, FieldValue>  $values
+     * @return array<string, list<string>>
+     */
+    public static function snapshotsOfValues(Collection $values): array
     {
-        return self::comparable($property, self::formOfLine($line));
+        $held = [];
+
+        foreach ($values as $value) {
+            $property = OwnedFields::propertyFor($value->field);
+
+            if ($property === null) {
+                continue;
+            }
+
+            $form = self::cardFormOf($value->field, $value);
+
+            if ($form !== null) {
+                $held[$property][] = self::snapshotOf($property, self::comparable($property, $form));
+            }
+        }
+
+        return $held;
+    }
+
+    public static function snapshotOfLine(string $property, Property $line): string
+    {
+        return self::snapshotOf($property, self::comparable($property, self::formOfLine($line)));
+    }
+
+    private static function snapshotOf(string $property, string $comparable): string
+    {
+        return hash_hmac('sha256', $property."\0".$comparable, (string) config('app.key'));
     }
 
     /** @return string|array<int, string> */

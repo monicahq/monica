@@ -55,7 +55,7 @@ class VCardMerger
         return [
             'avatar',
             'nameRepresentations',
-            'fieldValues' => fn (MorphMany $query): MorphMany => self::values($query),
+            'fieldValues' => fn (MorphMany $query): MorphMany => self::values($query, includeDetached: true),
             'structureVersion.sectionVersions.fields.valueList.items',
         ];
     }
@@ -259,6 +259,7 @@ class VCardMerger
         $matching = new VCardFieldMatching($contact, $this->reachesSensitiveFields, $this->preloaded);
         $values = $this->valuesOf($contact);
         $previouslyHeld = $contact->vcard_owned_values;
+        $setAside = $this->setAsideSnapshots($contact);
 
         foreach ($matching->properties() as $property) {
             $matched = $matching->match($property, array_values(iterator_to_array($card->select($property), false)), $values);
@@ -268,7 +269,9 @@ class VCardMerger
             }
 
             foreach ($matched['unclaimed'] as $line) {
-                if ($previouslyHeld !== null && in_array(VCardFieldMatching::comparableOfLine($property, $line), $previouslyHeld[$property] ?? [], true)) {
+                if ($previouslyHeld !== null
+                    && in_array(VCardFieldMatching::snapshotOfLine($property, $line), $previouslyHeld[$property] ?? [], true)
+                    && ! in_array(VCardFieldMatching::snapshotOfLine($property, $line), $setAside[$property] ?? [], true)) {
                     $card->remove($line);
                 }
             }
@@ -505,18 +508,31 @@ class VCardMerger
     private function valuesOf(Contact $contact): Collection
     {
         return $this->preloaded
-            ? $contact->fieldValues
+            ? $contact->fieldValues->where('is_detached', false)->values()
             : self::values($contact->fieldValues())->get();
+    }
+
+    /** @return array<string, list<string>> */
+    private function setAsideSnapshots(Contact $contact): array
+    {
+        $values = $this->preloaded
+            ? $contact->fieldValues->where('is_detached', true)->values()
+            : $contact->fieldValues()->with('field')->where('is_detached', true)->get();
+
+        return VCardFieldMatching::snapshotsOfValues($values);
     }
 
     /**
      * @param  MorphMany<FieldValue, Contact>  $query
      * @return MorphMany<FieldValue, Contact>
      */
-    private static function values(MorphMany $query): MorphMany
+    private static function values(MorphMany $query, bool $includeDetached = false): MorphMany
     {
+        if (! $includeDetached) {
+            $query->attached();
+        }
+
         return $query
-            ->attached()
             ->with('field')
             ->orderBy('field_id')
             ->orderByRaw('field_value_row_id is null desc')

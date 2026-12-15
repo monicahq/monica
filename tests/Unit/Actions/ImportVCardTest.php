@@ -13,6 +13,7 @@ use App\Actions\CreateDefaultValueLists;
 use App\Actions\CreateFieldValueRow;
 use App\Actions\DestroyFieldValue;
 use App\Actions\ImportVCard;
+use App\Actions\MoveRecordToStructureVersion;
 use App\Actions\SetFieldValue;
 use App\Actions\UpdateContactAvatar;
 use App\Enums\AddressLabelEnum;
@@ -414,6 +415,8 @@ class ImportVCardTest extends TestCase
         )->execute();
 
         $this->assertEquals('+15705559999', $this->valueOf($contact, $version, 0)->value_string);
+        $sensitive = hash_hmac('sha256', 'TEL'."\0".'+15705559999', (string) config('app.key'));
+        $this->assertNotContains($sensitive, $contact->refresh()->vcard_owned_values['TEL'] ?? []);
     }
 
     #[Test]
@@ -438,6 +441,28 @@ class ImportVCardTest extends TestCase
         )->execute();
 
         $this->assertEquals('+15705551212', $this->valueOf($contact, $version, 0)->value_string);
+        $sensitive = hash_hmac('sha256', 'TEL'."\0".'+15705551212', (string) config('app.key'));
+        $this->assertContains($sensitive, $contact->refresh()->vcard_owned_values['TEL'] ?? []);
+    }
+
+    #[Test]
+    public function it_records_only_snapshots_of_the_values_a_key_was_served(): void
+    {
+        $version = Structure::asTheDefaultOf($this->user, $this->vault, [
+            ['type' => FieldTypeEnum::Phone, 'label' => 'Private line', 'is_sensitive' => true],
+            ['type' => FieldTypeEnum::Phone, 'label' => 'Mobile'],
+        ]);
+        $contact = $this->importCarrying('');
+        $this->write($contact, $version, 0, ['value_string' => '+15705559999']);
+        $this->write($contact, $version, 1, ['value_string' => '+15705551212']);
+
+        new AddressBookBackend($this->user)->getCard($this->vault->id, $contact->uuid.'.vcf');
+
+        $normal = hash_hmac('sha256', 'TEL'."\0".'+15705551212', (string) config('app.key'));
+        $snapshot = $contact->refresh()->vcard_owned_values;
+        $this->assertSame(['TEL' => [$normal]], $snapshot);
+        $this->assertStringNotContainsString('+15705559999', json_encode($snapshot, JSON_THROW_ON_ERROR));
+        $this->assertStringNotContainsString('+15705551212', json_encode($snapshot, JSON_THROW_ON_ERROR));
     }
 
     #[Test]
@@ -533,6 +558,30 @@ class ImportVCardTest extends TestCase
         $this->importCarrying("TEL:+15705551212\r\nTEL:+15705550200\r\n", $contact->refresh());
 
         $this->assertSame(['+15705550200'], $this->writtenIn($contact, 'phone')->pluck('value')->all());
+    }
+
+    #[Test]
+    public function it_leaves_a_value_set_aside_by_a_structure_change_on_the_card(): void
+    {
+        Structure::asTheDefaultOf($this->user, $this->vault, [
+            ['type' => FieldTypeEnum::Phone, 'key' => 'mobile', 'label' => 'Mobile'],
+            ['type' => FieldTypeEnum::Phone, 'key' => 'work', 'label' => 'Work'],
+        ]);
+        $contact = $this->importCarrying("TEL:+15705551212\r\nTEL:+15705550100\r\n");
+        $to = Structure::withFields($this->user, [
+            ['type' => FieldTypeEnum::Phone, 'key' => 'mobile', 'label' => 'Mobile'],
+        ]);
+
+        new MoveRecordToStructureVersion(user: $this->user, record: $contact->refresh(), structureVersion: $to)->execute();
+
+        $this->assertTrue($contact->fieldValues()->where('value_string', '+15705550100')->sole()->is_detached);
+        $card = new VCardMerger()->merge($contact->refresh());
+        $this->assertStringContainsString('+15705550100', $card);
+
+        $kept = $this->importCarrying("TEL:+15705551212\r\nTEL:+15705550100\r\n", $contact->refresh());
+
+        $this->assertStringContainsString('+15705550100', (string) $kept->vcard);
+        $this->assertTrue($kept->fieldValues()->where('value_string', '+15705550100')->sole()->is_detached);
     }
 
     #[Test]
