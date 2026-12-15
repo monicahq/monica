@@ -111,7 +111,10 @@ WORKDIR /var/www/html
 # The application, then the environment it runs on when nothing supplies one.
 COPY --chown=root:root . .
 COPY --chown=www-data:www-data resources/docker/.env.docker .env
-RUN chown --recursive www-data:www-data storage bootstrap/cache
+RUN set -eux; \
+    \
+    chown --recursive www-data:www-data storage bootstrap/cache
+    ln -s $(pwd)/storage/app/public public/storage
 
 RUN set -eux; \
     export COMPOSER_ALLOW_SUPERUSER=1; \
