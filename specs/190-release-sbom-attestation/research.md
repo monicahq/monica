@@ -35,9 +35,8 @@ request run**: the global plugin exposes the command, and the inventory holds th
 `package.json` and `bun.lock`, with `FETCH_LICENSE=true`. **Why**: the folder keeps `composer.lock`,
 `vendor` and `node_modules` out, and `--required-only` leaves development packages out. **Rejected**: Trivy
 v0.77.0, which wrote no licence for the 63 packages of the first run (FR-004); `bun pm sbom` (its pull
-request was closed unmerged); Syft. **To check on the pull request run**: licences are present, no
-development package appears and the `vite` alias parses. If one fails, Trivy on a production only
-install replaces cdxgen.
+request was closed unmerged); Syft. **Checked on the pull request run**: the 58 components all carry a
+licence, none is a development package and the `vite` alias parses.
 
 ## R6. Nine packages become production dependencies
 
