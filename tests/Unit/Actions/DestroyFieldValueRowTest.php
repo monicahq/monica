@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\DestroyFieldValueRow;
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Jobs\LogUserAction;
@@ -18,6 +19,8 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\File;
+use App\Models\Reminder;
+use App\Models\ReminderOccurrence;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -93,6 +96,36 @@ class DestroyFieldValueRowTest extends TestCase
         $this->assertSame(0, $file->reference_count);
         $this->assertNotNull($file->orphaned_at);
         $this->assertDatabaseHas('files', ['id' => $file->id, 'deleted_at' => null]);
+    }
+
+    #[Test]
+    public function it_silences_the_reminder_reading_a_date_of_the_repetition(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $row = $this->rowOn($user, $contact);
+        $value = FieldValue::factory()->recurringDate()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $contact->vault_id,
+            'valuable_type' => Contact::class,
+            'valuable_id' => $contact->id,
+            'field_value_row_id' => $row->id,
+        ]);
+        $reminder = Reminder::factory()->for($value, 'fieldValue')->create();
+        $ahead = ReminderOccurrence::factory()->for($reminder)->daysFromNow(3)->create();
+
+        new DestroyFieldValueRow(user: $user, row: $row)->execute();
+
+        $this->assertModelMissing($value);
+        $this->assertDatabaseHas('reminders', [
+            'id' => $reminder->id,
+            'field_value_id' => null,
+            'is_active' => false,
+            'inactive_reason' => ReminderInactiveReasonEnum::ValueCleared->value,
+        ]);
+        $this->assertNotNull($ahead->refresh()->cancelled_at);
     }
 
     #[Test]
