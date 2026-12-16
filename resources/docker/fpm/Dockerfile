@@ -139,6 +139,7 @@ FROM runtime AS final
 COPY --from=assets /var/www/html/public/build /var/www/html/public/build
 
 USER www-data
+RUN php artisan view:cache -vvv
 
 ENTRYPOINT ["entrypoint.sh"]
 CMD ["php-fpm"]

@@ -134,7 +134,7 @@ COPY resources/docker/*.sh /usr/local/bin/
 WORKDIR /var/www/html
 
 # The application, then the environment it runs on when nothing supplies one.
-COPY --chown=root:roo . .
+COPY . .
 COPY --chown=www-data:www-data resources/docker/.env.docker .env
 RUN set -eux; \
     \
@@ -147,8 +147,6 @@ RUN set -eux; \
     composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader; \
     composer dump-autoload --no-dev --no-interaction; \
     composer clear-cache
-
-RUN php artisan view:cache
 
 FROM runtime AS assets
 
@@ -163,6 +161,7 @@ FROM runtime AS final
 COPY --from=assets /var/www/html/public/build /var/www/html/public/build
 
 USER www-data
+RUN php artisan view:cache -vvv
 
 ENTRYPOINT ["entrypoint.sh"]
 CMD ["apache2-foreground"]

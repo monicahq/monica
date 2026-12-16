@@ -23,6 +23,7 @@
 /.git
 
 # Ignored in the release
+/.agents
 /.claude
 /.github
 /.specify

@@ -64,21 +64,7 @@ if [[ "$1" == apache* || "$1" == php-fpm ]]; then
 
     # Run the Monica setup command to initialize the application.
     php artisan monica:setup --force -vvv
-
-    # compare content of .monica_version file with config/.version file
-    VERSION_FILE="storage/.monica_version"
-    if [[ -f "$VERSION_FILE" ]]; then
-        monica_version=$(< "$VERSION_FILE")
-    else
-        monica_version=""
-    fi
-
-    config_version=$(< config/.version)
-    if [[ "$monica_version" != "$config_version" ]]; then
-        php artisan db:seed --force -vvv
-    fi
-
-    cp -f config/.version "$VERSION_FILE"
+    php artisan db:seed --force -vvv
 fi
 
 exec "$@"
