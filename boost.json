@@ -20,6 +20,7 @@
         "scout-development",
         "socialite-development",
         "telescope-debugging",
+        "ai-sdk-development",
         "tailwindcss-development"
     ]
 }

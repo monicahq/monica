@@ -18,10 +18,8 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Translation\MessageSelector;
-use LaravelLang\Publisher\Helpers\Config;
-use LaravelLang\Publisher\Processors\Update;
-use LaravelLang\Publisher\Resources\Translation;
-use LaravelLang\Publisher\Services\Converters\Text\SmartPunctuationDecorator;
+use LaravelLang\Publisher\Collectors\PluginCollector;
+use LaravelLang\Publisher\Collectors\SourceCollector;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RegexIterator;
@@ -475,16 +473,13 @@ class LocalizeCommand extends Command
             }
         }
 
-        $update = new Update(
-            output: $this->output,
-            locales: ['en'],
-            decorator: new SmartPunctuationDecorator(app(Config::class)),
-            config: app(Config::class),
-            translation: ($translation = new Translation),
-        );
-        $update->prepare()->collect();
+        $sources = app(SourceCollector::class)->all(app(PluginCollector::class)->find());
 
-        $keys = array_merge($keys, $translation->toArray()['en']['en.json']);
+        foreach ($sources['{locale}.json'] ?? [] as $source) {
+            foreach (array_keys($source['items']) as $key) {
+                $keys[$key] = true;
+            }
+        }
 
         $keys = array_map(strval(...), array_keys($keys));
 

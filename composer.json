@@ -62,7 +62,7 @@
         "fakerphp/faker": "^1.23",
         "http-interop/http-factory-guzzle": "^1.2",
         "larastan/larastan": "^3.9.2",
-        "laravel-lang/common": "^6.8",
+        "laravel-lang/common": "^20.5",
         "laravel-notification-channels/telegram": "^8.0",
         "laravel/boost": "^2.5",
         "laravel/pail": "^1.2.5",
