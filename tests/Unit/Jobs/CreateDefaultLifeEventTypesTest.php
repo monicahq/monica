@@ -164,6 +164,42 @@ class CreateDefaultLifeEventTypesTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_an_account_that_already_holds_the_types_alone_when_it_runs_again(): void
+    {
+        Queue::fake();
+
+        $user = $this->userWithLifeEventCategories();
+
+        new CreateDefaultLifeEventTypes(user: $user)->handle();
+        new CreateDefaultLifeEventTypes(user: $user)->handle();
+
+        $this->assertSame(40, LifeEventType::query()->where('account_id', $user->account_id)->count());
+
+        $this->assertCount(1, Queue::pushed(
+            LogUserAction::class,
+            fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventTypesSeeded,
+        ));
+    }
+
+    #[Test]
+    public function it_still_supplies_the_types_to_an_account_holding_only_a_type_of_its_own(): void
+    {
+        Queue::fake();
+
+        $user = $this->userWithLifeEventCategories();
+
+        LifeEventType::factory()->create([
+            'account_id' => $user->account_id,
+            'key' => null,
+            'name' => 'Pretzel Day',
+        ]);
+
+        new CreateDefaultLifeEventTypes(user: $user)->handle();
+
+        $this->assertSame(41, LifeEventType::query()->where('account_id', $user->account_id)->count());
+    }
+
+    #[Test]
     public function it_logs_that_the_types_the_account_starts_with_were_set_up(): void
     {
         Queue::fake();
