@@ -13,7 +13,7 @@ one application instance, and is written before the code it proves.
 ## Phase 1: Setup
 
 - [X] T001 Add `laravel/octane` to `require` with `composer require laravel/octane` in composer.json and composer.lock (research R1)
-- [X] T002 Publish config/octane.php with `php artisan vendor:publish --tag=octane-config` (the installer downloads a binary and ignores resources/docker/frankenphp/), and add the generated binary and worker script to .gitignore
+- [X] T002 Publish config/octane.php with `php artisan vendor:publish --tag=octane-config` (the installer downloads a binary and ignores resources/docker/octane-frankenphp/), and add the generated binary and worker script to .gitignore
 
 ## Phase 2: Foundational
 
@@ -42,17 +42,17 @@ one application instance, and is written before the code it proves.
 
 **Independent Test**: quickstart.md steps 2 to 4 against the built image.
 
-- [X] T018 [P] [US2] Copy Octane's Caddyfile stub and add the trusted proxies and trailing slash rules of research R4 in resources/docker/frankenphp/Caddyfile
+- [X] T018 [P] [US2] Copy Octane's Caddyfile stub and add the trusted proxies and trailing slash rules of research R4 in resources/docker/octane-frankenphp/Caddyfile
 - [X] T019 [P] [US2] Extend the preparation gate to commands containing `octane:frankenphp` in resources/docker/entrypoint.sh (research R3)
-- [X] T020 [US2] Write the image of research R2 and R5 in resources/docker/frankenphp/Dockerfile; if the PHP 8.5 tag or an extension does not build, stop and ask; record the worker count in research.md R5
-- [X] T021 [US2] Add `frankenphp` to the matrix, skip the scheduler check for it, and add a start and `/up` check in .github/workflows/docker.yml (research R8)
-- [X] T022 [US2] Run quickstart.md steps 2 to 4 and the waiting request of step 5, correcting resources/docker/frankenphp/Caddyfile as needed; if the waiting request is cut, stop and ask
+- [X] T020 [US2] Write the image of research R2 and R5 in resources/docker/octane-frankenphp/Dockerfile; if the PHP 8.5 tag or an extension does not build, stop and ask; record the worker count in research.md R5
+- [X] T021 [US2] Add `octane-frankenphp` to the matrix, skip the scheduler check for it, and add a start and `/up` check in .github/workflows/docker.yml (research R8)
+- [X] T022 [US2] Run quickstart.md steps 2 to 4 and the waiting request of step 5, correcting resources/docker/octane-frankenphp/Caddyfile as needed; if the waiting request is cut, stop and ask
 
 ## Phase 5: User Story 3, somebody running an instance can choose the long lived server (P3)
 
 **Independent Test**: quickstart.md step 6, from the documentation alone.
 
-- [X] T023 [US3] Write the section on the `frankenphp` image, web only beside an apache or fpm `queue` and `cron`, with the writer skill in docs/portal/en/14-run-your-own-instance/3-install.md
+- [X] T023 [US3] Write the section on the `octane-frankenphp` image, web only beside an apache or fpm `queue` and `cron`, with the writer skill in docs/portal/en/14-run-your-own-instance/3-install.md
 - [X] T024 [US3] Translate that section into every portal locale with the writer skill in docs/portal/*/14-run-your-own-instance/3-install.md
 
 ## Phase 6: Polish

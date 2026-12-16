@@ -198,14 +198,14 @@ docker compose exec app php artisan monica:list-flags
 
 ### ให้ Monica โหลดค้างไว้ด้วย FrankenPHP
 
-อิมเมจ `main-apache` เริ่ม Monica ใหม่ทุกครั้งที่มีคำขอ โครงการเผยแพร่ `main-frankenphp` ด้วย ซึ่งเริ่ม Monica เพียงครั้งเดียว เก็บไว้ในหน่วยความจำ และตอบทุกคำขอจากตรงนั้น เลือกใช้ถ้าคุณต้องการให้เซิร์ฟเวอร์ไม่ต้องทำงานซ้ำ ๆ นี้ ใช้ `main-apache` ต่อไปถ้าไม่มีเหตุผลที่ต้องเปลี่ยน: ทั้งสองรัน Monica ตัวเดียวกัน
+อิมเมจ `main-apache` เริ่ม Monica ใหม่ทุกครั้งที่มีคำขอ โครงการเผยแพร่ `main-octane-frankenphp` ด้วย ซึ่งเริ่ม Monica เพียงครั้งเดียว เก็บไว้ในหน่วยความจำ และตอบทุกคำขอจากตรงนั้น เลือกใช้ถ้าคุณต้องการให้เซิร์ฟเวอร์ไม่ต้องทำงานซ้ำ ๆ นี้ ใช้ `main-apache` ต่อไปถ้าไม่มีเหตุผลที่ต้องเปลี่ยน: ทั้งสองรัน Monica ตัวเดียวกัน
 
 อิมเมจนี้ตอบเฉพาะเบราว์เซอร์เท่านั้น คอนเทนเนอร์ `queue` และ `cron` ยังคงใช้อิมเมจ `main-apache` ใน `compose.yaml` ให้ระบุอิมเมจใหม่กับ `app` และระบุอิมเมจเดิมในอีกสองตัว:
 
 ```yaml
 services:
   app: &monica
-    image: ghcr.io/monicahq/monica:main-frankenphp
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
 
   queue:
     <<: *monica

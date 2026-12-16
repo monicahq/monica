@@ -11,7 +11,7 @@
 
 ## R2. Image
 
-- **Decision**: `resources/docker/frankenphp/Dockerfile` on `dunglas/frankenphp` for PHP 8.5, with the
+- **Decision**: `resources/docker/octane-frankenphp/Dockerfile` on `dunglas/frankenphp` for PHP 8.5, with the
   same extensions, opcache settings, limits, `monica` user, Bun build stage and `.env.docker` as the
   apache image. `CMD ["php", "artisan", "octane:frankenphp", "--host=0.0.0.0", "--port=80",
   "--caddyfile=/etc/frankenphp/Caddyfile"]`, with `setcap cap_net_bind_service` on the binary so the
@@ -40,7 +40,7 @@
 
 ## R5. Limits (FR-005, FR-006, FR-007)
 
-| Limit | apache image | frankenphp image |
+| Limit | apache image | octane-frankenphp image |
 | --- | --- | --- |
 | `memory_limit`, `upload_max_filesize`, `post_max_size` | `PHP_MEMORY_LIMIT`, `PHP_UPLOAD_LIMIT` | same variables, same ini |
 | Request body | `LimitRequestBody` 1 GiB | none in Caddy; `post_max_size` binds both |
@@ -79,6 +79,6 @@ raised `--max-requests`; the image's own command does not change.
 
 ## R8. CI and documentation (FR-013, FR-010)
 
-- **CI**: `frankenphp` joins the matrix of `.github/workflows/docker.yml`. The scheduler check skips
+- **CI**: `octane-frankenphp` joins the matrix of `.github/workflows/docker.yml`. The scheduler check skips
   it; a new step starts it with the sqlite default and waits for `/up` to answer 200.
 - **Docs**: a section in the installation page of the portal, in every locale; a changelog entry.

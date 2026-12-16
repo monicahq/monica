@@ -198,14 +198,14 @@ docker compose exec app php artisan monica:list-flags
 
 ### Coinnigh Monica luchtaithe le FrankenPHP
 
-Tosaíonn an íomhá `main-apache` Monica arís do gach iarratas. Foilsíonn an tionscadal `main-frankenphp` freisin, a thosaíonn Monica uair amháin, a choinníonn i gcuimhne í agus a fhreagraíonn gach iarratas as sin. Roghnaigh é más mian leat an obair athfhillteach sin a spáráil don fhreastalaí. Fan le `main-apache` mura bhfuil aon chúis agat athrú: ritheann an dá cheann an Monica chéanna.
+Tosaíonn an íomhá `main-apache` Monica arís do gach iarratas. Foilsíonn an tionscadal `main-octane-frankenphp` freisin, a thosaíonn Monica uair amháin, a choinníonn i gcuimhne í agus a fhreagraíonn gach iarratas as sin. Roghnaigh é más mian leat an obair athfhillteach sin a spáráil don fhreastalaí. Fan le `main-apache` mura bhfuil aon chúis agat athrú: ritheann an dá cheann an Monica chéanna.
 
 Ní fhreagraíonn an íomhá seo ach don bhrabhsálaí. Coinníonn na coimeádáin `queue` agus `cron` an íomhá `main-apache`. I `compose.yaml`, tabhair an íomhá nua d’`app`, agus ainmnigh an íomhá a bhí ann roimhe sa dá cheann eile:
 
 ```yaml
 services:
   app: &monica
-    image: ghcr.io/monicahq/monica:main-frankenphp
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
 
   queue:
     <<: *monica

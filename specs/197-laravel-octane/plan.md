@@ -4,7 +4,7 @@
 
 ## Summary
 
-Install Laravel Octane, publish a fourth image, `frankenphp`, that serves web requests with it, reset
+Install Laravel Octane, publish a fourth image, `octane-frankenphp`, that serves web requests with it, reset
 the two pieces of application state that Octane does not reset, prove isolation with
 Octane's fake worker, and check the image in CI. Decisions and their reasons are in
 [research.md](research.md).
@@ -74,13 +74,13 @@ resources/docker/
 └── frankenphp/
     ├── Dockerfile
     └── Caddyfile                         Octane's stub plus trusted proxies and the trailing slash (R4)
-.github/workflows/docker.yml              frankenphp in the matrix, start and /up check
+.github/workflows/docker.yml              octane-frankenphp in the matrix, start and /up check
 tests/Feature/Octane/                     isolation tests on FakeWorker
 docs/portal/*/14-run-your-own-instance/3-install.md
 changelog/                                one entry
 ```
 
-**Structure Decision**: every path sits in an existing folder; `resources/docker/frankenphp` follows
+**Structure Decision**: every path sits in an existing folder; `resources/docker/octane-frankenphp` follows
 the three image folders beside it.
 
 ## Complexity Tracking

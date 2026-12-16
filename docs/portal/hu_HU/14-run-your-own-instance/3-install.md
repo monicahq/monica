@@ -198,14 +198,14 @@ docker compose exec app php artisan monica:list-flags
 
 ### Tartsd betöltve a Monicát a FrankenPHP-vel
 
-A `main-apache` kép minden kéréshez újraindítja a Monicát. A projekt a `main-frankenphp` képet is közzéteszi, amely egyszer indítja el a Monicát, a memóriában tartja, és onnan válaszol minden kérésre. Akkor válaszd, ha meg akarod spórolni a szervernek ezt az ismétlődő munkát. Maradj a `main-apache` mellett, ha nincs okod a váltásra: mindkettő ugyanazt a Monicát futtatja.
+A `main-apache` kép minden kéréshez újraindítja a Monicát. A projekt a `main-octane-frankenphp` képet is közzéteszi, amely egyszer indítja el a Monicát, a memóriában tartja, és onnan válaszol minden kérésre. Akkor válaszd, ha meg akarod spórolni a szervernek ezt az ismétlődő munkát. Maradj a `main-apache` mellett, ha nincs okod a váltásra: mindkettő ugyanazt a Monicát futtatja.
 
 Ez a kép csak a böngészőnek válaszol, másnak nem. A `queue` és a `cron` konténer megtartja a `main-apache` képet. A `compose.yaml` fájlban az új képet az `app` kapja, a másik kettőben pedig nevezd meg a korábbit:
 
 ```yaml
 services:
   app: &monica
-    image: ghcr.io/monicahq/monica:main-frankenphp
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
 
   queue:
     <<: *monica

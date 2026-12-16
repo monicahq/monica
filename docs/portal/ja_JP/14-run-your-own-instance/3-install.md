@@ -198,14 +198,14 @@ docker compose exec app php artisan monica:list-flags
 
 ### FrankenPHP で Monica を読み込んだままにする
 
-`main-apache` イメージは、リクエストのたびに Monica を起動し直します。プロジェクトは `main-frankenphp` も公開しており、こちらは Monica を一度だけ起動してメモリに保持し、すべてのリクエストにそこから応答します。この繰り返しの処理をサーバーに省かせたい場合は、こちらを選んでください。変更する理由がなければ `main-apache` のままにしてください。どちらも同じ Monica を実行します。
+`main-apache` イメージは、リクエストのたびに Monica を起動し直します。プロジェクトは `main-octane-frankenphp` も公開しており、こちらは Monica を一度だけ起動してメモリに保持し、すべてのリクエストにそこから応答します。この繰り返しの処理をサーバーに省かせたい場合は、こちらを選んでください。変更する理由がなければ `main-apache` のままにしてください。どちらも同じ Monica を実行します。
 
 このイメージはブラウザへの応答だけを行います。`queue` コンテナと `cron` コンテナは `main-apache` イメージのままです。`compose.yaml` で、`app` に新しいイメージを指定し、ほかの 2 つには元のイメージを明記します。
 
 ```yaml
 services:
   app: &monica
-    image: ghcr.io/monicahq/monica:main-frankenphp
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
 
   queue:
     <<: *monica

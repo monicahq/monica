@@ -198,14 +198,14 @@ docker compose exec app php artisan monica:list-flags
 
 ### Mantén Monica en memòria amb FrankenPHP
 
-La imatge `main-apache` inicia Monica de nou a cada petició. El projecte també publica `main-frankenphp`, que inicia Monica una sola vegada, el manté en memòria i respon cada petició des d’allà. Tria-la si vols estalviar al servidor aquesta feina repetida. Queda’t amb `main-apache` si no tens cap motiu per canviar: totes dues executen el mateix Monica.
+La imatge `main-apache` inicia Monica de nou a cada petició. El projecte també publica `main-octane-frankenphp`, que inicia Monica una sola vegada, el manté en memòria i respon cada petició des d’allà. Tria-la si vols estalviar al servidor aquesta feina repetida. Queda’t amb `main-apache` si no tens cap motiu per canviar: totes dues executen el mateix Monica.
 
 Aquesta imatge només respon el navegador. Els contenidors `queue` i `cron` conserven la imatge `main-apache`. A `compose.yaml`, dona la imatge nova a `app` i anomena l’anterior als altres dos:
 
 ```yaml
 services:
   app: &monica
-    image: ghcr.io/monicahq/monica:main-frankenphp
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
 
   queue:
     <<: *monica

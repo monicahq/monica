@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        flavor: [apache, fpm, fpm-alpine, frankenphp]
+        flavor: [apache, fpm, fpm-alpine, octane-frankenphp]
 
     permissions:
       contents: read
@@ -113,7 +113,7 @@ jobs:
           context: .
 
       - name: Check scheduler command
-        if: ${{ github.event_name == 'pull_request' && matrix.flavor != 'frankenphp' }}
+        if: ${{ github.event_name == 'pull_request' && matrix.flavor != 'octane-frankenphp' }}
         run: |
           second=$((10#$(date +%S)))
           if [ "$second" -lt 52 ]; then
@@ -157,7 +157,7 @@ jobs:
           echo 'schedule:work invoked schedule:run in two minutes and is still running'
 
       - name: Check application server
-        if: ${{ github.event_name == 'pull_request' && matrix.flavor == 'frankenphp' }}
+        if: ${{ github.event_name == 'pull_request' && matrix.flavor == 'octane-frankenphp' }}
         run: |
           image="${{ steps.docker_build.outputs.imageid }}"
           container="$(docker run --detach --publish 127.0.0.1:8080:80 "$image")"

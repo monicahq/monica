@@ -198,14 +198,14 @@ docker compose exec app php artisan monica:list-flags
 
 ### Palaikykite Monica įkeltą su FrankenPHP
 
-Vaizdas `main-apache` Monica paleidžia iš naujo kiekvienai užklausai. Projektas taip pat skelbia `main-frankenphp`, kuris Monica paleidžia vieną kartą, laiko atmintyje ir iš ten atsako į kiekvieną užklausą. Rinkitės jį, jei norite sutaupyti serveriui to pasikartojančio darbo. Jei neturite priežasties keisti, likite prie `main-apache`: abu vykdo tą pačią Monica.
+Vaizdas `main-apache` Monica paleidžia iš naujo kiekvienai užklausai. Projektas taip pat skelbia `main-octane-frankenphp`, kuris Monica paleidžia vieną kartą, laiko atmintyje ir iš ten atsako į kiekvieną užklausą. Rinkitės jį, jei norite sutaupyti serveriui to pasikartojančio darbo. Jei neturite priežasties keisti, likite prie `main-apache`: abu vykdo tą pačią Monica.
 
 Šis vaizdas atsako tik naršyklei. Konteineriai `queue` ir `cron` lieka su vaizdu `main-apache`. Faile `compose.yaml` naują vaizdą skirkite `app`, o kituose dviejuose nurodykite ankstesnįjį:
 
 ```yaml
 services:
   app: &monica
-    image: ghcr.io/monicahq/monica:main-frankenphp
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
 
   queue:
     <<: *monica

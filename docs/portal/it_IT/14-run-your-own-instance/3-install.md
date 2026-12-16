@@ -198,14 +198,14 @@ docker compose exec app php artisan monica:list-flags
 
 ### Mantenere Monica caricata con FrankenPHP
 
-L’immagine `main-apache` avvia di nuovo Monica a ogni richiesta. Il progetto pubblica anche `main-frankenphp`, che avvia Monica una sola volta, la tiene in memoria e risponde a ogni richiesta da lì. Scegli questa se vuoi risparmiare al server quel lavoro ripetuto. Resta su `main-apache` se non hai motivo di cambiare: entrambe eseguono la stessa Monica.
+L’immagine `main-apache` avvia di nuovo Monica a ogni richiesta. Il progetto pubblica anche `main-octane-frankenphp`, che avvia Monica una sola volta, la tiene in memoria e risponde a ogni richiesta da lì. Scegli questa se vuoi risparmiare al server quel lavoro ripetuto. Resta su `main-apache` se non hai motivo di cambiare: entrambe eseguono la stessa Monica.
 
 Questa immagine risponde al browser e a nient’altro. I container `queue` e `cron` mantengono l’immagine `main-apache`. In `compose.yaml`, assegna la nuova immagine ad `app` e indica la precedente negli altri due:
 
 ```yaml
 services:
   app: &monica
-    image: ghcr.io/monicahq/monica:main-frankenphp
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
 
   queue:
     <<: *monica

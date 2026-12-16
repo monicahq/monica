@@ -198,14 +198,14 @@ docker compose exec app php artisan monica:list-flags
 
 ### Haltu Monica hlaðinni með FrankenPHP
 
-Myndin `main-apache` ræsir Monica upp á nýtt fyrir hverja beiðni. Verkefnið gefur einnig út `main-frankenphp`, sem ræsir Monica einu sinni, geymir hana í minni og svarar hverri beiðni þaðan. Veldu hana ef þú vilt spara þjóninum þessa endurteknu vinnu. Haltu þig við `main-apache` ef þú hefur enga ástæðu til að breyta: báðar keyra sömu Monica.
+Myndin `main-apache` ræsir Monica upp á nýtt fyrir hverja beiðni. Verkefnið gefur einnig út `main-octane-frankenphp`, sem ræsir Monica einu sinni, geymir hana í minni og svarar hverri beiðni þaðan. Veldu hana ef þú vilt spara þjóninum þessa endurteknu vinnu. Haltu þig við `main-apache` ef þú hefur enga ástæðu til að breyta: báðar keyra sömu Monica.
 
 Þessi mynd svarar vafranum og engu öðru. Gámarnir `queue` og `cron` halda myndinni `main-apache`. Gefðu `app` nýju myndina í `compose.yaml` og nefndu þá fyrri í hinum tveimur:
 
 ```yaml
 services:
   app: &monica
-    image: ghcr.io/monicahq/monica:main-frankenphp
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
 
   queue:
     <<: *monica

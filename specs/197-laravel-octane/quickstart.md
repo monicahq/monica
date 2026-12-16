@@ -13,11 +13,11 @@ Expected: every isolation test passes (FR-012). Then the whole suite passes unch
 ## 2. Build and start the image
 
 ```bash
-docker build --file resources/docker/frankenphp/Dockerfile --tag monica:frankenphp .
+docker build --file resources/docker/octane-frankenphp/Dockerfile --tag monica:octane-frankenphp .
 ```
 
 ```bash
-docker run --detach --name monica-octane --publish 8080:80 monica:frankenphp
+docker run --detach --name monica-octane --publish 8080:80 monica:octane-frankenphp
 ```
 
 Expected: the log shows the database step of `entrypoint.sh`, then FrankenPHP listening on port 80.

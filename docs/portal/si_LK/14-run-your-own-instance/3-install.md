@@ -198,14 +198,14 @@ docker compose exec app php artisan monica:list-flags
 
 ### FrankenPHP සමඟ Monica පූරණය කර තබා ගන්න
 
-`main-apache` රූපය සෑම ඉල්ලීමක් සඳහාම Monica නැවත ආරම්භ කරයි. ව්‍යාපෘතිය `main-frankenphp` ද ප්‍රකාශයට පත් කරයි, එය Monica එක් වරක් ආරම්භ කර, මතකයේ තබා ගෙන, සෑම ඉල්ලීමකටම එතැනින් පිළිතුරු දෙයි. එම නැවත නැවත සිදුවන වැඩෙන් සේවාදායකය බේරා ගැනීමට කැමති නම් එය තෝරන්න. වෙනස් කිරීමට හේතුවක් නැත්නම් `main-apache` සමඟම සිටින්න: දෙකෙන්ම ධාවනය වන්නේ එකම Monica ය.
+`main-apache` රූපය සෑම ඉල්ලීමක් සඳහාම Monica නැවත ආරම්භ කරයි. ව්‍යාපෘතිය `main-octane-frankenphp` ද ප්‍රකාශයට පත් කරයි, එය Monica එක් වරක් ආරම්භ කර, මතකයේ තබා ගෙන, සෑම ඉල්ලීමකටම එතැනින් පිළිතුරු දෙයි. එම නැවත නැවත සිදුවන වැඩෙන් සේවාදායකය බේරා ගැනීමට කැමති නම් එය තෝරන්න. වෙනස් කිරීමට හේතුවක් නැත්නම් `main-apache` සමඟම සිටින්න: දෙකෙන්ම ධාවනය වන්නේ එකම Monica ය.
 
 මෙම රූපය පිළිතුරු දෙන්නේ බ්‍රවුසරයට පමණි, වෙන කිසිවකට නොවේ. `queue` සහ `cron` බහාලුම් `main-apache` රූපයම තබා ගනී. `compose.yaml` හි `app` ට නව රූපය දී, අනෙක් දෙකෙහි කලින් රූපය නම් කරන්න:
 
 ```yaml
 services:
   app: &monica
-    image: ghcr.io/monicahq/monica:main-frankenphp
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
 
   queue:
     <<: *monica

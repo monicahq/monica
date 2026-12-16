@@ -129,7 +129,7 @@ RUN chown -R monica:monica /config /data
 # The base image asks the administration port of a server started another way.
 HEALTHCHECK NONE
 
-COPY resources/docker/frankenphp/Caddyfile /etc/frankenphp/Caddyfile
+COPY resources/docker/octane-frankenphp/Caddyfile /etc/frankenphp/Caddyfile
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 COPY resources/docker/*.sh /usr/local/bin/
 
