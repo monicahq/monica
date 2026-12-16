@@ -27,9 +27,11 @@ use App\Models\GroupNote;
 use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
+use App\Models\Notification;
 use App\Models\RecordSnapshot;
 use App\Models\Relationship;
 use App\Models\Reminder;
+use App\Models\ReminderOccurrence;
 use App\Models\ShareLink;
 use App\Models\StructureVersion;
 use App\Models\User;
@@ -41,8 +43,9 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Delete one item of the vault's trash for good, with everything that went to the trash with it. The
- * files it held are let go of, and are swept up once nothing else points at them.
+ * Delete one item of the vault's trash for good, with everything that went to the trash with it, and
+ * the notifications its reminders produced. The files it held are let go of, and are swept up once
+ * nothing else points at them.
  */
 class DestroyTrashItem
 {
@@ -109,6 +112,7 @@ class DestroyTrashItem
             $record instanceof Group => $this->eraseGroup($record),
             $record instanceof LifeEvent => $this->eraseLifeEvent($record),
             $record instanceof GroupFile => $this->eraseAttachment($record),
+            $record instanceof Reminder => $this->eraseReminder($record),
             default => $record->forceDelete(),
         };
     }
@@ -193,7 +197,25 @@ class DestroyTrashItem
             ->whereNotNull('subject_label')
             ->update(['subject_label' => null]);
 
+        $this->eraseTheNotificationsOf($reminders->clone());
+
         $reminders->forceDelete();
+    }
+
+    private function eraseReminder(Reminder $reminder): void
+    {
+        $this->eraseTheNotificationsOf(Reminder::withTrashed()->whereKey($reminder->id));
+
+        $reminder->forceDelete();
+    }
+
+    /** @param Builder<Reminder> $reminders */
+    private function eraseTheNotificationsOf(Builder $reminders): void
+    {
+        Notification::query()
+            ->where('notifiable_type', ReminderOccurrence::class)
+            ->whereIn('notifiable_id', ReminderOccurrence::query()->whereIn('reminder_id', $reminders->select('id'))->select('id'))
+            ->delete();
     }
 
     private function eraseLifeEvent(LifeEvent $lifeEvent): void

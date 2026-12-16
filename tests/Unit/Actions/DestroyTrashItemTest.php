@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\DestroyContact;
+use App\Actions\DestroyReminder;
 use App\Actions\DestroyTrashItem;
 use App\Enums\TrashItemKindEnum;
 use App\Enums\UserActionEnum;
@@ -23,7 +24,9 @@ use App\Models\GroupFile;
 use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
+use App\Models\Notification;
 use App\Models\Reminder;
+use App\Models\ReminderOccurrence;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -88,6 +91,52 @@ class DestroyTrashItemTest extends TestCase
 
         $this->assertModelMissing($reminder);
         $this->assertDatabaseHas('integration_calls', ['id' => $call->id, 'subject_id' => $reminder->id, 'subject_label' => null]);
+    }
+
+    #[Test]
+    public function it_deletes_the_notifications_of_a_reminder_deleted_for_good_with_its_person(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jan = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $reminder = Reminder::factory()->manual($jan, '2027-03-15')->create(['name' => 'Dinner party at Jan’s condo']);
+        $occurrence = ReminderOccurrence::factory()->notified()->create(['reminder_id' => $reminder->id]);
+        $notification = Notification::factory()->sent()->create([
+            'account_id' => $user->account_id,
+            'user_id' => $user->id,
+            'notifiable_id' => $occurrence->id,
+            'title' => 'Dinner party at Jan’s condo',
+        ]);
+        $other = Notification::factory()->sent()->create(['account_id' => $user->account_id, 'user_id' => $user->id]);
+        new DestroyContact(user: $user, contact: $jan)->execute();
+
+        new DestroyTrashItem(user: $user, vault: $vault, kind: TrashItemKindEnum::Contact, uuid: $jan->uuid)->execute();
+
+        $this->assertModelMissing($occurrence);
+        $this->assertModelMissing($notification);
+        $this->assertModelExists($other);
+    }
+
+    #[Test]
+    public function it_deletes_the_notifications_of_a_reminder_deleted_for_good_on_its_own(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jan = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $reminder = Reminder::factory()->manual($jan, '2027-03-15')->create(['name' => 'Dinner party at Jan’s condo']);
+        $occurrence = ReminderOccurrence::factory()->notified()->create(['reminder_id' => $reminder->id]);
+        $notification = Notification::factory()->sent()->create([
+            'account_id' => $user->account_id,
+            'user_id' => $user->id,
+            'notifiable_id' => $occurrence->id,
+            'title' => 'Dinner party at Jan’s condo',
+        ]);
+        new DestroyReminder(user: $user, reminder: $reminder)->execute();
+
+        new DestroyTrashItem(user: $user, vault: $vault, kind: TrashItemKindEnum::Reminder, uuid: $reminder->uuid)->execute();
+
+        $this->assertModelMissing($reminder);
+        $this->assertModelMissing($notification);
     }
 
     #[Test]
