@@ -128,6 +128,7 @@ use Override;
  * @property CarbonImmutable|null $last_consulted_at
  * @property string|null $dav_uri
  * @property string|null $vcard
+ * @property array<string, list<string>>|null $vcard_owned_values
  * @property string|null $vcard_uid
  * @property CarbonImmutable $created_at
  * @property CarbonImmutable|null $updated_at
@@ -171,6 +172,7 @@ use Override;
     'last_consulted_at',
     'dav_uri',
     'vcard',
+    'vcard_owned_values',
     'vcard_uid',
 ])]
 #[Hidden([
@@ -436,6 +438,7 @@ class Contact extends Model
             'last_seen_to' => 'date',
             'life_event_count' => 'integer',
             'last_consulted_at' => 'datetime',
+            'vcard_owned_values' => 'array',
             'deleted_with_vault' => 'boolean',
         ];
     }

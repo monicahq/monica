@@ -66,15 +66,16 @@ class ImportVCard
     public function execute(): Contact
     {
         $reader = new VCardReader($this->card);
+        $previouslyHeld = $this->contact?->vcard_owned_values;
         $this->valuesLeftOnTheCard = $reader->valuesWithNoField();
 
-        return DB::transaction(function () use ($reader): Contact {
+        return DB::transaction(function () use ($reader, $previouslyHeld): Contact {
             $contact = $this->writeTheName($reader);
 
-            $this->writeTheFields($reader, $contact);
+            $deletedLines = $this->writeTheFields($reader, $contact, $previouslyHeld, $this->setAsideSnapshots($contact));
             $this->writeTheCategories($reader, $contact);
             $this->writeThePhoto($reader, $contact);
-            $this->keepTheCard($contact);
+            $this->keepTheCard($contact, $reader, $deletedLines);
 
             return $contact->refresh();
         });
@@ -257,8 +258,14 @@ class ImportVCard
         return 0;
     }
 
-    private function writeTheFields(VCardReader $reader, Contact $contact): void
+    /**
+     * @param  array<string, list<string>>|null  $previouslyHeld
+     * @param  array<string, list<string>>  $setAside
+     * @return list<Property>
+     */
+    private function writeTheFields(VCardReader $reader, Contact $contact, ?array $previouslyHeld, array $setAside): array
     {
+        $deletedLines = [];
         $matching = new VCardFieldMatching($contact, $this->reachesSensitiveFields);
         $values = $contact->fieldValues()
             ->attached()
@@ -267,12 +274,73 @@ class ImportVCard
             ->get();
 
         foreach ($matching->properties() as $property) {
-            $matched = $matching->match($property, $reader->propertiesOf($property), $values, fillsEmptyFields: $this->contact === null);
+            $lines = $reader->propertiesOf($property);
+            $matched = $matching->match(
+                $property,
+                $lines,
+                $values,
+                fillsEmptyFields: $this->contact === null,
+                fillableLines: $this->deviceLines($property, $lines, $previouslyHeld, $setAside),
+                setAside: $setAside,
+            );
 
             foreach ($matched['pairs'] as $pair) {
                 $this->writeSlot($contact, $pair['field'], $pair['value'], $pair['line']);
             }
+
+            foreach ($matched['unclaimed'] as $line) {
+                if ($this->lineWasHeld($property, $line, $previouslyHeld) && ! $this->lineIsSetAside($property, $line, $setAside)) {
+                    $deletedLines[] = $line;
+                }
+            }
         }
+
+        return $deletedLines;
+    }
+
+    /**
+     * @param  array<int, Property>  $lines
+     * @param  array<string, list<string>>|null  $previouslyHeld
+     * @param  array<string, list<string>>  $setAside
+     * @return list<Property>
+     */
+    private function deviceLines(string $property, array $lines, ?array $previouslyHeld, array $setAside): array
+    {
+        if ($previouslyHeld === null) {
+            return array_values($lines);
+        }
+
+        return array_values(array_filter(
+            $lines,
+            fn (Property $line): bool => ! $this->lineWasHeld($property, $line, $previouslyHeld) && ! $this->lineIsSetAside($property, $line, $setAside),
+        ));
+    }
+
+    /** @param  array<string, list<string>>|null  $previouslyHeld */
+    private function lineWasHeld(string $property, Property $line, ?array $previouslyHeld): bool
+    {
+        if ($previouslyHeld === null) {
+            return false;
+        }
+
+        return VCardFieldMatching::lineMatchesSnapshots($property, $line, $previouslyHeld[$property] ?? []);
+    }
+
+    /** @param  array<string, list<string>>  $setAside */
+    private function lineIsSetAside(string $property, Property $line, array $setAside): bool
+    {
+        return VCardFieldMatching::lineMatchesSnapshots($property, $line, $setAside[$property] ?? []);
+    }
+
+    /** @return array<string, list<string>> */
+    private function setAsideSnapshots(Contact $contact): array
+    {
+        $values = $contact->fieldValues()
+            ->with('field')
+            ->where('is_detached', true)
+            ->get();
+
+        return VCardFieldMatching::snapshotsOfValues($values);
     }
 
     private function writeSlot(Contact $contact, Field $field, ?FieldValue $held, ?Property $onTheCard): void
@@ -577,10 +645,24 @@ class ImportVCard
         }
     }
 
-    private function keepTheCard(Contact $contact): void
+    /** @param  list<Property>  $deletedLines */
+    private function keepTheCard(Contact $contact, VCardReader $reader, array $deletedLines): void
     {
+        $card = $reader->document();
+
+        foreach ($deletedLines as $line) {
+            $card->remove($line);
+        }
+
+        $values = $contact->fieldValues()
+            ->attached()
+            ->orderByRaw('field_value_row_id is null desc')
+            ->orderBy('field_value_row_id')
+            ->get();
+
         $contact->dav_uri = $this->davUri ?? $contact->dav_uri;
-        $contact->vcard = new VCardMerger()->forKeeping($this->card);
+        $contact->vcard = new VCardMerger()->forKeeping($card);
+        $contact->vcard_owned_values = new VCardFieldMatching($contact, $this->reachesSensitiveFields)->heldSnapshots($values);
         $contact->vcard_uid = $this->identifierOfTheCard();
 
         if ($this->davUri === null && $this->contact === null) {

@@ -175,7 +175,7 @@ class VCardFieldMatchingTest extends TestCase
 
     /**
      * @param  array<int, string>  $lines
-     * @return array{pairs: list<array{field: Field, value: ?FieldValue, line: ?Property}>, withheld: list<Property>}
+     * @return array{pairs: list<array{field: Field, value: ?FieldValue, line: ?Property}>, withheld: list<Property>, unclaimed: list<Property>}
      */
     private function match(Contact $contact, string $property, array $lines, bool $fillsEmptyFields = false, bool $reachesSensitiveFields = false): array
     {

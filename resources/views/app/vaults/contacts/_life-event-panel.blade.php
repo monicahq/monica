@@ -167,7 +167,7 @@
 
           <div class="flex flex-col gap-1.5">
             <div class="flex h-9 max-w-60 items-center gap-2 rounded-md border bg-input px-3 text-[13.5px] focus-within:border-focus focus-within:ring-[3px] focus-within:ring-focus-ring/20 {{ $errors->has('happened_on') ? 'border-error' : 'border-hairline-strong' }}">
-              <span class="text-muted" aria-hidden="true"><x-icon name="calendar" :size="15" /></span>
+              <x-icon-button :label="__('Pick a date')" icon="calendar" data-user-date-picker hidden />
               <input
                 type="date"
                 id="life-event-date"

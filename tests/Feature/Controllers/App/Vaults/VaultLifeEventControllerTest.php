@@ -32,7 +32,8 @@ class VaultLifeEventControllerTest extends TestCase
             ->get(route('vaults.lifeEvents.new', $vault))
             ->assertOk()
             ->assertSee('x-data="lifeEventPanel(', escape: false)
-            ->assertSee('aria-controls="life-event-panel"', escape: false);
+            ->assertSee('aria-controls="life-event-panel"', escape: false)
+            ->assertSee('aria-label="Pick a date"', escape: false);
     }
 
     #[Test]

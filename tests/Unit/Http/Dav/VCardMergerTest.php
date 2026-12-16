@@ -250,6 +250,26 @@ class VCardMergerTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_a_surplus_value_on_a_card_saved_after_the_record_was_kept(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Structure::asTheDefaultOf($user, $vault, [
+            ['type' => FieldTypeEnum::Phone, 'label' => 'Phone'],
+        ]);
+        $contact = new ImportVCard(
+            user: $user,
+            vault: $vault,
+            card: "BEGIN:VCARD\r\nVERSION:4.0\r\nUID:dwight\r\nFN:Dwight Schrute\r\nTEL:+15705551212\r\nTEL:+15705550100\r\nEND:VCARD\r\n",
+        )->execute();
+
+        $card = new VCardMerger()->merge($contact);
+
+        $this->assertStringContainsString('+15705551212', $card);
+        $this->assertStringContainsString('+15705550100', $card);
+    }
+
+    #[Test]
     public function it_leaves_a_property_no_value_claims_on_the_card(): void
     {
         $user = User::factory()->create();
@@ -264,6 +284,25 @@ class VCardMergerTest extends TestCase
         $card = new VCardMerger()->merge($contact);
 
         $this->assertStringContainsString('dwight@dundermifflin.test', $card);
+    }
+
+    #[Test]
+    public function it_takes_off_the_card_a_value_deleted_after_a_device_saved_it(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Structure::asTheDefaultOf($user, $vault, [
+            ['type' => FieldTypeEnum::Email, 'label' => 'Email'],
+        ]);
+        $contact = new ImportVCard(
+            user: $user,
+            vault: $vault,
+            card: "BEGIN:VCARD\r\nVERSION:4.0\r\nUID:dwight\r\nFN:Dwight Schrute\r\nEMAIL:dwight@dundermifflin.test\r\nEND:VCARD\r\n",
+        )->execute();
+
+        $contact->fieldValues()->delete();
+
+        $this->assertStringNotContainsString('dwight@dundermifflin.test', new VCardMerger()->merge($contact->refresh()));
     }
 
     #[Test]

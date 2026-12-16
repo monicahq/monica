@@ -19,9 +19,9 @@ use Sabre\VObject\Property;
  * Which value of a contact each line of a card stands for. A line belongs to the value it is equal
  * to, so a card that comes back unchanged lands on the fields it was written from. What is left on
  * either side is paired in order, which is how a value changed on one side replaces the old one on
- * the other. A line nothing claims is left alone, except on a card creating a contact, where it
- * fills the first field with room. A field the key cannot reach claims its own line and nothing
- * else, so that line can be withheld.
+ * the other. A line nothing claims is reported apart, so the caller can tell a device addition
+ * from a value deleted here and fill only the lines with room. A field the key cannot reach claims
+ * its own line and nothing else, so that line can be withheld.
  */
 class VCardFieldMatching
 {
@@ -47,9 +47,11 @@ class VCardFieldMatching
      *
      * @param  array<int, Property>  $lines
      * @param  Collection<int, FieldValue>  $values
-     * @return array{pairs: list<array{field: Field, value: ?FieldValue, line: ?Property}>, withheld: list<Property>}
+     * @param  list<Property>  $fillableLines
+     * @param  array<string, list<string>>  $setAside
+     * @return array{pairs: list<array{field: Field, value: ?FieldValue, line: ?Property}>, withheld: list<Property>, unclaimed: list<Property>}
      */
-    public function match(string $property, array $lines, Collection $values, bool $fillsEmptyFields = false): array
+    public function match(string $property, array $lines, Collection $values, bool $fillsEmptyFields = false, array $fillableLines = [], array $setAside = []): array
     {
         $lines = array_values($lines);
         $free = array_keys($lines);
@@ -86,6 +88,26 @@ class VCardFieldMatching
             $pairs[] = ['field' => $entry['field'], 'value' => $entry['value'], 'line' => $line];
         }
 
+        $free = array_values(array_filter(
+            $free,
+            fn (int $index): bool => ! self::lineMatchesSnapshots($property, $lines[$index], $setAside[$property] ?? []),
+        ));
+
+        if (! $fillsEmptyFields && $fillableLines !== []) {
+            $fillable = [];
+            $held = [];
+
+            foreach ($free as $index) {
+                if (in_array($lines[$index], $fillableLines, true)) {
+                    $fillable[] = $index;
+                } else {
+                    $held[] = $index;
+                }
+            }
+
+            $free = [...$fillable, ...$held];
+        }
+
         foreach ($unpaired as $entry) {
             if ($this->withholds($entry['field'])) {
                 continue;
@@ -99,8 +121,12 @@ class VCardFieldMatching
             $pairs[] = ['field' => $entry['field'], 'value' => $entry['value'], 'line' => $line];
         }
 
-        if (! $fillsEmptyFields) {
-            return ['pairs' => $pairs, 'withheld' => $withheld];
+        if (! $fillsEmptyFields && $fillableLines === []) {
+            return [
+                'pairs' => $pairs,
+                'withheld' => $withheld,
+                'unclaimed' => array_map(fn (int $index): Property => $lines[$index], $free),
+            ];
         }
 
         foreach ($this->owned->for($property) as $field) {
@@ -114,16 +140,33 @@ class VCardFieldMatching
                 continue;
             }
 
+            $passedOver = [];
+
             while ($free !== []) {
-                $pairs[] = ['field' => $field, 'value' => null, 'line' => $lines[array_shift($free)]];
+                $index = array_shift($free);
+                $line = $lines[$index];
+
+                if (! $fillsEmptyFields && ! in_array($line, $fillableLines, true)) {
+                    $passedOver[] = $index;
+
+                    continue;
+                }
+
+                $pairs[] = ['field' => $field, 'value' => null, 'line' => $line];
 
                 if (! $growable) {
                     break;
                 }
             }
+
+            $free = [...$passedOver, ...$free];
         }
 
-        return ['pairs' => $pairs, 'withheld' => $withheld];
+        return [
+            'pairs' => $pairs,
+            'withheld' => $withheld,
+            'unclaimed' => array_map(fn (int $index): Property => $lines[$index], $free),
+        ];
     }
 
     /**
@@ -175,6 +218,85 @@ class VCardFieldMatching
     private function withholds(Field $field): bool
     {
         return $field->is_sensitive && ! $this->reachesSensitiveFields;
+    }
+
+    /**
+     * Snapshots of every owned property value the contact holds.
+     *
+     * @param  Collection<int, FieldValue>  $values
+     * @return array<string, list<string>>
+     */
+    public function heldSnapshots(Collection $values): array
+    {
+        $held = [];
+
+        foreach ($this->properties() as $property) {
+            foreach ($this->held($property, $values) as $entry) {
+                if (! $this->withholds($entry['field'])) {
+                    $held[$property][] = self::snapshotOf($property, $entry['comparable']);
+                }
+            }
+        }
+
+        return $held;
+    }
+
+    /**
+     * The values given, as snapshots, without regard to the structure the record now carries.
+     *
+     * @param  Collection<int, FieldValue>  $values
+     * @return array<string, list<string>>
+     */
+    public static function snapshotsOfValues(Collection $values): array
+    {
+        $held = [];
+
+        foreach ($values as $value) {
+            $property = OwnedFields::propertyFor($value->field);
+
+            if ($property === null) {
+                continue;
+            }
+
+            $form = self::cardFormOf($value->field, $value);
+
+            if ($form !== null) {
+                $held[$property][] = self::snapshotOf($property, self::comparable($property, $form));
+            }
+        }
+
+        return $held;
+    }
+
+    /** @param  list<string>  $snapshots */
+    public static function lineMatchesSnapshots(string $property, Property $line, array $snapshots): bool
+    {
+        $comparable = self::comparable($property, self::formOfLine($line));
+
+        foreach (self::snapshotKeys() as $key) {
+            if (in_array(self::snapshotOf($property, $comparable, $key), $snapshots, true)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static function snapshotOf(string $property, string $comparable, ?string $key = null): string
+    {
+        return hash_hmac('sha256', $property."\0".$comparable, $key ?? (string) config('app.key'));
+    }
+
+    /** @return list<string> */
+    private static function snapshotKeys(): array
+    {
+        $previous = config('app.previous_keys', []);
+        $previous = is_array($previous) ? $previous : [];
+
+        return array_values(array_unique(array_filter([
+            (string) config('app.key'),
+            ...array_map(strval(...), $previous),
+        ], fn (string $key): bool => $key !== '')));
     }
 
     /** @return string|array<int, string> */
