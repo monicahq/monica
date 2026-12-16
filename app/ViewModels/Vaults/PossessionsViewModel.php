@@ -130,10 +130,11 @@ class PossessionsViewModel
 
     public function summary(): string
     {
-        $count = $this->possessions()->count();
+        $held = $this->possessions()->reject(fn (Possession $possession): bool => $possession->status->isNoLongerHeld());
+        $count = $held->count();
         $locationCount = $this->locationTree()->ordered()->count();
         $locations = trans_choice(':count location|:count locations', $locationCount);
-        $value = $this->valueFormatter()->total($this->possessions());
+        $value = $this->valueFormatter()->total($held);
 
         return match (true) {
             $locationCount === 0 && $value === '—' => trans_choice(':count possession.|:count possessions.', $count),
@@ -157,13 +158,13 @@ class PossessionsViewModel
     public function selection(): array
     {
         return once(function (): array {
-            $selected = $this->selected();
+            $held = $this->selected()->reject(fn (Possession $possession): bool => $possession->status->isNoLongerHeld());
 
             return [
                 'name' => $this->location instanceof Location ? $this->location->name : __('All locations'),
                 'address' => $this->selectionAddress(),
-                'count' => $selected->count(),
-                'value' => $this->valueFormatter()->total($selected),
+                'count' => $held->count(),
+                'value' => $this->valueFormatter()->total($held),
             ];
         });
     }

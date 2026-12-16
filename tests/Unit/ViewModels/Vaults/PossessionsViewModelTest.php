@@ -188,6 +188,33 @@ class PossessionsViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_counts_and_values_only_held_possessions_without_hiding_sold_items(): void
+    {
+        app()->setLocale('en');
+        [$user, $vault] = $this->scranton();
+        $office = Location::factory()->create(['account_id' => $user->account_id, 'name' => 'Office']);
+        Possession::factory()
+            ->count(4)
+            ->sequence(
+                ['name' => 'Dundie award', 'status' => PossessionStatusEnum::Owned, 'declared_value' => '50'],
+                ['name' => 'Paper shredder', 'status' => PossessionStatusEnum::Owned, 'declared_value' => '75'],
+                ['name' => 'Teapot', 'status' => PossessionStatusEnum::Ordered, 'declared_value' => '25'],
+                ['name' => 'Beet cart', 'status' => PossessionStatusEnum::Sold, 'declared_value' => '500'],
+            )
+            ->create(['vault_id' => $vault->id, 'current_location_id' => $office->id, 'declared_value_currency' => 'eur']);
+        $all = new PossessionsViewModel(user: $user, vault: $vault);
+        $atOffice = new PossessionsViewModel(user: $user, vault: $vault, location: $office);
+
+        $this->assertSame('3 possessions across 1 location, €150 declared.', $all->summary());
+
+        foreach ([$all, $atOffice] as $viewModel) {
+            $this->assertSame(3, $viewModel->selection()['count']);
+            $this->assertSame('€150', $viewModel->selection()['value']);
+            $this->assertContains('Beet cart', array_column($viewModel->others(), 'name'));
+        }
+    }
+
+    #[Test]
     public function it_splits_a_location_between_the_locations_inside_it_and_its_own_spot(): void
     {
         [$user, $vault] = $this->scranton();
