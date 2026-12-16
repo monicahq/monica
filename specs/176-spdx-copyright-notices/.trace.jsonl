@@ -5,3 +5,5 @@
 {"at":"2026-12-04T19:34:49.204Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/176-spdx-copyright-notices","files":[".spec-context.json"],"bytes":1151,"in_bytes":23,"ms":21}
 {"at":"2026-12-04T19:37:00.910Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/176-spdx-copyright-notices","files":[".spec-context.json"],"bytes":1299,"in_bytes":26,"ms":26}
 {"at":"2026-12-04T20:00:11.804Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/176-spdx-copyright-notices","files":[".spec-context.json"],"bytes":5874,"in_bytes":27,"ms":28}
+{"at":"2026-12-15T09:48:43.934Z","tool":"write-context","op":"unknown","ok":false,"reason":"Warning: the hook could not record its step: [Errno 30] Read-only file system: '/tmp/speckit-companion-locks/787ab405af221a8bc69810057bb41e03-1000.specify-start'","spec":"specs/176-spdx-copyright-notices","files":[],"bytes":0,"in_bytes":24,"ms":12}
+{"at":"2026-12-15T09:48:54.460Z","tool":"write-context","op":"unknown","ok":true,"reason":null,"spec":"specs/176-spdx-copyright-notices","files":[".spec-context.json"],"bytes":5874,"in_bytes":24,"ms":11}

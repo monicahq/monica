@@ -196,6 +196,28 @@ monica.example.com {
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Держите Monica загруженной с FrankenPHP
+
+Образ `main-apache` запускает Monica заново на каждый запрос. Проект также публикует `main-octane-frankenphp`: он запускает Monica один раз, держит её в памяти и отвечает на каждый запрос оттуда. Выберите его, если хотите избавить сервер от этой повторяющейся работы. Оставайтесь на `main-apache`, если нет причин менять: оба образа запускают одну и ту же Monica.
+
+Этот образ отвечает только браузеру. Контейнеры `queue` и `cron` остаются на образе `main-apache`. В `compose.yaml` укажите новый образ для `app`, а в двух других назовите прежний:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Измените только строки `image`, остальную часть файла оставьте как есть. Затем выполните `docker compose up -d`. Ваши данные останутся на месте, а вернуться можно, восстановив прежние строки.
+
 ## Установка из исходников
 
 ### Что нужно серверу

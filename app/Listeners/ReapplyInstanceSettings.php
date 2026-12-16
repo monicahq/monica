@@ -17,8 +17,7 @@ class ReapplyInstanceSettings
     /**
      * Re-read the settings before each queued job.
      *
-     * A web request boots, reads and dies, so it always obeys the current
-     * values. `queue:work` runs with no `--max-time` in the shipped stack, so a
+     * `queue:work` runs with no `--max-time` in the shipped stack, so a
      * worker boots once and would otherwise hold the configuration it started
      * with for as long as it lives.
      */

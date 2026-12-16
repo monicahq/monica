@@ -305,3 +305,4 @@ A chronological list of every feature and improvement shipped during development
 * API/MCP: Testimonials, their moderation and their removal can be done through the API and the MCP server.
 * Contacts: Resolve people in a vault by exact email address or phone number through REST, MCP, or the command line.
 * Life events: Open the calendar from the date field and see the selected date in your preferred format.
+* Self hosting: Supported Laravel Octane, with a Docker image that keeps Monica loaded between requests.

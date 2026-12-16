@@ -116,6 +116,21 @@ class InstanceSettingsTest extends TestCase
     }
 
     #[Test]
+    public function it_has_the_web_guard_remember_a_browser_for_the_stored_duration(): void
+    {
+        InstanceSettings::stashDeploymentValues();
+
+        InstanceSetting::factory()->create([
+            'name' => InstanceSettingEnum::RememberDurationDays->value,
+            'value' => '7',
+        ]);
+
+        InstanceSettings::apply();
+
+        $this->assertSame(10080, config('auth.guards.web.remember'));
+    }
+
+    #[Test]
     public function it_answers_as_though_nothing_were_stored_when_the_table_cannot_be_read(): void
     {
         Cache::shouldReceive('remember')->once()->andThrow(new RuntimeException('no database yet'));

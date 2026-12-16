@@ -4,7 +4,7 @@ title: Monica installeren
 description: Installeer een instantie van Monica met Docker Compose vanuit de gepubliceerde image, of vanuit de broncode op een server die je zelf beheert, en maak daarna het eerste account aan.
 slug: monica-installeren
 section: je-eigen-instantie-draaien
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 ---
 
 # Monica installeren
@@ -194,6 +194,28 @@ Om een opdracht van Monica uit te voeren, zoals die waarmee je een beheerder aan
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Houd Monica geladen met FrankenPHP
+
+De image `main-apache` start Monica voor elk verzoek opnieuw. Het project publiceert ook `main-octane-frankenphp`, dat Monica één keer start, in het geheugen houdt en elk verzoek daaruit beantwoordt. Kies die image als je de server dat herhaalde werk wilt besparen. Blijf bij `main-apache` als je geen reden hebt om te wisselen: beide draaien dezelfde Monica.
+
+Deze image beantwoordt alleen de browser. De containers `queue` en `cron` houden de image `main-apache`. Geef in `compose.yaml` de nieuwe image aan `app` en noem de vorige in de twee andere:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Wijzig alleen de regels met `image` en laat de rest van het bestand zoals het is. Voer daarna `docker compose up -d` uit. Je gegevens blijven waar ze zijn en je kunt teruggaan door de vorige regels te herstellen.
 
 ## Installeren vanuit de broncode
 

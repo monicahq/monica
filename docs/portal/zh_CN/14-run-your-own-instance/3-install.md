@@ -196,6 +196,28 @@ monica.example.com {
 docker compose exec app php artisan monica:list-flags
 ```
 
+### 用 FrankenPHP 让 Monica 常驻内存
+
+`main-apache` 镜像会为每个请求重新启动 Monica。项目还发布了 `main-octane-frankenphp`，它只启动一次 Monica，把它保留在内存中，并从内存里回答每个请求。如果你想让服务器省去这些重复的工作，就选它。如果没有理由更换，就继续用 `main-apache`：两者运行的是同一个 Monica。
+
+这个镜像只回应浏览器，不处理其他事情。`queue` 和 `cron` 容器继续使用 `main-apache` 镜像。在 `compose.yaml` 中，把新镜像给 `app`，并在另外两个容器中写明原来的镜像：
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+只修改 `image` 行，文件的其余部分保持原样。然后运行 `docker compose up -d`。你的数据留在原处，想回去的话，把原来的行改回来即可。
+
 ## 从源码安装
 
 ### 服务器需要什么

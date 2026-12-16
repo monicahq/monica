@@ -36,12 +36,19 @@ alpine+=(
     mariadb
     scheduler
 )
+octane+=(
+    octane-frankenphp
+    mariadb
+)
 
 failed=0
-for variant in apache fpm alpine; do
+for variant in apache fpm alpine octane; do
   case "$variant" in
     alpine)
       image="monica:fpm-alpine"
+      ;;
+    octane)
+      image="monica:octane-frankenphp"
       ;;
     *)
       image="monica:$variant"

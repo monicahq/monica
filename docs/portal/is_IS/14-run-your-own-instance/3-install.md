@@ -196,6 +196,28 @@ Til að keyra skipun Monicu, svo sem þá sem útnefnir stjórnanda, keyrðu han
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Haltu Monica hlaðinni með FrankenPHP
+
+Myndin `main-apache` ræsir Monica upp á nýtt fyrir hverja beiðni. Verkefnið gefur einnig út `main-octane-frankenphp`, sem ræsir Monica einu sinni, geymir hana í minni og svarar hverri beiðni þaðan. Veldu hana ef þú vilt spara þjóninum þessa endurteknu vinnu. Haltu þig við `main-apache` ef þú hefur enga ástæðu til að breyta: báðar keyra sömu Monica.
+
+Þessi mynd svarar vafranum og engu öðru. Gámarnir `queue` og `cron` halda myndinni `main-apache`. Gefðu `app` nýju myndina í `compose.yaml` og nefndu þá fyrri í hinum tveimur:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Breyttu aðeins `image` línunum og láttu restina af skránni vera eins og hún er. Keyrðu síðan `docker compose up -d`. Gögnin þín haldast þar sem þau eru og þú getur snúið til baka með því að setja fyrri línurnar aftur inn.
+
 ## Settu upp úr frumkóða
 
 ### Hvað netþjónninn þarf

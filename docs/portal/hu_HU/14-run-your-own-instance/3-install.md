@@ -196,6 +196,28 @@ Egy Monica-parancs futtatásához, például amelyik rendszergazdát nevez ki, a
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Tartsd betöltve a Monicát a FrankenPHP-vel
+
+A `main-apache` kép minden kéréshez újraindítja a Monicát. A projekt a `main-octane-frankenphp` képet is közzéteszi, amely egyszer indítja el a Monicát, a memóriában tartja, és onnan válaszol minden kérésre. Akkor válaszd, ha meg akarod spórolni a szervernek ezt az ismétlődő munkát. Maradj a `main-apache` mellett, ha nincs okod a váltásra: mindkettő ugyanazt a Monicát futtatja.
+
+Ez a kép csak a böngészőnek válaszol, másnak nem. A `queue` és a `cron` konténer megtartja a `main-apache` képet. A `compose.yaml` fájlban az új képet az `app` kapja, a másik kettőben pedig nevezd meg a korábbit:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Csak az `image` sorokat módosítsd, a fájl többi részét hagyd úgy, ahogy van. Ezután futtasd a `docker compose up -d` parancsot. Az adataid ott maradnak, ahol vannak, és visszatérhetsz a korábbi állapothoz, ha visszaállítod a régi sorokat.
+
 ## Telepítés a forráskódból
 
 ### Mire van szüksége a szervernek

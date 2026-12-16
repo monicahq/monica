@@ -196,6 +196,28 @@ For å kjøre en kommando fra Monica, for eksempel den som utpeker en administra
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Hold Monica lastet med FrankenPHP
+
+Imaget `main-apache` starter Monica på nytt for hver forespørsel. Prosjektet publiserer også `main-octane-frankenphp`, som starter Monica én gang, holder den i minnet og svarer på hver forespørsel derfra. Velg det hvis du vil spare serveren for det gjentatte arbeidet. Bli med `main-apache` hvis du ikke har noen grunn til å bytte: begge kjører den samme Monica.
+
+Dette imaget svarer bare browseren. Containerne `queue` og `cron` beholder imaget `main-apache`. Gi det nye imaget til `app` i `compose.yaml`, og nevn det forrige i de to andre:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Endre bare linjene med `image`, og la resten av filen stå som den er. Kjør deretter `docker compose up -d`. Dataene dine blir værende der de er, og du kan gå tilbake ved å sette de forrige linjene tilbake.
+
 ## Installer fra kildene
 
 ### Hva serveren trenger

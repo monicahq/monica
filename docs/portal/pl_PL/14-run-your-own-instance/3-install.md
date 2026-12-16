@@ -196,6 +196,28 @@ Aby uruchomić polecenie Monici, na przykład to, które wyznacza administratora
 docker compose exec app php artisan monica:list-flags
 ```
 
+### Utrzymaj Monicę załadowaną dzięki FrankenPHP
+
+Obraz `main-apache` uruchamia Monicę od nowa przy każdym żądaniu. Projekt publikuje też `main-octane-frankenphp`, który uruchamia Monicę raz, trzyma ją w pamięci i stamtąd odpowiada na każde żądanie. Wybierz go, jeśli chcesz oszczędzić serwerowi tej powtarzanej pracy. Zostań przy `main-apache`, jeśli nie masz powodu do zmiany: oba uruchamiają tę samą Monicę.
+
+Ten obraz odpowiada tylko przeglądarce. Kontenery `queue` i `cron` zachowują obraz `main-apache`. W `compose.yaml` przypisz nowy obraz do `app`, a w pozostałych dwóch wskaż poprzedni:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Zmień tylko wiersze `image`, a resztę pliku zostaw bez zmian. Następnie uruchom `docker compose up -d`. Twoje dane zostają tam, gdzie są, a wrócić możesz, przywracając poprzednie wiersze.
+
 ## Instalacja ze źródeł
 
 ### Czego potrzebuje serwer

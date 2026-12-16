@@ -196,6 +196,28 @@ Monica-র কোনো কমান্ড চালাতে, যেমন প�
 docker compose exec app php artisan monica:list-flags
 ```
 
+### FrankenPHP দিয়ে Monica লোড করা রাখুন
+
+`main-apache` ইমেজ প্রতিটি অনুরোধের জন্য Monica আবার চালু করে। প্রকল্পটি `main-octane-frankenphp`-ও প্রকাশ করে, যা Monica একবার চালু করে, মেমোরিতে রেখে দেয় এবং প্রতিটি অনুরোধের উত্তর সেখান থেকেই দেয়। এই বারবার করা কাজ থেকে সার্ভারকে বাঁচাতে চাইলে এটি বেছে নিন। পরিবর্তনের কোনো কারণ না থাকলে `main-apache`-এই থাকুন: দুটোই একই Monica চালায়।
+
+এই ইমেজ শুধু ব্রাউজারের অনুরোধের উত্তর দেয়, আর কিছু নয়। `queue` ও `cron` কনটেইনার `main-apache` ইমেজেই থাকে। `compose.yaml`-এ নতুন ইমেজটি `app`-কে দিন, আর বাকি দুটিতে আগেরটির নাম লিখুন:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+শুধু `image` লাইনগুলি বদলান, ফাইলের বাকি অংশ যেমন আছে তেমন রাখুন। তারপর `docker compose up -d` চালান। আপনার ডেটা যেখানে আছে সেখানেই থাকে, আর আগের লাইনগুলি ফিরিয়ে দিলে আপনি আগের অবস্থায় ফিরে যেতে পারেন।
+
 ## সোর্স থেকে ইনস্টল
 
 ### সার্ভারের যা লাগে

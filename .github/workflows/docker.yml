@@ -32,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        flavor: [apache, fpm, fpm-alpine]
+        flavor: [apache, fpm, fpm-alpine, octane-frankenphp]
 
     permissions:
       contents: read
@@ -118,6 +118,12 @@ jobs:
           set -eo pipefail
           tests/docker/tests/apache.sh "${{ steps.docker_build.outputs.imageid }}"
 
+      - name: Check for octane-frankenphp
+        if: github.event_name == 'pull_request' && matrix.flavor == 'octane-frankenphp'
+        run: |
+          set -eo pipefail
+          tests/docker/tests/octane-frankenphp.sh "${{ steps.docker_build.outputs.imageid }}"
+
       - name: Check for fpm
         if: github.event_name == 'pull_request' && (matrix.flavor == 'fpm' || matrix.flavor == 'fpm-alpine')
         run: |
@@ -133,7 +139,7 @@ jobs:
           tests/docker/tests/mariadb.sh "${{ steps.docker_build.outputs.imageid }}"
 
       - name: Check scheduler command
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && matrix.flavor != 'octane-frankenphp'
         run: |
           set -eo pipefail
           tests/docker/tests/scheduler.sh "${{ steps.docker_build.outputs.imageid }}"
