@@ -13,7 +13,7 @@ Jelentkezz be jelszó nélkül: a Monica e-mailben küld egy hivatkozást, és a
 
 ::::steps
 :::step title="Kérj hivatkozást"
-A bejelentkezési képernyőn, a **Jelszó nélkül szeretnél bejelentkezni?** alatt válaszd a **Küldj inkább hivatkozást** lehetőséget. Megnyílik a **Bejelentkezési hivatkozás kérése** képernyő.
+A bejelentkezési képernyőn válaszd a **Küldj inkább hivatkozást** lehetőséget. Megnyílik a **Bejelentkezési hivatkozás kérése** képernyő.
 :::
 
 :::step title="Add meg a címedet"

@@ -27,7 +27,7 @@ Sie arbeiten an einer Kopie, sodass **Einfacher Kontakt** und jeder Kontakt, der
 
 ::::steps
 :::step title="Ihre Vorlagen öffnen"
-Öffnen Sie Ihre Einstellungen und wählen Sie unter **Personalisierung** den Eintrag **Vorlagen**. **Einfacher Kontakt** steht unter **Mit Monica geliefert**.
+Öffnen Sie Ihre Einstellungen und wählen Sie unter **Kontakte und Typen** den Eintrag **Vorlagen**. **Einfacher Kontakt** steht unter **Mit Monica geliefert**.
 :::
 
 :::step title="Kopieren"

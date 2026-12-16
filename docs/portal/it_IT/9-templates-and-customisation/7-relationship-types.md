@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Un tipo di relazione è la parola che dice come due persone sono legate. Monica ti fa partire con dieci tipi, come **Genitore / Figlio**, **Fratello o sorella**, **Coniuge** e **Amico**, classificati nelle categorie **Famiglia**, **Sentimentale**, **Amicizia**, **Professionale** e **Altro**. Aggiungi i tuoi quando nessuno dice ciò che serve, come **Coinquilino** per Monica e Rachel. @doc(relationships.add) mostra come si usano i tipi.
 
-Apri le impostazioni e, sotto **Personalizzazione**, scegli **Tipi di relazione**.
+Apri le impostazioni e, sotto **Contatti e tipi**, scegli **Tipi di relazione**.
 
 ::screenshot{label="La schermata Tipi di relazione, con i tipi forniti elencati sotto Famiglia, Sentimentale, Amicizia, Professionale e Altro" src="1-settings.relationshipTypes.index.webp"}
 

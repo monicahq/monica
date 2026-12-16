@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Szablony i personalizacja
 
-Monica działa tak, jak jest, a ty możesz ją dostosować do tego, co chcesz zapamiętać. Wszystko tutaj znajduje się w twoich ustawieniach, w części **Personalizacja**.
+Monica działa tak, jak jest, a ty możesz ją dostosować do tego, co chcesz zapamiętać. Wszystko tutaj znajduje się w twoich ustawieniach, w części **Kontakty i typy**.
 
 - **Szablony** decydują, jakie karty, sekcje i pola zawiera strona kontaktu. Zacznij od @doc(templates.versions), a potem przejdź do @doc(templates.build-your-own).
 - **Typy relacji** to słowa opisujące, jak dwie osoby są ze sobą powiązane, takie jak **Przyjaciel** lub **Rodzic chrzestny**.

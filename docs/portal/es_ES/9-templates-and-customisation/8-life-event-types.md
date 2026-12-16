@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Un tipo de actividad nombra la clase de cosa que ocurrió, como una mudanza, un empleo nuevo o una comida. Monica le da 40 para empezar, en 8 categorías como **Relaciones y familia** y **Ocio y cultura**. Añada los suyos para lo que registra a menudo, como **Cena de Navidad**, y dele los campos que quiera rellenar cada vez. @doc(life-events.record) muestra cómo se usan los tipos.
 
-Abra sus ajustes y, en **Personalización**, elija **Tipos de actividad**. Las categorías aparecen a la izquierda.
+Abra sus ajustes y, en **Contactos y tipos**, elija **Tipos de actividad**. Las categorías aparecen a la izquierda.
 
 ## Añadir un tipo
 

@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Faoliyat turi sodir boʻlgan narsaning turini nomlaydi, masalan koʻchish, yangi ish yoki ovqat. Monica sizga 40 ta tur bilan boshlaydi, 8 ta turkumda, masalan **Munosabatlar va oila** va **Dam olish va madaniyat**. Tez-tez yozib boradigan narsangiz uchun oʻzingiznikini qoʻshing, masalan **Shukrona kuni ziyofati**, va unga har safar toʻldirmoqchi boʻlgan maydonlarni bering. @doc(life-events.record) turlar qanday ishlatilishini koʻrsatadi.
 
-Sozlamalaringizni oching va **Moslashtirish** ostida **Faoliyat turlari** ni tanlang. Turkumlar chapda roʻyxatlangan.
+Sozlamalaringizni oching va **Kontaktlar va turlar** ostida **Faoliyat turlari** ni tanlang. Turkumlar chapda roʻyxatlangan.
 
 ## Tur qoʻshish
 

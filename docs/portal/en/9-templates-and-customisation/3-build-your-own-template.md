@@ -27,7 +27,7 @@ You work on a copy, so **Basic contact** and every contact that uses it stay as 
 
 ::::steps
 :::step title="Open your templates"
-Open your settings, and under **Personalisation** choose **Templates**. **Basic contact** is listed under **Supplied with Monica**.
+Open your settings, and under **Contacts and types** choose **Templates**. **Basic contact** is listed under **Supplied with Monica**.
 :::
 
 :::step title="Copy it"

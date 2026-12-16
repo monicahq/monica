@@ -27,7 +27,7 @@ Bir kopya üzerinde çalışırsınız; böylece **Temel kişi** ve onu kullanan
 
 ::::steps
 :::step title="Şablonlarınızı açın"
-Ayarlarınızı açın ve **Kişiselleştirme** altından **Şablonlar**’ı seçin. **Temel kişi**, **Monica ile birlikte gelir** altında listelenir.
+Ayarlarınızı açın ve **Kişiler ve türler** altından **Şablonlar**’ı seçin. **Temel kişi**, **Monica ile birlikte gelir** altında listelenir.
 :::
 
 :::step title="Kopyalayın"

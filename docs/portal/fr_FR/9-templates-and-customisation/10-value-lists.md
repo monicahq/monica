@@ -11,7 +11,7 @@ last_updated: 2026-11-21
 
 Une liste de valeurs contient les choix qu’un champ propose. La **Catégorie** d’un contact se choisit dans **Catégories de contact**, l’étiquette d’un numéro de téléphone dans **Étiquettes de téléphone**, et ainsi de suite. Renommez les valeurs avec les mots que vous employez vraiment, ajoutez les vôtres, et mettez-les dans l’ordre où vous voulez les voir.
 
-Ouvrez vos paramètres, et sous **Personnalisation** choisissez **Listes de valeurs**.
+Ouvrez vos paramètres, et sous **Contacts et types** choisissez **Listes de valeurs**.
 
 ::screenshot{label="L’écran des listes de valeurs, avec les listes fournies comme Genres, Catégories de contact et Étiquettes de téléphone, chacune avec ses valeurs" src="1-settings.valueLists.index.webp"}
 

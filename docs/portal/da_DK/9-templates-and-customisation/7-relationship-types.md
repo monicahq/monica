@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 En relationstype er ordet for, hvordan to personer hænger sammen. Monica giver dig ti til at starte med, såsom **Forælder / Barn**, **Søskende**, **Ægtefælle** og **Ven**, lagt under kategorierne **Familie**, **Kærlighed**, **Venskab**, **Arbejdsliv** og **Andet**. Tilføj dine egne, når ingen af dem siger det, såsom **Bofælle** for Monica og Rachel. @doc(relationships.add) viser, hvordan typer bruges.
 
-Åbn dine indstillinger, og vælg **Relationstyper** under **Personalisering**.
+Åbn dine indstillinger, og vælg **Relationstyper** under **Kontakter og typer**.
 
 ::screenshot{label="Skærmen Relationstyper, med de medfølgende typer opført under Familie, Kærlighed, Venskab, Arbejdsliv og Andet" src="1-settings.relationshipTypes.index.webp"}
 

@@ -13,7 +13,7 @@ Inicie sessão sem palavra-passe: o Monica envia-lhe um link por e-mail e, ao ab
 
 ::::steps
 :::step title="Pedir um link"
-No ecrã de início de sessão, em **Iniciar sessão sem palavra-passe?**, escolha **Enviem-me antes um link**. Abre-se o ecrã **Receber um link para iniciar sessão**.
+No ecrã de início de sessão, escolha **Enviem-me antes um link**. Abre-se o ecrã **Receber um link para iniciar sessão**.
 :::
 
 :::step title="Indicar o seu endereço"

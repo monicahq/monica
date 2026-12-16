@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 A profil valami olyasmiről vezet nyilvántartást, ami nem ember. A Monica egy fajtával indít, az **Állatok** típussal, és létrehozhatsz másokat, például **Növények** vagy **Cégek** típust. A @doc(profiles.add) elmagyarázza a profilokat, a @doc(concepts.model) pedig azt, hogyan illeszkednek a névjegyekhez.
 
-Nyisd meg a beállításaidat, és a **Testreszabás** alatt válaszd a **Névjegyek és egyebek** elemet. A **Névjegyek** áll az élen, **Beépített** jelöléssel: ez az a fajta, amelyet minden széf megtart, és nem törölhető.
+Nyisd meg a beállításaidat, és a **Névjegyek és típusok** alatt válaszd a **Névjegyek és egyebek** elemet. A **Névjegyek** áll az élen, **Beépített** jelöléssel: ez az a fajta, amelyet minden széf megtart, és nem törölhető.
 
 ## Hozz létre profiltípust
 

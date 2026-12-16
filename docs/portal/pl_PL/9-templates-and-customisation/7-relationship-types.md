@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Typ relacji to słowo opisujące, jak dwie osoby są ze sobą powiązane. Monica zaczyna od dziesięciu, takich jak **Rodzic / Dziecko**, **Rodzeństwo**, **Małżonek** i **Przyjaciel**, przypisanych do kategorii **Rodzina**, **Romantyczne**, **Przyjaźń**, **Zawodowe** i **Inne**. Dodaj własne, gdy żaden z nich nie mówi tego, co trzeba, na przykład **Współlokator** dla Moniki i Rachel. @doc(relationships.add) pokazuje, jak używa się typów.
 
-Otwórz ustawienia, a w części **Personalizacja** wybierz **Typy relacji**.
+Otwórz ustawienia, a w części **Kontakty i typy** wybierz **Typy relacji**.
 
 ::screenshot{label="Ekran Typy relacji, z dostarczonymi typami wymienionymi w kategoriach Rodzina, Romantyczne, Przyjaźń, Zawodowe i Inne" src="1-settings.relationshipTypes.index.webp"}
 

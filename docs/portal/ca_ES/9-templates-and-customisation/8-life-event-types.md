@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Un tipus d’activitat dona nom a la mena de cosa que ha passat, com una mudança, una feina nova o un àpat. Monica et fa començar amb 40, en 8 categories com ara **Relacions i família** i **Lleure i cultura**. Afegeix-ne de propis per al que registres sovint, com ara **Dinar de Nadal**, i dona-li els camps que vols omplir cada vegada. @doc(life-events.record) mostra com es fan servir els tipus.
 
-Obre la configuració i, a **Personalització**, tria **Tipus d’activitat**. Les categories apareixen a l’esquerra.
+Obre la configuració i, a **Contactes i tipus**, tria **Tipus d’activitat**. Les categories apareixen a l’esquerra.
 
 ## Afegeix un tipus
 

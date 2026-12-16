@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 İlişki türü, iki kişinin nasıl bağlı olduğunu söyleyen sözcüktür. Monica size **Ebeveyn / Çocuk**, **Kardeş**, **Eş** ve **Arkadaş** gibi on tür verir; bunlar **Aile**, **Romantik**, **Arkadaşlık**, **Mesleki** ve **Diğer** kategorileri altında yer alır. Hiçbiri istediğinizi söylemiyorsa kendinizinkini ekleyin; örneğin Monica ile Rachel için **Ev arkadaşı**. @doc(relationships.add) türlerin nasıl kullanıldığını gösterir.
 
-Ayarlarınızı açın ve **Kişiselleştirme** altından **İlişki türleri**’ni seçin.
+Ayarlarınızı açın ve **Kişiler ve türler** altından **İlişki türleri**’ni seçin.
 
 ::screenshot{label="Sağlanan türlerin Aile, Romantik, Arkadaşlık, Mesleki ve Diğer altında listelendiği İlişki türleri ekranı" src="1-settings.relationshipTypes.index.webp"}
 

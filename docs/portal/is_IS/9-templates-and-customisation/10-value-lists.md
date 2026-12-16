@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Gildalisti geymir valkostina sem reitur býður upp á. **Flokkur** tengiliðs velur úr **Flokkar tengiliða**, merking símanúmers úr **Merkingar símanúmera**, og svo framvegis. Endurnefndu gildin með orðunum sem þú notar í raun, bættu við þínum eigin og raðaðu þeim í þá röð sem þú vilt sjá þau.
 
-Opnaðu stillingarnar þínar og veldu **Gildalistar** undir **Sérsnið**.
+Opnaðu stillingarnar þínar og veldu **Gildalistar** undir **Tengiliðir og tegundir**.
 
 ::screenshot{label="Skjárinn Gildalistar, með meðfylgjandi listum eins og Kyn, Flokkar tengiliða og Merkingar símanúmera, hver með gildum sínum" src="1-settings.valueLists.index.webp"}
 

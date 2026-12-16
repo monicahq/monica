@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Un type d’événement de vie nomme la sorte de chose qui s’est passée, comme un déménagement, un nouvel emploi ou un repas. Monica vous en donne 40 pour commencer, dans 8 catégories comme **Relations et famille** et **Loisirs et culture**. Ajoutez les vôtres pour ce que vous notez souvent, comme **Dîner de Noël**, et donnez-lui les champs que vous voulez remplir à chaque fois. @doc(life-events.record) montre comment les types sont utilisés.
 
-Ouvrez vos paramètres, et sous **Personnalisation** choisissez **Types d’événement de vie**. Les catégories sont listées à gauche.
+Ouvrez vos paramètres, et sous **Contacts et types** choisissez **Types d’événement de vie**. Les catégories sont listées à gauche.
 
 ## Ajouter un type
 

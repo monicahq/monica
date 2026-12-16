@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Veiklos tipas įvardija, kas nutiko, pavyzdžiui, persikraustymas, naujas darbas ar valgis. Monica iš pradžių pateikia 40 tipų 8 kategorijose, pavyzdžiui, **Ryšiai ir šeima** ir **Laisvalaikis ir kultūra**. Pridėkite savo tam, ką dažnai užrašote, pavyzdžiui, **Padėkos dienos vakarienė**, ir duokite jam laukus, kuriuos norite pildyti kaskart. Kaip tipai naudojami, parodo @doc(life-events.record).
 
-Atidarykite nustatymus ir skiltyje **Tinkinimas** pasirinkite **Veiklos tipai**. Kategorijos išvardytos kairėje.
+Atidarykite nustatymus ir skiltyje **Kontaktai ir tipai** pasirinkite **Veiklos tipai**. Kategorijos išvardytos kairėje.
 
 ## Tipo pridėjimas
 

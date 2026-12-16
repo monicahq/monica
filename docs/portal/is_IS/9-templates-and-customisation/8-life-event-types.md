@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Athafnategund nefnir hvers konar hlutur gerðist, svo sem flutning, nýtt starf eða máltíð. Monica byrjar þig með 40, í 8 flokkum, svo sem **Tengsl og fjölskylda** og **Frístundir og menning**. Bættu við þinni eigin fyrir það sem þú skráir oft, svo sem **Þakkargjörðarkvöldverður**, og gefðu henni reitina sem þú vilt fylla út í hvert skipti. @doc(life-events.record) sýnir hvernig tegundir eru notaðar.
 
-Opnaðu stillingarnar þínar og veldu **Athafnategundir** undir **Sérsnið**. Flokkarnir eru á lista til vinstri.
+Opnaðu stillingarnar þínar og veldu **Athafnategundir** undir **Tengiliðir og tegundir**. Flokkarnir eru á lista til vinstri.
 
 ## Bættu við tegund
 

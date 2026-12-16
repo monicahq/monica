@@ -27,7 +27,7 @@ Lavori su una copia, quindi **Contatto essenziale** e ogni contatto che lo usa r
 
 ::::steps
 :::step title="Apri i tuoi modelli"
-Apri le impostazioni e, sotto **Personalizzazione**, scegli **Modelli**. **Contatto essenziale** è elencato sotto **Fornito con Monica**.
+Apri le impostazioni e, sotto **Contatti e tipi**, scegli **Modelli**. **Contatto essenziale** è elencato sotto **Fornito con Monica**.
 :::
 
 :::step title="Copialo"

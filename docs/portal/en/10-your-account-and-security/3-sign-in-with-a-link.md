@@ -13,7 +13,7 @@ Sign in without a password: Monica emails you a link, and opening it signs you i
 
 ::::steps
 :::step title="Ask for a link"
-On the sign in screen, under **Sign in without a password?**, choose **Send me a link instead**. The screen **Get a link to sign in** opens.
+On the sign in screen, choose **Send me a link instead**. The screen **Get a link to sign in** opens.
 :::
 
 :::step title="Enter your address"

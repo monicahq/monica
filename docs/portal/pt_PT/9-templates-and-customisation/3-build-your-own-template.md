@@ -27,7 +27,7 @@ Trabalha numa cópia, por isso o **Contacto básico** e todos os contactos que o
 
 ::::steps
 :::step title="Abrir os seus modelos"
-Abra as suas definições e, em **Personalização**, escolha **Modelos**. O **Contacto básico** está listado em **Fornecido com o Monica**.
+Abra as suas definições e, em **Contactos e tipos**, escolha **Modelos**. O **Contacto básico** está listado em **Fornecido com o Monica**.
 :::
 
 :::step title="Copiá-lo"

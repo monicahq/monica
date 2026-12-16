@@ -13,7 +13,7 @@ Prisijunkite be slaptažodžio: Monica atsiunčia jums nuorodą el. paštu, o j�
 
 ::::steps
 :::step title="Paprašykite nuorodos"
-Prisijungimo ekrane po užrašu **Prisijungti be slaptažodžio?** pasirinkite **Verčiau atsiųskite man nuorodą**. Atsidaro ekranas **Gauti prisijungimo nuorodą**.
+Prisijungimo ekrane pasirinkite **Verčiau atsiųskite man nuorodą**. Atsidaro ekranas **Gauti prisijungimo nuorodą**.
 :::
 
 :::step title="Įveskite savo adresą"

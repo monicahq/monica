@@ -27,7 +27,7 @@ Du arbejder på en kopi, så **Enkel kontakt** og alle kontakter, der bruger den
 
 ::::steps
 :::step title="Åbn dine skabeloner"
-Åbn dine indstillinger, og vælg **Skabeloner** under **Personalisering**. **Enkel kontakt** står under **Følger med Monica**.
+Åbn dine indstillinger, og vælg **Skabeloner** under **Kontakter og typer**. **Enkel kontakt** står under **Følger med Monica**.
 :::
 
 :::step title="Kopiér den"

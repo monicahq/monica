@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Ein Aktivitätstyp benennt die Art von Ereignis, das stattgefunden hat, etwa ein Umzug, eine neue Stelle oder eine Mahlzeit. Monica gibt Ihnen 40 mit, in 8 Kategorien wie **Beziehungen und Familie** und **Freizeit und Kultur**. Fügen Sie eigene hinzu für das, was Sie oft festhalten, etwa **Weihnachtsessen**, und geben Sie ihm die Felder, die Sie jedes Mal ausfüllen möchten. @doc(life-events.record) zeigt, wie Typen verwendet werden.
 
-Öffnen Sie Ihre Einstellungen und wählen Sie unter **Personalisierung** die Option **Aktivitätstypen**. Die Kategorien stehen links.
+Öffnen Sie Ihre Einstellungen und wählen Sie unter **Kontakte und Typen** die Option **Aktivitätstypen**. Die Kategorien stehen links.
 
 ## Einen Typ hinzufügen
 

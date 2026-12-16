@@ -27,7 +27,7 @@ Egy másolaton dolgozol, így az **Egyszerű névjegy** és minden rajta lévő 
 
 ::::steps
 :::step title="Nyisd meg a sablonjaidat"
-Nyisd meg a beállításaidat, és a **Testreszabás** alatt válaszd a **Sablonok** elemet. Az **Egyszerű névjegy** **A Monicával érkezik** alatt szerepel.
+Nyisd meg a beállításaidat, és a **Névjegyek és típusok** alatt válaszd a **Sablonok** elemet. Az **Egyszerű névjegy** **A Monicával érkezik** alatt szerepel.
 :::
 
 :::step title="Másold le"

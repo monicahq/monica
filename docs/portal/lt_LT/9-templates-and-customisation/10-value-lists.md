@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Verčių sąrašas laiko pasirinkimus, kuriuos siūlo laukas. Kontakto **Kategorija** renkasi iš **Kontaktų kategorijos**, telefono numerio etiketė iš **Telefonų etiketės** ir taip toliau. Pervardykite vertes žodžiais, kuriuos iš tikrųjų vartojate, pridėkite savo ir sudėkite jas norima tvarka.
 
-Atidarykite nustatymus ir skiltyje **Tinkinimas** pasirinkite **Verčių sąrašai**.
+Atidarykite nustatymus ir skiltyje **Kontaktai ir tipai** pasirinkite **Verčių sąrašai**.
 
 ::screenshot{label="Ekranas Verčių sąrašai su pateiktais sąrašais, pavyzdžiui, Lytys, Kontaktų kategorijos ir Telefonų etiketės, kiekvienas su savo vertėmis" src="1-settings.valueLists.index.webp"}
 

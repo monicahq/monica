@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Ein Profil hält einen Datensatz über etwas fest, das keine Person ist. Monica gibt Ihnen eine Art mit, **Tiere**, und Sie können weitere erstellen, etwa **Pflanzen** oder **Unternehmen**. @doc(profiles.add) erklärt Profile, und @doc(concepts.model), wie sie zu Kontakten passen.
 
-Öffnen Sie Ihre Einstellungen und wählen Sie unter **Personalisierung** die Option **Kontakte und mehr**. **Kontakte** steht zuerst, als **Integriert** gekennzeichnet: Es ist die Art, die jeder Tresor führt, und sie lässt sich nicht löschen.
+Öffnen Sie Ihre Einstellungen und wählen Sie unter **Kontakte und Typen** die Option **Kontakte und mehr**. **Kontakte** steht zuerst, als **Integriert** gekennzeichnet: Es ist die Art, die jeder Tresor führt, und sie lässt sich nicht löschen.
 
 ## Eine Profilart erstellen
 

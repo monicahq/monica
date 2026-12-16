@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Arvolista sisältää vaihtoehdot, joita kenttä tarjoaa. Yhteystiedon **Luokka** valitaan kohdasta **Yhteystietoluokat**, puhelinnumeron nimike kohdasta **Puhelinten nimikkeet** ja niin edelleen. Nimeä arvot uudelleen sanoiksi, joita todella käytät, lisää omia ja aseta ne siihen järjestykseen, jossa haluat ne nähdä.
 
-Avaa asetuksesi ja valitse kohdasta **Personointi** **Arvolistat**.
+Avaa asetuksesi ja valitse kohdasta **Yhteystiedot ja tyypit** **Arvolistat**.
 
 ::screenshot{label="Arvolistat-näyttö, jossa toimitetut listat, kuten Sukupuolet, Yhteystietoluokat ja Puhelinten nimikkeet, kukin arvoineen" src="1-settings.valueLists.index.webp"}
 

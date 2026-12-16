@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Een activiteittype benoemt de soort gebeurtenis die plaatsvond, zoals een verhuizing, een nieuwe baan of een maaltijd. Monica laat je beginnen met 40, in 8 categorieën zoals **Relaties en gezin** en **Vrije tijd en cultuur**. Voeg je eigen type toe voor wat je vaak vastlegt, zoals **Thanksgiving-diner**, en geef het de velden die je telkens wilt invullen. @doc(life-events.record) laat zien hoe typen worden gebruikt.
 
-Open je instellingen en kies onder **Personalisatie** voor **Activiteittypen**. De categorieën staan links.
+Open je instellingen en kies onder **Contacten en soorten** voor **Activiteittypen**. De categorieën staan links.
 
 ## Een type toevoegen
 

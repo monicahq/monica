@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Uma lista de valores contém as escolhas que um campo oferece. A **Categoria** de um contato escolhe entre as **Categorias de contato**, a etiqueta de um número de telefone entre as **Etiquetas de telefone**, e assim por diante. Renomeie os valores para as palavras que você realmente usa, adicione os seus e coloque-os na ordem em que quer vê-los.
 
-Abra as suas configurações e, em **Personalização**, escolha **Listas de valores**.
+Abra as suas configurações e, em **Contatos e tipos**, escolha **Listas de valores**.
 
 ::screenshot{label="A tela Listas de valores, com as listas fornecidas, como Gêneros, Categorias de contato e Etiquetas de telefone, cada uma com seus valores" src="1-settings.valueLists.index.webp"}
 

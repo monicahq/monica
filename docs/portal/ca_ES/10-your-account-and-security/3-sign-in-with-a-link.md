@@ -13,7 +13,7 @@ Inicia la sessió sense contrasenya: Monica t’envia un enllaç per correu, i e
 
 ::::steps
 :::step title="Demana un enllaç"
-A la pantalla d’inici de sessió, sota **Vols iniciar la sessió sense contrasenya?**, tria **Envia’m un enllaç**. S’obre la pantalla **Obtén un enllaç per iniciar sessió**.
+A la pantalla d’inici de sessió, tria **Envia’m un enllaç**. S’obre la pantalla **Obtén un enllaç per iniciar sessió**.
 :::
 
 :::step title="Introdueix la teva adreça"

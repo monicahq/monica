@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Un type de relation est le mot qui dit comment deux personnes sont liées. Monica vous en donne dix pour commencer, comme **Parent / Enfant**, **Frère ou sœur**, **Époux ou épouse** et **Ami**, classés dans les catégories **Famille**, **Amoureux**, **Amitié**, **Professionnel** et **Autre**. Ajoutez les vôtres quand aucun ne dit ce que vous voulez, comme **Colocataire** pour Monica et Rachel. @doc(relationships.add) montre comment les types sont utilisés.
 
-Ouvrez vos paramètres, et sous **Personnalisation** choisissez **Types de relation**.
+Ouvrez vos paramètres, et sous **Contacts et types** choisissez **Types de relation**.
 
 ::screenshot{label="L’écran des types de relation, avec les types fournis listés sous Famille, Amoureux, Amitié, Professionnel et Autre" src="1-settings.relationshipTypes.index.webp"}
 

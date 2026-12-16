@@ -13,7 +13,7 @@ Melden Sie sich ohne Passwort an: Monica schickt Ihnen einen Link per E-Mail, un
 
 ::::steps
 :::step title="Einen Link anfordern"
-Wählen Sie auf dem Anmeldebildschirm unter **Ohne Passwort anmelden?** die Option **Schicken Sie mir stattdessen einen Link**. Der Bildschirm **Einen Anmeldelink erhalten** öffnet sich.
+Wählen Sie auf dem Anmeldebildschirm die Option **Schicken Sie mir stattdessen einen Link**. Der Bildschirm **Einen Anmeldelink erhalten** öffnet sich.
 :::
 
 :::step title="Ihre Adresse eingeben"

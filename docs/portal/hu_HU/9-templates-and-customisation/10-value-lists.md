@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Az értéklista egy mező által kínált lehetőségeket tartalmazza. A névjegy **Kategória** mezője a **Névjegykategóriák** közül választ, a telefonszám címkéje a **Telefoncímkék** közül, és így tovább. Nevezd át az értékeket a ténylegesen használt szavakra, adj hozzá sajátot, és rendezd őket a kívánt sorrendbe.
 
-Nyisd meg a beállításaidat, és a **Testreszabás** alatt válaszd az **Értéklisták** elemet.
+Nyisd meg a beállításaidat, és a **Névjegyek és típusok** alatt válaszd az **Értéklisták** elemet.
 
 ::screenshot{label="Az Értéklisták képernyő, a mellékelt listákkal, például Nemek, Névjegykategóriák és Telefoncímkék, mindegyik az értékeivel" src="1-settings.valueLists.index.webp"}
 

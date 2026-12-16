@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Profiili pitää kirjaa jostakin, joka ei ole ihminen. Monica antaa sinulle aluksi yhden tyypin, **Eläimet**, ja voit luoda muita, kuten **Kasvit** tai **Yritykset**. Sivu @doc(profiles.add) selittää profiilit ja sivu @doc(concepts.model), miten ne liittyvät yhteystietoihin.
 
-Avaa asetuksesi ja valitse kohdasta **Personointi** **Yhteystiedot ja muut**. **Yhteystiedot** on listattu ensin, merkittynä **Sisäänrakennettu**: se on tyyppi, jonka jokainen holvi pitää, eikä sitä voi poistaa.
+Avaa asetuksesi ja valitse kohdasta **Yhteystiedot ja tyypit** **Yhteystiedot ja muut**. **Yhteystiedot** on listattu ensin, merkittynä **Sisäänrakennettu**: se on tyyppi, jonka jokainen holvi pitää, eikä sitä voi poistaa.
 
 ## Luo profiilityyppi
 

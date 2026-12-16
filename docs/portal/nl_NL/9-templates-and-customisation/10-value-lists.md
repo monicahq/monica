@@ -11,7 +11,7 @@ last_updated: 2026-11-21
 
 Een waardelijst bevat de keuzes die een veld biedt. De **Categorie** van een contact kiest uit **Contactcategorieën**, het label van een telefoonnummer uit **Telefoonlabels**, enzovoort. Hernoem de waarden naar de woorden die je echt gebruikt, voeg je eigen toe en zet ze in de volgorde waarin je ze wilt zien.
 
-Open je instellingen en kies onder **Personalisatie** voor **Waardelijsten**.
+Open je instellingen en kies onder **Contacten en soorten** voor **Waardelijsten**.
 
 ::screenshot{label="Het scherm Waardelijsten, met de meegeleverde lijsten zoals Genders, Contactcategorieën en Telefoonlabels, elk met zijn waarden" src="1-settings.valueLists.index.webp"}
 

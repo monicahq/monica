@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Profil przechowuje rekord czegoś, co nie jest osobą. Monica zaczyna od jednego rodzaju, **Zwierzęta**, a ty możesz utworzyć inne, takie jak **Rośliny** lub **Firmy**. @doc(profiles.add) wyjaśnia profile, a @doc(concepts.model) to, jak łączą się z kontaktami.
 
-Otwórz ustawienia, a w części **Personalizacja** wybierz **Kontakty i nie tylko**. **Kontakty** są wymienione jako pierwsze, z oznaczeniem **Wbudowany**: to rodzaj, który prowadzi każdy sejf, i nie można go usunąć.
+Otwórz ustawienia, a w części **Kontakty i typy** wybierz **Kontakty i nie tylko**. **Kontakty** są wymienione jako pierwsze, z oznaczeniem **Wbudowany**: to rodzaj, który prowadzi każdy sejf, i nie można go usunąć.
 
 ## Utwórz rodzaj profilu
 

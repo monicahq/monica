@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Profilis saugo įrašą apie tai, kas nėra žmogus. Iš pradžių Monica turi vieną rūšį, **Gyvūnai**, o galite sukurti kitų, pavyzdžiui, **Augalai** ar **Įmonės**. Profilius paaiškina @doc(profiles.add), o kaip jie dera su kontaktais, @doc(concepts.model).
 
-Atidarykite nustatymus ir skiltyje **Tinkinimas** pasirinkite **Kontaktai ir daugiau**. **Kontaktai** išvardyti pirmi, pažymėti **Integruotas**: tai rūšis, kurią turi kiekvienas seifas, ir jos ištrinti negalima.
+Atidarykite nustatymus ir skiltyje **Kontaktai ir tipai** pasirinkite **Kontaktai ir daugiau**. **Kontaktai** išvardyti pirmi, pažymėti **Integruotas**: tai rūšis, kurią turi kiekvienas seifas, ir jos ištrinti negalima.
 
 ## Sukurkite profilio rūšį
 

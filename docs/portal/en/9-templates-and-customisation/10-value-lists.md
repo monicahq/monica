@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 A value list holds the choices a field offers. The **Category** of a contact picks from **Contact categories**, a phone number’s label from **Phone labels**, and so on. Rename the values to the words you actually use, add your own, and put them in the order you want to see them.
 
-Open your settings, and under **Personalisation** choose **Value lists**.
+Open your settings, and under **Contacts and types** choose **Value lists**.
 
 ::screenshot{label="The Value lists screen, with the supplied lists such as Genders, Contact categories and Phone labels, each with its values" src="1-settings.valueLists.index.webp"}
 

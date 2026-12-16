@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Một hồ sơ lưu giữ bản ghi về một thứ không phải là con người. Monica cho bạn sẵn một loại, **Động vật**, và bạn có thể tạo các loại khác, chẳng hạn **Cây cối** hay **Công ty**. @doc(profiles.add) giải thích về hồ sơ, và @doc(concepts.model) giải thích chúng khớp với liên hệ như thế nào.
 
-Mở phần thiết lập của bạn, và dưới **Cá nhân hóa** hãy chọn **Liên hệ và hơn nữa**. **Liên hệ** được liệt kê đầu tiên, đánh dấu **Có sẵn**: đó là loại mà kho nào cũng giữ, và nó không thể xóa.
+Mở phần thiết lập của bạn, và dưới **Liên hệ và loại** hãy chọn **Liên hệ và hơn nữa**. **Liên hệ** được liệt kê đầu tiên, đánh dấu **Có sẵn**: đó là loại mà kho nào cũng giữ, và nó không thể xóa.
 
 ## Tạo một loại hồ sơ
 

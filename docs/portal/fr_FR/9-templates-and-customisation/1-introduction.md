@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Modèles et personnalisation
 
-Monica fonctionne telle quelle, et vous pouvez l’adapter à ce que vous voulez retenir. Tout se trouve dans vos paramètres, sous **Personnalisation**.
+Monica fonctionne telle quelle, et vous pouvez l’adapter à ce que vous voulez retenir. Tout se trouve dans vos paramètres, sous **Contacts et types**.
 
 - **Les modèles** décident des onglets, des sections et des champs que contient la page d’un contact. Commencez par @doc(templates.versions), puis suivez @doc(templates.build-your-own).
 - **Les types de relation** sont les mots qui disent comment deux personnes sont liées, comme **Ami** ou **Parrain ou marraine**.

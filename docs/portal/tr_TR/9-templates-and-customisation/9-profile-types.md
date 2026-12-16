@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Profil, bir kişi olmayan bir şeyin kaydını tutar. Monica size tek bir türle başlar: **Hayvanlar**. **Bitkiler** ya da **Şirketler** gibi başkalarını oluşturabilirsiniz. @doc(profiles.add) profilleri, @doc(concepts.model) ise kişilerle nasıl bir araya geldiklerini açıklar.
 
-Ayarlarınızı açın ve **Kişiselleştirme** altından **Kişiler ve daha fazlası**’nı seçin. **Kişiler** ilk sırada listelenir ve **Yerleşik** olarak işaretlidir: her kasanın tuttuğu türdür ve silinemez.
+Ayarlarınızı açın ve **Kişiler ve türler** altından **Kişiler ve daha fazlası**’nı seçin. **Kişiler** ilk sırada listelenir ve **Yerleşik** olarak işaretlidir: her kasanın tuttuğu türdür ve silinemez.
 
 ## Bir profil türü oluşturun
 

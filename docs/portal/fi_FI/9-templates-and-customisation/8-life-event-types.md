@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Aktiviteettityyppi nimeää tapahtuneen asian lajin, kuten muuton, uuden työn tai aterian. Monica antaa sinulle aluksi 40, 8 luokassa, kuten **Suhteet ja perhe** ja **Vapaa-aika ja kulttuuri**. Lisää omasi sille, mitä kirjaat usein, kuten **Kiitospäivän illallinen**, ja anna sille kentät, jotka haluat täyttää joka kerta. Sivu @doc(life-events.record) näyttää, miten tyyppejä käytetään.
 
-Avaa asetuksesi ja valitse kohdasta **Personointi** **Aktiviteettityypit**. Luokat on listattu vasemmalla.
+Avaa asetuksesi ja valitse kohdasta **Yhteystiedot ja tyypit** **Aktiviteettityypit**. Luokat on listattu vasemmalla.
 
 ## Lisää tyyppi
 

@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Teimpléid agus saincheapadh
 
-Oibríonn Monica mar atá sé, agus is féidir leat é a mhúnlú de réir an méid ba mhaith leat cuimhneamh air. Tá gach rud anseo i do shocruithe, faoi **Pearsanú**.
+Oibríonn Monica mar atá sé, agus is féidir leat é a mhúnlú de réir an méid ba mhaith leat cuimhneamh air. Tá gach rud anseo i do shocruithe, faoi **Teagmhálaithe agus cineálacha**.
 
 - Socraíonn **Teimpléid** cé na cluaisíní, rannáin agus réimsí atá ar leathanach teagmhálaí. Tosaigh le @doc(templates.versions), agus lean @doc(templates.build-your-own) ansin.
 - Is iad **Cineálacha gaoil** na focail a chuireann síos ar an gcaoi a bhfuil beirt ceangailte, mar **Cara** nó **Cara Críost**.

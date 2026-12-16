@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Ang uri ng relasyon ay ang salita para sa kung paano magkaugnay ang dalawang tao. Sampu ang ibinibigay sa iyo ng Monica sa simula, gaya ng **Magulang / anak**, **Kapatid**, **Asawa** at **Kaibigan**, na nakalagay sa mga kategoryang **Pamilya**, **Romantiko**, **Pagkakaibigan**, **Propesyonal** at **Iba**. Magdagdag ng sarili mo kapag wala sa mga ito ang nagsasabi, gaya ng **Kasama sa bahay** para kina Monica at Rachel. Ipinapakita ng @doc(relationships.add) kung paano ginagamit ang mga uri.
 
-Buksan ang mga setting mo, at sa ilalim ng **Pag-personalize** piliin ang **Mga uri ng relasyon**.
+Buksan ang mga setting mo, at sa ilalim ng **Mga contact at uri** piliin ang **Mga uri ng relasyon**.
 
 ::screenshot{label="Ang screen ng Mga uri ng relasyon, na may mga ibinigay na uri na nakalista sa ilalim ng Pamilya, Romantiko, Pagkakaibigan, Propesyonal at Iba" src="1-settings.relationshipTypes.index.webp"}
 

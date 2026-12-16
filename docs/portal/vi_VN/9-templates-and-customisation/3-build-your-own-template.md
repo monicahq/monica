@@ -27,7 +27,7 @@ Bạn làm việc trên một bản chép, nên **Liên hệ cơ bản** và m�
 
 ::::steps
 :::step title="Mở các mẫu của bạn"
-Mở phần thiết lập của bạn, và dưới **Cá nhân hóa** hãy chọn **Mẫu**. **Liên hệ cơ bản** được liệt kê dưới **Đi kèm Monica**.
+Mở phần thiết lập của bạn, và dưới **Liên hệ và loại** hãy chọn **Mẫu**. **Liên hệ cơ bản** được liệt kê dưới **Đi kèm Monica**.
 :::
 
 :::step title="Chép nó"

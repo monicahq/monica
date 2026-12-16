@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Một danh sách giá trị chứa các lựa chọn mà một trường đưa ra. **Danh mục** của một liên hệ chọn từ **Nhóm liên hệ**, nhãn của một số điện thoại chọn từ **Nhãn điện thoại**, và cứ thế. Hãy đổi tên các giá trị thành những từ bạn thực sự dùng, thêm giá trị của riêng bạn, và đặt chúng theo thứ tự bạn muốn thấy.
 
-Mở phần thiết lập của bạn, và dưới **Cá nhân hóa** hãy chọn **Danh sách giá trị**.
+Mở phần thiết lập của bạn, và dưới **Liên hệ và loại** hãy chọn **Danh sách giá trị**.
 
 ::screenshot{label="Màn hình Danh sách giá trị, với các danh sách đi kèm như Giới tính, Nhóm liên hệ và Nhãn điện thoại, mỗi danh sách có các giá trị của nó" src="1-settings.valueLists.index.webp"}
 

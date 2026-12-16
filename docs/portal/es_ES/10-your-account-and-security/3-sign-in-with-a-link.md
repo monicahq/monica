@@ -13,7 +13,7 @@ Inicie sesión sin contraseña: Monica le envía un enlace por correo y, al abri
 
 ::::steps
 :::step title="Pida un enlace"
-En la pantalla de inicio de sesión, bajo **¿Inicia sesión sin contraseña?**, elija **Mejor envíeme un enlace**. Se abre la pantalla **Recibir un enlace para iniciar sesión**.
+En la pantalla de inicio de sesión, elija **Mejor envíeme un enlace**. Se abre la pantalla **Recibir un enlace para iniciar sesión**.
 :::
 
 :::step title="Introduzca su dirección"

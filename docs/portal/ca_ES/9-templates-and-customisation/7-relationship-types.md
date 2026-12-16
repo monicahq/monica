@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Un tipus de relació és la paraula per dir com estan lligades dues persones. Monica et fa començar amb deu, com ara **Pare o mare / fill o filla**, **Germà o germana**, **Cònjuge** i **Amic**, classificats a les categories **Família**, **Sentimental**, **Amistat**, **Professional** i **Altre**. Afegeix-ne de propis quan cap dels existents ho diu, com ara **Company de pis** per a la Monica i la Rachel. @doc(relationships.add) mostra com es fan servir els tipus.
 
-Obre la configuració i, a **Personalització**, tria **Tipus de relació**.
+Obre la configuració i, a **Contactes i tipus**, tria **Tipus de relació**.
 
 ::screenshot{label="La pantalla Tipus de relació, amb els tipus subministrats llistats a Família, Sentimental, Amistat, Professional i Altre" src="1-settings.relationshipTypes.index.webp"}
 

@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Un profilo conserva una scheda su qualcosa che non è una persona. Monica ti fa partire con un tipo, **Animali**, e puoi crearne altri, come **Piante** o **Aziende**. @doc(profiles.add) spiega i profili, e @doc(concepts.model) come si collegano ai contatti.
 
-Apri le impostazioni e, sotto **Personalizzazione**, scegli **Contatti e altro**. **Contatti** è elencato per primo, contrassegnato come **Integrato**: è il tipo che ogni cassaforte conserva, e non si può eliminare.
+Apri le impostazioni e, sotto **Contatti e tipi**, scegli **Contatti e altro**. **Contatti** è elencato per primo, contrassegnato come **Integrato**: è il tipo che ogni cassaforte conserva, e non si può eliminare.
 
 ## Crea un tipo di profilo
 

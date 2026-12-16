@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 A tevékenységtípus megnevezi, milyen jellegű dolog történt, például egy költözés, egy új munkahely vagy egy étkezés. A Monica 40-nel indít, 8 kategóriában, például **Kapcsolatok és család** és **Szabadidő és kultúra**. Adj hozzá sajátot arra, amit gyakran rögzítesz, például **Hálaadásnapi vacsora**, és add meg neki azokat a mezőket, amelyeket minden alkalommal ki szeretnél tölteni. A @doc(life-events.record) megmutatja, hogyan használják a típusokat.
 
-Nyisd meg a beállításaidat, és a **Testreszabás** alatt válaszd a **Tevékenységtípusok** elemet. A kategóriák a bal oldalon vannak felsorolva.
+Nyisd meg a beállításaidat, és a **Névjegyek és típusok** alatt válaszd a **Tevékenységtípusok** elemet. A kategóriák a bal oldalon vannak felsorolva.
 
 ## Típus hozzáadása
 

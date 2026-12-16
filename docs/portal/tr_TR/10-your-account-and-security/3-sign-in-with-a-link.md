@@ -13,7 +13,7 @@ Parolasız oturum açın: Monica size bir bağlantı gönderir, siz de onu açı
 
 ::::steps
 :::step title="Bir bağlantı isteyin"
-Oturum açma ekranında, **Parolasız mı girmek istiyorsunuz?** başlığının altında **Bunun yerine bana bir bağlantı gönder** seçeneğini seçin. **Girmek için bir bağlantı alın** ekranı açılır.
+Oturum açma ekranında **Bunun yerine bana bir bağlantı gönder** seçeneğini seçin. **Girmek için bir bağlantı alın** ekranı açılır.
 :::
 
 :::step title="Adresinizi girin"

@@ -13,7 +13,7 @@ Logga in utan lösenord: Monica skickar e-post till dig en länk, och när du ö
 
 ::::steps
 :::step title="Be om en länk"
-På inloggningsskärmen, under **Logga in utan lösenord?**, välj **Skicka mig en länk i stället**. Skärmen **Få en länk för att logga in** öppnas.
+Välj **Skicka mig en länk i stället** på inloggningsskärmen. Skärmen **Få en länk för att logga in** öppnas.
 :::
 
 :::step title="Ange din adress"

@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Typ aktywności nazywa rodzaj tego, co się wydarzyło, na przykład przeprowadzkę, nową pracę albo posiłek. Monica zaczyna od 40, w 8 kategoriach, takich jak **Relacje i rodzina** i **Czas wolny i kultura**. Dodaj własne dla tego, co zapisujesz często, na przykład **Obiad wielkanocny**, i nadaj mu pola, które chcesz wypełniać za każdym razem. @doc(life-events.record) pokazuje, jak używa się typów.
 
-Otwórz ustawienia, a w części **Personalizacja** wybierz **Typy aktywności**. Kategorie są wymienione po lewej.
+Otwórz ustawienia, a w części **Kontakty i typy** wybierz **Typy aktywności**. Kategorie są wymienione po lewej.
 
 ## Dodaj typ
 
