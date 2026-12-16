@@ -74,7 +74,7 @@ resources/docker/
 └── frankenphp/
     ├── Dockerfile
     └── Caddyfile                         Octane's stub plus trusted proxies and the trailing slash (R4)
-.github/workflows/docker.yml              octane-frankenphp in the matrix, start and /up check
+.github/workflows/docker.yml              octane-frankenphp in the matrix, start check
 tests/Feature/Octane/                     isolation tests on FakeWorker
 docs/portal/*/14-run-your-own-instance/3-install.md
 changelog/                                one entry

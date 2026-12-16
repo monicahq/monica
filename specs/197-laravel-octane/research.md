@@ -12,12 +12,12 @@
 ## R2. Image
 
 - **Decision**: `resources/docker/octane-frankenphp/Dockerfile` on `dunglas/frankenphp` for PHP 8.5, with the
-  same extensions, opcache settings, limits, `monica` user, Bun build stage and `.env.docker` as the
+  same extensions, opcache settings, limits, `www-data` user, Bun build stage and `.env.docker` as the
   apache image. `CMD ["php", "artisan", "octane:frankenphp", "--host=0.0.0.0", "--port=80",
   "--caddyfile=/etc/frankenphp/Caddyfile"]`, with `setcap cap_net_bind_service` on the binary so the
-  `monica` user can bind port 80, as the FrankenPHP documentation describes for a non root user.
+  `www-data` user can bind port 80, as the FrankenPHP documentation describes for a non root user.
 - **Confirmed at the first build (2026-12-15)**: the tag `php8.5-trixie` exists, and `apcu`,
-  `memcached`, `redis` and `excimer` build on its thread safe PHP. The image adds `pcntl`, which
+  `memcached` and `redis` build on its thread safe PHP. The image adds `pcntl`, which
   `octane:frankenphp` needs to start, and the base image already grants the bind capability.
 
 ## R3. Entrypoint
@@ -80,5 +80,5 @@ raised `--max-requests`; the image's own command does not change.
 ## R8. CI and documentation (FR-013, FR-010)
 
 - **CI**: `octane-frankenphp` joins the matrix of `.github/workflows/docker.yml`. The scheduler check skips
-  it; a new step starts it with the sqlite default and waits for `/up` to answer 200.
+  it; `tests/docker/tests/apache.sh` starts it with the sqlite default and asks for `/login`.
 - **Docs**: a section in the installation page of the portal, in every locale; a changelog entry.
