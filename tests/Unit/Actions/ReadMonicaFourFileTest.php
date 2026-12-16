@@ -147,6 +147,10 @@ class ReadMonicaFourFileTest extends TestCase
         $contact = $import->items()->where('kind', 'contact')->get()->firstOrFail(fn ($item): bool => ! empty($item->payload['tasks'] ?? []));
         $this->assertSame('2019-09-06T11:19:13.000000Z', $contact->payload['tasks'][0]['created_at']);
         $this->assertSame('2019-09-06T15:02:04.000000Z', $contact->payload['tasks'][0]['updated_at']);
+
+        $dwight = $import->items()->where('kind', 'contact')->get()->firstOrFail(fn ($item): bool => ($item->payload['properties']['first_name'] ?? null) === 'Dwight');
+        $this->assertSame('2017-04-01T09:00:00.000000Z', $dwight->payload['created_at']);
+        $this->assertSame('2022-01-11T22:07:12.000000Z', $dwight->payload['updated_at']);
     }
 
     #[Test]

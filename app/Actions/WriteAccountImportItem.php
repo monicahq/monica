@@ -94,10 +94,14 @@ class WriteAccountImportItem implements SourceFormatVisitor
 
         try {
             DB::transaction(function (): void {
-                $this->write();
+                // Writing a value touches its record; an import must not, or the
+                // dates kept from the file would be overwritten by later items.
+                Model::withoutTouchingOn([Contact::class, Entity::class, LifeEvent::class], function (): void {
+                    $this->write();
+                });
 
                 if (in_array($this->item->kind, self::KINDS_KEEPING_THEIR_CREATION_DATE, true)) {
-                    $this->keepTheCreationDate($this->record, $this->payload('created_at'));
+                    $this->keepTheCreationDate($this->record, $this->payload('created_at'), $this->payload('updated_at'));
                 }
 
                 $this->record();
@@ -435,18 +439,32 @@ class WriteAccountImportItem implements SourceFormatVisitor
         return $id === null ? null : (int) $id;
     }
 
-    private function keepTheCreationDate(?Model $record, mixed $createdAt): void
+    private function keepTheCreationDate(?Model $record, mixed $createdAt, mixed $updatedAt = null): void
     {
-        if (! $record instanceof Model || ! is_string($createdAt)) {
+        if (! $record instanceof Model) {
             return;
         }
+
+        $created = $this->dateOf($createdAt);
+        $updated = $this->item->kind === 'contact' ? $this->dateOf($updatedAt) : null;
 
         // A day rating already uses the day rated for both the note and its row.
         if ($this->item->kind === 'journal_entry' && $record instanceof FieldValueRow) {
             return;
         }
 
-        $record->setAttribute('created_at', CarbonImmutable::parse($createdAt));
+        if ($created === null && $updated === null) {
+            return;
+        }
+
+        if ($created !== null) {
+            $record->setAttribute('created_at', $created);
+        }
+
+        if ($this->item->kind === 'contact') {
+            $record->setAttribute('updated_at', $updated ?? $created);
+        }
+
         $record->saveQuietly();
     }
 
