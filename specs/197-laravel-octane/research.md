@@ -80,5 +80,6 @@ raised `--max-requests`; the image's own command does not change.
 ## R8. CI and documentation (FR-013, FR-010)
 
 - **CI**: `octane-frankenphp` joins the matrix of `.github/workflows/docker.yml`. The scheduler check skips
-  it; `tests/docker/tests/apache.sh` starts it with the sqlite default and asks for `/login`.
+  it; `tests/docker/tests/octane-frankenphp.sh` starts it
+  with the sqlite default, then checks the sign in page, Octane and the Caddyfile rules.
 - **Docs**: a section in the installation page of the portal, in every locale; a changelog entry.

@@ -112,11 +112,17 @@ jobs:
           file: resources/docker/${{ matrix.flavor }}/Dockerfile
           context: .
 
-      - name: Check for apache and octane-frankenphp
-        if: github.event_name == 'pull_request' && (matrix.flavor == 'apache' || matrix.flavor == 'octane-frankenphp')
+      - name: Check for apache
+        if: github.event_name == 'pull_request' &&matrix.flavor == 'apache'
         run: |
           set -eo pipefail
           tests/docker/tests/apache.sh "${{ steps.docker_build.outputs.imageid }}"
+
+      - name: Check for octane-frankenphp
+        if: github.event_name == 'pull_request' && matrix.flavor == 'octane-frankenphp'
+        run: |
+          set -eo pipefail
+          tests/docker/tests/octane-frankenphp.sh "${{ steps.docker_build.outputs.imageid }}"
 
       - name: Check for fpm
         if: github.event_name == 'pull_request' && (matrix.flavor == 'fpm' || matrix.flavor == 'fpm-alpine')

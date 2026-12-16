@@ -37,7 +37,7 @@ alpine+=(
     scheduler
 )
 octane+=(
-    apache
+    octane-frankenphp
     mariadb
 )
 
