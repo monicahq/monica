@@ -25,6 +25,7 @@ class GroupVCardController extends Controller
             user: $request->user(),
             vault: $vault,
             group: $group,
+            reachesSensitiveFields: true,
         )->execute();
 
         return response()->streamDownload(

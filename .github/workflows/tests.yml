@@ -92,10 +92,14 @@ jobs:
     # The reference search engine. Matching, tolerance of typing mistakes and
     # ranking are decided by the engine, so the tests that prove them run
     # against a real one; every other test runs on Scout's null engine.
+    #
+    # Both images are pulled through mirror.gcr.io, Google's cache of Docker
+    # Hub: Docker Hub limits anonymous pulls per address, the runners share
+    # theirs, and the jobs failed on "429 Too Many Requests".
     services:
       meilisearch:
         # An empty image does not start the service.
-        image: ${{ case(needs.changes.outputs.code == 'true', 'getmeili/meilisearch:v1.60', '') }}
+        image: ${{ case(needs.changes.outputs.code == 'true', 'mirror.gcr.io/getmeili/meilisearch:v1.60', '') }}
         env:
           MEILI_MASTER_KEY: testing-master-key
           MEILI_NO_ANALYTICS: true
@@ -105,7 +109,7 @@ jobs:
       # The runner ships MySQL but not MariaDB, so MariaDB runs as a container,
       # started only for its own matrix entries.
       mariadb:
-        image: ${{ case(needs.changes.outputs.code == 'true' && matrix.connection == 'mariadb', 'mariadb:11.8', '') }}
+        image: ${{ case(needs.changes.outputs.code == 'true' && matrix.connection == 'mariadb', 'mirror.gcr.io/library/mariadb:11.8', '') }}
         env:
           MARIADB_ROOT_PASSWORD: root
           MARIADB_DATABASE: monica
