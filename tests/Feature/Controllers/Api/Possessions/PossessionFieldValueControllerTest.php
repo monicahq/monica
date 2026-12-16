@@ -66,4 +66,21 @@ class PossessionFieldValueControllerTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonValidationErrors(["values.{$mileage->uuid}"]);
     }
+
+    #[Test]
+    public function it_returns_a_validation_error_for_a_non_uuid_field_key(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $car = PossessionType::factory()->create(['account_id' => $user->account_id]);
+        $sebring = Possession::factory()->create(['vault_id' => $vault->id, 'possession_type_id' => $car->id]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', "/api/v1/vaults/{$vault->slug}/possessions/{$sebring->uuid}/values", [
+            'values' => ['not-a-uuid' => 'Apple'],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['values.not-a-uuid']);
+    }
 }
