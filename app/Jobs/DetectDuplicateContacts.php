@@ -330,10 +330,15 @@ class DetectDuplicateContacts implements ShouldBeUnique, ShouldQueue
             ->whereIn('id', array_merge(...array_column($sharings, 'ids')))
             ->where('is_me', false)
             ->orderBy('id')
-            ->get();
+            ->get()
+            ->keyBy('id');
 
         foreach ($sharings as $sharing) {
-            $contacts = $everybody->whereIn('id', $sharing['ids'])->values();
+            $contacts = collect($sharing['ids'])
+                ->map(fn (int $id): ?Contact => $everybody->get($id))
+                ->filter()
+                ->sortBy('id')
+                ->values();
 
             foreach ($contacts as $index => $one) {
                 foreach ($contacts->slice($index + 1) as $two) {

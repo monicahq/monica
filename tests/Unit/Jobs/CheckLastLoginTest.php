@@ -15,6 +15,7 @@ use App\Notifications\UserIpChanged;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\TestCase;
 
 class CheckLastLoginTest extends TestCase
@@ -64,5 +65,21 @@ class CheckLastLoginTest extends TestCase
             fn (UserIpChanged $notification): bool => $notification->ip === '192.168.1.1'
                 && $notification->queue === 'high',
         );
+    }
+
+    #[Test]
+    public function it_warns_the_user_on_the_next_attempt_when_the_warning_could_not_go_out(): void
+    {
+        $user = User::factory()->create(['last_login_ip' => '10.0.0.1']);
+
+        Notification::shouldReceive('send')->once()->andThrow(new RuntimeException('The queue is unreachable.'));
+
+        rescue(fn () => new CheckLastLogin(user: $user, ip: '192.168.1.1')->handle(), report: false);
+
+        Notification::fake();
+
+        new CheckLastLogin(user: $user->fresh(), ip: '192.168.1.1')->handle();
+
+        Notification::assertSentTo($user, UserIpChanged::class);
     }
 }
