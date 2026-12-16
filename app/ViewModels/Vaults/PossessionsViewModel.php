@@ -130,10 +130,11 @@ class PossessionsViewModel
 
     public function summary(): string
     {
-        $count = $this->possessions()->count();
+        $held = $this->possessions()->reject(fn (Possession $possession): bool => $possession->status->isNoLongerHeld());
+        $count = $held->count();
         $locationCount = $this->locationTree()->ordered()->count();
         $locations = trans_choice(':count location|:count locations', $locationCount);
-        $value = $this->valueFormatter()->total($this->possessions());
+        $value = $this->valueFormatter()->total($held);
 
         return match (true) {
             $locationCount === 0 && $value === '—' => trans_choice(':count possession.|:count possessions.', $count),
@@ -157,13 +158,13 @@ class PossessionsViewModel
     public function selection(): array
     {
         return once(function (): array {
-            $selected = $this->selected();
+            $held = $this->heldSelection();
 
             return [
                 'name' => $this->location instanceof Location ? $this->location->name : __('All locations'),
                 'address' => $this->selectionAddress(),
-                'count' => $selected->count(),
-                'value' => $this->valueFormatter()->total($selected),
+                'count' => $held->count(),
+                'value' => $this->valueFormatter()->total($held),
             ];
         });
     }
@@ -172,14 +173,16 @@ class PossessionsViewModel
     public function parts(): array
     {
         return once(function (): array {
-            $selected = $this->selected();
+            $held = $this->heldSelection();
             $palette = VaultColourEnum::cases();
 
             $places = $this->locationTree()->childrenOf($this->location)
                 ->values()
                 ->map(fn (Location $place, int $index): array => [
                     'name' => $place->name,
-                    'count' => $this->tree()->countIn($place),
+                    'count' => $held
+                        ->whereInStrict('current_location_id', [$place->id, ...$this->locationTree()->descendantIds($place)])
+                        ->count(),
                     'colour' => $this->location instanceof Location
                         ? $palette[$index % count($palette)]->value
                         : $this->tree()->colourOf($place),
@@ -188,7 +191,7 @@ class PossessionsViewModel
                 ->values()
                 ->all();
 
-            $leftOver = $selected
+            $leftOver = $held
                 ->filter(fn (Possession $possession): bool => $possession->current_location_id === $this->location?->id)
                 ->count();
 
@@ -267,6 +270,13 @@ class PossessionsViewModel
                 ->filter(fn (Possession $possession): bool => in_array($possession->current_location_id, $ids, true))
                 ->values();
         });
+    }
+
+    /** @return Collection<int, Possession> */
+    private function heldSelection(): Collection
+    {
+        return once(fn (): Collection => $this->selected()
+            ->reject(fn (Possession $possession): bool => $possession->status->isNoLongerHeld()));
     }
 
     private function locationTree(): LocationTree
