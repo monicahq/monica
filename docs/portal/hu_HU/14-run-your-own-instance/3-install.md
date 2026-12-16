@@ -4,7 +4,7 @@ title: A Monica telepítése
 description: Telepíts egy Monica-példányt Docker Compose-zal a közzétett képből, vagy a forráskódból egy általad kezelt szerveren, majd hozd létre az első fiókot.
 slug: a-monica-telepitese
 section: sajat-peldany-uzemeltetese
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # A Monica telepítése
@@ -399,3 +399,29 @@ Ezek az alapértelmezések akkor érvényesek, ha te telepíted a Monicát. A t�
 - @doc(admin.first-administrator) a rendszergazdai terület megnyitásához.
 - @doc(hosting.configuration) minden beállításhoz és az alapértelmezett értékéhez.
 - @doc(admin.flags) a még fejlesztés alatt álló képességek bekapcsolásához.
+
+## Kiadási archívum ellenőrzése
+
+A GitHubon minden kiadáshoz tartozik egy archívum és két leltár. A `monica-v1.2.3.tar.bz2` maga az alkalmazás. A `monica-v1.2.3.php.cdx.json` és a `monica-v1.2.3.js.cdx.json` felsorolja az alkalmazásba került PHP-csomagokat és JavaScript-csomagokat a verzióikkal és a licencükkel együtt. Mindkét leltár CycloneDX formátumú, amelyet a biztonsági eszközök olvasni tudnak.
+
+Az archívum mögött a GitHub aláírt nyilatkozata áll. Ez megmondja, melyik tárhely és melyik munkafolyamat építette a fájlt, így meg tudod különböztetni a valódi kiadást a megváltoztatott másolattól. Mindegyik leltár az alkalmazásarchívumról szóló aláírt nyilatkozatban utazik. A [GitHub CLI](https://cli.github.com) segítségével ellenőrzöd. Cseréld ki a `v1.2.3` értéket a letöltött kiadásra.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Minden parancs kiírja, hogy a fájl ellenőrzött, és hibával leáll, ha nem az. A hiba azt jelenti, hogy a fájl nem az, amelyet a kiadás épített, ezért ne telepítsd.
+
+Annak ellenőrzéséhez, hogy egy leltár a kiadás által épített leltár, vesd össze az alkalmazásarchívumról szóló nyilatkozatokkal. A parancs `true` értéket ír ki, ha a fájl megegyezik valamelyikkel. A JavaScript-leltárhoz ismételd meg a `.js.cdx.json` fájllal.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+A nyilatkozatok a nyilvános tárhelyen épített kiadásokhoz léteznek. Máshol, például a saját forkodban épített kiadás nyilatkozatok nélkül tartalmazza a fájlokat.
+:::

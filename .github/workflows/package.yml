@@ -1,0 +1,141 @@
+name: Package
+
+# Builds the release archive and the two inventories. It signs and publishes nothing.
+permissions:
+  contents: read
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Version to build, without the leading v
+        type: string
+        default: '0.0.0'
+      ref:
+        description: Git reference to build, the caller's reference when empty
+        type: string
+        default: ''
+
+env:
+  php-version: '8.5'
+  node-version: 24
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    name: Build package
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+
+      - name: Checkout sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: actions
+
+      - name: Setup PHP
+        uses: ./actions/.github/actions/php
+        with:
+          php-version: ${{ env.php-version }}
+          option: '--no-dev'
+
+      - name: Setup JS environment
+        uses: ./actions/.github/actions/js
+        with:
+          node-version: ${{ env.node-version }}
+
+      - name: Create package
+        id: package
+        run: |
+          set -eo pipefail
+          ROOT=$(pwd)
+
+          echo -n "version: "
+          echo -n "$RELEASE_VERSION" | tee $ROOT/config/.version
+          echo -n -e "\ncommit: "
+          echo -n $GITHUB_SHA | tee $ROOT/config/.commit
+          echo -n -e "\nrelease: "
+          echo -n ${release:-$RELEASE_VERSION} | tee $ROOT/config/.release
+          echo ""
+
+          # PACKAGE
+          package=monica-$RELEASE_VERSION
+          mkdir -p $package/database
+          ln -s $ROOT/.editorconfig $package/
+          ln -s $ROOT/.env.example $package/
+          ln -s $ROOT/.mcp.json $package/
+          ln -s $ROOT/.npmrc $package/
+          ln -s $ROOT/artisan $package/
+          ln -s $ROOT/boost.json $package/
+          ln -s $ROOT/bun.lock $package/
+          ln -s $ROOT/CODE_OF_CONDUCT.md $package/
+          ln -s $ROOT/composer.json $package/
+          ln -s $ROOT/composer.lock $package/
+          ln -s $ROOT/LICENSE.md $package/
+          ln -s $ROOT/LICENSES $package/
+          ln -s $ROOT/package.json $package/
+          ln -s $ROOT/README.md $package/
+          ln -s $ROOT/SECURITY.md $package/
+          ln -s $ROOT/vite.config.js $package/
+          ln -s $ROOT/.devcontainer $package/
+          ln -s $ROOT/app $package/
+          ln -s $ROOT/bootstrap $package/
+          ln -s $ROOT/changelog $package/
+          ln -s $ROOT/config $package/
+          ln -s $ROOT/lang $package/
+          ln -s $ROOT/public $package/
+          ln -s $ROOT/resources $package/
+          ln -s $ROOT/routes $package/
+          ln -s $ROOT/vendor $package/
+
+          ln -s $ROOT/database/factories $package/database/
+          ln -s $ROOT/database/migrations $package/database/
+          ln -s $ROOT/database/seeders $package/database/
+
+          mkdir -p $package/storage/app/private
+          mkdir -p $package/storage/app/public
+          mkdir -p $package/storage/logs
+          mkdir -p $package/storage/framework/cache
+          mkdir -p $package/storage/framework/views
+          mkdir -p $package/storage/framework/sessions
+
+          tar chfj $package.tar.bz2 --exclude .gitignore --exclude .gitkeep $package
+          sha512sum "$package.tar.bz2" > "$package.tar.bz2.sha512"
+
+          echo "file=$package.tar.bz2" >> $GITHUB_OUTPUT
+          echo "base=$package" >> $GITHUB_OUTPUT
+        env:
+          RELEASE_VERSION: v${{ inputs.version }}
+
+      - name: Create PHP inventory
+        run: |
+          set -eo pipefail
+
+          composer global config allow-plugins.cyclonedx/cyclonedx-php-composer true --no-interaction
+          composer global require cyclonedx/cyclonedx-php-composer:7.0.0 --no-interaction --quiet
+          composer CycloneDX:make-sbom --output-format=JSON --output-file="${{ steps.package.outputs.base }}.php.cdx.json" --omit=dev --no-interaction
+
+      - name: Create JavaScript inventory
+        run: |
+          set -eo pipefail
+
+          mkdir "$RUNNER_TEMP/js-inventory"
+          cp package.json bun.lock "$RUNNER_TEMP/js-inventory/"
+
+          FETCH_LICENSE=true npx --yes --package @cyclonedx/cdxgen@12.9.3 cdxgen -t bun --required-only --no-babel \
+            -o "$GITHUB_WORKSPACE/${{ steps.package.outputs.base }}.js.cdx.json" "$RUNNER_TEMP/js-inventory"
+
+      - name: Store release files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-files
+          path: |
+            ${{ steps.package.outputs.file }}
+            ${{ steps.package.outputs.file }}.sha512
+            ${{ steps.package.outputs.base }}.php.cdx.json
+            ${{ steps.package.outputs.base }}.js.cdx.json
+          overwrite: true
+          if-no-files-found: error

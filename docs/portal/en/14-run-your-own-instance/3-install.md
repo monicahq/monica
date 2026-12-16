@@ -4,7 +4,7 @@ title: Install Monica
 description: Install an instance of Monica with Docker Compose from the published image, or from the sources on a server you manage, then create the first account.
 slug: install
 section: run-your-own-instance
-last_updated: 2026-12-13
+last_updated: 2026-12-14
 ---
 
 # Install Monica
@@ -399,3 +399,29 @@ These defaults apply when you install Monica yourself. Your hosting provider may
 - @doc(admin.first-administrator) to open the admin space.
 - @doc(hosting.configuration) for every setting and its default.
 - @doc(admin.flags) to switch on the capabilities that are still being built.
+
+## Check a release archive
+
+Every release on GitHub carries one archive and two inventories. `monica-v1.2.3.tar.bz2` is the application. `monica-v1.2.3.php.cdx.json` and `monica-v1.2.3.js.cdx.json` list the PHP packages and the JavaScript packages that went into the application, with their versions and licences. Both inventories are in the CycloneDX format, which security tools can read.
+
+The archive is backed by a signed statement from GitHub. It says which repository and which workflow built the file, so you can tell a genuine release from a copy somebody altered. Each inventory is carried inside a signed statement about the application archive. You check it with the [GitHub CLI](https://cli.github.com). Replace `v1.2.3` with the release you downloaded.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Each command prints that the file is verified, and fails when it is not. A failure means the file is not the one the release built, so do not install it.
+
+To check that an inventory is the one the release built, compare it with the statements about the application archive. The command prints `true` when the file matches one of them. Repeat it with the `.js.cdx.json` file for the JavaScript inventory.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+The statements exist for releases built in the public repository. A release built elsewhere, such as in your own fork, carries the files without them.
+:::

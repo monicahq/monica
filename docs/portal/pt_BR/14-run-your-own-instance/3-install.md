@@ -4,7 +4,7 @@ title: Instale o Monica
 description: Instale uma instância do Monica com Docker Compose a partir da imagem publicada, ou a partir do código-fonte em um servidor que você mesmo gerencia, e depois crie a primeira conta.
 slug: instale-o-monica
 section: execute-sua-propria-instancia
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Instale o Monica
@@ -399,3 +399,29 @@ Estes padrões valem quando você instala o Monica por conta própria. O seu pro
 - @doc(admin.first-administrator) para abrir o espaço de administração.
 - @doc(hosting.configuration) para todas as configurações e seus padrões.
 - @doc(admin.flags) para ativar as funcionalidades que ainda estão sendo construídas.
+
+## Verifique o arquivo compactado de uma versão
+
+Cada versão no GitHub traz um arquivo compactado e dois inventários. `monica-v1.2.3.tar.bz2` é a aplicação. `monica-v1.2.3.php.cdx.json` e `monica-v1.2.3.js.cdx.json` listam os pacotes PHP e os pacotes JavaScript incluídos na aplicação, com suas versões e licenças. Os dois inventários estão no formato CycloneDX, que as ferramentas de segurança sabem ler.
+
+O arquivo compactado é respaldado por uma declaração assinada pelo GitHub. Ela informa qual repositório e qual workflow geraram o arquivo, e assim você distingue uma versão genuína de uma cópia alterada. Cada inventário vem dentro de uma declaração assinada sobre o arquivo compactado da aplicação. Você o verifica com o [GitHub CLI](https://cli.github.com). Substitua `v1.2.3` pela versão que você baixou.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Cada comando informa que o arquivo foi verificado e falha quando não foi. Uma falha significa que o arquivo não é o que a versão gerou, então não o instale.
+
+Para verificar se um inventário é o que a versão gerou, compare-o com as declarações sobre o arquivo compactado da aplicação. O comando exibe `true` quando o arquivo corresponde a uma delas. Repita-o com o arquivo `.js.cdx.json` para o inventário JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+As declarações existem para versões geradas no repositório público. Uma versão gerada em outro lugar, como no seu próprio fork, traz os arquivos sem elas.
+:::

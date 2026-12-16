@@ -4,7 +4,7 @@ title: Settu Monicu upp
 description: Settu upp Monicu með Docker Compose úr útgefinni mynd, eða úr frumkóða á netþjóni sem þú sérð um, og stofnaðu síðan fyrsta aðganginn.
 slug: settu-monicu-upp
 section: rekstur-eigin-uppsetningar
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Settu Monicu upp
@@ -399,3 +399,29 @@ Fylgdu @doc(admin.first-administrator). Með Docker Compose skaltu setja `docker
 - @doc(admin.first-administrator) til að opna stjórnendasvæðið.
 - @doc(hosting.configuration) fyrir allar stillingar og sjálfgefin gildi þeirra.
 - @doc(admin.flags) til að kveikja á eiginleikum sem eru enn í smíðum.
+
+## Athugaðu safnskrá útgáfu
+
+Sérhver útgáfa á GitHub fylgir ein safnskrá og tvær efnisskrár. `monica-v1.2.3.tar.bz2` er forritið. `monica-v1.2.3.php.cdx.json` og `monica-v1.2.3.js.cdx.json` telja upp PHP-pakkana og JavaScript-pakkana sem fóru í forritið, ásamt útgáfum þeirra og leyfum. Báðar efnisskrárnar eru á CycloneDX-sniði, sem öryggisverkfæri geta lesið.
+
+Safnskráin er studd undirritaðri yfirlýsingu frá GitHub. Hún segir hvaða hugbúnaðarsafn og hvaða vinnuflæði smíðaði skrána, svo þú getur greint ósvikna útgáfu frá afriti sem einhver breytti. Hver efnisskrá er borin í undirritaðri yfirlýsingu um safnskrá forritsins. Þú athugar hana með [GitHub CLI](https://cli.github.com). Skiptu `v1.2.3` út fyrir útgáfuna sem þú sóttir.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Hver skipun prentar að skráin sé staðfest og mistekst ef svo er ekki. Mistök þýða að skráin er ekki sú sem útgáfan smíðaði, svo ekki setja hana upp.
+
+Til að athuga að efnisskrá sé sú sem útgáfan smíðaði skaltu bera hana saman við yfirlýsingarnar um safnskrá forritsins. Skipunin prentar `true` þegar skráin passar við eina þeirra. Endurtaktu hana með `.js.cdx.json` skránni fyrir JavaScript-efnisskrána.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Yfirlýsingarnar eru til fyrir útgáfur sem eru smíðaðar í opinbera hugbúnaðarsafninu. Útgáfa sem er smíðuð annars staðar, til dæmis í þinni eigin afritun (fork), fylgir skrárnar án þeirra.
+:::

@@ -8,6 +8,7 @@
 *.php diff=php
 *.js linguist-vendored
 
+/.agents export-ignore
 /.claude export-ignore
 /.github export-ignore
 /.specify export-ignore

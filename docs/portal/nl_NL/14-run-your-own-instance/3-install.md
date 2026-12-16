@@ -4,7 +4,7 @@ title: Monica installeren
 description: Installeer een instantie van Monica met Docker Compose vanuit de gepubliceerde image, of vanuit de broncode op een server die je zelf beheert, en maak daarna het eerste account aan.
 slug: monica-installeren
 section: je-eigen-instantie-draaien
-last_updated: 2026-12-05
+last_updated: 2026-12-14
 ---
 
 # Monica installeren
@@ -396,3 +396,29 @@ Drie dingen zijn goed om te weten over een nieuwe instantie:
 - @doc(admin.first-administrator) om de beheerruimte te openen.
 - @doc(hosting.configuration) voor elke instelling en haar standaardwaarde.
 - @doc(admin.flags) om de functies in te schakelen die nog in ontwikkeling zijn.
+
+## Een release-archief controleren
+
+Elke release op GitHub bevat één archief en twee inventarissen. `monica-v1.2.3.tar.bz2` is de applicatie. `monica-v1.2.3.php.cdx.json` en `monica-v1.2.3.js.cdx.json` noemen de PHP-pakketten en de JavaScript-pakketten die in de applicatie zijn opgenomen, met hun versies en licenties. Beide inventarissen hebben het CycloneDX-formaat, dat beveiligingstools kunnen lezen.
+
+Het archief wordt gedekt door een ondertekende verklaring van GitHub. Daarin staat welke repository en welke workflow het bestand hebben gebouwd, zodat je een echte release kunt onderscheiden van een gewijzigde kopie. Elke inventaris zit in een ondertekende verklaring over het applicatiearchief. Je controleert die met de [GitHub CLI](https://cli.github.com). Vervang `v1.2.3` door de release die je hebt gedownload.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Elke opdracht meldt dat het bestand geverifieerd is, en mislukt als dat niet zo is. Een mislukking betekent dat het bestand niet door de release is gebouwd, dus installeer het niet.
+
+Om te controleren dat een inventaris degene is die de release heeft gebouwd, vergelijk je hem met de verklaringen over het applicatiearchief. De opdracht geeft `true` terug als het bestand met een ervan overeenkomt. Herhaal haar met het bestand `.js.cdx.json` voor de JavaScript-inventaris.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+De verklaringen bestaan voor releases die in de openbare repository zijn gebouwd. Een release die elders is gebouwd, bijvoorbeeld in je eigen fork, bevat de bestanden zonder die verklaringen.
+:::
