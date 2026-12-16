@@ -117,6 +117,8 @@ const release = (element) => {
 const enhance = (native, settings) => {
     const { read, write, invalidMessage, example, inputMode } = settings;
     const text = document.createElement('input');
+    const pickerButton = native.parentElement.querySelector('[data-user-date-picker]');
+    const canOpenPicker = typeof native.showPicker === 'function';
     const abort = new AbortController();
     const { signal } = abort;
     let typing = false;
@@ -145,6 +147,11 @@ const enhance = (native, settings) => {
         }
 
         text.disabled = native.disabled;
+        if (pickerButton) {
+            pickerButton.hidden = ! canOpenPicker;
+            pickerButton.disabled = native.disabled;
+        }
+
         text.toggleAttribute('aria-invalid', native.getAttribute('aria-invalid') === 'true');
 
         if (text.hasAttribute('aria-invalid')) {
@@ -227,15 +234,27 @@ const enhance = (native, settings) => {
         showValue();
     }, { signal });
 
-    text.addEventListener('keydown', (event) => {
-        if (event.altKey && event.key === 'ArrowDown') {
-            event.preventDefault();
+    native.addEventListener('change', (event) => {
+        if (event.isTrusted) {
+            typing = false;
+            showValue();
+        }
+    }, { signal });
 
-            try {
-                native.showPicker();
-            } catch {
-                // The browser refuses a picker it cannot draw; typing still works.
-            }
+    const openPicker = () => {
+        try {
+            native.showPicker();
+        } catch {
+            text.focus();
+        }
+    };
+
+    pickerButton?.addEventListener('click', openPicker, { signal });
+
+    text.addEventListener('keydown', (event) => {
+        if (canOpenPicker && event.altKey && event.key === 'ArrowDown') {
+            event.preventDefault();
+            openPicker();
         }
     }, { signal });
 
