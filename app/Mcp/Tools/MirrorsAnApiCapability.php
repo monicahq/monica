@@ -105,6 +105,21 @@ use Laravel\Sanctum\PersonalAccessToken;
  */
 trait MirrorsAnApiCapability
 {
+    /**
+     * The tool as a client lists it. The title is given once, at the top level, rather than again
+     * inside the annotations, because the Claude directory caps the size of the whole tool list.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(): array
+    {
+        $tool = parent::toArray();
+
+        unset($tool['annotations']['title']);
+
+        return $tool;
+    }
+
     public function mirrors(): string
     {
         return $this->mirrors;
