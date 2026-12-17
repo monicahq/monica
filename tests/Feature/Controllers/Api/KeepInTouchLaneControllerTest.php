@@ -80,7 +80,7 @@ class KeepInTouchLaneControllerTest extends TestCase
     public function it_answers_not_found_for_a_vault_of_another_account_and_leaves_its_people_out(): void
     {
         [$user, $vault] = $this->vault();
-        [, $otherVault] = $this->vault();
+        [, $otherVault] = $this->vault(name: 'Vance Refrigeration');
         Sanctum::actingAs($user);
 
         $this->json('GET', route('api.v1.keepInTouch.lanes.show', ['vault' => $otherVault, 'lane' => 'undecided']))
@@ -91,10 +91,10 @@ class KeepInTouchLaneControllerTest extends TestCase
     }
 
     /** @return array{0: User, 1: Vault} */
-    private function vault(): array
+    private function vault(string $name = 'Dunder Mifflin'): array
     {
         $user = User::factory()->create();
-        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id, 'name' => $name]);
         Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Creed', 'last_name' => 'Bratton']);
         Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Kevin', 'last_name' => 'Malone']);
         $jim = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Jim', 'last_name' => 'Halpert']);
