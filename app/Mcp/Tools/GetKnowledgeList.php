@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one list of a vault\'s Knowledge: its title, its description, its columns in order, and its items. Each item holds its texts keyed by the id of their column. A blank cell is left out.')]
+#[Description('Read a Knowledge list: columns and items, whose cells are keyed by column id.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a list of a vault\'s Knowledge: its title, its description, or the folder it sits in. Its columns and items change through their own tools.')]
+#[Description('Change the title, description or folder of a Knowledge list.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -53,9 +53,9 @@ class UpdateKnowledgeList extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'list' => $schema->string()->description('The id from list-knowledge.')->required(),
-            'title' => $schema->string()->description('The new title. A blank title keeps the title the list has.'),
-            'description' => $schema->string()->description('The new description, in Markdown. An empty description clears the description of the list.'),
-            'folder_id' => $schema->string()->description('The id of the folder to move the list to, from list-knowledge.'),
+            'title' => $schema->string()->description('New title; blank keeps it.'),
+            'description' => $schema->string()->description('Markdown; empty clears it.'),
+            'folder_id' => $schema->string()->description('The id from list-knowledge.'),
         ];
     }
 }

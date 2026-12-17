@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a field to another place in its section, in a draft of a template. The field may come back with a new id: use the returned one afterwards.')]
+#[Description('Move a field within its section, in a draft.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -51,10 +51,10 @@ class SetTemplateFieldPosition extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
+            'version' => $schema->integer()->description('Draft from create-template-draft.')->required(),
             'section' => $schema->string()->description('The id from get-template-version.')->required(),
             'field' => $schema->string()->description('The id from get-template-version.')->required(),
-            'position' => $schema->integer()->description('Where the field goes in its section, counting from 1.')->required(),
+            'position' => $schema->integer()->description('From 1.')->required(),
         ];
     }
 }

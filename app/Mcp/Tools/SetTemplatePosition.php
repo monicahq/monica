@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a template to another place in the list of templates.')]
+#[Description('Move a template in the list of templates.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class SetTemplatePosition extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'position' => $schema->integer()->description('Where the template goes in the list, counting from 1.')->required(),
+            'position' => $schema->integer()->description('From 1.')->required(),
         ];
     }
 }

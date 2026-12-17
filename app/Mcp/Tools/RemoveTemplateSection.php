@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Remove a section from a draft of a template. The section itself stays in the account for the other templates using it.')]
+#[Description('Remove a section from a draft. It stays in the account for other templates.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -55,7 +55,7 @@ class RemoveTemplateSection extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
+            'version' => $schema->integer()->description('Draft from create-template-draft.')->required(),
             'section' => $schema->string()->description('The id from get-template-version.')->required(),
         ];
     }

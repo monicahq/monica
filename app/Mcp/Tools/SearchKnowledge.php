@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Find the notes and lists of a vault\'s Knowledge holding every word given, in their title, their text, their description or any cell. Case, accents and a typing mistake are ignored.')]
+#[Description('Find Knowledge notes and lists holding every word given. Ignores case, accents and typos.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class SearchKnowledge extends Tool
     {
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'query' => $schema->string()->description('The words to find, at least two letters or digits.')->required(),
+            'query' => $schema->string()->description('At least two letters or digits.')->required(),
         ];
     }
 }

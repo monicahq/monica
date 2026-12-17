@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add an item to a list of a vault\'s Knowledge, after its other items. Its texts are keyed by the id of their column, as get-knowledge-list gives it, and take Markdown. An item with every text blank is refused. Answers with the whole list.')]
+#[Description('Add an item to a Knowledge list. All cells blank is refused. Answers with the whole list.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,7 +48,7 @@ class CreateKnowledgeListItem extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'list' => $schema->string()->description('The id from list-knowledge.')->required(),
-            'cells' => $schema->object()->description('The texts of the item, keyed by the id of their column.')->required(),
+            'cells' => $schema->object()->description('Markdown keyed by column id from get-knowledge-list.')->required(),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a field from a section of a draft of a template.')]
+#[Description('Delete a field from a section of a draft.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -57,7 +57,7 @@ class DeleteTemplateField extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
+            'version' => $schema->integer()->description('Draft from create-template-draft.')->required(),
             'section' => $schema->string()->description('The id from get-template-version.')->required(),
             'field' => $schema->string()->description('The id from get-template-version.')->required(),
         ];

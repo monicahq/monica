@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Publish a draft of a template, so the records it describes start using it.')]
+#[Description('Publish a draft of a template. Every record on the template starts using it.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -47,8 +47,8 @@ class PublishTemplateVersion extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('The number of the draft to publish, as list-template-versions gives it.')->required(),
-            'change_note' => $schema->string()->nullable()->description('What changed. Required from the second published version on.'),
+            'version' => $schema->integer()->description('Draft number, from list-template-versions.')->required(),
+            'change_note' => $schema->string()->nullable()->description('What changed. Required after the first publish.'),
         ];
     }
 }

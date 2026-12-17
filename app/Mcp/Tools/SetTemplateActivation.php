@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Switch a template on, so it is offered for new records, or off.')]
+#[Description('Switch a template on (offered for new records) or off.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class SetTemplateActivation extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'is_active' => $schema->boolean()->description('True to switch the template on, false to switch it off.')->required(),
+            'is_active' => $schema->boolean()->description('True for on.')->required(),
         ];
     }
 }

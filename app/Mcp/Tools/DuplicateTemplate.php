@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Copy a template into a new one, as a starting point.')]
+#[Description('Copy a template into a new one.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -45,8 +45,8 @@ class DuplicateTemplate extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'name' => $schema->string()->nullable()->description('The name of the copy. Made from the name of the original when left out.'),
-            'slug' => $schema->string()->nullable()->description('The short name of the copy. Made from the name of the copy when left out.'),
+            'name' => $schema->string()->nullable()->description('From the original name when left out.'),
+            'slug' => $schema->string()->nullable()->description('Short name; from the name when left out.'),
         ];
     }
 }

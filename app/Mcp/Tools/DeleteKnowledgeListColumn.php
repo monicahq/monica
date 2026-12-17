@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Remove a column from a list of a vault\'s Knowledge, with what every item holds in it. No tool brings it back. The last column of a list cannot be removed.')]
+#[Description('Remove a column and its cells from a Knowledge list, for good. The last column cannot be removed.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a note of a vault\'s Knowledge: its title, its text, or the folder it sits in. The text replaces the whole text, so read the note with get-knowledge-note first and send it back changed.')]
+#[Description('Change a Knowledge note. body replaces the whole text; read get-knowledge-note first.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -53,9 +53,9 @@ class UpdateKnowledgeNote extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'note' => $schema->string()->description('The id from list-knowledge.')->required(),
-            'title' => $schema->string()->description('The new title. A blank title keeps the title the note has.'),
-            'body' => $schema->string()->description('The whole new text, in Markdown. An empty text clears the text of the note.'),
-            'folder_id' => $schema->string()->description('The id of the folder to move the note to, from list-knowledge.'),
+            'title' => $schema->string()->description('New title; blank keeps it.'),
+            'body' => $schema->string()->description('Whole new Markdown text; empty clears it.'),
+            'folder_id' => $schema->string()->description('The id from list-knowledge.'),
         ];
     }
 }

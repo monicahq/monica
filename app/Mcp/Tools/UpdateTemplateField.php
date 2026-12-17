@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a field of a section in a draft of a template. The field may come back with a new id: use the returned one afterwards.')]
+#[Description('Change a field of a section in a draft.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -52,24 +52,24 @@ class UpdateTemplateField extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
+            'version' => $schema->integer()->description('Draft from create-template-draft.')->required(),
             'section' => $schema->string()->description('The id from get-template-version.')->required(),
             'field' => $schema->string()->description('The id from get-template-version.')->required(),
-            'label' => $schema->string()->description('What the field is called on screen.'),
-            'help_text' => $schema->string()->nullable()->description('A line explaining the field, shown under it.'),
-            'placeholder' => $schema->string()->nullable()->description('The example shown in the empty field.'),
-            'is_required' => $schema->boolean()->description('Whether a record cannot be saved without a value in this field.'),
-            'is_sensitive' => $schema->boolean()->description('Whether the value is hidden until asked for.'),
-            'is_highlighted' => $schema->boolean()->description('Whether the field is shown at the top of the record.'),
-            'is_unique' => $schema->boolean()->description('Whether two records may not share a value.'),
-            'is_identifying' => $schema->boolean()->description('Whether the field helps tell records apart.'),
-            'value_list_id' => $schema->integer()->nullable()->description('The id of the value list a field offering choices takes them from, from list-value-lists.'),
-            'default_value' => $schema->object()->nullable()->description('The value a new record starts with.'),
-            'options' => $schema->object()->nullable()->description('Settings of the field type, such as the kinds of file accepted.'),
-            'validation' => $schema->object()->nullable()->description('Limits on the value, such as a minimum or a maximum.'),
-            'repeat_min' => $schema->integer()->nullable()->description('The fewest values a repeatable field holds.'),
-            'repeat_max' => $schema->integer()->nullable()->description('The most values a repeatable field holds.'),
-            'repetition_order' => $schema->string()->nullable()->enum(RepetitionOrderEnum::values())->description('How repeated values are ordered.'),
+            'label' => $schema->string()->description('Label on screen.'),
+            'help_text' => $schema->string()->nullable()->description('Shown under the field.'),
+            'placeholder' => $schema->string()->nullable()->description('Placeholder text.'),
+            'is_required' => $schema->boolean()->description('Required to save.'),
+            'is_sensitive' => $schema->boolean()->description('Hidden until asked for.'),
+            'is_highlighted' => $schema->boolean()->description('Shown atop the record.'),
+            'is_unique' => $schema->boolean()->description('Values must be unique.'),
+            'is_identifying' => $schema->boolean()->description('Helps tell records apart.'),
+            'value_list_id' => $schema->integer()->nullable()->description('The id from list-value-lists, for choices.'),
+            'default_value' => $schema->object()->nullable()->description('Starting value.'),
+            'options' => $schema->object()->nullable()->description('Type settings, e.g. file kinds.'),
+            'validation' => $schema->object()->nullable()->description('Limits, e.g. min or max.'),
+            'repeat_min' => $schema->integer()->nullable()->description('Minimum repeats.'),
+            'repeat_max' => $schema->integer()->nullable()->description('Maximum repeats.'),
+            'repetition_order' => $schema->string()->nullable()->enum(RepetitionOrderEnum::values())->description('Order of repeated values.'),
         ];
     }
 }

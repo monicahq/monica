@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a draft of a template and every change made in it. A published version cannot be deleted.')]
+#[Description('Delete a draft of a template and every change in it. A published version cannot be deleted.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -53,7 +53,7 @@ class DeleteTemplateDraft extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('The number of the draft to delete, as list-template-versions gives it.')->required(),
+            'version' => $schema->integer()->description('Draft number, from list-template-versions.')->required(),
         ];
     }
 }

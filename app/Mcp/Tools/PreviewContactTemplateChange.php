@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Say what changing a contact\'s template would do, without changing anything: the answers that would be set aside under Unused answers, those that would come back, and the reminders that would stop or run again. Call it before change-contact-template and tell the person what it says.')]
+#[Description('Preview what change-contact-template would do, changing nothing: answers set aside or restored, reminders stopped or resumed. Tell the person the result.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -50,8 +50,8 @@ class PreviewContactTemplateChange extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'template' => $schema->string()->description('The id of the template to preview, from list-templates.')->required(),
-            'structure_version_id' => $schema->integer()->nullable()->description('A published version of that template, as list-template-versions gives it. Leave it out to preview what the template publishes now.'),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
+            'structure_version_id' => $schema->integer()->nullable()->description('Published version from list-template-versions; current when left out.'),
         ];
     }
 }

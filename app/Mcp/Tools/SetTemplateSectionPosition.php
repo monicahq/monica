@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a section to another place on its page, in a draft of a template.')]
+#[Description('Move a section on its page, in a draft.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -49,9 +49,9 @@ class SetTemplateSectionPosition extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
+            'version' => $schema->integer()->description('Draft from create-template-draft.')->required(),
             'section' => $schema->string()->description('The id from get-template-version.')->required(),
-            'position' => $schema->integer()->description('Where the section goes on its page, counting from 1.')->required(),
+            'position' => $schema->integer()->description('From 1.')->required(),
         ];
     }
 }

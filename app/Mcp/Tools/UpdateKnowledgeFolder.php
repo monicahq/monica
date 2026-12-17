@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a folder of a vault\'s Knowledge, move it in the order of the folders, or both.')]
+#[Description('Rename or reorder a Knowledge folder.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,8 +48,8 @@ class UpdateKnowledgeFolder extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'folder' => $schema->string()->description('The id from list-knowledge.')->required(),
-            'name' => $schema->string()->description('The new name of the folder.'),
-            'position' => $schema->integer()->description('Where the folder goes in the order, 1 for first. A number past the end puts the folder last.'),
+            'name' => $schema->string()->description('New name.'),
+            'position' => $schema->integer()->description('From 1; past the end puts it last.'),
         ];
     }
 }

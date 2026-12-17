@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change the texts of an item of a list of a vault\'s Knowledge. Only the columns given change, and an empty text empties its cell. An item left with every text blank is refused. Answers with the whole list.')]
+#[Description('Change cells of a Knowledge list item; others stay. All cells blank is refused. Answers with the whole list.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -51,7 +51,7 @@ class UpdateKnowledgeListItem extends Tool
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'list' => $schema->string()->description('The id from list-knowledge.')->required(),
             'item' => $schema->string()->description('The id from get-knowledge-list.')->required(),
-            'cells' => $schema->object()->description('The texts to change, keyed by the id of their column.')->required(),
+            'cells' => $schema->object()->description('Texts keyed by column id; empty clears a cell.')->required(),
         ];
     }
 }

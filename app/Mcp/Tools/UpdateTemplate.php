@@ -45,8 +45,8 @@ class UpdateTemplate extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'name' => $schema->string()->description('The new name.'),
-            'description' => $schema->string()->nullable()->description('The new description.'),
+            'name' => $schema->string()->description('New name.'),
+            'description' => $schema->string()->nullable()->description('New description.'),
         ];
     }
 }

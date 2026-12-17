@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change what a section is headed in a draft of a template and whether it starts folded shut.')]
+#[Description('Change a section heading or folding in a draft.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -49,10 +49,10 @@ class UpdateTemplateSection extends Tool
     {
         return [
             'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
+            'version' => $schema->integer()->description('Draft from create-template-draft.')->required(),
             'section' => $schema->string()->description('The id from get-template-version.')->required(),
-            'title_override' => $schema->string()->nullable()->description('What to head the section with in this template. Null goes back to the name of the section.'),
-            'is_collapsed_by_default' => $schema->boolean()->description('Whether the section starts folded shut.'),
+            'title_override' => $schema->string()->nullable()->description('Null restores the section name.'),
+            'is_collapsed_by_default' => $schema->boolean()->description('Starts folded.'),
         ];
     }
 }
