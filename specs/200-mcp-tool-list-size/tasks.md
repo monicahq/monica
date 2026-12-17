@@ -63,7 +63,7 @@ Prose rewrite (plan Phase 3), largest domain first. Each task keeps every rule F
 ## Phase 6: Polish
 
 - [X] T025 Run the full suite on SQLite, `vendor/bin/pint --test`, `vendor/bin/phpstan analyse` and `php artisan monica:localize` (no new string expected)
-- [ ] T026 Open the pull request titled `fix: smaller MCP tool list`, with the before and after sizes from T003 and T018
+- [X] T026 Open the pull request titled `fix: smaller MCP tool list`, with the before and after sizes from T003 and T018
 - [ ] T027 After merge and deploy, measure the hosted `tools/list` with an ordinary key, then resubmit the plugin
 
 ## Dependencies
