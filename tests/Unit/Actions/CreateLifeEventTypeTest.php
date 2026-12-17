@@ -93,7 +93,7 @@ class CreateLifeEventTypeTest extends TestCase
         $version = $lifeEventType->structure->publishedVersion;
 
         $this->assertNotNull($version);
-        $this->assertEquals(VersionStatusEnum::Published, $version->status);
+        $this->assertSame(VersionStatusEnum::Published, $version->status);
         $this->assertEquals(1, $version->version_number);
     }
 

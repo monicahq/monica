@@ -40,7 +40,7 @@ class MarketplaceListingVersionTest extends TestCase
         $version->withdrawn_at = now();
         $version->save();
 
-        $this->assertEquals(MarketplaceVersionStatusEnum::Withdrawn, $version->fresh()->status);
+        $this->assertSame(MarketplaceVersionStatusEnum::Withdrawn, $version->fresh()->status);
     }
 
     #[Test]

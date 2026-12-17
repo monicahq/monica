@@ -54,7 +54,7 @@ class LinkSupportIssueTest extends TestCase
             'unlinked_at' => null,
         ]);
         $supportRequest->refresh();
-        $this->assertEquals(SupportRequestStatusEnum::ToHandle, $supportRequest->status);
+        $this->assertSame(SupportRequestStatusEnum::ToHandle, $supportRequest->status);
         $this->assertEqualsWithDelta($lastActivity->timestamp, $supportRequest->last_activity_at->timestamp, 1);
         Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::SupportIssueLinked
             && $job->parameters['issue'] === 'monicahq/erica#1287');

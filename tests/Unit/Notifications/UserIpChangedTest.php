@@ -60,6 +60,6 @@ class UserIpChangedTest extends TestCase
     {
         $notification = new UserIpChanged(email: 'michael.scott@dundermifflin.com', ip: '10.0.0.1');
 
-        $this->assertEquals(EmailType::UserIpChanged, $notification->emailType());
+        $this->assertSame(EmailType::UserIpChanged, $notification->emailType());
     }
 }

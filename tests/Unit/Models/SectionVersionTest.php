@@ -52,7 +52,7 @@ class SectionVersionTest extends TestCase
         $version->usage_count = 4;
         $version->save();
 
-        $this->assertEquals(VersionStatusEnum::Retired, $version->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Retired, $version->fresh()->status);
         $this->assertEquals(4, $version->fresh()->usage_count);
     }
 

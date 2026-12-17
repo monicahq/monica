@@ -400,7 +400,7 @@ class CreateFieldTest extends TestCase
             label: 'Owner',
         )->execute();
 
-        $this->assertEquals(RelationTargetEnum::Contact, $field->relation_target);
+        $this->assertSame(RelationTargetEnum::Contact, $field->relation_target);
         $this->assertNull($field->relation_entity_type_id);
     }
 

@@ -86,7 +86,7 @@ class ImportLifeEventTypeTest extends TestCase
         $lifeEventType = new ImportLifeEventType(user: $installer, raw: $this->exported())->execute();
         $version = $lifeEventType->structure->publishedVersion;
 
-        $this->assertEquals(StructureAppliesToEnum::LifeEvent, $lifeEventType->structure->applies_to);
+        $this->assertSame(StructureAppliesToEnum::LifeEvent, $lifeEventType->structure->applies_to);
         $this->assertNotNull($version);
         $this->assertEquals(
             ['venue'],

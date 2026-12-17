@@ -47,7 +47,7 @@ class AddSupportMessageTest extends TestCase
             'kind' => 'message',
             'body' => 'Settings show New York. I moved to Paris in March.',
         ]);
-        $this->assertEquals(SupportRequestStatusEnum::ToHandle, $supportRequest->refresh()->status);
+        $this->assertSame(SupportRequestStatusEnum::ToHandle, $supportRequest->refresh()->status);
         $this->assertDatabaseHas('support_status_changes', [
             'support_request_id' => $supportRequest->id,
             'from_status' => 'waiting_on_user',
@@ -85,7 +85,7 @@ class AddSupportMessageTest extends TestCase
         new AddSupportMessage(user: $user, supportRequest: $supportRequest, body: 'Holly still sees the whole vault.')->execute();
 
         $supportRequest->refresh();
-        $this->assertEquals(SupportRequestStatusEnum::ToHandle, $supportRequest->status);
+        $this->assertSame(SupportRequestStatusEnum::ToHandle, $supportRequest->status);
         $this->assertNull($supportRequest->solved_at);
         $this->assertEquals('MON-245110', $supportRequest->reference);
     }

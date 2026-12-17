@@ -57,6 +57,6 @@ class PasswordConfirmationRequestedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_confirmation_request(): void
     {
-        $this->assertEquals(EmailType::PasswordConfirmationRequested, new PasswordConfirmationRequested()->emailType());
+        $this->assertSame(EmailType::PasswordConfirmationRequested, new PasswordConfirmationRequested()->emailType());
     }
 }

@@ -293,7 +293,7 @@ class CreatePossessionLoanTest extends TestCase
         $departure = PossessionProvenanceEvent::query()->findOrFail($loan->departure_provenance_event_id);
         $return = PossessionProvenanceEvent::query()->findOrFail($loan->return_provenance_event_id);
 
-        $this->assertEquals(PossessionProvenanceEventTypeEnum::Custody, $departure->type);
+        $this->assertSame(PossessionProvenanceEventTypeEnum::Custody, $departure->type);
         $this->assertEquals('Lent to Jan Levinson', $departure->title);
         $this->assertEquals('Jan Levinson', $departure->to);
         $this->assertEquals('2024-06-12', $departure->occurred_on?->toDateString());

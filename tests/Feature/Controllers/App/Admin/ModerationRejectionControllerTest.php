@@ -34,7 +34,7 @@ class ModerationRejectionControllerTest extends TestCase
             ]);
 
         $response->assertSessionHasErrors('reason');
-        $this->assertEquals(MarketplaceVersionStatusEnum::Submitted, $version->fresh()->status);
+        $this->assertSame(MarketplaceVersionStatusEnum::Submitted, $version->fresh()->status);
     }
 
     #[Test]
@@ -51,9 +51,9 @@ class ModerationRejectionControllerTest extends TestCase
         $response->assertRedirect(route('admin.moderation.index'));
         $response->assertSessionHas('status');
 
-        $this->assertEquals(MarketplaceVersionStatusEnum::Rejected, $version->fresh()->status);
+        $this->assertSame(MarketplaceVersionStatusEnum::Rejected, $version->fresh()->status);
         $this->assertEquals('The description does not say what the template is for.', $version->fresh()->rejection_reason);
-        $this->assertEquals(MarketplaceListingStatusEnum::Rejected, $listing->fresh()->status);
+        $this->assertSame(MarketplaceListingStatusEnum::Rejected, $listing->fresh()->status);
         $this->assertDatabaseHas('administrator_logs', ['action' => 'marketplace_version_rejected']);
     }
 

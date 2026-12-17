@@ -163,8 +163,8 @@ class ResizeImageTest extends TestCase
         $this->assertNotFalse($webp);
         $this->assertEquals(96, imagesx($webp));
         $this->assertEquals(48, imagesy($webp));
-        $this->assertEquals($top, $this->colourAt($webp, 48, 4));
-        $this->assertEquals($bottom, $this->colourAt($webp, 48, 43));
+        $this->assertSame($top, $this->colourAt($webp, 48, 4));
+        $this->assertSame($bottom, $this->colourAt($webp, 48, 43));
     }
 
     #[Test]

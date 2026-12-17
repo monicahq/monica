@@ -55,7 +55,7 @@ class StructureVersionTest extends TestCase
         $version->record_count = 12;
         $version->save();
 
-        $this->assertEquals(VersionStatusEnum::Retired, $version->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Retired, $version->fresh()->status);
         $this->assertEquals(12, $version->fresh()->record_count);
     }
 

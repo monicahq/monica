@@ -41,7 +41,7 @@ class MarketplaceListingRejectedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_rejected_listing(): void
     {
-        $this->assertEquals(EmailType::MarketplaceListingRejected, $this->notification()->emailType());
+        $this->assertSame(EmailType::MarketplaceListingRejected, $this->notification()->emailType());
     }
 
     private function notification(): MarketplaceListingRejected

@@ -145,7 +145,7 @@ class DeactivateRemindersTest extends TestCase
         )->execute();
 
         $this->assertSame(0, $count);
-        $this->assertEquals(ReminderInactiveReasonEnum::FieldRemoved, $reminder->fresh()->inactive_reason);
+        $this->assertSame(ReminderInactiveReasonEnum::FieldRemoved, $reminder->fresh()->inactive_reason);
     }
 
     #[Test]

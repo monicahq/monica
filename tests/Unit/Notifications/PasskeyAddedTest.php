@@ -41,6 +41,6 @@ class PasskeyAddedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_passkey_that_was_added(): void
     {
-        $this->assertEquals(EmailType::PasskeyAdded, new PasskeyAdded(name: 'MacBook Pro')->emailType());
+        $this->assertSame(EmailType::PasskeyAdded, new PasskeyAdded(name: 'MacBook Pro')->emailType());
     }
 }

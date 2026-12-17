@@ -60,7 +60,7 @@ class ReminderDueTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_reminder_that_came_due(): void
     {
-        $this->assertEquals(EmailType::ReminderDue, $this->notification()->emailType());
+        $this->assertSame(EmailType::ReminderDue, $this->notification()->emailType());
     }
 
     private function notification(NotificationChannelEnum $channel = NotificationChannelEnum::Email): ReminderDue

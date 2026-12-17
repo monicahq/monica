@@ -33,7 +33,7 @@ class SignInProviderDisconnectedTest extends TestCase
     #[Test]
     public function it_is_recorded_as_its_own_kind_of_email(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             EmailType::SignInProviderDisconnected,
             new SignInProviderDisconnected(provider: 'GitHub')->emailType(),
         );

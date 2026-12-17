@@ -378,7 +378,7 @@ class UndoContactMergeTest extends TestCase
 
         $mine->refresh();
         $this->assertNull($mine->joined_on);
-        $this->assertEquals(DatePrecisionEnum::Unknown, $mine->joined_precision);
+        $this->assertSame(DatePrecisionEnum::Unknown, $mine->joined_precision);
         $this->assertNull($mine->role);
         $this->assertNotSoftDeleted($theirs);
         $this->assertDatabaseHas('group_members', ['id' => $theirs->id, 'contact_id' => $james->id, 'role' => 'Member']);
