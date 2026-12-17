@@ -445,7 +445,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::put('vaults/{vault}/smart-lists/{smartList}/position', [SmartListPositionController::class, 'update'])->name('smartLists.position.update');
     Route::put('vaults/{vault}/smart-lists/{smartList}/view', [SmartListViewController::class, 'update'])->name('smartLists.view.update');
 
-    Route::middleware(['flag:groups'])->group(function () {
+    Route::middleware(['flag:groups'])->group(function (): void {
         Route::get('vaults/{vault}/groups', [GroupController::class, 'index'])->name('groups.index');
         Route::get('vaults/{vault}/groups/new', [GroupController::class, 'new'])->name('groups.new');
         Route::post('vaults/{vault}/groups', [GroupController::class, 'create'])->name('groups.create');
@@ -473,7 +473,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
         Route::put('vaults/{vault}/groups/{group}/reminders/{reminder}', [GroupReminderController::class, 'update'])->whereUuid('reminder')->name('groups.reminders.update');
         Route::delete('vaults/{vault}/groups/{group}/reminders/{reminder}', [GroupReminderController::class, 'destroy'])->whereUuid('reminder')->name('groups.reminders.destroy');
 
-        Route::middleware('flag:file-upload')->group(function () {
+        Route::middleware('flag:file-upload')->group(function (): void {
             Route::get('vaults/{vault}/groups/{group}/files', [GroupFileController::class, 'index'])->name('groups.files.index');
             Route::post('vaults/{vault}/groups/{group}/files', [GroupFileController::class, 'create'])->name('groups.files.create');
             Route::delete('vaults/{vault}/groups/{group}/files/{groupFile}', [GroupFileController::class, 'destroy'])->name('groups.files.destroy');
@@ -628,7 +628,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::delete('vaults/{vault}/contacts/{contact}/relationships/{relationship}', [ContactRelationshipController::class, 'destroy'])
         ->name('contacts.relationships.destroy');
 
-    Route::middleware('flag:groups')->group(function () {
+    Route::middleware('flag:groups')->group(function (): void {
         Route::get('vaults/{vault}/contacts/{contact}/groups/edit', [ContactGroupController::class, 'edit'])->name('contacts.groups.edit');
         Route::put('vaults/{vault}/contacts/{contact}/groups', [ContactGroupController::class, 'update'])->name('contacts.groups.update');
         Route::get('vaults/{vault}/contacts/{contact}/groups/new', [ContactGroupController::class, 'new'])->name('contacts.groups.new');
