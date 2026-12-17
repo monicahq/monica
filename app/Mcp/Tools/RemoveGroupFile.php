@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Stop keeping a file with a group. The file stays wherever else it is used, and is swept up after a grace period once nothing uses it. The change is written to the account log.')]
+#[Description('Stop keeping a file with a group. The file stays wherever else it is used, and is swept up after a grace period once nothing uses it.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

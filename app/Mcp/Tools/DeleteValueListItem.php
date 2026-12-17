@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a value of a value list, which is only allowed while nothing uses it; otherwise stop offering it with set-value-list-item-activation. The change is written to the account log.')]
+#[Description('Delete a value of a value list, which is only allowed while nothing uses it; otherwise stop offering it with set-value-list-item-activation.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

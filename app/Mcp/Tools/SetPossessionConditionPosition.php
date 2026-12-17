@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a possession condition to another place in the order, which runs from best to worst. A position past the end puts it last. The change is written to the account log.')]
+#[Description('Move a possession condition to another place in the order, which runs from best to worst. A position past the end puts it last.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

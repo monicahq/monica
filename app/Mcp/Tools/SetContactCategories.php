@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Set the categories of up to 500 contacts of one vault at once. Each contact ends with exactly the categories listed for it, and an empty list removes them all. A contact whose template has no category field, or whose category is required when it is removed, is left as it was and listed with the reason. The categories are the ids list-contact-categories gives. Each change is written to the account log.')]
+#[Description('Set the categories of up to 500 contacts of one vault at once. Each contact ends with exactly the categories listed for it, and an empty list removes them all. A contact whose template has no category field, or whose category is required when it is removed, is left as it was and listed with the reason. The categories are the ids list-contact-categories gives.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

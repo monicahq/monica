@@ -23,7 +23,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change the preferences of the account holder, with the rules of the Preferences screen: the language, the time, date and number formats, whether links carry names, and whether a contact without a photo is drawn with their Gravatar. A date or number format sent as null follows the language again. The change is written to the account log.')]
+#[Description('Change the preferences of the account holder, with the rules of the Preferences screen: the language, the time, date and number formats, whether links carry names, and whether a contact without a photo is drawn with their Gravatar. A date or number format sent as null follows the language again.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

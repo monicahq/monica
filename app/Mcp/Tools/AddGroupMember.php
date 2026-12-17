@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Put a contact of the vault in a group, optionally with a role and the dates they joined and left. Somebody already in the group today cannot be added twice. The change is written to the account log.')]
+#[Description('Put a contact of the vault in a group, optionally with a role and the dates they joined and left. Somebody already in the group today cannot be added twice.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

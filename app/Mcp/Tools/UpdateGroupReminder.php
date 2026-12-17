@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change what a reminder about a group says and when it comes back. Dates after today that nobody answered are replaced. Answers already given never change. The change is written to the account log.')]
+#[Description('Change what a reminder about a group says and when it comes back. Dates after today that nobody answered are replaced. Answers already given never change.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld]

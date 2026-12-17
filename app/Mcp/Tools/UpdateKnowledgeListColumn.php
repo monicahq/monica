@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a column of a list of a vault\'s Knowledge, move it among the columns, or both. Answers with the whole list. The change is written to the account log.')]
+#[Description('Rename a column of a list of a vault\'s Knowledge, move it among the columns, or both. Answers with the whole list.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

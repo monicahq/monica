@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a field of a section in a draft of a template. The field may come back with a new id: use the returned one afterwards. The change is written to the account log.')]
+#[Description('Change a field of a section in a draft of a template. The field may come back with a new id: use the returned one afterwards.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

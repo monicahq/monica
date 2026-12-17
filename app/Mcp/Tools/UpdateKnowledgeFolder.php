@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a folder of a vault\'s Knowledge, move it in the order of the folders, or both. The change is written to the account log.')]
+#[Description('Rename a folder of a vault\'s Knowledge, move it in the order of the folders, or both.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Choose the columns the people screen of a vault shows beside the name, in one call. This changes what the screen shows and nothing written on any contact. The change is written to the account log.')]
+#[Description('Choose the columns the people screen of a vault shows beside the name, in one call. This changes what the screen shows and nothing written on any contact.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

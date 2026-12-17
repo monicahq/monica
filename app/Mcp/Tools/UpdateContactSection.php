@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Write the values of one section of a contact, such as an address or a phone number, and the reminders its dates carry. The change is written to the account log.')]
+#[Description('Write the values of one section of a contact, such as an address or a phone number, and the reminders its dates carry.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

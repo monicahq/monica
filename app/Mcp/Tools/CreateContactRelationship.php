@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a partner, a family member or any other relative to a contact, with or without a record of their own, by linking them with a relationship type. The other person is an existing contact, a new person named here, or somebody whose name is unknown. One relationship holds both sides, so there is no reverse to add. A first name always creates a new person, even when somebody of that name exists. To link somebody who already exists, such as a child already added to the other parent, pass their id as other_contact: the answer of this tool gives it as contact_a or contact_b, and list-contacts finds people without a record of their own with the filter names-only. The change is written to the account log.')]
+#[Description('Add a partner, a family member or any other relative to a contact, with or without a record of their own, by linking them with a relationship type. The other person is an existing contact, a new person named here, or somebody whose name is unknown. One relationship holds both sides, so there is no reverse to add. A first name always creates a new person, even when somebody of that name exists. To link somebody who already exists, such as a child already added to the other parent, pass their id as other_contact: the answer of this tool gives it as contact_a or contact_b, and list-contacts finds people without a record of their own with the filter names-only.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

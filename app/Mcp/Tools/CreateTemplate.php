@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a template for contacts, for a kind of entity or for life events. It starts with a first draft. The change is written to the account log.')]
+#[Description('Create a template for contacts, for a kind of entity or for life events. It starts with a first draft.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

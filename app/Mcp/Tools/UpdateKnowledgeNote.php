@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a note of a vault\'s Knowledge: its title, its text, or the folder it sits in. The text replaces the whole text, so read the note with get-knowledge-note first and send it back changed. The change is written to the account log.')]
+#[Description('Change a note of a vault\'s Knowledge: its title, its text, or the folder it sits in. The text replaces the whole text, so read the note with get-knowledge-note first and send it back changed.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

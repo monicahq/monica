@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a named group of fields to a possession type, such as Purchase or Technical details, placed after the other groups. The change is written to the account log.')]
+#[Description('Add a named group of fields to a possession type, such as Purchase or Technical details, placed after the other groups.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

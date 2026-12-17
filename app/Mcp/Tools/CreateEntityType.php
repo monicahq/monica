@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a kind of record the account keeps besides contacts, such as Animal or Wine bottle. The change is written to the account log.')]
+#[Description('Create a kind of record the account keeps besides contacts, such as Animal or Wine bottle.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

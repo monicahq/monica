@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Write a note about a group as a whole, such as where they usually meet or who has the spare key. It stays on the group and never reaches the page of a member. The change is written to the account log.')]
+#[Description('Write a note about a group as a whole, such as where they usually meet or who has the spare key. It stays on the group and never reaches the page of a member.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

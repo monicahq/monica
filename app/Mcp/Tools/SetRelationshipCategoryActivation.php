@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Offer a category of relationship types when contacts are linked, or stop offering it. Relationships already written stay. The change is written to the account log.')]
+#[Description('Offer a category of relationship types when contacts are linked, or stop offering it. Relationships already written stay.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

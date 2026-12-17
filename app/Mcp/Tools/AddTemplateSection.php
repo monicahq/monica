@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a section to a draft of a template: give name to create a new section, or section_id to place one the account already has. The change is written to the account log.')]
+#[Description('Add a section to a draft of a template: give name to create a new section, or section_id to place one the account already has.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Cancel the snooze of a contact, so the suggestion to reconnect shows again as soon as it is due. The change is written to the account log.')]
+#[Description('Cancel the snooze of a contact, so the suggestion to reconnect shows again as soon as it is due.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a folder to the Knowledge of a vault, after the folders already there. Folders are not nested. The change is written to the account log.')]
+#[Description('Add a folder to the Knowledge of a vault, after the folders already there. Folders are not nested.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

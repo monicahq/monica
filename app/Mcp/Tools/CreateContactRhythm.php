@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Start keeping in touch with a contact at a rhythm, such as every three months. The next suggested day counts from Last in touch, which only life events the user was part of move, or from today until there is one. Refused for the contact that represents the user, an archived or a partial contact, and when a rhythm is already set. The change is written to the account log.')]
+#[Description('Start keeping in touch with a contact at a rhythm, such as every three months. The next suggested day counts from Last in touch, which only life events the user was part of move, or from today until there is one. Refused for the contact that represents the user, an archived or a partial contact, and when a rhythm is already set.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

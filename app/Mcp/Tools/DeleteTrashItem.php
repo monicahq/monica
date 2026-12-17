@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete one item of the trash of a vault for good, with everything deleted at the same time as it. This cannot be undone. The change is written to the account log.')]
+#[Description('Delete one item of the trash of a vault for good, with everything deleted at the same time as it. This cannot be undone.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Hide the suggestion to reconnect with a contact until a day, such as next Monday. Nothing else changes: not Last in touch, not the rhythm, not the suggested day. The suggestion comes back on that day if nothing was recorded meanwhile. The change is written to the account log.')]
+#[Description('Hide the suggestion to reconnect with a contact until a day, such as next Monday. Nothing else changes: not Last in touch, not the rhythm, not the suggested day. The suggestion comes back on that day if nothing was recorded meanwhile.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

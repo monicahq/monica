@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a vault, change what it is for or its colour, make it the default vault, choose what a new contact in it starts from, or choose which of People, Things and Knowledge its screens show. Hiding a section deletes nothing and changes no other tool. The change is written to the account log.')]
+#[Description('Rename a vault, change what it is for or its colour, make it the default vault, choose what a new contact in it starts from, or choose which of People, Things and Knowledge its screens show. Hiding a section deletes nothing and changes no other tool.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

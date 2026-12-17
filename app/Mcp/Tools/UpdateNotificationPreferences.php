@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change how the account is notified. keep_in_touch_digest sets the Keep in touch email: off, daily, or weekly on Mondays, sent at the hour of the daily summary and only when somebody needs attention. The change is written to the account log.')]
+#[Description('Change how the account is notified. keep_in_touch_digest sets the Keep in touch email: off, daily, or weekly on Mondays, sent at the hour of the daily summary and only when somebody needs attention.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

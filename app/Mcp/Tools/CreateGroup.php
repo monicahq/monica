@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a group of contacts in a vault, such as a household, a couple or a team. It starts with nobody in it. The change is written to the account log.')]
+#[Description('Create a group of contacts in a vault, such as a household, a couple or a team. It starts with nobody in it.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a column to a list of a vault\'s Knowledge, after its other columns. Every column holds text. Answers with the whole list. The change is written to the account log.')]
+#[Description('Add a column to a list of a vault\'s Knowledge, after its other columns. Every column holds text. Answers with the whole list.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

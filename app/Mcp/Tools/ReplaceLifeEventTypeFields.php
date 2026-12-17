@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Replace the groups of fields, the fields nobody grouped, or both, that a kind of life event asks for. Each of groups and fields that is sent replaces what was there, and each that is left out keeps what it holds. A field sent with its key keeps its identity, and a field missing from a list that is sent is no longer asked for. Life events already recorded keep what they were written with. The change is written to the account log.')]
+#[Description('Replace the groups of fields, the fields nobody grouped, or both, that a kind of life event asks for. Each of groups and fields that is sent replaces what was there, and each that is left out keeps what it holds. A field sent with its key keeps its identity, and a field missing from a list that is sent is no longer asked for. Life events already recorded keep what they were written with.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

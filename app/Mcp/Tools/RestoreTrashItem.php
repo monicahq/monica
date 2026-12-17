@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Bring one item back from the trash of a vault, with everything deleted at the same time as it. An item deleted with a person or a group still in the trash cannot come back before them. The change is written to the account log.')]
+#[Description('Bring one item back from the trash of a vault, with everything deleted at the same time as it. An item deleted with a person or a group still in the trash cannot come back before them.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

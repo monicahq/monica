@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a transaction of a possession. Every figure is zero or more and needs the currency it is in. The change is written to the account log.')]
+#[Description('Change a transaction of a possession. Every figure is zero or more and needs the currency it is in.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

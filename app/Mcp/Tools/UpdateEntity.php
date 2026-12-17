@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Correct a record of an entity type, such as an animal: its name, the values of its template and the reminders its dates carry. The record stays on the template version it uses. The change is written to the account log.')]
+#[Description('Correct a record of an entity type, such as an animal: its name, the values of its template and the reminders its dates carry. The record stays on the template version it uses.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

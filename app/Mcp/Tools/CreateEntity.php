@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Write down a new record of an entity type in a vault, such as an animal, with the reminders its dates carry, on the template the vault uses for that type unless another template of the type is named. The change is written to the account log.')]
+#[Description('Write down a new record of an entity type in a vault, such as an animal, with the reminders its dates carry, on the template the vault uses for that type unless another template of the type is named.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

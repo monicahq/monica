@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete an item of a list of a vault\'s Knowledge for good, with everything written in it. No tool brings it back. The change is written to the account log.')]
+#[Description('Delete an item of a list of a vault\'s Knowledge for good, with everything written in it. No tool brings it back.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

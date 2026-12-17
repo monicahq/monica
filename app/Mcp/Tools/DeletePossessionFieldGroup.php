@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Remove a group from a possession type. Its fields are kept and become standalone fields of the type, after the ones already there. The change is written to the account log.')]
+#[Description('Remove a group from a possession type. Its fields are kept and become standalone fields of the type, after the ones already there.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

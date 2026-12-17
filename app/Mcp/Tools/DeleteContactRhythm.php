@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Stop keeping in touch with a contact: the rhythm and any snooze are removed. Last in touch and life events stay as they are. The change is written to the account log.')]
+#[Description('Stop keeping in touch with a contact: the rhythm and any snooze are removed. Last in touch and life events stay as they are.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

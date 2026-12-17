@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a record of an entity type, such as an animal. It goes to the trash of the vault, where restore-trash-item can bring it back for 30 days. The change is written to the account log.')]
+#[Description('Delete a record of an entity type, such as an animal. It goes to the trash of the vault, where restore-trash-item can bring it back for 30 days.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

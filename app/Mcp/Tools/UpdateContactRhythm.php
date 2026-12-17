@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change how often to keep in touch with a contact. The day the rhythm started and any snooze stay as they are. Answers not found when no rhythm is set. The change is written to the account log.')]
+#[Description('Change how often to keep in touch with a contact. The day the rhythm started and any snooze stay as they are. Answers not found when no rhythm is set.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

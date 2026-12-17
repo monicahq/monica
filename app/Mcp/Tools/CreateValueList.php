@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a value list: a named set of choices a template field can offer, such as the suppliers of a business. It starts empty. The change is written to the account log.')]
+#[Description('Create a value list: a named set of choices a template field can offer, such as the suppliers of a business. It starts empty.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

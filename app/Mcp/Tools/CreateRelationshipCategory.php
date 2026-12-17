@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a category to file kinds of relationship under, such as Sports. It is added at the end of the list. The change is written to the account log.')]
+#[Description('Create a category to file kinds of relationship under, such as Sports. It is added at the end of the list.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a smart list: a saved set of conditions that gathers the contacts of a vault who meet them, and keeps itself up to date. Read list-smart-list-criteria first. The change is written to the account log.')]
+#[Description('Create a smart list: a saved set of conditions that gathers the contacts of a vault who meet them, and keeps itself up to date. Read list-smart-list-criteria first.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
