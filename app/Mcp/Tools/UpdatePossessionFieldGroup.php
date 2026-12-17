@@ -48,7 +48,7 @@ class UpdatePossessionFieldGroup extends Tool
         return [
             'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
             'group' => $schema->string()->description('The id from get-possession-type.')->required(),
-            'name' => $schema->string()->description('The new name.'),
+            'name' => $schema->string()->description('New name.'),
         ];
     }
 }

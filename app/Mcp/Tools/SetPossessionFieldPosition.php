@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a field to another place among the fields of its group, or among the standalone fields of its possession type.')]
+#[Description('Move a field among the fields of its group, or among the standalone fields of its type.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,7 +48,7 @@ class SetPossessionFieldPosition extends Tool
         return [
             'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
             'field' => $schema->string()->description('The id from get-possession-type.')->required(),
-            'position' => $schema->integer()->description('Where it goes among the fields beside it, counting from 1.')->required(),
+            'position' => $schema->integer()->description('From 1.')->required(),
         ];
     }
 }

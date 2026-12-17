@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a possession condition to another place in the order, which runs from best to worst. A position past the end puts it last.')]
+#[Description('Move a possession condition in the order, best to worst. A position past the end puts it last.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class SetPossessionConditionPosition extends Tool
     {
         return [
             'possession_condition' => $schema->string()->description('The id from list-possession-conditions.')->required(),
-            'position' => $schema->integer()->description('Where it goes in the order, counting from 1.')->required(),
+            'position' => $schema->integer()->description('From 1.')->required(),
         ];
     }
 }

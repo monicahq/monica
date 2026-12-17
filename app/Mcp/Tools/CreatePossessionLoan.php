@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Record a possession lent to a contact of its vault, or borrowed from one, without any change of owner. Give an existing contact in contact_id, or a new contact to write down with the loan in new_contact. Only one loan of a possession can be active at a time. A loan in the provenance also records a change of custody when it starts and when it ends.')]
+#[Description('Record a possession lent to or borrowed from a contact of its vault. Give contact_id or new_contact. Only one loan can be active at a time.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -50,22 +50,22 @@ class CreatePossessionLoan extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'direction' => $schema->string()->enum(array_column(PossessionLoanDirectionEnum::cases(), 'value'))->description('lent when it leaves your hands, borrowed when it comes into them.')->required(),
-            'status' => $schema->string()->enum(array_column(PossessionLoanStatusEnum::cases(), 'value'))->description('planned, active or returned.')->required(),
+            'direction' => $schema->string()->enum(array_column(PossessionLoanDirectionEnum::cases(), 'value'))->description('Lent out or borrowed in.')->required(),
+            'status' => $schema->string()->enum(array_column(PossessionLoanStatusEnum::cases(), 'value'))->description('Loan status.')->required(),
             'contact_id' => $schema->string()->description('The id from list-contacts.'),
             'new_contact' => $schema->object([
-                'first_name' => $schema->string()->description('The first name of the new contact.')->required(),
-                'last_name' => $schema->string()->description('The last name of the new contact.'),
-            ])->description('A new contact to write down with the loan, when no contact_id is given.'),
-            'started_on' => $schema->string()->description('The day the loan started, as YYYY-MM-DD.')->required(),
-            'due_on' => $schema->string()->description('The day it is due back, as YYYY-MM-DD.'),
-            'returned_on' => $schema->string()->description('The day it came back, as YYYY-MM-DD. Required for a returned loan.'),
-            'condition_out_id' => $schema->string()->description('The id of the condition it left in, from list-possession-conditions.'),
-            'condition_back_id' => $schema->string()->description('The id of the condition it came back in, from list-possession-conditions.'),
-            'deposit_amount' => $schema->number()->description('A deposit left against the loan, 0 or more.'),
-            'deposit_currency' => $schema->string()->description('The currency of the deposit: a code from list-currencies, one of the account\'s currencies.'),
+                'first_name' => $schema->string()->description('First name.')->required(),
+                'last_name' => $schema->string()->description('Last name.'),
+            ])->description('Contact to create, instead of contact_id.'),
+            'started_on' => $schema->string()->description('YYYY-MM-DD.')->required(),
+            'due_on' => $schema->string()->description('Due back, YYYY-MM-DD.'),
+            'returned_on' => $schema->string()->description('YYYY-MM-DD. Required when returned.'),
+            'condition_out_id' => $schema->string()->description('The id from list-possession-conditions.'),
+            'condition_back_id' => $schema->string()->description('The id from list-possession-conditions.'),
+            'deposit_amount' => $schema->number()->description('0 or more.'),
+            'deposit_currency' => $schema->string()->description('Account currency from list-currencies.'),
             'purpose' => $schema->string()->description('Why it was lent or borrowed.'),
-            'is_in_provenance' => $schema->boolean()->description('Whether the loan records changes of custody in the provenance.'),
+            'is_in_provenance' => $schema->boolean()->description('True to record custody changes in the provenance.'),
         ];
     }
 }

@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the timeline of a possession, the newest first and undated last: one entry per transaction, insurance record, valuation, provenance event, maintenance record and location stay, and two for a loan that came back, each with its section, its date and the record it is read from. A section narrows it to that section.')]
+#[Description('List the timeline of a possession, newest first, undated last, across its transactions, insurance, valuations, provenance, maintenance, stays and loans.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -49,7 +49,7 @@ class ListPossessionTimeline extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'section' => $schema->string()->enum(PossessionTimelineSectionEnum::values())->description('Show only the entries of this section.'),
+            'section' => $schema->string()->enum(PossessionTimelineSectionEnum::values())->description('Only this section.'),
         ];
     }
 }

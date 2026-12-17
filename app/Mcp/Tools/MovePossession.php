@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a possession to another location of the account on a given day. The stay where it is now closes that day, and a new stay at the new location opens the same day. Refused for the location it is already in, and for a day before its current stay began.')]
+#[Description('Move a possession to another location on a day: its current stay closes and a new one opens that day. Refused for its current location and for a day before its current stay began.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,10 +48,10 @@ class MovePossession extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'location_id' => $schema->string()->description('The id of the location it moves to, from list-locations.')->required(),
-            'moved_on' => $schema->string()->description('The day it moved, as YYYY-MM-DD.')->required(),
-            'reason' => $schema->string()->description('Why it moved, up to 255 characters.'),
-            'note' => $schema->string()->description('Anything worth knowing about the new stay, up to 5,000 characters.'),
+            'location_id' => $schema->string()->description('The id from list-locations.')->required(),
+            'moved_on' => $schema->string()->description('YYYY-MM-DD.')->required(),
+            'reason' => $schema->string()->description('Up to 255 characters.'),
+            'note' => $schema->string()->description('Up to 5,000 characters.'),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one valuation of a possession: the type, the date, the amount in its currency, the confidence, the valuer, the method, the reference, the source link, the note, its documents and whether it gives the current value.')]
+#[Description('Read one valuation of a possession.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

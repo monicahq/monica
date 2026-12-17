@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a field of a possession type, change its kind, or set its choices. A field that stops being a choice field loses its choices. A choice you remove is also removed from every possession that held it, and cannot be recovered.')]
+#[Description('Rename a field of a possession type, change its kind or set its choices. A field that stops being a choice field loses its choices. A removed choice is also removed from every possession holding it, for good.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -49,9 +49,9 @@ class UpdatePossessionField extends Tool
         return [
             'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
             'field' => $schema->string()->description('The id from get-possession-type.')->required(),
-            'name' => $schema->string()->description('The new name.'),
-            'kind' => $schema->string()->enum(array_column(PossessionFieldKindEnum::cases(), 'value'))->description('What the field holds.'),
-            'options' => $schema->array()->items($schema->string())->nullable()->description('The choices of a choice field, in order, replacing the ones it has.'),
+            'name' => $schema->string()->description('New name.'),
+            'kind' => $schema->string()->enum(array_column(PossessionFieldKindEnum::cases(), 'value'))->description('Field kind.'),
+            'options' => $schema->array()->items($schema->string())->nullable()->description('Choices of a choice field, in order, replacing the current ones.'),
         ];
     }
 }

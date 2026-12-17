@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Write the values a possession holds for fields of its type, keyed by the id of the field as get-possession-type gives it. Only the fields named change. Null or an empty string removes a value. Text holds up to 2,000 characters, a number is a number, a date is written YYYY-MM-DD, yes or no is true or false, a choice is one of the field’s own choices, a rating is 1 to 5. Nothing is written unless every value fits.')]
+#[Description('Write field values of a possession. Only the fields named change; null or an empty string removes a value. Text up to 2,000 characters, date YYYY-MM-DD, yes or no as true or false, choice one of the field’s choices, rating 1 to 5. Nothing is written unless every value fits.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,7 +48,7 @@ class SetPossessionValues extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'values' => $schema->object()->description('The values to write, keyed by the id of the field.')->required(),
+            'values' => $schema->object()->description('Keyed by field id from get-possession-type.')->required(),
         ];
     }
 }

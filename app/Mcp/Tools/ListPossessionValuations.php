@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the valuations of a possession, the latest by date first: the type, the date, the amount in its currency, the valuer, the confidence and which valuation gives the current value.')]
+#[Description('List the valuations of a possession, latest date first, with which one gives the current value.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

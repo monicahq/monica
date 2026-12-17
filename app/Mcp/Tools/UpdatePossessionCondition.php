@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a possession condition, give it another vault colour, or set, change or remove its icon. It keeps its place in the order.')]
+#[Description('Rename a possession condition or change its colour or icon. It keeps its place.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -47,9 +47,9 @@ class UpdatePossessionCondition extends Tool
     {
         return [
             'possession_condition' => $schema->string()->description('The id from list-possession-conditions.')->required(),
-            'name' => $schema->string()->description('The new name, up to 50 characters.'),
-            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('One of the vault colours, as a hexadecimal value.'),
-            'icon' => $schema->string()->enum(Section::ICONS)->nullable()->description('One of the glyphs of the catalogue.'),
+            'name' => $schema->string()->description('New name, up to 50 characters.'),
+            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour, hex.'),
+            'icon' => $schema->string()->enum(Section::ICONS)->nullable()->description('Icon.'),
         ];
     }
 }

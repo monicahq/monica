@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a possession condition to the account: a state its possessions can be in, such as “mint” or “needs repair”. It goes last in the order, and its name is unique in the account ignoring case.')]
+#[Description('Add a possession condition, such as “mint” or “needs repair”, placed last. Its name is unique in the account, ignoring case.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -40,9 +40,9 @@ class CreatePossessionCondition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name' => $schema->string()->description('What the condition reads, up to 50 characters.')->required(),
-            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('One of the vault colours, as a hexadecimal value. Blue when left out.'),
-            'icon' => $schema->string()->enum(Section::ICONS)->description('One of the glyphs of the catalogue. None when left out.'),
+            'name' => $schema->string()->description('Up to 50 characters.')->required(),
+            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour, hex. Blue by default.'),
+            'icon' => $schema->string()->enum(Section::ICONS)->description('Icon. None by default.'),
         ];
     }
 }

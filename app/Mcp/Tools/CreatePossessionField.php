@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a field to a possession type, in one of its groups or standing alone, placed last. A choice field takes its choices in order.')]
+#[Description('Add a field to a possession type, in a group or standalone, placed last.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,10 +46,10 @@ class CreatePossessionField extends Tool
     {
         return [
             'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
-            'group_id' => $schema->string()->description('The id of the group the field goes in, from get-possession-type. Left out, the field stands alone.'),
-            'name' => $schema->string()->description('What the field is called, such as Serial number.')->required(),
-            'kind' => $schema->string()->enum(array_column(PossessionFieldKindEnum::cases(), 'value'))->description('What the field holds.')->required(),
-            'options' => $schema->array()->items($schema->string())->description('The choices of a choice field, in order. Ignored for every other kind.'),
+            'group_id' => $schema->string()->description('The id from get-possession-type. Left out, the field stands alone.'),
+            'name' => $schema->string()->description('Field name, such as Serial number.')->required(),
+            'kind' => $schema->string()->enum(array_column(PossessionFieldKindEnum::cases(), 'value'))->description('Field kind.')->required(),
+            'options' => $schema->array()->items($schema->string())->description('Choices of a choice field, in order.'),
         ];
     }
 }

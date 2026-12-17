@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the possessions of one vault, a page at a time, by name. The list can be narrowed by type, status, location or whether they are featured. Each possession carries its type, its location, the values of its fields and its current value. In compact form it carries only its name, status, type, location and current value.')]
+#[Description('List the possessions of a vault, a page at a time, with their type, location, field values and current value.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,14 +46,14 @@ class ListPossessions extends Tool
     {
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'type' => $schema->string()->description('Only possessions of this possession type, by the id list-possession-types gives.'),
-            'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value'))->description('Only possessions with this status.'),
-            'featured' => $schema->boolean()->description('True for only the featured possessions, false for only the others.'),
-            'location' => $schema->string()->description('Only possessions at this location or at a location inside it, by the id list-locations gives.'),
-            'sort' => $schema->string()->enum(['name', 'position'])->description('name, the default, sorts by name. position puts the featured possessions first, in their order.'),
-            'compact' => $schema->boolean()->description('When true, each possession carries only its name, status, type, location and current value. Use it to go through everything quickly, then get-possession for the full record.'),
-            'page' => $schema->integer()->description('The page to read, from 1.'),
-            'per_page' => $schema->integer()->description('How many possessions on a page.'),
+            'type' => $schema->string()->description('The id from list-possession-types.'),
+            'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value'))->description('Only this status.'),
+            'featured' => $schema->boolean()->description('True for featured only, false for the rest.'),
+            'location' => $schema->string()->description('The id from list-locations; includes places inside it.'),
+            'sort' => $schema->string()->enum(['name', 'position'])->description('position puts featured first, in order.'),
+            'compact' => $schema->boolean()->description('True for name, status, type, location and current value only.'),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description('Per page.'),
         ];
     }
 }

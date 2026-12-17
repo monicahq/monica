@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a named group of fields to a possession type, such as Purchase or Technical details, placed after the other groups.')]
+#[Description('Add a named group of fields to a possession type, placed last.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class CreatePossessionFieldGroup extends Tool
     {
         return [
             'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
-            'name' => $schema->string()->description('What the group is called.')->required(),
+            'name' => $schema->string()->description('Group name.')->required(),
         ];
     }
 }
