@@ -100,7 +100,7 @@ class ReactivateReminders
 
         $reason = match (true) {
             $rule->source === ReminderSourceEnum::FieldValue && $rule->fieldValue?->is_detached === true => ReminderInactiveReasonEnum::FieldRemoved,
-            $rule->source === ReminderSourceEnum::FieldValue && $rule->fieldValue?->value_date === null => ReminderInactiveReasonEnum::ValueCleared,
+            $rule->source === ReminderSourceEnum::FieldValue && $rule->fieldValue?->holdsADate() !== true => ReminderInactiveReasonEnum::ValueCleared,
             $contact instanceof Contact && $contact->is_archived => ReminderInactiveReasonEnum::RecordArchived,
             default => null,
         };

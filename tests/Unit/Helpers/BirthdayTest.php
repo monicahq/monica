@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Helpers;
 
+use App\Enums\CalendarSystemEnum;
 use App\Helpers\Birthday;
+use App\Helpers\IslamicCivilCalendar;
 use App\Models\FieldValue;
 use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\Test;
@@ -77,6 +79,31 @@ class BirthdayTest extends TestCase
         $this->assertNull($birthday->next());
         $this->assertNull($birthday->daysUntilNext());
         $this->assertFalse($birthday->isUpcoming());
+    }
+
+    #[Test]
+    public function it_counts_a_birthday_in_another_calendar_in_its_own_years_and_the_age_in_gregorian_ones(): void
+    {
+        $value = new FieldValue;
+        $value->forceFill([
+            'value_date' => new IslamicCivilCalendar()->toGregorian(1414, 9, false, 1)?->toDateString(),
+            'calendar_system' => CalendarSystemEnum::IslamicCivil,
+            'calendar_year' => 1414,
+            'calendar_month' => 9,
+            'calendar_day' => 1,
+        ]);
+        $birthday = new Birthday(value: $value, today: CarbonImmutable::now()->startOfDay());
+
+        $this->assertSame(new IslamicCivilCalendar()->toGregorian(1448, 9, false, 1)?->toDateString(), $birthday->next()?->toDateString());
+        $this->assertSame(34, $birthday->yearsTurnedOnNext());
+        $this->assertSame(32, $birthday->age());
+    }
+
+    #[Test]
+    public function it_counts_a_gregorian_birthday_in_gregorian_years(): void
+    {
+        $this->assertSame(49, $this->birthday('1978-03-10')->yearsTurnedOnNext());
+        $this->assertNull($this->birthday('1978-03-10', yearIsUnknown: true)->yearsTurnedOnNext());
     }
 
     private function birthday(string $date, bool $yearIsUnknown = false, bool $monthIsUnknown = false): Birthday

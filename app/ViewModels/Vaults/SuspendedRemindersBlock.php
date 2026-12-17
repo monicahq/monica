@@ -68,6 +68,7 @@ class SuspendedRemindersBlock
             ReminderInactiveReasonEnum::RecordArchived => __('Stopped while the record is archived.'),
             ReminderInactiveReasonEnum::RecordDeleted => __('Stopped because the record was deleted.'),
             ReminderInactiveReasonEnum::FieldRemoved => __('Stopped because the field it reads has left the template.'),
+            ReminderInactiveReasonEnum::CalendarNotSupported => __('Stopped because its date is now in a calendar that only comes back once a year.'),
             null => __('Stopped.'),
         };
     }

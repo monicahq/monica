@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Views\Components;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\CountryEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\ValueListEnum;
@@ -483,6 +484,24 @@ class FieldInputTest extends TestCase
             'label' => 'Mobile number',
             'value_list_id' => $list->id,
         ]);
+    }
+
+    #[Test]
+    public function a_date_in_another_calendar_closes_every_group_it_opens(): void
+    {
+        $field = Field::factory()->create(['type' => FieldTypeEnum::RecurringDate, 'label' => 'Birthday']);
+        $value = FieldValue::factory()->make([
+            'field_id' => $field->id,
+            'calendar_system' => CalendarSystemEnum::Hebrew,
+            'calendar_year' => 5735,
+            'calendar_month' => 13,
+            'calendar_day' => 24,
+        ]);
+
+        $html = (string) $this->render($field, $value);
+
+        $this->assertSame(substr_count($html, '<fieldset'), substr_count($html, '</fieldset>'));
+        $this->assertStringNotContainsString('</fieldset ', $html);
     }
 
     private function render(Field $field, ?FieldValue $value = null): TestView

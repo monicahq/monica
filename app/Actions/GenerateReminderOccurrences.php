@@ -51,7 +51,7 @@ class GenerateReminderOccurrences
 
         return $this->reminder->source === ReminderSourceEnum::Manual
             ? $this->reminder->starts_on !== null
-            : $this->reminder->fieldValue?->value_date !== null;
+            : $this->reminder->fieldValue?->holdsADate() === true;
     }
 
     private function generate(): void

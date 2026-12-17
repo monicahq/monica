@@ -17,6 +17,7 @@ use App\Actions\MoveRecordToStructureVersion;
 use App\Actions\SetFieldValue;
 use App\Actions\UpdateContactAvatar;
 use App\Enums\AddressLabelEnum;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\ContactNameKindEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\NameOrderEnum;
@@ -232,6 +233,75 @@ class ImportVCardTest extends TestCase
 
         $this->assertTrue($value->year_is_unknown);
         $this->assertEquals('01-20', $value->value_date->format('m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_the_calendar_of_a_date_when_a_device_changes_something_else(): void
+    {
+        [$version, $contact] = $this->oscarBornInTheHebrewCalendar();
+        $card = new VCardMerger()->merge($contact->refresh());
+
+        $this->assertStringContainsString('X-MONICA-CALENDAR-DATE;X-MONICA-FIELD=birthday:hebrew,5744,4,0,10', $card);
+        $this->assertMatchesRegularExpression('/BDAY[^:]*:1983-?12-?16/', $card);
+
+        new ImportVCard(user: $this->user, vault: $this->vault, card: str_replace('END:VCARD', "NICKNAME:Accountant\r\nEND:VCARD", $card), contact: $contact)->execute();
+
+        $value = $this->valueOf($contact, $version, 0);
+        $this->assertSame(CalendarSystemEnum::Hebrew, $value->calendar_system);
+        $this->assertSame([5744, 4, 10], [$value->calendar_year, $value->calendar_month, $value->calendar_day]);
+    }
+
+    #[Test]
+    public function it_converts_a_birthday_a_device_changed_into_the_calendar_it_was_written_in(): void
+    {
+        [$version, $contact] = $this->oscarBornInTheHebrewCalendar();
+        $card = (string) preg_replace('/BDAY[^\r]*\r\n/', "BDAY:19831217\r\n", new VCardMerger()->merge($contact->refresh()));
+
+        new ImportVCard(user: $this->user, vault: $this->vault, card: $card, contact: $contact)->execute();
+
+        $value = $this->valueOf($contact, $version, 0);
+        $this->assertSame(CalendarSystemEnum::Hebrew, $value->calendar_system);
+        $this->assertSame([5744, 4, 11], [$value->calendar_year, $value->calendar_month, $value->calendar_day]);
+        $this->assertSame('1983-12-17', $value->value_date->toDateString());
+    }
+
+    #[Test]
+    public function it_restores_a_lunar_date_without_a_year_a_card_carries_only_in_monica_s_own_property(): void
+    {
+        $version = Structure::asTheDefaultOf($this->user, $this->vault, [
+            ['type' => FieldTypeEnum::RecurringDate, 'key' => 'birthday', 'label' => 'Birthday'],
+        ]);
+
+        $contact = $this->importCarrying("X-MONICA-CALENDAR-DATE;X-MONICA-FIELD=birthday:chinese,,1,0,15\r\n");
+
+        $value = $this->valueOf($contact, $version, 0);
+        $this->assertSame(CalendarSystemEnum::Chinese, $value->calendar_system);
+        $this->assertSame([null, 1, 15], [$value->calendar_year, $value->calendar_month, $value->calendar_day]);
+        $this->assertNull($value->value_date);
+    }
+
+    #[Test]
+    public function it_keeps_a_lunar_date_without_a_year_when_a_device_adds_a_birthday_without_a_year(): void
+    {
+        $version = Structure::asTheDefaultOf($this->user, $this->vault, [
+            ['type' => FieldTypeEnum::RecurringDate, 'key' => 'birthday', 'label' => 'Birthday'],
+        ]);
+        $contact = $this->importCarrying('');
+        $this->write($contact, $version, 0, [
+            'value_string' => null,
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]);
+        $card = str_replace('END:VCARD', "BDAY:--0315\r\nEND:VCARD", new VCardMerger()->merge($contact->refresh()));
+
+        new ImportVCard(user: $this->user, vault: $this->vault, card: $card, contact: $contact)->execute();
+
+        $value = $this->valueOf($contact, $version, 0);
+        $this->assertSame(CalendarSystemEnum::Chinese, $value->calendar_system);
+        $this->assertSame([1, 15], [$value->calendar_month, $value->calendar_day]);
     }
 
     #[Test]
@@ -1000,6 +1070,25 @@ class ImportVCardTest extends TestCase
             'field_id' => $field->id,
             'field_key' => $field->key,
         ]);
+    }
+
+    /** @return array{0: StructureVersion, 1: Contact} */
+    private function oscarBornInTheHebrewCalendar(): array
+    {
+        $version = Structure::asTheDefaultOf($this->user, $this->vault, [
+            ['type' => FieldTypeEnum::RecurringDate, 'key' => 'birthday', 'label' => 'Birthday'],
+        ]);
+        $contact = $this->importCarrying('');
+        $this->write($contact, $version, 0, [
+            'value_string' => null,
+            'value_date' => '1983-12-16',
+            'calendar_system' => CalendarSystemEnum::Hebrew,
+            'calendar_year' => 5744,
+            'calendar_month' => 4,
+            'calendar_day' => 10,
+        ]);
+
+        return [$version, $contact];
     }
 
     private function valueOf(Contact $contact, StructureVersion $version, int $index): FieldValue

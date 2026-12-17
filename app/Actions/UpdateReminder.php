@@ -145,6 +145,10 @@ class UpdateReminder
             throw new ReminderIsNotValid(__('This is not a date.'), field: 'starts_on');
         }
 
+        if ($this->reminder->fieldValue?->calendar_system->isGregorian() === false && ! in_array($this->cadence, [ReminderCadenceEnum::Once, ReminderCadenceEnum::Yearly], true)) {
+            throw new ReminderIsNotValid(__('Only once or yearly for a date in this calendar.'), field: 'cadence');
+        }
+
         if ($this->frequencyInterval < 1 || $this->frequencyInterval > Reminder::MAXIMUM_INTERVAL) {
             throw new ReminderIsNotValid(__('A reminder cannot come back that many times over.'), field: 'interval');
         }

@@ -43,7 +43,7 @@ $lifeEvent = [
         ],
         'entity_participants' => [],
         'fields' => [
-            ['field_id' => '412', 'key' => 'agenda', 'label' => 'Agenda', 'type' => 'text', 'row' => null, 'value' => 'Party budget', 'is_hidden' => false, 'file' => null],
+            ['field_id' => '412', 'key' => 'agenda', 'label' => 'Agenda', 'type' => 'text', 'row' => null, 'value' => 'Party budget', 'input' => ['value' => 'Party budget', 'label_id' => null, 'label_wording' => null, 'year_is_unknown' => false, 'month_is_unknown' => false], 'is_hidden' => false, 'file' => null],
         ],
         'created_from' => 'group',
         'deleted_at' => null,
@@ -98,6 +98,7 @@ $lifeEventAttributes = [
     ['name' => 'fields[].type', 'type' => 'string', 'description' => 'The kind of field: text, date, select, address and so on.'],
     ['name' => 'fields[].row', 'type' => 'integer', 'description' => 'For a field inside a repeating group, the id of the repetition it belongs to. Null otherwise.'],
     ['name' => 'fields[].value', 'type' => 'string', 'description' => 'The value, written as the contact page shows it. Null when hidden.'],
+    ['name' => 'fields[].input', 'type' => 'object', 'description' => 'The value as the write endpoints take it back, or null when hidden, when it holds a file or is a repeating field: value, label_id, label_wording, year_is_unknown and month_is_unknown, as Get the pages of a contact describes them. A recurring date adds calendar, calendar_date (its year, month, day and is_leap_month in that calendar, null for a Gregorian date) and next_occurrence_on, the next Gregorian day it comes round on as Y-m-d.', 'opaque' => true],
     ['name' => 'fields[].is_hidden', 'type' => 'boolean', 'description' => 'Whether the value was held back because the field is sensitive and the key does not hold the sensitive-fields scope.'],
     ['name' => 'fields[].file', 'type' => 'object', 'description' => 'For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a life event\'s file answers at with a key. Null for any other field, and when hidden.', 'opaque' => true],
     ['name' => 'created_from', 'type' => 'string', 'description' => 'Where it was written from. A life event recorded here says group.'],
@@ -116,6 +117,9 @@ $writeParams = [
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'required' => false, 'description' => 'How long it lasted, from 1 to 525,600 minutes (one year).', 'example' => 90],
     ['name' => 'is_in_person', 'type' => 'boolean', 'required' => false, 'description' => 'Whether they met the participants in person. Left out of a new life event, it takes the suggestion of its type when they were there with somebody else. Left out of a change, it keeps the saved answer. null clears it. true when they were not there with somebody else answers 422, and false then is stored as null.', 'example' => 'true'],
     ['name' => 'fields', 'type' => 'object', 'required' => false, 'description' => 'The values of the custom fields its type asks for, keyed by field id, in the same way as when a life event is recorded. A file field takes a file, sent as multipart form data under fields[id]: a file while file upload is unavailable to your account, too large, of a kind the field does not accept, or one that does not fit in the storage left answers 422 on that field.', 'example' => ['412' => 'Party budget']],
+    ['name' => 'year_is_unknown', 'type' => 'object', 'required' => false, 'description' => 'For a date, true when its year is not known, keyed by field.'],
+    ['name' => 'month_is_unknown', 'type' => 'object', 'required' => false, 'description' => 'For a date, true when its month is not known either, keyed by field.'],
+    ['name' => 'calendars', 'type' => 'object', 'required' => false, 'description' => 'For a recurring date, the calendar it is written in, keyed by field: gregorian, chinese, dangi, hebrew, islamic-civil, islamic-umalqura or persian, as List calendars names them. A date in another calendar is then sent in fields as an object of year (null when unknown), month, day and is_leap_month, such as {"year": 5744, "month": 4, "day": 10, "is_leap_month": false}. Without an entry the date keeps the calendar it holds: the same Gregorian day changes nothing, and another complete day is converted into that calendar. A date its calendar does not hold answers 422 on fields.'],
 ];
 
 return [

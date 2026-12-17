@@ -14,6 +14,7 @@ use App\Actions\DestroyEntity;
 use App\Actions\UpdateEntity;
 use App\Enums\ApiKeyScopeEnum;
 use App\Enums\ReminderCadenceEnum;
+use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\EntityNeedsAName;
 use App\Exceptions\EntityTemplateChanged;
 use App\Exceptions\EntityTemplateNotOffered;
@@ -137,13 +138,14 @@ class EntityController extends Controller
                 labelWordings: $validated['label_wordings'] ?? [],
                 yearIsUnknown: $validated['year_is_unknown'] ?? [],
                 monthIsUnknown: $validated['month_is_unknown'] ?? [],
+                calendars: $validated['calendars'] ?? [],
                 reminders: $this->remindersAsked($validated['reminders'] ?? []),
             )->execute();
         } catch (AuthorizationException|EntityNeedsAName $e) {
             throw ValidationException::withMessages(['name' => $e->getMessage()]);
         } catch (EntityTemplateChanged|EntityTemplateNotOffered $e) {
             throw ValidationException::withMessages(['structure_version_id' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder $e) {
+        } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
 
@@ -197,6 +199,7 @@ class EntityController extends Controller
                 labelWordings: $validated['label_wordings'] ?? [],
                 yearIsUnknown: $validated['year_is_unknown'] ?? [],
                 monthIsUnknown: $validated['month_is_unknown'] ?? [],
+                calendars: $validated['calendars'] ?? [],
                 reminders: $reminders,
                 keptFieldIds: $fields
                     ->reject(fn (Field $field): bool => array_key_exists($field->id, $values))
@@ -212,7 +215,7 @@ class EntityController extends Controller
             )->execute();
         } catch (EntityNeedsAName $e) {
             throw ValidationException::withMessages(['name' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder $e) {
+        } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
 

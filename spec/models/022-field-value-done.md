@@ -39,6 +39,11 @@ related_contact_id          int                             target of a relation
 related_entity_id           int                             target of a relation field pointing at an entity
 year_is_unknown             boolean                         whether the year of a recurring date is not known, so it is never rendered
 month_is_unknown            boolean                         whether the month is not known either, for a date reduced to a year
+calendar_system             string                          the calendar a recurring date is written in, gregorian by default
+calendar_year               int                             the year in that calendar, null when unknown or for a Gregorian date
+calendar_month              int                             the month in that calendar, a leap month carrying the number it doubles
+calendar_day                int                             the day in that calendar
+calendar_is_leap_month      boolean                         whether the month is the leap month of its year
 is_detached                 boolean                         whether the field left the structure, hiding the value without destroying it
 detached_at                 datetime                        when that happened, so the page can explain why the value is set aside
 created_at                  datetime
@@ -58,6 +63,7 @@ updated_at                  datetime
 - Exactly one of the `value_*` columns is populated, decided by the field type. Which one is a property of the type, not a per row choice.
 - `field_key` is copied at write time for the same reason `user_email` is copied on a log: the value has to remain interpretable after the field it came from is gone from the structure.
 - A recurring date with an unknown year is stored with a placeholder year and `year_is_unknown` set (5.5). The year is never rendered and never used to compute an age. A reminder built on it still fires every year (10.2), reading the day and the month alone. Only a `recurring_date` may be missing a part: a complete `date` drives a reminder too, and it is still complete.
+- A recurring date in another calendar than the Gregorian one keeps its own year, month and day as the truth (specs/199-alternative-calendar-systems). `value_date` then holds the Gregorian equivalent only when the date is complete, and stays null otherwise: no placeholder year is ever invented for it. `holdsADate()` is what says a value holds a date, whichever column carries it. Its occurrences follow the customs of its calendar, and the next 400 days of them are projected into [RecurringDateOccurrence](078-recurring-date-occurrence-done.md) so a smart list can filter on them.
 - A value carries at most one live reminder rule ([Reminder](040-reminder-done.md)). Clearing the value destroys this row, and the rule survives it: the rule lets go of the pointer, goes quiet and says the date it read is gone, because a rule cascaded away with the row would be the silent deletion section 3.3 forbids.
 - Removing a field from a new structure version sets `is_detached` and `detached_at` on its values. They stop appearing on the page, they are listed on a dedicated screen with an explanation, and re-adding the field brings them back (3.3).
 - A value pointing at a file increments that file's `reference_count`. Detaching decrements it and starts the grace period ([File](008-file-in-progress.md)).
@@ -95,6 +101,8 @@ updated_at                  datetime
 - **`SetFieldValues` writes nothing itself and logs nothing itself.** Each value goes through `SetFieldValue`, each clearing through `DestroyFieldValue`, each repetition through `CreateFieldValueRow` and `DestroyFieldValueRow`, and each upload through `CreateFile`, which is where the journal entries come from. A line saying a block was saved, above a list repeating what each field now holds, would be the same story told twice.
 - **The placeholder year never reaches a screen, including the date control.** A date input has to be given a year, and handing back the stored placeholder would put 1900 in front of somebody as though they had typed it. The control is filled with the current year instead: the day and the month are what was entered and what comes back, and the save writes the placeholder again while the box stays ticked.
 - **Reading a value is its own class.** `FieldValueFormatter` turns a stored value into what a page shows, because the page and the form that edits it have to agree about what a value says, and because none of it belongs to the value: a choice is read as its item's label, a date in the order the reader reads dates, a number with the separators they use.
+
+- **A date in another calendar is converted, never reinterpreted.** A client that knows nothing of calendars and sends back the Gregorian day it read changes nothing; another complete day is converted into the calendar the value holds; only a calendar named on purpose changes it. This is what keeps a device, an old API client or an export from turning a lunar birthday into a Gregorian one.
 
 ## Open questions
 

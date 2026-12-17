@@ -13,6 +13,7 @@ use App\Actions\CreateEntity;
 use App\Actions\DestroyEntity;
 use App\Actions\UpdateEntity;
 use App\Enums\ReminderCadenceEnum;
+use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\EntityNeedsAName;
 use App\Exceptions\EntityTemplateChanged;
 use App\Exceptions\EntityTemplateNotOffered;
@@ -135,13 +136,14 @@ class EntityController extends Controller
                 labelWordings: $validated['label_wordings'] ?? [],
                 yearIsUnknown: $validated['year_is_unknown'] ?? [],
                 monthIsUnknown: $validated['month_is_unknown'] ?? [],
+                calendars: $validated['calendars'] ?? [],
                 reminders: $validated['reminders'] ?? [],
             )->execute();
         } catch (AuthorizationException) {
             return redirect()->route('entities.index', ['vault' => $vault, 'entityType' => $entityType]);
         } catch (EntityNeedsAName|EntityTemplateChanged|EntityTemplateNotOffered $e) {
             return back()->withInput()->withErrors(['name' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder $e) {
+        } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder $e) {
             return back()->withInput()->withErrors(['fields' => $e->getMessage()]);
         }
 
@@ -233,6 +235,7 @@ class EntityController extends Controller
                 labelWordings: $validated['label_wordings'] ?? [],
                 yearIsUnknown: $validated['year_is_unknown'] ?? [],
                 monthIsUnknown: $validated['month_is_unknown'] ?? [],
+                calendars: $validated['calendars'] ?? [],
                 reminders: $validated['reminders'] ?? [],
                 keptFieldIds: array_values(array_filter(
                     $heldFileFieldIds,
@@ -241,7 +244,7 @@ class EntityController extends Controller
             )->execute();
         } catch (EntityNeedsAName $e) {
             return back()->withInput()->withErrors(['name' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder $e) {
+        } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder $e) {
             return back()->withInput()->withErrors(['fields' => $e->getMessage()]);
         }
 

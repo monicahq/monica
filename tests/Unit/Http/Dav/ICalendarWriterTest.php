@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Http\Dav;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Http\Dav\ICalendarWriter;
 use App\Models\Contact;
@@ -32,7 +33,7 @@ class ICalendarWriterTest extends TestCase
     {
         [$contact, $value] = $this->recurringDate('1984-01-20');
 
-        $written = new ICalendarWriter()->recurringDate($contact, $value);
+        $written = $this->written($contact, $value);
 
         $this->assertStringContainsString('BEGIN:VEVENT', $written);
         $this->assertStringContainsString('DTSTART;VALUE=DATE:19840120', $written);
@@ -47,7 +48,7 @@ class ICalendarWriterTest extends TestCase
     {
         [$contact, $value] = $this->recurringDate('1900-03-24', yearIsUnknown: true);
 
-        $written = new ICalendarWriter()->recurringDate($contact, $value);
+        $written = $this->written($contact, $value);
 
         $this->assertStringContainsString('DTSTART;VALUE=DATE:'.CarbonImmutable::now()->format('Y').'0324', $written);
     }
@@ -59,8 +60,43 @@ class ICalendarWriterTest extends TestCase
 
         $this->assertStringContainsString(
             $contact->name,
-            new ICalendarWriter()->recurringDate($contact, $value),
+            $this->written($contact, $value),
         );
+    }
+
+    #[Test]
+    public function it_brings_a_29_february_without_a_year_round_on_the_last_day_of_february(): void
+    {
+        CarbonImmutable::setTestNow('2027-01-10');
+        [$contact, $value] = $this->recurringDate('2024-02-29', yearIsUnknown: true);
+
+        $written = $this->written($contact, $value);
+
+        $this->assertStringContainsString('DTSTART;VALUE=DATE:20270228', $written);
+        $this->assertStringContainsString('RRULE:FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1', $written);
+    }
+
+    #[Test]
+    public function it_writes_a_date_in_another_calendar_as_one_event_a_year_on_the_day_it_falls(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-17');
+        [$contact, $value] = $this->recurringDate('1900-01-01', yearIsUnknown: true);
+        $value->update([
+            'value_date' => null,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]);
+
+        $dates = new ICalendarWriter()->datesOf($contact, $value);
+        $uid = "{$contact->uuid}-{$value->id}-20270220";
+        $written = new ICalendarWriter()->recurringDate($contact, $value, $uid, $dates[$uid]);
+
+        $this->assertCount(6, $dates);
+        $this->assertSame('2025-02-12', reset($dates)->toDateString());
+        $this->assertStringContainsString('DTSTART;VALUE=DATE:20270220', $written);
+        $this->assertStringNotContainsString('RRULE', $written);
+        $this->assertStringContainsString('Day 15 of the first month (Chinese calendar)', $written);
     }
 
     #[Test]
@@ -145,5 +181,13 @@ class ICalendarWriterTest extends TestCase
         ]);
 
         return [$contact, $value];
+    }
+
+    private function written(Contact $contact, FieldValue $value): string
+    {
+        $writer = new ICalendarWriter;
+        $dates = $writer->datesOf($contact, $value);
+
+        return $writer->recurringDate($contact, $value, (string) array_key_first($dates), $dates[array_key_first($dates)]);
     }
 }

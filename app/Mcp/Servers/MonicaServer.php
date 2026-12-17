@@ -110,6 +110,7 @@ use App\Mcp\Tools\DuplicateTemplate;
 use App\Mcp\Tools\EmptyTrash;
 use App\Mcp\Tools\ExportPossessionType;
 use App\Mcp\Tools\GetAgentFeedback;
+use App\Mcp\Tools\GetCalendarYear;
 use App\Mcp\Tools\GetContact;
 use App\Mcp\Tools\GetContactListColumns;
 use App\Mcp\Tools\GetContactMarkdown;
@@ -160,6 +161,8 @@ use App\Mcp\Tools\GetTestimonialForReview;
 use App\Mcp\Tools\ImportPossessionType;
 use App\Mcp\Tools\LinkSupportIssue;
 use App\Mcp\Tools\ListAgentFeedback;
+use App\Mcp\Tools\ListCalendarOccurrences;
+use App\Mcp\Tools\ListCalendars;
 use App\Mcp\Tools\ListContactCategories;
 use App\Mcp\Tools\ListContactEntities;
 use App\Mcp\Tools\ListContactGroups;
@@ -636,6 +639,9 @@ class MonicaServer extends Server
         GetNotificationPreferences::class,
         UpdateNotificationPreferences::class,
         ListContactCategories::class,
+        ListCalendars::class,
+        GetCalendarYear::class,
+        ListCalendarOccurrences::class,
         ListCountries::class,
         ListCurrencies::class,
         ListValueLists::class,

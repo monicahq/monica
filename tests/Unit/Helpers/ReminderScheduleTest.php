@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Helpers;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\ReminderCadenceEnum;
+use App\Helpers\CalendarDate;
 use App\Helpers\ReminderSchedule;
 use App\Models\Contact;
 use App\Models\FieldValue;
@@ -389,6 +391,89 @@ class ReminderScheduleTest extends TestCase
 
         $this->assertSame(['2026-07-03 19:00'], $this->between($reminder, '2026-07-03', '2026-07-03'));
         $this->assertSame([], $this->between($reminder, '2026-07-04', '2026-07-04'));
+    }
+
+    #[Test]
+    public function it_follows_a_date_in_another_calendar_for_twenty_years(): void
+    {
+        foreach ([CalendarSystemEnum::Chinese, CalendarSystemEnum::Korean, CalendarSystemEnum::Hebrew, CalendarSystemEnum::IslamicCivil, CalendarSystemEnum::IslamicUmmAlQura, CalendarSystemEnum::Persian] as $calendar) {
+            $date = new CalendarDate(calendar: $calendar, year: null, month: 3, day: 10);
+            $reminder = $this->ruleInCalendar($date, ReminderCadenceEnum::Yearly);
+
+            $expected = array_map(
+                fn (CarbonImmutable $day): string => $day->toDateString(),
+                $date->occurrencesBetween(CarbonImmutable::parse('2026-01-01'), CarbonImmutable::parse('2045-12-31')),
+            );
+            $days = array_map(fn (string $instant): string => mb_substr($instant, 0, 10), $this->between($reminder, '2026-01-01', '2045-12-31'));
+
+            $this->assertSame($expected, $days, $calendar->value);
+            $this->assertGreaterThanOrEqual(19, count($expected), $calendar->value);
+        }
+    }
+
+    #[Test]
+    public function it_reminds_twice_in_a_gregorian_year_holding_two_islamic_new_years(): void
+    {
+        $reminder = $this->ruleInCalendar(new CalendarDate(calendar: CalendarSystemEnum::IslamicCivil, year: null, month: 1, day: 1), ReminderCadenceEnum::Yearly);
+
+        $this->assertSame(['2008-01-10 08:00', '2008-12-29 08:00'], $this->between($reminder, '2008-01-01', '2008-12-31'));
+    }
+
+    #[Test]
+    public function it_counts_a_rhythm_of_several_years_in_the_years_of_the_calendar(): void
+    {
+        $reminder = $this->ruleInCalendar(new CalendarDate(calendar: CalendarSystemEnum::Hebrew, year: 5750, month: 1, day: 1), ReminderCadenceEnum::Yearly, interval: 2);
+
+        $this->assertSame(['2027-10-02 07:00', '2029-09-10 07:00'], $this->between($reminder, '2026-01-01', '2030-12-31'));
+    }
+
+    #[Test]
+    public function it_reminds_once_on_the_next_day_a_date_without_a_year_falls_on(): void
+    {
+        $reminder = $this->ruleInCalendar(new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: null, month: 8, day: 15), ReminderCadenceEnum::Once);
+
+        $this->assertSame('2027-09-15', $this->next($reminder, '2026-12-17'));
+        $this->assertSame(['2027-09-15 07:00'], $this->between($reminder, '2026-01-01', '2030-12-31'));
+    }
+
+    #[Test]
+    public function it_keeps_the_zone_the_rule_was_written_in_for_a_date_in_another_calendar(): void
+    {
+        $reminder = $this->ruleInCalendar(new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: null, month: 8, day: 15), ReminderCadenceEnum::Yearly);
+        $reminder->update(['timezone' => 'Asia/Tokyo', 'time_of_day' => '09:00:00']);
+
+        $this->assertSame(['2027-09-15 00:00'], $this->between($reminder->refresh(), '2027-01-01', '2027-12-31'));
+    }
+
+    #[Test]
+    public function it_gives_no_deadline_to_a_weekly_rule_on_a_date_in_another_calendar(): void
+    {
+        $reminder = $this->ruleInCalendar(new CalendarDate(calendar: CalendarSystemEnum::Hebrew, year: null, month: 1, day: 1), ReminderCadenceEnum::Weekly);
+
+        $this->assertSame([], $this->between($reminder, '2026-01-01', '2026-12-31'));
+    }
+
+    private function ruleInCalendar(CalendarDate $date, ReminderCadenceEnum $cadence, int $interval = 1): Reminder
+    {
+        $value = FieldValue::factory()->recurringDate()->create([
+            'value_date' => $date->toGregorian()?->toDateString(),
+            'year_is_unknown' => $date->year === null,
+            'calendar_system' => $date->calendar,
+            'calendar_year' => $date->year,
+            'calendar_month' => $date->month,
+            'calendar_day' => $date->day,
+            'calendar_is_leap_month' => $date->isLeapMonth,
+        ]);
+
+        return Reminder::factory()->for($value, 'fieldValue')->create([
+            'account_id' => $value->account_id,
+            'vault_id' => $value->vault_id,
+            'field_id' => $value->field_id,
+            'remindable_id' => $value->valuable_id,
+            'cadence' => $cadence,
+            'frequency_interval' => $interval,
+            'schedule_changed_at' => CarbonImmutable::parse('2026-12-17 10:00', 'Europe/Paris'),
+        ]);
     }
 
     private function ruleOn(string $date, ReminderCadenceEnum $cadence, int $interval = 1): Reminder

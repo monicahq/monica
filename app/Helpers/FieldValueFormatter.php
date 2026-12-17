@@ -164,6 +164,10 @@ class FieldValueFormatter
      */
     public function formatForSearch(FieldValue $value): ?string
     {
+        if ($value->field->type === FieldTypeEnum::RecurringDate && ! $value->calendar_system->isGregorian()) {
+            return $this->inAnotherCalendar($value, withTheNextDay: false);
+        }
+
         if ($value->field->type !== FieldTypeEnum::Phone) {
             return $this->format($value);
         }
@@ -312,6 +316,10 @@ class FieldValueFormatter
 
     private function recurringDate(FieldValue $value): ?string
     {
+        if (! $value->calendar_system->isGregorian()) {
+            return $this->inAnotherCalendar($value, withTheNextDay: true);
+        }
+
         if ($value->value_date === null) {
             return null;
         }
@@ -325,6 +333,33 @@ class FieldValueFormatter
         }
 
         return $this->write($value->value_date, $this->dateFormat());
+    }
+
+    /**
+     * A date written in another calendar, named after its calendar, and followed by the next day it
+     * falls on where it comes round. Search leaves that day out, since it moves every year.
+     */
+    private function inAnotherCalendar(FieldValue $value, bool $withTheNextDay): ?string
+    {
+        $date = $value->calendarDate();
+
+        if ($date === null) {
+            return null;
+        }
+
+        $calendar = __($value->calendar_system->label());
+        $today = CarbonImmutable::parse(CarbonImmutable::now($this->user->timezone)->toDateString());
+        $next = $withTheNextDay ? $date->nextOccurrence($today) : null;
+
+        if ($next === null) {
+            return __(':date (:calendar)', ['date' => $date->format(), 'calendar' => $calendar]);
+        }
+
+        return __(':date (:calendar), next on :next', [
+            'date' => $date->format(),
+            'calendar' => $calendar,
+            'next' => $this->write($next, $this->dateFormat()),
+        ]);
     }
 
     private function withoutTheYear(string $format): string

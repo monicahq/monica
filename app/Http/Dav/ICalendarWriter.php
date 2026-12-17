@@ -18,20 +18,54 @@ use Sabre\VObject\Component\VCalendar;
 
 class ICalendarWriter
 {
-    public function recurringDate(Contact $contact, FieldValue $value): string
-    {
-        $date = $this->dateOf($value);
+    public const int YEARS_AHEAD = 4;
 
+    /**
+     * The events a recurring date is shown as, keyed by their UID. A Gregorian date is one event
+     * repeating every year; a date in another calendar falls on a different day each year, which no
+     * device repeats on its own, so it is one event per year, from last year to four years ahead.
+     *
+     * @return array<string, CarbonImmutable>
+     */
+    public function datesOf(Contact $contact, FieldValue $value): array
+    {
+        if ($value->calendar_system->isGregorian()) {
+            return [$this->dateUid($contact, $value) => $this->dateOf($value)];
+        }
+
+        $today = CarbonImmutable::today();
+        $days = $value->calendarDate()?->occurrencesBetween($today->subYear()->startOfYear(), $today->addYears(self::YEARS_AHEAD)->endOfYear()) ?? [];
+        $dates = [];
+
+        foreach ($days as $day) {
+            $dates[$this->occurrenceUid($contact, $value, $day)] = $day;
+        }
+
+        return $dates;
+    }
+
+    public function recurringDate(Contact $contact, FieldValue $value, string $uid, CarbonImmutable $day): string
+    {
         $calendar = new VCalendar;
         $event = $this->componentOf($calendar, 'VEVENT', [
-            'UID' => $this->dateUid($contact, $value),
+            'UID' => $uid,
             'SUMMARY' => __(':name · :label', ['name' => $contact->name, 'label' => $value->field->label]),
-            'RRULE' => 'FREQ=YEARLY',
             'TRANSP' => 'TRANSPARENT',
         ]);
 
-        $event->add('DTSTART', $date->toDateTime(), ['VALUE' => 'DATE']);
-        $event->add('DTEND', $date->addDay()->toDateTime(), ['VALUE' => 'DATE']);
+        if ($value->calendar_system->isGregorian()) {
+            $event->add('RRULE', $this->fallsOnTheLeapDay($value) ? 'FREQ=YEARLY;BYMONTH=2;BYMONTHDAY=-1' : 'FREQ=YEARLY');
+        }
+
+        if (! $value->calendar_system->isGregorian()) {
+            $event->add('DESCRIPTION', __(':date (:calendar)', [
+                'date' => (string) $value->calendarDate()?->format(),
+                'calendar' => __($value->calendar_system->label()),
+            ]));
+        }
+
+        $event->add('DTSTART', $day->toDateTime(), ['VALUE' => 'DATE']);
+        $event->add('DTEND', $day->addDay()->toDateTime(), ['VALUE' => 'DATE']);
 
         return $calendar->serialize();
     }
@@ -62,20 +96,41 @@ class ICalendarWriter
         return $component;
     }
 
+    /** The UID of one year's event, named after its day: an Islamic date can fall twice in one year. */
+    public function occurrenceUid(Contact $contact, FieldValue $value, CarbonImmutable $day): string
+    {
+        return "{$this->dateUid($contact, $value)}-{$day->format('Ymd')}";
+    }
+
     public function dateUid(Contact $contact, FieldValue $value): string
     {
         return $contact->uuid.'-'.$value->id;
     }
 
+    /**
+     * The first day of a Gregorian date. Without a year it starts this year, and a 29 February
+     * starts on the last day of this February, since the event then comes round on that last day.
+     */
     private function dateOf(FieldValue $value): CarbonImmutable
     {
-        $date = $value->value_date ?? CarbonImmutable::now();
+        $date = CarbonImmutable::parse($value->value_date ?? CarbonImmutable::now());
 
         if (! $value->year_is_unknown) {
-            return CarbonImmutable::parse($date);
+            return $date;
         }
 
-        return CarbonImmutable::parse($date)->setYear((int) CarbonImmutable::now()->format('Y'));
+        $thisYear = CarbonImmutable::now()->year;
+
+        if ($this->fallsOnTheLeapDay($value)) {
+            return CarbonImmutable::create($thisYear, 2, 1)->endOfMonth()->startOfDay();
+        }
+
+        return $date->setYear($thisYear);
+    }
+
+    private function fallsOnTheLeapDay(FieldValue $value): bool
+    {
+        return $value->value_date !== null && $value->value_date->format('m-d') === '02-29';
     }
 
     private function summaryOf(ReminderOccurrence $occurrence): string

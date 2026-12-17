@@ -212,6 +212,7 @@ class FieldReminderBlock
             ReminderInactiveReasonEnum::RecordDeleted => __('This reminder is stopped because this record was deleted.'),
             ReminderInactiveReasonEnum::FieldRemoved => __('This reminder is stopped because this field has left the structure. Put the field back and the reminder starts again.'),
             ReminderInactiveReasonEnum::ContactDeceased => __('This reminder is suspended because this person was marked as deceased.'),
+            ReminderInactiveReasonEnum::CalendarNotSupported => __('This reminder is stopped because a date in this calendar comes back once a year. Make it yearly, or put the date back in the Gregorian calendar.'),
             null => __('This reminder is stopped.'),
         };
     }

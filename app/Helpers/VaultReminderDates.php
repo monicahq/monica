@@ -196,6 +196,10 @@ class VaultReminderDates
             return null;
         }
 
+        if (! $birthday->calendar_system->isGregorian()) {
+            return (int) $birthday->value_date->diffInYears($date);
+        }
+
         return $date->year - $birthday->value_date->year;
     }
 
@@ -210,7 +214,7 @@ class VaultReminderDates
             ->whereIn('valuable_id', Contact::query()->where('vault_id', $vault->id)->listed()->where('is_deceased', false)->select('id'))
             ->where('field_key', DefaultFieldEnum::Birthday->value)
             ->whereNull('field_value_row_id')
-            ->whereNotNull('value_date')
+            ->where(fn (Builder $birthday): Builder => $birthday->whereNotNull('value_date')->orWhereNotNull('calendar_month'))
             ->where('month_is_unknown', false)
             ->whereDoesntHave('reminder', fn (Builder $rule): Builder => $rule->where('is_active', true))
             ->with(['valuable', 'field'])

@@ -37,7 +37,7 @@ class ReadMonicaFile
 
     private const array VALUE_KEYS = [
         'section', 'field', 'row', 'parent_field', 'value', 'label', 'label_wording', 'year_is_unknown',
-        'month_is_unknown', 'file', 'related_contact', 'related_entity', 'list_items',
+        'month_is_unknown', 'calendar', 'calendar_date', 'file', 'related_contact', 'related_entity', 'list_items',
     ];
 
     private const array CONTACT_KEYS = [

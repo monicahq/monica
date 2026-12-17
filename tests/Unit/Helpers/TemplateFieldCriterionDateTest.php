@@ -9,7 +9,10 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Helpers;
 
+use App\Actions\ProjectRecurringDateOccurrences;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
+use App\Helpers\CalendarDate;
 use App\Models\Field;
 use App\Models\StructureVersion;
 use App\Models\User;
@@ -98,6 +101,24 @@ class TemplateFieldCriterionDateTest extends TestCase
         $this->assertSame(['Erin', 'Ryan'], $this->matching('is_between', ['2026-10-01', '2026-12-01']));
     }
 
+    #[Test]
+    public function it_finds_dates_written_in_other_calendars_on_the_days_they_come_round(): void
+    {
+        $this->build('2026-12-20', type: FieldTypeEnum::RecurringDate);
+        $this->born('Michael', '1964-03-15');
+        $this->bornIn('Oscar', CalendarSystemEnum::Hebrew, year: 5744, month: 4, day: 10);
+        $this->bornIn('Kelly', CalendarSystemEnum::IslamicCivil, year: null, month: 9, day: 1);
+        $this->bornIn('Ryan', CalendarSystemEnum::Chinese, year: null, month: 1, day: 15);
+        $this->bornIn('Darryl', CalendarSystemEnum::Persian, year: null, month: 1, day: 1);
+
+        $this->assertSame(['Oscar'], $this->matching('occurs_today'));
+        $this->assertSame(['Oscar'], $this->matching('occurs_this_month'));
+        $this->assertSame(['Kelly', 'Oscar'], $this->matching('occurs_within_the_next', ['amount' => 60, 'unit' => 'days']));
+        $this->assertSame(['Kelly', 'Ryan'], $this->matching('is_in_month', 2));
+        $this->assertSame(['Darryl', 'Michael'], $this->matching('is_in_month', 3));
+        $this->assertSame(['Michael', 'Oscar'], $this->matching('is_before', '1990-01-01'));
+    }
+
     /** @return list<string> */
     private function matching(string $operator, mixed $value = null): array
     {
@@ -116,14 +137,29 @@ class TemplateFieldCriterionDateTest extends TestCase
         ]);
     }
 
-    private function build(string $now, string $timezone = 'UTC'): void
+    private function bornIn(string $name, CalendarSystemEnum $calendar, ?int $year, int $month, int $day): void
+    {
+        $date = new CalendarDate(calendar: $calendar, year: $year, month: $month, day: $day);
+        $value = $this->valueOf($this->contactOn($this->vault, $this->version, $name), $this->birthday, [
+            'value_date' => $date->toGregorian()?->toDateString(),
+            'year_is_unknown' => $year === null,
+            'calendar_system' => $calendar,
+            'calendar_year' => $year,
+            'calendar_month' => $month,
+            'calendar_day' => $day,
+        ]);
+
+        new ProjectRecurringDateOccurrences(fieldValue: $value)->execute();
+    }
+
+    private function build(string $now, string $timezone = 'UTC', FieldTypeEnum $type = FieldTypeEnum::Date): void
     {
         $this->travelTo(CarbonImmutable::parse($now, $timezone));
         $this->user = User::factory()->create(['timezone' => $timezone]);
         $this->vault = Vault::factory()->create(['account_id' => $this->user->account_id]);
 
         $sectionVersion = $this->sectionVersionOf($this->sectionFor($this->user, 'Personal information'), [
-            ['key' => 'birthday', 'type' => FieldTypeEnum::Date],
+            ['key' => 'birthday', 'type' => $type],
         ]);
 
         $this->birthday = $sectionVersion->fields->first();

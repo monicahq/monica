@@ -11,6 +11,7 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\GenerateReminderOccurrences;
 use App\Actions\UpdateReminder;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Enums\UserActionEnum;
@@ -185,6 +186,26 @@ class UpdateReminderTest extends TestCase
         )->execute();
 
         Queue::assertNotPushed(LogUserAction::class);
+    }
+
+    #[Test]
+    public function it_refuses_a_monthly_rhythm_on_a_date_in_another_calendar(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $reminder = $this->ruleOf($user);
+        $reminder->fieldValue->update(['calendar_system' => CalendarSystemEnum::Persian, 'calendar_year' => 1362, 'calendar_month' => 11, 'calendar_day' => 14]);
+
+        $this->expectException(ReminderIsNotValid::class);
+        $this->expectExceptionMessage('Only once or yearly for a date in this calendar.');
+
+        new UpdateReminder(
+            user: $user,
+            reminder: $reminder->refresh(),
+            cadence: ReminderCadenceEnum::Monthly,
+            timeOfDay: '09:00',
+        )->execute();
     }
 
     #[Test]

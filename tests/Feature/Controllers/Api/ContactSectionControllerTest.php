@@ -309,6 +309,39 @@ class ContactSectionControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_a_date_in_another_calendar_and_keeps_it_for_a_client_that_does_not_know_calendars(): void
+    {
+        [$user, $url, $birthday] = $this->dwightWithABirthday();
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', $url, [
+            'calendars' => [$birthday->id => 'hebrew'],
+            'fields' => [$birthday->id => ['year' => 5744, 'month' => 4, 'day' => 10, 'is_leap_month' => false]],
+        ])->assertOk();
+        $this->json('PUT', $url, ['fields' => [$birthday->id => '1983-12-16']])->assertOk();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $birthday->id, 'calendar_system' => 'hebrew', 'calendar_day' => 10, 'value_date' => '1983-12-16 00:00:00']);
+
+        $this->json('PUT', $url, ['fields' => [$birthday->id => '1983-12-17']])->assertOk();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $birthday->id, 'calendar_system' => 'hebrew', 'calendar_day' => 11]);
+    }
+
+    #[Test]
+    public function it_refuses_a_leap_month_the_year_does_not_have(): void
+    {
+        [$user, $url, $birthday] = $this->dwightWithABirthday();
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', $url, [
+            'calendars' => [$birthday->id => 'chinese'],
+            'fields' => [$birthday->id => ['year' => 2027, 'month' => 6, 'day' => 1, 'is_leap_month' => true]],
+        ])->assertUnprocessable()->assertJsonValidationErrors(["fields.{$birthday->id}"]);
+    }
+
+    #[Test]
     public function it_keeps_the_reminder_of_a_date_left_out_of_the_reminders(): void
     {
         Queue::fake();

@@ -9,10 +9,12 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\ContactNameKindEnum;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\TooManyRepetitions;
 use App\Exceptions\ValueListItemIsStopped;
+use App\Helpers\CalendarDate;
 use App\Helpers\FlagState;
 use App\Helpers\OwnedFields;
 use App\Helpers\VCardFieldMatching;
@@ -26,6 +28,7 @@ use App\Models\FieldValueRow;
 use App\Models\User;
 use App\Models\ValueListItem;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
@@ -50,6 +53,9 @@ class ImportVCard
 {
     private int $valuesLeftOnTheCard = 0;
 
+    /** @var array<string, list<CalendarDate>> */
+    private array $calendarDatesOnTheCard = [];
+
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,
@@ -69,6 +75,7 @@ class ImportVCard
         $reader = new VCardReader($this->card);
         $previouslyHeld = $this->contact?->vcard_owned_values;
         $this->valuesLeftOnTheCard = $reader->valuesWithNoField();
+        $this->calendarDatesOnTheCard = $this->calendarDatesOn($reader);
 
         return DB::transaction(function () use ($reader, $previouslyHeld): Contact {
             $contact = $this->writeTheName($reader);
@@ -76,6 +83,7 @@ class ImportVCard
 
             Model::withoutTouchingOn([Contact::class], function () use ($reader, $contact, $previouslyHeld, &$deletedLines): void {
                 $deletedLines = $this->writeTheFields($reader, $contact, $previouslyHeld, $this->setAsideSnapshots($contact));
+                $this->restoreTheCalendarDates($contact);
                 $this->writeTheCategories($reader, $contact);
             });
 
@@ -368,9 +376,27 @@ class ImportVCard
         }
 
         $repeater = $growable ? $field->parent : null;
+        $inAnotherCalendar = $this->heldInAnotherCalendar($contact, $field, $held);
+        $calendarDate = null;
+
+        if ($inAnotherCalendar !== null) {
+            if ($written['yearIsUnknown']) {
+                return;
+            }
+
+            $calendarDate = $inAnotherCalendar->calendar_system->system()->fromGregorian(CarbonImmutable::parse($written['value']));
+
+            if ($calendarDate === null) {
+                return;
+            }
+        }
+
+        if ($inAnotherCalendar === null && in_array(OwnedFields::propertyFor($field), ['BDAY', 'X-ABDATE'], true)) {
+            $calendarDate = $this->calendarDateOnTheCard($field, $written);
+        }
 
         try {
-            DB::transaction(function () use ($contact, $field, $held, $onTheCard, $written, $repeater): void {
+            DB::transaction(function () use ($contact, $field, $held, $onTheCard, $written, $repeater, $calendarDate): void {
                 $row = $held?->field_value_row_id === null
                     ? null
                     : FieldValueRow::query()->find($held->field_value_row_id);
@@ -390,11 +416,130 @@ class ImportVCard
                     valueListItem: $label['item'],
                     labelWording: $label['wording'],
                     yearIsUnknown: $written['yearIsUnknown'],
+                    calendarDate: $calendarDate,
                 )->execute();
             });
         } catch (InvalidArgumentException|TooManyRepetitions) {
             return;
         }
+    }
+
+    /**
+     * The value in another calendar a date from the card would replace: the one paired with the
+     * line, or, for a field holding one value, the one the card could not carry since it has no
+     * Gregorian equivalent and the matching therefore took for an empty field.
+     */
+    private function heldInAnotherCalendar(Contact $contact, Field $field, ?FieldValue $held): ?FieldValue
+    {
+        if ($held !== null) {
+            return $held->calendar_system->isGregorian() ? null : $held;
+        }
+
+        if ($field->parent_field_id !== null) {
+            return null;
+        }
+
+        $current = $contact->fieldValues()
+            ->attached()
+            ->where('field_id', $field->id)
+            ->whereNull('field_value_row_id')
+            ->first();
+
+        return $current === null || $current->calendar_system->isGregorian() ? null : $current;
+    }
+
+    /**
+     * The date Monica's own property gives for a field, when its Gregorian equivalent is the date
+     * the card carries. Each one is used once.
+     *
+     * @param  array{value: string|null, yearIsUnknown: bool}  $written
+     */
+    private function calendarDateOnTheCard(Field $field, array $written): ?CalendarDate
+    {
+        if ($written['yearIsUnknown']) {
+            return null;
+        }
+
+        foreach ($this->calendarDatesOnTheCard[$field->key] ?? [] as $index => $date) {
+            if ($date->toGregorian()?->toDateString() === $written['value']) {
+                array_splice($this->calendarDatesOnTheCard[$field->key], $index, 1);
+
+                return $date;
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * A date in another calendar that has no Gregorian equivalent, such as a lunar birthday whose
+     * year is unknown, reaches a card only through Monica's own property. It fills its field when
+     * that field is empty, and never replaces what the contact already holds.
+     */
+    private function restoreTheCalendarDates(Contact $contact): void
+    {
+        $owned = new OwnedFields($contact);
+        $fields = collect([...$owned->for('BDAY'), ...$owned->for('X-ABDATE')])
+            ->filter(fn (Field $field): bool => $field->parent_field_id === null && (! $field->is_sensitive || $this->reachesSensitiveFields))
+            ->keyBy('key');
+
+        foreach ($this->calendarDatesOnTheCard as $key => $dates) {
+            $field = $fields->get($key);
+
+            if ($field === null || $dates === [] || $contact->fieldValues()->attached()->where('field_id', $field->id)->exists()) {
+                continue;
+            }
+
+            try {
+                new SetFieldValue(
+                    user: $this->user,
+                    valuable: $contact,
+                    field: $field,
+                    calendarDate: $dates[0],
+                )->execute();
+            } catch (InvalidArgumentException) {
+                continue;
+            }
+        }
+    }
+
+    /**
+     * Monica's own property, read per field: the calendar, the year (empty when unknown), the
+     * month, whether it is the leap month, and the day. A line naming no known calendar or no
+     * existing date is left out.
+     *
+     * @return array<string, list<CalendarDate>>
+     */
+    private function calendarDatesOn(VCardReader $reader): array
+    {
+        $dates = [];
+
+        foreach ($reader->propertiesOf(VCardFieldMatching::CALENDAR_DATE) as $line) {
+            $parameter = $line->parameters()['X-MONICA-FIELD'] ?? null;
+            $key = $parameter instanceof Parameter ? (string) $parameter->getValue() : '';
+            $parts = $line->getParts();
+            $calendar = CalendarSystemEnum::tryFrom((string) ($parts[0] ?? ''));
+
+            if ($key === '' || $calendar === null || count($parts) !== 5) {
+                continue;
+            }
+
+            $date = new CalendarDate(
+                calendar: $calendar,
+                year: $parts[1] === '' ? null : (int) $parts[1],
+                month: (int) $parts[2],
+                day: (int) $parts[4],
+                isLeapMonth: $parts[3] === '1',
+            );
+
+            if (! $date->isValid()) {
+                continue;
+            }
+
+            $dates[$key][] = $date;
+        }
+
+        return $dates;
     }
 
     private function writeTheCategories(VCardReader $reader, Contact $contact): void

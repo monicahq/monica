@@ -127,6 +127,29 @@ class EntityControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_creates_an_entity_with_a_date_in_another_calendar_and_reads_its_parts_back(): void
+    {
+        Queue::fake();
+        [$user, $vault, $type, $version] = $this->farm();
+        $bornOn = $version->inputFields()->firstOrFail(fn (Field $field): bool => $field->key === 'born_on');
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('POST', "/api/v1/vaults/{$vault->uuid}/entity-types/{$type->uuid}/entities", [
+            'name' => 'Mose’s goat',
+            'calendars' => [$bornOn->id => 'persian'],
+            'fields' => [$bornOn->id => ['year' => null, 'month' => 1, 'day' => 1, 'is_leap_month' => false]],
+            'year_is_unknown' => [$bornOn->id => true],
+        ]);
+
+        $response->assertCreated();
+        $field = collect($response->json('data.attributes.fields'))->firstWhere('key', 'born_on');
+        $this->assertSame('persian', $field['input']['calendar']);
+        $this->assertSame(['year' => null, 'month' => 1, 'day' => 1, 'is_leap_month' => false], $field['input']['calendar_date']);
+        $this->assertNull($field['input']['value']);
+    }
+
+    #[Test]
     public function it_creates_an_entity_on_another_template_of_the_type(): void
     {
         Queue::fake();

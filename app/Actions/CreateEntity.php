@@ -43,6 +43,7 @@ class CreateEntity
      * @param  array<int, mixed>  $labelWordings  the wording typed when that label is the open one
      * @param  array<int, bool>  $yearIsUnknown
      * @param  array<int, bool>  $monthIsUnknown
+     * @param  array<int, mixed>  $calendars  the calendar each recurring date is written in, keyed by field id
      * @param  array<int, array<string, mixed>>  $reminders  what was asked of each date, keyed by field id
      */
     public function __construct(
@@ -56,6 +57,7 @@ class CreateEntity
         private readonly array $labelWordings = [],
         private readonly array $yearIsUnknown = [],
         private readonly array $monthIsUnknown = [],
+        private readonly array $calendars = [],
         private readonly array $reminders = [],
     ) {}
 
@@ -90,6 +92,7 @@ class CreateEntity
                     labelWordings: $this->labelWordings,
                     yearIsUnknown: $this->yearIsUnknown,
                     monthIsUnknown: $this->monthIsUnknown,
+                    calendars: $this->calendars,
                     reminders: $this->reminders,
                 )->execute();
             }

@@ -324,7 +324,8 @@ class TemplateFieldCriterion implements FilterCriterion
         match ($type) {
             FieldTypeEnum::Number, FieldTypeEnum::Duration => $value->whereNotNull('field_values.value_number'),
             FieldTypeEnum::Boolean => $value->whereNotNull('field_values.value_boolean'),
-            FieldTypeEnum::Date, FieldTypeEnum::RecurringDate => $value->whereNotNull('field_values.value_date'),
+            FieldTypeEnum::Date => $value->whereNotNull('field_values.value_date'),
+            FieldTypeEnum::RecurringDate => $value->where(fn (QueryBuilder $value) => $value->whereNotNull('field_values.value_date')->orWhereNotNull('field_values.calendar_month')->orWhereNotNull('field_values.calendar_year')),
             FieldTypeEnum::Select, FieldTypeEnum::Radio => $value->whereNotNull('field_values.value_list_item_id'),
             FieldTypeEnum::Multiselect => $value->whereNotNull('field_values.value_list_item_ids')->whereJsonLength('field_values.value_list_item_ids', '>', 0),
             FieldTypeEnum::Relation => $value->where(fn (QueryBuilder $value) => $value->whereNotNull('field_values.related_contact_id')->orWhereNotNull('field_values.related_entity_id')),

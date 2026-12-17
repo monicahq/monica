@@ -1111,6 +1111,12 @@ class ApiDocsReturnFieldsTest extends TestCase
 
             'languages-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/languages')),
 
+            'calendars-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/calendars')),
+
+            'calendars-years-show' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/calendars/hebrew/years/5784')),
+
+            'calendars-occurrences-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/calendars/hebrew/occurrences?year=5744&month=4&day=10&count=2')),
+
             'timezones-index' => $this->asSomebody(fn (User $user): TestResponse => $this->json('GET', '/api/v1/timezones')),
 
             'fields-position-update' => $this->asSomebody(function (User $user): TestResponse {

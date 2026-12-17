@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Vaults;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\VersionStatusEnum;
 use App\Models\Contact;
@@ -322,6 +323,43 @@ class ContactSectionControllerTest extends TestCase
             )
             ->assertNotFound()
             ->assertSessionDoesntHaveErrors();
+    }
+
+    #[Test]
+    public function it_saves_a_date_written_in_another_calendar_and_refuses_one_it_does_not_hold(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $michael = $this->contact($vault, 'Michael', 'Scott');
+
+        $version = $this->versionWithSections($user, 'Health', ['Dates' => 'Birthday']);
+        $michael->update(['structure_version_id' => $version->id]);
+        $birthday = Field::query()->where('label', 'Birthday')->firstOrFail();
+        $birthday->sectionVersion->update(['status' => VersionStatusEnum::Draft]);
+        $birthday->update(['type' => FieldTypeEnum::RecurringDate]);
+
+        $section = $this->sectionNamed($version, 'Dates');
+        $url = route('contacts.sections.update', ['vault' => $vault, 'contact' => $michael, 'structureVersionSection' => $section]);
+
+        $this->actingAs($user)->put($url, [
+            'fields' => [$birthday->id => ['year' => '', 'month' => '1', 'is_leap_month' => '0', 'day' => '15']],
+            'calendars' => [$birthday->id => 'chinese'],
+            'year_is_unknown' => [$birthday->id => '1'],
+        ])->assertSessionHasNoErrors();
+
+        $stored = FieldValue::query()->where('field_id', $birthday->id)->firstOrFail();
+
+        $this->assertSame(CalendarSystemEnum::Chinese, $stored->calendar_system);
+        $this->assertSame(1, $stored->calendar_month);
+        $this->assertSame(15, $stored->calendar_day);
+        $this->assertNull($stored->value_date);
+
+        $this->actingAs($user)->put($url, [
+            'fields' => [$birthday->id => ['year' => '2027', 'month' => '6', 'is_leap_month' => '1', 'day' => '1']],
+            'calendars' => [$birthday->id => 'chinese'],
+        ])->assertSessionHasErrors(['fields.'.$birthday->id => 'This year has no leap month 6.']);
     }
 
     #[Test]

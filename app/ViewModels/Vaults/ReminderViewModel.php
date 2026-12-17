@@ -15,6 +15,7 @@ use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderOccurrenceCategoryEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\CalendarDate;
 use App\Helpers\ContactAvatar;
 use App\Helpers\NextReminderDeadlines;
 use App\Models\Contact;
@@ -135,6 +136,12 @@ class ReminderViewModel
             'zone' => $this->reminder->timezone,
         ];
 
+        $inAnotherCalendar = $this->reminder->fieldValue?->calendarDate();
+
+        if ($inAnotherCalendar !== null && ! $inAnotherCalendar->calendar->isGregorian() && $inAnotherCalendar->month !== null) {
+            return $this->scheduleLineInAnotherCalendar($inAnotherCalendar, $interval, $words);
+        }
+
         if ($anchor === null || $interval === 0) {
             return __('At :time · :zone.', $words);
         }
@@ -162,6 +169,33 @@ class ReminderViewModel
                 [...$words, 'date' => $anchor->isoFormat(str_starts_with($this->dateFormat(), 'm') ? 'MMMM D' : 'D MMMM')],
             ),
         };
+    }
+
+    /**
+     * A date in another calendar comes back on its own day of its own month, so the line names that
+     * day rather than the Gregorian one it fell on.
+     *
+     * @param  array{time: string, zone: string}  $words
+     */
+    private function scheduleLineInAnotherCalendar(CalendarDate $date, int $interval, array $words): string
+    {
+        if ($interval === 0) {
+            return __('At :time · :zone.', $words);
+        }
+
+        $calendar = __($date->calendar->label());
+
+        if ($this->reminder->cadence === ReminderCadenceEnum::Once) {
+            return __('Once, on :date (:calendar) at :time · :zone.', [...$words, 'date' => $date->format(), 'calendar' => $calendar]);
+        }
+
+        $eachYear = new CalendarDate(calendar: $date->calendar, year: null, month: $date->month, day: $date->day, isLeapMonth: $date->isLeapMonth);
+
+        return trans_choice(
+            '{1}Every year on :date (:calendar) at :time · :zone.|Every :count years on :date (:calendar) at :time · :zone.',
+            $interval,
+            [...$words, 'date' => $eachYear->format(), 'calendar' => $calendar],
+        );
     }
 
     public function sourceLine(): ?string
@@ -252,6 +286,10 @@ class ReminderViewModel
             ReminderInactiveReasonEnum::ContactDeceased => [
                 'title' => __('This reminder is suspended'),
                 'body' => __('It was suspended when the person was marked as deceased. Reactivate it from their reminders to be reminded again.'),
+            ],
+            ReminderInactiveReasonEnum::CalendarNotSupported => [
+                'title' => __('This reminder no longer fits its date'),
+                'body' => __('Its date is now written in a calendar that comes back once a year, so it cannot recur every week or every month. Make it yearly, or put the date back in the Gregorian calendar and it starts again on its own.'),
             ],
             null => [
                 'title' => __('This reminder is stopped'),

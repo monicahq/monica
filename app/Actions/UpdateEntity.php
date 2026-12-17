@@ -31,6 +31,7 @@ class UpdateEntity
      * @param  array<int, mixed>  $labelWordings  the wording typed when that label is the open one
      * @param  array<int, bool>  $yearIsUnknown
      * @param  array<int, bool>  $monthIsUnknown
+     * @param  array<int, mixed>  $calendars  the calendar each recurring date is written in, keyed by field id
      * @param  array<int, array<string, mixed>>  $reminders  what was asked of each date, keyed by field id
      * @param  array<int, int>  $keptReminderFieldIds  the dates whose reminder is left exactly as it is, because the caller said nothing about it
      * @param  array<int, int>  $keptFieldIds  the fields to leave exactly as they are, such as those an API call left out
@@ -46,6 +47,7 @@ class UpdateEntity
         private readonly array $labelWordings = [],
         private readonly array $yearIsUnknown = [],
         private readonly array $monthIsUnknown = [],
+        private readonly array $calendars = [],
         private readonly array $reminders = [],
         private readonly array $keptReminderFieldIds = [],
         private readonly array $keptFieldIds = [],
@@ -71,6 +73,7 @@ class UpdateEntity
                     labelWordings: $this->labelWordings,
                     yearIsUnknown: $this->yearIsUnknown,
                     monthIsUnknown: $this->monthIsUnknown,
+                    calendars: $this->calendars,
                     reminders: $this->reminders,
                     keptReminderFieldIds: $this->keptReminderFieldIds,
                     keptFieldIds: $this->keptFieldIds,
