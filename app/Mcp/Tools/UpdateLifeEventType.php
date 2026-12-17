@@ -57,7 +57,7 @@ class UpdateLifeEventType extends Tool
             'description' => $schema->string()->nullable()->description('A sentence saying what it is for.'),
             'icon' => $schema->string()->nullable()->enum(Section::ICONS)->description('The icon shown next to it.'),
             'colour' => $schema->string()->nullable()->enum(VaultColourEnum::values())->description('The colour it is drawn in.'),
-            'updates_last_in_touch' => $schema->boolean()->description('Whether its life events set Last in touch on the contacts they are recorded with. Changing it works the date out again for everybody who took part in one.'),
+            'updates_last_in_touch' => $schema->boolean()->description('Whether the interface starts “I was there” on when one of its life events is recorded. Only the answer on each life event moves Last in touch, so changing it never changes a life event already recorded.'),
             'is_in_person' => $schema->boolean()->nullable()->description('Whether its life events usually happen in person: true, false for remotely, null when it depends on the event. It only suggests the answer when a life event is recorded and never changes the ones already recorded.'),
         ];
     }

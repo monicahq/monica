@@ -131,7 +131,7 @@
           :label="__('Help about Last in touch')"
           :title="__('What is Last in touch?')"
           guide="customise.life-event-types#last-in-touch"
-        >{{ __('Every contact page shows Last in touch: the last time you saw or spoke to that person. Monica takes it from the life events you record with them, counting only the types where this switch is on.') }}</x-help>
+        >{{ __('Every contact page shows Last in touch: the last time you saw or spoke to that person. Monica takes it from the life events you record with them where “I was there” is on. This switch only decides whether it starts on.') }}</x-help>
       </x-slot:help>
 
       <div class="flex max-w-130 flex-col gap-0.5">
@@ -144,10 +144,10 @@
             aria-describedby="updates-last-in-touch-help"
           />
 
-          <span class="text-base font-semibold text-ink">{{ __('Updates “Last in touch”') }}</span>
+          <span class="text-base font-semibold text-ink">{{ __('“I was there” starts on') }}</span>
         </label>
 
-        <p id="updates-last-in-touch-help" class="ps-13.5 text-sm text-pretty text-muted">{{ __('When you record this life event with somebody, its date becomes the one their page shows under Last in touch.') }}</p>
+        <p id="updates-last-in-touch-help" class="ps-13.5 text-sm text-pretty text-muted">{{ __('When you record this life event, “I was there” is already on, so its date becomes Last in touch for the people in it. You can still turn it off each time.') }}</p>
       </div>
 
       <div class="mt-5 max-w-130">

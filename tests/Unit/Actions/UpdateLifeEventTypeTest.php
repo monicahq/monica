@@ -242,7 +242,7 @@ class UpdateLifeEventTypeTest extends TestCase
     }
 
     #[Test]
-    public function it_works_last_in_touch_out_again_when_the_type_starts_or_stops_updating_it(): void
+    public function it_changes_whether_i_was_there_starts_on_without_working_last_in_touch_out_again(): void
     {
         Queue::fake();
 
@@ -259,11 +259,11 @@ class UpdateLifeEventTypeTest extends TestCase
         )->execute();
 
         $this->assertFalse($type->refresh()->updates_last_in_touch);
-        Queue::assertPushedOn('low', RecountLastInTouchOfType::class, fn (RecountLastInTouchOfType $job): bool => $job->lifeEventType->is($type));
+        Queue::assertNotPushed(RecountLastInTouchOfType::class);
     }
 
     #[Test]
-    public function it_leaves_last_in_touch_alone_when_the_setting_does_not_change(): void
+    public function it_keeps_whether_i_was_there_starts_on_when_it_is_left_out(): void
     {
         Queue::fake();
 
@@ -279,6 +279,5 @@ class UpdateLifeEventTypeTest extends TestCase
         )->execute();
 
         $this->assertTrue($type->refresh()->updates_last_in_touch);
-        Queue::assertNotPushed(RecountLastInTouchOfType::class);
     }
 }

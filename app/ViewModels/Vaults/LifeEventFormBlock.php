@@ -113,7 +113,7 @@ class LifeEventFormBlock
         return $value === null ? null : (string) $value;
     }
 
-    /** @return array<int, array{id: int, name: string, typeCount: int, types: array<int, array{id: int, name: string, categoryName: string, icon: string, colour: ?string, fieldCountLabel: string, fieldsUrl: string}>}> */
+    /** @return array<int, array{id: int, name: string, typeCount: int, types: array<int, array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, fieldCountLabel: string, fieldsUrl: string}>}> */
     public function categories(): array
     {
         return once(fn (): array => LifeEventCategory::query()
@@ -235,7 +235,7 @@ class LifeEventFormBlock
     /**
      * Whether the switch saying the user was there starts on: what was sent
      * a moment ago when the form came back refused, else what is stored, and
-     * off for a new life event.
+     * off for a new life event until its type is picked, which then suggests it.
      */
     public function userWasThere(): bool
     {
@@ -391,6 +391,7 @@ class LifeEventFormBlock
             ] : null,
             'subject' => $this->subject() instanceof Contact ? ['id' => $this->subject()->id, 'name' => $this->contactName()] : null,
             'userWasThere' => $this->userWasThere(),
+            'presenceTouched' => $this->isEditing() || old('life_event_type_id') !== null,
             'subjectIsMe' => $this->presenceRefusal() !== null,
             'meeting' => MeetingMode::projection(
                 editing: $this->isEditing(),
@@ -409,6 +410,7 @@ class LifeEventFormBlock
                     'categoryName' => $type['categoryName'],
                     'faintTint' => VaultColourEnum::faintTintFor($type['colour']),
                     'ink' => VaultColourEnum::inkFor($type['colour']),
+                    'wasThere' => $type['wasThere'],
                 ])
                 ->values()
                 ->all(),
@@ -459,7 +461,7 @@ class LifeEventFormBlock
         return ['unit' => 'minutes', 'amount' => (string) (int) $minutes];
     }
 
-    /** @return array{id: int, name: string, categoryName: string, icon: string, colour: ?string, fieldCountLabel: string, fieldsUrl: string} */
+    /** @return array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, fieldCountLabel: string, fieldsUrl: string} */
     private function typeRow(LifeEventType $type, LifeEventCategory $category): array
     {
         $fieldCount = $this->countFieldsOf($type);
@@ -470,6 +472,7 @@ class LifeEventFormBlock
             'categoryName' => $category->name,
             'icon' => in_array($type->icon, Section::ICONS, true) ? (string) $type->icon : Section::DEFAULT_ICON,
             'colour' => $type->colour,
+            'wasThere' => $type->updates_last_in_touch,
             'inPerson' => MeetingMode::key($type->is_in_person),
             'fieldCountLabel' => $fieldCount === 0 ? __('No extra fields') : trans_choice(':count field|:count fields', $fieldCount),
             'fieldsUrl' => route('contacts.lifeEventFields.index', [

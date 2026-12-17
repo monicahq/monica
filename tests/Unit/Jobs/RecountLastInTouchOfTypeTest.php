@@ -25,16 +25,15 @@ class RecountLastInTouchOfTypeTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
-    public function it_moves_last_in_touch_once_the_type_updates_it(): void
+    public function it_works_last_in_touch_out_again_for_the_people_of_the_type(): void
     {
         Queue::fake();
         $this->travelTo(CarbonImmutable::parse('2026-11-20'));
 
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'last_interaction_at' => null]);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
         $move = $this->lifeEventTypeAsking($user, 'Move');
-        $move->update(['updates_last_in_touch' => false]);
 
         new CreateLifeEvent(
             user: $user,
@@ -45,9 +44,7 @@ class RecountLastInTouchOfTypeTest extends TestCase
             userWasThere: true,
         )->execute();
 
-        $this->assertNull($jim->refresh()->last_interaction_at);
-
-        $move->update(['updates_last_in_touch' => true]);
+        Contact::query()->whereKey($jim->id)->update(['last_interaction_at' => null]);
 
         new RecountLastInTouchOfType(lifeEventType: $move)->handle();
 

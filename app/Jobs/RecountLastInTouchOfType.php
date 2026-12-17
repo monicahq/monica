@@ -18,9 +18,9 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 
 /**
- * Work Last in touch out again for everybody who took part in a life event of one type, after that
- * type started or stopped updating it. It is on a queue because a type used for years can reach every
- * contact of an account, which is not something a settings form should wait for.
+ * Work Last in touch out again for everybody who took part in a life event of one type. The migration
+ * that first wrote Last in touch dispatches it. It is on a queue because a type used for years can
+ * reach every contact of an account.
  */
 class RecountLastInTouchOfType implements ShouldQueue
 {

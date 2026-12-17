@@ -72,7 +72,7 @@ class BackfillLastInteractionAtTest extends TestCase
 
         $this->migration()->up();
 
-        $this->assertEquals('2026-10-02', $jim->refresh()->last_interaction_at?->toDateString());
+        $this->assertEquals('2026-11-01', $jim->refresh()->last_interaction_at?->toDateString());
     }
 
     private function participate(Contact $contact, LifeEventType $type, string $on): void

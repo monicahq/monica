@@ -361,7 +361,7 @@ class CreateLifeEventTest extends TestCase
     }
 
     #[Test]
-    public function it_leaves_last_in_touch_alone_for_a_type_that_does_not_update_it(): void
+    public function it_moves_last_in_touch_when_the_user_was_there_whatever_the_type_suggests(): void
     {
         Queue::fake();
         $this->travelTo(CarbonImmutable::parse('2026-11-20'));
@@ -369,19 +369,19 @@ class CreateLifeEventTest extends TestCase
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $jim = $this->contactOn($vault, 'Jim');
-        $move = $this->lifeEventTypeAsking($user, 'Move');
-        $move->update(['updates_last_in_touch' => false]);
+        $marriage = $this->lifeEventTypeAsking($user, 'Marriage');
+        $marriage->update(['updates_last_in_touch' => false]);
 
         new CreateLifeEvent(
             user: $user,
             vault: $vault,
             contact: $jim,
-            lifeEventType: $move,
+            lifeEventType: $marriage,
             happenedOn: CarbonImmutable::parse('2026-11-02'),
+            userWasThere: true,
         )->execute();
 
-        $this->assertNull($jim->refresh()->last_interaction_at);
-        $this->assertEquals('2026-11-02', $jim->last_life_event_at?->toDateString());
+        $this->assertEquals('2026-11-02', $jim->refresh()->last_interaction_at?->toDateString());
     }
 
     #[Test]

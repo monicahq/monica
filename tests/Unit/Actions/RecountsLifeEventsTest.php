@@ -71,7 +71,7 @@ class RecountsLifeEventsTest extends TestCase
     }
 
     #[Test]
-    public function it_counts_a_meeting_whose_type_does_not_update_last_in_touch(): void
+    public function it_counts_a_meeting_the_user_was_at_whatever_its_type_suggests(): void
     {
         $this->meal->update(['updates_last_in_touch' => false]);
 
@@ -80,7 +80,7 @@ class RecountsLifeEventsTest extends TestCase
         $jim = $this->jim->refresh();
 
         $this->assertEquals('2026-05-06', $jim->last_seen_to?->toDateString());
-        $this->assertNull($jim->last_interaction_at);
+        $this->assertEquals('2026-05-06', $jim->last_interaction_at?->toDateString());
     }
 
     #[Test]
