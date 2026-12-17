@@ -4,7 +4,7 @@ title: Je taal, notaties en tijdzone kiezen
 description: Stel de taal, de tijd- en datumnotatie, de getalscheidingstekens, de tijdzone en de lijst met kluizen in die Monica voor je gebruikt op elk apparaat.
 slug: voorkeuren
 section: je-account-en-beveiliging
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Je taal, notaties en tijdzone kiezen
@@ -22,6 +22,24 @@ Open je instellingen en kies **Voorkeuren**. Elke optie wordt opgeslagen zodra j
 - **Links** bepaalt waarmee het adres van een kluis of een persoon wordt geschreven: **Leesbare namen**, zoals `/vaults/personal/contacts/rachel-green`, of **Identificatiecodes**, een reeks letters en cijfers die nooit met een naam meeverandert. Adressen die je al hebt opgeslagen blijven in beide gevallen werken.
 
 De regel onderaan het onderdeel toont de tijd en de datum zoals Monica ze zal schrijven.
+
+## Gravatar
+
+Gravatar, op gravatar.com, is een gratis dienst waarbij mensen een afbeelding aan hun e-mailadres koppelen. Veel websites gebruiken het om een gezicht naast een naam te tonen. Als Rachel Green een Gravatar heeft voor `rachel@friends.example`, kan elke site die dat adres kent haar afbeelding tonen.
+
+Zet **Gravatar gebruiken voor contacten zonder foto** aan om Monica hetzelfde te laten doen. Iemand aan wie je geen foto hebt gegeven, verschijnt dan met de afbeelding die die persoon op Gravatar heeft gekozen, in plaats van de initialen, overal waar Monica de persoon toont: in lijsten, op de eigen pagina, in de zoekresultaten en op het overzicht. Monica probeert de e-mailadressen in de volgorde waarin de pagina ze toont, en gebruikt het eerste dat een afbeelding heeft. Iemand zonder Gravatar houdt de initialen.
+
+De instelling staat uit tot je hem aanzet. Een foto die je zelf uploadt, gaat altijd voor, dus aanzetten vervangt nooit een afbeelding die je hebt gekozen.
+
+### Wat Gravatar te weten komt
+
+Monica vraagt Gravatar namens jou, vanaf de eigen server, nooit vanuit je browser. Gravatar ontvangt een onherkenbaar gemaakte vorm van het e-mailadres, die het niet kan terugzetten naar het adres. Het ontvangt nooit het adres zelf, de naam van de persoon, je naam of je IP-adres, en het komt nooit te weten dat de vraag van jou kwam.
+
+Monica bewaart de ontvangen afbeelding maximaal een week, dus Gravatar wordt maar zelden gevraagd. De afbeelding wordt alleen getoond: ze wordt niet opgeslagen als foto van de persoon, en ze hoort niet bij een export of bij wat je telefoon synchroniseert.
+
+:::note
+Een e-mailadres dat als gevoelig is gemarkeerd, wordt nooit naar Gravatar gestuurd.
+:::
 
 ## Tijdzone
 

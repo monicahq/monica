@@ -4,7 +4,7 @@ title: Elegir su idioma, sus formatos y su zona horaria
 description: Defina el idioma, los formatos de hora y de fecha, los separadores de números, la zona horaria y la lista de bóvedas que Monica usa para usted en cada dispositivo.
 slug: preferencias
 section: su-cuenta-y-su-seguridad
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Elegir su idioma, sus formatos y su zona horaria
@@ -22,6 +22,24 @@ Abra sus ajustes y elija **Preferencias**. Cada opción se guarda en cuanto la e
 - **Enlaces** decide con qué se escribe la dirección de una bóveda o de una persona: **Nombres legibles**, como `/vaults/personal/contacts/rachel-green`, o **Identificadores**, una cadena de letras y cifras que nunca cambia con un nombre. Las direcciones que ya guardó siguen funcionando en ambos casos.
 
 La línea al pie de la sección muestra la hora y la fecha tal como las escribirá Monica.
+
+## Gravatar
+
+Gravatar, en gravatar.com, es un servicio gratuito en el que las personas asocian una imagen a su dirección de correo. Muchos sitios web lo usan para mostrar una cara junto a un nombre. Si Rachel Green tiene un Gravatar para `rachel@friends.example`, cualquier sitio que conozca esa dirección puede mostrar su imagen.
+
+Active **Usar Gravatar para los contactos sin foto** para que Monica haga lo mismo. Una persona a la que no ha dado una foto aparece entonces con la imagen que eligió en Gravatar, en lugar de sus iniciales, en todos los lugares donde Monica la muestra: en las listas, en su página, en la búsqueda y en el panel. Monica prueba sus direcciones de correo en el orden en que las muestra su página y usa la primera que tiene una imagen. Una persona sin Gravatar conserva sus iniciales.
+
+El ajuste está desactivado hasta que usted lo active. Una foto que usted suba siempre tiene prioridad, así que activarlo nunca sustituye una imagen que haya elegido.
+
+### Lo que sabe Gravatar
+
+Monica consulta a Gravatar en su nombre, desde su propio servidor, nunca desde su navegador. Gravatar recibe una forma irreconocible de la dirección de correo, que no puede volver a convertir en la dirección. Nunca recibe la dirección misma, el nombre de la persona, su nombre ni su dirección IP, y nunca sabe que la petición viene de usted.
+
+Monica guarda la imagen que recibe hasta una semana, así que a Gravatar se le consulta pocas veces. La imagen solo se muestra: no se guarda como foto de la persona y no forma parte de una exportación ni de lo que sincroniza su teléfono.
+
+:::note
+Una dirección de correo marcada como sensible nunca se envía a Gravatar.
+:::
 
 ## Zona horaria
 

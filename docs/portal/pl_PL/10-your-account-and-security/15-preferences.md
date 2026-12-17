@@ -4,7 +4,7 @@ title: Wybór języka, formatów i strefy czasowej
 description: Ustaw język, formaty czasu i daty, separatory liczb, strefę czasową oraz listę sejfów, których Monica używa dla ciebie na każdym urządzeniu.
 slug: preferencje
 section: twoje-konto-i-bezpieczenstwo
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Wybór języka, formatów i strefy czasowej
@@ -22,6 +22,24 @@ Otwórz swoje ustawienia i wybierz **Preferencje**. Każda opcja zapisuje się, 
 - **Linki** określają, czym zapisany jest adres sejfu lub osoby: **Czytelne nazwy**, na przykład `/vaults/personal/contacts/rachel-green`, albo **Identyfikatory**, czyli ciąg liter i cyfr, który nigdy nie zmienia się razem z nazwą. Adresy, które już zapisano, działają w obu przypadkach.
 
 Wiersz u dołu sekcji pokazuje czas i datę tak, jak zapisze je Monica.
+
+## Gravatar
+
+Gravatar, dostępny pod adresem gravatar.com, to bezpłatna usługa, w której ludzie przypisują obraz do swojego adresu e-mail. Wiele stron używa jej, aby pokazać twarz obok imienia. Jeśli Rachel Green ma obraz w usłudze Gravatar dla `rachel@friends.example`, każda strona, która zna ten adres, może pokazać jej obraz.
+
+Włącz **Używaj usługi Gravatar dla kontaktów bez zdjęcia**, aby Monica robiła to samo. Osoba, której nie dodano zdjęcia, pojawia się wtedy z obrazem wybranym przez nią w usłudze Gravatar zamiast swoich inicjałów, wszędzie tam, gdzie Monica ją pokazuje: na listach, na jej stronie, w wyszukiwaniu i na pulpicie. Monica sprawdza jej adresy e-mail w kolejności, w jakiej pokazuje je jej strona, i używa pierwszego, który ma obraz. Osoba bez obrazu w usłudze Gravatar zachowuje swoje inicjały.
+
+Ustawienie jest wyłączone, dopóki go nie włączysz. Zdjęcie przesłane przez ciebie zawsze ma pierwszeństwo, więc włączenie ustawienia nigdy nie zastępuje wybranego przez ciebie obrazu.
+
+### Czego dowiaduje się Gravatar
+
+Monica pyta usługę Gravatar w twoim imieniu, ze swojego własnego serwera, nigdy z twojej przeglądarki. Gravatar otrzymuje zaszyfrowaną postać adresu e-mail, której nie potrafi zamienić z powrotem na adres. Nigdy nie otrzymuje samego adresu, imienia tej osoby, twojego imienia ani twojego adresu IP i nigdy nie dowiaduje się, że zapytanie pochodzi od ciebie.
+
+Monica przechowuje otrzymany obraz do tygodnia, więc usługa Gravatar jest pytana rzadko. Obraz jest tylko pokazywany: nie jest zapisywany jako zdjęcie osoby i nie jest częścią eksportu ani tego, co synchronizuje twój telefon.
+
+:::note
+Adres e-mail oznaczony jako wrażliwy nigdy nie jest wysyłany do usługi Gravatar.
+:::
 
 ## Strefa czasowa
 

@@ -306,3 +306,5 @@ A chronological list of every feature and improvement shipped during development
 * Contacts: Resolve people in a vault by exact email address or phone number through REST, MCP, or the command line.
 * Life events: Open the calendar from the date field and see the selected date in your preferred format.
 * Self hosting: Supported Laravel Octane, with a Docker image that keeps Monica loaded between requests.
+* Settings/preferences: A contact without a photo can be drawn with the Gravatar of one of their email addresses, off by default and turned on in Preferences with a help bubble and a guide section. Monica fetches and caches the picture itself, sending Gravatar only a hash of the address, and never a sensitive one.
+* API/MCP: uses_gravatar can be read and changed through the API and the new get-me and update-my-preferences tools, and the picture of a contact is always an image (photo, Gravatar or initials as SVG), named by X-Avatar-Source, with avatar_url on every contact.

@@ -188,6 +188,33 @@ class UpdatePreferencesTest extends TestCase
     }
 
     #[Test]
+    public function it_turns_gravatar_on_and_leaves_it_off_when_nobody_asks_for_it(): void
+    {
+        Queue::fake();
+
+        $pam = User::factory()->create();
+        $jim = User::factory()->create(['uses_gravatar' => true]);
+
+        $this->assertFalse($pam->fresh()->uses_gravatar);
+
+        new UpdatePreferences(
+            user: $pam,
+            locale: 'en',
+            timeFormat: TimeFormatEnum::TwentyFourHour,
+            usesGravatar: true,
+        )->execute();
+
+        new UpdatePreferences(
+            user: $jim,
+            locale: 'en',
+            timeFormat: TimeFormatEnum::TwentyFourHour,
+        )->execute();
+
+        $this->assertDatabaseHas('users', ['id' => $pam->id, 'uses_gravatar' => true]);
+        $this->assertDatabaseHas('users', ['id' => $jim->id, 'uses_gravatar' => false]);
+    }
+
+    #[Test]
     public function it_sends_every_record_of_the_account_to_search_again_in_another_language(): void
     {
         Queue::fake();

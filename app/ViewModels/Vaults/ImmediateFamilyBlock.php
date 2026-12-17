@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Enums\RelationshipBehaviorEnum;
+use App\Helpers\ContactAvatar;
 use App\Helpers\DeathDate;
 use App\Models\Contact;
 use App\Models\RelationshipType;
@@ -84,11 +85,7 @@ class ImmediateFamilyBlock
 
     public function contactAvatarUrl(): ?string
     {
-        if ($this->contact->avatar === null) {
-            return null;
-        }
-
-        return route('files.variants.show', ['vault' => $this->vault, 'file' => $this->contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]);
+        return ContactAvatar::webUrl($this->contact, $this->vault);
     }
 
     public function addPartnerUrl(): string
@@ -170,9 +167,7 @@ class ImmediateFamilyBlock
                 'url' => $person->is_partial
                     ? null
                     : route('contacts.show', ['vault' => $this->vault, 'contact' => $person]),
-                'avatarUrl' => $person->avatar === null
-                    ? null
-                    : route('files.variants.show', ['vault' => $this->vault, 'file' => $person->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
+                'avatarUrl' => ContactAvatar::webUrl($person, $this->vault),
                 'age' => $person->is_partial ? null : ($ages[$person->id] ?? null),
                 'note' => $person->is_partial ? __('Name only, no profile yet') : null,
                 'deceased' => DeathDate::mark($person),

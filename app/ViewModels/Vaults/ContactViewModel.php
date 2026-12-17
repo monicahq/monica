@@ -20,6 +20,7 @@ use App\Enums\VaultColourEnum;
 use App\Enums\VersionStatusEnum;
 use App\Helpers\AvailableLocales;
 use App\Helpers\Birthday;
+use App\Helpers\ContactAvatar;
 use App\Helpers\FieldValueFormatter;
 use App\Helpers\FlagState;
 use App\Helpers\KeepInTouchSchedule;
@@ -177,11 +178,7 @@ class ContactViewModel
 
     public function avatarUrl(): ?string
     {
-        if ($this->contact->avatar === null) {
-            return null;
-        }
-
-        return route('files.show', ['vault' => $this->vault, 'file' => $this->contact->avatar]);
+        return ContactAvatar::webUrl($this->contact, $this->vault, size: null);
     }
 
     public function editUrl(): string

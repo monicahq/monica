@@ -9,12 +9,17 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api;
 
+use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\File;
+use App\Models\SectionVersion;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
 use Laravel\Sanctum\Sanctum;
@@ -212,23 +217,88 @@ class ContactAvatarControllerTest extends TestCase
 
         $response->assertOk();
         $response->assertHeader('Content-Type', 'image/webp');
+        $response->assertHeader('X-Avatar-Source', 'photo');
         $this->assertSame('thumbnail of Pam', $response->streamedContent());
     }
 
     #[Test]
-    public function it_answers_not_found_for_a_contact_without_an_avatar(): void
+    public function it_draws_the_initials_of_a_contact_without_a_photo_and_asks_gravatar_nothing_while_it_is_off(): void
     {
+        Http::fake();
+
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-        $contact = Contact::factory()->create(['vault_id' => $vault->id]);
+        $contact = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Dwight', 'last_name' => 'Schrute', 'avatar_colour' => '#22c55e']);
+        $this->emailOf($contact, 'dwight@schrutefarms.com');
 
         Sanctum::actingAs($user);
 
-        $this->getJson("/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/avatar")->assertNotFound();
+        $response = $this->get("/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/avatar");
+
+        $response->assertOk();
+        $response->assertHeader('Content-Type', 'image/svg+xml');
+        $response->assertHeader('X-Avatar-Source', 'initials');
+        $this->assertStringContainsString('>DS</text>', (string) $response->getContent());
+        $this->assertStringContainsString('#22c55e', (string) $response->getContent());
+        Http::assertNothingSent();
     }
 
     #[Test]
-    public function it_answers_not_found_when_the_avatar_is_missing_from_the_disk(): void
+    public function it_answers_the_gravatar_of_a_contact_without_a_photo_when_the_setting_is_on(): void
+    {
+        Http::fake([
+            'gravatar.com/avatar/'.hash('sha256', 'jim@dundermifflin.com').'*' => Http::response('jim-face', 200, ['Content-Type' => 'image/jpeg']),
+        ]);
+
+        $user = User::factory()->create(['uses_gravatar' => true]);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $contact = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Jim']);
+        $this->emailOf($contact, 'jim@dundermifflin.com');
+
+        Sanctum::actingAs($user);
+
+        $response = $this->get("/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/avatar");
+
+        $response->assertOk();
+        $response->assertHeader('Content-Type', 'image/jpeg');
+        $response->assertHeader('X-Avatar-Source', 'gravatar');
+        $this->assertSame('jim-face', $response->getContent());
+    }
+
+    #[Test]
+    public function it_draws_the_initials_when_gravatar_cannot_be_reached(): void
+    {
+        Http::fake(['gravatar.com/*' => Http::failedConnection()]);
+
+        $user = User::factory()->create(['uses_gravatar' => true]);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $contact = Contact::factory()->create(['vault_id' => $vault->id]);
+        $this->emailOf($contact, 'jim@dundermifflin.com');
+
+        Sanctum::actingAs($user);
+
+        $this->get("/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/avatar")
+            ->assertOk()
+            ->assertHeader('X-Avatar-Source', 'initials');
+    }
+
+    #[Test]
+    public function it_escapes_the_initials_it_draws(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $contact = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => '<script>', 'last_name' => '&']);
+
+        Sanctum::actingAs($user);
+
+        $body = (string) $this->get("/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/avatar")->getContent();
+
+        $this->assertStringNotContainsString('<script', $body);
+        $this->assertStringContainsString('&lt;&amp;', $body);
+    }
+
+    #[Test]
+    public function it_draws_the_initials_when_the_photo_is_missing_from_the_disk(): void
     {
         Storage::fake('local');
 
@@ -239,7 +309,9 @@ class ContactAvatarControllerTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $this->getJson("/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/avatar")->assertNotFound();
+        $this->get("/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/avatar")
+            ->assertOk()
+            ->assertHeader('X-Avatar-Source', 'initials');
     }
 
     #[Test]
@@ -269,6 +341,23 @@ class ContactAvatarControllerTest extends TestCase
         Sanctum::actingAs(User::factory()->create());
 
         $this->getJson("/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/avatar")->assertNotFound();
+    }
+
+    private function emailOf(Contact $contact, string $email): void
+    {
+        $field = Field::factory()->create([
+            'account_id' => $contact->account_id,
+            'section_version_id' => SectionVersion::factory()->create(['account_id' => $contact->account_id])->id,
+            'type' => FieldTypeEnum::Email,
+        ]);
+
+        FieldValue::factory()->create([
+            'valuable_type' => Contact::class,
+            'valuable_id' => $contact->id,
+            'field_id' => $field->id,
+            'field_key' => $field->key,
+            'value_string' => $email,
+        ]);
     }
 
     private function contactWithAvatar(User $user, Vault $vault): Contact

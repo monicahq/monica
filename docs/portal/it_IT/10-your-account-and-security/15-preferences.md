@@ -4,7 +4,7 @@ title: Scegli lingua, formati e fuso orario
 description: Imposta la lingua, i formati di ora e data, i separatori dei numeri, il fuso orario e la lista delle casseforti che Monica usa per te su ogni dispositivo.
 slug: preferenze
 section: il-tuo-account-e-la-sicurezza
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Scegli lingua, formati e fuso orario
@@ -22,6 +22,24 @@ Apri le impostazioni e scegli **Preferenze**. Ogni opzione si salva appena la sc
 - **Link** decide con cosa viene scritto l’indirizzo di una cassaforte o di una persona: **Nomi leggibili**, come `/vaults/personal/contacts/rachel-green`, oppure **Identificatori**, una stringa di lettere e cifre che non cambia mai con un nome. Gli indirizzi che hai già salvato continuano a funzionare in entrambi i casi.
 
 La riga in fondo alla sezione mostra l’ora e la data come le scriverà Monica.
+
+## Gravatar
+
+Gravatar, su gravatar.com, è un servizio gratuito in cui le persone associano un’immagine al proprio indirizzo email. Molti siti lo usano per mostrare un volto accanto a un nome. Se Rachel Green ha un Gravatar per `rachel@friends.example`, qualsiasi sito che conosce quell’indirizzo può mostrare la sua immagine.
+
+Attiva **Usa Gravatar per i contatti senza foto** perché Monica faccia lo stesso. Una persona a cui non hai dato una foto compare allora con l’immagine che ha scelto su Gravatar, al posto delle sue iniziali, ovunque Monica la mostri: negli elenchi, sulla sua pagina, nella ricerca e nel pannello. Monica prova i suoi indirizzi email nell’ordine in cui li mostra la sua pagina, e usa il primo che ha un’immagine. Una persona senza Gravatar tiene le sue iniziali.
+
+L’impostazione resta disattivata finché non la attivi. Una foto che carichi tu viene sempre prima, quindi attivarla non sostituisce mai un’immagine che hai scelto.
+
+### Cosa viene a sapere Gravatar
+
+Monica interroga Gravatar per conto tuo, dal proprio server, mai dal tuo browser. Gravatar riceve una forma irriconoscibile dell’indirizzo email, che non può riportare all’indirizzo. Non riceve mai l’indirizzo stesso, il nome della persona, il tuo nome o il tuo indirizzo IP, e non viene mai a sapere che la richiesta arriva da te.
+
+Monica conserva l’immagine ricevuta per una settimana al massimo, così Gravatar viene interrogato di rado. L’immagine viene solo mostrata: non viene salvata come foto della persona, e non fa parte di un’esportazione né di ciò che il tuo telefono sincronizza.
+
+:::note
+Un indirizzo email segnato come riservato non viene mai inviato a Gravatar.
+:::
 
 ## Fuso orario
 

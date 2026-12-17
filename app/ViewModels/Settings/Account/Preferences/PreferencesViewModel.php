@@ -48,6 +48,11 @@ class PreferencesViewModel
         return $this->user->uses_readable_addresses;
     }
 
+    public function usesGravatar(): bool
+    {
+        return $this->user->uses_gravatar;
+    }
+
     public function showsVaultList(): bool
     {
         return $this->user->shows_vault_list;

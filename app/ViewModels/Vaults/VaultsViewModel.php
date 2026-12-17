@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
+use App\Helpers\ContactAvatar;
 use App\Models\Contact;
 use App\Models\User;
 use App\Models\Vault;
@@ -85,9 +86,7 @@ class VaultsViewModel
         return $vault->faces
             ->map(fn (Contact $contact): array => [
                 'name' => $contact->name,
-                'avatarUrl' => $contact->avatar === null
-                    ? null
-                    : route('files.variants.show', ['vault' => $vault, 'file' => $contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
+                'avatarUrl' => ContactAvatar::webUrl($contact, $vault),
             ])
             ->all();
     }

@@ -5,7 +5,7 @@
 --}}
 {{-- @var \App\ViewModels\Settings\Account\Preferences\PreferencesViewModel $viewModel --}}
 @php
-  $rows = 'language-form time-format-form date-format-form number-format-form readable-addresses-form preview timezone-panel';
+  $rows = 'language-form time-format-form date-format-form number-format-form readable-addresses-form gravatar-form preview timezone-panel';
 @endphp
 <x-settings.page
   :title="__('Preferences')"
@@ -15,7 +15,7 @@
   <x-page-header :title="__('Preferences')" />
 
   <x-page-section :title="__('Language and formats')">
-    <x-panel :flush="true">
+    <x-panel :flush="true" :clip="false">
       <x-row :title="__('Language')" :description="__('The language the application is shown in.')" icon="info">
         <x-slot:end>
           <x-form method="put" :action="route('settings.preferences.update')" id="language-form">
@@ -98,6 +98,8 @@
       </x-row>
 
       @include('app.settings.account.preferences._readable-addresses', ['rows' => $rows])
+
+      @include('app.settings.account.preferences._gravatar', ['rows' => $rows])
 
       <x-slot:footer id="preview">
         {{ __('It is :time on :date where you are, in :language.', ['time' => $viewModel->timePreview(), 'date' => $viewModel->datePreview(), 'language' => $viewModel->localeLabel()]) }}

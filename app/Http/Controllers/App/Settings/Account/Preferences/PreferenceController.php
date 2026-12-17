@@ -41,6 +41,7 @@ class PreferenceController extends Controller
             'date_format' => ['nullable', 'string', Rule::enum(DateFormatEnum::class)],
             'number_format' => ['nullable', 'string', Rule::enum(NumberFormatEnum::class)],
             'uses_readable_addresses' => ['required', 'boolean'],
+            'uses_gravatar' => ['sometimes', 'boolean'],
         ]);
 
         new UpdatePreferences(
@@ -50,6 +51,7 @@ class PreferenceController extends Controller
             dateFormat: DateFormatEnum::tryFrom($validated['date_format'] ?? ''),
             numberFormat: NumberFormatEnum::tryFrom($validated['number_format'] ?? ''),
             usesReadableAddresses: $request->boolean('uses_readable_addresses'),
+            usesGravatar: $request->boolean('uses_gravatar', $request->user()->uses_gravatar),
         )->execute();
 
         LocaleResolution::remember($validated['locale']);

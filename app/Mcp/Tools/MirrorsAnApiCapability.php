@@ -79,6 +79,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request as HttpRequest;
+use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Pagination\PaginationState;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Route;
@@ -139,6 +140,10 @@ trait MirrorsAnApiCapability
             throw $this->doesNotExist(__('That record does not exist.'));
         } finally {
             PaginationState::resolveUsing(app());
+        }
+
+        if ($answer instanceof JsonResource) {
+            $answer = $answer->toResponse($httpRequest);
         }
 
         if (! $answer instanceof JsonResponse) {

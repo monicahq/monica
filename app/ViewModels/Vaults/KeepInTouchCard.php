@@ -11,6 +11,7 @@ namespace App\ViewModels\Vaults;
 
 use App\Enums\KeepInTouchLaneEnum;
 use App\Enums\KeepInTouchStatusEnum;
+use App\Helpers\ContactAvatar;
 use App\Helpers\KeepInTouchSchedule;
 use App\Models\Contact;
 use App\Models\User;
@@ -54,11 +55,7 @@ class KeepInTouchCard
 
     public function avatarUrl(): ?string
     {
-        if ($this->contact->avatar === null) {
-            return null;
-        }
-
-        return route('files.variants.show', ['vault' => $this->contact->vault, 'file' => $this->contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]);
+        return ContactAvatar::webUrl($this->contact, $this->contact->vault);
     }
 
     /**

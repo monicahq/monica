@@ -33,6 +33,7 @@ use App\Models\VaultDefaultTemplate;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Pennant\Feature;
 use Laravel\Sanctum\Sanctum;
@@ -61,6 +62,7 @@ class ContactControllerTest extends TestCase
                 'initials',
                 'avatar_colour',
                 'avatar',
+                'avatar_url',
                 'is_favourite',
                 'is_archived',
                 'is_partial',
@@ -144,6 +146,25 @@ class ContactControllerTest extends TestCase
         $response->assertJsonCount(1, 'data.0.columns');
         $response->assertJsonPath('data.0.columns.0.source', 'nickname');
         $response->assertJsonPath('data.0.columns.0.values', ['Nard Dog']);
+    }
+
+    #[Test]
+    public function it_points_every_contact_at_its_avatar_without_asking_gravatar_while_listing(): void
+    {
+        Http::fake();
+
+        $user = User::factory()->create(['uses_gravatar' => true]);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'first_name' => 'Jim']);
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts");
+
+        $response->assertOk();
+        $response->assertJsonPath('data.0.attributes.avatar', null);
+        $response->assertJsonPath('data.0.attributes.avatar_url', route('api.v1.contacts.avatar.show', [$vault, $jim]));
+        Http::assertNothingSent();
     }
 
     #[Test]

@@ -23,7 +23,8 @@ use Illuminate\Support\Facades\DB;
 /**
  * Change what somebody chose about the way the application reads to them: the language of the
  * interface, the clock times are written on, the order dates read in, the separators numbers are
- * written with, and whether addresses name the vault and the contact they open.
+ * written with, whether addresses name the vault and the contact they open, and whether a contact
+ * without a photo is drawn with their Gravatar.
  */
 class UpdatePreferences
 {
@@ -36,6 +37,7 @@ class UpdatePreferences
         private readonly ?DateFormatEnum $dateFormat = null,
         private readonly ?NumberFormatEnum $numberFormat = null,
         private readonly bool $usesReadableAddresses = true,
+        private readonly bool $usesGravatar = false,
     ) {}
 
     public function execute(): User
@@ -66,6 +68,7 @@ class UpdatePreferences
         $this->user->date_format = $this->dateFormat;
         $this->user->number_format = $this->numberFormat;
         $this->user->uses_readable_addresses = $this->usesReadableAddresses;
+        $this->user->uses_gravatar = $this->usesGravatar;
         $this->user->save();
 
         $this->rewritesTheRecords = $this->user->wasChanged(['locale', 'date_format', 'number_format']);

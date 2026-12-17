@@ -4,7 +4,7 @@ title: Piliin ang wika, format at time zone mo
 description: Itakda ang wika, mga format ng oras at petsa, mga separator ng numero, time zone at listahan ng mga kaban na ginagamit ng Monica para sa iyo sa bawat device.
 slug: piliin-ang-wika-format-at-time-zone-mo
 section: ang-iyong-account-at-seguridad
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Piliin ang wika, format at time zone mo
@@ -22,6 +22,24 @@ Buksan ang mga setting mo at piliin ang **Mga kagustuhan**. Nase-save ang bawat 
 - Pinagpapasyahan ng **Mga link** kung ano ang gagamitin sa pagsulat ng address ng isang kaban o ng isang tao: **Mga nababasang pangalan**, gaya ng `/vaults/personal/contacts/rachel-green`, o **Mga identifier**, isang hanay ng mga titik at digit na hindi nagbabago kasabay ng pangalan. Patuloy na gagana ang mga address na nai-save mo na sa alinmang paraan.
 
 Ipinapakita ng linya sa ibaba ng seksyon ang oras at petsa gaya ng isusulat ng Monica.
+
+## Gravatar
+
+Ang Gravatar, sa gravatar.com, ay isang libreng serbisyo kung saan ikinakabit ng mga tao ang isang larawan sa kanilang email address. Maraming website ang gumagamit nito para magpakita ng mukha sa tabi ng isang pangalan. Kung may Gravatar si Rachel Green para sa `rachel@friends.example`, maipapakita ng anumang site na nakakaalam ng address na iyon ang kanyang larawan.
+
+I-on ang **Gamitin ang Gravatar para sa mga contact na walang larawan** para gawin din ito ng Monica. Ang taong hindi mo pa nabibigyan ng larawan ay lalabas na may larawang pinili niya sa Gravatar, sa halip na ang kanyang inisyal, saanman siya ipinapakita ng Monica: sa mga listahan, sa kanyang pahina, sa paghahanap at sa dashboard. Sinusubukan ng Monica ang kanyang mga email address ayon sa pagkakasunod-sunod na ipinapakita ng kanyang pahina, at ginagamit ang unang may larawan. Mananatili ang inisyal ng taong walang Gravatar.
+
+Naka-off ang setting hanggang i-on mo ito. Laging nauuna ang larawang ina-upload mo, kaya hindi kailanman napapalitan ng pag-on nito ang larawang pinili mo.
+
+### Ang nalalaman ng Gravatar
+
+Nagtatanong ang Monica sa Gravatar para sa iyo, mula sa sarili nitong server, hindi kailanman mula sa browser mo. Tumatanggap ang Gravatar ng ginulong anyo ng email address, na hindi nito maibabalik sa address. Hindi nito kailanman natatanggap ang mismong address, ang pangalan ng tao, ang pangalan mo o ang IP address mo, at hindi nito kailanman nalalaman na sa iyo galing ang kahilingan.
+
+Itinatago ng Monica ang natanggap nitong larawan nang hanggang isang linggo, kaya bihirang tanungin ang Gravatar. Ipinapakita lang ang larawan: hindi ito sine-save bilang larawan ng tao, at hindi ito bahagi ng isang export o ng sini-sync ng telepono mo.
+
+:::note
+Hindi kailanman ipinapadala sa Gravatar ang email address na minarkahang sensitibo.
+:::
 
 ## Time zone
 

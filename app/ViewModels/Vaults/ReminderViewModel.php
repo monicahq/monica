@@ -15,6 +15,7 @@ use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderOccurrenceCategoryEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\ContactAvatar;
 use App\Helpers\NextReminderDeadlines;
 use App\Models\Contact;
 use App\Models\Entity;
@@ -73,9 +74,7 @@ class ReminderViewModel
         return [
             'name' => $contact->name,
             'url' => route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
-            'avatarUrl' => $contact->avatar === null
-                ? null
-                : route('files.variants.show', ['vault' => $this->vault, 'file' => $contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
+            'avatarUrl' => ContactAvatar::webUrl($contact, $this->vault),
         ];
     }
 

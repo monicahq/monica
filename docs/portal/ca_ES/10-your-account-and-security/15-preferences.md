@@ -4,7 +4,7 @@ title: Tria la llengua, els formats i el fus horari
 description: Defineix la llengua, els formats d’hora i de data, els separadors dels números, el fus horari i la llista de caixes fortes que Monica fa servir per a tu a tots els dispositius.
 slug: tria-la-llengua-els-formats-i-el-fus-horari
 section: el-teu-compte-i-la-seguretat
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Tria la llengua, els formats i el fus horari
@@ -22,6 +22,24 @@ Obre la configuració i tria **Preferències**. Cada opció es desa tan bon punt
 - **Enllaços** decideix amb què s’escriu l’adreça d’una caixa forta o d’una persona: **Noms llegibles**, com `/vaults/personal/contacts/rachel-green`, o **Identificadors**, una cadena de lletres i dígits que no canvia mai amb un nom. Les adreces que ja has desat continuen funcionant en tots dos casos.
 
 La línia al peu de la secció mostra l’hora i la data tal com les escriurà Monica.
+
+## Gravatar
+
+Gravatar, a gravatar.com, és un servei gratuït on la gent associa una imatge a la seva adreça de correu. Molts llocs web el fan servir per mostrar una cara al costat d’un nom. Si Rachel Green té un Gravatar per a `rachel@friends.example`, qualsevol lloc que conegui aquesta adreça pot mostrar la seva imatge.
+
+Activa **Fes servir Gravatar per als contactes sense foto** perquè Monica faci el mateix. Llavors, una persona a qui no has posat cap foto apareix amb la imatge que ha triat a Gravatar, en lloc de les seves inicials, a tot arreu on Monica la mostra: a les llistes, a la seva pàgina, a la cerca i al tauler. Monica prova les seves adreces de correu en l’ordre en què les mostra la seva pàgina, i fa servir la primera que té una imatge. Una persona sense Gravatar conserva les seves inicials.
+
+L’opció està desactivada fins que l’activis. Una foto que pugis sempre té prioritat, de manera que activar-la no substitueix mai una imatge que hagis triat.
+
+### Què arriba a saber Gravatar
+
+Monica consulta Gravatar en nom teu, des del seu propi servidor, mai des del teu navegador. Gravatar rep una forma xifrada de l’adreça de correu, que no pot tornar a convertir en l’adreça. No rep mai l’adreça mateixa, el nom de la persona, el teu nom ni la teva adreça IP, i no sap mai que la petició ve de tu.
+
+Monica conserva la imatge que rep fins a una setmana, de manera que Gravatar es consulta poques vegades. La imatge només es mostra: no es desa com a foto de la persona, i no forma part d’una exportació ni del que sincronitza el teu telèfon.
+
+:::note
+Una adreça de correu marcada com a sensible no s’envia mai a Gravatar.
+:::
 
 ## Fus horari
 

@@ -11,7 +11,9 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\DestroyContactAvatar;
 use App\Actions\UpdateContactAvatar;
+use App\Enums\AvatarSourceEnum;
 use App\Exceptions\NotEnoughStorageLeft;
+use App\Helpers\ContactAvatar;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ContactResource;
 use App\Models\Contact;
@@ -19,27 +21,49 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 class ContactAvatarController extends Controller
 {
-    public function show(Request $request, string $vault, string $contact): StreamedResponse
+    public function show(Request $request, string $vault, string $contact): Response
     {
         $vault = $request->user()->account->vaults()->addressedBy($vault)->firstOrFail();
         $contact = Contact::query()->where('vault_id', $vault->id)->addressedBy($contact)->with('avatar')->firstOrFail();
 
-        abort_if($contact->avatar === null, 404);
+        $headers = ['Cache-Control' => 'private, max-age=3600', 'X-Content-Type-Options' => 'nosniff'];
 
-        $disk = $contact->avatar->disk();
-        $path = $contact->avatar->variantPath(Contact::AVATAR_THUMBNAIL_PIXELS) ?? $contact->avatar->path;
+        if ($contact->avatar !== null) {
+            $disk = $contact->avatar->disk();
+            $path = $contact->avatar->variantPath(Contact::AVATAR_THUMBNAIL_PIXELS) ?? $contact->avatar->path;
 
-        abort_unless($disk->exists($path), 404);
+            if ($disk->exists($path)) {
+                return $disk->response($path, name: $contact->avatar->original_name, headers: [
+                    ...$headers,
+                    'Content-Type' => $contact->avatar->mime_type,
+                    'X-Avatar-Source' => AvatarSourceEnum::Photo->value,
+                ], disposition: $contact->avatar->contentDisposition());
+            }
+        }
 
-        return $disk->response($path, name: $contact->avatar->original_name, headers: [
-            'Content-Type' => $contact->avatar->mime_type,
-            'Cache-Control' => 'private, max-age=3600',
-            'X-Content-Type-Options' => 'nosniff',
-        ], disposition: $contact->avatar->contentDisposition());
+        $gravatar = ContactAvatar::gravatar($contact, $vault);
+
+        if ($gravatar !== null) {
+            return response($gravatar['body'], 200, [
+                ...$headers,
+                'Content-Type' => $gravatar['type'],
+                'X-Avatar-Source' => AvatarSourceEnum::Gravatar->value,
+            ]);
+        }
+
+        return response()->view('avatars.initials', [
+            'initials' => $contact->initials,
+            'colour' => $contact->avatar_colour,
+        ], 200, [
+            ...$headers,
+            'Content-Type' => 'image/svg+xml',
+            'Content-Security-Policy' => "default-src 'none'; style-src 'unsafe-inline'",
+            'X-Avatar-Source' => AvatarSourceEnum::Initials->value,
+        ]);
     }
 
     public function update(Request $request, string $vault, string $contact): JsonResponse

@@ -22,7 +22,7 @@ use Illuminate\Validation\Rule;
 class MePreferencesController extends Controller
 {
     /**
-     * Change the language and the formats of the user the token belongs to, with the rules of the
+     * Change the language, the formats and the other preferences of the user the token belongs to, with the rules of the
      * Preferences screen. A field left out keeps the stored value, and a format sent as null follows
      * the language again. A person who never chose a language keeps none until they send one, so that
      * changing a format never switches the language they read the web in.
@@ -37,6 +37,7 @@ class MePreferencesController extends Controller
             'date_format' => ['sometimes', 'nullable', 'string', Rule::enum(DateFormatEnum::class)],
             'number_format' => ['sometimes', 'nullable', 'string', Rule::enum(NumberFormatEnum::class)],
             'uses_readable_addresses' => ['sometimes', 'required', 'boolean'],
+            'uses_gravatar' => ['sometimes', 'required', 'boolean'],
         ]);
 
         new UpdatePreferences(
@@ -54,6 +55,9 @@ class MePreferencesController extends Controller
             usesReadableAddresses: array_key_exists('uses_readable_addresses', $validated)
                 ? $request->boolean('uses_readable_addresses')
                 : $user->uses_readable_addresses,
+            usesGravatar: array_key_exists('uses_gravatar', $validated)
+                ? $request->boolean('uses_gravatar')
+                : $user->uses_gravatar,
         )->execute();
 
         return new UserResource($user->refresh());

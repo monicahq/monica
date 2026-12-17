@@ -13,6 +13,7 @@ use App\Enums\ContactGroupingEnum;
 use App\Enums\DashboardSectionEnum;
 use App\Enums\DateFormatEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\ContactAvatar;
 use App\Helpers\LocaleCollation;
 use App\Models\Contact;
 use App\Models\User;
@@ -235,9 +236,7 @@ class VaultDashboardViewModel
     {
         return [
             'name' => $contact->name,
-            'avatarUrl' => $contact->avatar === null
-                ? null
-                : route('files.variants.show', ['vault' => $this->vault, 'file' => $contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
+            'avatarUrl' => ContactAvatar::webUrl($contact, $this->vault),
             'url' => route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
         ];
     }
