@@ -252,7 +252,7 @@ class McpDocsViewModel
         'Support queue' => 'The support queue holds the support requests of every account of the instance. Only an administrator of the instance can use it.',
         'Testimonials' => 'A testimonial is a few words about Monica that you may share. The people who run your Monica read it, and nothing is published without the agreement you give with it.',
         'Testimonial queue' => 'The testimonial queue holds the testimonials of every account of the instance, in five views. Only an administrator of the instance can use it.',
-        'Feedback' => 'Feedback is how an assistant tells the people who run your Monica that a tool failed, was missing or misled it, with what it tried and the fix it suggests. It paraphrases your request and leaves the details of your vaults out, and you never see the report in Monica, only in your MCP history.',
+        'Feedback' => 'Feedback is how an assistant tells the people who run your Monica that a tool failed, was missing or misled it, with the fix it suggests. The assistant asks you first and sends it only if you agree. It describes the fault, never your conversation, and leaves the details of your vaults out. You never see the report in Monica, only in your MCP history.',
         'Agent feedback queue' => 'The agent feedback queue holds the reports assistants sent with submit-feedback, from every account of the instance. Only an administrator of the instance can use it.',
     ];
 

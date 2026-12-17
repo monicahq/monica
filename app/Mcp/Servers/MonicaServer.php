@@ -426,9 +426,9 @@ rhythm. A snooze hides a suggestion until a day and changes nothing else. To ans
 reconnect with", call list-keep-in-touch with its default view. To see everybody of a vault sorted by
 rhythm, including the people nobody chose a rhythm for, call list-keep-in-touch-lane for one lane.
 
-When a tool here fails, is missing or misleads you, tell the administrators of this instance with
-submit-feedback, once per task, paraphrasing what the person asked and leaving names, dates and other
-details from their vault out.
+When a tool here fails, is missing or misleads you, you may offer the person to tell the administrators
+of this instance with submit-feedback, once per task. Send it only if they agree. It describes the fault,
+never the conversation, and leaves names, dates and other details from their vault out.
 TEXT)]
 class MonicaServer extends Server
 {
