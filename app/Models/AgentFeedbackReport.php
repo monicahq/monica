@@ -31,9 +31,11 @@ use Override;
  * submit-feedback tool: what failed, what it expected, and the fix it suggests.
  *
  * It goes to the administrators of the instance, never to the person, and goes with the account when
- * the account is deleted. The agent is told to paraphrase what the person asked and to leave names,
- * dates and other details from the vault out, so administrators read about the product and not about
- * the people somebody keeps in it. Nothing checks that it did.
+ * the account is deleted. The agent is told to ask the person before sending one, to describe the fault
+ * and never the conversation, and to leave names, dates and other details from the vault out, so
+ * administrators read about the product and not about the people somebody keeps in it. Nothing checks
+ * that it did. Through MCP, the request and the steps are dropped before the report is written; only
+ * an API client can still send them.
  *
  * @property int $id
  * @property string $uuid
