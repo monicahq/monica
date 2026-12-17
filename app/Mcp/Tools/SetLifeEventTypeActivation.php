@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Offer a kind of life event when somebody records one, or stop offering it. Life events already recorded with it stay.')]
+#[Description('Offer or stop offering a life event type. Recorded life events stay.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class SetLifeEventTypeActivation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_type' => $schema->string()->description('The id of the life event type, from list-life-event-types.')->required(),
-            'is_active' => $schema->boolean()->description('True to offer it, false to stop offering it.')->required(),
+            'life_event_type' => $schema->string()->description('The id from list-life-event-types.')->required(),
+            'is_active' => $schema->boolean()->description('True to offer it.')->required(),
         ];
     }
 }

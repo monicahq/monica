@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the kinds of relationship filed under one category, in the order they are offered.')]
+#[Description('List the relationship types of one category, in order.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,8 +48,8 @@ class ListRelationshipCategoryTypes extends Tool
 
         return [
             'relationship_category' => $schema->string()->description('The id from list-relationship-categories.')->required(),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many relationship types a page holds: {$default} unless asked, {$maximum} at most."),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("At most {$maximum}; default {$default}."),
         ];
     }
 }

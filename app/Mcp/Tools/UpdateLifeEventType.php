@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a kind of life event, change its description, icon or colour, or move it to another category. Whether it is offered changes with set-life-event-type-activation.')]
+#[Description('Change a life event type. Offering it is set-life-event-type-activation.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -51,14 +51,14 @@ class UpdateLifeEventType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_type' => $schema->string()->description('The id of the life event type, from list-life-event-types.')->required(),
-            'life_event_category_id' => $schema->string()->description('The id of the category to move it to, from list-life-event-categories.'),
-            'name' => $schema->string()->description('The new name.'),
-            'description' => $schema->string()->nullable()->description('A sentence saying what it is for.'),
-            'icon' => $schema->string()->nullable()->enum(Section::ICONS)->description('The icon shown next to it.'),
-            'colour' => $schema->string()->nullable()->enum(VaultColourEnum::values())->description('The colour it is drawn in.'),
-            'updates_last_in_touch' => $schema->boolean()->description('Whether the interface starts “I was there” on when one of its life events is recorded. Only the answer on each life event moves Last in touch, so changing it never changes a life event already recorded.'),
-            'is_in_person' => $schema->boolean()->nullable()->description('Whether its life events usually happen in person: true, false for remotely, null when it depends on the event. It only suggests the answer when a life event is recorded and never changes the ones already recorded.'),
+            'life_event_type' => $schema->string()->description('The id from list-life-event-types.')->required(),
+            'life_event_category_id' => $schema->string()->description('The id of the new category, from list-life-event-categories.'),
+            'name' => $schema->string()->description('New name.'),
+            'description' => $schema->string()->nullable()->description('What it is for, in a sentence.'),
+            'icon' => $schema->string()->nullable()->enum(Section::ICONS)->description('Icon.'),
+            'colour' => $schema->string()->nullable()->enum(VaultColourEnum::values())->description('Colour.'),
+            'updates_last_in_touch' => $schema->boolean()->description('Whether the interface ticks “I was there” by default for its life events.'),
+            'is_in_person' => $schema->boolean()->nullable()->description('Whether its life events usually happen in person; null when it depends. Only a default for new ones.'),
         ];
     }
 }

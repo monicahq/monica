@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a kind of relationship to another place within its category.')]
+#[Description('Move a relationship type within its category.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class SetRelationshipTypePosition extends Tool
     {
         return [
             'relationship_type' => $schema->string()->description('The id from list-relationship-types.')->required(),
-            'position' => $schema->integer()->description('Where it goes within its category, counting from 1.')->required(),
+            'position' => $schema->integer()->description('New position in its category, from 1.')->required(),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Count the life events of one vault in each slice of its timeline: what is upcoming, then past for everything before today, then every year before today holding one, most recent first. count follows the contact and the type given, total does not, so a year they empty is still listed.')]
+#[Description('Count the life events of a vault per slice: upcoming, past, then each past year holding any. count follows the filters; total does not.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -45,8 +45,8 @@ class ListLifeEventSlices extends Tool
     {
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts. Only the life events this contact took part in are counted.'),
-            'life_event_type' => $schema->string()->description('The id of a life event type, from list-life-event-types. Only life events of this type are counted.'),
+            'contact' => $schema->string()->description('The id from list-contacts. Only its life events count.'),
+            'life_event_type' => $schema->string()->description('The id from list-life-event-types. Only this type counts.'),
         ];
     }
 }

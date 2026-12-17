@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a category the account created. One that came with the account keeps its name.')]
+#[Description('Rename a category the account created; one that came with the account keeps its name.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class UpdateRelationshipCategory extends Tool
     {
         return [
             'relationship_category' => $schema->string()->description('The id from list-relationship-categories.')->required(),
-            'name' => $schema->string()->description('The new name.'),
+            'name' => $schema->string()->description('New name.'),
         ];
     }
 }

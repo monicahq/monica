@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a relationship. It leaves both contacts at once. Neither person is deleted, including somebody who existed only through it.')]
+#[Description('Delete a relationship from both contacts. Neither person is deleted, even one who existed only through it.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -55,7 +55,7 @@ class DeleteContactRelationship extends Tool
     {
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id of either person in the relationship, as list-contacts gives it.')->required(),
+            'contact' => $schema->string()->description('The id of either person, from list-contacts.')->required(),
             'relationship' => $schema->string()->description('The id from list-contact-relationships.')->required(),
         ];
     }

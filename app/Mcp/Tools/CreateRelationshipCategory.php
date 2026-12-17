@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a category to file kinds of relationship under, such as Sports. It is added at the end of the list.')]
+#[Description('Create a category of relationship types, added at the end.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -38,7 +38,7 @@ class CreateRelationshipCategory extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name' => $schema->string()->description('The name of the category, such as Sports.')->required(),
+            'name' => $schema->string()->description('Name, such as Sports.')->required(),
         ];
     }
 }

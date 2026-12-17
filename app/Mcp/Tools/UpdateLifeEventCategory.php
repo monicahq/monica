@@ -45,7 +45,7 @@ class UpdateLifeEventCategory extends Tool
     {
         return [
             'life_event_category' => $schema->string()->description('The id from list-life-event-categories.')->required(),
-            'name' => $schema->string()->description('The new name.'),
+            'name' => $schema->string()->description('New name.'),
         ];
     }
 }

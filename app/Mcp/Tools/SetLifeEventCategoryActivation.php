@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Offer a category of life event types when somebody records a life event, or stop offering it. Life events already recorded stay.')]
+#[Description('Offer or stop offering a category of life event types. Recorded life events stay.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class SetLifeEventCategoryActivation extends Tool
     {
         return [
             'life_event_category' => $schema->string()->description('The id from list-life-event-categories.')->required(),
-            'is_active' => $schema->boolean()->description('True to offer it, false to stop offering it.')->required(),
+            'is_active' => $schema->boolean()->description('True to offer it.')->required(),
         ];
     }
 }

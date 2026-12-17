@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one kind of life event: its name, description, icon, colour, category, position, whether it is offered and whether it came with the account.')]
+#[Description('Read one life event type.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,7 +44,7 @@ class GetLifeEventType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_type' => $schema->string()->description('The id of the life event type, from list-life-event-types.')->required(),
+            'life_event_type' => $schema->string()->description('The id from list-life-event-types.')->required(),
         ];
     }
 }

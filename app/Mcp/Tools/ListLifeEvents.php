@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the life events of one vault, the most recent first, a page at a time, optionally only those one contact took part in, of one type, or in one slice: what is upcoming, nearest first, everything before today, or one year before today. list-life-event-slices counts each slice. The values of sensitive fields are given only to a key holding the sensitive fields scope.')]
+#[Description('List the life events of a vault, newest first; list-life-event-slices counts each slice. Sensitive values need the sensitive fields scope.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,12 +48,12 @@ class ListLifeEvents extends Tool
 
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts. Only the life events this contact took part in are listed.'),
-            'life_event_type' => $schema->string()->description('The id of a life event type, from list-life-event-types. Only life events of this type are listed.'),
-            'slice' => $schema->string()->description('upcoming, for what is dated today or later, nearest first, past, for everything before today, most recent first, or a year such as 2024, for that year up to yesterday, most recent first.'),
-            'in_person' => $schema->string()->enum(['true', 'false', 'unspecified'])->description('Only the life events recorded as met in person (true), as not met in person (false), or with no answer (unspecified).'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many life events a page holds: {$default} unless asked, {$maximum} at most."),
+            'contact' => $schema->string()->description('The id from list-contacts. Only its life events.'),
+            'life_event_type' => $schema->string()->description('The id from list-life-event-types. Only this type.'),
+            'slice' => $schema->string()->description('upcoming (today or later, nearest first), past (before today), or a year such as 2024 (up to yesterday).'),
+            'in_person' => $schema->string()->enum(['true', 'false', 'unspecified'])->description('Met in person (true), not (false), or no answer (unspecified).'),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("At most {$maximum}; default {$default}."),
         ];
     }
 }

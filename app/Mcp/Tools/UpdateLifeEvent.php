@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a life event. The fields given replace its custom values, except sensitive fields, which keep their value unless given. The first participant has to stay the person it is recorded for.')]
+#[Description('Change a life event. fields replaces its custom values, except sensitive ones, kept unless given.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,16 +48,16 @@ class UpdateLifeEvent extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'life_event' => $schema->string()->description('The id from list-life-events.')->required(),
-            'life_event_type' => $schema->string()->description('The id of another type, as list-life-event-types gives it. Choosing one moves the life event to the custom fields of that type and lets the old values go.'),
-            'happened_on' => $schema->string()->description('The day it happened, as YYYY-MM-DD.'),
-            'participants' => $schema->array()->items($schema->string())->description('The ids of the contacts who were there, in order, as list-contacts gives them. The list replaces the one recorded. The first has to stay the person it is recorded for.'),
+            'life_event_type' => $schema->string()->description('The id of another type, from list-life-event-types. Old custom values are dropped.'),
+            'happened_on' => $schema->string()->description('YYYY-MM-DD.'),
+            'participants' => $schema->array()->items($schema->string())->description('The ids of the contacts who were there, from list-contacts; replaces the list. The first must stay the same.'),
             'title' => $schema->string()->nullable()->description('A title.'),
             'narrative' => $schema->string()->nullable()->description('What happened.'),
             'location' => $schema->string()->nullable()->description('Where it happened.'),
-            'duration_in_minutes' => $schema->integer()->nullable()->description('How long it lasted, in minutes.'),
-            'user_was_there' => $schema->boolean()->description('Whether the person you are working for was there. True adds the contact that represents them to the participants, false takes it out. A life event recorded for that contact cannot say they were not. A life event counts towards Last in touch only when they were and its type says so.'),
-            'is_in_person' => $schema->boolean()->nullable()->description('Whether the person you are working for met the participants in person. Only meaningful when they were there with somebody else. Left out on a new life event, it takes the suggestion of its type; left out on a change, it keeps the saved answer; null clears it. Unspecified is not the same as remote.'),
-            'fields' => $schema->object()->nullable()->description('Custom field values, keyed by the field id get-life-event gives. A repeating group takes a list of repetitions, each as {id, values}: the id is the row get-life-event gives, and the values are keyed by the ids of the fields inside the group.'),
+            'duration_in_minutes' => $schema->integer()->nullable()->description('Duration in minutes.'),
+            'user_was_there' => $schema->boolean()->description('True adds the user’s own contact to the participants, false removes it (refused when recorded for that contact). Last in touch moves only when true and the type allows.'),
+            'is_in_person' => $schema->boolean()->nullable()->description('Met the participants in person; null clears it. Unspecified is not remote.'),
+            'fields' => $schema->object()->nullable()->description('Custom values by field id from get-life-event. A repeating group takes a list of {id, values} (id: the row from get-life-event; values by field id).'),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Offer a category of relationship types when contacts are linked, or stop offering it. Relationships already written stay.')]
+#[Description('Offer or stop offering a category of relationship types. Existing relationships stay.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class SetRelationshipCategoryActivation extends Tool
     {
         return [
             'relationship_category' => $schema->string()->description('The id from list-relationship-categories.')->required(),
-            'is_active' => $schema->boolean()->description('True to offer it, false to stop offering it.')->required(),
+            'is_active' => $schema->boolean()->description('True to offer it.')->required(),
         ];
     }
 }
