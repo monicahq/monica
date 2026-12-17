@@ -2,7 +2,7 @@
 id: contacts.change-template
 title: Athraigh teimpléad teagmhálaí
 description: Bog duine chuig teimpléad eile, féach roimh ré cad a tharlaíonn do gach a scríobh tú fúthu, agus téigh ar ais má athraíonn tú d’intinn.
-slug: athraigh-teimpléad-teagmhalai
+slug: athraigh-teimplead-teagmhalai
 section: daoine
 last_updated: 2026-11-25
 ---

@@ -44,7 +44,7 @@ RUN set -eux; \
         soap \
         zip \
     ; \
-	curl -fsSL https://github.com/php/pie/releases/download/1.6.4/pie.phar -o /tmp/pie.phar; \
+	curl --proto '=https' -fsSL https://github.com/php/pie/releases/download/1.6.4/pie.phar -o /tmp/pie.phar; \
 	echo '16e87b4e3870dc3045690afaf0b6833dab4af23b418cebd121aedb96ffe1946d /tmp/pie.phar' | sha256sum --strict --check -; \
     \
     php /tmp/pie.phar install --no-cache \
