@@ -316,24 +316,24 @@ Route::get('docs/api/{section}', [ApiDocsController::class, 'show'])
     ->name('docs.api.show');
 
 Route::get('docs/{locale}.md', [PortalDocsMarkdownController::class, 'index'])
-    ->where('locale', '[a-z]{2}(_[A-Z]{2})?')
+    ->where('locale', '[a-z]{2,3}(_[A-Z]{2})?')
     ->name('docs.portal.markdown.index');
 
 Route::get('docs/{locale}/{section}.md', [PortalDocsMarkdownController::class, 'show'])
-    ->where(['locale' => '[a-z]{2}(_[A-Z]{2})?', 'section' => '[a-z0-9\-]+'])
+    ->where(['locale' => '[a-z]{2,3}(_[A-Z]{2})?', 'section' => '[a-z0-9\-]+'])
     ->name('docs.portal.markdown.section');
 
 Route::get('docs/{locale}/{section}/{slug}.md', [PortalDocsMarkdownController::class, 'show'])
-    ->where(['locale' => '[a-z]{2}(_[A-Z]{2})?', 'section' => '[a-z0-9\-]+', 'slug' => '[a-z0-9\-]+'])
+    ->where(['locale' => '[a-z]{2,3}(_[A-Z]{2})?', 'section' => '[a-z0-9\-]+', 'slug' => '[a-z0-9\-]+'])
     ->name('docs.portal.markdown.show');
 
 Route::middleware(['portal.timing', 'searchable'])->group(function (): void {
     Route::get('docs/{locale}', [PortalDocsController::class, 'index'])
-        ->where('locale', '[a-z]{2}(_[A-Z]{2})?')
+        ->where('locale', '[a-z]{2,3}(_[A-Z]{2})?')
         ->name('docs.portal.index');
 
     Route::get('docs/{locale}/{section}/{slug?}', [PortalDocsController::class, 'show'])
-        ->where(['locale' => '[a-z]{2}(_[A-Z]{2})?', 'section' => '[a-z0-9\-]+', 'slug' => '[a-z0-9\-]+'])
+        ->where(['locale' => '[a-z]{2,3}(_[A-Z]{2})?', 'section' => '[a-z0-9\-]+', 'slug' => '[a-z0-9\-]+'])
         ->name('docs.portal.show');
 });
 
