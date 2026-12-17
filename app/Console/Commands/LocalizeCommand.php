@@ -242,30 +242,41 @@ class LocalizeCommand extends Command
         $broken = [];
 
         foreach (explode('|', $translation) as $wording) {
-            $prose = $this->proseOf($wording);
-
-            if (isset($rules['apostrophe']) && Str::contains($prose, $this->otherThan(self::APOSTROPHES, [$rules['apostrophe']]))) {
-                $broken[] = 'apostrophe';
-            }
-
-            if (isset($rules['space_before']) && $this->missesASpaceBeforeAMark($prose, $rules['space_before'])) {
-                $broken[] = 'space_before';
-            }
-
-            if (isset($rules['quotes']) && Str::contains($prose, $this->otherThan(self::DOUBLE_QUOTES, $rules['quotes']))) {
-                $broken[] = 'quotes';
-            }
-
-            if (isset($rules['quotes']) && $this->quotesTheWrongWay($prose, $rules['quotes'])) {
-                $broken[] = 'quotes';
-            }
-
-            if (isset($rules['forbidden_words']) && $this->usesAForbiddenWord($prose, $rules['forbidden_words'])) {
-                $broken[] = 'forbidden_words';
-            }
+            $broken = [...$broken, ...$this->typographyRulesBrokenByWording($this->proseOf($wording), $rules)];
         }
 
         return array_values(array_unique($broken));
+    }
+
+    /**
+     * @param  array<string, mixed>  $rules
+     * @return list<string>
+     */
+    private function typographyRulesBrokenByWording(string $prose, array $rules): array
+    {
+        $broken = [];
+
+        if (isset($rules['apostrophe']) && Str::contains($prose, $this->otherThan(self::APOSTROPHES, [$rules['apostrophe']]))) {
+            $broken[] = 'apostrophe';
+        }
+
+        if (isset($rules['space_before']) && $this->missesASpaceBeforeAMark($prose, $rules['space_before'])) {
+            $broken[] = 'space_before';
+        }
+
+        if (isset($rules['quotes']) && Str::contains($prose, $this->otherThan(self::DOUBLE_QUOTES, $rules['quotes']))) {
+            $broken[] = 'quotes';
+        }
+
+        if (isset($rules['quotes']) && $this->quotesTheWrongWay($prose, $rules['quotes'])) {
+            $broken[] = 'quotes';
+        }
+
+        if (isset($rules['forbidden_words']) && $this->usesAForbiddenWord($prose, $rules['forbidden_words'])) {
+            $broken[] = 'forbidden_words';
+        }
+
+        return $broken;
     }
 
     /** @param  array<string, string>  $spaces */
