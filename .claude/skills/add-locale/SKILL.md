@@ -13,11 +13,11 @@ files first and describing it second.
 
 You MUST follow these steps, in order:
 
-1. You MUST declare the locale in the `aliases` array of `config/localization.php` whenever the name
+1. You MUST declare the locale in the `aliases` array of `config/localization_main.php` whenever the name
    this project uses differs from the one laravel-lang uses. laravel-lang names Dutch `nl` and Italian
    `it`, this project names them `nl_NL` and `it_IT`, and the alias is what maps one onto the other:
    ```php
-   Locale::Dutch->value => 'nl_NL',
+   'nl' => 'nl_NL',
    ```
 2. You MUST run `php artisan lang:add {locale} --no-interaction`. It writes `lang/{locale}.json` and
    `lang/{locale}/`, which hold the strings the framework and its packages supply, meaning validation,

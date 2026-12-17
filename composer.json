@@ -62,7 +62,7 @@
         "fakerphp/faker": "^1.23",
         "http-interop/http-factory-guzzle": "^1.2",
         "larastan/larastan": "^3.9.2",
-        "laravel-lang/common": "^6.8",
+        "laravel-lang/common": "^20.5",
         "laravel-notification-channels/telegram": "^8.0",
         "laravel/boost": "^2.5",
         "laravel/pail": "^1.2.5",
@@ -157,7 +157,7 @@
         ],
         "specify-upgrade": [
             "specify integration upgrade --force",
-            "specify extension add companion --from https://github.com/alfredoperez/speckit-companion/releases/download/speckit-ext-v0.29.0/companion-0.29.0.zip --force",
+            "specify extension add companion --from https://github.com/alfredoperez/speckit-companion/releases/download/speckit-ext-v0.30.0/companion-0.30.0.zip --force",
             "specify extension add bug --force",
             "specify extension add assess --force",
             "specify extension add archive --from https://github.com/stn1slv/spec-kit-archive/archive/refs/tags/v1.4.0.zip --force"
