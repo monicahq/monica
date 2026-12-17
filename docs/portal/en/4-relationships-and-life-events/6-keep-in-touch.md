@@ -53,7 +53,7 @@ When you have never been in touch since you started, Monica counts from the day 
 
 A few things follow from this:
 
-- **Only life events move it.** Last in touch is the date of the most recent life event you were there for, of a type that counts. When you record one, the next moment moves on its own. @doc(customise.life-event-types, "Life event types") explains which types count.
+- **Only life events move it.** Last in touch is the date of the most recent life event you were there for. When you record one, the next moment moves on its own. @doc(customise.life-event-types, "Life event types") explains the rule.
 - **Months follow the calendar.** From 31 January, one month later is the last day of February, never 3 March.
 - **Missed moments do not pile up.** If you have not seen Phoebe for five months, she is suggested once, not five times.
 - **Changing the rhythm recounts from the same day.** Change Phoebe from every month to every three months, and the next moment moves to three months after you last saw her.
@@ -124,4 +124,4 @@ Monica never sends it when nobody needs attention. Choose **Disabled** to stop i
 
 - @doc(life-events.record) to move Last in touch for the people you were with.
 - @doc(life-events.timeline) to see everything you recorded with someone.
-- @doc(customise.life-event-types, "Choose which life event types count") for Last in touch.
+- @doc(customise.life-event-types, "Life event types") for how Last in touch is worked out.

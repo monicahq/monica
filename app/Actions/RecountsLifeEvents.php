@@ -12,14 +12,13 @@ namespace App\Actions;
 use App\Enums\DatePrecisionEnum;
 use App\Models\Contact;
 use App\Models\LifeEventParticipant;
-use App\Models\LifeEventType;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 
 /**
  * The count of life events a contact took part in, the date of the latest, and the date of the latest
- * already past that the user was there for and whose type updates Last in touch, worked out again from what is recorded.
+ * already past that the user was there for, Last in touch, worked out again from what is recorded.
  * Last seen, the bounds of the latest meeting in person, is worked out in the same pass.
  *
  * Shared by the actions that take a life event away from somebody, because a removal cannot be undone
@@ -45,7 +44,6 @@ trait RecountsLifeEvents
         $lastInTouch = $this->participationsOf($contactIds)
             ->where('life_events.user_was_there', true)
             ->whereDate('life_events.happened_on', '<=', CarbonImmutable::today())
-            ->whereIn('life_events.life_event_type_id', LifeEventType::query()->withTrashed()->select('id')->where('updates_last_in_touch', true))
             ->selectRaw('life_event_participants.participant_id, max(life_events.happened_on) as latest')
             ->toBase()
             ->pluck('latest', 'participant_id');

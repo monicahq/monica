@@ -23,6 +23,7 @@ const lifeEventPanel = (projection) => ({
     newUrl: projection.newUrl,
     today: projection.today,
     userWasThere: projection.userWasThere,
+    presenceTouched: projection.presenceTouched,
     durationUnit: projection.duration.unit,
     durationAmount: projection.duration.amount,
     flashing: null,
@@ -121,6 +122,7 @@ const lifeEventPanel = (projection) => ({
         this.step = 'details';
         this.changing = false;
         this.query = '';
+        this.followPresenceSuggestion(known);
         this.followMeetingSuggestion(id);
         this.focusOn('life-event-date');
 
@@ -130,6 +132,14 @@ const lifeEventPanel = (projection) => ({
 
         this.openPieces = this.openPieces.filter((piece) => !piece.startsWith('field-'));
         this.$ajax(fieldsUrl, { target: 'life-event-custom-fields' });
+    },
+
+    followPresenceSuggestion(type) {
+        if (this.presenceTouched || this.subjectIsMe || type === undefined) {
+            return;
+        }
+
+        this.userWasThere = type.wasThere;
     },
 
     changeType(el) {
@@ -248,6 +258,7 @@ const lifeEventPanel = (projection) => ({
         this.type = null;
         this.subject = projection.subject;
         this.userWasThere = projection.userWasThere;
+        this.presenceTouched = projection.presenceTouched;
         this.durationUnit = 'hours';
         this.durationAmount = '';
         this.people = [];

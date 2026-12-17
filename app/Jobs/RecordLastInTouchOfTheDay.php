@@ -14,7 +14,6 @@ use App\Enums\DatePrecisionEnum;
 use App\Models\Contact;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
-use App\Models\LifeEventType;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Builder;
@@ -63,7 +62,6 @@ class RecordLastInTouchOfTheDay implements ShouldQueue
             ->whereDate('happened_on', '>=', CarbonImmutable::yesterday())
             ->whereDate('happened_on', '<=', CarbonImmutable::today())
             ->where('user_was_there', true)
-            ->whereIn('life_event_type_id', LifeEventType::query()->withTrashed()->select('id')->where('updates_last_in_touch', true))
             ->select('id');
 
         return $this->participantsOf($lifeEvents);

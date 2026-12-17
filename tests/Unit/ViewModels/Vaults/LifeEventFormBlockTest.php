@@ -277,6 +277,29 @@ class LifeEventFormBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_lets_the_type_picked_suggest_whether_the_user_was_there_until_somebody_answers(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+        $meal = LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id, 'name' => 'Meal', 'updates_last_in_touch' => true]);
+        $marriage = LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id, 'name' => 'Marriage', 'updates_last_in_touch' => false]);
+
+        $new = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, isAskedFor: true)->projection();
+        $suggestions = collect($new['types'])->pluck('wasThere', 'id');
+
+        $this->assertFalse($new['presenceTouched']);
+        $this->assertTrue($suggestions[$meal->id]);
+        $this->assertFalse($suggestions[$marriage->id]);
+
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $vault->id, 'life_event_type_id' => $marriage->id, 'user_was_there' => false]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $jim->id, 'position' => 0]);
+
+        $old = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent)->projection();
+
+        $this->assertTrue($old['presenceTouched']);
+    }
+
+    #[Test]
     public function it_brings_back_whether_the_user_was_there_when_the_form_is_refused(): void
     {
         [$user, $vault, $jim] = $this->jim();

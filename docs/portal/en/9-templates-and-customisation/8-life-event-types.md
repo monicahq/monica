@@ -45,16 +45,15 @@ Changing its fields never changes the life events already recorded: they keep th
 
 ## Last in touch
 
-Every contact page shows **Last in touch**: the day of the latest life event you were there for with that person. A life event counts only when two things are true:
+Every contact page shows **Last in touch**: the day of the latest life event you were there for with that person. Only the switch **I was there** on the life event decides it. Say Pam tells you that Jim and Dwight had an argument: you record it with both of them, leave the switch off, and neither page moves, because you did not see them. Say you went to Jim’s wedding: you turn the switch on, and his page moves, even though a marriage is usually news.
 
-- You were there. When you record it, the switch **I was there** says so, and it starts off. Say Pam tells you that Jim and Dwight had an argument: you record it with both of them, leave the switch off, and neither page moves, because you did not see them.
-- Its type says so. On a type, the switch **Updates “Last in touch”** decides it.
+On a type, the switch **“I was there” starts on** only chooses where **I was there** starts when you pick that type. You can always change it on each life event.
 
-- A moment you share with someone, such as a **Call**, a **Meal** or a **Meeting**, updates it. The types that came with your account start that way.
-- News about one person, such as a **Move**, a **New job** or an **Illness**, does not. Recording that Jim moved does not mean you saw Jim.
-- A type you add updates it until you switch it off.
+- A moment you share with someone, such as a **Call**, a **Meal** or a **Meeting**, starts on. The types that came with your account start that way.
+- News about one person, such as a **Move**, a **New job** or an **Illness**, starts off. Recording that Jim moved does not mean you saw Jim.
+- A type you add starts on until you switch it off.
 
-A life event dated in the future counts from its day. When you change **I was there** on a life event you recorded, Monica works the date out again for everybody in it. When you change the switch on a type, Monica works the date out again for everybody who took part in a life event of that type, which takes a moment.
+A life event dated in the future counts from its day. When you change **I was there** on a life event you recorded, Monica works the date out again for everybody in it. Changing the switch on a type never changes a life event already recorded.
 
 ## In person
 
@@ -68,7 +67,7 @@ The question appears when you were there with somebody else. It starts on what t
 
 You can change the answer on each life event. **Not specified** is not the same as **No**: it means you did not say. Changing the setting of a type never changes the life events already recorded, and Monica does not guess for the ones you recorded before. Open an old life event and choose **Use the suggestion for this type** to classify it.
 
-Last seen is worded as precisely as you know the date. A meeting you only know as April 2025 reads **April 2025**. When no life event qualifies, the page says **No recorded meeting**, since Monica may not hold the whole history of the relationship. A life event dated in the future counts from its day, and a trip counts up to its last day so far. Last seen is not a Last in touch rule: a type with **Updates “Last in touch”** switched off still counts when you answer **Yes**.
+Last seen is worded as precisely as you know the date. A meeting you only know as April 2025 reads **April 2025**. When no life event qualifies, the page says **No recorded meeting**, since Monica may not hold the whole history of the relationship. A life event dated in the future counts from its day, and a trip counts up to its last day so far. A type with **“I was there” starts on** switched off still counts when you answer **Yes**.
 
 ## Stop offering a type, or delete it
 
