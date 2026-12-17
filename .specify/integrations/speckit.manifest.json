@@ -1,20 +1,20 @@
 {
   "integration": "speckit",
-  "version": "1.4.9",
+  "version": "1.5.1",
   "installed_at": "2026-08-20T20:48:11.929788+00:00",
   "files": {
     ".specify/scripts/bash/check-prerequisites.sh": "e127735bbc5ac42181e2a3c773a2d639979f865f18e74a1a977cdf53392a0a7d",
-    ".specify/scripts/bash/common.sh": "b2a6ed7efdcce4ff485f86711cee4a1cec43563688d06ac6809ac2dbff456b5b",
+    ".specify/scripts/bash/common.sh": "a05d140bacabcf7a4bceb438a9f551787150d410a8804ca3b58e0d3b7c59d4b7",
     ".specify/scripts/bash/create-new-feature.sh": "1a06ff6b3124a2b3ecbd15230d830b11802fe0192413fc267d6751c92456a39d",
     ".specify/scripts/bash/resolve-template.sh": "829e227096abc8bf0889889ec9f792f503ca5d395b7836a8a7eb739ee75214e7",
-    ".specify/scripts/bash/setup-plan.sh": "5a64d608ab33a74de1fdd0630123d11073df05ff22778cfa3d1d49fca7726026",
+    ".specify/scripts/bash/setup-plan.sh": "e70b9a9d61657adcef5a531d0909921079c581236b3e7f2b4b63d44b62d8b4ce",
     ".specify/scripts/bash/setup-tasks.sh": "4a33dd1e6c32ddc7d570f4b538572c54069192573eed0ec654d9fb826e31a4fe",
     ".specify/templates/checklist-template.md": "856532b3cb66171c662cc16f16b31a5856e4655a8666aad1e545bbfc7f603ca1",
     ".specify/templates/constitution-template.md": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3",
-    ".specify/templates/plan-template.md": "7e637502d41eccf0ca672496636365691fdca62ef37b27ec07fcb412dbfa90d4",
+    ".specify/templates/plan-template.md": "0464b90f97b2f621eb5e102475bd69fd07b3f5bd43101e613f9518b6bfe44fb9",
     ".specify/templates/spec-template.md": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e",
     ".specify/templates/tasks-template.md": "fc29a233f6f5a27ca31f1aa46b596af6500c627441c6e62b2bc4a1d721525842",
     ".specify/.gitignore": "0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88",
-    ".specify/scripts/bash/markdown_sections.py": "beb5e32ff09ca1d67936d624dfad4fe5d9a78f495f24914b7f0af28b501da2b5"
+    ".specify/scripts/bash/markdown_sections.py": "b41b20010768e571ac007ecf6674be1df03f859a01e115ef8860dcf6932a4703"
   }
 }

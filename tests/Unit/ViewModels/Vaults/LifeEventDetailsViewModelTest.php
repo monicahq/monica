@@ -188,7 +188,7 @@ class LifeEventDetailsViewModelTest extends TestCase
 
     private function readsToDraw(LifeEvent $lifeEvent): int
     {
-        $details = $this->details($lifeEvent->fresh());
+        $details = new LifeEventDetailsViewModel(user: $this->user, vault: $this->vault->fresh(), lifeEvent: $lifeEvent->fresh());
 
         DB::flushQueryLog();
         DB::enableQueryLog();

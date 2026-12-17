@@ -58,6 +58,7 @@ class ContactResource extends JsonResource
                 'initials' => $this->initials,
                 'avatar_colour' => $this->avatar_colour,
                 'avatar' => $this->avatarLocation(),
+                'avatar_url' => route('api.v1.contacts.avatar.show', [$this->vault, $this->resource]),
                 'is_favourite' => $this->is_favourite,
                 'is_archived' => $this->is_archived,
                 'is_partial' => $this->is_partial,

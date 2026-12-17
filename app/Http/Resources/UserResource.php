@@ -42,6 +42,7 @@ class UserResource extends JsonResource
                 'contact_list_direction' => $this->contact_list_direction,
                 'dashboard_expanded_sections' => array_map(fn (DashboardSectionEnum $section): string => $section->value, $this->expandedDashboardSections()),
                 'uses_readable_addresses' => $this->uses_readable_addresses,
+                'uses_gravatar' => $this->uses_gravatar,
                 'shows_vault_list' => $this->shows_vault_list,
                 'welcomed_at' => $this->welcomed_at?->timestamp,
                 'full_access_offer_dismissed_at' => $this->full_access_offer_dismissed_at?->timestamp,

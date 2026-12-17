@@ -54,9 +54,7 @@ class ContactListCells
             'isArchived' => $contact->is_archived,
             'isDeceased' => $contact->is_deceased,
             'showsStar' => $contact->is_favourite && ! $splitsFavourites,
-            'avatarUrl' => $contact->avatar === null
-                ? null
-                : route('files.variants.show', ['vault' => $this->vault, 'file' => $contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
+            'avatarUrl' => ContactAvatar::webUrl($contact, $this->vault),
             'url' => route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
             'cells' => array_map(fn (array $values, ContactListColumn $column): array => [
                 'values' => $values,

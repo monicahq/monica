@@ -12,6 +12,7 @@ namespace App\ViewModels\Vaults;
 use App\Enums\DateFormatEnum;
 use App\Enums\KeepInTouchStatusEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\ContactAvatar;
 use App\Helpers\KeepInTouchSchedule;
 use App\Models\Contact;
 use App\Models\User;
@@ -53,11 +54,7 @@ class KeepInTouchRow
     {
         $contact = $this->contact();
 
-        if ($contact->avatar === null) {
-            return null;
-        }
-
-        return route('files.variants.show', ['vault' => $contact->vault, 'file' => $contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]);
+        return ContactAvatar::webUrl($contact, $contact->vault);
     }
 
     public function status(): KeepInTouchStatusEnum

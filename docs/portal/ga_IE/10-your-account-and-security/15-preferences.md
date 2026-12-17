@@ -4,7 +4,7 @@ title: Roghnaigh do theanga, do fhormáidí agus do chrios ama
 description: Socraigh an teanga, na formáidí ama agus dáta, na deighilteoirí uimhreacha, an crios ama agus liosta na dtaisceadán a úsáideann Monica duit ar gach gléas.
 slug: roghanna
 section: do-chuntas-agus-slandail
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Roghnaigh do theanga, do fhormáidí agus do chrios ama
@@ -22,6 +22,24 @@ Oscail do shocruithe agus roghnaigh **Roghanna**. Sábháiltear gach rogha chomh
 - Socraíonn **Naisc** cad leis a scríobhtar seoladh taisceadáin nó duine: **Ainmneacha inléite**, mar `/vaults/personal/contacts/rachel-green`, nó **Aitheantóirí**, sraith litreacha agus digití nach n-athraíonn le hainm riamh. Leanann seoltaí a shábháil tú cheana ag obair ar aon nós.
 
 Taispeánann an líne ag bun an rannáin an t-am agus an dáta mar a scríobhfaidh Monica iad.
+
+## Gravatar
+
+Is seirbhís saor in aisce é Gravatar, ag gravatar.com, ina gceanglaíonn daoine pictiúr lena seoladh ríomhphoist. Úsáideann go leor suíomhanna gréasáin é chun aghaidh a thaispeáint in aice le hainm. Má tá Gravatar ag Rachel Green do `rachel@friends.example`, is féidir le haon suíomh a bhfuil an seoladh sin ar eolas aige a pictiúr a thaispeáint.
+
+Cas air **Úsáid Gravatar do theagmhálaithe gan grianghraf** chun ligean do Monica an rud céanna a dhéanamh. Ansin taispeántar duine nár thug tú grianghraf dó leis an bpictiúr a roghnaigh sé ar Gravatar, in ionad a cheannlitreacha, gach áit a dtaispeánann Monica é: i liostaí, ar a leathanach, sa chuardach agus ar an bpainéal. Triaileann Monica a sheoltaí ríomhphoist san ord ina dtaispeántar iad ar a leathanach, agus úsáidtear an chéad cheann a bhfuil pictiúr aige. Coinníonn duine gan Gravatar a cheannlitreacha.
+
+Tá an socrú múchta go dtí go gcasann tú air é. Bíonn tús áite i gcónaí ag grianghraf a uaslódálann tú, mar sin ní chuireann casadh air riamh pictiúr a roghnaigh tú as áit.
+
+### An méid a fhoghlaimíonn Gravatar
+
+Fiafraíonn Monica de Gravatar thar do cheann, óna fhreastalaí féin agus ní ó do bhrabhsálaí riamh. Faigheann Gravatar foirm scrofa den seoladh ríomhphoist, nach féidir leis a iompú ar ais ina seoladh. Ní fhaigheann sé riamh an seoladh féin, ainm an duine, d’ainm ná do sheoladh IP, agus ní fhoghlaimíonn sé riamh gur uaitse a tháinig an t-iarratas.
+
+Coinníonn Monica gach pictiúr a thagann ó Gravatar ar feadh suas le seachtain, mar sin is annamh a fhiafraítear de Gravatar. Ní dhéantar ach an pictiúr a thaispeáint: ní shábháiltear é mar ghrianghraf an duine, agus níl sé mar chuid d’onnmhairiú ná den mhéid a shioncronaíonn do ghuthán.
+
+:::note
+Ní sheoltar seoladh ríomhphoist atá marcáilte íogair chuig Gravatar riamh.
+:::
 
 ## Crios ama
 

@@ -4,7 +4,7 @@ title: Chọn ngôn ngữ, định dạng và múi giờ
 description: Đặt ngôn ngữ, dạng giờ và ngày, dấu phân cách số, múi giờ và danh sách kho mà Monica dùng cho bạn trên mọi thiết bị.
 slug: tuy-chon
 section: tai-khoan-va-bao-mat
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Chọn ngôn ngữ, định dạng và múi giờ
@@ -22,6 +22,24 @@ Mở phần thiết lập của bạn và chọn **Tùy chọn**. Mỗi lựa ch
 - **Liên kết** quyết định địa chỉ của một kho hay một người được viết bằng gì: **Tên dễ đọc**, chẳng hạn `/vaults/personal/contacts/rachel-green`, hoặc **Định danh**, một chuỗi chữ cái và chữ số không bao giờ đổi theo tên. Những địa chỉ bạn đã lưu vẫn hoạt động theo cả hai cách.
 
 Dòng ở cuối phần cho thấy giờ và ngày sẽ được Monica viết ra như thế nào.
+
+## Gravatar
+
+Gravatar, tại gravatar.com, là một dịch vụ miễn phí nơi mọi người gắn một hình vào địa chỉ thư của mình. Nhiều trang web dùng nó để hiện khuôn mặt bên cạnh tên. Nếu Rachel Green có Gravatar cho `rachel@friends.example`, bất kỳ trang nào biết địa chỉ đó đều có thể hiện hình của cô ấy.
+
+Bật **Dùng Gravatar cho liên hệ không có ảnh** để Monica làm điều tương tự. Một người mà bạn chưa thêm ảnh khi đó sẽ hiện bằng hình họ đã chọn trên Gravatar, thay cho chữ đầu tên, ở mọi nơi Monica hiện họ: trong danh sách, trên trang của họ, trong tìm kiếm và trên trang tổng quan. Monica thử các địa chỉ thư của họ theo thứ tự trang của họ hiện, và dùng địa chỉ đầu tiên có hình. Người không có Gravatar vẫn giữ chữ đầu tên.
+
+Cài đặt này tắt cho đến khi bạn bật. Ảnh bạn tải lên luôn được ưu tiên, nên bật nó không bao giờ thay thế một hình bạn đã chọn.
+
+### Gravatar biết được gì
+
+Monica thay bạn hỏi Gravatar từ máy chủ của chính Monica, không bao giờ từ trình duyệt của bạn. Gravatar nhận một dạng đã xáo trộn của địa chỉ thư, mà nó không thể chuyển ngược lại thành địa chỉ. Nó không bao giờ nhận chính địa chỉ, tên của người đó, tên của bạn hay địa chỉ IP của bạn, và không bao giờ biết yêu cầu đến từ bạn.
+
+Monica giữ hình nhận được tối đa một tuần, nên Gravatar ít khi bị hỏi. Hình chỉ được hiện: nó không được lưu làm ảnh của người đó, và không nằm trong bản xuất hay trong những gì điện thoại của bạn đồng bộ.
+
+:::note
+Địa chỉ thư được đánh dấu là nhạy cảm không bao giờ được gửi đến Gravatar.
+:::
 
 ## Múi giờ
 

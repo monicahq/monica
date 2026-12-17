@@ -12,6 +12,7 @@ namespace App\ViewModels\Vaults;
 use App\Actions\SearchRecords;
 use App\Enums\DateFormatEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\ContactAvatar;
 use App\Helpers\SearchWords;
 use App\Models\Contact;
 use App\Models\Entity;
@@ -153,9 +154,11 @@ class SearchViewModel
             'name' => $record->searchableName(),
             'markedName' => $this->marked($record->searchableName(), $words),
             'url' => $this->url($record),
-            'avatarUrl' => $record instanceof LifeEvent || $record->avatar === null
-                ? null
-                : route('files.variants.show', ['vault' => $record->vault, 'file' => $record->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
+            'avatarUrl' => match (true) {
+                $record instanceof Contact => ContactAvatar::webUrl($record, $record->vault),
+                $record instanceof LifeEvent, $record->avatar === null => null,
+                default => route('files.variants.show', ['vault' => $record->vault, 'file' => $record->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
+            },
             'isLifeEvent' => $record instanceof LifeEvent,
             'vault' => $this->acrossAccount ? $record->vault->name : null,
             'isArchived' => ! $record instanceof LifeEvent && $record->is_archived,

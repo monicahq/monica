@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Enums\ShareLinkExpiryEnum;
+use App\Helpers\ContactAvatar;
 use App\Helpers\FlagState;
 use App\Models\Contact;
 use App\Models\ShareLink;
@@ -90,11 +91,7 @@ class ShareLinkFormViewModel
 
     public function avatarUrl(): ?string
     {
-        if ($this->contact->avatar === null) {
-            return null;
-        }
-
-        return route('files.variants.show', ['vault' => $this->vault, 'file' => $this->contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]);
+        return ContactAvatar::webUrl($this->contact, $this->vault);
     }
 
     public function contactUrl(): string

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
+use App\Helpers\ContactAvatar;
 use App\Helpers\DeathDate;
 use App\Models\Contact;
 use App\Models\Vault;
@@ -126,10 +127,6 @@ class FamilyTreeBlock
 
     private function avatarUrl(Contact $person): ?string
     {
-        if ($person->avatar === null) {
-            return null;
-        }
-
-        return route('files.variants.show', ['vault' => $this->vault, 'file' => $person->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]);
+        return ContactAvatar::webUrl($person, $this->vault);
     }
 }

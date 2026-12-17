@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+/*
+ * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+return [
+
+    /*
+    |--------------------------------------------------------------------------
+    | Locale aliases
+    |--------------------------------------------------------------------------
+    |
+    | Read by laravel-lang. The keys are its canonical locale codes and the
+    | values are the codes of lang/ in this project, so that php artisan
+    | lang:add and lang:update write and find lang/fr_FR.json rather than
+    | lang/fr.json. The add-locale skill says when to add one.
+    |
+    */
+
+    'aliases' => [
+        'ar' => 'ar_SA',
+        'bn' => 'bn_BD',
+        'fr' => 'fr_FR',
+        'ca' => 'ca_ES',
+        'da' => 'da_DK',
+        'de' => 'de_DE',
+        'el' => 'el_GR',
+        'es' => 'es_ES',
+        'fi' => 'fi_FI',
+        'fil' => 'fil_PH',
+        'ga' => 'ga_IE',
+        'hi' => 'hi_IN',
+        'hu' => 'hu_HU',
+        'is' => 'is_IS',
+        'it' => 'it_IT',
+        'ja' => 'ja_JP',
+        'ko' => 'ko_KR',
+        'lt' => 'lt_LT',
+        'nb' => 'nb_NO',
+        'nl' => 'nl_NL',
+        'pl' => 'pl_PL',
+        'pt' => 'pt_PT',
+        'ru' => 'ru_RU',
+        'si' => 'si_LK',
+        'sv' => 'sv_SE',
+        'ta' => 'ta_IN',
+        'th' => 'th_TH',
+        'tr' => 'tr_TR',
+        'uz_Latn' => 'uz_UZ',
+        'vi' => 'vi_VN',
+    ],
+
+];

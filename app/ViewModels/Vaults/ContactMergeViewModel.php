@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\ViewModels\Vaults;
 
 use App\Actions\PreviewContactMerge;
+use App\Helpers\ContactAvatar;
 use App\Helpers\PageSize;
 use App\Models\Contact;
 use App\Models\User;
@@ -191,9 +192,7 @@ class ContactMergeViewModel
     {
         return [
             'name' => $contact->name,
-            'avatarUrl' => $contact->avatar === null
-                ? null
-                : route('files.variants.show', ['vault' => $this->vault, 'file' => $contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]),
+            'avatarUrl' => ContactAvatar::webUrl($contact, $this->vault),
             'url' => route('contacts.show', ['vault' => $this->vault, 'contact' => $contact]),
         ];
     }

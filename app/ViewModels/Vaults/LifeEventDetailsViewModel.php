@@ -15,6 +15,7 @@ use App\Enums\FieldTypeEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\VaultColourEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\ContactAvatar;
 use App\Helpers\Duration;
 use App\Helpers\FieldValueFormatter;
 use App\Models\Contact;
@@ -142,9 +143,7 @@ class LifeEventDetailsViewModel
                 return [
                     'name' => $person->name,
                     'url' => $this->urlOf($person),
-                    'avatarUrl' => $person instanceof Contact && $person->avatar !== null
-                        ? route('files.variants.show', ['vault' => $this->vault, 'file' => $person->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS])
-                        : null,
+                    'avatarUrl' => $person instanceof Contact ? ContactAvatar::webUrl($person, $this->vault) : null,
                     'relation' => $relation,
                     'role' => $participation->role,
                     'notes' => $participation->notes,

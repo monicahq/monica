@@ -18,10 +18,8 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Illuminate\Translation\MessageSelector;
-use LaravelLang\Publisher\Helpers\Config;
-use LaravelLang\Publisher\Processors\Update;
-use LaravelLang\Publisher\Resources\Translation;
-use LaravelLang\Publisher\Services\Converters\Text\SmartPunctuationDecorator;
+use LaravelLang\Publisher\Collectors\PluginCollector;
+use LaravelLang\Publisher\Collectors\SourceCollector;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RegexIterator;
@@ -231,11 +229,12 @@ class LocalizeCommand extends Command
         }
     }
 
-    /** @return list<string> */
-    private function typographyRulesBrokenBy(string $translation, string $locale): array
+    /**
+     * @param  array<string, mixed>  $rules
+     * @return list<string>
+     */
+    private function typographyRulesBrokenBy(string $translation, array $rules): array
     {
-        $rules = config("localization.locales.{$locale}.typography", []);
-
         if ($rules === []) {
             return [];
         }
@@ -243,30 +242,41 @@ class LocalizeCommand extends Command
         $broken = [];
 
         foreach (explode('|', $translation) as $wording) {
-            $prose = $this->proseOf($wording);
-
-            if (isset($rules['apostrophe']) && Str::contains($prose, $this->otherThan(self::APOSTROPHES, [$rules['apostrophe']]))) {
-                $broken[] = 'apostrophe';
-            }
-
-            if (isset($rules['space_before']) && $this->missesASpaceBeforeAMark($prose, $rules['space_before'])) {
-                $broken[] = 'space_before';
-            }
-
-            if (isset($rules['quotes']) && Str::contains($prose, $this->otherThan(self::DOUBLE_QUOTES, $rules['quotes']))) {
-                $broken[] = 'quotes';
-            }
-
-            if (isset($rules['quotes']) && $this->quotesTheWrongWay($prose, $rules['quotes'])) {
-                $broken[] = 'quotes';
-            }
-
-            if (isset($rules['forbidden_words']) && $this->usesAForbiddenWord($prose, $rules['forbidden_words'])) {
-                $broken[] = 'forbidden_words';
-            }
+            $broken = [...$broken, ...$this->typographyRulesBrokenByWording($this->proseOf($wording), $rules)];
         }
 
         return array_values(array_unique($broken));
+    }
+
+    /**
+     * @param  array<string, mixed>  $rules
+     * @return list<string>
+     */
+    private function typographyRulesBrokenByWording(string $prose, array $rules): array
+    {
+        $broken = [];
+
+        if (isset($rules['apostrophe']) && Str::contains($prose, $this->otherThan(self::APOSTROPHES, [$rules['apostrophe']]))) {
+            $broken[] = 'apostrophe';
+        }
+
+        if (isset($rules['space_before']) && $this->missesASpaceBeforeAMark($prose, $rules['space_before'])) {
+            $broken[] = 'space_before';
+        }
+
+        if (isset($rules['quotes']) && Str::contains($prose, $this->otherThan(self::DOUBLE_QUOTES, $rules['quotes']))) {
+            $broken[] = 'quotes';
+        }
+
+        if (isset($rules['quotes']) && $this->quotesTheWrongWay($prose, $rules['quotes'])) {
+            $broken[] = 'quotes';
+        }
+
+        if (isset($rules['forbidden_words']) && $this->usesAForbiddenWord($prose, $rules['forbidden_words'])) {
+            $broken[] = 'forbidden_words';
+        }
+
+        return $broken;
     }
 
     /** @param  array<string, string>  $spaces */
@@ -360,6 +370,7 @@ class LocalizeCommand extends Command
     {
         $existing = $this->existingTranslations($locale);
         $isSource = $locale === $this->sourceLocale();
+        $typographyRules = config("localization.locales.{$locale}.typography", []);
 
         $translations = [];
         $missing = 0;
@@ -404,7 +415,7 @@ class LocalizeCommand extends Command
                 $uncounted[] = $key;
             }
 
-            foreach ($this->typographyRulesBrokenBy($translation, $locale) as $rule) {
+            foreach ($this->typographyRulesBrokenBy($translation, $typographyRules) as $rule) {
                 $missing++;
                 $typography[$rule][] = $key;
             }
@@ -475,16 +486,13 @@ class LocalizeCommand extends Command
             }
         }
 
-        $update = new Update(
-            output: $this->output,
-            locales: ['en'],
-            decorator: new SmartPunctuationDecorator(app(Config::class)),
-            config: app(Config::class),
-            translation: ($translation = new Translation),
-        );
-        $update->prepare()->collect();
+        $sources = app(SourceCollector::class)->all(app(PluginCollector::class)->find());
 
-        $keys = array_merge($keys, $translation->toArray()['en']['en.json']);
+        foreach ($sources['{locale}.json'] ?? [] as $source) {
+            foreach (array_keys($source['items']) as $key) {
+                $keys[$key] = true;
+            }
+        }
 
         $keys = array_map(strval(...), array_keys($keys));
 

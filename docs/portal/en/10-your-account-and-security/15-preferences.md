@@ -4,7 +4,7 @@ title: Choose your language, formats and time zone
 description: Set the language, time and date formats, number separators, time zone and the list of vaults Monica uses for you on every device.
 slug: preferences
 section: your-account-and-security
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Choose your language, formats and time zone
@@ -22,6 +22,24 @@ Open your settings and choose **Preferences**. Each option saves as soon as you 
 - **Links** decides what the address of a vault or a person is written with: **Readable names**, such as `/vaults/personal/contacts/rachel-green`, or **Identifiers**, a string of letters and digits that never changes with a name. Addresses you already saved keep working either way.
 
 The line at the foot of the section shows the time and the date as Monica will write them.
+
+## Gravatar
+
+Gravatar, at gravatar.com, is a free service where people attach a picture to their email address. Many websites use it to show a face next to a name. If Rachel Green has a Gravatar for `rachel@friends.example`, any site that knows that address can show her picture.
+
+Turn on **Use Gravatar for contacts without a photo** to let Monica do the same. A person you have not given a photo then appears with the picture they chose on Gravatar, instead of their initials, everywhere Monica draws them: in lists, on their page, in search and on the dashboard. Monica tries their email addresses in the order their page shows them, and uses the first one that has a picture. A person with no Gravatar keeps their initials.
+
+The setting is off until you turn it on. A photo you upload always comes first, so turning it on never replaces a picture you chose.
+
+### What Gravatar learns
+
+Monica asks Gravatar on your behalf, from its own server, never from your browser. Gravatar receives a scrambled form of the email address, which it cannot turn back into the address. It never receives the address itself, the person's name, your name or your IP address, and it never learns that the request came from you.
+
+Monica keeps the picture it receives for up to a week, so Gravatar is asked rarely. The picture is only shown: it is not saved as the person's photo, and it is not part of an export or of what your phone synchronises.
+
+:::note
+An email address marked as sensitive is never sent to Gravatar.
+:::
 
 ## Time zone
 

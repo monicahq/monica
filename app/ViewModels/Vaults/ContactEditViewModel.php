@@ -12,6 +12,7 @@ namespace App\ViewModels\Vaults;
 use App\Actions\ChangeContactTemplate;
 use App\Enums\StructureAppliesToEnum;
 use App\Enums\VersionStatusEnum;
+use App\Helpers\ContactAvatar;
 use App\Helpers\FlagState;
 use App\Helpers\TemplateChangePreview;
 use App\Models\Contact;
@@ -301,11 +302,7 @@ class ContactEditViewModel
 
     public function avatarUrl(): ?string
     {
-        if ($this->contact->avatar === null) {
-            return null;
-        }
-
-        return route('files.show', ['vault' => $this->vault, 'file' => $this->contact->avatar]);
+        return ContactAvatar::webUrl($this->contact, $this->vault, size: null);
     }
 
     public function uploadsAreOn(): bool

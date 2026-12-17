@@ -187,4 +187,43 @@ class PreferenceControllerTest extends TestCase
 
         $this->assertDatabaseHas('users', ['id' => $user->id, 'uses_readable_addresses' => false]);
     }
+
+    #[Test]
+    public function it_offers_gravatar_off_and_saves_it_on(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+
+        $html = (string) $this->actingAs($user)->get(route('settings.preferences.index'))->getContent();
+
+        $this->assertStringContainsString('Use Gravatar for contacts without a photo', $html);
+        $this->assertMatchesRegularExpression('/<input(?=[^>]*type="checkbox")(?=[^>]*name="uses_gravatar")(?![^>]*\\schecked[\\s=>])[^>]*>/', $html);
+        $this->assertStringContainsString('#gravatar', $html);
+
+        $this->actingAs($user)->put(route('settings.preferences.update'), [
+            'locale' => 'en',
+            'time_format' => '24',
+            'uses_readable_addresses' => '1',
+            'uses_gravatar' => '1',
+        ])->assertRedirect(route('settings.preferences.index'));
+
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'uses_gravatar' => true]);
+    }
+
+    #[Test]
+    public function it_keeps_gravatar_on_when_another_row_is_saved_without_it(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create(['uses_gravatar' => true]);
+
+        $this->actingAs($user)->put(route('settings.preferences.update'), [
+            'locale' => 'en',
+            'time_format' => '12',
+            'uses_readable_addresses' => '1',
+        ]);
+
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'uses_gravatar' => true]);
+    }
 }

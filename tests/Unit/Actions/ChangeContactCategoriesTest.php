@@ -225,10 +225,8 @@ class ChangeContactCategoriesTest extends TestCase
     #[Test]
     public function it_refuses_more_than_five_hundred_contacts(): void
     {
-        $assignments = Contact::factory()->count(501)
-            ->make(['account_id' => $this->user->account_id, 'vault_id' => $this->vault->id])
-            ->map(fn (Contact $contact): array => ['contact' => $contact, 'categories' => []])
-            ->all();
+        $contact = Contact::factory()->make(['account_id' => $this->user->account_id, 'vault_id' => $this->vault->id]);
+        $assignments = array_fill(0, 501, ['contact' => $contact, 'categories' => []]);
 
         $this->expectException(InvalidArgumentException::class);
 

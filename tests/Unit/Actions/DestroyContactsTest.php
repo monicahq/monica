@@ -128,7 +128,8 @@ class DestroyContactsTest extends TestCase
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-        $contacts = Contact::factory()->count(501)->make(['account_id' => $user->account_id, 'vault_id' => $vault->id])->all();
+        $contact = Contact::factory()->make(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $contacts = array_fill(0, 501, $contact);
 
         $this->expectException(InvalidArgumentException::class);
 

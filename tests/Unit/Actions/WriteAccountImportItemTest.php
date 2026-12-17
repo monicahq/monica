@@ -96,6 +96,7 @@ class WriteAccountImportItemTest extends TestCase
     #[Test]
     public function it_writes_every_item_of_a_monica_4_file_into_a_new_vault(): void
     {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
         $import = $this->imported();
         $me = $this->me($import);
         $dwight = $this->contactCalled($import, 'Dwight');
@@ -533,6 +534,7 @@ class WriteAccountImportItemTest extends TestCase
     #[Test]
     public function it_keeps_when_each_record_was_created_in_the_file(): void
     {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
         $import = $this->started();
 
         foreach (['pet', 'call', 'reminder', 'relationship'] as $kind) {
@@ -802,7 +804,6 @@ class WriteAccountImportItemTest extends TestCase
         new SeedLifeEventCategories(user: $user)->handle();
         new CreateDefaultTemplate(user: $user)->handle();
         new CreateDefaultTemplate(user: $user, supplied: DefaultTemplateEnum::BasicAnimal)->handle();
-        new CreateDefaultLifeEventTypes(user: $user)->handle();
         new SeedRelationshipTypes(user: $user)->handle();
 
         return $user;

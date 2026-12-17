@@ -14,11 +14,13 @@
         "testing-best-practices",
         "mcp-development",
         "configure-nightwatch",
+        "octane-development",
         "passport-development",
         "pennant-development",
         "scout-development",
         "socialite-development",
         "telescope-debugging",
+        "ai-sdk-development",
         "tailwindcss-development"
     ]
 }

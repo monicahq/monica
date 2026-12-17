@@ -27,6 +27,7 @@ use App\Models\User;
 use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Image\ImageException;
 use Illuminate\Support\Collection;
@@ -71,9 +72,14 @@ class ImportVCard
 
         return DB::transaction(function () use ($reader, $previouslyHeld): Contact {
             $contact = $this->writeTheName($reader);
+            $deletedLines = [];
 
-            $deletedLines = $this->writeTheFields($reader, $contact, $previouslyHeld, $this->setAsideSnapshots($contact));
-            $this->writeTheCategories($reader, $contact);
+            Model::withoutTouchingOn([Contact::class], function () use ($reader, $contact, $previouslyHeld, &$deletedLines): void {
+                $deletedLines = $this->writeTheFields($reader, $contact, $previouslyHeld, $this->setAsideSnapshots($contact));
+                $this->writeTheCategories($reader, $contact);
+            });
+
+            $contact->updateTimestamps();
             $this->writeThePhoto($reader, $contact);
             $this->keepTheCard($contact, $reader, $deletedLines);
 
