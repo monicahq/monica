@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\App;
 use Laravel\Scout\Attributes\SearchUsingFullText;
 use Laravel\Scout\Engines\DatabaseEngine;
+use Laravel\Scout\Engines\NullEngine;
 use Laravel\Scout\Searchable;
 
 /**
@@ -41,7 +42,9 @@ use Laravel\Scout\Searchable;
  */
 trait SearchesRecords
 {
-    use Searchable;
+    use Searchable {
+        syncMakeSearchable as private syncMakeSearchableWithScout;
+    }
 
     /** The name the record is listed under. */
     abstract public function searchableName(): string;
@@ -142,6 +145,22 @@ trait SearchesRecords
             'sensitive_body' => $values->where('sensitive', true)->pluck('text')->implode("\n"),
             'linked_names' => collect($this->searchableLinkedNames())->pluck('name')->implode("\n"),
         ];
+    }
+
+    /**
+     * Send the records to the engine, unless it is exactly the null engine, which keeps nothing.
+     * Loading every relation of a record to hand it to an engine that discards it is wasted work.
+     * An engine extending the null engine, such as one recording what it was sent, still receives them.
+     *
+     * @param  Collection<int, static>  $models
+     */
+    public function syncMakeSearchable($models): void
+    {
+        if ($models->isNotEmpty() && $models->first()->searchableUsing()::class === NullEngine::class) {
+            return;
+        }
+
+        $this->syncMakeSearchableWithScout($models);
     }
 
     /**
