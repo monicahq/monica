@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 En värdelista innehåller de val ett fält erbjuder. En kontakts **Kategori** väljer bland **Kontaktkategorier**, ett telefonnummers etikett bland **Telefonetiketter**, och så vidare. Byt namn på värdena till de ord du faktiskt använder, lägg till egna och ordna dem i den ordning du vill se dem.
 
-Öppna dina inställningar och välj **Värdelistor** under **Anpassning**.
+Öppna dina inställningar och välj **Värdelistor** under **Kontakter och typer**.
 
 ::screenshot{label="Skärmen Värdelistor, med de levererade listorna som Kön, Kontaktkategorier och Telefonetiketter, var och en med sina värden" src="1-settings.valueLists.index.webp"}
 

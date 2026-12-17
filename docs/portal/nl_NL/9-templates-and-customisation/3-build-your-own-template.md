@@ -27,7 +27,7 @@ Je werkt aan een kopie, zodat **Basiscontact** en elk contact dat het gebruikt b
 
 ::::steps
 :::step title="Open je sjablonen"
-Open je instellingen en kies onder **Personalisatie** voor **Sjablonen**. **Basiscontact** staat onder **Meegeleverd met Monica**.
+Open je instellingen en kies onder **Contacten en soorten** voor **Sjablonen**. **Basiscontact** staat onder **Meegeleverd met Monica**.
 :::
 
 :::step title="Kopieer het"

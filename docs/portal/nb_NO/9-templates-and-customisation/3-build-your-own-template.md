@@ -27,7 +27,7 @@ Du arbeider på en kopi, slik at **Enkel kontakt** og alle kontakter som bruker 
 
 ::::steps
 :::step title="Åpne malene dine"
-Åpne innstillingene dine, og velg **Maler** under **Tilpasning**. **Enkel kontakt** står under **Følger med Monica**.
+Åpne innstillingene dine, og velg **Maler** under **Kontakter og typer**. **Enkel kontakt** står under **Følger med Monica**.
 :::
 
 :::step title="Kopier den"

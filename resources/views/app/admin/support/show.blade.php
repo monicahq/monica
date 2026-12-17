@@ -32,7 +32,7 @@
           <option value="{{ $option['value'] }}" @selected($current['status'] === $option['value'])>{{ $option['label'] }}</option>
         @endforeach
       </x-select>
-      <x-button.secondary size="small">{{ __('Move') }}</x-button.secondary>
+      <x-button.secondary size="small">{{ __('Apply') }}</x-button.secondary>
     </x-form>
   </header>
 

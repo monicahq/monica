@@ -27,7 +27,7 @@ Oibríonn tú ar chóip, mar sin fanann **Teagmhálaí bunúsach** agus gach tea
 
 ::::steps
 :::step title="Oscail do theimpléid"
-Oscail do shocruithe, agus faoi **Pearsanú** roghnaigh **Teimpléid**. Liostaítear **Teagmhálaí bunúsach** faoi **Curtha ar fáil le Monica**.
+Oscail do shocruithe, agus faoi **Teagmhálaithe agus cineálacha** roghnaigh **Teimpléid**. Liostaítear **Teagmhálaí bunúsach** faoi **Curtha ar fáil le Monica**.
 :::
 
 :::step title="Cóipeáil é"

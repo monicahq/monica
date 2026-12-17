@@ -270,7 +270,7 @@ class PortalMarkdown
             }
 
             $this->contents[] = ['id' => $id, 'label' => $label];
-            $name = e("Link to {$label}");
+            $name = e(__('Link to :label', ['label' => $label]));
 
             return "<h2 id=\"{$id}\">{$matches[2]}<a href=\"#{$id}\" data-heading-anchor aria-label=\"{$name}\">#</a></h2>";
         }, $html);

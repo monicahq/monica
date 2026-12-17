@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Modelli e personalizzazione
 
-Monica funziona così com’è e puoi adattarla a ciò che vuoi ricordare. Tutto si trova nelle tue impostazioni, sotto **Personalizzazione**.
+Monica funziona così com’è e puoi adattarla a ciò che vuoi ricordare. Tutto si trova nelle tue impostazioni, sotto **Contatti e tipi**.
 
 - **Modelli.** Decidono quali pagine, sezioni e campi contiene la scheda di un contatto. Inizia con @doc(templates.versions), poi segui @doc(templates.build-your-own).
 - **Tipi di relazione.** Sono le parole per dire come due persone sono collegate, come **Amico** o **Padrino o madrina**.

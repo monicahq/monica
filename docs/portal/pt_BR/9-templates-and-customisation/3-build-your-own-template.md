@@ -27,7 +27,7 @@ Você trabalha em uma cópia, de modo que o **Contato básico** e todos os conta
 
 ::::steps
 :::step title="Abra os seus modelos"
-Abra as suas configurações e, em **Personalização**, escolha **Modelos**. O **Contato básico** está listado em **Fornecido com o Monica**.
+Abra as suas configurações e, em **Contatos e tipos**, escolha **Modelos**. O **Contato básico** está listado em **Fornecido com o Monica**.
 :::
 
 :::step title="Copie-o"

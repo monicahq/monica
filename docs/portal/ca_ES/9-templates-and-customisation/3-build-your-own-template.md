@@ -27,7 +27,7 @@ Treballes en una còpia, així que **Contacte bàsic** i tots els contactes que 
 
 ::::steps
 :::step title="Obre les teves plantilles"
-Obre la configuració i, a **Personalització**, tria **Plantilles**. **Contacte bàsic** apareix a **Ve amb Monica**.
+Obre la configuració i, a **Contactes i tipus**, tria **Plantilles**. **Contacte bàsic** apareix a **Ve amb Monica**.
 :::
 
 :::step title="Copia-la"

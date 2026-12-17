@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Una llista de valors conté les opcions que ofereix un camp. La **Categoria** d’un contacte tria d’entre les **Categories de contacte**, l’etiqueta d’un número de telèfon d’entre les **Etiquetes de telèfon**, i així successivament. Canvia el nom dels valors per les paraules que fas servir de debò, afegeix-ne de propis i posa’ls en l’ordre en què els vols veure.
 
-Obre la configuració i, a **Personalització**, tria **Llistes de valors**.
+Obre la configuració i, a **Contactes i tipus**, tria **Llistes de valors**.
 
 ::screenshot{label="La pantalla Llistes de valors, amb les llistes subministrades com ara Gèneres, Categories de contacte i Etiquetes de telèfon, cadascuna amb els seus valors" src="1-settings.valueLists.index.webp"}
 

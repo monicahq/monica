@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Een relatiesoort is het woord voor hoe twee personen met elkaar verbonden zijn. Monica laat je beginnen met tien, zoals **Ouder / Kind**, **Broer of zus**, **Echtgenoot of echtgenote** en **Vriendschap**, ingedeeld onder de categorieën **Familie**, **Romantisch**, **Vriendschap**, **Zakelijk** en **Anders**. Voeg je eigen soort toe als geen van deze het zegt, zoals **Huisgenoot** voor Monica en Rachel. @doc(relationships.add) laat zien hoe soorten worden gebruikt.
 
-Open je instellingen en kies onder **Personalisatie** voor **Relatiesoorten**.
+Open je instellingen en kies onder **Contacten en soorten** voor **Relatiesoorten**.
 
 ::screenshot{label="Het scherm Relatiesoorten, met de meegeleverde soorten onder Familie, Romantisch, Vriendschap, Zakelijk en Anders" src="1-settings.relationshipTypes.index.webp"}
 

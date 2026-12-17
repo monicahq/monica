@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 En profil tar vare på en post om noe som ikke er en person. Monica starter deg med én type, **Dyr**, og du kan opprette andre, for eksempel **Planter** eller **Firmaer**. @doc(profiles.add) forklarer profiler, og @doc(concepts.model) hvordan de henger sammen med kontakter.
 
-Åpne innstillingene dine, og velg **Kontakter og mer** under **Tilpasning**. **Kontakter** står først, merket **Innebygd**: det er typen hvert hvelv har, og den kan ikke slettes.
+Åpne innstillingene dine, og velg **Kontakter og mer** under **Kontakter og typer**. **Kontakter** står først, merket **Innebygd**: det er typen hvert hvelv har, og den kan ikke slettes.
 
 ## Opprett en profiltype
 

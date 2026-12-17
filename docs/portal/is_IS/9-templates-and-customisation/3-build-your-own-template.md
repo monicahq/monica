@@ -27,7 +27,7 @@ Hvernig sniðmát er afritað, breytt sem drög, birt og síðan notað fyrir n�
 
 ::::steps
 :::step title="Opnaðu sniðmátin þín"
-Opnaðu stillingarnar þínar og veldu **Sniðmát** undir **Sérsnið**. **Einfaldur tengiliður** er á listanum undir **Fylgir Monica**.
+Opnaðu stillingarnar þínar og veldu **Sniðmát** undir **Tengiliðir og tegundir**. **Einfaldur tengiliður** er á listanum undir **Fylgir Monica**.
 :::
 
 :::step title="Afritaðu það"

@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Skabeloner og tilpasning
 
-Monica fungerer, som den er, og du kan forme den efter det, du vil huske. Alt her findes i dine indstillinger under **Tilpasning**.
+Monica fungerer, som den er, og du kan forme den efter det, du vil huske. Alt her findes i dine indstillinger under **Kontakter og typer**.
 
 - **Skabeloner** bestemmer, hvilke faner, afsnit og felter en kontakts side rummer. Start med @doc(templates.versions), og følg derefter @doc(templates.build-your-own).
 - **Relationstyper** er ordene for, hvordan to mennesker hænger sammen, for eksempel **Ven** eller **Gudforælder**.

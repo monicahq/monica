@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Ainmníonn cineál gníomhaíochta an cineál ruda a tharla, mar aistriú tí, post nua nó béile. Tosaíonn Monica thú le 40, in 8 gcatagóir mar **Gaolta agus teaghlach** agus **Fóillíocht agus cultúr**. Cuir do chuid féin leis do na rudaí a thaifeadann tú go minic, mar **Dinnéar Lá an Altaithe**, agus tabhair na réimsí dó ar mhaith leat a líonadh gach uair. Léiríonn @doc(life-events.record) conas a úsáidtear cineálacha.
 
-Oscail do shocruithe, agus faoi **Pearsanú** roghnaigh **Cineálacha gníomhaíochta**. Liostaítear na catagóirí ar chlé.
+Oscail do shocruithe, agus faoi **Teagmhálaithe agus cineálacha** roghnaigh **Cineálacha gníomhaíochta**. Liostaítear na catagóirí ar chlé.
 
 ## Cuir cineál leis
 

@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Modelos e personalização
 
-O Monica funciona como está, e você pode adaptá-lo ao que quer lembrar. Tudo o que está aqui fica nas suas configurações, em **Personalização**.
+O Monica funciona como está, e você pode adaptá-lo ao que quer lembrar. Tudo o que está aqui fica nas suas configurações, em **Contatos e tipos**.
 
 - **Modelos** decidem quais abas, seções e campos a página de um contato tem. Comece por @doc(templates.versions) e depois siga @doc(templates.build-your-own).
 - **Tipos de relação** são as palavras que dizem como duas pessoas estão ligadas, como **Amizade** ou **Padrinho ou madrinha**.

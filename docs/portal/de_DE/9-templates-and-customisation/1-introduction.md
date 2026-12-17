@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Vorlagen und Anpassung
 
-Monica funktioniert, wie es ist, und Sie können es auf das zuschneiden, was Sie festhalten möchten. Alles hier finden Sie in Ihren Einstellungen unter **Anpassung**.
+Monica funktioniert, wie es ist, und Sie können es auf das zuschneiden, was Sie festhalten möchten. Alles hier finden Sie in Ihren Einstellungen unter **Kontakte und Typen**.
 
 - **Vorlagen** bestimmen, welche Tabs, Abschnitte und Felder die Seite eines Kontakts enthält. Beginnen Sie mit @doc(templates.versions) und folgen Sie dann @doc(templates.build-your-own).
 - **Beziehungstypen** sind die Wörter dafür, wie zwei Menschen verbunden sind, etwa **Befreundete Person** oder **Pate oder Patin**.

@@ -84,7 +84,7 @@ class CreateFile
             $account = Account::query()->lockForUpdate()->findOrFail($this->user->account_id);
 
             if ($account->isMetered() && $account->storage_used_in_bytes + $size > $account->storageLimitInBytes()) {
-                throw new NotEnoughStorageLeft('This file would take the account past the storage it is allowed.');
+                throw new NotEnoughStorageLeft(__('This file would take the account past the storage it is allowed.'));
             }
 
             $this->file = File::query()->create([

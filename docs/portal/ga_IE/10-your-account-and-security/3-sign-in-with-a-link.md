@@ -13,7 +13,7 @@ Sínigh isteach gan pasfhocal: seolann Monica nasc chugat trí ríomhphost, agus
 
 ::::steps
 :::step title="Iarr nasc"
-Ar an scáileán síniú isteach, faoi **Síniú isteach gan pasfhocal?**, roghnaigh **Seol nasc chugam ina ionad**. Osclaíonn an scáileán **Faigh nasc chun síniú isteach**.
+Ar an scáileán síniú isteach, roghnaigh **Seol nasc chugam ina ionad**. Osclaíonn an scáileán **Faigh nasc chun síniú isteach**.
 :::
 
 :::step title="Cuir isteach do sheoladh"

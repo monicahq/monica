@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Etkinlik türü, olan şeyin türünü adlandırır; örneğin bir taşınma, yeni bir iş ya da bir yemek. Monica size **İlişkiler ve aile** ile **Boş zaman ve kültür** gibi 8 kategoride 40 tür verir. Sık kaydettiğiniz şeyler için kendinizinkini ekleyin; örneğin **Bayram yemeği**, ve ona her seferinde doldurmak istediğiniz alanları verin. @doc(life-events.record) türlerin nasıl kullanıldığını gösterir.
 
-Ayarlarınızı açın ve **Kişiselleştirme** altından **Etkinlik türleri**’ni seçin. Kategoriler solda listelenir.
+Ayarlarınızı açın ve **Kişiler ve türler** altından **Etkinlik türleri**’ni seçin. Kategoriler solda listelenir.
 
 ## Bir tür ekleyin
 

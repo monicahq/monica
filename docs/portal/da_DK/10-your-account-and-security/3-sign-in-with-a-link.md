@@ -13,7 +13,7 @@ Log ind uden adgangskode: Monica sender dig et link på e-mail, og når du åbne
 
 ::::steps
 :::step title="Bed om et link"
-På loginskærmen, under **Log ind uden adgangskode?**, vælg **Send mig et link i stedet**. Skærmen **Få et link til at logge ind** åbner.
+På loginskærmen vælger du **Send mig et link i stedet**. Skærmen **Få et link til at logge ind** åbner.
 :::
 
 :::step title="Skriv din adresse"

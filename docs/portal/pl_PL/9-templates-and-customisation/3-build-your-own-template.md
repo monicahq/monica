@@ -27,7 +27,7 @@ Pracujesz na kopii, więc **Podstawowy kontakt** i wszystkie kontakty, które z 
 
 ::::steps
 :::step title="Otwórz swoje szablony"
-Otwórz ustawienia, a w części **Personalizacja** wybierz **Szablony**. **Podstawowy kontakt** znajduje się w części **Dostarczone z Monicą**.
+Otwórz ustawienia, a w części **Kontakty i typy** wybierz **Szablony**. **Podstawowy kontakt** znajduje się w części **Dostarczone z Monicą**.
 :::
 
 :::step title="Skopiuj go"

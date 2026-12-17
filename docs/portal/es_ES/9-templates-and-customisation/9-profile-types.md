@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Un perfil guarda un registro de algo que no es una persona. Monica le da un tipo para empezar, **Animales**, y usted puede crear otros, como **Plantas** o **Empresas**. @doc(profiles.add) explica los perfiles, y @doc(concepts.model) cómo encajan con los contactos.
 
-Abra sus ajustes y, en **Personalización**, elija **Contactos y más**. **Contactos** aparece primero, marcado como **Integrado**: es el tipo que toda bóveda conserva, y no se puede eliminar.
+Abra sus ajustes y, en **Contactos y tipos**, elija **Contactos y más**. **Contactos** aparece primero, marcado como **Integrado**: es el tipo que toda bóveda conserva, y no se puede eliminar.
 
 ## Crear un tipo de perfil
 

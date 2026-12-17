@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Plantillas y personalización
 
-Monica funciona tal como está, y puede adaptarla a lo que quiere recordar. Todo lo que hay aquí está en sus ajustes, en **Personalización**.
+Monica funciona tal como está, y puede adaptarla a lo que quiere recordar. Todo lo que hay aquí está en sus ajustes, en **Contactos y tipos**.
 
 - **Plantillas**: deciden qué pestañas, secciones y campos contiene la página de un contacto. Empiece por @doc(templates.versions) y siga con @doc(templates.build-your-own).
 - **Tipos de relación**: son las palabras para decir cómo se vinculan dos personas, como **Amigo** o **Padrino o madrina**.

@@ -27,7 +27,7 @@ Vous travaillez sur une copie, si bien que **Contact de base** et tous les conta
 
 ::::steps
 :::step title="Ouvrir vos modèles"
-Ouvrez vos paramètres, et sous **Personnalisation** choisissez **Modèles**. **Contact de base** est listé sous **Fourni avec Monica**.
+Ouvrez vos paramètres, et sous **Contacts et types** choisissez **Modèles**. **Contact de base** est listé sous **Fourni avec Monica**.
 :::
 
 :::step title="La copier"

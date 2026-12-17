@@ -13,7 +13,7 @@ last_updated: 2026-11-20
 
 ::::steps
 :::step title="Xin một liên kết"
-Trên màn hình đăng nhập, dưới **Đăng nhập không cần mật khẩu?**, chọn **Gửi cho tôi một liên kết**. Màn hình **Lấy một liên kết để đăng nhập** sẽ mở ra.
+Trên màn hình đăng nhập, chọn **Gửi cho tôi một liên kết**. Màn hình **Lấy một liên kết để đăng nhập** sẽ mở ra.
 :::
 
 :::step title="Nhập địa chỉ của bạn"

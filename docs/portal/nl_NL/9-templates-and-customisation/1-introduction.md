@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Sjablonen en aanpassen
 
-Monica werkt zoals het is, en je kunt het vormgeven naar wat je wilt onthouden. Alles hier vind je in je instellingen, onder **Personalisatie**.
+Monica werkt zoals het is, en je kunt het vormgeven naar wat je wilt onthouden. Alles hier vind je in je instellingen, onder **Contacten en soorten**.
 
 - **Sjablonen** bepalen welke tabbladen, secties en velden op de pagina van een contact staan. Begin met @doc(templates.versions) en volg daarna @doc(templates.build-your-own).
 - **Relatiesoorten** zijn de woorden voor hoe twee personen met elkaar verbonden zijn, zoals **Vriendschap** of **Peetouder**.

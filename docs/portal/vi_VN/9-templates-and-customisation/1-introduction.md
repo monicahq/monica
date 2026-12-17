@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Mẫu và tùy chỉnh
 
-Monica dùng được ngay như hiện có, và bạn có thể định hình nó theo những gì bạn muốn nhớ. Mọi thứ ở đây nằm trong phần thiết lập của bạn, ở mục **Cá nhân hóa**.
+Monica dùng được ngay như hiện có, và bạn có thể định hình nó theo những gì bạn muốn nhớ. Mọi thứ ở đây nằm trong phần thiết lập của bạn, ở mục **Liên hệ và loại**.
 
 - **Mẫu** quyết định trang của một liên hệ có những tab, mục và trường nào. Bắt đầu với @doc(templates.versions), rồi làm theo @doc(templates.build-your-own).
 - **Loại quan hệ** là những từ chỉ cách hai người có liên quan với nhau, chẳng hạn **Bạn** hay **Cha mẹ đỡ đầu**.

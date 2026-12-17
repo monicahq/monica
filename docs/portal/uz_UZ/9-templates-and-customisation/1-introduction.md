@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Shablonlar va moslashtirish
 
-Monica oʻz holicha ishlaydi va uni eslab qolmoqchi boʻlgan narsangizga moslashtirishingiz mumkin. Bu yerdagi hamma narsa sozlamalaringizda, **Moslashtirish** boʻlimida.
+Monica oʻz holicha ishlaydi va uni eslab qolmoqchi boʻlgan narsangizga moslashtirishingiz mumkin. Bu yerdagi hamma narsa sozlamalaringizda, **Kontaktlar va turlar** boʻlimida.
 
 - **Shablonlar** kontakt sahifasida qaysi yorliqlar, boʻlimlar va maydonlar boʻlishini belgilaydi. @doc(templates.versions) sahifasidan boshlang, keyin @doc(templates.build-your-own) sahifasiga amal qiling.
 - **Munosabat turlari** ikki odam qanday bogʻliqligini bildiradigan soʻzlar, masalan **Doʻst** yoki **Choʻqintirgan ota-ona**.

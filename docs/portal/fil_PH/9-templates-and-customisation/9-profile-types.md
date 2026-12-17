@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Ang profile ay nag-iingat ng record ng isang bagay na hindi tao. Isang uri ang ibinibigay sa iyo ng Monica sa simula, ang **Mga hayop**, at puwede kang gumawa ng iba, gaya ng **Mga halaman** o **Mga kompanya**. Ipinapaliwanag ng @doc(profiles.add) ang mga profile, at ng @doc(concepts.model) kung paano sila nauugnay sa mga contact.
 
-Buksan ang mga setting mo, at sa ilalim ng **Pag-personalize** piliin ang **Mga contact at iba pa**. Unang nakalista ang **Mga contact**, na may markang **Kasama na**: ito ang uring iniingatan ng bawat kaban, at hindi ito mabubura.
+Buksan ang mga setting mo, at sa ilalim ng **Mga contact at uri** piliin ang **Mga contact at iba pa**. Unang nakalista ang **Mga contact**, na may markang **Kasama na**: ito ang uring iniingatan ng bawat kaban, at hindi ito mabubura.
 
 ## Gumawa ng uri ng profile
 

@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Sablonok és testreszabás
 
-A Monica úgy is működik, ahogy van, és alakíthatod ahhoz, amire emlékezni szeretnél. Mindez a beállításaidban él, a **Testreszabás** alatt.
+A Monica úgy is működik, ahogy van, és alakíthatod ahhoz, amire emlékezni szeretnél. Mindez a beállításaidban él, a **Névjegyek és típusok** alatt.
 
 - A **Sablonok** döntik el, milyen lapok, szakaszok és mezők vannak egy névjegy oldalán. Kezdd a @doc(templates.versions) oldallal, aztán kövesd a @doc(templates.build-your-own) oldalt.
 - A **Kapcsolattípusok** a szavak arra, hogyan kapcsolódik két ember, például **Barát** vagy **Keresztszülő**.

@@ -13,7 +13,7 @@ Parolsiz kiring: Monica sizga havola yuboradi, uni ochsangiz tizimga kirasiz.
 
 ::::steps
 :::step title="Havola soʻrang"
-Kirish ekranida **Parolsiz kirasizmi?** ostida **Buning oʻrniga menga havola yuboring** tugmasini bosing. **Kirish uchun havola olish** ekrani ochiladi.
+Kirish ekranida **Buning oʻrniga menga havola yuboring** tugmasini bosing. **Kirish uchun havola olish** ekrani ochiladi.
 :::
 
 :::step title="Manzilingizni kiriting"

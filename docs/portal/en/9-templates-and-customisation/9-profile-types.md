@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 A profile keeps a record of something that is not a person. Monica starts you with one kind, **Animals**, and you can create others, such as **Plants** or **Companies**. @doc(profiles.add) explains profiles, and @doc(concepts.model) how they fit with contacts.
 
-Open your settings, and under **Personalisation** choose **Contacts and more**. **Contacts** is listed first, marked **Built in**: it is the kind every vault keeps, and it cannot be deleted.
+Open your settings, and under **Contacts and types** choose **Contacts and more**. **Contacts** is listed first, marked **Built in**: it is the kind every vault keeps, and it cannot be deleted.
 
 ## Create a kind of profile
 

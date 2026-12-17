@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Lista wartości zawiera wybory oferowane przez pole. **Kategoria** kontaktu wybiera z listy **Kategorie kontaktów**, etykieta numeru telefonu z listy **Etykiety telefonów** i tak dalej. Zmień nazwy wartości na słowa, których naprawdę używasz, dodaj własne i ułóż je w kolejności, w jakiej chcesz je widzieć.
 
-Otwórz ustawienia, a w części **Personalizacja** wybierz **Listy wartości**.
+Otwórz ustawienia, a w części **Kontakty i typy** wybierz **Listy wartości**.
 
 ::screenshot{label="Ekran Listy wartości, z dostarczonymi listami, takimi jak Płcie, Kategorie kontaktów i Etykiety telefonów, każda z swoimi wartościami" src="1-settings.valueLists.index.webp"}
 

@@ -27,7 +27,7 @@ Du arbetar med en kopia, så **Enkel kontakt** och varje kontakt som använder d
 
 ::::steps
 :::step title="Öppna dina mallar"
-Öppna dina inställningar och välj **Mallar** under **Anpassning**. **Enkel kontakt** finns under **Följer med Monica**.
+Öppna dina inställningar och välj **Mallar** under **Kontakter och typer**. **Enkel kontakt** finns under **Följer med Monica**.
 :::
 
 :::step title="Kopiera den"

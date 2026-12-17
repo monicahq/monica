@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 A kapcsolattípus az a szó, amely megmondja, hogyan kapcsolódik két ember. A Monica tízzel indít, például **Szülő / Gyermek**, **Testvér**, **Házastárs** és **Barát**, a **Család**, **Párkapcsolat**, **Barátság**, **Szakmai** és **Egyéb** kategóriákba sorolva. Adj hozzá sajátot, ha egyik sem mondja ki, például **Lakótárs** Monicának és Rachelnek. A @doc(relationships.add) megmutatja, hogyan használják a típusokat.
 
-Nyisd meg a beállításaidat, és a **Testreszabás** alatt válaszd a **Kapcsolattípusok** elemet.
+Nyisd meg a beállításaidat, és a **Névjegyek és típusok** alatt válaszd a **Kapcsolattípusok** elemet.
 
 ::screenshot{label="A Kapcsolattípusok képernyő, a mellékelt típusokkal a Család, Párkapcsolat, Barátság, Szakmai és Egyéb alatt felsorolva" src="1-settings.relationshipTypes.index.webp"}
 

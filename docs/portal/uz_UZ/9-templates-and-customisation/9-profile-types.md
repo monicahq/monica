@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Profil odam boʻlmagan narsaning yozuvini saqlaydi. Monica sizga bitta tur bilan boshlaydi, **Hayvonlar**, siz esa boshqalarini yaratishingiz mumkin, masalan **Oʻsimliklar** yoki **Kompaniyalar**. @doc(profiles.add) profillarni, @doc(concepts.model) esa ularning kontaktlar bilan qanday bogʻlanishini tushuntiradi.
 
-Sozlamalaringizni oching va **Moslashtirish** ostida **Kontaktlar va boshqalar** ni tanlang. **Kontaktlar** birinchi roʻyxatlangan va **Oʻrnatilgan** deb belgilangan: bu har bir seyf saqlaydigan tur va uni oʻchirib boʻlmaydi.
+Sozlamalaringizni oching va **Kontaktlar va turlar** ostida **Kontaktlar va boshqalar** ni tanlang. **Kontaktlar** birinchi roʻyxatlangan va **Oʻrnatilgan** deb belgilangan: bu har bir seyf saqlaydigan tur va uni oʻchirib boʻlmaydi.
 
 ## Profil turini yaratish
 

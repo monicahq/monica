@@ -385,7 +385,7 @@ enum UserActionEnum: string implements Translatable
             self::SecurityKeyUsed => 'Confirmed a sign in with the security key called :name',
             self::PasswordConfirmationRefused => 'Gave the wrong password before a sensitive action',
             self::UserPasswordRemoved => 'Removed their password',
-            self::UserPasswordSet => 'Set a password',
+            self::UserPasswordSet => 'Set their password',
             self::UserSsoConnected => 'Connected :name as a way to sign in',
             self::UserSsoDisconnected => 'Disconnected :name as a way to sign in',
             self::VaultCreation => 'Created the vault :name',

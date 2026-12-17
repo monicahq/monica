@@ -27,7 +27,7 @@ Trabaja sobre una copia, así que **Contacto básico** y todos los contactos que
 
 ::::steps
 :::step title="Abra sus plantillas"
-Abra sus ajustes y, en **Personalización**, elija **Plantillas**. **Contacto básico** aparece en **Incluida con Monica**.
+Abra sus ajustes y, en **Contactos y tipos**, elija **Plantillas**. **Contacto básico** aparece en **Incluida con Monica**.
 :::
 
 :::step title="Cópiela"

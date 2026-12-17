@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 A life event type names the kind of thing that happened, such as a move, a new job or a meal. Monica starts you with 40, in 8 categories such as **Relationships and family** and **Leisure and culture**. Add your own for what you record often, such as **Thanksgiving dinner**, and give it the fields you want to fill in each time. @doc(life-events.record) shows how types are used.
 
-Open your settings, and under **Personalisation** choose **Life event types**. The categories are listed on the left.
+Open your settings, and under **Contacts and types** choose **Life event types**. The categories are listed on the left.
 
 ## Add a type
 

@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Un profil garde la fiche de quelque chose qui n’est pas une personne. Monica vous donne un type pour commencer, **Animaux**, et vous pouvez en créer d’autres, comme **Plantes** ou **Entreprises**. @doc(profiles.add) explique les profils, et @doc(concepts.model) comment ils s’articulent avec les contacts.
 
-Ouvrez vos paramètres, et sous **Personnalisation** choisissez **Contacts et plus**. **Contacts** est listé en premier, marqué **Intégré** : c’est le type que chaque coffre garde, et il ne peut pas être supprimé.
+Ouvrez vos paramètres, et sous **Contacts et types** choisissez **Contacts et plus**. **Contacts** est listé en premier, marqué **Intégré** : c’est le type que chaque coffre garde, et il ne peut pas être supprimé.
 
 ## Créer un type de profil
 

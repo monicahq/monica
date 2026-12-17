@@ -13,7 +13,7 @@ Entre sem senha: o Monica envia um link por e-mail, e abri-lo faz você entrar.
 
 ::::steps
 :::step title="Peça um link"
-Na tela de entrada, em **Entrar sem senha?**, escolha **Prefiro receber um link**. A tela **Receber um link para entrar** se abre.
+Na tela de entrada, escolha **Prefiro receber um link**. A tela **Receber um link para entrar** se abre.
 :::
 
 :::step title="Informe seu endereço"

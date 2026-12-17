@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Maler og tilpasning
 
-Monica fungerer som den er, og du kan forme den etter det du vil huske. Alt her ligger i innstillingene dine, under **Tilpasning**.
+Monica fungerer som den er, og du kan forme den etter det du vil huske. Alt her ligger i innstillingene dine, under **Kontakter og typer**.
 
 - **Maler** bestemmer hvilke faner, seksjoner og felt en kontakts side rommer. Start med @doc(templates.versions), og følg deretter @doc(templates.build-your-own).
 - **Relasjonstyper** er ordene for hvordan to personer henger sammen, for eksempel **Venn** eller **Gudforelder**.
