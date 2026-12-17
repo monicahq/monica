@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Šablonai ir pritaikymas
 
-Monica veikia ir tokia, kokia yra, o ją galite pritaikyti tam, ką norite prisiminti. Viskas čia yra jūsų nustatymuose, skiltyje **Tinkinimas**.
+Monica veikia ir tokia, kokia yra, o ją galite pritaikyti tam, ką norite prisiminti. Viskas čia yra jūsų nustatymuose, skiltyje **Kontaktai ir tipai**.
 
 - **Šablonai** nusprendžia, kokius skirtukus, skyrius ir laukus turi kontakto puslapis. Pradėkite nuo @doc(templates.versions), tada sekite @doc(templates.build-your-own).
 - **Ryšių tipai** yra žodžiai, nusakantys, kaip susiję du žmonės, pavyzdžiui, **Draugas** ar **Krikštatėvis arba krikštamotė**.

@@ -4,7 +4,7 @@ title: Change instance settings from the admin space
 description: Change a setting of your instance from the admin space, put it back to the value of the deployment, read the warnings, and register the Telegram bot.
 slug: change-instance-settings
 section: run-your-own-instance
-last_updated: 2026-12-05
+last_updated: 2026-12-14
 ---
 
 # Change instance settings from the admin space
@@ -19,7 +19,7 @@ Every setting on this screen also has an environment variable. @doc(hosting.conf
 
 Choose **Admin space** in the top bar, then **Instance settings**, under **Instance** in the sidebar. If you do not see **Admin space**, you are not an administrator yet: see @doc(admin.first-administrator).
 
-The settings are sorted in groups: **This instance**, **Accounts**, **Signing in**, **Signing in with an outside provider**, **Reminders and notifications**, **Files**, **API**, **What’s new** and **Outbound services**. Under them come the **Telegram bot** panel and, when there is something in it, **No longer used**.
+The settings are sorted in groups: **This instance**, **Accounts**, **Signing in**, **Signing in with an outside provider**, **Reminders and notifications**, **Files**, **API**, **What’s new**, **Testimonials** and **Outbound services**. Under them come the **Telegram bot** panel and, when there is something in it, **No longer used**.
 
 ## What each setting shows
 

@@ -89,7 +89,7 @@ class ContactController extends Controller
                 ContactSortEnum::fromValueOrName($validated['sort'] ?? null),
                 SortDirectionEnum::fromValueOrAscending($validated['direction'] ?? null),
             )
-            ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'nameRepresentations', 'birthday.field'])
+            ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'nameRepresentations', 'birthday.field', 'lastSeenLifeEvent:id,uuid'])
             ->paginate($perPage);
 
         $categories = Contact::heldCategoriesOf($contacts->getCollection(), $this->reachesSensitiveFields($request->user()));
@@ -207,7 +207,7 @@ class ContactController extends Controller
         return Contact::query()
             ->where('vault_id', $vault->id)
             ->addressedBy($address)
-            ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'birthday.field'])
+            ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'birthday.field', 'lastSeenLifeEvent:id,uuid'])
             ->firstOrFail();
     }
 

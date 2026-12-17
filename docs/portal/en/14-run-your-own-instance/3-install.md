@@ -4,7 +4,7 @@ title: Install Monica
 description: Install an instance of Monica with Docker Compose from the published image, or from the sources on a server you manage, then create the first account.
 slug: install
 section: run-your-own-instance
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Install Monica
@@ -195,6 +195,28 @@ To run a command of Monica, such as the one that names an administrator, run it 
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Keep Monica loaded with FrankenPHP
+
+The `main-apache` image starts Monica again for every request. The project also publishes `main-octane-frankenphp`, which starts Monica once, keeps it in memory and answers every request from there. Choose it if you want to spare the server that repeated work. Stay with `main-apache` if you have no reason to change: both run the same Monica.
+
+This image answers the browser and nothing else. The `queue` and `cron` containers keep the `main-apache` image. In `compose.yaml`, give the new image to `app`, and name the former one in the two others:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Change only the `image` lines and leave the rest of the file as it is. Then run `docker compose up -d`. Your data stays where it is, and you can go back by restoring the former lines.
 
 ## Install from the sources
 
@@ -399,3 +421,29 @@ These defaults apply when you install Monica yourself. Your hosting provider may
 - @doc(admin.first-administrator) to open the admin space.
 - @doc(hosting.configuration) for every setting and its default.
 - @doc(admin.flags) to switch on the capabilities that are still being built.
+
+## Check a release archive
+
+Every release on GitHub carries one archive and two inventories. `monica-v1.2.3.tar.bz2` is the application. `monica-v1.2.3.php.cdx.json` and `monica-v1.2.3.js.cdx.json` list the PHP packages and the JavaScript packages that went into the application, with their versions and licences. Both inventories are in the CycloneDX format, which security tools can read.
+
+The archive is backed by a signed statement from GitHub. It says which repository and which workflow built the file, so you can tell a genuine release from a copy somebody altered. Each inventory is carried inside a signed statement about the application archive. You check it with the [GitHub CLI](https://cli.github.com). Replace `v1.2.3` with the release you downloaded.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Each command prints that the file is verified, and fails when it is not. A failure means the file is not the one the release built, so do not install it.
+
+To check that an inventory is the one the release built, compare it with the statements about the application archive. The command prints `true` when the file matches one of them. Repeat it with the `.js.cdx.json` file for the JavaScript inventory.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+The statements exist for releases built in the public repository. A release built elsewhere, such as in your own fork, carries the files without them.
+:::

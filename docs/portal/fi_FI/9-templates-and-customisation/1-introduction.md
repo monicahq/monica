@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Mallit ja mukauttaminen
 
-Monica toimii sellaisenaan, ja voit muokata sen sopimaan siihen, mitä haluat muistaa. Kaikki tässä on asetuksissasi, kohdassa **Personointi**.
+Monica toimii sellaisenaan, ja voit muokata sen sopimaan siihen, mitä haluat muistaa. Kaikki tässä on asetuksissasi, kohdassa **Yhteystiedot ja tyypit**.
 
 - **Mallit** määräävät, mitä välilehtiä, osioita ja kenttiä yhteystiedon sivulla on. Aloita sivulta @doc(templates.versions) ja jatka sivulle @doc(templates.build-your-own).
 - **Suhdetyypit** ovat sanat sille, miten kaksi ihmistä liittyy toisiinsa, kuten **Ystävä** tai **Kummi**.

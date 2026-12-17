@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Ang listahan ng halaga ay naglalaman ng mga pagpipiliang inaalok ng isang field. Ang **Kategorya** ng isang contact ay pumipili mula sa **Mga kategorya ng contact**, ang label ng numero ng telepono mula sa **Mga label ng telepono**, at iba pa. Palitan ang mga halaga ng mga salitang talagang ginagamit mo, magdagdag ng sarili mo, at ilagay sa pagkakasunod na gusto mong makita.
 
-Buksan ang mga setting mo, at sa ilalim ng **Pag-personalize** piliin ang **Mga listahan ng halaga**.
+Buksan ang mga setting mo, at sa ilalim ng **Mga contact at uri** piliin ang **Mga listahan ng halaga**.
 
 ::screenshot{label="Ang screen ng Mga listahan ng halaga, na may mga ibinigay na listahan gaya ng Mga kasarian, Mga kategorya ng contact at Mga label ng telepono, bawat isa ay may mga halaga nito" src="1-settings.valueLists.index.webp"}
 

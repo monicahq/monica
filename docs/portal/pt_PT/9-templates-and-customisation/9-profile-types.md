@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Um perfil guarda o registo de algo que não é uma pessoa. O Monica dá-lhe um tipo para começar, **Animais**, e pode criar outros, como **Plantas** ou **Empresas**. @doc(profiles.add) explica os perfis, e @doc(concepts.model) como se combinam com os contactos.
 
-Abra as suas definições e, em **Personalização**, escolha **Contactos e mais**. **Contactos** está listado em primeiro lugar, marcado como **Integrado**: é o tipo que todos os cofres mantêm, e não pode ser eliminado.
+Abra as suas definições e, em **Contactos e tipos**, escolha **Contactos e mais**. **Contactos** está listado em primeiro lugar, marcado como **Integrado**: é o tipo que todos os cofres mantêm, e não pode ser eliminado.
 
 ## Criar um tipo de perfil
 

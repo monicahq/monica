@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Değer listesi, bir alanın sunduğu seçenekleri tutar. Bir kişinin **Kategori**’si **Kişi kategorileri**’nden, bir telefon numarasının etiketi **Telefon etiketleri**’nden seçer ve böyle devam eder. Değerleri gerçekten kullandığınız sözcüklerle yeniden adlandırın, kendinizinkini ekleyin ve görmek istediğiniz sıraya koyun.
 
-Ayarlarınızı açın ve **Kişiselleştirme** altından **Değer listeleri**’ni seçin.
+Ayarlarınızı açın ve **Kişiler ve türler** altından **Değer listeleri**’ni seçin.
 
 ::screenshot{label="Cinsiyetler, Kişi kategorileri ve Telefon etiketleri gibi sağlanan listelerin, her biri değerleriyle gösterildiği Değer listeleri ekranı" src="1-settings.valueLists.index.webp"}
 

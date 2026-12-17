@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 En aktivitetstyp anger vilken sorts sak som hände, till exempel en flytt, ett nytt jobb eller en måltid. Monica ger dig 40 från början, i 8 kategorier som **Relationer och familj** och **Fritid och kultur**. Lägg till egna för det du ofta antecknar, till exempel **Julmiddag**, och ge den de fält du vill fylla i varje gång. @doc(life-events.record) visar hur typerna används.
 
-Öppna dina inställningar och välj **Aktivitetstyper** under **Anpassning**. Kategorierna listas till vänster.
+Öppna dina inställningar och välj **Aktivitetstyper** under **Kontakter och typer**. Kategorierna listas till vänster.
 
 ## Lägg till en typ
 

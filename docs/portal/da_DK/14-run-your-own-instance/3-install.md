@@ -4,7 +4,7 @@ title: Installér Monica
 description: Installér en instans af Monica med Docker Compose fra det udgivne billede eller fra kildekoden på en server, du selv administrerer, og opret derefter den første konto.
 slug: installer-monica
 section: kor-din-egen-instans
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Installér Monica
@@ -195,6 +195,28 @@ For at køre en kommando fra Monica, for eksempel den, der udpeger en administra
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Hold Monica indlæst med FrankenPHP
+
+Billedet `main-apache` starter Monica forfra ved hver forespørgsel. Projektet udgiver også `main-octane-frankenphp`, som starter Monica én gang, holder den i hukommelsen og besvarer hver forespørgsel derfra. Vælg det, hvis du vil skåne serveren for det gentagne arbejde. Bliv ved `main-apache`, hvis du ikke har nogen grund til at skifte: begge kører den samme Monica.
+
+Dette billede besvarer kun browseren og intet andet. Containerne `queue` og `cron` beholder billedet `main-apache`. Giv i `compose.yaml` det nye billede til `app`, og nævn det tidligere i de to andre:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Ændr kun linjerne med `image`, og lad resten af filen stå, som den er. Kør derefter `docker compose up -d`. Dine data bliver, hvor de er, og du kan gå tilbage ved at genskabe de tidligere linjer.
 
 ## Installér fra kildekoden
 
@@ -399,3 +421,29 @@ Disse standardværdier gælder, når du installerer Monica selv. Din hostingudby
 - @doc(admin.first-administrator) for at åbne administratorområdet.
 - @doc(hosting.configuration) for hver indstilling og dens standardværdi.
 - @doc(admin.flags) for at slå de funktioner til, der stadig er under udvikling.
+
+## Kontrollér et versionsarkiv
+
+Hver version på GitHub indeholder ét arkiv og to fortegnelser. `monica-v1.2.3.tar.bz2` er applikationen. `monica-v1.2.3.php.cdx.json` og `monica-v1.2.3.js.cdx.json` opregner de PHP-pakker og JavaScript-pakker, der indgår i applikationen, med deres versioner og licenser. Begge fortegnelser har formatet CycloneDX, som sikkerhedsværktøjer kan læse.
+
+Arkivet er dækket af en underskrevet erklæring fra GitHub. Den angiver, hvilket repository og hvilken workflow der har bygget filen, så du kan skelne en ægte version fra en kopi, som nogen har ændret. Hver fortegnelse ligger i en underskrevet erklæring om applikationens arkiv. Du kontrollerer den med [GitHub CLI](https://cli.github.com). Erstat `v1.2.3` med den version, du har hentet.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Hver kommando skriver, at filen er bekræftet, og fejler, hvis den ikke er det. En fejl betyder, at filen ikke er den, som versionen har bygget, så installér den ikke.
+
+For at kontrollere, at en fortegnelse er den, som versionen har bygget, skal du sammenligne den med erklæringerne om applikationens arkiv. Kommandoen skriver `true`, når filen svarer til en af dem. Gentag den med filen `.js.cdx.json` for JavaScript-fortegnelsen.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Erklæringerne findes for versioner, der er bygget i det offentlige repository. En version, der er bygget andre steder, for eksempel i din egen fork, indeholder filerne uden dem.
+:::

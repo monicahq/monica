@@ -14,10 +14,12 @@ use App\Enums\NotificationDeliveryModeEnum;
 use App\Models\Account;
 use App\Models\NotificationChannel;
 use App\Models\NotificationPreference;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Give an account the row that says how it wants to be told things, and one row
- * per channel it could be told them on.
+ * per channel it could be told them on. Both are written together or not at all, so a run that
+ * failed halfway starts over on its next attempt.
  */
 class CreateNotificationPreference
 {
@@ -33,21 +35,23 @@ class CreateNotificationPreference
             return $existing;
         }
 
-        $preference = NotificationPreference::query()->create([
-            'account_id' => $this->account->id,
-            'quiet_hours_are_enabled' => false,
-            'quiet_hours_start' => null,
-            'quiet_hours_end' => null,
-            'delivery_mode' => NotificationDeliveryModeEnum::Immediate,
-            'digest_time' => null,
-            'digest_weekdays' => null,
-            'timezone' => $this->zone(),
-            'type_overrides' => null,
-        ]);
+        return DB::transaction(function (): NotificationPreference {
+            $preference = NotificationPreference::query()->create([
+                'account_id' => $this->account->id,
+                'quiet_hours_are_enabled' => false,
+                'quiet_hours_start' => null,
+                'quiet_hours_end' => null,
+                'delivery_mode' => NotificationDeliveryModeEnum::Immediate,
+                'digest_time' => null,
+                'digest_weekdays' => null,
+                'timezone' => $this->zone(),
+                'type_overrides' => null,
+            ]);
 
-        $this->channels();
+            $this->channels();
 
-        return $preference;
+            return $preference;
+        });
     }
 
     private function channels(): void

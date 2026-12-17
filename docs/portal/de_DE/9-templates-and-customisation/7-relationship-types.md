@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Ein Beziehungstyp ist das Wort dafür, wie zwei Menschen verbunden sind. Monica gibt Ihnen zehn mit, etwa **Elternteil / Kind**, **Geschwister**, **Ehepartnerin oder Ehepartner** und **Befreundete Person**, abgelegt unter den Kategorien **Familie**, **Romantisch**, **Freundschaft**, **Beruflich** und **Andere**. Fügen Sie eigene hinzu, wenn keiner davon passt, etwa **Mitbewohnerin oder Mitbewohner** für Monica und Rachel. @doc(relationships.add) zeigt, wie Typen verwendet werden.
 
-Öffnen Sie Ihre Einstellungen und wählen Sie unter **Personalisierung** die Option **Beziehungstypen**.
+Öffnen Sie Ihre Einstellungen und wählen Sie unter **Kontakte und Typen** die Option **Beziehungstypen**.
 
 ::screenshot{label="Der Bildschirm Beziehungstypen, mit den gelieferten Typen unter Familie, Romantisch, Freundschaft, Beruflich und Andere" src="1-settings.relationshipTypes.index.webp"}
 

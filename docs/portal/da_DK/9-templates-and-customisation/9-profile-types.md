@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 En profil gemmer en post om noget, der ikke er en person. Monica giver dig én slags til at starte med, **Dyr**, og du kan oprette andre, såsom **Planter** eller **Virksomheder**. @doc(profiles.add) forklarer profiler, og @doc(concepts.model) hvordan de passer sammen med kontakter.
 
-Åbn dine indstillinger, og vælg **Kontakter og mere** under **Personalisering**. **Kontakter** står først, markeret **Indbygget**: det er den slags, enhver boks har, og den kan ikke slettes.
+Åbn dine indstillinger, og vælg **Kontakter og mere** under **Kontakter og typer**. **Kontakter** står først, markeret **Indbygget**: det er den slags, enhver boks har, og den kan ikke slettes.
 
 ## Opret en slags profil
 

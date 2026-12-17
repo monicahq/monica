@@ -13,7 +13,7 @@ Zaloguj się bez hasła: Monica wysyła ci link e-mailem, a jego otwarcie loguje
 
 ::::steps
 :::step title="Poproś o link"
-Na ekranie logowania, pod napisem **Chcesz się zalogować bez hasła?**, wybierz **Wyślij mi zamiast tego link**. Otwiera się ekran **Otrzymaj link do zalogowania się**.
+Na ekranie logowania wybierz **Wyślij mi zamiast tego link**. Otwiera się ekran **Otrzymaj link do zalogowania się**.
 :::
 
 :::step title="Wpisz swój adres"

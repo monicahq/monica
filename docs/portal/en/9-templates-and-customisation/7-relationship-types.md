@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 A relationship type is the word for how two people are connected. Monica starts you with ten, such as **Parent / Child**, **Sibling**, **Spouse** and **Friend**, filed under the categories **Family**, **Romantic**, **Friendship**, **Professional** and **Other**. Add your own when none of them says it, such as **Roommate** for Monica and Rachel. @doc(relationships.add) shows how types are used.
 
-Open your settings, and under **Personalisation** choose **Relationship types**.
+Open your settings, and under **Contacts and types** choose **Relationship types**.
 
 ::screenshot{label="The Relationship types screen, with the supplied types listed under Family, Romantic, Friendship, Professional and Other" src="1-settings.relationshipTypes.index.webp"}
 

@@ -18,9 +18,9 @@ use Throwable;
  * Put whatever an administrator chose in front of what the deployment supplied.
  *
  * This exists so the ninety odd call sites that read configuration keep reading
- * it and know nothing about the table behind it. It is a helper rather than two
- * copies in the provider and the queue listener, because a divergence between
- * those two would mean a queued job obeying different values from the request
+ * it and know nothing about the table behind it. It is a helper rather than a
+ * copy in the provider and in each listener, because a divergence between
+ * those would mean a queued job obeying different values from the request
  * that dispatched it, which no test would catch.
  */
 class InstanceSettings
@@ -66,6 +66,10 @@ class InstanceSettings
      * deployment value when nothing is stored. Reading the stash rather than
      * leaving the key alone is what makes this safe to call again on a process
      * that has already run it.
+     *
+     * The web guard reads how long it remembers a browser from its configuration
+     * each time it is built, so every way in, the passkey package's included,
+     * gets the instance's duration rather than the framework's 400 days.
      */
     public static function apply(): void
     {
@@ -80,6 +84,8 @@ class InstanceSettings
                 ? $setting->kind()->cast($stored[$setting->value])
                 : config("instance_deployment.{$setting->value}"));
         }
+
+        config()->set('auth.guards.web.remember', (int) config('monica.remember_duration_days') * 24 * 60);
     }
 
     /**

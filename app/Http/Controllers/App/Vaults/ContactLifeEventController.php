@@ -14,6 +14,7 @@ use App\Actions\DestroyLifeEvent;
 use App\Actions\UpdateLifeEvent;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
+use App\Exceptions\LifeEventCannotBeInPerson;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -79,7 +80,11 @@ class ContactLifeEventController extends Controller
                 participants: $request->participants($contact)->all(),
                 values: $values,
                 userWasThere: $request->boolean('user_was_there'),
+                inPerson: $request->inPerson(),
+                suggestInPerson: ! $request->answersInPerson(),
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            return back()->withInput()->withErrors(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
         } catch (AuthorizationException $e) {
@@ -153,7 +158,11 @@ class ContactLifeEventController extends Controller
                 participants: $request->participants($contact)->all(),
                 values: $values,
                 removedFieldIds: $removedFieldIds,
+                changesInPerson: $request->answersInPerson(),
+                inPerson: $request->inPerson(),
             )->execute();
+        } catch (LifeEventCannotBeInPerson $e) {
+            return redirect()->to($editUrl)->withInput()->withErrors(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             return redirect()->to($editUrl)->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
         } catch (AuthorizationException $e) {

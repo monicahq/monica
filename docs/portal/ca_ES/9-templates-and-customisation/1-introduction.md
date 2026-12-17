@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Plantilles i personalització
 
-Monica funciona tal com és, i la pots adaptar al que vols recordar. Tot això és a la teva configuració, a **Personalització**.
+Monica funciona tal com és, i la pots adaptar al que vols recordar. Tot això és a la teva configuració, a **Contactes i tipus**.
 
 - **Les plantilles** decideixen quines pestanyes, seccions i camps conté la pàgina d’un contacte. Comença per @doc(templates.versions), i després segueix @doc(templates.build-your-own).
 - **Els tipus de relació** són les paraules per dir com estan lligades dues persones, com ara **Amic** o **Padrí**.

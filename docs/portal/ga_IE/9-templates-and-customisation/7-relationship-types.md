@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Is é cineál gaoil an focal ar an gcaoi a bhfuil beirt ceangailte. Tosaíonn Monica thú le deich gcinn, mar **Tuismitheoir / leanbh**, **Siblín**, **Céile** agus **Cara**, comhdaithe faoi na catagóirí **Teaghlach**, **Rómánsúil**, **Cairdeas**, **Gairmiúil** agus **Eile**. Cuir do chuid féin leis nuair nach ndeir aon cheann acu é, mar **Comhlóistéir** do Monica agus Rachel. Léiríonn @doc(relationships.add) conas a úsáidtear cineálacha.
 
-Oscail do shocruithe, agus faoi **Pearsanú** roghnaigh **Cineálacha gaoil**.
+Oscail do shocruithe, agus faoi **Teagmhálaithe agus cineálacha** roghnaigh **Cineálacha gaoil**.
 
 ::screenshot{label="An scáileán Cineálacha gaoil, leis na cineálacha curtha ar fáil liostaithe faoi Teaghlach, Rómánsúil, Cairdeas, Gairmiúil agus Eile" src="1-settings.relationshipTypes.index.webp"}
 

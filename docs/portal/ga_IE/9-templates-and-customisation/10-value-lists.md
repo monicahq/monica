@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Coinníonn liosta luachanna na roghanna a thairgeann réimse. Roghnaíonn **Catagóir** teagmhálaí ó **Catagóirí teagmhálaithe**, lipéad uimhir fóin ó **Lipéid fóin**, agus mar sin de. Athainmnigh na luachanna leis na focail a úsáideann tú i ndáiríre, cuir do chuid féin leis, agus cuir san ord ar mhaith leat iad a fheiceáil.
 
-Oscail do shocruithe, agus faoi **Pearsanú** roghnaigh **Liostaí luachanna**.
+Oscail do shocruithe, agus faoi **Teagmhálaithe agus cineálacha** roghnaigh **Liostaí luachanna**.
 
 ::screenshot{label="An scáileán Liostaí luachanna, leis na liostaí curtha ar fáil mar Inscní, Catagóirí teagmhálaithe agus Lipéid fóin, gach ceann lena luachanna" src="1-settings.valueLists.index.webp"}
 

@@ -4,7 +4,7 @@ title: Monica’yı kurun
 description: Yayımlanan imajdan Docker Compose ile ya da yönettiğiniz bir sunucuda kaynak koddan bir Monica örneği kurun, ardından ilk hesabı oluşturun.
 slug: monicayi-kurun
 section: kendi-orneginizi-calistirin
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Monica’yı kurun
@@ -195,6 +195,28 @@ Bir yöneticiyi adlandıran komut gibi bir Monica komutunu çalıştırmak için
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Monica’yı FrankenPHP ile yüklü tutun
+
+`main-apache` imajı Monica’yı her istekte yeniden başlatır. Proje ayrıca `main-octane-frankenphp` imajını yayımlar; bu imaj Monica’yı bir kez başlatır, bellekte tutar ve her isteğe oradan yanıt verir. Sunucuyu bu tekrarlanan işten kurtarmak istiyorsanız bunu seçin. Değiştirmek için bir nedeniniz yoksa `main-apache` ile kalın: ikisi de aynı Monica’yı çalıştırır.
+
+Bu imaj yalnızca tarayıcıya yanıt verir, başka bir şeye vermez. `queue` ve `cron` kapsayıcıları `main-apache` imajını korur. `compose.yaml` içinde yeni imajı `app` kapsayıcısına verin, diğer ikisinde eski imajı belirtin:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Yalnızca `image` satırlarını değiştirin, dosyanın geri kalanına dokunmayın. Ardından `docker compose up -d` komutunu çalıştırın. Verileriniz olduğu yerde kalır, eski satırları geri koyarak önceki duruma dönebilirsiniz.
 
 ## Kaynak koddan kurun
 
@@ -399,3 +421,29 @@ Monica’yı kendiniz kurduğunuzda bu varsayılanlar geçerlidir. Barındırma 
 - Yönetim alanını açmak için @doc(admin.first-administrator).
 - Her ayar ve varsayılan değeri için @doc(hosting.configuration).
 - Hâlâ geliştirilmekte olan özellikleri açmak için @doc(admin.flags).
+
+## Bir sürüm arşivini doğrulayın
+
+GitHub’daki her sürüm bir arşiv ve iki envanter içerir. `monica-v1.2.3.tar.bz2` uygulamanın kendisidir. `monica-v1.2.3.php.cdx.json` ve `monica-v1.2.3.js.cdx.json` uygulamaya giren PHP paketlerini ve JavaScript paketlerini, sürümleri ve lisanslarıyla birlikte listeler. İki envanter de güvenlik araçlarının okuyabildiği CycloneDX biçimindedir.
+
+Arşivin arkasında GitHub’ın imzaladığı bir bildirim vardır. Bildirim, dosyayı hangi deponun ve hangi iş akışının ürettiğini söyler. Böylece gerçek bir sürümü, birinin değiştirdiği bir kopyadan ayırt edebilirsiniz. Her envanter, uygulama arşivine ilişkin imzalı bir bildirimin içinde taşınır. Doğrulamayı [GitHub CLI](https://cli.github.com) ile yaparsınız. `v1.2.3` yerine indirdiğiniz sürümü yazın.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Her komut dosyanın doğrulandığını yazdırır, doğrulanamazsa hata verir. Hata, dosyanın sürümün ürettiği dosya olmadığı anlamına gelir, bu yüzden onu kurmayın.
+
+Bir envanterin sürümün ürettiği envanter olduğunu doğrulamak için onu uygulama arşivine ilişkin bildirimlerle karşılaştırın. Dosya bunlardan biriyle eşleştiğinde komut `true` yazdırır. JavaScript envanteri için komutu `.js.cdx.json` dosyasıyla yineleyin.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Bildirimler yalnızca herkese açık depoda üretilen sürümler için vardır. Başka bir yerde, örneğin kendi fork’unuzda, üretilen bir sürüm dosyaları bildirimler olmadan taşır.
+:::

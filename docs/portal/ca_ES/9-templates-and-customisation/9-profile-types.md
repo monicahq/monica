@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Un perfil guarda el registre d’una cosa que no és una persona. Monica et fa començar amb un tipus, **Animals**, i en pots crear d’altres, com ara **Plantes** o **Empreses**. @doc(profiles.add) explica els perfils, i @doc(concepts.model) com encaixen amb els contactes.
 
-Obre la configuració i, a **Personalització**, tria **Contactes i més**. **Contactes** apareix el primer, marcat com a **Integrat**: és el tipus que conserva cada caixa forta, i no es pot esborrar.
+Obre la configuració i, a **Contactes i tipus**, tria **Contactes i més**. **Contactes** apareix el primer, marcat com a **Integrat**: és el tipus que conserva cada caixa forta, i no es pot esborrar.
 
 ## Crea un tipus de perfil
 

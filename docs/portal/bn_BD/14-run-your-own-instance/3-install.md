@@ -4,7 +4,7 @@ title: Monica ইনস্টল করুন
 description: প্রকাশিত ইমেজ থেকে Docker Compose দিয়ে, অথবা আপনার পরিচালিত সার্ভারে সোর্স থেকে একটি Monica ইনস্ট্যান্স ইনস্টল করুন, তারপর প্রথম অ্যাকাউন্ট তৈরি করুন।
 slug: monica-install-korun
 section: nijer-instans-chalan
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Monica ইনস্টল করুন
@@ -195,6 +195,28 @@ Monica-র কোনো কমান্ড চালাতে, যেমন প�
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### FrankenPHP দিয়ে Monica লোড করা রাখুন
+
+`main-apache` ইমেজ প্রতিটি অনুরোধের জন্য Monica আবার চালু করে। প্রকল্পটি `main-octane-frankenphp`-ও প্রকাশ করে, যা Monica একবার চালু করে, মেমোরিতে রেখে দেয় এবং প্রতিটি অনুরোধের উত্তর সেখান থেকেই দেয়। এই বারবার করা কাজ থেকে সার্ভারকে বাঁচাতে চাইলে এটি বেছে নিন। পরিবর্তনের কোনো কারণ না থাকলে `main-apache`-এই থাকুন: দুটোই একই Monica চালায়।
+
+এই ইমেজ শুধু ব্রাউজারের অনুরোধের উত্তর দেয়, আর কিছু নয়। `queue` ও `cron` কনটেইনার `main-apache` ইমেজেই থাকে। `compose.yaml`-এ নতুন ইমেজটি `app`-কে দিন, আর বাকি দুটিতে আগেরটির নাম লিখুন:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+শুধু `image` লাইনগুলি বদলান, ফাইলের বাকি অংশ যেমন আছে তেমন রাখুন। তারপর `docker compose up -d` চালান। আপনার ডেটা যেখানে আছে সেখানেই থাকে, আর আগের লাইনগুলি ফিরিয়ে দিলে আপনি আগের অবস্থায় ফিরে যেতে পারেন।
 
 ## সোর্স থেকে ইনস্টল
 
@@ -399,3 +421,29 @@ docker compose logs queue app
 - প্রশাসন এলাকা খুলতে @doc(admin.first-administrator)।
 - প্রতিটি সেটিং ও তার ডিফল্টের জন্য @doc(hosting.configuration)।
 - যে সুবিধাগুলি এখনও তৈরি হচ্ছে সেগুলি চালু করতে @doc(admin.flags)।
+
+## রিলিজ আর্কাইভ যাচাই করুন
+
+GitHub-এর প্রতিটি রিলিজে একটি আর্কাইভ ও দুটি ইনভেন্টরি থাকে। `monica-v1.2.3.tar.bz2` হল অ্যাপ্লিকেশন। `monica-v1.2.3.php.cdx.json` ও `monica-v1.2.3.js.cdx.json` অ্যাপ্লিকেশনে যে PHP প্যাকেজ ও JavaScript প্যাকেজ ব্যবহৃত হয়েছে সেগুলির তালিকা দেয়, সংস্করণ ও লাইসেন্সসহ। দুটি ইনভেন্টরিই CycloneDX ফরম্যাটে, যা নিরাপত্তা সরঞ্জাম পড়তে পারে।
+
+আর্কাইভটি GitHub-এর একটি স্বাক্ষরিত বিবৃতি দ্বারা সমর্থিত। তাতে বলা থাকে কোন রিপোজিটরি ও কোন ওয়ার্কফ্লো ফাইলটি তৈরি করেছে, ফলে আপনি আসল রিলিজ আর কারও বদলানো কপির পার্থক্য বুঝতে পারেন। প্রতিটি ইনভেন্টরি অ্যাপ্লিকেশন আর্কাইভ সম্পর্কিত একটি স্বাক্ষরিত বিবৃতির ভেতরে থাকে। আপনি এটি [GitHub CLI](https://cli.github.com) দিয়ে যাচাই করেন। `v1.2.3`-এর জায়গায় আপনার ডাউনলোড করা রিলিজটি বসান।
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+প্রতিটি কমান্ড ফাইলটি যাচাই হয়েছে বলে জানায়, আর যাচাই না হলে ব্যর্থ হয়। ব্যর্থতার অর্থ ফাইলটি রিলিজ যা তৈরি করেছিল তা নয়, তাই এটি ইনস্টল করবেন না।
+
+একটি ইনভেন্টরি রিলিজ যা তৈরি করেছিল তা-ই কি না যাচাই করতে, সেটিকে অ্যাপ্লিকেশন আর্কাইভ সম্পর্কিত বিবৃতিগুলির সঙ্গে মেলান। ফাইলটি সেগুলির একটির সঙ্গে মিললে কমান্ডটি `true` ছাপে। JavaScript ইনভেন্টরির জন্য `.js.cdx.json` ফাইল দিয়ে আবার চালান।
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+বিবৃতিগুলি শুধু প্রকাশ্য রিপোজিটরিতে তৈরি রিলিজের জন্য থাকে। অন্য কোথাও তৈরি রিলিজ, যেমন আপনার নিজের ফর্কে, ফাইলগুলি পায় কিন্তু বিবৃতিগুলি পায় না।
+:::

@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Templates and customisation
 
-Monica works as it is, and you can shape it to what you want to remember. Everything here lives in your settings, under **Personalisation**.
+Monica works as it is, and you can shape it to what you want to remember. Everything here lives in your settings, under **Contacts and types**.
 
 - **Templates** decide which tabs, sections and fields a contact’s page holds. Start with @doc(templates.versions), then follow @doc(templates.build-your-own).
 - **Relationship types** are the words for how two people are connected, such as **Friend** or **Godparent**.

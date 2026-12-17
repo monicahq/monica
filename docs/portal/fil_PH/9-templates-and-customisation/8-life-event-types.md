@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Ang uri ng aktibidad ay ang pangalan ng klase ng nangyari, gaya ng paglipat, bagong trabaho o isang pagkain. 40 ang ibinibigay sa iyo ng Monica sa simula, sa 8 kategorya gaya ng **Relasyon at pamilya** at **Libangan at kultura**. Magdagdag ng sarili mo para sa madalas mong itinatala, gaya ng **Hapunan sa Thanksgiving**, at bigyan ito ng mga field na gusto mong punan sa bawat pagkakataon. Ipinapakita ng @doc(life-events.record) kung paano ginagamit ang mga uri.
 
-Buksan ang mga setting mo, at sa ilalim ng **Pag-personalize** piliin ang **Mga uri ng aktibidad**. Nakalista sa kaliwa ang mga kategorya.
+Buksan ang mga setting mo, at sa ilalim ng **Mga contact at uri** piliin ang **Mga uri ng aktibidad**. Nakalista sa kaliwa ang mga kategorya.
 
 ## Magdagdag ng uri
 

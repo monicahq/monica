@@ -12,12 +12,13 @@ namespace App\ViewModels\Docs;
 use App\Helpers\ChangelogAvailability;
 use App\Helpers\FlagState;
 use App\Helpers\SupportAvailability;
+use App\Helpers\TestimonialAvailability;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Route;
 
 class ApiDocsViewModel
 {
-    public const string LAST_GENERATED = '2026-12-14';
+    public const string LAST_GENERATED = '2026-12-15';
 
     /** @var list<array{name: string, guide: bool, sections: list<ApiDocsSection>}>|null */
     private ?array $groups = null;
@@ -30,8 +31,8 @@ class ApiDocsViewModel
     /**
      * The sections a visitor may read: one naming a flag, or several, is described only while every
      * flag it names is on for every account, since the reference is public. One marked as support is
-     * described only while support is switched on for the instance, and one marked as changelog only
-     * while What's new is.
+     * described only while support is switched on for the instance, one marked as changelog only
+     * while What's new is, and one marked as testimonials only while testimonials are.
      *
      * @param  list<array<string, mixed>>  $sections
      * @return list<array<string, mixed>>
@@ -42,6 +43,7 @@ class ApiDocsViewModel
             $sections,
             fn (array $section): bool => (! ($section['support'] ?? false) || SupportAvailability::isEnabled())
                 && (! ($section['changelog'] ?? false) || ChangelogAvailability::isEnabled())
+                && (! ($section['testimonials'] ?? false) || TestimonialAvailability::isEnabled())
                 && collect((array) ($section['flag'] ?? []))->every(fn (string $flag): bool => FlagState::isOn($flag, null)),
         ));
     }

@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Sniðmát og sérsnið
 
-Monica virkar eins og hún er og þú getur lagað hana að því sem þú vilt muna. Allt sem hér segir er í stillingunum þínum, undir **Sérsnið**.
+Monica virkar eins og hún er og þú getur lagað hana að því sem þú vilt muna. Allt sem hér segir er í stillingunum þínum, undir **Tengiliðir og tegundir**.
 
 - **Sniðmát** ákveða hvaða flipa, hluta og reiti síða tengiliðs geymir. Byrjaðu á @doc(templates.versions) og fylgdu síðan @doc(templates.build-your-own).
 - **Tengslategundir** eru orðin yfir það hvernig tvær manneskjur tengjast, svo sem **Vinur** eða **Guðforeldri**.

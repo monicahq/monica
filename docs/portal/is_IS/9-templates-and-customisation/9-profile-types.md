@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Prófíll geymir skrá um eitthvað sem er ekki manneskja. Monica byrjar þig með eina tegund, **Dýr**, og þú getur búið til aðrar, svo sem **Plöntur** eða **Fyrirtæki**. @doc(profiles.add) útskýrir prófíla og @doc(concepts.model) hvernig þeir passa við tengiliði.
 
-Opnaðu stillingarnar þínar og veldu **Tengiliðir og fleira** undir **Sérsnið**. **Tengiliðir** er fyrstur á listanum, merktur **Innbyggt**: það er tegundin sem hver hvelfing geymir og hana er ekki hægt að eyða.
+Opnaðu stillingarnar þínar og veldu **Tengiliðir og fleira** undir **Tengiliðir og tegundir**. **Tengiliðir** er fyrstur á listanum, merktur **Innbyggt**: það er tegundin sem hver hvelfing geymir og hana er ekki hægt að eyða.
 
 ## Búðu til prófílategund
 

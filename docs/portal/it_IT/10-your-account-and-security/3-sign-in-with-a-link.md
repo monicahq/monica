@@ -13,7 +13,7 @@ Accedi senza password: Monica ti manda un link per email, e aprirlo ti fa entrar
 
 ::::steps
 :::step title="Chiedi un link"
-Nella schermata di accesso, sotto **Accedere senza password?**, scegli **Mandami invece un collegamento**. Si apre la schermata **Ricevi un collegamento per entrare**.
+Nella schermata di accesso, scegli **Mandami invece un collegamento**. Si apre la schermata **Ricevi un collegamento per entrare**.
 :::
 
 :::step title="Inserisci il tuo indirizzo"

@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Ryšio tipas yra žodis, nusakantis, kaip susiję du žmonės. Monica iš pradžių pateikia dešimt tipų, pavyzdžiui, **Tėvas arba mama / vaikas**, **Brolis arba sesuo**, **Sutuoktinis** ir **Draugas**, priskirtų kategorijoms **Šeima**, **Romantiškas**, **Draugystė**, **Profesinis** ir **Kita**. Pridėkite savo, kai nė vienas nepasako, ko norite, pavyzdžiui, **Kambario draugas** Monica ir Rachel. Kaip tipai naudojami, parodo @doc(relationships.add).
 
-Atidarykite nustatymus ir skiltyje **Tinkinimas** pasirinkite **Ryšių tipai**.
+Atidarykite nustatymus ir skiltyje **Kontaktai ir tipai** pasirinkite **Ryšių tipai**.
 
 ::screenshot{label="Ekranas Ryšių tipai, kuriame pateikti tipai išvardyti skiltyse Šeima, Romantiškas, Draugystė, Profesinis ir Kita" src="1-settings.relationshipTypes.index.webp"}
 

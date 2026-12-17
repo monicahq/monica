@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Munosabat turi bu ikki odam qanday bogʻliqligini bildiruvchi soʻz. Monica sizga oʻnta tur bilan boshlaydi, masalan **Ota-ona / farzand**, **Aka-uka yoki opa-singil**, **Turmush oʻrtoq** va **Doʻst**, ular **Oila**, **Sevgi**, **Doʻstlik**, **Kasbiy** va **Boshqa** turkumlariga joylangan. Birortasi ham aytmasa, oʻzingiznikini qoʻshing, masalan Monica va Rachel uchun **Xonadosh**. @doc(relationships.add) turlar qanday ishlatilishini koʻrsatadi.
 
-Sozlamalaringizni oching va **Moslashtirish** ostida **Munosabat turlari** ni tanlang.
+Sozlamalaringizni oching va **Kontaktlar va turlar** ostida **Munosabat turlari** ni tanlang.
 
 ::screenshot{label="Munosabat turlari ekrani, berilgan turlar Oila, Sevgi, Doʻstlik, Kasbiy va Boshqa ostida roʻyxatlangan" src="1-settings.relationshipTypes.index.webp"}
 

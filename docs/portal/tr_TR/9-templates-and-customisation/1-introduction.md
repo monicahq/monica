@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Şablonlar ve özelleştirme
 
-Monica olduğu gibi çalışır ve onu hatırlamak istediklerinize göre şekillendirebilirsiniz. Buradaki her şey ayarlarınızda, **Kişiselleştirme** altında yer alır.
+Monica olduğu gibi çalışır ve onu hatırlamak istediklerinize göre şekillendirebilirsiniz. Buradaki her şey ayarlarınızda, **Kişiler ve türler** altında yer alır.
 
 - **Şablonlar**, bir kişinin sayfasının hangi sekmeleri, bölümleri ve alanları tuttuğuna karar verir. @doc(templates.versions) ile başlayın, ardından @doc(templates.build-your-own) sayfasını izleyin.
 - **İlişki türleri**, iki kişinin birbirine nasıl bağlı olduğunu anlatan sözcüklerdir; örneğin **Arkadaş** ya da **Vaftiz ebeveyni**.

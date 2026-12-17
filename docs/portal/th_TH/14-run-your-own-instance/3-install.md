@@ -4,7 +4,7 @@ title: ติดตั้ง Monica
 description: ติดตั้งอินสแตนซ์ของ Monica ด้วย Docker Compose จากอิมเมจที่เผยแพร่ หรือจากซอร์สบนเซิร์ฟเวอร์ที่คุณดูแล แล้วสร้างบัญชีแรก
 slug: tit-tang-monica
 section: chai-in-sa-taen-khong-tua-eng
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # ติดตั้ง Monica
@@ -195,6 +195,28 @@ monica.example.com {
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### ให้ Monica โหลดค้างไว้ด้วย FrankenPHP
+
+อิมเมจ `main-apache` เริ่ม Monica ใหม่ทุกครั้งที่มีคำขอ โครงการเผยแพร่ `main-octane-frankenphp` ด้วย ซึ่งเริ่ม Monica เพียงครั้งเดียว เก็บไว้ในหน่วยความจำ และตอบทุกคำขอจากตรงนั้น เลือกใช้ถ้าคุณต้องการให้เซิร์ฟเวอร์ไม่ต้องทำงานซ้ำ ๆ นี้ ใช้ `main-apache` ต่อไปถ้าไม่มีเหตุผลที่ต้องเปลี่ยน: ทั้งสองรัน Monica ตัวเดียวกัน
+
+อิมเมจนี้ตอบเฉพาะเบราว์เซอร์เท่านั้น คอนเทนเนอร์ `queue` และ `cron` ยังคงใช้อิมเมจ `main-apache` ใน `compose.yaml` ให้ระบุอิมเมจใหม่กับ `app` และระบุอิมเมจเดิมในอีกสองตัว:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+เปลี่ยนเฉพาะบรรทัด `image` และปล่อยส่วนที่เหลือของไฟล์ไว้ตามเดิม จากนั้นรัน `docker compose up -d` ข้อมูลของคุณยังอยู่ที่เดิม และคุณย้อนกลับได้โดยคืนบรรทัดเดิม
 
 ## ติดตั้งจากซอร์ส
 
@@ -399,3 +421,29 @@ docker compose logs queue app
 - @doc(admin.first-administrator) เพื่อเปิดพื้นที่ผู้ดูแล
 - @doc(hosting.configuration) สำหรับทุกการตั้งค่าและค่าเริ่มต้น
 - @doc(admin.flags) เพื่อเปิดความสามารถที่ยังพัฒนาอยู่
+
+## ตรวจสอบไฟล์เก็บถาวรของรุ่นที่เผยแพร่
+
+ทุกรุ่นที่เผยแพร่บน GitHub มีไฟล์เก็บถาวรหนึ่งไฟล์และรายการส่วนประกอบสองรายการ `monica-v1.2.3.tar.bz2` คือตัวแอปพลิเคชัน ส่วน `monica-v1.2.3.php.cdx.json` และ `monica-v1.2.3.js.cdx.json` แสดงรายการแพ็กเกจ PHP และแพ็กเกจ JavaScript ที่อยู่ในแอปพลิเคชัน พร้อมเวอร์ชันและสัญญาอนุญาต รายการทั้งสองใช้รูปแบบ CycloneDX ซึ่งเครื่องมือด้านความปลอดภัยอ่านได้
+
+ไฟล์เก็บถาวรมีคำรับรองที่ GitHub ลงนามไว้ คำรับรองนี้ระบุว่าไฟล์ถูกสร้างจากรีโพสิทอรีใดและเวิร์กโฟลว์ใด คุณจึงแยกรุ่นที่เผยแพร่จริงออกจากสำเนาที่มีผู้แก้ไขได้ รายการส่วนประกอบแต่ละรายการอยู่ในคำรับรองที่ลงนามไว้ซึ่งเกี่ยวกับไฟล์เก็บถาวรของแอปพลิเคชัน คุณตรวจสอบด้วย [GitHub CLI](https://cli.github.com) โดยแทน `v1.2.3` ด้วยรุ่นที่คุณดาวน์โหลด
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+แต่ละคำสั่งจะแสดงว่าไฟล์ผ่านการตรวจสอบแล้ว และจะล้มเหลวเมื่อไฟล์ไม่ผ่าน ความล้มเหลวหมายความว่าไฟล์นั้นไม่ใช่ไฟล์ที่รุ่นที่เผยแพร่สร้างขึ้น จึงไม่ควรติดตั้ง
+
+หากต้องการตรวจว่ารายการส่วนประกอบเป็นรายการที่รุ่นที่เผยแพร่สร้างขึ้นจริง ให้เทียบกับคำรับรองที่เกี่ยวกับไฟล์เก็บถาวรของแอปพลิเคชัน คำสั่งจะแสดง `true` เมื่อไฟล์ตรงกับคำรับรองใดคำรับรองหนึ่ง ทำซ้ำด้วยไฟล์ `.js.cdx.json` สำหรับรายการส่วนประกอบ JavaScript
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+คำรับรองมีเฉพาะรุ่นที่สร้างในรีโพสิทอรีสาธารณะ รุ่นที่สร้างที่อื่น เช่นในฟอร์กของคุณเอง จะมีไฟล์เหล่านี้โดยไม่มีคำรับรอง
+:::

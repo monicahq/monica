@@ -4,7 +4,7 @@ title: ثبّت Monica
 description: ثبّت نسخة من Monica باستخدام Docker Compose من الصورة المنشورة، أو من المصادر على خادم تديره بنفسك، ثم أنشئ أول حساب.
 slug: thabbit-monica
 section: shaghghil-nuskhatak-al-khassa
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # ثبّت Monica
@@ -195,6 +195,28 @@ monica.example.com {
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### أبقِ Monica محمّلًا مع FrankenPHP
+
+تبدأ الصورة `main-apache` تشغيل Monica من جديد مع كل طلب. ينشر المشروع أيضًا `main-octane-frankenphp`، التي تبدأ Monica مرة واحدة، وتُبقيه في الذاكرة، وتجيب عن كل طلب من هناك. اخترها إن أردت أن توفّر على الخادم هذا العمل المتكرر. ابقَ مع `main-apache` إن لم يكن لديك سبب للتغيير: كلتاهما تشغّل Monica نفسه.
+
+تجيب هذه الصورة المتصفح ولا شيء غيره. تبقى الحاويتان `queue` و`cron` على الصورة `main-apache`. في `compose.yaml`، أعطِ الصورة الجديدة للحاوية `app`، وسمِّ الصورة السابقة في الحاويتين الأخريين:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+غيّر أسطر `image` فقط واترك بقية الملف كما هي. ثم شغّل `docker compose up -d`. تبقى بياناتك حيث هي، ويمكنك العودة بإعادة الأسطر السابقة.
 
 ## التثبيت من المصادر
 
@@ -399,3 +421,29 @@ docker compose logs queue app
 - @doc(admin.first-administrator) لفتح مساحة المسؤول.
 - @doc(hosting.configuration) لكل إعداد وقيمته الافتراضية.
 - @doc(admin.flags) لتفعيل القدرات التي ما زالت قيد البناء.
+
+## التحقق من أرشيف إصدار
+
+يتضمن كل إصدار على GitHub أرشيفًا واحدًا وقائمتي جرد. `monica-v1.2.3.tar.bz2` هو التطبيق. تسرد `monica-v1.2.3.php.cdx.json` و`monica-v1.2.3.js.cdx.json` حزم PHP وحزم JavaScript التي دخلت في التطبيق، مع إصداراتها وتراخيصها. قائمتا الجرد بصيغة CycloneDX التي تستطيع أدوات الأمان قراءتها.
+
+الأرشيف مدعوم ببيان موقّع من GitHub. يذكر أي مستودع وأي سير عمل بنى الملف، فيمكنك التمييز بين إصدار أصلي ونسخة عدّلها أحدهم. وتُحمل كل قائمة جرد داخل بيان موقّع عن أرشيف التطبيق. تتحقق منه باستخدام [GitHub CLI](https://cli.github.com). استبدل `v1.2.3` بالإصدار الذي نزّلته.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+يطبع كل أمر أن الملف موثَّق، ويفشل إن لم يكن كذلك. الفشل يعني أن الملف ليس الذي بناه الإصدار، فلا تثبّته.
+
+للتحقق من أن قائمة الجرد هي التي بناها الإصدار، قارنها بالبيانات الخاصة بأرشيف التطبيق. يطبع الأمر `true` عندما يطابق الملف أحدها. كرّر الأمر مع الملف `.js.cdx.json` لقائمة جرد JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+البيانات موجودة للإصدارات المبنية في المستودع العام. أما الإصدار المبني في مكان آخر، مثل نسختك الخاصة من المستودع (fork)، فيحمل الملفات من دونها.
+:::

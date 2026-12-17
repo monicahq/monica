@@ -4,7 +4,7 @@ title: Instalar o Monica
 description: Instale uma instância do Monica com o Docker Compose a partir da imagem publicada, ou a partir do código-fonte num servidor que gere, e crie depois a primeira conta.
 slug: instalar
 section: gerir-a-sua-propria-instancia
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Instalar o Monica
@@ -195,6 +195,28 @@ Para executar um comando do Monica, como o que nomeia um administrador, execute-
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Mantenha o Monica carregado com o FrankenPHP
+
+A imagem `main-apache` inicia o Monica de novo a cada pedido. O projeto também publica a `main-octane-frankenphp`, que inicia o Monica uma vez, o mantém na memória e responde a cada pedido a partir daí. Escolha-a se quiser poupar o servidor a esse trabalho repetido. Fique com a `main-apache` se não tiver motivo para mudar: as duas executam o mesmo Monica.
+
+Esta imagem responde apenas ao navegador. Os contentores `queue` e `cron` mantêm a imagem `main-apache`. No `compose.yaml`, dê a nova imagem ao `app` e indique a anterior nos outros dois:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Altere apenas as linhas `image` e deixe o resto do ficheiro como está. Depois execute `docker compose up -d`. Os seus dados ficam onde estão, e pode voltar atrás restaurando as linhas anteriores.
 
 ## Instalar a partir do código-fonte
 
@@ -399,3 +421,29 @@ Estes valores por omissão aplicam-se quando instala o Monica por si. O seu forn
 - @doc(admin.first-administrator) para abrir o espaço de administração.
 - @doc(hosting.configuration) para todas as definições e o seu valor por omissão.
 - @doc(admin.flags) para ligar as capacidades que ainda estão a ser construídas.
+
+## Verifique o arquivo compactado de uma versão
+
+Cada versão no GitHub inclui um arquivo compactado e dois inventários. `monica-v1.2.3.tar.bz2` é a aplicação. `monica-v1.2.3.php.cdx.json` e `monica-v1.2.3.js.cdx.json` enumeram os pacotes PHP e os pacotes JavaScript incluídos na aplicação, com as respetivas versões e licenças. Ambos os inventários estão no formato CycloneDX, que as ferramentas de segurança conseguem ler.
+
+O arquivo compactado é acompanhado de uma declaração assinada pelo GitHub. Indica qual o repositório e qual o workflow que geraram o ficheiro, pelo que pode distinguir uma versão genuína de uma cópia alterada. Cada inventário vem dentro de uma declaração assinada sobre o arquivo compactado da aplicação. Verifica-o com o [GitHub CLI](https://cli.github.com). Substitua `v1.2.3` pela versão que transferiu.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Cada comando indica que o ficheiro foi verificado e falha quando não foi. Uma falha significa que o ficheiro não é o que a versão gerou, por isso não o instale.
+
+Para verificar que um inventário é o que a versão gerou, compare-o com as declarações sobre o arquivo compactado da aplicação. O comando mostra `true` quando o ficheiro corresponde a uma delas. Repita-o com o ficheiro `.js.cdx.json` para o inventário JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+As declarações existem para versões geradas no repositório público. Uma versão gerada noutro sítio, por exemplo no seu próprio fork, inclui os ficheiros sem elas.
+:::

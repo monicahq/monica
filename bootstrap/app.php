@@ -21,6 +21,7 @@ use App\Http\Middleware\EnsureUserIsAdministrator;
 use App\Http\Middleware\InsertServerGenerationTime;
 use App\Http\Middleware\MarkPageSearchable;
 use App\Http\Middleware\MergeQueryRequestBody;
+use App\Http\Middleware\ProtectContactResolution;
 use App\Http\Middleware\RecordApiCall;
 use App\Http\Middleware\SetApiLocale;
 use App\Http\Middleware\SetLocale;
@@ -53,6 +54,7 @@ return Application::configure(basePath: dirname(__DIR__))
             subdomains: false,
         );
         $middleware->throttleApi();
+        $middleware->prepend(ProtectContactResolution::class);
         $middleware->replace(BaseTrimStrings::class, TrimStrings::class);
         $middleware->preventRequestForgery(except: [
             'stripe/*',

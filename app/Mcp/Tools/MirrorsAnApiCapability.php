@@ -68,6 +68,7 @@ use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\Template;
 use App\Models\TemplateChange;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
@@ -864,6 +865,17 @@ trait MirrorsAnApiCapability
         }
 
         return $this->found($supportRequest);
+    }
+
+    protected function testimonial(string $address): Testimonial
+    {
+        $testimonial = Str::isUuid($address) ? Testimonial::query()->where('uuid', $address)->first() : null;
+
+        if ($testimonial === null) {
+            throw $this->doesNotExist(__('That testimonial does not exist.'));
+        }
+
+        return $this->found($testimonial);
     }
 
     protected function supportIssueLink(SupportRequest $supportRequest, string $address): SupportIssueLink

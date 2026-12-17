@@ -13,7 +13,7 @@ Meld je aan zonder wachtwoord: Monica mailt je een link, en als je die opent, be
 
 ::::steps
 :::step title="Vraag een link aan"
-Kies op het aanmeldscherm onder **Zonder wachtwoord aanmelden?** de optie **Stuur me liever een link**. Het scherm **Een link om aan te melden** opent.
+Kies op het aanmeldscherm de optie **Stuur me liever een link**. Het scherm **Een link om aan te melden** opent.
 :::
 
 :::step title="Vul je adres in"

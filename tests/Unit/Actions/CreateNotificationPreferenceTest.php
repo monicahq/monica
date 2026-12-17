@@ -15,8 +15,11 @@ use App\Models\Account;
 use App\Models\NotificationChannel;
 use App\Models\NotificationPreference;
 use App\Models\User;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\TestCase;
 
 class CreateNotificationPreferenceTest extends TestCase
@@ -90,5 +93,23 @@ class CreateNotificationPreferenceTest extends TestCase
 
         $this->assertSame(1, NotificationPreference::query()->where('account_id', $account->id)->count());
         $this->assertSame(4, NotificationChannel::query()->where('account_id', $account->id)->count());
+    }
+
+    #[Test]
+    public function it_leaves_no_row_behind_when_the_channels_could_not_be_written(): void
+    {
+        $account = Account::factory()->create();
+        NotificationChannel::query()->where('account_id', $account->id)->delete();
+
+        DB::listen(function (QueryExecuted $query): void {
+            throw_if(
+                str_contains($query->sql, 'insert into') && str_contains($query->sql, 'notification_channels'),
+                RuntimeException::class,
+            );
+        });
+
+        rescue(fn () => new CreateNotificationPreference(account: $account)->execute(), report: false);
+
+        $this->assertDatabaseMissing('notification_preferences', ['account_id' => $account->id]);
     }
 }

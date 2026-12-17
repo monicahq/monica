@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Mallar och anpassning
 
-Monica fungerar som den är, och du kan forma den efter det du vill komma ihåg. Allt här finns i dina inställningar, under **Anpassning**.
+Monica fungerar som den är, och du kan forma den efter det du vill komma ihåg. Allt här finns i dina inställningar, under **Kontakter och typer**.
 
 - **Mallar** bestämmer vilka flikar, avsnitt och fält en kontakts sida innehåller. Börja med @doc(templates.versions) och följ sedan @doc(templates.build-your-own).
 - **Relationstyper** är orden för hur två personer hänger ihop, till exempel **Vän** eller **Gudförälder**.

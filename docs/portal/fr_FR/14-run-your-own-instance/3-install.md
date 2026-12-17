@@ -4,7 +4,7 @@ title: Installer Monica
 description: Installez une instance de Monica avec Docker Compose à partir de l’image publiée, ou à partir des sources sur un serveur que vous gérez, puis créez le premier compte.
 slug: installer-monica
 section: heberger-votre-propre-instance
-last_updated: 2026-12-05
+last_updated: 2026-12-15
 ---
 
 # Installer Monica
@@ -194,6 +194,28 @@ Pour lancer une commande de Monica, comme celle qui nomme un administrateur, ex�
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Garder Monica chargée avec FrankenPHP
+
+L’image `main-apache` démarre Monica à nouveau pour chaque requête. Le projet publie aussi `main-octane-frankenphp`, qui démarre Monica une seule fois, la garde en mémoire et répond à chaque requête depuis celle-ci. Choisissez-la si vous voulez épargner au serveur ce travail répété. Restez sur `main-apache` si vous n’avez aucune raison de changer : les deux font tourner la même Monica.
+
+Cette image répond au navigateur et à rien d’autre. Les conteneurs `queue` et `cron` gardent l’image `main-apache`. Dans `compose.yaml`, donnez la nouvelle image à `app` et nommez l’ancienne dans les deux autres :
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Ne changez que les lignes `image` et laissez le reste du fichier tel quel. Puis lancez `docker compose up -d`. Vos données restent où elles sont, et vous pouvez revenir en arrière en rétablissant les anciennes lignes.
 
 ## Installer à partir des sources
 
@@ -396,3 +418,29 @@ Trois choses méritent d’être connues sur une nouvelle instance :
 - @doc(admin.first-administrator) pour ouvrir l’espace d’administration.
 - @doc(hosting.configuration) pour tous les réglages et leur valeur par défaut.
 - @doc(admin.flags) pour activer les fonctionnalités encore en construction.
+
+## Vérifier une archive de version
+
+Chaque version publiée sur GitHub contient une archive et deux inventaires. `monica-v1.2.3.tar.bz2` est l’application. `monica-v1.2.3.php.cdx.json` et `monica-v1.2.3.js.cdx.json` listent les paquets PHP et les paquets JavaScript intégrés à l’application, avec leurs versions et leurs licences. Les deux inventaires sont au format CycloneDX, que les outils de sécurité savent lire.
+
+L’archive est couverte par une déclaration signée par GitHub. Elle indique quel dépôt et quel workflow ont produit le fichier, ce qui permet de distinguer une version authentique d’une copie modifiée. Chaque inventaire est porté par une déclaration signée qui concerne l’archive de l’application. Vous la vérifiez avec la [CLI GitHub](https://cli.github.com). Remplacez `v1.2.3` par la version que vous avez téléchargée.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Chaque commande indique que le fichier est vérifié, et échoue dans le cas contraire. Un échec signifie que le fichier n’est pas celui que la version a produit : ne l’installez pas.
+
+Pour vérifier qu’un inventaire est bien celui que la version a produit, comparez-le aux déclarations qui concernent l’archive de l’application. La commande affiche `true` lorsque le fichier correspond à l’une d’elles. Recommencez avec le fichier `.js.cdx.json` pour l’inventaire JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Les déclarations existent pour les versions produites dans le dépôt public. Une version produite ailleurs, par exemple dans votre propre fork, contient les fichiers sans elles.
+:::

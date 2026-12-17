@@ -27,7 +27,7 @@ Dirbate su kopija, todėl **Paprastas kontaktas** ir kiekvienas jį naudojantis 
 
 ::::steps
 :::step title="Atidarykite šablonus"
-Atidarykite nustatymus ir skiltyje **Tinkinimas** pasirinkite **Šablonai**. **Paprastas kontaktas** išvardytas skiltyje **Pateikiama su Monica**.
+Atidarykite nustatymus ir skiltyje **Kontaktai ir tipai** pasirinkite **Šablonai**. **Paprastas kontaktas** išvardytas skiltyje **Pateikiama su Monica**.
 :::
 
 :::step title="Nukopijuokite"

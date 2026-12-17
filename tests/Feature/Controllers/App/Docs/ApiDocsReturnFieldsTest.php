@@ -109,6 +109,7 @@ use App\Models\SupportStatusChange;
 use App\Models\Template;
 use App\Models\TemplateChange;
 use App\Models\TemplateChangeItem;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
@@ -2246,6 +2247,16 @@ class ApiDocsReturnFieldsTest extends TestCase
                 return $this->json('PUT', "/api/v1/relationship-types/{$type->uuid}/position", ['position' => 1]);
             }),
 
+            'contacts-resolve' => $this->asSomebody(function (User $user): TestResponse {
+                $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+                $this->twoContactsToMergeIn($vault);
+
+                return $this->json('POST', "/api/v1/vaults/{$vault->uuid}/contacts/resolve", [
+                    'type' => 'email',
+                    'value' => 'jim@dundermifflin.com',
+                ]);
+            }),
+
             'contacts-index' => $this->asSomebody(function (User $user): TestResponse {
                 $vault = Vault::factory()->create(['account_id' => $user->account_id]);
                 $this->contactWithAPicture($vault)->update(['nickname' => 'Big Tuna']);
@@ -3276,6 +3287,72 @@ class ApiDocsReturnFieldsTest extends TestCase
                 SupportReplyDraft::factory()->create(['support_request_id' => $supportRequest->id]);
 
                 return $this->withToken($token)->json('DELETE', "/api/v1/admin/support-requests/{$supportRequest->uuid}/draft");
+            }),
+
+            'testimonial-show' => $this->asSomebody(function (User $user): TestResponse {
+                Testimonial::factory()->pending()->create(['user_id' => $user->id]);
+
+                return $this->json('GET', '/api/v1/testimonial');
+            }),
+
+            'testimonial-create' => $this->asSomebody(fn (User $user): TestResponse => $this->json('POST', '/api/v1/testimonial', [
+                'display_name' => 'Pam B.',
+                'body' => 'I keep a note on everyone I care about.',
+                'website' => 'https://pam.example',
+                'consent' => true,
+            ])),
+
+            'testimonial-revisions-create' => $this->asSomebody(function (User $user): TestResponse {
+                Testimonial::factory()->rejected()->create(['user_id' => $user->id]);
+
+                return $this->json('POST', '/api/v1/testimonial/revisions', [
+                    'display_name' => 'Pam B.',
+                    'body' => 'I keep a note on everyone I care about.',
+                    'consent' => true,
+                ]);
+            }),
+
+            'admin-testimonials-index' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                Testimonial::factory()->pending()->create();
+
+                return $this->withToken($token)->json('GET', '/api/v1/admin/testimonials');
+            }),
+
+            'admin-testimonials-show' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $testimonial = Testimonial::factory()->approved()->create();
+                $testimonial->events()->create(['kind' => 'submitted']);
+
+                return $this->withToken($token)->json('GET', "/api/v1/admin/testimonials/{$testimonial->uuid}");
+            }),
+
+            'admin-testimonials-approval-create' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $testimonial = Testimonial::factory()->pending()->create();
+
+                return $this->withToken($token)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/approval", ['version' => 1]);
+            }),
+
+            'admin-testimonials-rejection-create' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $testimonial = Testimonial::factory()->pending()->create();
+
+                return $this->withToken($token)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/rejection", ['version' => 1, 'reason' => 'Please say more about how you use it.']);
+            }),
+
+            'admin-testimonials-publication-create' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $testimonial = Testimonial::factory()->approved()->create();
+
+                return $this->withToken($token)->json('POST', "/api/v1/admin/testimonials/{$testimonial->uuid}/publication", ['version' => 1]);
+            }),
+
+            'testimonial-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                Testimonial::factory()->pending()->create(['user_id' => $user->id]);
+
+                return $this->json('DELETE', '/api/v1/testimonial');
+            }),
+
+            'admin-testimonials-destroy' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {
+                $testimonial = Testimonial::factory()->removalRequested()->create();
+
+                return $this->withToken($token)->json('DELETE', "/api/v1/admin/testimonials/{$testimonial->uuid}");
             }),
 
             'admin-agent-feedback-index' => $this->asAnAdministrator(function (User $administrator, string $token): TestResponse {

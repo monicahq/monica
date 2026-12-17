@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Um tipo de relação é a palavra para a forma como duas pessoas estão ligadas. O Monica dá-lhe dez para começar, como **Pai ou mãe / Filho**, **Irmão ou irmã**, **Cônjuge** e **Amizade**, arrumados nas categorias **Família**, **Amoroso**, **Amizade**, **Profissional** e **Outro**. Adicione os seus quando nenhum diz o que quer, como **Colega de casa** para a Monica e a Rachel. @doc(relationships.add) mostra como os tipos são usados.
 
-Abra as suas definições e, em **Personalização**, escolha **Tipos de relação**.
+Abra as suas definições e, em **Contactos e tipos**, escolha **Tipos de relação**.
 
 ::screenshot{label="O ecrã Tipos de relação, com os tipos fornecidos listados em Família, Amoroso, Amizade, Profissional e Outro" src="1-settings.relationshipTypes.index.webp"}
 

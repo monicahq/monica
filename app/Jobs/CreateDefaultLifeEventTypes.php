@@ -58,6 +58,10 @@ class CreateDefaultLifeEventTypes implements ShouldQueue
 
     public function handle(): void
     {
+        if ($this->alreadySupplied()) {
+            return;
+        }
+
         $this->readCategories();
         $this->readValueListPosition();
 
@@ -68,6 +72,15 @@ class CreateDefaultLifeEventTypes implements ShouldQueue
         });
 
         $this->log();
+    }
+
+    private function alreadySupplied(): bool
+    {
+        return LifeEventType::query()
+            ->withTrashed()
+            ->where('account_id', $this->user->account_id)
+            ->whereNotNull('key')
+            ->exists();
     }
 
     private function readCategories(): void
@@ -109,6 +122,7 @@ class CreateDefaultLifeEventTypes implements ShouldQueue
             'is_system' => true,
             'is_active' => true,
             'updates_last_in_touch' => $case->updatesLastInTouch(),
+            'is_in_person' => $case->inPersonDefault(),
             'position' => $this->positions[$key],
         ]);
 

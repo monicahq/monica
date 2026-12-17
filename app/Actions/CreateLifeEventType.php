@@ -45,6 +45,7 @@ class CreateLifeEventType
         private readonly ?string $icon = null,
         private readonly ?string $colour = null,
         private readonly bool $updatesLastInTouch = true,
+        private readonly ?bool $isInPerson = null,
     ) {}
 
     public function execute(): LifeEventType
@@ -89,6 +90,7 @@ class CreateLifeEventType
                 'is_system' => false,
                 'is_active' => true,
                 'updates_last_in_touch' => $this->updatesLastInTouch,
+                'is_in_person' => $this->isInPerson,
                 'position' => ($positions->max() ?? 0) + 1,
             ]);
 

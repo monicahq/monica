@@ -37,7 +37,7 @@ class ReminderSchedule
             return $anchor->lessThan($from) ? null : $anchor;
         }
 
-        return self::step($anchor, $from, $reminder->cadence->value, max(1, $reminder->frequency_interval));
+        return self::add($anchor, $reminder->cadence->value, self::firstOffset($reminder, $anchor, $from));
     }
 
     /**
@@ -109,11 +109,11 @@ class ReminderSchedule
 
         $cadence = $reminder->cadence->value;
         $interval = max(1, $reminder->frequency_interval);
-        $step = self::stepsUntil($anchor, $scanStart, $cadence, $interval);
+        $offset = self::firstOffset($reminder, $anchor, $scanStart);
         $cycles = [];
 
         while (count($cycles) < self::MAXIMUM_CYCLES) {
-            $candidate = self::add($anchor, $cadence, $step * $interval);
+            $candidate = self::add($anchor, $cadence, $offset);
 
             if ($candidate->greaterThan($scanEnd)) {
                 break;
@@ -123,7 +123,7 @@ class ReminderSchedule
                 $cycles[] = $candidate;
             }
 
-            $step++;
+            $offset += $interval;
         }
 
         return $cycles;
@@ -149,7 +149,8 @@ class ReminderSchedule
             return $date;
         }
 
-        if ($reminder->cadence === ReminderCadenceEnum::Yearly) {
+        // A rhythm of several years needs a fixed first year, or every year would start a new cycle.
+        if ($reminder->cadence === ReminderCadenceEnum::Yearly && $reminder->frequency_interval <= 1) {
             return self::inAYearHoldingTheDay($date, ($from ?? self::today($reminder))->year);
         }
 
@@ -194,24 +195,28 @@ class ReminderSchedule
         return CarbonImmutable::now($reminder->timezone)->startOfDay();
     }
 
-    private static function step(CarbonImmutable $anchor, CarbonImmutable $from, string $cadence, int $interval): CarbonImmutable
+    private static function firstOffset(Reminder $reminder, CarbonImmutable $anchor, CarbonImmutable $from): int
     {
-        return self::add($anchor, $cadence, self::stepsUntil($anchor, $from, $cadence, $interval) * $interval);
-    }
+        $cadence = $reminder->cadence->value;
+        $interval = max(1, $reminder->frequency_interval);
+        $start = 0;
 
-    private static function stepsUntil(CarbonImmutable $anchor, CarbonImmutable $from, string $cadence, int $interval): int
-    {
+        // For 29 February the anchor can be an earlier leap year. Count intervals from
+        // the schedule year, but keep the original leap day for every calculation.
+        if ($reminder->cadence === ReminderCadenceEnum::Yearly && $interval > 1
+            && $reminder->source === ReminderSourceEnum::FieldValue && $reminder->fieldValue?->year_is_unknown) {
+            $start = self::scheduleChangedOn($reminder)->year - $anchor->year;
+        }
+
         $elapsed = match ($cadence) {
             'weekly' => (int) floor($anchor->diffInWeeks($from)),
             'monthly' => (int) floor($anchor->diffInMonths($from)),
-            default => (int) floor($anchor->diffInYears($from)),
+            default => $from->year - $anchor->year,
         };
 
-        $steps = max(0, intdiv($elapsed, $interval));
+        $offset = $start + max(0, intdiv($elapsed - $start, $interval)) * $interval;
 
-        return self::add($anchor, $cadence, $steps * $interval)->lessThan($from)
-            ? $steps + 1
-            : $steps;
+        return self::add($anchor, $cadence, $offset)->lessThan($from) ? $offset + $interval : $offset;
     }
 
     private static function add(CarbonImmutable $anchor, string $cadence, int $count): CarbonImmutable

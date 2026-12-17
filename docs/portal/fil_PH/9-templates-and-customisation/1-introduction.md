@@ -9,7 +9,7 @@ last_updated: 2026-11-25
 
 # Mga template at pag-personalize
 
-Gumagana na ang Monica nang hindi binabago, at puwede mo itong hubugin ayon sa gusto mong tandaan. Nasa iyong mga setting ang lahat ng ito, sa ilalim ng **Pag-personalize**.
+Gumagana na ang Monica nang hindi binabago, at puwede mo itong hubugin ayon sa gusto mong tandaan. Nasa iyong mga setting ang lahat ng ito, sa ilalim ng **Mga contact at uri**.
 
 - Tinutukoy ng **Mga template** kung aling mga tab, seksyon at field ang laman ng pahina ng contact. Magsimula sa @doc(templates.versions), tapos sundin ang @doc(templates.build-your-own).
 - Ang **Mga uri ng relasyon** ay ang mga salita para sa kung paano magkaugnay ang dalawang tao, tulad ng **Kaibigan** o **Ninong o ninang**.

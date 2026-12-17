@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Un elenco di valori contiene le scelte che un campo offre. La **Categoria** di un contatto sceglie tra le **Categorie di contatto**, l’etichetta di un numero di telefono tra le **Etichette del telefono**, e così via. Rinomina i valori con le parole che usi davvero, aggiungi i tuoi e mettili nell’ordine in cui vuoi vederli.
 
-Apri le impostazioni e, sotto **Personalizzazione**, scegli **Elenchi di valori**.
+Apri le impostazioni e, sotto **Contatti e tipi**, scegli **Elenchi di valori**.
 
 ::screenshot{label="La schermata Elenchi di valori, con gli elenchi forniti come Generi, Categorie di contatto ed Etichette del telefono, ciascuno con i suoi valori" src="1-settings.valueLists.index.webp"}
 

@@ -40,6 +40,8 @@ enum InstanceSettingEnum: string implements Translatable
 
     case ChangelogEnabled = 'changelog_enabled';
 
+    case TestimonialsEnabled = 'testimonials_enabled';
+
     case GithubClientId = 'github_client_id';
     case GithubClientSecret = 'github_client_secret';
     case GoogleClientId = 'google_client_id';
@@ -204,6 +206,7 @@ enum InstanceSettingEnum: string implements Translatable
             self::TelegramBotUrl => 'TELEGRAM_BOT_URL',
             self::TelegramBotWebhookSecret => 'TELEGRAM_BOT_WEBHOOK_SECRET',
             self::CashierCurrency => 'CASHIER_CURRENCY',
+            self::TestimonialsEnabled => 'TESTIMONIALS_ENABLED',
             default => 'MONICA_'.strtoupper($this->value),
         };
     }
@@ -240,6 +243,8 @@ enum InstanceSettingEnum: string implements Translatable
 
             self::ChangelogEnabled => InstanceSettingGroupEnum::WhatsNew,
 
+            self::TestimonialsEnabled => InstanceSettingGroupEnum::Testimonials,
+
             default => InstanceSettingGroupEnum::OutboundServices,
         };
     }
@@ -248,7 +253,7 @@ enum InstanceSettingEnum: string implements Translatable
     {
         return match ($this) {
             self::MagicLinkEnabled, self::RegistrationEnabled, self::PreviewListEnabled, self::SelfHosted,
-            self::ChangelogEnabled => InstanceSettingKindEnum::Boolean,
+            self::ChangelogEnabled, self::TestimonialsEnabled => InstanceSettingKindEnum::Boolean,
 
             self::TelegramBotUrl, self::KeycloakServerUrl,
             self::OpenIdConnectBaseUrl => InstanceSettingKindEnum::Url,
@@ -338,6 +343,7 @@ enum InstanceSettingEnum: string implements Translatable
         return match ($this) {
             self::MagicLinkEnabled => 'Any sign in link already emailed stops working, and whoever holds one has to ask for another way in.',
             self::RegistrationEnabled => 'Anybody who reaches this instance can create an account until it is switched off again.',
+            self::TestimonialsEnabled => 'Nobody can share or edit a testimonial any more.',
             self::NotificationRetentionMonths => 'Notifications older than the new number are swept on the next run, and nothing brings them back.',
             self::OrphanedFileGracePeriodInDays => 'Files detached longer ago than the new number become eligible for the sweep, and a restored record can no longer recover them.',
             self::TelegramBotToken, self::TelegramBotWebhookSecret => 'Telegram stops reaching this instance until the bot is registered again.',
@@ -354,6 +360,7 @@ enum InstanceSettingEnum: string implements Translatable
         return match ($this) {
             self::MagicLinkEnabled => 'switchedOff',
             self::RegistrationEnabled => 'switchedOn',
+            self::TestimonialsEnabled => 'switchedOff',
             self::NotificationRetentionMonths, self::OrphanedFileGracePeriodInDays => 'lowered',
             self::TelegramBotToken, self::TelegramBotWebhookSecret => 'replaced',
             default => null,
@@ -381,6 +388,7 @@ enum InstanceSettingEnum: string implements Translatable
             self::ApiDefaultItemsPerPage => 'How many things one page of an API list holds when nothing asks.',
             self::ApiMaximumItemsPerPage => 'The largest page an API caller may ask for.',
             self::ChangelogEnabled => 'Whether people on this instance see What’s new, the list of changes made to Monica, and may vote and comment on them. Votes and comments are kept while it is off.',
+            self::TestimonialsEnabled => 'Whether people on this instance may share a testimonial about Monica for the administrators to review and publish on the website. Testimonials already written are kept while it is off.',
             self::GithubClientId => 'The identifier GitHub knows this instance by.',
             self::GithubClientSecret => 'The secret this instance proves itself to GitHub with.',
             self::GoogleClientId => 'The identifier Google knows this instance by.',

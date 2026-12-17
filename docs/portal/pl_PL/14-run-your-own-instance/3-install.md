@@ -4,7 +4,7 @@ title: Zainstaluj Monicę
 description: Zainstaluj instancję Monici przez Docker Compose z opublikowanego obrazu albo ze źródeł na serwerze, którym zarządzasz, a potem utwórz pierwsze konto.
 slug: zainstaluj-monice
 section: uruchom-wlasna-instancje
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Zainstaluj Monicę
@@ -195,6 +195,28 @@ Aby uruchomić polecenie Monici, na przykład to, które wyznacza administratora
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Utrzymaj Monicę załadowaną dzięki FrankenPHP
+
+Obraz `main-apache` uruchamia Monicę od nowa przy każdym żądaniu. Projekt publikuje też `main-octane-frankenphp`, który uruchamia Monicę raz, trzyma ją w pamięci i stamtąd odpowiada na każde żądanie. Wybierz go, jeśli chcesz oszczędzić serwerowi tej powtarzanej pracy. Zostań przy `main-apache`, jeśli nie masz powodu do zmiany: oba uruchamiają tę samą Monicę.
+
+Ten obraz odpowiada tylko przeglądarce. Kontenery `queue` i `cron` zachowują obraz `main-apache`. W `compose.yaml` przypisz nowy obraz do `app`, a w pozostałych dwóch wskaż poprzedni:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Zmień tylko wiersze `image`, a resztę pliku zostaw bez zmian. Następnie uruchom `docker compose up -d`. Twoje dane zostają tam, gdzie są, a wrócić możesz, przywracając poprzednie wiersze.
 
 ## Instalacja ze źródeł
 
@@ -399,3 +421,29 @@ Te wartości domyślne obowiązują, gdy instalujesz Monicę samodzielnie. Twój
 - @doc(admin.first-administrator), aby otworzyć panel administracyjny.
 - @doc(hosting.configuration), aby poznać każde ustawienie i jego wartość domyślną.
 - @doc(admin.flags), aby włączyć funkcje, które są jeszcze rozwijane.
+
+## Sprawdź archiwum wydania
+
+Każde wydanie na GitHubie zawiera jedno archiwum i dwa spisy. `monica-v1.2.3.tar.bz2` to aplikacja. `monica-v1.2.3.php.cdx.json` i `monica-v1.2.3.js.cdx.json` wymieniają pakiety PHP i pakiety JavaScript, które weszły w skład aplikacji, razem z ich wersjami i licencjami. Oba spisy mają format CycloneDX, który potrafią czytać narzędzia bezpieczeństwa.
+
+Archiwum potwierdza podpisane oświadczenie GitHuba. Mówi ono, które repozytorium i który workflow zbudowały plik, więc odróżnisz prawdziwe wydanie od kopii, którą ktoś zmienił. Każdy spis jest zawarty w podpisanym oświadczeniu o archiwum aplikacji. Sprawdzasz go za pomocą [GitHub CLI](https://cli.github.com). Zastąp `v1.2.3` pobranym wydaniem.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Każde polecenie wypisuje, że plik jest zweryfikowany, i kończy się błędem, gdy nie jest. Błąd oznacza, że plik nie jest tym, który zbudowało wydanie, więc go nie instaluj.
+
+Aby sprawdzić, czy spis pochodzi z tego wydania, porównaj go z oświadczeniami o archiwum aplikacji. Polecenie wypisuje `true`, gdy plik pasuje do jednego z nich. Powtórz je z plikiem `.js.cdx.json`, aby sprawdzić spis JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Oświadczenia istnieją dla wydań zbudowanych w publicznym repozytorium. Wydanie zbudowane gdzie indziej, na przykład w twoim własnym forku, zawiera pliki bez nich.
+:::

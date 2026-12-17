@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 En profil är en post över något som inte är en person. Monica ger dig en sort från början, **Djur**, och du kan skapa andra, till exempel **Växter** eller **Företag**. @doc(profiles.add) förklarar profiler, och @doc(concepts.model) hur de passar ihop med kontakter.
 
-Öppna dina inställningar och välj **Kontakter med mera** under **Anpassning**. **Kontakter** står först, markerad **Inbyggd**: det är den sort som varje valv har, och den kan inte raderas.
+Öppna dina inställningar och välj **Kontakter med mera** under **Kontakter och typer**. **Kontakter** står först, markerad **Inbyggd**: det är den sort som varje valv har, och den kan inte raderas.
 
 ## Skapa en sorts profil
 

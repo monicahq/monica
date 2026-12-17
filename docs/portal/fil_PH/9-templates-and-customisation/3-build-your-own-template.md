@@ -27,7 +27,7 @@ Gumagawa ka sa isang kopya, kaya mananatiling gaya ng dati ang **Payak na contac
 
 ::::steps
 :::step title="Buksan ang mga template mo"
-Buksan ang mga setting mo, at sa ilalim ng **Pag-personalize** piliin ang **Mga template**. Nakalista ang **Payak na contact** sa ilalim ng **Kasama ng Monica**.
+Buksan ang mga setting mo, at sa ilalim ng **Mga contact at uri** piliin ang **Mga template**. Nakalista ang **Payak na contact** sa ilalim ng **Kasama ng Monica**.
 :::
 
 :::step title="Kopyahin ito"

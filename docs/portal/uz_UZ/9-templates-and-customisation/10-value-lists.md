@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Qiymatlar roʻyxati maydon taklif qiladigan tanlovlarni saqlaydi. Kontaktning **Turkum** maydoni **Kontakt turkumlari** dan tanlaydi, telefon raqamining yorligʻi **Telefon yorliqlari** dan va hokazo. Qiymatlar nomini aslida ishlatadigan soʻzlaringizga oʻzgartiring, oʻzingiznikini qoʻshing va ularni koʻrmoqchi boʻlgan tartibda joylang.
 
-Sozlamalaringizni oching va **Moslashtirish** ostida **Qiymatlar roʻyxatlari** ni tanlang.
+Sozlamalaringizni oching va **Kontaktlar va turlar** ostida **Qiymatlar roʻyxatlari** ni tanlang.
 
 ::screenshot{label="Qiymatlar roʻyxatlari ekrani, Jinslar, Kontakt turkumlari va Telefon yorliqlari kabi berilgan roʻyxatlar, har birining qiymatlari bilan" src="1-settings.valueLists.index.webp"}
 

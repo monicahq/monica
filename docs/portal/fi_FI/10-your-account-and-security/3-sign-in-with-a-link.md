@@ -13,7 +13,7 @@ Kirjaudu ilman salasanaa: Monica lähettää sinulle linkin sähköpostilla, ja 
 
 ::::steps
 :::step title="Pyydä linkki"
-Kirjautumisnäkymässä, kohdassa **Kirjaudu ilman salasanaa?**, valitse **Lähetä minulle sen sijaan linkki**. Näkymä **Hanki kirjautumislinkki** aukeaa.
+Kirjautumisnäkymässä valitse **Lähetä minulle sen sijaan linkki**. Näkymä **Hanki kirjautumislinkki** aukeaa.
 :::
 
 :::step title="Anna osoitteesi"

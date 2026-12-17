@@ -13,7 +13,7 @@ Logg inn uten passord: Monica sender deg en lenke på e-post, og når du åpner 
 
 ::::steps
 :::step title="Be om en lenke"
-På innloggingsskjermen velger du **Send meg en lenke i stedet** under **Logge inn uten passord?** Skjermen **Få en lenke for å logge inn** åpnes.
+På innloggingsskjermen velger du **Send meg en lenke i stedet**. Skjermen **Få en lenke for å logge inn** åpnes.
 :::
 
 :::step title="Skriv inn adressen din"

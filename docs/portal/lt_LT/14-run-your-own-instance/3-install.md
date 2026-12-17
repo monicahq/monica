@@ -4,7 +4,7 @@ title: Įdiekite Monica
 description: Įdiekite Monica egzempliorių su Docker Compose iš paskelbto vaizdo arba iš šaltinio kodo jūsų valdomame serveryje, tada sukurkite pirmąją paskyrą.
 slug: idiekite-monica
 section: paleiskite-savo-egzemplioriu
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Įdiekite Monica
@@ -195,6 +195,28 @@ Norėdami paleisti Monica komandą, pavyzdžiui, tą, kuri paskiria administrato
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Palaikykite Monica įkeltą su FrankenPHP
+
+Vaizdas `main-apache` Monica paleidžia iš naujo kiekvienai užklausai. Projektas taip pat skelbia `main-octane-frankenphp`, kuris Monica paleidžia vieną kartą, laiko atmintyje ir iš ten atsako į kiekvieną užklausą. Rinkitės jį, jei norite sutaupyti serveriui to pasikartojančio darbo. Jei neturite priežasties keisti, likite prie `main-apache`: abu vykdo tą pačią Monica.
+
+Šis vaizdas atsako tik naršyklei. Konteineriai `queue` ir `cron` lieka su vaizdu `main-apache`. Faile `compose.yaml` naują vaizdą skirkite `app`, o kituose dviejuose nurodykite ankstesnįjį:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Pakeiskite tik eilutes `image`, o likusią failo dalį palikite kaip yra. Tada paleiskite `docker compose up -d`. Jūsų duomenys lieka savo vietoje, o grįžti galite atkūrę ankstesnes eilutes.
 
 ## Diegimas iš šaltinio kodo
 
@@ -399,3 +421,29 @@ Vadovaukitės @doc(admin.first-administrator). Su Docker Compose prieš ten pate
 - @doc(admin.first-administrator), kad atidarytumėte administravimo erdvę.
 - @doc(hosting.configuration), kad pamatytumėte kiekvieną nustatymą ir jo numatytąją reikšmę.
 - @doc(admin.flags), kad įjungtumėte galimybes, kurios dar kuriamos.
+
+## Patikrinkite leidimo archyvą
+
+Kiekviename GitHub leidime yra vienas archyvas ir du komponentų sąrašai. `monica-v1.2.3.tar.bz2` yra programa. `monica-v1.2.3.php.cdx.json` ir `monica-v1.2.3.js.cdx.json` išvardija į programą įtrauktus PHP paketus ir JavaScript paketus su jų versijomis ir licencijomis. Abu sąrašai yra CycloneDX formato, kurį gali skaityti saugumo įrankiai.
+
+Archyvą pagrindžia pasirašytas GitHub teiginys. Jame nurodyta, kuri saugykla ir kuri darbo eiga sukūrė failą, todėl galite atskirti tikrą leidimą nuo kažkieno pakeistos kopijos. Kiekvienas komponentų sąrašas pateikiamas pasirašytame teiginyje apie programos archyvą. Jį patikrinate naudodami [GitHub CLI](https://cli.github.com). Pakeiskite `v1.2.3` atsisiųstu leidimu.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Kiekviena komanda išveda, kad failas patikrintas, o jei ne, nepavyksta. Nesėkmė reiškia, kad failas nėra tas, kurį sukūrė leidimas, todėl jo neįdiekite.
+
+Norėdami patikrinti, ar komponentų sąrašas yra tas, kurį sukūrė leidimas, palyginkite jį su teiginiais apie programos archyvą. Komanda išveda `true`, kai failas atitinka vieną iš jų. Pakartokite ją su `.js.cdx.json` failu, jei tikrinate JavaScript sąrašą.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Teiginiai egzistuoja leidimams, sukurtiems viešoje saugykloje. Kitur, pavyzdžiui, jūsų pačių šakoje (fork), sukurtas leidimas turi failus be jų.
+:::

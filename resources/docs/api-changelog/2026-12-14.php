@@ -11,6 +11,19 @@ return [
     'date' => '2026-12-14',
     'entries' => [
         [
+            'id' => 'testimonials',
+            'kind' => 'Added',
+            'group' => 'Testimonials',
+            'title' => 'Share a testimonial, and moderate the ones people shared',
+            'summary' => 'A user writes one testimonial about Monica with GET, POST and DELETE on /testimonial, edits it with POST /testimonial/revisions and reads its photo. An administrator holding a key with the administration scope lists the testimonials in five views, reads one, approves or rejects it, marks it as published once it is on the website, and confirms the removal of one its author withdrew. Everything exists only while testimonials are switched on for the instance, apart from reading and withdrawing a testimonial that already exists, and the administrator side.',
+            'why' => 'Whatever a person does for their testimonial on the screens, an application can do too, so the interface is not the only way to share, moderate or take back words about Monica.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'testimonial', 'change' => 'Added', 'endpoints' => ['GET /testimonial', 'POST /testimonial', 'DELETE /testimonial', 'POST /testimonial/revisions', 'GET /testimonial/photo']],
+                ['field' => 'admin testimonials', 'change' => 'Added', 'endpoints' => ['GET /admin/testimonials', 'GET /admin/testimonials/{testimonial}', 'POST /admin/testimonials/{testimonial}/approval', 'POST /admin/testimonials/{testimonial}/rejection', 'POST /admin/testimonials/{testimonial}/publication', 'DELETE /admin/testimonials/{testimonial}', 'GET /admin/testimonials/{testimonial}/photo']],
+            ],
+        ],
+        [
             'id' => 'relationship-people-avatar',
             'kind' => 'Added',
             'group' => 'Relationships',
@@ -23,6 +36,36 @@ return [
                 ['field' => 'contact_a.avatar', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/relationships', 'POST /vaults/{vault}/contacts/{contact}/relationships', 'GET /vaults/{vault}/contacts/{contact}/relationships/{relationship}', 'PUT /vaults/{vault}/contacts/{contact}/relationships/{relationship}']],
                 ['field' => 'contact_b.avatar_colour', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/relationships', 'POST /vaults/{vault}/contacts/{contact}/relationships', 'GET /vaults/{vault}/contacts/{contact}/relationships/{relationship}', 'PUT /vaults/{vault}/contacts/{contact}/relationships/{relationship}']],
                 ['field' => 'contact_b.avatar', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/contacts/{contact}/relationships', 'POST /vaults/{vault}/contacts/{contact}/relationships', 'GET /vaults/{vault}/contacts/{contact}/relationships/{relationship}', 'PUT /vaults/{vault}/contacts/{contact}/relationships/{relationship}']],
+            ],
+        ],
+        [
+            'id' => 'life-events-in-person',
+            'kind' => 'Added',
+            'group' => 'Life events',
+            'title' => 'Say whether you met in person, and read when you last saw a contact',
+            'summary' => 'A life event type carries is_in_person, the answer it suggests: true, false or null when it depends. A life event carries is_in_person too, true, false or null for unspecified, which is not false. A life event recorded or changed through the API reads and writes it, and the life event lists of a vault and of a group take in_person=true, false or unspecified. A contact carries last_seen, the days its latest meeting in person may have been on, its precision and the life event it comes from. Left out of a new life event, the answer takes the suggestion of its type when the person was there with somebody else. Left out of a change, it keeps the saved answer.',
+            'why' => 'A call every day and a dinner three years ago looked the same under Last in touch, so nothing told you who you had not seen for a long time.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'is_in_person', 'change' => 'Added', 'endpoints' => [
+                    'GET /life-event-types',
+                    'GET /life-event-types/{lifeEventType}',
+                    'POST /life-event-types',
+                    'PUT /life-event-types/{lifeEventType}',
+                    'GET /vaults/{vault}/life-events',
+                    'GET /vaults/{vault}/life-events/{lifeEvent}',
+                    'POST /vaults/{vault}/life-events',
+                    'PUT /vaults/{vault}/life-events/{lifeEvent}',
+                    'POST /vaults/{vault}/groups/{group}/life-events',
+                ]],
+                ['field' => 'in_person', 'change' => 'Added', 'endpoints' => [
+                    'GET /vaults/{vault}/life-events',
+                    'GET /vaults/{vault}/groups/{group}/life-events',
+                ]],
+                ['field' => 'last_seen', 'change' => 'Added', 'endpoints' => [
+                    'GET /vaults/{vault}/contacts',
+                    'GET /vaults/{vault}/contacts/{contact}',
+                ]],
             ],
         ],
         [

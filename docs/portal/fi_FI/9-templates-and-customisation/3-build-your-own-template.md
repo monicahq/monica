@@ -27,7 +27,7 @@ Työskentelet kopion parissa, joten **Perusyhteystieto** ja kaikki sitä käytt�
 
 ::::steps
 :::step title="Avaa mallisi"
-Avaa asetuksesi ja valitse kohdasta **Personointi** **Mallit**. **Perusyhteystieto** on listattu kohdassa **Tulee Monican mukana**.
+Avaa asetuksesi ja valitse kohdasta **Yhteystiedot ja tyypit** **Mallit**. **Perusyhteystieto** on listattu kohdassa **Tulee Monican mukana**.
 :::
 
 :::step title="Kopioi se"

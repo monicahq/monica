@@ -4,7 +4,7 @@ title: Monica をインストールする
 description: 公開されているイメージを使う Docker Compose、または自分で管理するサーバー上のソースから Monica のインスタンスをインストールし、最初のアカウントを作成します。
 slug: monica-wo-insutoru-suru
 section: jibun-no-insutansu-wo-unyo-suru
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Monica をインストールする
@@ -195,6 +195,28 @@ monica.example.com {
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### FrankenPHP で Monica を読み込んだままにする
+
+`main-apache` イメージは、リクエストのたびに Monica を起動し直します。プロジェクトは `main-octane-frankenphp` も公開しており、こちらは Monica を一度だけ起動してメモリに保持し、すべてのリクエストにそこから応答します。この繰り返しの処理をサーバーに省かせたい場合は、こちらを選んでください。変更する理由がなければ `main-apache` のままにしてください。どちらも同じ Monica を実行します。
+
+このイメージはブラウザへの応答だけを行います。`queue` コンテナと `cron` コンテナは `main-apache` イメージのままです。`compose.yaml` で、`app` に新しいイメージを指定し、ほかの 2 つには元のイメージを明記します。
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+`image` の行だけを変更し、ファイルのほかの部分はそのままにします。そのあと `docker compose up -d` を実行します。データはそのまま残り、元の行に戻せば元の構成に戻せます。
 
 ## ソースからインストールする
 
@@ -399,3 +421,29 @@ docker compose logs queue app
 - @doc(admin.first-administrator)：管理者エリアを開く。
 - @doc(hosting.configuration)：すべての設定とその既定値。
 - @doc(admin.flags)：まだ開発中の機能をオンにする。
+
+## リリースアーカイブを確認する
+
+GitHub の各リリースには、アーカイブが1つとインベントリが2つ付いています。`monica-v1.2.3.tar.bz2` がアプリケーションです。`monica-v1.2.3.php.cdx.json` と `monica-v1.2.3.js.cdx.json` は、アプリケーションに含まれる PHP パッケージと JavaScript パッケージを、バージョンとライセンスとともに一覧にしたものです。どちらのインベントリも CycloneDX 形式で、セキュリティツールが読み取れます。
+
+アーカイブには、GitHub が署名した証明があります。どのリポジトリのどのワークフローがそのファイルをビルドしたかが記されているので、本物のリリースと改変されたコピーを見分けられます。各インベントリは、アプリケーションアーカイブについての署名付きの証明に含まれています。確認には [GitHub CLI](https://cli.github.com) を使います。`v1.2.3` は、ダウンロードしたリリースに置き換えてください。
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+各コマンドは、ファイルが検証されたことを表示し、検証できない場合は失敗します。失敗は、そのファイルがリリースでビルドされたものではないことを意味するので、インストールしないでください。
+
+インベントリがリリースでビルドされたものであることを確認するには、アプリケーションアーカイブについての証明と照合します。ファイルがそのいずれかと一致すると、コマンドは `true` を表示します。JavaScript のインベントリには、`.js.cdx.json` ファイルで同じコマンドを繰り返してください。
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+証明は、公開リポジトリでビルドされたリリースにのみ存在します。自分のフォークなど、ほかの場所でビルドされたリリースには、証明なしでファイルだけが含まれます。
+:::

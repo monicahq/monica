@@ -170,7 +170,7 @@ class Account extends Model
     }
 
     /**
-     * Forget what was read, which a test changing the preference mid request needs.
+     * Forget what was read, before each request a long lived server answers and between two tests.
      */
     public static function forgetAddressPreferences(): void
     {

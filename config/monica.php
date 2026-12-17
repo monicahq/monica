@@ -112,6 +112,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Testimonials
+    |--------------------------------------------------------------------------
+    |
+    | Whether people may share a testimonial about Monica for the administrators to review and
+    | publish on the marketing website. Off by default. Switching it off stops every new
+    | submission and edit. Testimonials already written are kept, and their authors can still
+    | read and withdraw them.
+    |
+    */
+    'testimonials_enabled' => (bool) env('TESTIMONIALS_ENABLED', false),
+
+    /*
+    |--------------------------------------------------------------------------
     | Search engine indexing
     |--------------------------------------------------------------------------
     |

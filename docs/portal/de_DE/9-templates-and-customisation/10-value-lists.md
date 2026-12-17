@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 Eine Werteliste enthält die Auswahlmöglichkeiten, die ein Feld bietet. Die **Kategorie** eines Kontakts wählt aus **Kontaktkategorien**, die Bezeichnung einer Telefonnummer aus **Telefonbezeichnungen**, und so weiter. Benennen Sie die Werte in die Worte um, die Sie tatsächlich verwenden, fügen Sie eigene hinzu und bringen Sie sie in die Reihenfolge, in der Sie sie sehen möchten.
 
-Öffnen Sie Ihre Einstellungen und wählen Sie unter **Personalisierung** die Option **Wertelisten**.
+Öffnen Sie Ihre Einstellungen und wählen Sie unter **Kontakte und Typen** die Option **Wertelisten**.
 
 ::screenshot{label="Der Bildschirm Wertelisten, mit den gelieferten Listen wie Geschlechter, Kontaktkategorien und Telefonbezeichnungen, jeweils mit ihren Werten" src="1-settings.valueLists.index.webp"}
 

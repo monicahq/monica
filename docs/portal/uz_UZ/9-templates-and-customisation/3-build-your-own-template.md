@@ -27,7 +27,7 @@ Nusxa ustida ishlaysiz, shuning uchun **Oddiy kontakt** va uni ishlatadigan har 
 
 ::::steps
 :::step title="Shablonlaringizni oching"
-Sozlamalaringizni oching va **Moslashtirish** ostida **Shablonlar** ni tanlang. **Oddiy kontakt** **Monica bilan berilgan** ostida koʻrsatilgan.
+Sozlamalaringizni oching va **Kontaktlar va turlar** ostida **Shablonlar** ni tanlang. **Oddiy kontakt** **Monica bilan berilgan** ostida koʻrsatilgan.
 :::
 
 :::step title="Nusxa oling"

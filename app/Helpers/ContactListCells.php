@@ -104,6 +104,7 @@ class ContactListCells
         }
 
         $formatter = new FieldValueFormatter($this->user);
+        $fieldsById = $fields->keyBy('id');
 
         $fieldValues = FieldValue::query()
             ->where('vault_id', $this->vault->id)
@@ -113,7 +114,7 @@ class ContactListCells
             ->where('is_detached', false)
             ->with(['row', 'valueListItem'])
             ->get()
-            ->each(fn (FieldValue $value) => $value->setRelation('field', $fields->find($value->field_id)))
+            ->each(fn (FieldValue $value) => $value->setRelation('field', $fieldsById->get($value->field_id)))
             ->sortBy([
                 fn (FieldValue $a, FieldValue $b): int => $a->field->position <=> $b->field->position,
                 fn (FieldValue $a, FieldValue $b): int => ($a->row->position ?? 0) <=> ($b->row->position ?? 0),

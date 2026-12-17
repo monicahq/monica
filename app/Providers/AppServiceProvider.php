@@ -11,6 +11,7 @@ namespace App\Providers;
 
 use App\Actions\VerifyPasskey;
 use App\Enums\SsoProviderEnum;
+use App\Helpers\ContactResolutionPrivacy;
 use App\Helpers\CountryCodes;
 use App\Helpers\FlagState;
 use App\Helpers\InstanceSettings;
@@ -105,17 +106,11 @@ class AppServiceProvider extends ServiceProvider
     /**
      * Put what an administrator chose in front of what the deployment supplied,
      * before anything else boots and reads a value.
-     *
-     * The web guard reads how long it remembers a browser from its configuration
-     * each time it is built, so every way in, the passkey package's included,
-     * gets the instance's duration rather than the framework's 400 days.
      */
     private function applyInstanceSettings(): void
     {
         InstanceSettings::stashDeploymentValues();
         InstanceSettings::apply();
-
-        config()->set('auth.guards.web.remember', (int) config('monica.remember_duration_days') * 24 * 60);
     }
 
     private function configurePasskeys(): void
@@ -361,6 +356,10 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by("support-minute:{$request->user()?->id}"),
             Limit::perDay(50)->by("support-day:{$request->user()?->id}"),
         ]);
+        RateLimiter::for('testimonials', fn (Request $request): array => [
+            Limit::perMinute(3)->by("testimonials-minute:{$request->user()?->id}"),
+            Limit::perHour(10)->by("testimonials-hour:{$request->user()?->id}"),
+        ]);
         RateLimiter::for('passkey', fn (Request $request): Limit => Limit::perMinute(self::MAX_LOGIN_ATTEMPTS)
             ->by($request->string('credential.id')->lower()->toString().'|'.$request->ip()));
         RateLimiter::for('confirm-password', fn (Request $request): Limit => Limit::perMinute(self::MAX_LOGIN_ATTEMPTS)
@@ -421,6 +420,11 @@ class AppServiceProvider extends ServiceProvider
         Nightwatch::rejectCacheKeys(['/@/']);
 
         Nightwatch::redactRequests(function (RequestRecord $request): void {
+            if (ContactResolutionPrivacy::protects(request())) {
+                $request->payload->replace([]);
+                $request->url = strtok($request->url, '?') ?: '';
+            }
+
             $request->url = preg_replace(
                 ['/[A-Za-z0-9]{64}/', '/([?&](?:code|query|signature)=)[^&]*/'],
                 ['***', '$1***'],

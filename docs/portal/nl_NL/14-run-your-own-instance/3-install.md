@@ -4,7 +4,7 @@ title: Monica installeren
 description: Installeer een instantie van Monica met Docker Compose vanuit de gepubliceerde image, of vanuit de broncode op een server die je zelf beheert, en maak daarna het eerste account aan.
 slug: monica-installeren
 section: je-eigen-instantie-draaien
-last_updated: 2026-12-05
+last_updated: 2026-12-15
 ---
 
 # Monica installeren
@@ -194,6 +194,28 @@ Om een opdracht van Monica uit te voeren, zoals die waarmee je een beheerder aan
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Houd Monica geladen met FrankenPHP
+
+De image `main-apache` start Monica voor elk verzoek opnieuw. Het project publiceert ook `main-octane-frankenphp`, dat Monica één keer start, in het geheugen houdt en elk verzoek daaruit beantwoordt. Kies die image als je de server dat herhaalde werk wilt besparen. Blijf bij `main-apache` als je geen reden hebt om te wisselen: beide draaien dezelfde Monica.
+
+Deze image beantwoordt alleen de browser. De containers `queue` en `cron` houden de image `main-apache`. Geef in `compose.yaml` de nieuwe image aan `app` en noem de vorige in de twee andere:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Wijzig alleen de regels met `image` en laat de rest van het bestand zoals het is. Voer daarna `docker compose up -d` uit. Je gegevens blijven waar ze zijn en je kunt teruggaan door de vorige regels te herstellen.
 
 ## Installeren vanuit de broncode
 
@@ -396,3 +418,29 @@ Drie dingen zijn goed om te weten over een nieuwe instantie:
 - @doc(admin.first-administrator) om de beheerruimte te openen.
 - @doc(hosting.configuration) voor elke instelling en haar standaardwaarde.
 - @doc(admin.flags) om de functies in te schakelen die nog in ontwikkeling zijn.
+
+## Een release-archief controleren
+
+Elke release op GitHub bevat één archief en twee inventarissen. `monica-v1.2.3.tar.bz2` is de applicatie. `monica-v1.2.3.php.cdx.json` en `monica-v1.2.3.js.cdx.json` noemen de PHP-pakketten en de JavaScript-pakketten die in de applicatie zijn opgenomen, met hun versies en licenties. Beide inventarissen hebben het CycloneDX-formaat, dat beveiligingstools kunnen lezen.
+
+Het archief wordt gedekt door een ondertekende verklaring van GitHub. Daarin staat welke repository en welke workflow het bestand hebben gebouwd, zodat je een echte release kunt onderscheiden van een gewijzigde kopie. Elke inventaris zit in een ondertekende verklaring over het applicatiearchief. Je controleert die met de [GitHub CLI](https://cli.github.com). Vervang `v1.2.3` door de release die je hebt gedownload.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Elke opdracht meldt dat het bestand geverifieerd is, en mislukt als dat niet zo is. Een mislukking betekent dat het bestand niet door de release is gebouwd, dus installeer het niet.
+
+Om te controleren dat een inventaris degene is die de release heeft gebouwd, vergelijk je hem met de verklaringen over het applicatiearchief. De opdracht geeft `true` terug als het bestand met een ervan overeenkomt. Herhaal haar met het bestand `.js.cdx.json` voor de JavaScript-inventaris.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+De verklaringen bestaan voor releases die in de openbare repository zijn gebouwd. Een release die elders is gebouwd, bijvoorbeeld in je eigen fork, bevat de bestanden zonder die verklaringen.
+:::

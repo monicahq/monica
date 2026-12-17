@@ -37,6 +37,31 @@ class GenerateDueReminderOccurrencesTest extends TestCase
     }
 
     #[Test]
+    public function it_generates_the_next_biennial_deadline_when_the_window_opens_in_december(): void
+    {
+        config(['monica.reminder_generation_window_in_days' => 90]);
+        $this->travelTo(CarbonImmutable::parse('2026-01-01 06:00:00', 'UTC'));
+        $value = FieldValue::factory()->recurringDateWithoutAYear()->create([
+            'value_date' => FieldValue::PLACEHOLDER_YEAR.'-03-15',
+        ]);
+        $reminder = Reminder::factory()->for($value, 'fieldValue')->everyFewYears(2)->create([
+            'schedule_changed_at' => now(),
+            'generate_from' => now(),
+        ]);
+
+        new GenerateDueReminderOccurrences()->handle();
+        $this->assertSame('2027-12-16', $reminder->refresh()->generate_from->toDateString());
+
+        $this->travelTo(CarbonImmutable::parse('2027-12-17 06:00:00', 'UTC'));
+        new GenerateDueReminderOccurrences()->handle();
+
+        $dates = ReminderOccurrence::query()->where('reminder_id', $reminder->id)->orderBy('local_date')->get()
+            ->map(fn (ReminderOccurrence $occurrence): string => $occurrence->local_date->toDateString());
+
+        $this->assertSame(['2026-03-15', '2028-03-15'], $dates->all());
+    }
+
+    #[Test]
     public function it_leaves_a_rule_that_has_gone_quiet_alone(): void
     {
         CarbonImmutable::setTestNow('2027-05-01 06:00:00');

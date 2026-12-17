@@ -34,6 +34,8 @@ enum IntegrationOperationEnum: string implements Translatable
     // and a smart list preview only reads, sent as POST because it carries a definition in its body.
     /** @var array<string, self|null> */
     private const array POST_ROUTES = [
+        'api.v1.contacts.resolve' => self::Read,
+        'api.contacts.resolve' => self::Read,
         'api.v1.possessionTypes.import' => self::Create,
         'api.v1.smartLists.preview' => self::Read,
         'api.v1.contacts.avatar.update' => self::Update,

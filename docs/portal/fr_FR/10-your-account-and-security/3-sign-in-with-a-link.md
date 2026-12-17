@@ -13,7 +13,7 @@ Connectez-vous sans mot de passe : Monica vous envoie un lien par e-mail, et l�
 
 ::::steps
 :::step title="Demander un lien"
-Sur l’écran de connexion, sous **Se connecter sans mot de passe ?**, choisissez **Envoyez-moi plutôt un lien**. L’écran **Recevoir un lien de connexion** s’ouvre.
+Sur l’écran de connexion, choisissez **Envoyez-moi plutôt un lien**. L’écran **Recevoir un lien de connexion** s’ouvre.
 :::
 
 :::step title="Saisir votre adresse"

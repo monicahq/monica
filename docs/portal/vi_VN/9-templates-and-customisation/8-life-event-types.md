@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Một loại hoạt động đặt tên cho kiểu việc đã xảy ra, chẳng hạn một lần chuyển nhà, một công việc mới hay một bữa ăn. Monica cho bạn sẵn 40 loại, trong 8 danh mục như **Quan hệ và gia đình** và **Giải trí và văn hóa**. Hãy thêm loại của riêng bạn cho những gì bạn ghi thường xuyên, chẳng hạn **Bữa tối Lễ Tạ ơn**, và cho nó những trường bạn muốn điền mỗi lần. @doc(life-events.record) chỉ cách các loại được dùng.
 
-Mở phần thiết lập của bạn, và dưới **Cá nhân hóa** hãy chọn **Loại hoạt động**. Các danh mục được liệt kê ở bên trái.
+Mở phần thiết lập của bạn, và dưới **Liên hệ và loại** hãy chọn **Loại hoạt động**. Các danh mục được liệt kê ở bên trái.
 
 ## Thêm một loại
 

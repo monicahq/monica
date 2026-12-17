@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Suhdetyyppi on sana sille, miten kaksi ihmistä liittyy toisiinsa. Monica antaa sinulle aluksi kymmenen, kuten **Vanhempi / Lapsi**, **Sisarus**, **Puoliso** ja **Ystävä**, sijoitettuina luokkiin **Perhe**, **Rakkaus**, **Ystävyys**, **Työelämä** ja **Muu**. Lisää omasi, kun mikään niistä ei sano sitä, kuten **Kämppäkaveri** Monicalle ja Rachelille. Sivu @doc(relationships.add) näyttää, miten tyyppejä käytetään.
 
-Avaa asetuksesi ja valitse kohdasta **Personointi** **Suhdetyypit**.
+Avaa asetuksesi ja valitse kohdasta **Yhteystiedot ja tyypit** **Suhdetyypit**.
 
 ::screenshot{label="Suhdetyypit-näyttö, jossa toimitetut tyypit on listattu luokkien Perhe, Rakkaus, Ystävyys, Työelämä ja Muu alla" src="1-settings.relationshipTypes.index.webp"}
 

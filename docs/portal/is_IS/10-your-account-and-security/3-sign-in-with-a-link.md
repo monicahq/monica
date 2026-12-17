@@ -13,7 +13,7 @@ Skráðu þig inn án lykilorðs: Monica sendir þér tengil í tölvupósti og 
 
 ::::steps
 :::step title="Biddu um tengil"
-Á innskráningarskjánum, undir **Skrá þig inn án lykilorðs?**, veldu **Senda mér tengil í staðinn**. Skjárinn **Fá tengil til að skrá sig inn** opnast.
+Veldu **Senda mér tengil í staðinn** á innskráningarskjánum. Skjárinn **Fá tengil til að skrá sig inn** opnast.
 :::
 
 :::step title="Sláðu inn netfangið"

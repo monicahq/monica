@@ -13,7 +13,7 @@ Mag-sign in nang walang password: ini-email sa iyo ng Monica ang isang link, at 
 
 ::::steps
 :::step title="Humingi ng link"
-Sa screen ng pag-sign in, sa ilalim ng **Mag-sign in nang walang password?**, piliin ang **Padalhan na lamang ako ng link**. Bubukas ang screen na **Kumuha ng link para mag-sign in**.
+Sa screen ng pag-sign in, piliin ang **Padalhan na lamang ako ng link**. Bubukas ang screen na **Kumuha ng link para mag-sign in**.
 :::
 
 :::step title="Ilagay ang address mo"

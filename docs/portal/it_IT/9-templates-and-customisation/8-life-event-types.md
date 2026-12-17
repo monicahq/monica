@@ -11,7 +11,7 @@ last_updated: 2026-11-29
 
 Un tipo di attività dà un nome al genere di cosa successa, come un trasloco, un nuovo lavoro o un pasto. Monica ti fa partire con 40 tipi, in 8 categorie come **Relazioni e famiglia** e **Tempo libero e cultura**. Aggiungi i tuoi per ciò che registri spesso, come una **Cena del Ringraziamento**, e dagli i campi che vuoi compilare ogni volta. @doc(life-events.record) mostra come si usano i tipi.
 
-Apri le impostazioni e, sotto **Personalizzazione**, scegli **Tipi di attività**. Le categorie sono elencate a sinistra.
+Apri le impostazioni e, sotto **Contatti e tipi**, scegli **Tipi di attività**. Le categorie sono elencate a sinistra.
 
 ## Aggiungi un tipo
 

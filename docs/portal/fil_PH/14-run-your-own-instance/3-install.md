@@ -4,7 +4,7 @@ title: I-install ang Monica
 description: Mag-install ng instance ng Monica gamit ang Docker Compose mula sa nailabas na image, o mula sa mga source sa server na ikaw ang namamahala, saka gawin ang unang account.
 slug: i-install-ang-monica
 section: patakbuhin-ang-sarili-mong-instance
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # I-install ang Monica
@@ -195,6 +195,28 @@ Para magpatakbo ng command ng Monica, gaya ng nagtatalaga ng administrator, pata
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Panatilihing naka-load ang Monica gamit ang FrankenPHP
+
+Sinisimulan muli ng image na `main-apache` ang Monica sa bawat kahilingan. Inilalathala rin ng proyekto ang `main-octane-frankenphp`, na isang beses lang sinisimulan ang Monica, pinananatili ito sa memory at doon sinasagot ang bawat kahilingan. Piliin ito kung gusto mong iwasan ng server ang paulit-ulit na gawaing iyon. Manatili sa `main-apache` kung wala kang dahilan para magpalit: iisang Monica ang pinapatakbo ng dalawa.
+
+Ang image na ito ay sumasagot lang sa browser at wala nang iba. Pinananatili ng mga container na `queue` at `cron` ang image na `main-apache`. Sa `compose.yaml`, ibigay ang bagong image sa `app`, at pangalanan ang dating image sa dalawa pa:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Ang mga linya lang ng `image` ang baguhin at iwanan ang iba pa sa file gaya ng dati. Pagkatapos, patakbuhin ang `docker compose up -d`. Nananatili kung nasaan ang data mo, at makakabalik ka sa pamamagitan ng pagbabalik ng dating mga linya.
 
 ## Mag-install mula sa mga source
 
@@ -399,3 +421,29 @@ Nalalapat ang mga default na ito kapag ikaw mismo ang nag-i-install ng Monica. M
 - @doc(admin.first-administrator) para buksan ang espasyo ng admin.
 - @doc(hosting.configuration) para sa bawat setting at default nito.
 - @doc(admin.flags) para i-on ang mga kakayahang ginagawa pa.
+
+## Suriin ang archive ng release
+
+Bawat release sa GitHub ay may isang archive at dalawang imbentaryo. Ang `monica-v1.2.3.tar.bz2` ang application. Inililista ng `monica-v1.2.3.php.cdx.json` at `monica-v1.2.3.js.cdx.json` ang mga PHP package at JavaScript package na isinama sa application, kasama ang mga bersyon at lisensya ng mga ito. Parehong nasa format na CycloneDX ang dalawang imbentaryo, na nababasa ng mga security tool.
+
+May lagdang pahayag mula sa GitHub na sumusuporta sa archive. Sinasabi nito kung aling repository at aling workflow ang bumuo sa file, kaya makikilala mo ang tunay na release mula sa kopyang binago ng iba. Ang bawat imbentaryo ay nakalakip sa isang lagdang pahayag tungkol sa archive ng application. Sinusuri mo ito gamit ang [GitHub CLI](https://cli.github.com). Palitan ang `v1.2.3` ng release na dinownload mo.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Iniuulat ng bawat command na na-verify ang file, at pumapalya ito kapag hindi. Ang pagpalya ay nangangahulugang hindi ang file ang binuo ng release, kaya huwag mo itong i-install.
+
+Para suriin na ang isang imbentaryo ang binuo ng release, ihambing ito sa mga pahayag tungkol sa archive ng application. Ipinapakita ng command ang `true` kapag tumugma ang file sa isa sa mga ito. Ulitin ito gamit ang file na `.js.cdx.json` para sa imbentaryo ng JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Umiiral ang mga pahayag para sa mga release na binuo sa pampublikong repository. Ang release na binuo sa ibang lugar, gaya ng sa sarili mong fork, ay may kasamang mga file na walang ganitong pahayag.
+:::

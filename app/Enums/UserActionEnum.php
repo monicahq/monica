@@ -150,6 +150,9 @@ enum UserActionEnum: string implements Translatable
     case SupportRequestOpened = 'support_request_opened';
     case SupportMessageAdded = 'support_message_added';
     case SupportRequestSolved = 'support_request_solved';
+    case TestimonialSubmitted = 'testimonial_submitted';
+    case TestimonialRevised = 'testimonial_revised';
+    case TestimonialWithdrawn = 'testimonial_withdrawn';
     case AgentFeedbackSubmitted = 'agent_feedback_submitted';
     case DefaultTemplateSeeded = 'default_template_seeded';
     case TemplateCreation = 'template_created';
@@ -387,7 +390,7 @@ enum UserActionEnum: string implements Translatable
             self::SecurityKeyUsed => 'Confirmed a sign in with the security key called :name',
             self::PasswordConfirmationRefused => 'Gave the wrong password before a sensitive action',
             self::UserPasswordRemoved => 'Removed their password',
-            self::UserPasswordSet => 'Set a password',
+            self::UserPasswordSet => 'Set their password',
             self::UserSsoConnected => 'Connected :name as a way to sign in',
             self::UserSsoDisconnected => 'Disconnected :name as a way to sign in',
             self::VaultCreation => 'Created the vault :name',
@@ -479,6 +482,9 @@ enum UserActionEnum: string implements Translatable
             self::SupportRequestOpened => 'Asked the support team about :subject',
             self::SupportMessageAdded => 'Wrote to the support team about :subject',
             self::SupportRequestSolved => 'Marked the support request :subject as solved',
+            self::TestimonialSubmitted => 'Shared a testimonial and agreed to its publication on :destination',
+            self::TestimonialRevised => 'Edited their testimonial and agreed again to its publication on :destination',
+            self::TestimonialWithdrawn => 'Withdrew their testimonial',
             self::AgentFeedbackSubmitted => 'Sent the administrators a report about a tool: :title',
             self::DefaultTemplateSeeded => 'Set up the template :name the account starts with',
             self::TemplateCreation => 'Created the template :name',

@@ -13,6 +13,7 @@ use App\Models\Possession;
 use App\Models\PossessionField;
 use App\Models\PossessionFieldValue;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 /**
@@ -30,7 +31,7 @@ class PossessionFieldValues
     {
         $fields = PossessionField::query()
             ->where('possession_type_id', $possessionTypeId)
-            ->whereIn('uuid', array_map(strval(...), array_keys($values)))
+            ->whereIn('uuid', array_filter(array_keys($values), Str::isUuid(...)))
             ->get()
             ->keyBy('uuid');
 

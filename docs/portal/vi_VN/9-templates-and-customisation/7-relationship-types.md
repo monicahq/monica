@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Một loại quan hệ là từ chỉ cách hai người có liên hệ với nhau. Monica cho bạn sẵn mười loại, chẳng hạn **Cha mẹ / con**, **Anh chị em**, **Vợ hoặc chồng** và **Bạn**, xếp trong các danh mục **Gia đình**, **Tình cảm**, **Tình bạn**, **Công việc** và **Khác**. Hãy thêm loại của riêng bạn khi không loại nào nói được điều bạn muốn, chẳng hạn **Bạn cùng phòng** cho Monica và Rachel. @doc(relationships.add) chỉ cách các loại được dùng.
 
-Mở phần thiết lập của bạn, và dưới **Cá nhân hóa** hãy chọn **Loại quan hệ**.
+Mở phần thiết lập của bạn, và dưới **Liên hệ và loại** hãy chọn **Loại quan hệ**.
 
 ::screenshot{label="Màn hình Loại quan hệ, với các loại đi kèm được liệt kê dưới Gia đình, Tình cảm, Tình bạn, Công việc và Khác" src="1-settings.relationshipTypes.index.webp"}
 

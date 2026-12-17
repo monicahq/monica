@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 En relationstyp är ordet för hur två personer hänger ihop. Monica ger dig tio från början, till exempel **Förälder / Barn**, **Syskon**, **Make eller maka** och **Vän**, sorterade under kategorierna **Familj**, **Kärlek**, **Vänskap**, **Yrkesliv** och **Övrigt**. Lägg till egna när ingen av dem säger det du menar, till exempel **Rumskamrat** för Monica och Rachel. @doc(relationships.add) visar hur typerna används.
 
-Öppna dina inställningar och välj **Relationstyper** under **Anpassning**.
+Öppna dina inställningar och välj **Relationstyper** under **Kontakter och typer**.
 
 ::screenshot{label="Skärmen Relationstyper, med de levererade typerna listade under Familj, Kärlek, Vänskap, Yrkesliv och Övrigt" src="1-settings.relationshipTypes.index.webp"}
 

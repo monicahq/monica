@@ -11,7 +11,7 @@ last_updated: 2026-09-29
 
 Tengslategund er orðið yfir það hvernig tvær manneskjur tengjast. Monica byrjar þig með tíu, svo sem **Foreldri / Barn**, **Systkini**, **Maki** og **Vinur**, í flokkunum **Fjölskylda**, **Ástarsamband**, **Vinátta**, **Starfsævi** og **Annað**. Bættu við þinni eigin þegar engin þeirra segir það, svo sem **Sambýlingur** fyrir Monicu og Rachel. @doc(relationships.add) sýnir hvernig tegundir eru notaðar.
 
-Opnaðu stillingarnar þínar og veldu **Tengslategundir** undir **Sérsnið**.
+Opnaðu stillingarnar þínar og veldu **Tengslategundir** undir **Tengiliðir og tegundir**.
 
 ::screenshot{label="Skjárinn Tengslategundir, með meðfylgjandi tegundum á lista undir Fjölskylda, Ástarsamband, Vinátta, Starfsævi og Annað" src="1-settings.relationshipTypes.index.webp"}
 

@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 En verdiliste rommer valgene et felt tilbyr. **Kategori** for en kontakt velger fra **Kontaktkategorier**, etiketten til et telefonnummer fra **Telefonetiketter**, og så videre. Gi verdiene nytt navn med ordene du faktisk bruker, legg til dine egne, og sett dem i den rekkefølgen du vil se dem.
 
-Åpne innstillingene dine, og velg **Verdilister** under **Tilpasning**.
+Åpne innstillingene dine, og velg **Verdilister** under **Kontakter og typer**.
 
 ::screenshot{label="Skjermen Verdilister, med de medfølgende listene som Kjønn, Kontaktkategorier og Telefonetiketter, hver med sine verdier" src="1-settings.valueLists.index.webp"}
 

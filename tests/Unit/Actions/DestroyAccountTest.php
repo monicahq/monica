@@ -17,6 +17,7 @@ use App\Helpers\Measurement;
 use App\Models\Account;
 use App\Models\AccountExport;
 use App\Models\AccountImport;
+use App\Models\Administrator;
 use App\Models\Contact;
 use App\Models\EmailSent;
 use App\Models\Entity;
@@ -35,9 +36,11 @@ use App\Models\SupportAttachment;
 use App\Models\SupportMessage;
 use App\Models\SupportRequest;
 use App\Models\Template;
+use App\Models\Testimonial;
 use App\Models\User;
 use App\Models\Vault;
 use App\Models\VaultDefaultTemplate;
+use App\Notifications\TestimonialRemovalRequested;
 use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Database\Eloquent\Model;
@@ -45,6 +48,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Exceptions;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
@@ -190,6 +194,62 @@ class DestroyAccountTest extends TestCase
         Storage::disk('local')->assertMissing($avatar->path);
         Storage::disk('s3')->assertExists($prank->path);
         $this->assertModelMissing($harvest);
+    }
+
+    #[Test]
+    public function it_deletes_the_unpublished_testimonials_and_their_photos_with_the_account(): void
+    {
+        Storage::fake('local');
+
+        $account = Account::factory()->create();
+        $pam = User::factory()->create(['account_id' => $account->id]);
+        $pending = Testimonial::factory()->pending()->create(['user_id' => $pam->id, 'photo_disk' => 'local']);
+        $pending->update(['photo_path' => Testimonial::directoryFor($pending->uuid).'/p.webp']);
+        Storage::disk('local')->put($pending->photo_path, 'webp');
+
+        new DestroyAccount(account: $account)->execute();
+
+        $this->assertModelMissing($pending);
+        Storage::disk('local')->assertMissing($pending->photo_path);
+    }
+
+    #[Test]
+    public function it_keeps_a_published_testimonial_in_the_removal_queue_without_a_link_to_the_account(): void
+    {
+        Storage::fake('local');
+        Notification::fake();
+
+        $jan = User::factory()->create();
+        Administrator::factory()->create(['user_id' => $jan->id]);
+        $account = Account::factory()->create();
+        $pam = User::factory()->create(['account_id' => $account->id]);
+        $published = Testimonial::factory()->published()->create(['user_id' => $pam->id, 'photo_disk' => 'local']);
+        $published->update(['photo_path' => Testimonial::directoryFor($published->uuid).'/p.webp']);
+        Storage::disk('local')->put($published->photo_path, 'webp');
+
+        new DestroyAccount(account: $account)->execute();
+
+        $published->refresh();
+        $this->assertNull($published->user_id);
+        $this->assertSame('removal_requested', $published->publication_status->value);
+        $this->assertNotNull($published->author_deleted_at);
+        $this->assertNotNull($published->consent_revoked_at);
+        Storage::disk('local')->assertExists($published->photo_path);
+        Notification::assertSentTo($jan, TestimonialRemovalRequested::class, fn (TestimonialRemovalRequested $n): bool => $n->accountDeleted);
+    }
+
+    #[Test]
+    public function it_leaves_the_testimonials_of_other_accounts_alone(): void
+    {
+        $account = Account::factory()->create();
+        User::factory()->create(['account_id' => $account->id]);
+        $jim = User::factory()->create();
+        $jims = Testimonial::factory()->published()->create(['user_id' => $jim->id]);
+
+        new DestroyAccount(account: $account)->execute();
+
+        $this->assertSame($jim->id, $jims->fresh()->user_id);
+        $this->assertSame('published', $jims->fresh()->publication_status->value);
     }
 
     #[Test]

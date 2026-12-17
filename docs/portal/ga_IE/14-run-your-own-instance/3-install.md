@@ -4,7 +4,7 @@ title: Suiteáil Monica
 description: Suiteáil ásc de Monica le Docker Compose ón íomhá foilsithe, nó ó na foinsí ar fhreastalaí a bhainistíonn tú, agus ansin cruthaigh an chéad chuntas.
 slug: suiteail-monica
 section: rith-do-asc-fein
-last_updated: 2026-12-13
+last_updated: 2026-12-15
 ---
 
 # Suiteáil Monica
@@ -195,6 +195,28 @@ Chun ordú de chuid Monica a rith, mar an ceann a ainmníonn riarthóir, rith sa
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Coinnigh Monica luchtaithe le FrankenPHP
+
+Tosaíonn an íomhá `main-apache` Monica arís do gach iarratas. Foilsíonn an tionscadal `main-octane-frankenphp` freisin, a thosaíonn Monica uair amháin, a choinníonn i gcuimhne í agus a fhreagraíonn gach iarratas as sin. Roghnaigh é más mian leat an obair athfhillteach sin a spáráil don fhreastalaí. Fan le `main-apache` mura bhfuil aon chúis agat athrú: ritheann an dá cheann an Monica chéanna.
+
+Ní fhreagraíonn an íomhá seo ach don bhrabhsálaí. Coinníonn na coimeádáin `queue` agus `cron` an íomhá `main-apache`. I `compose.yaml`, tabhair an íomhá nua d’`app`, agus ainmnigh an íomhá a bhí ann roimhe sa dá cheann eile:
+
+```yaml
+services:
+  app: &monica
+    image: ghcr.io/monicahq/monica:main-octane-frankenphp
+
+  queue:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+
+  cron:
+    <<: *monica
+    image: ghcr.io/monicahq/monica:main-apache
+```
+
+Ná hathraigh ach na línte `image` agus fág an chuid eile den chomhad mar atá. Ansin rith `docker compose up -d`. Fanann do chuid sonraí san áit a bhfuil siad, agus is féidir leat filleadh trí na seanlínte a athbhunú.
 
 ## Suiteáil ó na foinsí
 
@@ -399,3 +421,29 @@ Baineann na réamhshocruithe seo nuair a shuiteálann tú Monica tú féin. D’
 - @doc(admin.first-administrator) chun an spás riaracháin a oscailt.
 - @doc(hosting.configuration) do gach socrú agus a réamhshocrú.
 - @doc(admin.flags) chun na cumais atá fós á dtógáil a chur air.
+
+## Seiceáil cartlann eisiúna
+
+Tá cartlann amháin agus dhá fhardal i ngach eisiúint ar GitHub. Is é `monica-v1.2.3.tar.bz2` an feidhmchlár. Liostaíonn `monica-v1.2.3.php.cdx.json` agus `monica-v1.2.3.js.cdx.json` na pacáistí PHP agus na pacáistí JavaScript a chuaigh isteach san fheidhmchlár, lena leaganacha agus lena gceadúnais. Tá an dá fhardal i bhformáid CycloneDX, rud is féidir le huirlisí slándála a léamh.
+
+Tacaíonn ráiteas sínithe ó GitHub leis an gcartlann. Insíonn sé cén stórlann agus cén sreabhadh oibre a thóg an comhad, ionas gur féidir leat eisiúint bharántúil a idirdhealú ó chóip a athraíodh. Tá gach fardal i ráiteas sínithe faoi chartlann an fheidhmchláir. Seiceálann tú é leis an [GitHub CLI](https://cli.github.com). Cuir an leagan a d’íoslódáil tú in ionad `v1.2.3`.
+
+```bash
+gh release download v1.2.3 --repo monicahq/monica
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica
+```
+
+Cuireann gach ordú in iúl go bhfuil an comhad fíoraithe, agus teipeann air nuair nach bhfuil. Ciallaíonn teip nach é an comhad a thóg an eisiúint é, mar sin ná suiteáil é.
+
+Chun a sheiceáil gurb é an fardal a thóg an eisiúint é, cuir i gcomparáid é leis na ráitis faoi chartlann an fheidhmchláir. Priontálann an t-ordú `true` nuair a thagann an comhad le ceann acu. Déan arís é leis an gcomhad `.js.cdx.json` don fhardal JavaScript.
+
+```bash
+gh attestation verify monica-v1.2.3.tar.bz2 --repo monicahq/monica \
+  --predicate-type https://cyclonedx.org/bom --format json \
+  | jq -e --arg s "$(jq -r .serialNumber monica-v1.2.3.php.cdx.json)" \
+    'any(.[]; .verificationResult.statement.predicate.serialNumber == $s)'
+```
+
+:::note
+Tá na ráitis ann d’eisiúintí a tógadh sa stórlann poiblí. Iompraíonn eisiúint a tógadh áit eile, mar shampla i do fhorc féin, na comhaid gan iad.
+:::

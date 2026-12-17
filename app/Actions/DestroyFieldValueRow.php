@@ -9,18 +9,21 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Jobs\LogUserAction;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
+use App\Models\Reminder;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Remove one repetition of a repeater, and what was filled in on it.
+ * Remove one repetition of a repeater, and what was filled in on it. A reminder reading a date of the
+ * repetition is switched off, as it is when that date is cleared on its own.
  */
 class DestroyFieldValueRow
 {
@@ -60,6 +63,7 @@ class DestroyFieldValueRow
 
         DB::transaction(function (): void {
             $this->letGoOfTheFiles();
+            $this->silenceTheReminders();
 
             FieldValue::query()->where('field_value_row_id', $this->row->id)->delete();
 
@@ -81,6 +85,20 @@ class DestroyFieldValueRow
                     new DetachFile(user: $this->user, file: $value->file)->execute();
                 }
             });
+    }
+
+    private function silenceTheReminders(): void
+    {
+        Reminder::query()
+            ->whereIn('field_value_id', FieldValue::query()->where('field_value_row_id', $this->row->id)->select('id'))
+            ->where('is_active', true)
+            ->get()
+            ->each(fn (Reminder $rule) => new DeactivateReminders(
+                user: $this->user,
+                subject: $rule,
+                reason: ReminderInactiveReasonEnum::ValueCleared,
+                writesToLog: $this->writesToTheJournal,
+            )->execute());
     }
 
     private function closeTheGap(): void

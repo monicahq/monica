@@ -22,6 +22,7 @@ use App\Models\FieldValue;
 use App\Models\File;
 use App\Models\Group;
 use App\Models\GroupMember;
+use App\Models\LifeEvent;
 use App\Models\StructureVersion;
 use App\Models\Template;
 use App\Models\User;
@@ -101,6 +102,28 @@ class ContactControllerTest extends TestCase
         $response->assertJsonPath('meta.total', 2);
         $response->assertJsonPath('data.0.attributes.name', 'Pam Beesly');
         $response->assertJsonPath('data.1.attributes.name', 'Michael Scott');
+    }
+
+    #[Test]
+    public function it_answers_last_seen_with_its_source_and_never_a_meeting_of_another_vault(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $other = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'first_name' => 'Jim']);
+        $pam = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'first_name' => 'Pam']);
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+        $jim->forceFill(['last_seen_from' => '2025-04-01', 'last_seen_to' => '2025-04-30', 'last_seen_life_event_id' => $lifeEvent->id])->save();
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$jim->uuid}")
+            ->assertOk()
+            ->assertJsonPath('data.attributes.last_seen', ['from' => '2025-04-01', 'to' => '2025-04-30', 'precision' => 'month', 'life_event' => $lifeEvent->uuid]);
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$pam->uuid}")
+            ->assertOk()
+            ->assertJsonPath('data.attributes.last_seen', null);
+        $this->assertNotNull($other);
     }
 
     #[Test]

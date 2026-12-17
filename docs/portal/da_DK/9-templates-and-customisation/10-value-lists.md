@@ -11,7 +11,7 @@ last_updated: 2026-12-14
 
 En værdiliste rummer de valg, et felt tilbyder. En kontakts **Kategori** vælger fra **Kontaktkategorier**, et telefonnummers etiket fra **Telefonetiketter**, og så videre. Omdøb værdierne til de ord, du faktisk bruger, tilføj dine egne, og læg dem i den rækkefølge, du vil se dem i.
 
-Åbn dine indstillinger, og vælg **Værdilister** under **Personalisering**.
+Åbn dine indstillinger, og vælg **Værdilister** under **Kontakter og typer**.
 
 ::screenshot{label="Skærmen Værdilister, med de medfølgende lister såsom Køn, Kontaktkategorier og Telefonetiketter, hver med sine værdier" src="1-settings.valueLists.index.webp"}
 

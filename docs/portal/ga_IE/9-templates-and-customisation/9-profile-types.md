@@ -11,7 +11,7 @@ last_updated: 2026-11-20
 
 Coinníonn próifíl taifead de rud nach duine é. Tosaíonn Monica thú le cineál amháin, **Ainmhithe**, agus is féidir leat cinn eile a chruthú, mar **Plandaí** nó **Comhlachtaí**. Míníonn @doc(profiles.add) próifílí, agus @doc(concepts.model) conas a oireann siad le teagmhálaithe.
 
-Oscail do shocruithe, agus faoi **Pearsanú** roghnaigh **Teagmhálaithe agus eile**. Liostaítear **Teagmhálaithe** ar dtús, marcáilte **Ionsuite**: is é an cineál a choinníonn gach taisceadán, agus ní féidir é a scriosadh.
+Oscail do shocruithe, agus faoi **Teagmhálaithe agus cineálacha** roghnaigh **Teagmhálaithe agus eile**. Liostaítear **Teagmhálaithe** ar dtús, marcáilte **Ionsuite**: is é an cineál a choinníonn gach taisceadán, agus ní féidir é a scriosadh.
 
 ## Cruthaigh cineál próifíle
 
