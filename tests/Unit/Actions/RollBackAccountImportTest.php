@@ -443,6 +443,7 @@ class RollBackAccountImportTest extends TestCase
     #[Test]
     public function it_removes_every_life_event_type_copy_and_every_version_an_import_made(): void
     {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
         $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
         $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
 
@@ -509,7 +510,6 @@ class RollBackAccountImportTest extends TestCase
         new SeedLifeEventCategories(user: $user)->handle();
         new CreateDefaultTemplate(user: $user)->handle();
         new CreateDefaultTemplate(user: $user, supplied: DefaultTemplateEnum::BasicAnimal)->handle();
-        new CreateDefaultLifeEventTypes(user: $user)->handle();
         new SeedRelationshipTypes(user: $user)->handle();
 
         return $user;

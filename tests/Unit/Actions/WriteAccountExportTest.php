@@ -15,7 +15,6 @@ use App\Actions\WriteAccountExport;
 use App\Enums\AccountImportStatusEnum;
 use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultTemplateEnum;
-use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\SeedLifeEventCategories;
 use App\Jobs\SeedRelationshipTypes;
@@ -59,7 +58,6 @@ class WriteAccountExportTest extends TestCase
         new SeedLifeEventCategories(user: $this->michael)->handle();
         new CreateDefaultTemplate(user: $this->michael)->handle();
         new CreateDefaultTemplate(user: $this->michael, supplied: DefaultTemplateEnum::BasicAnimal)->handle();
-        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
         new SeedRelationshipTypes(user: $this->michael)->handle();
 
         $this->vault = $this->importedVault();
