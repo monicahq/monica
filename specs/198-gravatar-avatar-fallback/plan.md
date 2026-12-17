@@ -80,7 +80,7 @@ Re-checked after design: unchanged.
 | `UpdatePreferencesTest` | the setting is saved and the default is off |
 | `MePreferencesControllerTest` | `uses_gravatar` is changed alone, kept when left out, refused when not a boolean, returned by `GET me` |
 | `PreferenceControllerTest` | the screen saves it; the row and its help render |
-| `ContactGravatarControllerTest` | 404 when off, when a photo exists, with no address, when Gravatar says 404; the picture for the second address when only it has one; a sensitive address is never hashed; a cached answer sends no request; a timeout caches nothing; the wrong vault is not found |
+| `ContactGravatarControllerTest` | 404 when off, when a photo exists, with no address, when Gravatar says 404; the picture for the second address when only it has one; a sensitive address is never hashed; a cached answer sends no request; a timeout pauses new lookups for one minute; the wrong vault is not found |
 | `ContactAvatarTest` | photo wins; Gravatar route only when on; null otherwise |
 | `Api\ContactAvatarControllerTest` | photo; Gravatar when on; the SVG when off, with no address, on a Gravatar 404 and on a timeout; the header; initials with `<` escaped |
 | `Api\ContactControllerTest` | `avatar_url` on show and index, `avatar` unchanged; listing contacts with the setting on sends no request to Gravatar |

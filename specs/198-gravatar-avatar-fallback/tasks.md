@@ -23,7 +23,7 @@ description: "Task list for showing a contact's Gravatar when they have no photo
 
 **Independent Test**: `php artisan test --filter='Gravatar|ContactAvatar|PreferenceController'` passes, and quickstart.md steps 2 to 6 hold.
 
-- [X] T005 [P] [US1] Test the hash, the 7 day and 1 day cache rules, the 3 second timeout caching nothing, and `d=404` with `Http::fake()` (research R1, R3) in tests/Unit/Helpers/GravatarTest.php
+- [X] T005 [P] [US1] Test the hash, the 7 day and 1 day cache rules, the one-minute pause after connection failures and five-minute retry delay for invalid responses, and `d=404` with `Http::fake()` (research R1, R3) in tests/Unit/Helpers/GravatarTest.php
 - [X] T006 [P] [US1] Test that `webUrl()` gives the photo route first, the Gravatar route only when the account's user has the setting on, and null otherwise (research R4) in tests/Unit/Helpers/ContactAvatarTest.php
 - [X] T007 [P] [US1] Test the route of plan.md Tests (404 when off, with a photo, with no address, on a Gravatar 404; second address used; sensitive address never hashed; cache sends no request; wrong vault not found) in tests/Feature/Controllers/App/Vaults/ContactGravatarControllerTest.php
 - [X] T008 [US1] Create the hash, cache lookup and fetch of research R1 and R3 in app/Helpers/Gravatar.php

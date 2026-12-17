@@ -21,7 +21,8 @@
 ## R3. What is cached, and for how long
 
 - **Decision**: Laravel's cache, key `gravatar:{sha256}`, holds the image bytes and content type for 7
-  days, or a "none" marker for 1 day. A timeout (3 seconds) or a connection error caches nothing.
+  days, or a "none" marker for 1 day. A timeout (3 seconds) or connection failure pauses all uncached lookups
+  for one minute. Other HTTP errors and invalid image responses delay retries for that hash for five minutes.
 - **Rationale**: Gravatar is asked at most once a week per address; a new Gravatar appears within a
   day; a passing outage is not remembered as "no picture". The cache key is the hash, never the
   address, so nothing readable is stored (FR-008: nothing is attached to the contact).

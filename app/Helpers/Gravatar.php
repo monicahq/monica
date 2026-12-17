@@ -17,6 +17,8 @@ class Gravatar
 {
     private const string NONE = 'none';
 
+    private const string UNAVAILABLE = 'gravatar:unavailable';
+
     /** @return array{body: string, type: string}|null */
     public static function picture(string $email): ?array
     {
@@ -33,11 +35,17 @@ class Gravatar
             return ['body' => base64_decode($cached['body']), 'type' => $cached['type']];
         }
 
+        if (Cache::has(self::UNAVAILABLE)) {
+            return null;
+        }
+
         try {
             $response = Http::connectTimeout(3)
                 ->timeout(3)
                 ->get("https://gravatar.com/avatar/{$hash}", ['s' => 256, 'd' => '404']);
         } catch (ConnectionException) {
+            Cache::put(self::UNAVAILABLE, true, now()->addMinute());
+
             return null;
         }
 
@@ -47,11 +55,16 @@ class Gravatar
             return null;
         }
 
-        if (! $response->successful()) {
+        // Both avatar endpoints serve these bytes from Monica's own origin.
+        $type = strtolower(trim(explode(';', $response->header('Content-Type'))[0]));
+
+        if (! $response->ok() || ! in_array($type, ['image/jpeg', 'image/png', 'image/gif', 'image/webp', 'image/avif'], true) || $response->body() === '') {
+            Cache::put($key, self::NONE, now()->addMinutes(5));
+
             return null;
         }
 
-        $picture = ['body' => $response->body(), 'type' => $response->header('Content-Type') ?: 'image/jpeg'];
+        $picture = ['body' => $response->body(), 'type' => $type];
 
         Cache::put($key, ['body' => base64_encode($picture['body']), 'type' => $picture['type']], now()->addWeek());
 

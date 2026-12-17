@@ -11,8 +11,8 @@ namespace Tests\Unit\Helpers;
 
 use App\Helpers\Gravatar;
 use Illuminate\Http\Client\Request;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -60,22 +60,46 @@ class GravatarTest extends TestCase
     }
 
     #[Test]
-    public function it_remembers_nothing_when_gravatar_cannot_be_reached(): void
+    public function it_pauses_new_lookups_after_a_connection_failure_but_still_serves_cached_images(): void
     {
-        Http::fake(['gravatar.com/*' => Http::failedConnection()]);
+        Http::fakeSequence()
+            ->push('face', 200, ['Content-Type' => 'image/jpeg'])
+            ->pushFailedConnection()
+            ->push('back', 200, ['Content-Type' => 'image/png']);
 
-        $this->assertNull(Gravatar::picture('michael@dundermifflin.com'));
-        $this->assertFalse(Cache::has('gravatar:'.hash('sha256', 'michael@dundermifflin.com')));
+        Gravatar::picture('jim@example.com');
+        $this->assertNull(Gravatar::picture('pam@example.com'));
+        $this->assertNull(Gravatar::picture('dwight@example.com'));
+        $this->assertSame('face', Gravatar::picture('jim@example.com')['body']);
+
+        $this->travel(61)->seconds();
+
+        $this->assertSame('back', Gravatar::picture('pam@example.com')['body']);
     }
 
     #[Test]
-    public function it_remembers_nothing_when_gravatar_fails(): void
+    #[DataProvider('invalidResponses')]
+    public function it_retries_failed_lookups_after_five_minutes(int $status, string $type): void
     {
-        Http::fake(['gravatar.com/*' => Http::response('', 503)]);
+        Http::fakeSequence()
+            ->push('error', $status, ['Content-Type' => $type])
+            ->push('face', 200, ['Content-Type' => 'image/png']);
 
-        $this->assertNull(Gravatar::picture('michael@dundermifflin.com'));
-        $this->assertNull(Gravatar::picture('michael@dundermifflin.com'));
-
+        $this->assertNull(Gravatar::picture('jim@example.com'));
+        $this->travel(4)->minutes();
+        $this->assertNull(Gravatar::picture('jim@example.com'));
+        $this->travel(2)->minutes();
+        $this->assertSame('face', Gravatar::picture('jim@example.com')['body']);
         Http::assertSentCount(2);
+    }
+
+    public static function invalidResponses(): array
+    {
+        return [
+            [429, 'text/plain'],
+            [503, 'text/plain'],
+            [200, 'text/html'],
+            [200, 'image/svg+xml'],
+        ];
     }
 }
