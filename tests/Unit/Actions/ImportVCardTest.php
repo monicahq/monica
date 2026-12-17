@@ -32,9 +32,11 @@ use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
@@ -116,6 +118,34 @@ class ImportVCardTest extends TestCase
         $this->assertEquals('Beet farmer', $contact->nickname);
         $this->assertEquals($version->id, $contact->structure_version_id);
         $this->assertEquals('dwight.vcf', $contact->dav_uri);
+    }
+
+    #[Test]
+    public function it_updates_the_contact_as_often_however_many_values_the_card_holds(): void
+    {
+        Structure::asTheDefaultOf($this->user, $this->vault, [
+            ['type' => FieldTypeEnum::Email, 'label' => 'Email'],
+            ['type' => FieldTypeEnum::Phone, 'label' => 'Mobile'],
+        ]);
+
+        $updatesFor = function (string $lines): int {
+            $updates = 0;
+
+            DB::listen(function (QueryExecuted $query) use (&$updates): void {
+                if (str_starts_with($query->sql, 'update "contacts"')) {
+                    $updates++;
+                }
+            });
+
+            new ImportVCard(user: $this->user, vault: $this->vault, card: "BEGIN:VCARD\nVERSION:3.0\nN:Schrute;Dwight;;;\nFN:Dwight Schrute\n{$lines}END:VCARD\n")->execute();
+
+            return $updates;
+        };
+
+        $withOneValue = $updatesFor("EMAIL:dwight@dundermifflin.test\n");
+        $withTwoValues = $updatesFor("EMAIL:mose@dundermifflin.test\nTEL:+15705551212\n");
+
+        $this->assertSame($withOneValue, $withTwoValues);
     }
 
     #[Test]
