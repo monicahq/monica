@@ -140,7 +140,7 @@ return [
                 ['name' => 'position', 'type' => 'integer', 'description' => 'Where the nature sits inside this category, counting from 1.'],
                 ['name' => 'is_system', 'type' => 'boolean', 'description' => 'Whether the product supplied the nature, which governs deletion and nothing else.'],
                 ['name' => 'is_active', 'type' => 'boolean', 'description' => 'Whether the nature is offered when a life event is recorded.'],
-                ['name' => 'updates_last_in_touch', 'type' => 'boolean', 'description' => 'Whether a life event of this nature sets the Last in touch date of the contacts it is recorded with.'],
+                ['name' => 'updates_last_in_touch', 'type' => 'boolean', 'description' => 'Whether the interface starts “I was there” on when a life event of this nature is recorded.'],
                 ['name' => 'is_in_person', 'type' => 'boolean', 'description' => 'Whether a life event of this nature usually happens in person: true, false for remotely, or null when it depends.'],
                 ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the nature was added, as a count of seconds since 1970.'],
                 ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When it last changed, as a count of seconds, or null.'],

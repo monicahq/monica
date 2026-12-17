@@ -194,7 +194,7 @@
               :label="__('Help about “I was there”')"
               :title="__('What does “I was there” change?')"
               guide="customise.life-event-types#last-in-touch"
-            >{{ __('Only a life event you were there for moves Last in touch on the pages of the people in it, and only when its type says so. Leave it off for something you were told about.') }}</x-help>
+            >{{ __('A life event you were there for moves Last in touch on the pages of the people in it. Its type decides whether this starts on. Leave it off for something you were told about.') }}</x-help>
           </span>
 
           @if ($form->presenceRefusal() !== null)
@@ -207,7 +207,7 @@
             </span>
           @else
             <label for="user-was-there" class="flex w-fit cursor-pointer items-center gap-3">
-              <x-switch id="user-was-there" name="user_was_there" size="small" tone="success" :checked="$form->userWasThere()" x-model="userWasThere" aria-labelledby="user-was-there-label" />
+              <x-switch id="user-was-there" name="user_was_there" size="small" tone="success" :checked="$form->userWasThere()" x-model="userWasThere" x-on:change="presenceTouched = true" aria-labelledby="user-was-there-label" />
               <span class="text-[13.5px] font-medium" x-bind:class="userWasThere ? 'text-success' : 'text-body'" x-text="presenceLine">{{ $presenceLine }}</span>
             </label>
           @endif

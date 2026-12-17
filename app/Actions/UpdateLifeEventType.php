@@ -12,7 +12,6 @@ namespace App\Actions;
 use App\Enums\UserActionEnum;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
-use App\Jobs\RecountLastInTouchOfType;
 use App\Models\LifeEvent;
 use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
@@ -21,7 +20,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 /**
  * Change what a nature is called, what it covers, how it is drawn, which category it is filed under
- * and whether its life events update Last in touch.
+ * and whether “I was there” starts on when one of its life events is recorded.
  *
  * A nature the product supplied is changed like any other: being supplied governs deletion and
  * nothing else. Moving a nature to another category puts it last there, because the order inside a
@@ -49,7 +48,6 @@ class UpdateLifeEventType
         $this->validate();
         $this->update();
         $this->resendItsUntitledLifeEvents();
-        $this->recountLastInTouch();
         $this->log();
 
         return $this->lifeEventType;
@@ -84,15 +82,6 @@ class UpdateLifeEventType
         LifeEvent::sendToSearch(LifeEvent::query()
             ->where('life_event_type_id', $this->lifeEventType->id)
             ->whereNull('title'));
-    }
-
-    private function recountLastInTouch(): void
-    {
-        if (! $this->lifeEventType->wasChanged('updates_last_in_touch')) {
-            return;
-        }
-
-        RecountLastInTouchOfType::dispatch(lifeEventType: $this->lifeEventType)->onQueue('low');
     }
 
     private function update(): void

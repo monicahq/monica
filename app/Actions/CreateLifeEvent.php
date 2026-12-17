@@ -221,7 +221,7 @@ class CreateLifeEvent
             ->where(fn (Builder $query): Builder => $query->whereNull('last_life_event_at')->orWhere('last_life_event_at', '<', $day))
             ->update(['last_life_event_at' => $day]);
 
-        if (! $this->wasThere || ! $this->lifeEventType->updates_last_in_touch || $day->isFuture()) {
+        if (! $this->wasThere || $day->isFuture()) {
             return;
         }
 

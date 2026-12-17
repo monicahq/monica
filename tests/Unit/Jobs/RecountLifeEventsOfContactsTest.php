@@ -31,7 +31,6 @@ class RecountLifeEventsOfContactsTest extends TestCase
         $vault = Vault::factory()->create();
         $jim = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'life_event_count' => 0, 'last_life_event_at' => null, 'last_interaction_at' => null]);
         $lifeEvent = LifeEvent::factory()->create(['vault_id' => $vault->id, 'happened_on' => '2026-12-01', 'user_was_there' => true]);
-        $lifeEvent->lifeEventType->update(['updates_last_in_touch' => true]);
         LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $jim->id]);
 
         new RecountLifeEventsOfContacts(contactIds: [$jim->id])->handle();
