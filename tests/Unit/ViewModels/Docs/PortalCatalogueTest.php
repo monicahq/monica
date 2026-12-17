@@ -11,6 +11,7 @@ namespace Tests\Unit\ViewModels\Docs;
 
 use App\ViewModels\Docs\PortalCatalogue;
 use App\ViewModels\Docs\PortalMarkdown;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Finder\Finder;
@@ -132,6 +133,18 @@ class PortalCatalogueTest extends TestCase
 
             $this->assertSame($ids, array_values(array_unique($ids)), "Two pages share an id in {$locale}.");
             $this->assertSame($addresses, array_values(array_unique($addresses)), "Two pages share an address in {$locale}.");
+        }
+    }
+
+    #[Test]
+    public function it_gives_every_page_in_every_language_an_address_a_route_answers(): void
+    {
+        foreach (PortalCatalogue::locales() as $locale) {
+            foreach (new PortalCatalogue(locale: $locale)->pages() as $page) {
+                foreach ([$page->url(), $page->markdownUrl()] as $address) {
+                    $this->assertStringStartsWith('docs.portal.', (string) Route::getRoutes()->match(Request::create($address))->getName(), $address);
+                }
+            }
         }
     }
 
