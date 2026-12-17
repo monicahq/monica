@@ -30,7 +30,7 @@ change. Rejected: patching the vendor; a custom `tools/list` method (more code, 
 ## R3. How depth is counted
 
 The first measurement counted JSON nesting, `enum` and `required` arrays included, and reported 7. Counted as nested
-schemas (root object 1, each `items` or object property schema one more), the deepest is `set-contact-categories` at 3.
+schemas (root object 1, each `items` or object property schema one more), the deepest is `set-contact-categories` at 4 (object, array, object, array).
 FR-004 now uses that count; nothing needs flattening.
 
 ## R4. Where the caps are enforced

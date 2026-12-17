@@ -30,17 +30,17 @@ Mechanical cuts (research R1, R2), one commit each, re-running T002 after each:
 
 Prose rewrite (plan Phase 3), largest domain first. Each task keeps every rule FR-006 and FR-008 protect, writes no dash as punctuation, and commits separately:
 
-- [ ] T008 [P] [US1] Possessions, 68 tools, 73 KB: `app/Mcp/Tools/*Possession*.php`
-- [ ] T009 [P] [US1] Life events, 26 tools, 27 KB: `app/Mcp/Tools/*LifeEvent*.php`
-- [ ] T010 [P] [US1] Contacts, 23 tools, 26 KB: `app/Mcp/Tools/*Contact*.php` not matched by another task
-- [ ] T011 [P] [US1] Reminders and rhythms, 25 tools, 25 KB: `app/Mcp/Tools/*Reminder*.php`, `*Rhythm*.php`, `ListKeepInTouch*.php`
-- [ ] T012 [P] [US1] Templates, 26 tools, 25 KB: `app/Mcp/Tools/*Template*.php`
-- [ ] T013 [P] [US1] Support, testimonials and feedback, 30 tools, 23 KB: `app/Mcp/Tools/*Support*.php`, `*Testimonial*.php`, `*Feedback*.php`
-- [ ] T014 [P] [US1] Relationships, 20 tools, 17 KB: `app/Mcp/Tools/*Relationship*.php`
-- [ ] T015 [P] [US1] Knowledge, 19 tools, 15 KB: `app/Mcp/Tools/*Knowledge*.php`
-- [ ] T016 [P] [US1] Groups, 18 tools, 14 KB: `app/Mcp/Tools/*Group*.php`
-- [ ] T017 [P] [US1] Entities, smart lists, value lists, locations, trash, account and the rest, 57 tools, 47 KB: remaining `app/Mcp/Tools/*.php`
-- [ ] T018 [US1] Re-run T002; if a cap still fails, take the tools it names and repeat until both caps hold with 5 KB margin
+- [X] T008 [P] [US1] Possessions, 68 tools, 73 KB: `app/Mcp/Tools/*Possession*.php`
+- [X] T009 [P] [US1] Life events, 26 tools, 27 KB: `app/Mcp/Tools/*LifeEvent*.php`
+- [X] T010 [P] [US1] Contacts, 23 tools, 26 KB: `app/Mcp/Tools/*Contact*.php` not matched by another task
+- [X] T011 [P] [US1] Reminders and rhythms, 25 tools, 25 KB: `app/Mcp/Tools/*Reminder*.php`, `*Rhythm*.php`, `ListKeepInTouch*.php`
+- [X] T012 [P] [US1] Templates, 26 tools, 25 KB: `app/Mcp/Tools/*Template*.php`
+- [X] T013 [P] [US1] Support, testimonials and feedback, 30 tools, 23 KB: `app/Mcp/Tools/*Support*.php`, `*Testimonial*.php`, `*Feedback*.php`
+- [X] T014 [P] [US1] Relationships, 20 tools, 17 KB: `app/Mcp/Tools/*Relationship*.php`
+- [X] T015 [P] [US1] Knowledge, 19 tools, 15 KB: `app/Mcp/Tools/*Knowledge*.php`
+- [X] T016 [P] [US1] Groups, 18 tools, 14 KB: `app/Mcp/Tools/*Group*.php`
+- [X] T017 [P] [US1] Entities, smart lists, value lists, locations, trash, account and the rest, 57 tools, 47 KB: remaining `app/Mcp/Tools/*.php`
+- [X] T018 [US1] Re-run T002; if a cap still fails, take the tools it names and repeat until both caps hold with 5 KB margin
 
 **Checkpoint**: T002 passes.
 
@@ -48,9 +48,9 @@ Prose rewrite (plan Phase 3), largest domain first. Each task keeps every rule F
 
 **Goal**: shorter, not vaguer. **Independent test**: quickstart steps 3 and 4.
 
-- [ ] T019 [US2] Dump schemas without descriptions on this branch and diff with T001; the diff must be empty (FR-005)
-- [ ] T020 [US2] Run `php artisan test tests/Feature/Mcp tests/Unit/Mcp`, `McpCatalogueTest` included
-- [ ] T021 [US2] Read every changed tool description once against FR-006 and FR-008 (deletes, publishes, sends, refusals, shapes, one example) and fix gaps
+- [X] T019 [US2] Dump schemas without descriptions on this branch and diff with T001; the diff must be empty (FR-005)
+- [X] T020 [US2] Run `php artisan test tests/Feature/Mcp tests/Unit/Mcp`, `McpCatalogueTest` included
+- [X] T021 [US2] Read every changed tool description once against FR-006 and FR-008 (deletes, publishes, sends, refusals, shapes, one example) and fix gaps
 - [ ] T022 [US2] Serve the branch locally and run `docs/review-cases.json` from the plugin repository against it and against `main`; any case that regresses is fixed in the tool it used
 - [ ] T023 [US2] Open the MCP reference page rendered by `app/ViewModels/Docs/McpDocsViewModel.php` and check the shortened text still reads well
 
@@ -58,11 +58,11 @@ Prose rewrite (plan Phase 3), largest domain first. Each task keeps every rule F
 
 **Goal**: the guard catches growth. **Independent test**: the failure below is readable.
 
-- [ ] T024 [US3] Pad one tool description locally past 4,000 bytes, run T002, confirm the message names the tool and the cap, then revert
+- [X] T024 [US3] Pad one tool description locally past 4,000 bytes, run T002, confirm the message names the tool and the cap, then revert
 
 ## Phase 6: Polish
 
-- [ ] T025 Run the full suite on SQLite, `vendor/bin/pint --test`, `vendor/bin/phpstan analyse` and `php artisan monica:localize` (no new string expected)
+- [X] T025 Run the full suite on SQLite, `vendor/bin/pint --test`, `vendor/bin/phpstan analyse` and `php artisan monica:localize` (no new string expected)
 - [ ] T026 Open the pull request titled `fix: smaller MCP tool list`, with the before and after sizes from T003 and T018
 - [ ] T027 After merge and deploy, measure the hosted `tools/list` with an ordinary key, then resubmit the plugin
 

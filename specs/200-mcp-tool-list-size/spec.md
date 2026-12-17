@@ -19,7 +19,7 @@ Measured on `main` on 2026-12-17, as the JSON a client receives when it lists th
 The ordinary list alone already exceeds the 250 KB allowed for list and listing together. Tool descriptions take about
 63 KB, parameter descriptions about 82 KB, and the rest is structure (keys, types, annotations, a title written twice).
 One sentence recurs: the vault id is described the same way about 170 times. The deepest schema,
-`set-contact-categories`, nests 3 schema levels (an array of objects holding an array); no tool exceeds 3.3 KB.
+`set-contact-categories`, nests 4 schema levels (an array of objects holding an array); no tool exceeds 3.3 KB.
 
 ## User Scenarios & Testing *(mandatory)*
 
