@@ -197,7 +197,7 @@ const ECOSYSTEMS = [
     key: 'composer',
     title: 'Composer packages',
     brief: `Files: composer.json, composer.lock. Read 'composer outdated --direct --format=json --no-interaction'. Resolve on copies of composer.json and composer.lock in your scratch directory ('composer update --no-install --no-scripts --no-plugins') to see the whole change before applying it.
-'composer update' runs post-update-cmd: it publishes the framework assets, links CLAUDE.md to .claude/CLAUDE.md, runs 'php artisan boost:update' (which rewrites the <laravel-boost-guidelines> block of .claude/CLAUDE.md and the Boost skills listed in boost.json under .claude/skills), then removes the link. Every step ends in '|| true', so a failure is silent: check that the output says "Boost guidelines and skills updated successfully" and that no CLAUDE.md is left at the root, and run 'composer run-script post-update-cmd' again when it does not. Never run 'php artisan boost:update' on its own: without the link it writes a real CLAUDE.md at the root. The files Boost rewrites belong to the routine commit.
+'composer update' runs post-update-cmd, which publishes the framework assets.
 When laravel/pint moves, the routine item runs 'vendor/bin/pint --format agent' on the whole tree and its changes ride in the same commit.
 A package constrained to an exact version (no caret) is held on purpose, and composer.json cannot say why: read the commit that set it ('git log -S <package> -- composer.json') and keep it held while the reason it gives still stands.
 Hosts: repo.packagist.org, packagist.org, github.com, api.github.com, codeload.github.com.`,
@@ -274,7 +274,7 @@ const LENSES = [
   {
     key: 'local-edits',
     options: { model: 'sonnet' },
-    prompt: `Did a regeneration discard something the project wrote by hand? Spec Kit runs with --force, 'boost:update' rewrites .claude/CLAUDE.md and the Boost skills, 'vendor:publish --force' rewrites published files. For every file such a tool changed, read its history ('git log -p -- <file>'): a removed hunk that a project commit added, rather than an earlier run of the same generator, is a loss. .claude/CLAUDE.md must be unchanged outside its <laravel-boost-guidelines> block. The project's own skills (those neither Boost nor Spec Kit installs) and .specify/memory must be untouched.`,
+    prompt: `Did a regeneration discard something the project wrote by hand? Spec Kit runs with --force, 'vendor:publish --force' rewrites published files. For every file such a tool changed, read its history ('git log -p -- <file>'): a removed hunk that a project commit added, rather than an earlier run of the same generator, is a loss. .claude/CLAUDE.md must be unchanged. The project's own skills (those Spec Kit does not install) and .specify/memory must be untouched.`,
   },
   {
     key: 'consistency',
