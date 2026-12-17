@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Resolve contacts by exact email address or phone number in one vault.')]
+#[Description('Find contacts of a vault by exact email address or phone number.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -40,7 +40,7 @@ class ResolveContact extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The public vault ID.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'type' => $schema->string()->enum(['email', 'phone'])->required(),
             'value' => $schema->string()->required(),
             'country' => $schema->string()->description('Two-letter country code for a national phone number.'),

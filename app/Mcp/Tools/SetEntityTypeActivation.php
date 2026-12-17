@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Switch a kind of record on, so new records of it can be added, or off. Existing records stay.')]
+#[Description('Switch an entity type on (records can be added) or off. Existing records stay.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class SetEntityTypeActivation extends Tool
     {
         return [
             'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
-            'is_active' => $schema->boolean()->description('True to switch the entity type on, false to switch it off.')->required(),
+            'is_active' => $schema->boolean()->description('True for on.')->required(),
         ];
     }
 }

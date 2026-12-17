@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a value of a value list to another place in its list, the first being 1.')]
+#[Description('Move a value within its value list.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -47,8 +47,8 @@ class SetValueListItemPosition extends Tool
     {
         return [
             'value_list' => $schema->integer()->description('The id from list-value-lists.')->required(),
-            'value_list_item' => $schema->integer()->description('The id from list-value-lists among the items of its list.')->required(),
-            'position' => $schema->integer()->description('The place to move it to, the first being 1.')->required(),
+            'value_list_item' => $schema->integer()->description('The id of an item from list-value-lists.')->required(),
+            'position' => $schema->integer()->description('Position, from 1.')->required(),
         ];
     }
 }

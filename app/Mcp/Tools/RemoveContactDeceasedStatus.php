@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Show a contact marked as deceased as living again. The date is cleared, Keep in touch comes back, and the reminders suspended by the death are reactivated unless told otherwise. Reminders stopped for another reason and every life event stay as they are.')]
+#[Description('Show a deceased contact as living again: date cleared, Keep in touch resumed, reminders the death suspended reactivated.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,8 +48,8 @@ class RemoveContactDeceasedStatus extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'restore' => $schema->array()->items($schema->string())->description('The ids of the reminders to reactivate, as list-contact-reminders gives them, among those the death suspended. Left out, every one of them is reactivated.'),
-            'suspend_remembrance' => $schema->boolean()->description('False to keep the yearly reminder on the anniversary of the death. True by default.'),
+            'restore' => $schema->array()->items($schema->string())->description('The ids from list-contact-reminders to reactivate. Default all the death suspended.'),
+            'suspend_remembrance' => $schema->boolean()->description('False keeps the yearly anniversary reminder. Default true.'),
         ];
     }
 }

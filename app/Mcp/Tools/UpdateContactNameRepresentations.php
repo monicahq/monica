@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Replace every way the name of a contact is written, and choose the one it is shown under. A way left out of the list is deleted. Nothing is transliterated for you.')]
+#[Description('Replace all written forms of a contact name and pick the one shown. Omitted forms are deleted; nothing is transliterated.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,10 +48,10 @@ class UpdateContactNameRepresentations extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'name_representations' => $schema->array()->items($schema->object())->description('Every way the name is written, in order. Each: id (to keep an existing one, as list-contact-name-representations gives it), kind (written, transliteration or phonetic), language (a BCP 47 tag such as ko), script (an ISO 15924 code such as Hang or Latn), phonetic_system (required for phonetic, such as ipa or piny), formatted_name, prefix, given_name, additional_name, family_name, suffix, name_order (given_first or family_first). Each needs a formatted_name or at least one part. A phonetic one holds parts only, never a formatted_name, and cannot be the one displayed.'),
-            'display' => $schema->integer()->nullable()->description('The position in name_representations, from 0, of the way the contact is shown under. Required with name_representations, unless that list is empty.'),
-            'nickname' => $schema->string()->nullable()->description('What they are actually called.'),
-            'maiden_name' => $schema->string()->nullable()->description('Their name before marriage.'),
+            'name_representations' => $schema->array()->items($schema->object())->description('In order. Each: id (keeps one from list-contact-name-representations), kind (written, transliteration, phonetic), language (BCP 47), script (ISO 15924), phonetic_system (phonetic only, such as ipa), formatted_name, prefix, given_name, additional_name, family_name, suffix, name_order (given_first, family_first). Needs formatted_name or a part; phonetic takes parts only and cannot be displayed.'),
+            'display' => $schema->integer()->nullable()->description('Index in name_representations of the one shown, from 0. Required unless empty.'),
+            'nickname' => $schema->string()->nullable()->description('Nickname.'),
+            'maiden_name' => $schema->string()->nullable()->description('Name before marriage.'),
         ];
     }
 }

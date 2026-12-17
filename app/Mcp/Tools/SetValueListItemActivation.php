@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Stop offering a value of a value list, or offer it again. Everything that already has it keeps it.')]
+#[Description('Stop or resume offering a value of a value list. Existing uses keep it.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -47,8 +47,8 @@ class SetValueListItemActivation extends Tool
     {
         return [
             'value_list' => $schema->integer()->description('The id from list-value-lists.')->required(),
-            'value_list_item' => $schema->integer()->description('The id from list-value-lists among the items of its list.')->required(),
-            'is_active' => $schema->boolean()->description('True to offer the value, false to stop offering it.')->required(),
+            'value_list_item' => $schema->integer()->description('The id of an item from list-value-lists.')->required(),
+            'is_active' => $schema->boolean()->description('True to offer it.')->required(),
         ];
     }
 }

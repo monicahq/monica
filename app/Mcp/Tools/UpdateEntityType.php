@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a kind of record or change its description, icon or colour. The slug never changes.')]
+#[Description('Rename an entity type or change its description, icon or colour. The slug never changes.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -46,11 +46,11 @@ class UpdateEntityType extends Tool
     {
         return [
             'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
-            'name_singular' => $schema->string()->description('The new name of one record.'),
-            'name_plural' => $schema->string()->description('The new name of several records.'),
-            'description' => $schema->string()->nullable()->description('The new description.'),
-            'icon' => $schema->string()->enum(EntityType::ICONS)->description('The icon shown next to these records.'),
-            'colour' => $schema->string()->enum(EntityType::COLOURS)->description('The colour of these records.'),
+            'name_singular' => $schema->string()->description('Name of one record.'),
+            'name_plural' => $schema->string()->description('Name of several records.'),
+            'description' => $schema->string()->nullable()->description('Description.'),
+            'icon' => $schema->string()->enum(EntityType::ICONS)->description('Icon of these records.'),
+            'colour' => $schema->string()->enum(EntityType::COLOURS)->description('Colour of these records.'),
         ];
     }
 }

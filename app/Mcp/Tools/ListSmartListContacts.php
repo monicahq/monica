@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the people a smart list gathers right now, a page at a time. A list held back by a problem answers with that problem instead.')]
+#[Description('List the people a smart list gathers, a page at a time, or the problem holding it back.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -51,11 +51,11 @@ class ListSmartListContacts extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
-            'query' => $schema->string()->description('Only people whose name or nickname contains this.'),
-            'sort' => $schema->string()->description('The order, as set-smart-list-view takes it.'),
-            'direction' => $schema->string()->enum(['asc', 'desc'])->description('Ascending or descending.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many people a page holds: {$default} unless asked, {$maximum} at most."),
+            'query' => $schema->string()->description('Name or nickname contains.'),
+            'sort' => $schema->string()->description('Order, as set-smart-list-view takes it.'),
+            'direction' => $schema->string()->enum(['asc', 'desc'])->description('Sort direction.'),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, at most {$maximum}."),
         ];
     }
 }

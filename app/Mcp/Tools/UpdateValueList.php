@@ -45,7 +45,7 @@ class UpdateValueList extends Tool
     {
         return [
             'value_list' => $schema->integer()->description('The id from list-value-lists.')->required(),
-            'name' => $schema->string()->description('The new name of the list, up to 255 characters.')->required(),
+            'name' => $schema->string()->description('Up to 255 characters.')->required(),
         ];
     }
 }

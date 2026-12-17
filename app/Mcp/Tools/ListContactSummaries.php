@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List every contact of one vault, a page at a time, with only its id, its name, whether it is partial and whether it is archived. People without a record of their own are included, archived contacts are not unless asked. Use it to see everybody at once, or to check whether a person already exists before adding them; use list-contacts to search or to read the columns of the list.')]
+#[Description('Every contact of a vault, a page at a time, with only id, name, partial and archived; archived ones only when asked. Use it to see everybody or check a person exists.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -49,11 +49,11 @@ class ListContactSummaries extends Tool
 
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'filter' => $schema->string()->enum(['partial', 'full'])->description('partial keeps only the people without a record of their own; full keeps only the contacts with one. Both when left out.'),
-            'archived' => $schema->string()->enum(['excluded', 'included'])->description('included adds the archived contacts. excluded when left out.'),
-            'deceased' => $schema->string()->enum([Contact::LIVING, Contact::DECEASED])->description('Limit the list to living or deceased contacts.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many contacts a page holds: {$default} unless asked, {$maximum} at most."),
+            'filter' => $schema->string()->enum(['partial', 'full'])->description('partial or full only. Default both.'),
+            'archived' => $schema->string()->enum(['excluded', 'included'])->description('included adds archived contacts.'),
+            'deceased' => $schema->string()->enum([Contact::LIVING, Contact::DECEASED])->description('Living or deceased only.'),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, at most {$maximum}."),
         ];
     }
 }

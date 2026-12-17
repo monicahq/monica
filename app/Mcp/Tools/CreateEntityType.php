@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a kind of record the account keeps besides contacts, such as Animal or Wine bottle.')]
+#[Description('Create an entity type, such as Animal.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -39,13 +39,13 @@ class CreateEntityType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name_singular' => $schema->string()->description('The name of one record, such as Wine bottle.')->required(),
-            'name_plural' => $schema->string()->description('The name of several records, such as Wine bottles.')->required(),
-            'description' => $schema->string()->description('A sentence saying what these records are for.'),
-            'icon' => $schema->string()->enum(EntityType::ICONS)->description('The icon shown next to these records.'),
-            'colour' => $schema->string()->enum(EntityType::COLOURS)->description('The colour of these records.'),
-            'is_active' => $schema->boolean()->description('Whether new records can be added. True when left out.'),
-            'slug' => $schema->string()->description('The part of the URL naming these records, in lowercase letters, numbers and dashes. Derived from the singular name when left out, and fixed once created.'),
+            'name_singular' => $schema->string()->description('Such as Wine bottle.')->required(),
+            'name_plural' => $schema->string()->description('Such as Wine bottles.')->required(),
+            'description' => $schema->string()->description('What these records are for.'),
+            'icon' => $schema->string()->enum(EntityType::ICONS)->description('Icon of these records.'),
+            'colour' => $schema->string()->enum(EntityType::COLOURS)->description('Colour of these records.'),
+            'is_active' => $schema->boolean()->description('Whether records can be added. Default true.'),
+            'slug' => $schema->string()->description('URL part: lowercase letters, numbers, dashes. Fixed once created.'),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the currencies the account counts in: the active values of its Currencies list, in list order, each with its lower case code and its name in the language of the request. The code is what every possession amount takes as its currency.')]
+#[Description('List the active currencies of the account with the lower case code possession amounts take.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

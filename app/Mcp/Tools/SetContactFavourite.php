@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Mark a contact as a favourite, or stop marking them one.')]
+#[Description('Mark a contact as a favourite or not.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,7 +48,7 @@ class SetContactFavourite extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'favourite' => $schema->boolean()->description('True to mark them a favourite, false to stop.')->required(),
+            'favourite' => $schema->boolean()->description('True for a favourite.')->required(),
         ];
     }
 }

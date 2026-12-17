@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change or clear the date of death of a contact marked as deceased. The yearly reminder on the anniversary moves with it, and is suspended when the day or the month is no longer known. A life event keeps its own date.')]
+#[Description('Change or clear the date of death of a deceased contact. The anniversary reminder follows, suspended once day or month is unknown.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,9 +48,9 @@ class UpdateContactDeath extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'day' => $schema->integer()->nullable()->description('The day of death, 1 to 31, or null when unknown.'),
-            'month' => $schema->integer()->nullable()->description('The month of death, 1 to 12, or null when unknown.'),
-            'year' => $schema->integer()->nullable()->description('The year of death, four digits, or null when unknown. A month alone needs a year.'),
+            'day' => $schema->integer()->nullable()->description('Day of death, 1 to 31, null when unknown.'),
+            'month' => $schema->integer()->nullable()->description('Month of death, 1 to 12, null when unknown.'),
+            'year' => $schema->integer()->nullable()->description('Year of death, four digits, null when unknown. A month needs a year.'),
         ];
     }
 }

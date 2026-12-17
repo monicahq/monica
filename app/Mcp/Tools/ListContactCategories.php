@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the contact categories held by the contacts of a vault, with how many contacts hold each. The id of a category is what list-contacts takes in categories.')]
+#[Description('List the contact categories held in a vault, with contact counts.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,7 +46,7 @@ class ListContactCategories extends Tool
     {
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'filter' => $schema->string()->enum(ContactGroupingEnum::values())->description('Count only the contacts of one grouping, as list-contacts narrows them. Every contact when left out.'),
+            'filter' => $schema->string()->enum(ContactGroupingEnum::values())->description('Count one grouping only.'),
         ];
     }
 }

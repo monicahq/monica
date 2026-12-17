@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read the account holder: their name, email address and preferences, such as the language, the formats, whether links carry names, and uses_gravatar, whether a contact without a photo is drawn with their Gravatar.')]
+#[Description('Read the account holder and their preferences.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

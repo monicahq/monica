@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the records of one entity type in one vault, such as the animals, a page at a time, by name, each with its values.')]
+#[Description('List the records of an entity type in a vault, a page at a time.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -51,8 +51,8 @@ class ListEntities extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many records a page holds: {$default} unless asked, {$maximum} at most."),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, at most {$maximum}."),
         ];
     }
 }

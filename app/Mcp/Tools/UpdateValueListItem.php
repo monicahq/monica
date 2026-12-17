@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a value of a value list. Everything that already has it shows the new wording.')]
+#[Description('Rename a value of a value list; everything using it shows the new wording.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -47,10 +47,10 @@ class UpdateValueListItem extends Tool
     {
         return [
             'value_list' => $schema->integer()->description('The id from list-value-lists.')->required(),
-            'value_list_item' => $schema->integer()->description('The id from list-value-lists among the items of its list.')->required(),
-            'label' => $schema->string()->description('The wording of the value, up to 255 characters. Required, except on the countries list, where country_code may stand in its place, and on the currencies list, where currency_code may.'),
-            'country_code' => $schema->string()->description('On the countries list only: a two letter country code, as list-countries gives it. Refused on any other list.'),
-            'currency_code' => $schema->string()->description('On the currencies list only: a three letter ISO 4217 currency code, such as IDR. Required there for a new value; refused on any other list and when the code is already on the list.'),
+            'value_list_item' => $schema->integer()->description('The id of an item from list-value-lists.')->required(),
+            'label' => $schema->string()->description('Up to 255 characters. Required unless country_code or currency_code is given on those lists.'),
+            'country_code' => $schema->string()->description('Countries list only: code from list-countries.'),
+            'currency_code' => $schema->string()->description('Currencies list only: ISO 4217 code such as IDR; required there for a new value, refused if already listed.'),
         ];
     }
 }

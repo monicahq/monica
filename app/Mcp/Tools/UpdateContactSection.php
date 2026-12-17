@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Write the values of one section of a contact, such as an address or a phone number, and the reminders its dates carry.')]
+#[Description('Write one section of a contact and the reminders its dates carry.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -50,14 +50,14 @@ class UpdateContactSection extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'section' => $schema->integer()->description('The id from get-template-version for the version the contact uses.')->required(),
-            'fields' => $schema->object()->description('The values to write, keyed by the id of the field. An address is an object of po_box, extended, street, city, region, postal_code and country, where country is a two letter code (as list-countries gives it), the id of a favourite country, "keep" to leave it as it is, or an empty string for none. A non empty country_name records the name of a place that is not on the list, as written, in place of country. A repeating field, such as phone numbers, is an array of rows, each an object of id (an existing row, left out for a new one), values (keyed by the id of the child field), labels, label_wordings and unknown_year (keyed the same way): [{"values": {"13": "+1 570 555 0100"}, "labels": {"13": 4}}]. Any other key in a row, a child that is not part of the field, and a field that is not in the section are refused.'),
-            'labels' => $schema->object()->description('The id of the label chosen for a field that takes one, such as Home or Work, as list-value-lists gives it, keyed by the id of the field.'),
-            'label_wordings' => $schema->object()->description('The wording typed for the open label, keyed by the id of the field.'),
-            'year_is_unknown' => $schema->object()->description('For a date, true when its year is not known, keyed by the id of the field.'),
-            'month_is_unknown' => $schema->object()->description('For a date, true when its month is not known either, keyed by the id of the field.'),
-            'new_choices' => $schema->object()->description('Wordings to add to the list of a multiple choice field and pick, keyed by the id of the field.'),
-            'reminders' => $schema->object()->description('For a date, such as a birthday, the reminder it carries, keyed by the id of the field, or null to take it away. The object takes cadence (once, weekly, monthly or yearly, yearly when left out), interval, time (HH:MM, 09:00 when left out), timezone and name. An empty object turns on a yearly reminder. The date need not be sent again in fields, and a date left out of reminders keeps its reminder.'),
+            'section' => $schema->integer()->description('The id from get-template-version.')->required(),
+            'fields' => $schema->object()->description('Values keyed by field id. Address: {po_box, extended, street, city, region, postal_code, country}; country is a code from list-countries, a favourite country id, "keep", or "" for none; country_name records an unlisted place instead. Repeating field: rows {id (omit for new), values, labels, label_wordings, unknown_year, keyed by child field id}: [{"values": {"13": "+1 570 555 0100"}, "labels": {"13": 4}}]. Unknown keys and fields are refused.'),
+            'labels' => $schema->object()->description('Label id from list-value-lists, keyed by field id.'),
+            'label_wordings' => $schema->object()->description('Open label wording, keyed by field id.'),
+            'year_is_unknown' => $schema->object()->description('True when a date year is unknown, keyed by field id.'),
+            'month_is_unknown' => $schema->object()->description('True when a date month is unknown too, keyed by field id.'),
+            'new_choices' => $schema->object()->description('Multiple choice wordings to add and pick, keyed by field id.'),
+            'reminders' => $schema->object()->description('Date reminders keyed by field id, null removes one: {cadence (once, weekly, monthly, yearly; default yearly), interval, time (HH:MM, default 09:00), timezone, name}; {} is yearly. A date left out keeps its reminder and need not be in fields.'),
         ];
     }
 }

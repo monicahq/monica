@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('See who a set of conditions would gather, without saving anything, and what is unfinished or wrong in them.')]
+#[Description('See who conditions would gather and what is wrong in them, saving nothing.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,10 +48,10 @@ class PreviewSmartList extends Tool
 
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'definition' => $schema->object()->description('The conditions, as {match: all or any, conditions: [...]}. A condition is {criterion, operator, value, fields, parameters}; list-smart-list-criteria says which criteria, operators and values exist. Groups nest up to five levels.')->required(),
-            'template_ids' => $schema->array()->items($schema->string())->nullable()->description('The ids of the templates to read, as list-templates gives them. Null reads every template.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many people a page holds: {$default} unless asked, {$maximum} at most."),
+            'definition' => $schema->object()->description('{match: all or any, conditions: [{criterion, operator, value, fields, parameters}]} as list-smart-list-criteria says; nests five levels deep.')->required(),
+            'template_ids' => $schema->array()->items($schema->string())->nullable()->description('The ids from list-templates to read. Null: every template.'),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, at most {$maximum}."),
         ];
     }
 }

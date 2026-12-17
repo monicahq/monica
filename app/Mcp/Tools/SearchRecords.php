@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Search the people, entities and life events of a vault, or of every vault, for every word given, typing mistakes tolerated. The results come back in result groups, one per kind of record.')]
+#[Description('Search the people, entities and life events of a vault, or every vault, for all words, tolerating typos.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,11 +48,11 @@ class SearchRecords extends Tool
 
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'query' => $schema->string()->description('The words to find, at least two characters.')->required(),
-            'scope' => $schema->string()->enum(['vault', 'account'])->description('vault to search that vault, account to search every vault of the account. vault when left out.'),
-            'group' => $schema->string()->description('One result group only, by the key an earlier answer of search-records gave it.'),
-            'page' => $schema->integer()->description('The page of each result group to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many results a result group holds per page: {$default} unless asked, {$maximum} at most."),
+            'query' => $schema->string()->description('At least two characters.')->required(),
+            'scope' => $schema->string()->enum(['vault', 'account'])->description('account searches every vault. Default vault.'),
+            'group' => $schema->string()->description('One result group, by its key from an earlier answer.'),
+            'page' => $schema->integer()->description('Page of each group, from 1.'),
+            'per_page' => $schema->integer()->description("Per group: default {$default}, at most {$maximum}."),
         ];
     }
 }

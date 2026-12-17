@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a smart list to another place in the order the vault shows them.')]
+#[Description('Move a smart list in the vault order.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,7 +48,7 @@ class SetSmartListPosition extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
-            'position' => $schema->integer()->description('The place to move it to, starting at 1.')->required(),
+            'position' => $schema->integer()->description('Position, from 1.')->required(),
         ];
     }
 }

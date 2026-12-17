@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a kind of record to another place in the list.')]
+#[Description('Move an entity type in the list.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class SetEntityTypePosition extends Tool
     {
         return [
             'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
-            'position' => $schema->integer()->description('Where the entity type goes in the list, counting from 1.')->required(),
+            'position' => $schema->integer()->description('Position, from 1.')->required(),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Make a contact partial, which takes them off the list of people and out of the count of the plan, or make a partial contact full again.')]
+#[Description('Make a contact partial (off the list of people and the plan count) or full again.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,7 +48,7 @@ class SetContactPartial extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'partial' => $schema->boolean()->description('True to make them a partial contact, false to make them a full one.')->required(),
+            'partial' => $schema->boolean()->description('True for partial, false for full.')->required(),
         ];
     }
 }

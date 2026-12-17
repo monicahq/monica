@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a smart list: a saved set of conditions that gathers the contacts of a vault who meet them, and keeps itself up to date. Read list-smart-list-criteria first.')]
+#[Description('Create a smart list: saved conditions gathering matching contacts of a vault. Read list-smart-list-criteria first.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,12 +46,12 @@ class CreateSmartList extends Tool
     {
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'name' => $schema->string()->description('The name of the list.')->required(),
-            'description' => $schema->string()->nullable()->description('What the list is for, in a sentence.'),
-            'icon' => $schema->string()->nullable()->enum(SmartList::ICONS)->description('The icon shown beside the list.'),
-            'colour' => $schema->string()->description('The colour of the icon, as a hexadecimal colour one of the vault colours uses.'),
-            'template_ids' => $schema->array()->items($schema->string())->nullable()->description('The ids of the templates whose contacts the list reads, as list-templates gives them. Null reads every template, including ones added later.'),
-            'definition' => $schema->object()->description('The conditions, as {match: all or any, conditions: [...]}. A condition is {criterion, operator, value, fields, parameters}; list-smart-list-criteria says which criteria, operators and values exist. Groups nest up to five levels.')->required(),
+            'name' => $schema->string()->description('List name.')->required(),
+            'description' => $schema->string()->nullable()->description('Purpose.'),
+            'icon' => $schema->string()->nullable()->enum(SmartList::ICONS)->description('Icon.'),
+            'colour' => $schema->string()->description('Hex colour of a vault colour.'),
+            'template_ids' => $schema->array()->items($schema->string())->nullable()->description('The ids from list-templates to read. Null: all, future ones too.'),
+            'definition' => $schema->object()->description('{match: all or any, conditions: [{criterion, operator, value, fields, parameters}]} as list-smart-list-criteria says; nests five levels deep.')->required(),
         ];
     }
 }

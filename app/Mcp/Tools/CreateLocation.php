@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a place to the account, such as a house, a room, a shelf or a box, at the top level or inside another place. Find the place it sits inside with list-locations first.')]
+#[Description('Add a place, such as a room or a box, at the top level or inside another.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -38,10 +38,10 @@ class CreateLocation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name' => $schema->string()->description('What the place is called, such as Garage.')->required(),
-            'parent_id' => $schema->string()->description('The id of the place it sits inside, from list-locations. Left out, it sits at the top level.'),
-            'emoji' => $schema->string()->description('One emoji shown in place of the default icon, such as 🏠.'),
-            'address' => $schema->string()->description('The address, as free text over several lines. Left out, the place uses the address of the nearest place around it that has one.'),
+            'name' => $schema->string()->description('Such as Garage.')->required(),
+            'parent_id' => $schema->string()->description('The id from list-locations of the place it sits in. Default: top level.'),
+            'emoji' => $schema->string()->description('One emoji replacing the default icon.'),
+            'address' => $schema->string()->description('Free text. Default: the nearest enclosing address.'),
         ];
     }
 }

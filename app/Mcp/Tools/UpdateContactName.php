@@ -49,14 +49,14 @@ class UpdateContactName extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'prefix' => $schema->string()->nullable()->description('What comes before the name, such as Dr.'),
-            'first_name' => $schema->string()->nullable()->description('Their given name.'),
-            'middle_name' => $schema->string()->nullable()->description('Their middle name.'),
-            'last_name' => $schema->string()->nullable()->description('Their family name.'),
-            'suffix' => $schema->string()->nullable()->description('What comes after the name, such as Jr.'),
-            'maiden_name' => $schema->string()->nullable()->description('Their name before marriage.'),
-            'nickname' => $schema->string()->nullable()->description('What they are actually called.'),
-            'name_order' => $schema->string()->nullable()->enum(array_column(NameOrderEnum::cases(), 'value'))->description('Which part of the name reads first.'),
+            'prefix' => $schema->string()->nullable()->description('Such as Dr.'),
+            'first_name' => $schema->string()->nullable()->description('Given name.'),
+            'middle_name' => $schema->string()->nullable()->description('Middle name.'),
+            'last_name' => $schema->string()->nullable()->description('Family name.'),
+            'suffix' => $schema->string()->nullable()->description('Such as Jr.'),
+            'maiden_name' => $schema->string()->nullable()->description('Name before marriage.'),
+            'nickname' => $schema->string()->nullable()->description('Nickname.'),
+            'name_order' => $schema->string()->nullable()->enum(array_column(NameOrderEnum::cases(), 'value'))->description('Which part reads first.'),
         ];
     }
 }
