@@ -94,6 +94,7 @@ class SmartListController extends Controller
             'direction' => ['nullable', Rule::enum(SortDirectionEnum::class)],
         ]);
         $categoryChange = $request->session()->get('contactCategoryChange');
+        $smartList->setRelation('vault', $vault);
 
         return view('app.vaults.smart-lists.show', [
             'viewModel' => new SmartListViewModel(

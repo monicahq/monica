@@ -26,6 +26,9 @@ use Illuminate\Support\Collection;
 class FilterScope
 {
     /** @var Collection<int, Template>|null */
+    private ?Collection $templatesOfKind = null;
+
+    /** @var Collection<int, Template>|null */
     private ?Collection $templates = null;
 
     /** @var list<int>|null */
@@ -44,6 +47,16 @@ class FilterScope
         return RecordKind::forContacts($this->vault);
     }
 
+    /**
+     * Every contact template of the account, whichever the scope names.
+     *
+     * @return Collection<int, Template>
+     */
+    public function templatesOfKind(): Collection
+    {
+        return $this->templatesOfKind ??= $this->kind()->templates()->toBase();
+    }
+
     /** @return Collection<int, Template> */
     public function templates(): Collection
     {
@@ -51,7 +64,7 @@ class FilterScope
             return $this->templates;
         }
 
-        $templates = $this->kind()->templates()->toBase();
+        $templates = $this->templatesOfKind();
 
         if ($this->templateUuids !== null) {
             $templates = $templates->filter(fn (Template $template): bool => in_array($template->uuid, $this->templateUuids, true));
@@ -71,7 +84,7 @@ class FilterScope
             return [];
         }
 
-        $found = $this->kind()->templates()->pluck('uuid')->all();
+        $found = $this->templatesOfKind()->pluck('uuid')->all();
 
         return array_values(array_diff($this->templateUuids, $found));
     }

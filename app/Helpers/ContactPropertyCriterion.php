@@ -81,7 +81,7 @@ class ContactPropertyCriterion implements FilterCriterion
         }
 
         $named = array_map(strval(...), (array) $condition->value);
-        $found = $scope->kind()->templates()->pluck('uuid')->all();
+        $found = $scope->templatesOfKind()->pluck('uuid')->all();
 
         return array_diff($named, $found) === []
             ? null
@@ -161,7 +161,7 @@ class ContactPropertyCriterion implements FilterCriterion
      */
     private function applyToTemplate(Builder $query, FilterOperatorEnum $operator, array $uuids, FilterScope $scope): void
     {
-        $structureIds = $scope->kind()->templates()
+        $structureIds = $scope->templatesOfKind()
             ->whereIn('uuid', array_map(strval(...), $uuids))
             ->pluck('structure.id')
             ->all();

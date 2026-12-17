@@ -230,7 +230,7 @@ class SmartListViewModel
         $hidden = $this->smartList->hidden_column_ids ?? [];
 
         return $this->columns ??= array_values(array_filter(
-            $this->catalogue()->shownColumnsOf($this->vault()),
+            $this->vaultColumns(),
             fn (ContactListColumn $column): bool => ! in_array($column->id, $hidden, true),
         ));
     }
@@ -248,7 +248,7 @@ class SmartListViewModel
             'id' => $column->id,
             'label' => $this->catalogue()->headingOf($column),
             'isShown' => ! in_array($column->id, $hidden, true),
-        ], $this->catalogue()->shownColumnsOf($this->vault()));
+        ], $this->vaultColumns());
     }
 
     public function query(): string
@@ -363,6 +363,12 @@ class SmartListViewModel
             ]),
             'ariaSort' => $isCurrent ? $ariaSort : null,
         ];
+    }
+
+    /** @return list<ContactListColumn> */
+    private function vaultColumns(): array
+    {
+        return once(fn (): array => $this->catalogue()->shownColumnsOf($this->vault()));
     }
 
     private function catalogue(): ContactListCatalogue

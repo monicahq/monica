@@ -69,15 +69,30 @@ class RelationshipCriterion implements FilterCriterion
     /** @param  Builder<Contact>  $query */
     public function apply(Builder $query, FilterCondition $condition, FilterScope $scope): void
     {
-        $relationships = $this->relationships($condition, $scope);
+        $sides = $this->sides($condition, $scope);
 
-        $condition->operator === FilterOperatorEnum::DoesNotHave
-            ? $query->whereNotExists($relationships)
-            : $query->whereExists($relationships);
+        if ($condition->operator === FilterOperatorEnum::DoesNotHave) {
+            foreach ($sides as $side) {
+                $query->whereNotExists($side);
+            }
+
+            return;
+        }
+
+        $query->where(function (Builder $query) use ($sides): void {
+            foreach ($sides as $side) {
+                $query->orWhereExists($side);
+            }
+        });
     }
 
-    /** @return \Closure(QueryBuilder): void */
-    private function relationships(FilterCondition $condition, FilterScope $scope): \Closure
+    /**
+     * One subquery per side the contact may hold, rather than one subquery with an or, so each
+     * reads the index of its own side.
+     *
+     * @return list<\Closure(QueryBuilder): void>
+     */
+    private function sides(FilterCondition $condition, FilterScope $scope): array
     {
         $type = isset($condition->parameters['type']) ? $this->type($condition->parameters['type'], $scope) : null;
         $contactId = isset($condition->parameters['contact'])
@@ -86,27 +101,21 @@ class RelationshipCriterion implements FilterCriterion
         $status = $condition->parameters['status'] ?? null;
         $role = $type === null || $type->is_symmetric ? null : ($condition->parameters['role'] ?? null);
 
-        return function (QueryBuilder $relationship) use ($type, $contactId, $status, $role): void {
+        $side = fn (string $held, string $other): \Closure => function (QueryBuilder $relationship) use ($held, $other, $type, $contactId, $status): void {
             $relationship->selectRaw('1')
                 ->from('relationships')
-                ->whereNull('relationships.deleted_at')
                 ->whereColumn('relationships.vault_id', 'contacts.vault_id')
+                ->whereColumn("relationships.{$held}", 'contacts.id')
+                ->whereNull('relationships.deleted_at')
                 ->when($type !== null, fn (QueryBuilder $relationship) => $relationship->where('relationships.relationship_type_id', $type->id))
                 ->when($status !== null, fn (QueryBuilder $relationship) => $relationship->where('relationships.status', $status))
-                ->where(function (QueryBuilder $sides) use ($contactId, $role): void {
-                    if ($role !== 'b') {
-                        $sides->orWhere(fn (QueryBuilder $side) => $side
-                            ->whereColumn('relationships.contact_a_id', 'contacts.id')
-                            ->when($contactId !== null, fn (QueryBuilder $side) => $side->where('relationships.contact_b_id', $contactId)));
-                    }
-
-                    if ($role !== 'a') {
-                        $sides->orWhere(fn (QueryBuilder $side) => $side
-                            ->whereColumn('relationships.contact_b_id', 'contacts.id')
-                            ->when($contactId !== null, fn (QueryBuilder $side) => $side->where('relationships.contact_a_id', $contactId)));
-                    }
-                });
+                ->when($contactId !== null, fn (QueryBuilder $relationship) => $relationship->where("relationships.{$other}", $contactId));
         };
+
+        return array_values(array_filter([
+            $role === 'b' ? null : $side('contact_a_id', 'contact_b_id'),
+            $role === 'a' ? null : $side('contact_b_id', 'contact_a_id'),
+        ]));
     }
 
     private function type(mixed $uuid, FilterScope $scope): ?RelationshipType

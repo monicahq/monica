@@ -182,7 +182,7 @@ class SmartListBuilderViewModel
     {
         $chosen = $this->templateIds() ?? [];
 
-        $templates = new FilterScope(user: $this->user, vault: $this->vault)->templates();
+        $templates = $this->vaultScope()->templates();
         $counts = Contact::query()
             ->join('structure_versions', 'structure_versions.id', '=', 'contacts.structure_version_id')
             ->where('contacts.vault_id', $this->vault->id)
@@ -209,7 +209,7 @@ class SmartListBuilderViewModel
      */
     public function catalogue(): array
     {
-        return new FilterCatalogue(scope: new FilterScope(user: $this->user, vault: $this->vault), includeRecordSamples: false)->toArray();
+        return new FilterCatalogue(scope: $this->vaultScope(), includeRecordSamples: false)->toArray();
     }
 
     /** @return array<string, string> */
@@ -364,10 +364,10 @@ class SmartListBuilderViewModel
             return null;
         }
 
-        $headcount = Contact::query()
+        $headcount = once(fn (): int => Contact::query()
             ->where('vault_id', $this->vault->id)
             ->where('is_archived', false)
-            ->count();
+            ->count());
 
         return trans_choice(':matched of :count person would be on “:name” today.|:matched of :count people would be on “:name” today.', $headcount, [
             'matched' => $this->preview()['count'] ?? 0,
@@ -447,8 +447,17 @@ class SmartListBuilderViewModel
         return $this->definition ??= new FilterDefinition(tree: $this->tree(), scope: $this->scope());
     }
 
+    private function vaultScope(): FilterScope
+    {
+        return once(fn (): FilterScope => new FilterScope(user: $this->user, vault: $this->vault));
+    }
+
     private function scope(): FilterScope
     {
+        if ($this->templateIds() === null) {
+            return $this->vaultScope();
+        }
+
         return new FilterScope(user: $this->user, vault: $this->vault, templateUuids: $this->templateIds());
     }
 }

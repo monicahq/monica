@@ -67,7 +67,7 @@ class FilterCatalogue
                 'address_parts' => FieldValueFormatter::addressPartNames(),
             ],
             'domains' => [
-                'templates' => $this->scope->kind()->templates()
+                'templates' => $this->scope->templatesOfKind()
                     ->map(fn (Template $template): array => ['id' => $template->uuid, 'name' => $template->name])
                     ->values()
                     ->all(),

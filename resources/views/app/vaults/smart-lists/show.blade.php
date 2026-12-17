@@ -8,6 +8,8 @@
   $vault = $viewModel->vault();
   $smartList = $viewModel->smartList();
   $people = $viewModel->people();
+  $menuCategories = $people->menuCategories();
+  $categoryChange = $people->categoryChange();
 @endphp
 <x-shell :title="$viewModel->title()" wide>
   <x-slot:breadcrumb>
@@ -70,10 +72,10 @@
     @else
       <x-contact-bulk-actions
         :vault="$vault"
-        :menu-categories="$people->menuCategories()"
+        :menu-categories="$menuCategories"
         :category-change-url="$people->categoryChangeUrl()"
         :selection-limit-line="$people->selectionLimitLine()"
-        :category-change="$people->categoryChange()"
+        :category-change="$categoryChange"
         :return-to="$smartList->uuid"
       >
         <div x-show="count === 0" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">

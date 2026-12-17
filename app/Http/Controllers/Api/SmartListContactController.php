@@ -53,14 +53,16 @@ class SmartListContactController extends Controller
                     ContactSortEnum::tryFrom((string) ($validated['sort'] ?? '')) ?? $smartList->sort ?? ContactSortEnum::Name,
                     SortDirectionEnum::tryFrom((string) ($validated['direction'] ?? '')) ?? $smartList->direction ?? SortDirectionEnum::Ascending,
                 )
-                ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'birthday.field'])
+                ->with(['vault', 'structureVersion.structure.owner', 'avatar', 'nameRepresentations', 'birthday.field', 'lastSeenLifeEvent:id,uuid'])
                 ->paginate($perPage));
         } catch (FilterTimedOut) {
             return response()->json(['message' => __('These conditions took too long to compute. Try fewer, or narrower, conditions.')], 503);
         }
 
+        $categories = Contact::heldCategoriesOf($contacts->getCollection(), $this->reachesSensitiveFields($request->user()));
+
         return response()->json([
-            'data' => array_map(fn (Contact $contact): array => new ContactResource($contact)->resolve($request), $contacts->items()),
+            'data' => array_map(fn (Contact $contact): array => new ContactResource($contact, categories: $categories[$contact->id])->resolve($request), $contacts->items()),
             'meta' => [
                 'page' => $contacts->currentPage(),
                 'per_page' => $contacts->perPage(),

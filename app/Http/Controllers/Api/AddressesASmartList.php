@@ -53,8 +53,8 @@ trait AddressesASmartList
         return SmartList::query()
             ->where('vault_id', $vault->id)
             ->where('uuid', $uuid)
-            ->with('vault')
-            ->firstOrFail();
+            ->firstOrFail()
+            ->setRelation('vault', $vault);
     }
 
     private function reachesSensitiveFields(User $user): bool
