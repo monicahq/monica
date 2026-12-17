@@ -40,7 +40,7 @@
   <input type="hidden" name="{{ $calendarName }}" x-bind:value="calendar" value="{{ $state['calendar'] }}" />
 
   <fieldset
-    role="none"
+    role="presentation"
     class="flex flex-col gap-3"
     x-show="calendar === 'gregorian'"
     x-bind:disabled="calendar !== 'gregorian'"

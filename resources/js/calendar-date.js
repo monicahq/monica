@@ -27,7 +27,7 @@ const calendarDate = (config) => ({
 
         this.$watch('yearUnknown', () => {
             if (this.calendar !== 'gregorian') {
-                this.refresh();
+                void this.refresh();
             }
         });
     },
@@ -48,11 +48,19 @@ const calendarDate = (config) => ({
 
     /**
      * Closing the disclosure puts the date back in the Gregorian calendar, as choosing it does.
+     * A date still in the Gregorian calendar is left as it is.
      */
     toggle() {
         if (! this.picking) {
             this.picking = true;
             this.$nextTick(() => this.$refs.calendarChoice.focus());
+
+            return;
+        }
+
+        if (this.calendar === 'gregorian') {
+            this.picking = false;
+            this.$nextTick(() => this.$refs.calendarToggle.focus());
 
             return;
         }
@@ -85,7 +93,7 @@ const calendarDate = (config) => ({
         this.refusal = null;
 
         if (calendar !== 'gregorian') {
-            this.refresh(from);
+            void this.refresh(from);
 
             return;
         }
@@ -146,7 +154,7 @@ const calendarDate = (config) => ({
 
         // A Gregorian day the other calendar cannot hold has no day to keep, so the date is asked for again.
         if (! response.ok && from !== '') {
-            this.refresh();
+            void this.refresh();
 
             return;
         }
