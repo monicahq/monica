@@ -4,7 +4,7 @@ title: Choisir votre langue, vos formats et votre fuseau horaire
 description: Réglez la langue, les formats d’heure et de date, les séparateurs de nombres, le fuseau horaire et la liste des coffres que Monica utilise pour vous sur chaque appareil.
 slug: choisir-votre-langue-vos-formats-et-votre-fuseau-horaire
 section: votre-compte-et-securite
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Choisir votre langue, vos formats et votre fuseau horaire
@@ -22,6 +22,24 @@ Ouvrez vos paramètres et choisissez **Préférences**. Chaque option s’enregi
 - **Liens** décide avec quoi s’écrit l’adresse d’un coffre ou d’une personne : **Noms lisibles**, comme `/vaults/personal/contacts/rachel-green`, ou **Identifiants**, une suite de lettres et de chiffres qui ne change jamais avec un nom. Les adresses que vous avez déjà enregistrées continuent de fonctionner dans les deux cas.
 
 La ligne au bas de la section montre l’heure et la date telles que Monica les écrira.
+
+## Gravatar
+
+Gravatar, sur gravatar.com, est un service gratuit où chacun associe une image à son adresse e-mail. De nombreux sites l’utilisent pour afficher un visage à côté d’un nom. Si Rachel Green a un Gravatar pour `rachel@friends.example`, tout site qui connaît cette adresse peut afficher son image.
+
+Activez **Utiliser Gravatar pour les contacts sans photo** pour que Monica fasse de même. Une personne à qui vous n’avez pas donné de photo apparaît alors avec l’image qu’elle a choisie sur Gravatar, à la place de ses initiales, partout où Monica l’affiche : dans les listes, sur sa page, dans la recherche et sur le tableau de bord. Monica essaie ses adresses e-mail dans l’ordre où sa page les montre, et utilise la première qui a une image. Une personne sans Gravatar garde ses initiales.
+
+Le réglage reste désactivé tant que vous ne l’activez pas. Une photo que vous envoyez passe toujours en premier, donc l’activer ne remplace jamais une image que vous avez choisie.
+
+### Ce que Gravatar apprend
+
+Monica interroge Gravatar en votre nom, depuis son propre serveur, jamais depuis votre navigateur. Gravatar reçoit une forme brouillée de l’adresse e-mail, qu’il ne peut pas retransformer en adresse. Il ne reçoit jamais l’adresse elle-même, le nom de la personne, votre nom ou votre adresse IP, et il n’apprend jamais que la demande vient de vous.
+
+Monica garde l’image reçue pendant une semaine au plus, si bien que Gravatar est rarement interrogé. L’image est seulement affichée : elle n’est pas enregistrée comme photo de la personne, et elle ne fait partie ni d’un export ni de ce que votre téléphone synchronise.
+
+:::note
+Une adresse e-mail marquée comme sensible n’est jamais envoyée à Gravatar.
+:::
 
 ## Fuseau horaire
 

@@ -147,6 +147,7 @@ use App\Http\Controllers\App\Vaults\ContactDuplicateDismissalController;
 use App\Http\Controllers\App\Vaults\ContactDuplicateSearchController;
 use App\Http\Controllers\App\Vaults\ContactFavouriteController;
 use App\Http\Controllers\App\Vaults\ContactFieldRowController;
+use App\Http\Controllers\App\Vaults\ContactGravatarController;
 use App\Http\Controllers\App\Vaults\ContactGroupController;
 use App\Http\Controllers\App\Vaults\ContactImportController;
 use App\Http\Controllers\App\Vaults\ContactKeepInTouchController;
@@ -493,6 +494,9 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
 
     Route::delete('vaults/{vault}/contacts/{contact}/avatar', [ContactAvatarController::class, 'destroy'])
         ->name('contacts.avatar.destroy');
+
+    Route::get('vaults/{vault}/contacts/{contact}/gravatar', [ContactGravatarController::class, 'show'])
+        ->name('contacts.gravatar.show');
 
     Route::put('vaults/{vault}/contacts/{contact}/favourite', [ContactFavouriteController::class, 'update'])
         ->name('contacts.favourite.update');

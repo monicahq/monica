@@ -4,7 +4,7 @@ title: Veldu tungumál, snið og tímabelti
 description: Stilltu tungumálið, tíma- og dagsetningarsnið, tölusnið, tímabeltið og listann yfir hvelfingar sem Monica notar fyrir þig í öllum tækjum.
 slug: veldu-tungumal-snid-og-timabelti
 section: adgangurinn-thinn-og-oryggi
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Veldu tungumál, snið og tímabelti
@@ -22,6 +22,24 @@ Opnaðu stillingarnar þínar og veldu **Stillingar**. Hver valkostur vistast um
 - **Tenglar** ræður því hverju vistfang hvelfingar eða manneskju er skrifað með: **Læsileg nöfn**, til dæmis `/vaults/personal/contacts/rachel-green`, eða **Auðkenni**, runa af stöfum og tölustöfum sem breytist aldrei með nafni. Vistföng sem þú hefur þegar vistað halda áfram að virka hvort sem er.
 
 Línan neðst í hlutanum sýnir tímann og dagsetninguna eins og Monica skrifar þau.
+
+## Gravatar
+
+Gravatar, á gravatar.com, er ókeypis þjónusta þar sem fólk tengir mynd við netfangið sitt. Margar vefsíður nota hana til að sýna andlit við hlið nafns. Ef Rachel Green er með Gravatar fyrir `rachel@friends.example` getur hvaða vefsíða sem þekkir það netfang sýnt myndina hennar.
+
+Kveiktu á **Nota Gravatar fyrir tengiliði án myndar** til að láta Monica gera það sama. Manneskja sem þú hefur ekki gefið mynd birtist þá með myndinni sem hún valdi á Gravatar, í stað upphafsstafanna sinna, alls staðar þar sem Monica sýnir hana: í listum, á síðunni hennar, í leit og á yfirlitinu. Monica prófar netföng hennar í þeirri röð sem síðan hennar sýnir þau og notar það fyrsta sem er með mynd. Manneskja án Gravatar heldur upphafsstöfunum sínum.
+
+Slökkt er á stillingunni þar til þú kveikir á henni. Mynd sem þú hleður upp gengur alltaf fyrir, svo það að kveikja á henni kemur aldrei í stað myndar sem þú valdir.
+
+### Það sem Gravatar fær að vita
+
+Monica spyr Gravatar fyrir þína hönd, frá eigin netþjóni, aldrei úr vafranum þínum. Gravatar fær brenglað form netfangsins, sem hún getur ekki breytt aftur í netfangið. Hún fær aldrei netfangið sjálft, nafn manneskjunnar, nafnið þitt eða IP-töluna þína, og hún kemst aldrei að því að beiðnin kom frá þér.
+
+Monica geymir myndina sem hún fær í allt að viku, svo Gravatar er sjaldan spurð. Myndin er aðeins sýnd: hún er ekki vistuð sem mynd manneskjunnar og hún er ekki hluti af útflutningi eða af því sem síminn þinn samstillir.
+
+:::note
+Netfang sem er merkt sem viðkvæmt er aldrei sent til Gravatar.
+:::
 
 ## Tímabelti
 

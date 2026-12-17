@@ -4,7 +4,7 @@ title: Vælg sprog, formater og tidszone
 description: Angiv det sprog, de tids- og datoformater, de talseparatorer, den tidszone og den liste over bokse, Monica bruger for dig på alle enheder.
 slug: indstillinger
 section: din-konto-og-sikkerhed
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Vælg sprog, formater og tidszone
@@ -22,6 +22,24 @@ last_updated: 2026-11-18
 - **Links** bestemmer, hvad adressen på en boks eller en person skrives med: **Læsbare navne**, for eksempel `/vaults/personal/contacts/rachel-green`, eller **Identifikatorer**, en streng af bogstaver og cifre, der aldrig ændres med et navn. Adresser, du allerede har gemt, virker under begge valg.
 
 Linjen nederst i afsnittet viser klokkeslættet og datoen, som Monica vil skrive dem.
+
+## Gravatar
+
+Gravatar, på gravatar.com, er en gratis tjeneste, hvor folk knytter et billede til deres e-mailadresse. Mange websteder bruger den til at vise et ansigt ved siden af et navn. Hvis Rachel Green har en Gravatar til `rachel@friends.example`, kan ethvert websted, der kender den adresse, vise hendes billede.
+
+Slå **Brug Gravatar til kontakter uden foto** til for at lade Monica gøre det samme. En person, du ikke har givet et foto, vises så med det billede, personen har valgt på Gravatar, i stedet for sine initialer, overalt hvor Monica viser personen: i lister, på personens side, i søgning og på oversigten. Monica prøver personens e-mailadresser i den rækkefølge, siden viser dem, og bruger den første, der har et billede. En person uden Gravatar beholder sine initialer.
+
+Indstillingen er slået fra, indtil du slår den til. Et foto, du uploader, kommer altid først, så når du slår den til, erstatter det aldrig et billede, du har valgt.
+
+### Hvad Gravatar får at vide
+
+Monica spørger Gravatar på dine vegne, fra sin egen server, aldrig fra din browser. Gravatar modtager en forvrænget udgave af e-mailadressen, som den ikke kan gøre tilbage til adressen. Den modtager aldrig selve adressen, personens navn, dit navn eller din IP-adresse, og den får aldrig at vide, at forespørgslen kom fra dig.
+
+Monica gemmer det billede, den modtager, i op til en uge, så Gravatar bliver sjældent spurgt. Billedet bliver kun vist: det gemmes ikke som personens foto, og det er ikke en del af en eksport eller af det, din telefon synkroniserer.
+
+:::note
+En e-mailadresse, der er markeret som følsom, sendes aldrig til Gravatar.
+:::
 
 ## Tidszone
 

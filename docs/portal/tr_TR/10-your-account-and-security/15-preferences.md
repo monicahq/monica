@@ -4,7 +4,7 @@ title: Dilinizi, biçimlerinizi ve saat diliminizi seçin
 description: Monica’nın her cihazda sizin için kullandığı dili, saat ve tarih biçimlerini, sayı ayırıcılarını, saat dilimini ve kasa listesini belirleyin.
 slug: tercihleriniz
 section: hesabiniz-ve-guvenliginiz
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Dilinizi, biçimlerinizi ve saat diliminizi seçin
@@ -22,6 +22,24 @@ Ayarlarınızı açın ve **Tercihler** seçeneğini seçin. Her seçenek seçer
 - **Bağlantılar**, bir kasanın ya da bir kişinin adresinin neyle yazılacağını belirler: **Okunabilir adlar**, örneğin `/vaults/personal/contacts/rachel-green`, ya da bir adla hiç değişmeyen bir harf ve rakam dizisi olan **Tanımlayıcılar**. Zaten kaydettiğiniz adresler her iki durumda da çalışmaya devam eder.
 
 Bölümün altındaki satır, saati ve tarihi Monica’nın nasıl yazacağını gösterir.
+
+## Gravatar
+
+gravatar.com adresindeki Gravatar, insanların e-posta adreslerine bir resim bağladığı ücretsiz bir hizmettir. Pek çok web sitesi bir adın yanında bir yüz göstermek için onu kullanır. Rachel Green’in `rachel@friends.example` için bir Gravatar’ı varsa, bu adresi bilen her site onun resmini gösterebilir.
+
+Monica’nın da aynısını yapması için **Fotoğrafı olmayan kişiler için Gravatar kullan** seçeneğini açın. Fotoğraf vermediğiniz bir kişi bundan sonra, Monica’nın onu gösterdiği her yerde baş harfleri yerine Gravatar’da seçtiği resimle görünür: listelerde, kendi sayfasında, aramada ve panelde. Monica kişinin e-posta adreslerini sayfasında gösterildikleri sırayla dener ve resmi olan ilk adresi kullanır. Gravatar’ı olmayan bir kişi baş harflerini korur.
+
+Siz açana kadar ayar kapalıdır. Yüklediğiniz bir fotoğraf her zaman önce gelir, bu yüzden ayarı açmak seçtiğiniz bir resmin yerini asla almaz.
+
+### Gravatar neyi öğrenir
+
+Monica, Gravatar’a sizin adınıza, tarayıcınızdan değil her zaman kendi sunucusundan sorar. Gravatar, e-posta adresinin tanınmaz hâle getirilmiş bir biçimini alır ve bunu adrese geri çeviremez. Adresin kendisini, kişinin adını, adınızı ya da IP adresinizi asla almaz ve isteğin sizden geldiğini asla öğrenmez.
+
+Monica aldığı resmi en fazla bir hafta saklar, bu yüzden Gravatar’a seyrek sorulur. Resim yalnızca gösterilir: kişinin fotoğrafı olarak kaydedilmez, dışa aktarmanın ya da telefonunuzun eşitlediği verilerin bir parçası değildir.
+
+:::note
+Hassas olarak işaretlenmiş bir e-posta adresi Gravatar’a asla gönderilmez.
+:::
 
 ## Saat dilimi
 

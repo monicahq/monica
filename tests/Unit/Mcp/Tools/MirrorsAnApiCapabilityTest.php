@@ -15,6 +15,7 @@ use App\Mcp\Tools\CreateLocation;
 use App\Mcp\Tools\CreatePossessionMaintenanceRecord;
 use App\Mcp\Tools\GetEntity;
 use App\Mcp\Tools\GetLocation;
+use App\Mcp\Tools\GetMe;
 use App\Mcp\Tools\ListLogs;
 use App\Mcp\Tools\SearchRecords;
 use App\Mcp\Tools\UpdateLocation;
@@ -66,6 +67,18 @@ class MirrorsAnApiCapabilityTest extends TestCase
         MonicaServer::actingAs($user)->tool(GetLocation::class, ['location' => $warehouse->uuid])
             ->assertOk()
             ->assertSee('"name":"Warehouse"')
+            ->assertDontSee('"data":');
+    }
+
+    #[Test]
+    public function it_answers_the_body_of_an_endpoint_that_returns_a_resource(): void
+    {
+        $user = User::factory()->create(['first_name' => 'Oscar', 'uses_gravatar' => true]);
+
+        MonicaServer::actingAs($user)->tool(GetMe::class)
+            ->assertOk()
+            ->assertSee('"first_name":"Oscar"')
+            ->assertSee('"uses_gravatar":true')
             ->assertDontSee('"data":');
     }
 

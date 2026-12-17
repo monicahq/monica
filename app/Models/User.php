@@ -70,6 +70,7 @@ use Override;
  * @property list<string>|null $dashboard_expanded_sections
  * @property bool $uses_readable_addresses
  * @property bool $shows_vault_list
+ * @property bool $uses_gravatar
  * @property CarbonImmutable|null $last_login_at
  * @property string|null $last_login_ip
  * @property string|null $two_factor_secret
@@ -103,6 +104,7 @@ use Override;
     'number_format',
     'uses_readable_addresses',
     'shows_vault_list',
+    'uses_gravatar',
     'last_login_at',
     'last_login_ip',
     'two_factor_secret',
@@ -127,6 +129,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     protected $attributes = [
         'uses_readable_addresses' => true,
         'shows_vault_list' => true,
+        'uses_gravatar' => false,
     ];
 
     use HasApiTokens;
@@ -162,6 +165,7 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
             'number_format' => NumberFormatEnum::class,
             'uses_readable_addresses' => 'boolean',
             'shows_vault_list' => 'boolean',
+            'uses_gravatar' => 'boolean',
             'dashboard_expanded_sections' => 'array',
             'last_login_at' => 'datetime',
             'is_active' => 'boolean',

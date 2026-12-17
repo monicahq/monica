@@ -129,6 +129,7 @@ use App\Mcp\Tools\GetLifeEventType;
 use App\Mcp\Tools\GetLifeEventTypeFields;
 use App\Mcp\Tools\GetLocation;
 use App\Mcp\Tools\GetLog;
+use App\Mcp\Tools\GetMe;
 use App\Mcp\Tools\GetMeContact;
 use App\Mcp\Tools\GetNotificationPreferences;
 use App\Mcp\Tools\GetPossession;
@@ -286,6 +287,7 @@ use App\Mcp\Tools\UpdateLifeEvent;
 use App\Mcp\Tools\UpdateLifeEventCategory;
 use App\Mcp\Tools\UpdateLifeEventType;
 use App\Mcp\Tools\UpdateLocation;
+use App\Mcp\Tools\UpdateMyPreferences;
 use App\Mcp\Tools\UpdateNotificationPreferences;
 use App\Mcp\Tools\UpdatePossession;
 use App\Mcp\Tools\UpdatePossessionCondition;
@@ -618,6 +620,8 @@ class MonicaServer extends Server
         DeleteContactRhythm::class,
         SnoozeContactRhythm::class,
         CancelContactRhythmSnooze::class,
+        GetMe::class,
+        UpdateMyPreferences::class,
         GetNotificationPreferences::class,
         UpdateNotificationPreferences::class,
         ListContactCategories::class,

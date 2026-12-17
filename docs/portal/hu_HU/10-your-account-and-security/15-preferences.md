@@ -4,7 +4,7 @@ title: Válaszd ki a nyelvedet, a formátumokat és az időzónát
 description: Állítsd be a nyelvet, az idő- és dátumformátumot, a számok elválasztóit, az időzónát és a széfek listáját, amelyet a Monica minden eszközödön használ.
 slug: beallitasok
 section: fiok-es-biztonsag
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Válaszd ki a nyelvedet, a formátumokat és az időzónát
@@ -22,6 +22,24 @@ Nyisd meg a beállításaidat, és válaszd a **Beállítások** pontot. Minden 
 - A **Hivatkozások** azt adja meg, mivel íródik egy széf vagy egy személy címe: **Olvasható nevek**, például `/vaults/personal/contacts/rachel-green`, vagy **Azonosítók**, betűkből és számjegyekből álló sor, amely a névvel együtt soha nem változik. A már elmentett címek mindkét esetben tovább működnek.
 
 A szakasz alján lévő sor megmutatja az időt és a dátumot úgy, ahogy a Monica írni fogja.
+
+## Gravatar
+
+A Gravatar, a gravatar.com oldalon, egy ingyenes szolgáltatás, ahol az emberek képet kapcsolnak az e-mail-címükhöz. Sok weboldal arra használja, hogy egy név mellett arcot mutasson. Ha Rachel Greennek van Gravatarja a `rachel@friends.example` címhez, bármely oldal, amely ismeri ezt a címet, meg tudja mutatni a képét.
+
+Kapcsold be a **Gravatar használata a fénykép nélküli névjegyeknél** beállítást, hogy a Monica is így tegyen. Az a személy, akinek nem adtál fényképet, ekkor a monogramja helyett a Gravataron választott képével jelenik meg mindenhol, ahol a Monica megjeleníti: a listákban, a saját oldalán, a keresésben és az áttekintésen. A Monica a személy e-mail-címeit abban a sorrendben próbálja végig, ahogy az oldala mutatja őket, és az első olyat használja, amelyhez kép tartozik. Akinek nincs Gravatarja, az megtartja a monogramját.
+
+A beállítás ki van kapcsolva, amíg be nem kapcsolod. Az általad feltöltött fénykép mindig elsőbbséget élvez, így a bekapcsolás soha nem cseréli le az általad választott képet.
+
+### Mit tud meg a Gravatar
+
+A Monica a nevedben kérdezi le a Gravatart, a saját szerveréről, soha nem a böngésződből. A Gravatar az e-mail-cím összekevert formáját kapja meg, amelyből nem tudja visszaállítani a címet. Soha nem kapja meg magát a címet, a személy nevét, a nevedet vagy az IP-címedet, és soha nem tudja meg, hogy a kérés tőled jött.
+
+A Monica a kapott képet legfeljebb egy hétig megőrzi, így a Gravatart ritkán kérdezi le. A kép csak megjelenik: nem mentődik el a személy fényképeként, és nem része az exportnak vagy annak, amit a telefonod szinkronizál.
+
+:::note
+A bizalmasként megjelölt e-mail-címet a Monica soha nem küldi el a Gravatarnak.
+:::
 
 ## Időzóna
 

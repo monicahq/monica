@@ -4,7 +4,7 @@ title: Valitse kielesi, muotosi ja aikavyöhykkeesi
 description: Aseta kieli, kellonajan ja päivämäärän muodot, lukujen erottimet, aikavyöhyke ja holvien luettelo, joita Monica käyttää sinulle kaikilla laitteilla.
 slug: asetukset
 section: tilisi-ja-turvallisuus
-last_updated: 2026-11-18
+last_updated: 2026-12-17
 ---
 
 # Valitse kielesi, muotosi ja aikavyöhykkeesi
@@ -22,6 +22,24 @@ Avaa asetuksesi ja valitse **Asetukset**. Jokainen valinta tallentuu heti, kun t
 - **Linkit** määrää, millä holvin tai henkilön osoite kirjoitetaan: **Luettavat nimet**, kuten `/vaults/personal/contacts/rachel-green`, tai **Tunnisteet**, kirjain- ja numerojono, joka ei koskaan muutu nimen mukana. Jo tallentamasi osoitteet toimivat kummassakin tapauksessa.
 
 Osion alareunan rivi näyttää ajan ja päivämäärän sellaisina kuin Monica ne kirjoittaa.
+
+## Gravatar
+
+Gravatar, osoitteessa gravatar.com, on ilmainen palvelu, jossa ihmiset liittävät kuvan sähköpostiosoitteeseensa. Monet verkkosivustot käyttävät sitä näyttääkseen kasvot nimen vieressä. Jos Rachel Greenillä on Gravatar-kuva osoitteelle `rachel@friends.example`, mikä tahansa sivusto, joka tuntee osoitteen, voi näyttää hänen kuvansa.
+
+Ota käyttöön **Käytä Gravatar-palvelua yhteystiedoille ilman kuvaa**, niin Monica tekee samoin. Henkilö, jolle et ole antanut kuvaa, näkyy silloin nimikirjaintensa sijaan kuvalla, jonka hän valitsi Gravatar-palvelussa, kaikkialla, missä Monica hänet näyttää: luetteloissa, hänen sivullaan, haussa ja yleiskatsauksessa. Monica kokeilee hänen sähköpostiosoitteitaan siinä järjestyksessä, jossa hänen sivunsa ne näyttää, ja käyttää ensimmäistä, jolla on kuva. Henkilö, jolla ei ole Gravatar-kuvaa, säilyttää nimikirjaimensa.
+
+Asetus on pois päältä, kunnes otat sen käyttöön. Itse lataamasi kuva on aina etusijalla, joten asetuksen käyttöönotto ei koskaan korvaa valitsemaasi kuvaa.
+
+### Mitä Gravatar saa tietää
+
+Monica kysyy Gravatar-palvelulta puolestasi omalta palvelimeltaan, ei koskaan selaimestasi. Gravatar saa sähköpostiosoitteen salatun muodon, jota se ei voi muuttaa takaisin osoitteeksi. Se ei koskaan saa itse osoitetta, henkilön nimeä, sinun nimeäsi eikä IP-osoitettasi, eikä se koskaan saa tietää, että pyyntö tuli sinulta.
+
+Monica säilyttää saamansa kuvan enintään viikon, joten Gravatar-palvelulta kysytään harvoin. Kuva vain näytetään: sitä ei tallenneta henkilön kuvaksi, eikä se kuulu vientiin tai siihen, mitä puhelimesi synkronoi.
+
+:::note
+Arkaluonteiseksi merkittyä sähköpostiosoitetta ei koskaan lähetetä Gravatar-palveluun.
+:::
 
 ## Aikavyöhyke
 

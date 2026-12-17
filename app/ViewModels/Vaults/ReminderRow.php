@@ -16,6 +16,7 @@ use App\Enums\ReminderAnswerEnum;
 use App\Enums\ReminderOccurrenceCategoryEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Helpers\AvailableLocales;
+use App\Helpers\ContactAvatar;
 use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Group;
@@ -323,11 +324,11 @@ class ReminderRow
     {
         $contact = $this->contact();
 
-        if ($contact?->avatar === null) {
+        if ($contact === null) {
             return null;
         }
 
-        return route('files.variants.show', ['vault' => $this->occurrence->vault, 'file' => $contact->avatar, 'size' => Contact::AVATAR_THUMBNAIL_PIXELS]);
+        return ContactAvatar::webUrl($contact, $this->occurrence->vault);
     }
 
     public function text(): string

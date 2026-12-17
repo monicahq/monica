@@ -36,6 +36,7 @@ class MePreferencesControllerTest extends TestCase
                 'date_format',
                 'number_format',
                 'uses_readable_addresses',
+                'uses_gravatar',
             ],
             'links' => ['self'],
         ],
@@ -49,6 +50,7 @@ class MePreferencesControllerTest extends TestCase
             'date_format' => DateFormatEnum::DayFirst,
             'number_format' => NumberFormatEnum::DotAndComma,
             'uses_readable_addresses' => true,
+            'uses_gravatar' => true,
         ]);
     }
 
@@ -70,6 +72,7 @@ class MePreferencesControllerTest extends TestCase
         $response->assertJsonPath('data.attributes.date_format', 'd/m/Y');
         $response->assertJsonPath('data.attributes.number_format', 'dot_comma');
         $response->assertJsonPath('data.attributes.uses_readable_addresses', true);
+        $response->assertJsonPath('data.attributes.uses_gravatar', true);
 
         Queue::assertPushed(LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::UserPreferencesUpdate);
     }
@@ -87,6 +90,7 @@ class MePreferencesControllerTest extends TestCase
             'date_format' => 'j F Y',
             'number_format' => 'space_comma',
             'uses_readable_addresses' => false,
+            'uses_gravatar' => false,
         ]);
 
         $response->assertOk();
@@ -97,6 +101,7 @@ class MePreferencesControllerTest extends TestCase
             'date_format' => 'j F Y',
             'number_format' => 'space_comma',
             'uses_readable_addresses' => false,
+            'uses_gravatar' => false,
         ]);
     }
 
@@ -155,10 +160,11 @@ class MePreferencesControllerTest extends TestCase
             'date_format' => 'Y/m/d',
             'number_format' => 'dots',
             'uses_readable_addresses' => 'maybe',
+            'uses_gravatar' => 'sometimes',
         ]);
 
         $response->assertUnprocessable();
-        $response->assertJsonValidationErrors(['locale', 'time_format', 'date_format', 'number_format', 'uses_readable_addresses']);
+        $response->assertJsonValidationErrors(['locale', 'time_format', 'date_format', 'number_format', 'uses_readable_addresses', 'uses_gravatar']);
         $this->assertDatabaseHas('users', ['id' => $user->id, 'locale' => 'en', 'time_format' => '24']);
     }
 
