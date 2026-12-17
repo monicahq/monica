@@ -4,7 +4,7 @@ title: Etwas hinzufügen, das Sie besitzen
 description: Erfassen Sie in einem Tresor etwas, das Sie besitzen, mit seinem Typ, seinem Aufbewahrungsort, seinem Wert und seinen Schlagwörtern.
 slug: etwas-hinzufuegen-das-sie-besitzen
 section: vorlagen-und-anpassung
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Etwas hinzufügen, das Sie besitzen
@@ -35,7 +35,7 @@ Das Menü neben **Bearbeiten** bietet:
 
 - **Hervorheben** oder **Nicht mehr hervorheben**. Ein Besitztum, das Sie hervorheben, kommt hinter die bereits hervorgehobenen.
 - **Bewertung erfassen**, was das Formular unter **Bewertungen** öffnet.
-- **Dieses Besitztum löschen**. Sie werden zuvor gefragt, und das Besitztum geht zusammen mit den Werten seiner Felder, seinen Transaktionen, seinen Versicherungseinträgen, seinen Wartungseinträgen, seinen Bewertungen und seinen Provenienzereignissen verloren. Das lässt sich nicht rückgängig machen.
+- **Dieses Besitztum löschen**. Sie werden zuvor gefragt, und das Besitztum geht zusammen mit den Werten seiner Felder, seinen Transaktionen, seinen Versicherungseinträgen, seinen Wartungseinträgen, seinen Bewertungen, seinen Provenienzereignissen und seinen Fotos verloren. Das lässt sich nicht rückgängig machen.
 
 ## Seine Schlagwörter ändern
 
@@ -46,6 +46,27 @@ Die Schlagwörter unter dem Namen eines Besitztums lassen sich auf seiner Seite 
 - Das Kreuz an einem Schlagwort oder das Abwählen in der Liste entfernt es. Zuvor werden Sie gefragt. Das Schlagwort bleibt in Ihrem Konto für Ihre anderen Besitztümer.
 
 Bewegen Sie sich mit den Pfeiltasten durch die Liste, drücken Sie die Eingabetaste zum An- oder Abhaken und Escape zum Schließen.
+
+## Fotos hinzufügen
+
+Ein Foto macht ein Besitztum leicht erkennbar und zeigt, wie es aussah, als Sie es eingetragen haben. Die Fotos stehen unter **Fotos**, unterhalb des oberen Bereichs der Seite des Besitztums, und das Hauptfoto erscheint zusätzlich in einem Kreis neben seinem Namen.
+
+Solange es keine hat, wählen Sie **Fotos auswählen** oder legen JPEG-, PNG- oder WebP-Bilder auf dem Block ab. Sobald es welche hat, wählen Sie **Fotos hinzufügen** oder das Feld **Hinzufügen** neben den kleinen Fotos oder legen Bilder auf dem Block ab. Die Fotos werden nacheinander gesendet, jedes mit seinem Fortschritt. Sie können eines abbrechen, das noch nicht fertig ist, und die Seite währenddessen weiter benutzen. Bei einem Foto, das nicht hinzugefügt werden kann, steht der Grund, und **Verwerfen** entfernt die Zeile.
+
+Ein Besitztum enthält bis zu zehn Fotos. Bei zehn bleibt **Fotos hinzufügen** auf der Seite, lässt sich aber nicht benutzen, und der Block sagt, dass Sie zuerst eines entfernen müssen.
+
+Jedes Foto wird verkleinert, auf höchstens 2048 Pixel an der längsten Seite, und als WebP gespeichert, ohne den Aufnahmeort und ohne die Kamera. So bleiben Ihre Fotos im Speicher Ihres Kontos klein. Das Originalbild wird nicht aufbewahrt. Behalten Sie daher Ihre eigene Kopie, wenn Sie es in voller Größe brauchen.
+
+Das erste Foto, das Sie hinzufügen, wird zum **Hauptfoto**. Ein Foto wird groß gezeigt, die anderen stehen kleiner daneben, in der Reihenfolge, in der Sie sie hinzugefügt haben, und das Hauptfoto ist mit einem Stern markiert.
+
+- Wählen Sie ein kleines Foto oder die Schaltflächen für vorheriges und nächstes Foto, um ein anderes groß zu zeigen.
+- Wählen Sie das große Foto, um es im Vollbild zu sehen. Wechseln Sie zwischen den Fotos mit den Pfeiltasten oder den Schaltflächen für vorheriges und nächstes Foto. Drücken Sie Escape, wählen Sie **Schließen** oder klicken Sie neben das Foto, um es zu schließen.
+- **Als Hauptfoto festlegen** unter dem großen Foto setzt es an die Hauptstelle.
+- **Entfernen** unter dem großen Foto löscht es, sobald Sie mit **Foto entfernen** bestätigen. Wenn Sie das Hauptfoto entfernen, wird das nächste Foto zum Hauptfoto.
+
+:::warning
+Ein entferntes Foto lässt sich nicht zurückholen. Um es wieder zu zeigen, fügen Sie es aus Ihrer eigenen Kopie hinzu.
+:::
 
 ## Benennen und den Typ wählen
 
@@ -83,8 +104,8 @@ Tippen Sie ein Schlagwort und drücken Sie die Eingabetaste oder ein Komma. Ein 
 
 Haken Sie **Dieses Besitztum hervorheben** an, um es oben in **Gesamter Besitz** zu platzieren, hinter den bereits hervorgehobenen Besitztümern.
 
-Fotos kommen mit einer späteren Version.
+Fotos werden auf der Seite des Besitztums hinzugefügt, sobald es angelegt ist, unter **Fotos**.
 
 ## Über die API oder einen Assistenten
 
-Alles auf diesem Bildschirm lässt sich auch über die [API-Referenz](/docs/api) erledigen, ebenso durch einen Assistenten, der angebunden ist, wie die [MCP-Anleitung](/docs/mcp) es erklärt.
+Alles auf diesem Bildschirm lässt sich auch über die [API-Referenz](/docs/api) erledigen, ebenso durch einen Assistenten, der angebunden ist, wie die [MCP-Anleitung](/docs/mcp) es erklärt. Fotos lassen sich über die API auflisten, hinzufügen, zum Hauptfoto machen und entfernen. Ein Assistent sieht die Fotos eines Besitztums, das er liest, fügt sie aber nicht hinzu und entfernt sie nicht.

@@ -4,7 +4,7 @@ title: Add something you own
 description: Record something you own in a vault, with its type, where it is kept, what it is worth and its tags.
 slug: possessions
 section: templates-and-customisation
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Add something you own
@@ -35,7 +35,7 @@ Open the menu beside **Edit** to:
 
 - **Add to featured** or **Remove from featured**. A possession you feature goes after the ones already featured.
 - **Record a valuation**, which opens the form in **Valuations**.
-- **Delete this possession**. You are asked first, and the possession goes with the values of its fields, its transactions, its insurance records, its maintenance records, its valuations and its provenance events. This cannot be undone.
+- **Delete this possession**. You are asked first, and the possession goes with the values of its fields, its transactions, its insurance records, its maintenance records, its valuations, its provenance events and its photos. This cannot be undone.
 
 ## Change its tags
 
@@ -46,6 +46,27 @@ The tags under the name of a possession can be changed from its page.
 - The cross on a tag, or unticking it in the list, takes it off. You are asked first. The tag stays in your account for your other possessions.
 
 Move through the list with the arrow keys, press Enter to tick or untick, and Escape to close it.
+
+## Add photos
+
+A photo makes a possession easy to recognise, and shows what it looked like when you recorded it. The photos sit in **Photos**, under the top of the possession's page, and the main one also appears in a circle beside its name.
+
+While it has none, choose **Choose photos**, or drop JPEG, PNG or WebP images on the block. Once it has some, choose **Add photos** or the **Add** square beside the small photos, or drop images on the block. The photos are sent one after the other, each with its progress. You can cancel one that has not finished, and keep using the page meanwhile. A photo that cannot be added says why, and **Dismiss** takes the line away.
+
+A possession holds up to ten photos. Once it holds ten, **Add photos** stays on the page but cannot be used, and the block says to remove one first.
+
+Each photo is made smaller, to at most 2048 pixels on its longest side, and saved as WebP, without the place it was taken or the camera it came from. This keeps your photos small in your account's storage. The original image is not kept, so keep your own copy when you need it at full size.
+
+The first photo you add becomes the **Main photo**. One photo is shown large, and the others sit beside it, smaller, in the order you added them, the main one marked with a star.
+
+- Choose a small photo, or the previous and next buttons, to show another one large.
+- Choose the large photo to see it full screen. Move between photos with the arrow keys or the previous and next buttons. Press Escape, choose **Close** or click beside the photo to close it.
+- **Make main photo** under the large photo puts it in the main place.
+- **Remove** under the large photo deletes it, once you confirm with **Remove photo**. Removing the main photo makes the next one the main photo.
+
+:::warning
+A removed photo cannot be brought back. To show it again, add it from your own copy.
+:::
 
 ## Name it and pick its type
 
@@ -83,8 +104,8 @@ Type a tag and press Enter or a comma. A tag your account already has is reused,
 
 Tick **Feature this possession** to place it at the top of **All possessions**, after the possessions already featured.
 
-Photos come in a later release.
+Photos are added from the page of the possession once it is added, under **Photos**.
 
 ## From the API or an assistant
 
-Everything on this screen can also be done through the [API reference](/docs/api) and by an assistant connected as the [MCP guide](/docs/mcp) explains.
+Everything on this screen can also be done through the [API reference](/docs/api) and by an assistant connected as the [MCP guide](/docs/mcp) explains. Photos are listed, added, made main and removed through the API; an assistant sees the photos of a possession it reads, but does not add or remove them.

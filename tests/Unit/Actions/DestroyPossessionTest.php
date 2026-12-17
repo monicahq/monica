@@ -91,6 +91,23 @@ class DestroyPossessionTest extends TestCase
     }
 
     #[Test]
+    public function it_releases_its_photos(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $possession = Possession::factory()->create(['vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id]);
+        $front = File::factory()->image()->used(1)->create(['account_id' => $user->account_id, 'vault_id' => $possession->vault_id]);
+        $possession->photos()->attach($front, ['is_main' => true]);
+
+        new DestroyPossession(user: $user, possession: $possession)->execute();
+
+        $this->assertModelMissing($possession);
+        $this->assertSame(0, $front->refresh()->reference_count);
+        $this->assertNotNull($front->orphaned_at);
+    }
+
+    #[Test]
     public function it_refuses_a_possession_of_another_account(): void
     {
         $this->expectException(ModelNotFoundException::class);

@@ -11,6 +11,7 @@ namespace Tests\Feature\Controllers\App\Vaults;
 
 use App\Enums\PossessionFieldKindEnum;
 use App\Enums\PossessionStatusEnum;
+use App\Models\File;
 use App\Models\Location;
 use App\Models\Possession;
 use App\Models\PossessionField;
@@ -21,6 +22,7 @@ use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -187,6 +189,43 @@ class PossessionControllerTest extends TestCase
         $this->actingAs($user)->get(route('possessions.show', [$vault, $dundie]))
             ->assertStatus(200)
             ->assertSee('Dundie award');
+    }
+
+    #[Test]
+    public function it_offers_to_add_photos_to_a_possession(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
+
+        $this->actingAs($user)->get(route('possessions.show', [$vault, $dundie]))
+            ->assertSee('action="'.route('possessions.photos.create', [$vault, $dundie]).'"', escape: false)
+            ->assertSee('name="photos[]"', escape: false);
+    }
+
+    #[Test]
+    public function it_keeps_the_refused_upload_control_on_the_screen_with_its_reason(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
+        $dundie->photos()->attach(File::factory()->image()->count(10)->create(['account_id' => $user->account_id, 'vault_id' => $vault->id])->pluck('id')->all());
+
+        $this->actingAs($user)->get(route('possessions.show', [$vault, $dundie]))
+            ->assertSee('aria-disabled="true" aria-describedby="possession-photos-refusal"', escape: false)
+            ->assertSee('id="possession-photos-refusal"', escape: false)
+            ->assertDontSee('name="photos[]"', escape: false);
+    }
+
+    #[Test]
+    public function it_offers_no_way_to_add_a_photo_when_files_are_not_offered(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $dundie = Possession::factory()->create(['vault_id' => $vault->id]);
+        $user->account->features()->deactivate('file-upload');
+        Feature::flushCache();
+
+        $this->actingAs($user)->get(route('possessions.show', [$vault, $dundie]))
+            ->assertOk()
+            ->assertDontSee('name="photos[]"', escape: false);
     }
 
     #[Test]

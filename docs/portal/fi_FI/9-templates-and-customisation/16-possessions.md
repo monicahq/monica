@@ -4,7 +4,7 @@ title: Lisää jotain omistamaasi
 description: Kirjaa holviin jotain omistamaasi tyyppineen, säilytyspaikkoineen, arvoineen ja avainsanoineen.
 slug: lisaa-jotain-omistamaasi
 section: mallit-ja-mukauttaminen
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Lisää jotain omistamaasi
@@ -35,7 +35,7 @@ Avaa **Muokkaa**-painikkeen vieressä oleva valikko:
 
 - **Lisää korostettuihin** tai **Poista korostetuista**. Korostamasi omaisuuserä sijoittuu jo korostettujen jälkeen.
 - **Kirjaa arviointi**, joka avaa lomakkeen kohdassa **Arvioinnit**.
-- **Poista tämä omaisuuserä**. Sinulta kysytään ensin, ja omaisuuserän mukana poistuvat sen kenttien arvot, transaktiot, vakuutusmerkinnät, huoltomerkinnät, arvioinnit ja alkuperätapahtumat. Tätä ei voi perua.
+- **Poista tämä omaisuuserä**. Sinulta kysytään ensin, ja omaisuuserän mukana poistuvat sen kenttien arvot, transaktiot, vakuutusmerkinnät, huoltomerkinnät, arvioinnit, alkuperätapahtumat ja kuvat. Tätä ei voi perua.
 
 ## Muuta sen avainsanoja
 
@@ -46,6 +46,27 @@ Omaisuuserän nimen alla olevia avainsanoja voi muuttaa sen sivulta.
 - Avainsanan rasti tai sen rastin poistaminen luettelossa poistaa sen. Sinulta kysytään ensin. Avainsana pysyy tililläsi muita omaisuuseriäsi varten.
 
 Liiku luettelossa nuolinäppäimillä, paina Enteriä rastittaaksesi tai poistaaksesi rastin ja Escapea sulkeaksesi sen.
+
+## Lisää kuvia
+
+Kuva tekee omaisuuserästä helpon tunnistaa ja näyttää, miltä se näytti, kun kirjasit sen. Kuvat ovat kohdassa **Kuvat**, omaisuuserän sivun yläosan alla, ja pääkuva näkyy myös ympyrässä nimen vieressä.
+
+Niin kauan kuin kuvia ei ole, valitse **Valitse kuvat** tai pudota JPEG-, PNG- tai WebP-kuvia lohkon päälle. Kun kuvia on, valitse **Lisää kuvia** tai pienten kuvien vieressä oleva **Lisää**-ruutu tai pudota kuvia lohkon päälle. Kuvat lähetetään yksi kerrallaan, ja kunkin edistyminen näkyy. Voit peruuttaa kuvan, jonka lähetys ei ole valmis, ja käyttää sivua sillä välin. Kuva, jota ei voi lisätä, kertoo syyn, ja **Kuittaa** poistaa rivin.
+
+Omaisuuserällä voi olla enintään kymmenen kuvaa. Kun niitä on kymmenen, **Lisää kuvia** pysyy sivulla mutta ei ole käytettävissä, ja lohko kehottaa poistamaan ensin yhden.
+
+Jokainen kuva pienennetään enintään 2048 kuvapisteen levyiseksi pisimmältä sivulta ja tallennetaan WebP-muodossa ilman kuvauspaikkaa ja kameran tietoja. Näin kuvat pysyvät pieninä tilisi tallennustilassa. Alkuperäistä kuvaa ei säilytetä, joten pidä oma kopio, jos tarvitset sen täysikokoisena.
+
+Ensimmäinen lisäämäsi kuva on **Pääkuva**. Yksi kuva näytetään suurena ja muut ovat sen vieressä pienempinä lisäysjärjestyksessä, ja pääkuva on merkitty tähdellä.
+
+- Valitse pieni kuva tai edellisen ja seuraavan painike, niin toinen kuva näytetään suurena.
+- Valitse suuri kuva nähdäksesi sen koko näytöllä. Siirry kuvasta toiseen nuolinäppäimillä tai edellisen ja seuraavan painikkeilla. Sulje painamalla Escape, valitsemalla **Sulje** tai napsauttamalla kuvan vieressä.
+- **Tee pääkuvaksi** suuren kuvan alla asettaa sen pääpaikalle.
+- **Poista** suuren kuvan alla poistaa sen, kun vahvistat valinnalla **Poista kuva**. Kun poistat pääkuvan, seuraavasta kuvasta tulee pääkuva.
+
+:::warning
+Poistettua kuvaa ei voi palauttaa. Jos haluat näyttää sen uudelleen, lisää se omasta kopiostasi.
+:::
 
 ## Anna nimi ja valitse tyyppi
 
@@ -83,8 +104,8 @@ Kirjoita avainsana ja paina Enteriä tai pilkkua. Tililläsi jo oleva avainsana 
 
 Rastita **Korosta tämä omaisuuserä** sijoittaaksesi sen **Kaikki omaisuus** -näkymän alkuun jo korostettujen omaisuuserien jälkeen.
 
-Valokuvat tulevat myöhemmässä julkaisussa.
+Kuvat lisätään omaisuuserän sivulta sen lisäämisen jälkeen kohdassa **Kuvat**.
 
 ## API:n tai avustajan kautta
 
-Kaiken tällä näkymällä voi tehdä myös [API-ohjeen](/docs/api) kautta ja avustajalla, joka on yhdistetty [MCP-oppaan](/docs/mcp) mukaisesti.
+Kaiken tällä näkymällä voi tehdä myös [API-ohjeen](/docs/api) kautta ja avustajalla, joka on yhdistetty [MCP-oppaan](/docs/mcp) mukaisesti. Kuvat voi luetella, lisätä, tehdä pääkuviksi ja poistaa API:n kautta. Avustaja näkee lukemansa omaisuuserän kuvat, mutta ei lisää tai poista niitä.
