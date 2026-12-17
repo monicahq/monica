@@ -29,6 +29,18 @@ class McpCatalogueTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function the_public_smart_lists_reference_includes_every_registered_smart_list_tool(): void
+    {
+        $family = new McpDocsViewModel()->family('smart-lists');
+        $registered = array_filter(array_keys(McpDocsViewModel::catalogue()), fn (string $name): bool => str_contains($name, 'smart-list'));
+
+        $this->assertNotNull($family);
+        $this->assertCount(11, $registered);
+        $this->assertEqualsCanonicalizing(array_values($registered), array_column($family['tools'], 'name'));
+        $this->assertStringContainsString('sensitive-fields', $family['summary']);
+    }
+
+    #[Test]
     public function every_capability_names_an_api_capability_that_exists(): void
     {
         $unmirrored = [];

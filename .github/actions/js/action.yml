@@ -50,6 +50,10 @@ runs:
           echo "VITE_SENTRY_RELEASE=${{ steps.version.outputs.release }}"; \
         } | tee .env
 
+    - name: Test the Smart List editor
+      shell: bash
+      run: bun test tests/Js
+
     - name: Build assets
       shell: bash
       run: bun run build

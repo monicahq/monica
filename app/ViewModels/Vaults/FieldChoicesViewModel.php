@@ -23,7 +23,7 @@ class FieldChoicesViewModel
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,
-        private readonly Field $field,
+        private readonly ?Field $field,
         private readonly string $query,
     ) {}
 
@@ -40,9 +40,10 @@ class FieldChoicesViewModel
      */
     public function candidates(): array
     {
-        if ($this->field->relation_target === RelationTargetEnum::Contact) {
+        if ($this->field === null || $this->field->relation_target === RelationTargetEnum::Contact) {
             return Contact::query()
                 ->where('vault_id', $this->vault->id)
+                ->when($this->field === null, fn ($query) => $query->where('is_archived', false))
                 ->matchingSearch($this->query, $this->user->locale)
                 ->orderBy('sort_key')
                 ->limit(self::CANDIDATE_LIMIT)
