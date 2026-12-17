@@ -10,4 +10,5 @@ See
 - [Policies](policies.md), for `app/Policies/**`: when an ability earns a policy, how to ask it, and
   what stays out
 - [Testing](testing.md)
-- [Translations](translations.md)
+- [Translations](translations.md), for `lang/**` and `config/localization*.php`: how each language
+  punctuates, the glossary, and which locales a native speaker has read

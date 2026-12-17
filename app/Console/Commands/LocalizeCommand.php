@@ -24,8 +24,13 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RegexIterator;
 use SplFileInfo;
+use Symfony\Component\Console\Output\OutputInterface;
 
-#[Signature('monica:localize {--check : Report what is out of date, and write nothing}')]
+#[Signature('monica:localize
+    {--check : Report what is out of date, and write nothing}
+    {--missing= : Print, as JSON, the strings one locale still has to translate or correct, and write nothing}
+    {--merge= : Write the translations of one locale read from the JSON file given with --from}
+    {--from= : The JSON file holding the translations to merge}')]
 #[Description('Collect the strings to translate and write them to the locale files')]
 class LocalizeCommand extends Command
 {
@@ -63,6 +68,14 @@ class LocalizeCommand extends Command
     public function handle(): int
     {
         $keys = $this->stringsToTranslate();
+
+        if ($this->option('missing') !== null) {
+            return $this->printMissing((string) $this->option('missing'), $keys);
+        }
+
+        if ($this->option('merge') !== null) {
+            return $this->merge((string) $this->option('merge'), (string) $this->option('from'), $keys);
+        }
 
         $this->line(sprintf(
             'Read %d files and %d enums, and found %d strings to translate.',
@@ -368,12 +381,40 @@ class LocalizeCommand extends Command
      */
     private function synchronize(string $locale, array $keys): array
     {
-        $existing = $this->existingTranslations($locale);
+        $assessment = $this->assess($locale, $keys, $this->existingTranslations($locale));
+
+        $path = lang_path($locale.'.json');
+        $contents = $this->encode($assessment['translations']);
+
+        $changed = ! is_file($path) || file_get_contents($path) !== $contents;
+
+        if ($changed && ! $this->option('check')) {
+            file_put_contents($path, $contents);
+        }
+
+        return [
+            'translated' => count($assessment['translations']),
+            'missing' => $assessment['missing'],
+            'changed' => $changed,
+            'incomplete' => $assessment['incomplete'],
+            'uncounted' => $assessment['uncounted'],
+            'typography' => $assessment['typography'],
+        ];
+    }
+
+    /**
+     * @param  list<string>  $keys
+     * @param  array<string, mixed>  $existing
+     * @return array{translations: array<string, string>, missing: int, untranslated: list<string>, incomplete: list<string>, uncounted: list<string>, typography: array<string, list<string>>}
+     */
+    private function assess(string $locale, array $keys, array $existing): array
+    {
         $isSource = $locale === $this->sourceLocale();
         $typographyRules = config("localization.locales.{$locale}.typography", []);
 
         $translations = [];
         $missing = 0;
+        $untranslated = [];
         $incomplete = [];
         $uncounted = [];
         $typography = [];
@@ -397,8 +438,9 @@ class LocalizeCommand extends Command
                 continue;
             }
 
-            if ($translation === '') {
+            if (! is_string($translation) || $translation === '') {
                 $missing++;
+                $untranslated[] = $key;
 
                 continue;
             }
@@ -423,26 +465,119 @@ class LocalizeCommand extends Command
 
         ksort($translations, SORT_STRING);
 
-        $path = lang_path($locale.'.json');
-        $contents = json_encode(
-            $translations,
-            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT,
-        ).PHP_EOL;
-
-        $changed = ! is_file($path) || file_get_contents($path) !== $contents;
-
-        if ($changed && ! $this->option('check')) {
-            file_put_contents($path, $contents);
-        }
-
         return [
-            'translated' => count($translations),
+            'translations' => $translations,
             'missing' => $missing,
-            'changed' => $changed,
+            'untranslated' => $untranslated,
             'incomplete' => $incomplete,
             'uncounted' => $uncounted,
             'typography' => $typography,
         ];
+    }
+
+    /** @param  array<string, string>  $translations */
+    private function encode(array $translations): string
+    {
+        return json_encode(
+            $translations,
+            JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_FORCE_OBJECT,
+        ).PHP_EOL;
+    }
+
+    /** @param  list<string>  $keys */
+    private function printMissing(string $locale, array $keys): int
+    {
+        if (! $this->isTranslatedLocale($locale)) {
+            return self::FAILURE;
+        }
+
+        $existing = $this->existingTranslations($locale);
+        $assessment = $this->assess($locale, $keys, $existing);
+        $flawed = array_merge($assessment['incomplete'], $assessment['uncounted'], ...array_values($assessment['typography']));
+        $missing = [];
+
+        foreach ($keys as $key) {
+            if (in_array($key, $assessment['untranslated'], true)) {
+                $missing[$key] = '';
+
+                continue;
+            }
+
+            if (in_array($key, $flawed, true)) {
+                $missing[$key] = (string) $existing[$key];
+            }
+        }
+
+        $this->output->write($this->encode($missing), false, OutputInterface::OUTPUT_RAW);
+
+        return self::SUCCESS;
+    }
+
+    /** @param  list<string>  $keys */
+    private function merge(string $locale, string $from, array $keys): int
+    {
+        if (! $this->isTranslatedLocale($locale)) {
+            return self::FAILURE;
+        }
+
+        if (! is_file($from)) {
+            $this->error("There is no file at {$from}. Give the translations to merge with --from.");
+
+            return self::FAILURE;
+        }
+
+        $incoming = json_decode((string) file_get_contents($from), true);
+
+        if (! is_array($incoming) || array_filter($incoming, is_string(...)) !== $incoming) {
+            $this->error("{$from} must hold one JSON object mapping each English string to its translation.");
+
+            return self::FAILURE;
+        }
+
+        $unknown = array_diff(array_map(strval(...), array_keys($incoming)), $keys);
+
+        if ($unknown !== []) {
+            $this->error(sprintf('%s holds %d string(s) the code does not ask for. Nothing was written:', $from, count($unknown)));
+
+            foreach ($unknown as $key) {
+                $this->line('  "'.$key.'"');
+            }
+
+            return self::FAILURE;
+        }
+
+        $existing = $this->existingTranslations($locale);
+
+        foreach ($incoming as $key => $translation) {
+            if ($translation !== '') {
+                $existing[$key] = $translation;
+            }
+        }
+
+        $assessment = $this->assess($locale, $keys, $existing);
+
+        file_put_contents(lang_path($locale.'.json'), $this->encode($assessment['translations']));
+
+        $this->info(sprintf('Merged %d translation(s) into %s. %d still to translate or correct.', count(array_filter($incoming, fn (string $translation): bool => $translation !== '')), $locale, $assessment['missing']));
+
+        return self::SUCCESS;
+    }
+
+    private function isTranslatedLocale(string $locale): bool
+    {
+        if ($locale === $this->sourceLocale()) {
+            $this->error("{$locale} is the source language: its strings are the keys, and nothing is translated into it.");
+
+            return false;
+        }
+
+        if (! in_array($locale, $this->locales(), true)) {
+            $this->error("{$locale} is not a locale of the application.");
+
+            return false;
+        }
+
+        return true;
     }
 
     /** @return list<string> */

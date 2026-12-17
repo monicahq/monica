@@ -69,7 +69,6 @@ jobs:
           ln -s $ROOT/.mcp.json $package/
           ln -s $ROOT/.npmrc $package/
           ln -s $ROOT/artisan $package/
-          ln -s $ROOT/boost.json $package/
           ln -s $ROOT/bun.lock $package/
           ln -s $ROOT/CODE_OF_CONDUCT.md $package/
           ln -s $ROOT/composer.json $package/

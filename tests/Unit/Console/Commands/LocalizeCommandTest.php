@@ -638,6 +638,76 @@ class LocalizeCommandTest extends TestCase
             ->assertSuccessful();
     }
 
+    #[Test]
+    public function it_prints_the_strings_a_locale_still_has_to_translate_as_json_and_writes_nothing(): void
+    {
+        $this->app->useLangPath($this->langPath);
+        $this->writeTranslations('fr_FR', [self::PREFERENCES => 'Préférences']);
+
+        Artisan::call('monica:localize', ['--missing' => 'fr_FR']);
+        $missing = json_decode(Artisan::output(), true);
+
+        $this->assertArrayHasKey(self::DELETE_NAME, $missing);
+        $this->assertSame('', $missing[self::DELETE_NAME]);
+        $this->assertArrayNotHasKey(self::PREFERENCES, $missing);
+        $this->assertSame([self::PREFERENCES => 'Préférences'], $this->translations('fr_FR'));
+    }
+
+    #[Test]
+    public function it_prints_a_value_breaking_the_typography_of_its_locale_with_its_current_wording(): void
+    {
+        $this->app->useLangPath($this->langPath);
+        $this->writeTranslations('fr_FR', [self::PREFERENCES => 'Tout supprimer ?']);
+
+        Artisan::call('monica:localize', ['--missing' => 'fr_FR']);
+
+        $this->assertSame('Tout supprimer ?', json_decode(Artisan::output(), true)[self::PREFERENCES]);
+    }
+
+    #[Test]
+    public function it_merges_the_translations_of_a_file_into_the_locale_file(): void
+    {
+        $this->app->useLangPath($this->langPath);
+        $this->writeTranslations('fr_FR', [self::PREFERENCES => 'Préférences']);
+        $from = $this->writeMergeFile([self::DELETE_NAME => "Supprimer :name\u{202F}?"]);
+
+        $this->artisan('monica:localize', ['--merge' => 'fr_FR', '--from' => $from])
+            ->expectsOutputToContain('Merged 1 translation(s) into fr_FR')
+            ->assertSuccessful();
+
+        $this->assertSame(
+            [self::DELETE_NAME => "Supprimer :name\u{202F}?", self::PREFERENCES => 'Préférences'],
+            $this->translations('fr_FR'),
+        );
+    }
+
+    #[Test]
+    public function it_refuses_to_merge_a_string_the_code_does_not_ask_for_and_writes_nothing(): void
+    {
+        $this->app->useLangPath($this->langPath);
+        $this->writeTranslations('fr_FR', [self::PREFERENCES => 'Préférences']);
+        $from = $this->writeMergeFile([
+            self::DELETE_NAME => "Supprimer :name\u{202F}?",
+            'Beets, bears, Battlestar Galactica' => 'Betteraves',
+        ]);
+
+        $this->artisan('monica:localize', ['--merge' => 'fr_FR', '--from' => $from])
+            ->expectsOutputToContain('Beets, bears, Battlestar Galactica')
+            ->assertFailed();
+
+        $this->assertSame([self::PREFERENCES => 'Préférences'], $this->translations('fr_FR'));
+    }
+
+    #[Test]
+    public function it_refuses_to_print_what_the_source_language_misses(): void
+    {
+        $this->app->useLangPath($this->langPath);
+
+        $this->artisan('monica:localize', ['--missing' => 'en'])
+            ->expectsOutputToContain('en is the source language')
+            ->assertFailed();
+    }
+
     private function outputOfLocalize(): string
     {
         Artisan::call('monica:localize');
@@ -665,6 +735,18 @@ class LocalizeCommandTest extends TestCase
             }
         }
         PHP);
+    }
+
+    /** @param  array<string, string>  $translations */
+    private function writeMergeFile(array $translations): string
+    {
+        File::ensureDirectoryExists($this->scratchPath);
+
+        $path = $this->scratchPath.'/merge.json';
+
+        File::put($path, json_encode($translations, JSON_UNESCAPED_UNICODE));
+
+        return $path;
     }
 
     /** @param  array<string, string>  $translations */

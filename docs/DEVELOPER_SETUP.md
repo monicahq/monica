@@ -164,19 +164,18 @@ steps below are the ones somebody has to do by hand, once per machine.
 You need two more tools for this part: Python 3, which a project hook runs, and Node.js, which starts
 the Playwright server through `npx`.
 
-The project declares four MCP servers:
+The project declares three MCP servers:
 
 | Server | Where it runs | What you have to do |
 | --- | --- | --- |
-| `laravel-boost` | On your machine, from the application | Nothing |
 | `playwright` | On your machine | Nothing |
 | `sonarqube` | At SonarQube Cloud | Sign in, at step 5 |
 | `nightwatch` | At Laravel Nightwatch | Sign in, at step 5 |
 
 The `monica` project at SonarQube Cloud is public, so anybody can read its results. Steps 2 to 5 were
 tested with a member of the `monicahq` organisation only. Laravel Nightwatch is private: signing in to
-it needs a place in the Monica team. If you have neither, the application and the two servers that
-run on your machine work without them.
+it needs a place in the Monica team. If you have neither, the application and the server that
+runs on your machine work without them.
 
 ### 1. Start Claude Code in the folder
 

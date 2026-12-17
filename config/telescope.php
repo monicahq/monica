@@ -123,7 +123,6 @@ return [
         'livewire*',
         'nova-api*',
         'pulse*',
-        '_boost*',
         '.well-known*',
     ],
 

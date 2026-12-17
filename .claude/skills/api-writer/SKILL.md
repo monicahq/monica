@@ -1,78 +1,54 @@
 ---
 name: api-writer
-description: Build a complete API surface for a given model or concept. Use when the user asks to add API methods, expose a resource via API, or mirror a web controller as an API. Activates when user mentions API methods, API controller, API routes, or wants to expose an existing web resource via API.
+description: Build the API surface (resource, controller, routes, tests, docs) for a model or concept, or mirror a web controller as an API. Use when adding API methods, an API controller or API routes.
 ---
 
 # API writer
 
-The API mirrors the web controllers under `Api`, returns Eloquent Resources, and reuses the same Actions. Use the `contacts` API as the reference implementation: `Api/ContactController`, `ContactResource`, its routes in `routes/api.php`, `ContactControllerTest` and `resources/docs/api/06-contacts.php`.
+The API mirrors the web controllers under `Api`, returns Eloquent Resources and reuses the same Actions. Reference implementation: `Api/ContactController`, `ContactResource`, its routes in `routes/api.php`, `ContactControllerTest`, `resources/docs/api/06-contacts.php`.
 
-A user belongs to exactly one account, so there MUST be no tenant prefix in the URLs: every endpoint MUST be scoped through `$request->user()->account`.
+No tenant prefix in URLs: every lookup is scoped through `$request->user()->account`.
 
-## Step 1 — Study the existing web controller
+## 1. Read the web controller
 
-You MUST read the web controller, if it exists (`app/Http/Controllers/App/…`), and extract:
+If `app/Http/Controllers/App/…` has one, note the resource name, the Actions it calls, the validated fields and rules, and the refusals in each Action's `validate()`.
 
-- The **resource name** (singular, e.g. `Contact`)
-- Which **Actions** are used (`CreateXxx`, `UpdateXxx`, `DestroyXxx`)
-- The **validated fields** and their rules
-- The **refusals**. Read the Action's `validate()`: an account carries no role, so it checks that the records belong to the account and that the vault matches
+## 2. Resource
 
-## Step 2 — Create the Eloquent Resource
+`app/Http/Resources/{Resource}Resource.php`, extending `JsonResource`, with `/** @mixin {Model} */`.
 
-You MUST create `app/Http/Resources/{Resource}Resource.php`, using `ContactResource` as the reference.
+- `type`: snake_case name (`contact`, `entity_type`).
+- `id`: the `uuid` when the model has one, otherwise the id cast to string.
+- `attributes`: the relevant fields, timestamps as Unix integers (`->timestamp`, `?->timestamp` when nullable).
+- `links.self`: the `show` route, e.g. `route('api.v1.contacts.show', [$this->vault, $this->resource])`.
 
-- You MUST add a `/** @mixin {Model} */` docblock and extend `JsonResource`.
-- `type` MUST be the snake_case resource name (e.g. `'contact'`, `'entity_type'`).
-- `id` is the model's `uuid` when it has one, cast to string otherwise.
-- `attributes` MUST contain the relevant model fields, and you MUST render timestamps as Unix integers via `->timestamp` (use `?->timestamp` for nullable ones like `updated_at`).
-- `links.self` MUST point to the `show` route (e.g. `route('api.v1.contacts.show', [$this->vault, $this->resource])`).
+## 3. Controller
 
-## Step 3 — Create the API controller
+`app/Http/Controllers/Api/{Resource}Controller.php`, mirroring the `App` location (auth in `Api/Auth`, administration in `Api/Admin`), per the [controllers skill](../controllers/SKILL.md).
 
-You MUST follow the [controllers skill](../controllers/SKILL.md), then create `app/Http/Controllers/Api/{Resource}Controller.php`, mirroring the web controller's location under `Api` instead of `App` (auth lives in `Api/Auth`, administration in `Api/Admin`).
+- Only `index`, `show`, `create`, `update`, `destroy`. Anything else gets its own controller (`ContactVCardController`).
+- No domain logic: call the Actions with named arguments and `user: $request->user()`.
+- Status codes, pagination and lookups: see the API section of the controllers skill.
 
-- You MUST only use these methods: `index`, `show`, `create`, `update`, `destroy`. You MUST extract extra actions to their own controller (e.g. `ContactVCardController` for the vCard endpoint).
-- You MUST NOT put domain logic in the controller. You MUST call the Actions and pass `user: $request->user()` with named arguments.
-- Take route parameters as typed `string` arguments, in URL order: `show(Request $request, string $vault, string $contact)`.
-- Scope every lookup to the account and let it throw with `findOrFail()` (no try/catch, the framework returns 404), as `ContactController` does.
-- You MUST type-hint the return: `AnonymousResourceCollection` from `index`, `JsonResponse` from `show`/`create`/`update`, `Response` from `destroy`.
-- You MUST set the status codes explicitly: `200` for `show`/`update`, `201` for `create` via `->response()->setStatusCode(...)`, and `response()->noContent(204)` for `destroy`.
-- `index` MUST return `{Resource}::collection($paginated)`, ordered, and paginated with `per_page` clamped to `config('monica.api_maximum_items_per_page')`.
+## 4. Routes
 
-## Step 4 — Register routes
+In `routes/api.php`, inside the `auth:sanctum` group. Names `{resource}` for the index and `{resource}.{action}` otherwise (the group adds `api.v1.`): `contacts`, `contacts.show`, `contacts.vcard.show`. A numeric id parameter gets `->where('apiKey', '[1-9][0-9]*')`; a uuid needs none.
 
-- You MUST add the routes to `routes/api.php`, inside the `auth:sanctum` middleware group.
-- You MUST add the controller `use` import in alphabetical order with the other imports.
-- URLs MUST be plural kebab-case (`entity-types`), and route parameters camelCase (`{entityType}`).
-- You MUST name routes `{resource}` for the index and `{resource}.{action}` for the rest, in camelCase (the group adds the `api.v1.` prefix): `contacts`, `contacts.show`, `contacts.vcard.show`.
-- Constrain a numeric id parameter with `->where('apiKey', '[1-9][0-9]*')`. A uuid parameter needs none.
+## 5. Tests
 
-## Step 5 — Write tests
+`tests/Feature/Controllers/Api/{Resource}ControllerTest.php`, like `ContactControllerTest`. Factories take explicit `['key' => $value]` arrays, never `for()`. `Queue::fake()` when an Action runs.
 
-You MUST create `tests/Feature/Controllers/Api/{Resource}ControllerTest.php`, and you MUST follow the conventions of the existing files there (e.g. `ContactControllerTest.php`) and the rules in `.claude/rules/testing.md`: PHPUnit classes, `#[Test]` methods named in snake_case, `use RefreshDatabase;`, and a shared `$jsonStructure` property.
+Cases (another account's record is a 404):
 
-- You MUST authenticate with `Sanctum::actingAs($user)`. `User::factory()` creates a user and the account it belongs to.
-- You MUST make requests with `$this->json('METHOD', '/api/…', $data)`.
-- You MUST fake the queue with `Queue::fake()` in tests that hit an Action (Actions dispatch `LogUserAction`).
-- You MUST set up data with explicit `['key' => $value]` arrays on factories, and you MUST NOT use `for()`.
-- You MUST assert HTTP status and JSON only, reusing `$this->jsonStructure` with `assertJsonStructure()`/`assertJsonPath()`/`assertJsonCount()`.
-- You MUST use `assignUserToAccount(user: $user, account: $account)` from the `TestCase` to put a
-  user in an account a test has already built. It takes no role: an account carries none, and holds
-  exactly one user. The permission cases are therefore cross-account cases.
+1. `it_lists_the_{resources}_of_the_account…`: 200, count, ordering
+2. `it_does_not_list_{resources}_from_another_account`: 200, empty
+3. `it_shows_a_{resource}`: 200, structure
+4. `it_returns_not_found_for_a_{resource}_from_another_account`: 404
+5. `it_creates_a_{resource}`: 201, structure
+6. `it_validates_the_…_when_creating_a_{resource}`: 422, `assertJsonValidationErrors`
+7. `it_updates_a_{resource}`: 200, structure
+8. `it_deletes_a_{resource}`: 204, `assertModelMissing` (or `assertSoftDeleted`)
 
-You MUST cover these cases (a record of another account surfaces as 404):
-1. `it_lists_the_{resources}_of_the_account…` — 200 + count + ordering
-2. `it_does_not_list_{resources}_from_another_account` — 200 + empty list
-3. `it_shows_a_{resource}` — 200 + structure
-4. `it_returns_not_found_for_a_{resource}_from_another_account` — 404
-5. `it_creates_a_{resource}` — 201 + structure
-6. `it_validates_the_…_when_creating_a_{resource}` — 422 + `assertJsonValidationErrors`
-7. `it_updates_a_{resource}` — 200 + structure
-8. `it_deletes_a_{resource}` — 204 + `assertModelMissing` (or `assertSoftDeleted` for soft-deleting models)
+## 6. Docs
 
-## Step 6 — Document the endpoints
-
-You MUST load and follow the **`api-docs-writer`** skill: add the endpoints to a definition file in `resources/docs/api`, which feeds the API reference at `/docs/api`.
-
-This step is not optional. `Tests\Unit\ViewModels\Docs\ApiDocsViewModelTest` asserts that every route in `routes/api.php` is documented, so the suite fails until the new endpoints have documentation.
+Follow the `api-docs-writer` skill. `ApiDocsViewModelTest` fails until every route in `routes/api.php` is documented.
