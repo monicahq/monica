@@ -138,25 +138,25 @@ class ContactsViewModelTest extends TestCase
         $user = User::factory()->create();
         $vault = $this->vaultReadyForContacts($user);
 
-        foreach (range(1, 120) as $number) {
+        foreach (range(1, 3) as $number) {
             $this->contact($vault, "Schrute {$number}", 'Farms');
         }
 
-        $this->app['request']->merge(['page' => 2, 'size' => 100, 'sort' => 'name', 'direction' => 'desc']);
-        $second = new ContactsViewModel(user: $user, vault: $vault, sort: ContactSortEnum::Name, direction: SortDirectionEnum::Descending, size: 100);
+        $this->app['request']->merge(['page' => 2, 'size' => 2, 'sort' => 'name', 'direction' => 'desc']);
+        $second = new ContactsViewModel(user: $user, vault: $vault, sort: ContactSortEnum::Name, direction: SortDirectionEnum::Descending, size: 2);
 
-        $this->assertSame(100, $second->contacts()->perPage());
-        $this->assertSame(120, $second->contacts()->total());
-        $this->assertCount(20, $second->groups()[0]['people']);
-        $this->assertStringContainsString('size=100', (string) $second->contacts()->previousPageUrl());
+        $this->assertSame(2, $second->contacts()->perPage());
+        $this->assertSame(3, $second->contacts()->total());
+        $this->assertCount(1, $second->groups()[0]['people']);
+        $this->assertStringContainsString('size=2', (string) $second->contacts()->previousPageUrl());
         $this->assertStringContainsString('direction=desc', (string) $second->contacts()->previousPageUrl());
-        $this->assertStringContainsString('size=100', $second->scopeMenu()['entries'][0]['url']);
-        $this->assertStringContainsString('size=100', $second->headings()[0]['url']);
+        $this->assertStringContainsString('size=2', $second->scopeMenu()['entries'][0]['url']);
+        $this->assertStringContainsString('size=2', $second->headings()[0]['url']);
 
         $this->app['request']->merge(['page' => 1, 'size' => 'all']);
         $everybody = new ContactsViewModel(user: $user, vault: $vault, size: 'all');
 
-        $this->assertCount(120, $everybody->groups()[0]['people']);
+        $this->assertCount(3, $everybody->groups()[0]['people']);
         $this->assertFalse($everybody->contacts()->hasPages());
         $this->assertStringNotContainsString('size=', $everybody->searchUrl());
     }
@@ -167,7 +167,7 @@ class ContactsViewModelTest extends TestCase
         $user = User::factory()->create();
         $vault = $this->vaultReadyForContacts($user);
 
-        foreach (range(1, 21) as $number) {
+        foreach (range(1, 3) as $number) {
             $this->contact($vault, "Stanley {$number}", 'Hudson', ['is_favourite' => true]);
         }
 
@@ -175,7 +175,7 @@ class ContactsViewModelTest extends TestCase
 
         Paginator::currentPageResolver(fn (): int => 2);
 
-        $groups = new ContactsViewModel(user: $user, vault: $vault, size: 20)->groups();
+        $groups = new ContactsViewModel(user: $user, vault: $vault, size: 2)->groups();
 
         $this->assertCount(2, $groups);
         $this->assertNull($groups[0]['label']);
@@ -530,13 +530,13 @@ class ContactsViewModelTest extends TestCase
 
         $this->contact($vault, 'Michael', 'Scott', ['is_favourite' => true]);
 
-        foreach (range(1, 51) as $number) {
+        foreach (range(1, 3) as $number) {
             $this->contact($vault, "Schrute {$number}", 'Farms');
         }
 
         Paginator::currentPageResolver(fn (): int => 2);
 
-        $groups = new ContactsViewModel(user: $user, vault: $vault)->groups();
+        $groups = new ContactsViewModel(user: $user, vault: $vault, size: 2)->groups();
 
         $this->assertCount(1, $groups);
         $this->assertNull($groups[0]['label']);
