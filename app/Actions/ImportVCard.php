@@ -79,7 +79,7 @@ class ImportVCard
                 $this->writeTheCategories($reader, $contact);
             });
 
-            $contact->touch();
+            $contact->updateTimestamps();
             $this->writeThePhoto($reader, $contact);
             $this->keepTheCard($contact, $reader, $deletedLines);
 

@@ -132,7 +132,7 @@ class ImportVCardTest extends TestCase
             $updates = 0;
 
             DB::listen(function (QueryExecuted $query) use (&$updates): void {
-                if (str_starts_with($query->sql, 'update "contacts"')) {
+                if (str_starts_with(str_replace(['"', '`'], '', $query->sql), 'update contacts')) {
                     $updates++;
                 }
             });
@@ -145,6 +145,7 @@ class ImportVCardTest extends TestCase
         $withOneValue = $updatesFor("EMAIL:dwight@dundermifflin.test\n");
         $withTwoValues = $updatesFor("EMAIL:mose@dundermifflin.test\nTEL:+15705551212\n");
 
+        $this->assertGreaterThan(0, $withOneValue);
         $this->assertSame($withOneValue, $withTwoValues);
     }
 
