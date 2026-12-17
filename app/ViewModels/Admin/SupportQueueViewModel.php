@@ -103,7 +103,7 @@ class SupportQueueViewModel
     public function requests(): LengthAwarePaginator
     {
         return once(fn (): LengthAwarePaginator => PageSize::paginate(
-            $this->queue->query()->with(['user', 'account', 'messages']),
+            $this->queue->query()->with(['user', 'account.orders', 'account.subscriptions', 'messages']),
             $this->size,
         )->withQueryString());
     }
