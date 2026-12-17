@@ -229,11 +229,12 @@ class LocalizeCommand extends Command
         }
     }
 
-    /** @return list<string> */
-    private function typographyRulesBrokenBy(string $translation, string $locale): array
+    /**
+     * @param  array<string, mixed>  $rules
+     * @return list<string>
+     */
+    private function typographyRulesBrokenBy(string $translation, array $rules): array
     {
-        $rules = config("localization.locales.{$locale}.typography", []);
-
         if ($rules === []) {
             return [];
         }
@@ -358,6 +359,7 @@ class LocalizeCommand extends Command
     {
         $existing = $this->existingTranslations($locale);
         $isSource = $locale === $this->sourceLocale();
+        $typographyRules = config("localization.locales.{$locale}.typography", []);
 
         $translations = [];
         $missing = 0;
@@ -402,7 +404,7 @@ class LocalizeCommand extends Command
                 $uncounted[] = $key;
             }
 
-            foreach ($this->typographyRulesBrokenBy($translation, $locale) as $rule) {
+            foreach ($this->typographyRulesBrokenBy($translation, $typographyRules) as $rule) {
                 $missing++;
                 $typography[$rule][] = $key;
             }
