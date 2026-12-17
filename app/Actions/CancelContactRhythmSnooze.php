@@ -45,7 +45,7 @@ class CancelContactRhythmSnooze
 
         $this->user->authorize('keepInTouch', $this->contact);
 
-        $this->rhythm = $this->contact->rhythm()->firstOr(fn () => throw new ModelNotFoundException('Keep in touch is off for this contact.'));
+        $this->rhythm = $this->contact->rhythm()->firstOr(fn (): never => throw new ModelNotFoundException('Keep in touch is off for this contact.'));
     }
 
     private function cancel(): void

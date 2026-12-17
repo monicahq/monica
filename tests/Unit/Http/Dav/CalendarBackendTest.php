@@ -99,8 +99,8 @@ class CalendarBackendTest extends TestCase
         return [
             'make a calendar' => [fn (CalendarBackend $backend, User $user, string $calendarId) => $backend->createCalendar("principals/{$user->email}", 'invented', [])],
             'delete a calendar' => [fn (CalendarBackend $backend, User $user, string $calendarId) => $backend->deleteCalendar($calendarId)],
-            'write an entry' => [fn (CalendarBackend $backend, User $user, string $calendarId) => $backend->createCalendarObject($calendarId, 'invented.ics', 'BEGIN:VCALENDAR')],
-            'change an entry' => [fn (CalendarBackend $backend, User $user, string $calendarId) => $backend->updateCalendarObject($calendarId, 'invented.ics', 'BEGIN:VCALENDAR')],
+            'write an entry' => [fn (CalendarBackend $backend, User $user, string $calendarId): ?string => $backend->createCalendarObject($calendarId, 'invented.ics', 'BEGIN:VCALENDAR')],
+            'change an entry' => [fn (CalendarBackend $backend, User $user, string $calendarId): ?string => $backend->updateCalendarObject($calendarId, 'invented.ics', 'BEGIN:VCALENDAR')],
             'remove an entry' => [fn (CalendarBackend $backend, User $user, string $calendarId) => $backend->deleteCalendarObject($calendarId, 'invented.ics')],
         ];
     }
