@@ -1,12 +1,10 @@
 # Flags
 
-A flag keeps a capability that is still being built out of sight, account by account, until it is
-released to everybody. Laravel Pennant stores the answers. `specs/068-laravel-pennant-feature-flags` has the reasoning.
+A flag hides a capability still being built, account by account, until its release. Laravel Pennant stores the answers (`specs/068-laravel-pennant-feature-flags`).
 
-## One class per flag, in `app/Features`
+## Declaring
 
-Name it with `#[Name('kebab-case')]`, so the stored name survives a rename of the class. Its resolver
-takes the account and reads the answer stored for every account:
+One class per flag in `app/Features`, named with `#[Name('kebab-case')]` so the stored name survives a rename. `AppServiceProvider::configureFlags()` discovers the folder. The resolver takes the account and reads the answer stored for everybody:
 
 ```php
 #[Name('shared-albums')]
@@ -19,72 +17,28 @@ class SharedAlbums
 }
 ```
 
-`AppServiceProvider::configureFlags()` discovers the folder, so the admin screen and
-`monica:list-flags` name a flag before anybody has been asked about it.
+A resolver never reads the plan, a subscription or `config('monica.self_hosted')`: a flag says when a capability is ready, never who deserves it.
 
-## Ask through the account, never through the default scope
+## Asking
 
-```php
-$account->features()->active('shared-albums');
-```
+- Through the account, never the default scope (`Feature::active()` asks nobody in a job, a command or CardDAV): `$account->features()->active('shared-albums')`.
+- A route group: the `flag:shared-albums` middleware, which answers not found. A public page shows what every account sees.
+- A view model or component: `FlagState::isOn('shared-albums', $account)`.
 
-`Feature::active()` alone asks about whoever is signed in, and in a job, a command or a CardDAV
-request that is nobody. Naming the account gives every surface the same answer, for the same reason
-`User::authorize()` wraps `Gate::forUser()`.
+## When it is off
 
-A route group behind a flag takes the `flag:shared-albums` middleware. It answers not found, because
-a capability that is off does not exist for that person. On a page that needs no sign in, a visitor
-sees what every account sees. A view model or a component that has to know asks
-`FlagState::isOn('shared-albums', $account)`, which gives the same two answers.
+The control is absent, not disabled. An account holding data under the withdrawn capability (a phone number for text messages, a connected assistant, an uploaded file) is told once, where the capability lived, that its data is kept. Nobody else is told anything.
 
-## Never read the plan or the deployment
+## Release
 
-A flag decides when a capability is ready, never who deserves it. Paying unlocks no feature, and
-hosted and self hosted run the same product. A resolver that reads a subscription, `config('monica.self_hosted')`
-or anything else about the account is a per plan entitlement, which the constitution forbids.
+The pull request releasing a capability to everybody deletes the class and every check of it, and its deployment notes run `php artisan pennant:purge --except-registered`.
 
-## A flag dies with its release
+The one exception is a permanent switch, `mcp-server`: it ships on and never dies. Its resolver takes `?Account` and returns `true` for `null`. A new permanent switch is the requester's decision, never a default.
 
-The pull request that releases a capability to everybody deletes the class, removes every check of
-it, and runs `php artisan pennant:purge --except-registered` in its deployment notes. A flag left in
-place forever is a second version of the product that nobody tests.
+## Tests
 
-## One exception: a permanent switch
-
-`mcp-server` ships on and never dies. It is the administrator's way to withdraw the MCP server from
-one account or from everybody, not a capability waiting for its release. Its resolver accepts the
-null scope and answers `true` there, which is what makes it ship on:
-
-```php
-public function resolve(?Account $account): bool
-{
-    if ($account === null) {
-        return true;
-    }
-
-    return Feature::for(null)->active(self::class);
-}
-```
-
-A new permanent switch is a decision for the person asking for it, never a default. Every other flag
-dies with its release.
-
-## Absent, and said once
-
-A control behind a flag that is off is absent, not disabled. An account that holds data under the
-withdrawn capability (a phone number for text messages, a connected assistant, an uploaded file) is
-told so in one sentence where the capability lived, and that its data is kept. Nobody else is told
-anything.
-
-## In the tests
-
-`tests/TestCase.php` defines the flags that ship off as on, so the suite exercises the product as it
-will be once released. A test of a gate switches its flag off for its account and calls
-`Feature::flushCache()`. A test of what ships calls `Feature::discover()` first, to undo the
-definitions. A new flag that ships off is added to that list in the same change.
+`tests/TestCase.php` turns on the flags that ship off; a new one is added there in the same change. A test of a gate switches its flag off for its account and calls `Feature::flushCache()`. A test of what ships calls `Feature::discover()` first.
 
 ## Switching
 
-`monica:switch-flag {flag} {on|off} --email=...|--every-account`, or the Flags screen of the admin
-space. Both go through the same four actions and both are written in the administrator log. The
-latest switch wins: switching for every account replaces what was chosen for one.
+`monica:switch-flag {flag} {on|off} --email=...|--every-account`, or the admin Flags screen, both through the same four actions and both written in the administrator log. The latest switch wins: switching for every account replaces what was chosen for one.

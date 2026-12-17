@@ -1,157 +1,45 @@
+---
+paths:
+  - "lang/**"
+  - "config/localization*.php"
+---
+
 # Translations
 
-How each language punctuates and addresses its reader. One section per configured locale.
+How each language punctuates and addresses its reader. The strings and the `monica:localize` workflow are in the [translations skill](../skills/translations/SKILL.md).
 
-The strings themselves and the `monica:localize` workflow are in the
-[translations skill](../skills/translations/SKILL.md). This file is only about how a translated value
-is written once you are writing it.
+## How the rules are enforced
 
-A rule here is enforced. Every locale declares its rules in its own entry of `config/localization.php`,
-under `typography`, and `php artisan monica:localize --check` refuses a value that breaks one. A
-locale with nothing declared is not checked, and adding rules for one is a matter of writing this
-section and that array, and nothing else.
-
-A locale names the characters it uses, never the ones it refuses. Declaring `apostrophe` makes every
-other apostrophe wrong for that language, and declaring `quotes` makes every other quotation mark
-wrong for it. There is no list of forbidden characters to keep in step, and no way to forbid what you
-require: German closes with `“`, which is exactly why it cannot also be told to refuse it.
-
-A span between backticks is code, and code is written the same way in every language. The check skips
-it, the same way it skips a `:placeholder`. This is what lets a sentence carry a JSON sample, whose
-straight quotes and unspaced colons no language may repunctuate without breaking it.
-
-Every rule is written so that a single value either satisfies it or does not, without reference to
-any other string. That is what lets the check name the value and the rule rather than report a count.
+- Each locale declares its rules under `typography` in its `config/localization.php` entry; `php artisan monica:localize --check` refuses a value breaking one. A locale declaring nothing is not checked.
+- A locale names the characters it uses, never the ones it refuses: declaring `apostrophe` or `quotes` makes every other one wrong for it. (German closes with `“`, so it could not also refuse it.)
+- Text between backticks is code and `:placeholders` are skipped, so a JSON sample keeps its straight quotes and colons.
+- Each rule judges one value on its own, so the check names the value and the rule.
 
 ## French (`fr_FR`)
 
-### The apostrophe
+- **Apostrophe**: always `’` (U+2019), never `'`: `l’image, aujourd’hui, qu’il`.
+- **Space before a double mark**, non-breaking so the mark never wraps alone (Imprimerie nationale): U+00A0 before `:`, U+202F before `;`, `!`, `?`. Write them in `config/localization.php` as `"\u{00A0}"` and `"\u{202F}"`; `lang/fr_FR.json` stores the characters themselves (unescaped Unicode). A placeholder colon takes no space: `Supprimer :name ?` has a space before `?` only.
+- **Quotation**: `«` and `»` with U+202F inside each, never `"` or `“ ”`: `Supprimer « :name » ?`.
+- **Address**: always *vous*, never *tu*. The check refuses `tu`, `toi` and `tes`, not `ton` and `ta`, which are also ordinary words (`un ton`); it keeps no exception list.
+- Not covered here: number and date formats (per user settings), which wording a number takes (counted phrases in [code-style.md](code-style.md)), word choice and tone (the translations skill), content users wrote (never touched).
 
-French always uses the typographic apostrophe `’`, U+2019. The straight apostrophe `'`, U+0027, is
-never correct in French copy.
+## Other locales
 
-```text
-l’image, aujourd’hui, qu’il
-```
-
-### The space before a double punctuation mark
-
-French writes a space before `:`, `;`, `!` and `?`. That space is typographic rather than a word
-break, so it must be one that cannot be broken across a line. Otherwise the mark is pushed onto the
-next line on its own, which is what a reader sees as a mistake.
-
-Which space depends on the mark, following the Imprimerie nationale:
-
-| Mark | Space before it |
-| --- | --- |
-| `:` | U+00A0, the full non-breaking space |
-| `;` | U+202F, the narrow non-breaking space |
-| `!` | U+202F |
-| `?` | U+202F |
-
-Both are invisible in an editor and neither can be told from an ordinary space by looking, which is
-why they are named here by code point and written in `config/localization.php` as `"\u{00A0}"` and
-`"\u{202F}"` rather than pasted. In `lang/fr_FR.json` they are stored as the characters themselves,
-because the file is written with unescaped Unicode so that accented letters stay readable.
-
-A colon that opens a placeholder is not punctuation and takes no space. `:name`, `:count` and `:app`
-are left exactly as they are, and `Supprimer :name ?` needs a space before the `?` and none before
-the `:`.
-
-### Quotation
-
-French quotes with the guillemets `«` and `»`, with a narrow non-breaking space U+202F inside each of
-them. Straight double quotes `"` and curly double quotes `“` `”` are never correct in French copy.
-
-```text
-Supprimer « :name » ?
-```
-
-The spaces shown inside the guillemets above are U+202F.
-
-### Addressing the reader
-
-French addresses the reader as *vous*, everywhere, and never as *tu*.
-
-The check refuses `tu`, `toi` and `tes`. It deliberately says nothing about `ton` and `ta`, which are
-also ordinary French words, `un ton` being a shade. A rule that refused those would sooner or later
-block a correct string, and there is no way to accept one: the check keeps no list of exceptions.
-Writing *vous* is the rule; the check catches only the part of it that can be caught without ever
-being wrong.
-
-### What these rules do not cover
-
-- **How a number or a date is written.** That is a per-user setting resolved elsewhere, through
-  `date_format` and `number_format`. Nothing here touches it.
-- **Which wording a phrase takes at which number.** That is the counted-phrase rule, and it lives in
-  [code-style.md](code-style.md) with the rest of `trans_choice()`.
-- **Word choice, sentence length and tone.** The translations skill asks for the plain, calm register
-  of the English source, and that is where it stays.
-- **Content a user wrote.** It carries the language its author wrote it in and is never touched.
-
-## English (`en`)
-
-The typographic apostrophe `’`, and `“…”` for quotation.
-
-English is the source language: its strings are the keys, written in the code rather than translated.
-The check skips the source locale entirely, so these rules describe what the English strings already do
-and enforce nothing today. Making them bite would mean failing the build over an apostrophe typed in a
-`__()` call, which is a decision about how the code is written rather than about how it is translated.
-
-## German (`de_DE`)
-
-The typographic apostrophe `’`, rare in German but real (`geht’s`, `Hans’ Buch`).
-
-Quotation is `„…“`, opening low and closing high. No other language here does that, so a German value
-holding `“…”` is quoting the English way.
-
-## Spanish (`es_ES`)
-
-Quotation is `«…»`, the comillas latinas the RAE prefers. Spanish has no apostrophe rule because
-Spanish has no apostrophes.
-
-Spanish also opens a question with `¿` and an exclamation with `¡`, which the check cannot express: it
-knows how to refuse a character and how to require a space before one, but not how to require that a
-sentence contains something. The shipped file gets this right in all 34 of its questions, unenforced.
-
-## Portuguese, Portugal (`pt_PT`)
-
-Quotation is `«…»`, the aspas angulares.
-
-## Portuguese, Brazil (`pt_BR`)
-
-Quotation is `“…”`. This is the one place the two Portuguese locales deliberately differ, and it is
-why they are two locales rather than one.
-
-## Dutch (`nl_NL`)
-
-The typographic apostrophe `’`, which Dutch leans on heavily: plurals of vowel-final nouns (`auto’s`,
-`pagina’s`), genitives (`Anna’s`), elisions (`’s ochtends`).
-
-Quotation is `“…”`.
-
-## Italian (`it_IT`)
-
-The typographic apostrophe `’`. Italian elides constantly (`l’amico`, `un’altra`, `dell’anno`), so
-this is the rule that touches the most Italian strings by far.
-
-Quotation is `«…»`, the virgolette caporali.
-
-## Turkish (`tr_TR`)
-
-The typographic apostrophe `’`, which Turkish uses grammatically rather than decoratively: it
-separates a suffix from the proper noun it attaches to (`Monica’dan`, `5 MB’a`).
-
-Quotation is `“…”`.
+| Locale | Apostrophe | Quotation | Note |
+| --- | --- | --- | --- |
+| `en` | `’` | `“…”` | Source language: its strings are the keys, written in code. Not checked, since failing the build over an apostrophe in a `__()` call is a code decision. |
+| `de_DE` | `’` (`geht’s`, `Hans’ Buch`) | `„…“` | Only language opening low and closing high; `“…”` there quotes the English way. |
+| `es_ES` | none | `«…»` (RAE) | Opens questions with `¿` and exclamations with `¡`; the check cannot require it, but all 34 shipped questions comply. |
+| `pt_PT` | none | `«…»` | |
+| `pt_BR` | none | `“…”` | The one deliberate difference from `pt_PT`, and why they are two locales. |
+| `nl_NL` | `’` (`auto’s`, `Anna’s`, `’s ochtends`) | `“…”` | |
+| `it_IT` | `’` (`l’amico`, `un’altra`) | `«…»` | |
+| `tr_TR` | `’` (`Monica’dan`, `5 MB’a`), grammatical | `“…”` | |
 
 ## The glossary
 
-A product noun is translated once per language and then never again. The same English word must reach
-the reader as the same word on every screen, which is what ASD-STE100 calls one word for one meaning,
-and what a reader notices immediately when it is broken. Twenty-eight nouns carry the product.
+A product noun is translated once per language and never differently on another screen (ASD-STE100: one word for one meaning). Add a column for a language, never a row for a word that is not a product noun. A blank cell: the first person translating that language decides.
 
-Fill a column when you translate a language. A blank cell is a language nobody has fixed the words
-for yet, and the first person to translate it decides.
 
 | English | Strings | ar_SA | ru_RU | ta_IN | bn_BD | si_LK | uz_UZ | hi_IN | fil_PH | ga_IE | vi_VN | th_TH | el_GR | ca_ES | lt_LT | fi_FI | is_IS | hu_HU | nb_NO | da_DK | sv_SE | ko_KR | pl_PL | zh_CN | ja_JP | fr_FR | de_DE | es_ES | it_IT | nl_NL | pt_PT | pt_BR | tr_TR |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -184,14 +72,10 @@ for yet, and the first person to translate it decides.
 | valuation | 28 | تقييم | оценка стоимости | மதிப்பீடு | মূল্যায়ন | තක්සේරුව | baholash | मूल्यांकन | pagtatasa | luacháil | định giá | การประเมินมูลค่า | εκτίμηση | valoració | vertinimas | arviointi | verðmat | értékbecslés | verdivurdering | vurdering | värdering | 평가 | wycena | 估值 | 評価額 | estimation | Bewertung | valoración | valutazione | waardering | avaliação | avaliação | değerleme |
 | connection | 16 | اتصال | подключение | இணைப்பு | সংযোগ | සම්බන්ධ කිරීම | ulanish | कनेक्शन | koneksyon | nasc | kết nối | การเชื่อมต่อ | σύνδεση | connexió | jungtis | yhteys | tenging | kapcsolat | tilkobling | forbindelse | anslutning | 연결 | połączenie | 连接 | 接続 | connexion | Verbindung | conexión | collegamento | verbinding | ligação | conexão | bağlantı |
 
-Add a column for a language rather than a row for a word. A word that is not a product noun does not
-belong here: this table exists to stop one concept acquiring two names, not to hold a dictionary.
-
 ## Which languages a native speaker has read
 
-A locale ships whether or not somebody who reads it has checked it, because holding a translation
-back helps nobody who would rather read it than read English. What must not happen is losing track of
-which is which. This table is that record, and it is the only place the answer lives.
+A locale ships before a native speaker reads it; this table, and only this table, records which have been read.
+
 
 | Locale | Read by a native speaker | Notes |
 | --- | --- | --- |
@@ -229,16 +113,12 @@ which is which. This table is that record, and it is the only place the answer l
 | ar_SA | No | Six wordings for every number: zero, one, two, three to ten, eleven to ninety-nine, and a hundred or more. One and two are pinned with `{1}` and `{2}`, which Arabic picks for those numbers only, so the singular and the dual read naturally. Logs use the impersonal passive (`أُنشئ القالب`), so no actor’s gender is assumed. Written right to left: the locale declares `direction`, which sets `dir` on every page. Declares no typography |
 | ru_RU | No | Three wordings for every number, and no wording pinned with `{1}`: Russian picks the singular wording at 21, 31 and 101, so a pinned one would be shown there. Logs use the impersonal passive (`Создан шаблон`), since a past tense verb carries the actor’s gender. Declares no typography |
 
-Add a row when a locale is registered. Change a No to a Yes only when somebody who reads the language
-has read the file, and say in the notes what they covered.
+Add a row when a locale is registered. Change No to Yes only once somebody who reads the language has read the file, saying in the notes what they covered.
 
-## Writing rules for a language that has none
+## Adding rules to a language
 
-1. Write its section above, saying what the rule is and why, in the shape the French section uses.
-2. Declare it in that locale's entry of `config/localization.php`, under `typography`. The keys are
-   `apostrophe`, `quotes`, `space_before` and `forbidden_words`, all optional, and a rule you do not
-   declare is not checked. Name what the language uses; what it refuses follows from that.
-3. Correct whatever the check then reports, because a rule the shipped file breaks is a rule nobody
-   is following.
+1. Write its section above, with the rule and why.
+2. Declare it under `typography` in its `config/localization.php` entry: `apostrophe`, `quotes`, `space_before`, `forbidden_words`, all optional. Name what the language uses.
+3. Fix whatever the check then reports.
 
-Nothing in the command needs changing. It knows no language, only what a locale declares.
+The command needs no change: it knows only what a locale declares.

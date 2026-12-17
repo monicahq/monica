@@ -1,72 +1,35 @@
 ---
 name: sentry-issues
-description: How to investigate and fix an issue that Sentry reported, from reading it to the pull request that fixes it. Use when the user names a Sentry issue, gives a Sentry issue ID or pastes a sentry.io link, or asks to fix an error that Sentry detected.
+description: Investigate and fix an issue Sentry reported, up to the pull request. Use when the user names a Sentry issue, gives its ID or a sentry.io link, or asks to fix an error Sentry detected.
 ---
 
 # Sentry issues
 
-Sentry reports the errors that happen in production. The Sentry MCP server reads and updates its
-issues. This skill takes one issue, identified by its ID or its URL, to a pull request that fixes it.
+One issue, by ID or URL, to the pull request that fixes it. Scope: that issue only, simplest correct fix.
 
-Keep the scope to the reported issue. Prefer the simplest fix that is correct and that somebody else
-can maintain.
+## 1. Investigate
 
-## 1. Investigate the issue
+- `get_sentry_resource` with the URL or ID, then before touching code: `get_event_stacktrace`, `get_issue_breadcrumbs`, `get_issue_tag_values` (users, environments, releases), the latest events.
+- Find the root cause. Catching the exception or null-checking a value that should never be null is not a fix.
+- Not a real bug (a bot probing a URL, a validation failure reported as an error, an old release already fixed in `main`): explain to the user and stop, no branch.
+- Production data from the issue (email, name, request body, IP) never goes into a test, commit, pull request or Sentry note.
 
-- Open it with `get_sentry_resource`, passing the URL or the issue ID the user gave.
-- Read everything it carries before you change any code: the stack trace (`get_event_stacktrace`),
-  the breadcrumbs (`get_issue_breadcrumbs`), how many users it affects and in which environments and
-  releases (`get_issue_tag_values`), and the context of the latest events.
-- Find the root cause in the codebase. A fix that silences the symptom (catching the exception,
-  adding a null check where the value should never be null) is not a fix.
-- Confirm that it is a real bug, not a false positive or expected behaviour: a bot probing a URL, a
-  validation failure reported as an error, an error from an old release already fixed in `main`.
-- If it is not a real bug, explain why to the user and stop. Do not open a branch.
-- Production data in the issue (an email, a name, a request body, an IP address) stays in the
-  conversation. Never copy it into a test, a commit, a pull request or a Sentry note. Use data from
-  The Office instead, as `.claude/rules/testing.md` says.
+## 2. Fix
 
-## 2. Prepare the branch
+- Branch from an up to date `main`.
+- Write the regression test first and see it fail for the reason Sentry reported, then fix and see it pass.
+- No refactoring or unrelated change. Check account and vault isolation still holds.
+- Run the `definition-of-done` skill and read your diff.
 
-- Bring the local `main` up to date with `origin/main`.
-- Create a new branch from `main`, named as `CLAUDE.md` says: `YYYY-MM-DD-{name}`.
+## 3. Pull request
 
-## 3. Implement the fix
+Per the `pull-requests` skill, against `main`. The description gives the root cause, what the fix changes, the tests and checks run, and `Fixes [SENTRY-ISSUE-ID](SENTRY_ISSUE_URL)`.
 
-- Implement the simplest change that removes the root cause.
-- No refactoring, no new abstraction, no change unrelated to the issue.
-- Follow the project rules in `CLAUDE.md`, `.claude/rules/` and the skill of the layer you change
-  (actions, controllers, view models, and so on).
-- Check that the fix opens no security hole and breaks nothing else, especially the account and
-  vault isolation.
+Then you may add a Sentry note with `add_issue_note`, naming only the pull request: `Fixed by https://github.com/monicahq/monica/pull/555`.
 
-## 4. Test
+## Never
 
-- Write a regression test that reproduces the original failure first. Run it, and see it fail for
-  the reason Sentry reported. Then write the fix and see it pass.
-- Put the test in the layer that owns the rule, as `.claude/rules/testing.md` says.
-- Run the `definition-of-done` skill: the affected tests, PHPStan, Pint, and whatever else it asks.
-- Read your own diff before you commit.
-
-## 5. Open the pull request
-
-- Commit and push following the `pull-requests` skill, then open the pull request against `main`.
-- The description states:
-  - the root cause, in a few sentences;
-  - what the fix changes;
-  - the tests added and the checks that were run;
-  - the Sentry issue, in exactly this form: `Fixes [SENTRY-ISSUE-ID](SENTRY_ISSUE_URL)`.
-
-Once the pull request is open, you may add a note to the Sentry issue with `add_issue_note` that
-names the pull request and nothing else: `Fixed by https://github.com/monicahq/monica/pull/555`.
-Never mention Claude Code in it.
-
-## What not to do
-
-- Never merge the pull request yourself.
-- Never mark the Sentry issue as resolved before the pull request is merged. Check with
-  `gh pr view <number> --json state,mergedAt` first, and resolve it with `update_issue` only when
-  the answer says it was merged.
-- Never mark an issue ignored unless the user asks.
-- Never widen the change beyond the reported issue. A second problem found on the way is reported
-  to the user under **Found**, not fixed in the same pull request.
+- Merge the pull request.
+- Resolve the Sentry issue (`update_issue`) before `gh pr view <number> --json state,mergedAt` says it was merged.
+- Mark it ignored unless the user asks.
+- Fix a second problem in the same pull request: report it under **Found**.
