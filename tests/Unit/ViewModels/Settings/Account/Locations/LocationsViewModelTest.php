@@ -10,9 +10,11 @@ declare(strict_types=1);
 namespace Tests\Unit\ViewModels\Settings\Account\Locations;
 
 use App\Models\Location;
+use App\Models\PossessionLocationStay;
 use App\Models\User;
 use App\ViewModels\Settings\Account\Locations\LocationsViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -107,5 +109,26 @@ class LocationsViewModelTest extends TestCase
         $user = User::factory()->create();
 
         $this->assertTrue(new LocationsViewModel(user: $user)->isEmpty());
+    }
+
+    #[Test]
+    public function it_counts_the_possession_stays_of_every_location_in_one_query(): void
+    {
+        $user = User::factory()->create();
+        $locations = Location::factory()->count(25)->create(['account_id' => $user->account_id]);
+        PossessionLocationStay::factory()->create([
+            'account_id' => $user->account_id,
+            'location_id' => $locations->first()->id,
+        ]);
+
+        DB::enableQueryLog();
+        $tree = new LocationsViewModel(user: $user)->tree();
+        $stayQueries = collect(DB::getQueryLog())
+            ->filter(fn (array $query): bool => str_contains($query['query'], 'possession_location_stays'));
+        DB::disableQueryLog();
+
+        $this->assertCount(1, $stayQueries);
+        $this->assertCount(25, $tree);
+        $this->assertSame(1, collect($tree)->where('mayBeDeleted', false)->count());
     }
 }

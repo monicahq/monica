@@ -12,6 +12,7 @@ namespace App\ViewModels\Settings\Account\Locations;
 use App\Helpers\LocationTree;
 use App\Models\Location;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 
 class LocationsViewModel
 {
@@ -63,6 +64,8 @@ class LocationsViewModel
      */
     public function tree(): array
     {
+        $this->loadStayCounts();
+
         return $this->rowsInside(parent: null, level: 1);
     }
 
@@ -173,6 +176,23 @@ class LocationsViewModel
         }
 
         return $help;
+    }
+
+    /**
+     * Count the possession stays of every location in one query, so that asking whether each
+     * location may be deleted does not run one count query per location.
+     */
+    private function loadStayCounts(): void
+    {
+        once(function (): void {
+            $locations = $this->locationTree()->ordered();
+
+            if ($locations->isEmpty()) {
+                return;
+            }
+
+            (new EloquentCollection($locations->all()))->loadCount('stays');
+        });
     }
 
     /** @return list<array<string, mixed>> */
