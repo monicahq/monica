@@ -1,49 +1,38 @@
 ---
 name: translations
-description: Keep the lang/*.json files in step with the code using the monica:localize command. Use when UI copy changes, new strings are added, or locale files are out of sync. Trigger whenever translation keys, lang files, i18n, or __() / @lang() strings are mentioned. Every translation MUST be written by subagents launched with model sonnet.
+description: Keep lang/*.json in step with the code through monica:localize, and translate with Sonnet subagents only. Use when copy changes, strings are added, or translation keys, lang files, i18n or __() strings are mentioned.
 ---
 
 # Translations
 
-**You MUST always use subagents running on Sonnet (`model: "sonnet"`) to translate.** Never write a translated value yourself, not even one string. See [Who writes the translation](#who-writes-the-translation).
+**Every translated value is written by subagents launched with `model: "sonnet"`**, whatever the session's model and however few strings, in `lang/*.json`, documentation or anywhere else. The session never writes one. Several subagents, one per group of locales.
 
-The strings themselves are the keys, in one JSON file per locale under `lang/`. A key missing from a locale falls back to the key, which is the English sentence, so a missing translation reads as English rather than as a blank.
+Keys are the English strings, one JSON file per locale in `lang/`. A missing key renders the English.
 
-`php artisan monica:localize` is what keeps those files in step with the code. You MUST NOT add, remove or reorder a key by hand.
+## monica:localize
 
-## What the command does
+Never add, remove or reorder a key by hand, and never open a `lang/*.json` file: each holds every string, several hundred thousand tokens.
 
-- Reads every `__()`, `trans()`, `trans_choice()` and `@lang()` in `app/` and `resources/views/`, with comments taken out first.
-- Reads every case of every enum in `app/Enums` implementing `App\Contracts\Translatable`, since those strings are wrapped only where they are read.
-- Writes `lang/en.json` with every string found, each its own value.
-- Leaves every other locale holding only what has been translated, dropping any key the code no longer asks for and reporting what it dropped.
-- `--check` writes nothing and fails when a string is missing or stale. A test runs it against the shipped files, so the suite fails when this has not been run.
+- Collects `__()`, `trans()`, `trans_choice()`, `@lang()` in `app/` and `resources/views/`, plus every case of enums implementing `App\Contracts\Translatable` (their strings go in `translationKeys()`).
+- Rewrites `lang/en.json`; in the other locales drops keys the code no longer uses, and reports them.
+- `--check` writes nothing and fails on a missing or stale string; a test runs it.
+- `--missing=fr_FR` prints, as a JSON object, what that locale still has to translate (value `""`) or correct (its current value, which breaks a typography or counted phrase rule). It writes nothing.
+- `--merge=fr_FR --from=<file>` writes the translations of a JSON object of the same shape into the locale file, in order, and says how many are still to do. It refuses a string the code does not ask for and writes nothing then.
 
-## When you change or add copy
+## When copy changes
 
-1. Write the string in the code as usual. A string in an enum belongs in `translationKeys()`, and the enum MUST implement `Translatable`.
-2. Run `php artisan monica:localize`. Read what it says it added and removed.
-3. Translate every string it reports as missing, in every locale of `App\Helpers\AvailableLocales`,
-   which is every `lang/*.json` file, using subagents launched with `model: "sonnet"`, as the next
-   section says.
-4. Run `php artisan monica:localize --check` and confirm it passes.
+1. Write the string in the code.
+2. `php artisan monica:localize`, read what it added and removed.
+3. Launch the Sonnet subagents, each with its locales, the rules below, the locale's section of `.claude/rules/translations.md`, and only that locale's column of its glossary (never the whole file). Each subagent, for each locale:
+   1. `php artisan monica:localize --missing=<locale> > <scratch>/<locale>.json`, in a scratch directory outside the repository;
+   2. fills in the values of that file, and nothing else;
+   3. `php artisan monica:localize --merge=<locale> --from=<scratch>/<locale>.json`, until it reports nothing left.
+4. Check: placeholders kept, the right number of wordings per locale, `php artisan monica:localize --check` passing.
 
-## Who writes the translation
+## Rules for the translator
 
-You MUST always use subagents to translate, and every one of them MUST be launched with
-`model: "sonnet"`, whatever model the session runs on and however few strings there are. The
-session MUST NOT write a translated value itself. This applies to `lang/*.json`, to documentation
-and to anything else put into another language. Several subagents, one per group of locales, each get `model: "sonnet"`.
-
-The session's part is to brief the subagent (the strings, the locales, the rules in this skill and
-in `.claude/rules/translations.md`, the glossary), then check what comes back: placeholders kept,
-the right number of wordings for each locale, and `php artisan monica:localize --check` passing.
-
-## Writing a translation
-
-- You MUST preserve placeholders exactly: `:name`, `:count`, `:app`, `:time`.
-- You MUST preserve any HTML or Markdown, identically across locales.
-- You MUST match the tense, tone and terminology already used in that locale's file. The English is plain and calm, and the translations are too.
-- You MUST follow that language's own conventions in [`.claude/rules/translations.md`](../../rules/translations.md), which says how it punctuates and how it addresses its reader. French is written there in full. `monica:localize --check` refuses a value that breaks one of them, so this is not advice.
-- You MUST NOT leave a value empty. An empty string is a real translation as far as Laravel is concerned, and renders as nothing at all. Leave the key out instead, which the command does for you.
-- Logs read as something somebody did, and each language has its own way of saying it: simple past in English ("Created the account"), passé composé in French ("A créé le compte"), Perfekt in German ("Hat das Konto erstellt").
+- Placeholders exactly as they are (`:name`, `:count`, `:app`, `:time`), HTML and Markdown identical.
+- Plain and calm like the English, with the locale's glossary words.
+- The language's conventions in [`.claude/rules/translations.md`](../../rules/translations.md); `--check` enforces them.
+- Never an empty value: Laravel renders it as nothing. Leave the key out.
+- Logs say what somebody did: "Created the account", « A créé le compte », „Hat das Konto erstellt“.
