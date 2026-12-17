@@ -26,7 +26,7 @@ class GregorianCalendar implements CalendarSystem
     /** @return array{CarbonImmutable, CarbonImmutable} */
     public function supportedRange(): array
     {
-        return [CarbonImmutable::parse('0001-01-01'), CarbonImmutable::parse('9999-12-31')];
+        return [CarbonImmutable::parse('0001-01-01', 'UTC'), CarbonImmutable::parse('9999-12-31', 'UTC')];
     }
 
     public function hasLeapMonths(): bool
@@ -62,7 +62,7 @@ class GregorianCalendar implements CalendarSystem
             return null;
         }
 
-        return CarbonImmutable::create($year, $month, $day);
+        return CarbonImmutable::create($year, $month, $day, 0, 0, 0, 'UTC');
     }
 
     public function fromGregorian(CarbonImmutable $date): ?CalendarDate

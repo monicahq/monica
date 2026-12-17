@@ -266,6 +266,49 @@ class ImportVCardTest extends TestCase
     }
 
     #[Test]
+    public function it_deletes_a_date_in_another_calendar_whose_birthday_a_device_removed(): void
+    {
+        [$version, $contact] = $this->oscarBornInTheHebrewCalendar();
+        $card = (string) preg_replace('/BDAY[^\r]*\r\n/', '', new VCardMerger()->merge($contact->refresh()));
+
+        $this->assertStringContainsString('X-MONICA-CALENDAR-DATE', $card);
+
+        new ImportVCard(user: $this->user, vault: $this->vault, card: $card, contact: $contact)->execute();
+
+        $this->assertFalse(FieldValue::query()
+            ->where('valuable_id', $contact->id)
+            ->where('field_id', $this->fieldsOf($version)[0]->id)
+            ->where('is_detached', false)
+            ->exists());
+    }
+
+    #[Test]
+    public function it_keeps_a_lunar_date_without_a_year_a_card_carries_only_in_monica_s_own_property(): void
+    {
+        $version = Structure::asTheDefaultOf($this->user, $this->vault, [
+            ['type' => FieldTypeEnum::RecurringDate, 'key' => 'birthday', 'label' => 'Birthday'],
+        ]);
+        $contact = $this->importCarrying('');
+        $this->write($contact, $version, 0, [
+            'value_string' => null,
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]);
+        $card = str_replace('END:VCARD', "NICKNAME:Accountant\r\nEND:VCARD", new VCardMerger()->merge($contact->refresh()));
+
+        $this->assertStringNotContainsString('BDAY', $card);
+
+        new ImportVCard(user: $this->user, vault: $this->vault, card: $card, contact: $contact)->execute();
+
+        $value = $this->valueOf($contact, $version, 0);
+        $this->assertSame(CalendarSystemEnum::Chinese, $value->calendar_system);
+        $this->assertSame([null, 1, 15], [$value->calendar_year, $value->calendar_month, $value->calendar_day]);
+    }
+
+    #[Test]
     public function it_restores_a_lunar_date_without_a_year_a_card_carries_only_in_monica_s_own_property(): void
     {
         $version = Structure::asTheDefaultOf($this->user, $this->vault, [

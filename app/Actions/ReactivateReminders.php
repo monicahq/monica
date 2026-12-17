@@ -18,6 +18,7 @@ use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\Reminder;
 use App\Models\User;
@@ -65,6 +66,9 @@ class ReactivateReminders
                 $revived = $revived->reject(fn (Reminder $rule): bool => $this->keepSuspendedWhileBlocked($rule));
             }
 
+            $revived->loadMissing('fieldValue');
+            $revived = $revived->reject(fn (Reminder $rule): bool => $this->keepQuietInItsCalendar($rule));
+
             $this->count = $this->rules()->whereKey($revived->modelKeys())->update([
                 'is_active' => true,
                 'inactive_reason' => null,
@@ -87,6 +91,22 @@ class ReactivateReminders
                 new GenerateReminderOccurrences(reminder: $rule)->execute();
             }
         });
+    }
+
+    /** A weekly or monthly rule stays quiet while its date is written in another calendar, saying so. */
+    private function keepQuietInItsCalendar(Reminder $rule): bool
+    {
+        if ($rule->source !== ReminderSourceEnum::FieldValue || ! $rule->fieldValue instanceof FieldValue) {
+            return false;
+        }
+
+        if ($rule->cadence->suits($rule->fieldValue->calendar_system)) {
+            return false;
+        }
+
+        $rule->update(['inactive_reason' => ReminderInactiveReasonEnum::CalendarNotSupported]);
+
+        return true;
     }
 
     private function keepSuspendedWhileBlocked(Reminder $rule): bool

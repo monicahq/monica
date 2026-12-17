@@ -59,4 +59,32 @@ class HebrewCalendarTest extends TestCase
         $this->assertNull(new HebrewCalendar()->toGregorian(5785, 6, true, 1));
         $this->assertFalse(new HebrewCalendar()->mayExist(7, true, 1));
     }
+
+    #[Test]
+    public function it_starts_the_year_5807_on_the_day_icu_77_gets_wrong(): void
+    {
+        $this->assertSame('2046-10-01', new HebrewCalendar()->toGregorian(5807, 1, false, 1)?->toDateString());
+        $this->assertSame(384, array_sum(array_column(new HebrewCalendar()->monthsOf(5806), 'days')));
+    }
+
+    #[Test]
+    public function it_refuses_a_thirtieth_its_month_never_has(): void
+    {
+        $calendar = new HebrewCalendar;
+
+        $this->assertTrue($calendar->mayExist(2, false, 30));
+        $this->assertTrue($calendar->mayExist(3, false, 30));
+        $this->assertTrue($calendar->mayExist(6, true, 30));
+        $this->assertFalse($calendar->mayExist(4, false, 30));
+        $this->assertFalse($calendar->mayExist(6, false, 30));
+        $this->assertFalse($calendar->mayExist(12, false, 30));
+    }
+
+    #[Test]
+    public function it_moves_a_thirtieth_of_adar_i_to_the_first_of_nisan_in_an_ordinary_year(): void
+    {
+        $calendar = new HebrewCalendar;
+
+        $this->assertSame($calendar->toGregorian(5785, 7, false, 1)?->toDateString(), $calendar->occurrenceIn(5785, 6, true, 30)?->toDateString());
+    }
 }

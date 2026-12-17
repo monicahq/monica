@@ -34,7 +34,7 @@ Copies of the five columns, which are written out by hand today: `CreateRecordSn
 | `field_value_id` | foreignIdFor FieldValue, cascade on delete | the value it projects |
 | `occurs_on` | date | one Gregorian day the value falls on |
 
-Index (`vault_id`, `occurs_on`) and unique (`field_value_id`, `occurs_on`). Rows exist only for non-Gregorian values that hold a month and day, from the day before the current month began to 400 days ahead, so occurs this month also finds the days of the month already gone (research R7). `ProjectRecurringDateOccurrences` replaces a value's rows when it is saved; the job `ExtendRecurringDateOccurrences` runs daily at 02:40 and projects every non-Gregorian value again, which moves the window and gives its days to a value copied without them. Detached values keep their rows; filters already skip them through `field_values`.
+Index (`vault_id`, `occurs_on`) and unique (`field_value_id`, `occurs_on`). Rows exist only for non-Gregorian values that hold a month and day, from the first day of yesterday's month to 400 days ahead, so occurs this month also finds the days of the month already gone, for a reader whose day is still yesterday too (research R7). `ProjectRecurringDateOccurrences` replaces a value's rows when it is saved; the job `ExtendRecurringDateOccurrences` runs daily at 02:40 and projects every non-Gregorian value again, which moves the window and gives its days to a value copied without them. Detached values keep their rows; filters already skip them through `field_values`.
 
 ## `CalendarDate` (value object, `app/Helpers`)
 

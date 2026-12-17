@@ -32,6 +32,18 @@ class FieldCalendarDateTest extends TestCase
         $this->assertStringContainsString('name="calendars[1]"', $rendered);
         $this->assertStringContainsString('value="gregorian"', $rendered);
         $this->assertStringContainsString('Gregorian control', $rendered);
+        $this->assertStringContainsString('aria-controls="field-1-calendar-choice"', $rendered);
+        $this->assertStringContainsString('aria-expanded="false"', $rendered);
+        $this->assertStringContainsString('id="field-1-calendar-choice"', $rendered);
+    }
+
+    #[Test]
+    public function it_shows_the_other_calendar_opened_and_says_so_when_the_date_cannot_be_worked_out(): void
+    {
+        $rendered = (string) $this->render(new CalendarDate(calendar: CalendarSystemEnum::Hebrew, year: 5784, month: 6, day: 14));
+
+        $this->assertStringContainsString('aria-expanded="true"', $rendered);
+        $this->assertStringContainsString('This date could not be worked out. Check it, or try again.', $rendered);
     }
 
     #[Test]

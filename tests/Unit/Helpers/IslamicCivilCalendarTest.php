@@ -38,4 +38,15 @@ class IslamicCivilCalendarTest extends TestCase
     {
         $this->assertNull(new IslamicCivilCalendar()->fromGregorian(CarbonImmutable::parse('2101-01-01')));
     }
+
+    #[Test]
+    public function it_refuses_a_thirtieth_in_a_month_of_twenty_nine_days(): void
+    {
+        $calendar = new IslamicCivilCalendar;
+
+        $this->assertTrue($calendar->mayExist(1, false, 30));
+        $this->assertTrue($calendar->mayExist(12, false, 30));
+        $this->assertFalse($calendar->mayExist(2, false, 30));
+        $this->assertFalse($calendar->mayExist(10, false, 30));
+    }
 }

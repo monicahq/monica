@@ -48,4 +48,22 @@ class CalendarYearControllerTest extends TestCase
 
         $this->json('GET', '/api/v1/calendars/mayan/years/2026')->assertNotFound();
     }
+
+    #[Test]
+    public function it_answers_not_found_for_a_year_longer_than_five_digits(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->json('GET', '/api/v1/calendars/hebrew/years/99999999999999999999999')->assertNotFound();
+    }
+
+    #[Test]
+    public function it_refuses_a_five_digit_year_the_calendar_does_not_cover(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->json('GET', '/api/v1/calendars/hebrew/years/99999')
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['year']);
+    }
 }

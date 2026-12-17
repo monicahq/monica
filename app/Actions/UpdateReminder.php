@@ -19,6 +19,7 @@ use App\Helpers\ReminderTime;
 use App\Helpers\TextSanitizer;
 use App\Helpers\TimezoneCatalogue;
 use App\Jobs\LogUserAction;
+use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\User;
 use Carbon\CarbonImmutable;
@@ -145,7 +146,7 @@ class UpdateReminder
             throw new ReminderIsNotValid(__('This is not a date.'), field: 'starts_on');
         }
 
-        if ($this->reminder->fieldValue?->calendar_system->isGregorian() === false && ! in_array($this->cadence, [ReminderCadenceEnum::Once, ReminderCadenceEnum::Yearly], true)) {
+        if ($this->reminder->fieldValue instanceof FieldValue && ! $this->cadence->suits($this->reminder->fieldValue->calendar_system)) {
             throw new ReminderIsNotValid(__('Only once or yearly for a date in this calendar.'), field: 'cadence');
         }
 

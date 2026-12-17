@@ -378,11 +378,19 @@ class CalendarBackend implements BackendInterface, SyncSupport
     {
         $writer = new ICalendarWriter;
 
-        return new CollectionChanges($vault, fn (Contact $contact): array => $contact->fieldValues
-            ->filter(fn (FieldValue $value): bool => $this->isARecurringDateADeviceCanShow($value))
-            ->flatMap(fn (FieldValue $value): array => array_map(fn (string $uid): string => "{$uid}.ics", array_keys($writer->datesOf($contact, $value))))
-            ->values()
-            ->all());
+        return new CollectionChanges(
+            $vault,
+            fn (Contact $contact): array => $contact->fieldValues
+                ->filter(fn (FieldValue $value): bool => $this->isARecurringDateADeviceCanShow($value))
+                ->flatMap(fn (FieldValue $value): array => array_map(fn (string $uid): string => "{$uid}.ics", array_keys($writer->datesOf($contact, $value))))
+                ->values()
+                ->all(),
+            possibleUrisFor: fn (Contact $contact): array => $contact->fieldValues
+                ->filter(fn (FieldValue $value): bool => $value->field->type === FieldTypeEnum::RecurringDate)
+                ->flatMap(fn (FieldValue $value): array => array_map(fn (string $uid): string => "{$uid}.ics", $writer->uidsInTheWindow($contact, $value)))
+                ->values()
+                ->all(),
+        );
     }
 
     private function reminderToken(Vault $vault): string

@@ -27,6 +27,32 @@ class CalendarDateTest extends TestCase
     }
 
     #[Test]
+    public function it_finds_the_occurrence_of_today_when_the_bound_is_west_of_utc(): void
+    {
+        $date = new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: null, month: 1, day: 13);
+
+        $this->assertSame('2026-03-01', $date->nextOccurrence(CarbonImmutable::parse('2026-03-01', 'America/New_York'))?->toDateString());
+    }
+
+    #[Test]
+    public function it_keeps_the_occurrence_on_the_last_day_when_the_bound_is_east_of_utc(): void
+    {
+        $date = new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: null, month: 1, day: 13);
+        $occurrences = $date->occurrencesBetween(CarbonImmutable::parse('2026-02-20', 'Asia/Tokyo'), CarbonImmutable::parse('2026-03-01', 'Asia/Tokyo'));
+
+        $this->assertSame(['2026-03-01'], $this->days($occurrences));
+    }
+
+    #[Test]
+    public function it_gives_no_occurrence_before_the_year_of_the_date(): void
+    {
+        $date = new CalendarDate(calendar: CalendarSystemEnum::Hebrew, year: 5787, month: 1, day: 10);
+
+        $this->assertSame(['2026-09-21', '2027-10-11'], $this->days($date->occurrencesBetween(CarbonImmutable::parse('2025-01-01'), CarbonImmutable::parse('2027-12-31'))));
+        $this->assertNull($date->occurrenceIn(5786));
+    }
+
+    #[Test]
     public function it_keeps_a_chinese_leap_month_date_in_the_ordinary_month(): void
     {
         $date = new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: 2020, month: 4, day: 1, isLeapMonth: true);

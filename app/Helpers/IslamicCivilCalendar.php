@@ -10,10 +10,12 @@ declare(strict_types=1);
 namespace App\Helpers;
 
 use App\Enums\CalendarSystemEnum;
+use Override;
 
 /**
  * The tabular Islamic calendar. Local observance follows the sighting of the moon and can differ by
- * a day or two, which the screen that offers it says.
+ * a day or two, which the screen that offers it says. Odd months and Dhu al-Hijjah of a leap year
+ * hold thirty days, the other months twenty nine.
  */
 class IslamicCivilCalendar extends IntlBackedCalendar
 {
@@ -25,6 +27,16 @@ class IslamicCivilCalendar extends IntlBackedCalendar
     protected function icuName(): string
     {
         return 'islamic-civil';
+    }
+
+    #[Override]
+    public function mayExist(int $month, bool $isLeapMonth, int $day): bool
+    {
+        if ($isLeapMonth || $month < 1 || $month > 12 || $day < 1) {
+            return false;
+        }
+
+        return $day <= ($month % 2 === 1 || $month === 12 ? 30 : 29);
     }
 
     public function dayAndMonth(int $day, int $month, bool $isLeapMonth, ?int $year): string

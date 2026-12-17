@@ -98,7 +98,8 @@ const fieldReminder = (config) => ({
 
     /**
      * A date in another calendar comes round on a day only the server knows, which the control
-     * beside it announces. Every so many years is counted from a year only the server knows too,
+     * beside it announces. Once, without its year, it falls on the next of those days, as the
+     * server schedules it. Every so many years is counted from a year only the server knows too,
      * so that rhythm is left to its own sentence.
      */
     nextDateInAnotherCalendar() {
@@ -108,7 +109,11 @@ const fieldReminder = (config) => ({
             return new Date(year, month - 1, day);
         };
 
-        if (this.repeat === 'once' && this.calendarGregorian) {
+        if (this.repeat === 'once' && ! this.yearUnknown) {
+            if (! this.calendarGregorian) {
+                return undefined;
+            }
+
             const today = new Date();
             today.setHours(0, 0, 0, 0);
 
@@ -122,7 +127,18 @@ const fieldReminder = (config) => ({
         return this.calendarNextOn ? local(this.calendarNextOn) : undefined;
     },
 
+    /**
+     * A date in another calendar comes back once a year, so only once and yearly rhythms fit it.
+     */
+    fitsTheCalendar(repeat) {
+        return this.calendar === 'gregorian' || repeat === 'once' || repeat.startsWith('yearly:');
+    },
+
     get nextLine() {
+        if (! this.fitsTheCalendar(this.repeat)) {
+            return this.escape(config.words.onlyYearly);
+        }
+
         if (! this.touched && config.next !== null) {
             return config.next;
         }

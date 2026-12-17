@@ -68,4 +68,12 @@ class ChineseCalendarTest extends TestCase
     {
         $this->assertSame('leap fourth month', new ChineseCalendar()->monthName(4, true, 2020));
     }
+
+    #[Test]
+    public function it_reads_a_date_by_its_day_whatever_its_timezone(): void
+    {
+        $date = new ChineseCalendar()->fromGregorian(CarbonImmutable::parse('2026-03-01', 'Asia/Tokyo'));
+
+        $this->assertSame([2026, 1, 13], [$date?->year, $date?->month, $date?->day]);
+    }
 }

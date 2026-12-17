@@ -66,7 +66,12 @@ readonly class CalendarDate
         return $this->calendar->system()->toGregorian($this->year, $this->month, $this->isLeapMonth, $this->day);
     }
 
-    /** @return list<CarbonImmutable> */
+    /**
+     * The occurrences falling on the days from one to the other, both included, whatever the
+     * timezone of the bounds.
+     *
+     * @return list<CarbonImmutable>
+     */
     public function occurrencesBetween(CarbonImmutable $from, CarbonImmutable $to): array
     {
         if (! $this->recurs()) {
@@ -75,8 +80,8 @@ readonly class CalendarDate
 
         $system = $this->calendar->system();
         [$first, $last] = $system->supportedRange();
-        $from = $from->startOfDay()->max($first);
-        $to = $to->startOfDay()->min($last);
+        $from = CarbonImmutable::parse($from->toDateString(), 'UTC')->max($first);
+        $to = CarbonImmutable::parse($to->toDateString(), 'UTC')->min($last);
 
         if ($from->greaterThan($to)) {
             return [];
@@ -87,9 +92,19 @@ readonly class CalendarDate
         for ($year = $system->fromGregorian($from)->year - 1; $year <= $system->fromGregorian($to)->year; $year++) {
             $occurrence = $this->occurrenceIn($year);
 
-            if ($occurrence !== null && $occurrence->betweenIncluded($from, $to)) {
-                $occurrences[] = $occurrence;
+            if ($occurrence === null) {
+                continue;
             }
+
+            if ($occurrence->toDateString() < $from->toDateString()) {
+                continue;
+            }
+
+            if ($occurrence->toDateString() > $to->toDateString()) {
+                continue;
+            }
+
+            $occurrences[] = $occurrence;
         }
 
         return $occurrences;
@@ -98,6 +113,10 @@ readonly class CalendarDate
     public function occurrenceIn(int $year): ?CarbonImmutable
     {
         if (! $this->recurs()) {
+            return null;
+        }
+
+        if ($this->year !== null && $year < $this->year) {
             return null;
         }
 

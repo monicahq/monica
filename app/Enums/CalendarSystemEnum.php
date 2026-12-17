@@ -95,4 +95,13 @@ enum CalendarSystemEnum: string implements Translatable
     {
         return $this === self::Gregorian;
     }
+
+    /** @return list<string> */
+    public static function otherThanGregorian(): array
+    {
+        return array_values(array_map(
+            fn (self $calendar): string => $calendar->value,
+            array_filter(self::cases(), fn (self $calendar): bool => ! $calendar->isGregorian()),
+        ));
+    }
 }

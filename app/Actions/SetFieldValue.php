@@ -12,7 +12,6 @@ namespace App\Actions;
 use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\RelationTargetEnum;
-use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Enums\UserActionEnum;
@@ -313,6 +312,11 @@ class SetFieldValue
             return;
         }
 
+        // A Gregorian date that was already Gregorian has no days written down to replace.
+        if ($this->fieldValue->calendar_system->isGregorian() && ! $this->fieldValue->wasChanged('calendar_system')) {
+            return;
+        }
+
         new ProjectRecurringDateOccurrences(fieldValue: $this->fieldValue)->execute();
     }
 
@@ -328,8 +332,7 @@ class SetFieldValue
             return;
         }
 
-        $fitsTheCalendar = $this->fieldValue->calendar_system->isGregorian()
-            || in_array($rule->cadence, [ReminderCadenceEnum::Once, ReminderCadenceEnum::Yearly], true);
+        $fitsTheCalendar = $rule->cadence->suits($this->fieldValue->calendar_system);
 
         if ($rule->is_active && ! $fitsTheCalendar) {
             new DeactivateReminders(

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Http\Dav;
 
+use App\Enums\CalendarSystemEnum;
 use App\Models\Contact;
 use App\Models\FieldValue;
 use App\Models\ReminderOccurrence;
@@ -33,8 +34,7 @@ class ICalendarWriter
             return [$this->dateUid($contact, $value) => $this->dateOf($value)];
         }
 
-        $today = CarbonImmutable::today();
-        $days = $value->calendarDate()?->occurrencesBetween($today->subYear()->startOfYear(), $today->addYears(self::YEARS_AHEAD)->endOfYear()) ?? [];
+        $days = $value->calendarDate()?->occurrencesBetween($this->windowStart(), $this->windowEnd()) ?? [];
         $dates = [];
 
         foreach ($days as $day) {
@@ -96,10 +96,57 @@ class ICalendarWriter
         return $component;
     }
 
-    /** The UID of one year's event, named after its day: an Islamic date can fall twice in one year. */
+    /**
+     * The UID of one year's event, named after the year of the date's own calendar rather than its
+     * day, so a corrected day keeps the event. Each year of that calendar holds the date once, even
+     * when an Islamic date falls twice in one Gregorian year.
+     */
     public function occurrenceUid(Contact $contact, FieldValue $value, CarbonImmutable $day): string
     {
-        return "{$this->dateUid($contact, $value)}-{$day->format('Ymd')}";
+        $year = $value->calendar_system->system()->fromGregorian($day)?->year;
+
+        return "{$this->dateUid($contact, $value)}-{$value->calendar_system->value}-{$year}";
+    }
+
+    /**
+     * Every UID the value could be shown under in the window, whatever its calendar and its day,
+     * so the events of a value moved to another calendar can be reported gone without remembering
+     * which calendar it was in.
+     *
+     * @return list<string>
+     */
+    public function uidsInTheWindow(Contact $contact, FieldValue $value): array
+    {
+        $uids = [$this->dateUid($contact, $value)];
+
+        foreach (CalendarSystemEnum::cases() as $calendar) {
+            if ($calendar->isGregorian()) {
+                continue;
+            }
+
+            $first = $calendar->system()->fromGregorian($this->windowStart())?->year;
+            $last = $calendar->system()->fromGregorian($this->windowEnd())?->year;
+
+            if ($first === null || $last === null) {
+                continue;
+            }
+
+            foreach (range($first, $last) as $year) {
+                $uids[] = "{$this->dateUid($contact, $value)}-{$calendar->value}-{$year}";
+            }
+        }
+
+        return $uids;
+    }
+
+    private function windowStart(): CarbonImmutable
+    {
+        return CarbonImmutable::today()->subYear()->startOfYear();
+    }
+
+    private function windowEnd(): CarbonImmutable
+    {
+        return CarbonImmutable::today()->addYears(self::YEARS_AHEAD)->endOfYear()->startOfDay();
     }
 
     public function dateUid(Contact $contact, FieldValue $value): string

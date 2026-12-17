@@ -30,7 +30,7 @@ class ExtendRecurringDateOccurrences implements ShouldQueue
     public function handle(): void
     {
         FieldValue::query()
-            ->where('calendar_system', '!=', CalendarSystemEnum::Gregorian->value)
+            ->whereIn('calendar_system', CalendarSystemEnum::otherThanGregorian())
             ->whereIn('field_id', Field::query()->where('type', FieldTypeEnum::RecurringDate->value)->select('id'))
             ->lazyById()
             ->each(fn (FieldValue $value): int => new ProjectRecurringDateOccurrences(fieldValue: $value)->execute());

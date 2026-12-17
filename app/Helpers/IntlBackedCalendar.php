@@ -15,9 +15,10 @@ use Carbon\CarbonImmutable;
 use IntlCalendar;
 
 /**
- * A calendar ICU computes with fixed arithmetic rules, which is why its answers do not move from
- * one ICU version to the next (research R3). ICU's month indices are converted at this boundary.
- * A date missing from a year falls on the last day of its month, unless the calendar says otherwise.
+ * A calendar ICU computes with arithmetic rules. Those rules can still be wrong in one ICU version
+ * (ICU 77 starts the Hebrew year 5807 a day late), so the tests compare every answer with the
+ * reference of the calendar authority (research R3). A day missing from a year falls on the last day
+ * of its month.
  */
 abstract class IntlBackedCalendar implements CalendarSystem
 {
@@ -37,26 +38,10 @@ abstract class IntlBackedCalendar implements CalendarSystem
      */
     abstract public function dayAndMonth(int $day, int $month, bool $isLeapMonth, ?int $year): string;
 
-    protected function icuMonth(int $month, bool $isLeapMonth): int
-    {
-        return $month - 1;
-    }
-
-    /** @return array{int, bool} */
-    protected function monthOfIcu(int $index): array
-    {
-        return [$index + 1, false];
-    }
-
-    protected function dayMissingFrom(int $year, int $month, bool $isLeapMonth, int $days): ?CarbonImmutable
-    {
-        return $this->toGregorian($year, $month, $isLeapMonth, $days);
-    }
-
     /** @return array{CarbonImmutable, CarbonImmutable} */
     public function supportedRange(): array
     {
-        return [CarbonImmutable::parse(self::FIRST_DAY), CarbonImmutable::parse(self::LAST_DAY)];
+        return [CarbonImmutable::parse(self::FIRST_DAY, 'UTC'), CarbonImmutable::parse(self::LAST_DAY, 'UTC')];
     }
 
     public function hasLeapMonths(): bool
@@ -81,22 +66,12 @@ abstract class IntlBackedCalendar implements CalendarSystem
         $months = [];
 
         while ($icu->get(IntlCalendar::FIELD_EXTENDED_YEAR) === $year) {
-            [$month, $isLeapMonth] = $this->monthOfIcu($icu->get(IntlCalendar::FIELD_MONTH));
             $days = $icu->getActualMaximum(IntlCalendar::FIELD_DAY_OF_MONTH);
-            $months[] = ['month' => $month, 'isLeapMonth' => $isLeapMonth, 'days' => $days];
+            $months[] = ['month' => $icu->get(IntlCalendar::FIELD_MONTH) + 1, 'isLeapMonth' => false, 'days' => $days];
             $icu->add(IntlCalendar::FIELD_DAY_OF_MONTH, $days);
         }
 
         return $months;
-    }
-
-    public function mayExist(int $month, bool $isLeapMonth, int $day): bool
-    {
-        if ($isLeapMonth && ! $this->hasLeapMonths()) {
-            return false;
-        }
-
-        return $month >= 1 && $month <= 12 && $day >= 1 && $day <= 30;
     }
 
     public function toGregorian(int $year, int $month, bool $isLeapMonth, int $day): ?CarbonImmutable
@@ -113,7 +88,7 @@ abstract class IntlBackedCalendar implements CalendarSystem
             $icu = $this->icu();
             $icu->clear();
             $icu->set(IntlCalendar::FIELD_EXTENDED_YEAR, $year);
-            $icu->set(IntlCalendar::FIELD_MONTH, $this->icuMonth($month, $isLeapMonth));
+            $icu->set(IntlCalendar::FIELD_MONTH, $month - 1);
             $icu->set(IntlCalendar::FIELD_DAY_OF_MONTH, $day);
             $date = $this->dateOf($icu);
             [$first, $last] = $this->supportedRange();
@@ -131,41 +106,29 @@ abstract class IntlBackedCalendar implements CalendarSystem
     public function fromGregorian(CarbonImmutable $date): ?CalendarDate
     {
         [$first, $last] = $this->supportedRange();
-        $date = $date->startOfDay();
+        $date = CarbonImmutable::parse($date->toDateString(), 'UTC');
 
         if ($date->lessThan($first) || $date->greaterThan($last)) {
             return null;
         }
 
         $icu = $this->icu();
-        $icu->setTime(CarbonImmutable::parse("{$date->toDateString()} 12:00", 'UTC')->getTimestampMs());
-        [$month, $isLeapMonth] = $this->monthOfIcu($icu->get(IntlCalendar::FIELD_MONTH));
+        $icu->setTime($date->addHours(12)->getTimestampMs());
 
         return new CalendarDate(
             calendar: $this->calendar(),
             year: $icu->get(IntlCalendar::FIELD_EXTENDED_YEAR),
-            month: $month,
+            month: $icu->get(IntlCalendar::FIELD_MONTH) + 1,
             day: $icu->get(IntlCalendar::FIELD_DAY_OF_MONTH),
-            isLeapMonth: $isLeapMonth,
         );
     }
 
     public function occurrenceIn(int $year, int $month, bool $isLeapMonth, int $day): ?CarbonImmutable
     {
-        $months = $this->monthsOf($year);
-        $doubled = array_any($months, fn (array $candidate): bool => $candidate['month'] === $month && $candidate['isLeapMonth']);
-        $isLeapMonth = $isLeapMonth && $doubled;
-
-        foreach ($months as $candidate) {
-            if ($candidate['month'] !== $month || $candidate['isLeapMonth'] !== $isLeapMonth) {
-                continue;
+        foreach ($this->monthsOf($year) as $candidate) {
+            if ($candidate['month'] === $month) {
+                return $this->toGregorian($year, $month, false, min($day, $candidate['days']));
             }
-
-            if ($day > $candidate['days']) {
-                return $this->dayMissingFrom($year, $month, $isLeapMonth, $candidate['days']);
-            }
-
-            return $this->toGregorian($year, $month, $isLeapMonth, $day);
         }
 
         return null;

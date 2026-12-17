@@ -15,9 +15,9 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Write down the Gregorian days a recurring date in another calendar falls on, from the day before
- * this month began to 400 days ahead, in place of those written before, so a smart list can filter
- * on them, the days of this month already gone included.
+ * Write down the Gregorian days a recurring date in another calendar falls on, from the first day
+ * of yesterday's month to 400 days ahead, in place of those written before, so a smart list can
+ * filter on them, the days of this month already gone included, for a reader still on yesterday.
  */
 class ProjectRecurringDateOccurrences
 {
@@ -31,7 +31,7 @@ class ProjectRecurringDateOccurrences
     {
         $today = CarbonImmutable::today();
         $date = $this->fieldValue->calendar_system->isGregorian() ? null : $this->fieldValue->calendarDate();
-        $days = $date?->occurrencesBetween($today->startOfMonth()->subDay(), $today->addDays(self::DAYS_AHEAD)) ?? [];
+        $days = $date?->occurrencesBetween($today->subDay()->startOfMonth(), $today->addDays(self::DAYS_AHEAD)) ?? [];
 
         DB::transaction(function () use ($days): void {
             RecurringDateOccurrence::query()->where('field_value_id', $this->fieldValue->id)->delete();

@@ -474,7 +474,9 @@ class ImportVCard
     /**
      * A date in another calendar that has no Gregorian equivalent, such as a lunar birthday whose
      * year is unknown, reaches a card only through Monica's own property. It fills its field when
-     * that field is empty, and never replaces what the contact already holds.
+     * that field is empty, and never replaces what the contact already holds. A date with a
+     * Gregorian equivalent travels in `BDAY` or `X-ABDATE` too, so a device that removed that line
+     * removed the date, whatever Monica's own property still says.
      */
     private function restoreTheCalendarDates(Contact $contact): void
     {
@@ -486,7 +488,9 @@ class ImportVCard
         foreach ($this->calendarDatesOnTheCard as $key => $dates) {
             $field = $fields->get($key);
 
-            if ($field === null || $dates === [] || $contact->fieldValues()->attached()->where('field_id', $field->id)->exists()) {
+            $withoutGregorianEquivalent = array_values(array_filter($dates, fn (CalendarDate $date): bool => $date->toGregorian() === null));
+
+            if ($field === null || $withoutGregorianEquivalent === [] || $contact->fieldValues()->attached()->where('field_id', $field->id)->exists()) {
                 continue;
             }
 
@@ -495,7 +499,7 @@ class ImportVCard
                     user: $this->user,
                     valuable: $contact,
                     field: $field,
-                    calendarDate: $dates[0],
+                    calendarDate: $withoutGregorianEquivalent[0],
                 )->execute();
             } catch (InvalidArgumentException) {
                 continue;

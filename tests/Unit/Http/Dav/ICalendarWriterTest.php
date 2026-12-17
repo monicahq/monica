@@ -89,7 +89,7 @@ class ICalendarWriterTest extends TestCase
         ]);
 
         $dates = new ICalendarWriter()->datesOf($contact, $value);
-        $uid = "{$contact->uuid}-{$value->id}-20270220";
+        $uid = "{$contact->uuid}-{$value->id}-chinese-2027";
         $written = new ICalendarWriter()->recurringDate($contact, $value, $uid, $dates[$uid]);
 
         $this->assertCount(6, $dates);

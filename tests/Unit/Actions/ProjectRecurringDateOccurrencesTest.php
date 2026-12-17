@@ -46,6 +46,24 @@ class ProjectRecurringDateOccurrencesTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_days_of_last_month_for_a_reader_still_on_its_last_day(): void
+    {
+        CarbonImmutable::setTestNow('2027-03-01 02:40:00');
+
+        $value = FieldValue::factory()->recurringDate()->create([
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]);
+
+        new ProjectRecurringDateOccurrences(fieldValue: $value)->execute();
+
+        $this->assertDatabaseHas('recurring_date_occurrences', ['field_value_id' => $value->id, 'occurs_on' => '2027-02-20']);
+    }
+
+    #[Test]
     public function it_removes_the_days_of_a_date_back_in_the_gregorian_calendar(): void
     {
         $value = FieldValue::factory()->recurringDate()->create(['value_date' => '1978-03-10']);

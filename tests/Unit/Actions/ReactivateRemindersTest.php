@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\DeactivateReminders;
 use App\Actions\GenerateReminderOccurrences;
 use App\Actions\ReactivateReminders;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
@@ -124,6 +125,40 @@ class ReactivateRemindersTest extends TestCase
         $this->assertSame(0, $count);
         $this->assertFalse($reminder->fresh()->is_active);
         $this->assertEquals(ReminderInactiveReasonEnum::FieldRemoved, $reminder->fresh()->inactive_reason);
+    }
+
+    #[Test]
+    public function it_keeps_a_weekly_rule_quiet_once_its_date_moved_to_another_calendar(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $reminder = $this->ruleOf($user);
+        $reminder->update(['cadence' => ReminderCadenceEnum::Weekly]);
+
+        new DeactivateReminders(
+            user: $user,
+            subject: $reminder->remindable,
+            reason: ReminderInactiveReasonEnum::RecordArchived,
+        )->execute();
+
+        $reminder->fieldValue->update([
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]);
+
+        $count = new ReactivateReminders(
+            user: $user,
+            subject: $reminder->remindable,
+            reason: ReminderInactiveReasonEnum::RecordArchived,
+        )->execute();
+
+        $this->assertSame(0, $count);
+        $this->assertFalse($reminder->fresh()->is_active);
+        $this->assertEquals(ReminderInactiveReasonEnum::CalendarNotSupported, $reminder->fresh()->inactive_reason);
     }
 
     #[Test]

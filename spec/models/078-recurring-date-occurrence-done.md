@@ -27,7 +27,7 @@ occurs_on                   date                            one Gregorian day it
 ## Rules
 
 - Only a recurring date in another calendar than the Gregorian one, holding a month and a day, has rows. A Gregorian date is filtered from its own column.
-- The rows cover the day before the current month began to 400 days ahead, so "occurs this month" also finds the days of the month already gone, and "in month M" reaches the next month M to come.
+- The rows cover the first day of yesterday's month to 400 days ahead (a reader west of the server can still be on yesterday), so "occurs this month" also finds the days of the month already gone, and "in month M" reaches the next month M to come.
 - Saving the value replaces all its rows (`ProjectRecurringDateOccurrences`). The job `ExtendRecurringDateOccurrences` projects every such value again each night at 02:40, which moves the window on.
 - Deleting the value or its vault deletes its rows.
 - The rows are derived and never edited: nothing reads them but the filters, and they can always be rebuilt from the value.

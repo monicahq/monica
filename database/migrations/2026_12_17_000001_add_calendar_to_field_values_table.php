@@ -21,6 +21,8 @@ return new class extends Migration
             $table->unsignedTinyInteger('calendar_month')->nullable()->after('calendar_year')->comment('the ordinal of the month among the ordinary months of the year, null when unknown or for a gregorian value');
             $table->unsignedTinyInteger('calendar_day')->nullable()->after('calendar_month')->comment('the day of the month, null when unknown or for a gregorian value');
             $table->boolean('calendar_is_leap_month')->default(false)->after('calendar_day')->comment('whether the month is the intercalary one doubling calendar_month');
+
+            $table->index('calendar_system');
         });
     }
 };

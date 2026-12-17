@@ -23,7 +23,7 @@ return new class extends Migration
             $table->foreignIdFor(Account::class)->comment('account of the value')->constrained()->cascadeOnDelete();
             $table->foreignIdFor(Vault::class)->comment('vault of the value, so a filter needs no join to stay inside it')->constrained()->cascadeOnDelete();
             $table->foreignIdFor(FieldValue::class)->comment('recurring date written in another calendar that falls on this day')->constrained()->cascadeOnDelete();
-            $table->date('occurs_on')->comment('one Gregorian day the date falls on, from the day before the current month began to 400 days ahead');
+            $table->date('occurs_on')->comment('one Gregorian day the date falls on, from the first day of the month of yesterday to 400 days ahead');
 
             $table->index(['vault_id', 'occurs_on']);
             $table->unique(['field_value_id', 'occurs_on']);

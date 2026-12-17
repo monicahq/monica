@@ -95,7 +95,7 @@ class CalendarBackendTest extends TestCase
         $uris = array_column(new CalendarBackend($user)->getCalendarObjects($vault->id.':dates'), 'uri');
 
         $this->assertCount(6, $uris);
-        $this->assertContains("{$contact->uuid}-{$value->id}-20270220.ics", $uris);
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2027.ics", $uris);
     }
 
     #[Test]
@@ -109,8 +109,67 @@ class CalendarBackendTest extends TestCase
         $changes = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', $lastYear, 1);
 
         $this->assertSame((string) CarbonImmutable::parse('2027-01-01')->getTimestamp(), $changes['syncToken']);
-        $this->assertContains("{$contact->uuid}-{$value->id}-20310206.ics", [...$changes['added'], ...$changes['modified']]);
-        $this->assertSame(["{$contact->uuid}-{$value->id}-20250212.ics"], $changes['deleted']);
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2031.ics", [...$changes['added'], ...$changes['modified']]);
+        $this->assertSame(["{$contact->uuid}-{$value->id}-chinese-2025.ics"], $changes['deleted']);
+    }
+
+    #[Test]
+    public function it_keeps_the_events_of_a_date_in_another_calendar_whose_day_changed(): void
+    {
+        CarbonImmutable::setTestNow('2026-06-17 10:00:00');
+        [$user, $vault, $contact, $value] = $this->lunarBirthday();
+        CarbonImmutable::setTestNow('2026-06-18 10:00:00');
+        $contact->touch();
+        $token = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', null, 1)['syncToken'];
+
+        CarbonImmutable::setTestNow('2026-06-19 10:00:00');
+        $value->update(['calendar_day' => 16]);
+        $changes = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', $token, 1);
+
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2027.ics", $changes['modified']);
+        $this->assertEmpty(array_intersect($changes['modified'], $changes['deleted']));
+        $this->assertCount(6, $changes['modified']);
+    }
+
+    #[Test]
+    public function it_reports_the_events_of_a_date_moved_to_another_calendar_as_gone(): void
+    {
+        CarbonImmutable::setTestNow('2026-06-17 10:00:00');
+        [$user, $vault, $contact, $value] = $this->lunarBirthday();
+        CarbonImmutable::setTestNow('2026-06-18 10:00:00');
+        $contact->touch();
+        $token = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', null, 1)['syncToken'];
+
+        CarbonImmutable::setTestNow('2026-06-19 10:00:00');
+        $value->update(['calendar_system' => CalendarSystemEnum::Hebrew, 'calendar_month' => 1, 'calendar_day' => 1]);
+        $changes = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', $token, 1);
+
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2027.ics", $changes['deleted']);
+        $this->assertContains("{$contact->uuid}-{$value->id}-hebrew-5787.ics", $changes['modified']);
+        $this->assertNotContains("{$contact->uuid}-{$value->id}-hebrew-5787.ics", $changes['deleted']);
+    }
+
+    #[Test]
+    public function it_reports_the_events_of_a_date_moved_to_the_gregorian_calendar_as_gone(): void
+    {
+        CarbonImmutable::setTestNow('2026-06-17 10:00:00');
+        [$user, $vault, $contact, $value] = $this->lunarBirthday();
+        CarbonImmutable::setTestNow('2026-06-18 10:00:00');
+        $contact->touch();
+        $token = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', null, 1)['syncToken'];
+
+        CarbonImmutable::setTestNow('2026-06-19 10:00:00');
+        $value->update([
+            'calendar_system' => CalendarSystemEnum::Gregorian,
+            'calendar_month' => null,
+            'calendar_day' => null,
+            'value_date' => '1900-03-04',
+        ]);
+        $changes = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', $token, 1);
+
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2025.ics", $changes['deleted']);
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2030.ics", $changes['deleted']);
+        $this->assertSame(["{$contact->uuid}-{$value->id}.ics"], $changes['modified']);
     }
 
     #[Test]

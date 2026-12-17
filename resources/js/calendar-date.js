@@ -20,6 +20,7 @@ const calendarDate = (config) => ({
     gregorian: config.state.gregorian,
     nextOn: config.state.nextOn,
     asked: 0,
+    yearTimer: null,
 
     init() {
         queueMicrotask(() => this.announce(false));
@@ -45,18 +46,42 @@ const calendarDate = (config) => ({
         return this.months.find((month) => month.value === this.calendarMonth)?.days ?? 31;
     },
 
+    /**
+     * Closing the disclosure puts the date back in the Gregorian calendar, as choosing it does.
+     */
+    toggle() {
+        if (! this.picking) {
+            this.picking = true;
+            this.$nextTick(() => this.$refs.calendarChoice.focus());
+
+            return;
+        }
+
+        this.choose('gregorian');
+    },
+
+    typeYear() {
+        clearTimeout(this.yearTimer);
+        this.yearTimer = setTimeout(() => this.refresh(), 400);
+    },
+
     choose(calendar) {
         const date = document.getElementById(config.dateId);
         const from = this.calendar === 'gregorian'
             ? (this.yearUnknown ? '' : (date?.value ?? ''))
             : (this.gregorian ?? '');
 
+        clearTimeout(this.yearTimer);
+        this.asked++;
+
         this.calendar = calendar;
         this.calendarYear = '';
         this.calendarMonth = '';
         this.calendarDay = '';
+        this.months = [];
         this.next = null;
         this.nextOn = null;
+        this.gregorian = null;
         this.refusal = null;
 
         if (calendar !== 'gregorian') {
@@ -65,6 +90,8 @@ const calendarDate = (config) => ({
             return;
         }
 
+        this.picking = false;
+        this.$nextTick(() => this.$refs.calendarToggle.focus());
         this.announce(true);
 
         this.month = '';
@@ -77,6 +104,8 @@ const calendarDate = (config) => ({
     },
 
     async refresh(from = '') {
+        clearTimeout(this.yearTimer);
+
         const asked = ++this.asked;
         const query = new URLSearchParams({ calendar: this.calendar });
 
@@ -97,13 +126,36 @@ const calendarDate = (config) => ({
             query.set('day', this.calendarDay);
         }
 
-        const response = await fetch(`${config.url}?${query}`, { headers: { Accept: 'application/json' } });
+        let response;
+        let state;
 
-        if (! response.ok || asked !== this.asked || ! response.headers.get('Content-Type')?.includes('json')) {
+        try {
+            response = await fetch(`${config.url}?${query}`, { headers: { Accept: 'application/json' } });
+            state = await response.json();
+        } catch {
+            if (asked === this.asked) {
+                this.fail(config.words.failed);
+            }
+
             return;
         }
 
-        const state = await response.json();
+        if (asked !== this.asked) {
+            return;
+        }
+
+        // A Gregorian day the other calendar cannot hold has no day to keep, so the date is asked for again.
+        if (! response.ok && from !== '') {
+            this.refresh();
+
+            return;
+        }
+
+        if (! response.ok) {
+            this.fail(state?.errors?.year?.[0] ?? config.words.failed);
+
+            return;
+        }
 
         this.months = state.months;
         this.next = state.next;
@@ -125,6 +177,16 @@ const calendarDate = (config) => ({
             this.calendarDay = '';
         }
 
+        this.announce(true);
+    },
+
+    fail(refusal) {
+        this.months = [];
+        this.calendarMonth = '';
+        this.next = null;
+        this.nextOn = null;
+        this.gregorian = null;
+        this.refusal = refusal;
         this.announce(true);
     },
 });

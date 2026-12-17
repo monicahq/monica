@@ -34,8 +34,8 @@ abstract class LunarTableCalendar implements CalendarSystem
     public function supportedRange(): array
     {
         return [
-            CarbonImmutable::parse(static::YEARS[array_key_first(static::YEARS)][0]),
-            CarbonImmutable::parse(static::END)->subDay(),
+            CarbonImmutable::parse(static::YEARS[array_key_first(static::YEARS)][0], 'UTC'),
+            CarbonImmutable::parse(static::END, 'UTC')->subDay(),
         ];
     }
 
@@ -91,7 +91,7 @@ abstract class LunarTableCalendar implements CalendarSystem
                     return null;
                 }
 
-                return CarbonImmutable::parse(static::YEARS[$year][0])->addDays($offset + $day - 1);
+                return CarbonImmutable::parse(static::YEARS[$year][0], 'UTC')->addDays($offset + $day - 1);
             }
 
             $offset += $candidate['days'];
@@ -102,16 +102,16 @@ abstract class LunarTableCalendar implements CalendarSystem
 
     public function fromGregorian(CarbonImmutable $date): ?CalendarDate
     {
-        $date = $date->startOfDay();
+        $isoDate = $date->toDateString();
 
         foreach (static::YEARS as $year => [$start]) {
             $next = isset(static::YEARS[$year + 1]) ? static::YEARS[$year + 1][0] : static::END;
 
-            if ($date->toDateString() < $start || $date->toDateString() >= $next) {
+            if ($isoDate < $start || $isoDate >= $next) {
                 continue;
             }
 
-            $day = (int) CarbonImmutable::parse($start)->diffInDays($date) + 1;
+            $day = (int) CarbonImmutable::parse($start, 'UTC')->diffInDays(CarbonImmutable::parse($isoDate, 'UTC')) + 1;
 
             foreach ($this->monthsOf($year) as $month) {
                 if ($day <= $month['days']) {

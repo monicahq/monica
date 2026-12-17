@@ -99,7 +99,7 @@ class CreateReminder
             throw new ReminderIsNotValid(__('There is no date here to be reminded of.'));
         }
 
-        if (! $this->fieldValue->calendar_system->isGregorian() && ! in_array($this->cadence, [ReminderCadenceEnum::Once, ReminderCadenceEnum::Yearly], true)) {
+        if (! $this->cadence->suits($this->fieldValue->calendar_system)) {
             throw new ReminderIsNotValid(__('Only once or yearly for a date in this calendar.'));
         }
 

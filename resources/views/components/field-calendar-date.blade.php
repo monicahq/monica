@@ -35,7 +35,7 @@
 
 <div
   class="flex flex-col gap-3"
-  x-data="calendarDate(@js(['url' => route('calendarDateControl.show'), 'dateId' => $dateId, 'state' => $state]))"
+  x-data="calendarDate(@js(['url' => route('calendarDateControl.show'), 'dateId' => $dateId, 'state' => $state, 'words' => ['failed' => __('This date could not be worked out. Check it, or try again.')]]))"
 >
   <input type="hidden" name="{{ $calendarName }}" x-bind:value="calendar" value="{{ $state['calendar'] }}" />
 
@@ -77,7 +77,7 @@
           x-bind:required="! yearUnknown && ({{ $required ? 'true' : 'false' }} || calendarMonth !== '' || calendarDay !== '')"
           x-bind:aria-invalid="(refusal || {{ $error ? 'true' : 'false' }}) ? 'true' : null"
           x-bind:aria-describedby="(refusal ? '{{ trim($describedBy.' '.$id.'-calendar-next') }}' : '{{ $describedBy }}') || null"
-          @input.debounce.400ms="refresh()"
+          @input="typeYear()"
         />
       </div>
 
@@ -116,14 +116,16 @@
   <div class="flex flex-col gap-1.5" role="group" aria-label="{{ $label }}">
     <button
       type="button"
-      x-show="! picking"
-      @if (! $isGregorian) x-cloak @endif
-      @click="picking = true; $nextTick(() => $refs.calendarChoice.focus())"
+      x-ref="calendarToggle"
+      aria-controls="{{ $id }}-calendar-choice"
+      aria-expanded="{{ $isGregorian ? 'false' : 'true' }}"
+      x-bind:aria-expanded="picking ? 'true' : 'false'"
+      @click="toggle()"
       class="w-fit cursor-pointer text-xs text-muted underline decoration-hairline-strong underline-offset-2 hover:text-ink hover:decoration-ink focus-ring"
     >{{ __('Use another calendar') }}</button>
 
     <div id="{{ $id }}-calendar-choice" class="flex items-end gap-2" x-show="picking" @if ($isGregorian) x-cloak @endif>
-      <x-select :id="$id.'-calendar'" name="" :label="__('Calendar')" size="small" x-ref="calendarChoice" @change="choose($event.target.value)">
+      <x-select :id="$id.'-calendar'" name="" :label="__('Calendar')" size="small" x-ref="calendarChoice" x-bind:value="calendar" @change="choose($event.target.value)">
         @foreach ($calendars as $calendar)
           <option value="{{ $calendar['value'] }}" @selected($calendar['value'] === $state['calendar'])>{{ $calendar['label'] }}</option>
         @endforeach

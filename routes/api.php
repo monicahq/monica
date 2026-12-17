@@ -453,7 +453,7 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('relationship-types/{relationshipType}/position', [RelationshipTypePositionController::class, 'update'])->where('relationshipType', '[0-9a-fA-F-]{36}')->name('relationshipTypes.position.update');
 
         Route::match(['GET', 'QUERY'], 'calendars', [CalendarController::class, 'index'])->name('calendars');
-        Route::match(['GET', 'QUERY'], 'calendars/{calendar}/years/{year}', [CalendarYearController::class, 'show'])->where('year', '[0-9]+')->name('calendars.years.show');
+        Route::match(['GET', 'QUERY'], 'calendars/{calendar}/years/{year}', [CalendarYearController::class, 'show'])->where('year', '[0-9]{1,5}')->name('calendars.years.show');
         Route::match(['GET', 'QUERY'], 'calendars/{calendar}/occurrences', [CalendarOccurrenceController::class, 'index'])->name('calendars.occurrences');
         Route::match(['GET', 'QUERY'], 'countries', [CountryController::class, 'index'])->name('countries');
         Route::match(['GET', 'QUERY'], 'currencies', [CurrencyController::class, 'index'])->name('currencies');

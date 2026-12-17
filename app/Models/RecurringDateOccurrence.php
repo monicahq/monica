@@ -21,7 +21,7 @@ use Override;
  * Class RecurringDateOccurrence
  *
  * One Gregorian day a recurring date written in another calendar falls on. The database cannot
- * work such a day out, so the days from the day before the current month began to 400 days
+ * work such a day out, so the days from the first day of yesterday's month to 400 days
  * ahead are written down, and a smart list filtering on a date reads them like any column.
  * Gregorian dates have no rows: their day is read from the date itself.
  *
