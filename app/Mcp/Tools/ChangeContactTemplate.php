@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Put a contact on another template or published version. Unmatched answers are set aside, not deleted, and their reminders stop. Run preview-contact-template-change first; show the person.')]
+#[Description('Put a contact on another template or published version. Unmatched answers are set aside under Unused answers, not deleted, and their reminders stop. Run preview-contact-template-change first; show the person.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

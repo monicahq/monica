@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Record a possession lent to or borrowed from a contact of its vault. Give contact_id or new_contact. Only one loan can be active at a time.')]
+#[Description('Record a possession lent to or borrowed from a contact of its vault. Give contact_id or new_contact. The owner does not change. Only one loan can be active at a time.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
