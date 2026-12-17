@@ -84,8 +84,10 @@ class Sidebar extends Component
     /** @return array{lists: list<array{key: string, label: string, icon: string, url: string, colour: string}>, newUrl: string} */
     private function smartLists(): array
     {
+        $smartLists = $this->vault->smartLists()->get();
+
         return [
-            'lists' => $this->vault->smartLists()->get()
+            'lists' => $smartLists
                 ->map(fn (SmartList $smartList): array => [
                     'key' => "smart-list-{$smartList->uuid}",
                     'label' => $smartList->name,
@@ -94,7 +96,9 @@ class Sidebar extends Component
                     'colour' => $smartList->colour->value,
                 ])
                 ->all(),
-            'newUrl' => route('smartLists.new', $this->vault),
+            'newUrl' => $smartLists->isEmpty()
+                ? route('smartLists.index', $this->vault)
+                : route('smartLists.new', $this->vault),
         ];
     }
 }

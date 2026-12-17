@@ -76,8 +76,15 @@
       </span>
 
       <div class="flex min-w-0 flex-col gap-1">
-        <h1 class="text-page-title text-balance text-ink" x-text="name.trim() || @js($viewModel->title())">{{ $viewModel->name() !== '' ? $viewModel->name() : $viewModel->title() }}</h1>
-        <p class="max-w-[68ch] text-base text-pretty text-body">{{ __('Describe who belongs here and the list keeps itself up to date as your contacts change. The preview follows every change.') }}</p>
+        <div class="flex items-center gap-2">
+          <h1 class="text-page-title text-balance text-ink" x-text="name.trim() || @js($viewModel->title())">{{ $viewModel->name() !== '' ? $viewModel->name() : $viewModel->title() }}</h1>
+          <x-help
+            :label="__('Help about smart lists')"
+            :title="__('What is a smart list?')"
+            guide="contacts.smart-lists"
+          >{{ __("A smart list automatically gathers people based on conditions you choose. Unlike a regular group, you don't need to add or remove anyone manually.") }}</x-help>
+        </div>
+        <p class="max-w-[68ch] text-base text-pretty text-body">{{ __('Create a list of people based on conditions you choose. Monica automatically adds or removes people as they match or stop matching those conditions.') }}</p>
       </div>
     </header>
 
@@ -96,7 +103,6 @@
 
             <div class="min-w-0">
               <h2 class="text-card-title text-ink">{{ __('Details') }}</h2>
-              <p class="text-sm text-muted">{{ __('What the list is called and how it shows in the column.') }}</p>
             </div>
           </div>
 
@@ -174,7 +180,6 @@
 
             <div class="min-w-0">
               <h2 class="text-card-title text-ink">{{ __('Which contacts to look at') }}</h2>
-              <p class="text-sm text-muted">{{ __('The conditions below only run against these people.') }}</p>
             </div>
           </div>
 
