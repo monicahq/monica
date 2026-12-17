@@ -39,6 +39,7 @@ use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -1140,6 +1141,17 @@ class ContactTest extends TestCase
         foreach ($results as $contact) {
             $this->assertSame([$beets->id], $contact->fieldValues->first()->getRelation('chosenItems')->pluck('id')->all());
         }
+    }
+
+    #[Test]
+    public function it_loads_nothing_to_send_itself_to_an_engine_that_keeps_nothing(): void
+    {
+        $dwight = Contact::factory()->create();
+
+        DB::enableQueryLog();
+        $dwight->searchable();
+
+        $this->assertSame([], DB::getQueryLog());
     }
 
     #[Test]
