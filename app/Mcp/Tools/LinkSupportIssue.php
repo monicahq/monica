@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: link a support request to a GitHub issue or pull request it waits on, so the administrators know whom to write back to when it ships. The user does not see it. The status does not change.')]
+#[Description('Admin: link a support request to the GitHub issue or pull request it waits on. Hidden from the user.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -54,7 +54,7 @@ class LinkSupportIssue extends Tool
     {
         return [
             'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
-            'reference' => $schema->string()->description('The issue as owner/repository#number, or its address on GitHub.')->required(),
+            'reference' => $schema->string()->description('owner/repository#number, or its GitHub address.')->required(),
         ];
     }
 }

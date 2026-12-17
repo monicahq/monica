@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: confirm that a withdrawn testimonial is off the website, which deletes its text, its history and its photo for good.')]
+#[Description('Admin: confirm a withdrawn testimonial is off the website; deletes its text, history and photo for good.')]
 #[IsReadOnly(false)]
 #[IsDestructive(true)]
 #[IsOpenWorld(false)]

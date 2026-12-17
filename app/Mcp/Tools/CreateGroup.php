@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a group of contacts in a vault, such as a household, a couple or a team. It starts with nobody in it.')]
+#[Description('Create an empty group, such as a household or a team.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -54,12 +54,12 @@ class CreateGroup extends Tool
     {
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'name' => $schema->string()->description('What the group is called.')->required(),
-            'description' => $schema->string()->nullable()->description('Anything to say about the group.'),
-            'started_on' => $schema->string()->nullable()->description('When the group came together, as YYYY-MM-DD.'),
-            'started_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('How precisely the start is known.'),
-            'ended_on' => $schema->string()->nullable()->description('When the group ended, as YYYY-MM-DD.'),
-            'ended_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('How precisely the end is known.'),
+            'name' => $schema->string()->description('Group name.')->required(),
+            'description' => $schema->string()->nullable()->description('Free text.'),
+            'started_on' => $schema->string()->nullable()->description('YYYY-MM-DD.'),
+            'started_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('Precision of started_on.'),
+            'ended_on' => $schema->string()->nullable()->description('YYYY-MM-DD.'),
+            'ended_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('Precision of ended_on.'),
         ];
     }
 }

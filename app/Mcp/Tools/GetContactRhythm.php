@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read how often the user wants to keep in touch with a contact and where things stand: the rhythm, Last in touch, the next suggested day, a snooze, and a status of disabled, upcoming, due_today, overdue or snoozed. disabled means no rhythm is set.')]
+#[Description('Read a contact\'s Keep in touch rhythm, next suggested day, snooze and status (disabled: no rhythm).')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

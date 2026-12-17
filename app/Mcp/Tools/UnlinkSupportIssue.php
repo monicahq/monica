@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: remove the link between a support request and a GitHub issue. The history of the request keeps that it was linked, and the issue can be linked again.')]
+#[Description('Admin: unlink a GitHub issue from a support request; the history keeps it.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

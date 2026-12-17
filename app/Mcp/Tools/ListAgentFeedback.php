@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: list the reports AI agents sent with submit-feedback, newest first, in one status (new by default, accepted, fixed, dismissed or all), with the count of each status. Filter by text, kind or severity.')]
+#[Description('Admin: list submit-feedback reports, newest first, in one status, with counts per status.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -53,12 +53,12 @@ class ListAgentFeedback extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'status' => $schema->string()->enum([...AgentFeedbackStatusEnum::values(), 'all'])->description('Which reports to list.'),
-            'q' => $schema->string()->description('Words found in the title, the tool, or the name or email address of the user.'),
-            'kind' => $schema->string()->enum(AgentFeedbackKindEnum::values())->description('Only this kind.'),
-            'severity' => $schema->string()->enum(AgentFeedbackSeverityEnum::values())->description('Only this severity.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many reports a page holds: {$default} unless asked, {$maximum} at most."),
+            'status' => $schema->string()->enum([...AgentFeedbackStatusEnum::values(), 'all'])->description('new if left out.'),
+            'q' => $schema->string()->description('Title, tool, or user name or email.'),
+            'kind' => $schema->string()->enum(AgentFeedbackKindEnum::values())->description('Filter by kind.'),
+            'severity' => $schema->string()->enum(AgentFeedbackSeverityEnum::values())->description('Filter by severity.'),
+            'page' => $schema->integer()->description('From 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, max {$maximum}."),
         ];
     }
 }

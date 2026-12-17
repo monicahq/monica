@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Stop keeping a file with a group. The file stays wherever else it is used, and is swept up after a grace period once nothing uses it.')]
+#[Description('Detach a file from a group; it is deleted after a grace period once nothing uses it.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -67,7 +67,7 @@ class RemoveGroupFile extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'group' => $schema->string()->description('The id from list-groups.')->required(),
-            'file' => $schema->string()->description('The id of the file kept with the group, from list-group-files.')->required(),
+            'file' => $schema->string()->description('The id from list-group-files.')->required(),
         ];
     }
 }

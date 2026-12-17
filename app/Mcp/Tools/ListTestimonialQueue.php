@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: list the testimonials in one view (pending by default, approved, published, rejected or removals), oldest first, with the count of each view.')]
+#[Description('Admin: list testimonials in one view, oldest first, with counts per view.')]
 #[IsReadOnly(true)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -47,9 +47,9 @@ class ListTestimonialQueue extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'view' => $schema->string()->enum(['pending', 'approved', 'published', 'rejected', 'removals'])->description('Which testimonials to list.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description('How many testimonials a page holds.'),
+            'view' => $schema->string()->enum(['pending', 'approved', 'published', 'rejected', 'removals'])->description('pending if left out.'),
+            'page' => $schema->integer()->description('From 1.'),
+            'per_page' => $schema->integer()->description('Page size.'),
         ];
     }
 }

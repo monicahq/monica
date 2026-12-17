@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Record, on the user\'s word, whether they remembered one date of a reminder about a group or forgot it. remembered is accepted from the date\'s day, forgotten from the day after. The answer is final and cannot be changed. Only record what the user said.')]
+#[Description('Record the user\'s own answer for a group reminder date: remembered (from that day) or forgotten (from the day after). Final; only what the user said.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -61,7 +61,7 @@ class AnswerGroupReminderOccurrence extends Tool
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'group' => $schema->string()->description('The id from list-groups.')->required(),
             'occurrence' => $schema->string()->description('The id from list-group-reminder-occurrences.')->required(),
-            'answer' => $schema->string()->enum(ReminderAnswerEnum::values())->description('Whether the user remembered the date or forgot it.')->required(),
+            'answer' => $schema->string()->enum(ReminderAnswerEnum::values())->description('The user\'s answer.')->required(),
         ];
     }
 }

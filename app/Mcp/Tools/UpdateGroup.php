@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change the name, the description or the dates of a group.')]
+#[Description('Change a group\'s name, description or dates.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -57,12 +57,12 @@ class UpdateGroup extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'group' => $schema->string()->description('The id from list-groups.')->required(),
-            'name' => $schema->string()->description('A new name.'),
-            'description' => $schema->string()->nullable()->description('Anything to say about the group.'),
-            'started_on' => $schema->string()->nullable()->description('When the group came together, as YYYY-MM-DD.'),
-            'started_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('How precisely the start is known.'),
-            'ended_on' => $schema->string()->nullable()->description('When the group ended, as YYYY-MM-DD.'),
-            'ended_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('How precisely the end is known.'),
+            'name' => $schema->string()->description('New name.'),
+            'description' => $schema->string()->nullable()->description('Free text.'),
+            'started_on' => $schema->string()->nullable()->description('YYYY-MM-DD.'),
+            'started_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('Precision of started_on.'),
+            'ended_on' => $schema->string()->nullable()->description('YYYY-MM-DD.'),
+            'ended_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('Precision of ended_on.'),
         ];
     }
 }

@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the dates the reminders about a group produced, with what the user answered for each: remembered, forgotten, or no answer. A missing answer never means forgotten, and a notification sent or read never means remembered.')]
+#[Description('List a group\'s reminder dates with the user\'s answer: remembered, forgotten or none.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -61,9 +61,9 @@ class ListGroupReminderOccurrences extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'group' => $schema->string()->description('The id from list-groups.')->required(),
-            'category' => $schema->string()->enum(ReminderDates::categories())->description('Only one kind of date: overdue, today, upcoming or history. Every date, newest first, when left out.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many dates a page holds: {$default} unless asked, {$maximum} at most."),
+            'category' => $schema->string()->enum(ReminderDates::categories())->description('Every date, newest first, if left out.'),
+            'page' => $schema->integer()->description('From 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, max {$maximum}."),
         ];
     }
 }

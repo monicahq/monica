@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Hide the suggestion to reconnect with a contact until a day, such as next Monday. Nothing else changes: not Last in touch, not the rhythm, not the suggested day. The suggestion comes back on that day if nothing was recorded meanwhile.')]
+#[Description('Hide a contact\'s reconnect suggestion until a day. Nothing else changes.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,7 +48,7 @@ class SnoozeContactRhythm extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'until' => $schema->string()->description('The day the suggestion comes back, as YYYY-MM-DD. It must be after today.')->required(),
+            'until' => $schema->string()->description('YYYY-MM-DD, after today.')->required(),
         ];
     }
 }

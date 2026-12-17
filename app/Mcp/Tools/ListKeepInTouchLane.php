@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the people of one Keep in touch lane of a vault: undecided holds everybody without a rhythm, the others hold the people kept in touch with at that rhythm, and days those with a number of days of their own. Each person comes with their rhythm, Last in touch and next suggested day, and meta.counts gives how many people every lane holds. Move somebody to another lane with create-contact-rhythm, update-contact-rhythm or delete-contact-rhythm.')]
+#[Description('List one Keep in touch lane of a vault: undecided is everybody without a rhythm, days those with a custom day count. meta.counts gives each lane\'s size. Move people with create-contact-rhythm, update-contact-rhythm or delete-contact-rhythm.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -50,10 +50,10 @@ class ListKeepInTouchLane extends Tool
 
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'lane' => $schema->string()->enum(KeepInTouchLaneEnum::values())->description('The lane to list.')->required(),
-            'query' => $schema->string()->description('Only the people whose name or nickname holds these words, in every lane and every count.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many people a page holds: {$default} unless asked, {$maximum} at most."),
+            'lane' => $schema->string()->enum(KeepInTouchLaneEnum::values())->description('Lane to list.')->required(),
+            'query' => $schema->string()->description('Name or nickname words; filters lanes and counts.'),
+            'page' => $schema->integer()->description('From 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, max {$maximum}."),
         ];
     }
 }

@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a membership that was recorded by mistake. Somebody who really left keeps their membership with a leave date instead, given through update-group-member.')]
+#[Description('Delete a membership recorded by mistake; for somebody who left, set left_on with update-group-member.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

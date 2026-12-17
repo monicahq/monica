@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Reactivate one reminder about a contact that was suspended when they were marked as deceased. A reminder stopped for another reason is refused.')]
+#[Description('Reactivate a reminder suspended by marking its contact deceased; others are refused.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

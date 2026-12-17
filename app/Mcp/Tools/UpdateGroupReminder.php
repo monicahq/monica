@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change what a reminder about a group says and when it comes back. Dates after today that nobody answered are replaced. Answers already given never change.')]
+#[Description('Change a group reminder. Unanswered future dates are replaced; answers stay.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld]
@@ -61,12 +61,12 @@ class UpdateGroupReminder extends Tool
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'group' => $schema->string()->description('The id from list-groups.')->required(),
             'reminder' => $schema->string()->description('The id from list-group-reminders.')->required(),
-            'name' => $schema->string()->description('What the reminder says.'),
-            'starts_on' => $schema->string()->description('A new first date, as YYYY-MM-DD.'),
-            'cadence' => $schema->string()->enum(ReminderCadenceEnum::values())->description('How often the reminder comes back.'),
-            'interval' => $schema->integer()->description('The number of cadence units between two dates, from 1 to 99: cadence weekly with interval 2 means every two weeks.'),
-            'time' => $schema->string()->description('The local time the reminder is notified at, as HH:MM.'),
-            'timezone' => $schema->string()->description('The time zone the time is read in.'),
+            'name' => $schema->string()->description('Reminder text.'),
+            'starts_on' => $schema->string()->description('YYYY-MM-DD.'),
+            'cadence' => $schema->string()->enum(ReminderCadenceEnum::values())->description('Repetition.'),
+            'interval' => $schema->integer()->description('Cadence units apart, 1 to 99 (weekly with 2: fortnightly).'),
+            'time' => $schema->string()->description('HH:MM, local.'),
+            'timezone' => $schema->string()->description('Time zone.'),
         ];
     }
 }

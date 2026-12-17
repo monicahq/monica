@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Put a contact of the vault in a group, optionally with a role and the dates they joined and left. Somebody already in the group today cannot be added twice.')]
+#[Description('Add a vault contact to a group. Somebody currently in it cannot be added twice.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -59,12 +59,12 @@ class AddGroupMember extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'group' => $schema->string()->description('The id from list-groups.')->required(),
-            'contact' => $schema->string()->description('The id of the contact to add, from list-contacts.')->required(),
-            'role' => $schema->string()->nullable()->description('What the contact is in the group, in their own words, such as Father or Temp.'),
-            'joined_on' => $schema->string()->nullable()->description('When they joined, as YYYY-MM-DD.'),
-            'joined_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('How precisely the join is known.'),
-            'left_on' => $schema->string()->nullable()->description('When they left, as YYYY-MM-DD. Giving one is how somebody leaves the group.'),
-            'left_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('How precisely the departure is known.'),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
+            'role' => $schema->string()->nullable()->description('Free text, such as Father or Temp.'),
+            'joined_on' => $schema->string()->nullable()->description('YYYY-MM-DD.'),
+            'joined_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('Precision of joined_on.'),
+            'left_on' => $schema->string()->nullable()->description('YYYY-MM-DD; how somebody leaves.'),
+            'left_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('Precision of left_on.'),
         ];
     }
 }

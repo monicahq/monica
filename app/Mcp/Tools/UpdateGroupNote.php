@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change what a note about a group says. It keeps the day it was written.')]
+#[Description('Change a group note\'s text; its date stays.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -60,7 +60,7 @@ class UpdateGroupNote extends Tool
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'group' => $schema->string()->description('The id from list-groups.')->required(),
             'note' => $schema->string()->description('The id from list-group-notes.')->required(),
-            'body' => $schema->string()->description('What the note says now, as plain text.'),
+            'body' => $schema->string()->description('New text, plain.'),
         ];
     }
 }

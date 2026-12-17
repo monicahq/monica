@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: move a support request to another status (to_handle, waiting_on_user or solved). The move is written to its status history. Nobody is emailed.')]
+#[Description('Admin: change a support request\'s status, recorded in its history. Nobody is emailed.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -55,7 +55,7 @@ class ChangeSupportRequestStatus extends Tool
     {
         return [
             'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
-            'status' => $schema->string()->enum(SupportRequestStatusEnum::values())->description('The status to move the request to.')->required(),
+            'status' => $schema->string()->enum(SupportRequestStatusEnum::values())->description('New status.')->required(),
         ];
     }
 }

@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: move an agent feedback report. A new report can be accepted or dismissed, an accepted one fixed or dismissed, and a fixed or dismissed one reopened to new. The move is written to the administrator log.')]
+#[Description('Admin: move a feedback report: new to accepted or dismissed, accepted to fixed or dismissed, fixed or dismissed back to new.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -53,7 +53,7 @@ class ChangeAgentFeedbackStatus extends Tool
     {
         return [
             'report' => $schema->string()->description('The id from list-agent-feedback.')->required(),
-            'status' => $schema->string()->enum(AgentFeedbackStatusEnum::values())->description('The status to move the report to.')->required(),
+            'status' => $schema->string()->enum(AgentFeedbackStatusEnum::values())->description('New status.')->required(),
         ];
     }
 }

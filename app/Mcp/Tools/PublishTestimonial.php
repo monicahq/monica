@@ -17,7 +17,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: record that an approved testimonial is now on the website. Nothing is published by this call: the website is updated by hand first.')]
+#[Description('Admin: record that an approved testimonial is on the website. Publishes nothing itself; update the website by hand first.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -32,7 +32,7 @@ class PublishTestimonial extends Tool
     {
         return [
             'testimonial' => $schema->string()->description('The id from list-testimonial-queue.')->required(),
-            'version' => $schema->integer()->description('The version you put on the website, as get-testimonial-for-review gives it.')->required(),
+            'version' => $schema->integer()->description('Version put on the website, from get-testimonial-for-review.')->required(),
         ];
     }
 }

@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one support request of the account with its whole thread: what the user wrote, the replies of the support team, and the names and sizes of the files sent. The content of a file is not returned.')]
+#[Description('Read one support request with its thread and file names (not contents).')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

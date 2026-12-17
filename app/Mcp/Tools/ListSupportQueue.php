@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: list the support requests of every account, oldest first, in one view (to_handle by default, waiting_on_user, solved or all), with the count of each view. Filter by text, category, user id, age (day, week, old) or whether it is linked to a GitHub issue.')]
+#[Description('Admin: list every account\'s support requests, oldest first, with counts per view.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -50,14 +50,14 @@ class ListSupportQueue extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'view' => $schema->string()->enum(['to_handle', 'waiting_on_user', 'solved', 'all'])->description('Which requests to list.'),
-            'q' => $schema->string()->description('Words found in the subject, a message, the name or the email address of the user, or the request number.'),
-            'category' => $schema->string()->enum(['feature', 'billing', 'email', 'question', 'technical'])->description('Only this category.'),
-            'user' => $schema->integer()->description('Only the requests of this user id.'),
-            'age' => $schema->string()->enum(['day', 'week', 'old'])->description('Opened in the last day, between one and seven days ago, or longer ago.'),
-            'linked' => $schema->string()->enum(['yes', 'no'])->description('Only the requests linked to a GitHub issue, or only those linked to none.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many requests a page holds: {$default} unless asked, {$maximum} at most."),
+            'view' => $schema->string()->enum(['to_handle', 'waiting_on_user', 'solved', 'all'])->description('to_handle if left out.'),
+            'q' => $schema->string()->description('Subject, message, user name or email, or request number.'),
+            'category' => $schema->string()->enum(['feature', 'billing', 'email', 'question', 'technical'])->description('Filter by category.'),
+            'user' => $schema->integer()->description('Filter by user id.'),
+            'age' => $schema->string()->enum(['day', 'week', 'old'])->description('Opened within a day, 1 to 7 days ago, or earlier.'),
+            'linked' => $schema->string()->enum(['yes', 'no'])->description('Linked to a GitHub issue or not.'),
+            'page' => $schema->integer()->description('From 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, max {$maximum}."),
         ];
     }
 }
