@@ -8,7 +8,7 @@ Caps are in [spec.md](./spec.md); how they are measured is in [research.md](./re
 php artisan test --filter=McpToolListSizeTest
 ```
 
-Expected before the change: fails, reporting about 292 KB for the full list and about 250 KB for an ordinary account,
+Expected before the change: fails, reporting about 292 KB for the full list and about 273 KB for an ordinary account,
 with the five largest tools. Expected after: passes.
 
 ## 2. Nothing else moved

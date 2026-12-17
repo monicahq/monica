@@ -23,9 +23,9 @@ class McpToolListSizeTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const int FULL_LIST_CAP = 200_000;
+    private const int FULL_LIST_CAP = 230_000;
 
-    private const int ORDINARY_LIST_CAP = 170_000;
+    private const int ORDINARY_LIST_CAP = 200_000;
 
     private const int TOOL_CAP = 4_000;
 

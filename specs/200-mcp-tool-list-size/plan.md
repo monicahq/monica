@@ -4,7 +4,7 @@
 
 ## Summary
 
-Shrink what `tools/list` returns from 292 KB to at most 200 KB (ordinary account: 250 KB to at most 170 KB) without
+Shrink what `tools/list` returns from 292 KB to at most 230 KB (ordinary account: 273 KB to at most 200 KB) without
 changing any tool's name, parameters or behaviour. Three mechanical cuts first, then hand rewriting of descriptions from
 the largest tool down, guarded by a size test. Figures and choices are in [research.md](./research.md).
 
@@ -81,6 +81,6 @@ hold with at least 5 KB margin.
 
 | Risk | Mitigation |
 | --- | --- |
-| Prose cut of about half loses a rule an assistant relied on | Phase 3 keeps every refusal, shape and side effect; review cases in quickstart |
+| Prose cut of about 40% loses a rule an assistant relied on | Phase 3 keeps every refusal, shape and side effect; review cases in quickstart |
 | A later tool pushes the list over again | The size test fails in CI with the offenders named |
 | The reviewer measures differently (escaping, instructions included) | Caps keep 50 KB or more of margin under 250 KB |

@@ -14,8 +14,9 @@ on `main`, 292,037 in all. Caps are in [spec.md](./spec.md) FR-001 to FR-004.
 | Tighten every other tool and parameter description | the rest | same |
 
 Decision: apply the first three mechanically, measure, then rewrite prose from the largest tool down until both caps
-hold. The mechanical levers bring the full list to about 262 KB, so prose must give up about 62 KB of its roughly
-115 KB. That is the bulk of the work and the only part needing judgement.
+hold. Measured after them: 264 KB full, 246 KB ordinary. The ordinary cap binds: prose must give up about 51 KB of
+its roughly 117 KB, about 40%. Caps of 200 and 170 KB were dropped on 2026-12-17: they needed a 65% cut and would
+have cost rules an assistant relies on.
 
 Rejected: removing or hiding tools (spec forbids it); splitting the server into several endpoints (the plugin ships one).
 

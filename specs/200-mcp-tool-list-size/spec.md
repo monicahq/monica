@@ -13,7 +13,7 @@ Measured on `main` on 2026-12-17, as the JSON a client receives when it lists th
 
 | Audience | Tools | Size |
 | --- | --- | --- |
-| An ordinary account (no feature flag, not an administrator) | 261 | 250 KB |
+| An ordinary account (not an administrator) | 287 | 273 KB |
 | Every tool, every flag on, an administrator | 312 | 292 KB |
 
 The ordinary list alone already exceeds the 250 KB allowed for list and listing together. Tool descriptions take about
@@ -85,8 +85,8 @@ refusal days later.
 
 ### Functional Requirements
 
-- **FR-001**: The full tool list (every tool, every feature flag on, as an administrator) MUST be at most 200 KB.
-- **FR-002**: The tool list an ordinary account sees MUST be at most 170 KB, leaving at least 80 KB for the listing text.
+- **FR-001**: The full tool list (every tool, every feature flag on, as an administrator) MUST be at most 230 KB.
+- **FR-002**: The tool list an ordinary account sees MUST be at most 200 KB, leaving at least 50 KB for the listing text.
 - **FR-003**: A single tool definition MUST NOT exceed 4 KB.
 - **FR-004**: An input schema MUST NOT nest more than 5 schema levels, the root object counting as one.
 - **FR-005**: Every tool MUST keep its name, its parameters, their types, which are required, and their accepted values.
@@ -101,7 +101,7 @@ refusal days later.
 
 ## Success Criteria *(mandatory)*
 
-- **SC-001**: The full tool list measures at most 200 KB and the ordinary account list at most 170 KB.
+- **SC-001**: The full tool list measures at most 230 KB and the ordinary account list at most 200 KB.
 - **SC-002**: The resubmitted plugin is not refused for size.
 - **SC-003**: Every plugin review case that passes against today's server still passes against the shortened one.
 - **SC-004**: Growing the list past any cap makes the suite fail in CI before merge.

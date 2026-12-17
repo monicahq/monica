@@ -8,14 +8,14 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Dump every tool's `inputSchema` with all `description` keys removed, on `main`, to a JSON file outside the repository, for the FR-005 diff in quickstart step 3
+- [X] T001 Dump every tool's `inputSchema` with all `description` keys removed, on `main`, to a JSON file outside the repository, for the FR-005 diff in quickstart step 3
 
 ## Phase 2: Foundational (blocks everything)
 
-- [ ] T002 Write `tests/Feature/Mcp/McpToolListSizeTest.php`: full list (administrator, every scope, `groups` on) at most 200,000 bytes, ordinary key at most 170,000, each tool at most 4,000, schema depth at most 5 (research R3, R4); failures name value, cap and the five largest tools
-- [ ] T003 Run T002 and record the failing sizes in the pull request description as the baseline
+- [X] T002 Write `tests/Feature/Mcp/McpToolListSizeTest.php`: full list (administrator, every scope, `groups` on) at most 230,000 bytes, ordinary key at most 200,000, each tool at most 4,000, schema depth at most 5 (research R3, R4); failures name value, cap and the five largest tools
+- [X] T003 Run T002 and record the failing sizes in the pull request description as the baseline
 
-**Checkpoint**: the guard fails with about 292 KB and 250 KB.
+**Checkpoint**: the guard fails with about 292 KB and 273 KB.
 
 ## Phase 3: User Story 1, the plugin passes the size check (P1)
 
@@ -23,10 +23,10 @@
 
 Mechanical cuts (research R1, R2), one commit each, re-running T002 after each:
 
-- [ ] T004 [US1] Override `toArray()` in `app/Mcp/Tools/MirrorsAnApiCapability.php` to unset `annotations.title`, keeping the top level `title`
-- [ ] T005 [US1] Rewrite every `The id of the X, as list-x gives it.` in `app/Mcp/Tools/*.php` to `The id from list-x.`, keeping trailing clauses, by script, then read the diff
-- [ ] T006 [US1] Remove `The change is written to the account log.` from tool descriptions in `app/Mcp/Tools/*.php`; confirm `app/Mcp/Servers/MonicaServer.php` instructions still say it once (FR-006)
-- [ ] T007 [US1] Move identical repeated sentences (page number, reminder object, cadence interval, sensitive fields scope) into shared constants in `app/Mcp/Tools/MirrorsAnApiCapability.php`, then shorten each once
+- [X] T004 [US1] Override `toArray()` in `app/Mcp/Tools/MirrorsAnApiCapability.php` to unset `annotations.title`, keeping the top level `title`
+- [X] T005 [US1] Rewrite every `The id of the X, as list-x gives it.` in `app/Mcp/Tools/*.php` to `The id from list-x.`, keeping trailing clauses, by script, then read the diff
+- [X] T006 [US1] Remove `The change is written to the account log.` from tool descriptions in `app/Mcp/Tools/*.php`; confirm `app/Mcp/Servers/MonicaServer.php` instructions still say it once (FR-006)
+- [X] T007 [US1] (folded into T008 to T017: the repeats left are too few to share) Move identical repeated sentences (page number, reminder object, cadence interval, sensitive fields scope) into shared constants in `app/Mcp/Tools/MirrorsAnApiCapability.php`, then shorten each once
 
 Prose rewrite (plan Phase 3), largest domain first. Each task keeps every rule FR-006 and FR-008 protect, writes no dash as punctuation, and commits separately:
 
