@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\AddGroupFile;
 use App\Actions\AddSectionToStructureVersion;
 use App\Actions\CreateDefaultValueLists;
+use App\Actions\CreateFieldValueRow;
 use App\Actions\CreateLifeEvent;
 use App\Actions\CreateManualReminder;
 use App\Actions\CreateStructureVersionDraft;
@@ -91,6 +92,33 @@ class AccountTransferRoundTripTest extends TestCase
         $this->assertNotEmpty(Entity::query()->where('vault_id', $this->dunderMifflin->id)->get());
         $this->assertNotEmpty(Reminder::query()->where('vault_id', $this->dunderMifflin->id)->get());
         $this->assertSame($this->described($this->dunderMifflin), $this->described(Vault::query()->findOrFail($import->vault_id)));
+    }
+
+    #[Test]
+    public function it_keeps_a_note_as_written_through_a_native_transfer(): void
+    {
+        $contact = Contact::query()->where('vault_id', $this->dunderMifflin->id)->where('is_me', false)->orderBy('id')->firstOrFail();
+        $field = Field::query()
+            ->whereIn('section_version_id', $contact->structureVersion->assembly()->select('section_version_id'))
+            ->where('key', 'note')
+            ->firstOrFail();
+        $row = new CreateFieldValueRow(user: $this->michael, valuable: $contact, field: $field->parent)->execute();
+        $body = "    \$award = 'Hottest';\n\nsecond line\n\n";
+
+        new SetFieldValue(user: $this->michael, valuable: $contact, field: $field, row: $row, value: $body, keepValueAsWritten: true)->execute();
+
+        $import = $this->importedByPam();
+
+        $this->assertSame(AccountImportStatusEnum::Completed, $import->status);
+        $this->assertSame([], $import->items()->whereNotNull('reason')->pluck('reason', 'kind')->all());
+        $copy = Contact::query()->where('vault_id', $import->vault_id)->get()
+            ->firstOrFail(fn (Contact $candidate): bool => $this->nameOf($candidate) === $this->nameOf($contact));
+        $this->assertContains($body, FieldValue::query()
+            ->where('valuable_type', $copy->getMorphClass())
+            ->where('valuable_id', $copy->id)
+            ->where('field_key', 'note')
+            ->pluck('value_text')
+            ->all());
     }
 
     #[Test]

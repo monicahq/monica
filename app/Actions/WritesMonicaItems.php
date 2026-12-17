@@ -811,6 +811,7 @@ trait WritesMonicaItems
             yearIsUnknown: (bool) ($value['year_is_unknown'] ?? false),
             monthIsUnknown: (bool) ($value['month_is_unknown'] ?? false),
             writesToTheJournal: false,
+            keepValueAsWritten: $field->key === 'note' && $field->parent?->key === 'notes',
         )->execute();
     }
 

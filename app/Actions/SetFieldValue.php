@@ -70,6 +70,7 @@ class SetFieldValue
         private readonly bool $writesToTheJournal = true,
         private readonly bool $validateNumberRange = false,
         private readonly ?Collection $heldValues = null,
+        private readonly bool $keepValueAsWritten = false,
     ) {}
 
     public function execute(): FieldValue
@@ -326,7 +327,10 @@ class SetFieldValue
         $this->column = (string) $this->field->type->valueColumn();
 
         $this->columnValue = match ($this->column) {
-            'value_string', 'value_text' => TextSanitizer::nullablePlainText($this->value === null ? null : (string) $this->value),
+            'value_string' => TextSanitizer::nullablePlainText($this->value === null ? null : (string) $this->value),
+            'value_text' => $this->keepValueAsWritten
+                ? TextSanitizer::nullablePlainTextAsWritten($this->value === null ? null : (string) $this->value)
+                : TextSanitizer::nullablePlainText($this->value === null ? null : (string) $this->value),
             'value_number' => $this->value === null ? null : (float) $this->value,
             'value_boolean' => (bool) $this->value,
             'value_date' => $this->readTheDate(),
