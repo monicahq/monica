@@ -45,7 +45,7 @@ $rest = [
         'parameters' => '{"vault":"0f7e2c1a-6b3d-4e59-8a21-5c9d3b7e1f60"}',
         'parameters_truncated' => false,
         'external_request_id' => null,
-        'ip_address' => '192.168.1.24',
+        'ip_address' => '192.0.2.24',
     ],
     'links' => [
         'self' => $base.'/integration-calls/01a26073-0883-7462-818e-7c7adb3b3e1d',
@@ -82,7 +82,7 @@ $mcp = [
         'parameters' => '{"vault":"0f7e2c1a-6b3d-4e59-8a21-5c9d3b7e1f60","contact":"3e8b1d27-5c4a-4f96-b2e0-7a1c9d5f3b48"}',
         'parameters_truncated' => false,
         'external_request_id' => '7',
-        'ip_address' => '192.168.1.24',
+        'ip_address' => '192.0.2.24',
     ],
     'links' => [
         'self' => $base.'/integration-calls/9d3c6a52-4a8e-4f6b-9f1e-2b7c1d0e5a41',
