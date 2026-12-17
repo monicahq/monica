@@ -44,7 +44,7 @@ class CreateLifeEvent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'life_event_type' => $schema->string()->description('The id of its type, as list-life-event-types gives it. A type switched off cannot be chosen.')->required(),
             'happened_on' => $schema->string()->description('The day it happened, as YYYY-MM-DD.')->required(),
             'participants' => $schema->array()->items($schema->string())->description('The ids of the contacts who were there, in order, as list-contacts gives them. The first is the person it is recorded for.')->required(),

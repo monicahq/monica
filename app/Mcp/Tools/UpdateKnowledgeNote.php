@@ -51,11 +51,11 @@ class UpdateKnowledgeNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'note' => $schema->string()->description('The id of the note, as list-knowledge gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'note' => $schema->string()->description('The id from list-knowledge.')->required(),
             'title' => $schema->string()->description('The new title. A blank title keeps the title the note has.'),
             'body' => $schema->string()->description('The whole new text, in Markdown. An empty text clears the text of the note.'),
-            'folder_id' => $schema->string()->description('The id of the folder to move the note to, as list-knowledge gives it.'),
+            'folder_id' => $schema->string()->description('The id of the folder to move the note to, from list-knowledge.'),
         ];
     }
 }

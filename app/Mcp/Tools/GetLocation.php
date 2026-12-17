@@ -44,7 +44,7 @@ class GetLocation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'location' => $schema->string()->description('The id of the place, as list-locations gives it.')->required(),
+            'location' => $schema->string()->description('The id from list-locations.')->required(),
         ];
     }
 }

@@ -46,7 +46,7 @@ class CreateLifeEventType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_category_id' => $schema->string()->description('The id of the category, as list-life-event-categories gives it.')->required(),
+            'life_event_category_id' => $schema->string()->description('The id from list-life-event-categories.')->required(),
             'name' => $schema->string()->description('The name of the kind of life event, such as Ran a marathon.')->required(),
             'description' => $schema->string()->nullable()->description('A sentence saying what it is for.'),
             'icon' => $schema->string()->nullable()->enum(Section::ICONS)->description('The icon shown next to it.'),

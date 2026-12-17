@@ -49,8 +49,8 @@ class ListContactEntities extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),
             'per_page' => $schema->integer()->description("How many records a page holds: {$default} unless asked, {$maximum} at most."),
         ];

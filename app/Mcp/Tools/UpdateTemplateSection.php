@@ -48,9 +48,9 @@ class UpdateTemplateSection extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
             'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
-            'section' => $schema->string()->description('The id of the section in that version, as get-template-version gives it.')->required(),
+            'section' => $schema->string()->description('The id from get-template-version.')->required(),
             'title_override' => $schema->string()->nullable()->description('What to head the section with in this template. Null goes back to the name of the section.'),
             'is_collapsed_by_default' => $schema->boolean()->description('Whether the section starts folded shut.'),
         ];

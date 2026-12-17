@@ -48,9 +48,9 @@ class GetPossessionValuation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'valuation' => $schema->string()->description('The id of the valuation, as list-possession-valuations gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'valuation' => $schema->string()->description('The id from list-possession-valuations.')->required(),
         ];
     }
 }

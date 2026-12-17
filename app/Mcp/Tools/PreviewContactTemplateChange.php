@@ -48,9 +48,9 @@ class PreviewContactTemplateChange extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
-            'template' => $schema->string()->description('The id of the template to preview, as list-templates gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
+            'template' => $schema->string()->description('The id of the template to preview, from list-templates.')->required(),
             'structure_version_id' => $schema->integer()->nullable()->description('A published version of that template, as list-template-versions gives it. Leave it out to preview what the template publishes now.'),
         ];
     }

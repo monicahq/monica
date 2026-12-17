@@ -45,7 +45,7 @@ class UpdateVault extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'name' => $schema->string()->description('What the vault is called, such as Dunder Mifflin.'),
             'description' => $schema->string()->nullable()->description('What the vault is for.'),
             'colour' => $schema->string()->enum(VaultColourEnum::values())->description('The colour the vault is told apart by.'),

@@ -47,7 +47,7 @@ class SearchRecords extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'query' => $schema->string()->description('The words to find, at least two characters.')->required(),
             'scope' => $schema->string()->enum(['vault', 'account'])->description('vault to search that vault, account to search every vault of the account. vault when left out.'),
             'group' => $schema->string()->description('One result group only, by the key an earlier answer of search-records gave it.'),

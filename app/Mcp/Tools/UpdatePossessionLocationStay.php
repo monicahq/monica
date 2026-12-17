@@ -48,10 +48,10 @@ class UpdatePossessionLocationStay extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'stay' => $schema->string()->description('The id of the stay, as list-possession-location-stays gives it.')->required(),
-            'location_id' => $schema->string()->description('The id of the location, as list-locations gives it.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'stay' => $schema->string()->description('The id from list-possession-location-stays.')->required(),
+            'location_id' => $schema->string()->description('The id from list-locations.'),
             'arrived_on' => $schema->string()->nullable()->description('The day it arrived, as YYYY-MM-DD. Null when unknown.'),
             'left_on' => $schema->string()->nullable()->description('The day it left, as YYYY-MM-DD. Only for a past stay.'),
             'reason' => $schema->string()->nullable()->description('Why it was there, up to 255 characters.'),

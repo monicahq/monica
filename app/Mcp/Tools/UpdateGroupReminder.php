@@ -58,9 +58,9 @@ class UpdateGroupReminder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'reminder' => $schema->string()->description('The id of the reminder, as list-group-reminders gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'reminder' => $schema->string()->description('The id from list-group-reminders.')->required(),
             'name' => $schema->string()->description('What the reminder says.'),
             'starts_on' => $schema->string()->description('A new first date, as YYYY-MM-DD.'),
             'cadence' => $schema->string()->enum(ReminderCadenceEnum::values())->description('How often the reminder comes back.'),

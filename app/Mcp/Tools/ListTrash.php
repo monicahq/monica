@@ -47,7 +47,7 @@ class ListTrash extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'kind' => $schema->string()->enum(['contact', 'entity', 'group', 'relationship', 'life-event', 'reminder', 'group-membership', 'group-note', 'group-file'])->description('Only the items of this kind, those deleted with a person or a group included.'),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),
             'per_page' => $schema->integer()->description("How many items a page holds: {$default} unless asked, {$maximum} at most."),

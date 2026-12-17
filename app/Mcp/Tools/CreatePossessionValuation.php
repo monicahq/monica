@@ -48,8 +48,8 @@ class CreatePossessionValuation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
             'type' => $schema->string()->enum(array_column(PossessionValuationTypeEnum::cases(), 'value'))->description('Where the figure comes from.')->required(),
             'valued_on' => $schema->string()->description('The day the estimate applies to, as YYYY-MM-DD.')->required(),
             'confidence' => $schema->string()->enum(array_column(PossessionValuationConfidenceEnum::cases(), 'value'))->description('How sure somebody is of the figure. Unknown when left out.'),

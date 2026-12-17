@@ -48,11 +48,11 @@ class CreatePossessionLoan extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
             'direction' => $schema->string()->enum(array_column(PossessionLoanDirectionEnum::cases(), 'value'))->description('lent when it leaves your hands, borrowed when it comes into them.')->required(),
             'status' => $schema->string()->enum(array_column(PossessionLoanStatusEnum::cases(), 'value'))->description('planned, active or returned.')->required(),
-            'contact_id' => $schema->string()->description('The id of a contact of the vault, as list-contacts gives it.'),
+            'contact_id' => $schema->string()->description('The id from list-contacts.'),
             'new_contact' => $schema->object([
                 'first_name' => $schema->string()->description('The first name of the new contact.')->required(),
                 'last_name' => $schema->string()->description('The last name of the new contact.'),
@@ -60,8 +60,8 @@ class CreatePossessionLoan extends Tool
             'started_on' => $schema->string()->description('The day the loan started, as YYYY-MM-DD.')->required(),
             'due_on' => $schema->string()->description('The day it is due back, as YYYY-MM-DD.'),
             'returned_on' => $schema->string()->description('The day it came back, as YYYY-MM-DD. Required for a returned loan.'),
-            'condition_out_id' => $schema->string()->description('The id of the condition it left in, as list-possession-conditions gives it.'),
-            'condition_back_id' => $schema->string()->description('The id of the condition it came back in, as list-possession-conditions gives it.'),
+            'condition_out_id' => $schema->string()->description('The id of the condition it left in, from list-possession-conditions.'),
+            'condition_back_id' => $schema->string()->description('The id of the condition it came back in, from list-possession-conditions.'),
             'deposit_amount' => $schema->number()->description('A deposit left against the loan, 0 or more.'),
             'deposit_currency' => $schema->string()->description('The currency of the deposit: a code from list-currencies, one of the account\'s currencies.'),
             'purpose' => $schema->string()->description('Why it was lent or borrowed.'),

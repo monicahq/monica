@@ -51,7 +51,7 @@ class ListContacts extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'query' => $schema->string()->description('Words to search the contacts of the vault for.'),
             'filter' => $schema->string()->enum(ContactGroupingEnum::values())->description('Only the contacts of one grouping. all, the default, leaves out archived contacts and people without a record of their own; names-only lists only the people without a record of their own; favourites lists only the favourites.'),
             'sort' => $schema->string()->enum(ContactSortEnum::values())->description('What the list is ordered by.'),

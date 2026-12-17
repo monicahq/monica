@@ -50,7 +50,7 @@ class DeleteLifeEventType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_type' => $schema->string()->description('The id of the life event type, as list-life-event-types gives it.')->required(),
+            'life_event_type' => $schema->string()->description('The id of the life event type, from list-life-event-types.')->required(),
         ];
     }
 }

@@ -47,9 +47,9 @@ class ListLifeEvents extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of a contact, as list-contacts gives it. Only the life events this contact took part in are listed.'),
-            'life_event_type' => $schema->string()->description('The id of a life event type, as list-life-event-types gives it. Only life events of this type are listed.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts. Only the life events this contact took part in are listed.'),
+            'life_event_type' => $schema->string()->description('The id of a life event type, from list-life-event-types. Only life events of this type are listed.'),
             'slice' => $schema->string()->description('upcoming, for what is dated today or later, nearest first, past, for everything before today, most recent first, or a year such as 2024, for that year up to yesterday, most recent first.'),
             'in_person' => $schema->string()->enum(['true', 'false', 'unspecified'])->description('Only the life events recorded as met in person (true), as not met in person (false), or with no answer (unspecified).'),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),

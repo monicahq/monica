@@ -46,9 +46,9 @@ class MovePossession extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'location_id' => $schema->string()->description('The id of the location it moves to, as list-locations gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'location_id' => $schema->string()->description('The id of the location it moves to, from list-locations.')->required(),
             'moved_on' => $schema->string()->description('The day it moved, as YYYY-MM-DD.')->required(),
             'reason' => $schema->string()->description('Why it moved, up to 255 characters.'),
             'note' => $schema->string()->description('Anything worth knowing about the new stay, up to 5,000 characters.'),

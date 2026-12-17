@@ -47,7 +47,7 @@ class ListLifeEventCategoryTypes extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'life_event_category' => $schema->string()->description('The id of the category, as list-life-event-categories gives it.')->required(),
+            'life_event_category' => $schema->string()->description('The id from list-life-event-categories.')->required(),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),
             'per_page' => $schema->integer()->description("How many life event types a page holds: {$default} unless asked, {$maximum} at most."),
         ];

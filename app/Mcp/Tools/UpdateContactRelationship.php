@@ -49,10 +49,10 @@ class UpdateContactRelationship extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id of either person in the relationship, as list-contacts gives it. holds_role_a is read from the side of this person.')->required(),
-            'relationship' => $schema->string()->description('The id of the relationship, as list-contact-relationships gives it.')->required(),
-            'relationship_type' => $schema->string()->description('The id of a new relationship type, as list-relationship-types gives it.'),
+            'relationship' => $schema->string()->description('The id from list-contact-relationships.')->required(),
+            'relationship_type' => $schema->string()->description('The id of a new relationship type, from list-relationship-types.'),
             'status' => $schema->string()->enum(RelationshipStatusEnum::values())->description('Whether the relationship is current or ended. Setting it back to current clears the end date.'),
             'started_on' => $schema->string()->nullable()->description('When it started, as YYYY-MM-DD.'),
             'ended_on' => $schema->string()->nullable()->description('When it ended, as YYYY-MM-DD, for an ended relationship. The end cannot fall before the start.'),

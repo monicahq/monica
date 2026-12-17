@@ -46,8 +46,8 @@ class SetSmartListView extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'smart_list' => $schema->string()->description('The id of the smart list, as list-smart-lists gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
             'sort' => $schema->string()->nullable()->description('The order: name, added, updated or one of the other orders the people list offers.'),
             'direction' => $schema->string()->nullable()->enum(['asc', 'desc'])->description('Ascending or descending.'),
             'hidden_column_ids' => $schema->array()->items($schema->integer())->description('The ids of the columns to leave out, as get-contact-list-columns gives them.'),

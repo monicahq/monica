@@ -44,7 +44,7 @@ class ListSmartListCriteria extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'template_ids' => $schema->array()->items($schema->string())->description('Only the fields of these templates, as list-templates gives them. Every template when left out.'),
         ];
     }

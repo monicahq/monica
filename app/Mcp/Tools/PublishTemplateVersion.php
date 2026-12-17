@@ -46,7 +46,7 @@ class PublishTemplateVersion extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
             'version' => $schema->integer()->description('The number of the draft to publish, as list-template-versions gives it.')->required(),
             'change_note' => $schema->string()->nullable()->description('What changed. Required from the second published version on.'),
         ];

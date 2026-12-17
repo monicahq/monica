@@ -44,7 +44,7 @@ class SetRelationshipCategoryActivation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'relationship_category' => $schema->string()->description('The id of the category, as list-relationship-categories gives it.')->required(),
+            'relationship_category' => $schema->string()->description('The id from list-relationship-categories.')->required(),
             'is_active' => $schema->boolean()->description('True to offer it, false to stop offering it.')->required(),
         ];
     }

@@ -44,7 +44,7 @@ class DeleteContacts extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contacts' => $schema->array()->items($schema->string())->description('The ids of the contacts to delete, as list-contacts gives them. At most 500.')->required(),
         ];
     }

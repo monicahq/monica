@@ -45,7 +45,7 @@ class CreateContact extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'first_name' => $schema->string()->description('Their given name, the one part a contact cannot go without.')->required(),
             'prefix' => $schema->string()->description('What comes before the name, such as Dr.'),
             'middle_name' => $schema->string()->description('Their middle name.'),
@@ -56,7 +56,7 @@ class CreateContact extends Tool
             'name_order' => $schema->string()->enum(array_column(NameOrderEnum::cases(), 'value'))->description('Which part of the name reads first. Left out, the reader decides.'),
             'is_partial' => $schema->boolean()->description('True for somebody you know of rather than somebody you have written down. A partial contact is off the list of people and out of the count of the plan until they are made full. False when left out.'),
             'is_favourite' => $schema->boolean()->description('True to put the contact at the top of the list. False when left out.'),
-            'structure_version_id' => $schema->integer()->description('The id of the published version of one of your active contact templates, as list-template-versions gives it, which says what the page of the contact holds. Left out, the contact starts from the template the vault uses for new contacts.'),
+            'structure_version_id' => $schema->integer()->description('The id of the published version of one of your active contact templates, from list-template-versions, which says what the page of the contact holds. Left out, the contact starts from the template the vault uses for new contacts.'),
         ];
     }
 }

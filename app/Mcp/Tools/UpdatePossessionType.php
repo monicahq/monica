@@ -46,7 +46,7 @@ class UpdatePossessionType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id of the possession type, as list-possession-types gives it.')->required(),
+            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
             'name' => $schema->string()->description('The new name.'),
             'colour' => $schema->string()->enum(VaultColourEnum::values())->description('One of the vault colours, as a hexadecimal value.'),
             'icon' => $schema->string()->enum(Section::ICONS)->nullable()->description('One of the glyphs of the catalogue.'),

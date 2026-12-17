@@ -45,7 +45,7 @@ class UpdateEntityType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'entity_type' => $schema->string()->description('The id of the entity type, as list-entity-types gives it.')->required(),
+            'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
             'name_singular' => $schema->string()->description('The new name of one record.'),
             'name_plural' => $schema->string()->description('The new name of several records.'),
             'description' => $schema->string()->nullable()->description('The new description.'),

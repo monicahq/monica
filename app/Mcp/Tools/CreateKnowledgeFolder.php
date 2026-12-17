@@ -44,7 +44,7 @@ class CreateKnowledgeFolder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'name' => $schema->string()->description('The name of the folder, such as Home or Travel.')->required(),
         ];
     }

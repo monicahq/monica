@@ -46,8 +46,8 @@ class CreateKnowledgeListItem extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'list' => $schema->string()->description('The id of the list, as list-knowledge gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'list' => $schema->string()->description('The id from list-knowledge.')->required(),
             'cells' => $schema->object()->description('The texts of the item, keyed by the id of their column.')->required(),
         ];
     }

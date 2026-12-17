@@ -44,7 +44,7 @@ class SetTemplatePosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
             'position' => $schema->integer()->description('Where the template goes in the list, counting from 1.')->required(),
         ];
     }

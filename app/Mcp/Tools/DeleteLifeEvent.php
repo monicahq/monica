@@ -52,8 +52,8 @@ class DeleteLifeEvent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'life_event' => $schema->string()->description('The id of the life event, as list-life-events gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'life_event' => $schema->string()->description('The id from list-life-events.')->required(),
         ];
     }
 }

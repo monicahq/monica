@@ -48,9 +48,9 @@ class UpdateKnowledgeListColumn extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'list' => $schema->string()->description('The id of the list, as list-knowledge gives it.')->required(),
-            'column' => $schema->string()->description('The id of the column, as get-knowledge-list gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'list' => $schema->string()->description('The id from list-knowledge.')->required(),
+            'column' => $schema->string()->description('The id from get-knowledge-list.')->required(),
             'name' => $schema->string()->description('The new name of the column.'),
             'position' => $schema->integer()->description('Where the column goes, 1 for first. A number past the end puts the column last.'),
         ];

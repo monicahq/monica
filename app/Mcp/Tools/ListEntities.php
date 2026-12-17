@@ -49,8 +49,8 @@ class ListEntities extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'entity_type' => $schema->string()->description('The id of the entity type, as list-entity-types gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),
             'per_page' => $schema->integer()->description("How many records a page holds: {$default} unless asked, {$maximum} at most."),
         ];

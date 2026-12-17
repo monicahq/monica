@@ -46,8 +46,8 @@ class RemoveContactDeceasedStatus extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
             'restore' => $schema->array()->items($schema->string())->description('The ids of the reminders to reactivate, as list-contact-reminders gives them, among those the death suspended. Left out, every one of them is reactivated.'),
             'suspend_remembrance' => $schema->boolean()->description('False to keep the yearly reminder on the anniversary of the death. True by default.'),
         ];

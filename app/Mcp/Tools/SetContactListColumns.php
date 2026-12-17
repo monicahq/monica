@@ -45,7 +45,7 @@ class SetContactListColumns extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'columns' => $schema->array()->items($schema->object())->description('Every column after the name, in the order the screen shows them; it replaces whatever the vault held, and an empty array puts the defaults back. Each column: source (one of: '.implode(', ', array_column(ContactListColumnSourceEnum::cases(), 'value')).'), section (the uuid of the section holding the field, required when source is field), field_key (the key of the field, required when source is field), heading (null keeps the default heading) and is_visible (true or false). An email, a phone or a birthday field is shown by its own source (email, phone, birthday), never with source field. get-contact-list-columns gives the current columns in this shape.')->required(),
         ];
     }

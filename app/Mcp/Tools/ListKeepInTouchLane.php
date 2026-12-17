@@ -49,7 +49,7 @@ class ListKeepInTouchLane extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'lane' => $schema->string()->enum(KeepInTouchLaneEnum::values())->description('The lane to list.')->required(),
             'query' => $schema->string()->description('Only the people whose name or nickname holds these words, in every lane and every count.'),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),

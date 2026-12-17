@@ -47,7 +47,7 @@ class PreviewSmartList extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'definition' => $schema->object()->description('The conditions, as {match: all or any, conditions: [...]}. A condition is {criterion, operator, value, fields, parameters}; list-smart-list-criteria says which criteria, operators and values exist. Groups nest up to five levels.')->required(),
             'template_ids' => $schema->array()->items($schema->string())->nullable()->description('The ids of the templates to read, as list-templates gives them. Null reads every template.'),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),

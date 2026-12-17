@@ -45,8 +45,8 @@ class CreatePossessionField extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id of the possession type, as list-possession-types gives it.')->required(),
-            'group_id' => $schema->string()->description('The id of the group the field goes in, as get-possession-type gives it. Left out, the field stands alone.'),
+            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
+            'group_id' => $schema->string()->description('The id of the group the field goes in, from get-possession-type. Left out, the field stands alone.'),
             'name' => $schema->string()->description('What the field is called, such as Serial number.')->required(),
             'kind' => $schema->string()->enum(array_column(PossessionFieldKindEnum::cases(), 'value'))->description('What the field holds.')->required(),
             'options' => $schema->array()->items($schema->string())->description('The choices of a choice field, in order. Ignored for every other kind.'),

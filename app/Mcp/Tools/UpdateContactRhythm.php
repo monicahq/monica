@@ -47,8 +47,8 @@ class UpdateContactRhythm extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
             'frequency' => $schema->string()->enum(RhythmFrequencyEnum::values())->description('How often to reconnect. days means every number of days given in days.')->required(),
             'days' => $schema->integer()->description('The number of days between two suggestions, from 1 to 3650. Required when frequency is days, ignored otherwise.'),
         ];

@@ -31,7 +31,7 @@ class RejectTestimonial extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'testimonial' => $schema->string()->description('The id of the testimonial, as list-testimonial-queue gives it.')->required(),
+            'testimonial' => $schema->string()->description('The id from list-testimonial-queue.')->required(),
             'version' => $schema->integer()->description('The version of the testimonial that was read, as get-testimonial-for-review gives it.')->required(),
             'reason' => $schema->string()->description('Why it is not approved, 1,000 characters at most.')->required(),
         ];

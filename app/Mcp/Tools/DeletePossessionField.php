@@ -52,8 +52,8 @@ class DeletePossessionField extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id of the possession type, as list-possession-types gives it.')->required(),
-            'field' => $schema->string()->description('The id of the field, as get-possession-type gives it.')->required(),
+            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
+            'field' => $schema->string()->description('The id from get-possession-type.')->required(),
         ];
     }
 }

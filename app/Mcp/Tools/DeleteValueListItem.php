@@ -52,8 +52,8 @@ class DeleteValueListItem extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'value_list' => $schema->integer()->description('The id of the value list, as list-value-lists gives it.')->required(),
-            'value_list_item' => $schema->integer()->description('The id of the value, as list-value-lists gives it among the items of its list.')->required(),
+            'value_list' => $schema->integer()->description('The id from list-value-lists.')->required(),
+            'value_list_item' => $schema->integer()->description('The id from list-value-lists among the items of its list.')->required(),
         ];
     }
 }

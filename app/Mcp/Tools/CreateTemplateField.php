@@ -50,16 +50,16 @@ class CreateTemplateField extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
             'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
-            'section' => $schema->string()->description('The id of the section in that version, as get-template-version gives it.')->required(),
+            'section' => $schema->string()->description('The id from get-template-version.')->required(),
             'type' => $schema->string()->enum(array_column(FieldTypeEnum::cases(), 'value'))->description('The kind of field.')->required(),
             'label' => $schema->string()->description('What the field is called on screen.')->required(),
             'key' => $schema->string()->nullable()->description('A stable machine name for the field. Made from the label when left out.'),
-            'value_list_id' => $schema->integer()->nullable()->description('The id of the value list a field offering choices takes them from, as list-value-lists gives it.'),
+            'value_list_id' => $schema->integer()->nullable()->description('The id of the value list a field offering choices takes them from, from list-value-lists.'),
             'relation_target' => $schema->string()->nullable()->enum(array_column(RelationTargetEnum::cases(), 'value'))->description('What a relation field points at.'),
-            'relation_entity_type_id' => $schema->string()->nullable()->description('The id of the kind of entity a relation field points at, as list-entity-types gives it.'),
-            'parent_id' => $schema->integer()->nullable()->description('The id of the repeater field to put this field inside, as get-template-version gives it.'),
+            'relation_entity_type_id' => $schema->string()->nullable()->description('The id of the kind of entity a relation field points at, from list-entity-types.'),
+            'parent_id' => $schema->integer()->nullable()->description('The id of the repeater field to put this field inside, from get-template-version.'),
         ];
     }
 }

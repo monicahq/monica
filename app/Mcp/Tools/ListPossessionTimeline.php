@@ -47,8 +47,8 @@ class ListPossessionTimeline extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
             'section' => $schema->string()->enum(PossessionTimelineSectionEnum::values())->description('Show only the entries of this section.'),
         ];
     }

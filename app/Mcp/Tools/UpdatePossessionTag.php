@@ -45,7 +45,7 @@ class UpdatePossessionTag extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_tag' => $schema->string()->description('The id of the possession tag, as list-possession-tags gives it.')->required(),
+            'possession_tag' => $schema->string()->description('The id from list-possession-tags.')->required(),
             'name' => $schema->string()->description('The new name, up to 50 characters.'),
             'colour' => $schema->string()->enum(VaultColourEnum::values())->description('One of the vault colours, as a hexadecimal value.'),
         ];

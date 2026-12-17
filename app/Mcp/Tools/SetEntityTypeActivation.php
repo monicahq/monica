@@ -44,7 +44,7 @@ class SetEntityTypeActivation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'entity_type' => $schema->string()->description('The id of the entity type, as list-entity-types gives it.')->required(),
+            'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
             'is_active' => $schema->boolean()->description('True to switch the entity type on, false to switch it off.')->required(),
         ];
     }

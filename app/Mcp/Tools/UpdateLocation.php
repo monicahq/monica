@@ -44,9 +44,9 @@ class UpdateLocation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'location' => $schema->string()->description('The id of the place, as list-locations gives it.')->required(),
+            'location' => $schema->string()->description('The id from list-locations.')->required(),
             'name' => $schema->string()->description('The name, such as Garage.'),
-            'parent_id' => $schema->string()->nullable()->description('The id of the place to move it inside, as list-locations gives it. Null moves it to the top level.'),
+            'parent_id' => $schema->string()->nullable()->description('The id of the place to move it inside, from list-locations. Null moves it to the top level.'),
             'emoji' => $schema->string()->nullable()->description('One emoji shown in place of the default icon. Null shows the default icon again.'),
             'address' => $schema->string()->nullable()->description('The address as free text. Null makes the place use the address of the nearest place around it that has one.'),
         ];

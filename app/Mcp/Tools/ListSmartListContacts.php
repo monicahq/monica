@@ -49,8 +49,8 @@ class ListSmartListContacts extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'smart_list' => $schema->string()->description('The id of the smart list, as list-smart-lists gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
             'query' => $schema->string()->description('Only people whose name or nickname contains this.'),
             'sort' => $schema->string()->description('The order, as set-smart-list-view takes it.'),
             'direction' => $schema->string()->enum(['asc', 'desc'])->description('Ascending or descending.'),

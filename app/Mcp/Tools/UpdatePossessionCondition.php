@@ -46,7 +46,7 @@ class UpdatePossessionCondition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_condition' => $schema->string()->description('The id of the possession condition, as list-possession-conditions gives it.')->required(),
+            'possession_condition' => $schema->string()->description('The id from list-possession-conditions.')->required(),
             'name' => $schema->string()->description('The new name, up to 50 characters.'),
             'colour' => $schema->string()->enum(VaultColourEnum::values())->description('One of the vault colours, as a hexadecimal value.'),
             'icon' => $schema->string()->enum(Section::ICONS)->nullable()->description('One of the glyphs of the catalogue.'),

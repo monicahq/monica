@@ -47,8 +47,8 @@ class UpdatePossessionField extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id of the possession type, as list-possession-types gives it.')->required(),
-            'field' => $schema->string()->description('The id of the field, as get-possession-type gives it.')->required(),
+            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
+            'field' => $schema->string()->description('The id from get-possession-type.')->required(),
             'name' => $schema->string()->description('The new name.'),
             'kind' => $schema->string()->enum(array_column(PossessionFieldKindEnum::cases(), 'value'))->description('What the field holds.'),
             'options' => $schema->array()->items($schema->string())->nullable()->description('The choices of a choice field, in order, replacing the ones it has.'),

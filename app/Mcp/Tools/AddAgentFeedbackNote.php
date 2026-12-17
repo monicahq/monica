@@ -51,7 +51,7 @@ class AddAgentFeedbackNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'report' => $schema->string()->description('The id of the report, as list-agent-feedback gives it.')->required(),
+            'report' => $schema->string()->description('The id from list-agent-feedback.')->required(),
             'body' => $schema->string()->description('The note, as plain text.')->required(),
         ];
     }

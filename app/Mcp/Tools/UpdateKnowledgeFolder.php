@@ -46,8 +46,8 @@ class UpdateKnowledgeFolder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'folder' => $schema->string()->description('The id of the folder, as list-knowledge gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'folder' => $schema->string()->description('The id from list-knowledge.')->required(),
             'name' => $schema->string()->description('The new name of the folder.'),
             'position' => $schema->integer()->description('Where the folder goes in the order, 1 for first. A number past the end puts the folder last.'),
         ];

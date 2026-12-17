@@ -50,7 +50,7 @@ class DeleteTemplate extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
         ];
     }
 }

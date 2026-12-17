@@ -57,9 +57,9 @@ class UpdateGroupNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'note' => $schema->string()->description('The id of the note, as list-group-notes gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'note' => $schema->string()->description('The id from list-group-notes.')->required(),
             'body' => $schema->string()->description('What the note says now, as plain text.'),
         ];
     }

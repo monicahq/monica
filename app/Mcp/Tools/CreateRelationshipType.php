@@ -44,7 +44,7 @@ class CreateRelationshipType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'relationship_category_id' => $schema->string()->description('The id of the category, as list-relationship-categories gives it.')->required(),
+            'relationship_category_id' => $schema->string()->description('The id from list-relationship-categories.')->required(),
             'name' => $schema->string()->description('The name of the kind of relationship, such as Godparent.')->required(),
             'role_a' => $schema->string()->description('The role of the first contact, such as godparent.')->required(),
             'role_b' => $schema->string()->nullable()->description('The role of the other contact, such as godchild. Required when is_symmetric is false.'),

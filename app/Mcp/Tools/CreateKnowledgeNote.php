@@ -49,10 +49,10 @@ class CreateKnowledgeNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'title' => $schema->string()->description('The title of the note. "Untitled note" when left out.'),
             'body' => $schema->string()->description('The text of the note, in Markdown.'),
-            'folder_id' => $schema->string()->description('The id of the folder to write the note in, as list-knowledge gives it.'),
+            'folder_id' => $schema->string()->description('The id of the folder to write the note in, from list-knowledge.'),
         ];
     }
 }

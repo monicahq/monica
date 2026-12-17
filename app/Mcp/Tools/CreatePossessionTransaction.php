@@ -47,8 +47,8 @@ class CreatePossessionTransaction extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
             'type' => $schema->string()->enum(array_column(PossessionTransactionTypeEnum::cases(), 'value'))->description('What happened.')->required(),
             'occurred_on' => $schema->string()->description('The day it happened, as YYYY-MM-DD. Left out when not known.'),
             'counterparty' => $schema->string()->description('Who was on the other side, as text: a shop, a person, an estate.'),

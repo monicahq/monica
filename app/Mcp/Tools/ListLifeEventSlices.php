@@ -44,9 +44,9 @@ class ListLifeEventSlices extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of a contact, as list-contacts gives it. Only the life events this contact took part in are counted.'),
-            'life_event_type' => $schema->string()->description('The id of a life event type, as list-life-event-types gives it. Only life events of this type are counted.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts. Only the life events this contact took part in are counted.'),
+            'life_event_type' => $schema->string()->description('The id of a life event type, from list-life-event-types. Only life events of this type are counted.'),
         ];
     }
 }

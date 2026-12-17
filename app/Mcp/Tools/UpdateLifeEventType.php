@@ -51,8 +51,8 @@ class UpdateLifeEventType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_type' => $schema->string()->description('The id of the life event type, as list-life-event-types gives it.')->required(),
-            'life_event_category_id' => $schema->string()->description('The id of the category to move it to, as list-life-event-categories gives it.'),
+            'life_event_type' => $schema->string()->description('The id of the life event type, from list-life-event-types.')->required(),
+            'life_event_category_id' => $schema->string()->description('The id of the category to move it to, from list-life-event-categories.'),
             'name' => $schema->string()->description('The new name.'),
             'description' => $schema->string()->nullable()->description('A sentence saying what it is for.'),
             'icon' => $schema->string()->nullable()->enum(Section::ICONS)->description('The icon shown next to it.'),

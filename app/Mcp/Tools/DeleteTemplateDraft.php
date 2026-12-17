@@ -52,7 +52,7 @@ class DeleteTemplateDraft extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
             'version' => $schema->integer()->description('The number of the draft to delete, as list-template-versions gives it.')->required(),
         ];
     }

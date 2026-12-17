@@ -55,8 +55,8 @@ class UpdateGroup extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
             'name' => $schema->string()->description('A new name.'),
             'description' => $schema->string()->nullable()->description('Anything to say about the group.'),
             'started_on' => $schema->string()->nullable()->description('When the group came together, as YYYY-MM-DD.'),

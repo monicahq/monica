@@ -47,8 +47,8 @@ class CreateContactReminder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
             'name' => $schema->string()->description('What the reminder says.')->required(),
             'starts_on' => $schema->string()->description('The first date, as YYYY-MM-DD. It cannot be before today.')->required(),
             'cadence' => $schema->string()->enum(ReminderCadenceEnum::values())->description('How often the reminder comes back.')->required(),

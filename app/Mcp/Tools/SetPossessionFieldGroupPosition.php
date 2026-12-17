@@ -46,8 +46,8 @@ class SetPossessionFieldGroupPosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id of the possession type, as list-possession-types gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as get-possession-type gives it.')->required(),
+            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
+            'group' => $schema->string()->description('The id from get-possession-type.')->required(),
             'position' => $schema->integer()->description('Where it goes among the groups, counting from 1.')->required(),
         ];
     }

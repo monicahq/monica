@@ -49,9 +49,9 @@ class UpdatePossessionTransaction extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'transaction' => $schema->string()->description('The id of the transaction, as list-possession-transactions gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'transaction' => $schema->string()->description('The id from list-possession-transactions.')->required(),
             'type' => $schema->string()->enum(array_column(PossessionTransactionTypeEnum::cases(), 'value'))->description('What happened.'),
             'occurred_on' => $schema->string()->description('The day it happened, as YYYY-MM-DD, or null when it is not known.'),
             'counterparty' => $schema->string()->description('Who was on the other side, as text: a shop, a person, an estate.'),

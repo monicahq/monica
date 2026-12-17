@@ -47,7 +47,7 @@ class ListTemplateVersions extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),
             'per_page' => $schema->integer()->description("How many versions a page holds: {$default} unless asked, {$maximum} at most."),
         ];

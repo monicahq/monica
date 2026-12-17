@@ -48,9 +48,9 @@ class GetFieldCompletion extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'record_kind' => $schema->string()->description('`contacts` for people, or the id of an entity type, as list-entity-types gives it.')->required(),
-            'template' => $schema->string()->description('The id of the template, as get-record-statistics gives it.')->required(),
+            'template' => $schema->string()->description('The id from get-record-statistics.')->required(),
             'version' => $schema->integer()->nullable()->description('One version number of that template. Leave it out to count every version.'),
             'order' => $schema->string()->enum(['lowest', 'form'])->nullable()->description('`lowest` puts the least filled fields first, `form` keeps the order of the form. Defaults to `lowest`.'),
         ];

@@ -53,9 +53,9 @@ class DeleteTrashItem extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'kind' => $schema->string()->enum(['contact', 'entity', 'group', 'relationship', 'life-event', 'reminder', 'group-membership', 'group-note', 'group-file'])->description('The kind of the item, as list-trash gives it.')->required(),
-            'item' => $schema->string()->description('The id of the item, as list-trash gives it.')->required(),
+            'item' => $schema->string()->description('The id from list-trash.')->required(),
         ];
     }
 }

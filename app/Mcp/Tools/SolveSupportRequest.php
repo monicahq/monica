@@ -50,7 +50,7 @@ class SolveSupportRequest extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-requests gives it.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-requests.')->required(),
         ];
     }
 }

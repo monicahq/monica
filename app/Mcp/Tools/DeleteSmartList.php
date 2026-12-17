@@ -48,8 +48,8 @@ class DeleteSmartList extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'smart_list' => $schema->string()->description('The id of the smart list, as list-smart-lists gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
         ];
     }
 }

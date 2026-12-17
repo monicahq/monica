@@ -61,8 +61,8 @@ class UnlinkSupportIssue extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-queue gives it.')->required(),
-            'issue_link' => $schema->string()->description('The id of the linked issue, as get-support-queue-request gives it in issue_links.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
+            'issue_link' => $schema->string()->description('The id from get-support-queue-request in issue_links.')->required(),
         ];
     }
 }

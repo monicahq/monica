@@ -49,7 +49,7 @@ class ListVaultReminderOccurrences extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'category' => $schema->string()->enum(ReminderDates::categories())->description('Only one kind of date: overdue, today, upcoming or history. Overdue, today and upcoming together when left out.'),
             'kind' => $schema->string()->enum(VaultReminderDates::kinds())->description('all for every reminder, birthdays for birthdays only. all when left out.'),
             'days' => $schema->integer()->description('How many days ahead upcoming reaches, from 1 to 365. 7 when left out, as on the vault dashboard.'),

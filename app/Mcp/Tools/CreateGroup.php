@@ -53,7 +53,7 @@ class CreateGroup extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'name' => $schema->string()->description('What the group is called.')->required(),
             'description' => $schema->string()->nullable()->description('Anything to say about the group.'),
             'started_on' => $schema->string()->nullable()->description('When the group came together, as YYYY-MM-DD.'),

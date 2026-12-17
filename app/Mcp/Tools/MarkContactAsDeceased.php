@@ -46,14 +46,14 @@ class MarkContactAsDeceased extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
             'day' => $schema->integer()->nullable()->description('The day of death, 1 to 31, or null when unknown.'),
             'month' => $schema->integer()->nullable()->description('The month of death, 1 to 12, or null when unknown.'),
             'year' => $schema->integer()->nullable()->description('The year of death, four digits, or null when unknown. A month alone needs a year.'),
             'reminders' => $schema->object()->description('What happens to each active reminder, keyed by the reminder id list-contact-reminders gives, each keep or suspend. A reminder left out follows the default.'),
             'life_event' => $schema->object([
-                'type' => $schema->string()->description('The id of a life event type, as list-life-event-types gives it.'),
+                'type' => $schema->string()->description('The id of a life event type, from list-life-event-types.'),
                 'existing' => $schema->string()->description('The id of an existing life event involving this contact. Choose this alone to keep the existing event.'),
                 'type_name' => $schema->string()->description('The name of a new life event type to create, when no type is given.'),
             ])->description('Record the death as a life event on the date of death. Needs at least the year. Last in touch does not move.'),

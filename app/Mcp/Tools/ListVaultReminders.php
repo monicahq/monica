@@ -47,7 +47,7 @@ class ListVaultReminders extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'about' => $schema->string()->enum(['contact', 'group'])->description('Only the reminders about contacts, or only those about groups. Both when left out.'),
             'page' => $schema->integer()->description('The page to read, starting at 1.'),
             'per_page' => $schema->integer()->description("How many reminders a page holds: {$default} unless asked, {$maximum} at most."),

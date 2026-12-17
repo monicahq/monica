@@ -44,7 +44,7 @@ class GetEntityType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'entity_type' => $schema->string()->description('The id of the entity type, as list-entity-types gives it.')->required(),
+            'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
         ];
     }
 }

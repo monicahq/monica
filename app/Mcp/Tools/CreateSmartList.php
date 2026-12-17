@@ -45,7 +45,7 @@ class CreateSmartList extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'name' => $schema->string()->description('The name of the list.')->required(),
             'description' => $schema->string()->nullable()->description('What the list is for, in a sentence.'),
             'icon' => $schema->string()->nullable()->enum(SmartList::ICONS)->description('The icon shown beside the list.'),

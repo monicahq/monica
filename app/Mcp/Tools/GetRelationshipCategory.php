@@ -44,7 +44,7 @@ class GetRelationshipCategory extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'relationship_category' => $schema->string()->description('The id of the category, as list-relationship-categories gives it.')->required(),
+            'relationship_category' => $schema->string()->description('The id from list-relationship-categories.')->required(),
         ];
     }
 }

@@ -48,9 +48,9 @@ class GetContactReminder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
-            'reminder' => $schema->string()->description('The id of the reminder, as list-contact-reminders gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
+            'reminder' => $schema->string()->description('The id from list-contact-reminders.')->required(),
         ];
     }
 }

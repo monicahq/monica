@@ -46,8 +46,8 @@ class UpdateLifeEvent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'life_event' => $schema->string()->description('The id of the life event, as list-life-events gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'life_event' => $schema->string()->description('The id from list-life-events.')->required(),
             'life_event_type' => $schema->string()->description('The id of another type, as list-life-event-types gives it. Choosing one moves the life event to the custom fields of that type and lets the old values go.'),
             'happened_on' => $schema->string()->description('The day it happened, as YYYY-MM-DD.'),
             'participants' => $schema->array()->items($schema->string())->description('The ids of the contacts who were there, in order, as list-contacts gives them. The list replaces the one recorded. The first has to stay the person it is recorded for.'),

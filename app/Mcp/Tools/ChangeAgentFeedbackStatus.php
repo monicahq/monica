@@ -52,7 +52,7 @@ class ChangeAgentFeedbackStatus extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'report' => $schema->string()->description('The id of the report, as list-agent-feedback gives it.')->required(),
+            'report' => $schema->string()->description('The id from list-agent-feedback.')->required(),
             'status' => $schema->string()->enum(AgentFeedbackStatusEnum::values())->description('The status to move the report to.')->required(),
         ];
     }

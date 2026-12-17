@@ -44,7 +44,7 @@ class SetTemplateActivation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
             'is_active' => $schema->boolean()->description('True to switch the template on, false to switch it off.')->required(),
         ];
     }

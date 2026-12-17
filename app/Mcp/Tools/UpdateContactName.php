@@ -47,8 +47,8 @@ class UpdateContactName extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
             'prefix' => $schema->string()->nullable()->description('What comes before the name, such as Dr.'),
             'first_name' => $schema->string()->nullable()->description('Their given name.'),
             'middle_name' => $schema->string()->nullable()->description('Their middle name.'),

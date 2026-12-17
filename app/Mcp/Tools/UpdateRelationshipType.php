@@ -49,8 +49,8 @@ class UpdateRelationshipType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'relationship_type' => $schema->string()->description('The id of the relationship type, as list-relationship-types gives it.')->required(),
-            'relationship_category_id' => $schema->string()->description('The id of the category to move it to, as list-relationship-categories gives it.'),
+            'relationship_type' => $schema->string()->description('The id from list-relationship-types.')->required(),
+            'relationship_category_id' => $schema->string()->description('The id of the category to move it to, from list-relationship-categories.'),
             'name' => $schema->string()->description('The new name.'),
             'role_a' => $schema->string()->description('The new role of the first contact.'),
             'role_b' => $schema->string()->nullable()->description('The new role of the other contact. It cannot be null when is_symmetric is false.'),

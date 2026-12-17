@@ -42,7 +42,7 @@ class CreateTemplate extends Tool
             'name' => $schema->string()->description('The name of the template.')->required(),
             'applies_to' => $schema->string()->enum(array_column(StructureAppliesToEnum::cases(), 'value'))->description('What the template describes.')->required(),
             'description' => $schema->string()->nullable()->description('A sentence saying what the template is for.'),
-            'entity_type_id' => $schema->string()->nullable()->description('The id of the kind of entity the template describes, as list-entity-types gives it. Required when applies_to is entity.'),
+            'entity_type_id' => $schema->string()->nullable()->description('The id of the kind of entity the template describes, from list-entity-types. Required when applies_to is entity.'),
         ];
     }
 }

@@ -50,7 +50,7 @@ class DeletePossessionTag extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_tag' => $schema->string()->description('The id of the possession tag, as list-possession-tags gives it.')->required(),
+            'possession_tag' => $schema->string()->description('The id from list-possession-tags.')->required(),
         ];
     }
 }

@@ -44,9 +44,9 @@ class SetContactCategories extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'contacts' => $schema->array()->items($schema->object([
-                'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
+                'contact' => $schema->string()->description('The id from list-contacts.')->required(),
                 'categories' => $schema->array()->items($schema->integer())->description('The ids of the categories the contact ends with. Empty removes every category.')->required(),
             ]))->description('Each contact and the categories it ends with. At most 500.')->required(),
         ];

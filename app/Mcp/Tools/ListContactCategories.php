@@ -45,7 +45,7 @@ class ListContactCategories extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'filter' => $schema->string()->enum(ContactGroupingEnum::values())->description('Count only the contacts of one grouping, as list-contacts narrows them. Every contact when left out.'),
         ];
     }

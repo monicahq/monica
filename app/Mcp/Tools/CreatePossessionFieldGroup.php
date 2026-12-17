@@ -44,7 +44,7 @@ class CreatePossessionFieldGroup extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id of the possession type, as list-possession-types gives it.')->required(),
+            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
             'name' => $schema->string()->description('What the group is called.')->required(),
         ];
     }

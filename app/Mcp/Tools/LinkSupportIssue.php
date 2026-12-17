@@ -53,7 +53,7 @@ class LinkSupportIssue extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-queue gives it.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
             'reference' => $schema->string()->description('The issue as owner/repository#number, or its address on GitHub.')->required(),
         ];
     }

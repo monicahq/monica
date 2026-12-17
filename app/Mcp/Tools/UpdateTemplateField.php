@@ -51,10 +51,10 @@ class UpdateTemplateField extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
             'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
-            'section' => $schema->string()->description('The id of the section in that version, as get-template-version gives it.')->required(),
-            'field' => $schema->string()->description('The id of the field, as get-template-version gives it.')->required(),
+            'section' => $schema->string()->description('The id from get-template-version.')->required(),
+            'field' => $schema->string()->description('The id from get-template-version.')->required(),
             'label' => $schema->string()->description('What the field is called on screen.'),
             'help_text' => $schema->string()->nullable()->description('A line explaining the field, shown under it.'),
             'placeholder' => $schema->string()->nullable()->description('The example shown in the empty field.'),
@@ -63,7 +63,7 @@ class UpdateTemplateField extends Tool
             'is_highlighted' => $schema->boolean()->description('Whether the field is shown at the top of the record.'),
             'is_unique' => $schema->boolean()->description('Whether two records may not share a value.'),
             'is_identifying' => $schema->boolean()->description('Whether the field helps tell records apart.'),
-            'value_list_id' => $schema->integer()->nullable()->description('The id of the value list a field offering choices takes them from, as list-value-lists gives it.'),
+            'value_list_id' => $schema->integer()->nullable()->description('The id of the value list a field offering choices takes them from, from list-value-lists.'),
             'default_value' => $schema->object()->nullable()->description('The value a new record starts with.'),
             'options' => $schema->object()->nullable()->description('Settings of the field type, such as the kinds of file accepted.'),
             'validation' => $schema->object()->nullable()->description('Limits on the value, such as a minimum or a maximum.'),

@@ -63,9 +63,9 @@ class RemoveGroupMember extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'membership' => $schema->string()->description('The id of the membership, as list-group-members gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'membership' => $schema->string()->description('The id from list-group-members.')->required(),
         ];
     }
 }

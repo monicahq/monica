@@ -44,7 +44,7 @@ class SetPossessionConditionPosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_condition' => $schema->string()->description('The id of the possession condition, as list-possession-conditions gives it.')->required(),
+            'possession_condition' => $schema->string()->description('The id from list-possession-conditions.')->required(),
             'position' => $schema->integer()->description('Where it goes in the order, counting from 1.')->required(),
         ];
     }

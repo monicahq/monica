@@ -48,9 +48,9 @@ class SetTemplateSectionPosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
             'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
-            'section' => $schema->string()->description('The id of the section in that version, as get-template-version gives it.')->required(),
+            'section' => $schema->string()->description('The id from get-template-version.')->required(),
             'position' => $schema->integer()->description('Where the section goes on its page, counting from 1.')->required(),
         ];
     }

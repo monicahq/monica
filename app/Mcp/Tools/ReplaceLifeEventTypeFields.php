@@ -47,7 +47,7 @@ class ReplaceLifeEventTypeFields extends Tool
         $field = 'Each field: key (the key get-life-event-type-fields gives, to keep an existing field; leave it out for a new one), label, type (one of: '.implode(', ', array_column(FieldTypeEnum::cases(), 'value')).'), is_required, help_text, settings (an object of strings; max_length, min, max, decimals, max_choices, repeat_min and repeat_max are whole numbers) and choices (a list of strings).';
 
         return [
-            'life_event_type' => $schema->string()->description('The id of the life event type, as list-life-event-types gives it.')->required(),
+            'life_event_type' => $schema->string()->description('The id of the life event type, from list-life-event-types.')->required(),
             'groups' => $schema->array()->items($schema->object())->nullable()->description("Groups of fields, each drawn under its name. Each group: placement_id (the id get-life-event-type-fields gives, to keep an existing group), name, and fields. {$field}"),
             'fields' => $schema->array()->items($schema->object())->nullable()->description("Fields nobody grouped, shown first. {$field}"),
         ];

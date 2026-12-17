@@ -52,8 +52,8 @@ class DeleteEntity extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'entity' => $schema->string()->description('The id of the record, as list-entities gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'entity' => $schema->string()->description('The id from list-entities.')->required(),
         ];
     }
 }

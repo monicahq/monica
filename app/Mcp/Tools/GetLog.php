@@ -42,7 +42,7 @@ class GetLog extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'log' => $schema->string()->description('The id of the entry, as list-logs gives it.')->required(),
+            'log' => $schema->string()->description('The id from list-logs.')->required(),
         ];
     }
 }

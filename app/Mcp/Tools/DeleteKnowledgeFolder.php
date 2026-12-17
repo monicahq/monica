@@ -57,8 +57,8 @@ class DeleteKnowledgeFolder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'folder' => $schema->string()->description('The id of the folder to delete, as list-knowledge gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'folder' => $schema->string()->description('The id of the folder to delete, from list-knowledge.')->required(),
             'move_to' => $schema->string()->description('The id of another folder of the vault, as list-knowledge gives it, to move the notes and lists of the deleted folder to. Without it, the notes and lists are deleted too.'),
         ];
     }

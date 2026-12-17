@@ -48,9 +48,9 @@ class GetPossessionProvenanceEvent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'event' => $schema->string()->description('The id of the event, as list-possession-provenance-events gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'event' => $schema->string()->description('The id from list-possession-provenance-events.')->required(),
         ];
     }
 }

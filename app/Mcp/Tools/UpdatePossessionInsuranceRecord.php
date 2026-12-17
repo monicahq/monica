@@ -49,9 +49,9 @@ class UpdatePossessionInsuranceRecord extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'insurance_record' => $schema->string()->description('The id of the insurance record, as list-possession-insurance-records gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'insurance_record' => $schema->string()->description('The id from list-possession-insurance-records.')->required(),
             'insurer' => $schema->string()->description('Who insures the possession, as text.'),
             'status' => $schema->string()->enum(array_column(PossessionInsuranceStatusEnum::cases(), 'value'))->description('Where the policy stands.'),
             'policy_number' => $schema->string()->description('The number of the policy.'),

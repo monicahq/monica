@@ -44,7 +44,7 @@ class DuplicateTemplate extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
             'name' => $schema->string()->nullable()->description('The name of the copy. Made from the name of the original when left out.'),
             'slug' => $schema->string()->nullable()->description('The short name of the copy. Made from the name of the copy when left out.'),
         ];

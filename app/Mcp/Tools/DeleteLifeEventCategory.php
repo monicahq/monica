@@ -50,7 +50,7 @@ class DeleteLifeEventCategory extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_category' => $schema->string()->description('The id of the category, as list-life-event-categories gives it.')->required(),
+            'life_event_category' => $schema->string()->description('The id from list-life-event-categories.')->required(),
         ];
     }
 }

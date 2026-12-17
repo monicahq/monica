@@ -57,9 +57,9 @@ class AddGroupMember extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact to add, as list-contacts gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'contact' => $schema->string()->description('The id of the contact to add, from list-contacts.')->required(),
             'role' => $schema->string()->nullable()->description('What the contact is in the group, in their own words, such as Father or Temp.'),
             'joined_on' => $schema->string()->nullable()->description('When they joined, as YYYY-MM-DD.'),
             'joined_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('How precisely the join is known.'),

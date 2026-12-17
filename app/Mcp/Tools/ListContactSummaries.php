@@ -48,7 +48,7 @@ class ListContactSummaries extends Tool
         $maximum = (int) config('monica.api_maximum_contact_summaries_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'filter' => $schema->string()->enum(['partial', 'full'])->description('partial keeps only the people without a record of their own; full keeps only the contacts with one. Both when left out.'),
             'archived' => $schema->string()->enum(['excluded', 'included'])->description('included adds the archived contacts. excluded when left out.'),
             'deceased' => $schema->string()->enum([Contact::LIVING, Contact::DECEASED])->description('Limit the list to living or deceased contacts.'),

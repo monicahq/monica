@@ -52,8 +52,8 @@ class DeleteKnowledgeNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'note' => $schema->string()->description('The id of the note, as list-knowledge gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'note' => $schema->string()->description('The id from list-knowledge.')->required(),
         ];
     }
 }

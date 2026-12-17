@@ -45,11 +45,11 @@ class CreatePossession extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'type_id' => $schema->string()->description('The id of its possession type, as list-possession-types gives it. The type never changes afterwards.')->required(),
             'name' => $schema->string()->description('What it is called, like “Michael’s Chrysler Sebring”.')->required(),
             'description' => $schema->string()->description('A free description, up to 2,000 characters.'),
-            'location_id' => $schema->string()->description('The id of the location where it is now, as list-locations gives it.'),
+            'location_id' => $schema->string()->description('The id of the location where it is now, from list-locations.'),
             'identifier' => $schema->string()->description('A serial number, a vehicle identification number or a frame number.'),
             'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value'))->description('Its status. Owned when not given.'),
             'quantity' => $schema->integer()->description('How many, from 1 to 1,000,000. 1 when not given.'),

@@ -54,7 +54,7 @@ class SendSupportReply extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-queue gives it.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
             'body' => $schema->string()->description('The reply, in Markdown.')->required(),
             'status' => $schema->string()->enum(SupportRequestStatusEnum::values())->description('Where the request moves after the reply.'),
         ];

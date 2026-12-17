@@ -49,10 +49,10 @@ class CreateKnowledgeList extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'title' => $schema->string()->description('The title of the list. "Untitled list" when left out.'),
             'description' => $schema->string()->description('What the list is for, in Markdown.'),
-            'folder_id' => $schema->string()->description('The id of the folder to put the list in, as list-knowledge gives it.'),
+            'folder_id' => $schema->string()->description('The id of the folder to put the list in, from list-knowledge.'),
         ];
     }
 }

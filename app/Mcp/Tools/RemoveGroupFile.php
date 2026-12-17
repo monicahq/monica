@@ -65,9 +65,9 @@ class RemoveGroupFile extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'file' => $schema->string()->description('The id of the file kept with the group, as list-group-files gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'file' => $schema->string()->description('The id of the file kept with the group, from list-group-files.')->required(),
         ];
     }
 }

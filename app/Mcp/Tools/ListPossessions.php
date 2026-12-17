@@ -45,7 +45,7 @@ class ListPossessions extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'type' => $schema->string()->description('Only possessions of this possession type, by the id list-possession-types gives.'),
             'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value'))->description('Only possessions with this status.'),
             'featured' => $schema->boolean()->description('True for only the featured possessions, false for only the others.'),

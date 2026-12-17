@@ -58,9 +58,9 @@ class AnswerGroupReminderOccurrence extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'occurrence' => $schema->string()->description('The id of the date, as list-group-reminder-occurrences gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'occurrence' => $schema->string()->description('The id from list-group-reminder-occurrences.')->required(),
             'answer' => $schema->string()->enum(ReminderAnswerEnum::values())->description('Whether the user remembered the date or forgot it.')->required(),
         ];
     }

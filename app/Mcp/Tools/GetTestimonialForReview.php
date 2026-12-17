@@ -31,7 +31,7 @@ class GetTestimonialForReview extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'testimonial' => $schema->string()->description('The id of the testimonial, as list-testimonial-queue gives it.')->required(),
+            'testimonial' => $schema->string()->description('The id from list-testimonial-queue.')->required(),
         ];
     }
 }

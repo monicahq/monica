@@ -55,7 +55,7 @@ class RestoreGroup extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'group' => $schema->string()->description('The id of the deleted group, as list-groups gave it.')->required(),
         ];
     }

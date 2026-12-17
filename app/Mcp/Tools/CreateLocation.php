@@ -39,7 +39,7 @@ class CreateLocation extends Tool
     {
         return [
             'name' => $schema->string()->description('What the place is called, such as Garage.')->required(),
-            'parent_id' => $schema->string()->description('The id of the place it sits inside, as list-locations gives it. Left out, it sits at the top level.'),
+            'parent_id' => $schema->string()->description('The id of the place it sits inside, from list-locations. Left out, it sits at the top level.'),
             'emoji' => $schema->string()->description('One emoji shown in place of the default icon, such as 🏠.'),
             'address' => $schema->string()->description('The address, as free text over several lines. Left out, the place uses the address of the nearest place around it that has one.'),
         ];

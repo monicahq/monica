@@ -42,7 +42,7 @@ class GetEmailSent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'email_sent' => $schema->string()->description('The id of the email, as list-emails-sent gives it.')->required(),
+            'email_sent' => $schema->string()->description('The id from list-emails-sent.')->required(),
         ];
     }
 }

@@ -51,9 +51,9 @@ class CreateContactRelationship extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault holding both people, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id of the vault holding both people, from list-vaults.')->required(),
             'contact' => $schema->string()->description('The id of the contact the relationship is recorded from, as list-contacts gives it.')->required(),
-            'relationship_type' => $schema->string()->description('The id of the relationship type, as list-relationship-types gives it. A type names a role for each side: role_a and role_b. A type that is symmetric gives both sides the same role, as partners do.')->required(),
+            'relationship_type' => $schema->string()->description('The id from list-relationship-types. A type names a role for each side: role_a and role_b. A type that is symmetric gives both sides the same role, as partners do.')->required(),
             'other_contact' => $schema->string()->description('The id of the other person, an existing contact of the same vault, with or without a record of their own: list-contacts gives it, with the filter names-only for people without a record, and so does the answer of an earlier relationship. Leave other_contact out to name a new person with first_name, or to record somebody whose name is unknown.'),
             'first_name' => $schema->string()->description('The first name of a new person, who is created by this call. Not allowed with other_contact. Never use it for somebody created by an earlier call.'),
             'last_name' => $schema->string()->description('The last name of the other person. Needs first_name.'),

@@ -47,11 +47,11 @@ class UpdatePossession extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
             'name' => $schema->string()->description('The new name.'),
             'description' => $schema->string()->nullable()->description('A free description, up to 2,000 characters.'),
-            'location_id' => $schema->string()->nullable()->description('The id of the location where it is now, as list-locations gives it.'),
+            'location_id' => $schema->string()->nullable()->description('The id of the location where it is now, from list-locations.'),
             'identifier' => $schema->string()->nullable()->description('A serial number or another identifier.'),
             'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value'))->description('The new status.'),
             'quantity' => $schema->integer()->description('How many, from 1 to 1,000,000.'),
