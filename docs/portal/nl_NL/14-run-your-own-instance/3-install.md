@@ -285,11 +285,11 @@ bun run build
 Voer de twee helften van de installatieopdracht uit, in deze volgorde.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-De eerste maakt de tabellen aan en vult de referentiegegevens, zoals de categorieën van de marktplaats. Die wacht tot een minuut op een database die nog opstart en maakt het SQLite-bestand aan als dat er niet is. De tweede koppelt de opslagmap, maakt de sleutels aan die de tokens van AI-assistenten ondertekenen en compileert de configuratie.
+De eerste koppelt de opslagmap, maakt de sleutels aan die de tokens van AI-assistenten ondertekenen en compileert de configuratie. De tweede maakt de tabellen aan en vult de referentiegegevens, zoals de categorieën van de marktplaats. Beide wachten tot een minuut op een database die nog opstart en maken het SQLite-bestand aan als dat er niet is.
 :::
 
 :::step title="Geef de bestanden aan de webserver"

@@ -285,11 +285,11 @@ bun run build
 Lancez les deux moitiés de la commande d’installation, dans cet ordre.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-La première crée les tables et remplit les données de référence, comme les catégories de la place de marché. Elle attend jusqu’à une minute une base de données encore en cours de démarrage, et crée le fichier SQLite quand il n’existe pas. La seconde relie le dossier de stockage, crée les clés qui signent les jetons des assistants IA, et compile la configuration.
+La première relie le dossier de stockage, crée les clés qui signent les jetons des assistants IA, et compile la configuration. La seconde crée les tables et remplit les données de référence, comme les catégories de la place de marché. Toutes deux attendent jusqu’à une minute une base de données encore en cours de démarrage, et créent le fichier SQLite quand il n’existe pas.
 :::
 
 :::step title="Donner les fichiers au serveur web"

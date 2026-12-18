@@ -286,11 +286,11 @@ bun run build
 Sozlash buyrugʻining ikki yarmini shu tartibda ishga tushiring.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Birinchisi jadvallarni yaratadi va maʼlumotnoma maʼlumotlarini, masalan bozor toifalarini toʻldiradi. U hali ishga tushayotgan maʻlumotlar bazasini bir daqiqagacha kutadi va SQLite fayli boʻlmasa, uni yaratadi. Ikkinchisi saqlash papkasini bogʻlaydi, AI yordamchilar tokenlarini imzolaydigan kalitlarni yaratadi va konfiguratsiyani kompilyatsiya qiladi.
+Birinchisi saqlash papkasini bogʻlaydi, AI yordamchilar tokenlarini imzolaydigan kalitlarni yaratadi va konfiguratsiyani kompilyatsiya qiladi. Ikkinchisi jadvallarni yaratadi va maʼlumotnoma maʼlumotlarini, masalan bozor toifalarini toʻldiradi. Ikkalasi ham hali ishga tushayotgan maʻlumotlar bazasini bir daqiqagacha kutadi va SQLite fayli boʻlmasa, uni yaratadi.
 :::
 
 :::step title="Fayllarni veb-serverga bering"

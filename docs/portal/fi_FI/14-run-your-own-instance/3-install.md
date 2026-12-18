@@ -286,11 +286,11 @@ bun run build
 Aja asennuskomennon kaksi puoliskoa tässä järjestyksessä.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Ensimmäinen luo taulut ja täyttää viitetiedot, kuten markkinapaikan kategoriat. Se odottaa enintään minuutin tietokantaa, joka on vielä käynnistymässä, ja luo SQLite-tiedoston, jos sitä ei ole. Toinen linkittää tallennuskansion, luo avaimet, jotka allekirjoittavat tekoälyavustajien tunnisteet, ja kääntää asetukset.
+Ensimmäinen linkittää tallennuskansion, luo avaimet, jotka allekirjoittavat tekoälyavustajien tunnisteet, ja kääntää asetukset. Toinen luo taulut ja täyttää viitetiedot, kuten markkinapaikan kategoriat. Molemmat odottavat enintään minuutin tietokantaa, joka on vielä käynnistymässä, ja luovat SQLite-tiedoston, jos sitä ei ole.
 :::
 
 :::step title="Anna tiedostot verkkopalvelimelle"

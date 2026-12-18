@@ -286,11 +286,11 @@ bun run build
 Paleiskite dvi sąrankos komandos dalis šia tvarka.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Pirmoji sukuria lenteles ir užpildo informacinius duomenis, pavyzdžiui, prekyvietės kategorijas. Ji iki minutės laukia duomenų bazės, kuri dar paleidžiama, ir sukuria SQLite failą, jei jo nėra. Antroji susieja saugyklos aplanką, sukuria raktus, pasirašančius DI asistentų atpažinimo ženklus, ir sukompiliuoja konfigūraciją.
+Pirmoji susieja saugyklos aplanką, sukuria raktus, pasirašančius DI asistentų atpažinimo ženklus, ir sukompiliuoja konfigūraciją. Antroji sukuria lenteles ir užpildo informacinius duomenis, pavyzdžiui, prekyvietės kategorijas. Abi iki minutės laukia duomenų bazės, kuri dar paleidžiama, ir sukuria SQLite failą, jei jo nėra.
 :::
 
 :::step title="Atiduokite failus žiniatinklio serveriui"

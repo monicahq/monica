@@ -286,11 +286,11 @@ bun run build
 Chạy hai nửa của lệnh thiết lập, theo thứ tự này.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Lệnh đầu tạo các bảng và điền dữ liệu tham chiếu, chẳng hạn các danh mục của chợ. Lệnh này chờ tối đa một phút nếu cơ sở dữ liệu vẫn đang khởi động, và tạo tệp SQLite khi chưa có. Lệnh thứ hai liên kết thư mục lưu trữ, tạo các khóa ký token của trợ lý AI, và biên dịch cấu hình.
+Lệnh đầu liên kết thư mục lưu trữ, tạo các khóa ký token của trợ lý AI, và biên dịch cấu hình. Lệnh thứ hai tạo các bảng và điền dữ liệu tham chiếu, chẳng hạn các danh mục của chợ. Cả hai lệnh chờ tối đa một phút nếu cơ sở dữ liệu vẫn đang khởi động, và tạo tệp SQLite khi chưa có.
 :::
 
 :::step title="Giao các tệp cho máy chủ web"

@@ -286,11 +286,11 @@ bun run build
 Rith an dá leath den ordú socraithe, san ord seo.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Cruthaíonn an chéad cheann na táblaí agus líonann sé na sonraí tagartha, mar shampla catagóirí an mhargaidh. Fanann sé suas le nóiméad ar bhunachar sonraí atá fós ag tosú, agus cruthaíonn sé an comhad SQLite mura bhfuil ceann ann. Nascann an dara ceann an fillteán stórais, cruthaíonn sé na heochracha a shíníonn comharthaí na gcúntóirí AI, agus tiomsaíonn sé an chumraíocht.
+Nascann an chéad cheann an fillteán stórais, cruthaíonn sé na heochracha a shíníonn comharthaí na gcúntóirí AI, agus tiomsaíonn sé an chumraíocht. Cruthaíonn an dara ceann na táblaí agus líonann sé na sonraí tagartha, mar shampla catagóirí an mhargaidh. Fanann an dá cheann suas le nóiméad ar bhunachar sonraí atá fós ag tosú, agus cruthaíonn siad an comhad SQLite mura bhfuil ceann ann.
 :::
 
 :::step title="Tabhair na comhaid don fhreastalaí gréasáin"

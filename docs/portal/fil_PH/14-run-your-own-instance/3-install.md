@@ -286,11 +286,11 @@ bun run build
 Patakbuhin ang dalawang kalahati ng setup command, sa ayos na ito.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-Ginagawa ng una ang mga table at pinupunan ang reference data, tulad ng mga kategorya ng marketplace. Naghihintay ito nang hanggang isang minuto para sa database na nagsisimula pa lang, at ginagawa nito ang SQLite file kapag wala pa. Iniuugnay ng pangalawa ang storage folder, ginagawa ang mga key na pumipirma sa mga token ng mga AI assistant, at kino-compile ang configuration.
+Iniuugnay ng una ang storage folder, ginagawa ang mga key na pumipirma sa mga token ng mga AI assistant, at kino-compile ang configuration. Ginagawa ng pangalawa ang mga table at pinupunan ang reference data, tulad ng mga kategorya ng marketplace. Naghihintay ang dalawa nang hanggang isang minuto para sa database na nagsisimula pa lang, at ginagawa nila ang SQLite file kapag wala pa.
 :::
 
 :::step title="Ibigay ang mga file sa web server"
