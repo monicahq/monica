@@ -4,7 +4,7 @@ title: Magdagdag ng pag-aari
 description: Itala sa isang kaban ang isang pag-aari mo, kasama ang uri nito, kung saan ito itinatago, magkano ang halaga nito at ang mga tag nito.
 slug: magdagdag-ng-pag-aari
 section: mga-template-at-pag-personalize
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Magdagdag ng pag-aari
@@ -35,7 +35,7 @@ Buksan ang menu sa tabi ng **I-edit** para:
 
 - **Idagdag sa mga itinatampok** o **Alisin sa mga itinatampok**. Ang ari-ariang itinampok mo ay mapupunta pagkatapos ng mga naitampok na.
 - **Magtala ng pagtatasa**, na magbubukas ng form sa **Mga pagtatasa**.
-- **Tanggalin ang ari-ariang ito**. Tatanungin ka muna, at kasama ng ari-arian ang mga halaga ng mga field nito, mga transaksyon, mga record ng seguro, mga record ng pagpapanatili, mga pagtatasa at mga pangyayari sa pinagmulan nito. Hindi na ito mababawi.
+- **Tanggalin ang ari-ariang ito**. Tatanungin ka muna, at kasama ng ari-arian ang mga halaga ng mga field nito, mga transaksyon, mga record ng seguro, mga record ng pagpapanatili, mga pagtatasa, mga pangyayari sa pinagmulan at mga larawan nito. Hindi na ito mababawi.
 
 ## Baguhin ang mga tag nito
 
@@ -46,6 +46,27 @@ Mababago mula sa pahina ng isang ari-arian ang mga tag sa ilalim ng pangalan nit
 - Inaalis ito ng krus sa tag, o ng pag-alis ng tsek nito sa listahan. Tatanungin ka muna. Mananatili ang tag sa account mo para sa iba mong ari-arian.
 
 Gumalaw sa listahan gamit ang mga arrow key, pindutin ang Enter para maglagay o mag-alis ng tsek, at Escape para isara ito.
+
+## Magdagdag ng mga larawan
+
+Ang larawan ay nagpapadali sa pagkilala sa isang ari-arian, at nagpapakita kung ano ang hitsura nito noong itinala mo ito. Ang mga larawan ay nasa **Mga larawan**, sa ibaba ng itaas ng pahina ng ari-arian, at ang pangunahing larawan ay lumalabas din sa isang bilog sa tabi ng pangalan nito.
+
+Habang wala pa itong larawan, piliin ang **Pumili ng mga larawan**, o bitawan ang mga JPEG, PNG o WebP na larawan sa block. Kapag mayroon na, piliin ang **Magdagdag ng mga larawan** o ang parisukat na **Idagdag** sa tabi ng maliliit na larawan, o bitawan ang mga larawan sa block. Isa-isang ipinapadala ang mga larawan, bawat isa ay may sariling progreso. Maaari mong kanselahin ang hindi pa tapos, at magpatuloy sa paggamit ng pahina habang naghihintay. Kapag hindi naidagdag ang isang larawan, sasabihin kung bakit, at aalisin ng **Isantabi** ang linya.
+
+Hanggang sampung larawan ang kayang hawakan ng isang ari-arian. Kapag sampu na, mananatili sa pahina ang **Magdagdag ng mga larawan** pero hindi na magagamit, at sasabihin ng block na mag-alis muna ng isa.
+
+Liliitan ang bawat larawan, hanggang 2048 pixel sa pinakamahabang gilid, at ise-save bilang WebP, nang wala ang lugar kung saan ito kinuha o ang camera na ginamit. Pinapanatili nitong maliit ang iyong mga larawan sa storage ng iyong account. Hindi itinatago ang orihinal na larawan, kaya itago ang sarili mong kopya kung kailangan mo ito sa buong laki.
+
+Ang unang larawang idadagdag mo ang magiging **Pangunahing larawan**. Isang larawan ang ipinapakitang malaki, at ang iba ay nasa tabi nito, mas maliit, ayon sa pagkakasunod-sunod ng pagdagdag mo, at ang pangunahin ay may marka ng bituin.
+
+- Pumili ng maliit na larawan, o ang mga button na nakaraan at susunod, para ipakita ang isa pa nang malaki.
+- Piliin ang malaking larawan para makita ito nang full screen. Lumipat sa pagitan ng mga larawan gamit ang mga arrow key o ang mga button na nakaraan at susunod. Pindutin ang Escape, piliin ang **Isara** o mag-click sa tabi ng larawan para isara.
+- Inilalagay ng **Gawing pangunahing larawan** sa ilalim ng malaking larawan ang larawan sa pangunahing lugar.
+- Binubura ng **Alisin** sa ilalim ng malaking larawan ang larawan, kapag nakumpirma mo gamit ang **Alisin ang larawan**. Kapag inalis ang pangunahing larawan, ang susunod ang magiging pangunahing larawan.
+
+:::warning
+Hindi na maibabalik ang inalis na larawan. Para ipakita itong muli, idagdag ito mula sa sarili mong kopya.
+:::
 
 ## Pangalanan ito at piliin ang uri nito
 
@@ -83,8 +104,8 @@ Mag-type ng tag at pindutin ang Enter o kuwit. Ginagamit muli ang tag na mayroon
 
 Lagyan ng tsek ang **Itampok ang ari-ariang ito** para ilagay ito sa itaas ng **Lahat ng ari-arian**, pagkatapos ng mga ari-ariang naitampok na.
 
-Darating sa susunod na release ang mga larawan.
+Idinaragdag ang mga larawan mula sa pahina ng ari-arian kapag naidagdag na ito, sa ilalim ng **Mga larawan**.
 
 ## Mula sa API o sa isang assistant
 
-Magagawa rin ang lahat ng nasa screen na ito sa pamamagitan ng [sanggunian ng API](/docs/api) at ng isang assistant na nakakonekta ayon sa paliwanag ng [gabay sa MCP](/docs/mcp).
+Magagawa rin ang lahat ng nasa screen na ito sa pamamagitan ng [sanggunian ng API](/docs/api) at ng isang assistant na nakakonekta ayon sa paliwanag ng [gabay sa MCP](/docs/mcp). Inililista, idinaragdag, ginagawang pangunahin at inaalis ang mga larawan sa pamamagitan ng API. Nakikita ng assistant ang mga larawan ng ari-ariang binabasa nito, pero hindi ito nagdaragdag o nag-aalis ng mga ito.

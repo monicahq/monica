@@ -4,7 +4,7 @@ title: Legg til noe du eier
 description: Registrer noe du eier i et hvelv, med type, hvor det oppbevares, hva det er verdt og stikkordene.
 slug: legg-til-noe-du-eier
 section: maler-og-tilpasning
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Legg til noe du eier
@@ -35,7 +35,7 @@ Menyen ved siden av **Endre** tilbyr:
 
 - **Legg til i fremhevede** eller **Fjern fra fremhevede**. En eiendel du fremhever, havner etter de som allerede er fremhevet.
 - **Registrer en verdivurdering**, som åpner skjemaet i **Verdivurderinger**.
-- **Slett denne eiendelen**. Du blir spurt først, og eiendelen forsvinner sammen med feltverdiene sine, transaksjonene, forsikringsoppføringene, vedlikeholdsoppføringene, verdivurderingene og provenienshendelsene. Dette kan ikke angres.
+- **Slett denne eiendelen**. Du blir spurt først, og eiendelen forsvinner sammen med feltverdiene sine, transaksjonene, forsikringsoppføringene, vedlikeholdsoppføringene, verdivurderingene, provenienshendelsene og bildene. Dette kan ikke angres.
 
 ## Endre stikkordene
 
@@ -46,6 +46,27 @@ Stikkordene under navnet på en eiendel kan endres fra siden dens.
 - Krysset på et stikkord, eller å fjerne avkrysningen i listen, tar det av. Du blir spurt først. Stikkordet blir værende på kontoen din for de andre eiendelene dine.
 
 Gå gjennom listen med piltastene, trykk Enter for å krysse av eller fjerne avkrysningen, og Escape for å lukke den.
+
+## Legg til bilder
+
+Et bilde gjør det lett å kjenne igjen en eiendel, og viser hvordan den så ut da du noterte den. Bildene ligger i **Bilder**, under toppen av eiendelens side, og hovedbildet vises også i en sirkel ved siden av navnet.
+
+Så lenge eiendelen ikke har noen, velger du **Velg bilder**, eller slipper JPEG-, PNG- eller WebP-bilder på blokken. Når den har noen, velger du **Legg til bilder** eller ruten **Legg til** ved siden av de små bildene, eller slipper bilder på blokken. Bildene sendes ett etter ett, hver med sin fremdrift. Du kan avbryte et bilde som ikke er ferdig, og fortsette å bruke siden i mellomtiden. Et bilde som ikke kan legges til, sier hvorfor, og **Avvis** fjerner linjen.
+
+En eiendel kan ha opptil ti bilder. Når den har ti, blir **Legg til bilder** stående på siden, men kan ikke brukes, og blokken ber deg fjerne ett først.
+
+Hvert bilde gjøres mindre, til høyst 2048 piksler på den lengste siden, og lagres som WebP, uten stedet det ble tatt og kameraet det kom fra. Dette holder bildene dine små i kontoens lagring. Originalbildet beholdes ikke, så ta vare på din egen kopi hvis du trenger det i full størrelse.
+
+Det første bildet du legger til blir **Hovedbilde**. Ett bilde vises stort, og de andre ligger ved siden av, mindre, i den rekkefølgen du la dem til, og hovedbildet er merket med en stjerne.
+
+- Velg et lite bilde, eller knappene for forrige og neste, for å vise et annet bilde stort.
+- Velg det store bildet for å se det i fullskjerm. Gå mellom bildene med piltastene eller knappene for forrige og neste. Trykk Esc, velg **Lukk** eller klikk ved siden av bildet for å lukke.
+- **Gjør til hovedbilde** under det store bildet setter det på hovedplassen.
+- **Fjern** under det store bildet sletter det, når du bekrefter med **Fjern bilde**. Fjerner du hovedbildet, blir det neste hovedbildet.
+
+:::warning
+Et bilde som er fjernet, kan ikke hentes tilbake. Vil du vise det igjen, legger du det til fra din egen kopi.
+:::
 
 ## Gi den et navn og velg type
 
@@ -83,8 +104,8 @@ Skriv et stikkord og trykk Enter eller komma. Et stikkord kontoen din allerede h
 
 Kryss av for **Fremhev denne eiendelen** for å plassere den øverst i **Alle eiendeler**, etter eiendelene som allerede er fremhevet.
 
-Bilder kommer i en senere utgivelse.
+Bilder legges til fra siden til eiendelen når den er lagt til, under **Bilder**.
 
 ## Fra API-et eller en assistent
 
-Alt på denne skjermen kan også gjøres gjennom [API-referansen](/docs/api) og av en assistent som er koblet til slik [MCP-veiledningen](/docs/mcp) forklarer.
+Alt på denne skjermen kan også gjøres gjennom [API-referansen](/docs/api) og av en assistent som er koblet til slik [MCP-veiledningen](/docs/mcp) forklarer. Bilder listes opp, legges til, gjøres til hovedbilde og fjernes gjennom API-et. En assistent ser bildene til en eiendel den leser, men legger dem ikke til og fjerner dem ikke.

@@ -11,6 +11,19 @@ return [
     'date' => '2026-12-17',
     'entries' => [
         [
+            'id' => 'possession-photos',
+            'kind' => 'Added',
+            'group' => 'Possessions',
+            'title' => 'Photos of a possession',
+            'summary' => 'A possession holds up to 10 photos, one of them the main photo. Six endpoints list them, add them, choose the main one, remove one, and download a photo or its 256 pixel square preview. Each uploaded photo is scaled down to at most 2048 pixels on its longest side and stored as WebP without its EXIF data. The possession object gains photos, the same photo objects, the main photo first.',
+            'why' => 'The page of a possession shows its photos, and everything the screen does has to be doable through the API.',
+            'breaking' => false,
+            'changes' => [
+                ['field' => 'photos', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/possessions', 'GET /vaults/{vault}/possessions/{possession}', 'POST /vaults/{vault}/possessions', 'PUT /vaults/{vault}/possessions/{possession}', 'PUT /vaults/{vault}/possessions/{possession}/position', 'PUT /vaults/{vault}/possessions/{possession}/values']],
+                ['field' => 'possession_photo', 'change' => 'Added', 'endpoints' => ['GET /vaults/{vault}/possessions/{possession}/photos', 'POST /vaults/{vault}/possessions/{possession}/photos', 'PUT /vaults/{vault}/possessions/{possession}/photos/{photo}/main', 'DELETE /vaults/{vault}/possessions/{possession}/photos/{photo}', 'GET /vaults/{vault}/possessions/{possession}/photos/{photo}/content', 'GET /vaults/{vault}/possessions/{possession}/photos/{photo}/preview']],
+            ],
+        ],
+        [
             'id' => 'last-in-touch-follows-user-was-there',
             'kind' => 'Changed',
             'group' => 'Life events',

@@ -11,6 +11,7 @@ namespace Tests\Unit\Models;
 
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Enums\PossessionTransactionTypeEnum;
+use App\Models\File;
 use App\Models\Possession;
 use App\Models\PossessionInsuranceRecord;
 use App\Models\PossessionLocationStay;
@@ -215,5 +216,24 @@ class PossessionTest extends TestCase
             $possession->locationStays->pluck('id')->all(),
         );
         $this->assertTrue($possession->openLocationStay->is($cellar));
+    }
+
+    #[Test]
+    public function it_lists_its_photos_main_first_then_in_the_order_they_were_added(): void
+    {
+        $possession = Possession::factory()->create();
+        $dashboard = File::factory()->image()->create(['account_id' => $possession->account_id, 'vault_id' => $possession->vault_id]);
+        $front = File::factory()->image()->create(['account_id' => $possession->account_id, 'vault_id' => $possession->vault_id]);
+        $scratch = File::factory()->image()->create(['account_id' => $possession->account_id, 'vault_id' => $possession->vault_id]);
+
+        $this->travelTo('2026-12-01 10:00:00');
+        $possession->photos()->attach($dashboard, ['is_main' => false]);
+        $this->travelTo('2026-12-01 10:05:00');
+        $possession->photos()->attach($scratch, ['is_main' => false]);
+        $this->travelTo('2026-12-01 10:10:00');
+        $possession->photos()->attach($front, ['is_main' => true]);
+
+        $this->assertEquals([$front->id, $dashboard->id, $scratch->id], $possession->photos->pluck('id')->all());
+        $this->assertTrue((bool) $possession->photos->first()->pivot->is_main);
     }
 }

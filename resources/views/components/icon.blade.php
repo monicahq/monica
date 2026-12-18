@@ -106,6 +106,8 @@
     'code' => '<path d="M5.8 4.6 2.6 8l3.2 3.4"></path><path d="M10.2 4.6 13.4 8l-3.2 3.4"></path>',
     'question' => '<circle cx="8" cy="8" r="6.67"></circle><path d="M6.06 6a2 2 0 0 1 3.89 0.67c0 1.33 -2 2 -2 2"></path><path d="M8 11.33h0.01"></path>',
     'bug' => '<path d="M8 13.33v-6"></path><path d="M9.33 4.67a2.67 2.67 0 0 1 2.67 2.67v2a4 4 0 0 1 -8 0v-2a2.67 2.67 0 0 1 2.67 -2.67z"></path><path d="M9.41 2.59 10.67 1.33"></path><path d="M14 14a2.67 2.67 0 0 0 -2.54 -2.67"></path><path d="M14 3.33a2.67 2.67 0 0 1 -2.37 2.65"></path><path d="M14.67 8.67h-2.67"></path><path d="M2 14a2.67 2.67 0 0 1 2.54 -2.67"></path><path d="M2 3.33a2.67 2.67 0 0 0 2.37 2.65"></path><path d="M4 8.67H1.33"></path><path d="m5.33 1.33 1.25 1.25"></path><path d="M6 4.75V4a2 2 0 1 1 4 0v0.75"></path>',
+    'photo' => '<rect x="2" y="3" width="12" height="10" rx="1.6"></rect><circle cx="5.8" cy="6.6" r="1.2"></circle><path d="M2.6 11.6l3.6-3.4 2.6 2.4 2-1.8 3.2 2.8"></path>',
+    'trash' => '<path d="M2.8 4.6h10.4"></path><path d="M6.2 4.6V3h3.6v1.6"></path><path d="M4.2 4.6l.7 8.4h6.2l.7-8.4"></path>',
   ];
 
   $glyph = $paths[$name] ?? $paths['profile'];

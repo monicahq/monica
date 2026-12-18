@@ -13,6 +13,7 @@ use App\Enums\PossessionInsuranceStatusEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Enums\PossessionValuationTypeEnum;
 use App\Enums\VaultColourEnum;
+use App\Models\File;
 use App\Models\Location;
 use App\Models\Possession;
 use App\Models\PossessionField;
@@ -286,6 +287,89 @@ class PossessionViewModelTest extends TestCase
         $this->assertSame(
             ['colour' => VaultColourEnum::Green->value, 'name' => 'Green'],
             new PossessionViewModel(user: $user, possession: $dundie)->nextTagColour(),
+        );
+    }
+
+    #[Test]
+    public function it_gives_the_photos_main_first_each_named_by_its_position(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $car = Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Ford Crown Victoria']);
+        $dashboard = File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'width' => 2048, 'height' => 1536]);
+        $front = File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'width' => 1536, 'height' => 2048]);
+        $car->photos()->attach($dashboard, ['is_main' => false]);
+        $car->photos()->attach($front, ['is_main' => true]);
+
+        $photos = new PossessionViewModel(user: $user, possession: $car)->photos();
+
+        $this->assertSame([$front->uuid, $dashboard->uuid], array_column($photos, 'id'));
+        $this->assertSame([true, false], array_column($photos, 'isMain'));
+        $this->assertSame(['Ford Crown Victoria, photo 1 of 2', 'Ford Crown Victoria, photo 2 of 2'], array_column($photos, 'description'));
+        $this->assertSame(['1 of 2', '2 of 2'], array_column($photos, 'position'));
+        $this->assertSame(['1 / 2', '2 / 2'], array_column($photos, 'counter'));
+        $this->assertSame(['Ford Crown Victoria, photo 1 of 2, the main photo', 'Ford Crown Victoria, photo 2 of 2'], array_column($photos, 'choiceLabel'));
+        $this->assertSame(route('files.show', [$vault, $front]), $photos[0]['url']);
+        $this->assertSame(route('files.variants.show', [$vault, $front, 256]), $photos[0]['previewUrl']);
+        $this->assertSame([1536, 2048], [$photos[0]['width'], $photos[0]['height']]);
+        $this->assertSame(route('possessions.photos.main.update', [$vault, $car, $dashboard]), $photos[1]['makeMainUrl']);
+        $this->assertSame(route('possessions.photos.destroy', [$vault, $car, $dashboard]), $photos[1]['removeUrl']);
+    }
+
+    #[Test]
+    public function it_gives_no_photo_for_a_possession_without_any(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $car = Possession::factory()->create(['vault_id' => $vault->id]);
+
+        $viewModel = new PossessionViewModel(user: $user, possession: $car);
+
+        $this->assertSame([], $viewModel->photos());
+        $this->assertNull($viewModel->addPhotoRefusal());
+        $this->assertSame('None yet', $viewModel->photoCount());
+        $this->assertSame(10, $viewModel->photoRoom());
+        $this->assertNull($viewModel->mainPhotoUrl());
+    }
+
+    #[Test]
+    public function it_counts_the_photos_against_the_most_a_possession_holds_and_points_at_the_main_one(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $car = Possession::factory()->create(['vault_id' => $vault->id]);
+        $dashboard = File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $front = File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $car->photos()->attach($dashboard, ['is_main' => false]);
+        $car->photos()->attach($front, ['is_main' => true]);
+
+        $viewModel = new PossessionViewModel(user: $user, possession: $car);
+
+        $this->assertSame('2 of 10', $viewModel->photoCount());
+        $this->assertSame(8, $viewModel->photoRoom());
+        $this->assertSame(route('files.variants.show', [$vault, $front, 256]), $viewModel->mainPhotoUrl());
+    }
+
+    #[Test]
+    public function it_gives_the_upload_script_a_wording_for_every_number_of_photos(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $car = Possession::factory()->create(['vault_id' => $vault->id]);
+
+        $labels = new PossessionViewModel(user: $user, possession: $car)->photoUploadLabels();
+
+        $this->assertCount(11, $labels['adding']);
+        $this->assertSame('Adding 1 photo', $labels['adding'][1]);
+        $this->assertSame('Drop to add 3 photos', $labels['dropCount'][3]);
+    }
+
+    #[Test]
+    public function it_says_why_a_possession_holding_ten_photos_takes_no_more(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $car = Possession::factory()->create(['vault_id' => $vault->id]);
+        $car->photos()->attach(File::factory()->image()->count(10)->create(['account_id' => $user->account_id, 'vault_id' => $vault->id])->pluck('id')->all());
+
+        $this->assertSame(
+            'This possession holds 10 photos, the most it can have. Remove one to add another.',
+            new PossessionViewModel(user: $user, possession: $car)->addPhotoRefusal(),
         );
     }
 

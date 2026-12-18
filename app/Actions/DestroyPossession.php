@@ -57,6 +57,8 @@ class DestroyPossession
                 ->flatMap(fn (PossessionValuation $valuation): Collection => $valuation->documents)
                 ->each(fn (File $file): File => new DetachFile(user: $this->user, file: $file)->execute());
 
+            $this->possession->photos->each(fn (File $file) => new DetachFile(user: $this->user, file: $file)->execute());
+
             $this->possession->delete();
         });
 

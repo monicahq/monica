@@ -4,7 +4,7 @@ title: Dodaj coś, co posiadasz
 description: Zapisz w sejfie coś, co posiadasz, z typem, miejscem przechowywania, wartością i tagami.
 slug: dodaj-cos-co-posiadasz
 section: szablony-i-personalizacja
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Dodaj coś, co posiadasz
@@ -35,7 +35,7 @@ Otwórz menu obok **Edytuj**, aby:
 
 - **Wyróżnij** lub **Usuń z wyróżnionych**. Wyróżniony składnik mienia trafia za już wyróżnionymi.
 - **Zapisz wycenę**, co otwiera formularz w sekcji **Wyceny**.
-- **Usuń ten składnik mienia**. Najpierw pojawi się pytanie, a składnik mienia odchodzi razem z wartościami swoich pól, transakcjami, wpisami ubezpieczenia, wpisami konserwacji, wycenami i zdarzeniami pochodzenia. Tego nie można cofnąć.
+- **Usuń ten składnik mienia**. Najpierw pojawi się pytanie, a składnik mienia odchodzi razem z wartościami swoich pól, transakcjami, wpisami ubezpieczenia, wpisami konserwacji, wycenami, zdarzeniami pochodzenia i zdjęciami. Tego nie można cofnąć.
 
 ## Zmień jego tagi
 
@@ -46,6 +46,27 @@ Tagi pod nazwą składnika mienia można zmieniać na jego stronie.
 - Krzyżyk na tagu albo odznaczenie go na liście zdejmuje go. Najpierw pojawi się pytanie. Tag zostaje na koncie dla pozostałych składników mienia.
 
 Po liście poruszasz się strzałkami, Enter zaznacza lub odznacza, a Escape ją zamyka.
+
+## Dodaj zdjęcia
+
+Zdjęcie ułatwia rozpoznanie składnika mienia i pokazuje, jak wyglądał w chwili zapisania. Zdjęcia znajdują się w bloku **Zdjęcia**, pod górą strony składnika mienia, a zdjęcie główne pojawia się też w kółku obok nazwy.
+
+Dopóki nie ma żadnych zdjęć, wybierz **Wybierz zdjęcia** albo upuść obrazy JPEG, PNG lub WebP na blok. Gdy już są, wybierz **Dodaj zdjęcia** albo kwadrat **Dodaj** obok małych zdjęć, albo upuść obrazy na blok. Zdjęcia są wysyłane jedno po drugim, każde z własnym postępem. Zdjęcie, które nie zostało jeszcze wysłane, możesz anulować, a w tym czasie nadal korzystać ze strony. Zdjęcie, którego nie można dodać, podaje powód, a **Odhacz** usuwa ten wiersz.
+
+Składnik mienia może mieć do dziesięciu zdjęć. Gdy ma dziesięć, **Dodaj zdjęcia** zostaje na stronie, ale nie można go użyć, a blok prosi, by najpierw usunąć jedno.
+
+Każde zdjęcie jest pomniejszane do najwyżej 2048 pikseli dłuższego boku i zapisywane jako WebP, bez miejsca wykonania i aparatu, którym je zrobiono. Dzięki temu zdjęcia zajmują mało miejsca w magazynie konta. Oryginalny obraz nie jest przechowywany, więc zachowaj własną kopię, jeśli potrzebujesz go w pełnym rozmiarze.
+
+Pierwsze dodane zdjęcie zostaje **zdjęciem głównym**. Jedno zdjęcie jest pokazane duże, a pozostałe leżą obok, mniejsze, w kolejności dodania, przy czym główne jest oznaczone gwiazdką.
+
+- Wybierz małe zdjęcie albo przyciski poprzedniego i następnego, aby pokazać inne zdjęcie w dużym rozmiarze.
+- Wybierz duże zdjęcie, aby zobaczyć je na pełnym ekranie. Między zdjęciami poruszaj się klawiszami strzałek albo przyciskami poprzedniego i następnego. Naciśnij Esc, wybierz **Zamknij** albo kliknij obok zdjęcia, aby zamknąć.
+- **Ustaw jako zdjęcie główne** pod dużym zdjęciem stawia je na miejscu głównym.
+- **Usuń** pod dużym zdjęciem kasuje je po potwierdzeniu przyciskiem **Usuń zdjęcie**. Usunięcie zdjęcia głównego sprawia, że następne zostaje zdjęciem głównym.
+
+:::warning
+Usuniętego zdjęcia nie można przywrócić. Aby znów je pokazać, dodaj je z własnej kopii.
+:::
 
 ## Nadaj nazwę i wybierz typ
 
@@ -83,8 +104,8 @@ Wpisz tag i naciśnij Enter albo przecinek. Tag, który twoje konto już ma, jes
 
 Zaznacz **Wyróżnij ten składnik mienia**, aby umieścić go na górze **Całe mienie**, za składnikami już wyróżnionymi.
 
-Zdjęcia pojawią się w jednej z kolejnych wersji.
+Zdjęcia dodaje się ze strony składnika mienia, gdy już zostanie dodany, w sekcji **Zdjęcia**.
 
 ## Przez API lub asystenta
 
-Wszystko, co jest na tym ekranie, można też zrobić przez [dokumentację API](/docs/api) i przez asystenta podłączonego tak, jak opisuje [przewodnik MCP](/docs/mcp).
+Wszystko, co jest na tym ekranie, można też zrobić przez [dokumentację API](/docs/api) i przez asystenta podłączonego tak, jak opisuje [przewodnik MCP](/docs/mcp). Zdjęcia są wyświetlane, dodawane, ustawiane jako główne i usuwane przez API. Asystent widzi zdjęcia składnika mienia, który odczytuje, ale ich nie dodaje ani nie usuwa.

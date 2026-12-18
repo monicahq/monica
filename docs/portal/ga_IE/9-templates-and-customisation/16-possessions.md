@@ -4,7 +4,7 @@ title: Cuir rud atá agat leis
 description: Taifead rud atá agat i dtaisceadán, lena chineál, an áit a gcoinnítear é, a luach agus a chlibeanna.
 slug: cuir-rud-ata-agat-leis
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Cuir rud atá agat leis
@@ -35,7 +35,7 @@ Oscail an roghchlár in aice le **Cuir in eagar** chun:
 
 - **Cuir chun tosaigh** nó **Bain de chun tosaigh**. Téann sealúchas a chuireann tú chun tosaigh i ndiaidh na gceann atá chun tosaigh cheana.
 - **Taifead luacháil**, a osclaíonn an fhoirm in **Luachálacha**.
-- **Scrios an sealúchas seo**. Iarrtar ort ar dtús, agus téann an sealúchas leis na luachanna ina réimsí, a idirbhearta, a thaifid árachais, a thaifid chothabhála, a luachálacha agus a theagmhais bhunúis. Ní féidir é seo a chealú.
+- **Scrios an sealúchas seo**. Iarrtar ort ar dtús, agus téann an sealúchas leis na luachanna ina réimsí, a idirbhearta, a thaifid árachais, a thaifid chothabhála, a luachálacha, a theagmhais bhunúis agus a ghrianghraif. Ní féidir é seo a chealú.
 
 ## Athraigh a chlibeanna
 
@@ -46,6 +46,27 @@ Is féidir na clibeanna faoi ainm sealúchais a athrú óna leathanach.
 - Baineann an chrosóg ar chlib, nó an tic a bhaint di sa liosta, den sealúchas í. Iarrtar ort ar dtús. Fanann an chlib i do chuntas do do shealúchais eile.
 
 Bog tríd an liosta leis na heochracha saighde, brúigh Enter chun tic a chur nó a bhaint, agus Escape chun é a dhúnadh.
+
+## Cuir grianghraif leis
+
+Éascaíonn grianghraf sealúchas a aithint, agus taispeánann sé cén chuma a bhí air nuair a thaifead tú é. Tá na grianghraif i **Grianghraif**, faoi bharr leathanach an tsealúchais, agus tá an príomhghrianghraf le feiceáil i gciorcal in aice lena ainm freisin.
+
+Fad nach bhfuil aon cheann ann, roghnaigh **Roghnaigh grianghraif**, nó scaoil íomhánna JPEG, PNG nó WebP ar an mbloc. Nuair a bhíonn cuid ann, roghnaigh **Cuir grianghraif leis** nó an chearnóg **Cuir** in aice leis na grianghraif bheaga, nó scaoil íomhánna ar an mbloc. Seoltar na grianghraif ceann i ndiaidh a chéile, gach ceann lena dhul chun cinn. Is féidir leat ceann nach bhfuil críochnaithe a chealú, agus leanúint ar aghaidh ag úsáid an leathanaigh idir an dá linn. Má theipeann ar ghrianghraf a chur leis, deirtear cén fáth, agus bainfidh **Cuir uait** an líne den leathanach.
+
+Tá suas le deich ngrianghraf i sealúchas. Nuair a bhíonn deich gcinn ann, fanann **Cuir grianghraif leis** ar an leathanach ach ní féidir é a úsáid, agus deir an bloc ceann a bhaint ar dtús.
+
+Déantar gach grianghraf níos lú, suas le 2048 picteilín ar an taobh is faide, agus sábháiltear mar WebP é, gan an áit inar tógadh é ná an ceamara a úsáideadh. Coinníonn sé seo do ghrianghraif beag i stóras do chuntais. Ní choinnítear an íomhá bhunaidh, mar sin coinnigh do chóip féin má theastaíonn sé uait ar a lán-mhéid.
+
+Is é an chéad ghrianghraf a chuireann tú leis an **Príomhghrianghraf**. Taispeántar grianghraf amháin mór, agus bíonn na cinn eile in aice leis, níos lú, in ord a gcur leis, agus réalta ar an bpríomhghrianghraf.
+
+- Roghnaigh grianghraf beag, nó na cnaipí roimhe seo agus ar aghaidh, chun ceann eile a thaispeáint mór.
+- Roghnaigh an grianghraf mór chun é a fheiceáil ar an scáileán iomlán. Bog idir grianghraif leis na heochracha saighde nó leis na cnaipí roimhe seo agus ar aghaidh. Brúigh Escape, roghnaigh **Dún** nó cliceáil in aice leis an ngrianghraf chun é a dhúnadh.
+- Cuireann **Déan príomhghrianghraf de** faoin ngrianghraf mór é sa phríomhionad.
+- Scriosann **Bain** faoin ngrianghraf mór é, tar éis duit deimhniú le **Bain an grianghraf**. Má bhaintear an príomhghrianghraf, is é an chéad cheann eile an príomhghrianghraf.
+
+:::warning
+Ní féidir grianghraf a baineadh a thabhairt ar ais. Chun é a thaispeáint arís, cuir leis é ó do chóip féin.
+:::
 
 ## Ainmnigh é agus roghnaigh a chineál
 
@@ -83,8 +104,8 @@ Clóscríobh clib agus brúigh Enter nó camóg. Úsáidtear arís clib atá ag 
 
 Cuir tic i **Cuir an sealúchas seo chun tosaigh** chun é a chur ag barr **Gach sealúchas**, i ndiaidh na sealúchas atá chun tosaigh cheana.
 
-Tagann grianghraif i scaoileadh níos déanaí.
+Cuirtear grianghraif leis ó leathanach an tsealúchais nuair a bheidh sé curtha leis, faoi **Grianghraif**.
 
 ## Ón API nó ó chúntóir
 
-Is féidir gach rud ar an scáileán seo a dhéanamh freisin tríd an [tagairt API](/docs/api) agus trí chúntóir atá ceangailte mar a mhíníonn an [treoir MCP](/docs/mcp).
+Is féidir gach rud ar an scáileán seo a dhéanamh freisin tríd an [tagairt API](/docs/api) agus trí chúntóir atá ceangailte mar a mhíníonn an [treoir MCP](/docs/mcp). Déantar grianghraif a liostú, a chur leis, a dhéanamh ina bpríomhghrianghraf agus a bhaint tríd an API. Feiceann cúntóir grianghraif sealúchais a léann sé, ach ní chuireann sé leo ná ní bhaineann sé díobh.

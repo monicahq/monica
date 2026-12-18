@@ -11,6 +11,7 @@ namespace Tests\Feature\Controllers\Api\Possessions;
 
 use App\Enums\PossessionStatusEnum;
 use App\Enums\PossessionTransactionTypeEnum;
+use App\Models\File;
 use App\Models\Location;
 use App\Models\Possession;
 use App\Models\PossessionTag;
@@ -48,6 +49,7 @@ class PossessionControllerTest extends TestCase
                 'acquisition' => ['way', 'acquired_from', 'acquired_on', 'transaction_id', 'declared_value'],
                 'current_value',
                 'tags',
+                'photos',
                 'created_at',
                 'updated_at',
             ],
@@ -180,6 +182,26 @@ class PossessionControllerTest extends TestCase
             ->assertOk()
             ->assertJsonStructure($this->jsonStructure)
             ->assertJsonPath('data.attributes.name', 'Chrysler Sebring');
+    }
+
+    #[Test]
+    public function it_gives_the_photos_of_a_possession_main_first(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $possession = Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Chrysler Sebring']);
+        $side = File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $front = File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $possession->photos()->attach($side, ['is_main' => false]);
+        $possession->photos()->attach($front, ['is_main' => true]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->slug}/possessions/{$possession->uuid}")
+            ->assertOk()
+            ->assertJsonCount(2, 'data.attributes.photos')
+            ->assertJsonPath('data.attributes.photos.0.id', $front->uuid)
+            ->assertJsonPath('data.attributes.photos.0.attributes.is_main', true)
+            ->assertJsonPath('data.attributes.photos.1.id', $side->uuid);
     }
 
     #[Test]

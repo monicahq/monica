@@ -4,7 +4,7 @@ title: Bættu við einhverju sem þú átt
 description: Skráðu eitthvað sem þú átt í hvelfingu, með tegund, hvar það er geymt, hvers virði það er og efnisorðum.
 slug: baettu-vid-einhverju-sem-thu-att
 section: snidmat-og-sersnid
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Bættu við einhverju sem þú átt
@@ -35,7 +35,7 @@ Opnaðu valmyndina við hlið **Breyta** til að:
 
 - **Setja í forgrunn** eða **Taka úr forgrunni**. Eign sem þú setur í forgrunn fer á eftir þeim sem þegar eru í forgrunni.
 - **Skrá verðmat**, sem opnar eyðublaðið í **Verðmöt**.
-- **Eyða þessari eign**. Spurt er fyrst, og eignin fer með gildum reita sinna, færslum, tryggingarskrám, viðhaldsskrám, verðmötum og upprunaatburðum. Ekki er hægt að afturkalla þetta.
+- **Eyða þessari eign**. Spurt er fyrst, og eignin fer með gildum reita sinna, færslum, tryggingarskrám, viðhaldsskrám, verðmötum, upprunaatburðum og myndum. Ekki er hægt að afturkalla þetta.
 
 ## Breyttu efnisorðum hennar
 
@@ -46,6 +46,27 @@ Efnisorðunum undir nafni eignar er hægt að breyta af síðu hennar.
 - Krossinn á efnisorði, eða að taka hakið úr því í listanum, tekur það af. Spurt er fyrst. Efnisorðið helst í aðgangnum þínum fyrir hinar eignirnar þínar.
 
 Færðu þig um listann með örvatökkunum, ýttu á Enter til að haka við eða taka hakið úr og á Escape til að loka honum.
+
+## Bættu við myndum
+
+Mynd gerir eign auðvelda að þekkja og sýnir hvernig hún leit út þegar þú skráðir hana. Myndirnar eru í **Myndir**, undir efri hluta síðu eignarinnar, og aðalmyndin birtist líka í hring við hliðina á nafninu.
+
+Á meðan hún á enga, veldu **Veldu myndir**, eða slepptu JPEG, PNG eða WebP myndum á reitinn. Þegar hún á einhverjar, veldu **Bæta við myndum** eða ferninginn **Bæta** við hliðina á litlu myndunum, eða slepptu myndum á reitinn. Myndirnar eru sendar hver á eftir annarri, hver með sinni framvindu. Þú getur hætt við mynd sem er ekki búin, og haldið áfram að nota síðuna á meðan. Ef ekki tekst að bæta við mynd segir síðan af hverju, og **Afgreiða** tekur línuna burt.
+
+Eign getur geymt allt að tíu myndir. Þegar hún geymir tíu er **Bæta við myndum** áfram á síðunni en ekki hægt að nota hann, og reiturinn segir að fjarlægja eina fyrst.
+
+Hver mynd er minnkuð, í mesta lagi 2048 punkta á lengstu hlið, og vistuð sem WebP, án staðarins þar sem hún var tekin og myndavélarinnar sem var notuð. Þetta heldur myndunum þínum litlum í geymslu reikningsins þíns. Upprunalega myndin er ekki geymd, svo geymdu þitt eigið eintak ef þú þarft hana í fullri stærð.
+
+Fyrsta myndin sem þú bætir við verður **Aðalmynd**. Ein mynd er sýnd stór og hinar eru við hliðina, minni, í þeirri röð sem þú bættir þeim við, og aðalmyndin er merkt með stjörnu.
+
+- Veldu litla mynd, eða hnappana fyrri og næsta, til að sýna aðra stóra.
+- Veldu stóru myndina til að sjá hana á öllum skjánum. Farðu á milli mynda með örvatökkunum eða hnöppunum fyrri og næsta. Ýttu á Escape, veldu **Loka** eða smelltu við hliðina á myndinni til að loka.
+- **Gera að aðalmynd** undir stóru myndinni setur hana á aðalstaðinn.
+- **Fjarlægja** undir stóru myndinni eyðir henni, þegar þú staðfestir með **Fjarlægja mynd**. Ef aðalmyndin er fjarlægð verður næsta mynd aðalmyndin.
+
+:::warning
+Ekki er hægt að ná fjarlægðri mynd til baka. Til að sýna hana aftur skaltu bæta henni við úr þínu eigin eintaki.
+:::
 
 ## Nefndu hana og veldu tegund hennar
 
@@ -83,8 +104,8 @@ Skrifaðu efnisorð og ýttu á Enter eða kommu. Efnisorð sem aðgangurinn þi
 
 Hakaðu við **Setja þessa eign í forgrunn** til að setja hana efst í **Allar eigur**, á eftir eignunum sem þegar eru í forgrunni.
 
-Myndir koma í síðari útgáfu.
+Myndum er bætt við af síðu eignarinnar þegar hún hefur verið skráð, undir **Myndir**.
 
 ## Úr API eða frá aðstoðarmanni
 
-Allt sem er á þessum skjá er líka hægt að gera í gegnum [API-handbókina](/docs/api) og með aðstoðarmanni sem er tengdur eins og [MCP-leiðbeiningarnar](/docs/mcp) útskýra.
+Allt sem er á þessum skjá er líka hægt að gera í gegnum [API-handbókina](/docs/api) og með aðstoðarmanni sem er tengdur eins og [MCP-leiðbeiningarnar](/docs/mcp) útskýra. Myndir eru listaðar, þeim bætt við, gerðar að aðalmynd og fjarlægðar í gegnum API. Aðstoðarmaður sér myndir eignar sem hann les, en bætir þeim hvorki við né fjarlægir þær.

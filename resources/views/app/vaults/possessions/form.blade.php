@@ -30,8 +30,6 @@
   @endif
 
   <x-form id="possession-form" :method="$viewModel->formMethod()" :action="$viewModel->formAction()" class="flex max-w-180 flex-col gap-8">
-    @include('app.vaults.possessions._photos')
-
     <div class="flex flex-col gap-5">
       <x-input
         id="name"
