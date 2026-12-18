@@ -4,7 +4,7 @@ title: Connecta Monica amb altres eines
 description: Tria entre la sincronització amb el telèfon, l’API i un assistent d’IA perquè altres programes arribin als teus registres.
 slug: connecta-monica-amb-altres-eines
 section: comparticio-exportacio-i-sincronitzacio
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Connecta Monica amb altres eines
@@ -29,6 +29,8 @@ Llegeix la [referència de l’API](/docs/api).
 ## Un assistent d’IA: MCP
 
 Fes-ho servir perquè un assistent com Claude o ChatGPT busqui persones, n’afegeixi o doni forma a les teves plantilles dins d’una conversa. L’assistent es connecta amb una clau API, o iniciant la sessió a Monica en nom teu. Pots desconnectar un assistent des de la configuració en qualsevol moment.
+
+A monicahq.com, Claude i ChatGPT tenen cadascun un complement oficial de Monica: obre [el complement per a Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) o [el complement per a ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), connecta’l i inicia la sessió al teu compte de Monica. No cal cap clau API. Els complements només arriben a monicahq.com. En una instància que algú gestiona al seu propi servidor, afegeix Monica a l’assistent com a connector personalitzat, tal com mostra la guia de MCP.
 
 Segueix la [guia de MCP](/docs/mcp).
 

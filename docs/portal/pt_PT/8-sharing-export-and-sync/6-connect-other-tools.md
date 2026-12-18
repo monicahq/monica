@@ -4,7 +4,7 @@ title: Ligar o Monica a outras ferramentas
 description: Escolha entre a sincronização com o telemóvel, a API e um assistente de IA para deixar outro software aceder aos seus registos.
 slug: ligar-a-outras-ferramentas
 section: partilha-exportacao-e-sincronizacao
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Ligar o Monica a outras ferramentas
@@ -29,6 +29,8 @@ Leia a [referência da API](/docs/api).
 ## Um assistente de IA: MCP
 
 Use-o para deixar um assistente como o Claude ou o ChatGPT procurar pessoas, adicioná-las ou adaptar os seus modelos numa conversa. O assistente liga-se com uma chave API, ou iniciando sessão no Monica em seu nome. Pode desligar um assistente nas suas definições a qualquer momento.
+
+Em monicahq.com, o Claude e o ChatGPT têm cada um um plugin oficial do Monica: abra [o plugin para o Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) ou [o plugin para o ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), ligue-o e inicie sessão na sua conta do Monica. Não é preciso nenhuma chave API. Os plugins só acedem a monicahq.com. Numa instância que alguém gere no seu próprio servidor, adicione o Monica ao assistente como conector personalizado, como mostra o guia do MCP.
 
 Siga o [guia do MCP](/docs/mcp).
 

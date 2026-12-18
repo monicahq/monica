@@ -4,7 +4,7 @@ title: Ikonekta ang Monica sa ibang tool
 description: Pumili sa pagitan ng phone sync, ng API at ng AI assistant para mapayagan ang ibang software na makarating sa mga record mo.
 slug: ikonekta-ang-monica-sa-ibang-tool
 section: pagbabahagi-pag-export-at-sync
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Ikonekta ang Monica sa ibang tool
@@ -29,6 +29,8 @@ Basahin ang [sanggunian ng API](/docs/api).
 ## Isang AI assistant: MCP
 
 Gamitin ito para mapayagan ang assistant gaya ng Claude o ChatGPT na maghanap ng mga tao, magdagdag sa kanila, o hubugin ang mga template mo sa isang usapan. Kumokonekta ang assistant gamit ang API key, o sa pag-sign in sa Monica para sa iyo. Maaari mong idiskonekta ang assistant mula sa mga setting mo anumang oras.
+
+Sa monicahq.com, may opisyal na plugin ng Monica ang Claude at ChatGPT: buksan ang [plugin para sa Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) o ang [plugin para sa ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), ikonekta ito, at mag-sign in sa Monica account mo. Hindi kailangan ng API key. Sa monicahq.com lang nakakaabot ang mga plugin. Sa instance na pinapatakbo ng iba sa sarili nilang server, idagdag ang Monica sa assistant bilang custom connector, ayon sa ipinapakita ng gabay sa MCP.
 
 Sundan ang [gabay sa MCP](/docs/mcp).
 

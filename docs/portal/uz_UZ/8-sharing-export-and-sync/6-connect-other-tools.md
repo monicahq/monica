@@ -4,7 +4,7 @@ title: Monica’ni boshqa vositalarga ulash
 description: Boshqa dasturlar yozuvlaringizga yetishi uchun telefon sinxronlash, API va AI yordamchi orasidan tanlang.
 slug: monicani-boshqa-vositalarga-ulash
 section: ulashish-eksport-va-sinxronlash
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Monica’ni boshqa vositalarga ulash
@@ -29,6 +29,8 @@ Yozuvlaringizni oʻqiydigan yoki oʻzgartiradigan dastur yozganingizda, masalan 
 ## AI yordamchi: MCP
 
 Claude yoki ChatGPT kabi yordamchi suhbatda odamlarni qidirishi, qoʻshishi yoki shablonlaringizni shakllantirishi uchun foydalaning. Yordamchi API kaliti bilan yoki Monica’ga sizning nomingizdan kirish orqali ulanadi. Yordamchini istalgan vaqt sozlamalaringizdan uzishingiz mumkin.
+
+monicahq.com da Claude va ChatGPT uchun alohida rasmiy Monica plagini bor: [Claude uchun plaginni](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) yoki [ChatGPT uchun plaginni](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25) oching, uni ulang va Monica hisobingizga kiring. API kaliti kerak emas. Plaginlar faqat monicahq.com ga yetadi. Kimdir oʻz serverida yuritadigan nusxada Monica’ni yordamchiga maxsus ulanish sifatida qoʻshing, MCP qoʻllanmasida koʻrsatilganidek.
 
 [MCP qoʻllanmasiga](/docs/mcp) amal qiling.
 

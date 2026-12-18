@@ -4,7 +4,7 @@ title: เชื่อมต่อ Monica กับเครื่องมื�
 description: เลือกระหว่างการซิงก์โทรศัพท์ API และผู้ช่วย AI เพื่อให้ซอฟต์แวร์อื่นเข้าถึงระเบียนของคุณ
 slug: choem-tho-monica-kap-khrueang-mue-uen
 section: kan-baeng-pan-kan-song-ok-lae-kan-sing
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # เชื่อมต่อ Monica กับเครื่องมืออื่น
@@ -29,6 +29,8 @@ Monica มีสามวิธีให้ซอฟต์แวร์อื่�
 ## ผู้ช่วย AI: MCP
 
 ใช้วิธีนี้เพื่อให้ผู้ช่วย เช่น Claude หรือ ChatGPT ค้นหาคน เพิ่มคน หรือปรับรูปแบบเทมเพลตของคุณในบทสนทนา ผู้ช่วยเชื่อมต่อด้วยคีย์ API หรือด้วยการลงชื่อเข้าใช้ Monica แทนคุณ คุณตัดการเชื่อมต่อผู้ช่วยได้จากการตั้งค่าทุกเมื่อ
+
+บน monicahq.com Claude และ ChatGPT มีปลั๊กอิน Monica อย่างเป็นทางการอย่างละหนึ่งตัว: เปิด [ปลั๊กอินสำหรับ Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) หรือ [ปลั๊กอินสำหรับ ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25) เชื่อมต่อ แล้วลงชื่อเข้าใช้บัญชี Monica ของคุณ ไม่ต้องใช้คีย์ API ปลั๊กอินเข้าถึงได้เฉพาะ monicahq.com บนอินสแตนซ์ที่ใครสักคนรันบนเซิร์ฟเวอร์ของตัวเอง ให้เพิ่ม Monica ให้ผู้ช่วยเป็นตัวเชื่อมต่อแบบกำหนดเอง ตามที่คู่มือ MCP แสดงไว้
 
 ทำตาม [คู่มือ MCP](/docs/mcp)
 

@@ -4,7 +4,7 @@ title: Ceangail Monica le huirlisí eile
 description: Roghnaigh idir sioncronú guthán, an API agus cúntóir AI chun ligean do bhogearraí eile do thaifid a shroicheadh.
 slug: ceangail-monica-le-huirlisi-eile
 section: comhroinnt-easportail-agus-sioncronu
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Ceangail Monica le huirlisí eile
@@ -29,6 +29,8 @@ Léigh an [tagairt API](/docs/api).
 ## Cúntóir AI: MCP
 
 Úsáid é seo chun ligean do chúntóir mar Claude nó ChatGPT daoine a lorg, iad a chur leis, nó do theimpléid a mhúnlú i gcomhrá. Ceanglaíonn an cúntóir le heochair API, nó trí shíniú isteach i Monica ar do shon. Is féidir leat cúntóir a dhícheangal ó do shocruithe am ar bith.
+
+Ar monicahq.com, tá breiseán oifigiúil Monica ag Claude agus ag ChatGPT araon: oscail [an breiseán do Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) nó [an breiseán do ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), ceangail é, agus sínigh isteach i do chuntas Monica. Níl eochair API ag teastáil. Ní shroicheann na breiseáin ach monicahq.com. Ar chás a ritheann duine ar a fhreastalaí féin, cuir Monica leis an gcúntóir mar cheangal saincheaptha, mar a thaispeánann an treoir MCP.
 
 Lean [an treoir MCP](/docs/mcp).
 

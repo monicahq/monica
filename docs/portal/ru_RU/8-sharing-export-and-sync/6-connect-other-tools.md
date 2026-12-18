@@ -4,7 +4,7 @@ title: Подключение Monica к другим инструментам
 description: Выберите между синхронизацией с телефоном, API и ИИ-ассистентом, чтобы другие программы могли обращаться к вашим записям.
 slug: podklyuchenie-monica-k-drugim-instrumentam
 section: obshchiy-dostup-eksport-i-sinkhronizatsiya
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Подключение Monica к другим инструментам
@@ -29,6 +29,8 @@ Monica предлагает три способа, которыми другие
 ## ИИ-ассистент: MCP
 
 Используйте это, чтобы ассистент, например Claude или ChatGPT, мог в беседе искать людей, добавлять их или настраивать ваши шаблоны. Ассистент подключается с помощью API-ключа или входом в Monica от вашего имени. Отключить ассистента можно в настройках в любой момент.
+
+На monicahq.com у Claude и ChatGPT есть по официальному плагину Monica: откройте [плагин для Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) или [плагин для ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), подключите его и войдите в свой аккаунт Monica. API-ключ не нужен. Плагины работают только с monicahq.com. Если экземпляр кто-то запускает на собственном сервере, добавьте Monica в ассистент как пользовательский коннектор, как показано в руководстве по MCP.
 
 Следуйте [руководству по MCP](/docs/mcp).
 

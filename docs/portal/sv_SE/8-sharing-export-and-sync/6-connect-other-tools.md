@@ -4,7 +4,7 @@ title: Anslut Monica till andra verktyg
 description: Välj mellan telefonsynkronisering, API:et och en AI-assistent för att låta annan programvara nå dina poster.
 slug: anslut-monica-till-andra-verktyg
 section: delning-export-och-synkronisering
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Anslut Monica till andra verktyg
@@ -29,6 +29,8 @@ Läs [API-referensen](/docs/api).
 ## En AI-assistent: MCP
 
 Använd det här för att låta en assistent som Claude eller ChatGPT slå upp personer, lägga till dem eller forma dina mallar i ett samtal. Assistenten ansluter med en API-nyckel, eller genom att logga in på Monica å dina vägnar. Du kan koppla bort en assistent från dina inställningar när som helst.
+
+På monicahq.com har Claude och ChatGPT var sitt officiella Monica-tillägg: öppna [tillägget för Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) eller [tillägget för ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), anslut det och logga in på ditt Monica-konto. Ingen API-nyckel behövs. Tilläggen når bara monicahq.com. På en instans som någon driver på sin egen server lägger du till Monica i assistenten som en anpassad koppling, som MCP-guiden visar.
 
 Följ [MCP-guiden](/docs/mcp).
 

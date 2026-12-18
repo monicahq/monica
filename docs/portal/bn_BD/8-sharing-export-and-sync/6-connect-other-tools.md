@@ -4,7 +4,7 @@ title: Monica-কে অন্য টুলের সঙ্গে যুক্�
 description: অন্য সফটওয়্যারকে আপনার রেকর্ডে পৌঁছাতে দেওয়ার জন্য ফোন সিঙ্ক, API আর একটি এআই সহায়কর মধ্যে বেছে নিন।
 slug: monica-ke-onno-tooler-songe-jukto-korun
 section: bhag-kora-eksport-o-sink
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Monica-কে অন্য টুলের সঙ্গে যুক্ত করুন
@@ -29,6 +29,8 @@ last_updated: 2026-09-29
 ## একটি এআই সহায়ক: MCP
 
 Claude বা ChatGPT-র মতো কোনো সহায়ককে একটি কথোপকথনে মানুষ খুঁজতে, যোগ করতে বা আপনার টেমপ্লেট সাজাতে দিতে এটি ব্যবহার করুন। সহায়ক একটি API কী দিয়ে যুক্ত হয়, অথবা আপনার হয়ে Monica-তে সাইন-ইন করে। আপনি আপনার সেটিংস থেকে যেকোনো সময় একটি সহায়ককে বিচ্ছিন্ন করতে পারেন।
+
+monicahq.com-এ Claude আর ChatGPT, দুটিরই নিজস্ব অফিসিয়াল Monica প্লাগইন আছে: [Claude-এর প্লাগইন](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) বা [ChatGPT-র প্লাগইন](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25) খুলুন, সেটি যুক্ত করুন, আর আপনার Monica অ্যাকাউন্টে সাইন-ইন করুন। কোনো API কী লাগে না। প্লাগইনগুলো শুধু monicahq.com-এ পৌঁছায়। কেউ নিজের সার্ভারে যে ইনস্ট্যান্স চালান, তাতে সহায়কে Monica-কে কাস্টম কানেক্টর হিসেবে যোগ করুন, যেমনটি MCP গাইডে দেখানো আছে।
 
 [MCP গাইড](/docs/mcp) অনুসরণ করুন।
 

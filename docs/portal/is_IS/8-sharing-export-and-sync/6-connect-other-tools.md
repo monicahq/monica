@@ -4,7 +4,7 @@ title: Tengdu Monica við önnur verkfæri
 description: Veldu á milli símasamstillingar, API og gervigreindaraðstoðarmanns til að leyfa öðrum hugbúnaði að ná í skrárnar þínar.
 slug: tengdu-monica-vid-onnur-verkfaeri
 section: deiling-utflutningur-og-samstilling
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Tengdu Monica við önnur verkfæri
@@ -29,6 +29,8 @@ Lestu [API-handbókina](/docs/api).
 ## Gervigreindaraðstoðarmaður: MCP
 
 Notaðu þetta til að leyfa aðstoðarmanni eins og Claude eða ChatGPT að fletta upp fólki, bæta því við eða móta sniðmátin þín í samtali. Aðstoðarmaðurinn tengist með API-lykli, eða með því að skrá sig inn í Monicu fyrir þína hönd. Þú getur aftengt aðstoðarmann í stillingunum hvenær sem er.
+
+Á monicahq.com eru Claude og ChatGPT hvort með opinbera Monica-viðbót: opnaðu [viðbótina fyrir Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) eða [viðbótina fyrir ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), tengdu hana og skráðu þig inn í Monica aðganginn þinn. Enginn API-lykill er nauðsynlegur. Viðbæturnar ná aðeins í monicahq.com. Á uppsetningu sem einhver rekur á eigin þjóni skaltu bæta Monicu við aðstoðarmanninn sem sérsniðinni tengingu, eins og MCP-leiðbeiningarnar sýna.
 
 Fylgdu [MCP-leiðbeiningunum](/docs/mcp).
 

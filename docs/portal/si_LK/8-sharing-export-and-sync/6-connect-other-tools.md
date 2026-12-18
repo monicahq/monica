@@ -4,7 +4,7 @@ title: Monica වෙනත් මෙවලම්වලට සම්බන්ධ 
 description: වෙනත් මෘදුකාංගවලට ඔබේ වාර්තාවලට ළඟා වීමට ඉඩ දීමට දුරකථන සමමුහුර්ත කිරීම, API සහ AI සහායකයෙකු අතරින් තෝරන්න.
 slug: monica-wena-mewalam-walata-sambandha-karanna
 section: bedaganeema-apanayanaya-saha-samamuhurtha-kireema
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Monica වෙනත් මෙවලම්වලට සම්බන්ධ කරන්න
@@ -29,6 +29,8 @@ last_updated: 2026-09-29
 ## AI සහායකයෙක්: MCP
 
 Claude හෝ ChatGPT වැනි සහායකයෙකුට සංවාදයක දී මිනිසුන් සොයන්නට, එක් කරන්නට, හෝ ඔබේ අච්චු හැඩගස්වන්නට ඉඩ දීමට මෙය භාවිතා කරන්න. සහායකයා සම්බන්ධ වන්නේ API යතුරකින්, හෝ ඔබ වෙනුවෙන් Monica වෙත පිවිසීමෙනි. ඔබට ඕනෑම වේලාවක ඔබේ සැකසුම්වලින් සහායකයෙකු විසන්ධි කළ හැක.
+
+monicahq.com හි Claude සහ ChatGPT යන දෙකටම නිල Monica ප්ලගිනයක් ඇත: [Claude සඳහා ප්ලගිනය](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) හෝ [ChatGPT සඳහා ප්ලගිනය](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25) විවෘත කර, එය සම්බන්ධ කර, ඔබේ Monica ගිණුමට පිවිසෙන්න. API යතුරක් අවශ්‍ය නැත. ප්ලගින ළඟා වන්නේ monicahq.com වෙත පමණි. යමෙකු තමන්ගේම සේවාදායකයේ ධාවනය කරන අවස්ථාවක, MCP මගපෙන්වීම පෙන්වන ආකාරයට, සහායකයාට Monica අභිරුචි සම්බන්ධකයක් ලෙස එක් කරන්න.
 
 [MCP මගපෙන්වීම](/docs/mcp) අනුගමනය කරන්න.
 

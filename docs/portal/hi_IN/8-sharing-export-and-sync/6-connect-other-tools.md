@@ -4,7 +4,7 @@ title: Monica को दूसरे टूल से जोड़ें
 description: दूसरे सॉफ़्टवेयर को आपके रिकॉर्ड तक पहुँचने देने के लिए फ़ोन सिंक, API और AI सहायक में से चुनें।
 slug: monica-ko-doosre-tool-se-jodein
 section: sajha-karan-niryat-aur-sink
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Monica को दूसरे टूल से जोड़ें
@@ -29,6 +29,8 @@ Monica तीन तरीके देता है जिनसे दूस�
 ## एक AI सहायक: MCP
 
 इसका उपयोग तब करें जब आप Claude या ChatGPT जैसे सहायक को बातचीत में लोगों को खोजने, जोड़ने, या आपके टेम्पलेट ढालने देना चाहें। सहायक API कुंजी से, या आपकी ओर से Monica में साइन इन करके जुड़ता है। आप किसी सहायक को अपनी सेटिंग से कभी भी काट सकते हैं।
+
+monicahq.com पर Claude और ChatGPT, दोनों का अपना आधिकारिक Monica प्लगइन है: [Claude का प्लगइन](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) या [ChatGPT का प्लगइन](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25) खोलें, उसे जोड़ें, और अपने Monica खाते में साइन इन करें। API कुंजी की ज़रूरत नहीं है। ये प्लगइन केवल monicahq.com तक पहुँचते हैं। जो इंस्टेंस कोई अपने सर्वर पर चलाता है, उस पर सहायक में Monica को कस्टम कनेक्टर के रूप में जोड़ें, जैसा MCP गाइड में दिखाया गया है।
 
 [MCP गाइड](/docs/mcp) का पालन करें।
 

@@ -4,7 +4,7 @@ title: Monica koppelen aan andere hulpmiddelen
 description: Kies tussen synchronisatie met je telefoon, de API en een AI-assistent om andere software bij je gegevens te laten.
 slug: andere-hulpmiddelen-koppelen
 section: delen-exporteren-en-synchroniseren
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Monica koppelen aan andere hulpmiddelen
@@ -29,6 +29,8 @@ Lees de [API-referentie](/docs/api).
 ## Een AI-assistent: MCP
 
 Gebruik dit om een assistent zoals Claude of ChatGPT in een gesprek personen te laten opzoeken, toe te voegen, of je sjablonen vorm te laten geven. De assistent maakt verbinding met een API-sleutel, of door namens jou aan te melden bij Monica. Je kunt een assistent op elk moment loskoppelen via je instellingen.
+
+Op monicahq.com hebben Claude en ChatGPT elk een officiële Monica-plugin: open [de plugin voor Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) of [de plugin voor ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), verbind hem en meld je aan bij je Monica-account. Een API-sleutel is niet nodig. De plugins bereiken alleen monicahq.com. Voeg op een instantie die iemand op een eigen server draait Monica als aangepaste connector toe aan de assistent, zoals de MCP-handleiding laat zien.
 
 Volg de [MCP-handleiding](/docs/mcp).
 
