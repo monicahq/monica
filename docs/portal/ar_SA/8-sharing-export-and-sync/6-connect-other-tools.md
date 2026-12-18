@@ -4,7 +4,7 @@ title: اربط Monica بأدوات أخرى
 description: اختر بين مزامنة الهاتف وAPI ومساعد الذكاء الاصطناعي لتتيح لبرامج أخرى الوصول إلى سجلاتك.
 slug: irbit-monica-biadawat-ukhra
 section: al-mushaaraka-wal-tasdir-wal-muzamana
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # اربط Monica بأدوات أخرى
@@ -29,6 +29,8 @@ last_updated: 2026-09-29
 ## مساعد ذكاء اصطناعي: MCP
 
 استخدم هذه الطريقة لتتيح لمساعد مثل Claude أو ChatGPT أن يبحث عن أشخاص، أو يضيفهم، أو يشكّل قوالبك أثناء محادثة. يتصل المساعد بمفتاح API، أو بتسجيل الدخول إلى Monica نيابةً عنك. ويمكنك فصل مساعد من إعداداتك في أي وقت.
+
+على monicahq.com، لكل من Claude وChatGPT إضافة Monica رسمية: افتح [الإضافة الخاصة بـ Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) أو [الإضافة الخاصة بـ ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25)، ثم اربطها وسجّل الدخول إلى حسابك في Monica. لا حاجة إلى مفتاح API. لا تصل الإضافتان إلا إلى monicahq.com. أما في نسخة يشغّلها أحدهم على خادمه الخاص، فأضف Monica إلى المساعد كاتصال مخصص، كما يبيّن دليل MCP.
 
 اتبع [دليل MCP](/docs/mcp).
 

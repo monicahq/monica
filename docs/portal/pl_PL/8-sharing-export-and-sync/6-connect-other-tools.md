@@ -4,7 +4,7 @@ title: Połącz Monicę z innymi narzędziami
 description: Wybierz między synchronizacją z telefonem, API i asystentem AI, aby inne oprogramowanie mogło dotrzeć do twoich rekordów.
 slug: polacz-z-innymi-narzedziami
 section: udostepnianie-eksport-i-synchronizacja
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Połącz Monicę z innymi narzędziami
@@ -29,6 +29,8 @@ Przeczytaj [dokumentację API](/docs/api).
 ## Asystent AI: MCP
 
 Użyj tego, aby asystent, taki jak Claude lub ChatGPT, w rozmowie wyszukiwał osoby, dodawał je albo kształtował twoje szablony. Asystent łączy się za pomocą klucza API albo przez zalogowanie się do Monici w twoim imieniu. W dowolnej chwili możesz odłączyć asystenta w ustawieniach.
+
+Na monicahq.com Claude i ChatGPT mają po jednej oficjalnej wtyczce Monici: otwórz [wtyczkę dla Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) albo [wtyczkę dla ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), połącz ją i zaloguj się na swoje konto w Monice. Klucz API nie jest potrzebny. Wtyczki docierają tylko do monicahq.com. W instancji prowadzonej na własnym serwerze dodaj Monicę do asystenta jako niestandardowy łącznik, tak jak pokazuje przewodnik po MCP.
 
 Skorzystaj z [przewodnika po MCP](/docs/mcp).
 

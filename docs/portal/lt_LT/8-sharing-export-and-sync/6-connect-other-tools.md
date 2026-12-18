@@ -4,7 +4,7 @@ title: Sujunkite Monica su kitais įrankiais
 description: Pasirinkite tarp telefono sinchronizavimo, API ir DI asistento, kad kita programinė įranga galėtų pasiekti jūsų įrašus.
 slug: sujunkite-monica-su-kitais-irankiais
 section: bendrinimas-eksportas-ir-sinchronizavimas
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Sujunkite Monica su kitais įrankiais
@@ -29,6 +29,8 @@ Skaitykite [API žinyną](/docs/api).
 ## DI asistentas: MCP
 
 Naudokite tai, kad asistentas, pavyzdžiui, Claude ar ChatGPT, pokalbyje ieškotų žmonių, juos pridėtų arba formuotų jūsų šablonus. Asistentas prisijungia su API raktu arba prisijungdamas prie Monica jūsų vardu. Asistentą galite atjungti nustatymuose bet kada.
+
+Svetainėje monicahq.com Claude ir ChatGPT turi po oficialų Monica papildinį: atidarykite [Claude papildinį](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) arba [ChatGPT papildinį](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), prijunkite jį ir prisijunkite prie savo Monica paskyros. API rakto nereikia. Papildiniai pasiekia tik monicahq.com. Egzemplioriuje, kurį kas nors paleidžia savo serveryje, pridėkite Monica prie asistento kaip pasirinktinę jungtį, kaip parodyta MCP vadove.
 
 Vadovaukitės [MCP vadovu](/docs/mcp).
 

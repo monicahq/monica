@@ -4,7 +4,7 @@ title: Yhdistä Monica muihin työkaluihin
 description: Valitse puhelinsynkronoinnin, API:n ja tekoälyavustajan välillä, jotta muut ohjelmat pääsevät tietoihisi.
 slug: yhdista-monica-muihin-tyokaluihin
 section: jakaminen-vienti-ja-synkronointi
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Yhdistä Monica muihin työkaluihin
@@ -29,6 +29,8 @@ Lue [API-viite](/docs/api).
 ## Tekoälyavustaja: MCP
 
 Käytä tätä, kun haluat avustajan, kuten Clauden tai ChatGPT:n, etsivän ihmisiä, lisäävän heitä tai muokkaavan malleja keskustelussa. Avustaja yhdistää API-avaimella tai kirjautumalla Monicaan puolestasi. Voit katkaista avustajan yhteyden asetuksistasi milloin tahansa.
+
+monicahq.comissa Claudella ja ChatGPT:llä on kummallakin virallinen Monica-lisäosa: avaa [Clauden lisäosa](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) tai [ChatGPT:n lisäosa](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), yhdistä se ja kirjaudu Monica-tilillesi. API-avainta ei tarvita. Lisäosat yltävät vain monicahq.comiin. Instanssissa, jota joku ylläpitää omalla palvelimellaan, lisää Monica avustajaan mukautettuna liittimenä, kuten MCP-opas näyttää.
 
 Seuraa [MCP-opasta](/docs/mcp).
 

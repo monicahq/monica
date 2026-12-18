@@ -4,7 +4,7 @@ title: 把 Monica 连接到其他工具
 description: 在手机同步、API 和 AI 助手之间做出选择，让其他软件访问你的记录。
 slug: lianjie-qita-gongju
 section: fenxiang-daochu-yu-tongbu
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # 把 Monica 连接到其他工具
@@ -29,6 +29,8 @@ Monica 提供三种方式，让其他软件访问你记录的内容。它们的�
 ## AI 助手：MCP
 
 用它可以让 Claude 或 ChatGPT 之类的助手在对话中查找人员、添加人员，或调整你的模板。助手使用 API 密钥连接，或者代表你登录 Monica。你可以随时在设置中断开助手的连接。
+
+在 monicahq.com 上，Claude 和 ChatGPT 各有一个官方 Monica 插件：打开 [Claude 插件](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) 或 [ChatGPT 插件](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25)，连接它，然后登录你的 Monica 账户。无需 API 密钥。这些插件只能连接 monicahq.com。在由个人在自己的服务器上运行的实例上，请按照 MCP 指南所示，把 Monica 作为自定义连接器添加到助手中。
 
 请按照 [MCP 指南](/docs/mcp) 操作。
 

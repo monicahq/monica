@@ -4,7 +4,7 @@ title: Kết nối Monica với các công cụ khác
 description: Chọn giữa đồng bộ điện thoại, API và một trợ lý AI để cho phần mềm khác truy cập các bản ghi của bạn.
 slug: ket-noi-monica-voi-cac-cong-cu-khac
 section: chia-se-xuat-va-dong-bo
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Kết nối Monica với các công cụ khác
@@ -29,6 +29,8 @@ Dùng cách này khi bạn viết một chương trình đọc hoặc thay đổ
 ## Một trợ lý AI: MCP
 
 Dùng cách này để cho một trợ lý như Claude hoặc ChatGPT tra cứu người, thêm họ, hoặc định hình các mẫu của bạn trong một cuộc trò chuyện. Trợ lý kết nối bằng một khóa API, hoặc bằng cách đăng nhập vào Monica thay cho bạn. Bạn có thể ngắt kết nối một trợ lý từ phần cài đặt bất cứ lúc nào.
+
+Trên monicahq.com, Claude và ChatGPT đều có một plugin Monica chính thức: mở [plugin cho Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) hoặc [plugin cho ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), kết nối nó, rồi đăng nhập vào tài khoản Monica của bạn. Không cần khóa API. Các plugin chỉ kết nối tới monicahq.com. Trên một phiên bản do ai đó tự chạy trên máy chủ của mình, hãy thêm Monica vào trợ lý như một trình kết nối tùy chỉnh, như hướng dẫn MCP trình bày.
 
 Làm theo [hướng dẫn MCP](/docs/mcp).
 

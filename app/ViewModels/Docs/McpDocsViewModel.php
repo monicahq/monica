@@ -78,7 +78,7 @@ class McpDocsViewModel
         'text' => 'Your assistant can use every tool in every vault in your account, whether it connects with a key or through OAuth. Choosing “AI Assistant” when creating an API key only labels the key—it does not limit what your assistant can access or change.',
     ];
 
-    public const string LAST_UPDATED = '2026-12-12';
+    public const string LAST_UPDATED = '2026-12-18';
 
     public const string SOURCE_URL = 'https://github.com/monicahq/monica';
 
@@ -198,7 +198,8 @@ class McpDocsViewModel
                 'key' => 'claude-desktop',
                 'label' => 'Claude Desktop',
                 'content' => [
-                    $this->text('Add a custom connector with the server address below. Claude opens Monica in your browser: sign in if you are asked to, check the name and the address on the screen, and choose **Allow**. No API key is needed.'),
+                    $this->text('On monicahq.com, open the official [Monica plugin for Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory), choose **Connect** and sign in to your Monica account. No API key is needed.'),
+                    $this->text('The plugin reaches monicahq.com only. For an instance somebody runs on their own server, add a custom connector with the server address below. Claude opens Monica in your browser: sign in if you are asked to, check the name and the address on the screen, and choose **Allow**. No API key is needed.'),
                     $this->code('Server address', 'text', [$url]),
                 ],
             ],
@@ -206,7 +207,8 @@ class McpDocsViewModel
                 'key' => 'chatgpt',
                 'label' => 'ChatGPT',
                 'content' => [
-                    $this->text('Add a custom connector with the server address below and choose OAuth as its authentication. ChatGPT opens Monica in your browser: sign in if you are asked to, check the name and the address on the screen, and choose **Allow**. Whether custom connectors are offered depends on your ChatGPT plan and settings.'),
+                    $this->text('On monicahq.com, open the official [Monica plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), choose **Connect** and sign in to your Monica account. No API key is needed.'),
+                    $this->text('The plugin reaches monicahq.com only. For an instance somebody runs on their own server, add a custom connector with the server address below and choose OAuth as its authentication. ChatGPT opens Monica in your browser: sign in if you are asked to, check the name and the address on the screen, and choose **Allow**. Whether custom connectors are offered depends on your ChatGPT plan and settings.'),
                     $this->code('Server address', 'text', [$url]),
                 ],
             ],

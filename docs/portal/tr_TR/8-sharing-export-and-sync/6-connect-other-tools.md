@@ -4,7 +4,7 @@ title: Monica’yı diğer araçlara bağlayın
 description: Başka yazılımların kayıtlarınıza ulaşması için telefon eşitlemesi, API ve bir yapay zekâ asistanı arasında seçim yapın.
 slug: monicayi-diger-araclara-baglayin
 section: paylasma-disa-aktarma-ve-esitleme
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Monica’yı diğer araçlara bağlayın
@@ -29,6 +29,8 @@ Kayıtlarınızı okuyan ya da değiştiren bir program yazdığınızda, örne�
 ## Bir yapay zekâ asistanı: MCP
 
 Claude ya da ChatGPT gibi bir asistanın bir konuşmada kişileri bulmasına, eklemesine ya da şablonlarınızı biçimlendirmesine izin vermek için bunu kullanın. Asistan bir API anahtarıyla ya da sizin adınıza Monica’da oturum açarak bağlanır. Bir asistanın bağlantısını ayarlarınızdan istediğiniz zaman kesebilirsiniz.
+
+monicahq.com’da Claude ve ChatGPT’nin her birinin resmî bir Monica eklentisi vardır: [Claude eklentisini](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) ya da [ChatGPT eklentisini](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25) açın, bağlayın ve Monica hesabınızda oturum açın. API anahtarı gerekmez. Eklentiler yalnızca monicahq.com’a ulaşır. Birinin kendi sunucusunda çalıştırdığı bir örnekte, MCP kılavuzunun gösterdiği gibi Monica’yı asistana özel bir bağlayıcı olarak ekleyin.
 
 [MCP kılavuzunu](/docs/mcp) izleyin.
 

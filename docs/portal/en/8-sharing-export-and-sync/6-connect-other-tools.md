@@ -4,7 +4,7 @@ title: Connect Monica to other tools
 description: Choose between phone sync, the API and an AI assistant to let other software reach your records.
 slug: connect-other-tools
 section: sharing-export-and-sync
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Connect Monica to other tools
@@ -29,6 +29,8 @@ Read the [API reference](/docs/api).
 ## An AI assistant: MCP
 
 Use this to let an assistant such as Claude or ChatGPT look people up, add them, or shape your templates in a conversation. The assistant connects with an API key, or by signing in to Monica on your behalf. You can disconnect an assistant from your settings at any time.
+
+On monicahq.com, Claude and ChatGPT each have an official Monica plugin: open [the plugin for Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) or [the plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), connect it, and sign in to your Monica account. No API key is needed. The plugins reach monicahq.com only. On an instance somebody runs on their own server, add Monica to the assistant as a custom connector, as the MCP guide shows.
 
 Follow the [MCP guide](/docs/mcp).
 

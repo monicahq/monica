@@ -4,7 +4,7 @@ title: Connecter Monica à d’autres outils
 description: Choisissez entre la synchronisation du téléphone, l’API et un assistant IA pour laisser d’autres logiciels accéder à vos fiches.
 slug: connecter-monica-a-d-autres-outils
 section: partage-export-et-synchronisation
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Connecter Monica à d’autres outils
@@ -29,6 +29,8 @@ Lisez la [référence de l’API](/docs/api).
 ## Un assistant IA : MCP
 
 Utilisez-le pour laisser un assistant comme Claude ou ChatGPT chercher des personnes, en ajouter ou façonner vos modèles au fil d’une conversation. L’assistant se connecte avec une clé API, ou en se connectant à Monica en votre nom. Vous pouvez déconnecter un assistant depuis vos paramètres à tout moment.
+
+Sur monicahq.com, Claude et ChatGPT ont chacun un plugin Monica officiel : ouvrez [le plugin pour Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) ou [le plugin pour ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), connectez-le, puis connectez-vous à votre compte Monica. Aucune clé API n’est nécessaire. Les plugins n’accèdent qu’à monicahq.com. Sur une instance que quelqu’un gère sur son propre serveur, ajoutez Monica à l’assistant comme connecteur personnalisé, comme le montre le guide MCP.
 
 Suivez le [guide MCP](/docs/mcp).
 
