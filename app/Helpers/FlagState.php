@@ -65,7 +65,7 @@ class FlagState
             ? 'concat(?, accounts.id)'
             : 'cast(? as text) || accounts.id';
 
-        $storedAnswer = fn (string $value): Closure => fn (QueryBuilder $features) => $features
+        $storedAnswer = fn (string $value): Closure => fn (QueryBuilder $features): QueryBuilder => $features
             ->from('features')
             ->where('name', $flag)
             ->whereRaw("scope = {$scope}", [$prefix])
