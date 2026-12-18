@@ -55,7 +55,7 @@ class ChannelProofCodeTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_code(): void
     {
-        $this->assertEquals(EmailType::ChannelProofCode, $this->notification()->emailType());
+        $this->assertSame(EmailType::ChannelProofCode, $this->notification()->emailType());
     }
 
     private function notification(): ChannelProofCode

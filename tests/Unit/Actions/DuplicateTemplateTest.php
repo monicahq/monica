@@ -118,7 +118,7 @@ class DuplicateTemplateTest extends TestCase
 
         $this->assertNull($copy->structure->published_version_id);
         $this->assertEquals(1, $version->version_number);
-        $this->assertEquals(VersionStatusEnum::Draft, $version->status);
+        $this->assertSame(VersionStatusEnum::Draft, $version->status);
         $this->assertNull($version->previous_version_id);
     }
 

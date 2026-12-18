@@ -196,7 +196,7 @@ class MoveRecordToStructureVersionTest extends TestCase
 
         $snapshot = RecordSnapshot::query()->firstOrFail();
 
-        $this->assertEquals(SnapshotReasonEnum::TemplateChange, $snapshot->reason);
+        $this->assertSame(SnapshotReasonEnum::TemplateChange, $snapshot->reason);
         $this->assertEquals($was, $snapshot->structure_version_id);
         $this->assertTrue($contact->is($snapshot->snapshotable));
     }

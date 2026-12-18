@@ -33,6 +33,6 @@ class SecurityKeyRemovedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_security_key_that_was_removed(): void
     {
-        $this->assertEquals(EmailType::SecurityKeyRemoved, new SecurityKeyRemoved(name: 'Dundie key')->emailType());
+        $this->assertSame(EmailType::SecurityKeyRemoved, new SecurityKeyRemoved(name: 'Dundie key')->emailType());
     }
 }

@@ -142,6 +142,6 @@ class WelcomeTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_welcome(): void
     {
-        $this->assertEquals(EmailType::Welcome, new Welcome()->emailType());
+        $this->assertSame(EmailType::Welcome, new Welcome()->emailType());
     }
 }

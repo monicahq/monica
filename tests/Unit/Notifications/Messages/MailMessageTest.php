@@ -29,7 +29,7 @@ class MailMessageTest extends TestCase
             ->render();
 
         $this->assertStringContainsString('Change your password now.', $asPanel);
-        $this->assertNotEquals($asLine, $asPanel);
+        $this->assertNotSame($asLine, $asPanel);
     }
 
     #[Test]
@@ -44,7 +44,7 @@ class MailMessageTest extends TestCase
             ->panel('')
             ->render();
 
-        $this->assertEquals($withoutPanel, $withEmptyPanel);
+        $this->assertSame($withoutPanel, $withEmptyPanel);
     }
 
     #[Test]

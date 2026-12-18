@@ -59,6 +59,6 @@ class NewLoginDetectedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_new_sign_in(): void
     {
-        $this->assertEquals(EmailType::NewLogin, new NewLoginDetected(ip: '10.0.0.1', method: SignInMethodEnum::EmailLink)->emailType());
+        $this->assertSame(EmailType::NewLogin, new NewLoginDetected(ip: '10.0.0.1', method: SignInMethodEnum::EmailLink)->emailType());
     }
 }

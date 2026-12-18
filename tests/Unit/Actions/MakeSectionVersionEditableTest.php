@@ -58,7 +58,7 @@ class MakeSectionVersionEditableTest extends TestCase
         $result = new MakeSectionVersionEditable(user: $user, row: $row)->execute();
 
         $this->assertFalse($result->is($sectionVersion));
-        $this->assertEquals(VersionStatusEnum::Draft, $result->status);
+        $this->assertSame(VersionStatusEnum::Draft, $result->status);
         $this->assertEquals(2, $result->version_number);
         $this->assertEquals($sectionVersion->id, $result->previous_version_id);
     }
@@ -137,7 +137,7 @@ class MakeSectionVersionEditableTest extends TestCase
 
         new MakeSectionVersionEditable(user: $user, row: $row)->execute();
 
-        $this->assertEquals(VersionStatusEnum::Published, $sectionVersion->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $sectionVersion->fresh()->status);
         $this->assertEquals('Street', $field->fresh()->label);
     }
 

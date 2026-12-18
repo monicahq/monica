@@ -43,7 +43,7 @@ class SupportRequestOpenedTest extends TestCase
         $this->assertStringContainsString('From Michael Scott, account 42', $rendered);
         $this->assertStringContainsString('The invoice still says Dunder Mifflin Paper Company.', $rendered);
         $this->assertStringNotContainsString('Files are attached.', $rendered);
-        $this->assertEquals(EmailType::SupportRequestOpened, $notification->emailType());
+        $this->assertSame(EmailType::SupportRequestOpened, $notification->emailType());
         $this->assertEquals('high', $notification->queue);
     }
 

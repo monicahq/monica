@@ -268,7 +268,7 @@ class AddSectionToStructureVersionTest extends TestCase
             sectionVersion: $sectionVersion,
         )->execute();
 
-        $this->assertEquals(VersionStatusEnum::Draft, $row->sectionVersion->status);
+        $this->assertSame(VersionStatusEnum::Draft, $row->sectionVersion->status);
     }
 
     #[Test]

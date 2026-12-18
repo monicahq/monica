@@ -52,7 +52,7 @@ class SaveSupportReplyDraftTest extends TestCase
             'body' => 'Your reminders leave at the right hour now, Pam.',
         ]);
         $supportRequest->refresh();
-        $this->assertEquals(SupportRequestStatusEnum::ToHandle, $supportRequest->status);
+        $this->assertSame(SupportRequestStatusEnum::ToHandle, $supportRequest->status);
         $this->assertEquals('2026-12-01 09:00:00', $supportRequest->last_activity_at->format('Y-m-d H:i:s'));
         $this->assertDatabaseCount('support_messages', 0);
         Notification::assertNothingSent();

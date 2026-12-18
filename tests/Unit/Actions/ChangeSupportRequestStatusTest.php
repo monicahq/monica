@@ -40,7 +40,7 @@ class ChangeSupportRequestStatusTest extends TestCase
             status: SupportRequestStatusEnum::Solved,
         )->execute();
 
-        $this->assertEquals(SupportRequestStatusEnum::Solved, $supportRequest->refresh()->status);
+        $this->assertSame(SupportRequestStatusEnum::Solved, $supportRequest->refresh()->status);
         $this->assertNotNull($supportRequest->solved_at);
         $this->assertDatabaseHas('support_status_changes', [
             'support_request_id' => $supportRequest->id,

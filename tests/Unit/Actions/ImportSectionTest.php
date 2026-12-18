@@ -72,7 +72,7 @@ class ImportSectionTest extends TestCase
 
         $row = new ImportSection(user: $user, template: $template, page: $page, raw: $file)->execute();
 
-        $this->assertEquals(VersionStatusEnum::Published, $row->sectionVersion->status);
+        $this->assertSame(VersionStatusEnum::Published, $row->sectionVersion->status);
         $this->assertEquals(1, $row->sectionVersion->version_number);
         $this->assertEquals(1, $row->sectionVersion->usage_count);
         $this->assertEquals($row->section_version_id, $row->sectionVersion->section->published_version_id);

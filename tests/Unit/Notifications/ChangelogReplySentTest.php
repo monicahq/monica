@@ -32,6 +32,6 @@ class ChangelogReplySentTest extends TestCase
         $this->assertEquals(route('changelog.index'), $message->actionUrl);
         $this->assertEquals(['Replying to this email does not reach us. Nobody else sees this reply.'], $message->outroLines);
         $this->assertStringContainsString('The age follows the year of birth you wrote.', (string) $message->render());
-        $this->assertEquals(EmailType::ChangelogReplySent, $notification->emailType());
+        $this->assertSame(EmailType::ChangelogReplySent, $notification->emailType());
     }
 }
