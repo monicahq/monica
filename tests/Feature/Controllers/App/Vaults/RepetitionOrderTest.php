@@ -167,8 +167,8 @@ class RepetitionOrderTest extends TestCase
         preg_match_all('/name="fields\['.$repeater->id.'\]\[(\d+)\]\[id\]"/', $html, $existing);
         preg_match_all('/name="fields\['.$repeater->id.'\]\[(\d+)\]\[values\]/', $html, $all);
 
-        $existingIndices = array_values(array_unique(array_map('intval', $existing[1])));
-        $blankIndices = array_values(array_diff(array_unique(array_map('intval', $all[1])), $existingIndices));
+        $existingIndices = array_values(array_unique(array_map(intval(...), $existing[1])));
+        $blankIndices = array_values(array_diff(array_unique(array_map(intval(...), $all[1])), $existingIndices));
 
         $this->assertNotEmpty($existingIndices, 'No repetition the record holds was drawn.');
         $this->assertNotEmpty($blankIndices, 'No blank repetition was drawn.');

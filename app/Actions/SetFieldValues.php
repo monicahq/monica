@@ -911,8 +911,8 @@ class SetFieldValues
             return $given;
         }
 
-        $held = array_map('intval', $this->valueOn($field)->value_list_item_ids ?? []);
-        $chosen = is_array($given) ? array_map('intval', $given) : [];
+        $held = array_map(intval(...), $this->valueOn($field)->value_list_item_ids ?? []);
+        $chosen = is_array($given) ? array_map(intval(...), $given) : [];
 
         foreach ($wordings as $wording) {
             $chosen[] = new FindOrCreateValueListItem(
