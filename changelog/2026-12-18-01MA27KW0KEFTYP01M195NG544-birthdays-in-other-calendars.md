@@ -3,7 +3,7 @@ id: 01MA27KW0KEFTYP01M195NG544
 title: Birthdays can now be written in the Chinese, Hebrew, Islamic or Persian calendar
 type: feature
 area: Contacts
-published_at: 2026-12-17T14:48:33Z
+published_at: 2026-12-18T01:44:06Z
 link: /vaults
 screenshot_1: A birthday written in the Chinese calendar, with the next day it falls on
 ---
