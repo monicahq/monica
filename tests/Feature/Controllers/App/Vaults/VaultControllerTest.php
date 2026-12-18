@@ -196,6 +196,40 @@ class VaultControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_draws_the_overview_when_no_period_is_chosen(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        LifeEvent::factory()->create(['vault_id' => $vault->id, 'title' => 'Dundies', 'happened_on' => now()->subYear()->toDateString()]);
+        LifeEvent::factory()->create(['vault_id' => $vault->id, 'title' => 'Lunch today', 'happened_on' => now()->toDateString()]);
+        LifeEvent::factory()->create(['vault_id' => $vault->id, 'title' => 'Christmas party', 'happened_on' => now()->addMonth()->toDateString()]);
+
+        $this->actingAs($user)
+            ->get(route('vaults.show', $vault))
+            ->assertOk()
+            ->assertSee('<option value="overview" selected>', escape: false)
+            ->assertSee('Upcoming')
+            ->assertSee('Past')
+            ->assertSee('Lunch today')
+            ->assertSee('Christmas party')
+            ->assertSee('Dundies')
+            ->assertSee('id="dashboard-timeline-upcoming-group-', escape: false)
+            ->assertSee('id="dashboard-timeline-past-group-', escape: false)
+            ->assertSee('x-data="{ open: true }"', escape: false)
+            ->assertSee('x-data="{ open: false }"', escape: false);
+
+        $this->actingAs($user)
+            ->withHeaders(['X-Alpine-Request' => 'true', 'X-Alpine-Target' => 'dashboard-timeline'])
+            ->get(route('vaults.show', $vault))
+            ->assertOk()
+            ->assertSee('id="dashboard-timeline-upcoming-group-', escape: false)
+            ->assertSee('id="dashboard-timeline-past-group-', escape: false)
+            ->assertDontSee('Needs your attention');
+    }
+
+    #[Test]
     public function it_shows_the_form_that_opens_a_vault(): void
     {
         $user = User::factory()->create();
