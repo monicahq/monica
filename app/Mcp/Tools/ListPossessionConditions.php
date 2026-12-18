@@ -37,7 +37,6 @@ class ListPossessionConditions extends Tool
     /** @return array<string, Type> */
     public function schema(JsonSchema $schema): array
     {
-        $default = (int) config('monica.api_default_items_per_page');
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
