@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Készítsd elő az adatbázist és az alkalmazást"
-Ha az SQLite-ot választottad, előbb hozd létre a fájlját.
-
-```
-touch database/database.sqlite
-```
-
-Ezután futtasd a beállítási parancs két felét ebben a sorrendben.
+Futtasd a beállítási parancs két felét ebben a sorrendben.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Az első létrehozza a táblákat. A második összekapcsolja a tárhelymappát, létrehozza az MI-asszisztensek tokenjeit aláíró kulcsokat, és összeállítja a konfigurációt.
+Az első létrehozza a táblákat. Legfeljebb egy percet vár egy még induló adatbázisra, és létrehozza az SQLite-fájlt, ha nincs ilyen. A második összekapcsolja a tárhelymappát, létrehozza az MI-asszisztensek tokenjeit aláíró kulcsokat, és összeállítja a konfigurációt.
 :::
 
 :::step title="Add át a fájlokat a webkiszolgálónak"

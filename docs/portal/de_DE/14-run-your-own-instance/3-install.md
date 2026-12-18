@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Die Datenbank und die Anwendung vorbereiten"
-Wenn Sie bei SQLite geblieben sind, erstellen Sie zuerst deren Datei.
-
-```
-touch database/database.sqlite
-```
-
-Führen Sie dann die beiden Hälften des Setup-Befehls in dieser Reihenfolge aus.
+Führen Sie die beiden Hälften des Setup-Befehls in dieser Reihenfolge aus.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Der erste erstellt die Tabellen. Der zweite verknüpft den Speicherordner, erzeugt die Schlüssel, die die Token der KI-Assistenten signieren, und kompiliert die Konfiguration.
+Der erste erstellt die Tabellen. Er wartet bis zu eine Minute auf eine Datenbank, die noch startet, und erstellt die SQLite-Datei, wenn es keine gibt. Der zweite verknüpft den Speicherordner, erzeugt die Schlüssel, die die Token der KI-Assistenten signieren, und kompiliert die Konfiguration.
 :::
 
 :::step title="Dem Webserver die Dateien übergeben"

@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Ullmhaigh an bunachar sonraí agus an feidhmchlár"
-Má choinnigh tú SQLite, cruthaigh a chomhad ar dtús.
-
-```
-touch database/database.sqlite
-```
-
-Ansin rith an dá leath den ordú socraithe, san ord seo.
+Rith an dá leath den ordú socraithe, san ord seo.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Cruthaíonn an chéad cheann na táblaí. Nascann an dara ceann an fillteán stórais, cruthaíonn sé na heochracha a shíníonn comharthaí na gcúntóirí AI, agus tiomsaíonn sé an chumraíocht.
+Cruthaíonn an chéad cheann na táblaí. Fanann sé suas le nóiméad ar bhunachar sonraí atá fós ag tosú, agus cruthaíonn sé an comhad SQLite mura bhfuil ceann ann. Nascann an dara ceann an fillteán stórais, cruthaíonn sé na heochracha a shíníonn comharthaí na gcúntóirí AI, agus tiomsaíonn sé an chumraíocht.
 :::
 
 :::step title="Tabhair na comhaid don fhreastalaí gréasáin"

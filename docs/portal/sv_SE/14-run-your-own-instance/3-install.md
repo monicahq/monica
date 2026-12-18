@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Förbered databasen och applikationen"
-Om du behöll SQLite skapar du först dess fil.
-
-```
-touch database/database.sqlite
-```
-
-Kör sedan de två halvorna av setup-kommandot, i den här ordningen.
+Kör de två halvorna av setup-kommandot, i den här ordningen.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Den första skapar tabellerna. Den andra länkar lagringsmappen, skapar de nycklar som signerar AI-assistenternas token och kompilerar konfigurationen.
+Den första skapar tabellerna. Den väntar upp till en minut på en databas som fortfarande startar och skapar SQLite-filen när det inte finns någon. Den andra länkar lagringsmappen, skapar de nycklar som signerar AI-assistenternas token och kompilerar konfigurationen.
 :::
 
 :::step title="Ge filerna till webbservern"

@@ -282,20 +282,14 @@ bun run build
 :::
 
 :::step title="Bereid de database en de applicatie voor"
-Heb je SQLite aangehouden, maak dan eerst het bestand ervoor aan.
-
-```
-touch database/database.sqlite
-```
-
-Voer daarna de twee helften van de installatieopdracht uit, in deze volgorde.
+Voer de twee helften van de installatieopdracht uit, in deze volgorde.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-De eerste maakt de tabellen aan. De tweede koppelt de opslagmap, maakt de sleutels aan die de tokens van AI-assistenten ondertekenen en compileert de configuratie.
+De eerste maakt de tabellen aan. Die wacht tot een minuut op een database die nog opstart en maakt het SQLite-bestand aan als dat er niet is. De tweede koppelt de opslagmap, maakt de sleutels aan die de tokens van AI-assistenten ondertekenen en compileert de configuratie.
 :::
 
 :::step title="Geef de bestanden aan de webserver"

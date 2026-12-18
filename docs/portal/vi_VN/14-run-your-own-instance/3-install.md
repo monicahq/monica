@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Chuẩn bị cơ sở dữ liệu và ứng dụng"
-Nếu bạn giữ SQLite, hãy tạo tệp của nó trước.
-
-```
-touch database/database.sqlite
-```
-
-Rồi chạy hai nửa của lệnh thiết lập, theo thứ tự này.
+Chạy hai nửa của lệnh thiết lập, theo thứ tự này.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Lệnh đầu tạo các bảng. Lệnh thứ hai liên kết thư mục lưu trữ, tạo các khóa ký token của trợ lý AI, và biên dịch cấu hình.
+Lệnh đầu tạo các bảng. Lệnh này chờ tối đa một phút nếu cơ sở dữ liệu vẫn đang khởi động, và tạo tệp SQLite khi chưa có. Lệnh thứ hai liên kết thư mục lưu trữ, tạo các khóa ký token của trợ lý AI, và biên dịch cấu hình.
 :::
 
 :::step title="Giao các tệp cho máy chủ web"
