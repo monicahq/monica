@@ -80,9 +80,11 @@ class LoginController extends Controller
 
             if ($connection === null) {
                 new RevokeOAuthAccessToken(accessTokenId: (string) $token->oauth_access_token_id)->execute();
-            } else {
-                new EndOAuthConnection(user: $request->user(), connection: $connection)->execute();
+
+                return response()->noContent(204);
             }
+
+            new EndOAuthConnection(user: $request->user(), connection: $connection)->execute();
 
             return response()->noContent(204);
         }

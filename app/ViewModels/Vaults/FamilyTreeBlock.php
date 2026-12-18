@@ -58,7 +58,7 @@ class FamilyTreeBlock
         return [
             'name' => $this->contact->name,
             'url' => null,
-            'avatarUrl' => $this->avatarUrl($this->contact),
+            'avatarUrl' => ContactAvatar::webUrl($this->contact, $this->vault),
             'isNameOnly' => (bool) $this->contact->is_partial,
             'isDeceased' => $this->contact->is_deceased,
             'years' => $this->yearsOf($this->contact),
@@ -111,7 +111,7 @@ class FamilyTreeBlock
                 'url' => $person->is_partial
                     ? null
                     : route('contacts.show', ['vault' => $this->vault, 'contact' => $person]),
-                'avatarUrl' => $this->avatarUrl($person),
+                'avatarUrl' => ContactAvatar::webUrl($person, $this->vault),
                 'isNameOnly' => (bool) $person->is_partial,
                 'isDeceased' => $person->is_deceased,
                 'years' => $this->yearsOf($person),
@@ -123,10 +123,5 @@ class FamilyTreeBlock
     private function yearsOf(Contact $person): ?string
     {
         return $person->is_deceased ? DeathDate::of($person)->years($person->birthday) : null;
-    }
-
-    private function avatarUrl(Contact $person): ?string
-    {
-        return ContactAvatar::webUrl($person, $this->vault);
     }
 }

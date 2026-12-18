@@ -16,12 +16,11 @@ use Illuminate\Support\Facades\Gate;
 use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
 use Laravel\Telescope\TelescopeApplicationServiceProvider;
+use Override;
 
 class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
 {
-    /**
-     * Register any application services.
-     */
+    #[Override]
     public function register(): void
     {
         Telescope::night();
@@ -66,11 +65,7 @@ class TelescopeServiceProvider extends TelescopeApplicationServiceProvider
         ]);
     }
 
-    /**
-     * Register the Telescope gate.
-     *
-     * This gate determines who can access Telescope in non-local environments.
-     */
+    #[Override]
     protected function gate(): void
     {
         Gate::define('viewTelescope', fn (User $user): bool => $user->isAdministrator());

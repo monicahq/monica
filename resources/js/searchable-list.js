@@ -2,6 +2,12 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+export const fold = (text) =>
+    text
+        .toLocaleLowerCase()
+        .normalize('NFD')
+        .replace(/\p{Diacritic}/gu, '');
+
 /**
  * The state and keyboard route of x-searchable-list. The picker adds `id`, `value`, `labels` keyed by
  * group, a `groups` getter returning [{ key, items }] whose items carry a `value`, and `pick(value)`.

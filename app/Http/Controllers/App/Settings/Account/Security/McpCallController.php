@@ -20,9 +20,9 @@ class McpCallController extends Controller
     public function index(Request $request): RedirectResponse
     {
         if (! FlagState::isOn('mcp-server', $request->user()->account)) {
-            return to_route('settings.integrationCalls.index');
+            return redirect()->route('settings.integrationCalls.index');
         }
 
-        return to_route('settings.integrationCalls.index', ['protocol' => IntegrationProtocolEnum::Mcp->value]);
+        return redirect()->route('settings.integrationCalls.index', ['protocol' => IntegrationProtocolEnum::Mcp->value]);
     }
 }

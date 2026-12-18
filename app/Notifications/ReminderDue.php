@@ -36,20 +36,6 @@ class ReminderDue extends Notification implements CarriesOnAccountChannel, HasEm
         $this->onQueue('high');
     }
 
-    /**
-     * The channel this one goes out on, named the way Laravel names it. A
-     * channel the product cannot hand off, the in application one above all,
-     * returns nothing: its row in the database is the delivery.
-     *
-     * @return array<int, string>
-     */
-    public function via(User $notifiable): array
-    {
-        $driver = $this->channel->channel->laravelChannel();
-
-        return $driver === null ? [] : [$driver];
-    }
-
     public function toMail(User $notifiable): MailMessage
     {
         return new MailMessage()
@@ -67,7 +53,7 @@ class ReminderDue extends Notification implements CarriesOnAccountChannel, HasEm
     protected function plainText(): string
     {
         return implode(' ', [
-            $this->reminderName.'.',
+            "{$this->reminderName}.",
             $this->whenItIsAbout,
             __('It is about :name, and the date it reads is :date.', [
                 'name' => $this->recordName,

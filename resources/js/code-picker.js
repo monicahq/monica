@@ -2,13 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import searchableList from './searchable-list';
-
-const fold = (text) =>
-    text
-        .toLocaleLowerCase()
-        .normalize('NFD')
-        .replace(/\p{Diacritic}/gu, '');
+import searchableList, { fold } from './searchable-list';
 
 const typedOption = 'typed-name';
 

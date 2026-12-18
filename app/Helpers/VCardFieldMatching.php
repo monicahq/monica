@@ -102,9 +102,11 @@ class VCardFieldMatching
             foreach ($free as $index) {
                 if (in_array($lines[$index], $fillableLines, true)) {
                     $fillable[] = $index;
-                } else {
-                    $held[] = $index;
+
+                    continue;
                 }
+
+                $held[] = $index;
             }
 
             $free = [...$fillable, ...$held];

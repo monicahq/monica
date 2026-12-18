@@ -130,11 +130,7 @@ class DavServiceProvider extends ServiceProvider
             $plugins[] = new MoveGuard($user, $this->addressBooks($user));
         }
 
-        if ($this->app->environment('local')) {
-            $plugins[] = new BrowserPlugin(false);
-        } else {
-            $plugins[] = new DAVRedirect;
-        }
+        $plugins[] = $this->app->environment('local') ? new BrowserPlugin(false) : new DAVRedirect;
 
         return $plugins;
     }

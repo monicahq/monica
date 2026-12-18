@@ -33,14 +33,6 @@ class ChannelProofCode extends Notification implements CarriesOnAccountChannel, 
         $this->onQueue('high');
     }
 
-    /** @return array<int, string> */
-    public function via(User $notifiable): array
-    {
-        $driver = $this->channel->channel->laravelChannel();
-
-        return $driver === null ? [] : [$driver];
-    }
-
     public function toMail(User $notifiable): MailMessage
     {
         return new MailMessage()

@@ -12,7 +12,6 @@ namespace App\Actions;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\User;
-use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -97,18 +96,13 @@ class UpdateUserPhoto
         }
 
         foreach (User::photoPixelSizes() as $pixels) {
-            $this->disk()->delete($this->previousPath.'_'.$pixels.'.webp');
+            Storage::disk()->delete("{$this->previousPath}_{$pixels}.webp");
         }
     }
 
     private function diskName(): string
     {
         return (string) config('filesystems.default');
-    }
-
-    private function disk(): Filesystem
-    {
-        return Storage::disk($this->diskName());
     }
 
     private function log(): void
