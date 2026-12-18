@@ -79,7 +79,7 @@ jobs:
       matrix:
         php-version: ['8.5']
         connection: [sqlite, mysql, mariadb, pgsql]
-        suite: [Actions, Unit, Feature]
+        suite: [Actions, Unit, Feature, Search]
 
     # Selects the database connection for every step, including the plain
     # `artisan migrate` (phpunit.xml pins DB_CONNECTION to "testing", so this
@@ -91,7 +91,8 @@ jobs:
 
     # The reference search engine. Matching, tolerance of typing mistakes and
     # ranking are decided by the engine, so the tests that prove them run
-    # against a real one; every other test runs on Scout's null engine.
+    # against a real one; every other test runs on Scout's null engine. Those
+    # tests form the Search suite (phpunit.xml), the only one starting it.
     #
     # Both images are pulled through mirror.gcr.io, Google's cache of Docker
     # Hub: Docker Hub limits anonymous pulls per address, the runners share
@@ -99,12 +100,19 @@ jobs:
     services:
       meilisearch:
         # An empty image does not start the service.
-        image: ${{ case(needs.changes.outputs.code == 'true', 'mirror.gcr.io/getmeili/meilisearch:v1.60', '') }}
+        image: ${{ case(needs.changes.outputs.code == 'true' && matrix.suite == 'Search', 'mirror.gcr.io/getmeili/meilisearch:v1.60', '') }}
         env:
           MEILI_MASTER_KEY: testing-master-key
           MEILI_NO_ANALYTICS: true
         ports:
           - 7700:7700
+        # Not localhost: in the image it resolves to ::1 first, and Meilisearch
+        # listens on IPv4 only.
+        options: >-
+          --health-cmd="wget --no-verbose --spider http://127.0.0.1:7700/health"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=3
 
       # The runner ships MySQL but not MariaDB, so MariaDB runs as a container,
       # started only for its own matrix entries.
