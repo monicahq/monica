@@ -7,13 +7,24 @@
     <testsuites>
         <testsuite name="Actions">
             <directory>tests/Unit/Actions</directory>
+            <exclude>tests/Unit/Actions/SearchRecordsTest.php</exclude>
         </testsuite>
         <testsuite name="Unit">
             <directory>tests/Unit</directory>
             <exclude>tests/Unit/Actions</exclude>
+            <exclude>tests/Unit/Console/Commands/SetupApplicationCommandTest.php</exclude>
+            <exclude>tests/Unit/ViewModels/Vaults/SearchViewModelTest.php</exclude>
         </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
+            <exclude>tests/Feature/Controllers/Api/SearchControllerTest.php</exclude>
+        </testsuite>
+        <!-- The files holding a test that calls useSearchEngine(), the only ones needing Meilisearch. -->
+        <testsuite name="Search">
+            <file>tests/Unit/Actions/SearchRecordsTest.php</file>
+            <file>tests/Unit/Console/Commands/SetupApplicationCommandTest.php</file>
+            <file>tests/Unit/ViewModels/Vaults/SearchViewModelTest.php</file>
+            <file>tests/Feature/Controllers/Api/SearchControllerTest.php</file>
         </testsuite>
     </testsuites>
     <groups>
