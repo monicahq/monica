@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Paruoškite duomenų bazę ir programą"
-Jei pasilikote SQLite, pirmiausia sukurkite jo failą.
-
-```
-touch database/database.sqlite
-```
-
-Tada paleiskite dvi sąrankos komandos dalis šia tvarka.
+Paleiskite dvi sąrankos komandos dalis šia tvarka.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Pirmoji sukuria lenteles. Antroji susieja saugyklos aplanką, sukuria raktus, pasirašančius DI asistentų atpažinimo ženklus, ir sukompiliuoja konfigūraciją.
+Pirmoji sukuria lenteles. Ji iki minutės laukia duomenų bazės, kuri dar paleidžiama, ir sukuria SQLite failą, jei jo nėra. Antroji susieja saugyklos aplanką, sukuria raktus, pasirašančius DI asistentų atpažinimo ženklus, ir sukompiliuoja konfigūraciją.
 :::
 
 :::step title="Atiduokite failus žiniatinklio serveriui"

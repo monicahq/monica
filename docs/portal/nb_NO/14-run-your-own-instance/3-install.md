@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Forbered databasen og applikasjonen"
-Hvis du beholdt SQLite, oppretter du filen først.
-
-```
-touch database/database.sqlite
-```
-
-Kjør deretter de to halvdelene av oppsettskommandoen, i denne rekkefølgen.
+Kjør de to halvdelene av oppsettskommandoen, i denne rekkefølgen.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Den første oppretter tabellene. Den andre knytter lagringsmappen, oppretter nøklene som signerer tokenene til KI-assistenter, og kompilerer konfigurasjonen.
+Den første oppretter tabellene. Den venter opptil ett minutt på en database som fortsatt starter, og oppretter SQLite-filen hvis det ikke finnes noen. Den andre knytter lagringsmappen, oppretter nøklene som signerer tokenene til KI-assistenter, og kompilerer konfigurasjonen.
 :::
 
 :::step title="Gi filene til webserveren"

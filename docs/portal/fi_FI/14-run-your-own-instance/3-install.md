@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Valmistele tietokanta ja sovellus"
-Jos jätit SQLiten, luo sen tiedosto ensin.
-
-```
-touch database/database.sqlite
-```
-
-Aja sitten asennuskomennon kaksi puoliskoa tässä järjestyksessä.
+Aja asennuskomennon kaksi puoliskoa tässä järjestyksessä.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Ensimmäinen luo taulut. Toinen linkittää tallennuskansion, luo avaimet, jotka allekirjoittavat tekoälyavustajien tunnisteet, ja kääntää asetukset.
+Ensimmäinen luo taulut. Se odottaa enintään minuutin tietokantaa, joka on vielä käynnistymässä, ja luo SQLite-tiedoston, jos sitä ei ole. Toinen linkittää tallennuskansion, luo avaimet, jotka allekirjoittavat tekoälyavustajien tunnisteet, ja kääntää asetukset.
 :::
 
 :::step title="Anna tiedostot verkkopalvelimelle"

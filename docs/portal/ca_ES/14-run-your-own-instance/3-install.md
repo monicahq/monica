@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Prepara la base de dades i l’aplicació"
-Si has mantingut SQLite, crea primer el seu fitxer.
-
-```
-touch database/database.sqlite
-```
-
-Després executa les dues meitats de l’ordre de configuració, en aquest ordre.
+Executa les dues meitats de l’ordre de configuració, en aquest ordre.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-La primera crea les taules. La segona enllaça la carpeta d’emmagatzematge, crea les claus que signen els testimonis dels assistents d’IA i compila la configuració.
+La primera crea les taules. Espera fins a un minut una base de dades que encara s’està iniciant, i crea el fitxer SQLite quan no n’hi ha. La segona enllaça la carpeta d’emmagatzematge, crea les claus que signen els testimonis dels assistents d’IA i compila la configuració.
 :::
 
 :::step title="Dona els fitxers al servidor web"

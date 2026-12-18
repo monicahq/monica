@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Prepare o banco de dados e a aplicação"
-Se você manteve o SQLite, crie primeiro o arquivo dele.
-
-```
-touch database/database.sqlite
-```
-
-Depois execute as duas metades do comando de instalação, nesta ordem.
+Execute as duas metades do comando de instalação, nesta ordem.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-A primeira cria as tabelas. A segunda vincula a pasta de armazenamento, cria as chaves que assinam os tokens dos assistentes de IA e compila a configuração.
+A primeira cria as tabelas. Ela espera até um minuto por um banco de dados que ainda está iniciando e cria o arquivo SQLite quando não existe. A segunda vincula a pasta de armazenamento, cria as chaves que assinam os tokens dos assistentes de IA e compila a configuração.
 :::
 
 :::step title="Entregue os arquivos ao servidor web"

@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="准备数据库和应用"
-如果你保留了 SQLite，请先创建它的文件。
-
-```
-touch database/database.sqlite
-```
-
-然后按顺序运行设置命令的两个部分。
+按顺序运行设置命令的两个部分。
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-第一条创建数据表。第二条链接存储文件夹，创建为 AI 助手的令牌签名的密钥，并编译配置。
+第一条创建数据表。如果数据库仍在启动，它最多等待一分钟；没有 SQLite 文件时，它会创建该文件。第二条链接存储文件夹，创建为 AI 助手的令牌签名的密钥，并编译配置。
 :::
 
 :::step title="把文件交给网页服务器"

@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Prepare the database and the application"
-If you kept SQLite, create its file first.
-
-```
-touch database/database.sqlite
-```
-
-Then run the two halves of the setup command, in this order.
+Run the two halves of the setup command, in this order.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-The first creates the tables. The second links the storage folder, creates the keys that sign the tokens of AI assistants, and compiles the configuration.
+The first creates the tables. It waits up to a minute for a database that is still starting, and creates the SQLite file when there is none. The second links the storage folder, creates the keys that sign the tokens of AI assistants, and compiles the configuration.
 :::
 
 :::step title="Give the files to the web server"

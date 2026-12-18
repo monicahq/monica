@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Veritabanını ve uygulamayı hazırlayın"
-SQLite’ı koruduysanız önce dosyasını oluşturun.
-
-```
-touch database/database.sqlite
-```
-
-Ardından kurulum komutunun iki yarısını bu sırayla çalıştırın.
+Kurulum komutunun iki yarısını bu sırayla çalıştırın.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-İlki tabloları oluşturur. İkincisi depolama klasörünü bağlar, yapay zekâ asistanlarının belirteçlerini imzalayan anahtarları oluşturur ve yapılandırmayı derler.
+İlki tabloları oluşturur. Henüz başlamakta olan bir veritabanını en fazla bir dakika bekler ve dosya yoksa SQLite dosyasını oluşturur. İkincisi depolama klasörünü bağlar, yapay zekâ asistanlarının belirteçlerini imzalayan anahtarları oluşturur ve yapılandırmayı derler.
 :::
 
 :::step title="Dosyaları web sunucusuna verin"

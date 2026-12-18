@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Undirbúðu gagnagrunninn og forritið"
-Ef þú hélst SQLite skaltu búa til skrá hans fyrst.
-
-```
-touch database/database.sqlite
-```
-
-Keyrðu síðan báða helminga uppsetningarskipunarinnar, í þessari röð.
+Keyrðu báða helminga uppsetningarskipunarinnar, í þessari röð.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Sú fyrri býr til töflurnar. Sú seinni tengir geymslumöppuna, býr til lyklana sem undirrita tákn gervigreindaraðstoðarmanna og þýðir stillingarnar saman.
+Sú fyrri býr til töflurnar. Hún bíður í allt að eina mínútu eftir gagnagrunni sem er enn að ræsast og býr til SQLite-skrána ef hún er ekki til. Sú seinni tengir geymslumöppuna, býr til lyklana sem undirrita tákn gervigreindaraðstoðarmanna og þýðir stillingarnar saman.
 :::
 
 :::step title="Gefðu vefþjóninum skrárnar"

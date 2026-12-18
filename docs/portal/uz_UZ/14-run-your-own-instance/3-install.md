@@ -283,20 +283,14 @@ bun run build
 :::
 
 :::step title="Maʼlumotlar bazasi va ilovani tayyorlang"
-SQLitedan foydalansangiz, avval uning faylini yarating.
-
-```
-touch database/database.sqlite
-```
-
-Soʻng sozlash buyrugʻining ikki yarmini shu tartibda ishga tushiring.
+Sozlash buyrugʻining ikki yarmini shu tartibda ishga tushiring.
 
 ```
 php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Birinchisi jadvallarni yaratadi. Ikkinchisi saqlash papkasini bogʻlaydi, AI yordamchilar tokenlarini imzolaydigan kalitlarni yaratadi va konfiguratsiyani kompilyatsiya qiladi.
+Birinchisi jadvallarni yaratadi. U hali ishga tushayotgan maʻlumotlar bazasini bir daqiqagacha kutadi va SQLite fayli boʻlmasa, uni yaratadi. Ikkinchisi saqlash papkasini bogʻlaydi, AI yordamchilar tokenlarini imzolaydigan kalitlarni yaratadi va konfiguratsiyani kompilyatsiya qiladi.
 :::
 
 :::step title="Fayllarni veb-serverga bering"
