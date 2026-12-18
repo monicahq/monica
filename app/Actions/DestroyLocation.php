@@ -44,9 +44,9 @@ class DestroyLocation
     }
 
     /**
-     * The row is locked before the children are counted, so a location added inside it meanwhile
-     * waits on the lock instead of being cascaded away, and the count is taken afresh rather than from
-     * whatever the screen had loaded.
+     * The row is locked before the children and stays are counted, so a location or stay added
+     * meanwhile waits on the lock instead of being cascaded away, and both counts are taken afresh
+     * rather than from whatever the screen had loaded.
      */
     private function destroy(): void
     {
@@ -56,6 +56,7 @@ class DestroyLocation
             Location::query()->whereKey($this->location->id)->lockForUpdate()->first();
 
             $this->location->unsetRelation('children');
+            $this->location->offsetUnset('stays_count');
             $this->user->authorize('delete', $this->location);
 
             $this->location->delete();

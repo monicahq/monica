@@ -64,7 +64,7 @@ class LocationsViewModel
      */
     public function tree(): array
     {
-        $this->loadStayCounts();
+        (new EloquentCollection($this->locationTree()->ordered()->all()))->loadCount('stays');
 
         return $this->rowsInside(parent: null, level: 1);
     }
@@ -176,23 +176,6 @@ class LocationsViewModel
         }
 
         return $help;
-    }
-
-    /**
-     * Count the possession stays of every location in one query, so that asking whether each
-     * location may be deleted does not run one count query per location.
-     */
-    private function loadStayCounts(): void
-    {
-        once(function (): void {
-            $locations = $this->locationTree()->ordered();
-
-            if ($locations->isEmpty()) {
-                return;
-            }
-
-            (new EloquentCollection($locations->all()))->loadCount('stays');
-        });
     }
 
     /** @return list<array<string, mixed>> */
