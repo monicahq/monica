@@ -28,11 +28,6 @@ class RegisterPasskeyViewModel extends GuestViewModel
         return $this->user->hasPasskeys();
     }
 
-    public function hasNoCredentialAtAll(): bool
-    {
-        return $this->user->usesPasswordlessSignIn() && ! $this->user->hasPasskeys();
-    }
-
     public function passkeysAreAvailable(): bool
     {
         return PasskeyAvailability::onThisInstance();

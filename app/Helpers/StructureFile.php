@@ -13,7 +13,6 @@ use App\Models\LifeEventType;
 use App\Models\StructureVersion;
 use App\Models\StructureVersionSection;
 use App\Models\Template;
-use Illuminate\Support\Str;
 
 class StructureFile
 {
@@ -86,13 +85,6 @@ class StructureFile
             'life_event_type' => $payload['life_event_type'],
             'value_lists' => $payload['value_lists'],
         ];
-    }
-
-    public static function nameOfLifeEventType(LifeEventType $lifeEventType): string
-    {
-        $version = $lifeEventType->structure->publishedVersion?->version_number;
-
-        return Str::slug($lifeEventType->name)."-v{$version}.json";
     }
 
     public static function nameOfTemplate(Template $template): string

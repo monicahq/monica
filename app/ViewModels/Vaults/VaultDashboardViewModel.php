@@ -56,11 +56,6 @@ class VaultDashboardViewModel
         return $this->vault->name;
     }
 
-    public function vaultsUrl(): string
-    {
-        return route('vaults.index');
-    }
-
     public function newContactUrl(): string
     {
         return route('contacts.new', $this->vault);
@@ -75,11 +70,6 @@ class VaultDashboardViewModel
         $response = $this->user->inspect('create', Contact::class);
 
         return $response->denied() ? (string) $response->message() : null;
-    }
-
-    public function allContactsUrl(): string
-    {
-        return route('contacts.index', $this->vault);
     }
 
     private function attention(): VaultDashboardAttention

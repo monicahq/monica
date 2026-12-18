@@ -10,7 +10,6 @@ declare(strict_types=1);
 namespace App\ViewModels\Testimonials;
 
 use App\Enums\TestimonialModerationStatusEnum;
-use App\Enums\TestimonialPublicationStatusEnum;
 use App\Helpers\TestimonialAvailability;
 use App\Models\Testimonial;
 use App\Models\User;
@@ -55,21 +54,6 @@ class TestimonialViewModel
     public function isVisible(): bool
     {
         return $this->testimonial() !== null || $this->isOffered();
-    }
-
-    /** Whether an earlier, published version still waits to be removed from the website. */
-    public function earlierVersionAwaitsRemoval(): bool
-    {
-        $testimonial = $this->testimonial();
-
-        if ($testimonial === null || $testimonial->isInTheRemovalQueue()) {
-            return false;
-        }
-
-        return Testimonial::query()
-            ->where('user_id', $this->user->id)
-            ->where('publication_status', TestimonialPublicationStatusEnum::RemovalRequested)
-            ->exists();
     }
 
     public function editability(): Response
