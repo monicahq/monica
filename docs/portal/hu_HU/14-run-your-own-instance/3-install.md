@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Az első létrehozza a táblákat. Legfeljebb egy percet vár egy még induló adatbázisra, és létrehozza az SQLite-fájlt, ha nincs ilyen. A második összekapcsolja a tárhelymappát, létrehozza az MI-asszisztensek tokenjeit aláíró kulcsokat, és összeállítja a konfigurációt.
+Az első létrehozza a táblákat, és feltölti a referenciaadatokat, például a piactér kategóriáit. Legfeljebb egy percet vár egy még induló adatbázisra, és létrehozza az SQLite-fájlt, ha nincs ilyen. A második összekapcsolja a tárhelymappát, létrehozza az MI-asszisztensek tokenjeit aláíró kulcsokat, és összeállítja a konfigurációt.
 :::
 
 :::step title="Add át a fájlokat a webkiszolgálónak"

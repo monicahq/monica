@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Cruthaíonn an chéad cheann na táblaí. Fanann sé suas le nóiméad ar bhunachar sonraí atá fós ag tosú, agus cruthaíonn sé an comhad SQLite mura bhfuil ceann ann. Nascann an dara ceann an fillteán stórais, cruthaíonn sé na heochracha a shíníonn comharthaí na gcúntóirí AI, agus tiomsaíonn sé an chumraíocht.
+Cruthaíonn an chéad cheann na táblaí agus líonann sé na sonraí tagartha, mar shampla catagóirí an mhargaidh. Fanann sé suas le nóiméad ar bhunachar sonraí atá fós ag tosú, agus cruthaíonn sé an comhad SQLite mura bhfuil ceann ann. Nascann an dara ceann an fillteán stórais, cruthaíonn sé na heochracha a shíníonn comharthaí na gcúntóirí AI, agus tiomsaíonn sé an chumraíocht.
 :::
 
 :::step title="Tabhair na comhaid don fhreastalaí gréasáin"

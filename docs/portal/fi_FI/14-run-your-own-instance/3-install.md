@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Ensimmäinen luo taulut. Se odottaa enintään minuutin tietokantaa, joka on vielä käynnistymässä, ja luo SQLite-tiedoston, jos sitä ei ole. Toinen linkittää tallennuskansion, luo avaimet, jotka allekirjoittavat tekoälyavustajien tunnisteet, ja kääntää asetukset.
+Ensimmäinen luo taulut ja täyttää viitetiedot, kuten markkinapaikan kategoriat. Se odottaa enintään minuutin tietokantaa, joka on vielä käynnistymässä, ja luo SQLite-tiedoston, jos sitä ei ole. Toinen linkittää tallennuskansion, luo avaimet, jotka allekirjoittavat tekoälyavustajien tunnisteet, ja kääntää asetukset.
 :::
 
 :::step title="Anna tiedostot verkkopalvelimelle"

@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Birinchisi jadvallarni yaratadi. U hali ishga tushayotgan maʻlumotlar bazasini bir daqiqagacha kutadi va SQLite fayli boʻlmasa, uni yaratadi. Ikkinchisi saqlash papkasini bogʻlaydi, AI yordamchilar tokenlarini imzolaydigan kalitlarni yaratadi va konfiguratsiyani kompilyatsiya qiladi.
+Birinchisi jadvallarni yaratadi va maʼlumotnoma maʼlumotlarini, masalan bozor toifalarini toʻldiradi. U hali ishga tushayotgan maʻlumotlar bazasini bir daqiqagacha kutadi va SQLite fayli boʻlmasa, uni yaratadi. Ikkinchisi saqlash papkasini bogʻlaydi, AI yordamchilar tokenlarini imzolaydigan kalitlarni yaratadi va konfiguratsiyani kompilyatsiya qiladi.
 :::
 
 :::step title="Fayllarni veb-serverga bering"

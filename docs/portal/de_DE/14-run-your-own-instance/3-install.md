@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Der erste erstellt die Tabellen. Er wartet bis zu eine Minute auf eine Datenbank, die noch startet, und erstellt die SQLite-Datei, wenn es keine gibt. Der zweite verknüpft den Speicherordner, erzeugt die Schlüssel, die die Token der KI-Assistenten signieren, und kompiliert die Konfiguration.
+Der erste erstellt die Tabellen und füllt die Referenzdaten, etwa die Kategorien des Marktplatzes. Er wartet bis zu eine Minute auf eine Datenbank, die noch startet, und erstellt die SQLite-Datei, wenn es keine gibt. Der zweite verknüpft den Speicherordner, erzeugt die Schlüssel, die die Token der KI-Assistenten signieren, und kompiliert die Konfiguration.
 :::
 
 :::step title="Dem Webserver die Dateien übergeben"

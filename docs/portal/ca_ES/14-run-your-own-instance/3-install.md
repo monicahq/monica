@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-La primera crea les taules. Espera fins a un minut una base de dades que encara s’està iniciant, i crea el fitxer SQLite quan no n’hi ha. La segona enllaça la carpeta d’emmagatzematge, crea les claus que signen els testimonis dels assistents d’IA i compila la configuració.
+La primera crea les taules i omple les dades de referència, com les categories del mercat. Espera fins a un minut una base de dades que encara s’està iniciant, i crea el fitxer SQLite quan no n’hi ha. La segona enllaça la carpeta d’emmagatzematge, crea les claus que signen els testimonis dels assistents d’IA i compila la configuració.
 :::
 
 :::step title="Dona els fitxers al servidor web"

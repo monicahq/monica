@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Sú fyrri býr til töflurnar. Hún bíður í allt að eina mínútu eftir gagnagrunni sem er enn að ræsast og býr til SQLite-skrána ef hún er ekki til. Sú seinni tengir geymslumöppuna, býr til lyklana sem undirrita tákn gervigreindaraðstoðarmanna og þýðir stillingarnar saman.
+Sú fyrri býr til töflurnar og fyllir út viðmiðunargögnin, til dæmis flokka markaðstorgsins. Hún bíður í allt að eina mínútu eftir gagnagrunni sem er enn að ræsast og býr til SQLite-skrána ef hún er ekki til. Sú seinni tengir geymslumöppuna, býr til lyklana sem undirrita tákn gervigreindaraðstoðarmanna og þýðir stillingarnar saman.
 :::
 
 :::step title="Gefðu vefþjóninum skrárnar"

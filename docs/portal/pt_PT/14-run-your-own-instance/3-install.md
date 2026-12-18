@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-O primeiro cria as tabelas. Espera até um minuto por uma base de dados que ainda está a arrancar e cria o ficheiro SQLite quando não existe. O segundo liga a pasta de armazenamento, cria as chaves que assinam os tokens dos assistentes de IA e compila a configuração.
+O primeiro cria as tabelas e preenche os dados de referência, como as categorias do mercado. Espera até um minuto por uma base de dados que ainda está a arrancar e cria o ficheiro SQLite quando não existe. O segundo liga a pasta de armazenamento, cria as chaves que assinam os tokens dos assistentes de IA e compila a configuração.
 :::
 
 :::step title="Dar os ficheiros ao servidor web"

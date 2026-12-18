@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Den første oppretter tabellene. Den venter opptil ett minutt på en database som fortsatt starter, og oppretter SQLite-filen hvis det ikke finnes noen. Den andre knytter lagringsmappen, oppretter nøklene som signerer tokenene til KI-assistenter, og kompilerer konfigurasjonen.
+Den første oppretter tabellene og fyller ut referansedataene, for eksempel kategoriene i markedsplassen. Den venter opptil ett minutt på en database som fortsatt starter, og oppretter SQLite-filen hvis det ikke finnes noen. Den andre knytter lagringsmappen, oppretter nøklene som signerer tokenene til KI-assistenter, og kompilerer konfigurasjonen.
 :::
 
 :::step title="Gi filene til webserveren"

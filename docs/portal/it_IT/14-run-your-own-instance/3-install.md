@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Il primo crea le tabelle. Aspetta fino a un minuto un database ancora in avvio e crea il file SQLite se non esiste. Il secondo collega la cartella di archiviazione, crea le chiavi che firmano i token degli assistenti IA e compila la configurazione.
+Il primo crea le tabelle e popola i dati di riferimento, come le categorie del mercato. Aspetta fino a un minuto un database ancora in avvio e crea il file SQLite se non esiste. Il secondo collega la cartella di archiviazione, crea le chiavi che firmano i token degli assistenti IA e compila la configurazione.
 :::
 
 :::step title="Dai i file al server web"

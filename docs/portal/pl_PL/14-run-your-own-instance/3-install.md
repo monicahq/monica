@@ -290,7 +290,7 @@ php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
 ```
 
-Pierwsze tworzy tabele. Czeka do minuty na bazę danych, która jeszcze się uruchamia, i tworzy plik SQLite, gdy go nie ma. Drugie łączy folder przechowywania, tworzy klucze podpisujące tokeny asystentów AI i kompiluje konfigurację.
+Pierwsze tworzy tabele i uzupełnia dane referencyjne, takie jak kategorie rynku. Czeka do minuty na bazę danych, która jeszcze się uruchamia, i tworzy plik SQLite, gdy go nie ma. Drugie łączy folder przechowywania, tworzy klucze podpisujące tokeny asystentów AI i kompiluje konfigurację.
 :::
 
 :::step title="Przekaż pliki serwerowi WWW"
