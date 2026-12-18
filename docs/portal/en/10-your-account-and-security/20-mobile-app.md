@@ -4,12 +4,16 @@ title: Use Monica on your phone
 description: Log in from the Monica app on Android or iOS, and disconnect a phone if you lose it.
 slug: mobile-app
 section: your-account-and-security
-last_updated: 2026-11-27
+last_updated: 2026-12-18
 ---
 
 # Use Monica on your phone
 
 The Monica app for Android and iOS reaches the same account as this website. You never type your password into the app: it opens the sign-in page of Monica in your phone’s browser, and you sign in there the way you always do, with your password, a passkey, a link sent by email or an outside provider, plus your second factor if you use one.
+
+## Get the app
+The android app can be download from the releases page on GitHub here: [https://github.com/monicahq/android/releases](https://github.com/monicahq/android/releases)
+The source for the ios app is available here: [https://github.com/monicahq/ios](https://github.com/monicahq/ios)
 
 ## Log in from the app
 
