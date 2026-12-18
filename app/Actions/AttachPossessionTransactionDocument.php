@@ -62,6 +62,6 @@ class AttachPossessionTransactionDocument
             action: UserActionEnum::PossessionTransactionDocumentAddition,
             parameters: ['file' => $file->original_name, 'name' => $this->transaction->possession->name],
             loggable: $this->transaction,
-        )->onQueue('low');
+        );
     }
 }

@@ -62,6 +62,6 @@ class AttachPossessionValuationDocument
             action: UserActionEnum::PossessionValuationDocumentAddition,
             parameters: ['file' => $file->original_name, 'name' => $this->valuation->possession->name],
             loggable: $this->valuation,
-        )->onQueue('low');
+        );
     }
 }

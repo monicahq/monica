@@ -47,6 +47,6 @@ class DestroyKnowledgeListItem
             action: UserActionEnum::KnowledgeListItemDeletion,
             parameters: ['name' => $this->item->list->title],
             loggable: $this->item,
-        )->onQueue('low');
+        );
     }
 }

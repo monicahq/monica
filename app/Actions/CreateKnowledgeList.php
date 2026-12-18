@@ -109,6 +109,6 @@ class CreateKnowledgeList
             action: UserActionEnum::KnowledgeListCreation,
             parameters: ['name' => $this->list->title],
             loggable: $this->list,
-        )->onQueue('low');
+        );
     }
 }

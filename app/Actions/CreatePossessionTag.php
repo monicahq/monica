@@ -82,6 +82,6 @@ class CreatePossessionTag
             action: UserActionEnum::PossessionTagCreation,
             parameters: ['name' => $this->possessionTag->name],
             loggable: $this->possessionTag,
-        )->onQueue('low');
+        );
     }
 }

@@ -75,6 +75,6 @@ class DestroyPossession
             action: UserActionEnum::PossessionDeletion,
             parameters: ['name' => $this->possession->name],
             loggable: $this->possession,
-        )->onQueue('low');
+        );
     }
 }

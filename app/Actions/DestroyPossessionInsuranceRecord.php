@@ -48,6 +48,6 @@ class DestroyPossessionInsuranceRecord
             action: UserActionEnum::PossessionInsuranceRecordDeletion,
             parameters: ['name' => $this->record->possession->name],
             loggable: $this->record,
-        )->onQueue('low');
+        );
     }
 }

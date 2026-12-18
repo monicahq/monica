@@ -52,6 +52,6 @@ class DestroyPossessionTag
             action: UserActionEnum::PossessionTagDeletion,
             parameters: ['name' => $this->possessionTag->name],
             loggable: $this->possessionTag,
-        )->onQueue('low');
+        );
     }
 }

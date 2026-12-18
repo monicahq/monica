@@ -69,6 +69,6 @@ class UpdateKnowledgeListColumnPosition
             action: UserActionEnum::KnowledgeListColumnPositionUpdate,
             parameters: ['label' => $this->column->name, 'name' => $this->column->list->title],
             loggable: $this->column,
-        )->onQueue('low');
+        );
     }
 }

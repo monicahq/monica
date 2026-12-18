@@ -103,6 +103,6 @@ class CreatePossessionTransaction
             action: UserActionEnum::PossessionTransactionCreation,
             parameters: ['name' => $this->possession->name],
             loggable: $this->transaction,
-        )->onQueue('low');
+        );
     }
 }

@@ -69,6 +69,6 @@ class CreateDefaultPossessionConditions
             account: $this->user->account,
             user: $this->user,
             action: UserActionEnum::PossessionConditionsSeeded,
-        )->onQueue('low');
+        );
     }
 }

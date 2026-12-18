@@ -95,6 +95,6 @@ class CreatePossessionCondition
             action: UserActionEnum::PossessionConditionCreation,
             parameters: ['name' => $this->possessionCondition->name],
             loggable: $this->possessionCondition,
-        )->onQueue('low');
+        );
     }
 }

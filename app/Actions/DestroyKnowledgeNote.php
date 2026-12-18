@@ -47,6 +47,6 @@ class DestroyKnowledgeNote
             action: UserActionEnum::KnowledgeNoteDeletion,
             parameters: ['name' => $this->note->title],
             loggable: $this->note,
-        )->onQueue('low');
+        );
     }
 }

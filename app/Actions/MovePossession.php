@@ -137,6 +137,6 @@ class MovePossession
             action: UserActionEnum::PossessionMove,
             parameters: ['name' => $this->possession->name, 'location' => $this->location->name],
             loggable: $this->stay,
-        )->onQueue('low');
+        );
     }
 }

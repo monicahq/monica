@@ -92,6 +92,6 @@ class DestroyKnowledgeFolder
             action: $deletedDocuments ? UserActionEnum::KnowledgeFolderDeletedWithDocuments : UserActionEnum::KnowledgeFolderDeletion,
             parameters: $deletedDocuments ? ['name' => $this->folder->name, 'count' => $this->documentCount] : ['name' => $this->folder->name],
             loggable: $this->folder,
-        )->onQueue('low');
+        );
     }
 }

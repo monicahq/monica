@@ -99,7 +99,7 @@ class DestroyPossessionType
             action: UserActionEnum::PossessionTypeDeletion,
             parameters: ['name' => $this->name],
             loggable: $this->possessionType,
-        )->onQueue('low');
+        );
 
         if ($this->possessionCount === 0) {
             return;
@@ -111,6 +111,6 @@ class DestroyPossessionType
             action: UserActionEnum::PossessionsDeletedWithType,
             parameters: ['name' => $this->name, 'count' => $this->possessionCount],
             loggable: $this->possessionType,
-        )->onQueue('low');
+        );
     }
 }

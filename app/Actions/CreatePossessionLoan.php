@@ -142,6 +142,6 @@ class CreatePossessionLoan
             action: UserActionEnum::PossessionLoanCreation,
             parameters: ['name' => $this->possession->name],
             loggable: $this->loan,
-        )->onQueue('low');
+        );
     }
 }

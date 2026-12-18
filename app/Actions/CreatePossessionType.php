@@ -86,6 +86,6 @@ class CreatePossessionType
             action: UserActionEnum::PossessionTypeCreation,
             parameters: ['name' => $this->possessionType->name],
             loggable: $this->possessionType,
-        )->onQueue('low');
+        );
     }
 }

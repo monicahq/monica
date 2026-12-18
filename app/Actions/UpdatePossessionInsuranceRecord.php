@@ -95,6 +95,6 @@ class UpdatePossessionInsuranceRecord
             action: UserActionEnum::PossessionInsuranceRecordUpdate,
             parameters: ['name' => $this->record->possession->name],
             loggable: $this->record,
-        )->onQueue('low');
+        );
     }
 }

@@ -73,6 +73,6 @@ class UpdatePossessionFieldPosition
             action: UserActionEnum::PossessionFieldUpdate,
             parameters: ['name' => $this->field->name, 'type' => $this->field->possessionType->name],
             loggable: $this->field,
-        )->onQueue('low');
+        );
     }
 }

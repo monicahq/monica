@@ -59,6 +59,6 @@ class DestroyPossessionLoan
             action: UserActionEnum::PossessionLoanDeletion,
             parameters: ['name' => $this->loan->possession->name],
             loggable: $this->loan,
-        )->onQueue('low');
+        );
     }
 }

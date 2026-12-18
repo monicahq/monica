@@ -85,6 +85,6 @@ class UpdatePossessionProvenanceEvent
             action: UserActionEnum::PossessionProvenanceEventUpdate,
             parameters: ['name' => $this->event->possession->name],
             loggable: $this->event,
-        )->onQueue('low');
+        );
     }
 }

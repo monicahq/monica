@@ -85,6 +85,6 @@ class UpdatePossessionTag
             action: UserActionEnum::PossessionTagUpdate,
             parameters: ['name' => $this->possessionTag->name],
             loggable: $this->possessionTag,
-        )->onQueue('low');
+        );
     }
 }

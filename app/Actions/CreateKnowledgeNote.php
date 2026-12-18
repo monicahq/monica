@@ -103,6 +103,6 @@ class CreateKnowledgeNote
             action: UserActionEnum::KnowledgeNoteCreation,
             parameters: ['name' => $this->note->title],
             loggable: $this->note,
-        )->onQueue('low');
+        );
     }
 }

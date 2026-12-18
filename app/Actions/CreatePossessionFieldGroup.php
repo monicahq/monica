@@ -84,6 +84,6 @@ class CreatePossessionFieldGroup
             action: UserActionEnum::PossessionFieldGroupCreation,
             parameters: ['name' => $this->group->name, 'type' => $this->possessionType->name],
             loggable: $this->group,
-        )->onQueue('low');
+        );
     }
 }

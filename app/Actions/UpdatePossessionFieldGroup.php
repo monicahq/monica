@@ -70,6 +70,6 @@ class UpdatePossessionFieldGroup
             action: UserActionEnum::PossessionFieldGroupUpdate,
             parameters: ['name' => $this->group->name, 'type' => $this->group->possessionType->name],
             loggable: $this->group,
-        )->onQueue('low');
+        );
     }
 }

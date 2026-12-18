@@ -103,6 +103,6 @@ class CreatePossessionField
             action: UserActionEnum::PossessionFieldCreation,
             parameters: ['name' => $this->field->name, 'type' => $this->possessionType->name],
             loggable: $this->field,
-        )->onQueue('low');
+        );
     }
 }
