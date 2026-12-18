@@ -17,8 +17,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class ChangelogSeenEntry
- *
  * Says that a person has seen one entry of What's new. The entry is a file in `changelog/`,
  * named here by its ULID, so a renamed or edited file keeps its readers.
  *

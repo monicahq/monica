@@ -18,8 +18,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class MagicLink
- *
  * A single use link that signs somebody in without a password. Only the hash of
  * the token is kept, so the link in the email cannot be rebuilt from the
  * database.

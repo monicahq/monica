@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class PossessionMaintenanceRecord
- *
  * One job done on one possession: an inspection, a cleaning, a repair, a
  * restoration. It says what was done, by whom, when, for how much, what state
  * the possession was in before and after, and when it should be looked at

@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class KnowledgeListColumn
- *
  * One column of a Knowledge list, named by its owner: City, Cuisine, Rating.
  * Every cell of the column holds text. Removing the column deletes its cells,
  * and the last column of a list cannot be removed.

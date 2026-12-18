@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class PossessionProvenanceEvent
- *
  * One moment in the history of one possession: where it was made, who
  * acquired, inherited, received or sold it, who held it for a while, when it
  * was lost or recovered, and what authenticated, exhibited or published it.

@@ -42,8 +42,6 @@ use Laravel\Sanctum\HasApiTokens;
 use Override;
 
 /**
- * Class User
- *
  * The person who signs in. There is exactly one per account. The user carries
  * the credentials, and the preferences that decide how everything is rendered:
  * language, time zone, clock, name order.

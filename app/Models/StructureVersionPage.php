@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class StructureVersionPage
- *
  * One named and ordered page inside a structure version, and the missing layer
  * between the version and the sections placed in it. A record with several of
  * them reads as tabs.

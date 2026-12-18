@@ -17,8 +17,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class ContactSlugReservation
- *
  * A slug a contact has carried, kept so that no other contact of the vault is ever given it.
  *
  * A contact's slug follows the name they are shown under, so correcting a name releases the slug it

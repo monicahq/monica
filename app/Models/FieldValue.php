@@ -28,8 +28,6 @@ use Illuminate\Support\Collection;
 use Override;
 
 /**
- * Class FieldValue
- *
  * What somebody actually typed. One row per field per record, or per field per
  * repeater row. It is the largest table in the product by a wide margin, and
  * the one every screen reads from.

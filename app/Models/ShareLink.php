@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Override;
 
 /**
- * Class ShareLink
- *
  * A private link giving read access to one contact page, the way a document is
  * shared.
  *

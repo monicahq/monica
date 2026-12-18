@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class ValueList
- *
  * A named set of choices defined once per account and reused by any number of
  * fields: genders, phone labels, contact categories. They exist so that nobody
  * has to retype the same handful of options into every field that offers them.

@@ -25,8 +25,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Override;
 
 /**
- * Class PossessionValuation
- *
  * One estimate of what one possession is worth on one date: an own
  * estimate, an appraisal, an insurance declaration, an auction result, a
  * comparable listing or an offer received. A valuation is never edited once

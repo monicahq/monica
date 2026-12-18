@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 use Override;
 
 /**
- * Class FieldValueRow
- *
  * One repetition of a repeater. It exists so that "phone number 2" knows its
  * label and its number belong together.
  *

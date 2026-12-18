@@ -24,8 +24,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Override;
 
 /**
- * Class PossessionTransaction
- *
  * Money or ownership changing hands for one possession: a purchase, a sale, an
  * inheritance, a fee, the shipping. The possession's acquisition date, price
  * and the costs since are read from its transactions and never copied onto it,

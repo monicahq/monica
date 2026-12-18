@@ -20,8 +20,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class SupportAttachment
- *
  * A file somebody sent with a support message: a screenshot, an invoice, a log.
  *
  * It is not a {@see File}. A file counts against the storage the account is allowed, and the

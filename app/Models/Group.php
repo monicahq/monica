@@ -29,8 +29,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class Group
- *
  * A set of contacts that exists apart from their relationships: a household, a couple, a family, a
  * team, a circle of friends. It is one of the fixed concepts, so it has no kind, no template and no
  * field of its own, only a name, a description and the dates it existed between.

@@ -17,8 +17,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class KnowledgeListCell
- *
  * The text one item of a Knowledge list holds in one of its columns. It has no
  * address of its own: it is always reached through its item.
  *

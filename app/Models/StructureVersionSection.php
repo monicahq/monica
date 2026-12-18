@@ -20,8 +20,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class StructureVersionSection
- *
  * The assembly. It says which section versions a structure version contains, and
  * in which order.
  *

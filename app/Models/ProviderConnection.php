@@ -19,8 +19,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class ProviderConnection
- *
  * One outside provider that signs a user in. A user connects each provider at
  * most once, and a provider account signs in at most one user.
  *

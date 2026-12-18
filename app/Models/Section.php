@@ -24,8 +24,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class Section
- *
  * A reusable thematic section: "Address", "Social networks", "Medical follow up".
  * A template is an assembly of these, in the order somebody chose.
  *

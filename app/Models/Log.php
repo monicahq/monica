@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Override;
 
 /**
- * Class Log
- *
  * An action performed in an account: who did it, what to, when, from which
  * value and through which interface. It exists to explain, which is a different
  * job from going back to a former state.

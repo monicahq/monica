@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class KnowledgeListItem
- *
  * One row of a Knowledge list. Its texts are cells, one per column at most,
  * kept in their own table so that removing a column takes its cells with it.
  * A blank cell is no row at all, and an item whose cells would all be blank

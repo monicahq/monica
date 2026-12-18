@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Override;
 
 /**
- * Class Structure
- *
  * The stable container for one field structure.
  *
  * It holds no fields and no pages of its own. What it holds is versions, which

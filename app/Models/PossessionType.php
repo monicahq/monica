@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class PossessionType
- *
  * A kind of thing the account owns: office equipment, a vehicle, a musical
  * instrument. It says which details a thing of that kind carries, through its
  * groups and its fields. Types belong to the account rather than to a vault,

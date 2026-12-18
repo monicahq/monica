@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class Location
- *
  * A place: a town, a house, a room, a shelf, a box. Locations belong to the
  * account rather than to a vault, since the same house holds the things of
  * every vault. A location may sit inside another one, as deep as somebody

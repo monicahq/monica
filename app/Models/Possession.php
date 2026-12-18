@@ -28,8 +28,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Override;
 
 /**
- * Class Possession
- *
  * Something the account owns, recorded in one vault: a car, a bicycle, a mug.
  * It is of one possession type, which never changes once it is recorded, and
  * may sit at one location of the account. It holds one value for each field of

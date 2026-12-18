@@ -17,8 +17,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class PossessionFieldValue
- *
  * What one possession holds for one field of its type: the plate of a car,
  * the date a warranty ends. There is one per possession and field.
  *

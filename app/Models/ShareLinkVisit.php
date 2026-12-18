@@ -20,8 +20,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class ShareLinkVisit
- *
  * One opening of a private link. Every link is journalled with its creation,
  * its last consultation and its revocation, and the first and the last of those
  * are columns on the link itself. This is the middle one, kept in detail.

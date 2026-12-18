@@ -51,8 +51,6 @@ use LogicException;
 use Override;
 
 /**
- * Class Contact
- *
  * A person being documented, and the object the whole product orbits.
  *
  * The concept is frozen and its content is not. The structured name is the one

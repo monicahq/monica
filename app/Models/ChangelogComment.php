@@ -24,8 +24,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class ChangelogComment
- *
  * What a person wrote about one entry of What's new. A public comment is shown under the entry,
  * under the author's name or as Anonymous; a private one reaches the administrators only.
  * Administrators review it, answer it, and may hide a public one from What's new.

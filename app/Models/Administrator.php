@@ -17,8 +17,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class Administrator
- *
  * Somebody who runs the instance. The capacity is a row rather than a column on
  * the user, for two reasons. It carries where it came from, which a boolean
  * cannot: who granted it and when. And it stays out of `users`, which several

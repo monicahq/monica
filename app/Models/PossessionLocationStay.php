@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class PossessionLocationStay
- *
  * One period one possession spent at one location of the account. The stay
  * with no day it left is the open one, where the possession is now; a
  * possession has at most one, and its current location is always that stay's
