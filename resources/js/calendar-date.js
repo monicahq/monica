@@ -21,6 +21,8 @@ const calendarDate = (config) => ({
     nextOn: config.state.nextOn,
     asked: 0,
     yearTimer: null,
+    pending: null,
+    choice: 0,
 
     init() {
         queueMicrotask(() => this.announce(false));
@@ -69,11 +71,33 @@ const calendarDate = (config) => ({
     },
 
     typeYear() {
+        this.asked++;
         clearTimeout(this.yearTimer);
         this.yearTimer = setTimeout(() => this.refresh(), 400);
     },
 
-    choose(calendar) {
+    async choose(calendar) {
+        const choice = ++this.choice;
+
+        // Flush a debounced edit and wait for the server to convert the latest date.
+        if (this.yearTimer !== null) {
+            void this.refresh();
+        }
+
+        if (this.pending) {
+            const ready = await this.pending;
+
+            if (choice !== this.choice) {
+                return;
+            }
+
+            if (! ready) {
+                this.$refs.calendarChoice.value = this.calendar;
+
+                return;
+            }
+        }
+
         const date = document.getElementById(config.dateId);
         const from = this.calendar === 'gregorian'
             ? (this.yearUnknown ? '' : (date?.value ?? ''))
@@ -111,9 +135,20 @@ const calendarDate = (config) => ({
         }
     },
 
-    async refresh(from = '') {
+    refresh(from = '') {
         clearTimeout(this.yearTimer);
+        this.yearTimer = null;
+        const pending = this.preview(from);
+        this.pending = pending;
 
+        return pending.finally(() => {
+            if (this.pending === pending) {
+                this.pending = null;
+            }
+        });
+    },
+
+    async preview(from) {
         const asked = ++this.asked;
         const query = new URLSearchParams({ calendar: this.calendar });
 
@@ -154,9 +189,7 @@ const calendarDate = (config) => ({
 
         // A Gregorian day the other calendar cannot hold has no day to keep, so the date is asked for again.
         if (! response.ok && from !== '') {
-            void this.refresh();
-
-            return;
+            return this.refresh();
         }
 
         if (! response.ok) {
@@ -186,6 +219,8 @@ const calendarDate = (config) => ({
         }
 
         this.announce(true);
+
+        return true;
     },
 
     fail(refusal) {

@@ -27,6 +27,18 @@ class ReminderScheduleTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function it_finds_a_first_deadline_several_years_ahead(): void
+    {
+        $date = new CalendarDate(CalendarSystemEnum::Chinese, 2030, 1, 1);
+
+        foreach ([ReminderCadenceEnum::Once, ReminderCadenceEnum::Yearly] as $cadence) {
+            $rule = $this->ruleInCalendar($date, $cadence);
+
+            $this->assertSame('2030-02-03', ReminderSchedule::nextDate($rule, CarbonImmutable::parse('2026-12-17'))?->toDateString());
+        }
+    }
+
+    #[Test]
     public function it_finds_the_next_anniversary_of_a_yearly_rule(): void
     {
         $reminder = $this->ruleOn('1984-02-03', ReminderCadenceEnum::Yearly);

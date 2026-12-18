@@ -215,7 +215,7 @@ class ContactPagesResource extends JsonResource
             'value' => $shown === null ? null : $this->formatter->format($shown),
             'value_label' => $labelled['label'] ?? null,
             'unlabelled_value' => $labelled['value'] ?? null,
-            'input' => $shown === null ? null : FieldValueInput::of($shown),
+            'input' => $shown === null ? null : FieldValueInput::of($shown, $this->user?->timezone),
             'choices' => $this->choices($shown),
             'address_lines' => $this->addressLines($shown),
             'reminder' => $isHidden || $inARow ? null : $this->reminder($field),

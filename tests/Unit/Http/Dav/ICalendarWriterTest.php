@@ -29,6 +29,24 @@ class ICalendarWriterTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function it_can_remove_events_even_when_the_window_extends_past_the_calendar_table(): void
+    {
+        CarbonImmutable::setTestNow('2048-01-01');
+        [$contact, $value] = $this->recurringDate('1900-01-01', yearIsUnknown: true);
+        $value->update([
+            'value_date' => null,
+            'calendar_system' => CalendarSystemEnum::Korean,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]);
+
+        $writer = new ICalendarWriter;
+        $events = array_keys($writer->datesOf($contact, $value));
+        $this->assertNotEmpty($events);
+        $this->assertSame([], array_diff($events, $writer->uidsInTheWindow($contact, $value)));
+    }
+
+    #[Test]
     public function it_writes_a_recurring_date_as_an_all_day_entry_that_comes_round_every_year(): void
     {
         [$contact, $value] = $this->recurringDate('1984-01-20');

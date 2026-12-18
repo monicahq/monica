@@ -34,6 +34,7 @@ use App\Models\StructureVersionSection;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
+use App\Rules\RecurringDateValue;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -272,6 +273,23 @@ class SetFieldValues
             if ($rule instanceof Reminder) {
                 new DestroyReminder(user: $this->user, reminder: $rule)->execute();
             }
+
+            return;
+        }
+
+        if ($rule instanceof Reminder && $rule->field_value_id === $value->id
+            && $rule->inactive_reason === ReminderInactiveReasonEnum::CalendarNotSupported) {
+            // The browser omits the selected weekly or monthly option while it is disabled.
+            if ($this->asked($field, 'recurs') === null) {
+                return;
+            }
+
+            $this->changeTheRule($field, $rule);
+            new ReactivateReminders(
+                user: $this->user,
+                subject: $rule,
+                reason: ReminderInactiveReasonEnum::CalendarNotSupported,
+            )->execute();
 
             return;
         }
@@ -752,7 +770,7 @@ class SetFieldValues
         }
 
         if (is_array($given)) {
-            return array_all($given, fn (mixed $part): bool => $this->isBlank($part));
+            return RecurringDateValue::isEmptyControl($given) || array_all($given, fn (mixed $part): bool => $this->isBlank($part));
         }
 
         return $given === null || mb_trim((string) $given) === '';

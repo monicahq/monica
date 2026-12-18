@@ -54,7 +54,7 @@ readonly class CalendarDate
             return false;
         }
 
-        return $system->monthsOf($this->year) !== [];
+        return ! $this->isLeapMonth && $system->monthsOf($this->year) !== [];
     }
 
     public function toGregorian(): ?CarbonImmutable
@@ -120,11 +120,26 @@ readonly class CalendarDate
             return null;
         }
 
+        // The original day precedes any anniversaries, even when they use the ordinary month.
+        if ($year === $this->year) {
+            return $this->toGregorian();
+        }
+
         return $this->calendar->system()->occurrenceIn($year, $this->month, $this->isLeapMonth, $this->day);
+    }
+
+    /** Start the search window no earlier than the date itself, comparing civil days. */
+    public function searchFrom(CarbonImmutable $from): CarbonImmutable
+    {
+        $first = $this->toGregorian() ?? $this->calendar->system()->supportedRange()[0];
+
+        return $first->toDateString() > $from->toDateString() ? $first : $from;
     }
 
     public function nextOccurrence(CarbonImmutable $from): ?CarbonImmutable
     {
+        $from = $this->searchFrom($from);
+
         return $this->occurrencesBetween($from, $from->addDays(self::LONGEST_YEAR_IN_DAYS))[0] ?? null;
     }
 

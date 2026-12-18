@@ -20,6 +20,16 @@ class CalendarOccurrenceControllerTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function it_finds_a_first_occurrence_several_years_ahead(): void
+    {
+        Sanctum::actingAs(User::factory()->create());
+
+        $this->json('GET', '/api/v1/calendars/chinese/occurrences?year=2030&month=1&day=1&from=2026-12-17&count=2')
+            ->assertOk()
+            ->assertJsonPath('data.occurrences', ['2030-02-03', '2031-01-23']);
+    }
+
+    #[Test]
     public function it_gives_the_next_days_a_date_falls_on(): void
     {
         Sanctum::actingAs(User::factory()->create());

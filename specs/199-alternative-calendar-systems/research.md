@@ -45,7 +45,7 @@ The Observatory forbids commercial reuse of its tables without written authorisa
 | Hebrew | Adar (ordinary year) is kept in Adar II of a leap year; Adar I and Adar II fall in Adar of an ordinary year | 30 Heshvan, 30 Kislev, 30 Adar I become the next month's 1st |
 | Islamic, Persian | none | 30 becomes 29 (Esfand 30 in an ordinary year included) |
 
-A born-in-a-leap-month date still falls on the ordinary month in a year that has both: one occurrence a year.
+The original date keeps its leap month. In later Chinese and Korean years, the anniversary falls in the ordinary month even if that year has both. There is one occurrence per calendar year.
 
 ## R6. Where the calendar layer lives
 
@@ -54,18 +54,18 @@ A born-in-a-leap-month date still falls on the ordinary month in a year that has
 
 ## R7. Filtering occurrences in SQL
 
-**Decision**: a table of the coming days of each non-Gregorian value, from yesterday to 400 days ahead, written when the value is saved and extended by a daily job; filters keep today's month and day SQL for Gregorian values and ask this table for the others. Four hundred days covers the longest lunisolar year (385 days) plus the furthest “next month M” (spec FR-030), so a wider window matches every value with a known day and month, as it does for Gregorian ones today.
+**Decision**: a table of the coming days of each non-Gregorian value, from the first day of yesterday’s month to 400 days ahead, written when the value is saved and extended by a daily job; filters keep today's month and day SQL for Gregorian values and ask this table for the others. Four hundred days covers the longest lunisolar year (385 days) plus the furthest “next month M” (spec FR-030), so a wider window matches every value with a known day and month, as it does for Gregorian ones today.
 **Rejected**: reading reminder occurrences (the spec forbids it, and only dates with a rule have them); computing in PHP and paginating by hand (breaks counts and the time budget of spec 186); a stored next date per value (one day cannot answer “in month M”).
 
 ## R8. CalDAV
 
-**Decision**: a non-Gregorian value is exported as one all-day event per occurrence, from the start of last year to the end of four years ahead, each with its own `UID` (`{contact}-{value}-{Ymd}`, the day rather than the year, since an Islamic date can fall twice in one Gregorian year). The collection's sync token is never older than 1 January of the current year, so a device holding last year's token is sent those events again and told which years left.
+**Decision**: a non-Gregorian value is exported as one all-day event per occurrence, from the start of last year to the end of four years ahead, each with its own `UID` (`{contact}-{value}-{calendar}-{calendarYear}`). A corrected day keeps its event. Two Islamic dates in one Gregorian year have distinct calendar years and event IDs. The collection's sync token is never older than 1 January of the current year, so a device holding last year's token is sent those events again and told which years left.
 **Rejected**: `RSCALE` (RFC 7529; no evidence any client used with Monica supports it, and a client that ignores it shows a Gregorian yearly event on the wrong day); one event with `RDATE` (all-day `RDATE` support across clients is unverified, and the separate events need no client feature at all).
 
 ## R9. vCard
 
-**Decision**: `BDAY` or `X-ABDATE` keep the Gregorian equivalent when it exists and are left out otherwise; each non-Gregorian value adds `X-MONICA-CALENDAR-DATE;X-MONICA-FIELD=<key>:<calendar>,<year>,<month>,<leap>,<day>`, empty year when unknown. On a card coming back, a changed Gregorian date is converted into the stored calendar, an unchanged one changes nothing, and the extension restores a value the card holds no date for.
-**Rejected**: `CALSCALE` on `BDAY` (RFC 6350 registers only `gregorian`, and clients would read the date as Gregorian). Apple writes lunar birthdays in a form no public document describes: task T003 captures a real card; reading it is in scope only if it can be captured.
+**Decision**: `BDAY` or `X-ABDATE` keep the Gregorian equivalent when it exists and are left out otherwise; each non-Gregorian value adds `X-MONICA-CALENDAR-DATE;X-MONICA-FIELD=<key>:<calendar>,<year>,<month>,<leap>,<day>`, with empty parts for an unknown year or an unknown month and day. On a card coming back, a changed Gregorian date is converted into the stored calendar, an unchanged one changes nothing, and the extension restores a value the card holds no date for.
+**Rejected**: `CALSCALE` on `BDAY` (RFC 6350 registers only `gregorian`, and clients would read the date as Gregorian). No real Apple Contacts card with a lunar birthday was available for T003. The Apple-specific format remains unsupported.
 
 ## R10. Wording
 

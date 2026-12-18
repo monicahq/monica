@@ -1380,6 +1380,11 @@ class SetFieldValueTest extends TestCase
         $field = Field::factory()->recurringDate()->create(['account_id' => $user->account_id]);
         $value = new SetFieldValue(user: $user, valuable: $contact, field: $field, value: '1984-05-12')->execute();
         $reminder = Reminder::factory()->for($value, 'fieldValue')->create(['timezone' => 'UTC', 'cadence' => ReminderCadenceEnum::Weekly]);
+        $past = ReminderOccurrence::factory()->for($reminder)->create([
+            'local_date' => '2027-04-24',
+            'scheduled_for' => '2027-04-24 09:00:00',
+            'generation_key' => '1:2027-04-24',
+        ]);
 
         new SetFieldValue(
             user: $user,
@@ -1390,6 +1395,7 @@ class SetFieldValueTest extends TestCase
 
         $this->assertFalse($reminder->refresh()->is_active);
         $this->assertSame(ReminderInactiveReasonEnum::CalendarNotSupported, $reminder->inactive_reason);
+        $this->assertNull($past->refresh()->cancelled_at);
 
         new SetFieldValue(user: $user, valuable: $contact, field: $field, value: '1984-05-12')->execute();
 

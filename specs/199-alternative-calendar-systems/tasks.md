@@ -8,7 +8,7 @@ Format: `- [ ] Tnnn [P] [USn] what, in which file`. `[P]` runs alongside the oth
 
 - [X] T001 Check the reuse terms of every source (the Observatory refuses commercial reuse, so sxtwl replaces it) and declare each fixture with its source and licence in REUSE.toml, adding LICENSES/BSD-3-Clause.txt and LICENSES/CC0-1.0.txt (research R2)
 - [X] T002 [P] Compare ICU with the Umm al-Qura table (740 months differ, so it becomes a table calendar) and with the Iranian New Years (all 293 agree), recorded in research.md R2 and R3
-- [ ] T003 [P] Export a real Apple Contacts card holding a lunar birthday into tests/Fixtures/Calendars/apple-lunar-birthday.vcf, or record in research.md R9 that none could be captured
+- [X] T003 [P] Export a real Apple Contacts card holding a lunar birthday into tests/Fixtures/Calendars/apple-lunar-birthday.vcf, or record in research.md R9 that none could be captured
 - [X] T004 [P] Commit the month starts in tests/Fixtures/Calendars/chinese-month-starts.txt (sxtwl, 1901 to 2100), korean-month-starts.txt (KASI, 1900 to 2050) and umm-al-qura-month-starts.txt (hijridate, 1343 to 1500 AH, with its end sentinel), one `Y-m-d year month [leap]` line each
 - [X] T005 [P] Commit 216 Hebrew and 216 Islamic civil dates from convertdate in tests/Fixtures/Calendars/hebrew.csv and islamic-civil.csv, and the Iranian New Years in persian-new-years.txt
 - [X] T006 No flag (decided 2026-12-17); recorded in spec.md Assumptions and plan.md Delivery order

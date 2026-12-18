@@ -482,7 +482,7 @@ class ImportVCard
     {
         $owned = new OwnedFields($contact);
         $fields = collect([...$owned->for('BDAY'), ...$owned->for('X-ABDATE')])
-            ->filter(fn (Field $field): bool => $field->parent_field_id === null && (! $field->is_sensitive || $this->reachesSensitiveFields))
+            ->filter(fn (Field $field): bool => ! $field->is_sensitive || $this->reachesSensitiveFields)
             ->keyBy('key');
 
         foreach ($this->calendarDatesOnTheCard as $key => $dates) {
@@ -490,20 +490,45 @@ class ImportVCard
 
             $withoutGregorianEquivalent = array_values(array_filter($dates, fn (CalendarDate $date): bool => $date->toGregorian() === null));
 
-            if ($field === null || $withoutGregorianEquivalent === [] || $contact->fieldValues()->attached()->where('field_id', $field->id)->exists()) {
+            if ($field === null || $withoutGregorianEquivalent === []) {
                 continue;
             }
 
-            try {
+            if ($field->parent_field_id !== null) {
+                // A device sends back the same extension lines without row identifiers.
+                if ($this->contact === null) {
+                    foreach ($withoutGregorianEquivalent as $date) {
+                        $this->restoreCalendarDate($contact, $field, $date);
+                    }
+                }
+
+                continue;
+            }
+
+            if (! $contact->fieldValues()->attached()->where('field_id', $field->id)->exists()) {
+                $this->restoreCalendarDate($contact, $field, $withoutGregorianEquivalent[0]);
+            }
+        }
+    }
+
+    private function restoreCalendarDate(Contact $contact, Field $field, CalendarDate $date): void
+    {
+        try {
+            DB::transaction(function () use ($contact, $field, $date): void {
+                $row = $field->parent_field_id === null
+                    ? null
+                    : new CreateFieldValueRow(user: $this->user, valuable: $contact, field: $field->parent)->execute();
+
                 new SetFieldValue(
                     user: $this->user,
                     valuable: $contact,
                     field: $field,
-                    calendarDate: $withoutGregorianEquivalent[0],
+                    row: $row,
+                    calendarDate: $date,
                 )->execute();
-            } catch (InvalidArgumentException) {
-                continue;
-            }
+            });
+        } catch (InvalidArgumentException|TooManyRepetitions) {
+            return;
         }
     }
 
@@ -524,15 +549,15 @@ class ImportVCard
             $parts = $line->getParts();
             $calendar = CalendarSystemEnum::tryFrom((string) ($parts[0] ?? ''));
 
-            if ($key === '' || $calendar === null || count($parts) !== 5) {
+            if ($key === '' || $calendar === null || $calendar->isGregorian() || count($parts) !== 5 || ! in_array($parts[3], ['0', '1'], true)) {
                 continue;
             }
 
             $date = new CalendarDate(
                 calendar: $calendar,
                 year: $parts[1] === '' ? null : (int) $parts[1],
-                month: (int) $parts[2],
-                day: (int) $parts[4],
+                month: $parts[2] === '' ? null : (int) $parts[2],
+                day: $parts[4] === '' ? null : (int) $parts[4],
                 isLeapMonth: $parts[3] === '1',
             );
 

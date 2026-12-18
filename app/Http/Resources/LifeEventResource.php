@@ -108,7 +108,7 @@ class LifeEventResource extends JsonResource
                         'type' => $value->field->type->value,
                         'row' => $value->field_value_row_id,
                         'value' => $value->field->is_sensitive && ! $this->withSensitive ? null : $formatter->format($value),
-                        'input' => $value->field->is_sensitive && ! $this->withSensitive ? null : FieldValueInput::of($value),
+                        'input' => $value->field->is_sensitive && ! $this->withSensitive ? null : FieldValueInput::of($value, $reader->timezone),
                         'is_hidden' => $value->field->is_sensitive && ! $this->withSensitive,
                         'file' => $value->field->is_sensitive && ! $this->withSensitive ? null : $this->file($value),
                     ])

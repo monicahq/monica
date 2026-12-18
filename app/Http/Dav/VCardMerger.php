@@ -294,7 +294,7 @@ class VCardMerger
         foreach ($this->valuesOf($contact) as $value) {
             $date = $value->calendarDate();
 
-            if ($date === null || $date->calendar->isGregorian() || ! $date->recurs()) {
+            if ($date === null || $date->calendar->isGregorian()) {
                 continue;
             }
 

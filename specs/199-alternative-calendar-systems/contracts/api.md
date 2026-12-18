@@ -50,4 +50,4 @@ Each exported value gains `calendar` and `calendar_date` (same shape as above). 
 
 ## vCard
 
-`X-MONICA-CALENDAR-DATE;X-MONICA-FIELD=birthday:chinese,,1,0,15` (calendar, year empty when unknown, month, leap 0 or 1, day; commas, since a semicolon in an unregistered property is escaped). Written once per non-Gregorian value with a known month and day, beside `BDAY` or `X-ABDATE` when a Gregorian equivalent exists.
+`X-MONICA-CALENDAR-DATE;X-MONICA-FIELD=birthday:chinese,,1,0,15` (calendar, year empty when unknown, month, leap 0 or 1, day; commas, since a semicolon in an unregistered property is escaped). Written once per non-Gregorian value beside `BDAY` or `X-ABDATE` when a Gregorian equivalent exists. A year alone leaves both month and day empty, as in `hebrew,5744,,0,`, and has no Gregorian property.

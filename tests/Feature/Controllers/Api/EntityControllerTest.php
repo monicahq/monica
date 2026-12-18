@@ -20,6 +20,7 @@ use App\Models\FieldValue;
 use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
@@ -131,6 +132,8 @@ class EntityControllerTest extends TestCase
     {
         Queue::fake();
         [$user, $vault, $type, $version] = $this->farm();
+        CarbonImmutable::setTestNow('2027-03-22 01:00:00 UTC');
+        $user->update(['timezone' => 'America/Toronto']);
         $bornOn = $version->inputFields()->firstOrFail(fn (Field $field): bool => $field->key === 'born_on');
 
         Sanctum::actingAs($user);
@@ -145,6 +148,7 @@ class EntityControllerTest extends TestCase
         $response->assertCreated();
         $field = collect($response->json('data.attributes.fields'))->firstWhere('key', 'born_on');
         $this->assertSame('persian', $field['input']['calendar']);
+        $this->assertSame('2027-03-21', $field['input']['next_occurrence_on']);
         $this->assertSame(['year' => null, 'month' => 1, 'day' => 1, 'is_leap_month' => false], $field['input']['calendar_date']);
         $this->assertNull($field['input']['value']);
     }

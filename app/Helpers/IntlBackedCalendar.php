@@ -52,6 +52,10 @@ abstract class IntlBackedCalendar implements CalendarSystem
     /** @return list<array{month: int, isLeapMonth: bool, days: int}> */
     public function monthsOf(int $year): array
     {
+        if ($year < 1 || $year > 9999) {
+            return [];
+        }
+
         [$first, $last] = $this->supportedRange();
         $icu = $this->icu();
         $icu->clear();

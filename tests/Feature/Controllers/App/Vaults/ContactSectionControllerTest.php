@@ -45,6 +45,48 @@ class ContactSectionControllerTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function it_keeps_a_disabled_weekly_rhythm_until_the_calendar_or_rhythm_changes(): void
+    {
+        Queue::fake();
+        CarbonImmutable::setTestNow('2027-01-01 06:00:00');
+
+        $user = User::factory()->create(['timezone' => 'Europe/Paris']);
+        $vault = $this->vaultReadyForContacts($user);
+        $contact = $this->contact($vault, 'Michael', 'Scott');
+        [$version, $field] = $this->versionWithADate($user, FieldTypeEnum::RecurringDate);
+        $contact->update(['structure_version_id' => $version->id]);
+        $url = route('contacts.sections.update', [
+            'vault' => $vault,
+            'contact' => $contact,
+            'structureVersionSection' => $this->sectionNamed($version, 'Dates'),
+        ]);
+        $weekly = [
+            'fields' => [$field->id => '1984-02-03'],
+            'calendars' => [$field->id => 'gregorian'],
+            'reminders' => [$field->id => $this->askedFor(['repeat' => 'weekly:1'])],
+        ];
+        $this->actingAs($user)->put($url, $weekly)->assertSessionHasNoErrors();
+        $rule = Reminder::query()->sole();
+
+        $lunar = [
+            'fields' => [$field->id => ['month' => 1, 'day' => 15]],
+            'calendars' => [$field->id => 'chinese'],
+            'reminders' => $weekly['reminders'],
+        ];
+        unset($lunar['reminders'][$field->id]['repeat']);
+        $this->put($url, $lunar)->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('reminders', ['id' => $rule->id, 'cadence' => 'weekly', 'inactive_reason' => 'calendar_not_supported', 'deleted_at' => null]);
+
+        $this->put($url, $weekly)->assertSessionHasNoErrors();
+        $this->assertTrue($rule->refresh()->is_active);
+
+        $this->put($url, $lunar)->assertSessionHasNoErrors();
+        $lunar['reminders'][$field->id]['repeat'] = 'yearly:1';
+        $this->put($url, $lunar)->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('reminders', ['id' => $rule->id, 'cadence' => 'yearly', 'is_active' => true, 'deleted_at' => null]);
+    }
+
+    #[Test]
     public function it_opens_one_block_for_editing(): void
     {
         $user = User::factory()->create();

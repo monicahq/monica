@@ -58,6 +58,7 @@ class CalendarDateTest extends TestCase
         $date = new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: 2020, month: 4, day: 1, isLeapMonth: true);
 
         $this->assertSame('2020-05-23', $date->toGregorian()?->toDateString());
+        $this->assertSame(['2020-05-23'], $this->days($date->occurrencesBetween(CarbonImmutable::parse('2020-01-01'), CarbonImmutable::parse('2020-12-31'))));
         $this->assertSame(['2025-04-28'], $this->days($date->occurrencesBetween(CarbonImmutable::parse('2025-01-01'), CarbonImmutable::parse('2025-12-31'))));
     }
 

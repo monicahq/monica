@@ -65,6 +65,50 @@ class ImportVCardTest extends TestCase
     }
 
     #[Test]
+    public function it_imports_partial_calendar_dates_in_separate_rows_only_once(): void
+    {
+        $version = Structure::asTheDefaultOf($this->user, $this->vault, [
+            ['type' => FieldTypeEnum::Repeater, 'key' => 'dates'],
+            ['type' => FieldTypeEnum::RecurringDate, 'key' => 'anniversary'],
+        ]);
+        [$dates, $anniversary] = $this->fieldsOf($version);
+        $dates->update(['is_repeatable' => true]);
+        $anniversary->update(['parent_field_id' => $dates->id]);
+
+        $properties = "X-MONICA-CALENDAR-DATE;X-MONICA-FIELD=anniversary:chinese,,1,0,15\r\n".
+            "X-MONICA-CALENDAR-DATE;X-MONICA-FIELD=anniversary:hebrew,5744,,0,\r\n";
+        $contact = $this->importCarrying($properties);
+        $values = $this->writtenIn($contact, 'anniversary');
+        $this->assertSame([CalendarSystemEnum::Chinese, CalendarSystemEnum::Hebrew], $values->pluck('calendar_system')->all());
+        $this->assertCount(2, $values->pluck('field_value_row_id')->unique());
+
+        $card = new VCardMerger()->merge($contact->refresh());
+        $this->assertSame(2, substr_count($card, 'X-MONICA-CALENDAR-DATE'));
+        new ImportVCard(user: $this->user, vault: $this->vault, card: $card, contact: $contact)->execute();
+        $this->assertSame($values->pluck('id')->all(), $this->writtenIn($contact, 'anniversary')->pluck('id')->all());
+    }
+
+    #[Test]
+    public function it_preserves_a_birthday_reduced_to_a_calendar_year(): void
+    {
+        $version = Structure::asTheDefaultOf($this->user, $this->vault, [
+            ['type' => FieldTypeEnum::RecurringDate, 'key' => 'birthday', 'label' => 'Birthday'],
+        ]);
+
+        $property = 'X-MONICA-CALENDAR-DATE;X-MONICA-FIELD=birthday:hebrew,5744,,0,';
+        $contact = $this->importCarrying($property."\r\n");
+        $value = $this->valueOf($contact, $version, 0);
+
+        $this->assertSame(CalendarSystemEnum::Hebrew, $value->calendar_system);
+        $this->assertSame([5744, null, null], [$value->calendar_year, $value->calendar_month, $value->calendar_day]);
+        $this->assertNull($value->value_date);
+
+        $card = new VCardMerger()->merge($contact->refresh());
+        $this->assertStringContainsString($property, $card);
+        $this->assertStringNotContainsString('BDAY', $card);
+    }
+
+    #[Test]
     public function it_records_the_identifier_of_the_card_and_keeps_it_on_a_card_a_device_owns(): void
     {
         Structure::asTheDefaultOf($this->user, $this->vault, []);

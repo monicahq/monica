@@ -36,6 +36,25 @@ class ContactSectionControllerTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function it_clears_a_date_when_the_calendar_control_is_emptied(): void
+    {
+        [$user, $url, $birthday] = $this->dwightWithABirthday();
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', $url, [
+            'calendars' => [$birthday->id => 'chinese'],
+            'fields' => [$birthday->id => ['month' => 1, 'day' => 15]],
+        ])->assertOk();
+        $this->assertDatabaseHas('field_values', ['field_id' => $birthday->id]);
+
+        $this->json('PUT', $url, [
+            'calendars' => [$birthday->id => 'chinese'],
+            'fields' => [$birthday->id => ['year' => '', 'month' => '', 'day' => '', 'is_leap_month' => '0']],
+        ])->assertOk();
+        $this->assertDatabaseMissing('field_values', ['field_id' => $birthday->id]);
+    }
+
+    #[Test]
     public function it_saves_a_section_and_adds_a_new_category_to_the_list(): void
     {
         Queue::fake();

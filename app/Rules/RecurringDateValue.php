@@ -41,7 +41,8 @@ class RecurringDateValue implements DataAwareRule, ValidationRule
     #[Override]
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        $calendar = CalendarSystemEnum::tryFrom((string) data_get($this->data, $this->calendarKeyOf($attribute)));
+        $name = data_get($this->data, $this->calendarKeyOf($attribute));
+        $calendar = is_string($name) ? CalendarSystemEnum::tryFrom($name) : null;
 
         if ($calendar === null || $calendar->isGregorian()) {
             if (! $this->isAGregorianDate($value)) {
@@ -54,6 +55,16 @@ class RecurringDateValue implements DataAwareRule, ValidationRule
         if (! is_array($value)) {
             $fail(__('Give the year, the month and the day of this date in its calendar.'));
 
+            return;
+        }
+
+        if (! in_array($value['is_leap_month'] ?? false, [true, false, 1, 0, '1', '0'], true)) {
+            $fail('validation.boolean')->translate(['attribute' => __('Month')]);
+
+            return;
+        }
+
+        if (self::isEmptyControl($value)) {
             return;
         }
 
@@ -141,8 +152,21 @@ class RecurringDateValue implements DataAwareRule, ValidationRule
             && checkdate($parts['month'], $parts['day'], $parts['year']);
     }
 
+    /** @param  array<array-key, mixed>  $value */
+    public static function isEmptyControl(array $value): bool
+    {
+        return array_key_exists('month', $value) && array_key_exists('day', $value)
+            && array_diff_key($value, array_flip(['year', 'month', 'day', 'is_leap_month'])) === []
+            && ($value['year'] ?? null) === null && $value['month'] === null && $value['day'] === null
+            && ! ($value['is_leap_month'] ?? false);
+    }
+
     private function part(mixed $given): ?int
     {
+        if (! is_int($given) && ! is_string($given)) {
+            return null;
+        }
+
         return filter_var($given, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE);
     }
 }

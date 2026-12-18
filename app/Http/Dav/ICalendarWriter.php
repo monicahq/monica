@@ -124,8 +124,10 @@ class ICalendarWriter
                 continue;
             }
 
-            $first = $calendar->system()->fromGregorian($this->windowStart())?->year;
-            $last = $calendar->system()->fromGregorian($this->windowEnd())?->year;
+            $system = $calendar->system();
+            [$start, $end] = $system->supportedRange();
+            $first = $system->fromGregorian($this->windowStart()->max($start))?->year;
+            $last = $system->fromGregorian($this->windowEnd()->min($end))?->year;
 
             if ($first === null || $last === null) {
                 continue;

@@ -17,6 +17,15 @@ use Tests\TestCase;
 class RecurringDateValueTest extends TestCase
 {
     #[Test]
+    public function it_refuses_invalid_calendar_parts(): void
+    {
+        $this->assertNotNull($this->refusalOf(['year' => 2020, 'is_leap_month' => true], 'chinese'));
+        $this->assertNotNull($this->refusalOf(['month' => 1, 'day' => 1, 'is_leap_month' => 'maybe'], 'chinese'));
+        $this->assertNotNull($this->refusalOf(['month' => true, 'day' => 1], 'chinese'));
+        $this->assertNotNull($this->refusalOf(['year' => PHP_INT_MAX], 'hebrew'));
+    }
+
+    #[Test]
     public function it_takes_a_gregorian_date_when_no_other_calendar_is_named(): void
     {
         $this->assertNull($this->refusalOf('1965-03-15'));

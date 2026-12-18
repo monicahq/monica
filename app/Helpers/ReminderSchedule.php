@@ -31,7 +31,7 @@ class ReminderSchedule
         $calendarDate = self::calendarDateOf($reminder);
 
         if ($calendarDate instanceof CalendarDate) {
-            $from ??= self::today($reminder);
+            $from = $calendarDate->searchFrom($from ?? self::today($reminder));
             $years = max(1, $reminder->frequency_interval) + 1;
 
             return self::calendarCycles($reminder, $calendarDate, $from, $from->addDays($years * self::LONGEST_YEAR_IN_DAYS))[0] ?? null;
