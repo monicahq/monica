@@ -190,6 +190,21 @@ class SsoControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_language_the_browser_announced_for_an_account_it_creates(): void
+    {
+        Queue::fake();
+        Notification::fake();
+        $this->offer('openidconnect');
+        config(['services.openidconnect.base_url' => 'https://id.dundermifflin.com']);
+
+        $this->mockUser('openidconnect');
+
+        $this->get(route('auth.sso.callback', ['provider' => 'openidconnect']), ['Accept-Language' => 'fr-FR,fr;q=0.9']);
+
+        $this->assertDatabaseHas('users', ['email' => 'michael.scott@dundermifflin.com', 'locale' => 'fr_FR']);
+    }
+
+    #[Test]
     public function it_is_not_found_when_the_instance_configured_no_provider(): void
     {
         config(['monica.sso_installed' => ['github', 'google', 'facebook', 'entra']]);
