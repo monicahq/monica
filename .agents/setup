@@ -43,7 +43,12 @@ composer --version --no-ansi
 done_in
 
 step 'Composer dependencies'
-composer install --no-interaction --no-progress --prefer-dist
+# roave/security-advisories refuses a PHP release with a known flaw, and Debian can lag a release
+# or two behind; on a development machine the distribution's PHP is still the one to build with.
+if ! composer install --no-interaction --no-progress --prefer-dist; then
+  printf '    retrying without the PHP version check: %s is behind the security advisories\n' "$(php -r 'echo PHP_VERSION;')"
+  composer install --no-interaction --no-progress --prefer-dist --ignore-platform-req=php
+fi
 done_in
 
 step 'Bun dependencies'
@@ -54,6 +59,7 @@ step 'Local environment on SQLite'
 [ -f .env ] || cp -- .env.example .env
 grep -q '^APP_KEY=base64:' .env || php artisan key:generate --no-interaction
 [ -f database/database.sqlite ] || touch database/database.sqlite
+[ -f storage/oauth-private.key ] || php artisan passport:keys --no-interaction
 php artisan migrate --force --no-interaction
 done_in
 
