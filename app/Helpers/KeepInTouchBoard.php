@@ -14,6 +14,7 @@ use App\Models\Contact;
 use App\Models\ContactRhythm;
 use App\Models\User;
 use App\Models\Vault;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Collection;
 
@@ -23,8 +24,8 @@ use Illuminate\Support\Collection;
  * decided yet.
  *
  * Who is on the board follows `KeepInTouchList`: not the user's own contact, nobody archived, partial
- * or in the trash. The contacts are read in one query and grouped here, for the reason that class
- * gives.
+ * or in the trash. The database can page Not decided yet by name. Only contacts with a rhythm
+ * need calendar calculations in PHP, as in KeepInTouchList.
  */
 class KeepInTouchBoard
 {
@@ -36,22 +37,36 @@ class KeepInTouchBoard
         private readonly string $query = '',
     ) {}
 
-    /** @return Collection<int, Contact> */
-    public function lane(KeepInTouchLaneEnum $lane): Collection
-    {
-        return $this->lanes()->get($lane->value, collect());
-    }
-
     public function count(KeepInTouchLaneEnum $lane): int
     {
-        return $this->lane($lane)->count();
+        if ($lane === KeepInTouchLaneEnum::Undecided) {
+            return once(fn (): int => $this->undecided()->count());
+        }
+
+        return $this->scheduledLanes()->get($lane->value)?->count() ?? 0;
     }
 
     /** @return LengthAwarePaginator<int, Contact> */
     public function page(KeepInTouchLaneEnum $lane, int $page = 1, int $perPage = self::PER_PAGE): LengthAwarePaginator
     {
-        $contacts = $this->lane($lane);
         $page = max(1, $page);
+
+        if ($lane === KeepInTouchLaneEnum::Undecided) {
+            $contacts = $this->undecided()
+                ->with('avatar')
+                ->orderBy('sort_key')
+                ->orderBy('id')
+                ->paginate(perPage: $perPage, page: $page, total: $this->count($lane));
+
+            foreach ($contacts as $contact) {
+                $contact->setRelation('vault', $this->vault);
+                $contact->setRelation('rhythm', null);
+            }
+
+            return $contacts;
+        }
+
+        $contacts = $this->sort($this->scheduledLanes()->get($lane->value, collect()));
 
         return new LengthAwarePaginator(
             items: $contacts->forPage($page, $perPage)->values(),
@@ -61,17 +76,30 @@ class KeepInTouchBoard
         );
     }
 
-    /** @return Collection<string, Collection<int, Contact>> */
-    private function lanes(): Collection
+    /** @return Builder<Contact> */
+    private function contacts(): Builder
+    {
+        return Contact::query()
+            ->where('account_id', $this->user->account_id)
+            ->where('vault_id', $this->vault->id)
+            ->where('is_me', false)
+            ->where('is_deceased', false)
+            ->listed()
+            ->matchingSearch($this->query);
+    }
+
+    /** @return Builder<Contact> */
+    private function undecided(): Builder
+    {
+        return $this->contacts()->doesntHave('rhythm');
+    }
+
+    /** @return Collection<int|string, Collection<int, Contact>> */
+    private function scheduledLanes(): Collection
     {
         return once(function (): Collection {
-            $contacts = Contact::query()
-                ->where('account_id', $this->user->account_id)
-                ->where('vault_id', $this->vault->id)
-                ->where('is_me', false)
-                ->where('is_deceased', false)
-                ->listed()
-                ->matchingSearch($this->query)
+            $contacts = $this->contacts()
+                ->has('rhythm')
                 ->with(['rhythm', 'avatar'])
                 ->get();
 
@@ -80,9 +108,7 @@ class KeepInTouchBoard
                 $contact->rhythm?->setRelation('contact', $contact);
             }
 
-            return $contacts
-                ->groupBy(fn (Contact $contact): string => KeepInTouchLaneEnum::fromRhythm($contact->rhythm)->value)
-                ->map(fn (Collection $lane, string $value): Collection => $this->sort($lane, KeepInTouchLaneEnum::from($value)));
+            return $contacts->toBase()->groupBy(fn (Contact $contact): string => KeepInTouchLaneEnum::fromRhythm($contact->rhythm)->value);
         });
     }
 
@@ -90,12 +116,8 @@ class KeepInTouchBoard
      * @param  Collection<int, Contact>  $contacts
      * @return Collection<int, Contact>
      */
-    private function sort(Collection $contacts, KeepInTouchLaneEnum $lane): Collection
+    private function sort(Collection $contacts): Collection
     {
-        if ($lane === KeepInTouchLaneEnum::Undecided) {
-            return $contacts->sortBy(fn (Contact $contact): string => $contact->sort_key)->values();
-        }
-
         return $contacts->sortBy(function (Contact $contact): array {
             /** @var ContactRhythm $rhythm */
             $rhythm = $contact->rhythm;
