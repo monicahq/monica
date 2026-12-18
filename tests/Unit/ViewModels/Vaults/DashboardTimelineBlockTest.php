@@ -554,25 +554,36 @@ class DashboardTimelineBlockTest extends TestCase
     public function it_reads_the_database_as_often_however_much_the_vault_holds(): void
     {
         $this->lifeEvent('2025-05-01', 'Dundies', [$this->dwight], type: $this->promotion);
-        $this->readsToDraw();
-        $small = $this->readsToDraw();
+        $this->lifeEvent('2027-01-01', 'Ski trip', [$this->dwight], type: $this->promotion);
 
-        for ($year = 2006; $year <= 2026; $year++) {
+        $slice = fn (): DashboardTimelineBlock => $this->block(slice: '2025', contact: $this->dwight->uuid, type: $this->promotion->uuid);
+        $overview = fn (): DashboardTimelineBlock => $this->block(contact: $this->dwight->uuid, type: $this->promotion->uuid);
+
+        // The first draw of each kind warms the caches the address helpers keep between draws,
+        // so the measures that follow compare like with like.
+        $this->readsToDraw($slice());
+        $this->readsToDraw($overview());
+
+        $smallSlice = $this->readsToDraw($slice());
+        $smallOverview = $this->readsToDraw($overview());
+
+        for ($year = 2006; $year <= 2031; $year++) {
             foreach (['Prank', 'Sale', 'Party'] as $title) {
                 $this->lifeEvent("{$year}-05-01", "{$title} {$year}", [$this->dwight, $this->jim, $this->contactNamed($title, (string) $year)], type: $this->promotion);
             }
         }
 
-        $large = $this->readsToDraw();
+        $largeSlice = $this->readsToDraw($slice());
+        $largeOverview = $this->readsToDraw($overview());
 
-        $this->assertSame($small, $large);
-        $this->assertLessThanOrEqual(6, $large);
+        $this->assertSame($smallSlice, $largeSlice);
+        $this->assertSame($smallOverview, $largeOverview);
+        $this->assertLessThanOrEqual(6, $largeSlice);
+        $this->assertLessThanOrEqual(8, $largeOverview);
     }
 
-    private function readsToDraw(): int
+    private function readsToDraw(DashboardTimelineBlock $block): int
     {
-        $block = $this->block(slice: '2025', contact: $this->dwight->uuid, type: $this->promotion->uuid);
-
         DB::flushQueryLog();
         DB::enableQueryLog();
 
@@ -580,11 +591,14 @@ class DashboardTimelineBlockTest extends TestCase
         $block->index();
         $block->title();
         $block->countLabel();
+        $block->announcement();
         $block->typeOptions();
         $block->contactChoice();
         $block->isFiltered();
         $block->isEmptySlice();
         $block->months();
+        $block->overviewUpcoming();
+        $block->overviewShowsPast();
         $block->nextPageUrl();
         $block->newer();
         $block->older();
