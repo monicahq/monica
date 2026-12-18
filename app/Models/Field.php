@@ -249,7 +249,7 @@ class Field extends Model
     {
         $accepted = $this->options['accepted_mime_types'] ?? [];
 
-        return is_array($accepted) ? array_values(array_filter($accepted, 'is_string')) : [];
+        return is_array($accepted) ? array_values(array_filter($accepted, is_string(...))) : [];
     }
 
     /**

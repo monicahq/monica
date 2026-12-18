@@ -349,7 +349,7 @@ class LocalizeCommand extends Command
     /** @param  list<string>  $words */
     private function usesAForbiddenWord(string $prose, array $words): bool
     {
-        $pattern = '/\b('.implode('|', array_map('preg_quote', $words)).')\b/iu';
+        $pattern = '/\b('.implode('|', array_map(preg_quote(...), $words)).')\b/iu';
 
         return preg_match($pattern, $prose) === 1;
     }
