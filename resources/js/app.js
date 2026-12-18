@@ -122,6 +122,49 @@ Alpine.plugin(anchor);
 
 ajax.configure({ mergeStrategy: 'morph' });
 
+// Alpine Ajax reloads on back or forward only to an entry it pushed itself, so the page first loaded is
+// marked as one before the first push; otherwise going back to it would change the address and nothing else.
+const pushesHistory = (element) =>
+    element instanceof Element &&
+    Array.from(element.attributes).some((attribute) => attribute.name.startsWith('x-target') && attribute.name.split('.').includes('push'));
+
+window.addEventListener('ajax:send', (event) => {
+    const link = event.target;
+
+    if (!pushesHistory(link)) {
+        return;
+    }
+
+    if (!window.history.state?.__ajax) {
+        window.history.replaceState({ ...window.history.state, __ajax: true }, '');
+    }
+
+    // A link no longer in the page when its answer arrives was replaced by a later pick, whose address must stay.
+    // Alpine Ajax pushes right after ajax:sent, in the same task, so the push is skipped until the next microtask.
+    link.addEventListener(
+        'ajax:sent',
+        () => {
+            if (link.isConnected) {
+                return;
+            }
+
+            window.history.pushState = () => {};
+            queueMicrotask(() => delete window.history.pushState);
+        },
+        { once: true },
+    );
+});
+
+// Alpine Ajax leaves the tab's title alone, so a page reached by a push keeps the title of the one before.
+window.addEventListener('ajax:after', (event) => {
+    const { response } = event.detail;
+    const title = response.html?.querySelector('title')?.textContent;
+
+    if (title && response.url === window.location.href) {
+        document.title = title;
+    }
+});
+
 window.oversizedFiles = (fileList, maxKilobytes) =>
     Array.from(fileList ?? []).filter((file) => file.size > maxKilobytes * 1024);
 

@@ -23,7 +23,7 @@
 
   @include('app.vaults.possessions._header', ['page' => $page])
 
-  <div class="grid grid-cols-1 items-start gap-x-8 gap-y-6 lg:grid-cols-[13.5rem_minmax(0,1fr)]">
+  <div id="possession-section" x-merge="replace" class="dim-when-busy grid grid-cols-1 items-start gap-x-8 gap-y-6 lg:grid-cols-[13.5rem_minmax(0,1fr)]">
     @include('app.vaults.possessions._sections', ['page' => $page, 'current' => 'loans'])
 
     <section
