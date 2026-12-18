@@ -77,7 +77,9 @@ class StructureFileReader
     private int $formatVersion = StructureFile::FORMAT_VERSION;
 
     /** @param  array<string, mixed>  $file */
-    private function __construct(private readonly array $file) {}
+    private function __construct(
+        private readonly array $file,
+    ) {}
 
     /**
      * @return array<string, mixed>

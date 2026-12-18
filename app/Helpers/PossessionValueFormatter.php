@@ -20,7 +20,9 @@ use NumberFormatter;
  */
 class PossessionValueFormatter
 {
-    public function __construct(private readonly User $user) {}
+    public function __construct(
+        private readonly User $user,
+    ) {}
 
     public function format(?string $amount, ?string $currency): string
     {

@@ -21,7 +21,9 @@ class AccountUsage
 
     private ?int $vaults = null;
 
-    private function __construct(private readonly Account $account) {}
+    private function __construct(
+        private readonly Account $account,
+    ) {}
 
     public static function for(Account $account): self
     {

@@ -35,7 +35,9 @@ class RebuildSearchIndex implements ShouldBeUnique, ShouldQueue
     public int $uniqueFor = 3600;
 
     /** @param class-string<Contact|Entity|LifeEvent> $model */
-    public function __construct(public readonly string $model) {}
+    public function __construct(
+        public readonly string $model,
+    ) {}
 
     public function uniqueId(): string
     {

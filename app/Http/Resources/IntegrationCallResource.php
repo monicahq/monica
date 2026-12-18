@@ -23,8 +23,10 @@ class IntegrationCallResource extends JsonResource
     /**
      * @param  array{api_key: list<string>, oauth_connection: list<string>, oauth_client: list<string>}  $active
      */
-    public function __construct(IntegrationCall $resource, private readonly array $active)
-    {
+    public function __construct(
+        IntegrationCall $resource,
+        private readonly array $active,
+    ) {
         parent::__construct($resource);
     }
 

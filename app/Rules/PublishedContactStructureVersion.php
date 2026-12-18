@@ -27,7 +27,9 @@ use Override;
  */
 class PublishedContactStructureVersion implements ValidationRule
 {
-    public function __construct(private readonly int $accountId) {}
+    public function __construct(
+        private readonly int $accountId,
+    ) {}
 
     /** @param  Closure(string, string|null=): PotentiallyTranslatedString  $fail */
     #[Override]

@@ -26,7 +26,9 @@ use libphonenumber\PhoneNumberUtil;
 
 class FieldValueFormatter
 {
-    public function __construct(private readonly User $user) {}
+    public function __construct(
+        private readonly User $user,
+    ) {}
 
     /** @return array<string, string> */
     public static function addressPartNames(): array

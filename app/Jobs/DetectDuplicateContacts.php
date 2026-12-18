@@ -49,7 +49,9 @@ class DetectDuplicateContacts implements ShouldBeUnique, ShouldQueue
     /** A value held by more contacts than this, such as a switchboard number, says nothing about who is a duplicate. */
     private const int MOST_CONTACTS_SHARING_A_VALUE = 20;
 
-    public function __construct(private readonly Contact|Vault|null $subject = null) {}
+    public function __construct(
+        private readonly Contact|Vault|null $subject = null,
+    ) {}
 
     public function uniqueId(): string
     {
