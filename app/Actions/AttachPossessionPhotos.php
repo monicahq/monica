@@ -21,11 +21,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Throwable;
 
 /**
  * Add photos to a possession, up to ten in all. Each photo is scaled down and written as WebP, without
  * its EXIF data, with a square preview beside it; the original is not kept. The first photo of a
- * possession that has none becomes its main photo.
+ * possession that has none becomes its main photo. When anything fails, the files already written are
+ * destroyed and their bytes given back to the account.
  */
 class AttachPossessionPhotos
 {
@@ -53,8 +55,18 @@ class AttachPossessionPhotos
     public function execute(): Collection
     {
         $this->validate();
-        $this->store();
-        $this->attach();
+
+        $this->files = collect();
+
+        try {
+            $this->store();
+            $this->attach();
+        } catch (Throwable $e) {
+            $this->discard();
+
+            throw $e;
+        }
+
         $this->log();
 
         return $this->files;
@@ -81,10 +93,12 @@ class AttachPossessionPhotos
 
     private function store(): void
     {
-        $this->files = collect($this->uploads)->map(fn (UploadedFile $upload): File => $this->storeOne($upload));
+        foreach ($this->uploads as $upload) {
+            $this->storeOne($upload);
+        }
     }
 
-    private function storeOne(UploadedFile $upload): File
+    private function storeOne(UploadedFile $upload): void
     {
         $scratch = new ResizeImage(
             file: $upload,
@@ -114,6 +128,11 @@ class AttachPossessionPhotos
         $pixels = Possession::PHOTO_PREVIEW_PIXELS;
         $suffix = "_{$pixels}";
 
+        $file->variants = [['suffix' => $suffix, 'pixels' => $pixels]];
+        $file->save();
+
+        $this->files->push($file);
+
         new ResizeImage(
             file: $upload,
             width: $pixels,
@@ -122,11 +141,6 @@ class AttachPossessionPhotos
             name: basename($file->path).$suffix,
             disk: $file->disk,
         )->execute();
-
-        $file->variants = [['suffix' => $suffix, 'pixels' => $pixels]];
-        $file->save();
-
-        return $file;
     }
 
     private function attach(): void
@@ -161,9 +175,16 @@ class AttachPossessionPhotos
         ]);
     }
 
-    private function log(): void
+    private function discard(): void
     {
         foreach ($this->files as $file) {
+            new DestroyFile(account: $this->user->account, file: $file->refresh(), user: $this->user)->execute();
+        }
+    }
+
+    private function log(): void
+    {
+        $this->files->each(function (): void {
             LogUserAction::dispatch(
                 account: $this->user->account,
                 user: $this->user,
@@ -172,6 +193,6 @@ class AttachPossessionPhotos
                 parameters: ['name' => $this->possession->name],
                 loggable: $this->possession,
             );
-        }
+        });
     }
 }

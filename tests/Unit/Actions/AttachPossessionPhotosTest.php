@@ -11,6 +11,7 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\AttachPossessionPhotos;
 use App\Enums\UserActionEnum;
+use App\Exceptions\NotEnoughStorageLeft;
 use App\Jobs\LogUserAction;
 use App\Models\File;
 use App\Models\Possession;
@@ -137,6 +138,44 @@ class AttachPossessionPhotosTest extends TestCase
         }
 
         $this->assertEquals(8, $car->photos()->count());
+    }
+
+    #[Test]
+    public function it_destroys_the_photos_already_written_when_one_fails(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $dwight = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $dwight->account_id]);
+        $car = Possession::factory()->create(['vault_id' => $vault->id]);
+        $desk = Possession::factory()->create(['vault_id' => $vault->id]);
+
+        $kept = new AttachPossessionPhotos(user: $dwight, possession: $desk, uploads: [UploadedFile::fake()->image('desk.jpg', 400, 300)])->execute()->first();
+        $used = $kept->size_in_bytes;
+        $dwight->account->update(['storage_limit_in_bytes' => $used * 2 + intdiv($used, 2)]);
+
+        try {
+            new AttachPossessionPhotos(
+                user: $dwight,
+                possession: $car,
+                uploads: [
+                    UploadedFile::fake()->image('front.jpg', 400, 300),
+                    UploadedFile::fake()->image('back.jpg', 400, 300),
+                ],
+            )->execute();
+
+            $this->fail('A photo was added past the storage the account is allowed.');
+        } catch (NotEnoughStorageLeft) {
+            $this->assertEquals(0, $car->photos()->count());
+        }
+
+        $this->assertEquals([$kept->id], File::query()->pluck('id')->all());
+        $this->assertEquals($used, $dwight->account->fresh()->storage_used_in_bytes);
+        $this->assertEqualsCanonicalizing(
+            [$kept->path, (string) $kept->variantPath(256)],
+            Storage::disk('local')->allFiles(),
+        );
     }
 
     #[Test]

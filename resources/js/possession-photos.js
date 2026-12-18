@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const ACCEPTED_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const REFRESHED_TARGETS = 'possession-photos-heading possession-photos-body possession-main-photo';
 
 const possessionPhotos = (options) => ({
@@ -116,7 +116,7 @@ const possessionPhotos = (options) => ({
             .forEach((file) => {
                 const item = { id: this.nextId++, file, name: file.name, size: file.size, loaded: 0, state: 'waiting', message: '' };
 
-                if (!ACCEPTED_TYPES.includes(file.type)) {
+                if (!ACCEPTED_TYPES.has(file.type)) {
                     item.state = 'failed';
                     item.message = this.formatRefusal(file.name);
                 } else if (room === 0) {

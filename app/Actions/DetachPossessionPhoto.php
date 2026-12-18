@@ -50,6 +50,8 @@ class DetachPossessionPhoto
     private function detach(): void
     {
         DB::transaction(function (): void {
+            Possession::query()->lockForUpdate()->findOrFail($this->possession->id);
+
             $wasMain = $this->possession->photos()->whereKey($this->file->id)->wherePivot('is_main', true)->exists();
 
             $this->possession->photos()->detach($this->file);

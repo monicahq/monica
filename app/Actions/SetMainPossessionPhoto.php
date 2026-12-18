@@ -50,6 +50,8 @@ class SetMainPossessionPhoto
     private function update(): void
     {
         DB::transaction(function (): void {
+            Possession::query()->lockForUpdate()->findOrFail($this->possession->id);
+
             $this->possession->photos()->newPivotStatement()
                 ->where('possession_id', $this->possession->id)
                 ->update(['is_main' => false]);

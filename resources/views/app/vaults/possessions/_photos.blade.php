@@ -239,7 +239,7 @@
 
     @if ($canAdd)
       <x-form method="post" :action="$page->addPhotosUrl()" upload x-ref="form" class="hidden">
-        <input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple x-ref="input" @change="pick($event)" />
+        <input type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple aria-label="{{ __('Add photos') }}" x-ref="input" @change="pick($event)" />
       </x-form>
 
       <p class="sr-only" aria-live="polite" x-text="announcement"></p>
