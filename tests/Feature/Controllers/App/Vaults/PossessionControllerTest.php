@@ -192,6 +192,27 @@ class PossessionControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_moves_between_the_sections_of_a_possession_without_reloading_the_page(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $dundie = Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Dundie award']);
+
+        $overview = route('possessions.show', [$vault, $dundie]);
+        $transactions = route('possessions.transactions.index', [$vault, $dundie]);
+
+        $response = $this->actingAs($user)->get($overview);
+
+        $response->assertStatus(200)
+            ->assertSee('id="possession-section" x-merge="replace"', escape: false)
+            ->assertSee("href=\"{$transactions}\" x-target.push=\"possession-section\"", escape: false);
+        $current = preg_quote($overview, '/');
+
+        $this->assertMatchesRegularExpression("/href=\"{$current}\" x-target\\.push=\"possession-section\"\\s+aria-current=\"page\" x-autofocus/", $response->getContent());
+        $this->assertSame(1, substr_count($response->getContent(), 'x-autofocus'));
+        $this->assertSame(9, substr_count($response->getContent(), 'x-target.push="possession-section"'));
+    }
+
+    #[Test]
     public function it_offers_to_add_photos_to_a_possession(): void
     {
         [$user, $vault] = $this->scranton();

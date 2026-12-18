@@ -97,7 +97,7 @@
       $parts = $viewModel->parts();
     @endphp
 
-    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <div id="possessions-browser" x-merge="replace" class="dim-when-busy grid grid-cols-1 items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
       <nav aria-label="{{ __('Locations') }}" class="flex flex-col gap-px rounded-lg border border-hairline bg-canvas p-2 shadow-panel">
         <div class="flex items-center px-2 pt-1.5 pb-2">
           <x-caption>{{ __('Locations') }}</x-caption>
@@ -106,8 +106,8 @@
 
         @foreach ($viewModel->tree()->nodes() as $node)
           <a
-            href="{{ $node['url'] }}"
-            @if ($node['isCurrent']) aria-current="page" @endif
+            href="{{ $node['url'] }}" x-target.push="possessions-browser"
+            @if ($node['isCurrent']) aria-current="page" x-autofocus @endif
             style="padding-inline-start: {{ 8 + $node['depth'] * 16 }}px"
             class="focus-ring flex min-h-8 items-center gap-2 rounded-md py-1.5 pe-2 text-nav transition duration-(--duration-fast) ease-out {{ $node['isCurrent'] ? 'bg-card font-medium text-ink shadow-nav-active' : 'text-body hover:bg-hover hover:text-ink' }}"
           >
