@@ -39,10 +39,8 @@ class SetupApplicationCommand extends Command
             return self::FAILURE;
         }
 
-        if ($this->runs('deploy')) {
-            if (! $this->waitForDatabase()) {
-                return self::FAILURE;
-            }
+        if (! $this->waitForDatabase()) {
+            return self::FAILURE;
         }
 
         if ($this->runs('build')) {
