@@ -52,7 +52,9 @@ const mcpDocs = ({ instance, server, tabs, sections, endpoint = '/mcp' }) => ({
             this.copied = ok ? key : null;
             this.failed = ok ? null : key;
             setTimeout(() => {
-                this.copied = null;
+                if (this.copied === key) {
+                    this.copied = null;
+                }
             }, 1600);
         });
     },
