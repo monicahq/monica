@@ -67,7 +67,7 @@ const calendarDate = (config) => ({
             return;
         }
 
-        this.choose('gregorian');
+        void this.choose('gregorian');
     },
 
     typeYear() {
