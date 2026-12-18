@@ -359,7 +359,7 @@ an amendment.
   use case of its own rather than a shrunken desktop screen.
 - The suite MUST pass on SQLite, MySQL and PostgreSQL. Database-specific SQL is therefore not
   allowed unless it is guarded per driver.
-- Static analysis runs through Larastan at PHPStan level 5 over `app/`, `routes/` and `database/`.
+- Static analysis runs through Pun (`pun analyse`, PHPStan level 6 with Larastan's rules) over `app/`, `routes/` and `database/`.
   Findings are fixed, not ignored, unless the ignore is justified in the pull request.
 
 ## Development Workflow and Quality Gates
@@ -375,8 +375,8 @@ an amendment.
 - Claude Code MUST NOT be mentioned in pull request descriptions, pull request comments or issue
   comments.
 - Before a change is considered done: tests exist and pass, `php artisan monica:localize` has been
-  run and the reported strings translated in every locale, Pint formatting is clean, and PHPStan
-  reports nothing new.
+  run and the reported strings translated in every locale, `pun check` is clean, and
+  `pun analyse` reports nothing new.
 - Also before a change is considered done, for any screen it touches: the screen is operable with
   the keyboard alone and with a screen reader, no information is carried by colour alone, focus is
   visible, it stays readable zoomed to 200%, and it works on desktop, tablet and phone. A reviewer
@@ -384,7 +384,7 @@ an amendment.
 - A change that adds a capability states where its API coverage is, and the `Api` namespace exists,
   so the answer is the endpoint and its test. A capability that ships without one says why, and its
   logic still sits in an action so that adding the endpoint later is transport and nothing more.
-- CI is the gate: `semantic.yml` checks the pull request title, `static.yml` runs Pint and PHPStan,
+- CI is the gate: `semantic.yml` checks the pull request title, `static.yml` runs Pun,
   and `tests.yml` runs the suite across the three database connections. A red pipeline blocks
   merge.
 - When an implementation is unclear, ask for clarification before writing code rather than guessing

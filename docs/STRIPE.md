@@ -229,7 +229,7 @@ that knows the money changed hands.
 ## Checking it works
 
 ```bash
-php artisan monica:localize --check && vendor/bin/pint --dirty --format agent && vendor/bin/phpstan analyse
+php artisan monica:localize --check && vendor/bin/pun check --fix --dirty && vendor/bin/pun analyse
 php artisan test --compact --filter='Purchase|Subscription|Access|Payment|Catalogue|Billing|Offer|Paywall|Checkout|Invoice|StripeWebhook|PortalSession'
 ```
 

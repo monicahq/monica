@@ -38,7 +38,7 @@ None by default: a name and a signature say what the code does. A comment only e
 {{-- @var \App\ViewModels\Vaults\VaultsViewModel $viewModel --}}
 ```
 
-Pint writes it into PHP files after `declare(strict_types=1);`. Views published from Laravel under `resources/views/vendor` add Taylor Otwell as holder and declare `MIT AND AGPL-3.0-or-later`. Markdown carries it as an `<!-- -->` block on its first lines or after its front matter. Declared in `REUSE.toml` instead, carrying no notice: files that cannot hold a comment or that a tool rewrites, `.claude/`, `.github/`, `.specify/`, `spec/`, `specs/`, root files, `changelog/` and `docs/portal/`. `reuse lint` fails on a file without one.
+Pun writes it into PHP files after `declare(strict_types=1);`. Views published from Laravel under `resources/views/vendor` add Taylor Otwell as holder and declare `MIT AND AGPL-3.0-or-later`. Markdown carries it as an `<!-- -->` block on its first lines or after its front matter. Declared in `REUSE.toml` instead, carrying no notice: files that cannot hold a comment or that a tool rewrites, `.claude/`, `.github/`, `.specify/`, `spec/`, `specs/`, root files, `changelog/` and `docs/portal/`. `reuse lint` fails on a file without one.
 
 Tests get no comment besides the notice.
 

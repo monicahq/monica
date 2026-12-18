@@ -1,0 +1,58 @@
+# Pun's analyse baseline: errors `pun analyse` doesn't report. Regenerate it with
+# `pun analyse --generate-baseline`.
+
+variant = "loose"
+
+[[issues]]
+file = "app/Actions/MergeContacts.php"
+code = "analyse/types/return"
+message = 'Method App\Actions\MergeContacts::fieldsTheSurvivorCarries() should return list<int> but returns array<Illuminate\Database\Eloquent\Model>.'
+count = 1
+
+[[issues]]
+file = "app/Actions/PreviewContactMerge.php"
+code = "analyse/types/return"
+message = 'Method App\Actions\PreviewContactMerge::fieldsTheSurvivorCarries() should return list<int> but returns array<Illuminate\Database\Eloquent\Model>.'
+count = 1
+
+[[issues]]
+file = "app/Actions/SearchRecords.php"
+code = "analyse/undefined/method"
+message = 'Call to an undefined method Illuminate\Database\Eloquent\Model::makeSearchableUsing().'
+count = 1
+
+[[issues]]
+file = "app/Actions/WriteAccountImportItem.php"
+code = "analyse/types/too-wide-arrow-function-return"
+message = 'Property App\Actions\WriteAccountImportItem::$lastRow (App\Models\FieldValueRow|null) is never assigned App\Models\FieldValueRow so it can be removed from the property type.'
+count = 1
+
+[[issues]]
+file = "app/Helpers/FilterCatalogue.php"
+code = "analyse/types/return"
+message = 'Method App\Helpers\FilterCatalogue::discoverFields() should return Illuminate\Support\Collection<int, array{identity: array{section: string, parent: string|null, key: string, type: string}, label: string, section: string, parent_label: string|null, templates: array<int, string>, historical_only: bool, repeatable: bool, value_list: int|null, ...}> but returns Illuminate\Support\Collection<int, array{identity: array{section: string, parent: string|null, key: string, type: string}, label: string, section: string, parent_label: string|null, templates: array<int, non-falsy-string>, historical_only: bool, repeatable: bool, value_list: int|null, ...}>.'
+count = 1
+
+[[issues]]
+file = "app/Http/Middleware/AuthenticateWithApiKeyOnBasicAuth.php"
+code = "analyse/dead-code/number-comparison-always-constant"
+message = "Result of && is always false."
+count = 1
+
+[[issues]]
+file = "app/Http/Middleware/EnsureApiTokenIsAccepted.php"
+code = "analyse/dead-code/number-comparison-always-constant"
+message = "Result of && is always false."
+count = 1
+
+[[issues]]
+file = "app/Http/Middleware/RecordApiCall.php"
+code = "analyse/dead-code/number-comparison-always-constant"
+message = "Result of && is always false."
+count = 1
+
+[[issues]]
+file = "app/Http/Resources/OAuthConnectionResource.php"
+code = "analyse/dead-code/number-comparison-always-constant"
+message = "Result of && is always false."
+count = 1

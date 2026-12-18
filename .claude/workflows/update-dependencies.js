@@ -27,8 +27,8 @@ const RULES = `Rules for every step of the update-dependencies workflow:
 
 const CHECKS = `How the checks run in this repository, from the worktree:
 - PHP tests: 'php artisan view:clear --quiet', then 'php artisan test --parallel --compact' with a Bash timeout of 600000 ms (the suite takes about two minutes). Failures en masse reading "touch(): Utime failed" come from compiled views owned by www-data: clear them and run again. In an agent session laravel/pao replaces Paratest's runner; when the suite crashes before any test runs, run it again with PAO_DISABLE=1 (the path people and CI take) and report both results, since a crash only agents see is still a regression.
-- PHPStan: 'vendor/bin/phpstan analyse --no-progress'.
-- Pint: 'vendor/bin/pint --dirty --format agent' leaves nothing to fix.
+- PHPStan (through Pun): 'vendor/bin/pun analyse'.
+- Pun: 'vendor/bin/pun check --fix --dirty' leaves nothing to fix.
 - Translations: 'php artisan monica:localize --check'.
 - Assets: 'bun run build'.
 - Composer: 'composer validate --no-check-publish' and 'composer audit --locked --abandoned=report --no-interaction' (two abandoned dragon-code packages make a plain 'composer audit' fail on main already).
@@ -198,10 +198,10 @@ const ECOSYSTEMS = [
     title: 'Composer packages',
     brief: `Files: composer.json, composer.lock. Read 'composer outdated --direct --format=json --no-interaction'. Resolve on copies of composer.json and composer.lock in your scratch directory ('composer update --no-install --no-scripts --no-plugins') to see the whole change before applying it.
 'composer update' runs post-update-cmd, which publishes the framework assets.
-When laravel/pint moves, the routine item runs 'vendor/bin/pint --format agent' on the whole tree and its changes ride in the same commit.
+When shipfastlabs/pun moves, the routine item runs 'vendor/bin/pun check --fix' on the whole tree and its changes ride in the same commit.
 A package constrained to an exact version (no caret) is held on purpose, and composer.json cannot say why: read the commit that set it ('git log -S <package> -- composer.json') and keep it held while the reason it gives still stands.
 Hosts: repo.packagist.org, packagist.org, github.com, api.github.com, codeload.github.com.`,
-    checks: 'the PHP tests, PHPStan, Pint, the translations check, composer validate and audit',
+    checks: 'the PHP tests, Pun, the translations check, composer validate and audit',
     commit: "routine: 'chore(deps): update composer packages'; a major: 'chore(deps): upgrade <package> to <major>'",
   },
   {

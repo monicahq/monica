@@ -1,6 +1,6 @@
 ---
 name: definition-of-done
-description: The checklist a change passes before every commit and pull request (tests, translations, PHPStan, Pint, licences, changelog, API, MCP, docs). Use also when asked whether a change is finished.
+description: The checklist a change passes before every commit and pull request (tests, translations, Pun, licences, changelog, API, MCP, docs). Use also when asked whether a change is finished.
 ---
 
 # Definition of done
@@ -40,22 +40,15 @@ php artisan monica:localize --check
 
 Missing strings: follow the `translations` skill.
 
-## 5. PHPStan
+## 5. Pun (format, lint, analysis) and licences
 
 ```bash
-vendor/bin/phpstan analyse --no-progress
-```
-
-Nothing reported. Fix the code, never the baseline unless the user asks.
-
-## 6. Pint and licences
-
-```bash
-vendor/bin/pint --dirty --format agent
+vendor/bin/pun check --fix --dirty
+vendor/bin/pun analyse
 uvx reuse lint
 ```
 
-If Pint changed a file, rerun step 2 for it. A file `reuse` names gets the notice from [code-style.md](../../rules/code-style.md), or its path in `REUSE.toml` when it cannot hold a comment. In the sandbox, point `UV_CACHE_DIR`, `UV_TOOL_DIR` and `UV_PYTHON_INSTALL_DIR` into `$TMPDIR`, and ignore read errors on the sandbox placeholder files at the root.
+Nothing reported. Fix the code, never `pun-baseline.toml` unless the user asks. If Pun changed a file, rerun step 2 for it. A file `reuse` names gets the notice from [code-style.md](../../rules/code-style.md), or its path in `REUSE.toml` when it cannot hold a comment. In the sandbox, point `UV_CACHE_DIR`, `UV_TOOL_DIR` and `UV_PYTHON_INSTALL_DIR` into `$TMPDIR`, and ignore read errors on the sandbox placeholder files at the root.
 
 ## 7. Changelog
 

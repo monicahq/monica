@@ -61,7 +61,7 @@ database operation.
 
 ```sh
 DB_TEST_DRIVER=sqlite DB_TEST_DATABASE=:memory: php artisan test --compact tests/Feature/Mcp
-vendor/bin/pint --test app/Mcp/Tools tests/Feature/Mcp/McpCatalogueTest.php
+vendor/bin/pun format --test app/Mcp/Tools tests/Feature/Mcp/McpCatalogueTest.php
 ```
 
 After deployment, reconnect or rescan the server in the OpenAI submission

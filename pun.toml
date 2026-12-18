@@ -1,0 +1,82 @@
+# Written by `pun migrate` from pint.json and phpstan.neon.
+[files]
+exclude = ["lang"]
+
+[extensions]
+laravel = "on"
+phpunit = "on"
+carbon = "on"
+mockery = "on"
+
+[format]
+preset = "laravel"
+
+[format.rules]
+"types/nullable-syntax" = "question-mark"
+# REUSE-IgnoreStart
+"comments/header" = { header = """
+SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+SPDX-License-Identifier: AGPL-3.0-or-later""", comment-type = "comment", location = "after-declare-strict", separate = "both" }
+# REUSE-IgnoreEnd
+"classes/single-trait-per-statement" = true
+
+[lint.rules]
+"refactor/rename-phpdoc-tag" = "error"
+"functions/no-unused-closure-use" = "error"
+"style/no-alias-function" = "error"
+"statements/no-empty" = "error"
+"phpdoc/no-superfluous-tags" = { allow-mixed = true, allow-unused-params = true }
+"functions/no-unreachable-default-argument-value" = "error"
+"imports/no-unused" = "error"
+"control-flow/no-useless-return" = "error"
+"style/require-ordered-traits" = "error"
+"phpunit/require-method-casing" = { case = "snake-case" }
+"phpunit/require-protected-setup" = "error"
+"phpdoc/no-access" = "error"
+"phpdoc/no-package" = "error"
+"phpdoc/no-useless-inheritdoc" = "error"
+"classes/prefer-self-in-final" = "error"
+"statements/require-strict-types" = "error"
+"complexity/no-redundant-nullsafe" = "off"
+"dead-code/no-duplicate-array-key" = "off"
+"dead-code/no-unreachable-code" = "off"
+"dead-code/no-unused-constructor-param" = "off"
+"dead-code/no-unused-expression" = "off"
+"dead-code/no-unused-private-constant" = "off"
+"dead-code/no-unused-private-method" = "off"
+"laravel/no-useless-value-call" = "off"
+"laravel/no-useless-with-call" = "off"
+
+[[lint.overrides]]
+files = ["app", "routes", "database"]
+rules = { "complexity/no-redundant-nullsafe" = "error", "dead-code/no-duplicate-array-key" = "error", "dead-code/no-unreachable-code" = "error", "dead-code/no-unused-constructor-param" = "error", "dead-code/no-unused-expression" = "error", "dead-code/no-unused-private-constant" = "error", "dead-code/no-unused-private-method" = "error", "laravel/no-useless-value-call" = "error", "laravel/no-useless-with-call" = "error" }
+
+[analyse]
+preset = "phpstan/level_6"
+baseline = "pun-baseline.toml"
+paths = ["app", "routes", "database"]
+
+[analyse.rules]
+"control-flow/unhandled-match" = { treat-php-doc-types-as-certain = false }
+"dead-code/boolean-and-always-constant" = { treat-php-doc-types-as-certain = false }
+"dead-code/boolean-not-always-constant" = { treat-php-doc-types-as-certain = false }
+"dead-code/boolean-or-always-constant" = { treat-php-doc-types-as-certain = false }
+"dead-code/do-while-always-constant" = { treat-php-doc-types-as-certain = false }
+"dead-code/elseif-always-constant" = { treat-php-doc-types-as-certain = false }
+"dead-code/if-always-constant" = { treat-php-doc-types-as-certain = false }
+"dead-code/impossible-instanceof" = { treat-php-doc-types-as-certain = false }
+"dead-code/impossible-method-type-check" = { treat-php-doc-types-as-certain = false }
+"dead-code/impossible-static-type-check" = { treat-php-doc-types-as-certain = false }
+"dead-code/impossible-type-check" = { treat-php-doc-types-as-certain = false }
+"dead-code/loose-comparison-always-constant" = { treat-php-doc-types-as-certain = false }
+"dead-code/number-comparison-always-constant" = { treat-php-doc-types-as-certain = false }
+"dead-code/redundant-null-coalesce" = { treat-php-doc-types-as-certain = false }
+"dead-code/strict-comparison-always-constant" = { treat-php-doc-types-as-certain = false }
+"dead-code/ternary-always-constant" = { treat-php-doc-types-as-certain = false }
+"dead-code/while-always-false" = { treat-php-doc-types-as-certain = false }
+"dead-code/while-always-true" = { treat-php-doc-types-as-certain = false }
+"dead-code/xor-always-constant" = { treat-php-doc-types-as-certain = false }
+"statements/invalid-empty" = { treat-php-doc-types-as-certain = false }
+"statements/invalid-isset" = { treat-php-doc-types-as-certain = false }
+"types/redundant-array-values" = { treat-php-doc-types-as-certain = false }
+"types/useless-array-filter" = { treat-php-doc-types-as-certain = false }
