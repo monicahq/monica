@@ -320,3 +320,4 @@ A chronological list of every feature and improvement shipped during development
 * MCP: Added tools listing calendars, the months of a year and the days a date comes round.
 * Settings/export: Added the calendar of a recurring date to account exports and imports.
 * Vaults/possessions: Added the main photo of a possession beside its name in the list of possessions.
+* Self hosting: The setup command waits up to a minute for the database and creates a missing SQLite file.

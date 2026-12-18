@@ -11,6 +11,8 @@ namespace Tests\Unit\Console\Commands;
 
 use App\Models\Contact;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Sleep;
 use Laravel\Passport\Passport;
 use Laravel\Scout\EngineManager;
 use Laravel\Scout\Engines\MeilisearchEngine;
@@ -130,6 +132,91 @@ class SetupApplicationCommandTest extends TestCase
     }
 
     #[Test]
+    public function it_stops_when_the_database_never_answers(): void
+    {
+        Sleep::fake();
+        $testingConnection = config('database.default');
+        config()->set('database.connections.unreachable', $this->unreachableConnection());
+        config()->set('database.default', 'unreachable');
+
+        $this->artisan('monica:setup', ['--force' => true, '--deploy' => true])
+            ->expectsOutputToContain('Waiting for the database to answer')
+            ->expectsOutputToContain('The database did not answer after 30 attempts')
+            ->expectsOutputToContain('Connection refused')
+            ->doesntExpectOutputToContain('Bringing the database up to date')
+            ->assertFailed();
+
+        config()->set('database.default', $testingConnection);
+
+        Sleep::assertSleptTimes(29);
+    }
+
+    #[Test]
+    public function it_prepares_the_database_once_it_answers(): void
+    {
+        Sleep::fake();
+        $testingConnection = config('database.default');
+        config()->set('database.connections.unreachable', $this->unreachableConnection());
+        config()->set('database.default', 'unreachable');
+        Sleep::whenFakingSleep(fn () => config()->set('database.default', $testingConnection));
+
+        $this->artisan('monica:setup', ['--force' => true, '--deploy' => true])
+            ->expectsOutputToContain('Waiting for the database to answer')
+            ->expectsOutputToContain('Bringing the database up to date')
+            ->assertSuccessful();
+
+        Sleep::assertSleptTimes(1);
+    }
+
+    #[Test]
+    public function it_creates_a_missing_sqlite_database(): void
+    {
+        $testingConnection = config('database.default');
+        $path = sys_get_temp_dir().'/'.uniqid('monica-').'.sqlite';
+        config()->set('database.connections.created', [
+            'driver' => 'sqlite',
+            'database' => $path,
+            'prefix' => '',
+            'foreign_key_constraints' => true,
+        ]);
+        config()->set('database.default', 'created');
+        config()->set('telescope.storage.database.connection', 'created');
+
+        try {
+            $this->artisan('monica:setup', ['--force' => true, '--deploy' => true])
+                ->expectsOutputToContain('Creating the SQLite database at')
+                ->expectsOutputToContain('Bringing the database up to date')
+                ->assertSuccessful();
+
+            $this->assertFileExists($path);
+        } finally {
+            config()->set('database.default', $testingConnection);
+            DB::purge('created');
+
+            if (file_exists($path)) {
+                unlink($path);
+            }
+        }
+    }
+
+    #[Test]
+    public function it_does_not_wait_for_the_database_when_asked_for_the_build(): void
+    {
+        Sleep::fake();
+        $testingConnection = config('database.default');
+        config()->set('database.connections.unreachable', $this->unreachableConnection());
+        config()->set('database.default', 'unreachable');
+
+        $this->artisan('monica:setup', ['--force' => true, '--build' => true])
+            ->doesntExpectOutputToContain('Waiting for the database to answer')
+            ->assertSuccessful();
+
+        config()->set('database.default', $testingConnection);
+
+        Sleep::assertNeverSlept();
+    }
+
+    #[Test]
     #[RunInSeparateProcess]
     public function it_refuses_to_run_in_production_without_being_forced(): void
     {
@@ -139,5 +226,20 @@ class SetupApplicationCommandTest extends TestCase
             ->expectsConfirmation('Are you sure you want to run this command?', 'no')
             ->doesntExpectOutputToContain('Bringing the database up to date')
             ->assertFailed();
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function unreachableConnection(): array
+    {
+        return [
+            'driver' => 'mysql',
+            'host' => '127.0.0.1',
+            'port' => 1,
+            'database' => 'monica',
+            'username' => 'monica',
+            'password' => '',
+        ];
     }
 }

@@ -13,10 +13,14 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Console\ConfirmableTrait;
+use Illuminate\Database\SQLiteDatabaseDoesNotExistException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Sleep;
 use Laravel\Passport\Passport;
 use Laravel\Scout\Contracts\UpdatesIndexSettings;
 use Laravel\Scout\EngineManager;
+use PDOException;
 
 #[Signature(<<<'EOF'
 monica:setup
@@ -33,6 +37,12 @@ class SetupApplicationCommand extends Command
     {
         if (! $this->confirmToProceed()) {
             return self::FAILURE;
+        }
+
+        if ($this->runs('deploy')) {
+            if (! $this->waitForDatabase()) {
+                return self::FAILURE;
+            }
         }
 
         if ($this->runs('build')) {
@@ -58,6 +68,39 @@ class SetupApplicationCommand extends Command
         }
 
         return $this->option($phase) === true;
+    }
+
+    /**
+     * A container often starts alongside its database, so the database may not answer yet. A SQLite
+     * file nobody created would never appear, so it is created rather than waited for.
+     */
+    private function waitForDatabase(): bool
+    {
+        for ($attempt = 1; ; $attempt++) {
+            try {
+                DB::connection()->getPdo();
+
+                return true;
+            } catch (SQLiteDatabaseDoesNotExistException $exception) {
+                $this->components->info("Creating the SQLite database at {$exception->path}");
+
+                touch($exception->path);
+
+                continue;
+            } catch (PDOException $exception) {
+                if ($attempt >= 30) {
+                    $this->components->error("The database did not answer after {$attempt} attempts: {$exception->getMessage()}");
+
+                    return false;
+                }
+            }
+
+            if ($attempt === 1) {
+                $this->components->info('Waiting for the database to answer');
+            }
+
+            Sleep::for(2)->seconds();
+        }
     }
 
     private function linkStorage(): void
