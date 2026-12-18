@@ -49,7 +49,7 @@
   @endif
 
   @if ($viewModel->lifeEventForm()->isRendered() && ! ($viewModel->lifeEventForm()->isEditing() && $viewModel->timeline()->lists((int) $viewModel->lifeEventForm()->editingId())))
-    @include('app.vaults.contacts._life-event-panel', ['form' => $viewModel->lifeEventForm()])
+    @include('app.vaults.contacts._life-event-panel', ['form' => $viewModel->lifeEventForm(), 'exitUrl' => null])
   @endif
 
   @include('app.vaults.contacts._timeline', ['timeline' => $viewModel->timeline(), 'form' => $viewModel->lifeEventForm()])

@@ -54,7 +54,7 @@
               </div>
             @elseif ($entry['isEditing'])
               <div class="min-w-0">
-                @include('app.vaults.contacts._life-event-panel', ['form' => $form])
+                @include('app.vaults.contacts._life-event-panel', ['form' => $form, 'exitUrl' => null])
               </div>
             @else
               <div @if ($entry['isJustAdded'] || $entry['isEdited']) tabindex="-1" x-autofocus @endif class="group -ms-2.5 flex min-w-0 flex-col rounded-lg border px-2.5 pt-1.5 pb-2 transition-colors motion-reduce:transition-none border-transparent focus-within:border-hairline focus-within:bg-card hover:border-hairline hover:bg-card">

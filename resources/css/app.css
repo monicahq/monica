@@ -410,6 +410,17 @@
     [x-cloak] {
         display: none !important;
     }
+
+    /* On a phone, toasts and focused controls stay clear of a link floating at the bottom of the screen. */
+    @media (width < 40rem) {
+        body:has([data-floating-action]) [data-toaster] {
+            padding-bottom: 5rem;
+        }
+
+        body:has([data-floating-action]) main {
+            scroll-padding-bottom: 5rem;
+        }
+    }
 }
 
 /*
