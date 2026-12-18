@@ -16,6 +16,7 @@ use App\Enums\SsoProviderEnum;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Validation\ValidationException;
@@ -122,6 +123,7 @@ class SsoController extends Controller
                 provider: $provider,
                 providerUser: $providerUser,
                 ip: $request->ip(),
+                locale: App::currentLocale(),
             )->execute();
         } catch (ValidationException $exception) {
             return $this->refuse(false, $exception->getMessage());
