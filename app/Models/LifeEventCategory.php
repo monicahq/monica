@@ -24,8 +24,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class LifeEventCategory
- *
  * A group for life event natures: Relationships and family, Work and education,
  * Health and wellbeing, Home and daily life, Leisure and culture, Travel and
  * experiences, Personal, Other. Every account starts with those eight and may

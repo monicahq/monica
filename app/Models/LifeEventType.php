@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class LifeEventType
- *
  * The nature of a life event: lunch, phone call, concert, medical appointment.
  *
  * The life event itself is a fixed product object. Its type is the configurable

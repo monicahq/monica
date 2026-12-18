@@ -30,8 +30,6 @@ use Laravel\Pennant\Concerns\HasFeatures;
 use Override;
 
 /**
- * Class Account
- *
  * The root of everything. Every row of user data hangs off an account, directly
  * or through a vault. An account holds exactly one person, and is what storage
  * is counted against and what a purchase is attached to.

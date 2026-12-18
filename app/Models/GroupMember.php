@@ -24,8 +24,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class GroupMember
- *
  * One period during which a contact belonged to a group, with what they were there as. A membership
  * with no leave date is current. Leaving ends the membership rather than deleting it, and coming back
  * starts a new one, so the history of a group is the list of its memberships.

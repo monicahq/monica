@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class SupportIssueLink
- *
  * One GitHub issue or pull request a support request waits on, linked by an administrator so they
  * know whom to write back to when it ships. Monica keeps the reference only and never asks GitHub
  * anything about it.

@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class ContactMerge
- *
  * The record of two contacts being made one, kept so the merge can be explained and undone. The
  * absorbed contact is soft deleted rather than destroyed, so every identifier that pointed at it
  * keeps resolving and its address lands on the survivor.

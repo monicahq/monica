@@ -26,8 +26,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class Field
- *
  * The smallest unit of the personalisation engine: "Street", "City", "Shoe
  * size", "Diet". A field belongs to a section version, has a type, and carries
  * its own constraints.

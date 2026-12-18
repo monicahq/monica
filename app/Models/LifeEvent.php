@@ -36,8 +36,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class LifeEvent
- *
  * Something that happened, on a date, possibly with people. It is the unit both halves of the
  * product share: noting a lunch with Pam on Tuesday fills the Tuesday journal and Pam's history at
  * once.

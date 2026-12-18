@@ -25,8 +25,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class Relationship
- *
  * A link the user entered between two people. One row holds both sides and is read from either
  * contact's point of view, so the application never writes a mirror row.
  *

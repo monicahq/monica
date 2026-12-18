@@ -24,8 +24,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class MarketplaceListing
- *
  * Something published to the catalogue: a template or a section. It is the
  * public face of a structure somebody built.
  *

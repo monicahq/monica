@@ -27,8 +27,6 @@ use Illuminate\Support\Collection;
 use Override;
 
 /**
- * Class EntityType
- *
  * A kind of object the user invented: Animal, Company, Recipe, Wine bottle.
  * It is what somebody reaches for when nothing the product ships with fits.
  *

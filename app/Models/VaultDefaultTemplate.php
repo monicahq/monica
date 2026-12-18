@@ -19,8 +19,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class VaultDefaultTemplate
- *
  * Which structure a new record gets, in this vault, for this kind of record.
  *
  * One entity type may have several templates, and the one applied by default

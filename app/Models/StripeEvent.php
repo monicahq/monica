@@ -18,8 +18,6 @@ use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class StripeEvent
- *
  * One event Stripe sent to the webhook and the application acted on. Stripe
  * may deliver the same event more than once, and the row is what makes the
  * second delivery change nothing.

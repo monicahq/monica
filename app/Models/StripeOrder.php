@@ -19,8 +19,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class StripeOrder
- *
  * One thing the account ordered outright at Stripe, written when the checkout
  * session opens and settled once Stripe says the session is paid. A settled
  * order is one of the three things that hold full access, beside a valid

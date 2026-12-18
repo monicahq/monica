@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class PossessionFieldGroup
- *
  * A named set of fields within a possession type, such as "Purchase" or
  * "Technical details", which keeps a type with many fields readable. Groups
  * are ordered among themselves, and each orders its own fields.

@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class MarketplaceInstallation
- *
  * The link between something somebody installed and where it came from.
  *
  * Installing is copying. The installer gets their own private copy, which they

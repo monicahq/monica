@@ -19,8 +19,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class SupportStatusChange
- *
  * One move of a support request from one status to another, with who moved it and when. Together
  * they are the status history the administrators read beside the thread.
  *

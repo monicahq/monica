@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class RelationshipCategory
- *
  * A display group for relationship types: Family, Romantic, Friendship,
  * Professional, Other. Every account starts with those five and may add more.
  *

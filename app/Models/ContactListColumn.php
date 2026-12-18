@@ -19,8 +19,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class ContactListColumn
- *
  * One column of the table of people in a vault, after the name, which is
  * always there and always first.
  *

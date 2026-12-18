@@ -26,8 +26,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class RelationshipType
- *
  * The nature of a link between two people: Parent / Child, Sibling, Partner,
  * Friend, Colleague. It is what somebody picks when they write down that two
  * people are connected.

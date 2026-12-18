@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class KnowledgeFolder
- *
  * A folder of a vault's Knowledge, grouping notes and lists by theme: Home,
  * Travel, Health. Folders are flat, never nested, and read in the order the
  * person gives them.

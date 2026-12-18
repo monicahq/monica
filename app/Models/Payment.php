@@ -21,8 +21,6 @@ use Laravel\Cashier\Cashier;
 use Override;
 
 /**
- * Class Payment
- *
  * One invoice the account paid at Stripe, whether for the one time purchase or
  * for a renewal. Stripe keeps the invoices and answers them from its API, which
  * no screen can afford to wait on, so what a screen shows is copied here when

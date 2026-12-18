@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class PossessionCondition
- *
  * The state a possession is in: new, used, broken. Conditions belong to the
  * account rather than to a vault, as possession tags do, so every vault uses
  * the same list. Every account starts with six, written in the language of its

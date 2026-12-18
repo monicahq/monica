@@ -18,8 +18,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class SupportReplyDraft
- *
  * The reply administrators are preparing for one support request, before anybody sends it. A
  * request holds one draft at most, shared by every administrator: saving it again replaces the
  * text and records who saved it last.

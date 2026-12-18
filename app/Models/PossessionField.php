@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class PossessionField
- *
  * One detail a possession type asks for: a serial number, a power rating,
  * the end of a warranty. Its kind says what it holds, and a select field
  * carries its choices in order.

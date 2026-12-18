@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class ContactNameRepresentation
- *
  * One way to write or say the current name of a contact: the name in its own script, a
  * transliteration into another, or how it is pronounced. 김민지, Kim Min-ji and 金敏智 are three
  * representations of one name, not three names, and a contact holds as many as somebody records.

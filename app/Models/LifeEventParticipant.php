@@ -18,8 +18,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 /**
- * Class LifeEventParticipant
- *
  * Who was there. A participant is a contact or an entity of the life event's vault, which is why the
  * link is polymorphic: a walk with the dog is as legitimate a life event as a lunch with a friend.
  *

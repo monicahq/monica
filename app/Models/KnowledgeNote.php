@@ -20,8 +20,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class KnowledgeNote
- *
  * Free text somebody wants to remember, written in Markdown, inside one
  * folder of a vault's Knowledge: where the water shutoff is, the plan for a
  * trip. Nothing else attaches to it yet: it links to no contact, no

@@ -30,8 +30,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class Reminder
- *
  * The rule. Section 10.1 takes the word "reminder" apart into four things that
  * behave differently, and this is the second of them: the source is where the
  * need comes from, the rule is the logic, the occurrence is one concrete

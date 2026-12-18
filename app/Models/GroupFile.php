@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * Class GroupFile
- *
  * A file kept with a group: a team photo, a schedule, a registration form. The row is the
  * attachment, and it holds one reference on the file, so the file is only swept up once every
  * group, field and life event pointing at it has let go and its grace period has passed.
