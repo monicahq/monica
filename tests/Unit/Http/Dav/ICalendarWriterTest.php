@@ -31,7 +31,6 @@ class ICalendarWriterTest extends TestCase
     #[Test]
     public function it_can_remove_events_even_when_the_window_extends_past_the_calendar_table(): void
     {
-        CarbonImmutable::setTestNow('2048-01-01');
         [$contact, $value] = $this->recurringDate('1900-01-01', yearIsUnknown: true);
         $value->update([
             'value_date' => null,
@@ -39,6 +38,7 @@ class ICalendarWriterTest extends TestCase
             'calendar_month' => 1,
             'calendar_day' => 15,
         ]);
+        CarbonImmutable::setTestNow('2048-01-01');
 
         $writer = new ICalendarWriter;
         $events = array_keys($writer->datesOf($contact, $value));
