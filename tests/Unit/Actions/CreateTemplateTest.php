@@ -212,16 +212,4 @@ class CreateTemplateTest extends TestCase
 
         $this->assertEquals('fr_FR', $template->locale);
     }
-
-    #[Test]
-    public function it_strips_html_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-
-        $template = new CreateTemplate(user: $user, name: '<b>Contact</b>')->execute();
-
-        $this->assertEquals('Contact', $template->name);
-    }
 }

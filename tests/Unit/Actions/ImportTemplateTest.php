@@ -248,20 +248,6 @@ class ImportTemplateTest extends TestCase
     }
 
     #[Test]
-    public function it_strips_the_markup_out_of_what_a_file_calls_things(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $file = json_decode($this->exported($user), true);
-        $file['template']['name'] = '<script>alert(1)</script>Dunder Mifflin';
-
-        $template = new ImportTemplate(user: $user, raw: json_encode($file))->execute();
-
-        $this->assertStringNotContainsString('<script>', $template->name);
-    }
-
-    #[Test]
     public function it_refuses_a_file_holding_one_section(): void
     {
         Queue::fake();

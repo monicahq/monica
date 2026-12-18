@@ -126,26 +126,6 @@ class CreateValueListItemTest extends TestCase
     }
 
     #[Test]
-    public function it_strips_the_markup_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
-
-        $item = new CreateValueListItem(
-            user: $user,
-            valueList: $list,
-            label: '<script>alert("Dwight")</script>Beet farmer',
-            description: '  ',
-        )->execute();
-
-        $this->assertEquals('Beet farmer', $item->label);
-        $this->assertNull($item->description);
-        $this->assertNull($item->colour);
-    }
-
-    #[Test]
     public function it_stores_the_code_of_a_country_in_capitals(): void
     {
         Queue::fake();

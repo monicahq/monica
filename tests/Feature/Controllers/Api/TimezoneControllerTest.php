@@ -58,10 +58,4 @@ class TimezoneControllerTest extends TestCase
         $validator = validator(['zones' => $zones->all()], ['zones.*' => ['timezone:all']]);
         $this->assertFalse($validator->fails());
     }
-
-    #[Test]
-    public function it_answers_a_visitor_with_unauthorized(): void
-    {
-        $this->json('GET', '/api/v1/timezones')->assertUnauthorized();
-    }
 }

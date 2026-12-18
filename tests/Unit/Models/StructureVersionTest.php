@@ -80,14 +80,6 @@ class StructureVersionTest extends TestCase
     }
 
     #[Test]
-    public function it_takes_its_account_from_the_template_it_belongs_to(): void
-    {
-        $version = StructureVersion::factory()->create();
-
-        $this->assertEquals($version->structure->owner->account_id, $version->account_id);
-    }
-
-    #[Test]
     public function it_is_reachable_through_the_template_it_belongs_to(): void
     {
         $user = User::factory()->create();

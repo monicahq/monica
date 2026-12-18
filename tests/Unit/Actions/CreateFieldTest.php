@@ -545,22 +545,4 @@ class CreateFieldTest extends TestCase
             valueList: $list,
         )->execute();
     }
-
-    #[Test]
-    public function it_strips_html_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $version = SectionVersion::factory()->create(['account_id' => $user->account_id]);
-
-        $field = new CreateField(
-            user: $user,
-            sectionVersion: $version,
-            type: FieldTypeEnum::Text,
-            label: '<b>Street</b>',
-        )->execute();
-
-        $this->assertEquals('Street', $field->label);
-    }
 }

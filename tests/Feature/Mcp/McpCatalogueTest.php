@@ -165,7 +165,6 @@ class McpCatalogueTest extends TestCase
             $tool = app($class);
             $annotations = $tool->annotations();
 
-            // These reads also record a visit or an export in the account, beyond the MCP audit trail.
             $recordsActivity = in_array($tool->name(), ['get-contact', 'get-contact-markdown'], true);
 
             if (preg_match('/^(get|list|search|export)-/', $tool->name()) && ! $recordsActivity && ($annotations['readOnlyHint'] ?? false) !== true) {

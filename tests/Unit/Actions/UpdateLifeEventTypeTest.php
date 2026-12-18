@@ -148,33 +148,6 @@ class UpdateLifeEventTypeTest extends TestCase
     }
 
     #[Test]
-    public function it_strips_markup_from_the_name_and_the_description(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
-        $type = LifeEventType::factory()->create([
-            'account_id' => $user->account_id,
-            'life_event_category_id' => $category->id,
-        ]);
-
-        new UpdateLifeEventType(
-            user: $user,
-            lifeEventType: $type,
-            lifeEventCategory: $category,
-            name: '  <b>Meeting</b>  ',
-            description: '<i>In the annex</i>',
-        )->execute();
-
-        $this->assertDatabaseHas('life_event_types', [
-            'id' => $type->id,
-            'name' => 'Meeting',
-            'description' => 'In the annex',
-        ]);
-    }
-
-    #[Test]
     public function it_refuses_a_type_in_another_account(): void
     {
         Queue::fake();

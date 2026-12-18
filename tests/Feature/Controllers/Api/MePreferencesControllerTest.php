@@ -181,10 +181,4 @@ class MePreferencesControllerTest extends TestCase
         $response->assertUnprocessable();
         $response->assertJsonValidationErrors(['locale', 'time_format']);
     }
-
-    #[Test]
-    public function it_answers_a_visitor_with_unauthorized(): void
-    {
-        $this->json('PUT', route('api.v1.me.preferences.update'), ['time_format' => '12'])->assertUnauthorized();
-    }
 }

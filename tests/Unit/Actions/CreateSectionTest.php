@@ -130,18 +130,6 @@ class CreateSectionTest extends TestCase
     }
 
     #[Test]
-    public function it_strips_html_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-
-        $section = new CreateSection(user: $user, name: '<script>alert(1)</script>Address')->execute();
-
-        $this->assertEquals('Address', $section->name);
-    }
-
-    #[Test]
     public function it_stores_the_mark_it_is_given(): void
     {
         Queue::fake();

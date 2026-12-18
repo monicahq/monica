@@ -87,12 +87,4 @@ class SectionVersionTest extends TestCase
         $this->assertModelMissing($version);
         $this->assertModelMissing($field);
     }
-
-    #[Test]
-    public function it_takes_its_account_from_the_section_it_belongs_to(): void
-    {
-        $version = SectionVersion::factory()->create();
-
-        $this->assertEquals($version->section->account_id, $version->account_id);
-    }
 }

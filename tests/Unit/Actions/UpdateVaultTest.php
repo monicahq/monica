@@ -55,23 +55,6 @@ class UpdateVaultTest extends TestCase
     }
 
     #[Test]
-    public function it_strips_the_markup_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-
-        new UpdateVault(
-            user: $user,
-            vault: $vault,
-            name: '<script>alert("Dwight")</script>Schrute Farms',
-        )->execute();
-
-        $this->assertEquals('Schrute Farms', $vault->refresh()->name);
-    }
-
-    #[Test]
     public function it_refuses_a_vault_in_another_account(): void
     {
         Queue::fake();

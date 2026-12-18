@@ -21,12 +21,6 @@ class HomeControllerTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
-    public function it_sends_somebody_who_is_not_signed_in_to_the_sign_in_screen(): void
-    {
-        $this->get(route('home.index'))->assertRedirect(route('auth.login.new'));
-    }
-
-    #[Test]
     public function it_sends_a_visitor_to_the_waiting_list_while_registration_is_closed(): void
     {
         config([

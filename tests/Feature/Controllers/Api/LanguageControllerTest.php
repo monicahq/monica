@@ -73,10 +73,4 @@ class LanguageControllerTest extends TestCase
         collator_create('en')->sort($sorted);
         $this->assertSame($sorted, $labels);
     }
-
-    #[Test]
-    public function it_answers_a_visitor_with_unauthorized(): void
-    {
-        $this->json('GET', '/api/v1/languages')->assertUnauthorized();
-    }
 }

@@ -102,7 +102,7 @@ class ConfirmChannelProofCodeTest extends TestCase
         try {
             new ConfirmChannelProofCode(user: $user, channel: $channel, code: '123456')->execute();
         } catch (ProofCodeIsNotValid) {
-            // the assertion below is the point
+            //
         }
 
         $this->assertNull($channel->refresh()->proven_at);

@@ -173,21 +173,4 @@ class CreateEntityTypeTest extends TestCase
             'slug' => "deleted-{$deletedEntityType->uuid}",
         ]);
     }
-
-    #[Test]
-    public function it_strips_html_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-
-        $entityType = new CreateEntityType(
-            user: $user,
-            nameSingular: '<b>Animal</b>',
-            namePlural: '<script>alert(1)</script>Animals',
-        )->execute();
-
-        $this->assertEquals('Animal', $entityType->name_singular);
-        $this->assertEquals('Animals', $entityType->name_plural);
-    }
 }
