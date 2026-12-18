@@ -4,7 +4,7 @@ title: Aggiungi qualcosa che possiedi
 description: Registra in una cassaforte qualcosa che possiedi, con il suo tipo, il luogo in cui è conservato, il suo valore e le sue parole chiave.
 slug: aggiungi-qualcosa-che-possiedi
 section: modelli-e-personalizzazione
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Aggiungi qualcosa che possiedi
@@ -15,7 +15,7 @@ Apri una cassaforte e scegli **Tutti i beni** nella barra laterale. Finché la c
 
 ## Trova ciò che possiedi
 
-Quando la cassaforte contiene qualcosa, **Tutti i beni** si apre su **Tutti i luoghi**: quanti beni contiene la cassaforte, in quanti luoghi, e quanto sono dichiarati valere. I beni messi in evidenza vengono per primi sotto **In evidenza qui**, e tutto il resto segue in ordine di nome, con il suo tipo, il luogo in cui è conservato e il suo valore. Un bene che hai prestato porta il badge **Prestato**.
+Quando la cassaforte contiene qualcosa, **Tutti i beni** si apre su **Tutti i luoghi**: quanti beni contiene la cassaforte, in quanti luoghi, e quanto sono dichiarati valere. I beni messi in evidenza vengono per primi sotto **In evidenza qui**, e tutto il resto segue in ordine di nome, con il suo tipo, il luogo in cui è conservato e il suo valore. Un bene che hai prestato porta il badge **Prestato**. Un bene con delle foto mostra la sua foto principale prima del nome, così lo riconosci a colpo d’occhio; gli altri mostrano l’icona del loro tipo.
 
 La colonna a sinistra elenca i tuoi luoghi, ciascuno annidato sotto il posto in cui si trova, con quanti beni di questa cassaforte sono conservati lì o al suo interno. Scegline uno per vedere solo ciò che contiene. Il pannello in alto ne indica l’indirizzo, o quello che prende dal posto che lo circonda, e una barra che ripartisce i suoi beni tra i luoghi al suo interno. I beni conservati nel luogo stesso sono contati come **Nessun punto preciso**. Ogni luogo ha un proprio indirizzo nel browser, così puoi salvarlo tra i preferiti o tornarci.
 

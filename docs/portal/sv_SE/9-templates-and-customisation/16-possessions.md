@@ -4,7 +4,7 @@ title: Lägg till något du äger
 description: Registrera något du äger i ett valv, med dess typ, var den förvaras, vad den är värd och dess taggar.
 slug: lagg-till-nagot-du-ager
 section: mallar-och-anpassning
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Lägg till något du äger
@@ -15,7 +15,7 @@ En ägodel är något du äger, registrerat i ett valv: en bil, en klocka, den f
 
 ## Hitta det du äger
 
-När valvet innehåller något öppnas **Alla ägodelar** på **Alla platser**: hur många ägodelar valvet innehåller, på hur många platser, och vad de uppges vara värda. De ägodelar du har framhävt kommer först under **Framhävda här**, och allt annat följer i namnordning, med typ, var den förvaras och dess värde. En ägodel som du har lånat ut har märket **Utlånad**.
+När valvet innehåller något öppnas **Alla ägodelar** på **Alla platser**: hur många ägodelar valvet innehåller, på hur många platser, och vad de uppges vara värda. De ägodelar du har framhävt kommer först under **Framhävda här**, och allt annat följer i namnordning, med typ, var den förvaras och dess värde. En ägodel som du har lånat ut har märket **Utlånad**. En ägodel med foton visar sitt huvudfoto före namnet, så att du känner igen den med en blick; de andra visar ikonen för sin typ.
 
 Kolumnen till vänster listar dina platser, var och en under den plats den ligger inuti, med hur många av det här valvets ägodelar som förvaras där eller någonstans inuti. Välj en för att bara se vad den innehåller. Panelen överst visar dess adress, eller den adress den får från platsen runt omkring, och en stapel som delar upp dess ägodelar mellan platserna inuti. Ägodelar som förvaras på själva platsen räknas som **Ingen bestämd plats**. Varje plats har sin egen adress i webbläsaren, så att du kan bokmärka den eller gå tillbaka till den.
 

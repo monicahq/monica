@@ -14,6 +14,7 @@ use App\Enums\VaultColourEnum;
 use App\Helpers\LocaleCollation;
 use App\Helpers\LocationTree;
 use App\Helpers\PossessionValueFormatter;
+use App\Models\File;
 use App\Models\Location;
 use App\Models\Possession;
 use App\Models\PossessionField;
@@ -22,6 +23,7 @@ use App\Models\PossessionType;
 use App\Models\Section;
 use App\Models\User;
 use App\Models\Vault;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Collection;
 
 /**
@@ -214,7 +216,7 @@ class PossessionsViewModel
             ->implode(__(', '));
     }
 
-    /** @return list<array{name: string, url: string, type: string, icon: string, tint: string, place: string, value: string, description: ?string, isLent: bool}> */
+    /** @return list<array{name: string, url: string, type: string, icon: string, tint: string, place: string, value: string, description: ?string, isLent: bool, photoUrl: ?string}> */
     public function featured(): array
     {
         return once(fn (): array => $this->selected()
@@ -225,7 +227,7 @@ class PossessionsViewModel
             ->all());
     }
 
-    /** @return list<array{name: string, url: string, type: string, icon: string, tint: string, place: string, value: string, description: ?string, isLent: bool}> */
+    /** @return list<array{name: string, url: string, type: string, icon: string, tint: string, place: string, value: string, description: ?string, isLent: bool, photoUrl: ?string}> */
     public function others(): array
     {
         return once(fn (): array => LocaleCollation::sortByCollator(
@@ -251,7 +253,11 @@ class PossessionsViewModel
     {
         return once(fn (): Collection => Possession::query()
             ->where('vault_id', $this->vault->id)
-            ->with(['possessionType', 'activeLoan'])
+            ->with([
+                'possessionType',
+                'activeLoan',
+                'photos' => fn (BelongsToMany $query): BelongsToMany => $query->wherePivot('is_main', true),
+            ])
             ->get()
             ->toBase());
     }
@@ -317,10 +323,11 @@ class PossessionsViewModel
         return __(':path, at the address of :holder', ['path' => $path, 'holder' => $holder->name]);
     }
 
-    /** @return array{name: string, url: string, type: string, icon: string, tint: string, place: string, value: string, description: ?string, isLent: bool} */
+    /** @return array{name: string, url: string, type: string, icon: string, tint: string, place: string, value: string, description: ?string, isLent: bool, photoUrl: ?string} */
     private function row(Possession $possession): array
     {
         $type = $possession->possessionType;
+        $mainPhoto = $possession->photos->first();
 
         return [
             'name' => $possession->name,
@@ -332,6 +339,9 @@ class PossessionsViewModel
             'value' => $this->valueFormatter()->format($possession->declared_value, $possession->declared_value_currency),
             'description' => $possession->description,
             'isLent' => $possession->activeLoan?->direction === PossessionLoanDirectionEnum::Lent,
+            'photoUrl' => $mainPhoto instanceof File
+                ? route('files.variants.show', [$this->vault, $mainPhoto, Possession::PHOTO_PREVIEW_PIXELS])
+                : null,
         ];
     }
 

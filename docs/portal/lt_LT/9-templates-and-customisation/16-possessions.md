@@ -4,7 +4,7 @@ title: Pridėkite tai, ką turite
 description: Užrašykite seife tai, ką turite, nurodydami tipą, kur tai laikoma, kiek tai vertas ir raktažodžius.
 slug: pridekite-tai-ka-turite
 section: sablonai-ir-pritaikymas
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Pridėkite tai, ką turite
@@ -15,7 +15,7 @@ Atidarykite seifą ir šoninėje juostoje pasirinkite **Visas turtas**. Kol seif
 
 ## Raskite tai, ką turite
 
-Kai seife jau kažkas yra, **Visas turtas** atsidaro ties **Visos vietos**: kiek turto objektų yra seife, kiek vietų jie užima ir kiek, kaip deklaruota, jie verti. Jūsų išskirtiniai objektai rodomi pirmi skiltyje **Išskirtiniai čia**, o visi kiti eina po jų pagal pavadinimą, nurodant tipą, kur jie laikomi ir jų vertę. Turto objektas, kurį paskolinote, turi ženklelį **Paskolinta**.
+Kai seife jau kažkas yra, **Visas turtas** atsidaro ties **Visos vietos**: kiek turto objektų yra seife, kiek vietų jie užima ir kiek, kaip deklaruota, jie verti. Jūsų išskirtiniai objektai rodomi pirmi skiltyje **Išskirtiniai čia**, o visi kiti eina po jų pagal pavadinimą, nurodant tipą, kur jie laikomi ir jų vertę. Turto objektas, kurį paskolinote, turi ženklelį **Paskolinta**. Turto objektas, turintis fotografijų, prieš pavadinimą rodo savo pagrindinę fotografiją, todėl jį atpažinsite iš pirmo žvilgsnio, o kiti rodo savo tipo piktogramą.
 
 Kairėje esančiame stulpelyje išvardytos jūsų vietos, kiekviena įdėta į vietą, kurioje yra, nurodant, kiek šio seifo turto objektų laikoma joje arba bet kur jos viduje. Pasirinkite vieną, kad matytumėte tik tai, ką ji laiko. Viršuje esančiame skydelyje nurodomas jos adresas arba adresas, perimtas iš aplinkinės vietos, ir juosta, padalijanti jos turto objektus tarp jos viduje esančių vietų. Turto objektai, laikomi pačioje vietoje, skaičiuojami kaip **Be konkrečios vietos**. Kiekviena vieta turi savo adresą naršyklėje, todėl galite ją išsisaugoti arba prie jos sugrįžti.
 

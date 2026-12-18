@@ -4,7 +4,7 @@ title: Cuir rud atá agat leis
 description: Taifead rud atá agat i dtaisceadán, lena chineál, an áit a gcoinnítear é, a luach agus a chlibeanna.
 slug: cuir-rud-ata-agat-leis
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Cuir rud atá agat leis
@@ -15,7 +15,7 @@ Oscail taisceadán agus roghnaigh **Gach sealúchas** sa bharra taobh. Fad is na
 
 ## Faigh an méid atá agat
 
-Nuair a bhíonn rud éigin sa taisceadán, osclaíonn **Gach sealúchas** ar **Gach suíomh**: cé mhéad sealúchas atá sa taisceadán, thar cé mhéad suíomh, agus cad is fiú iad de réir an luacha fógartha. Tagann na sealúchais a chuir tú chun tosaigh ar dtús faoi **Chun tosaigh anseo**, agus leanann gach rud eile de réir ainm, lena chineál, an áit a gcoinnítear é agus a luach. Tá suaitheantas **Ar iasacht** ar shealúchas a thug tú ar iasacht.
+Nuair a bhíonn rud éigin sa taisceadán, osclaíonn **Gach sealúchas** ar **Gach suíomh**: cé mhéad sealúchas atá sa taisceadán, thar cé mhéad suíomh, agus cad is fiú iad de réir an luacha fógartha. Tagann na sealúchais a chuir tú chun tosaigh ar dtús faoi **Chun tosaigh anseo**, agus leanann gach rud eile de réir ainm, lena chineál, an áit a gcoinnítear é agus a luach. Tá suaitheantas **Ar iasacht** ar shealúchas a thug tú ar iasacht. Taispeánann sealúchas a bhfuil grianghraif aige a phríomhghrianghraf roimh a ainm, ionas gur féidir leat é a aithint le sracfhéachaint; taispeánann na cinn eile íocón a gcineáil.
 
 Liostaíonn an colún ar chlé do shuíomhanna, gach ceann neadaithe faoin áit a bhfuil sé istigh inti, agus cé mhéad de shealúchais an taisceadáin seo atá coinnithe ann nó in áit ar bith laistigh de. Roghnaigh ceann chun gan ach an méid a choinníonn sé a fheiceáil. Tugann an painéal ag an mbarr a sheoladh, nó an seoladh a thógann sé ón áit máguaird, agus barra a roinneann a shealúchais idir na háiteanna atá istigh ann. Áirítear na sealúchais a choinnítear san áit féin mar **Gan áit ar leith**. Tá a sheoladh féin ag gach suíomh sa bhrabhsálaí, mar sin is féidir leat leabharmharc a dhéanamh de nó filleadh air.
 

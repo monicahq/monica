@@ -319,3 +319,4 @@ A chronological list of every feature and improvement shipped during development
 * API: Added the calendar of a recurring date to field values, read and written.
 * MCP: Added tools listing calendars, the months of a year and the days a date comes round.
 * Settings/export: Added the calendar of a recurring date to account exports and imports.
+* Vaults/possessions: Added the main photo of a possession beside its name in the list of possessions.

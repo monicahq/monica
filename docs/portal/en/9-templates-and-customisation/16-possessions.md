@@ -4,7 +4,7 @@ title: Add something you own
 description: Record something you own in a vault, with its type, where it is kept, what it is worth and its tags.
 slug: possessions
 section: templates-and-customisation
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Add something you own
@@ -15,7 +15,7 @@ Open a vault and choose **All possessions** in the sidebar. While the vault hold
 
 ## Find what you own
 
-Once the vault holds something, **All possessions** opens on **All locations**: how many possessions the vault holds, across how many locations, and what they are declared to be worth. The possessions you featured come first under **Featured here**, and everything else follows by name, with its type, where it is kept and its value. A possession you lent carries a **Lent** badge.
+Once the vault holds something, **All possessions** opens on **All locations**: how many possessions the vault holds, across how many locations, and what they are declared to be worth. The possessions you featured come first under **Featured here**, and everything else follows by name, with its type, where it is kept and its value. A possession you lent carries a **Lent** badge. A possession with photos shows its main photo before its name, so you can spot it at a glance; the others show the icon of their type.
 
 The column on the left lists your locations, each nested under the place it sits inside, with how many of this vault's possessions are kept there or anywhere inside it. Choose one to see only what it holds. The panel at the top gives its address, or the address it takes from the place around it, and a bar splitting its possessions between the places inside it. Possessions kept at the place itself are counted as **No specific spot**. Each location has its own address in the browser, so you can bookmark it or go back to it.
 

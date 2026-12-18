@@ -4,7 +4,7 @@ title: Voeg iets toe wat je bezit
 description: Leg iets vast wat je bezit in een kluis, met zijn type, waar het wordt bewaard, wat het waard is en zijn tags.
 slug: bezittingen
 section: sjablonen-en-aanpassen
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Voeg iets toe wat je bezit
@@ -15,7 +15,7 @@ Open een kluis en kies **Alle bezittingen** in de zijbalk. Zolang de kluis nog n
 
 ## Vind wat je bezit
 
-Zodra de kluis iets bevat, opent **Alle bezittingen** op **Alle locaties**: hoeveel bezittingen de kluis bevat, verspreid over hoeveel locaties, en wat ze volgens opgave waard zijn. De bezittingen die je hebt uitgelicht komen eerst onder **Hier uitgelicht**, en al het andere volgt op naam, met zijn type, waar het wordt bewaard en zijn waarde. Een bezitting die je hebt uitgeleend, draagt een badge **Uitgeleend**.
+Zodra de kluis iets bevat, opent **Alle bezittingen** op **Alle locaties**: hoeveel bezittingen de kluis bevat, verspreid over hoeveel locaties, en wat ze volgens opgave waard zijn. De bezittingen die je hebt uitgelicht komen eerst onder **Hier uitgelicht**, en al het andere volgt op naam, met zijn type, waar het wordt bewaard en zijn waarde. Een bezitting die je hebt uitgeleend, draagt een badge **Uitgeleend**. Een bezitting met foto’s toont haar hoofdfoto vóór haar naam, zodat je haar in één oogopslag herkent; de andere tonen het pictogram van hun type.
 
 De kolom aan de linkerkant toont je locaties, elk genest onder de plek waarin hij zich bevindt, met hoeveel bezittingen van deze kluis daar of ergens daarbinnen worden bewaard. Kies er een om alleen te zien wat hij bevat. Het paneel bovenaan geeft zijn adres, of het adres dat hij overneemt van de plek eromheen, en een balk die zijn bezittingen verdeelt over de plekken erbinnen. Bezittingen die op de plek zelf worden bewaard, worden geteld als **Geen specifieke plek**. Elke locatie heeft een eigen adres in de browser, zodat je er een bladwijzer van kunt maken of er later naar kunt terugkeren.
 

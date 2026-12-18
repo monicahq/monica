@@ -4,7 +4,7 @@ title: Dodaj coś, co posiadasz
 description: Zapisz w sejfie coś, co posiadasz, z typem, miejscem przechowywania, wartością i tagami.
 slug: dodaj-cos-co-posiadasz
 section: szablony-i-personalizacja
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Dodaj coś, co posiadasz
@@ -15,7 +15,7 @@ Otwórz sejf i wybierz **Całe mienie** na pasku bocznym. Dopóki sejf jest pust
 
 ## Znajdź to, co posiadasz
 
-Gdy sejf coś zawiera, **Całe mienie** otwiera się na widoku **Wszystkie lokalizacje**: ile składników mienia jest w sejfie, w ilu lokalizacjach i jaką mają zadeklarowaną wartość. Najpierw idą wyróżnione składniki w sekcji **Wyróżnione tutaj**, a po nich cała reszta według nazwy, z typem, miejscem przechowywania i wartością. Pożyczony składnik mienia ma plakietkę **Pożyczone**.
+Gdy sejf coś zawiera, **Całe mienie** otwiera się na widoku **Wszystkie lokalizacje**: ile składników mienia jest w sejfie, w ilu lokalizacjach i jaką mają zadeklarowaną wartość. Najpierw idą wyróżnione składniki w sekcji **Wyróżnione tutaj**, a po nich cała reszta według nazwy, z typem, miejscem przechowywania i wartością. Pożyczony składnik mienia ma plakietkę **Pożyczone**. Składnik mienia ze zdjęciami pokazuje przed nazwą swoje zdjęcie główne, więc rozpoznasz go na pierwszy rzut oka, a pozostałe pokazują ikonę swojego typu.
 
 Kolumna po lewej wymienia twoje lokalizacje, każdą zagnieżdżoną w miejscu, w którym się znajduje, wraz z liczbą składników mienia z tego sejfu przechowywanych tam lub gdziekolwiek w jej wnętrzu. Wybierz jedną, aby zobaczyć tylko to, co zawiera. Panel na górze podaje jej adres albo adres przejęty z otaczającego miejsca oraz pasek dzielący jej składniki mienia między miejsca w środku. Składniki przechowywane w samym miejscu są liczone jako **Bez konkretnego miejsca**. Każda lokalizacja ma własny adres w przeglądarce, więc możesz dodać ją do zakładek lub do niej wrócić.
 

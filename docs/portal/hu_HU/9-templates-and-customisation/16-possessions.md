@@ -4,7 +4,7 @@ title: Add hozzá, amid van
 description: Rögzíts egy széfben valamit, ami a tiéd, a típusával, az őrzési helyével, az értékével és a kulcsszavaival együtt.
 slug: add-hozza-amid-van
 section: sablonok-es-testreszabas
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Add hozzá, amid van
@@ -15,7 +15,7 @@ Nyiss meg egy széfet, és válaszd az oldalsávban a **Minden javak** lehetős�
 
 ## Keresd meg, amid van
 
-Ha a széfben már van valami, a **Minden javak** a **Minden helyszín** nézetben nyílik meg: hány vagyontárgyat tartalmaz a széf, hány helyszínen, és mennyit érnek a bejelentett értékük szerint. Az általad kiemelt vagyontárgyak járnak elöl a **Kiemelt itt** alatt, minden más név szerint következik, a típusával, az őrzési helyével és az értékével. A kikölcsönzött vagyontárgyon **Kölcsönadva** jelvény látható.
+Ha a széfben már van valami, a **Minden javak** a **Minden helyszín** nézetben nyílik meg: hány vagyontárgyat tartalmaz a széf, hány helyszínen, és mennyit érnek a bejelentett értékük szerint. Az általad kiemelt vagyontárgyak járnak elöl a **Kiemelt itt** alatt, minden más név szerint következik, a típusával, az őrzési helyével és az értékével. A kikölcsönzött vagyontárgyon **Kölcsönadva** jelvény látható. A fényképekkel rendelkező vagyontárgy a neve előtt a fő fényképét mutatja, így egy pillantással kiszúrod; a többin a típusuk ikonja látható.
 
 A bal oldali oszlop felsorolja a helyszíneidet, mindegyiket abban a helyszínben, amelyen belül van, azzal a számmal, hogy ennek a széfnek hány vagyontárgyát őrzik ott vagy a belsejében bárhol. Válassz egyet, hogy csak azt lásd, amit tartalmaz. A tetején lévő panel megadja a címét, vagy a körülötte lévő helytől átvett címet, és egy sávot, amely megosztja a vagyontárgyait a belsejében lévő helyek között. A magán a helyen őrzött vagyontárgyak **Nincs konkrét hely** alatt vannak számolva. Minden helyszínnek saját címe van a böngészőben, így megjelölheted könyvjelzővel, vagy később visszatérhetsz hozzá.
 

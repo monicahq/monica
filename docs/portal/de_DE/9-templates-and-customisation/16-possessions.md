@@ -4,7 +4,7 @@ title: Etwas hinzufügen, das Sie besitzen
 description: Erfassen Sie in einem Tresor etwas, das Sie besitzen, mit seinem Typ, seinem Aufbewahrungsort, seinem Wert und seinen Schlagwörtern.
 slug: etwas-hinzufuegen-das-sie-besitzen
 section: vorlagen-und-anpassung
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Etwas hinzufügen, das Sie besitzen
@@ -15,7 +15,7 @@ Ein Besitztum ist etwas, das Ihnen gehört und das in einem Tresor erfasst ist: 
 
 ## Finden, was Sie besitzen
 
-Sobald der Tresor etwas enthält, öffnet sich **Gesamter Besitz** mit **Alle Standorte**: wie viele Besitztümer der Tresor enthält, verteilt auf wie viele Standorte, und welchen Wert sie laut Angabe haben. Die Besitztümer, die Sie hervorgehoben haben, stehen zuerst unter **Hier hervorgehoben**, alles andere folgt nach Namen, mit seinem Typ, seinem Aufbewahrungsort und seinem Wert. Ein Besitztum, das Sie verliehen haben, trägt eine Markierung **Verliehen**.
+Sobald der Tresor etwas enthält, öffnet sich **Gesamter Besitz** mit **Alle Standorte**: wie viele Besitztümer der Tresor enthält, verteilt auf wie viele Standorte, und welchen Wert sie laut Angabe haben. Die Besitztümer, die Sie hervorgehoben haben, stehen zuerst unter **Hier hervorgehoben**, alles andere folgt nach Namen, mit seinem Typ, seinem Aufbewahrungsort und seinem Wert. Ein Besitztum, das Sie verliehen haben, trägt eine Markierung **Verliehen**. Ein Besitztum mit Fotos zeigt sein Hauptfoto vor seinem Namen, sodass Sie es auf einen Blick erkennen; die anderen zeigen das Symbol ihres Typs.
 
 Die Spalte links listet Ihre Standorte auf, jeweils unter dem Ort eingerückt, in dem sie liegen, mit der Anzahl der Besitztümer dieses Tresors, die dort oder irgendwo darin aufbewahrt werden. Wählen Sie einen aus, um nur zu sehen, was er enthält. Der Bereich oben zeigt seine Adresse oder die Adresse, die er vom umgebenden Ort übernimmt, und einen Balken, der seine Besitztümer auf die Orte darin verteilt. Besitztümer, die am Ort selbst aufbewahrt werden, zählen als **Kein bestimmter Platz**. Jeder Standort hat im Browser seine eigene Adresse, sodass Sie ein Lesezeichen setzen oder später zu ihm zurückkehren können.
 

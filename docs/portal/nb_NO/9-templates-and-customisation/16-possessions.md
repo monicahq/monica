@@ -4,7 +4,7 @@ title: Legg til noe du eier
 description: Registrer noe du eier i et hvelv, med type, hvor det oppbevares, hva det er verdt og stikkordene.
 slug: legg-til-noe-du-eier
 section: maler-og-tilpasning
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Legg til noe du eier
@@ -15,7 +15,7 @@ En eiendel er noe du eier, registrert i ett hvelv: en bil, en klokke, det gode k
 
 ## Finn det du eier
 
-Når hvelvet har noe, åpner **Alle eiendeler** på **Alle plasseringer**: hvor mange eiendeler hvelvet rommer, fordelt på hvor mange plasseringer, og hva de er oppgitt å være verdt. Eiendelene du har fremhevet, kommer først under **Fremhevet her**, og resten følger etter navn, med type, hvor den oppbevares og verdien. En eiendel du har lånt ut, har et merke **Utlånt**.
+Når hvelvet har noe, åpner **Alle eiendeler** på **Alle plasseringer**: hvor mange eiendeler hvelvet rommer, fordelt på hvor mange plasseringer, og hva de er oppgitt å være verdt. Eiendelene du har fremhevet, kommer først under **Fremhevet her**, og resten følger etter navn, med type, hvor den oppbevares og verdien. En eiendel du har lånt ut, har et merke **Utlånt**. En eiendel med bilder viser hovedbildet sitt foran navnet, så du kjenner den igjen med et blikk, mens de andre viser ikonet for typen sin.
 
 Kolonnen til venstre lister plasseringene dine, hver plassert under stedet den ligger inni, med hvor mange av dette hvelvets eiendeler som oppbevares der eller et sted inni. Velg en for å se bare det den rommer. Panelet øverst gir adressen, eller adressen den får fra stedet rundt, og en stolpe som fordeler eiendelene mellom stedene inni. Eiendeler som oppbevares på selve stedet, telles som **Ikke noe bestemt sted**. Hver plassering har sin egen adresse i nettleseren, så du kan lage bokmerke eller gå tilbake til den.
 
