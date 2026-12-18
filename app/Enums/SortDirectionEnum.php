@@ -12,7 +12,6 @@ namespace App\Enums;
 enum SortDirectionEnum: string
 {
     case Ascending = 'asc';
-
     case Descending = 'desc';
 
     public static function fromValueOrAscending(?string $value): self

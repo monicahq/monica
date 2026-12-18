@@ -28,21 +28,13 @@ use Override;
 enum TrashItemKindEnum: string implements Translatable
 {
     case Contact = 'contact';
-
     case Entity = 'entity';
-
     case Group = 'group';
-
     case Relationship = 'relationship';
-
     case LifeEvent = 'life-event';
-
     case Reminder = 'reminder';
-
     case GroupMembership = 'group-membership';
-
     case GroupNote = 'group-note';
-
     case GroupFile = 'group-file';
 
     public function label(): string

@@ -18,31 +18,18 @@ use Override;
 enum FilterCriterionEnum: string implements Translatable
 {
     case Name = 'name';
-
     case Template = 'template';
-
     case Favourite = 'favourite';
-
     case Partial = 'partial';
-
     case Created = 'created';
-
     case Modified = 'modified';
-
     case LastInTouch = 'last_in_touch';
-
     case ProfilePicture = 'profile_picture';
-
     case Field = 'field';
-
     case Group = 'group';
-
     case Category = 'category';
-
     case Relationship = 'relationship';
-
     case LifeEvent = 'life_event';
-
     case LastLifeEvent = 'last_life_event';
 
     public function label(): string

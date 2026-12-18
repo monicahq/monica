@@ -15,19 +15,12 @@ use Override;
 enum ContactListColumnSourceEnum: string implements Translatable
 {
     case Nickname = 'nickname';
-
     case Email = 'email';
-
     case Phone = 'phone';
-
     case Birthday = 'birthday';
-
     case Template = 'template';
-
     case LastSpoke = 'last-spoke';
-
     case Added = 'added';
-
     case Field = 'field';
 
     public function label(): string

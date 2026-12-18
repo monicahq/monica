@@ -15,33 +15,25 @@ use Override;
 enum InstanceSettingEnum: string implements Translatable
 {
     case SelfHosted = 'self_hosted';
-
     case FreeStorageLimitInBytes = 'free_storage_limit_in_bytes';
     case FreeVaultLimit = 'free_vault_limit';
     case FreeContactLimit = 'free_contact_limit';
     case PaidStorageLimitInBytes = 'paid_storage_limit_in_bytes';
     case MaxFileSizeInKilobytes = 'max_file_size_in_kilobytes';
-
     case RememberDurationDays = 'remember_duration_days';
     case MagicLinkEnabled = 'magic_link_enabled';
     case MagicLinkDurationMinutes = 'magic_link_duration_minutes';
     case RegistrationEnabled = 'registration_enabled';
     case PreviewListEnabled = 'preview_list_enabled';
-
     case ReminderGenerationWindowInDays = 'reminder_generation_window_in_days';
     case NotificationMaximumAttempts = 'notification_maximum_attempts';
     case NotificationRetentionMonths = 'notification_retention_months';
     case NotificationChannelFailureThreshold = 'notification_channel_failure_threshold';
-
     case OrphanedFileGracePeriodInDays = 'orphaned_file_grace_period_in_days';
-
     case ApiDefaultItemsPerPage = 'api_default_items_per_page';
     case ApiMaximumItemsPerPage = 'api_maximum_items_per_page';
-
     case ChangelogEnabled = 'changelog_enabled';
-
     case TestimonialsEnabled = 'testimonials_enabled';
-
     case GithubClientId = 'github_client_id';
     case GithubClientSecret = 'github_client_secret';
     case GoogleClientId = 'google_client_id';
@@ -71,7 +63,6 @@ enum InstanceSettingEnum: string implements Translatable
     case OpenIdConnectName = 'openid_connect_name';
     case OpenIdConnectClientId = 'openid_connect_client_id';
     case OpenIdConnectClientSecret = 'openid_connect_client_secret';
-
     case MailMailer = 'mail_mailer';
     case MailScheme = 'mail_scheme';
     case MailHost = 'mail_host';

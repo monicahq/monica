@@ -18,7 +18,6 @@ use Override;
 enum FilterMatchEnum: string implements Translatable
 {
     case All = 'all';
-
     case Any = 'any';
 
     public function label(): string

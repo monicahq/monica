@@ -15,9 +15,7 @@ use Override;
 enum ContactGroupingEnum: string implements Translatable
 {
     case Everyone = 'all';
-
     case Favourites = 'favourites';
-
     case NamesOnly = 'names-only';
 
     public function label(): string

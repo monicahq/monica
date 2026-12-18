@@ -15,13 +15,9 @@ use Override;
 enum ContactSortEnum: string implements Translatable
 {
     case Name = 'name';
-
     case Nickname = 'nickname';
-
     case LastSpoke = 'last-spoke';
-
     case Added = 'added';
-
     case LastViewed = 'last-viewed';
 
     public function label(): string

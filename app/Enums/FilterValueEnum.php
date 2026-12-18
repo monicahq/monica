@@ -15,24 +15,14 @@ namespace App\Enums;
 enum FilterValueEnum: string
 {
     case None = 'none';
-
     case Text = 'text';
-
     case Number = 'number';
-
     case NumberRange = 'number_range';
-
     case Date = 'date';
-
     case DateRange = 'date_range';
-
     case Month = 'month';
-
     case Duration = 'duration';
-
     case Item = 'item';
-
     case Items = 'items';
-
     case Record = 'record';
 }

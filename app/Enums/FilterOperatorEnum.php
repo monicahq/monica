@@ -18,115 +18,60 @@ use Override;
 enum FilterOperatorEnum: string implements Translatable
 {
     case Is = 'is';
-
     case IsNot = 'is_not';
-
     case Contains = 'contains';
-
     case DoesNotContain = 'does_not_contain';
-
     case StartsWith = 'starts_with';
-
     case EndsWith = 'ends_with';
-
     case DomainIs = 'domain_is';
-
     case Equals = 'equals';
-
     case DoesNotEqual = 'does_not_equal';
-
     case GreaterThan = 'greater_than';
-
     case GreaterThanOrEqual = 'greater_than_or_equal';
-
     case LessThan = 'less_than';
-
     case LessThanOrEqual = 'less_than_or_equal';
-
     case Between = 'between';
-
     case IsTrue = 'is_true';
-
     case IsFalse = 'is_false';
-
     case IsAnyOf = 'is_any_of';
-
     case IsNoneOf = 'is_none_of';
-
     case ContainsAny = 'contains_any';
-
     case ContainsAll = 'contains_all';
-
     case ContainsNone = 'contains_none';
-
     case IsLinkedTo = 'is_linked_to';
-
     case IsNotLinkedTo = 'is_not_linked_to';
-
     case HasFile = 'has_file';
-
     case HasNoFile = 'has_no_file';
-
     case IsEmpty = 'is_empty';
-
     case IsNotEmpty = 'is_not_empty';
-
     case ExistsInTemplate = 'exists_in_template';
-
     case DoesNotExistInTemplate = 'does_not_exist_in_template';
-
     case HasNoKnownValue = 'has_no_known_value';
-
     case IsOn = 'is_on';
-
     case IsBefore = 'is_before';
-
     case IsAfter = 'is_after';
-
     case IsBetween = 'is_between';
-
     case IsInMonth = 'is_in_month';
-
     case IsToday = 'is_today';
-
     case IsInThePast = 'is_in_the_past';
-
     case IsInTheFuture = 'is_in_the_future';
-
     case WithinTheLast = 'within_the_last';
-
     case WithinTheNext = 'within_the_next';
-
     case MoreThanAgo = 'more_than_ago';
-
     case MoreThanFromNow = 'more_than_from_now';
-
     case Never = 'never';
-
     case OccursToday = 'occurs_today';
-
     case OccursThisMonth = 'occurs_this_month';
-
     case OccursWithinTheNext = 'occurs_within_the_next';
-
     case BelongsToAnyOf = 'belongs_to_any_of';
-
     case BelongsToAllOf = 'belongs_to_all_of';
-
     case BelongsToNoneOf = 'belongs_to_none_of';
-
     case HasAny = 'has_any';
-
     case HasNone = 'has_none';
-
     case HasAnyOf = 'has_any_of';
-
     case HasAllOf = 'has_all_of';
-
     case HasNoneOf = 'has_none_of';
-
     case Has = 'has';
-
     case DoesNotHave = 'does_not_have';
 
     public function label(): string
