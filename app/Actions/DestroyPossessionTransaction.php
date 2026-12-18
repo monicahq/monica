@@ -46,7 +46,7 @@ class DestroyPossessionTransaction
     {
         DB::transaction(function (): void {
             $this->transaction->documents->each(
-                fn (File $file) => new DetachFile(user: $this->user, file: $file)->execute(),
+                fn (File $file): File => new DetachFile(user: $this->user, file: $file)->execute(),
             );
 
             $this->transaction->delete();

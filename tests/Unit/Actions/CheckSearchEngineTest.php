@@ -170,7 +170,7 @@ class CheckSearchEngineTest extends TestCase
     public function it_says_the_engine_is_unreachable_and_hides_the_key_in_the_reason(): void
     {
         $this->useEngine('meilisearch');
-        Http::fake(fn () => throw new ConnectionException('Could not connect with key '.self::KEY));
+        Http::fake(fn (): never => throw new ConnectionException('Could not connect with key '.self::KEY));
 
         $status = new CheckSearchEngine()->execute();
 

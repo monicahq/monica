@@ -114,7 +114,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // The passkey ceremony endpoints are named one by one rather than matched by prefix, because
         // removing a passkey sits under the same prefix and is an ordinary form submission.
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*')
+            fn (Request $request): bool => $request->is('api/*')
                 || $request->is('mcp')
                 || $request->is('passkeys/*')
                 || $request->is('user/passkeys')

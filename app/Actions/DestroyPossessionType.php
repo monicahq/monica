@@ -74,14 +74,14 @@ class DestroyPossessionType
                 ->with('documents')
                 ->get()
                 ->flatMap(fn (PossessionTransaction $transaction): Collection => $transaction->documents)
-                ->each(fn (File $file) => new DetachFile(user: $this->user, file: $file)->execute());
+                ->each(fn (File $file): File => new DetachFile(user: $this->user, file: $file)->execute());
 
             PossessionValuation::query()
                 ->whereIn('possession_id', $this->possessionType->possessions()->select('id'))
                 ->with('documents')
                 ->get()
                 ->flatMap(fn (PossessionValuation $valuation): Collection => $valuation->documents)
-                ->each(fn (File $file) => new DetachFile(user: $this->user, file: $file)->execute());
+                ->each(fn (File $file): File => new DetachFile(user: $this->user, file: $file)->execute());
 
             $this->possessionType->delete();
         });

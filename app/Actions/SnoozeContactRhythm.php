@@ -49,7 +49,7 @@ class SnoozeContactRhythm
 
         $this->user->authorize('keepInTouch', $this->contact);
 
-        $this->rhythm = $this->contact->rhythm()->firstOr(fn () => throw new ModelNotFoundException('Keep in touch is off for this contact.'));
+        $this->rhythm = $this->contact->rhythm()->firstOr(fn (): never => throw new ModelNotFoundException('Keep in touch is off for this contact.'));
 
         if (preg_match('/^(\d{4})-(\d{2})-(\d{2})$/', $this->until, $parts) !== 1 || ! checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])) {
             throw new RhythmIsNotValid(__('This is not a date.'), 'until');

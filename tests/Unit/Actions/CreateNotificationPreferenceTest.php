@@ -108,7 +108,7 @@ class CreateNotificationPreferenceTest extends TestCase
             );
         });
 
-        rescue(fn () => new CreateNotificationPreference(account: $account)->execute(), report: false);
+        rescue(fn (): NotificationPreference => new CreateNotificationPreference(account: $account)->execute(), report: false);
 
         $this->assertDatabaseMissing('notification_preferences', ['account_id' => $account->id]);
     }

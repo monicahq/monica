@@ -112,7 +112,7 @@ class RegisterTelegramWebhookTest extends TestCase
     #[Test]
     public function it_says_telegram_could_not_be_reached(): void
     {
-        Http::fake(fn () => throw new ConnectionException('Connection timed out'));
+        Http::fake(fn (): never => throw new ConnectionException('Connection timed out'));
 
         $this->expectException(ValidationException::class);
 

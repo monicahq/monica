@@ -21,6 +21,7 @@ use App\Models\Entity;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
+use App\Models\File;
 use App\Models\Reminder;
 use App\Models\StructureVersion;
 use App\Models\User;
@@ -206,7 +207,7 @@ class MoveRecordToStructureVersion
 
         $leaving
             ->filter(fn (FieldValue $value): bool => $value->file !== null)
-            ->each(fn (FieldValue $value) => new DetachFile(user: $this->user, file: $value->file)->execute());
+            ->each(fn (FieldValue $value): File => new DetachFile(user: $this->user, file: $value->file)->execute());
 
         FieldValue::query()
             ->whereIn('id', $leaving->modelKeys())
@@ -216,7 +217,7 @@ class MoveRecordToStructureVersion
             ->whereIn('field_value_id', $leaving->modelKeys())
             ->active()
             ->get()
-            ->each(fn (Reminder $rule) => new DeactivateReminders(
+            ->each(fn (Reminder $rule): int => new DeactivateReminders(
                 user: $this->user,
                 subject: $rule,
                 reason: ReminderInactiveReasonEnum::FieldRemoved,
@@ -237,7 +238,7 @@ class MoveRecordToStructureVersion
 
         $returning
             ->filter(fn (FieldValue $value): bool => $value->file !== null)
-            ->each(fn (FieldValue $value) => new AttachFile(user: $this->user, file: $value->file)->execute());
+            ->each(fn (FieldValue $value): File => new AttachFile(user: $this->user, file: $value->file)->execute());
 
         FieldValue::query()
             ->whereIn('id', $returning->modelKeys())
@@ -247,7 +248,7 @@ class MoveRecordToStructureVersion
             ->whereIn('field_value_id', $returning->modelKeys())
             ->where('inactive_reason', ReminderInactiveReasonEnum::FieldRemoved)
             ->get()
-            ->each(fn (Reminder $rule) => new ReactivateReminders(
+            ->each(fn (Reminder $rule): int => new ReactivateReminders(
                 user: $this->user,
                 subject: $rule,
                 reason: ReminderInactiveReasonEnum::FieldRemoved,

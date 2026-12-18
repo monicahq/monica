@@ -108,7 +108,7 @@ class DestroyAccountAsAdministratorTest extends TestCase
 
         $michael = User::factory()->create();
         $dwight = User::factory()->create();
-        Event::listen('eloquent.deleting: '.Account::class, fn () => throw new RuntimeException('The database went away.'));
+        Event::listen('eloquent.deleting: '.Account::class, fn (): never => throw new RuntimeException('The database went away.'));
 
         $failure = null;
 

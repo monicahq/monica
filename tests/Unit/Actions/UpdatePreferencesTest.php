@@ -140,7 +140,7 @@ class UpdatePreferencesTest extends TestCase
             'last_name' => 'de la Cruz',
         ]);
 
-        DB::listen(function ($query) {
+        DB::listen(function ($query): void {
             if (preg_match('/^update\s+"?contacts"?/i', $query->sql) === 1) {
                 throw new RuntimeException('the rebuild could not finish');
             }
