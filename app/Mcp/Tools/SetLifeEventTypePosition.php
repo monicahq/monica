@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a kind of life event to another place within its category. The change is written to the account log.')]
+#[Description('Move a life event type within its category.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class SetLifeEventTypePosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_type' => $schema->string()->description('The id of the life event type, as list-life-event-types gives it.')->required(),
-            'position' => $schema->integer()->description('Where it goes within its category, counting from 1.')->required(),
+            'life_event_type' => $schema->string()->description('The id from list-life-event-types.')->required(),
+            'position' => $schema->integer()->description('New position in its category, from 1.')->required(),
         ];
     }
 }

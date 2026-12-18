@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the provenance events of a possession, oldest first and those with an unknown date last: where it was made, who owned or held it, and what authenticated it, with how precise each date is and whether the event is verified.')]
+#[Description('List the provenance events of a possession, oldest first, unknown dates last.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,8 +46,8 @@ class ListPossessionProvenanceEvents extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
         ];
     }
 }

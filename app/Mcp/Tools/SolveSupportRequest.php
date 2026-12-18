@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Tell the support team a request needs nothing more. Writing in it again reopens it.')]
+#[Description('Mark a support request solved. Writing again reopens it.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -50,7 +50,7 @@ class SolveSupportRequest extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-requests gives it.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-requests.')->required(),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a column to a list of a vault\'s Knowledge, after its other columns. Every column holds text. Answers with the whole list. The change is written to the account log.')]
+#[Description('Add a text column to a Knowledge list.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,9 +46,9 @@ class CreateKnowledgeListColumn extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'list' => $schema->string()->description('The id of the list, as list-knowledge gives it.')->required(),
-            'name' => $schema->string()->description('The name of the column, such as City or Rating.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'list' => $schema->string()->description('The id from list-knowledge.')->required(),
+            'name' => $schema->string()->description('Such as City or Rating.')->required(),
         ];
     }
 }

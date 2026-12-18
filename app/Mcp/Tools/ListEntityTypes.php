@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the kinds of record the account has defined, beyond contacts, a page at a time.')]
+#[Description('List the entity types (kinds of record besides contacts), a page at a time.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -41,8 +41,8 @@ class ListEntityTypes extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many entity types a page holds: {$default} unless asked, {$maximum} at most."),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, at most {$maximum}."),
         ];
     }
 }

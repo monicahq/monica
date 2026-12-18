@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Choose how a smart list shows its people: the order, its direction and the columns left out. The change is written to the account log.')]
+#[Description('Set the order, direction and hidden columns of a smart list.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,11 +46,11 @@ class SetSmartListView extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'smart_list' => $schema->string()->description('The id of the smart list, as list-smart-lists gives it.')->required(),
-            'sort' => $schema->string()->nullable()->description('The order: name, added, updated or one of the other orders the people list offers.'),
-            'direction' => $schema->string()->nullable()->enum(['asc', 'desc'])->description('Ascending or descending.'),
-            'hidden_column_ids' => $schema->array()->items($schema->integer())->description('The ids of the columns to leave out, as get-contact-list-columns gives them.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
+            'sort' => $schema->string()->nullable()->description('name, added, updated or another people list order.'),
+            'direction' => $schema->string()->nullable()->enum(['asc', 'desc'])->description('Sort direction.'),
+            'hidden_column_ids' => $schema->array()->items($schema->integer())->description('The ids from get-contact-list-columns to hide.'),
         ];
     }
 }

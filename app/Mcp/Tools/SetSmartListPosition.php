@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a smart list to another place in the order the vault shows them. The change is written to the account log.')]
+#[Description('Move a smart list in the vault order.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,9 +46,9 @@ class SetSmartListPosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'smart_list' => $schema->string()->description('The id of the smart list, as list-smart-lists gives it.')->required(),
-            'position' => $schema->integer()->description('The place to move it to, starting at 1.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
+            'position' => $schema->integer()->description('Position, from 1.')->required(),
         ];
     }
 }

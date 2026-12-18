@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a kind of record to another place in the list. The change is written to the account log.')]
+#[Description('Move an entity type in the list.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class SetEntityTypePosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'entity_type' => $schema->string()->description('The id of the entity type, as list-entity-types gives it.')->required(),
-            'position' => $schema->integer()->description('Where the entity type goes in the list, counting from 1.')->required(),
+            'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
+            'position' => $schema->integer()->description('Position, from 1.')->required(),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one possession type: its name, its colour, its icon, its groups and its fields in order, each field with its kind and, for a choice field, its choices.')]
+#[Description('Read one possession type with its groups and fields in order, and the choices of each choice field.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,7 +44,7 @@ class GetPossessionType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id of the possession type, as list-possession-types gives it.')->required(),
+            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
         ];
     }
 }

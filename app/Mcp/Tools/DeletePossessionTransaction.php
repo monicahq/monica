@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a transaction of a possession, with the documents attached to it. When it was the acquisition, the next earliest purchase, exchange, gift received or inheritance becomes the acquisition. No tool brings it back. The change is written to the account log.')]
+#[Description('Delete a transaction of a possession and its documents. If it was the acquisition, the next earliest one becomes it. No tool brings it back.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -54,9 +54,9 @@ class DeletePossessionTransaction extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'transaction' => $schema->string()->description('The id of the transaction, as list-possession-transactions gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'transaction' => $schema->string()->description('The id from list-possession-transactions.')->required(),
         ];
     }
 }

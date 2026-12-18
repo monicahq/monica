@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one email sent to the account: its kind, subject, email address, what it said with links and URLs removed, and whether it arrived.')]
+#[Description('Read one email sent to the account, links removed.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -42,7 +42,7 @@ class GetEmailSent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'email_sent' => $schema->string()->description('The id of the email, as list-emails-sent gives it.')->required(),
+            'email_sent' => $schema->string()->description('The id from list-emails-sent.')->required(),
         ];
     }
 }

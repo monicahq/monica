@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a place of the account that holds no other place. One that holds others is refused until they are moved. The change is written to the account log.')]
+#[Description('Delete a place that holds no other place.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -50,7 +50,7 @@ class DeleteLocation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'location' => $schema->string()->description('The id of the place, as list-locations gives it.')->required(),
+            'location' => $schema->string()->description('The id from list-locations.')->required(),
         ];
     }
 }

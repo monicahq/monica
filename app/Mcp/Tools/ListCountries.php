@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List every country with its two letter code and its name in the language of the request, the favourites of the account first. The code is what update-contact-section takes as the country of an address.')]
+#[Description('List every country with its two letter code, the one update-contact-section takes, favourites first.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

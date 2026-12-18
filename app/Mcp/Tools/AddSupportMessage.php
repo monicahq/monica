@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Write to the support team in a request already opened. The request goes back to the support team, and a solved request is reopened under the same number. Files cannot be sent from here.')]
+#[Description('Write in an existing support request; a solved one reopens. No files.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld]
@@ -50,8 +50,8 @@ class AddSupportMessage extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-requests gives it.')->required(),
-            'body' => $schema->string()->description('What to write, in Markdown.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-requests.')->required(),
+            'body' => $schema->string()->description('Markdown.')->required(),
         ];
     }
 }

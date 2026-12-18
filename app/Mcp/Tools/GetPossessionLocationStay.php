@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Get one stay of a possession: the location it was kept at, the day it arrived and left, whether it is there now, and why.')]
+#[Description('Get one stay of a possession at a location.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,9 +48,9 @@ class GetPossessionLocationStay extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'stay' => $schema->string()->description('The id of the stay, as list-possession-location-stays gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'stay' => $schema->string()->description('The id from list-possession-location-stays.')->required(),
         ];
     }
 }

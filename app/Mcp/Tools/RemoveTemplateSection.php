@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Remove a section from a draft of a template. The section itself stays in the account for the other templates using it. The change is written to the account log.')]
+#[Description('Remove a section from a draft. It stays in the account for other templates.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -54,9 +54,9 @@ class RemoveTemplateSection extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
-            'version' => $schema->integer()->description('The number of the draft, as create-template-draft gives it.')->required(),
-            'section' => $schema->string()->description('The id of the section in that version, as get-template-version gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
+            'version' => $schema->integer()->description('Draft from create-template-draft.')->required(),
+            'section' => $schema->string()->description('The id from get-template-version.')->required(),
         ];
     }
 }

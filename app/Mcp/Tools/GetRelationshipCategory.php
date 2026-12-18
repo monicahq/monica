@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one category of relationship types: its name, position, whether it is offered, whether it came with the account and how many types it holds.')]
+#[Description('Read one category of relationship types, with how many types it holds.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,7 +44,7 @@ class GetRelationshipCategory extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'relationship_category' => $schema->string()->description('The id of the category, as list-relationship-categories gives it.')->required(),
+            'relationship_category' => $schema->string()->description('The id from list-relationship-categories.')->required(),
         ];
     }
 }

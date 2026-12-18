@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a contact, and keep everything they took part in. Nothing an assistant can call brings the contact back, so ask before calling it. The change is written to the account log.')]
+#[Description('Delete a contact, keeping everything they took part in. No tool brings it back, so ask first.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -52,8 +52,8 @@ class DeleteContact extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
         ];
     }
 }

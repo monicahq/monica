@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read the testimonial of the user: its words, where it stands (moderation and publication), the reason it was rejected, and the date of the agreement to publish it. It answers that there is none when the user wrote none.')]
+#[Description('Read the user\'s testimonial and its review and publication state, if any.')]
 #[IsReadOnly(true)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a possession tag to the account: a word to put on possessions, such as “insured” or “to sell”. Its name is unique in the account ignoring case. The change is written to the account log.')]
+#[Description('Add a possession tag, such as “insured” or “to sell”. Its name is unique in the account, ignoring case.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -39,8 +39,8 @@ class CreatePossessionTag extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name' => $schema->string()->description('What the tag reads, up to 50 characters.')->required(),
-            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('One of the vault colours, as a hexadecimal value. Blue when left out.'),
+            'name' => $schema->string()->description('Up to 50 characters.')->required(),
+            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour, hex. Blue by default.'),
         ];
     }
 }

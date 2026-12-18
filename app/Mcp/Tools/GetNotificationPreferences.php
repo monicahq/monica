@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read how the account is notified: quiet hours, whether notifications arrive one at a time or in a daily summary, the hour of that summary, and keep_in_touch_digest, the Keep in touch email (off, daily or weekly).')]
+#[Description('Read how the account is notified.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

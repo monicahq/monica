@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: leave an internal note on a support request for the other administrators. The user never sees it and is never told it exists. The status does not change.')]
+#[Description('Admin: add an internal note to a support request, never seen by the user. Status stays.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -53,8 +53,8 @@ class AddSupportNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-queue gives it.')->required(),
-            'body' => $schema->string()->description('The note, in Markdown.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
+            'body' => $schema->string()->description('Markdown.')->required(),
         ];
     }
 }

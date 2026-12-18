@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change how the account is notified. keep_in_touch_digest sets the Keep in touch email: off, daily, or weekly on Mondays, sent at the hour of the daily summary and only when somebody needs attention. The change is written to the account log.')]
+#[Description('Change how the account is notified. The weekly Keep in touch email goes on Mondays at the summary hour, only when somebody needs attention.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -40,14 +40,14 @@ class UpdateNotificationPreferences extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'quiet_hours_are_enabled' => $schema->boolean()->description('Whether nothing is sent during the quiet hours.'),
-            'quiet_hours_start' => $schema->string()->description('When the quiet hours start, as HH:MM.'),
-            'quiet_hours_end' => $schema->string()->description('When the quiet hours end, as HH:MM.'),
-            'delivery_mode' => $schema->string()->enum(NotificationDeliveryModeEnum::values())->description('One notification at a time, or a daily summary.'),
-            'digest_time' => $schema->string()->description('The hour of the daily summary, as HH:MM.'),
-            'digest_weekdays' => $schema->array()->items($schema->integer())->description('The days the daily summary is sent on, 0 for Sunday to 6 for Saturday. Empty or null sends it every day.'),
-            'timezone' => $schema->string()->description('The time zone the hours are read in.'),
-            'keep_in_touch_digest' => $schema->string()->enum(KeepInTouchDigestEnum::values())->description('How often the Keep in touch email arrives.'),
+            'quiet_hours_are_enabled' => $schema->boolean()->description('Whether nothing is sent in quiet hours.'),
+            'quiet_hours_start' => $schema->string()->description('HH:MM.'),
+            'quiet_hours_end' => $schema->string()->description('HH:MM.'),
+            'delivery_mode' => $schema->string()->enum(NotificationDeliveryModeEnum::values())->description('One at a time or a daily summary.'),
+            'digest_time' => $schema->string()->description('Summary hour, HH:MM.'),
+            'digest_weekdays' => $schema->array()->items($schema->integer())->description('Summary days, 0 Sunday to 6 Saturday. Empty or null: every day.'),
+            'timezone' => $schema->string()->description('Time zone of these hours.'),
+            'keep_in_touch_digest' => $schema->string()->enum(KeepInTouchDigestEnum::values())->description('Keep in touch email frequency.'),
         ];
     }
 }

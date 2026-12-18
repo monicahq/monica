@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a new possession type from a file written by export-possession-type. Nothing already in the account changes. A file with any problem creates nothing, and every problem is listed. The change is written to the account log.')]
+#[Description('Create a new possession type from a file written by export-possession-type. A file with any problem creates nothing, and every problem is listed.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -38,7 +38,7 @@ class ImportPossessionType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'file' => $schema->string()->description('The whole file, as JSON text.')->required(),
+            'file' => $schema->string()->description('The whole file as JSON text.')->required(),
         ];
     }
 }

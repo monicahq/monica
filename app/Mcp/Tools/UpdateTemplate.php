@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a template or change its description. The change is written to the account log.')]
+#[Description('Rename a template or change its description.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,9 +44,9 @@ class UpdateTemplate extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
-            'name' => $schema->string()->description('The new name.'),
-            'description' => $schema->string()->nullable()->description('The new description.'),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
+            'name' => $schema->string()->description('New name.'),
+            'description' => $schema->string()->nullable()->description('New description.'),
         ];
     }
 }

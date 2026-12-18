@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: remove the link between a support request and a GitHub issue. The history of the request keeps that it was linked, and the issue can be linked again.')]
+#[Description('Admin: unlink a GitHub issue from a support request; the history keeps it.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -61,8 +61,8 @@ class UnlinkSupportIssue extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-queue gives it.')->required(),
-            'issue_link' => $schema->string()->description('The id of the linked issue, as get-support-queue-request gives it in issue_links.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
+            'issue_link' => $schema->string()->description('The id from get-support-queue-request in issue_links.')->required(),
         ];
     }
 }

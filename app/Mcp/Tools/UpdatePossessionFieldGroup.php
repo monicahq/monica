@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a group of fields of a possession type. The change is written to the account log.')]
+#[Description('Rename a group of fields of a possession type.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -46,9 +46,9 @@ class UpdatePossessionFieldGroup extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id of the possession type, as list-possession-types gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as get-possession-type gives it.')->required(),
-            'name' => $schema->string()->description('The new name.'),
+            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
+            'group' => $schema->string()->description('The id from get-possession-type.')->required(),
+            'name' => $schema->string()->description('New name.'),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a value at the end of a value list. A list that takes no choices of its own refuses it. The change is written to the account log.')]
+#[Description('Add a value at the end of a value list. A list taking no choices of its own refuses it.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,10 +44,10 @@ class CreateValueListItem extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'value_list' => $schema->integer()->description('The id of the value list, as list-value-lists gives it.')->required(),
-            'label' => $schema->string()->description('The wording of the value, up to 255 characters. Required, except on the countries list, where country_code may stand in its place, and on the currencies list, where currency_code may.'),
-            'country_code' => $schema->string()->description('On the countries list only: a two letter country code, as list-countries gives it. Refused on any other list.'),
-            'currency_code' => $schema->string()->description('On the currencies list only: a three letter ISO 4217 currency code, such as IDR. Required there for a new value; refused on any other list and when the code is already on the list.'),
+            'value_list' => $schema->integer()->description('The id from list-value-lists.')->required(),
+            'label' => $schema->string()->description('Up to 255 characters. Required unless country_code or currency_code is given on those lists.'),
+            'country_code' => $schema->string()->description('Countries list only: code from list-countries.'),
+            'currency_code' => $schema->string()->description('Currencies list only: ISO 4217 code such as IDR; required there for a new value, refused if already listed.'),
         ];
     }
 }

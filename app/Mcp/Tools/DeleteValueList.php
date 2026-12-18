@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a value list and the values it holds. A list the application itself reads, such as genders or phone labels, stays. The change is written to the account log.')]
+#[Description('Delete a value list and its values. Lists the application reads, such as genders, stay.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -50,7 +50,7 @@ class DeleteValueList extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'value_list' => $schema->integer()->description('The id of the value list, as list-value-lists gives it.')->required(),
+            'value_list' => $schema->integer()->description('The id from list-value-lists.')->required(),
         ];
     }
 }

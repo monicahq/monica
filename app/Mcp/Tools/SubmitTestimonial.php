@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Share a testimonial about Monica. The administrators read it before anything is published, and nothing is published without the agreement given here. A photo cannot be sent from here. Each user has one testimonial at a time.')]
+#[Description('Submit the user\'s testimonial (one per user). After admin review it can be published on monicahq.com, only with consent. No photo.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(true)]
@@ -52,10 +52,10 @@ class SubmitTestimonial extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'display_name' => $schema->string()->description('The name shown with the testimonial, 100 characters at most. It can differ from the account name.')->required(),
-            'body' => $schema->string()->description('The testimonial, in plain text, 1,000 characters at most.')->required(),
-            'website' => $schema->string()->description('An address starting with https:// or http://. Leave it out to show none.'),
-            'consent' => $schema->boolean()->description('Must be true: the person agrees that the testimonial, the display name and the website may be published on monicahq.com, and can withdraw it at any time.')->required(),
+            'display_name' => $schema->string()->description('Name shown, 100 characters max.')->required(),
+            'body' => $schema->string()->description('Plain text, 1,000 characters max.')->required(),
+            'website' => $schema->string()->description('An https:// or http:// address; omit for none.'),
+            'consent' => $schema->boolean()->description('Must be true: the person agrees to publishing the testimonial, name and website on monicahq.com, revocable any time.')->required(),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one version of a template with its pages, the sections on each page and the fields of each section. The section and field ids the other template tools take come from here.')]
+#[Description('Read a template version: pages, sections and fields with their ids.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,8 +46,8 @@ class GetTemplateVersion extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
-            'version' => $schema->integer()->description('The version number, as list-template-versions gives it.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
+            'version' => $schema->integer()->description('Version number, from list-template-versions.')->required(),
         ];
     }
 }

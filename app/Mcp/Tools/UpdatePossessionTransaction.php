@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a transaction of a possession. Every figure is zero or more and needs the currency it is in. The change is written to the account log.')]
+#[Description('Change a transaction of a possession. Figures are 0 or more and need a currency.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -49,21 +49,21 @@ class UpdatePossessionTransaction extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'transaction' => $schema->string()->description('The id of the transaction, as list-possession-transactions gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'transaction' => $schema->string()->description('The id from list-possession-transactions.')->required(),
             'type' => $schema->string()->enum(array_column(PossessionTransactionTypeEnum::cases(), 'value'))->description('What happened.'),
-            'occurred_on' => $schema->string()->description('The day it happened, as YYYY-MM-DD, or null when it is not known.'),
-            'counterparty' => $schema->string()->description('Who was on the other side, as text: a shop, a person, an estate.'),
-            'amount' => $schema->number()->description('The price or the amount, 0 or more, with two decimals.'),
-            'tax' => $schema->number()->description('The tax paid, 0 or more.'),
-            'fees' => $schema->number()->description('The fees paid, 0 or more.'),
-            'shipping' => $schema->number()->description('The shipping paid, 0 or more.'),
-            'entered_total' => $schema->number()->description('The total, when it is not the sum of the amount, the tax, the fees and the shipping.'),
-            'currency' => $schema->string()->description('The currency of every figure: a code from list-currencies, one of the account\'s currencies. Required with any figure.'),
-            'reference' => $schema->string()->description('An invoice, receipt or deed number.'),
-            'source_url' => $schema->string()->description('A full web address where the transaction can be checked.'),
-            'note' => $schema->string()->description('Anything worth remembering about the transaction.'),
+            'occurred_on' => $schema->string()->description('YYYY-MM-DD.'),
+            'counterparty' => $schema->string()->description('A shop, a person, an estate.'),
+            'amount' => $schema->number()->description('Two decimals.'),
+            'tax' => $schema->number()->description('Tax paid.'),
+            'fees' => $schema->number()->description('Fees paid.'),
+            'shipping' => $schema->number()->description('Shipping paid.'),
+            'entered_total' => $schema->number()->description('Only when not the sum of the figures.'),
+            'currency' => $schema->string()->description('Account currency from list-currencies. Required with any figure.'),
+            'reference' => $schema->string()->description('Invoice, receipt or deed.'),
+            'source_url' => $schema->string()->description('Full URL.'),
+            'note' => $schema->string()->description('Free note.'),
         ];
     }
 }

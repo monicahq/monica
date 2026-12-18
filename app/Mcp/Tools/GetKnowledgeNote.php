@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one note of a vault\'s Knowledge: its title, its folder, its text in Markdown as written, and its headings.')]
+#[Description('Read a Knowledge note with its Markdown text.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,8 +46,8 @@ class GetKnowledgeNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'note' => $schema->string()->description('The id of the note, as list-knowledge gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'note' => $schema->string()->description('The id from list-knowledge.')->required(),
         ];
     }
 }

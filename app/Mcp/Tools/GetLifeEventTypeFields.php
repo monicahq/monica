@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read the fields a kind of life event asks for, in their groups, with the key that identifies each field. The fields nobody grouped come first.')]
+#[Description('Read the fields of a life event type, by group, ungrouped first.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,7 +44,7 @@ class GetLifeEventTypeFields extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_type' => $schema->string()->description('The id of the life event type, as list-life-event-types gives it.')->required(),
+            'life_event_type' => $schema->string()->description('The id from list-life-event-types.')->required(),
         ];
     }
 }

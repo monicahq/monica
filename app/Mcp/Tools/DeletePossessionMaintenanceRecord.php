@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a maintenance record of a possession. The history of the work done on it loses that job. No tool brings it back. The change is written to the account log.')]
+#[Description('Delete a maintenance record of a possession. No tool brings it back.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -54,9 +54,9 @@ class DeletePossessionMaintenanceRecord extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'maintenance_record' => $schema->string()->description('The id of the maintenance record, as list-possession-maintenance-records gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'maintenance_record' => $schema->string()->description('The id from list-possession-maintenance-records.')->required(),
         ];
     }
 }

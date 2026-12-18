@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Stop a reminder about a contact for good. There is no pause. Dates still waiting for an answer are dropped. Answers already given are kept. The change is written to the account log.')]
+#[Description('Delete a contact reminder for good (no pause). Unanswered dates go; answers stay.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -54,9 +54,9 @@ class DeleteContactReminder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
-            'reminder' => $schema->string()->description('The id of the reminder, as list-contact-reminders gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
+            'reminder' => $schema->string()->description('The id from list-contact-reminders.')->required(),
         ];
     }
 }

@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Record, on the user\'s word, whether they remembered one reminder date or forgot it. remembered is accepted from the date\'s day, forgotten from the day after. The answer is final and cannot be changed. Only record what the user said. The change is written to the account log.')]
+#[Description('Record the user\'s own answer for a reminder date: remembered (from that day) or forgotten (from the day after). Final; only what the user said.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -49,10 +49,10 @@ class AnswerReminderOccurrence extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
-            'occurrence' => $schema->string()->description('The id of the date, as list-contact-reminder-occurrences gives it.')->required(),
-            'answer' => $schema->string()->enum(ReminderAnswerEnum::values())->description('Whether the user remembered the date or forgot it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
+            'occurrence' => $schema->string()->description('The id from list-contact-reminder-occurrences.')->required(),
+            'answer' => $schema->string()->enum(ReminderAnswerEnum::values())->description('The user\'s answer.')->required(),
         ];
     }
 }

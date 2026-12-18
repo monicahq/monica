@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a possession type to the account: a kind of thing it owns, such as office equipment or a vehicle. Add its fields afterwards with create-possession-field. The change is written to the account log.')]
+#[Description('Add a possession type to the account. Add its fields afterwards with create-possession-field.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -40,9 +40,9 @@ class CreatePossessionType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name' => $schema->string()->description('What the kind of thing is called.')->required(),
-            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('One of the vault colours, as a hexadecimal value. Blue when left out.'),
-            'icon' => $schema->string()->enum(Section::ICONS)->description('One of the glyphs of the catalogue. None when left out.'),
+            'name' => $schema->string()->description('Name.')->required(),
+            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour, hex. Blue by default.'),
+            'icon' => $schema->string()->enum(Section::ICONS)->description('Icon. None by default.'),
         ];
     }
 }

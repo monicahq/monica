@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a category of life event types. The change is written to the account log.')]
+#[Description('Rename a category of life event types.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class UpdateLifeEventCategory extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_category' => $schema->string()->description('The id of the category, as list-life-event-categories gives it.')->required(),
-            'name' => $schema->string()->description('The new name.'),
+            'life_event_category' => $schema->string()->description('The id from list-life-event-categories.')->required(),
+            'name' => $schema->string()->description('New name.'),
         ];
     }
 }

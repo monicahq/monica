@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the memberships of a group, the people in it today first and then those who left, each with their role and dates, a page at a time.')]
+#[Description('List a group\'s memberships, current first, with role and dates.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -58,10 +58,10 @@ class ListGroupMembers extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many memberships a page holds: {$default} unless asked, {$maximum} at most."),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'page' => $schema->integer()->description('From 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, max {$maximum}."),
         ];
     }
 }

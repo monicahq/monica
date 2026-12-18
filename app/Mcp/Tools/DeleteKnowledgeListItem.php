@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete an item of a list of a vault\'s Knowledge for good, with everything written in it. No tool brings it back. The change is written to the account log.')]
+#[Description('Delete an item of a Knowledge list for good.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -54,9 +54,9 @@ class DeleteKnowledgeListItem extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'list' => $schema->string()->description('The id of the list, as list-knowledge gives it.')->required(),
-            'item' => $schema->string()->description('The id of the item, as get-knowledge-list gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'list' => $schema->string()->description('The id from list-knowledge.')->required(),
+            'item' => $schema->string()->description('The id from get-knowledge-list.')->required(),
         ];
     }
 }

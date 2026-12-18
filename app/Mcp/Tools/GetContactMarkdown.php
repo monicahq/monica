@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Return everything recorded about one contact as a single Markdown document: names, fields, relationships, life events, groups, reminders and loans. The values of sensitive fields are given only to a key holding the sensitive fields scope. The export is written to the account log.')]
+#[Description('Everything about one contact as one Markdown document. Sensitive values need the sensitive fields scope.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -52,10 +52,10 @@ class GetContactMarkdown extends Tool
     {
         return [
             'vault' => $schema->string()
-                ->description('The id of the vault, as list-vaults gives it.')
+                ->description('The id from list-vaults.')
                 ->required(),
             'contact' => $schema->string()
-                ->description('The id of the contact, as list-contacts gives it.')
+                ->description('The id from list-contacts.')
                 ->required(),
         ];
     }

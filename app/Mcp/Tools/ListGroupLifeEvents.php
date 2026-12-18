@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the life events recorded on a group, the most recent first, a page at a time. Each is also on the timeline of the people who were there. Values of sensitive fields are never given. Change or delete one with update-life-event and delete-life-event.')]
+#[Description('List the life events of a group, newest first. Sensitive field values are never given. Change or delete one with update-life-event or delete-life-event.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -58,11 +58,11 @@ class ListGroupLifeEvents extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'in_person' => $schema->string()->enum(['true', 'false', 'unspecified'])->description('Only the life events recorded as met in person (true), as not met in person (false), or with no answer (unspecified).'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many life events a page holds: {$default} unless asked, {$maximum} at most."),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'in_person' => $schema->string()->enum(['true', 'false', 'unspecified'])->description('Met in person (true), not (false), or no answer (unspecified).'),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("At most {$maximum}; default {$default}."),
         ];
     }
 }

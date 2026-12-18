@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Say what moving every non-archived record of one template onto another would do, without changing anything: how many records can move, how many would have values set aside or brought back, which fields and reminders are touched, and which records another running change already holds. Use the same template for from and to to update records on older versions to the published one. Call it before change-template-of-records and tell the person what it says.')]
+#[Description('Preview what change-template-of-records would do, changing nothing: records moving, values set aside or restored, fields and reminders touched. from equal to to moves older versions to the published one. Tell the person the result.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -50,11 +50,11 @@ class PreviewTemplateChange extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'record_kind' => $schema->string()->description('`contacts` for people, or the id of an entity type, as list-entity-types gives it.')->required(),
-            'from' => $schema->string()->description('The id of the template the records leave, as get-record-statistics gives it.')->required(),
-            'version' => $schema->integer()->nullable()->description('Take only the records on this version of the source template. Leave it out to take every version.'),
-            'to' => $schema->string()->description('The id of the template the records move onto, at its published version, as get-record-statistics gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'record_kind' => $schema->string()->description('`contacts` or an id from list-entity-types.')->required(),
+            'from' => $schema->string()->description('The id from get-record-statistics.')->required(),
+            'version' => $schema->integer()->nullable()->description('Only records on this source version.'),
+            'to' => $schema->string()->description('The id from get-record-statistics.')->required(),
         ];
     }
 }

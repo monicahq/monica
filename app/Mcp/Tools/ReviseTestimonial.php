@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Edit the testimonial of the user and send it for review again, with a new agreement. An approval is lost. A published version stays on the website until an administrator removes it. A photo cannot be sent from here.')]
+#[Description('Edit the user\'s testimonial and resubmit it with new consent; any approval is lost. A published version stays online until an admin removes it. No new photo.')]
 #[IsReadOnly(false)]
 #[IsDestructive(true)]
 #[IsOpenWorld(true)]
@@ -52,11 +52,11 @@ class ReviseTestimonial extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'display_name' => $schema->string()->description('The name shown with the testimonial, 100 characters at most. It can differ from the account name.')->required(),
-            'body' => $schema->string()->description('The testimonial, in plain text, 1,000 characters at most.')->required(),
-            'website' => $schema->string()->description('An address starting with https:// or http://. Leave it out to show none.'),
-            'consent' => $schema->boolean()->description('Must be true: the person agrees that the testimonial, the display name and the website may be published on monicahq.com, and can withdraw it at any time.')->required(),
-            'remove_photo' => $schema->boolean()->description('True to remove the photo the testimonial carries.'),
+            'display_name' => $schema->string()->description('Name shown, 100 characters max.')->required(),
+            'body' => $schema->string()->description('Plain text, 1,000 characters max.')->required(),
+            'website' => $schema->string()->description('An https:// or http:// address; omit for none.'),
+            'consent' => $schema->boolean()->description('Must be true: the person agrees to publishing the testimonial, name and website on monicahq.com, revocable any time.')->required(),
+            'remove_photo' => $schema->boolean()->description('True to remove the photo.'),
         ];
     }
 }

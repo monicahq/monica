@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Bring one item back from the trash of a vault, with everything deleted at the same time as it. An item deleted with a person or a group still in the trash cannot come back before them. The change is written to the account log.')]
+#[Description('Restore one trash item and everything deleted with it. An item deleted with a person or group still in the trash waits for them.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -47,9 +47,9 @@ class RestoreTrashItem extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'kind' => $schema->string()->enum(['contact', 'entity', 'group', 'relationship', 'life-event', 'reminder', 'group-membership', 'group-note', 'group-file'])->description('The kind of the item, as list-trash gives it.')->required(),
-            'item' => $schema->string()->description('The id of the item, as list-trash gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'kind' => $schema->string()->enum(['contact', 'entity', 'group', 'relationship', 'life-event', 'reminder', 'group-membership', 'group-note', 'group-file'])->description('Kind, from list-trash.')->required(),
+            'item' => $schema->string()->description('The id from list-trash.')->required(),
         ];
     }
 }

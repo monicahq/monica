@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the vaults of the account, the compartments its contacts are filed in, a page at a time.')]
+#[Description('List the vaults of the account, a page at a time.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -41,9 +41,9 @@ class ListVaults extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many vaults a page holds: {$default} unless asked, {$maximum} at most."),
-            'sort' => $schema->string()->enum(['recent'])->description('Left out, the vaults come in the order the account arranged them. recent puts the vault opened most recently first and the ones never opened last.'),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, at most {$maximum}."),
+            'sort' => $schema->string()->enum(['recent'])->description('Default: account order. recent: last opened first.'),
         ];
     }
 }

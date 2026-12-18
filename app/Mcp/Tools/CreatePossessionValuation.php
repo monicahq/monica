@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Record what a possession is worth on a date: the type, the date and the amount in its currency are required. A valuation is never changed afterwards. To correct one, record a new valuation. The latest by date becomes the current value of the possession. The change is written to the account log.')]
+#[Description('Record what a possession is worth on a date. A valuation never changes: to correct one, record a new one. The latest by date gives the current value.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,18 +48,18 @@ class CreatePossessionValuation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
             'type' => $schema->string()->enum(array_column(PossessionValuationTypeEnum::cases(), 'value'))->description('Where the figure comes from.')->required(),
-            'valued_on' => $schema->string()->description('The day the estimate applies to, as YYYY-MM-DD.')->required(),
-            'confidence' => $schema->string()->enum(array_column(PossessionValuationConfidenceEnum::cases(), 'value'))->description('How sure somebody is of the figure. Unknown when left out.'),
-            'amount' => $schema->number()->description('What the possession is worth, 0 or more.')->required(),
-            'currency' => $schema->string()->description('The currency of the amount: a code from list-currencies, one of the account\'s currencies.')->required(),
-            'valuer' => $schema->string()->description('Who estimated it: a jeweller, an auction house, the owner.'),
-            'method' => $schema->string()->description('How it was estimated, such as comparable sales.'),
-            'reference_number' => $schema->string()->description('The reference of the appraisal, the listing or the offer.'),
-            'source_url' => $schema->string()->description('A full web address where the valuation can be checked.'),
-            'note' => $schema->string()->description('Anything worth remembering about the valuation.'),
+            'valued_on' => $schema->string()->description('YYYY-MM-DD.')->required(),
+            'confidence' => $schema->string()->enum(array_column(PossessionValuationConfidenceEnum::cases(), 'value'))->description('Unknown by default.'),
+            'amount' => $schema->number()->description('0 or more.')->required(),
+            'currency' => $schema->string()->description('Account currency from list-currencies.')->required(),
+            'valuer' => $schema->string()->description('Who estimated it.'),
+            'method' => $schema->string()->description('How, such as comparable sales.'),
+            'reference_number' => $schema->string()->description('Appraisal, listing or offer.'),
+            'source_url' => $schema->string()->description('Full URL.'),
+            'note' => $schema->string()->description('Free note.'),
         ];
     }
 }

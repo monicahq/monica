@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Record an object somebody owns in a vault. It has one possession type, and optionally a location, what it would cost to replace and tags. Unless given, its status is owned, its quantity is 1 and it is not featured. Record how it was acquired with create-possession-transaction. Write the values of its fields with set-possession-values. The change is written to the account log.')]
+#[Description('Record an object somebody owns. Then use set-possession-values and create-possession-transaction.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -45,18 +45,18 @@ class CreatePossession extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'type_id' => $schema->string()->description('The id of its possession type, as list-possession-types gives it. The type never changes afterwards.')->required(),
-            'name' => $schema->string()->description('What it is called, like “Michael’s Chrysler Sebring”.')->required(),
-            'description' => $schema->string()->description('A free description, up to 2,000 characters.'),
-            'location_id' => $schema->string()->description('The id of the location where it is now, as list-locations gives it.'),
-            'identifier' => $schema->string()->description('A serial number, a vehicle identification number or a frame number.'),
-            'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value'))->description('Its status. Owned when not given.'),
-            'quantity' => $schema->integer()->description('How many, from 1 to 1,000,000. 1 when not given.'),
-            'is_featured' => $schema->boolean()->description('Whether it is shown among the main possessions of the vault. A featured possession is placed last among them.'),
-            'declared_value' => $schema->number()->description('What it would cost to replace today, 0 or more, with two decimals.'),
-            'declared_value_currency' => $schema->string()->description('The currency of the declared value: a code from list-currencies, one of the account\'s currencies. Required when declared_value is given.'),
-            'tags' => $schema->array()->items($schema->string())->description('The names of its tags. A name matching a tag of the account, ignoring case, reuses that tag. Any other name creates a tag.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'type_id' => $schema->string()->description('The id from list-possession-types. Cannot change later.')->required(),
+            'name' => $schema->string()->description('Like “Michael’s Chrysler Sebring”.')->required(),
+            'description' => $schema->string()->description('Up to 2,000 characters.'),
+            'location_id' => $schema->string()->description('The id from list-locations.'),
+            'identifier' => $schema->string()->description('Serial, VIN or frame number.'),
+            'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value'))->description('Owned by default.'),
+            'quantity' => $schema->integer()->description('1 to 1,000,000. 1 by default.'),
+            'is_featured' => $schema->boolean()->description('Placed last among featured ones.'),
+            'declared_value' => $schema->number()->description('Replacement cost, 0 or more.'),
+            'declared_value_currency' => $schema->string()->description('Account currency from list-currencies. Required with declared_value.'),
+            'tags' => $schema->array()->items($schema->string())->description('Tag names; an existing name (any case) is reused, others are created.'),
         ];
     }
 }

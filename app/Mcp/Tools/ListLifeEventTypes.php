@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the kinds of life event the account can record, such as Moved house or Started a job, sorted by category.')]
+#[Description('List the life event types of the account, such as Moved house, sorted by category.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -41,8 +41,8 @@ class ListLifeEventTypes extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many life event types a page holds: {$default} unless asked, {$maximum} at most."),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("At most {$maximum}; default {$default}."),
         ];
     }
 }

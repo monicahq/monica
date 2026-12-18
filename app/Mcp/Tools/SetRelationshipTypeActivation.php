@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Offer a kind of relationship when contacts are linked, or stop offering it. Relationships already written with it stay. The change is written to the account log.')]
+#[Description('Offer or stop offering a relationship type. Existing relationships stay.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class SetRelationshipTypeActivation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'relationship_type' => $schema->string()->description('The id of the relationship type, as list-relationship-types gives it.')->required(),
-            'is_active' => $schema->boolean()->description('True to offer it, false to stop offering it.')->required(),
+            'relationship_type' => $schema->string()->description('The id from list-relationship-types.')->required(),
+            'is_active' => $schema->boolean()->description('True to offer it.')->required(),
         ];
     }
 }

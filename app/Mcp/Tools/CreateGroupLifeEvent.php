@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Record a life event on a group, such as a meeting or an outing, on a date, with the members who were there. It shows on the group page and on the timeline of every one of them, the first being the person it is recorded for. Read the custom fields of the type with get-life-event-type-fields first: values are keyed by field id. A file field cannot be written. The change is written to the account log.')]
+#[Description('Record a life event on a group, such as an outing, with the members who were there. It shows on the group page and on the timeline of each of them.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -63,17 +63,17 @@ class CreateGroupLifeEvent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'life_event_type' => $schema->string()->description('The id of its type, as list-life-event-types gives it. A type switched off cannot be chosen.')->required(),
-            'happened_on' => $schema->string()->description('The day it happened, as YYYY-MM-DD.')->required(),
-            'participants' => $schema->array()->items($schema->string())->description('The ids of the contacts who were there, in order, as list-contacts gives them. The first is the person it is recorded for.')->required(),
-            'title' => $schema->string()->nullable()->description('A title. Without one it is called by the name of its type.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'life_event_type' => $schema->string()->description('The id from list-life-event-types. Not a type switched off.')->required(),
+            'happened_on' => $schema->string()->description('YYYY-MM-DD.')->required(),
+            'participants' => $schema->array()->items($schema->string())->description('The ids of the contacts who were there, from list-contacts. The first is the person it is recorded for.')->required(),
+            'title' => $schema->string()->nullable()->description('Title; defaults to the type name.'),
             'narrative' => $schema->string()->nullable()->description('What happened.'),
             'location' => $schema->string()->nullable()->description('Where it happened.'),
-            'duration_in_minutes' => $schema->integer()->nullable()->description('How long it lasted, in minutes.'),
-            'is_in_person' => $schema->boolean()->nullable()->description('Whether the person you are working for met the participants in person. Only meaningful when they were there with somebody else. Left out on a new life event, it takes the suggestion of its type; left out on a change, it keeps the saved answer; null clears it. Unspecified is not the same as remote.'),
-            'fields' => $schema->object()->description('The values of the custom fields, keyed by the field id get-life-event-type-fields gives. A select field takes the id of its choice.'),
+            'duration_in_minutes' => $schema->integer()->nullable()->description('Duration in minutes.'),
+            'is_in_person' => $schema->boolean()->nullable()->description('Met the participants in person; left out, the type suggests it. Unspecified is not remote.'),
+            'fields' => $schema->object()->description('Custom values keyed by field id from get-life-event-type-fields; a select field takes its choice id.'),
         ];
     }
 }

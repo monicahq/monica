@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a kind of relationship, change its roles or whether it reads the same both ways, or move it to another category. Whether it is offered changes with set-relationship-type-activation. The change is written to the account log.')]
+#[Description('Change a relationship type. Offering it is set-relationship-type-activation.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -49,12 +49,12 @@ class UpdateRelationshipType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'relationship_type' => $schema->string()->description('The id of the relationship type, as list-relationship-types gives it.')->required(),
-            'relationship_category_id' => $schema->string()->description('The id of the category to move it to, as list-relationship-categories gives it.'),
-            'name' => $schema->string()->description('The new name.'),
-            'role_a' => $schema->string()->description('The new role of the first contact.'),
-            'role_b' => $schema->string()->nullable()->description('The new role of the other contact. It cannot be null when is_symmetric is false.'),
-            'is_symmetric' => $schema->boolean()->nullable()->description('True when both contacts hold the same role. A type that came with the account, or that relationships use, keeps its direction.'),
+            'relationship_type' => $schema->string()->description('The id from list-relationship-types.')->required(),
+            'relationship_category_id' => $schema->string()->description('The id of the new category, from list-relationship-categories.'),
+            'name' => $schema->string()->description('New name.'),
+            'role_a' => $schema->string()->description('New role of the first contact.'),
+            'role_b' => $schema->string()->nullable()->description('New role of the other contact; not null when is_symmetric is false.'),
+            'is_symmetric' => $schema->boolean()->nullable()->description('True when both hold the same role. Fixed for a type that came with the account or is in use.'),
         ];
     }
 }

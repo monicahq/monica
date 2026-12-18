@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Write a reminder about a group as a whole, with a date of its own. It is notified on its day, once on each channel the account switched on, and never ahead of it. The change is written to the account log.')]
+#[Description('Create a reminder about a group with its own date.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld]
@@ -56,14 +56,14 @@ class CreateGroupReminder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'name' => $schema->string()->description('What the reminder says.')->required(),
-            'starts_on' => $schema->string()->description('The first date, as YYYY-MM-DD. It cannot be before today.')->required(),
-            'cadence' => $schema->string()->enum(ReminderCadenceEnum::values())->description('How often the reminder comes back.')->required(),
-            'interval' => $schema->integer()->description('The number of cadence units between two dates, from 1 to 99: cadence weekly with interval 2 means every two weeks.'),
-            'time' => $schema->string()->description('The local time the reminder is notified at, as HH:MM.')->required(),
-            'timezone' => $schema->string()->description('The time zone the time is read in. The user\'s own when left out.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'name' => $schema->string()->description('Reminder text.')->required(),
+            'starts_on' => $schema->string()->description('YYYY-MM-DD, not before today.')->required(),
+            'cadence' => $schema->string()->enum(ReminderCadenceEnum::values())->description('Repetition.')->required(),
+            'interval' => $schema->integer()->description('Cadence units apart, 1 to 99 (weekly with 2: fortnightly).'),
+            'time' => $schema->string()->description('HH:MM, local.')->required(),
+            'timezone' => $schema->string()->description('Time zone; the user\'s own if left out.'),
         ];
     }
 }

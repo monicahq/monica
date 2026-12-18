@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a folder of a vault\'s Knowledge. Its notes and lists move to the folder given as move_to. Without move_to, they are deleted with the folder, and no tool brings them back. The last folder of a vault cannot be deleted. The change is written to the account log.')]
+#[Description('Delete a Knowledge folder; its notes and lists move to move_to, else are deleted for good. Not the last folder.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -57,9 +57,9 @@ class DeleteKnowledgeFolder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'folder' => $schema->string()->description('The id of the folder to delete, as list-knowledge gives it.')->required(),
-            'move_to' => $schema->string()->description('The id of another folder of the vault, as list-knowledge gives it, to move the notes and lists of the deleted folder to. Without it, the notes and lists are deleted too.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'folder' => $schema->string()->description('The id from list-knowledge.')->required(),
+            'move_to' => $schema->string()->description('The id of another folder, from list-knowledge.'),
         ];
     }
 }

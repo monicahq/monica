@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the support requests the account has opened, the most recently updated first, a page at a time: number, subject, category and status. A status of waiting_on_user means the support team has replied.')]
+#[Description('List the account\'s support requests, latest first. waiting_on_user means support replied.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,9 +48,9 @@ class ListSupportRequests extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'status' => $schema->string()->enum(SupportRequestStatusEnum::values())->description('Only the requests in this status.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many requests a page holds: {$default} unless asked, {$maximum} at most."),
+            'status' => $schema->string()->enum(SupportRequestStatusEnum::values())->description('Filter by status.'),
+            'page' => $schema->integer()->description('From 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, max {$maximum}."),
         ];
     }
 }

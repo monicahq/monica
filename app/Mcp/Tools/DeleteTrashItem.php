@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete one item of the trash of a vault for good, with everything deleted at the same time as it. This cannot be undone. The change is written to the account log.')]
+#[Description('Delete one trash item of a vault for good, with everything deleted with it. Cannot be undone.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -53,9 +53,9 @@ class DeleteTrashItem extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'kind' => $schema->string()->enum(['contact', 'entity', 'group', 'relationship', 'life-event', 'reminder', 'group-membership', 'group-note', 'group-file'])->description('The kind of the item, as list-trash gives it.')->required(),
-            'item' => $schema->string()->description('The id of the item, as list-trash gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'kind' => $schema->string()->enum(['contact', 'entity', 'group', 'relationship', 'life-event', 'reminder', 'group-membership', 'group-note', 'group-file'])->description('Kind, from list-trash.')->required(),
+            'item' => $schema->string()->description('The id from list-trash.')->required(),
         ];
     }
 }

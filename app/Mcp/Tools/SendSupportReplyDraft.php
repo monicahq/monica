@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: send the draft reply of a support request. It goes out exactly as send-support-reply does (emailed to the user, shown in their request, signed with the name of the administrator sending it), the request moves to the status given (waiting_on_user by default), and the draft is deleted.')]
+#[Description('Admin: send a support request\'s draft reply as send-support-reply does (emailed to the user) and delete the draft. Status becomes waiting_on_user unless given.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld]
@@ -55,8 +55,8 @@ class SendSupportReplyDraft extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-queue gives it.')->required(),
-            'status' => $schema->string()->enum(SupportRequestStatusEnum::values())->description('Where the request moves after the reply.'),
+            'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
+            'status' => $schema->string()->enum(SupportRequestStatusEnum::values())->description('Status after the reply.'),
         ];
     }
 }

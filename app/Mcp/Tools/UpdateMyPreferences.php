@@ -23,7 +23,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change the preferences of the account holder, with the rules of the Preferences screen: the language, the time, date and number formats, whether links carry names, and whether a contact without a photo is drawn with their Gravatar. A date or number format sent as null follows the language again. The change is written to the account log.')]
+#[Description('Change the preferences of the account holder, as the Preferences screen does.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -42,12 +42,12 @@ class UpdateMyPreferences extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'locale' => $schema->string()->enum(AvailableLocales::codes())->description('The language Monica is shown in.'),
-            'time_format' => $schema->string()->enum(array_column(TimeFormatEnum::cases(), 'value'))->description('24 for a 24-hour clock, 12 for a 12-hour clock.'),
-            'date_format' => $schema->string()->enum(array_column(DateFormatEnum::cases(), 'value'))->description('The order dates are written in. Null follows the language.'),
-            'number_format' => $schema->string()->enum(array_column(NumberFormatEnum::cases(), 'value'))->description('The separators numbers are written with. Null follows the language.'),
-            'uses_readable_addresses' => $schema->boolean()->description('Whether links name the vault and the contact they open, rather than carry their identifiers.'),
-            'uses_gravatar' => $schema->boolean()->description('Whether a contact without a photo is drawn with the Gravatar of one of their email addresses. Monica fetches it itself; Gravatar receives only a hash of the address.'),
+            'locale' => $schema->string()->enum(AvailableLocales::codes())->description('Interface language.'),
+            'time_format' => $schema->string()->enum(array_column(TimeFormatEnum::cases(), 'value'))->description('24 or 12 hour clock.'),
+            'date_format' => $schema->string()->enum(array_column(DateFormatEnum::cases(), 'value'))->description('Date order. Null follows the language.'),
+            'number_format' => $schema->string()->enum(array_column(NumberFormatEnum::cases(), 'value'))->description('Number separators. Null follows the language.'),
+            'uses_readable_addresses' => $schema->boolean()->description('Links name the vault and contact instead of ids.'),
+            'uses_gravatar' => $schema->boolean()->description('Show a Gravatar for contacts without a photo; Gravatar gets only a hash.'),
         ];
     }
 }

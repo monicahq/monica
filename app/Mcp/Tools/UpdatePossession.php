@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change what is known of a possession: its name, description, location, identifier, status, quantity, whether it is featured, what it would cost to replace, or its tags. How it was acquired is a transaction, changed with update-possession-transaction. Its type never changes. The change is written to the account log.')]
+#[Description('Change a possession. Its type never changes; acquisition changes with update-possession-transaction.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -47,18 +47,18 @@ class UpdatePossession extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'name' => $schema->string()->description('The new name.'),
-            'description' => $schema->string()->nullable()->description('A free description, up to 2,000 characters.'),
-            'location_id' => $schema->string()->nullable()->description('The id of the location where it is now, as list-locations gives it.'),
-            'identifier' => $schema->string()->nullable()->description('A serial number or another identifier.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'name' => $schema->string()->description('New name.'),
+            'description' => $schema->string()->nullable()->description('Up to 2,000 characters.'),
+            'location_id' => $schema->string()->nullable()->description('The id from list-locations.'),
+            'identifier' => $schema->string()->nullable()->description('Serial number or other identifier.'),
             'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value'))->description('The new status.'),
-            'quantity' => $schema->integer()->description('How many, from 1 to 1,000,000.'),
-            'is_featured' => $schema->boolean()->description('Whether it is shown among the main possessions. A possession that becomes featured is placed last. A possession that stops being featured leaves the order.'),
-            'declared_value' => $schema->number()->nullable()->description('What it would cost to replace today, 0 or more, with two decimals.'),
-            'declared_value_currency' => $schema->string()->nullable()->description('The currency of the declared value: a code from list-currencies, one of the account\'s currencies. Required when declared_value is given.'),
-            'tags' => $schema->array()->items($schema->string())->nullable()->description('The names of all its tags, replacing the tags it carries. A name matching a tag of the account, ignoring case, reuses that tag. Any other name creates a tag.'),
+            'quantity' => $schema->integer()->description('1 to 1,000,000.'),
+            'is_featured' => $schema->boolean()->description('Becoming featured places it last.'),
+            'declared_value' => $schema->number()->nullable()->description('Replacement cost, 0 or more.'),
+            'declared_value_currency' => $schema->string()->nullable()->description('Account currency from list-currencies. Required with declared_value.'),
+            'tags' => $schema->array()->items($schema->string())->nullable()->description('All its tag names, replacing the current ones; an existing name (any case) is reused, others are created.'),
         ];
     }
 }

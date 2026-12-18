@@ -23,7 +23,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the contacts of one vault, a page at a time, optionally narrowed by a search, a grouping, contact categories or groups of the vault. Each contact comes with the columns the vault shows in its list.')]
+#[Description('List the contacts of a vault, a page at a time, with the columns the vault shows.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -51,16 +51,16 @@ class ListContacts extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'query' => $schema->string()->description('Words to search the contacts of the vault for.'),
-            'filter' => $schema->string()->enum(ContactGroupingEnum::values())->description('Only the contacts of one grouping. all, the default, leaves out archived contacts and people without a record of their own; names-only lists only the people without a record of their own; favourites lists only the favourites.'),
-            'sort' => $schema->string()->enum(ContactSortEnum::values())->description('What the list is ordered by.'),
-            'direction' => $schema->string()->enum(SortDirectionEnum::values())->description('The direction of the order.'),
-            'categories' => $schema->array()->items($schema->integer())->description('The ids of contact categories, as list-contact-categories gives them; only the people holding any of them.'),
-            'groups' => $schema->array()->items($schema->string())->description('The ids of groups of the vault, as list-groups gives them; only the people who are current members of any of them.'),
-            'deceased' => $schema->string()->enum([Contact::LIVING, Contact::DECEASED])->description('Limit the list to living or deceased contacts.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many contacts a page holds: {$default} unless asked, {$maximum} at most."),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'query' => $schema->string()->description('Search words.'),
+            'filter' => $schema->string()->enum(ContactGroupingEnum::values())->description('all (default) omits archived and partial people; names-only keeps partial ones.'),
+            'sort' => $schema->string()->enum(ContactSortEnum::values())->description('Sort order.'),
+            'direction' => $schema->string()->enum(SortDirectionEnum::values())->description('Sort direction.'),
+            'categories' => $schema->array()->items($schema->integer())->description('The ids from list-contact-categories; people holding any.'),
+            'groups' => $schema->array()->items($schema->string())->description('The ids from list-groups; current members of any.'),
+            'deceased' => $schema->string()->enum([Contact::LIVING, Contact::DECEASED])->description('Living or deceased only.'),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, at most {$maximum}."),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a note of a vault\'s Knowledge for good. No tool brings it back. The change is written to the account log.')]
+#[Description('Delete a Knowledge note for good.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -52,8 +52,8 @@ class DeleteKnowledgeNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'note' => $schema->string()->description('The id of the note, as list-knowledge gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'note' => $schema->string()->description('The id from list-knowledge.')->required(),
         ];
     }
 }

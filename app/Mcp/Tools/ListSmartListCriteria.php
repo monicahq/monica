@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Describe what a smart list condition can ask in one vault: the criteria, the operators each takes and the value they expect, the template fields that can be filtered, and the groups, categories, types and people a condition can name.')]
+#[Description('What smart list conditions can use in a vault: criteria, operators, values, template fields and the records they can name.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class ListSmartListCriteria extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'template_ids' => $schema->array()->items($schema->string())->description('Only the fields of these templates, as list-templates gives them. Every template when left out.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'template_ids' => $schema->array()->items($schema->string())->description('Only fields of these templates, from list-templates. Default all.'),
         ];
     }
 }

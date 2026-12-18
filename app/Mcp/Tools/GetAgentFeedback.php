@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: read one report an AI agent sent with submit-feedback, with what it tried, what it observed and expected, the fix it suggests, and the notes administrators left.')]
+#[Description('Admin: read one submit-feedback report with its notes.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -51,7 +51,7 @@ class GetAgentFeedback extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'report' => $schema->string()->description('The id of the report, as list-agent-feedback gives it.')->required(),
+            'report' => $schema->string()->description('The id from list-agent-feedback.')->required(),
         ];
     }
 }

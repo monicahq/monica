@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Put a contact on another template, or on another published version of its own. Answers with no matching field on the new template are set aside under Unused answers, not deleted, and reminders on them stop. Preview the change with preview-contact-template-change first and show the result to the person before calling this. The change is written to the account log and to the contact\'s version history.')]
+#[Description('Put a contact on another template or published version. Unmatched answers are set aside under Unused answers, not deleted, and their reminders stop. Run preview-contact-template-change first; show the person.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,10 +48,10 @@ class ChangeContactTemplate extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contact' => $schema->string()->description('The id of the contact, as list-contacts gives it.')->required(),
-            'template' => $schema->string()->description('The id of the template to put the contact on, as list-templates gives it.')->required(),
-            'structure_version_id' => $schema->integer()->nullable()->description('A published version of that template, as list-template-versions gives it. Leave it out to use what the template publishes now.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
+            'structure_version_id' => $schema->integer()->nullable()->description('Published version from list-template-versions; current when left out.'),
         ];
     }
 }

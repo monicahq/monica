@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a possession tag or give it another vault colour. The change is written to the account log.')]
+#[Description('Rename a possession tag or change its colour.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,9 +45,9 @@ class UpdatePossessionTag extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_tag' => $schema->string()->description('The id of the possession tag, as list-possession-tags gives it.')->required(),
-            'name' => $schema->string()->description('The new name, up to 50 characters.'),
-            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('One of the vault colours, as a hexadecimal value.'),
+            'possession_tag' => $schema->string()->description('The id from list-possession-tags.')->required(),
+            'name' => $schema->string()->description('New name, up to 50 characters.'),
+            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour, hex.'),
         ];
     }
 }

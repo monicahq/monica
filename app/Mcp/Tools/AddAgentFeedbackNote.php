@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: leave a note on an agent feedback report for the other administrators. Nobody else reads it. The status does not change.')]
+#[Description('Admin: add a note to a feedback report. Status stays.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -51,8 +51,8 @@ class AddAgentFeedbackNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'report' => $schema->string()->description('The id of the report, as list-agent-feedback gives it.')->required(),
-            'body' => $schema->string()->description('The note, as plain text.')->required(),
+            'report' => $schema->string()->description('The id from list-agent-feedback.')->required(),
+            'body' => $schema->string()->description('Plain text.')->required(),
         ];
     }
 }

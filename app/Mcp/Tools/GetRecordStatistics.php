@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Count the records of one kind in a vault (people, or one entity type such as Animals): how many there are, how many are archived, which templates and versions they use, and how many sit on an older version of their template. Archived records are counted apart and nowhere else.')]
+#[Description('Count the records of one kind in a vault by template and version, with archived and outdated counts.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,8 +46,8 @@ class GetRecordStatistics extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'record_kind' => $schema->string()->description('`contacts` for people, or the id of an entity type, as list-entity-types gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'record_kind' => $schema->string()->description('`contacts`, or an entity type id from list-entity-types.')->required(),
         ];
     }
 }

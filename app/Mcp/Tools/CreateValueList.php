@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a value list: a named set of choices a template field can offer, such as the suppliers of a business. It starts empty. The change is written to the account log.')]
+#[Description('Create an empty value list: a named set of choices a template field can offer.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -38,7 +38,7 @@ class CreateValueList extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name' => $schema->string()->description('The name of the list, up to 255 characters.')->required(),
+            'name' => $schema->string()->description('Up to 255 characters.')->required(),
         ];
     }
 }

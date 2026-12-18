@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Ask the people who run this instance for help. Pick a category, write a subject and a message of at least 10 characters. A person reads it and replies by email and in the request. The user is sent a copy. Files cannot be sent from here.')]
+#[Description('Ask the support team of this instance for help. A person replies by email and in the request; the user is emailed a copy. No files.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld]
@@ -46,9 +46,9 @@ class CreateSupportRequest extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'category' => $schema->string()->enum(SupportCategoryEnum::values())->description('What it is about: feature, billing, email (emails not received), question, or technical (something broken).')->required(),
-            'subject' => $schema->string()->description('A short summary.')->required(),
-            'body' => $schema->string()->description('What is going on, in Markdown, at least 10 characters.')->required(),
+            'category' => $schema->string()->enum(SupportCategoryEnum::values())->description('feature, billing, email (emails not received), question, or technical (something broken).')->required(),
+            'subject' => $schema->string()->description('Short summary.')->required(),
+            'body' => $schema->string()->description('Markdown, at least 10 characters.')->required(),
         ];
     }
 }

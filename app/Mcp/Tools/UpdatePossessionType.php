@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a possession type, give it another vault colour, or set, change or remove its icon. The change is written to the account log.')]
+#[Description('Rename a possession type or change its colour or icon.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -46,10 +46,10 @@ class UpdatePossessionType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id of the possession type, as list-possession-types gives it.')->required(),
-            'name' => $schema->string()->description('The new name.'),
-            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('One of the vault colours, as a hexadecimal value.'),
-            'icon' => $schema->string()->enum(Section::ICONS)->nullable()->description('One of the glyphs of the catalogue.'),
+            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
+            'name' => $schema->string()->description('New name.'),
+            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour, hex.'),
+            'icon' => $schema->string()->enum(Section::ICONS)->nullable()->description('Icon.'),
         ];
     }
 }

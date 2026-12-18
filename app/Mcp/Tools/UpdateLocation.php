@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a place of the account, move it inside another place or to the top level, or change its emoji or address. Everything inside it moves with it. The change is written to the account log.')]
+#[Description('Rename or move a place, or change its emoji or address. Places inside move along.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,11 +44,11 @@ class UpdateLocation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'location' => $schema->string()->description('The id of the place, as list-locations gives it.')->required(),
-            'name' => $schema->string()->description('The name, such as Garage.'),
-            'parent_id' => $schema->string()->nullable()->description('The id of the place to move it inside, as list-locations gives it. Null moves it to the top level.'),
-            'emoji' => $schema->string()->nullable()->description('One emoji shown in place of the default icon. Null shows the default icon again.'),
-            'address' => $schema->string()->nullable()->description('The address as free text. Null makes the place use the address of the nearest place around it that has one.'),
+            'location' => $schema->string()->description('The id from list-locations.')->required(),
+            'name' => $schema->string()->description('Such as Garage.'),
+            'parent_id' => $schema->string()->nullable()->description('The id from list-locations of the new parent. Null: top level.'),
+            'emoji' => $schema->string()->nullable()->description('One emoji. Null restores the default icon.'),
+            'address' => $schema->string()->nullable()->description('Free text. Null uses the nearest enclosing address.'),
         ];
     }
 }

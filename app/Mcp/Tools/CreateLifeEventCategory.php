@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a category to file kinds of life event under, such as Sport. It is added at the end of the list. The change is written to the account log.')]
+#[Description('Create a category of life event types, added at the end.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -38,7 +38,7 @@ class CreateLifeEventCategory extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name' => $schema->string()->description('The name of the category, such as Sport.')->required(),
+            'name' => $schema->string()->description('Name, such as Sport.')->required(),
         ];
     }
 }

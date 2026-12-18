@@ -17,7 +17,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: reject a testimonial that waits for review, with a reason its author reads. The author is emailed and may edit and send it again. The version read must still be the current one.')]
+#[Description('Admin: reject a pending testimonial with a reason. Emails the author, who may revise it. version must be current.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -31,9 +31,9 @@ class RejectTestimonial extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'testimonial' => $schema->string()->description('The id of the testimonial, as list-testimonial-queue gives it.')->required(),
-            'version' => $schema->integer()->description('The version of the testimonial that was read, as get-testimonial-for-review gives it.')->required(),
-            'reason' => $schema->string()->description('Why it is not approved, 1,000 characters at most.')->required(),
+            'testimonial' => $schema->string()->description('The id from list-testimonial-queue.')->required(),
+            'version' => $schema->integer()->description('Version read, from get-testimonial-for-review.')->required(),
+            'reason' => $schema->string()->description('Shown to the author, 1,000 characters max.')->required(),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Write a note in a vault\'s Knowledge. The text is Markdown: # for a heading, - for a bullet, - [ ] for a task, > for a quote. Without a folder it goes to the first folder, and a vault without any gets "General". A note links to no contact, possession or other note. The change is written to the account log.')]
+#[Description('Write a Knowledge note. Without a folder it goes to the first one. A note links to no contact, possession or other note.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -49,10 +49,10 @@ class CreateKnowledgeNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'title' => $schema->string()->description('The title of the note. "Untitled note" when left out.'),
-            'body' => $schema->string()->description('The text of the note, in Markdown.'),
-            'folder_id' => $schema->string()->description('The id of the folder to write the note in, as list-knowledge gives it.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'title' => $schema->string()->description('"Untitled note" when left out.'),
+            'body' => $schema->string()->description('Markdown text.'),
+            'folder_id' => $schema->string()->description('The id from list-knowledge.'),
         ];
     }
 }

@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the people of a vault it may be time to reconnect with, each with their rhythm, Last in touch and next suggested day. Use it to answer "who should I reconnect with": the default view, needs_attention, holds the people whose suggested day has come, the longest waiting first. upcoming holds those still to come and those snoozed, all holds everybody with a rhythm.')]
+#[Description('List people of a vault to reconnect with. needs_attention (default): suggested day reached, longest waiting first; upcoming: not yet or snoozed; all: everybody with a rhythm.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,10 +48,10 @@ class ListKeepInTouch extends Tool
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'view' => $schema->string()->enum(KeepInTouchViewEnum::values())->description('Which people to list. needs_attention when left out.'),
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many people a page holds: {$default} unless asked, {$maximum} at most."),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'view' => $schema->string()->enum(KeepInTouchViewEnum::values())->description('needs_attention if left out.'),
+            'page' => $schema->integer()->description('From 1.'),
+            'per_page' => $schema->integer()->description("Default {$default}, max {$maximum}."),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete up to 500 contacts of one vault at once, each exactly as delete-contact would. A contact that may not be deleted, such as the one representing the user, is kept and listed with the reason. An id matching no contact of the vault is skipped and listed as missing. Nothing an assistant can call brings a contact back, so ask before calling it. Each deletion is written to the account log.')]
+#[Description('Delete up to 500 contacts of a vault, as delete-contact does; those refused or unknown are listed. No tool brings a contact back, so ask first.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class DeleteContacts extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'contacts' => $schema->array()->items($schema->string())->description('The ids of the contacts to delete, as list-contacts gives them. At most 500.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'contacts' => $schema->array()->items($schema->string())->description('The ids from list-contacts. At most 500.')->required(),
         ];
     }
 }

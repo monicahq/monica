@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Take a life event off the timeline of everybody who was there. restore-life-event puts it back. The change is written to the account log.')]
+#[Description('Delete a life event from the timeline of everybody who was there. restore-life-event puts it back.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -52,8 +52,8 @@ class DeleteLifeEvent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'life_event' => $schema->string()->description('The id of the life event, as list-life-events gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'life_event' => $schema->string()->description('The id from list-life-events.')->required(),
         ];
     }
 }

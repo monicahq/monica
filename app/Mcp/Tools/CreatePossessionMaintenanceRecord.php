@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Record one job done on a possession: the type, a title and the day it was performed are required. Record a new one for every job rather than changing an earlier one, so the history of the work is kept. The conditions are the account\'s possession conditions, as list-possession-conditions gives them. The change is written to the account log.')]
+#[Description('Record one job done on a possession. Record a new one for every job rather than changing an earlier one.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -47,18 +47,18 @@ class CreatePossessionMaintenanceRecord extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'maintenance_type' => $schema->string()->enum(array_column(PossessionMaintenanceTypeEnum::cases(), 'value'))->description('The kind of job.')->required(),
-            'title' => $schema->string()->description('What was done, such as re-plating or a new gasket.')->required(),
-            'performed_by' => $schema->string()->description('Who did the job, a person or a workshop, as text.'),
-            'performed_on' => $schema->string()->description('The day the job was done, as YYYY-MM-DD, not after today.')->required(),
-            'cost' => $schema->number()->description('What the job cost, 0 or more. Needs a currency.'),
-            'currency' => $schema->string()->description('The currency of the cost: a code from list-currencies, one of the account\'s currencies.'),
-            'condition_before_id' => $schema->string()->description('The id of the condition the possession was in before the job, as list-possession-conditions gives it.'),
-            'condition_after_id' => $schema->string()->description('The id of the condition the possession was in after the job, as list-possession-conditions gives it.'),
-            'next_due_on' => $schema->string()->description('The day the job should be done again, as YYYY-MM-DD, not before the job.'),
-            'description' => $schema->string()->description('What was found and what was done.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'maintenance_type' => $schema->string()->enum(array_column(PossessionMaintenanceTypeEnum::cases(), 'value'))->description('Kind of job.')->required(),
+            'title' => $schema->string()->description('Such as re-plating.')->required(),
+            'performed_by' => $schema->string()->description('Who did it, as text.'),
+            'performed_on' => $schema->string()->description('YYYY-MM-DD, not after today.')->required(),
+            'cost' => $schema->number()->description('0 or more; needs a currency.'),
+            'currency' => $schema->string()->description('Account currency from list-currencies.'),
+            'condition_before_id' => $schema->string()->description('The id from list-possession-conditions.'),
+            'condition_after_id' => $schema->string()->description('The id from list-possession-conditions.'),
+            'next_due_on' => $schema->string()->description('YYYY-MM-DD, not before performed_on.'),
+            'description' => $schema->string()->description('What was found and done.'),
         ];
     }
 }

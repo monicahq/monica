@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a value of a value list, which is only allowed while nothing uses it; otherwise stop offering it with set-value-list-item-activation. The change is written to the account log.')]
+#[Description('Delete an unused value of a value list; otherwise stop offering it with set-value-list-item-activation.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -52,8 +52,8 @@ class DeleteValueListItem extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'value_list' => $schema->integer()->description('The id of the value list, as list-value-lists gives it.')->required(),
-            'value_list_item' => $schema->integer()->description('The id of the value, as list-value-lists gives it among the items of its list.')->required(),
+            'value_list' => $schema->integer()->description('The id from list-value-lists.')->required(),
+            'value_list_item' => $schema->integer()->description('The id of an item from list-value-lists.')->required(),
         ];
     }
 }

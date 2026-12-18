@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Add a folder to the Knowledge of a vault, after the folders already there. Folders are not nested. The change is written to the account log.')]
+#[Description('Add a Knowledge folder at the end. Folders are not nested.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class CreateKnowledgeFolder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'name' => $schema->string()->description('The name of the folder, such as Home or Travel.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'name' => $schema->string()->description('Such as Home or Travel.')->required(),
         ];
     }
 }

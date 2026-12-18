@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a category of life event types to another place in the list. The change is written to the account log.')]
+#[Description('Move a category of life event types in the list.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class SetLifeEventCategoryPosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'life_event_category' => $schema->string()->description('The id of the category, as list-life-event-categories gives it.')->required(),
-            'position' => $schema->integer()->description('Where it goes in the list of categories, counting from 1.')->required(),
+            'life_event_category' => $schema->string()->description('The id from list-life-event-categories.')->required(),
+            'position' => $schema->integer()->description('New position, from 1.')->required(),
         ];
     }
 }

@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read the months of one year of a calendar, in the order they come: number, whether it is the leap month, name and number of days. A leap month carries the number of the month it doubles.')]
+#[Description('The months of one year of a calendar, in order: number, is_leap_month, name, days. A leap month carries the number of the month it doubles.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,8 +46,8 @@ class GetCalendarYear extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'calendar' => $schema->string()->description('The id of the calendar, as list-calendars gives it.')->required(),
-            'year' => $schema->integer()->description('The year, in the calendar\'s own numbering.')->required(),
+            'calendar' => $schema->string()->description('The id from list-calendars.')->required(),
+            'year' => $schema->integer()->description('Year in the calendar\'s own numbering.')->required(),
         ];
     }
 }

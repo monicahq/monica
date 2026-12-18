@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the smart lists of one vault, in the order they are shown, each with its conditions and any problem that holds it back. Lists that use sensitive fields are omitted unless the connection has the sensitive-fields ability.')]
+#[Description('List the smart lists of a vault in order. Lists using sensitive fields are omitted without the sensitive-fields ability.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -44,7 +44,7 @@ class ListSmartLists extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
         ];
     }
 }

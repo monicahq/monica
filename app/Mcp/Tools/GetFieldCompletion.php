@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Say, for one template of a kind of record in a vault, how many records fill in each field, against how many records are offered the field. A record counts once per field, values set aside by a change of template do not count, and partial contacts are left out.')]
+#[Description('For one template in a vault, how many records fill each field out of those offered it. Partial contacts do not count.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,11 +48,11 @@ class GetFieldCompletion extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'record_kind' => $schema->string()->description('`contacts` for people, or the id of an entity type, as list-entity-types gives it.')->required(),
-            'template' => $schema->string()->description('The id of the template, as get-record-statistics gives it.')->required(),
-            'version' => $schema->integer()->nullable()->description('One version number of that template. Leave it out to count every version.'),
-            'order' => $schema->string()->enum(['lowest', 'form'])->nullable()->description('`lowest` puts the least filled fields first, `form` keeps the order of the form. Defaults to `lowest`.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'record_kind' => $schema->string()->description('`contacts`, or an entity type id from list-entity-types.')->required(),
+            'template' => $schema->string()->description('The id from get-record-statistics.')->required(),
+            'version' => $schema->integer()->nullable()->description('One version number. Default every version.'),
+            'order' => $schema->string()->enum(['lowest', 'form'])->nullable()->description('`lowest` puts least filled first, `form` keeps form order. Default `lowest`.'),
         ];
     }
 }

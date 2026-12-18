@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: save a draft reply to a support request without sending it. The user is not emailed and sees nothing, and the status does not change. A request holds one draft, shared by the administrators: saving again replaces it. An administrator reviews it in Monica, or sends it with send-support-reply-draft.')]
+#[Description('Admin: save the draft reply of a support request without sending; nothing is emailed. One shared draft per request; saving replaces it. Send with send-support-reply-draft.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -53,8 +53,8 @@ class SaveSupportReplyDraft extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-queue gives it.')->required(),
-            'body' => $schema->string()->description('The reply, in Markdown.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
+            'body' => $schema->string()->description('Markdown.')->required(),
         ];
     }
 }

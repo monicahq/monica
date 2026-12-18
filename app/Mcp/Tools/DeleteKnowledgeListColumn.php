@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Remove a column from a list of a vault\'s Knowledge, with what every item holds in it. No tool brings it back. The last column of a list cannot be removed. The change is written to the account log.')]
+#[Description('Remove a column and its cells from a Knowledge list, for good. The last column cannot be removed.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -54,9 +54,9 @@ class DeleteKnowledgeListColumn extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'list' => $schema->string()->description('The id of the list, as list-knowledge gives it.')->required(),
-            'column' => $schema->string()->description('The id of the column, as get-knowledge-list gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'list' => $schema->string()->description('The id from list-knowledge.')->required(),
+            'column' => $schema->string()->description('The id from get-knowledge-list.')->required(),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the possession tags of the account, the words it puts on its possessions such as “insured” or “to sell”, sorted by name, one page at a time. Each carries its colour.')]
+#[Description('List the possession tags of the account by name, a page at a time.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -37,12 +37,11 @@ class ListPossessionTags extends Tool
     /** @return array<string, Type> */
     public function schema(JsonSchema $schema): array
     {
-        $default = (int) config('monica.api_default_items_per_page');
         $maximum = (int) config('monica.api_maximum_items_per_page');
 
         return [
-            'page' => $schema->integer()->description('The page to read, starting at 1.'),
-            'per_page' => $schema->integer()->description("How many tags a page holds: {$default} unless asked, {$maximum} at most."),
+            'page' => $schema->integer()->description('Page, from 1.'),
+            'per_page' => $schema->integer()->description("{$maximum} at most."),
         ];
     }
 }

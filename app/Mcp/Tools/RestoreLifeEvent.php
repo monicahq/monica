@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Put a deleted life event back on the timeline of everybody who was there. The change is written to the account log.')]
+#[Description('Restore a deleted life event.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,8 +46,8 @@ class RestoreLifeEvent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'life_event' => $schema->string()->description('The id of the deleted life event, as list-life-events gave it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'life_event' => $schema->string()->description('The id of the deleted life event, from list-life-events.')->required(),
         ];
     }
 }

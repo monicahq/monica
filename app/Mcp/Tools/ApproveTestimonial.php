@@ -17,7 +17,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: approve a testimonial that waits for review. Approving does not publish it. The author is emailed. The version read must still be the current one.')]
+#[Description('Admin: approve a pending testimonial without publishing it. Emails the author. version must be current.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -31,8 +31,8 @@ class ApproveTestimonial extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'testimonial' => $schema->string()->description('The id of the testimonial, as list-testimonial-queue gives it.')->required(),
-            'version' => $schema->integer()->description('The version of the testimonial that was read, as get-testimonial-for-review gives it.')->required(),
+            'testimonial' => $schema->string()->description('The id from list-testimonial-queue.')->required(),
+            'version' => $schema->integer()->description('Version read, from get-testimonial-for-review.')->required(),
         ];
     }
 }

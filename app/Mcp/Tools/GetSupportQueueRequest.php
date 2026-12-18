@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For an administrator of the instance: read one support request of any account with its whole thread, internal notes included, a few facts about the account, how its status moved, and the GitHub issues it waits on.')]
+#[Description('Admin: read any support request with its thread, internal notes, account facts, status history and GitHub links.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -53,7 +53,7 @@ class GetSupportQueueRequest extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-queue gives it.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
         ];
     }
 }

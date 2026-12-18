@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a record of an entity type, such as an animal. It goes to the trash of the vault, where restore-trash-item can bring it back for 30 days. The change is written to the account log.')]
+#[Description('Delete an entity record. restore-trash-item brings it back within 30 days.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -52,8 +52,8 @@ class DeleteEntity extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'entity' => $schema->string()->description('The id of the record, as list-entities gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'entity' => $schema->string()->description('The id from list-entities.')->required(),
         ];
     }
 }

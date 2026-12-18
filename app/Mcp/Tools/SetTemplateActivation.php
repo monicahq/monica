@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Switch a template on, so it is offered for new records, or off. The change is written to the account log.')]
+#[Description('Switch a template on (offered for new records) or off.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,8 +44,8 @@ class SetTemplateActivation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id of the template, as list-templates gives it.')->required(),
-            'is_active' => $schema->boolean()->description('True to switch the template on, false to switch it off.')->required(),
+            'template' => $schema->string()->description('The id from list-templates.')->required(),
+            'is_active' => $schema->boolean()->description('True for on.')->required(),
         ];
     }
 }

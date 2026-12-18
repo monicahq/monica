@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a kind of record. A type still holding records is refused; switch it off instead. The change is written to the account log.')]
+#[Description('Delete an entity type that holds no records.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -50,7 +50,7 @@ class DeleteEntityType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'entity_type' => $schema->string()->description('The id of the entity type, as list-entity-types gives it.')->required(),
+            'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
         ];
     }
 }

@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Look one record of an entity type up in a vault, such as an animal, with every value its template holds.')]
+#[Description('Read one entity record, such as an animal, with every value of its template.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,8 +46,8 @@ class GetEntity extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'entity' => $schema->string()->description('The id of the record, as list-entities gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'entity' => $schema->string()->description('The id from list-entities.')->required(),
         ];
     }
 }

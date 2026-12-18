@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a vault, change what it is for or its colour, make it the default vault, choose what a new contact in it starts from, or choose which of People, Things and Knowledge its screens show. Hiding a section deletes nothing and changes no other tool. The change is written to the account log.')]
+#[Description('Change a vault: name, description, colour, default, new contact template, shown sections. Hiding a section deletes nothing.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,15 +45,15 @@ class UpdateVault extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'name' => $schema->string()->description('What the vault is called, such as Dunder Mifflin.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'name' => $schema->string()->description('Vault name.'),
             'description' => $schema->string()->nullable()->description('What the vault is for.'),
-            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('The colour the vault is told apart by.'),
-            'is_default' => $schema->boolean()->description('True makes this the vault records land in when nothing says which. False changes nothing.'),
-            'structure_version_id' => $schema->integer()->description('The published version of a contact template that every new contact in this vault starts from.'),
-            'shows_people' => $schema->boolean()->description('Whether the screens of the vault show People: its contacts, entities and groups.'),
-            'shows_things' => $schema->boolean()->description('Whether the screens of the vault show Things: its possessions.'),
-            'shows_knowledge' => $schema->boolean()->description('Whether the screens of the vault show Knowledge: its notes and lists.'),
+            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Colour.'),
+            'is_default' => $schema->boolean()->description('True makes it the default vault.'),
+            'structure_version_id' => $schema->integer()->description('Published contact template version new contacts start from.'),
+            'shows_people' => $schema->boolean()->description('Show People (contacts, entities, groups).'),
+            'shows_things' => $schema->boolean()->description('Show Things (possessions).'),
+            'shows_knowledge' => $schema->boolean()->description('Show Knowledge (notes, lists).'),
         ];
     }
 }

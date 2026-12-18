@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one support request of the account with its whole thread: what the user wrote, the replies of the support team, and the names and sizes of the files sent. The content of a file is not returned.')]
+#[Description('Read one support request with its thread and file names (not contents).')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -50,7 +50,7 @@ class GetSupportRequest extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id of the support request, as list-support-requests gives it.')->required(),
+            'support_request' => $schema->string()->description('The id from list-support-requests.')->required(),
         ];
     }
 }

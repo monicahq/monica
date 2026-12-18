@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Start a list in a vault\'s Knowledge, with the columns "Name" and "Note". Rename or add columns with update-knowledge-list-column and create-knowledge-list-column, then add items with create-knowledge-list-item. Without a folder it goes to the first folder. The change is written to the account log.')]
+#[Description('Start a Knowledge list with columns "Name" and "Note". Without a folder it goes to the first one.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -49,10 +49,10 @@ class CreateKnowledgeList extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'title' => $schema->string()->description('The title of the list. "Untitled list" when left out.'),
-            'description' => $schema->string()->description('What the list is for, in Markdown.'),
-            'folder_id' => $schema->string()->description('The id of the folder to put the list in, as list-knowledge gives it.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'title' => $schema->string()->description('"Untitled list" when left out.'),
+            'description' => $schema->string()->description('Markdown.'),
+            'folder_id' => $schema->string()->description('The id from list-knowledge.'),
         ];
     }
 }

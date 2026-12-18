@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Withdraw the testimonial of the user. One that was never published is deleted at once with its photo. A published one has its agreement taken back and waits for an administrator to remove it from the website.')]
+#[Description('Withdraw the user\'s testimonial: deleted at once if unpublished; if published, consent is revoked and it waits for an admin to take it off the website.')]
 #[IsReadOnly(false)]
 #[IsDestructive(true)]
 #[IsOpenWorld(false)]

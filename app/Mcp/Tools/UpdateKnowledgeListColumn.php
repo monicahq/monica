@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Rename a column of a list of a vault\'s Knowledge, move it among the columns, or both. Answers with the whole list. The change is written to the account log.')]
+#[Description('Rename or reorder a column of a Knowledge list.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,11 +48,11 @@ class UpdateKnowledgeListColumn extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'list' => $schema->string()->description('The id of the list, as list-knowledge gives it.')->required(),
-            'column' => $schema->string()->description('The id of the column, as get-knowledge-list gives it.')->required(),
-            'name' => $schema->string()->description('The new name of the column.'),
-            'position' => $schema->integer()->description('Where the column goes, 1 for first. A number past the end puts the column last.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'list' => $schema->string()->description('The id from list-knowledge.')->required(),
+            'column' => $schema->string()->description('The id from get-knowledge-list.')->required(),
+            'name' => $schema->string()->description('New name.'),
+            'position' => $schema->integer()->description('From 1; past the end puts it last.'),
         ];
     }
 }

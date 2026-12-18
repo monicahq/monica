@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Say how far a change of template started with change-template-of-records is, and once it has finished, how many records moved, were skipped or failed, with the reason for each record that did not move.')]
+#[Description('Progress of a change-template-of-records run; once done, records moved, skipped or failed, with reasons.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -46,8 +46,8 @@ class GetTemplateChange extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'template_change' => $schema->string()->description('The id of the change, as change-template-of-records gives it.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'template_change' => $schema->string()->description('The id from change-template-of-records.')->required(),
         ];
     }
 }

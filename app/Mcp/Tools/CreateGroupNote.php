@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Write a note about a group as a whole, such as where they usually meet or who has the spare key. It stays on the group and never reaches the page of a member. The change is written to the account log.')]
+#[Description('Write a note about a group as a whole (never shown on members\' pages).')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -55,9 +55,9 @@ class CreateGroupNote extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'group' => $schema->string()->description('The id of the group, as list-groups gives it.')->required(),
-            'body' => $schema->string()->description('What to write down, as plain text.')->required(),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'group' => $schema->string()->description('The id from list-groups.')->required(),
+            'body' => $schema->string()->description('Plain text.')->required(),
         ];
     }
 }

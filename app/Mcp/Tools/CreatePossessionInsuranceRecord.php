@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Record one policy period covering a possession: the insurer, the status and the insured value in its currency are required. When a policy renews with a new insured value, or the insurer changes, record a new one rather than changing the old one, so the history of the coverage is kept. The change is written to the account log.')]
+#[Description('Record one policy period covering a possession. On renewal with a new value or insurer, record a new one rather than change the old one.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -47,22 +47,22 @@ class CreatePossessionInsuranceRecord extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id of the vault, as list-vaults gives it.')->required(),
-            'possession' => $schema->string()->description('The id of the possession, as list-possessions gives it.')->required(),
-            'insurer' => $schema->string()->description('Who insures the possession, as text.')->required(),
-            'status' => $schema->string()->enum(array_column(PossessionInsuranceStatusEnum::cases(), 'value'))->description('Where the policy stands.')->required(),
-            'policy_number' => $schema->string()->description('The number of the policy.'),
-            'coverage' => $schema->string()->description('What the policy covers, such as theft, fire and accidental damage.'),
-            'insured_value' => $schema->number()->description('The value the possession is insured for, 0 or more.')->required(),
-            'excess' => $schema->number()->description('What is paid before the insurer pays, 0 or more.'),
-            'currency' => $schema->string()->description('The currency of the insured value and the excess: a code from list-currencies, one of the account\'s currencies.')->required(),
-            'starts_on' => $schema->string()->description('The day the policy period starts, as YYYY-MM-DD.'),
-            'ends_on' => $schema->string()->description('The day the policy period ends or renews, as YYYY-MM-DD. Left out for a policy with no end date.'),
-            'is_listed_individually' => $schema->boolean()->description('Whether the policy names this possession, rather than covering it under the general contents of the home.'),
-            'contact_name' => $schema->string()->description('Who to call at the insurer.'),
-            'contact_email' => $schema->string()->description('The email of the person to call at the insurer.'),
-            'contact_phone' => $schema->string()->description('The phone number of the person to call at the insurer.'),
-            'note' => $schema->string()->description('Conditions, exclusions, what the insurer asked for.'),
+            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'insurer' => $schema->string()->description('Insurer name.')->required(),
+            'status' => $schema->string()->enum(array_column(PossessionInsuranceStatusEnum::cases(), 'value'))->description('Policy status.')->required(),
+            'policy_number' => $schema->string()->description('Policy number.'),
+            'coverage' => $schema->string()->description('Such as theft or fire.'),
+            'insured_value' => $schema->number()->description('0 or more.')->required(),
+            'excess' => $schema->number()->description('0 or more.'),
+            'currency' => $schema->string()->description('Account currency from list-currencies.')->required(),
+            'starts_on' => $schema->string()->description('YYYY-MM-DD.'),
+            'ends_on' => $schema->string()->description('End or renewal, YYYY-MM-DD.'),
+            'is_listed_individually' => $schema->boolean()->description('Named in the policy rather than covered as home contents.'),
+            'contact_name' => $schema->string()->description('Contact at the insurer.'),
+            'contact_email' => $schema->string()->description('Their email.'),
+            'contact_phone' => $schema->string()->description('Their phone.'),
+            'note' => $schema->string()->description('Conditions, exclusions.'),
         ];
     }
 }
