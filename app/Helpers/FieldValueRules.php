@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Helpers;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\RelationTargetEnum;
 use App\Enums\ValueListEnum;
@@ -17,6 +18,7 @@ use App\Models\FieldValue;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
+use App\Rules\RecurringDateValue;
 use App\Rules\UploadsAreUnavailable;
 use Closure;
 use Illuminate\Support\Collection;
@@ -41,6 +43,7 @@ class FieldValueRules
 
         $rules = [
             'fields' => ['nullable', "array:{$topLevelIds}"],
+            'calendars' => ['nullable', 'array'],
         ];
 
         $offered = self::itemsOnOffer($fields);
@@ -57,6 +60,10 @@ class FieldValueRules
             }
 
             $rules["fields.{$field->id}"] = self::forOne($field, $offered, vault: $vault);
+
+            if ($field->type === FieldTypeEnum::RecurringDate) {
+                $rules["calendars.{$field->id}"] = ['nullable', Rule::enum(CalendarSystemEnum::class)];
+            }
 
             if ($field->type === FieldTypeEnum::Multiselect) {
                 $rules["fields.{$field->id}.*"] = self::choiceRule($field, $offered);
@@ -94,11 +101,12 @@ class FieldValueRules
                 'array',
                 $field->repeat_max === null ? null : "max:{$field->repeat_max}",
             ]),
-            "fields.{$field->id}.*" => ['array:id,values,labels,label_wordings,unknown_year'],
+            "fields.{$field->id}.*" => ['array:id,values,labels,label_wordings,unknown_year,calendars'],
             "fields.{$field->id}.*.id" => ['nullable', 'integer'],
             "fields.{$field->id}.*.values" => ['nullable', "array:{$childIds}"],
             "fields.{$field->id}.*.labels" => ['nullable', 'array'],
             "fields.{$field->id}.*.label_wordings" => ['nullable', 'array'],
+            "fields.{$field->id}.*.calendars" => ['nullable', 'array'],
         ];
 
         foreach ($field->children as $child) {
@@ -107,6 +115,10 @@ class FieldValueRules
             }
 
             $rules["fields.{$field->id}.*.values.{$child->id}"] = self::forOne($child, $offered, required: false, vault: $vault);
+
+            if ($child->type === FieldTypeEnum::RecurringDate) {
+                $rules["fields.{$field->id}.*.calendars.{$child->id}"] = ['nullable', Rule::enum(CalendarSystemEnum::class)];
+            }
 
             if ($child->type === FieldTypeEnum::Multiselect) {
                 $rules["fields.{$field->id}.*.values.{$child->id}.*"] = self::choiceRule($child, $offered);
@@ -147,7 +159,8 @@ class FieldValueRules
             FieldTypeEnum::Number => self::forNumber($field),
             FieldTypeEnum::Duration => ['integer', 'min:1', 'max:'.Duration::LONGEST_IN_MINUTES],
             FieldTypeEnum::Boolean => ['boolean'],
-            FieldTypeEnum::Date, FieldTypeEnum::RecurringDate => ['date'],
+            FieldTypeEnum::Date => ['date'],
+            FieldTypeEnum::RecurringDate => [new RecurringDateValue],
             FieldTypeEnum::Select, FieldTypeEnum::Radio => [self::choiceRule($field, $offered)],
             FieldTypeEnum::Multiselect, FieldTypeEnum::Address => ['array'],
             FieldTypeEnum::File, FieldTypeEnum::Image, FieldTypeEnum::Avatar => self::fileRules($field),

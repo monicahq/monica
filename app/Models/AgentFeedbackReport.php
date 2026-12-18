@@ -25,8 +25,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class AgentFeedbackReport
- *
  * A problem an AI agent met with the MCP server while working in somebody's account, sent through the
  * submit-feedback tool: what failed, what it expected, and the fix it suggests.
  *

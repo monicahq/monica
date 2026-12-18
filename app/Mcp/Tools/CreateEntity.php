@@ -51,6 +51,9 @@ class CreateEntity extends Tool
             'name' => $schema->string()->description('Record name.')->required(),
             'structure_version_id' => $schema->integer()->description('The id of a published template version of this type, from list-template-versions.'),
             'fields' => $schema->object()->description('Values keyed by field id from get-template-version; a repeating group takes [{values}].'),
+            'year_is_unknown' => $schema->object()->description('True when a date year is unknown, keyed by field id.'),
+            'month_is_unknown' => $schema->object()->description('True when a date month is unknown too, keyed by field id.'),
+            'calendars' => $schema->object()->description('Calendar id from list-calendars, keyed by field id. A date in another calendar goes in fields as {year or null, month, day, is_leap_month}; get-calendar-year gives its months.'),
             'reminders' => $schema->object()->description('Date reminders keyed by field id: {cadence (once, weekly, monthly, yearly; default yearly), interval, time (HH:MM, default 09:00), timezone, name}; {} is yearly.'),
         ];
     }

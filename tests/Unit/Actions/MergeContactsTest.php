@@ -96,7 +96,7 @@ class MergeContactsTest extends TestCase
 
         $snapshot = RecordSnapshot::query()->findOrFail($merge->snapshot_id);
 
-        $this->assertEquals(SnapshotReasonEnum::Merge, $snapshot->reason);
+        $this->assertSame(SnapshotReasonEnum::Merge, $snapshot->reason);
         $this->assertEquals($jim->id, $snapshot->snapshotable_id);
     }
 
@@ -661,7 +661,7 @@ class MergeContactsTest extends TestCase
 
         $mine->refresh();
         $this->assertEquals('2001-01-01', $mine->joined_on->format('Y-m-d'));
-        $this->assertEquals(DatePrecisionEnum::Year, $mine->joined_precision);
+        $this->assertSame(DatePrecisionEnum::Year, $mine->joined_precision);
         $this->assertEquals('Salesman', $mine->role);
         $this->assertSoftDeleted($theirs);
         $this->assertContains([
@@ -696,7 +696,7 @@ class MergeContactsTest extends TestCase
 
         $mine->refresh();
         $this->assertEquals('2006-05-01', $mine->joined_on->format('Y-m-d'));
-        $this->assertEquals(DatePrecisionEnum::Month, $mine->joined_precision);
+        $this->assertSame(DatePrecisionEnum::Month, $mine->joined_precision);
         $this->assertEquals('Member', $mine->role);
     }
 

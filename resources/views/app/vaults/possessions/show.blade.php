@@ -20,15 +20,12 @@
 
   @include('app.vaults.possessions._header', ['page' => $viewModel])
 
-  <div class="grid grid-cols-1 items-start gap-x-8 gap-y-6 lg:grid-cols-[13.5rem_minmax(0,1fr)]">
+  <div id="possession-section" x-merge="replace" class="dim-when-busy grid grid-cols-1 items-start gap-x-8 gap-y-6 lg:grid-cols-[13.5rem_minmax(0,1fr)]">
     @include('app.vaults.possessions._sections', ['page' => $viewModel, 'current' => 'overview'])
 
     <div class="grid min-w-0 grid-cols-1 items-start gap-6 xl:grid-cols-[minmax(0,1fr)_17rem]">
       <div class="flex min-w-0 flex-col gap-8">
-        <div class="flex items-center gap-3 rounded-lg border border-dashed border-hairline-strong bg-card px-4 py-5 text-muted">
-          <span class="flex" aria-hidden="true"><x-icon name="memory" :size="20" /></span>
-          <p class="text-sm">{{ __('Photos come in a later version.') }}</p>
-        </div>
+        @include('app.vaults.possessions._photos', ['page' => $viewModel])
 
         @if ($viewModel->description() !== null)
           <section aria-labelledby="possession-description-title" class="flex flex-col gap-2.5">

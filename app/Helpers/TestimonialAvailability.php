@@ -26,7 +26,7 @@ class TestimonialAvailability
             return false;
         }
 
-        return self::administratorQuery()->exists();
+        return app(InstanceAdministrators::class)->exist();
     }
 
     /**

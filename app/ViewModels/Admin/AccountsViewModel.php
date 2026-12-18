@@ -228,6 +228,6 @@ class AccountsViewModel
                 'last-30-days' => now()->subDays(30),
                 default => now()->subMonths(12),
             }))
-            ->when($this->flag !== '', fn (Builder $accounts) => FlagState::whereOn($accounts, $this->flag));
+            ->when($this->flag !== '', fn (Builder $accounts): Builder => FlagState::whereOn($accounts, $this->flag));
     }
 }

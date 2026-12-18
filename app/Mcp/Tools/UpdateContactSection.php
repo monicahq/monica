@@ -52,6 +52,7 @@ class UpdateContactSection extends Tool
             'contact' => $schema->string()->description('The id from list-contacts.')->required(),
             'section' => $schema->integer()->description('The id from get-template-version.')->required(),
             'fields' => $schema->object()->description('Values keyed by field id. Address: {po_box, extended, street, city, region, postal_code, country}; country is a code from list-countries, a favourite country id, "keep", or "" for none; country_name records an unlisted place instead. Repeating field: rows {id (omit for new), values, labels, label_wordings, unknown_year, keyed by child field id}: [{"values": {"13": "+1 570 555 0100"}, "labels": {"13": 4}}]. Unknown keys and fields are refused.'),
+            'calendars' => $schema->object()->description('Calendar id from list-calendars, keyed by field id. A date in another calendar goes in fields as {year or null, month, day, is_leap_month}; get-calendar-year gives its months.'),
             'labels' => $schema->object()->description('Label id from list-value-lists, keyed by field id.'),
             'label_wordings' => $schema->object()->description('Open label wording, keyed by field id.'),
             'year_is_unknown' => $schema->object()->description('True when a date year is unknown, keyed by field id.'),

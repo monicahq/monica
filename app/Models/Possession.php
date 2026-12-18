@@ -28,8 +28,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Override;
 
 /**
- * Class Possession
- *
  * Something the account owns, recorded in one vault: a car, a bicycle, a mug.
  * It is of one possession type, which never changes once it is recorded, and
  * may sit at one location of the account. It holds one value for each field of
@@ -51,6 +49,11 @@ use Override;
  * It holds its loans, the periods it is out of or into the account's hands
  * with one contact of its vault, without changing owner. At most one loan is
  * active at a time.
+ *
+ * It holds up to ten photos, each a file of its vault scaled down and written
+ * as WebP when it was added, with a square preview beside it. Exactly one of
+ * them is the main photo, shown large on its page; the others follow in the
+ * order they were added.
  *
  * Deleting its type deletes it and its values. A location any of its stays
  * refers to cannot be deleted.
@@ -85,6 +88,7 @@ use Override;
  * @property-read PossessionLocationStay|null $openLocationStay
  * @property-read Collection<int, PossessionLoan> $loans
  * @property-read PossessionLoan|null $activeLoan
+ * @property-read Collection<int, File> $photos
  */
 #[RouteKey('uuid')]
 #[Fillable([
@@ -109,6 +113,12 @@ class Possession extends Model
 
     use HasUuids;
     use ResolvesModelInVault;
+
+    public const int MAX_PHOTOS = 10;
+
+    public const int PHOTO_MAX_SIDE_IN_PIXELS = 2048;
+
+    public const int PHOTO_PREVIEW_PIXELS = 256;
 
     /**
      * Get the attributes that should be cast.
@@ -394,5 +404,21 @@ class Possession extends Model
     public function tags(): BelongsToMany
     {
         return $this->belongsToMany(PossessionTag::class)->orderBy('name');
+    }
+
+    /**
+     * Get the photos of the possession, the main one first, then in the order
+     * they were added. The pivot says which one is the main photo.
+     *
+     * @return BelongsToMany<File, $this>
+     */
+    public function photos(): BelongsToMany
+    {
+        return $this->belongsToMany(File::class, 'possession_file')
+            ->withPivot('is_main')
+            ->withTimestamps()
+            ->orderByDesc('possession_file.is_main')
+            ->orderBy('possession_file.created_at')
+            ->orderBy('possession_file.id');
     }
 }

@@ -11,6 +11,7 @@ namespace Tests\Unit\Http\Dav;
 
 use App\Actions\ImportVCard;
 use App\Enums\AddressLabelEnum;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\ValueListEnum;
 use App\Http\Dav\VCardMerger;
@@ -435,6 +436,30 @@ class VCardMergerTest extends TestCase
 
         $this->assertStringNotContainsString('+15705559999', new VCardMerger()->merge($contact));
         $this->assertStringContainsString('+15705559999', new VCardMerger(reachesSensitiveFields: true)->merge($contact));
+    }
+
+    #[Test]
+    public function it_writes_a_lunar_date_without_a_year_only_in_monica_s_own_property(): void
+    {
+        $user = User::factory()->create();
+        $version = Structure::withFields($user, [
+            ['type' => FieldTypeEnum::RecurringDate, 'key' => 'birthday', 'label' => 'Birthday', 'is_sensitive' => true],
+        ]);
+        $contact = $this->contact(['structure_version_id' => $version->id]);
+        $this->value($contact, $version, 0, [
+            'value_string' => null,
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]);
+
+        $card = new VCardMerger(reachesSensitiveFields: true)->merge($contact);
+
+        $this->assertStringContainsString('X-MONICA-CALENDAR-DATE;X-MONICA-FIELD=birthday:chinese,,1,0,15', $card);
+        $this->assertStringNotContainsString('BDAY', $card);
+        $this->assertStringNotContainsString('X-MONICA-CALENDAR-DATE', new VCardMerger()->merge($contact));
     }
 
     #[Test]

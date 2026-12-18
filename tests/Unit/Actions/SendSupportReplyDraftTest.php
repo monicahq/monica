@@ -57,7 +57,7 @@ class SendSupportReplyDraftTest extends TestCase
             'body' => 'Your reminders leave at the right hour now.',
         ]);
         $this->assertModelMissing($draft);
-        $this->assertEquals(SupportRequestStatusEnum::Solved, $supportRequest->refresh()->status);
+        $this->assertSame(SupportRequestStatusEnum::Solved, $supportRequest->refresh()->status);
         Notification::assertSentTo($pam, SupportReplySent::class, fn (SupportReplySent $notification): bool => $notification->body === 'Your reminders leave at the right hour now.');
     }
 

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateRecordSnapshot;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\SnapshotReasonEnum;
 use App\Enums\UserActionEnum;
@@ -164,6 +165,35 @@ class CreateRecordSnapshotTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_down_the_calendar_a_date_was_written_in(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        FieldValue::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $contact->vault_id,
+            'valuable_type' => Contact::class,
+            'valuable_id' => $contact->id,
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Korean,
+            'calendar_month' => 4,
+            'calendar_day' => 8,
+            'calendar_is_leap_month' => true,
+        ]);
+
+        $snapshot = new CreateRecordSnapshot(user: $user, record: $contact)->execute();
+
+        $this->assertSame('dangi', $snapshot->payload['values'][0]['calendar_system']);
+        $this->assertNull($snapshot->payload['values'][0]['calendar_year']);
+        $this->assertSame(4, $snapshot->payload['values'][0]['calendar_month']);
+        $this->assertSame(8, $snapshot->payload['values'][0]['calendar_day']);
+        $this->assertTrue($snapshot->payload['values'][0]['calendar_is_leap_month']);
+    }
+
+    #[Test]
     public function it_writes_down_the_values_that_had_been_set_aside_too(): void
     {
         Queue::fake();
@@ -247,7 +277,7 @@ class CreateRecordSnapshotTest extends TestCase
             reason: SnapshotReasonEnum::Import,
         )->execute();
 
-        $this->assertEquals(SnapshotReasonEnum::Import, $snapshot->reason);
+        $this->assertSame(SnapshotReasonEnum::Import, $snapshot->reason);
     }
 
     #[Test]

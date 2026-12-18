@@ -4,7 +4,7 @@ title: Add hozzá, amid van
 description: Rögzíts egy széfben valamit, ami a tiéd, a típusával, az őrzési helyével, az értékével és a kulcsszavaival együtt.
 slug: add-hozza-amid-van
 section: sablonok-es-testreszabas
-last_updated: 2026-12-14
+last_updated: 2026-12-18
 ---
 
 # Add hozzá, amid van
@@ -15,7 +15,7 @@ Nyiss meg egy széfet, és válaszd az oldalsávban a **Minden javak** lehetős�
 
 ## Keresd meg, amid van
 
-Ha a széfben már van valami, a **Minden javak** a **Minden helyszín** nézetben nyílik meg: hány vagyontárgyat tartalmaz a széf, hány helyszínen, és mennyit érnek a bejelentett értékük szerint. Az általad kiemelt vagyontárgyak járnak elöl a **Kiemelt itt** alatt, minden más név szerint következik, a típusával, az őrzési helyével és az értékével. A kikölcsönzött vagyontárgyon **Kölcsönadva** jelvény látható.
+Ha a széfben már van valami, a **Minden javak** a **Minden helyszín** nézetben nyílik meg: hány vagyontárgyat tartalmaz a széf, hány helyszínen, és mennyit érnek a bejelentett értékük szerint. Az általad kiemelt vagyontárgyak járnak elöl a **Kiemelt itt** alatt, minden más név szerint következik, a típusával, az őrzési helyével és az értékével. A kikölcsönzött vagyontárgyon **Kölcsönadva** jelvény látható. A fényképekkel rendelkező vagyontárgy a neve előtt a fő fényképét mutatja, így egy pillantással kiszúrod; a többin a típusuk ikonja látható.
 
 A bal oldali oszlop felsorolja a helyszíneidet, mindegyiket abban a helyszínben, amelyen belül van, azzal a számmal, hogy ennek a széfnek hány vagyontárgyát őrzik ott vagy a belsejében bárhol. Válassz egyet, hogy csak azt lásd, amit tartalmaz. A tetején lévő panel megadja a címét, vagy a körülötte lévő helytől átvett címet, és egy sávot, amely megosztja a vagyontárgyait a belsejében lévő helyek között. A magán a helyen őrzött vagyontárgyak **Nincs konkrét hely** alatt vannak számolva. Minden helyszínnek saját címe van a böngészőben, így megjelölheted könyvjelzővel, vagy később visszatérhetsz hozzá.
 
@@ -35,7 +35,7 @@ A **Szerkesztés** melletti menü lehetőségei:
 
 - **Hozzáadás a kiemeltekhez** vagy **Eltávolítás a kiemeltek közül**. Az általad kiemelt vagyontárgy a már kiemeltek után kerül.
 - **Értékbecslés rögzítése**, amely az **Értékbecslések** alatt nyitja meg az űrlapot.
-- **Ezen vagyontárgy törlése**. Előbb rákérdez, és a vagyontárgy a mezői értékeivel, a tranzakcióival, a biztosítási bejegyzéseivel, a karbantartási bejegyzéseivel, az értékbecsléseivel és az eredet-eseményeivel együtt törlődik. Ez nem vonható vissza.
+- **Ezen vagyontárgy törlése**. Előbb rákérdez, és a vagyontárgy a mezői értékeivel, a tranzakcióival, a biztosítási bejegyzéseivel, a karbantartási bejegyzéseivel, az értékbecsléseivel, az eredet-eseményeivel és a fényképeivel együtt törlődik. Ez nem vonható vissza.
 
 ## Módosítsd a kulcsszavait
 
@@ -46,6 +46,27 @@ A vagyontárgy neve alatti kulcsszavak az oldaláról módosíthatók.
 - A kulcsszón lévő keresztre kattintás, vagy a pipa kivétele a listában leveszi róla. Előbb rákérdez. A kulcsszó a fiókodban marad a többi vagyontárgyadhoz.
 
 A listában a nyílbillentyűkkel mozoghatsz, az Enterrel pipálhatsz ki vagy vehetsz ki egy kulcsszót, az Escape pedig bezárja.
+
+## Adj hozzá fényképeket
+
+Egy fénykép megkönnyíti a vagyontárgy felismerését, és megmutatja, hogyan nézett ki, amikor rögzítetted. A fényképek a **Fényképek** blokkban vannak, a vagyontárgy oldalának teteje alatt, a fő fénykép pedig a neve melletti körben is megjelenik.
+
+Amíg nincs egy sem, válaszd a **Fényképek kiválasztása** gombot, vagy húzz JPEG, PNG vagy WebP képeket a blokkra. Ha már van néhány, válaszd a **Fényképek hozzáadása** gombot vagy a kis fényképek melletti **Hozzáadás** négyzetet, vagy húzz képeket a blokkra. A fényképek egymás után kerülnek elküldésre, mindegyik a saját haladásával. A be nem fejezettet megszakíthatod, és közben tovább használhatod az oldalt. Ha egy fényképet nem lehet hozzáadni, az oldal megmondja, miért, és az **Elvetés** eltávolítja a sort.
+
+Egy vagyontárgy legfeljebb tíz fényképet tárolhat. Ha már tíz van, a **Fényképek hozzáadása** az oldalon marad, de nem használható, és a blokk azt kéri, hogy előbb távolíts el egyet.
+
+Minden fénykép kisebb lesz, a leghosszabb oldalán legfeljebb 2048 képpont, és WebP formátumban kerül mentésre, a készítés helye és a használt fényképezőgép nélkül. Így a fényképeid kicsik maradnak a fiókod tárhelyén. Az eredeti kép nem marad meg, ezért tarts meg egy saját másolatot, ha teljes méretben van rá szükséged.
+
+Az első hozzáadott fénykép lesz a **Fő fénykép**. Egy fénykép nagyban jelenik meg, a többi mellette, kisebben, a hozzáadás sorrendjében, a fő fényképet csillag jelöli.
+
+- Válassz egy kis fényképet, vagy az előző és következő gombokat, hogy egy másikat mutass nagyban.
+- Válaszd a nagy fényképet, hogy teljes képernyőn lásd. A fényképek között a nyílbillentyűkkel vagy az előző és következő gombokkal lépkedhetsz. Nyomd meg az Escape billentyűt, válaszd a **Bezárás** gombot, vagy kattints a fénykép mellé a bezáráshoz.
+- A nagy fénykép alatti **Beállítás fő fényképnek** a fő helyre teszi.
+- A nagy fénykép alatti **Eltávolítás** törli, miután megerősíted a **Fénykép eltávolítása** gombbal. A fő fénykép eltávolításakor a következő lesz a fő fénykép.
+
+:::warning
+Az eltávolított fényképet nem lehet visszahozni. Ha újra meg akarod jeleníteni, add hozzá a saját másolatodból.
+:::
 
 ## Nevezd el és válaszd ki a típusát
 
@@ -83,8 +104,8 @@ Gépelj be egy kulcsszót, és nyomd meg az Entert vagy egy vesszőt. A fiókod 
 
 Pipáld ki a **Vagyontárgy kiemelése** jelölőnégyzetet, hogy a **Minden javak** tetejére kerüljön, a már kiemelt vagyontárgyak után.
 
-A fényképek egy későbbi kiadásban érkeznek.
+A fényképeket a vagyontárgy hozzáadása után az oldaláról adhatod hozzá, a **Fényképek** alatt.
 
 ## Az API-ból vagy egy asszisztenssel
 
-Mindez, ami ezen a képernyőn elvégezhető, az [API-referencia](/docs/api) segítségével és egy csatlakoztatott asszisztenssel is megoldható, ahogy az [MCP-útmutató](/docs/mcp) elmagyarázza.
+Mindez, ami ezen a képernyőn elvégezhető, az [API-referencia](/docs/api) segítségével és egy csatlakoztatott asszisztenssel is megoldható, ahogy az [MCP-útmutató](/docs/mcp) elmagyarázza. A fényképeket az API-n keresztül lehet listázni, hozzáadni, fő fényképpé tenni és eltávolítani. Az asszisztens látja az általa olvasott vagyontárgy fényképeit, de nem ad hozzá és nem távolít el fényképeket.

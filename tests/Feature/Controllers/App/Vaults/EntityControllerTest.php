@@ -155,6 +155,25 @@ class EntityControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_a_date_written_in_another_calendar(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $type] = $this->vaultWithType();
+        $version = $this->entityDefaultCarrying($vault, $type, ['Animal details' => ['born' => FieldTypeEnum::RecurringDate]]);
+        $born = $version->inputFields()->firstOrFail();
+
+        $this->actingAs($user)->post(route('entities.create', ['vault' => $vault, 'entityType' => $type]), [
+            'name' => 'Mose’s goat',
+            'structure_version_id' => $version->id,
+            'fields' => [$born->id => ['year' => '1403', 'month' => '1', 'is_leap_month' => '0', 'day' => '31']],
+            'calendars' => [$born->id => 'persian'],
+        ])->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $born->id, 'calendar_system' => 'persian', 'calendar_year' => 1403, 'calendar_day' => 31, 'value_date' => '2024-04-19 00:00:00']);
+    }
+
+    #[Test]
     public function it_refuses_an_entity_without_a_name(): void
     {
         [$user, $vault, $type] = $this->vaultWithType();

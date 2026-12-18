@@ -33,7 +33,7 @@ class SupportRequestReceivedTest extends TestCase
         $this->assertEquals('https://example.com/support/requests/1', $message->actionUrl);
         $this->assertEquals(['Replying to this email does not reach us. To add something, write from the request page.'], $message->outroLines);
         $this->assertStringContainsString('The invoice still says Dunder Mifflin Paper Company.', (string) $message->render());
-        $this->assertEquals(EmailType::SupportRequestReceived, $notification->emailType());
+        $this->assertSame(EmailType::SupportRequestReceived, $notification->emailType());
         $this->assertEquals('high', $notification->queue);
     }
 }

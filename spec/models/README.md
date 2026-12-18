@@ -124,6 +124,7 @@ Model 056, [Structure](056-structure-done.md), is the container models 012 to 01
 |---|---|---|
 | 040 | [Reminder](040-reminder-done.md) | 10.1, 10.2 |
 | 041 | [ReminderOccurrence](041-reminder-occurrence-done.md) | 10.1, 10.3 |
+| 078 | [RecurringDateOccurrence](078-recurring-date-occurrence-done.md) | 13 |
 | 042 | [Notification](042-notification-done.md) | 10.4 |
 | 043 | [NotificationPreference](043-notification-preference-done.md) | 10.4 |
 

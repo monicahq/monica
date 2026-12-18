@@ -1206,6 +1206,38 @@ class ContactTest extends TestCase
     }
 
     #[Test]
+    public function it_reads_the_people_a_batch_is_related_to_without_a_query_per_contact(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $partner = RelationshipType::factory()->create(['account_id' => $vault->account_id, 'role_a' => 'Partner', 'role_b' => 'Partner']);
+
+        $queriesFor = function (int $people) use ($vault, $partner): int {
+            Contact::query()->where('vault_id', $vault->id)->forceDelete();
+
+            for ($index = 0; $index < $people; $index++) {
+                $michael = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => "Michael{$index}"]);
+                $jan = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => "Jan{$index}"]);
+                Relationship::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id, 'relationship_type_id' => $partner->id, 'contact_a_id' => $michael->id, 'contact_b_id' => $jan->id]);
+            }
+
+            $contacts = Contact::query()->where('vault_id', $vault->id)->get();
+
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $contacts->firstOrFail()->makeSearchableUsing($contacts)->each->searchableDocument();
+            $count = count(DB::getQueryLog());
+            DB::disableQueryLog();
+
+            return $count;
+        };
+
+        $queriesFor(1);
+
+        $this->assertSame($queriesFor(3), $queriesFor(12));
+    }
+
+    #[Test]
     public function it_is_found_in_the_list_by_every_way_its_name_is_written(): void
     {
         $vault = Vault::factory()->create();

@@ -30,8 +30,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class Entity
- *
  * One record of a type the user invented: a specific dog, a specific company, a
  * specific bottle. It sits beside contacts rather than inside them.
  *

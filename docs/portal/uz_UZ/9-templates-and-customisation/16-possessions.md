@@ -4,7 +4,7 @@ title: Oʻzingizga tegishli narsani qoʻshish
 description: Oʻzingizga tegishli narsani seyfda turi, saqlanadigan joyi, qiymati va teglari bilan yozib qoʻying.
 slug: ozingizga-tegishli-narsani-qoshish
 section: shablonlar-va-moslashtirish
-last_updated: 2026-12-14
+last_updated: 2026-12-18
 ---
 
 # Oʻzingizga tegishli narsani qoʻshish
@@ -15,7 +15,7 @@ Seyfni oching va yon panelda **Barcha mol-mulk** ni tanlang. Seyfda hali hech na
 
 ## Oʻzingizga tegishli narsalarni topish
 
-Seyfda biror narsa paydo boʻlgach, **Barcha mol-mulk** **Barcha joylar** bilan ochiladi: seyfda nechta mulk borligi, nechta joyda saqlanishi va ularning eʼlon qilingan qiymati qancha ekani. Ajratib koʻrsatgan mulklaringiz **Bu yerda ajratilganlar** ostida birinchi turadi, qolgan hammasi nom boʻyicha ketma-ket keladi, turi, saqlanadigan joyi va qiymati bilan. Qarzga bergan mulkingizda **Qarzga berilgan** belgisi boʻladi.
+Seyfda biror narsa paydo boʻlgach, **Barcha mol-mulk** **Barcha joylar** bilan ochiladi: seyfda nechta mulk borligi, nechta joyda saqlanishi va ularning eʼlon qilingan qiymati qancha ekani. Ajratib koʻrsatgan mulklaringiz **Bu yerda ajratilganlar** ostida birinchi turadi, qolgan hammasi nom boʻyicha ketma-ket keladi, turi, saqlanadigan joyi va qiymati bilan. Qarzga bergan mulkingizda **Qarzga berilgan** belgisi boʻladi. Suratlari bor mulk nomidan oldin asosiy suratini koʻrsatadi, shuning uchun uni bir qarashda tanib olasiz; qolganlari oʻz turining nishonchasini koʻrsatadi.
 
 Chap tomondagi ustunda joylaringiz roʻyxati koʻrsatiladi, har biri oʻzi ichida turgan joyning ostida joylashadi, shu seyfdagi nechta mulk u yerda yoki uning ichidagi istalgan joyda saqlanayotgani bilan. Faqat shu joyda nima borligini koʻrish uchun birini tanlang. Yuqoridagi panelda uning manzili yoki atrofidagi joydan oladigan manzili, hamda mulklarini ichidagi joylar oʻrtasida taqsimlovchi chiziq koʻrsatiladi. Joyning oʻzida saqlanayotgan mulklar **Aniq joy yoʻq** deb sanaladi. Har bir joyning brauzerda oʻz manzili bor, shuning uchun uni xatchoʻpga qoʻyish yoki keyin unga qaytish mumkin.
 
@@ -35,7 +35,7 @@ Sahifasini ochish uchun **Barcha mol-mulk** ichidagi mulkni tanlang. Sahifaning 
 
 - **Ajratilganlarga qoʻshish** yoki **Ajratilganlardan olib tashlash**. Ajratib koʻrsatgan mulkingiz allaqachon ajratib koʻrsatilganlardan keyin turadi.
 - **Baholash yozish**, bu **Baholashlar** ichidagi shaklni ochadi.
-- **Bu mulkni oʻchirish**. Avval sizdan soʻraladi, va mulk bilan birga uning maydonlari qiymatlari, tranzaksiyalari, sugʻurta yozuvlari, parvarish yozuvlari, baholashlari va kelib chiqish voqealari ham oʻchadi. Buni ortga qaytarib boʻlmaydi.
+- **Bu mulkni oʻchirish**. Avval sizdan soʻraladi, va mulk bilan birga uning maydonlari qiymatlari, tranzaksiyalari, sugʻurta yozuvlari, parvarish yozuvlari, baholashlari, kelib chiqish voqealari va suratlari ham oʻchadi. Buni ortga qaytarib boʻlmaydi.
 
 ## Teglarini oʻzgartirish
 
@@ -46,6 +46,27 @@ Mulk nomi ostidagi teglarni uning sahifasidan oʻzgartirish mumkin.
 - Tegdagi xoch yoki roʻyxatda belgini olib tashlash uni mulkdan oladi. Avval sizdan soʻraladi. Teg boshqa mulklaringiz uchun hisobingizda qoladi.
 
 Roʻyxat boʻylab oʻq tugmalari bilan yuring, belgilash yoki belgini olib tashlash uchun Enter, yopish uchun Escape tugmasini bosing.
+
+## Suratlar qoʻshish
+
+Surat mulkni tanib olishni osonlashtiradi va uni qayd etganingizda qanday koʻrinishda boʻlganini koʻrsatadi. Suratlar mulk sahifasining yuqori qismi ostidagi **Suratlar** boʻlimida turadi, asosiy surat esa nomi yonida doira ichida ham koʻrinadi.
+
+Mulkda surat yoʻqligida **Suratlarni tanlash** tugmasini tanlang yoki JPEG, PNG yoki WebP rasmlarini blok ustiga tashlang. Suratlar paydo boʻlgach, **Suratlar qoʻshish** tugmasini yoki kichik suratlar yonidagi **Qoʻshish** kvadratini tanlang, yoki rasmlarni blok ustiga tashlang. Suratlar birin-ketin, har biri oʻz jarayoni bilan yuboriladi. Tugamaganini bekor qilishingiz mumkin, bu orada sahifadan foydalanishda davom etasiz. Qoʻshib boʻlmaydigan surat sababini aytadi, **Rad etish** esa oʻsha qatorni olib tashlaydi.
+
+Mulk oʻntagacha surat saqlaydi. Oʻntasi boʻlganda **Suratlar qoʻshish** sahifada qoladi, lekin ishlatib boʻlmaydi, blok esa avval bittasini olib tashlashni aytadi.
+
+Har bir surat eng uzun tomoni boʻyicha ko‘pi bilan 2048 pikselgacha kichraytiriladi va olingan joyi hamda kamerasi koʻrsatilmagan holda WebP sifatida saqlanadi. Bu suratlarni hisobingiz xotirasida kichik saqlaydi. Asl rasm saqlanmaydi, shuning uchun toʻliq oʻlchamda kerak boʻlsa, oʻz nusxangizni saqlab qoʻying.
+
+Qoʻshgan birinchi suratingiz **Asosiy surat** boʻladi. Bitta surat katta koʻrsatiladi, qolganlari uning yonida, kichikroq, qoʻshgan tartibingizda turadi, asosiysi yulduzcha bilan belgilanadi.
+
+- Boshqasini katta koʻrsatish uchun kichik suratni yoki oldingi va keyingi tugmalarini tanlang.
+- Katta suratni butun ekranda koʻrish uchun tanlang. Suratlar orasida strelka tugmalari yoki oldingi va keyingi tugmalari bilan oʻting. Yopish uchun Escape bosing, **Yopish** tugmasini tanlang yoki surat yonini bosing.
+- Katta surat ostidagi **Asosiy surat qilish** uni asosiy oʻringa qoʻyadi.
+- Katta surat ostidagi **Olib tashlash** siz **Suratni olib tashlash** bilan tasdiqlaganingizdan keyin uni oʻchiradi. Asosiy suratni olib tashlasangiz, keyingisi asosiy surat boʻladi.
+
+:::warning
+Olib tashlangan suratni qaytarib boʻlmaydi. Uni yana koʻrsatish uchun oʻz nusxangizdan qoʻshing.
+:::
 
 ## Nom berish va turini tanlash
 
@@ -83,8 +104,8 @@ Teg yozing va Enter yoki vergul tugmasini bosing. Hisobingizda allaqachon bor te
 
 **Bu mulkni ajratib koʻrsatish** ni belgilasangiz, u **Barcha mol-mulk** tepasida, allaqachon ajratib koʻrsatilgan mulklardan keyin turadi.
 
-Suratlar keyingi versiyada keladi.
+Suratlar mulk qoʻshilgandan keyin uning sahifasidan, **Suratlar** ostida qoʻshiladi.
 
 ## API yoki yordamchi orqali
 
-Bu ekrandagi hamma narsani [API maʼlumotnomasi](/docs/api) orqali va [MCP qoʻllanmasi](/docs/mcp) tushuntirganidek ulangan yordamchi orqali ham bajarish mumkin.
+Bu ekrandagi hamma narsani [API maʼlumotnomasi](/docs/api) orqali va [MCP qoʻllanmasi](/docs/mcp) tushuntirganidek ulangan yordamchi orqali ham bajarish mumkin. Suratlar API orqali roʻyxatlanadi, qoʻshiladi, asosiy qilinadi va olib tashlanadi; yordamchi oʻqigan mulkning suratlarini koʻradi, lekin ularni qoʻshmaydi va olib tashlamaydi.

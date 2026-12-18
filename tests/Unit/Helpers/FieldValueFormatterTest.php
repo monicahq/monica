@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Helpers;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\DateFormatEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\NumberFormatEnum;
@@ -24,6 +25,7 @@ use App\Models\PossessionFieldValue;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -151,6 +153,39 @@ class FieldValueFormatterTest extends TestCase
         ]));
 
         $this->assertEquals('15 March', $read);
+    }
+
+    #[Test]
+    public function it_writes_a_date_in_another_calendar_with_its_calendar_and_the_next_day_it_falls_on(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-17 10:00:00');
+
+        $user = User::factory()->create(['date_format' => DateFormatEnum::MonthSpelled]);
+        $value = $this->value($user, FieldTypeEnum::RecurringDate, [
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]);
+
+        $this->assertSame('Day 15 of the first month (Chinese calendar), next on 20 February 2027', new FieldValueFormatter($user)->format($value));
+        $this->assertSame('Day 15 of the first month (Chinese calendar)', new FieldValueFormatter($user)->formatForSearch($value));
+    }
+
+    #[Test]
+    public function it_writes_a_date_in_another_calendar_reduced_to_a_year_without_a_next_day(): void
+    {
+        $user = User::factory()->create();
+
+        $read = new FieldValueFormatter($user)->format($this->value($user, FieldTypeEnum::RecurringDate, [
+            'value_date' => null,
+            'month_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Persian,
+            'calendar_year' => 1360,
+        ]));
+
+        $this->assertSame('1360 (Persian calendar)', $read);
     }
 
     #[Test]

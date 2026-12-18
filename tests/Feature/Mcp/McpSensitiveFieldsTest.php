@@ -37,7 +37,7 @@ class McpSensitiveFieldsTest extends TestCase
             ->postJson('/mcp', $this->getLifeEvent($vault, $lifeEvent))
             ->assertOk();
 
-        $this->assertSame(null, $this->fields($answer->json('result.content.0.text'))[0]['value']);
+        $this->assertNull($this->fields($answer->json('result.content.0.text'))[0]['value']);
         $this->assertTrue($this->fields($answer->json('result.content.0.text'))[0]['is_hidden']);
     }
 

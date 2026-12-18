@@ -115,7 +115,7 @@ $entity = [
         'structure_version_id' => 12,
         'template_name' => 'Basic animal',
         'fields' => [
-            ['field_id' => '381', 'key' => 'species', 'label' => 'Species', 'type' => 'text', 'row' => null, 'value' => 'Goat', 'is_hidden' => false, 'file' => null],
+            ['field_id' => '381', 'key' => 'species', 'label' => 'Species', 'type' => 'text', 'row' => null, 'value' => 'Goat', 'input' => ['value' => 'Goat', 'label_id' => null, 'label_wording' => null, 'year_is_unknown' => false, 'month_is_unknown' => false], 'is_hidden' => false, 'file' => null],
         ],
         'created_at' => 1758844800,
         'updated_at' => 1758844800,
@@ -143,6 +143,7 @@ $entityAttributes = [
     ['name' => 'fields[].type', 'type' => 'string', 'description' => 'The kind of field: text, date, select, address and so on.'],
     ['name' => 'fields[].row', 'type' => 'integer', 'description' => 'For a field inside a repeating group, the id of the repetition it belongs to, which is the id an update keeps that repetition by. Null otherwise.'],
     ['name' => 'fields[].value', 'type' => 'string', 'description' => 'The value, written as the page of the record shows it. A file field gives the name of the file. Null when hidden.'],
+    ['name' => 'fields[].input', 'type' => 'object', 'description' => 'The value as the write endpoints take it back, or null when hidden, when it holds a file or is a repeating field: value, label_id, label_wording, year_is_unknown and month_is_unknown, as Get the pages of a contact describes them. A recurring date adds calendar, calendar_date (its year, month, day and is_leap_month in that calendar, null for a Gregorian date) and next_occurrence_on, the next Gregorian day it comes round on as Y-m-d.', 'opaque' => true],
     ['name' => 'fields[].is_hidden', 'type' => 'boolean', 'description' => 'Whether the value was held back because the field is sensitive and the key does not hold the sensitive-fields scope.'],
     ['name' => 'fields[].file', 'type' => 'object', 'description' => 'For a file, an image or an avatar, the file it holds: its id, its name, the url the application shows it at, its mime_type, its size in bytes, and content, the address Read the content of a record\'s file answers at with a key. Null for any other field, and when hidden.', 'opaque' => true],
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the record was written down, as a count of seconds since 1970.'],
@@ -535,6 +536,7 @@ return [
                     'description' => 'The published version of one of your active templates for this kind, which says what the record holds. Left out, the record starts from the template the vault uses for this kind. A version of another kind, of a template turned off or belonging to somebody else answers 422 on this field, and so does a version that is no longer the one its template publishes.',
                     'example' => 12,
                 ],
+                ['name' => 'calendars', 'type' => 'object', 'required' => false, 'description' => 'For a recurring date, the calendar it is written in, keyed by field: gregorian, chinese, dangi, hebrew, islamic-civil, islamic-umalqura or persian, as List calendars names them. A date in another calendar is then sent in fields as an object of year (null when unknown), month, day and is_leap_month, such as {"year": 5744, "month": 4, "day": 10, "is_leap_month": false}. Without an entry the date keeps the calendar it holds: the same Gregorian day changes nothing, and another complete day is converted into that calendar. A date its calendar does not hold answers 422 on fields.'],
                 [
                     'name' => 'fields',
                     'type' => 'object',
@@ -603,6 +605,7 @@ return [
                     'description' => 'What the record is called, up to 255 characters. It cannot be emptied.',
                     'example' => 'Mose’s best goat',
                 ],
+                ['name' => 'calendars', 'type' => 'object', 'required' => false, 'description' => 'For a recurring date, the calendar it is written in, keyed by field: gregorian, chinese, dangi, hebrew, islamic-civil, islamic-umalqura or persian, as List calendars names them. A date in another calendar is then sent in fields as an object of year (null when unknown), month, day and is_leap_month, such as {"year": 5744, "month": 4, "day": 10, "is_leap_month": false}. Without an entry the date keeps the calendar it holds: the same Gregorian day changes nothing, and another complete day is converted into that calendar. A date its calendar does not hold answers 422 on fields.'],
                 [
                     'name' => 'fields',
                     'type' => 'object',

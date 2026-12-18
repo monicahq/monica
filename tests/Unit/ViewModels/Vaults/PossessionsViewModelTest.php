@@ -11,6 +11,7 @@ namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Enums\PossessionLoanDirectionEnum;
 use App\Enums\PossessionStatusEnum;
+use App\Models\File;
 use App\Models\Location;
 use App\Models\Possession;
 use App\Models\PossessionField;
@@ -22,6 +23,7 @@ use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Vaults\PossessionsViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -163,7 +165,65 @@ class PossessionsViewModelTest extends TestCase
         $this->assertTrue($sebring['isLent']);
         $this->assertSame('—', $dundie['value']);
         $this->assertFalse($dundie['isLent']);
+        $this->assertNull($dundie['photoUrl']);
         $this->assertFalse($teapot['isLent']);
+    }
+
+    #[Test]
+    public function it_shows_the_preview_of_the_main_photo_even_when_another_was_added_first(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $car = Possession::factory()->featured(1)->create(['vault_id' => $vault->id, 'name' => 'Ford Crown Victoria']);
+        $cart = Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Beet cart']);
+        $dashboard = File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $front = File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $wheel = File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $beets = File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $car->photos()->attach($dashboard, ['is_main' => false]);
+        $car->photos()->attach($front, ['is_main' => true]);
+        $cart->photos()->attach($wheel, ['is_main' => false]);
+        $cart->photos()->attach($beets, ['is_main' => true]);
+
+        $viewModel = new PossessionsViewModel(user: $user, vault: $vault);
+
+        $this->assertSame(
+            route('files.variants.show', [$vault, $front, Possession::PHOTO_PREVIEW_PIXELS]),
+            $viewModel->featured()[0]['photoUrl'],
+        );
+        $this->assertSame(
+            route('files.variants.show', [$vault, $beets, Possession::PHOTO_PREVIEW_PIXELS]),
+            $viewModel->others()[0]['photoUrl'],
+        );
+    }
+
+    #[Test]
+    public function it_reads_the_main_photos_without_a_query_per_possession(): void
+    {
+        [$user] = $this->scranton();
+
+        $queriesFor = function (int $possessions) use ($user): int {
+            $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+            for ($index = 0; $index < $possessions; $index++) {
+                $possession = Possession::factory()->create(['vault_id' => $vault->id, 'is_featured' => $index % 2 === 0]);
+                $possession->photos()->attach(File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]), ['is_main' => true]);
+                $possession->photos()->attach(File::factory()->image()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]), ['is_main' => false]);
+            }
+
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $viewModel = new PossessionsViewModel(user: $user, vault: $vault);
+            $viewModel->featured();
+            $viewModel->others();
+            $count = count(DB::getQueryLog());
+            DB::disableQueryLog();
+
+            return $count;
+        };
+
+        $queriesFor(1);
+
+        $this->assertSame($queriesFor(3), $queriesFor(12));
     }
 
     #[Test]

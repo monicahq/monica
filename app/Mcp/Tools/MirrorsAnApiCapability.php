@@ -73,6 +73,7 @@ use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
+use BackedEnum;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -134,7 +135,7 @@ trait MirrorsAnApiCapability
      * refusal reaches the assistant word for word; a single record comes back without the `data` wrapper, as every other tool returns one, and an
      * answer without a JSON body comes back empty.
      */
-    protected function answerThroughApi(Request $request, int|string ...$routeArguments): Response
+    protected function answerThroughApi(Request $request, int|string|BackedEnum ...$routeArguments): Response
     {
         $route = Route::getRoutes()->getByName($this->mirrors);
         [$controller, $method] = explode('@', $route->getActionName());

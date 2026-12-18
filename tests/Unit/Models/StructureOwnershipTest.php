@@ -59,7 +59,7 @@ class StructureOwnershipTest extends TestCase
         $draft = new CreateStructureVersionDraft(user: $user, structureVersion: $first)->execute();
         new PublishStructureVersion(user: $user, structureVersion: $draft, changeNote: 'A venue.')->execute();
 
-        $this->assertEquals(VersionStatusEnum::Published, $first->refresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $first->refresh()->status);
         $this->assertEquals($draft->id, $lifeEventType->structure->refresh()->published_version_id);
     }
 

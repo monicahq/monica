@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Override;
 
 /**
- * Class AdministratorLog
- *
  * One thing an administrator did in the admin space: who, what, to what, and
  * when. It is deliberately not {@see Log}. That one is the journal a user reads
  * about their own account, and an operator deciding something about an account

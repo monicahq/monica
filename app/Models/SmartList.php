@@ -26,8 +26,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class SmartList
- *
  * A saved description of who belongs, inside one vault: friends not called in
  * three months, everybody with a birthday this month. Nobody is added to it by
  * hand. Its members are computed from the definition every time the list is

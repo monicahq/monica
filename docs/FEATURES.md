@@ -308,3 +308,15 @@ A chronological list of every feature and improvement shipped during development
 * Self hosting: Supported Laravel Octane, with a Docker image that keeps Monica loaded between requests.
 * Settings/preferences: A contact without a photo can be drawn with the Gravatar of one of their email addresses, off by default and turned on in Preferences with a help bubble and a guide section. Monica fetches and caches the picture itself, sending Gravatar only a hash of the address, and never a sensitive one.
 * API/MCP: uses_gravatar can be read and changed through the API and the new get-me and update-my-preferences tools, and the picture of a contact is always an image (photo, Gravatar or initials as SVG), named by X-Avatar-Source, with avatar_url on every contact.
+* Contacts: Added recurring dates written in the Chinese, Korean, Hebrew, Islamic civil, Islamic Umm al-Qura or Persian calendar.
+* Contacts: Added the next Gregorian day beside a recurring date written in another calendar.
+* Contacts: Added the birthday line counting years in the calendar the birthday is written in.
+* Reminders: Added once and yearly reminders that follow the calendar a date is written in.
+* Smart lists: Added date conditions that find recurring dates written in another calendar.
+* CalDAV: Added one event per year for a recurring date written in another calendar.
+* CardDAV: Added the calendar of a recurring date to synchronised cards.
+* API: Added endpoints listing calendars, the months of a year and the days a date comes round.
+* API: Added the calendar of a recurring date to field values, read and written.
+* MCP: Added tools listing calendars, the months of a year and the days a date comes round.
+* Settings/export: Added the calendar of a recurring date to account exports and imports.
+* Vaults/possessions: Added the main photo of a possession beside its name in the list of possessions.

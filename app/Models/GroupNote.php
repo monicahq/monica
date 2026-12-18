@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 /**
- * Class GroupNote
- *
  * Something written down about a group as a whole: where they meet, who has the spare key, what to
  * bring. It belongs to the group alone and never reaches the page of anybody in it, which is what
  * sets it apart from an activity, whose participants carry it onto their own timelines.

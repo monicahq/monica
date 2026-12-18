@@ -154,7 +154,7 @@ class RecordApiCallTest extends TestCase
     public function it_records_an_error_and_keeps_the_answer_the_application_gave(): void
     {
         Route::middleware(['api', 'auth:sanctum,api', 'api.token', 'api.record'])
-            ->get('api/v1/broken-copier', fn () => throw new RuntimeException('The copier is jammed with Dwight’s beet notes'))
+            ->get('api/v1/broken-copier', fn (): never => throw new RuntimeException('The copier is jammed with Dwight’s beet notes'))
             ->name('api.v1.brokenCopier');
 
         $this->withToken($this->key)->getJson('/api/v1/broken-copier')->assertServerError();

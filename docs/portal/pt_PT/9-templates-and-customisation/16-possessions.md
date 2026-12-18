@@ -4,7 +4,7 @@ title: Adicionar algo que possui
 description: Registe num cofre algo que possui, com o seu tipo, onde está guardado, quanto vale e as suas palavras-chave.
 slug: bens
 section: modelos-e-personalizacao
-last_updated: 2026-12-14
+last_updated: 2026-12-18
 ---
 
 # Adicionar algo que possui
@@ -15,7 +15,7 @@ Abra um cofre e escolha **Todos os bens** na barra lateral. Enquanto o cofre ain
 
 ## Encontrar o que possui
 
-Quando o cofre já tem algo, **Todos os bens** abre em **Todos os locais**: quantos bens o cofre contém, em quantos locais, e quanto se declara que valem. Os bens que pôs em destaque vêm primeiro, em **Em destaque aqui**, e todos os outros seguem por nome, com o seu tipo, onde estão guardados e o seu valor. Um bem que emprestou tem um selo **Emprestado**.
+Quando o cofre já tem algo, **Todos os bens** abre em **Todos os locais**: quantos bens o cofre contém, em quantos locais, e quanto se declara que valem. Os bens que pôs em destaque vêm primeiro, em **Em destaque aqui**, e todos os outros seguem por nome, com o seu tipo, onde estão guardados e o seu valor. Um bem que emprestou tem um selo **Emprestado**. Um bem com fotografias mostra a sua fotografia principal antes do nome, para que o reconheça num relance; os outros mostram o ícone do seu tipo.
 
 A coluna da esquerda lista os seus locais, cada um dentro daquele em que se encontra, com quantos bens deste cofre estão guardados aí ou em qualquer local no seu interior. Escolha um para ver só o que contém. O painel no topo indica a sua morada, ou a morada que herda do local à sua volta, e uma barra que reparte os seus bens pelos locais no seu interior. Os bens guardados no próprio local contam como **Sem um sítio específico**. Cada local tem o seu próprio endereço no navegador, por isso pode guardá-lo nos marcadores ou voltar a ele.
 
@@ -35,7 +35,7 @@ Abra o menu ao lado de **Editar** para:
 
 - **Pôr em destaque** ou **Retirar dos destaques**. Um bem que ponha em destaque fica depois dos que já estão em destaque.
 - **Registar uma avaliação**, que abre o formulário em **Avaliações**.
-- **Eliminar este bem**. É perguntado primeiro, e o bem é eliminado com os valores dos seus campos, as suas transações, os seus registos de seguro, os seus registos de manutenção, as suas avaliações e os seus eventos de proveniência. Isto não pode ser anulado.
+- **Eliminar este bem**. É perguntado primeiro, e o bem é eliminado com os valores dos seus campos, as suas transações, os seus registos de seguro, os seus registos de manutenção, as suas avaliações, os seus eventos de proveniência e as suas fotografias. Isto não pode ser anulado.
 
 ## Alterar as suas palavras-chave
 
@@ -46,6 +46,27 @@ As palavras-chave por baixo do nome de um bem podem ser alteradas a partir da su
 - A cruz numa palavra-chave, ou desassinalá-la na lista, retira-a. É perguntado primeiro. A palavra-chave continua na sua conta para os seus outros bens.
 
 Percorra a lista com as teclas de seta, prima Enter para assinalar ou desassinalar e Escape para fechar.
+
+## Adicionar fotografias
+
+Uma fotografia torna um bem fácil de reconhecer e mostra o seu aspeto quando o registou. As fotografias ficam em **Fotografias**, por baixo do topo da página do bem, e a principal aparece também num círculo ao lado do seu nome.
+
+Enquanto o bem não tem nenhuma, escolha **Escolher fotografias** ou largue imagens JPEG, PNG ou WebP sobre o bloco. Quando já tem, escolha **Adicionar fotografias** ou o quadrado **Adicionar** ao lado das fotografias pequenas, ou largue imagens sobre o bloco. As fotografias são enviadas uma a seguir à outra, cada uma com o seu progresso. Pode cancelar uma que ainda não terminou e continuar a usar a página entretanto. Uma fotografia que não pode ser adicionada diz porquê, e **Fechar** tira a linha do ecrã.
+
+Um bem guarda até dez fotografias. Quando guarda dez, **Adicionar fotografias** continua na página, mas não pode ser usado, e o bloco pede que retire uma primeiro.
+
+Cada fotografia é reduzida, até ao máximo de 2048 píxeis no lado mais comprido, e guardada como WebP, sem o local onde foi tirada nem a câmara de onde veio. Isto mantém as suas fotografias pequenas no armazenamento da sua conta. A imagem original não é guardada, por isso mantenha a sua própria cópia se precisar dela em tamanho completo.
+
+A primeira fotografia que adiciona passa a ser a **Fotografia principal**. Uma fotografia é mostrada grande, e as outras ficam ao lado, mais pequenas, pela ordem em que as adicionou, com a principal assinalada por uma estrela.
+
+- Escolha uma fotografia pequena, ou os botões de anterior e seguinte, para mostrar outra em tamanho grande.
+- Escolha a fotografia grande para a ver em ecrã inteiro. Passe de uma fotografia para outra com as teclas de seta ou com os botões de anterior e seguinte. Prima Esc, escolha **Fechar** ou clique ao lado da fotografia para fechar.
+- **Tornar fotografia principal**, por baixo da fotografia grande, coloca-a no lugar principal.
+- **Retirar**, por baixo da fotografia grande, apaga-a, depois de confirmar com **Retirar fotografia**. Retirar a fotografia principal faz da seguinte a principal.
+
+:::warning
+Uma fotografia retirada não pode ser recuperada. Para a mostrar de novo, adicione-a a partir da sua própria cópia.
+:::
 
 ## Dar-lhe um nome e escolher o seu tipo
 
@@ -83,8 +104,8 @@ Escreva uma palavra-chave e prima Enter ou uma vírgula. Uma palavra-chave que a
 
 Assinale **Destacar este bem** para o colocar no topo de **Todos os bens**, depois dos bens que já estão em destaque.
 
-As fotografias chegam numa versão posterior.
+As fotografias são adicionadas a partir da página do bem, depois de ele ser adicionado, em **Fotografias**.
 
 ## Pela API ou por um assistente
 
-Tudo o que se faz neste ecrã também se pode fazer através da [referência da API](/docs/api) e por um assistente ligado, como explica o [guia do MCP](/docs/mcp).
+Tudo o que se faz neste ecrã também se pode fazer através da [referência da API](/docs/api) e por um assistente ligado, como explica o [guia do MCP](/docs/mcp). As fotografias são listadas, adicionadas, definidas como principais e retiradas pela API. Um assistente vê as fotografias de um bem que lê, mas não as adiciona nem as retira.

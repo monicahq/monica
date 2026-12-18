@@ -22,6 +22,7 @@ import keepInTouchStrip from './keep-in-touch-strip';
 import contactNameEditor from './contact-name-editor';
 import contactSelection from './contact-selection';
 import codePicker from './code-picker';
+import calendarDate from './calendar-date';
 import dateWithoutYear from './date-without-year';
 import deceasedDialog from './deceased-dialog';
 import docsPageActions from './docs-page-actions';
@@ -37,6 +38,7 @@ import mcpToolSearch from './mcp-tool-search';
 import mcpTools from './mcp-tools';
 import passkey from './passkey';
 import portalDocs from './portal-docs';
+import possessionPhotos from './possession-photos';
 import possessionTagPicker from './possession-tag-picker';
 import possessionTypePicker from './possession-type-picker';
 import recordPicker from './record-picker';
@@ -52,6 +54,7 @@ import userDateInput from './user-date-input';
 window.Turbo = Turbo;
 
 Turbo.session.drive = false;
+Turbo.config.drive.progressBarDelay = 100;
 
 // A link Turbo drives is preloaded on hover by Turbo itself, and Turbo cannot reuse what instant.page
 // fetched, so instant.page is told to leave that link alone before its own listeners look at it.
@@ -77,6 +80,7 @@ Alpine.data('contactNameEditor', contactNameEditor);
 Alpine.data('contactSelection', contactSelection);
 Alpine.data('codePicker', codePicker);
 Alpine.data('contactListColumns', contactListColumns);
+Alpine.data('calendarDate', calendarDate);
 Alpine.data('dateWithoutYear', dateWithoutYear);
 Alpine.data('deceasedDialog', deceasedDialog);
 Alpine.data('contactMarkdownCopy', contactMarkdownCopy);
@@ -96,6 +100,7 @@ Alpine.data('mcpToolSearch', mcpToolSearch);
 Alpine.data('mcpTools', mcpTools);
 Alpine.data('passkey', passkey);
 Alpine.data('portalDocs', portalDocs);
+Alpine.data('possessionPhotos', possessionPhotos);
 Alpine.data('possessionTagPicker', possessionTagPicker);
 Alpine.data('possessionTypePicker', possessionTypePicker);
 Alpine.data('recordPicker', recordPicker);
@@ -117,6 +122,49 @@ Alpine.plugin(focus);
 Alpine.plugin(anchor);
 
 ajax.configure({ mergeStrategy: 'morph' });
+
+// Alpine Ajax reloads on back or forward only to an entry it pushed itself, so the page first loaded is
+// marked as one before the first push; otherwise going back to it would change the address and nothing else.
+const pushesHistory = (element) =>
+    element instanceof Element &&
+    Array.from(element.attributes).some((attribute) => attribute.name.startsWith('x-target') && attribute.name.split('.').includes('push'));
+
+window.addEventListener('ajax:send', (event) => {
+    const link = event.target;
+
+    if (!pushesHistory(link)) {
+        return;
+    }
+
+    if (!window.history.state?.__ajax) {
+        window.history.replaceState({ ...window.history.state, __ajax: true }, '');
+    }
+
+    // A link no longer in the page when its answer arrives was replaced by a later pick, whose address must stay.
+    // Alpine Ajax pushes right after ajax:sent, in the same task, so the push is skipped until the next microtask.
+    link.addEventListener(
+        'ajax:sent',
+        () => {
+            if (link.isConnected) {
+                return;
+            }
+
+            window.history.pushState = () => {};
+            queueMicrotask(() => delete window.history.pushState);
+        },
+        { once: true },
+    );
+});
+
+// Alpine Ajax leaves the tab's title alone, so a page reached by a push keeps the title of the one before.
+window.addEventListener('ajax:after', (event) => {
+    const { response } = event.detail;
+    const title = response.html?.querySelector('title')?.textContent;
+
+    if (title && response.url === window.location.href) {
+        document.title = title;
+    }
+});
 
 window.oversizedFiles = (fileList, maxKilobytes) =>
     Array.from(fileList ?? []).filter((file) => file.size > maxKilobytes * 1024);

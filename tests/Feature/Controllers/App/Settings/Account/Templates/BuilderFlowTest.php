@@ -61,7 +61,7 @@ class BuilderFlowTest extends TestCase
         $field = Field::query()->where('account_id', $user->account_id)->firstOrFail();
 
         $this->assertEquals('weight', $field->key);
-        $this->assertEquals(FieldTypeEnum::Number, $field->type);
+        $this->assertSame(FieldTypeEnum::Number, $field->type);
 
         $this->actingAs($user)
             ->put(route('settings.fields.update', [$template, $row, $field]), [
@@ -86,8 +86,8 @@ class BuilderFlowTest extends TestCase
 
         $template->refresh();
 
-        $this->assertEquals(VersionStatusEnum::Published, $version->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $version->fresh()->status);
         $this->assertEquals($version->id, $template->structure->published_version_id);
-        $this->assertEquals(VersionStatusEnum::Published, $row->fresh()->sectionVersion->status);
+        $this->assertSame(VersionStatusEnum::Published, $row->fresh()->sectionVersion->status);
     }
 }

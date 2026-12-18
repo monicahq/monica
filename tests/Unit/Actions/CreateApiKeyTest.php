@@ -107,7 +107,7 @@ class CreateApiKeyTest extends TestCase
         $token = $user->tokens()->first();
 
         $this->assertEquals(['*'], $token->abilities);
-        $this->assertFalse(in_array(ApiKeyScopeEnum::SensitiveFields->value, $token->abilities, true));
+        $this->assertNotContains(ApiKeyScopeEnum::SensitiveFields->value, $token->abilities);
     }
 
     #[Test]

@@ -19,6 +19,7 @@ use App\Models\ReminderOccurrence;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Str;
+use Illuminate\Support\Traits\Localizable;
 
 /**
  * Turn one deadline that has fallen due into the notifications that will carry it, one per channel
@@ -26,6 +27,8 @@ use Illuminate\Support\Str;
  */
 class NotifyReminderOccurrence
 {
+    use Localizable;
+
     private int $written = 0;
 
     public function __construct(
@@ -99,7 +102,7 @@ class NotifyReminderOccurrence
             'notifiable_type' => ReminderOccurrence::class,
             'notifiable_id' => $this->occurrence->id,
             'title' => $reminder->name,
-            'body' => __('Due :date', ['date' => $this->occurrence->local_date->locale($locale)->isoFormat('LL')], $locale),
+            'body' => $this->dueLine($locale),
             'payload' => json_encode([
                 'reminder_uuid' => $reminder->uuid,
                 'occurrence_uuid' => $this->occurrence->uuid,
@@ -113,6 +116,27 @@ class NotifyReminderOccurrence
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+    }
+
+    /** The day it is due, and for a date written in another calendar, that day in its calendar. */
+    private function dueLine(string $locale): string
+    {
+        $day = $this->occurrence->local_date->locale($locale)->isoFormat('LL');
+        $calendar = $this->occurrence->reminder->fieldValue?->calendar_system;
+
+        if ($calendar === null || $calendar->isGregorian()) {
+            return __('Due :date', ['date' => $day], $locale);
+        }
+
+        $inItsCalendar = $this->withLocale($locale, fn (): ?string => $calendar->system()
+            ->fromGregorian(CarbonImmutable::parse($this->occurrence->local_date->toDateString()))
+            ?->format());
+
+        if ($inItsCalendar === null) {
+            return __('Due :date', ['date' => $day], $locale);
+        }
+
+        return __('Due :date (:calendarDate)', ['date' => $day, 'calendarDate' => $inItsCalendar], $locale);
     }
 
     private function preference(): ?NotificationPreference

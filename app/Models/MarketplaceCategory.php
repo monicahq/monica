@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class MarketplaceCategory
- *
  * One of the categories an author picks from when publishing: Health, Finance,
  * Animals, and so on.
  *

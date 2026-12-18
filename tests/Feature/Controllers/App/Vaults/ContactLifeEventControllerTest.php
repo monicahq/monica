@@ -174,6 +174,32 @@ class ContactLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_a_date_whose_year_is_unknown_and_one_written_in_another_calendar(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $wedding = $this->lifeEventTypeAsking($user, 'Wedding', ['Anniversary' => FieldTypeEnum::RecurringDate, 'Feast' => FieldTypeEnum::RecurringDate]);
+        [$anniversary, $feast] = $wedding->structure->publishedVersion->inputFields()->values()->all();
+
+        $this->actingAs($user)
+            ->post($this->url($vault, $jim), [
+                'life_event_type_id' => $wedding->id,
+                'happened_on' => '2026-07-03',
+                'fields' => [
+                    $anniversary->id => '2024-06-12',
+                    $feast->id => ['year' => '', 'month' => '9', 'is_leap_month' => '0', 'day' => '1'],
+                ],
+                'year_is_unknown' => [$anniversary->id => '1'],
+                'calendars' => [$feast->id => 'islamic-civil'],
+            ])
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $anniversary->id, 'year_is_unknown' => true]);
+        $this->assertDatabaseHas('field_values', ['field_id' => $feast->id, 'calendar_system' => 'islamic-civil', 'calendar_month' => 9, 'calendar_day' => 1]);
+    }
+
+    #[Test]
     public function it_ignores_a_value_for_a_field_the_type_does_not_ask_for(): void
     {
         Queue::fake();

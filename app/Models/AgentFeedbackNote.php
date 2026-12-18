@@ -18,8 +18,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class AgentFeedbackNote
- *
  * A note an administrator left on an agent feedback report for the other administrators. Nobody else
  * ever reads it. The author's name is copied in, so the note still says who wrote it after that
  * administrator is gone.

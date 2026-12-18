@@ -51,8 +51,6 @@ use LogicException;
 use Override;
 
 /**
- * Class Contact
- *
  * A person being documented, and the object the whole product orbits.
  *
  * The concept is frozen and its content is not. The structured name is the one
@@ -738,7 +736,33 @@ class Contact extends Model
     /** @return array<int|string, string|Closure> */
     public function searchableRelations(): array
     {
-        return ['nameRepresentations'];
+        return [
+            'nameRepresentations',
+            'relationshipsOnSideA.relationshipType',
+            'relationshipsOnSideA.contactB.nameRepresentations',
+            'relationshipsOnSideB.relationshipType',
+            'relationshipsOnSideB.contactA.nameRepresentations',
+        ];
+    }
+
+    /**
+     * Get the relationships where the contact carries role A and the other side is not deleted.
+     *
+     * @return HasMany<Relationship, $this>
+     */
+    public function relationshipsOnSideA(): HasMany
+    {
+        return $this->hasMany(Relationship::class, 'contact_a_id')->whereHas('contactB');
+    }
+
+    /**
+     * Get the relationships where the contact carries role B and the other side is not deleted.
+     *
+     * @return HasMany<Relationship, $this>
+     */
+    public function relationshipsOnSideB(): HasMany
+    {
+        return $this->hasMany(Relationship::class, 'contact_b_id')->whereHas('contactA');
     }
 
     /**
@@ -768,10 +792,14 @@ class Contact extends Model
     {
         $linked = [];
 
-        $relationships = Relationship::query()
-            ->forContact($this)
-            ->with(['relationshipType', 'contactA.nameRepresentations', 'contactB.nameRepresentations'])
-            ->get();
+        $this->loadMissing($this->searchableRelations());
+
+        $relationships = $this->relationshipsOnSideA
+            ->concat($this->relationshipsOnSideB)
+            ->unique('id')
+            ->where('account_id', $this->account_id)
+            ->where('vault_id', $this->vault_id)
+            ->sortBy('id');
 
         foreach ($relationships as $relationship) {
             $isA = $relationship->contact_a_id === $this->id;

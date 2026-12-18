@@ -24,8 +24,6 @@ use Illuminate\Support\Facades\Storage;
 use Override;
 
 /**
- * Class File
- *
  * An uploaded file: a photo, a document, a scan. Files are attached to records
  * through fields, to life events and to groups, and to nothing else.
  *

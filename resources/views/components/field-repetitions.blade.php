@@ -61,6 +61,7 @@
                 :label-name="'fields['.$field->id.']['.($rowOffset + $index).'][labels]['.$answer['id'].']'"
                 :wording-name="'fields['.$field->id.']['.($rowOffset + $index).'][label_wordings]['.$answer['id'].']'"
                 :year-name="'fields['.$field->id.']['.($rowOffset + $index).'][unknown_year]['.$answer['id'].']'"
+                :calendar-name="'fields['.$field->id.']['.($rowOffset + $index).'][calendars]['.$answer['id'].']'"
                 :vault="$vault"
               />
             @endforeach
@@ -98,6 +99,7 @@
                 :label-name="'fields['.$field->id.']['.($blankOffset + $blank).'][labels]['.$child->id.']'"
                 :wording-name="'fields['.$field->id.']['.($blankOffset + $blank).'][label_wordings]['.$child->id.']'"
                 :year-name="'fields['.$field->id.']['.($blankOffset + $blank).'][unknown_year]['.$child->id.']'"
+                :calendar-name="'fields['.$field->id.']['.($blankOffset + $blank).'][calendars]['.$child->id.']'"
                 :vault="$vault"
               />
             @endforeach

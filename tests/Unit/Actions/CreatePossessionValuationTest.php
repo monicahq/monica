@@ -99,7 +99,7 @@ class CreatePossessionValuationTest extends TestCase
             currency: 'usd',
         )->execute();
 
-        $this->assertEquals(PossessionValuationConfidenceEnum::Unknown, $valuation->confidence);
+        $this->assertSame(PossessionValuationConfidenceEnum::Unknown, $valuation->confidence);
     }
 
     #[Test]

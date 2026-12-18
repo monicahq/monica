@@ -18,8 +18,6 @@ use Laravel\Passkeys\Passkey as BasePasskey;
 use Override;
 
 /**
- * Class Passkey
- *
  * One credential registered against the single person on an account.
  *
  * Everything about the credential itself comes from the parent: the id, the

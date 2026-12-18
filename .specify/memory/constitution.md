@@ -1,15 +1,15 @@
 <!--
 Sync Impact Report
-Version change: 2.19.0 -> 2.20.0
-Rationale: a possession now holds loans (specs/118-possession-loans), the periods it is out of or into
-your hands with one contact, without a change of owner. One new fixed concept: materially expanded
-guidance, so MINOR.
+Version change: 2.20.0 -> 2.21.0
+Rationale: a possession now holds up to ten photos, one of them main (specs/201-possession-photos).
+Photos are files attached to the possession, not a new fixed concept, but the Possession sentence of
+principle VII lists what a possession holds: materially expanded guidance, so MINOR.
 
-Modified: VII. A Stable Core, Unlimited Personalisation (twenty six concepts; the Possession sentence).
-Added: Possession loan as a fixed concept.
+Modified: VII. A Stable Core, Unlimited Personalisation (the Possession sentence).
+Added: none.
 Removed: none.
 
-Follow-up owed by the pull request that adopts this: spec/models/077 describes the concept.
+Follow-up owed by the pull request that adopts this: spec/models/062 describes the photos.
 -->
 # Monica Constitution
 
@@ -119,7 +119,7 @@ each field with a kind and, for a choice, its options; it is the first place use
 outside the Template, Page, Section, Field mechanism. A Possession belongs to a vault, is of
 one Possession type, sits at the Location of its open stay if it has one, holds one value for each field of its type, records
 what it would cost to replace, carries any of the account's possession tags, and holds its
-transactions, its insurance records, its maintenance records, its valuations, its provenance events, its location stays and its loans. A Possession transaction belongs to one possession and
+transactions, its insurance records, its maintenance records, its valuations, its provenance events, its location stays and its loans, and up to ten photos, one of them main. A Possession transaction belongs to one possession and
 records money or ownership changing hands: a type from a fixed list, an optional date, a counterparty written as text, an
 amount, a tax, fees, shipping, an optional total and a currency. How, when and from whom a
 possession was acquired is read from its transactions and never stored a second time. A Possession
@@ -423,4 +423,4 @@ test and the translations for the change under review, and to say which of the e
 change had to satisfy. Complexity that steps outside these principles MUST be justified in the pull
 request or removed.
 
-**Version**: 2.20.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2026-11-12
+**Version**: 2.21.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2026-12-17

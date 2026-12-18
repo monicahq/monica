@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 use App\Jobs\DeliverDueNotifications;
 use App\Jobs\DetectDuplicateContacts;
+use App\Jobs\ExtendRecurringDateOccurrences;
 use App\Jobs\GenerateDueReminderOccurrences;
 use App\Jobs\PurgeAbandonedAccountImports;
 use App\Jobs\PurgeExpiredAccountExports;
@@ -47,6 +48,8 @@ Schedule::job(new DetectDuplicateContacts, 'low')->dailyAt('03:40')->sentryMonit
 Schedule::job(new RecordLastInTouchOfTheDay, 'low')->dailyAt('02:15')->sentryMonitor();
 
 Schedule::job(new GenerateDueReminderOccurrences, 'low')->dailyAt('02:30')->sentryMonitor();
+
+Schedule::job(new ExtendRecurringDateOccurrences, 'low')->dailyAt('02:40')->sentryMonitor();
 
 Schedule::job(new DeliverDueNotifications, 'high')->everyFiveMinutes()->sentryMonitor();
 

@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Models;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
+use App\Helpers\CalendarDate;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValue;
@@ -78,7 +80,7 @@ class FieldValueTest extends TestCase
             'value_string' => null,
         ]);
 
-        $this->assertEquals(FieldTypeEnum::Divider, $value->field->type);
+        $this->assertSame(FieldTypeEnum::Divider, $value->field->type);
         $this->assertNull($value->value);
     }
 
@@ -189,5 +191,37 @@ class FieldValueTest extends TestCase
         $values = FieldValue::query()->where('field_id', $value->field_id);
         $this->assertSame(152, (clone $values)->where('value_folded', 'élodie')->count());
         $this->assertSame(152, $values->where('value_parts_folded->city', 'montréal')->count());
+    }
+
+    #[Test]
+    public function it_holds_a_date_in_another_calendar_without_a_gregorian_equivalent(): void
+    {
+        $lunar = FieldValue::factory()->recurringDate()->create([
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]);
+        $empty = FieldValue::factory()->recurringDate()->create(['value_date' => null]);
+
+        $this->assertTrue($lunar->holdsADate());
+        $this->assertEquals(new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: null, month: 1, day: 15), $lunar->calendarDate());
+        $this->assertFalse($empty->holdsADate());
+        $this->assertNull($empty->calendarDate());
+    }
+
+    #[Test]
+    public function it_reads_a_gregorian_date_leaving_out_what_is_unknown(): void
+    {
+        $complete = FieldValue::factory()->recurringDate('1965-03-15')->create();
+        $withoutAYear = FieldValue::factory()->recurringDateWithoutAYear()->create();
+        $yearOnly = FieldValue::factory()->recurringDate('1965-01-01')->create(['month_is_unknown' => true]);
+
+        $this->assertSame(CalendarSystemEnum::Gregorian, $complete->refresh()->calendar_system);
+        $this->assertEquals(new CalendarDate(calendar: CalendarSystemEnum::Gregorian, year: 1965, month: 3, day: 15), $complete->calendarDate());
+        $this->assertEquals(new CalendarDate(calendar: CalendarSystemEnum::Gregorian, year: null, month: 3, day: 15), $withoutAYear->calendarDate());
+        $this->assertEquals(new CalendarDate(calendar: CalendarSystemEnum::Gregorian, year: 1965, month: null, day: null), $yearOnly->calendarDate());
+        $this->assertSame(CalendarSystemEnum::Gregorian, new FieldValue()->calendar_system);
     }
 }

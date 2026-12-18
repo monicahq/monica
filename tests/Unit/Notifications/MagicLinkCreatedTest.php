@@ -103,7 +103,7 @@ class MagicLinkCreatedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_sign_in_link(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             EmailType::MagicLinkCreated,
             $this->notificationFor($this->link())->emailType(),
         );

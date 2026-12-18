@@ -27,8 +27,6 @@ use Illuminate\Support\Str;
 use Override;
 
 /**
- * Class Testimonial
- *
  * One version of what a person wrote about Monica, which the administrators read, approve and
  * add by hand to the marketing website. It is private until an administrator marks it published,
  * and nothing is published without the agreement its author recorded for exactly this version.

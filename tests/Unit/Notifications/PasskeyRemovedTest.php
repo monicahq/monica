@@ -45,6 +45,6 @@ class PasskeyRemovedTest extends TestCase
     {
         $notification = new PasskeyRemoved(name: 'Yubikey in a drawer');
 
-        $this->assertEquals(EmailType::PasskeyRemoved, $notification->emailType());
+        $this->assertSame(EmailType::PasskeyRemoved, $notification->emailType());
     }
 }

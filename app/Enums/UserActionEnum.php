@@ -248,6 +248,9 @@ enum UserActionEnum: string implements Translatable
     case PossessionValuationDeletion = 'possession_valuation_deleted';
     case PossessionValuationDocumentAddition = 'possession_valuation_document_added';
     case PossessionValuationDocumentRemoval = 'possession_valuation_document_removed';
+    case PossessionPhotoAddition = 'possession_photo_added';
+    case PossessionPhotoRemoval = 'possession_photo_removed';
+    case PossessionMainPhotoChange = 'possession_main_photo_changed';
     case PossessionProvenanceEventCreation = 'possession_provenance_event_created';
     case PossessionProvenanceEventUpdate = 'possession_provenance_event_updated';
     case PossessionProvenanceEventDeletion = 'possession_provenance_event_deleted';
@@ -587,6 +590,9 @@ enum UserActionEnum: string implements Translatable
             self::PossessionValuationDeletion => 'Deleted a valuation of the possession :name',
             self::PossessionValuationDocumentAddition => 'Attached the document :file to a valuation of the possession :name',
             self::PossessionValuationDocumentRemoval => 'Removed the document :file from a valuation of the possession :name',
+            self::PossessionPhotoAddition => 'Added a photo to the possession :name',
+            self::PossessionPhotoRemoval => 'Removed a photo from the possession :name',
+            self::PossessionMainPhotoChange => 'Changed the main photo of the possession :name',
             self::PossessionProvenanceEventCreation => 'Recorded a provenance event for the possession :name',
             self::PossessionProvenanceEventUpdate => 'Changed a provenance event of the possession :name',
             self::PossessionProvenanceEventDeletion => 'Deleted a provenance event of the possession :name',

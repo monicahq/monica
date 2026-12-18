@@ -48,6 +48,12 @@ enum ReminderCadenceEnum: string implements Translatable
         return $this !== self::Once;
     }
 
+    /** A date in another calendar comes round once a year in that calendar, never on a week or a month of ours. */
+    public function suits(CalendarSystemEnum $calendar): bool
+    {
+        return $calendar->isGregorian() || $this === self::Once || $this === self::Yearly;
+    }
+
     /** @return list<self> */
     public static function recurring(): array
     {

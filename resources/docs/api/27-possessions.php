@@ -26,6 +26,63 @@ $conditionId = 'e5c37a28-9f14-4b6d-a083-7d2e1f9b6c45';
 $serialId = '2d8b5f1e-6a47-4c93-8e02-1b9f7c3a5d64';
 $giftId = '8f3a6c21-4e97-4b05-9d18-7a2c5e0f9b36';
 $insuredId = '1e6b9d47-3c28-4f71-a5e0-9d4c2b8f6a13';
+$frontPhotoId = '7a3d9e52-1f84-4c6b-b0d7-5e2a8c1f6d39';
+$bottomPhotoId = 'd2c84f17-6b39-4e05-a9f1-3c7e5b0d2a68';
+
+$frontPhoto = [
+    'type' => 'possession_photo',
+    'id' => $frontPhotoId,
+    'attributes' => [
+        'is_main' => true,
+        'width' => 2048,
+        'height' => 1536,
+        'size_in_bytes' => 412337,
+        'mime_type' => 'image/webp',
+        'created_at' => 1761530400,
+    ],
+    'links' => [
+        'content' => "{$base}/vaults/{$vaultSlug}/possessions/{$mugId}/photos/{$frontPhotoId}/content",
+        'preview' => "{$base}/vaults/{$vaultSlug}/possessions/{$mugId}/photos/{$frontPhotoId}/preview",
+    ],
+];
+
+$bottomPhoto = [
+    'type' => 'possession_photo',
+    'id' => $bottomPhotoId,
+    'attributes' => [
+        'is_main' => false,
+        'width' => 1536,
+        'height' => 2048,
+        'size_in_bytes' => 298104,
+        'mime_type' => 'image/webp',
+        'created_at' => 1761534000,
+    ],
+    'links' => [
+        'content' => "{$base}/vaults/{$vaultSlug}/possessions/{$mugId}/photos/{$bottomPhotoId}/content",
+        'preview' => "{$base}/vaults/{$vaultSlug}/possessions/{$mugId}/photos/{$bottomPhotoId}/preview",
+    ],
+];
+
+$photoRows = fn (string $prefix): array => [
+    ['name' => "{$prefix}.type", 'type' => 'string', 'description' => 'Always possession_photo.'],
+    ['name' => "{$prefix}.id", 'type' => 'uuid', 'description' => 'The id of the photo, which is what downloading it, making it the main photo and removing it take.'],
+    ['name' => "{$prefix}.attributes", 'type' => 'object', 'description' => 'Everything the photo holds.'],
+    ['name' => "{$prefix}.attributes.is_main", 'type' => 'boolean', 'description' => 'Whether this is the main photo, the one shown large on the page of the possession. A possession holding photos always has exactly one main photo.'],
+    ['name' => "{$prefix}.attributes.width", 'type' => 'integer', 'description' => 'The width of the stored photo in pixels. Its longest side is at most 2048.'],
+    ['name' => "{$prefix}.attributes.height", 'type' => 'integer', 'description' => 'The height of the stored photo in pixels.'],
+    ['name' => "{$prefix}.attributes.size_in_bytes", 'type' => 'integer', 'description' => 'How much storage the stored photo takes, which counts against the storage of the account.'],
+    ['name' => "{$prefix}.attributes.mime_type", 'type' => 'string', 'description' => 'Always image/webp, whatever kind of image was uploaded.'],
+    ['name' => "{$prefix}.attributes.created_at", 'type' => 'timestamp', 'description' => 'When the photo was added to the possession, as a count of seconds since 1970.'],
+    ['name' => "{$prefix}.links", 'type' => 'object', 'description' => 'Where to download the photo.'],
+    ['name' => "{$prefix}.links.content", 'type' => 'string', 'description' => 'The address of the photo itself, as Download a photo of a possession answers it.'],
+    ['name' => "{$prefix}.links.preview", 'type' => 'string', 'description' => 'The address of its 256 pixel square preview, as Download the preview of a photo answers it.'],
+];
+
+$photoList = [
+    ['name' => 'data', 'type' => 'array', 'description' => 'Every photo of the possession, the main photo first, then the others in the order they were added. The list is whole rather than paginated, since a possession holds at most 10 photos.'],
+    ['name' => 'data[]', 'type' => 'object', 'description' => 'One photo.'],
+    ...$photoRows('data[]'),
+];
 
 $mug = [
     'type' => 'possession',
@@ -64,6 +121,7 @@ $mug = [
         'tags' => [
             ['id' => $insuredId, 'name' => 'insured', 'colour' => '#3f5fd0'],
         ],
+        'photos' => [$frontPhoto],
         'created_at' => 1761523200,
         'updated_at' => 1761526800,
     ],
@@ -103,6 +161,7 @@ $sebring = [
         ],
         'current_value' => null,
         'tags' => [],
+        'photos' => [],
         'created_at' => 1761526800,
         'updated_at' => 1761526800,
     ],
@@ -152,6 +211,9 @@ $possessionAttributes = [
     ['name' => 'tags[].id', 'type' => 'uuid', 'description' => 'The id of the tag.'],
     ['name' => 'tags[].name', 'type' => 'string', 'description' => 'What the tag reads.'],
     ['name' => 'tags[].colour', 'type' => 'string', 'description' => 'The colour of the tag, as a hexadecimal value.'],
+    ['name' => 'photos', 'type' => 'array', 'description' => 'The photos of the thing, up to 10, the main photo first, then the others in the order they were added. Each is the photo object List the photos of a possession answers. Change them through the photo endpoints, since none of it can be written here.'],
+    ['name' => 'photos[]', 'type' => 'object', 'description' => 'One photo.'],
+    ...$photoRows('photos[]'),
     ['name' => 'created_at', 'type' => 'timestamp', 'description' => 'When the possession was added, as a count of seconds since 1970.'],
     ['name' => 'updated_at', 'type' => 'timestamp', 'description' => 'When it last changed, as a count of seconds.'],
 ];
@@ -159,10 +221,12 @@ $possessionAttributes = [
 $one = ApiDocsFields::one('possession', 'possession', $possessionAttributes);
 
 $newPossessionAttributes = array_map(
-    fn (array $attribute): array => $attribute['name'] === 'values'
-        ? [...$attribute, 'description' => 'What the thing holds for the fields of its type, an empty list for a new possession.']
-        : $attribute,
-    array_values(array_filter($possessionAttributes, fn (array $attribute): bool => ! str_starts_with($attribute['name'], 'values[') && $attribute['name'] !== 'acquisition.acquired_from.name')),
+    fn (array $attribute): array => match ($attribute['name']) {
+        'values' => [...$attribute, 'description' => 'What the thing holds for the fields of its type, an empty list for a new possession.'],
+        'photos' => [...$attribute, 'description' => 'The photos of the thing, an empty list for a new possession. Add them with Add photos to a possession.'],
+        default => $attribute,
+    },
+    array_values(array_filter($possessionAttributes, fn (array $attribute): bool => ! str_starts_with($attribute['name'], 'values[') && ! str_starts_with($attribute['name'], 'photos[') && $attribute['name'] !== 'acquisition.acquired_from.name')),
 );
 
 $vaultParam = ['name' => 'vault', 'type' => 'string', 'required' => true, 'description' => 'The vault the possession is kept in, named either by the readable name it reports as slug or by its id. A vault of another account answers 404.'];
@@ -247,7 +311,7 @@ return [
             ],
             'returns' => 'The possession object that was added, holding no value yet.',
             'responseStatus' => 201,
-            'response' => ['data' => [...$mug, 'attributes' => [...$mug['attributes'], 'values' => [], 'acquisition' => [...$mug['attributes']['acquisition'], 'way' => null, 'acquired_from' => null, 'acquired_on' => null, 'transaction_id' => null], 'current_value' => ['amount' => '12.99', 'currency' => 'usd', 'source' => 'declared_value'], 'updated_at' => 1761523200]]],
+            'response' => ['data' => [...$mug, 'attributes' => [...$mug['attributes'], 'values' => [], 'acquisition' => [...$mug['attributes']['acquisition'], 'way' => null, 'acquired_from' => null, 'acquired_on' => null, 'transaction_id' => null], 'current_value' => ['amount' => '12.99', 'currency' => 'usd', 'source' => 'declared_value'], 'photos' => [], 'updated_at' => 1761523200]]],
         ],
         [
             'id' => 'possessions-update',
@@ -323,6 +387,135 @@ return [
             ],
             'returns' => 'The possession object as it now reads. A vault or a possession of another account answers 404.',
             'response' => ['data' => $mug],
+        ],
+        [
+            'id' => 'possession-photos-index',
+            'returnFields' => $photoList,
+            'title' => 'List the photos of a possession',
+            'label' => 'List photos',
+            'method' => 'GET',
+            'path' => '/vaults/{vault}/possessions/{possession}/photos',
+            'examplePath' => "/vaults/{$vaultSlug}/possessions/{$mugId}/photos",
+            'description' => 'List every photo of a possession, the main photo first, then the others in the order they were added.',
+            'body' => ['The same photo objects come in the photos of the possession object. Each one links to the photo and to its preview, which are downloaded with the same key.'],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [$vaultParam, $possessionParam],
+            'returns' => 'Every photo object of the possession, or an empty list. A possession of another vault, or a vault or a possession of another account, answers 404.',
+            'response' => ['data' => [$frontPhoto, $bottomPhoto]],
+        ],
+        [
+            'id' => 'possession-photos-content-show',
+            'title' => 'Download a photo of a possession',
+            'label' => 'Download a photo',
+            'method' => 'GET',
+            'path' => '/vaults/{vault}/possessions/{possession}/photos/{photo}/content',
+            'examplePath' => "/vaults/{$vaultSlug}/possessions/{$mugId}/photos/{$frontPhotoId}/content",
+            'description' => 'Return one photo of a possession, byte for byte.',
+            'body' => [
+                'This endpoint does not answer in JSON. The body is the photo as it was stored: a WebP image, at most 2048 pixels on its longest side, without the EXIF data of the upload. links.content of the photo gives this address.',
+                'The address belongs to one photo, which never changes, so the answer may be kept in a private cache for a year.',
+            ],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [
+                $vaultParam,
+                $possessionParam,
+                ['name' => 'photo', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the photo, as the photos of the possession give it. A photo of another possession answers 404.'],
+            ],
+            'returns' => 'The photo. A photo of another possession, a possession of another vault, a vault or a possession of another account, or a photo no longer stored answers 404.',
+            'responseMediaType' => 'image/webp',
+            'responseIsFile' => true,
+        ],
+        [
+            'id' => 'possession-photos-create',
+            'flag' => ['file-upload'],
+            'returnFields' => $photoList,
+            'title' => 'Add photos to a possession',
+            'label' => 'Add photos',
+            'method' => 'POST',
+            'path' => '/vaults/{vault}/possessions/{possession}/photos',
+            'examplePath' => "/vaults/{$vaultSlug}/possessions/{$mugId}/photos",
+            'description' => 'Upload one or more photos and add them to a possession, which holds at most 10. The change is written to the account log.',
+            'body' => [
+                'This endpoint exists only while file uploads are switched on for the account. Otherwise it answers 404.',
+                'Send the photos as multipart form data, in a field called photos[], repeated once per photo. Each photo is scaled down to at most 2048 pixels on its longest side and stored as a WebP image without its EXIF data, with a 256 pixel square preview beside it. The upload itself is not kept. The stored photos count against the storage of the account.',
+                'The first photo added to a possession that has none becomes its main photo. The others join after the photos it already holds.',
+                'A request without photos, with more than 10, or with a file that is not a JPEG, PNG or WebP image, is larger than the size this instance allows or is wider or taller than 8192 pixels answers 422 on photos or on the photo concerned (photos.0 for the first one).',
+                'These refusals answer 422 on photos: “This possession holds 10 photos, the most it can have. Remove one to add another.” when it is full, “This possession can take 3 more photos.” (counting what is left) when the upload would take it past 10, “A photo must be a JPEG, PNG or WebP image.” when the content of a file is not one, whatever its name says, “This photo has too many pixels to be processed. Try a smaller one.”, and “This file would take the account past the storage it is allowed.” In every case, no photo is added.',
+            ],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [$vaultParam, $possessionParam],
+            'bodyParams' => [
+                ['name' => 'photos', 'type' => 'file', 'required' => true, 'description' => 'The photos to add, from 1 to 10, sent as photos[] once per photo. Each is a JPEG, PNG or WebP image, at most the size this instance allows (10 MB unless it says otherwise) and 8192 pixels on each side.'],
+            ],
+            'returns' => 'Every photo object of the possession, the new ones included. A possession of another vault, or a vault or a possession of another account, answers 404.',
+            'responseStatus' => 201,
+            'response' => ['data' => [$frontPhoto, $bottomPhoto]],
+        ],
+        [
+            'id' => 'possession-photos-main-update',
+            'returnFields' => $photoList,
+            'title' => 'Make a photo the main photo of a possession',
+            'label' => 'Choose the main photo',
+            'method' => 'PUT',
+            'path' => '/vaults/{vault}/possessions/{possession}/photos/{photo}/main',
+            'examplePath' => "/vaults/{$vaultSlug}/possessions/{$mugId}/photos/{$bottomPhotoId}/main",
+            'description' => 'Make one photo the main photo of its possession, the one shown large on its page. The photo that was main joins the others. The change is written to the account log.',
+            'body' => ['The request has no body. Making the main photo main again leaves the photos as they were.'],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [
+                $vaultParam,
+                $possessionParam,
+                ['name' => 'photo', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the photo to make main. A photo of another possession answers 404.'],
+            ],
+            'returns' => 'Every photo object of the possession, the new main photo first. A photo of another possession, a possession of another vault, or a vault or a possession of another account answers 404.',
+            'response' => ['data' => [
+                [...$bottomPhoto, 'attributes' => [...$bottomPhoto['attributes'], 'is_main' => true]],
+                [...$frontPhoto, 'attributes' => [...$frontPhoto['attributes'], 'is_main' => false]],
+            ]],
+        ],
+        [
+            'id' => 'possession-photos-destroy',
+            'title' => 'Remove a photo from a possession',
+            'label' => 'Remove a photo',
+            'method' => 'DELETE',
+            'path' => '/vaults/{vault}/possessions/{possession}/photos/{photo}',
+            'examplePath' => "/vaults/{$vaultSlug}/possessions/{$mugId}/photos/{$bottomPhotoId}",
+            'description' => 'Remove a photo from a possession. The change is written to the account log.',
+            'body' => [
+                'When it was the main photo, the earliest added of the photos left becomes the main photo.',
+                'The file is let go rather than deleted outright, and is swept up with its preview after a grace period.',
+            ],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [
+                $vaultParam,
+                $possessionParam,
+                ['name' => 'photo', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the photo to remove. A photo of another possession answers 404.'],
+            ],
+            'returns' => 'Nothing. A photo of another possession, a possession of another vault, or a vault or a possession of another account answers 404.',
+            'responseStatus' => 204,
+            'response' => [],
+        ],
+        [
+            'id' => 'possession-photos-preview-show',
+            'title' => 'Download the preview of a photo',
+            'label' => 'Download a preview',
+            'method' => 'GET',
+            'path' => '/vaults/{vault}/possessions/{possession}/photos/{photo}/preview',
+            'examplePath' => "/vaults/{$vaultSlug}/possessions/{$mugId}/photos/{$frontPhotoId}/preview",
+            'description' => 'Return the preview of one photo of a possession: the photo cropped to a 256 pixel square.',
+            'body' => [
+                'This endpoint does not answer in JSON. The body is a WebP image. links.preview of the photo gives this address. A photo whose preview is missing answers with the photo itself.',
+                'The address belongs to one photo, which never changes, so the answer may be kept in a private cache for a year.',
+            ],
+            'rateLimit' => $rateLimit,
+            'pathParams' => [
+                $vaultParam,
+                $possessionParam,
+                ['name' => 'photo', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the photo, as the photos of the possession give it. A photo of another possession answers 404.'],
+            ],
+            'returns' => 'The preview. A photo of another possession, a possession of another vault, a vault or a possession of another account, or a photo no longer stored answers 404.',
+            'responseMediaType' => 'image/webp',
+            'responseIsFile' => true,
         ],
         [
             'id' => 'currencies-index',

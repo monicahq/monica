@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Helpers;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\ReminderCadenceEnum;
+use App\Helpers\CalendarDate;
 use App\Helpers\ReminderSchedule;
 use App\Models\Contact;
 use App\Models\FieldValue;
@@ -25,12 +27,24 @@ class ReminderScheduleTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function it_finds_a_first_deadline_several_years_ahead(): void
+    {
+        $date = new CalendarDate(CalendarSystemEnum::Chinese, 2030, 1, 1);
+
+        foreach ([ReminderCadenceEnum::Once, ReminderCadenceEnum::Yearly] as $cadence) {
+            $rule = $this->ruleInCalendar($date, $cadence);
+
+            $this->assertSame('2030-02-03', ReminderSchedule::nextDate($rule, CarbonImmutable::parse('2026-12-17'))?->toDateString());
+        }
+    }
+
+    #[Test]
     public function it_finds_the_next_anniversary_of_a_yearly_rule(): void
     {
         $reminder = $this->ruleOn('1984-02-03', ReminderCadenceEnum::Yearly);
 
-        $this->assertEquals('2027-02-03', $this->next($reminder, '2026-09-02'));
-        $this->assertEquals('2026-02-03', $this->next($reminder, '2026-01-01'));
+        $this->assertSame('2027-02-03', $this->next($reminder, '2026-09-02'));
+        $this->assertSame('2026-02-03', $this->next($reminder, '2026-01-01'));
     }
 
     #[Test]
@@ -38,7 +52,7 @@ class ReminderScheduleTest extends TestCase
     {
         $reminder = $this->ruleOn('1984-02-03', ReminderCadenceEnum::Yearly);
 
-        $this->assertEquals('2026-02-03', $this->next($reminder, '2026-02-03'));
+        $this->assertSame('2026-02-03', $this->next($reminder, '2026-02-03'));
     }
 
     #[Test]
@@ -46,8 +60,8 @@ class ReminderScheduleTest extends TestCase
     {
         $reminder = $this->ruleOn('2020-06-15', ReminderCadenceEnum::Yearly, interval: 3);
 
-        $this->assertEquals('2026-06-15', $this->next($reminder, '2026-01-01'));
-        $this->assertEquals('2029-06-15', $this->next($reminder, '2026-07-01'));
+        $this->assertSame('2026-06-15', $this->next($reminder, '2026-01-01'));
+        $this->assertSame('2029-06-15', $this->next($reminder, '2026-07-01'));
     }
 
     #[Test]
@@ -55,8 +69,8 @@ class ReminderScheduleTest extends TestCase
     {
         $reminder = $this->ruleOn('2024-02-29', ReminderCadenceEnum::Yearly);
 
-        $this->assertEquals('2027-02-28', $this->next($reminder, '2026-03-01'));
-        $this->assertEquals('2028-02-29', $this->next($reminder, '2027-03-01'));
+        $this->assertSame('2027-02-28', $this->next($reminder, '2026-03-01'));
+        $this->assertSame('2028-02-29', $this->next($reminder, '2027-03-01'));
     }
 
     #[Test]
@@ -64,8 +78,8 @@ class ReminderScheduleTest extends TestCase
     {
         $reminder = $this->ruleOn('2026-01-31', ReminderCadenceEnum::Monthly);
 
-        $this->assertEquals('2026-02-28', $this->next($reminder, '2026-02-01'));
-        $this->assertEquals('2026-03-31', $this->next($reminder, '2026-03-01'));
+        $this->assertSame('2026-02-28', $this->next($reminder, '2026-02-01'));
+        $this->assertSame('2026-03-31', $this->next($reminder, '2026-03-01'));
     }
 
     #[Test]
@@ -73,7 +87,7 @@ class ReminderScheduleTest extends TestCase
     {
         $reminder = $this->ruleOn('2026-08-31', ReminderCadenceEnum::Weekly);
 
-        $this->assertEquals('2026-09-07', $this->next($reminder, '2026-09-02'));
+        $this->assertSame('2026-09-07', $this->next($reminder, '2026-09-02'));
     }
 
     #[Test]
@@ -81,7 +95,7 @@ class ReminderScheduleTest extends TestCase
     {
         $reminder = $this->ruleOn('2026-08-31', ReminderCadenceEnum::Weekly, interval: 2);
 
-        $this->assertEquals('2026-09-14', $this->next($reminder, '2026-09-02'));
+        $this->assertSame('2026-09-14', $this->next($reminder, '2026-09-02'));
     }
 
     #[Test]
@@ -96,8 +110,8 @@ class ReminderScheduleTest extends TestCase
             'cadence' => ReminderCadenceEnum::Yearly,
         ]);
 
-        $this->assertEquals('2027-03-15', $this->next($reminder, '2026-09-02'));
-        $this->assertEquals('2026-03-15', $this->next($reminder, '2026-01-01'));
+        $this->assertSame('2027-03-15', $this->next($reminder, '2026-09-02'));
+        $this->assertSame('2026-03-15', $this->next($reminder, '2026-01-01'));
     }
 
     #[Test]
@@ -114,9 +128,9 @@ class ReminderScheduleTest extends TestCase
             'cadence' => ReminderCadenceEnum::Yearly,
         ]);
 
-        $this->assertEquals('2027-02-28', $this->next($reminder, '2026-03-01'));
-        $this->assertEquals('2028-02-29', $this->next($reminder, '2027-03-01'));
-        $this->assertEquals('2028-02-29', $this->next($reminder, '2028-01-01'));
+        $this->assertSame('2027-02-28', $this->next($reminder, '2026-03-01'));
+        $this->assertSame('2028-02-29', $this->next($reminder, '2027-03-01'));
+        $this->assertSame('2028-02-29', $this->next($reminder, '2028-01-01'));
         $this->assertEquals(['2028-02-29 08:00'], $this->between($reminder, '2027-03-01', '2028-12-31'));
     }
 
@@ -126,8 +140,8 @@ class ReminderScheduleTest extends TestCase
         $commonYear = $this->ruleWithoutAYear('02-29', ReminderCadenceEnum::Once, scheduleChangedAt: '2027-01-01');
         $leapYear = $this->ruleWithoutAYear('02-29', ReminderCadenceEnum::Once, scheduleChangedAt: '2028-01-01');
 
-        $this->assertEquals('2027-02-28', $this->next($commonYear, '2027-01-01'));
-        $this->assertEquals('2028-02-29', $this->next($leapYear, '2028-01-01'));
+        $this->assertSame('2027-02-28', $this->next($commonYear, '2027-01-01'));
+        $this->assertSame('2028-02-29', $this->next($leapYear, '2028-01-01'));
     }
 
     #[Test]
@@ -144,8 +158,8 @@ class ReminderScheduleTest extends TestCase
     {
         $reminder = $this->ruleWithoutAYear('12-20', ReminderCadenceEnum::Once, scheduleChangedAt: '2026-12-25');
 
-        $this->assertEquals('2027-12-20', $this->next($reminder, '2026-12-25'));
-        $this->assertEquals('2027-12-20', $this->next($reminder, '2027-06-01'));
+        $this->assertSame('2027-12-20', $this->next($reminder, '2026-12-25'));
+        $this->assertSame('2027-12-20', $this->next($reminder, '2027-06-01'));
     }
 
     #[Test]
@@ -154,7 +168,7 @@ class ReminderScheduleTest extends TestCase
         $reminder = $this->ruleWithoutAYear('03-15', ReminderCadenceEnum::Once, scheduleChangedAt: '2026-06-01');
         $reminder->forceFill(['created_at' => '2025-01-10 10:00:00'])->save();
 
-        $this->assertEquals('2027-03-15', $this->next($reminder->refresh(), '2026-06-01'));
+        $this->assertSame('2027-03-15', $this->next($reminder->refresh(), '2026-06-01'));
     }
 
     #[Test]
@@ -162,8 +176,8 @@ class ReminderScheduleTest extends TestCase
     {
         $reminder = $this->ruleWithoutAYear('03-15', ReminderCadenceEnum::Yearly, scheduleChangedAt: '2026-01-01', interval: 2);
 
-        $this->assertEquals('2026-03-15', $this->next($reminder, '2026-01-01'));
-        $this->assertEquals('2028-03-15', $this->next($reminder, '2027-01-01'));
+        $this->assertSame('2026-03-15', $this->next($reminder, '2026-01-01'));
+        $this->assertSame('2028-03-15', $this->next($reminder, '2027-01-01'));
         $this->assertSame(['2028-03-15 08:00', '2030-03-15 08:00'], $this->between($reminder, '2027-01-01', '2030-12-31'));
     }
 
@@ -206,8 +220,8 @@ class ReminderScheduleTest extends TestCase
     {
         $reminder = $this->ruleOn('2026-12-25', ReminderCadenceEnum::Once);
 
-        $this->assertEquals('2026-12-25', $this->next($reminder, '2026-09-02'));
-        $this->assertEquals('2026-12-25', $this->next($reminder, '2026-12-25'));
+        $this->assertSame('2026-12-25', $this->next($reminder, '2026-09-02'));
+        $this->assertSame('2026-12-25', $this->next($reminder, '2026-12-25'));
         $this->assertNull(ReminderSchedule::nextDate($reminder, CarbonImmutable::parse('2026-12-26', 'Europe/Paris')));
     }
 
@@ -240,8 +254,8 @@ class ReminderScheduleTest extends TestCase
             'frequency_interval' => 3,
         ]);
 
-        $this->assertEquals('2026-11-02', $this->next($reminder, '2026-09-26'));
-        $this->assertEquals('2027-02-02', $this->next($reminder, '2026-11-03'));
+        $this->assertSame('2026-11-02', $this->next($reminder, '2026-09-26'));
+        $this->assertSame('2027-02-02', $this->next($reminder, '2026-11-03'));
         $this->assertEquals(['2026-11-02 08:00', '2027-02-02 08:00'], $this->between($reminder, '2026-09-26', '2027-03-31'));
     }
 
@@ -389,6 +403,89 @@ class ReminderScheduleTest extends TestCase
 
         $this->assertSame(['2026-07-03 19:00'], $this->between($reminder, '2026-07-03', '2026-07-03'));
         $this->assertSame([], $this->between($reminder, '2026-07-04', '2026-07-04'));
+    }
+
+    #[Test]
+    public function it_follows_a_date_in_another_calendar_for_twenty_years(): void
+    {
+        foreach ([CalendarSystemEnum::Chinese, CalendarSystemEnum::Korean, CalendarSystemEnum::Hebrew, CalendarSystemEnum::IslamicCivil, CalendarSystemEnum::IslamicUmmAlQura, CalendarSystemEnum::Persian] as $calendar) {
+            $date = new CalendarDate(calendar: $calendar, year: null, month: 3, day: 10);
+            $reminder = $this->ruleInCalendar($date, ReminderCadenceEnum::Yearly);
+
+            $expected = array_map(
+                fn (CarbonImmutable $day): string => $day->toDateString(),
+                $date->occurrencesBetween(CarbonImmutable::parse('2026-01-01'), CarbonImmutable::parse('2045-12-31')),
+            );
+            $days = array_map(fn (string $instant): string => mb_substr($instant, 0, 10), $this->between($reminder, '2026-01-01', '2045-12-31'));
+
+            $this->assertSame($expected, $days, $calendar->value);
+            $this->assertGreaterThanOrEqual(19, count($expected), $calendar->value);
+        }
+    }
+
+    #[Test]
+    public function it_reminds_twice_in_a_gregorian_year_holding_two_islamic_new_years(): void
+    {
+        $reminder = $this->ruleInCalendar(new CalendarDate(calendar: CalendarSystemEnum::IslamicCivil, year: null, month: 1, day: 1), ReminderCadenceEnum::Yearly);
+
+        $this->assertSame(['2008-01-10 08:00', '2008-12-29 08:00'], $this->between($reminder, '2008-01-01', '2008-12-31'));
+    }
+
+    #[Test]
+    public function it_counts_a_rhythm_of_several_years_in_the_years_of_the_calendar(): void
+    {
+        $reminder = $this->ruleInCalendar(new CalendarDate(calendar: CalendarSystemEnum::Hebrew, year: 5750, month: 1, day: 1), ReminderCadenceEnum::Yearly, interval: 2);
+
+        $this->assertSame(['2027-10-02 07:00', '2029-09-10 07:00'], $this->between($reminder, '2026-01-01', '2030-12-31'));
+    }
+
+    #[Test]
+    public function it_reminds_once_on_the_next_day_a_date_without_a_year_falls_on(): void
+    {
+        $reminder = $this->ruleInCalendar(new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: null, month: 8, day: 15), ReminderCadenceEnum::Once);
+
+        $this->assertSame('2027-09-15', $this->next($reminder, '2026-12-17'));
+        $this->assertSame(['2027-09-15 07:00'], $this->between($reminder, '2026-01-01', '2030-12-31'));
+    }
+
+    #[Test]
+    public function it_keeps_the_zone_the_rule_was_written_in_for_a_date_in_another_calendar(): void
+    {
+        $reminder = $this->ruleInCalendar(new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: null, month: 8, day: 15), ReminderCadenceEnum::Yearly);
+        $reminder->update(['timezone' => 'Asia/Tokyo', 'time_of_day' => '09:00:00']);
+
+        $this->assertSame(['2027-09-15 00:00'], $this->between($reminder->refresh(), '2027-01-01', '2027-12-31'));
+    }
+
+    #[Test]
+    public function it_gives_no_deadline_to_a_weekly_rule_on_a_date_in_another_calendar(): void
+    {
+        $reminder = $this->ruleInCalendar(new CalendarDate(calendar: CalendarSystemEnum::Hebrew, year: null, month: 1, day: 1), ReminderCadenceEnum::Weekly);
+
+        $this->assertSame([], $this->between($reminder, '2026-01-01', '2026-12-31'));
+    }
+
+    private function ruleInCalendar(CalendarDate $date, ReminderCadenceEnum $cadence, int $interval = 1): Reminder
+    {
+        $value = FieldValue::factory()->recurringDate()->create([
+            'value_date' => $date->toGregorian()?->toDateString(),
+            'year_is_unknown' => $date->year === null,
+            'calendar_system' => $date->calendar,
+            'calendar_year' => $date->year,
+            'calendar_month' => $date->month,
+            'calendar_day' => $date->day,
+            'calendar_is_leap_month' => $date->isLeapMonth,
+        ]);
+
+        return Reminder::factory()->for($value, 'fieldValue')->create([
+            'account_id' => $value->account_id,
+            'vault_id' => $value->vault_id,
+            'field_id' => $value->field_id,
+            'remindable_id' => $value->valuable_id,
+            'cadence' => $cadence,
+            'frequency_interval' => $interval,
+            'schedule_changed_at' => CarbonImmutable::parse('2026-12-17 10:00', 'Europe/Paris'),
+        ]);
     }
 
     private function ruleOn(string $date, ReminderCadenceEnum $cadence, int $interval = 1): Reminder

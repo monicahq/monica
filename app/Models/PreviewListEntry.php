@@ -19,8 +19,6 @@ use Illuminate\Notifications\Notifiable;
 use Override;
 
 /**
- * Class PreviewListEntry
- *
  * An email address waiting for an account while registration is closed. It belongs to the instance,
  * never to an account. An administrator admits it, which emails a link that opens sign up for that
  * address alone. Only the hash of the link's token is kept, so the link cannot be rebuilt from the

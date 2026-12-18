@@ -12,6 +12,7 @@ namespace App\Http\Controllers\App\Vaults;
 use App\Actions\CreateLifeEvent;
 use App\Actions\DestroyLifeEvent;
 use App\Actions\UpdateLifeEvent;
+use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\LifeEventCannotBeInPerson;
@@ -64,7 +65,7 @@ class ContactLifeEventController extends Controller
 
         $lifeEventType = $request->lifeEventType();
 
-        $values = $request->values($lifeEventType->structure?->publishedVersion);
+        $fieldInput = $request->fieldInput($lifeEventType->structure?->publishedVersion);
 
         try {
             $lifeEvent = new CreateLifeEvent(
@@ -78,7 +79,10 @@ class ContactLifeEventController extends Controller
                 location: $validated['location'] ?? null,
                 durationInMinutes: isset($validated['duration_in_minutes']) ? (int) $validated['duration_in_minutes'] : null,
                 participants: $request->participants($contact)->all(),
-                values: $values,
+                values: $fieldInput['values'],
+                yearIsUnknown: $fieldInput['yearIsUnknown'],
+                monthIsUnknown: $fieldInput['monthIsUnknown'],
+                calendars: $fieldInput['calendars'],
                 userWasThere: $request->boolean('user_was_there'),
                 inPerson: $request->inPerson(),
                 suggestInPerson: ! $request->answersInPerson(),
@@ -89,7 +93,7 @@ class ContactLifeEventController extends Controller
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
         } catch (AuthorizationException $e) {
             return back()->withInput()->withErrors(['user_was_there' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
+        } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             return back()->withInput()->withErrors(['fields' => $e->getMessage()]);
         }
 
@@ -133,7 +137,7 @@ class ContactLifeEventController extends Controller
             ? $lifeEvent->structureVersion
             : $lifeEventType->structure?->publishedVersion;
 
-        $values = $request->values($version);
+        $fieldInput = $request->fieldInput($version);
 
         $removedFieldIds = ($version?->inputFields() ?? new Collection)
             ->filter(fn (Field $field): bool => $field->type->holdsAFile())
@@ -156,7 +160,10 @@ class ContactLifeEventController extends Controller
                 location: $validated['location'] ?? null,
                 durationInMinutes: isset($validated['duration_in_minutes']) ? (int) $validated['duration_in_minutes'] : null,
                 participants: $request->participants($contact)->all(),
-                values: $values,
+                values: $fieldInput['values'],
+                yearIsUnknown: $fieldInput['yearIsUnknown'],
+                monthIsUnknown: $fieldInput['monthIsUnknown'],
+                calendars: $fieldInput['calendars'],
                 removedFieldIds: $removedFieldIds,
                 changesInPerson: $request->answersInPerson(),
                 inPerson: $request->inPerson(),
@@ -167,7 +174,7 @@ class ContactLifeEventController extends Controller
             return redirect()->to($editUrl)->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
         } catch (AuthorizationException $e) {
             return redirect()->to($editUrl)->withInput()->withErrors(['user_was_there' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
+        } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             return redirect()->to($editUrl)->withInput()->withErrors(['fields' => $e->getMessage()]);
         }
 

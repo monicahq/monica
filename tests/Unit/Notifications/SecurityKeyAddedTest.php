@@ -33,6 +33,6 @@ class SecurityKeyAddedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_security_key_that_was_added(): void
     {
-        $this->assertEquals(EmailType::SecurityKeyAdded, new SecurityKeyAdded(name: 'Dundie key')->emailType());
+        $this->assertSame(EmailType::SecurityKeyAdded, new SecurityKeyAdded(name: 'Dundie key')->emailType());
     }
 }

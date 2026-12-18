@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class PossessionLoan
- *
  * One period one possession is out of the account's hands with one contact of
  * its vault, or in its hands from them, without changing owner. A loan is
  * planned, active or returned, and a possession has at most one active loan:

@@ -64,11 +64,11 @@ class FieldPositionControllerTest extends TestCase
             ->assertOk();
 
         $this->assertSame(1, $first->refresh()->position);
-        $this->assertEquals(VersionStatusEnum::Published, $published->refresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $published->refresh()->status);
 
         $draft = $row->refresh()->sectionVersion;
 
-        $this->assertEquals(VersionStatusEnum::Draft, $draft->status);
+        $this->assertSame(VersionStatusEnum::Draft, $draft->status);
         $this->assertSame(['City', 'Street'], $draft->fields()->pluck('label')->all());
     }
 

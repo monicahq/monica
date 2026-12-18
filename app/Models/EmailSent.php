@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class EmailSent
- *
  * Represents an email that has been sent in the system.
  *
  * @property int $id

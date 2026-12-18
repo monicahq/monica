@@ -20,7 +20,9 @@ use App\Models\ValueList;
 use App\ViewModels\Settings\Account\LifeEventTypes\LifeEventTypeFormViewModel;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -160,6 +162,41 @@ class ReplaceLifeEventTypeFieldsTest extends TestCase
         $this->assertCount(1, $placements->first()->sectionVersion->fields);
         $this->assertSame($section, $placements->first()->sectionVersion->section_id);
         $this->assertSame('who_you_saw', $placements->first()->sectionVersion->fields->first()->key);
+    }
+
+    #[Test]
+    public function it_gives_two_fields_of_the_same_label_keys_of_their_own_in_the_order_they_were_sent(): void
+    {
+        Queue::fake();
+
+        [$user, $type] = $this->aType();
+
+        new ReplaceLifeEventTypeFields(
+            user: $user,
+            lifeEventType: $type,
+            groups: [],
+            fields: [
+                $this->aField(label: 'Who you saw'),
+                $this->aField(label: 'Who you saw'),
+                $this->aField(label: 'What was said'),
+            ],
+        )->execute();
+
+        $fields = $this->placements($type)->first()->sectionVersion->fields->sortBy('position');
+
+        $this->assertSame(['who_you_saw', 'who_you_saw_2', 'what_was_said'], $fields->pluck('key')->values()->all());
+        $this->assertSame([1, 2, 3], $fields->pluck('position')->values()->all());
+    }
+
+    #[Test]
+    public function it_reads_the_fields_already_there_as_often_however_many_fields_are_sent(): void
+    {
+        Queue::fake();
+
+        $this->assertSame(
+            $this->fieldReadsWhenWriting(fields: 2),
+            $this->fieldReadsWhenWriting(fields: 6),
+        );
     }
 
     #[Test]
@@ -456,6 +493,27 @@ class ReplaceLifeEventTypeFieldsTest extends TestCase
             ])
             ->values()
             ->all();
+    }
+
+    private function fieldReadsWhenWriting(int $fields): int
+    {
+        [$user, $type] = $this->aType();
+
+        $reads = 0;
+        DB::listen(function (QueryExecuted $query) use (&$reads): void {
+            if (preg_match('/^select .* from [`"]?fields[`"]?/', $query->sql) === 1) {
+                $reads++;
+            }
+        });
+
+        new ReplaceLifeEventTypeFields(
+            user: $user,
+            lifeEventType: $type,
+            groups: [],
+            fields: array_map(fn (int $index): array => $this->aField(label: "Sale number {$index}"), range(1, $fields)),
+        )->execute();
+
+        return $reads;
     }
 
     /** @return array{0: User, 1: LifeEventType} */

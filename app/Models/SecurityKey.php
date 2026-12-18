@@ -21,8 +21,6 @@ use Laravel\Passkeys\Support\Aaguids;
 use Override;
 
 /**
- * Class SecurityKey
- *
  * One WebAuthn credential registered as a second factor for the single person
  * on an account. It answers the two factor challenge after the password, the
  * emailed link or an outside provider, and never signs anybody in on its own.

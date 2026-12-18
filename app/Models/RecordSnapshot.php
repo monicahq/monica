@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Override;
 
 /**
- * Class RecordSnapshot
- *
  * The complete state of a contact or an entity at a moment, kept so it can be
  * restored. It exists against the log rather than instead of it: a snapshot is
  * there to go back, a log is there to explain who did what, and neither

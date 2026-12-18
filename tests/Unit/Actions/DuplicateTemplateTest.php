@@ -20,7 +20,9 @@ use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -118,7 +120,7 @@ class DuplicateTemplateTest extends TestCase
 
         $this->assertNull($copy->structure->published_version_id);
         $this->assertEquals(1, $version->version_number);
-        $this->assertEquals(VersionStatusEnum::Draft, $version->status);
+        $this->assertSame(VersionStatusEnum::Draft, $version->status);
         $this->assertNull($version->previous_version_id);
     }
 
@@ -145,6 +147,17 @@ class DuplicateTemplateTest extends TestCase
         $this->assertEquals($sectionVersion->id, $row->section_version_id);
         $this->assertEquals('Where they live', $row->title_override);
         $this->assertEquals($before + 1, $sectionVersion->fresh()->usage_count);
+    }
+
+    #[Test]
+    public function it_counts_the_sections_it_carries_in_as_many_updates_whatever_their_number(): void
+    {
+        Queue::fake();
+
+        $this->assertSame(
+            $this->usageCountUpdatesWhenCopying(sections: 2),
+            $this->usageCountUpdatesWhenCopying(sections: 6),
+        );
     }
 
     #[Test]
@@ -211,5 +224,29 @@ class DuplicateTemplateTest extends TestCase
         $this->expectException(ModelNotFoundException::class);
 
         new DuplicateTemplate(user: $michael, template: $template)->execute();
+    }
+
+    private function usageCountUpdatesWhenCopying(int $sections): int
+    {
+        $user = User::factory()->create();
+        $template = Template::factory()->create(['account_id' => $user->account_id]);
+        $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+
+        SectionVersion::factory()->published()->count($sections)->create(['account_id' => $user->account_id])
+            ->each(fn (SectionVersion $sectionVersion): StructureVersionSection => StructureVersionSection::factory()->create([
+                'structure_version_id' => $version->id,
+                'section_version_id' => $sectionVersion->id,
+            ]));
+
+        $updates = 0;
+        DB::listen(function (QueryExecuted $query) use (&$updates): void {
+            if (preg_match('/^update [`"]?section_versions[`"]? set [`"]?usage_count/', $query->sql) === 1) {
+                $updates++;
+            }
+        });
+
+        new DuplicateTemplate(user: $user, template: $template)->execute();
+
+        return $updates;
     }
 }

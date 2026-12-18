@@ -65,6 +65,50 @@ class ResizeImageTest extends TestCase
         $this->assertEquals(96, $size[1]);
     }
 
+    #[Test]
+    public function without_cropping_it_scales_a_rectangle_down_to_fit_the_box_and_keeps_its_proportions(): void
+    {
+        Storage::fake('local');
+
+        $path = new ResizeImage(
+            file: UploadedFile::fake()->image('crown-victoria.jpg', 800, 200),
+            width: 400,
+            height: 400,
+            path: 'photos/1',
+            name: 'car.webp',
+            disk: 'local',
+            crop: false,
+        )->execute();
+
+        $size = getimagesizefromstring((string) Storage::disk('local')->get($path));
+
+        $this->assertEquals(400, $size[0]);
+        $this->assertEquals(100, $size[1]);
+        $this->assertEquals('image/webp', $size['mime']);
+    }
+
+    #[Test]
+    public function without_cropping_it_never_enlarges_a_small_image(): void
+    {
+        Storage::fake('local');
+
+        $path = new ResizeImage(
+            file: UploadedFile::fake()->image('stapler.png', 300, 200),
+            width: 2048,
+            height: 2048,
+            path: 'photos/1',
+            name: 'stapler.webp',
+            disk: 'local',
+            crop: false,
+        )->execute();
+
+        $size = getimagesizefromstring((string) Storage::disk('local')->get($path));
+
+        $this->assertEquals(300, $size[0]);
+        $this->assertEquals(200, $size[1]);
+        $this->assertEquals('image/webp', $size['mime']);
+    }
+
     /** @return array<string, array{0: int, 1: int}> */
     public static function dimensionsThatAreNotPositive(): array
     {
@@ -163,8 +207,8 @@ class ResizeImageTest extends TestCase
         $this->assertNotFalse($webp);
         $this->assertEquals(96, imagesx($webp));
         $this->assertEquals(48, imagesy($webp));
-        $this->assertEquals($top, $this->colourAt($webp, 48, 4));
-        $this->assertEquals($bottom, $this->colourAt($webp, 48, 43));
+        $this->assertSame($top, $this->colourAt($webp, 48, 4));
+        $this->assertSame($bottom, $this->colourAt($webp, 48, 43));
     }
 
     #[Test]

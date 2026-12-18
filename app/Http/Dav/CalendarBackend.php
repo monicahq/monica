@@ -159,7 +159,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
         [$vault, $kind] = $this->readTheId($calendarId);
 
         if ($kind === self::DATES) {
-            return $this->changesInDates($vault)->since($syncToken);
+            return $this->changesInDatesSince($vault, $syncToken);
         }
 
         return $this->changesInReminders($vault, $syncToken);
@@ -207,7 +207,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
     private function calendar(Vault $vault, string $kind, mixed $principalUri): array
     {
         $token = $kind === self::DATES
-            ? $this->changesInDates($vault)->token()
+            ? $this->datesToken($this->changesInDates($vault)->token())
             : $this->reminderToken($vault);
 
         return [
@@ -249,13 +249,15 @@ class CalendarBackend implements BackendInterface, SyncSupport
                     continue;
                 }
 
-                $entries[] = [
-                    'uid' => $writer->dateUid($contact, $value),
-                    'uri' => $writer->dateUid($contact, $value).'.ics',
-                    'lastmodified' => $contact->updated_at?->getTimestamp(),
-                    'component' => 'vevent',
-                    'calendar' => fn (): string => $writer->recurringDate($contact, $value),
-                ];
+                foreach ($writer->datesOf($contact, $value) as $uid => $day) {
+                    $entries[] = [
+                        'uid' => $uid,
+                        'uri' => "{$uid}.ics",
+                        'lastmodified' => $contact->updated_at?->getTimestamp(),
+                        'component' => 'vevent',
+                        'calendar' => fn (): string => $writer->recurringDate($contact, $value, $uid, $day),
+                    ];
+                }
             }
         }
 
@@ -264,10 +266,15 @@ class CalendarBackend implements BackendInterface, SyncSupport
 
     private function isARecurringDateADeviceCanShow(FieldValue $value): bool
     {
-        return $value->field->type === FieldTypeEnum::RecurringDate
-            && $value->value_date !== null
-            && ! $value->month_is_unknown
-            && ! $value->field->is_sensitive;
+        if ($value->field->type !== FieldTypeEnum::RecurringDate || $value->month_is_unknown || $value->field->is_sensitive) {
+            return false;
+        }
+
+        if ($value->calendar_system->isGregorian()) {
+            return $value->value_date !== null;
+        }
+
+        return $value->calendarDate()?->recurs() === true;
     }
 
     /** @return array<int, array{uid: string, uri: string, lastmodified: int|null, component: string, calendar: Closure(): string}> */
@@ -320,15 +327,70 @@ class CalendarBackend implements BackendInterface, SyncSupport
         return $row;
     }
 
+    /**
+     * A date in another calendar is one event per year, and the years shown move on 1 January, when
+     * no contact changes. The token is therefore never older than this year, and a device holding
+     * one from an earlier year is sent those dates again and told which years left.
+     *
+     * @return array{syncToken: string, added: array<int, string>, modified: array<int, string>, deleted: array<int, string>}
+     */
+    private function changesInDatesSince(Vault $vault, ?string $syncToken): array
+    {
+        $changes = $this->changesInDates($vault)->since($syncToken);
+        $changes['syncToken'] = $this->datesToken($changes['syncToken']);
+        $thisYear = CarbonImmutable::now()->startOfYear();
+
+        if ($syncToken === null || $syncToken === '' || (int) $syncToken >= $thisYear->getTimestamp()) {
+            return $changes;
+        }
+
+        $writer = new ICalendarWriter;
+        $shownThen = CarbonImmutable::createFromTimestamp((int) $syncToken)->subYear()->startOfYear();
+        $shownNoMore = $thisYear->subYear()->subDay();
+
+        foreach ($this->members($vault) as $contact) {
+            foreach ($contact->fieldValues as $value) {
+                if ($value->calendar_system->isGregorian() || ! $this->isARecurringDateADeviceCanShow($value)) {
+                    continue;
+                }
+
+                foreach (array_keys($writer->datesOf($contact, $value)) as $uid) {
+                    $changes['modified'][] = "{$uid}.ics";
+                }
+
+                foreach ($value->calendarDate()?->occurrencesBetween($shownThen, $shownNoMore) ?? [] as $day) {
+                    $changes['deleted'][] = "{$writer->occurrenceUid($contact, $value, $day)}.ics";
+                }
+            }
+        }
+
+        $changes['modified'] = array_values(array_diff(array_unique($changes['modified']), $changes['added']));
+
+        return $changes;
+    }
+
+    private function datesToken(string $token): string
+    {
+        return (string) max((int) $token, CarbonImmutable::now()->startOfYear()->getTimestamp());
+    }
+
     private function changesInDates(Vault $vault): CollectionChanges
     {
         $writer = new ICalendarWriter;
 
-        return new CollectionChanges($vault, fn (Contact $contact): array => $contact->fieldValues
-            ->filter(fn (FieldValue $value): bool => $this->isARecurringDateADeviceCanShow($value))
-            ->map(fn (FieldValue $value): string => $writer->dateUid($contact, $value).'.ics')
-            ->values()
-            ->all());
+        return new CollectionChanges(
+            $vault,
+            fn (Contact $contact): array => $contact->fieldValues
+                ->filter(fn (FieldValue $value): bool => $this->isARecurringDateADeviceCanShow($value))
+                ->flatMap(fn (FieldValue $value): array => array_map(fn (string $uid): string => "{$uid}.ics", array_keys($writer->datesOf($contact, $value))))
+                ->values()
+                ->all(),
+            possibleUrisFor: fn (Contact $contact): array => $contact->fieldValues
+                ->filter(fn (FieldValue $value): bool => $value->field->type === FieldTypeEnum::RecurringDate)
+                ->flatMap(fn (FieldValue $value): array => array_map(fn (string $uid): string => "{$uid}.ics", $writer->uidsInTheWindow($contact, $value)))
+                ->values()
+                ->all(),
+        );
     }
 
     private function reminderToken(Vault $vault): string

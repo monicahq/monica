@@ -9,11 +9,14 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\RelationTargetEnum;
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\FieldValueIsNotUnique;
+use App\Helpers\CalendarDate;
 use App\Helpers\CountryCodes;
 use App\Helpers\FieldValueRules;
 use App\Helpers\TextSanitizer;
@@ -37,7 +40,9 @@ use Illuminate\Support\Facades\Validator;
 use InvalidArgumentException;
 
 /**
- * Write down what somebody typed into one field of one record.
+ * Write down what somebody typed into one field of one record. A recurring date
+ * written in another calendar keeps its own parts, and `value_date` holds only
+ * their Gregorian equivalent when the date is complete.
  */
 class SetFieldValue
 {
@@ -70,6 +75,7 @@ class SetFieldValue
         private readonly bool $writesToTheJournal = true,
         private readonly bool $validateNumberRange = false,
         private readonly ?Collection $heldValues = null,
+        private readonly ?CalendarDate $calendarDate = null,
     ) {}
 
     public function execute(): FieldValue
@@ -79,6 +85,7 @@ class SetFieldValue
         $this->readTheColumn();
         $this->refuseADuplicate();
         $this->write();
+        $this->projectTheOccurrences();
         $this->moveTheReminder();
         $this->log();
 
@@ -108,6 +115,53 @@ class SetFieldValue
         $this->validateTheRelation();
         $this->validateTheFile();
         $this->validateTheNumber();
+        $this->validateTheCalendar();
+    }
+
+    private function validateTheCalendar(): void
+    {
+        if (! $this->writesInAnotherCalendar()) {
+            return;
+        }
+
+        if ($this->field->type !== FieldTypeEnum::RecurringDate) {
+            throw new InvalidArgumentException('Only a recurring date can be written in another calendar.');
+        }
+
+        if (! $this->calendarDate->isValid()) {
+            throw new InvalidArgumentException('This date does not exist in its calendar, or falls outside the years it covers.');
+        }
+    }
+
+    private function writesInAnotherCalendar(): bool
+    {
+        return $this->calendarDate instanceof CalendarDate && ! $this->calendarDate->calendar->isGregorian();
+    }
+
+    /** @return array<string, mixed> */
+    private function theCalendar(): array
+    {
+        if (! $this->writesInAnotherCalendar()) {
+            return [
+                'calendar_system' => CalendarSystemEnum::Gregorian,
+                'calendar_year' => null,
+                'calendar_month' => null,
+                'calendar_day' => null,
+                'calendar_is_leap_month' => false,
+                'year_is_unknown' => $this->missesPart($this->yearIsUnknown),
+                'month_is_unknown' => $this->missesPart($this->monthIsUnknown),
+            ];
+        }
+
+        return [
+            'calendar_system' => $this->calendarDate->calendar,
+            'calendar_year' => $this->calendarDate->year,
+            'calendar_month' => $this->calendarDate->month,
+            'calendar_day' => $this->calendarDate->day,
+            'calendar_is_leap_month' => $this->calendarDate->isLeapMonth,
+            'year_is_unknown' => $this->calendarDate->year === null,
+            'month_is_unknown' => $this->calendarDate->month === null,
+        ];
     }
 
     private function validateTheRow(): void
@@ -252,6 +306,20 @@ class SetFieldValue
         ];
     }
 
+    private function projectTheOccurrences(): void
+    {
+        if ($this->field->type !== FieldTypeEnum::RecurringDate) {
+            return;
+        }
+
+        // A Gregorian date that was already Gregorian has no days written down to replace.
+        if ($this->fieldValue->calendar_system->isGregorian() && ! $this->fieldValue->wasChanged('calendar_system')) {
+            return;
+        }
+
+        new ProjectRecurringDateOccurrences(fieldValue: $this->fieldValue)->execute();
+    }
+
     private function moveTheReminder(): void
     {
         if (! $this->field->type->canDriveAReminder()) {
@@ -260,7 +328,35 @@ class SetFieldValue
 
         $rule = $this->fieldValue->reminder;
 
-        if (! $rule instanceof Reminder || ! $rule->is_active) {
+        if (! $rule instanceof Reminder) {
+            return;
+        }
+
+        $fitsTheCalendar = $rule->cadence->suits($this->fieldValue->calendar_system);
+
+        if ($rule->is_active && ! $fitsTheCalendar) {
+            new DeactivateReminders(
+                user: $this->user,
+                subject: $rule,
+                reason: ReminderInactiveReasonEnum::CalendarNotSupported,
+                writesToLog: $this->writesToTheJournal,
+            )->execute();
+
+            return;
+        }
+
+        if (! $rule->is_active && $rule->inactive_reason === ReminderInactiveReasonEnum::CalendarNotSupported && $fitsTheCalendar) {
+            new ReactivateReminders(
+                user: $this->user,
+                subject: $rule,
+                reason: ReminderInactiveReasonEnum::CalendarNotSupported,
+                writesToLog: $this->writesToTheJournal,
+            )->execute();
+
+            return;
+        }
+
+        if (! $rule->is_active) {
             return;
         }
 
@@ -283,20 +379,25 @@ class SetFieldValue
 
     private function dateSignature(?FieldValue $value): ?string
     {
-        if ($value?->value_date === null) {
+        if ($value?->holdsADate() !== true) {
             return null;
         }
 
         return implode('|', [
-            $value->value_date->format('Y-m-d'),
+            $value->value_date?->format('Y-m-d'),
             $value->year_is_unknown ? 'y' : '',
             $value->month_is_unknown ? 'm' : '',
+            $value->calendar_system->value,
+            $value->calendar_year,
+            $value->calendar_month,
+            $value->calendar_day,
+            $value->calendar_is_leap_month ? 'l' : '',
         ]);
     }
 
     private function readTheExistingValue(): void
     {
-        if ($this->heldValues instanceof Collection && ! $this->row instanceof FieldValueRow) {
+        if ($this->heldValues instanceof Collection) {
             $this->existing = $this->heldValues->get($this->field->id);
 
             return;
@@ -361,6 +462,10 @@ class SetFieldValue
 
     private function readTheDate(): mixed
     {
+        if ($this->writesInAnotherCalendar()) {
+            return $this->calendarDate->toGregorian()?->format('Y-m-d');
+        }
+
         if ($this->value === null || ! $this->missesPart($this->yearIsUnknown)) {
             return $this->value;
         }
@@ -435,13 +540,11 @@ class SetFieldValue
                 ]);
 
             $this->fieldValue->setRelation('field', $this->field);
-            $this->fieldValue->fill(array_merge($this->emptyColumns(), $this->theLabel(), [
+            $this->fieldValue->fill(array_merge($this->emptyColumns(), $this->theLabel(), $this->theCalendar(), [
                 'account_id' => $this->user->account_id,
                 'vault_id' => $this->valuable->vault_id,
                 'field_key' => $this->field->key,
                 $this->column => $this->columnValue,
-                'year_is_unknown' => $this->missesPart($this->yearIsUnknown),
-                'month_is_unknown' => $this->missesPart($this->monthIsUnknown),
                 'is_detached' => false,
                 'detached_at' => null,
             ]))->save();

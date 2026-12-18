@@ -11,8 +11,8 @@
   @foreach ($page->sections($current) as $section)
     @if ($section['url'] !== null)
       <a
-        href="{{ $section['url'] }}"
-        @if ($section['isCurrent']) aria-current="page" @endif
+        href="{{ $section['url'] }}" x-target.push="possession-section"
+        @if ($section['isCurrent']) aria-current="page" x-autofocus @endif
         @class([
           'focus-ring flex min-h-8 items-center gap-2.5 rounded-md px-2.5 py-1.5 text-nav',
           'bg-card font-medium text-ink shadow-nav-active' => $section['isCurrent'],

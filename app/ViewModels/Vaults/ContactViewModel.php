@@ -700,7 +700,14 @@ class ContactViewModel
             return null;
         }
 
-        if ($age === null) {
+        $calendar = $this->contact->birthday->calendar_system;
+        $turns = match (true) {
+            ! $calendar->isGregorian() => $birthday->yearsTurnedOnNext(),
+            $age === null => null,
+            default => $days === 0 ? $age : $age + 1,
+        };
+
+        if ($turns === null) {
             return match ($days) {
                 0 => __('Birthday today'),
                 1 => __('Birthday tomorrow'),
@@ -708,10 +715,20 @@ class ContactViewModel
             };
         }
 
+        if (! $calendar->isGregorian()) {
+            $years = __($calendar->yearsName());
+
+            return match ($days) {
+                0 => trans_choice('Turns :count in :years today|Turns :count in :years today', $turns, ['years' => $years]),
+                1 => trans_choice('Turns :count in :years tomorrow|Turns :count in :years tomorrow', $turns, ['years' => $years]),
+                default => trans_choice('Turns :age in :years, in :count day, on :weekday :date|Turns :age in :years, in :count days, on :weekday :date', $days, [...$this->birthdayWords($next), 'age' => $turns, 'years' => $years]),
+            };
+        }
+
         return match ($days) {
-            0 => trans_choice('Turns :count today|Turns :count today', $age),
-            1 => trans_choice('Turns :count tomorrow|Turns :count tomorrow', $age + 1),
-            default => trans_choice('Turns :age in :count day, on :weekday :date|Turns :age in :count days, on :weekday :date', $days, [...$this->birthdayWords($next), 'age' => $age + 1]),
+            0 => trans_choice('Turns :count today|Turns :count today', $turns),
+            1 => trans_choice('Turns :count tomorrow|Turns :count tomorrow', $turns),
+            default => trans_choice('Turns :age in :count day, on :weekday :date|Turns :age in :count days, on :weekday :date', $days, [...$this->birthdayWords($next), 'age' => $turns]),
         };
     }
 

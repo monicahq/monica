@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class SupportMessage
- *
  * One entry in the thread of a support request: something the user wrote, a reply from an
  * administrator, or an internal note administrators leave for each other.
  *

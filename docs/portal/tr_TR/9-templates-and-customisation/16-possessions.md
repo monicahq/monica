@@ -4,7 +4,7 @@ title: Sahip olduğunuz bir şeyi ekleyin
 description: Sahip olduğunuz bir şeyi türü, saklandığı yer, değeri ve anahtar kelimeleriyle bir kasaya kaydedin.
 slug: sahip-oldugunuz-bir-seyi-ekleyin
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-12-14
+last_updated: 2026-12-18
 ---
 
 # Sahip olduğunuz bir şeyi ekleyin
@@ -15,7 +15,7 @@ Bir kasayı açın ve kenar çubuğunda **Tüm eşyalar** seçeneğini seçin. K
 
 ## Sahip olduklarınızı bulun
 
-Kasada bir şey olduktan sonra **Tüm eşyalar**, **Tüm konumlar** görünümüyle açılır: kasanın kaç eşya içerdiği, kaç konuma dağıldığı ve değerinin ne kadar beyan edildiği. Öne çıkardığınız eşyalar **Burada öne çıkanlar** altında en başta gelir, geri kalanı ada göre izler; her birinin türü, saklandığı yer ve değeri gösterilir. Ödünç verdiğiniz bir eşyada **Ödünç verildi** rozeti bulunur.
+Kasada bir şey olduktan sonra **Tüm eşyalar**, **Tüm konumlar** görünümüyle açılır: kasanın kaç eşya içerdiği, kaç konuma dağıldığı ve değerinin ne kadar beyan edildiği. Öne çıkardığınız eşyalar **Burada öne çıkanlar** altında en başta gelir, geri kalanı ada göre izler; her birinin türü, saklandığı yer ve değeri gösterilir. Ödünç verdiğiniz bir eşyada **Ödünç verildi** rozeti bulunur. Fotoğrafı olan bir eşya, adından önce ana fotoğrafını gösterir; böylece onu bir bakışta tanırsınız. Diğerleri türlerinin simgesini gösterir.
 
 Soldaki sütun konumlarınızı, her biri içinde bulunduğu yerin altına yerleştirilmiş olarak listeler; yanında bu kasadaki kaç eşyanın orada ya da onun içinde herhangi bir yerde saklandığı yazar. Yalnızca neyi içerdiğini görmek için birini seçin. Üstteki panel konumun adresini ya da çevresindeki yerden aldığı adresi ve eşyalarını içindeki yerler arasında bölüştüren bir çubuğu gösterir. Konumun kendisinde saklanan eşyalar **Belirli bir yer yok** olarak sayılır. Her konumun tarayıcıda kendi adresi vardır; böylece onu yer imi olarak kaydedebilir ya da sonra geri dönebilirsiniz.
 
@@ -35,7 +35,7 @@ Sayfasını açmak için **Tüm eşyalar** içinde bir eşya seçin. Sayfanın �
 
 - **Öne çıkar** veya **Öne çıkarmaktan kaldır**. Öne çıkardığınız bir eşya, zaten öne çıkarılanların arkasına geçer.
 - **Değerleme kaydet**, **Değerlemeler** içindeki formu açar.
-- **Bu eşyayı sil**. Önce size sorulur; eşya, alanlarının değerleri, işlemleri, sigorta kayıtları, bakım kayıtları, değerlemeleri ve menşei olaylarıyla birlikte gider. Bu geri alınamaz.
+- **Bu eşyayı sil**. Önce size sorulur; eşya, alanlarının değerleri, işlemleri, sigorta kayıtları, bakım kayıtları, değerlemeleri, menşei olayları ve fotoğraflarıyla birlikte gider. Bu geri alınamaz.
 
 ## Anahtar kelimelerini değiştirin
 
@@ -46,6 +46,27 @@ Bir eşyanın adının altındaki anahtar kelimeler, eşyanın sayfasından değ
 - Anahtar kelimedeki çarpı ya da listede işaretini kaldırmak onu eşyadan alır. Önce size sorulur. Anahtar kelime, diğer eşyalarınız için hesabınızda kalır.
 
 Listede ok tuşlarıyla gezinin, işaretlemek veya işareti kaldırmak için Enter tuşuna, kapatmak için Escape tuşuna basın.
+
+## Fotoğraf ekleyin
+
+Bir fotoğraf eşyayı tanımayı kolaylaştırır ve onu kaydettiğiniz sırada nasıl göründüğünü gösterir. Fotoğraflar, eşyanın sayfasının üst kısmının altındaki **Fotoğraflar** bölümünde durur; ana fotoğraf ayrıca adının yanında bir daire içinde görünür.
+
+Eşyanın hiç fotoğrafı yokken **Fotoğraf seçin** düğmesini seçin ya da JPEG, PNG veya WebP görsellerini bloğun üzerine bırakın. Fotoğrafları olduktan sonra **Fotoğraf ekle** düğmesini ya da küçük fotoğrafların yanındaki **Ekle** karesini seçin ya da görselleri bloğun üzerine bırakın. Fotoğraflar birbiri ardına, her biri ilerleme durumuyla gönderilir. Bitmemiş birini iptal edebilir, bu sırada sayfayı kullanmaya devam edebilirsiniz. Eklenemeyen bir fotoğraf nedenini söyler ve **Yoksay** o satırı kaldırır.
+
+Bir eşya en fazla on fotoğraf tutar. On fotoğraf olunca **Fotoğraf ekle** sayfada kalır ama kullanılamaz ve blok önce birini kaldırmanızı söyler.
+
+Her fotoğraf en uzun kenarı en fazla 2048 piksel olacak şekilde küçültülür ve çekildiği yer ile kamera bilgisi olmadan WebP olarak kaydedilir. Bu, fotoğrafları hesabınızın depolama alanında küçük tutar. Özgün görsel saklanmaz; tam boyutuna ihtiyacınız olursa kendi kopyanızı saklayın.
+
+Eklediğiniz ilk fotoğraf **Ana fotoğraf** olur. Bir fotoğraf büyük gösterilir, diğerleri onun yanında, daha küçük ve eklediğiniz sırada durur; ana fotoğraf yıldızla işaretlenir.
+
+- Başka birini büyük göstermek için küçük bir fotoğrafı ya da önceki ve sonraki düğmelerini seçin.
+- Büyük fotoğrafı tam ekran görmek için seçin. Fotoğraflar arasında ok tuşlarıyla ya da önceki ve sonraki düğmeleriyle gezinin. Kapatmak için Escape tuşuna basın, **Kapat** düğmesini seçin ya da fotoğrafın yanına tıklayın.
+- Büyük fotoğrafın altındaki **Ana fotoğraf yap** onu ana yere koyar.
+- Büyük fotoğrafın altındaki **Kaldır**, **Fotoğrafı kaldır** ile onayladıktan sonra fotoğrafı siler. Ana fotoğrafı kaldırmak sonrakini ana fotoğraf yapar.
+
+:::warning
+Kaldırılan bir fotoğraf geri getirilemez. Yeniden göstermek için kendi kopyanızdan ekleyin.
+:::
 
 ## Ona ad verin ve türünü seçin
 
@@ -83,8 +104,8 @@ Bir anahtar kelime yazın ve Enter tuşuna ya da virgüle basın. Hesabınızda 
 
 Eşyayı **Tüm eşyalar** listesinin en üstüne, zaten öne çıkarılan eşyaların arkasına yerleştirmek için **Bu eşyayı öne çıkar** seçeneğini işaretleyin.
 
-Fotoğraflar sonraki bir sürümde gelecek.
+Fotoğraflar, eşya eklendikten sonra eşyanın sayfasından, **Fotoğraflar** altında eklenir.
 
 ## API’den veya bir asistandan
 
-Bu ekrandaki her şey, [API başvurusu](/docs/api) üzerinden ve [MCP kılavuzu](/docs/mcp)nda anlatıldığı gibi bağlanan bir asistanla da yapılabilir.
+Bu ekrandaki her şey, [API başvurusu](/docs/api) üzerinden ve [MCP kılavuzu](/docs/mcp)nda anlatıldığı gibi bağlanan bir asistanla da yapılabilir. Fotoğraflar API üzerinden listelenir, eklenir, ana fotoğraf yapılır ve kaldırılır; bir asistan okuduğu eşyanın fotoğraflarını görür ama onları eklemez ya da kaldırmaz.

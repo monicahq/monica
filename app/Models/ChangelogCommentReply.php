@@ -18,8 +18,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class ChangelogCommentReply
- *
  * An administrator's answer to a comment on What's new. A public reply is shown under the comment;
  * a private one is emailed to its author and shown to nobody else. The author's name is written
  * down with the reply, so it stays signed after the administrator has gone.

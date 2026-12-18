@@ -42,7 +42,7 @@ class SupportMessageAddedTest extends TestCase
         $this->assertStringContainsString('Settings show New York. I moved to Paris in March.', $rendered);
         $this->assertStringNotContainsString('This message reopened the request', $rendered);
         $this->assertStringNotContainsString('Files are attached.', $rendered);
-        $this->assertEquals(EmailType::SupportMessageAdded, $notification->emailType());
+        $this->assertSame(EmailType::SupportMessageAdded, $notification->emailType());
         $this->assertEquals('high', $notification->queue);
     }
 

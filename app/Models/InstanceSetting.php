@@ -18,8 +18,6 @@ use Illuminate\Support\Facades\Cache;
 use Override;
 
 /**
- * Class InstanceSetting
- *
  * One decision an operator made about this instance, overriding what the
  * deployment supplied. A row exists only for a setting somebody changed, which
  * is what makes reverting a delete rather than a write, and what lets the screen

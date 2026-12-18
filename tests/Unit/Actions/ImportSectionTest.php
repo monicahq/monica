@@ -30,7 +30,9 @@ use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -72,7 +74,7 @@ class ImportSectionTest extends TestCase
 
         $row = new ImportSection(user: $user, template: $template, page: $page, raw: $file)->execute();
 
-        $this->assertEquals(VersionStatusEnum::Published, $row->sectionVersion->status);
+        $this->assertSame(VersionStatusEnum::Published, $row->sectionVersion->status);
         $this->assertEquals(1, $row->sectionVersion->version_number);
         $this->assertEquals(1, $row->sectionVersion->usage_count);
         $this->assertEquals($row->section_version_id, $row->sectionVersion->section->published_version_id);
@@ -116,6 +118,27 @@ class ImportSectionTest extends TestCase
             ValueList::query()->where('account_id', $user->account_id)->where('key', ValueListEnum::PhoneLabels->value)->value('id'),
             $row->sectionVersion->fields->firstWhere('key', 'label')->value_list_id,
         );
+    }
+
+    #[Test]
+    public function it_does_not_look_the_section_version_up_again_for_each_field(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $file = $this->exportedSection($user);
+        [$template, $page] = $this->draft($user);
+
+        $lookups = 0;
+        DB::listen(function (QueryExecuted $query) use (&$lookups): void {
+            if (preg_match('/from [`"]?section_versions[`"]? where [`"]?section_versions[`"]?\.[`"]?id[`"]? = \?/', $query->sql) === 1) {
+                $lookups++;
+            }
+        });
+
+        new ImportSection(user: $user, template: $template, page: $page, raw: $file)->execute();
+
+        $this->assertSame(0, $lookups);
     }
 
     #[Test]

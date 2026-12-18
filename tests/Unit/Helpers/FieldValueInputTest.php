@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Helpers;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Helpers\FieldValueInput;
 use App\Models\Contact;
@@ -16,6 +17,7 @@ use App\Models\Entity;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -64,6 +66,42 @@ class FieldValueInputTest extends TestCase
         $this->assertSame(FieldValue::PLACEHOLDER_YEAR.'-03-15', $input['value']);
         $this->assertTrue($input['year_is_unknown']);
         $this->assertFalse($input['month_is_unknown']);
+    }
+
+    #[Test]
+    public function it_gives_a_date_in_another_calendar_back_with_its_parts_and_its_next_day(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-17');
+
+        $user = User::factory()->create();
+
+        $input = FieldValueInput::of($this->value($user, FieldTypeEnum::RecurringDate, [
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]));
+
+        $this->assertNull($input['value']);
+        $this->assertSame('chinese', $input['calendar']);
+        $this->assertSame(['year' => null, 'month' => 1, 'day' => 15, 'is_leap_month' => false], $input['calendar_date']);
+        $this->assertSame('2027-02-20', $input['next_occurrence_on']);
+    }
+
+    #[Test]
+    public function it_gives_a_gregorian_date_back_without_calendar_parts(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-17');
+
+        $user = User::factory()->create();
+
+        $input = FieldValueInput::of($this->value($user, FieldTypeEnum::RecurringDate, ['value_date' => '1965-03-15']));
+
+        $this->assertSame('gregorian', $input['calendar']);
+        $this->assertNull($input['calendar_date']);
+        $this->assertSame('2027-03-15', $input['next_occurrence_on']);
+        $this->assertArrayNotHasKey('calendar', FieldValueInput::of($this->value($user, FieldTypeEnum::Date, ['value_date' => '1965-03-15'])));
     }
 
     #[Test]

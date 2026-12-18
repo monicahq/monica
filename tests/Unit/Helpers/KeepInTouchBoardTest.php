@@ -126,6 +126,28 @@ class KeepInTouchBoardTest extends TestCase
     }
 
     #[Test]
+    public function it_only_loads_the_requested_undecided_cards_even_when_names_tie(): void
+    {
+        $this->person(firstName: 'Jim', rhythm: ['interval_count' => 1, 'interval_unit' => 'week']);
+        $this->person(firstName: 'Angela');
+        $secondAngela = $this->person(firstName: 'Angela');
+        $this->person(firstName: 'Kevin');
+
+        $loaded = [];
+        Contact::retrieved(function (Contact $contact) use (&$loaded): void {
+            $loaded[] = $contact->id;
+        });
+
+        $board = new KeepInTouchBoard(user: $this->user, vault: $this->vault);
+        $page = $board->page(KeepInTouchLaneEnum::Undecided, page: 2, perPage: 1);
+
+        $this->assertSame(3, $board->count(KeepInTouchLaneEnum::Undecided));
+        $this->assertSame(3, $page->total());
+        $this->assertSame([$secondAngela->id], $page->getCollection()->pluck('id')->all());
+        $this->assertSame([$secondAngela->id], $loaded);
+    }
+
+    #[Test]
     public function it_answers_an_empty_page_past_the_end_of_a_lane(): void
     {
         $this->person(firstName: 'Angela');
@@ -162,6 +184,6 @@ class KeepInTouchBoardTest extends TestCase
     /** @return list<string|null> */
     private function names(KeepInTouchBoard $board, KeepInTouchLaneEnum $lane): array
     {
-        return $board->lane($lane)->map(fn (Contact $contact): ?string => $contact->first_name)->values()->all();
+        return $board->page($lane)->getCollection()->map(fn (Contact $contact): ?string => $contact->first_name)->values()->all();
     }
 }

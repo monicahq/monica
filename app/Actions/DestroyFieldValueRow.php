@@ -93,7 +93,7 @@ class DestroyFieldValueRow
             ->whereIn('field_value_id', FieldValue::query()->where('field_value_row_id', $this->row->id)->select('id'))
             ->where('is_active', true)
             ->get()
-            ->each(fn (Reminder $rule) => new DeactivateReminders(
+            ->each(fn (Reminder $rule): int => new DeactivateReminders(
                 user: $this->user,
                 subject: $rule,
                 reason: ReminderInactiveReasonEnum::ValueCleared,

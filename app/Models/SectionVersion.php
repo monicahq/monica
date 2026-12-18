@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class SectionVersion
- *
  * One frozen state of a section, and the thing that actually owns fields.
  * Everything a structure version promises about freezing applies here
  * identically, one level down: fields belong to the version, never to the

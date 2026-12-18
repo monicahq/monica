@@ -4,7 +4,7 @@ title: Aggiungi qualcosa che possiedi
 description: Registra in una cassaforte qualcosa che possiedi, con il suo tipo, il luogo in cui è conservato, il suo valore e le sue parole chiave.
 slug: aggiungi-qualcosa-che-possiedi
 section: modelli-e-personalizzazione
-last_updated: 2026-12-14
+last_updated: 2026-12-18
 ---
 
 # Aggiungi qualcosa che possiedi
@@ -15,7 +15,7 @@ Apri una cassaforte e scegli **Tutti i beni** nella barra laterale. Finché la c
 
 ## Trova ciò che possiedi
 
-Quando la cassaforte contiene qualcosa, **Tutti i beni** si apre su **Tutti i luoghi**: quanti beni contiene la cassaforte, in quanti luoghi, e quanto sono dichiarati valere. I beni messi in evidenza vengono per primi sotto **In evidenza qui**, e tutto il resto segue in ordine di nome, con il suo tipo, il luogo in cui è conservato e il suo valore. Un bene che hai prestato porta il badge **Prestato**.
+Quando la cassaforte contiene qualcosa, **Tutti i beni** si apre su **Tutti i luoghi**: quanti beni contiene la cassaforte, in quanti luoghi, e quanto sono dichiarati valere. I beni messi in evidenza vengono per primi sotto **In evidenza qui**, e tutto il resto segue in ordine di nome, con il suo tipo, il luogo in cui è conservato e il suo valore. Un bene che hai prestato porta il badge **Prestato**. Un bene con delle foto mostra la sua foto principale prima del nome, così lo riconosci a colpo d’occhio; gli altri mostrano l’icona del loro tipo.
 
 La colonna a sinistra elenca i tuoi luoghi, ciascuno annidato sotto il posto in cui si trova, con quanti beni di questa cassaforte sono conservati lì o al suo interno. Scegline uno per vedere solo ciò che contiene. Il pannello in alto ne indica l’indirizzo, o quello che prende dal posto che lo circonda, e una barra che ripartisce i suoi beni tra i luoghi al suo interno. I beni conservati nel luogo stesso sono contati come **Nessun punto preciso**. Ogni luogo ha un proprio indirizzo nel browser, così puoi salvarlo tra i preferiti o tornarci.
 
@@ -35,7 +35,7 @@ Apri il menu accanto a **Modifica** per:
 
 - **Metti in evidenza** o **Togli dall’evidenza**. Un bene che metti in evidenza va dopo quelli già in evidenza.
 - **Registra una valutazione**, che apre il modulo in **Stime**.
-- **Elimina questo bene**. Prima ti viene chiesta conferma, e il bene se ne va insieme ai valori dei suoi campi, alle sue transazioni, alle sue schede assicurative, alle sue schede di manutenzione, alle sue stime e ai suoi eventi di provenienza. L’operazione non può essere annullata.
+- **Elimina questo bene**. Prima ti viene chiesta conferma, e il bene se ne va insieme ai valori dei suoi campi, alle sue transazioni, alle sue schede assicurative, alle sue schede di manutenzione, alle sue stime, ai suoi eventi di provenienza e alle sue foto. L’operazione non può essere annullata.
 
 ## Cambia le sue parole chiave
 
@@ -46,6 +46,27 @@ Le parole chiave sotto il nome di un bene si possono cambiare dalla sua pagina.
 - La croce su una parola chiave, oppure deselezionarla nell’elenco, la toglie. Prima ti viene chiesta conferma. La parola chiave resta nel tuo account per gli altri tuoi beni.
 
 Spostati nell’elenco con i tasti freccia, premi Invio per spuntare o deselezionare, ed Esc per chiuderlo.
+
+## Aggiungi foto
+
+Una foto rende un bene facile da riconoscere e mostra come appariva quando lo hai registrato. Le foto si trovano in **Foto**, sotto la parte alta della pagina del bene, e la foto principale compare anche in un cerchio accanto al suo nome.
+
+Finché non ne ha, scegli **Scegli foto**, oppure rilascia immagini JPEG, PNG o WebP sul blocco. Quando ne ha, scegli **Aggiungi foto** o il quadrato **Aggiungi** accanto alle foto piccole, oppure rilascia immagini sul blocco. Le foto vengono inviate una dopo l’altra, ciascuna con il proprio avanzamento. Puoi annullare una foto non ancora completata e continuare a usare la pagina nel frattempo. Una foto che non può essere aggiunta ne spiega il motivo, e **Ignora** toglie la riga.
+
+Un bene contiene fino a dieci foto. Quando ne contiene dieci, **Aggiungi foto** resta sulla pagina ma non si può usare, e il blocco chiede di rimuoverne una prima.
+
+Ogni foto viene rimpicciolita, a 2048 pixel al massimo sul lato più lungo, e salvata in WebP, senza il luogo in cui è stata scattata né la fotocamera usata. Così le tue foto restano leggere nello spazio di archiviazione del tuo account. L’immagine originale non viene conservata, quindi tieni una tua copia se ti serve a dimensione piena.
+
+La prima foto che aggiungi diventa la **Foto principale**. Una foto è mostrata in grande e le altre le stanno accanto, più piccole, nell’ordine in cui le hai aggiunte, con la principale contrassegnata da una stella.
+
+- Scegli una foto piccola, oppure i pulsanti precedente e successiva, per mostrarne un’altra in grande.
+- Scegli la foto grande per vederla a schermo intero. Passa da una foto all’altra con i tasti freccia o con i pulsanti precedente e successiva. Premi Esc, scegli **Chiudi** o fai clic accanto alla foto per chiudere.
+- **Imposta come foto principale** sotto la foto grande la mette al posto principale.
+- **Rimuovi** sotto la foto grande la elimina, dopo la tua conferma con **Rimuovi foto**. Rimuovendo la foto principale, la successiva diventa la foto principale.
+
+:::warning
+Una foto rimossa non può essere recuperata. Per mostrarla di nuovo, aggiungila dalla tua copia.
+:::
 
 ## Dagli un nome e scegli il tipo
 
@@ -83,8 +104,8 @@ Scrivi una parola chiave e premi Invio o una virgola. Una parola chiave che il t
 
 Spunta **Metti in evidenza questo bene** per collocarlo in cima a **Tutti i beni**, dopo i beni già in evidenza.
 
-Le foto arriveranno in una versione successiva.
+Le foto si aggiungono dalla pagina del bene una volta aggiunto, sotto **Foto**.
 
 ## Dall’API o da un assistente
 
-Tutto ciò che si fa in questa schermata si può fare anche tramite il [riferimento dell’API](/docs/api) e tramite un assistente collegato, come spiega la [guida MCP](/docs/mcp).
+Tutto ciò che si fa in questa schermata si può fare anche tramite il [riferimento dell’API](/docs/api) e tramite un assistente collegato, come spiega la [guida MCP](/docs/mcp). Le foto si elencano, si aggiungono, si impostano come principali e si rimuovono tramite l’API. Un assistente vede le foto di un bene che legge, ma non le aggiunge né le rimuove.

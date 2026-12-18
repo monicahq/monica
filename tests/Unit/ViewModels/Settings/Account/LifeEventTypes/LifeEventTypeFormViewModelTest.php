@@ -166,7 +166,7 @@ class LifeEventTypeFormViewModelTest extends TestCase
 
         $this->assertContains('text', $offered);
         $this->assertNotContains('rating', $offered);
-        $this->assertSame(count(FieldTypeEnum::cases()), count($offered));
+        $this->assertCount(count(FieldTypeEnum::cases()), $offered);
     }
 
     #[Test]

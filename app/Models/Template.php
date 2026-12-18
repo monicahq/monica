@@ -29,8 +29,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class Template
- *
  * The definition of a record: what a contact page shows, what an Animal holds.
  * It is what gets applied to a record, and what decides what appears on it.
  *

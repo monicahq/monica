@@ -18,8 +18,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class TelegramWebhookRegistration
- *
  * The last time Telegram was told where this instance receives what people say
  * to the bot. There is at most one row: registering again rewrites it.
  *

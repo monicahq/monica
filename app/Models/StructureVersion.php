@@ -23,8 +23,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class StructureVersion
- *
  * One frozen state of a structure, and an ordered assembly of section versions.
  *
  * Two rules govern it. A published version never changes again, ever, and any

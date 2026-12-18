@@ -22,7 +22,9 @@ use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
@@ -138,6 +140,40 @@ class ContactCategoryControllerTest extends TestCase
             ->assertJsonPath('data.attributes.unchanged.0.reason', 'Their template has no category field.');
 
         $this->assertSame([$sales->id], $jim->heldCategories(reachesSensitiveFields: true)->pluck('id')->all());
+    }
+
+    #[Test]
+    public function it_looks_the_people_and_their_categories_up_in_the_same_number_of_queries_however_many_there_are(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        [$sales] = $this->contactWithCategoryField($user, $vault, 'Jim');
+
+        Sanctum::actingAs($user);
+
+        $lookupsFor = function (int $headcount) use ($user, $vault, $sales): int {
+            $contacts = Contact::factory()->count($headcount)->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+
+            $lookups = 0;
+            DB::listen(function (QueryExecuted $query) use (&$lookups): void {
+                $sql = str_replace(['"', '`'], '', $query->sql);
+
+                if (str_contains($sql, 'from contacts where vault_id') || str_contains($sql, 'from value_list_items where account_id')) {
+                    $lookups++;
+                }
+            });
+
+            $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/contacts/categories", [
+                'contacts' => $contacts->map(fn (Contact $contact): array => ['contact' => $contact->slug, 'categories' => [$sales->id]])->all(),
+            ])->assertOk()
+                ->assertJsonCount($headcount, 'data.attributes.unchanged');
+
+            return $lookups;
+        };
+
+        $this->assertSame($lookupsFor(3), $lookupsFor(12));
     }
 
     #[Test]

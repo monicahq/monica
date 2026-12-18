@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Override;
 
 /**
- * Class ValueListItem
- *
  * One choice inside a value list. "Mobile" inside phone labels, "Close friend"
  * inside contact categories.
  *

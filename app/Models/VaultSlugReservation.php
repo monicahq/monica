@@ -17,8 +17,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
- * Class VaultSlugReservation
- *
  * A slug a vault has carried, kept so that no other vault of the account is ever given it.
  *
  * A vault's slug follows its name, so renaming one releases the slug it had. Releasing it back into

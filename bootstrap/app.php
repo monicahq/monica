@@ -112,13 +112,15 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // The passkey ceremony endpoints are named one by one rather than matched by prefix, because
-        // removing a passkey sits under the same prefix and is an ordinary form submission.
+        // removing a passkey sits under the same prefix and is an ordinary form submission. A
+        // possession's page sends its photos one by one and reads why one was refused.
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*')
+            fn (Request $request): bool => $request->is('api/*')
                 || $request->is('mcp')
                 || $request->is('passkeys/*')
                 || $request->is('user/passkeys')
-                || $request->is('user/passkeys/options'),
+                || $request->is('user/passkeys/options')
+                || ($request->routeIs('possessions.photos.create') && $request->expectsJson()),
         );
         SentryIntegration::handles($exceptions);
     })->create();

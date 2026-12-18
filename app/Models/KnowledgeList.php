@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Class KnowledgeList
- *
  * A table somebody keeps, inside one folder of a vault's Knowledge: the books
  * they have read, the paint reference of each room. Its owner names its
  * columns, and each item holds one text per column.

@@ -72,11 +72,11 @@ class ImportTemplateTest extends TestCase
         $template = new ImportTemplate(user: $user, raw: $this->exported($user))->execute();
         $version = $template->versions()->firstOrFail();
 
-        $this->assertEquals(VersionStatusEnum::Draft, $version->status);
+        $this->assertSame(VersionStatusEnum::Draft, $version->status);
         $this->assertEquals(1, $version->version_number);
 
         foreach ($version->assembly as $row) {
-            $this->assertEquals(VersionStatusEnum::Published, $row->sectionVersion->status);
+            $this->assertSame(VersionStatusEnum::Published, $row->sectionVersion->status);
             $this->assertNotNull($row->sectionVersion->resolved_value_lists);
         }
     }
@@ -113,7 +113,7 @@ class ImportTemplateTest extends TestCase
         $repeater = $fields->firstWhere('key', 'phone_numbers');
         $inside = $fields->firstWhere('key', 'number');
 
-        $this->assertEquals(FieldTypeEnum::Repeater, $repeater->type);
+        $this->assertSame(FieldTypeEnum::Repeater, $repeater->type);
         $this->assertEquals($repeater->id, $inside->parent_field_id);
     }
 

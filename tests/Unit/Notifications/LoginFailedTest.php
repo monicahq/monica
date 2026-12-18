@@ -31,6 +31,6 @@ class LoginFailedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_failed_sign_in(): void
     {
-        $this->assertEquals(EmailType::LoginFailed, new LoginFailed()->emailType());
+        $this->assertSame(EmailType::LoginFailed, new LoginFailed()->emailType());
     }
 }

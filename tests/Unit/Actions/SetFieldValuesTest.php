@@ -24,6 +24,7 @@ use App\Enums\VersionStatusEnum;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\ReminderNeedsADate;
+use App\Exceptions\TooManyRepetitions;
 use App\Exceptions\ValueListItemIsStopped;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -120,6 +121,49 @@ class SetFieldValuesTest extends TestCase
         $this->assertDatabaseMissing('field_values', ['field_id' => $nickname->id]);
         $this->assertDatabaseHas('field_values', ['field_id' => $department->id, 'value_list_item_id' => $sales->id]);
         $this->assertSame([$sales->id, $accounting->id], array_map('intval', FieldValue::query()->where('field_id', $teams->id)->sole()->value_list_item_ids));
+    }
+
+    #[Test]
+    public function it_counts_the_repetitions_once_and_reads_nothing_in_a_new_one_whatever_the_number_of_repetitions(): void
+    {
+        Queue::fake();
+
+        $three = $this->readsWhileAddingRepetitions(3);
+        $twelve = $this->readsWhileAddingRepetitions(12);
+
+        $this->assertSame($three, $twelve);
+        $this->assertSame(['counts' => 0, 'field_values' => 1], $twelve);
+    }
+
+    #[Test]
+    public function it_refuses_more_new_repetitions_than_the_repeater_allows(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $phones = $this->fieldOn($contact, ['key' => 'phones', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true, 'repeat_max' => 2]);
+        $number = $this->childOf($phones, ['key' => 'number', 'type' => FieldTypeEnum::Text]);
+        $held = FieldValueRow::factory()->create([
+            'account_id' => $user->account_id,
+            'valuable_type' => $contact->getMorphClass(),
+            'valuable_id' => $contact->id,
+            'field_id' => $phones->id,
+            'position' => 1,
+        ]);
+
+        $this->expectException(TooManyRepetitions::class);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($phones),
+            values: [$phones->id => [
+                ['id' => $held->id, 'values' => [$number->id => '570-555-0100']],
+                ['values' => [$number->id => '570-555-0101']],
+                ['values' => [$number->id => '570-555-0102']],
+            ]],
+        )->execute();
     }
 
     #[Test]
@@ -1029,7 +1073,7 @@ class SetFieldValuesTest extends TestCase
         $value = FieldValue::query()->where('field_id', $field->id)->firstOrFail();
 
         $this->assertTrue($value->year_is_unknown);
-        $this->assertEquals(FieldValue::PLACEHOLDER_YEAR, (int) $value->value_date->format('Y'));
+        $this->assertSame(FieldValue::PLACEHOLDER_YEAR, (int) $value->value_date->format('Y'));
     }
 
     #[Test]
@@ -1245,6 +1289,95 @@ class SetFieldValuesTest extends TestCase
         $this->assertSame(2, FieldValueRow::query()->count());
         $this->assertDatabaseHas('field_values', ['field_id' => $description->id, 'value_string' => 'The lease']);
         $this->assertDatabaseHas('field_values', ['field_id' => $description->id, 'value_string' => 'The insurance']);
+    }
+
+    #[Test]
+    public function it_saves_a_date_in_the_calendar_named_beside_it(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOn($contact, ['type' => FieldTypeEnum::RecurringDate]);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($field),
+            values: [$field->id => ['year' => null, 'month' => '1', 'day' => '15', 'is_leap_month' => '0']],
+            calendars: [$field->id => 'chinese'],
+        )->execute();
+
+        $this->assertDatabaseHas('field_values', [
+            'field_id' => $field->id,
+            'value_date' => null,
+            'calendar_system' => 'chinese',
+            'calendar_year' => null,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+            'year_is_unknown' => true,
+        ]);
+    }
+
+    #[Test]
+    public function it_keeps_the_calendar_of_a_date_sent_back_without_one(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOn($contact, ['type' => FieldTypeEnum::RecurringDate]);
+        $section = $this->sectionOf($field);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$field->id => ['year' => 2020, 'month' => 4, 'day' => 1, 'is_leap_month' => true]],
+            calendars: [$field->id => 'chinese'],
+        )->execute();
+
+        new SetFieldValues(user: $user, record: $contact, section: $section, values: [$field->id => '2020-05-23'])->execute();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $field->id, 'calendar_system' => 'chinese', 'calendar_month' => 4, 'calendar_is_leap_month' => true]);
+
+        new SetFieldValues(user: $user, record: $contact, section: $section, values: [$field->id => '2027-02-06'])->execute();
+
+        $this->assertDatabaseHas('field_values', [
+            'field_id' => $field->id,
+            'value_date' => '2027-02-06 00:00:00',
+            'calendar_system' => 'chinese',
+            'calendar_year' => 2027,
+            'calendar_month' => 1,
+            'calendar_day' => 1,
+            'calendar_is_leap_month' => false,
+        ]);
+
+        new SetFieldValues(user: $user, record: $contact, section: $section, values: [$field->id => '1964-03-15'], yearIsUnknown: [$field->id => true])->execute();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $field->id, 'calendar_system' => 'gregorian', 'year_is_unknown' => true]);
+    }
+
+    #[Test]
+    public function it_carries_the_calendar_of_a_date_inside_a_repetition(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $anniversaries = $this->fieldOn($contact, ['key' => 'anniversaries', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true]);
+        $date = $this->childOf($anniversaries, ['key' => 'date', 'type' => FieldTypeEnum::RecurringDate]);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($anniversaries),
+            values: [$anniversaries->id => [
+                ['values' => [$date->id => ['year' => 5784, 'month' => 6, 'day' => 14, 'is_leap_month' => false]], 'calendars' => [$date->id => 'hebrew']],
+            ]],
+        )->execute();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $date->id, 'calendar_system' => 'hebrew', 'calendar_year' => 5784, 'value_date' => '2024-03-24 00:00:00']);
     }
 
     #[Test]
@@ -2492,6 +2625,50 @@ class SetFieldValuesTest extends TestCase
             'first_name' => 'Pam',
             'last_name' => 'Beesly',
         ]);
+    }
+
+    /** @return array{counts: int, field_values: int} */
+    private function readsWhileAddingRepetitions(int $repetitions): array
+    {
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $phones = $this->fieldOn($contact, ['key' => 'phones', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true, 'repeat_max' => $repetitions]);
+        $number = $this->childOf($phones, ['key' => 'number', 'type' => FieldTypeEnum::Text]);
+        $section = $this->sectionOf($phones);
+        $given = array_map(
+            fn (int $index): array => ['values' => [$number->id => "570-555-01{$index}"]],
+            range(10, 9 + $repetitions),
+        );
+
+        $reads = ['counts' => 0, 'field_values' => 0];
+        DB::listen(function (QueryExecuted $query) use (&$reads): void {
+            $sql = str_replace(['"', '`'], '', $query->sql);
+
+            if (str_starts_with($sql, 'select count(*) as aggregate from field_value_rows')) {
+                $reads['counts']++;
+            }
+
+            if (str_starts_with($sql, 'select * from field_values')) {
+                $reads['field_values']++;
+            }
+        });
+
+        Contact::withoutSyncingToSearch(fn (): int => new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$phones->id => $given],
+        )->execute());
+
+        DB::getEventDispatcher()->forget(QueryExecuted::class);
+
+        $this->assertSame(
+            range(1, $repetitions),
+            FieldValueRow::query()->where('field_id', $phones->id)->orderBy('id')->pluck('position')->all(),
+        );
+        $this->assertSame($repetitions, FieldValue::query()->where('field_id', $number->id)->count());
+
+        return $reads;
     }
 
     /** @param  array<string, mixed>  $attributes */

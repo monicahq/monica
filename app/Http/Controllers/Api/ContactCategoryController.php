@@ -17,8 +17,10 @@ use App\Http\Resources\ContactCategoryChangeResource;
 use App\Models\Contact;
 use App\Models\User;
 use App\Models\ValueListItem;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
@@ -65,13 +67,27 @@ class ContactCategoryController extends Controller
             'contacts.*.categories.*' => ['integer'],
         ]);
 
+        $addresses = array_values(array_unique(array_column($validated['contacts'], 'contact')));
+        $uuids = array_values(array_filter($addresses, fn (string $address): bool => Str::isUuid($address)));
+
+        $contacts = Contact::query()->withTrashed()
+            ->where('vault_id', $vault->id)
+            ->where(fn (Builder $query): Builder => $query->whereIn('slug', $addresses)->when($uuids !== [], fn (Builder $query): Builder => $query->orWhereIn('uuid', $uuids)))
+            ->get();
+
+        $contactsBySlug = $contacts->keyBy('slug');
+        $contactsByUuid = $contacts->keyBy('uuid');
+
+        $allCategories = ValueListItem::query()
+            ->where('account_id', $request->user()->account_id)
+            ->whereIn('id', array_merge(...array_column($validated['contacts'], 'categories')))
+            ->get()
+            ->keyBy('id');
+
         $assignments = [];
 
         foreach ($validated['contacts'] as $index => $assignment) {
-            $contact = Contact::query()->withTrashed()
-                ->where('vault_id', $vault->id)
-                ->addressedBy($assignment['contact'])
-                ->first();
+            $contact = $contactsBySlug->get($assignment['contact']) ?? $contactsByUuid->get($assignment['contact']);
 
             if ($contact === null) {
                 throw ValidationException::withMessages([
@@ -79,10 +95,7 @@ class ContactCategoryController extends Controller
                 ]);
             }
 
-            $categories = ValueListItem::query()
-                ->where('account_id', $request->user()->account_id)
-                ->whereIn('id', $assignment['categories'])
-                ->get();
+            $categories = $allCategories->only(array_map(intval(...), $assignment['categories']));
 
             if ($categories->count() !== count(array_unique($assignment['categories']))) {
                 throw ValidationException::withMessages([

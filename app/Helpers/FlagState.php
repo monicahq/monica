@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Helpers;
 
 use App\Models\Account;
+use Closure;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Query\Builder as QueryBuilder;
 use Illuminate\Support\Facades\DB;
@@ -64,7 +65,7 @@ class FlagState
             ? 'concat(?, accounts.id)'
             : 'cast(? as text) || accounts.id';
 
-        $storedAnswer = fn (string $value) => fn (QueryBuilder $features) => $features
+        $storedAnswer = fn (string $value): Closure => fn (QueryBuilder $features): QueryBuilder => $features
             ->from('features')
             ->where('name', $flag)
             ->whereRaw("scope = {$scope}", [$prefix])

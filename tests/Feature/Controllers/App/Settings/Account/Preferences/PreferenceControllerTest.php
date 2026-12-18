@@ -63,7 +63,7 @@ class PreferenceControllerTest extends TestCase
         $user->refresh();
 
         $this->assertEquals('fr_FR', $user->locale);
-        $this->assertEquals(TimeFormatEnum::TwelveHour, $user->time_format);
+        $this->assertSame(TimeFormatEnum::TwelveHour, $user->time_format);
     }
 
     #[Test]
@@ -129,7 +129,7 @@ class PreferenceControllerTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors('date_format');
-        $this->assertEquals(DateFormatEnum::DayFirst, $user->refresh()->date_format);
+        $this->assertSame(DateFormatEnum::DayFirst, $user->refresh()->date_format);
     }
 
     #[Test]
@@ -152,9 +152,9 @@ class PreferenceControllerTest extends TestCase
 
         $user->refresh();
 
-        $this->assertEquals(TimeFormatEnum::TwelveHour, $user->time_format);
-        $this->assertEquals(DateFormatEnum::YearFirst, $user->date_format);
-        $this->assertEquals(NumberFormatEnum::NoSeparator, $user->number_format);
+        $this->assertSame(TimeFormatEnum::TwelveHour, $user->time_format);
+        $this->assertSame(DateFormatEnum::YearFirst, $user->date_format);
+        $this->assertSame(NumberFormatEnum::NoSeparator, $user->number_format);
     }
 
     #[Test]

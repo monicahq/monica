@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class ContactRhythm
- *
  * How often the user wants to see a contact, which is what Keep in touch is built on. The row exists
  * only while Keep in touch is on for that contact: turning it off deletes it, and turning it on again
  * starts over.

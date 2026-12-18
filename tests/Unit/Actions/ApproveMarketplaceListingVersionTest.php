@@ -54,7 +54,7 @@ class ApproveMarketplaceListingVersionTest extends TestCase
 
         $version->refresh();
 
-        $this->assertEquals(MarketplaceVersionStatusEnum::Approved, $version->status);
+        $this->assertSame(MarketplaceVersionStatusEnum::Approved, $version->status);
         $this->assertNotNull($version->approved_at);
         $this->assertTrue($version->status->isInstallable());
 
@@ -71,7 +71,7 @@ class ApproveMarketplaceListingVersionTest extends TestCase
 
         $listing->refresh();
 
-        $this->assertEquals(MarketplaceListingStatusEnum::Published, $listing->status);
+        $this->assertSame(MarketplaceListingStatusEnum::Published, $listing->status);
         $this->assertEquals($version->id, $listing->published_version_id);
         $this->assertEquals('Michael Scott', $listing->moderated_by);
         $this->assertNotNull($listing->moderated_at);
@@ -168,7 +168,7 @@ class ApproveMarketplaceListingVersionTest extends TestCase
 
         new ApproveMarketplaceListingVersion(version: $version, administrator: $this->michael())->execute();
 
-        $this->assertEquals(MarketplaceVersionStatusEnum::Approved, $version->fresh()->status);
+        $this->assertSame(MarketplaceVersionStatusEnum::Approved, $version->fresh()->status);
         Notification::assertNothingSent();
     }
 

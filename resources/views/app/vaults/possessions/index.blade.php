@@ -97,7 +97,7 @@
       $parts = $viewModel->parts();
     @endphp
 
-    <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
+    <div id="possessions-browser" x-merge="replace" class="dim-when-busy grid grid-cols-1 items-start gap-6 lg:grid-cols-[16rem_minmax(0,1fr)]">
       <nav aria-label="{{ __('Locations') }}" class="flex flex-col gap-px rounded-lg border border-hairline bg-canvas p-2 shadow-panel">
         <div class="flex items-center px-2 pt-1.5 pb-2">
           <x-caption>{{ __('Locations') }}</x-caption>
@@ -106,8 +106,8 @@
 
         @foreach ($viewModel->tree()->nodes() as $node)
           <a
-            href="{{ $node['url'] }}"
-            @if ($node['isCurrent']) aria-current="page" @endif
+            href="{{ $node['url'] }}" x-target.push="possessions-browser"
+            @if ($node['isCurrent']) aria-current="page" x-autofocus @endif
             style="padding-inline-start: {{ 8 + $node['depth'] * 16 }}px"
             class="focus-ring flex min-h-8 items-center gap-2 rounded-md py-1.5 pe-2 text-nav transition duration-(--duration-fast) ease-out {{ $node['isCurrent'] ? 'bg-card font-medium text-ink shadow-nav-active' : 'text-body hover:bg-hover hover:text-ink' }}"
           >
@@ -170,9 +170,13 @@
             <ul class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-3">
               @foreach ($featured as $possession)
                 <li class="relative flex gap-3 rounded-lg border border-hairline bg-canvas px-4 py-3.5 shadow-panel transition-colors duration-(--duration-fast) ease-out hover:bg-hover">
-                  <span class="flex size-8 flex-none items-center justify-center rounded-md {{ $possession['tint'] }}" aria-hidden="true">
-                    <x-icon :name="$possession['icon']" :size="16" />
-                  </span>
+                  @if ($possession['photoUrl'])
+                    <x-image :src="$possession['photoUrl']" alt="" width="32" height="32" class="size-8 flex-none rounded-md bg-card object-cover ring-1 ring-hairline" />
+                  @else
+                    <span class="flex size-8 flex-none items-center justify-center rounded-md {{ $possession['tint'] }}" aria-hidden="true">
+                      <x-icon :name="$possession['icon']" :size="16" />
+                    </span>
+                  @endif
                   <span class="flex min-w-0 flex-1 flex-col gap-0.5">
                     <a href="{{ $possession['url'] }}" class="focus-ring rounded-sm text-sm font-semibold text-ink no-underline after:absolute after:inset-0 after:rounded-lg">{{ $possession['name'] }}</a>
                     <span class="text-sm text-muted">{{ $possession['place'] }} · {{ $possession['value'] }}</span>
@@ -199,9 +203,13 @@
               <ul class="divide-y divide-hairline">
                 @foreach ($others as $possession)
                   <li class="relative flex items-center gap-3 px-4 py-3 transition-colors duration-(--duration-fast) ease-out hover:bg-hover">
-                    <span class="flex size-8 flex-none items-center justify-center rounded-md {{ $possession['tint'] }}" aria-hidden="true">
-                      <x-icon :name="$possession['icon']" :size="16" />
-                    </span>
+                    @if ($possession['photoUrl'])
+                      <x-image :src="$possession['photoUrl']" alt="" width="32" height="32" class="size-8 flex-none rounded-md bg-card object-cover ring-1 ring-hairline" />
+                    @else
+                      <span class="flex size-8 flex-none items-center justify-center rounded-md {{ $possession['tint'] }}" aria-hidden="true">
+                        <x-icon :name="$possession['icon']" :size="16" />
+                      </span>
+                    @endif
                     <span class="min-w-0 flex-1">
                       <a href="{{ $possession['url'] }}" class="focus-ring block truncate rounded-sm text-sm font-semibold text-ink no-underline after:absolute after:inset-0">{{ $possession['name'] }}</a>
                       <span class="block truncate text-sm text-muted">{{ $possession['type'] }} · {{ $possession['place'] }}</span>

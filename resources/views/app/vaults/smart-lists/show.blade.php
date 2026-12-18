@@ -37,7 +37,7 @@
           method="delete"
         >
           <x-slot:trigger>
-            <x-actions-menu.item type="button" @click="open = true">{{ __('Delete') }}</x-actions-menu.item>
+            <x-actions-menu.item type="button" @click.prevent="open = true">{{ __('Delete') }}</x-actions-menu.item>
           </x-slot:trigger>
 
           <p>{{ __('Only the list and its conditions are deleted. Nobody it gathers is touched.') }}</p>

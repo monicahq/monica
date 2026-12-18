@@ -55,6 +55,9 @@ class CreateLifeEvent extends Tool
             'user_was_there' => $schema->boolean()->description('True adds the user’s own contact to the participants, false removes it (refused when recorded for that contact); left out, it follows the participants. Last in touch moves only when true and the type allows.'),
             'is_in_person' => $schema->boolean()->nullable()->description('Met the participants in person; left out, the type suggests it. Unspecified is not remote.'),
             'fields' => $schema->object()->description('Custom values keyed by field id from get-life-event-type-fields; a select field takes its choice id.'),
+            'year_is_unknown' => $schema->object()->description('True when a date year is unknown, keyed by field id.'),
+            'month_is_unknown' => $schema->object()->description('True when a date month is unknown too, keyed by field id.'),
+            'calendars' => $schema->object()->description('Calendar id from list-calendars, keyed by field id. A date in another calendar goes in fields as {year or null, month, day, is_leap_month}; get-calendar-year gives its months.'),
         ];
     }
 }

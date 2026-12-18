@@ -5,6 +5,7 @@
 --}}
 {{-- @var \App\ViewModels\Vaults\VaultsViewModel $viewModel --}}
 @php
+  $vaults = $viewModel->vaults();
   $ceiling = $viewModel->ceilingMessage();
 @endphp
 <x-account-layout :title="$viewModel->title()">
@@ -37,7 +38,7 @@
     <p id="vault-ceiling" class="sr-only">{{ $ceiling }}</p>
   @endif
 
-  @if ($viewModel->vaults() === [])
+  @if ($vaults === [])
     <x-panel>
       <x-empty-state :title="__('No vault yet')">
         <x-slot:icon>
@@ -66,7 +67,7 @@
   @else
     <section class="flex flex-col gap-3.5">
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        @foreach ($viewModel->vaults() as $vault)
+        @foreach ($vaults as $vault)
           <a
             href="{{ $vault['url'] }}"
             data-turbo="true"

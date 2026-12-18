@@ -83,7 +83,7 @@ class SetVaultDefaultTemplateTest extends TestCase
             structureVersion: $version,
         )->execute();
 
-        $this->assertEquals(StructureAppliesToEnum::Entity, $default->applies_to);
+        $this->assertSame(StructureAppliesToEnum::Entity, $default->applies_to);
         $this->assertEquals($entityType->id, $default->entity_type_id);
     }
 

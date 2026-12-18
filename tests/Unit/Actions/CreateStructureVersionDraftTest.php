@@ -44,10 +44,10 @@ class CreateStructureVersionDraftTest extends TestCase
 
         $this->assertInstanceOf(StructureVersion::class, $draft);
         $this->assertEquals(2, $draft->version_number);
-        $this->assertEquals(VersionStatusEnum::Draft, $draft->status);
+        $this->assertSame(VersionStatusEnum::Draft, $draft->status);
         $this->assertEquals($published->id, $draft->previous_version_id);
         $this->assertEquals(0, $draft->record_count);
-        $this->assertEquals(VersionStatusEnum::Published, $published->refresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $published->refresh()->status);
 
         Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
             return $job->action === UserActionEnum::TemplateVersionDrafted

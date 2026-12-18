@@ -10,10 +10,15 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\SetFieldValue;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\RelationTargetEnum;
+use App\Enums\ReminderAnswerEnum;
+use App\Enums\ReminderCadenceEnum;
+use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\FieldValueIsNotUnique;
+use App\Helpers\CalendarDate;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\Entity;
@@ -173,7 +178,7 @@ class SetFieldValueTest extends TestCase
 
         $this->assertEquals('Sells paper in Scranton.', $long->value_text);
         $this->assertEquals('42.000000', $number->value_number);
-        $this->assertEquals(90, (int) $duration->value_number);
+        $this->assertSame(90, (int) $duration->value_number);
         $this->assertTrue($yesNo->value_boolean);
         $this->assertEquals('2005-03-24', $date->value_date->format('Y-m-d'));
         $this->assertEquals('1725 Slough Avenue', $address->value_json['street']);
@@ -442,6 +447,149 @@ class SetFieldValueTest extends TestCase
         $this->assertEquals('2005-03-24', $value->value_date->format('Y-m-d'));
         $this->assertFalse($value->year_is_unknown);
         $this->assertFalse($value->month_is_unknown);
+    }
+
+    #[Test]
+    public function it_stores_a_complete_date_in_another_calendar_with_its_gregorian_equivalent(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = Field::factory()->recurringDate()->create(['account_id' => $user->account_id]);
+
+        $value = new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            calendarDate: new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: 2020, month: 4, day: 1, isLeapMonth: true),
+        )->execute();
+
+        $this->assertDatabaseHas('field_values', [
+            'id' => $value->id,
+            'calendar_system' => 'chinese',
+            'calendar_year' => 2020,
+            'calendar_month' => 4,
+            'calendar_day' => 1,
+            'calendar_is_leap_month' => true,
+            'year_is_unknown' => false,
+            'month_is_unknown' => false,
+        ]);
+        $this->assertSame('2020-05-23', $value->value_date->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_stores_a_date_in_another_calendar_without_inventing_a_gregorian_date(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = Field::factory()->recurringDate()->create(['account_id' => $user->account_id]);
+
+        $withoutAYear = new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            calendarDate: new CalendarDate(calendar: CalendarSystemEnum::Hebrew, year: null, month: 6, day: 14),
+        )->execute();
+
+        $this->assertNull($withoutAYear->value_date);
+        $this->assertTrue($withoutAYear->year_is_unknown);
+        $this->assertTrue($withoutAYear->holdsADate());
+
+        $yearOnly = new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            calendarDate: new CalendarDate(calendar: CalendarSystemEnum::Persian, year: 1360, month: null, day: null),
+        )->execute();
+
+        $this->assertNull($yearOnly->value_date);
+        $this->assertFalse($yearOnly->year_is_unknown);
+        $this->assertTrue($yearOnly->month_is_unknown);
+        $this->assertSame(1360, $yearOnly->calendar_year);
+    }
+
+    #[Test]
+    public function it_refuses_a_leap_month_the_year_does_not_have(): void
+    {
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = Field::factory()->recurringDate()->create(['account_id' => $user->account_id]);
+
+        $this->expectException(InvalidArgumentException::class);
+
+        new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            calendarDate: new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: 2021, month: 4, day: 1, isLeapMonth: true),
+        )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_date_outside_the_years_its_calendar_covers(): void
+    {
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = Field::factory()->recurringDate()->create(['account_id' => $user->account_id]);
+
+        $this->expectException(InvalidArgumentException::class);
+
+        new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            calendarDate: new CalendarDate(calendar: CalendarSystemEnum::Korean, year: 2050, month: 1, day: 1),
+        )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_another_calendar_on_a_date_that_does_not_recur(): void
+    {
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOf($user, ['type' => FieldTypeEnum::Date]);
+
+        $this->expectException(InvalidArgumentException::class);
+
+        new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            calendarDate: new CalendarDate(calendar: CalendarSystemEnum::Hebrew, year: 5750, month: 1, day: 1),
+        )->execute();
+    }
+
+    #[Test]
+    public function it_returns_a_date_to_the_gregorian_calendar_clearing_the_other_calendar(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = Field::factory()->recurringDate()->create(['account_id' => $user->account_id]);
+
+        new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            calendarDate: new CalendarDate(calendar: CalendarSystemEnum::IslamicCivil, year: null, month: 9, day: 1),
+        )->execute();
+
+        $value = new SetFieldValue(user: $user, valuable: $contact, field: $field, value: '1964-03-15')->execute();
+
+        $this->assertDatabaseHas('field_values', [
+            'id' => $value->id,
+            'value_date' => '1964-03-15 00:00:00',
+            'calendar_system' => 'gregorian',
+            'calendar_year' => null,
+            'calendar_month' => null,
+            'calendar_day' => null,
+            'calendar_is_leap_month' => false,
+            'year_is_unknown' => false,
+        ]);
     }
 
     #[Test]
@@ -1178,6 +1326,81 @@ class SetFieldValueTest extends TestCase
             'cancelled_at' => null,
         ]);
         $this->assertSame('2027-05-01 06:00:00', $reminder->refresh()->schedule_changed_at->format('Y-m-d H:i:s'));
+    }
+
+    #[Test]
+    public function it_moves_the_reminder_to_the_day_a_date_in_another_calendar_falls_on_and_keeps_the_past(): void
+    {
+        Queue::fake();
+        CarbonImmutable::setTestNow('2027-05-01 06:00:00');
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = Field::factory()->recurringDate()->create(['account_id' => $user->account_id]);
+        $value = new SetFieldValue(user: $user, valuable: $contact, field: $field, value: '1984-05-12')->execute();
+        $reminder = Reminder::factory()->for($value, 'fieldValue')->create(['timezone' => 'UTC', 'cadence' => ReminderCadenceEnum::Yearly]);
+        $past = ReminderOccurrence::factory()->for($reminder)->create([
+            'local_date' => '2026-05-12',
+            'scheduled_for' => '2026-05-12 09:00:00',
+            'generation_key' => '1:2026-05-12',
+            'answer' => ReminderAnswerEnum::Remembered,
+            'answered_at' => '2026-05-12 10:00:00',
+        ]);
+        $future = ReminderOccurrence::factory()->for($reminder)->create([
+            'local_date' => '2027-05-12',
+            'scheduled_for' => '2027-05-12 09:00:00',
+            'generation_key' => '1:2027-05-12',
+        ]);
+
+        new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            calendarDate: new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: null, month: 5, day: 5),
+        )->execute();
+
+        $this->assertNotNull($future->refresh()->cancelled_at);
+        $this->assertNull($past->refresh()->cancelled_at);
+        $this->assertSame(ReminderAnswerEnum::Remembered, $past->answer);
+        $this->assertDatabaseHas('reminder_occurrences', [
+            'reminder_id' => $reminder->id,
+            'local_date' => '2027-06-09',
+            'cancelled_at' => null,
+        ]);
+    }
+
+    #[Test]
+    public function it_stops_a_weekly_reminder_when_its_date_moves_to_another_calendar_and_starts_it_again_on_the_way_back(): void
+    {
+        Queue::fake();
+        CarbonImmutable::setTestNow('2027-05-01 06:00:00');
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = Field::factory()->recurringDate()->create(['account_id' => $user->account_id]);
+        $value = new SetFieldValue(user: $user, valuable: $contact, field: $field, value: '1984-05-12')->execute();
+        $reminder = Reminder::factory()->for($value, 'fieldValue')->create(['timezone' => 'UTC', 'cadence' => ReminderCadenceEnum::Weekly]);
+        $past = ReminderOccurrence::factory()->for($reminder)->create([
+            'local_date' => '2027-04-24',
+            'scheduled_for' => '2027-04-24 09:00:00',
+            'generation_key' => '1:2027-04-24',
+        ]);
+
+        new SetFieldValue(
+            user: $user,
+            valuable: $contact,
+            field: $field,
+            calendarDate: new CalendarDate(calendar: CalendarSystemEnum::Hebrew, year: 5744, month: 8, day: 10),
+        )->execute();
+
+        $this->assertFalse($reminder->refresh()->is_active);
+        $this->assertSame(ReminderInactiveReasonEnum::CalendarNotSupported, $reminder->inactive_reason);
+        $this->assertNull($past->refresh()->cancelled_at);
+
+        new SetFieldValue(user: $user, valuable: $contact, field: $field, value: '1984-05-12')->execute();
+
+        $this->assertTrue($reminder->refresh()->is_active);
+        $this->assertNull($reminder->inactive_reason);
     }
 
     private function contactOf(User $user): Contact

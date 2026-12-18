@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
 
 /**
- * Class MarketplaceListingVersion
- *
  * One published state of a listing, with the payload somebody installs and the
  * change note they read before deciding whether to update.
  *

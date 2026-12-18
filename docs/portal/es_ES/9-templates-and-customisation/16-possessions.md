@@ -4,7 +4,7 @@ title: Añada algo que posee
 description: Registre en una bóveda algo que posee, con su tipo, dónde se guarda, cuánto vale y sus palabras clave.
 slug: anada-algo-que-posee
 section: plantillas-y-personalizacion
-last_updated: 2026-12-14
+last_updated: 2026-12-18
 ---
 
 # Añada algo que posee
@@ -15,7 +15,7 @@ Abra una bóveda y elija **Todas las pertenencias** en la barra lateral. Mientra
 
 ## Encontrar lo que posee
 
-Cuando la bóveda ya contiene algo, **Todas las pertenencias** se abre en **Todas las ubicaciones**: cuántas pertenencias contiene la bóveda, en cuántas ubicaciones y cuánto se declara que valen. Las pertenencias que destacó van primero, en **Destacadas aquí**, y el resto sigue por nombre, con su tipo, dónde se guarda y su valor. Una pertenencia que prestó lleva una insignia **Prestada**.
+Cuando la bóveda ya contiene algo, **Todas las pertenencias** se abre en **Todas las ubicaciones**: cuántas pertenencias contiene la bóveda, en cuántas ubicaciones y cuánto se declara que valen. Las pertenencias que destacó van primero, en **Destacadas aquí**, y el resto sigue por nombre, con su tipo, dónde se guarda y su valor. Una pertenencia que prestó lleva una insignia **Prestada**. Una pertenencia con fotos muestra su foto principal antes de su nombre, para que la reconozca de un vistazo; las demás muestran el icono de su tipo.
 
 La columna de la izquierda enumera sus ubicaciones, cada una anidada bajo el lugar en el que está, con cuántas pertenencias de esta bóveda se guardan allí o en cualquier lugar de su interior. Elija una para ver solo lo que contiene. El panel de arriba da su dirección, o la dirección que toma del lugar que la rodea, y una barra que reparte sus pertenencias entre los lugares de su interior. Las pertenencias guardadas en el propio lugar se cuentan como **Sin un lugar concreto**. Cada ubicación tiene su propia dirección en el navegador, así que puede guardarla como marcador o volver a ella.
 
@@ -35,7 +35,7 @@ Abra el menú junto a **Editar** para:
 
 - **Destacar** o **Quitar de destacadas**. Una pertenencia que destaca va detrás de las que ya están destacadas.
 - **Registrar una valoración**, que abre el formulario en **Valoraciones**.
-- **Eliminar esta pertenencia**. Antes se le pregunta, y la pertenencia se va con los valores de sus campos, sus transacciones, sus registros de seguro, sus registros de mantenimiento, sus valoraciones y sus eventos de procedencia. No se puede deshacer.
+- **Eliminar esta pertenencia**. Antes se le pregunta, y la pertenencia se va con los valores de sus campos, sus transacciones, sus registros de seguro, sus registros de mantenimiento, sus valoraciones, sus eventos de procedencia y sus fotos. No se puede deshacer.
 
 ## Cambiar sus palabras clave
 
@@ -46,6 +46,27 @@ Las palabras clave que aparecen bajo el nombre de una pertenencia se pueden camb
 - La cruz de una palabra clave, o desmarcarla en la lista, se la quita. Antes se le pregunta. La palabra clave se queda en su cuenta para sus otras pertenencias.
 
 Recorra la lista con las teclas de flecha, pulse Intro para marcar o desmarcar y Escape para cerrarla.
+
+## Añada fotos
+
+Una foto hace que una pertenencia sea fácil de reconocer y muestra cómo era cuando la registró. Las fotos están en **Fotos**, bajo la parte superior de la página de la pertenencia, y la principal aparece además en un círculo junto a su nombre.
+
+Mientras no tenga ninguna, elija **Elegir fotos** o suelte imágenes JPEG, PNG o WebP sobre el bloque. Cuando ya tenga, elija **Añadir fotos** o el cuadrado **Añadir** junto a las fotos pequeñas, o suelte imágenes sobre el bloque. Las fotos se envían una tras otra, cada una con su progreso. Puede cancelar una que no haya terminado y seguir usando la página mientras tanto. Una foto que no se puede añadir dice por qué, y **Descartar** quita la línea.
+
+Una pertenencia admite hasta diez fotos. Cuando tiene diez, **Añadir fotos** sigue en la página pero no se puede usar, y el bloque indica que primero hay que quitar una.
+
+Cada foto se reduce, hasta 2048 píxeles como máximo en su lado más largo, y se guarda como WebP, sin el lugar donde se tomó ni la cámara que la hizo. Así sus fotos ocupan poco en el almacenamiento de su cuenta. La imagen original no se conserva, así que guarde su propia copia si la necesita a tamaño completo.
+
+La primera foto que añada pasa a ser la **Foto principal**. Una foto se muestra grande y las demás quedan a su lado, más pequeñas, en el orden en que las añadió, y la principal lleva una estrella.
+
+- Elija una foto pequeña, o los botones anterior y siguiente, para mostrar otra en grande.
+- Elija la foto grande para verla a pantalla completa. Pase de una foto a otra con las teclas de flecha o con los botones anterior y siguiente. Pulse Escape, elija **Cerrar** o haga clic junto a la foto para cerrarla.
+- **Hacer foto principal**, bajo la foto grande, la pone en el lugar principal.
+- **Quitar**, bajo la foto grande, la elimina, una vez que confirme con **Quitar foto**. Al quitar la foto principal, la siguiente pasa a ser la foto principal.
+
+:::warning
+Una foto quitada no se puede recuperar. Para volver a mostrarla, añádala desde su propia copia.
+:::
 
 ## Póngale nombre y elija su tipo
 
@@ -83,8 +104,8 @@ Escriba una palabra clave y pulse Intro o una coma. Una palabra clave que su cue
 
 Marque **Destacar esta pertenencia** para colocarla al principio de **Todas las pertenencias**, detrás de las pertenencias ya destacadas.
 
-Las fotos llegarán en una versión posterior.
+Las fotos se añaden desde la página de la pertenencia una vez añadida, en **Fotos**.
 
 ## Desde la API o un asistente
 
-Todo lo que permite esta pantalla también se puede hacer mediante la [referencia de la API](/docs/api) y con un asistente conectado, como explica la [guía de MCP](/docs/mcp).
+Todo lo que permite esta pantalla también se puede hacer mediante la [referencia de la API](/docs/api) y con un asistente conectado, como explica la [guía de MCP](/docs/mcp). Las fotos se listan, se añaden, se hacen principales y se quitan mediante la API. Un asistente ve las fotos de una pertenencia que lee, pero no las añade ni las quita.

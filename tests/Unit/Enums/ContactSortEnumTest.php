@@ -25,8 +25,8 @@ class ContactSortEnumTest extends TestCase
     #[Test]
     public function it_orders_the_list_by_name_when_asked_for_an_order_it_cannot_show(): void
     {
-        $this->assertEquals(ContactSortEnum::LastSpoke, ContactSortEnum::forTheList('last-spoke'));
-        $this->assertEquals(ContactSortEnum::Name, ContactSortEnum::forTheList('last-viewed'));
-        $this->assertEquals(ContactSortEnum::Name, ContactSortEnum::forTheList(null));
+        $this->assertSame(ContactSortEnum::LastSpoke, ContactSortEnum::forTheList('last-spoke'));
+        $this->assertSame(ContactSortEnum::Name, ContactSortEnum::forTheList('last-viewed'));
+        $this->assertSame(ContactSortEnum::Name, ContactSortEnum::forTheList(null));
     }
 }

@@ -20,6 +20,7 @@ use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -42,6 +43,29 @@ class VaultControllerTest extends TestCase
             ->assertStatus(200)
             ->assertSee('Dunder Mifflin')
             ->assertDontSee('Schrute Farms');
+    }
+
+    #[Test]
+    public function it_reads_the_vault_cards_once_without_extra_queries_per_vault(): void
+    {
+        $user = User::factory()->create(['shows_vault_list' => true]);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create(['vault_id' => $vault->id]);
+
+        $this->actingAs($user->fresh())->get(route('vaults.index'))->assertOk();
+        DB::enableQueryLog();
+        $this->actingAs($user->fresh())->get(route('vaults.index'))->assertOk();
+        $one = count(DB::getQueryLog());
+
+        $second = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create(['vault_id' => $second->id]);
+        DB::flushQueryLog();
+        $this->actingAs($user->fresh())->get(route('vaults.index'))->assertOk();
+        $queries = DB::getQueryLog();
+        DB::disableQueryLog();
+
+        $this->assertCount($one, $queries);
+        $this->assertCount(1, array_filter($queries, fn (array $query): bool => str_contains($query['query'], 'upcoming_reminder_count')));
     }
 
     #[Test]

@@ -4,7 +4,7 @@ title: Voeg iets toe wat je bezit
 description: Leg iets vast wat je bezit in een kluis, met zijn type, waar het wordt bewaard, wat het waard is en zijn tags.
 slug: bezittingen
 section: sjablonen-en-aanpassen
-last_updated: 2026-11-20
+last_updated: 2026-12-18
 ---
 
 # Voeg iets toe wat je bezit
@@ -15,7 +15,7 @@ Open een kluis en kies **Alle bezittingen** in de zijbalk. Zolang de kluis nog n
 
 ## Vind wat je bezit
 
-Zodra de kluis iets bevat, opent **Alle bezittingen** op **Alle locaties**: hoeveel bezittingen de kluis bevat, verspreid over hoeveel locaties, en wat ze volgens opgave waard zijn. De bezittingen die je hebt uitgelicht komen eerst onder **Hier uitgelicht**, en al het andere volgt op naam, met zijn type, waar het wordt bewaard en zijn waarde. Een bezitting die je hebt uitgeleend, draagt een badge **Uitgeleend**.
+Zodra de kluis iets bevat, opent **Alle bezittingen** op **Alle locaties**: hoeveel bezittingen de kluis bevat, verspreid over hoeveel locaties, en wat ze volgens opgave waard zijn. De bezittingen die je hebt uitgelicht komen eerst onder **Hier uitgelicht**, en al het andere volgt op naam, met zijn type, waar het wordt bewaard en zijn waarde. Een bezitting die je hebt uitgeleend, draagt een badge **Uitgeleend**. Een bezitting met foto’s toont haar hoofdfoto vóór haar naam, zodat je haar in één oogopslag herkent; de andere tonen het pictogram van hun type.
 
 De kolom aan de linkerkant toont je locaties, elk genest onder de plek waarin hij zich bevindt, met hoeveel bezittingen van deze kluis daar of ergens daarbinnen worden bewaard. Kies er een om alleen te zien wat hij bevat. Het paneel bovenaan geeft zijn adres, of het adres dat hij overneemt van de plek eromheen, en een balk die zijn bezittingen verdeelt over de plekken erbinnen. Bezittingen die op de plek zelf worden bewaard, worden geteld als **Geen specifieke plek**. Elke locatie heeft een eigen adres in de browser, zodat je er een bladwijzer van kunt maken of er later naar kunt terugkeren.
 
@@ -35,7 +35,7 @@ Open het menu naast **Bewerken** om:
 
 - **Uitlichten** of **Niet meer uitlichten**. Een bezitting die je uitlicht, komt na de bezittingen die al zijn uitgelicht.
 - **Een waardering vastleggen**, wat het formulier opent in **Waarderingen**.
-- **Deze bezitting verwijderen**. Je wordt eerst om bevestiging gevraagd, en de bezitting verdwijnt met de waarden van haar velden, haar transacties, haar verzekeringsregistraties, haar onderhoudsregistraties, haar waarderingen en haar herkomstgebeurtenissen. Dit kan niet ongedaan worden gemaakt.
+- **Deze bezitting verwijderen**. Je wordt eerst om bevestiging gevraagd, en de bezitting verdwijnt met de waarden van haar velden, haar transacties, haar verzekeringsregistraties, haar onderhoudsregistraties, haar waarderingen, haar herkomstgebeurtenissen en haar foto’s. Dit kan niet ongedaan worden gemaakt.
 
 ## Wijzig haar tags
 
@@ -46,6 +46,27 @@ De tags onder de naam van een bezitting kunnen worden gewijzigd vanaf haar pagin
 - Het kruisje op een tag, of hem in de lijst uitvinken, haalt hem eraf. Je wordt eerst om bevestiging gevraagd. De tag blijft in je account voor je andere bezittingen.
 
 Loop door de lijst met de pijltoetsen, druk op Enter om aan of uit te vinken en op Escape om te sluiten.
+
+## Voeg foto’s toe
+
+Met een foto herken je een bezitting makkelijk, en zie je hoe ze eruitzag toen je haar vastlegde. De foto’s staan in **Foto’s**, onder de bovenkant van de pagina van de bezitting, en de hoofdfoto verschijnt ook in een cirkel naast haar naam.
+
+Zolang ze er geen heeft, kies je **Foto’s kiezen**, of zet je JPEG-, PNG- of WebP-afbeeldingen neer op het blok. Heeft ze er al, kies dan **Foto’s toevoegen** of het vierkant **Toevoegen** naast de kleine foto’s, of zet afbeeldingen neer op het blok. De foto’s worden na elkaar verstuurd, elk met zijn voortgang. Je kunt een foto annuleren die nog niet klaar is, en ondertussen de pagina blijven gebruiken. Een foto die niet kan worden toegevoegd, zegt waarom, en **Sluiten** haalt de regel weg.
+
+Een bezitting bevat maximaal tien foto’s. Bevat ze er tien, dan blijft **Foto’s toevoegen** op de pagina staan maar kan het niet worden gebruikt, en het blok zegt dat je er eerst een moet verwijderen.
+
+Elke foto wordt kleiner gemaakt, tot hoogstens 2048 pixels aan de langste kant, en opgeslagen als WebP, zonder de plaats waar ze is genomen en de camera waarmee. Zo blijven je foto’s klein in de opslag van je account. De originele afbeelding wordt niet bewaard, dus bewaar zelf een kopie als je haar op volledige grootte nodig hebt.
+
+De eerste foto die je toevoegt wordt de **Hoofdfoto**. Eén foto wordt groot getoond, en de andere staan ernaast, kleiner, in de volgorde waarin je ze toevoegde, waarbij de hoofdfoto met een ster is gemarkeerd.
+
+- Kies een kleine foto, of de knoppen voor vorige en volgende, om een andere foto groot te tonen.
+- Kies de grote foto om haar op volledig scherm te zien. Ga tussen de foto’s met de pijltjestoetsen of de knoppen voor vorige en volgende. Druk op Esc, kies **Sluiten** of klik naast de foto om te sluiten.
+- **Hoofdfoto maken** onder de grote foto zet haar op de hoofdplaats.
+- **Verwijderen** onder de grote foto verwijdert haar, zodra je bevestigt met **Foto verwijderen**. Verwijder je de hoofdfoto, dan wordt de volgende foto de hoofdfoto.
+
+:::warning
+Een verwijderde foto kan niet worden teruggehaald. Wil je haar weer tonen, voeg haar dan toe vanuit je eigen kopie.
+:::
 
 ## Geef haar een naam en kies haar type
 
@@ -83,8 +104,8 @@ Typ een tag en druk op Enter of een komma. Een tag die je account al heeft, word
 
 Vink **Deze bezitting uitlichten** aan om haar bovenaan **Alle bezittingen** te zetten, na de bezittingen die al zijn uitgelicht.
 
-Foto’s komen in een latere versie.
+Foto’s voeg je toe vanaf de pagina van de bezitting zodra ze is toegevoegd, onder **Foto’s**.
 
 ## Via de API of een assistent
 
-Alles op dit scherm kan ook via de [API-referentie](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt.
+Alles op dit scherm kan ook via de [API-referentie](/docs/api) en via een assistent die is verbonden zoals de [MCP-handleiding](/docs/mcp) uitlegt. Foto’s worden via de API opgesomd, toegevoegd, tot hoofdfoto gemaakt en verwijderd. Een assistent ziet de foto’s van een bezitting die hij leest, maar voegt ze niet toe en verwijdert ze niet.

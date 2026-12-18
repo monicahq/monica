@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\CalendarSystemEnum;
+use App\Helpers\CalendarDate;
 use App\Helpers\ContactIdentifierNormalizer;
 use Carbon\CarbonImmutable;
 use Database\Factories\FieldValueFactory;
@@ -26,8 +28,6 @@ use Illuminate\Support\Collection;
 use Override;
 
 /**
- * Class FieldValue
- *
  * What somebody actually typed. One row per field per record, or per field per
  * repeater row. It is the largest table in the product by a wide margin, and
  * the one every screen reads from.
@@ -65,6 +65,11 @@ use Override;
  * @property int|null $related_entity_id
  * @property bool $year_is_unknown
  * @property bool $month_is_unknown
+ * @property CalendarSystemEnum $calendar_system
+ * @property int|null $calendar_year
+ * @property int|null $calendar_month
+ * @property int|null $calendar_day
+ * @property bool $calendar_is_leap_month
  * @property bool $is_detached
  * @property CarbonImmutable|null $detached_at
  * @property CarbonImmutable $created_at
@@ -103,6 +108,11 @@ use Override;
     'related_entity_id',
     'year_is_unknown',
     'month_is_unknown',
+    'calendar_system',
+    'calendar_year',
+    'calendar_month',
+    'calendar_day',
+    'calendar_is_leap_month',
     'is_detached',
     'detached_at',
 ])]
@@ -110,6 +120,11 @@ class FieldValue extends Model
 {
     /** @use HasFactory<FieldValueFactory> */
     use HasFactory;
+
+    protected $attributes = [
+        'calendar_system' => 'gregorian',
+        'calendar_is_leap_month' => false,
+    ];
 
     /**
      * The record a value belongs to, touched whenever the value is saved or
@@ -163,6 +178,11 @@ class FieldValue extends Model
             'value_list_item_ids' => 'array',
             'year_is_unknown' => 'boolean',
             'month_is_unknown' => 'boolean',
+            'calendar_system' => CalendarSystemEnum::class,
+            'calendar_year' => 'integer',
+            'calendar_month' => 'integer',
+            'calendar_day' => 'integer',
+            'calendar_is_leap_month' => 'boolean',
             'is_detached' => 'boolean',
             'detached_at' => 'datetime',
         ];
@@ -384,6 +404,48 @@ class FieldValue extends Model
 
             $value->setRelation('chosenItems', $items->whereIn('id', $held)->values());
         }
+    }
+
+    /**
+     * Whether the value holds a date at all, whatever its calendar: a value in
+     * another calendar without a year has no Gregorian equivalent to store, so
+     * `value_date` alone cannot answer.
+     */
+    public function holdsADate(): bool
+    {
+        if ($this->calendar_system === CalendarSystemEnum::Gregorian) {
+            return $this->value_date !== null;
+        }
+
+        return $this->calendar_year !== null || ($this->calendar_month !== null && $this->calendar_day !== null);
+    }
+
+    /**
+     * The date as it is written in its own calendar. A Gregorian value is read
+     * from `value_date`, with the year and the month left out when unknown.
+     */
+    public function calendarDate(): ?CalendarDate
+    {
+        if (! $this->holdsADate()) {
+            return null;
+        }
+
+        if ($this->calendar_system !== CalendarSystemEnum::Gregorian) {
+            return new CalendarDate(
+                calendar: $this->calendar_system,
+                year: $this->calendar_year,
+                month: $this->calendar_month,
+                day: $this->calendar_day,
+                isLeapMonth: $this->calendar_is_leap_month,
+            );
+        }
+
+        return new CalendarDate(
+            calendar: CalendarSystemEnum::Gregorian,
+            year: $this->year_is_unknown ? null : $this->value_date->year,
+            month: $this->month_is_unknown ? null : $this->value_date->month,
+            day: $this->month_is_unknown ? null : $this->value_date->day,
+        );
     }
 
     /**

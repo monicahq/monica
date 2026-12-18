@@ -28,8 +28,6 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Override;
 
 /**
- * Class SupportRequest
- *
  * Something a person asked the administrators of the instance: a question, a bug, an idea, a billing
  * problem. It replaces writing an email, so the question and every answer to it live in one thread
  * both sides can read.

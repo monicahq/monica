@@ -20,8 +20,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class ContactDuplicateCandidate
- *
  * Two contacts of one vault that look like the same person, with the reason for thinking so. The
  * pair is always stored with the lower id first, which is what makes it one row however it was
  * found, and a dismissal lives on the row rather than in a table of its own, so it survives every

@@ -74,7 +74,7 @@ class CheckStripeConnectionTest extends TestCase
         $this->fakeEndpoints([]);
         $reachable = json_encode(new CheckStripeConnection()->execute());
 
-        Http::fake(['api.stripe.com/*' => fn () => throw new ConnectionException('refused for sk_test_threat_level_midnight')]);
+        Http::fake(['api.stripe.com/*' => fn (): never => throw new ConnectionException('refused for sk_test_threat_level_midnight')]);
         $unreachable = json_encode(new CheckStripeConnection()->execute());
 
         $this->assertStringContainsString('"connection":"unreachable"', (string) $unreachable);

@@ -95,8 +95,12 @@ class CreateReminder
             throw new ReminderIsNotValid(__('This kind of field holds no date to be reminded of.'));
         }
 
-        if ($this->fieldValue->value_date === null && $this->inactiveReason === null) {
+        if (! $this->fieldValue->holdsADate() && $this->inactiveReason === null) {
             throw new ReminderIsNotValid(__('There is no date here to be reminded of.'));
+        }
+
+        if (! $this->cadence->suits($this->fieldValue->calendar_system)) {
+            throw new ReminderIsNotValid(__('Only once or yearly for a date in this calendar.'));
         }
 
         if ($this->frequencyInterval < 1 || $this->frequencyInterval > Reminder::MAXIMUM_INTERVAL) {

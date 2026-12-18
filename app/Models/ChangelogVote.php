@@ -19,8 +19,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class ChangelogVote
- *
  * Whether a person likes one entry of What's new or not. A person holds at most one vote per
  * entry, and the entry is named by its ULID.
  *

@@ -170,7 +170,7 @@ class LogUserActionTest extends TestCase
 
         $log = Log::query()->latest()->first();
 
-        $this->assertEquals(LogSourceEnum::Api, $log->source);
+        $this->assertSame(LogSourceEnum::Api, $log->source);
         $this->assertEquals('Dundie awards bot', $log->source_detail);
         $this->assertEquals('10.0.0.1', $log->ip_address);
     }

@@ -35,8 +35,8 @@ class ModerationApprovalControllerTest extends TestCase
         $response->assertRedirect(route('admin.moderation.index'));
         $response->assertSessionHas('status');
 
-        $this->assertEquals(MarketplaceVersionStatusEnum::Approved, $version->fresh()->status);
-        $this->assertEquals(MarketplaceListingStatusEnum::Published, $listing->fresh()->status);
+        $this->assertSame(MarketplaceVersionStatusEnum::Approved, $version->fresh()->status);
+        $this->assertSame(MarketplaceListingStatusEnum::Published, $listing->fresh()->status);
     }
 
     #[Test]

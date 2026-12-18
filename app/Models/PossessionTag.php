@@ -21,8 +21,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
- * Class PossessionTag
- *
  * A word the account puts on its possessions to sort them across types and
  * locations: insured, to sell, fragile. Tags belong to the account rather than
  * to a vault, as possession types do, so every vault uses the same list.

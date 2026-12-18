@@ -19,8 +19,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class TestimonialEvent
- *
  * One thing that happened to a testimonial: it was submitted, approved, rejected, published or
  * withdrawn. A row is written once and never changed. The name of the administrator is written
  * down with it, so the history still reads after that administrator has gone.

@@ -10,6 +10,7 @@ declare(strict_types=1);
 use App\Enums\ContactGroupingEnum;
 use App\Enums\PossessionTimelineSectionEnum;
 use App\Enums\SsoProviderEnum;
+use App\Http\Controllers\App\CalendarDateControlController;
 use App\Http\Controllers\App\ChangelogCommentController;
 use App\Http\Controllers\App\ChangelogController;
 use App\Http\Controllers\App\ChangelogVoteController;
@@ -205,7 +206,9 @@ use App\Http\Controllers\App\Vaults\PossessionLoanController;
 use App\Http\Controllers\App\Vaults\PossessionLoanReturnController;
 use App\Http\Controllers\App\Vaults\PossessionLocationController;
 use App\Http\Controllers\App\Vaults\PossessionLocationStayController;
+use App\Http\Controllers\App\Vaults\PossessionMainPhotoController;
 use App\Http\Controllers\App\Vaults\PossessionMaintenanceRecordController;
+use App\Http\Controllers\App\Vaults\PossessionPhotoController;
 use App\Http\Controllers\App\Vaults\PossessionProvenanceEventController;
 use App\Http\Controllers\App\Vaults\PossessionTagAttachmentController;
 use App\Http\Controllers\App\Vaults\PossessionTimelineController;
@@ -389,6 +392,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::get('welcome', [WelcomeController::class, 'index'])->name('welcome.index');
     Route::put('welcome', [WelcomeController::class, 'update'])->name('welcome.update');
     Route::put('full-access-offer', [FullAccessOfferController::class, 'update'])->name('fullAccessOffer.update');
+    Route::get('calendar-date-control', [CalendarDateControlController::class, 'show'])->name('calendarDateControl.show');
 
     Route::get('vaults', [VaultController::class, 'index'])->name('vaults.index');
     Route::get('vaults/new', [VaultController::class, 'new'])->name('vaults.new');
@@ -445,7 +449,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::put('vaults/{vault}/smart-lists/{smartList}/position', [SmartListPositionController::class, 'update'])->name('smartLists.position.update');
     Route::put('vaults/{vault}/smart-lists/{smartList}/view', [SmartListViewController::class, 'update'])->name('smartLists.view.update');
 
-    Route::middleware(['flag:groups'])->group(function () {
+    Route::middleware(['flag:groups'])->group(function (): void {
         Route::get('vaults/{vault}/groups', [GroupController::class, 'index'])->name('groups.index');
         Route::get('vaults/{vault}/groups/new', [GroupController::class, 'new'])->name('groups.new');
         Route::post('vaults/{vault}/groups', [GroupController::class, 'create'])->name('groups.create');
@@ -473,7 +477,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
         Route::put('vaults/{vault}/groups/{group}/reminders/{reminder}', [GroupReminderController::class, 'update'])->whereUuid('reminder')->name('groups.reminders.update');
         Route::delete('vaults/{vault}/groups/{group}/reminders/{reminder}', [GroupReminderController::class, 'destroy'])->whereUuid('reminder')->name('groups.reminders.destroy');
 
-        Route::middleware('flag:file-upload')->group(function () {
+        Route::middleware('flag:file-upload')->group(function (): void {
             Route::get('vaults/{vault}/groups/{group}/files', [GroupFileController::class, 'index'])->name('groups.files.index');
             Route::post('vaults/{vault}/groups/{group}/files', [GroupFileController::class, 'create'])->name('groups.files.create');
             Route::delete('vaults/{vault}/groups/{group}/files/{groupFile}', [GroupFileController::class, 'destroy'])->name('groups.files.destroy');
@@ -628,7 +632,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::delete('vaults/{vault}/contacts/{contact}/relationships/{relationship}', [ContactRelationshipController::class, 'destroy'])
         ->name('contacts.relationships.destroy');
 
-    Route::middleware('flag:groups')->group(function () {
+    Route::middleware('flag:groups')->group(function (): void {
         Route::get('vaults/{vault}/contacts/{contact}/groups/edit', [ContactGroupController::class, 'edit'])->name('contacts.groups.edit');
         Route::put('vaults/{vault}/contacts/{contact}/groups', [ContactGroupController::class, 'update'])->name('contacts.groups.update');
         Route::get('vaults/{vault}/contacts/{contact}/groups/new', [ContactGroupController::class, 'new'])->name('contacts.groups.new');
@@ -693,6 +697,9 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::put('vaults/{vault}/possessions/{possession}', [PossessionController::class, 'update'])->whereUuid('possession')->name('possessions.update');
     Route::delete('vaults/{vault}/possessions/{possession}', [PossessionController::class, 'destroy'])->whereUuid('possession')->name('possessions.destroy');
     Route::put('vaults/{vault}/possessions/{possession}/featured', [PossessionFeaturedController::class, 'update'])->whereUuid('possession')->name('possessions.featured.update');
+    Route::post('vaults/{vault}/possessions/{possession}/photos', [PossessionPhotoController::class, 'create'])->middleware('flag:file-upload')->whereUuid('possession')->name('possessions.photos.create');
+    Route::put('vaults/{vault}/possessions/{possession}/photos/{file}/main', [PossessionMainPhotoController::class, 'update'])->whereUuid(['possession', 'file'])->name('possessions.photos.main.update');
+    Route::delete('vaults/{vault}/possessions/{possession}/photos/{file}', [PossessionPhotoController::class, 'destroy'])->whereUuid(['possession', 'file'])->name('possessions.photos.destroy');
     Route::post('vaults/{vault}/possessions/{possession}/tags', [PossessionTagAttachmentController::class, 'create'])->whereUuid('possession')->name('possessions.tags.create');
     Route::put('vaults/{vault}/possessions/{possession}/tags/{possessionTag}', [PossessionTagAttachmentController::class, 'update'])->whereUuid(['possession', 'possessionTag'])->name('possessions.tags.update');
     Route::delete('vaults/{vault}/possessions/{possession}/tags/{possessionTag}', [PossessionTagAttachmentController::class, 'destroy'])->whereUuid(['possession', 'possessionTag'])->name('possessions.tags.destroy');

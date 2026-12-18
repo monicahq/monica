@@ -22,8 +22,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Override;
 
 /**
- * Class PossessionInsuranceRecord
- *
  * One policy period covering one possession: who insures it, for how much,
  * and until when. When a policy renews with a new insured value, or the
  * insurer changes, a new record is added rather than the old one edited, so

@@ -241,12 +241,12 @@ class FieldControllerTest extends TestCase
         ])->assertOk();
 
         $this->assertSame('Street', $field->refresh()->label);
-        $this->assertEquals(VersionStatusEnum::Published, $published->refresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $published->refresh()->status);
 
         $draft = $row->refresh()->sectionVersion;
 
         $this->assertNotSame($published->id, $draft->id);
-        $this->assertEquals(VersionStatusEnum::Draft, $draft->status);
+        $this->assertSame(VersionStatusEnum::Draft, $draft->status);
         $this->assertSame('Street name', $draft->fields()->sole()->label);
     }
 

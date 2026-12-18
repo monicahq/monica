@@ -9,6 +9,9 @@ const fieldReminder = (config) => ({
     date: '',
     yearUnknown: false,
     touched: false,
+    calendar: 'gregorian',
+    calendarNextOn: null,
+    calendarGregorian: null,
 
     init() {
         const date = document.getElementById(config.dateId);
@@ -25,6 +28,17 @@ const fieldReminder = (config) => ({
         year?.addEventListener('change', () => {
             this.yearUnknown = year.checked;
             this.touched = true;
+        });
+
+        window.addEventListener('calendar-date-changed', (event) => {
+            if (event.detail.dateId !== config.dateId) {
+                return;
+            }
+
+            this.calendar = event.detail.calendar;
+            this.calendarNextOn = event.detail.nextOn;
+            this.calendarGregorian = event.detail.gregorian;
+            this.touched = this.touched || event.detail.changed;
         });
 
         this.$watch('repeat', () => { this.touched = true; });
@@ -44,6 +58,10 @@ const fieldReminder = (config) => ({
      * list only keeps for an older reminder is left to the server's own sentence.
      */
     nextDate() {
+        if (this.calendar !== 'gregorian') {
+            return this.nextDateInAnotherCalendar();
+        }
+
         const [year, month, day] = this.date.split('-').map(Number);
 
         if (! month || ! day) {
@@ -78,7 +96,49 @@ const fieldReminder = (config) => ({
         return on(candidate);
     },
 
+    /**
+     * A date in another calendar comes round on a day only the server knows, which the control
+     * beside it announces. Once, without its year, it falls on the next of those days, as the
+     * server schedules it. Every so many years is counted from a year only the server knows too,
+     * so that rhythm is left to its own sentence.
+     */
+    nextDateInAnotherCalendar() {
+        const local = (written) => {
+            const [year, month, day] = written.split('-').map(Number);
+
+            return new Date(year, month - 1, day);
+        };
+
+        if (this.repeat === 'once' && ! this.yearUnknown) {
+            if (! this.calendarGregorian) {
+                return undefined;
+            }
+
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            return local(this.calendarGregorian) < today ? null : local(this.calendarGregorian);
+        }
+
+        if (this.repeat !== 'once' && this.repeat !== 'yearly:1') {
+            return undefined;
+        }
+
+        return this.calendarNextOn ? local(this.calendarNextOn) : undefined;
+    },
+
+    /**
+     * A date in another calendar comes back once a year, so only once and yearly rhythms fit it.
+     */
+    fitsTheCalendar(repeat) {
+        return this.calendar === 'gregorian' || repeat === 'once' || repeat.startsWith('yearly:');
+    },
+
     get nextLine() {
+        if (! this.fitsTheCalendar(this.repeat)) {
+            return this.escape(config.words.onlyYearly);
+        }
+
         if (! this.touched && config.next !== null) {
             return config.next;
         }
@@ -86,7 +146,9 @@ const fieldReminder = (config) => ({
         const date = this.nextDate();
 
         if (date === undefined) {
-            return this.date === '' ? this.escape(config.words.noDate) : (config.next ?? '');
+            const hasNoDate = this.calendar === 'gregorian' ? this.date === '' : ! this.calendarNextOn;
+
+            return hasNoDate ? this.escape(config.words.noDate) : (config.next ?? '');
         }
 
         if (date === null) {

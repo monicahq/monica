@@ -4,7 +4,7 @@ title: Thêm một thứ bạn sở hữu
 description: Ghi lại một thứ bạn sở hữu trong một kho, với loại, nơi cất giữ, giá trị và từ khóa của nó.
 slug: them-mot-thu-ban-so-huu
 section: mau-va-tuy-chinh
-last_updated: 2026-12-14
+last_updated: 2026-12-18
 ---
 
 # Thêm một thứ bạn sở hữu
@@ -15,7 +15,7 @@ Mở một kho và chọn **Tất cả tài sản** trong thanh bên. Khi kho ch
 
 ## Tìm những gì bạn sở hữu
 
-Khi kho đã có tài sản, **Tất cả tài sản** mở ra ở **Tất cả vị trí**: kho có bao nhiêu tài sản, trải trên bao nhiêu vị trí, và chúng được khai báo là đáng giá bao nhiêu. Những tài sản bạn đánh dấu nổi bật đứng đầu dưới **Nổi bật tại đây**, mọi thứ còn lại theo sau theo tên, kèm loại, nơi cất giữ và giá trị. Một tài sản bạn đã cho mượn mang nhãn **Đã cho mượn**.
+Khi kho đã có tài sản, **Tất cả tài sản** mở ra ở **Tất cả vị trí**: kho có bao nhiêu tài sản, trải trên bao nhiêu vị trí, và chúng được khai báo là đáng giá bao nhiêu. Những tài sản bạn đánh dấu nổi bật đứng đầu dưới **Nổi bật tại đây**, mọi thứ còn lại theo sau theo tên, kèm loại, nơi cất giữ và giá trị. Một tài sản bạn đã cho mượn mang nhãn **Đã cho mượn**. Một tài sản có ảnh hiện ảnh chính trước tên, để bạn nhận ra nó ngay; các tài sản khác hiện biểu tượng theo loại của chúng.
 
 Cột bên trái liệt kê các vị trí của bạn, mỗi vị trí lồng dưới nơi chứa nó, kèm số tài sản của kho này được cất ở đó hoặc ở bất kỳ nơi nào bên trong. Chọn một vị trí để chỉ xem những gì nó chứa. Bảng ở trên cùng cho biết địa chỉ của vị trí, hoặc địa chỉ nó lấy từ nơi chứa quanh nó, và một thanh chia các tài sản của nó giữa những nơi bên trong. Các tài sản được cất ngay tại chính vị trí đó được tính là **Không có chỗ cụ thể**. Mỗi vị trí có địa chỉ riêng trong trình duyệt, nên bạn có thể đánh dấu trang hoặc quay lại nó.
 
@@ -35,7 +35,7 @@ Mở menu bên cạnh **Sửa** để:
 
 - **Thêm vào mục nổi bật** hoặc **Bỏ khỏi mục nổi bật**. Một tài sản bạn đánh dấu nổi bật được xếp sau những tài sản đã nổi bật.
 - **Ghi một định giá**, mở biểu mẫu trong **Định giá**.
-- **Xóa tài sản này**. Bạn được hỏi trước, và tài sản sẽ mất cùng với giá trị các trường, giao dịch, bản ghi bảo hiểm, bản ghi bảo trì, định giá và sự kiện nguồn gốc của nó. Việc này không thể hoàn tác.
+- **Xóa tài sản này**. Bạn được hỏi trước, và tài sản sẽ mất cùng với giá trị các trường, giao dịch, bản ghi bảo hiểm, bản ghi bảo trì, định giá, sự kiện nguồn gốc và ảnh của nó. Việc này không thể hoàn tác.
 
 ## Đổi từ khóa của nó
 
@@ -46,6 +46,27 @@ Các từ khóa dưới tên của một tài sản có thể được đổi ng
 - Dấu nhân trên một từ khóa, hoặc bỏ đánh dấu nó trong danh sách, sẽ gỡ nó ra. Bạn được hỏi trước. Từ khóa vẫn ở lại trong tài khoản của bạn cho các tài sản khác.
 
 Di chuyển trong danh sách bằng các phím mũi tên, nhấn Enter để đánh dấu hoặc bỏ đánh dấu, và Escape để đóng.
+
+## Thêm ảnh
+
+Một bức ảnh giúp dễ nhận ra tài sản và cho thấy nó trông thế nào khi bạn ghi lại. Ảnh nằm trong **Ảnh**, bên dưới phần đầu trang của tài sản, và ảnh chính cũng xuất hiện trong một vòng tròn cạnh tên.
+
+Khi tài sản chưa có ảnh nào, hãy chọn **Chọn ảnh**, hoặc thả ảnh JPEG, PNG hay WebP lên khối này. Khi đã có ảnh, hãy chọn **Thêm ảnh** hoặc ô vuông **Thêm** cạnh các ảnh nhỏ, hoặc thả ảnh lên khối. Ảnh được gửi lần lượt, mỗi ảnh có tiến độ riêng. Bạn có thể hủy một ảnh chưa xong và vẫn dùng trang trong lúc đó. Ảnh không thêm được sẽ cho biết lý do, và **Bỏ qua** xóa dòng đó đi.
+
+Một tài sản chứa tối đa mười ảnh. Khi đã đủ mười, **Thêm ảnh** vẫn nằm trên trang nhưng không dùng được, và khối cho biết hãy bỏ một ảnh trước.
+
+Mỗi ảnh được thu nhỏ, tối đa 2048 pixel ở cạnh dài nhất, và lưu dưới dạng WebP, không kèm nơi chụp hay máy ảnh đã dùng. Việc này giữ ảnh nhỏ trong dung lượng lưu trữ của tài khoản. Ảnh gốc không được giữ lại, vì vậy hãy giữ bản của riêng bạn khi cần kích thước đầy đủ.
+
+Ảnh đầu tiên bạn thêm trở thành **Ảnh chính**. Một ảnh được hiển thị lớn, các ảnh khác nằm cạnh, nhỏ hơn, theo thứ tự bạn đã thêm, ảnh chính được đánh dấu bằng một ngôi sao.
+
+- Chọn một ảnh nhỏ, hoặc nút ảnh trước và ảnh tiếp theo, để hiển thị ảnh khác ở cỡ lớn.
+- Chọn ảnh lớn để xem toàn màn hình. Chuyển giữa các ảnh bằng phím mũi tên hoặc nút ảnh trước và ảnh tiếp theo. Nhấn Escape, chọn **Đóng** hoặc bấm cạnh ảnh để đóng.
+- **Đặt làm ảnh chính** dưới ảnh lớn đưa ảnh đó vào vị trí chính.
+- **Bỏ** dưới ảnh lớn xóa ảnh đó, sau khi bạn xác nhận bằng **Bỏ ảnh**. Bỏ ảnh chính thì ảnh tiếp theo trở thành ảnh chính.
+
+:::warning
+Ảnh đã bỏ không thể lấy lại. Để hiển thị lại, hãy thêm nó từ bản của riêng bạn.
+:::
 
 ## Đặt tên và chọn loại
 
@@ -83,8 +104,8 @@ Gõ một từ khóa và nhấn Enter hoặc dấu phẩy. Từ khóa mà tài k
 
 Đánh dấu **Đánh dấu tài sản này là nổi bật** để đặt nó ở đầu **Tất cả tài sản**, sau những tài sản đã nổi bật.
 
-Ảnh sẽ có trong một bản phát hành sau.
+Ảnh được thêm từ trang của tài sản sau khi nó đã được thêm, trong **Ảnh**.
 
 ## Từ API hoặc một trợ lý
 
-Mọi việc trên màn hình này cũng làm được qua [tài liệu tham khảo API](/docs/api) và bằng một trợ lý được kết nối như [hướng dẫn MCP](/docs/mcp) giải thích.
+Mọi việc trên màn hình này cũng làm được qua [tài liệu tham khảo API](/docs/api) và bằng một trợ lý được kết nối như [hướng dẫn MCP](/docs/mcp) giải thích. Ảnh được liệt kê, thêm, đặt làm ảnh chính và bỏ qua API; một trợ lý thấy ảnh của tài sản nó đọc, nhưng không thêm hay bỏ chúng.

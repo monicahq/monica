@@ -91,7 +91,7 @@ class UpdateRelationshipTypeTest extends TestCase
         $this->assertTrue($other->is($type->relationshipCategory));
         $this->assertTrue($type->is_system);
         $this->assertEquals('parent_child', $type->key);
-        $this->assertEquals(RelationshipBehaviorEnum::GenealogyParentage, $type->system_behavior);
+        $this->assertSame(RelationshipBehaviorEnum::GenealogyParentage, $type->system_behavior);
     }
 
     #[Test]
