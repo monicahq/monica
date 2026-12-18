@@ -27,7 +27,7 @@ class SmartListPreviewController extends Controller
 
     public function show(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $validated = $request->validate([
             'definition' => ['required', 'array'],
             'template_ids' => ['nullable', 'array', 'min:1'],

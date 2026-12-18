@@ -38,7 +38,9 @@ class ContactRelationshipController extends Controller
 {
     public function index(Request $request, string $vault, string $contact): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         $perPage = max(1, min(
             (int) $request->query('per_page', (string) config('monica.api_default_items_per_page')),
@@ -63,7 +65,7 @@ class ContactRelationshipController extends Controller
 
     public function create(Request $request, string $vault, string $contact): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $contact = $this->contact($vault, $contact);
 
         $validated = $request->validate([
@@ -113,14 +115,16 @@ class ContactRelationshipController extends Controller
 
     public function show(Request $request, string $vault, string $contact, string $relationship): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         return new RelationshipResource($this->relationship($contact, $relationship))->response()->setStatusCode(200);
     }
 
     public function update(Request $request, string $vault, string $contact, string $relationship): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $contact = $this->contact($vault, $contact);
         $relationship = $this->relationship($contact, $relationship);
 
@@ -184,7 +188,7 @@ class ContactRelationshipController extends Controller
 
     public function destroy(Request $request, string $vault, string $contact, string $relationship): Response
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $contact = $this->contact($vault, $contact);
 
         new DestroyRelationship(
@@ -194,13 +198,6 @@ class ContactRelationshipController extends Controller
         )->execute();
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function contact(Vault $vault, string $address): Contact

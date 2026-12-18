@@ -25,7 +25,7 @@ class KnowledgeSearchController extends Controller
         ]);
 
         $found = KnowledgeSearch::in(
-            vault: $request->user()->account->vaults()->addressedBy($vault)->firstOrFail(),
+            vault: $request->user()->vaults()->addressedBy($vault)->firstOrFail(),
             query: $request->string('query')->toString(),
         );
 

@@ -24,7 +24,9 @@ class ContactEntityController extends Controller
 {
     public function index(Request $request, string $vault, string $contact): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         $perPage = max(1, min(
             (int) $request->query('per_page', (string) config('monica.api_default_items_per_page')),
@@ -73,13 +75,6 @@ class ContactEntityController extends Controller
         }
 
         return in_array(ApiKeyScopeEnum::SensitiveFields->value, $token->abilities ?? [], true);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function contact(Vault $vault, string $address): Contact

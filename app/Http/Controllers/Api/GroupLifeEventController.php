@@ -43,7 +43,9 @@ class GroupLifeEventController extends Controller
 {
     public function index(Request $request, string $vault, string $group): JsonResponse
     {
-        $group = $this->group($this->vault($request, $vault), $group);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $group = $this->group($vault, $group);
 
         $perPage = max(1, min(
             (int) $request->query('per_page', (string) config('monica.api_default_items_per_page')),
@@ -81,7 +83,7 @@ class GroupLifeEventController extends Controller
 
     public function create(Request $request, string $vault, string $group): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $group = $this->group($vault, $group);
 
         $validated = $request->validate([
@@ -157,13 +159,6 @@ class GroupLifeEventController extends Controller
         $resource->withSensitive = $this->reachesSensitiveFields($request->user());
 
         return $resource->response()->setStatusCode(201);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function group(Vault $vault, string $address): Group

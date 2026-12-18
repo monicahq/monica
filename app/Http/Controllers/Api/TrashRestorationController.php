@@ -13,7 +13,6 @@ use App\Actions\RestoreTrashItem;
 use App\Enums\TrashItemKindEnum;
 use App\Exceptions\CannotRestoreFromTheTrash;
 use App\Http\Controllers\Controller;
-use App\Models\Vault;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -22,9 +21,11 @@ class TrashRestorationController extends Controller
 {
     public function update(Request $request, string $vault, string $kind, string $item): JsonResponse
     {
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
         $restoration = new RestoreTrashItem(
             user: $request->user(),
-            vault: $this->vault($request, $vault),
+            vault: $vault,
             kind: TrashItemKindEnum::from($kind),
             uuid: $item,
         );
@@ -50,12 +51,5 @@ class TrashRestorationController extends Controller
                 ],
             ],
         ]);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 }

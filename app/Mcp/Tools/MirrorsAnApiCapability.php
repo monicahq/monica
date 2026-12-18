@@ -210,7 +210,7 @@ trait MirrorsAnApiCapability
 
     protected function vault(Request $request, string $address): Vault
     {
-        $vault = $this->user($request)->account->vaults()->addressedBy($address)->first();
+        $vault = $this->user($request)->vaults()->addressedBy($address)->first();
 
         if ($vault === null) {
             throw $this->doesNotExist(__('That vault does not exist.'));

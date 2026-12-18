@@ -27,7 +27,7 @@ class GroupController extends Controller
 {
     public function index(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $perPage = max(1, min(
             (int) $request->query('per_page', (string) config('monica.api_default_items_per_page')),
@@ -57,12 +57,14 @@ class GroupController extends Controller
 
     public function show(Request $request, string $vault, string $group): JsonResponse
     {
-        return new GroupResource($this->group($this->vault($request, $vault), $group))->response();
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        return new GroupResource($this->group($vault, $group))->response();
     }
 
     public function create(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate($this->rules(isCreating: true));
 
@@ -82,7 +84,7 @@ class GroupController extends Controller
 
     public function update(Request $request, string $vault, string $group): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $group = $this->group($vault, $group);
 
         $validated = $request->validate($this->rules(isCreating: false));
@@ -107,7 +109,7 @@ class GroupController extends Controller
 
     public function destroy(Request $request, string $vault, string $group): Response
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         new DestroyGroup(
             user: $request->user(),
@@ -124,13 +126,6 @@ class GroupController extends Controller
     private function keptPrecision(DatePrecisionEnum $precision): DatePrecisionEnum
     {
         return $precision === DatePrecisionEnum::Unknown ? DatePrecisionEnum::Day : $precision;
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function group(Vault $vault, string $address): Group

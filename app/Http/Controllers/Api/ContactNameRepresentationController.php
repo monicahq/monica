@@ -68,7 +68,7 @@ class ContactNameRepresentationController extends Controller
 
     private function contact(Request $request, string $vault, string $contact): Contact
     {
-        $vault = $request->user()->account->vaults()->addressedBy($vault)->firstOrFail();
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         return Contact::query()->where('vault_id', $vault->id)->addressedBy($contact)->with('nameRepresentations')->firstOrFail();
     }

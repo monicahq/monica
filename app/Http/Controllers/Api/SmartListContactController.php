@@ -27,7 +27,9 @@ class SmartListContactController extends Controller
 
     public function index(Request $request, string $vault, string $smartList): JsonResponse
     {
-        $smartList = $this->smartList($this->vault($request, $vault), $smartList);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $smartList = $this->smartList($vault, $smartList);
         $validated = $request->validate([
             'query' => ['nullable', 'string', 'max:255'],
             'sort' => ['nullable', 'string', Rule::in(ContactSortEnum::values())],

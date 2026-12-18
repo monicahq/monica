@@ -24,7 +24,7 @@ class SmartListViewController extends Controller
 
     public function update(Request $request, string $vault, string $smartList): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $smartList = $this->smartList($vault, $smartList);
         $definition = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
 

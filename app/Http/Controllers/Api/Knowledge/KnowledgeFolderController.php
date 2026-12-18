@@ -27,7 +27,9 @@ class KnowledgeFolderController extends Controller
 {
     public function index(Request $request, string $vault): JsonResponse
     {
-        $folders = $this->vault($request, $vault)
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $folders = $vault
             ->knowledgeFolders()
             ->with(['vault', 'notes:id,uuid,knowledge_folder_id,title', 'lists:id,uuid,knowledge_folder_id,title'])
             ->get();
@@ -43,9 +45,11 @@ class KnowledgeFolderController extends Controller
             'name' => ['required', 'string', 'max:255'],
         ]);
 
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
         $folder = new CreateKnowledgeFolder(
             user: $request->user(),
-            vault: $this->vault($request, $vault),
+            vault: $vault,
             name: $request->string('name')->toString(),
         )->execute();
 
@@ -54,7 +58,9 @@ class KnowledgeFolderController extends Controller
 
     public function update(Request $request, string $vault, string $folder): JsonResponse
     {
-        $record = $this->folder($this->vault($request, $vault), $folder);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->folder($vault, $folder);
 
         $request->validate([
             'name' => ['sometimes', 'nullable', 'string', 'max:255'],
@@ -82,7 +88,7 @@ class KnowledgeFolderController extends Controller
 
     public function destroy(Request $request, string $vault, string $folder): Response
     {
-        $record = $this->vault($request, $vault);
+        $record = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $request->validate([
             'move_to' => ['nullable', 'uuid'],
@@ -101,13 +107,6 @@ class KnowledgeFolderController extends Controller
         }
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function folder(Vault $vault, string $uuid): KnowledgeFolder

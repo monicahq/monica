@@ -27,7 +27,9 @@ class GroupNoteController extends Controller
 {
     public function index(Request $request, string $vault, string $group): JsonResponse
     {
-        $group = $this->group($this->vault($request, $vault), $group);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $group = $this->group($vault, $group);
 
         $perPage = max(1, min(
             (int) $request->query('per_page', (string) config('monica.api_default_items_per_page')),
@@ -56,14 +58,16 @@ class GroupNoteController extends Controller
 
     public function show(Request $request, string $vault, string $group, string $note): JsonResponse
     {
-        $note = $this->note($this->group($this->vault($request, $vault), $group), $note);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $note = $this->note($this->group($vault, $group), $note);
 
         return new GroupNoteResource($note)->response()->setStatusCode(200);
     }
 
     public function create(Request $request, string $vault, string $group): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $group = $this->group($vault, $group);
 
         $validated = $request->validate(['body' => ['required', 'string', 'max:65535']]);
@@ -79,7 +83,7 @@ class GroupNoteController extends Controller
 
     public function update(Request $request, string $vault, string $group, string $note): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $group = $this->group($vault, $group);
         $note = $this->note($group, $note);
 
@@ -96,19 +100,12 @@ class GroupNoteController extends Controller
 
     public function destroy(Request $request, string $vault, string $group, string $note): Response
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $group = $this->group($vault, $group);
 
         new DestroyGroupNote(user: $request->user(), vault: $vault, group: $group, note: $this->note($group, $note))->execute();
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function group(Vault $vault, string $address): Group

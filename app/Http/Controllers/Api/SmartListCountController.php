@@ -21,7 +21,9 @@ class SmartListCountController extends Controller
 
     public function show(Request $request, string $vault, string $smartList): JsonResponse
     {
-        $smartList = $this->smartList($this->vault($request, $vault), $smartList);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $smartList = $this->smartList($vault, $smartList);
         $definition = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
 
         $refusal = $this->onHoldRefusal($definition);

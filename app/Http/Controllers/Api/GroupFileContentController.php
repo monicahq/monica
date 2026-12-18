@@ -19,7 +19,7 @@ class GroupFileContentController extends Controller
 {
     public function show(Request $request, string $vault, string $group, string $file): StreamedResponse
     {
-        $vault = $request->user()->account->vaults()
+        $vault = $request->user()->vaults()
             ->addressedBy($vault)
             ->firstOrFail();
 

@@ -33,7 +33,9 @@ class PossessionLoanController extends Controller
 {
     public function index(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
         $record->load('loans.contact', 'loans.conditionOut', 'loans.conditionBack');
 
         $loans = $record->loans
@@ -48,14 +50,16 @@ class PossessionLoanController extends Controller
 
     public function show(Request $request, string $vault, string $possession, string $loan): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         return new PossessionLoanResource($this->loan($record, $loan))->response();
     }
 
     public function create(Request $request, string $vault, string $possession): JsonResponse
     {
-        $vaultRecord = $this->vault($request, $vault);
+        $vaultRecord = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $record = $this->possession($vaultRecord, $possession);
         $validated = $request->validate([
             'direction' => ['required', Rule::enum(PossessionLoanDirectionEnum::class)],
@@ -95,7 +99,7 @@ class PossessionLoanController extends Controller
 
     public function update(Request $request, string $vault, string $possession, string $loan): JsonResponse
     {
-        $vaultRecord = $this->vault($request, $vault);
+        $vaultRecord = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $record = $this->loan($this->possession($vaultRecord, $possession), $loan);
         $validated = $request->validate([
             'direction' => ['sometimes', Rule::enum(PossessionLoanDirectionEnum::class)],
@@ -139,7 +143,9 @@ class PossessionLoanController extends Controller
 
     public function destroy(Request $request, string $vault, string $possession, string $loan): Response
     {
-        $record = $this->loan($this->possession($this->vault($request, $vault), $possession), $loan);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->loan($this->possession($vault, $possession), $loan);
 
         new DestroyPossessionLoan(
             user: $request->user(),
@@ -163,13 +169,6 @@ class PossessionLoanController extends Controller
             'purpose' => ['nullable', 'string', 'max:5000'],
             'is_in_provenance' => ['sometimes', 'boolean'],
         ];
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

@@ -28,7 +28,9 @@ class PossessionInsuranceRecordController extends Controller
 {
     public function index(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
         $record->load('insuranceRecords');
 
         $insuranceRecords = $record->insuranceRecordsInOrder()
@@ -41,14 +43,18 @@ class PossessionInsuranceRecordController extends Controller
 
     public function show(Request $request, string $vault, string $possession, string $insuranceRecord): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         return new PossessionInsuranceRecordResource($this->insuranceRecord($record, $insuranceRecord))->response();
     }
 
     public function create(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         $validated = $request->validate($this->rules(isCreating: true));
 
@@ -80,7 +86,9 @@ class PossessionInsuranceRecordController extends Controller
      */
     public function update(Request $request, string $vault, string $possession, string $insuranceRecord): JsonResponse
     {
-        $record = $this->insuranceRecord($this->possession($this->vault($request, $vault), $possession), $insuranceRecord);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->insuranceRecord($this->possession($vault, $possession), $insuranceRecord);
         $validated = $request->validate($this->rules(isCreating: false));
         $kept = function (string $field) use ($validated, $record): ?string {
             $value = array_key_exists($field, $validated) ? $validated[$field] : $record->getRawOriginal($field);
@@ -112,9 +120,11 @@ class PossessionInsuranceRecordController extends Controller
 
     public function destroy(Request $request, string $vault, string $possession, string $insuranceRecord): Response
     {
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
         new DestroyPossessionInsuranceRecord(
             user: $request->user(),
-            record: $this->insuranceRecord($this->possession($this->vault($request, $vault), $possession), $insuranceRecord),
+            record: $this->insuranceRecord($this->possession($vault, $possession), $insuranceRecord),
         )->execute();
 
         return response()->noContent(204);
@@ -141,13 +151,6 @@ class PossessionInsuranceRecordController extends Controller
             'contact_phone' => ['nullable', 'string', 'max:50'],
             'note' => ['nullable', 'string', 'max:5000'],
         ];
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

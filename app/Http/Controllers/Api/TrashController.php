@@ -15,7 +15,6 @@ use App\Helpers\TrashItem;
 use App\Helpers\VaultTrash;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\TrashItemResource;
-use App\Models\Vault;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -25,7 +24,7 @@ class TrashController extends Controller
 {
     public function index(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate([
             'kind' => ['nullable', 'string', Rule::enum(TrashItemKindEnum::class)],
@@ -57,18 +56,13 @@ class TrashController extends Controller
 
     public function destroy(Request $request, string $vault): Response
     {
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
         new EmptyVaultTrash(
             user: $request->user(),
-            vault: $this->vault($request, $vault),
+            vault: $vault,
         )->execute();
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 }

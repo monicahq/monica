@@ -26,12 +26,14 @@ class ContactListColumnController extends Controller
 {
     public function show(Request $request, string $vault): JsonResponse
     {
-        return $this->columnsOf($request, $this->vault($request, $vault));
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        return $this->columnsOf($request, $vault);
     }
 
     public function update(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate([
             'columns' => ['sometimes', 'array'],
@@ -76,12 +78,5 @@ class ContactListColumnController extends Controller
             ),
             'meta' => ['is_default' => ! $vault->contactListColumns()->exists()],
         ]);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 }

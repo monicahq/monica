@@ -25,7 +25,7 @@ class KnowledgeListController extends Controller
 {
     public function index(Request $request, string $vault): JsonResponse
     {
-        $record = $this->vault($request, $vault);
+        $record = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $request->validate([
             'folder' => ['nullable', 'uuid'],
@@ -45,7 +45,9 @@ class KnowledgeListController extends Controller
 
     public function show(Request $request, string $vault, string $list): JsonResponse
     {
-        $knowledgeList = $this->list($this->vault($request, $vault), $list);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $knowledgeList = $this->list($vault, $list);
         $knowledgeList->load('columns', 'items.cells');
 
         return new KnowledgeListResource($knowledgeList)->response();
@@ -53,7 +55,7 @@ class KnowledgeListController extends Controller
 
     public function create(Request $request, string $vault): JsonResponse
     {
-        $record = $this->vault($request, $vault);
+        $record = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $request->validate([
             'title' => ['nullable', 'string', 'max:255'],
@@ -80,7 +82,7 @@ class KnowledgeListController extends Controller
      */
     public function update(Request $request, string $vault, string $list): JsonResponse
     {
-        $record = $this->vault($request, $vault);
+        $record = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $knowledgeList = $this->list($record, $list);
 
         $request->validate([
@@ -104,19 +106,14 @@ class KnowledgeListController extends Controller
 
     public function destroy(Request $request, string $vault, string $list): Response
     {
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
         new DestroyKnowledgeList(
             user: $request->user(),
-            list: $this->list($this->vault($request, $vault), $list),
+            list: $this->list($vault, $list),
         )->execute();
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function folder(Vault $vault, string $uuid): KnowledgeFolder

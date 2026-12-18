@@ -20,7 +20,7 @@ class KeepInTouchLaneController extends Controller
 {
     public function show(Request $request, string $vault, string $lane): JsonResponse
     {
-        $vault = $request->user()->account->vaults()
+        $vault = $request->user()->vaults()
             ->addressedBy($vault)
             ->firstOrFail();
 

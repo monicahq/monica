@@ -28,14 +28,18 @@ class PossessionPhotoController extends Controller
 {
     public function index(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         return $this->photos($record);
     }
 
     public function create(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         $validated = $request->validate([
             'photos' => ['required', 'array', 'max:'.Possession::MAX_PHOTOS],
@@ -57,7 +61,9 @@ class PossessionPhotoController extends Controller
 
     public function destroy(Request $request, string $vault, string $possession, string $photo): Response
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         new DetachPossessionPhoto(
             user: $request->user(),
@@ -73,13 +79,6 @@ class PossessionPhotoController extends Controller
         return response()->json([
             'data' => $possession->photos()->get()->values()->map(fn (File $file, int $index): PossessionPhotoResource => new PossessionPhotoResource($file, $possession, isMain: $index === 0)),
         ]);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

@@ -27,7 +27,7 @@ class LifeEventRestorationController extends Controller
 {
     public function update(Request $request, string $vault, string $lifeEvent): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $lifeEvent = $this->lifeEvent($vault, $lifeEvent);
 
         $subject = $lifeEvent->participants
@@ -49,13 +49,6 @@ class LifeEventRestorationController extends Controller
         $resource->withSensitive = $this->reachesSensitiveFields($request->user());
 
         return $resource->response()->setStatusCode(200);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function lifeEvent(Vault $vault, string $address): LifeEvent

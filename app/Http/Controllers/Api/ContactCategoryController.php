@@ -30,7 +30,7 @@ class ContactCategoryController extends Controller
 {
     public function index(Request $request, string $vault): JsonResponse
     {
-        $vault = $request->user()->account->vaults()->addressedBy($vault)->firstOrFail();
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate([
             'filter' => ['nullable', 'string', Rule::in(ContactGroupingEnum::values())],
@@ -56,7 +56,7 @@ class ContactCategoryController extends Controller
 
     public function update(Request $request, string $vault): JsonResponse
     {
-        $vault = $request->user()->account->vaults()
+        $vault = $request->user()->vaults()
             ->addressedBy($vault)
             ->firstOrFail();
 

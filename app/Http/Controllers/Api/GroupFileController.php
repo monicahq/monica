@@ -26,7 +26,9 @@ class GroupFileController extends Controller
 {
     public function index(Request $request, string $vault, string $group): JsonResponse
     {
-        $group = $this->group($this->vault($request, $vault), $group);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $group = $this->group($vault, $group);
 
         $perPage = max(1, min(
             (int) $request->query('per_page', (string) config('monica.api_default_items_per_page')),
@@ -55,14 +57,16 @@ class GroupFileController extends Controller
 
     public function show(Request $request, string $vault, string $group, string $file): JsonResponse
     {
-        $attachment = $this->attachment($this->group($this->vault($request, $vault), $group), $file);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $attachment = $this->attachment($this->group($vault, $group), $file);
 
         return new GroupFileResource($attachment)->response()->setStatusCode(200);
     }
 
     public function create(Request $request, string $vault, string $group): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $group = $this->group($vault, $group);
 
         $validated = $request->validate([
@@ -85,7 +89,7 @@ class GroupFileController extends Controller
 
     public function destroy(Request $request, string $vault, string $group, string $file): Response
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $group = $this->group($vault, $group);
 
         new RemoveGroupFile(
@@ -96,13 +100,6 @@ class GroupFileController extends Controller
         )->execute();
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function group(Vault $vault, string $address): Group

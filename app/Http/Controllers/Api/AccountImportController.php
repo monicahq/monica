@@ -42,7 +42,7 @@ class AccountImportController extends Controller
         ]);
 
         $vault = isset($validated['vault'])
-            ? $request->user()->account->vaults()->addressedBy($validated['vault'])->firstOrFail()
+            ? $request->user()->vaults()->addressedBy($validated['vault'])->firstOrFail()
             : null;
 
         try {
@@ -70,7 +70,7 @@ class AccountImportController extends Controller
         ]);
 
         $vault = isset($validated['vault'])
-            ? $request->user()->account->vaults()->addressedBy($validated['vault'])->firstOrFail()
+            ? $request->user()->vaults()->addressedBy($validated['vault'])->firstOrFail()
             : null;
 
         try {

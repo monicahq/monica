@@ -23,7 +23,7 @@ class FieldCompletionController extends Controller
 {
     public function show(Request $request, string $vault, string $recordKind): JsonResponse
     {
-        $vault = $request->user()->account->vaults()->addressedBy($vault)->firstOrFail();
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $kind = RecordKind::fromApiSegment(vault: $vault, segment: $recordKind);
 
         $validated = $request->validate([

@@ -61,7 +61,7 @@ class EntityController extends Controller
 
     public function index(Request $request, string $vault, string $entityType): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $entityType = $this->entityType($request, $vault, $entityType);
 
         $perPage = max(1, min(
@@ -95,7 +95,7 @@ class EntityController extends Controller
 
     public function create(Request $request, string $vault, string $entityType): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $entityType = $this->entityType($request, $vault, $entityType);
 
         $request->validate([
@@ -154,14 +154,14 @@ class EntityController extends Controller
 
     public function show(Request $request, string $vault, string $entity): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         return $this->respond($request, $this->entity($vault, $entity), 200);
     }
 
     public function update(Request $request, string $vault, string $entity): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $entity = $this->entity($vault, $entity);
 
         $fields = $entity->structureVersion->inputFields()->filter(fn (Field $field): bool => $field->canBeFilledIn());
@@ -224,7 +224,7 @@ class EntityController extends Controller
 
     public function destroy(Request $request, string $vault, string $entity): Response
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         new DestroyEntity(
             user: $request->user(),
@@ -260,13 +260,6 @@ class EntityController extends Controller
         }
 
         return in_array(ApiKeyScopeEnum::SensitiveFields->value, $token->abilities ?? [], true);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function entityType(Request $request, Vault $vault, string $uuid): EntityType

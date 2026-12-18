@@ -23,7 +23,7 @@ class GroupVCardController extends Controller
 {
     public function show(Request $request, string $vault, string $group): StreamedResponse
     {
-        $vault = $request->user()->account->vaults()
+        $vault = $request->user()->vaults()
             ->addressedBy($vault)
             ->firstOrFail();
 

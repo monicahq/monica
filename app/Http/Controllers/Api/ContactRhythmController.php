@@ -29,14 +29,18 @@ class ContactRhythmController extends Controller
 {
     public function show(Request $request, string $vault, string $contact): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         return new ContactRhythmResource($contact)->response()->setStatusCode(200);
     }
 
     public function create(Request $request, string $vault, string $contact): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
         $validated = $this->validated($request);
 
         try {
@@ -57,7 +61,9 @@ class ContactRhythmController extends Controller
 
     public function update(Request $request, string $vault, string $contact): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
         $validated = $this->validated($request);
 
         try {
@@ -78,7 +84,9 @@ class ContactRhythmController extends Controller
 
     public function destroy(Request $request, string $vault, string $contact): Response
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         new DestroyContactRhythm(user: $request->user(), contact: $contact)->execute();
 
@@ -92,13 +100,6 @@ class ContactRhythmController extends Controller
             'frequency' => ['required', Rule::enum(RhythmFrequencyEnum::class)],
             'days' => ['nullable', 'required_if:frequency,days', 'integer', 'min:1', 'max:'.RhythmFrequencyEnum::MAXIMUM_DAYS],
         ]);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function contact(Vault $vault, string $address): Contact

@@ -26,7 +26,9 @@ class GroupReminderOccurrenceAnswerController extends Controller
 {
     public function update(Request $request, string $vault, string $group, string $occurrence): JsonResponse
     {
-        $group = $this->group($this->vault($request, $vault), $group);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $group = $this->group($vault, $group);
         $occurrence = $this->occurrence($group, $occurrence);
 
         $validated = $request->validate([
@@ -44,13 +46,6 @@ class GroupReminderOccurrenceAnswerController extends Controller
         }
 
         return new ReminderOccurrenceResource($occurrence->load(['vault', 'reminder.remindable']))->response()->setStatusCode(200);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function group(Vault $vault, string $address): Group
