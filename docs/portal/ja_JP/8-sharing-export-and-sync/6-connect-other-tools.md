@@ -4,7 +4,7 @@ title: Monica をほかのツールにつなぐ
 description: 電話の同期、API、AI アシスタントのうちから選んで、ほかのソフトウェアがあなたの記録に届くようにします。
 slug: monica-wo-hoka-no-tsuru-ni-tsunagu
 section: kyoyu-ekusupoto-doki
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Monica をほかのツールにつなぐ
@@ -29,6 +29,8 @@ Monica では、ほかのソフトウェアがあなたの記録に届く方法�
 ## AI アシスタント：MCP
 
 Claude や ChatGPT のようなアシスタントに、会話の中で人を探したり、追加したり、テンプレートを整えたりさせるために使います。アシスタントは API キーで、またはあなたに代わって Monica にサインインして接続します。設定から、いつでもアシスタントの接続を解除できます。
+
+monicahq.com では、Claude と ChatGPT のそれぞれに公式の Monica プラグインがあります。[Claude 用プラグイン](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory)または[ChatGPT 用プラグイン](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25)を開いて接続し、Monica のアカウントにサインインしてください。APIキーは不要です。プラグインが接続できるのは monicahq.com だけです。自分のサーバーで運用しているインスタンスでは、MCPガイドのとおり、カスタムコネクタとしてアシスタントに Monica を追加してください。
 
 [MCPガイド](/docs/mcp)に従ってください。
 

@@ -12,6 +12,7 @@ namespace App\ViewModels\Settings\Account\Locations;
 use App\Helpers\LocationTree;
 use App\Models\Location;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 
 class LocationsViewModel
 {
@@ -63,6 +64,8 @@ class LocationsViewModel
      */
     public function tree(): array
     {
+        (new EloquentCollection($this->locationTree()->ordered()->all()))->loadCount('stays');
+
         return $this->rowsInside(parent: null, level: 1);
     }
 

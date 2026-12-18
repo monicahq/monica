@@ -4,7 +4,7 @@ title: Monica mit anderen Werkzeugen verbinden
 description: Wählen Sie zwischen Telefonsynchronisierung, der API und einem KI-Assistenten, damit andere Software Ihre Einträge erreicht.
 slug: monica-mit-anderen-werkzeugen-verbinden
 section: teilen-export-und-synchronisierung
-last_updated: 2026-09-29
+last_updated: 2026-12-18
 ---
 
 # Monica mit anderen Werkzeugen verbinden
@@ -29,6 +29,8 @@ Lesen Sie die [API-Referenz](/docs/api).
 ## Ein KI-Assistent: MCP
 
 Nutzen Sie dies, damit ein Assistent wie Claude oder ChatGPT in einem Gespräch Personen nachschlägt, hinzufügt oder Ihre Vorlagen gestaltet. Der Assistent verbindet sich über einen API-Schlüssel oder indem er sich in Ihrem Namen bei Monica anmeldet. Sie können einen Assistenten jederzeit in Ihren Einstellungen trennen.
+
+Auf monicahq.com haben Claude und ChatGPT jeweils ein offizielles Monica-Plugin: Öffnen Sie [das Plugin für Claude](https://claude.ai/customize/plugins/id/20fe9e77-9efa-4905-a06c-85f6b847be8b%40anthropic-plugin-directory?via=directory) oder [das Plugin für ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b133941a42c8191b2519b88fc0dfd25), verbinden Sie es und melden Sie sich in Ihrem Monica-Konto an. Ein API-Schlüssel ist nicht nötig. Die Plugins erreichen nur monicahq.com. Fügen Sie Monica auf einer Instanz, die jemand auf dem eigenen Server betreibt, dem Assistenten als benutzerdefinierten Connector hinzu, wie die MCP-Anleitung zeigt.
 
 Folgen Sie der [MCP-Anleitung](/docs/mcp).
 

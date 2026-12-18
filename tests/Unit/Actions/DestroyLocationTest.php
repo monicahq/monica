@@ -14,6 +14,7 @@ use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Location;
 use App\Models\Possession;
+use App\Models\PossessionLocationStay;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -93,6 +94,28 @@ class DestroyLocationTest extends TestCase
             $this->fail('A location holding another was deleted.');
         } catch (AuthorizationException) {
             $this->assertModelExists($warehouse);
+        }
+    }
+
+    #[Test]
+    public function it_counts_stays_afresh_rather_than_from_what_was_loaded(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $shelf = Location::factory()->create(['account_id' => $user->account_id]);
+        $shelf->loadCount('stays');
+        $stay = PossessionLocationStay::factory()->create([
+            'account_id' => $user->account_id,
+            'location_id' => $shelf->id,
+        ]);
+
+        try {
+            new DestroyLocation(user: $user, location: $shelf)->execute();
+            $this->fail('A location holding a stay was deleted.');
+        } catch (AuthorizationException) {
+            $this->assertModelExists($shelf);
+            $this->assertModelExists($stay);
         }
     }
 
