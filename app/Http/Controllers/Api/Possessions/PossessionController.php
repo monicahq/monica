@@ -30,7 +30,7 @@ class PossessionController extends Controller
 {
     public function index(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate([
             'type' => ['nullable', 'uuid'],
@@ -93,14 +93,14 @@ class PossessionController extends Controller
 
     public function show(Request $request, string $vault, string $possession): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         return new PossessionResource($this->possession($vault, $possession))->response();
     }
 
     public function create(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $validated = $request->validate([
             ...$this->rules($request),
             'type_id' => ['bail', 'required', 'uuid', Rule::exists('possession_types', 'uuid')->where('account_id', $request->user()->account_id)],
@@ -127,7 +127,7 @@ class PossessionController extends Controller
 
     public function update(Request $request, string $vault, string $possession): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $record = $this->possession($vault, $possession);
         $validated = $request->validate($this->rules($request, isCreating: false));
         $declaredValue = array_key_exists('declared_value', $validated) ? $validated['declared_value'] : $record->declared_value;
@@ -153,7 +153,7 @@ class PossessionController extends Controller
 
     public function destroy(Request $request, string $vault, string $possession): Response
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         new DestroyPossession(
             user: $request->user(),
@@ -184,13 +184,6 @@ class PossessionController extends Controller
             'tags' => ['nullable', 'array'],
             'tags.*' => ['string', 'max:50'],
         ];
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

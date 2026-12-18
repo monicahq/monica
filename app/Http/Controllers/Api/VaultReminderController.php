@@ -24,7 +24,7 @@ class VaultReminderController extends Controller
 {
     public function index(Request $request, string $vault): JsonResponse
     {
-        $vault = $request->user()->account->vaults()
+        $vault = $request->user()->vaults()
             ->addressedBy($vault)
             ->firstOrFail();
 

@@ -22,7 +22,9 @@ class ContactReminderOccurrenceController extends Controller
 {
     public function index(Request $request, string $vault, string $contact): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         $validated = $request->validate([
             'category' => ['nullable', 'string', Rule::in(ReminderDates::categories())],
@@ -49,13 +51,6 @@ class ContactReminderOccurrenceController extends Controller
                 'total' => $paginated->total(),
             ],
         ]);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function contact(Vault $vault, string $address): Contact

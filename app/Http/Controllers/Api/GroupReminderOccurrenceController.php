@@ -22,7 +22,9 @@ class GroupReminderOccurrenceController extends Controller
 {
     public function index(Request $request, string $vault, string $group): JsonResponse
     {
-        $group = $this->group($this->vault($request, $vault), $group);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $group = $this->group($vault, $group);
 
         $validated = $request->validate([
             'category' => ['nullable', 'string', Rule::in(ReminderDates::categories())],
@@ -49,13 +51,6 @@ class GroupReminderOccurrenceController extends Controller
                 'total' => $paginated->total(),
             ],
         ]);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function group(Vault $vault, string $address): Group

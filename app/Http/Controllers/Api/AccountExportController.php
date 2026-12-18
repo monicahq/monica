@@ -71,7 +71,7 @@ class AccountExportController extends Controller
         $vaultIds = null;
 
         foreach ($validated['vaults'] ?? [] as $address) {
-            $vaultIds[] = $request->user()->account->vaults()->addressedBy($address)->firstOrFail()->id;
+            $vaultIds[] = $request->user()->vaults()->addressedBy($address)->firstOrFail()->id;
         }
 
         try {

@@ -29,7 +29,9 @@ class PossessionProvenanceEventController extends Controller
 {
     public function index(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
         $record->load('provenanceEvents.transaction');
 
         $events = $record->provenanceEvents
@@ -42,14 +44,18 @@ class PossessionProvenanceEventController extends Controller
 
     public function show(Request $request, string $vault, string $possession, string $event): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         return new PossessionProvenanceEventResource($this->event($record, $event))->response();
     }
 
     public function create(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
         $validated = $request->validate($this->rules($record, typeRequired: true));
 
         $event = new CreatePossessionProvenanceEvent(
@@ -74,7 +80,9 @@ class PossessionProvenanceEventController extends Controller
 
     public function update(Request $request, string $vault, string $possession, string $event): JsonResponse
     {
-        $possessionRecord = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $possessionRecord = $this->possession($vault, $possession);
         $record = $this->event($possessionRecord, $event);
         $validated = $request->validate($this->rules($possessionRecord, typeRequired: false));
         $kept = function (string $field) use ($validated, $record): ?string {
@@ -112,7 +120,9 @@ class PossessionProvenanceEventController extends Controller
 
     public function destroy(Request $request, string $vault, string $possession, string $event): Response
     {
-        $record = $this->event($this->possession($this->vault($request, $vault), $possession), $event);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->event($this->possession($vault, $possession), $event);
 
         new DestroyPossessionProvenanceEvent(
             user: $request->user(),
@@ -139,13 +149,6 @@ class PossessionProvenanceEventController extends Controller
             'transaction_id' => ['nullable', 'string', Rule::exists('possession_transactions', 'uuid')->where('possession_id', $possession->id)],
             'is_verified' => ['sometimes', 'boolean'],
         ];
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

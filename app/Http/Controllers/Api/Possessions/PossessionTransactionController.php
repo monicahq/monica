@@ -28,7 +28,9 @@ class PossessionTransactionController extends Controller
 {
     public function index(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
         $record->load('transactions.documents');
 
         $transactions = $record->transactionsOldestFirst()
@@ -41,14 +43,18 @@ class PossessionTransactionController extends Controller
 
     public function show(Request $request, string $vault, string $possession, string $transaction): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         return new PossessionTransactionResource($this->transaction($record, $transaction))->response();
     }
 
     public function create(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         $validated = $request->validate($this->rules(typeRequired: true));
 
@@ -78,7 +84,9 @@ class PossessionTransactionController extends Controller
      */
     public function update(Request $request, string $vault, string $possession, string $transaction): JsonResponse
     {
-        $record = $this->transaction($this->possession($this->vault($request, $vault), $possession), $transaction);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->transaction($this->possession($vault, $possession), $transaction);
         $validated = $request->validate($this->rules(typeRequired: false));
         $kept = function (string $field) use ($validated, $record): ?string {
             $value = array_key_exists($field, $validated) ? $validated[$field] : $record->getRawOriginal($field);
@@ -108,9 +116,11 @@ class PossessionTransactionController extends Controller
 
     public function destroy(Request $request, string $vault, string $possession, string $transaction): Response
     {
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
         new DestroyPossessionTransaction(
             user: $request->user(),
-            transaction: $this->transaction($this->possession($this->vault($request, $vault), $possession), $transaction),
+            transaction: $this->transaction($this->possession($vault, $possession), $transaction),
         )->execute();
 
         return response()->noContent(204);
@@ -133,13 +143,6 @@ class PossessionTransactionController extends Controller
             'source_url' => ['nullable', 'url', 'max:2048'],
             'note' => ['nullable', 'string', 'max:5000'],
         ];
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

@@ -21,7 +21,7 @@ class ContactFavouriteController extends Controller
 {
     public function update(Request $request, string $vault, string $contact): JsonResponse
     {
-        $vault = $request->user()->account->vaults()->addressedBy($vault)->firstOrFail();
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $contact = Contact::query()->where('vault_id', $vault->id)->addressedBy($contact)->firstOrFail();
 
         $request->validate(['favourite' => ['required', 'boolean']]);

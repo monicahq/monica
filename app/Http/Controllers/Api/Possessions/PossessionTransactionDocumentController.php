@@ -26,7 +26,9 @@ class PossessionTransactionDocumentController extends Controller
 {
     public function create(Request $request, string $vault, string $possession, string $transaction): JsonResponse
     {
-        $record = $this->transaction($this->possession($this->vault($request, $vault), $possession), $transaction);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->transaction($this->possession($vault, $possession), $transaction);
 
         $validated = $request->validate([
             'file' => ['required', 'file', 'max:'.(int) config('monica.max_file_size_in_kilobytes')],
@@ -47,7 +49,9 @@ class PossessionTransactionDocumentController extends Controller
 
     public function destroy(Request $request, string $vault, string $possession, string $transaction, string $file): Response
     {
-        $record = $this->transaction($this->possession($this->vault($request, $vault), $possession), $transaction);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->transaction($this->possession($vault, $possession), $transaction);
 
         new DetachPossessionTransactionDocument(
             user: $request->user(),
@@ -56,13 +60,6 @@ class PossessionTransactionDocumentController extends Controller
         )->execute();
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

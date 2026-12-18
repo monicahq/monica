@@ -22,7 +22,7 @@ class ContactReminderActivationController extends Controller
 {
     public function update(Request $request, string $vault, string $contact, string $reminder): JsonResponse
     {
-        $vault = $request->user()->account->vaults()->addressedBy($vault)->firstOrFail();
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $contact = Contact::query()->where('vault_id', $vault->id)->addressedBy($contact)->firstOrFail();
         $reminder = $contact->reminders()->where('uuid', $reminder)->firstOrFail();
 

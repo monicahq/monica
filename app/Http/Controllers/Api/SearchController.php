@@ -17,7 +17,6 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\LifeEvent;
 use App\Models\User;
-use App\Models\Vault;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Laravel\Sanctum\PersonalAccessToken;
@@ -26,7 +25,7 @@ class SearchController extends Controller
 {
     public function index(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate([
             'query' => ['required', 'string', 'min:2', 'max:255'],
@@ -83,13 +82,6 @@ class SearchController extends Controller
                 'scope' => $validated['scope'] ?? 'vault',
             ],
         ]);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function reachesSensitiveFields(User $user): bool

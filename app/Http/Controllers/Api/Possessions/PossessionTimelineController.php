@@ -23,7 +23,7 @@ class PossessionTimelineController extends Controller
 {
     public function index(Request $request, string $vault, string $possession): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $record = $this->possession($vault, $possession);
 
         $validated = $request->validate([
@@ -64,13 +64,6 @@ class PossessionTimelineController extends Controller
         };
 
         return route($name, ['vault' => $vault->uuid, 'possession' => $possession->uuid, $parameter => $entry->record->uuid]);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

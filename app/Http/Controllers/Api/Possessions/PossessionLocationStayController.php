@@ -28,7 +28,9 @@ class PossessionLocationStayController extends Controller
 {
     public function index(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
         $record->load('locationStays.location');
 
         $stays = $record->locationStays
@@ -41,14 +43,18 @@ class PossessionLocationStayController extends Controller
 
     public function show(Request $request, string $vault, string $possession, string $stay): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         return new PossessionLocationStayResource($this->stay($record, $stay))->response();
     }
 
     public function create(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
         $validated = $request->validate([
             'location_id' => ['required', 'uuid', Rule::exists('locations', 'uuid')->where('account_id', $request->user()->account_id)],
             'moved_on' => ['required', 'date_format:Y-m-d'],
@@ -70,7 +76,9 @@ class PossessionLocationStayController extends Controller
 
     public function update(Request $request, string $vault, string $possession, string $stay): JsonResponse
     {
-        $record = $this->stay($this->possession($this->vault($request, $vault), $possession), $stay);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->stay($this->possession($vault, $possession), $stay);
         $validated = $request->validate([
             'location_id' => ['sometimes', 'uuid', Rule::exists('locations', 'uuid')->where('account_id', $request->user()->account_id)],
             'arrived_on' => ['nullable', 'date_format:Y-m-d'],
@@ -102,7 +110,9 @@ class PossessionLocationStayController extends Controller
 
     public function destroy(Request $request, string $vault, string $possession, string $stay): Response
     {
-        $record = $this->stay($this->possession($this->vault($request, $vault), $possession), $stay);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->stay($this->possession($vault, $possession), $stay);
 
         new DestroyPossessionLocationStay(
             user: $request->user(),
@@ -110,13 +120,6 @@ class PossessionLocationStayController extends Controller
         )->execute();
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

@@ -20,7 +20,7 @@ class PossessionPositionController extends Controller
 {
     public function update(Request $request, string $vault, string $possession): JsonResponse
     {
-        $vault = $request->user()->account->vaults()->addressedBy($vault)->firstOrFail();
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $record = Possession::query()->where('vault_id', $vault->id)->where('uuid', $possession)->firstOrFail();
         $validated = $request->validate([
             'position' => ['required', 'integer', 'min:1'],

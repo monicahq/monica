@@ -93,7 +93,7 @@ class KnowledgeListColumnController extends Controller
 
     private function list(Request $request, string $vault, string $uuid): KnowledgeList
     {
-        $record = $request->user()->account->vaults()
+        $record = $request->user()->vaults()
             ->addressedBy($vault)
             ->firstOrFail();
 

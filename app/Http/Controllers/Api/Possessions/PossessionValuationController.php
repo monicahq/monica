@@ -28,7 +28,9 @@ class PossessionValuationController extends Controller
 {
     public function index(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
         $record->load('valuations.documents');
 
         $valuations = $record->valuations
@@ -41,14 +43,18 @@ class PossessionValuationController extends Controller
 
     public function show(Request $request, string $vault, string $possession, string $valuation): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         return new PossessionValuationResource($this->valuation($record, $valuation))->response();
     }
 
     public function create(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         $validated = $request->validate([
             'type' => ['required', Rule::enum(PossessionValuationTypeEnum::class)],
@@ -83,7 +89,9 @@ class PossessionValuationController extends Controller
 
     public function destroy(Request $request, string $vault, string $possession, string $valuation): Response
     {
-        $record = $this->valuation($this->possession($this->vault($request, $vault), $possession), $valuation);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->valuation($this->possession($vault, $possession), $valuation);
 
         new DestroyPossessionValuation(
             user: $request->user(),
@@ -91,13 +99,6 @@ class PossessionValuationController extends Controller
         )->execute();
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

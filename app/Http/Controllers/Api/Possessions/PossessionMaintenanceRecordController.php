@@ -29,7 +29,9 @@ class PossessionMaintenanceRecordController extends Controller
 {
     public function index(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
         $record->load('maintenanceRecords.conditionBefore', 'maintenanceRecords.conditionAfter');
 
         $maintenanceRecords = $record->maintenanceRecords
@@ -42,14 +44,18 @@ class PossessionMaintenanceRecordController extends Controller
 
     public function show(Request $request, string $vault, string $possession, string $maintenanceRecord): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         return new PossessionMaintenanceRecordResource($this->maintenanceRecord($record, $maintenanceRecord))->response();
     }
 
     public function create(Request $request, string $vault, string $possession): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         $validated = $request->validate($this->rules(isCreating: true));
 
@@ -77,7 +83,9 @@ class PossessionMaintenanceRecordController extends Controller
      */
     public function update(Request $request, string $vault, string $possession, string $maintenanceRecord): JsonResponse
     {
-        $record = $this->maintenanceRecord($this->possession($this->vault($request, $vault), $possession), $maintenanceRecord);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->maintenanceRecord($this->possession($vault, $possession), $maintenanceRecord);
         $validated = $request->validate($this->rules(isCreating: false));
         $kept = function (string $field) use ($validated, $record): ?string {
             $value = array_key_exists($field, $validated) ? $validated[$field] : $record->getRawOriginal($field);
@@ -105,9 +113,11 @@ class PossessionMaintenanceRecordController extends Controller
 
     public function destroy(Request $request, string $vault, string $possession, string $maintenanceRecord): Response
     {
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
         new DestroyPossessionMaintenanceRecord(
             user: $request->user(),
-            record: $this->maintenanceRecord($this->possession($this->vault($request, $vault), $possession), $maintenanceRecord),
+            record: $this->maintenanceRecord($this->possession($vault, $possession), $maintenanceRecord),
         )->execute();
 
         return response()->noContent(204);
@@ -140,13 +150,6 @@ class PossessionMaintenanceRecordController extends Controller
 
         return $request->user()->account->possessionConditions()
             ->where('uuid', $uuid)
-            ->firstOrFail();
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
             ->firstOrFail();
     }
 

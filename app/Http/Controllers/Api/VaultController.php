@@ -43,7 +43,7 @@ class VaultController extends Controller
             'sort' => ['nullable', 'string', Rule::in(['recent'])],
         ]);
 
-        $vaults = $request->user()->account->vaults()
+        $vaults = $request->user()->vaults()
             ->withCardValues($request->user())
             ->when(
                 ($validated['sort'] ?? null) === 'recent',
@@ -179,7 +179,7 @@ class VaultController extends Controller
 
     private function find(Request $request, string $address): Vault
     {
-        return $request->user()->account->vaults()
+        return $request->user()->vaults()
             ->addressedBy($address)
             ->withCardValues($request->user())
             ->firstOrFail();

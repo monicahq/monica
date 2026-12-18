@@ -28,7 +28,7 @@ class SmartListController extends Controller
 
     public function index(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $reaches = $this->reachesSensitiveFields($request->user());
 
         return response()->json([
@@ -46,7 +46,9 @@ class SmartListController extends Controller
 
     public function show(Request $request, string $vault, string $smartList): JsonResponse
     {
-        $smartList = $this->smartList($this->vault($request, $vault), $smartList);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $smartList = $this->smartList($vault, $smartList);
         $definition = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
 
         if ($refusal = $this->sensitiveRefusal($definition)) {
@@ -58,7 +60,7 @@ class SmartListController extends Controller
 
     public function create(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $validated = $request->validate($this->rules(isCreating: true));
         $reaches = $this->reachesSensitiveFields($request->user());
         $templateIds = $validated['template_ids'] ?? null;
@@ -86,7 +88,7 @@ class SmartListController extends Controller
 
     public function update(Request $request, string $vault, string $smartList): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $smartList = $this->smartList($vault, $smartList);
         $existing = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
 
@@ -120,7 +122,9 @@ class SmartListController extends Controller
 
     public function destroy(Request $request, string $vault, string $smartList): Response|JsonResponse
     {
-        $smartList = $this->smartList($this->vault($request, $vault), $smartList);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $smartList = $this->smartList($vault, $smartList);
         $definition = $smartList->definitionFor($request->user(), $this->reachesSensitiveFields($request->user()));
 
         if ($refusal = $this->sensitiveRefusal($definition)) {

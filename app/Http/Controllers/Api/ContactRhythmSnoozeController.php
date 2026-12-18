@@ -25,7 +25,9 @@ class ContactRhythmSnoozeController extends Controller
 {
     public function update(Request $request, string $vault, string $contact): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         $validated = $request->validate([
             'until' => ['required', 'date_format:Y-m-d'],
@@ -44,7 +46,9 @@ class ContactRhythmSnoozeController extends Controller
 
     public function destroy(Request $request, string $vault, string $contact): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         try {
             new CancelContactRhythmSnooze(user: $request->user(), contact: $contact)->execute();
@@ -53,13 +57,6 @@ class ContactRhythmSnoozeController extends Controller
         }
 
         return new ContactRhythmResource($contact->load('rhythm'))->response()->setStatusCode(200);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function contact(Vault $vault, string $address): Contact

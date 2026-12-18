@@ -189,6 +189,19 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     }
 
     /**
+     * Get the vaults of the account the user belongs to.
+     *
+     * Reached through the user's `account_id` rather than through the account, so finding a vault
+     * costs one query and never loads the account.
+     *
+     * @return HasMany<Vault, $this>
+     */
+    public function vaults(): HasMany
+    {
+        return $this->hasMany(Vault::class, 'account_id', 'account_id');
+    }
+
+    /**
      * Get the magic links issued for the user.
      *
      * @return HasMany<MagicLink, $this>

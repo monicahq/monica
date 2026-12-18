@@ -53,7 +53,7 @@ class LifeEventController extends Controller
 {
     public function index(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate([
             'contact' => ['nullable', 'string'],
@@ -106,14 +106,16 @@ class LifeEventController extends Controller
 
     public function show(Request $request, string $vault, string $lifeEvent): JsonResponse
     {
-        $lifeEvent = $this->lifeEvent($this->vault($request, $vault), $lifeEvent);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $lifeEvent = $this->lifeEvent($vault, $lifeEvent);
 
         return $this->answer($request, $lifeEvent, 200);
     }
 
     public function create(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate($this->rules(isCreating: true));
 
@@ -157,7 +159,7 @@ class LifeEventController extends Controller
 
     public function update(Request $request, string $vault, string $lifeEvent): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $lifeEvent = $this->lifeEvent($vault, $lifeEvent);
 
         $validated = $request->validate($this->rules(isCreating: false));
@@ -232,7 +234,7 @@ class LifeEventController extends Controller
 
     public function destroy(Request $request, string $vault, string $lifeEvent): Response
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $lifeEvent = $this->lifeEvent($vault, $lifeEvent);
 
         new DestroyLifeEvent(
@@ -251,13 +253,6 @@ class LifeEventController extends Controller
         $resource->withSensitive = $this->reachesSensitiveFields($request->user());
 
         return $resource->response()->setStatusCode($status);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function lifeEvent(Vault $vault, string $address): LifeEvent

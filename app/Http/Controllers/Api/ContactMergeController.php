@@ -33,7 +33,7 @@ class ContactMergeController extends Controller
 {
     public function show(Request $request, string $vault, string $contact, string $other): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         try {
             $preview = new PreviewContactMerge(
@@ -52,7 +52,7 @@ class ContactMergeController extends Controller
 
     public function create(Request $request, string $vault, string $contact, string $other): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate([
             'fingerprint' => ['nullable', 'string'],
@@ -81,7 +81,7 @@ class ContactMergeController extends Controller
 
     public function destroy(Request $request, string $vault, string $merge): Response
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         try {
             new UndoContactMerge(
@@ -96,13 +96,6 @@ class ContactMergeController extends Controller
         }
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function contact(Vault $vault, string $address): Contact

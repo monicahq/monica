@@ -22,7 +22,9 @@ class PossessionMainPhotoController extends Controller
 {
     public function update(Request $request, string $vault, string $possession, string $photo): JsonResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
 
         new SetMainPossessionPhoto(
             user: $request->user(),
@@ -33,13 +35,6 @@ class PossessionMainPhotoController extends Controller
         return response()->json([
             'data' => $record->photos()->get()->values()->map(fn (File $file, int $index): PossessionPhotoResource => new PossessionPhotoResource($file, $record, isMain: $index === 0)),
         ]);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

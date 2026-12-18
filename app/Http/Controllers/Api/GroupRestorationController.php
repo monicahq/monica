@@ -21,7 +21,7 @@ class GroupRestorationController extends Controller
 {
     public function update(Request $request, string $vault, string $group): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $group = $this->group($vault, $group);
 
         new RestoreGroup(
@@ -31,13 +31,6 @@ class GroupRestorationController extends Controller
         )->execute();
 
         return new GroupResource($this->group($vault, $group->uuid))->response();
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function group(Vault $vault, string $address): Group

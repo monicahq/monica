@@ -26,7 +26,9 @@ class ReminderOccurrenceAnswerController extends Controller
 {
     public function update(Request $request, string $vault, string $contact, string $occurrence): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
         $occurrence = $this->occurrence($contact, $occurrence);
 
         $validated = $request->validate([
@@ -44,13 +46,6 @@ class ReminderOccurrenceAnswerController extends Controller
         }
 
         return new ReminderOccurrenceResource($occurrence->load(['vault', 'reminder.remindable']))->response()->setStatusCode(200);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function contact(Vault $vault, string $address): Contact

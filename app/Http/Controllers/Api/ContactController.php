@@ -45,7 +45,7 @@ class ContactController extends Controller
 {
     public function index(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate([
             'filter' => ['nullable', 'string', Rule::in(ContactGroupingEnum::values())],
@@ -122,7 +122,7 @@ class ContactController extends Controller
 
     public function show(Request $request, string $vault, string $contact): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $contact = $this->contact($vault, $contact);
 
         RecordContactVisit::dispatch(contact: $contact)->onQueue('low');
@@ -132,7 +132,7 @@ class ContactController extends Controller
 
     public function create(Request $request, string $vault): JsonResponse
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $validated = $request->validate([
             'prefix' => ['nullable', 'string', 'max:50'],
@@ -181,7 +181,7 @@ class ContactController extends Controller
 
     public function destroy(Request $request, string $vault, string $contact): Response
     {
-        $vault = $this->vault($request, $vault);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         try {
             new DestroyContact(
@@ -193,13 +193,6 @@ class ContactController extends Controller
         }
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function contact(Vault $vault, string $address): Contact

@@ -23,7 +23,7 @@ class TemplateChangeController extends Controller
 {
     public function create(Request $request, string $vault, string $recordKind): JsonResponse
     {
-        $vault = $request->user()->account->vaults()->addressedBy($vault)->firstOrFail();
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $kind = RecordKind::fromApiSegment(vault: $vault, segment: $recordKind);
 
         $validated = $request->validate([
@@ -49,7 +49,7 @@ class TemplateChangeController extends Controller
 
     public function show(Request $request, string $vault, string $templateChange): JsonResponse
     {
-        $vault = $request->user()->account->vaults()->addressedBy($vault)->firstOrFail();
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $templateChange = TemplateChange::query()
             ->where('account_id', $request->user()->account_id)

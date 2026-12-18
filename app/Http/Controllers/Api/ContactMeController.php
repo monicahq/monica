@@ -19,7 +19,7 @@ class ContactMeController extends Controller
 {
     public function show(Request $request, string $vault): JsonResponse
     {
-        $vault = $request->user()->account->vaults()->addressedBy($vault)->firstOrFail();
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $contact = Contact::query()
             ->where('vault_id', $vault->id)

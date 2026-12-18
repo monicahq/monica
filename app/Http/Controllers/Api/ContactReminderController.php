@@ -29,7 +29,9 @@ class ContactReminderController extends Controller
 {
     public function index(Request $request, string $vault, string $contact): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         $perPage = max(1, min(
             (int) $request->query('per_page', (string) config('monica.api_default_items_per_page')),
@@ -53,7 +55,9 @@ class ContactReminderController extends Controller
 
     public function create(Request $request, string $vault, string $contact): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -84,14 +88,18 @@ class ContactReminderController extends Controller
 
     public function show(Request $request, string $vault, string $contact, string $reminder): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         return new ReminderResource($this->reminder($contact, $reminder))->response()->setStatusCode(200);
     }
 
     public function update(Request $request, string $vault, string $contact, string $reminder): JsonResponse
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
         $reminder = $this->reminder($contact, $reminder);
 
         $validated = $request->validate([
@@ -123,18 +131,13 @@ class ContactReminderController extends Controller
 
     public function destroy(Request $request, string $vault, string $contact, string $reminder): Response
     {
-        $contact = $this->contact($this->vault($request, $vault), $contact);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $contact = $this->contact($vault, $contact);
 
         new DestroyReminder(user: $request->user(), reminder: $this->reminder($contact, $reminder))->execute();
 
         return response()->noContent(204);
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function contact(Vault $vault, string $address): Contact

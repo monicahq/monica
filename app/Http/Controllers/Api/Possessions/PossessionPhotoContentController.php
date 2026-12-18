@@ -19,7 +19,9 @@ class PossessionPhotoContentController extends Controller
 {
     public function show(Request $request, string $vault, string $possession, string $photo): StreamedResponse
     {
-        $record = $this->possession($this->vault($request, $vault), $possession);
+        $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
+
+        $record = $this->possession($vault, $possession);
         $file = $record->photos()->where('files.uuid', $photo)->firstOrFail();
         $disk = $file->disk();
         $path = $file->path;
@@ -31,13 +33,6 @@ class PossessionPhotoContentController extends Controller
             'Cache-Control' => 'private, max-age=31536000, immutable',
             'X-Content-Type-Options' => 'nosniff',
         ], disposition: $file->contentDisposition());
-    }
-
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
     }
 
     private function possession(Vault $vault, string $uuid): Possession

@@ -41,13 +41,6 @@ trait AddressesASmartList
             ?? response()->json(['message' => __('This list is on hold until its conditions are corrected.'), 'issues' => $definition->issues()], 409);
     }
 
-    private function vault(Request $request, string $address): Vault
-    {
-        return $request->user()->account->vaults()
-            ->addressedBy($address)
-            ->firstOrFail();
-    }
-
     private function smartList(Vault $vault, string $uuid): SmartList
     {
         return SmartList::query()
