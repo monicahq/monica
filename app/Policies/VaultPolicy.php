@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Helpers\AccountUsage;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Auth\Access\Response;
@@ -23,7 +24,7 @@ class VaultPolicy
             return Response::allow();
         }
 
-        if ($user->account->vaults()->count() < $limit) {
+        if (AccountUsage::for($user->account)->vaultCount() < $limit) {
             return Response::allow();
         }
 

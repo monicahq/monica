@@ -1018,6 +1018,9 @@ class ContactControllerTest extends TestCase
 
     private function queriesEditing(User $user, Vault $vault, Contact $contact): int
     {
+        // Each request starts with an account that has not loaded its country list.
+        $user = $user->fresh();
+
         $counted = 0;
         DB::listen(function () use (&$counted): void {
             $counted++;

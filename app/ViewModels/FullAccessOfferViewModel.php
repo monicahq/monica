@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\ViewModels;
 
+use App\Helpers\AccountUsage;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -47,10 +48,11 @@ class FullAccessOfferViewModel
     public function meters(): array
     {
         $account = $this->user->account;
+        $usage = AccountUsage::for($account);
 
         return [
-            $this->meter(__('People'), $account->contactCount(), (int) $account->contactLimit()),
-            $this->meter(__('Vaults'), $account->vaults()->count(), (int) $account->vaultLimit()),
+            $this->meter(__('People'), $usage->contactCount(), (int) $account->contactLimit()),
+            $this->meter(__('Vaults'), $usage->vaultCount(), (int) $account->vaultLimit()),
         ];
     }
 

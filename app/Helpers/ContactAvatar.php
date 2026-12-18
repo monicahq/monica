@@ -14,6 +14,7 @@ use App\Models\Contact;
 use App\Models\FieldValue;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Auth;
 
 class ContactAvatar
 {
@@ -52,6 +53,13 @@ class ContactAvatar
 
     private static function usesGravatar(Vault $vault): bool
     {
+        // Each account has one user. A public link can belong to someone else.
+        $user = Auth::hasUser() ? Auth::user() : null;
+
+        if ($user !== null && $user->account_id === $vault->account_id) {
+            return $user->uses_gravatar;
+        }
+
         return $vault->account->user?->uses_gravatar === true;
     }
 

@@ -52,11 +52,13 @@ class ContactAvatarTest extends TestCase
         $oscarsVault = Vault::factory()->create(['account_id' => $oscar->account_id]);
         $kevin = Contact::factory()->create(['vault_id' => $oscarsVault->id]);
 
+        $this->actingAs($pam);
         $this->assertSame(
             route('contacts.gravatar.show', ['vault' => $pamsVault, 'contact' => $jim]),
             ContactAvatar::webUrl($jim, $pamsVault),
         );
 
+        $this->assertFalse($pamsVault->relationLoaded('account'));
         $this->assertNull(ContactAvatar::webUrl($kevin, $oscarsVault));
     }
 }

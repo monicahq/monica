@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Helpers\AccountUsage;
 use App\Models\Contact;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
@@ -23,7 +24,7 @@ class ContactPolicy
             return Response::allow();
         }
 
-        if ($user->account->contactCount() < $limit) {
+        if (AccountUsage::for($user->account)->contactCount() < $limit) {
             return Response::allow();
         }
 
