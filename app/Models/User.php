@@ -496,8 +496,6 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
     }
 
     /**
-     * Send the email verification notification.
-     *
      * @return void
      */
     #[Override]
