@@ -111,6 +111,6 @@ class CreatePossessionValuation
             action: UserActionEnum::PossessionValuationCreation,
             parameters: ['name' => $this->possession->name],
             loggable: $this->valuation,
-        )->onQueue('low');
+        );
     }
 }

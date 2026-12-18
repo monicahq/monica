@@ -60,6 +60,6 @@ class DestroyPossessionField
             action: UserActionEnum::PossessionFieldDeletion,
             parameters: ['name' => $this->name, 'type' => $this->typeName],
             loggable: $this->field,
-        )->onQueue('low');
+        );
     }
 }

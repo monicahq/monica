@@ -30,20 +30,6 @@ class NotificationDigest extends Notification implements CarriesOnAccountChannel
         public readonly NotificationChannel $channel,
     ) {}
 
-    /**
-     * The channel this one goes out on, named the way Laravel names it. A
-     * channel the product cannot hand off, the in application one above all,
-     * returns nothing: its row in the database is the delivery.
-     *
-     * @return array<int, string>
-     */
-    public function via(User $notifiable): array
-    {
-        $driver = $this->channel->channel->laravelChannel();
-
-        return $driver === null ? [] : [$driver];
-    }
-
     public function toMail(User $notifiable): MailMessage
     {
         $message = new MailMessage()
@@ -62,11 +48,11 @@ class NotificationDigest extends Notification implements CarriesOnAccountChannel
     protected function plainText(): string
     {
         $lines = array_map(
-            fn (array $line): string => $line['title'].'. '.$line['body'],
+            fn (array $line): string => "{$line['title']}. {$line['body']}",
             $this->lines,
         );
 
-        return implode(' ', [$this->heading.'.', ...$lines]);
+        return implode(' ', ["{$this->heading}.", ...$lines]);
     }
 
     #[Override]

@@ -123,6 +123,6 @@ class UpdatePossessionLoan
             action: $this->isReturnedNow ? UserActionEnum::PossessionLoanReturn : UserActionEnum::PossessionLoanUpdate,
             parameters: ['name' => $this->loan->possession->name],
             loggable: $this->loan,
-        )->onQueue('low');
+        );
     }
 }

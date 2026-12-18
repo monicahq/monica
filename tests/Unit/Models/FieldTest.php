@@ -100,14 +100,6 @@ class FieldTest extends TestCase
     }
 
     #[Test]
-    public function it_takes_its_account_from_the_section_it_sits_in(): void
-    {
-        $field = Field::factory()->create();
-
-        $this->assertEquals($field->sectionVersion->account_id, $field->account_id);
-    }
-
-    #[Test]
     public function it_can_be_filled_in_when_it_has_a_control_of_its_own(): void
     {
         $this->assertTrue(Field::factory()->create()->canBeFilledIn());

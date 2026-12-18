@@ -82,6 +82,6 @@ class CreateLocation
             action: UserActionEnum::LocationCreation,
             parameters: ['name' => $this->location->name],
             loggable: $this->location,
-        )->onQueue('low');
+        );
     }
 }

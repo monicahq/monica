@@ -103,7 +103,7 @@ class ContactNameRepresentation extends Model
         static::deleting(function (ContactNameRepresentation $representation): void {
             $contact = $representation->contact;
 
-            if ($contact->display_name_representation_id === $representation->id) {
+            if ($representation->isDisplayed()) {
                 $contact->display_name_representation_id = null;
                 $contact->save();
             }
@@ -226,7 +226,7 @@ class ContactNameRepresentation extends Model
         $contact = $this->contact;
         $contact->unsetRelation('nameRepresentations');
 
-        if ($contact->display_name_representation_id === $this->id) {
+        if ($this->isDisplayed()) {
             $contact->copyDisplayName($this);
             $contact->save();
 

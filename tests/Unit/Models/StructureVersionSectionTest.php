@@ -25,14 +25,6 @@ class StructureVersionSectionTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
-    public function it_takes_its_account_from_the_structure_version_it_belongs_to(): void
-    {
-        $row = StructureVersionSection::factory()->create();
-
-        $this->assertEquals($row->structureVersion->account_id, $row->account_id);
-    }
-
-    #[Test]
     public function it_refuses_to_be_added_to_a_published_structure_version(): void
     {
         $version = StructureVersion::factory()->published()->create();

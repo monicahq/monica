@@ -71,6 +71,6 @@ class DestroyLocation
             action: UserActionEnum::LocationDeletion,
             parameters: ['name' => $this->name],
             loggable: $this->location,
-        )->onQueue('low');
+        );
     }
 }

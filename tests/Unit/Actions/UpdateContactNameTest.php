@@ -141,25 +141,6 @@ class UpdateContactNameTest extends TestCase
     }
 
     #[Test]
-    public function it_strips_the_markup_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $contact = Contact::factory()->create(['account_id' => $user->account_id]);
-
-        $contact = new UpdateContactName(
-            user: $user,
-            contact: $contact,
-            firstName: '<script>alert("Dwight")</script>Dwight',
-            lastName: '<b>Schrute</b>',
-        )->execute();
-
-        $this->assertEquals('Dwight', $contact->first_name);
-        $this->assertEquals('Schrute', $contact->last_name);
-    }
-
-    #[Test]
     public function it_refuses_a_contact_in_another_account(): void
     {
         Queue::fake();

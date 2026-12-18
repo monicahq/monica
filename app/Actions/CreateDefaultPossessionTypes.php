@@ -123,6 +123,6 @@ class CreateDefaultPossessionTypes
             account: $this->user->account,
             user: $this->user,
             action: UserActionEnum::PossessionTypesSeeded,
-        )->onQueue('low');
+        );
     }
 }

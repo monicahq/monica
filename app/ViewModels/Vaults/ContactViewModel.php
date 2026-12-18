@@ -271,11 +271,6 @@ class ContactViewModel
         return trans_choice('{1}Shared by one link|Shared by :count links', $live);
     }
 
-    public function hasValuesSetAside(): bool
-    {
-        return once(fn (): bool => $this->contact->fieldValues()->where('is_detached', true)->exists());
-    }
-
     public function templateUrl(): string
     {
         return route('settings.templateBuilder.index', $this->contact->structureVersion->structure->owner);

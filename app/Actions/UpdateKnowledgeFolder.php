@@ -73,6 +73,6 @@ class UpdateKnowledgeFolder
             action: UserActionEnum::KnowledgeFolderUpdate,
             parameters: ['name' => $this->folder->name],
             loggable: $this->folder,
-        )->onQueue('low');
+        );
     }
 }

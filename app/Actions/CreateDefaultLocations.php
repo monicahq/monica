@@ -73,6 +73,6 @@ class CreateDefaultLocations
             account: $this->user->account,
             user: $this->user,
             action: UserActionEnum::LocationsSeeded,
-        )->onQueue('low');
+        );
     }
 }

@@ -936,7 +936,7 @@ trait MirrorsAnApiCapability
      * Whether the presented key may use the administrators' support tools: support is switched on
      * and the key administers the instance.
      */
-    protected function administers(Request $request): bool
+    protected function administersSupport(Request $request): bool
     {
         return SupportAvailability::isEnabled() && $this->administersInstance($request);
     }

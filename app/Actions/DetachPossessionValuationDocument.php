@@ -61,6 +61,6 @@ class DetachPossessionValuationDocument
             action: UserActionEnum::PossessionValuationDocumentRemoval,
             parameters: ['file' => $this->file->original_name, 'name' => $this->valuation->possession->name],
             loggable: $this->valuation,
-        )->onQueue('low');
+        );
     }
 }

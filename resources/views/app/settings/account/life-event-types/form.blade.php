@@ -246,7 +246,7 @@
           </x-slot:trigger>
         </x-delete-section>
       @else
-        {{-- The control stays and says why it refuses, which .claude/rules/policies.md asks for. --}}
+        {{-- The control stays and says why it refuses. --}}
         <x-delete-section :title="__('Delete this type')">
           <p id="life-event-type-delete-reason">{{ $viewModel->deleteRefusal() }}</p>
 

@@ -66,6 +66,6 @@ class DetachPossessionTag
             action: UserActionEnum::PossessionUpdate,
             parameters: ['name' => $this->possession->name],
             loggable: $this->possession,
-        )->onQueue('low');
+        );
     }
 }

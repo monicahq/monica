@@ -105,6 +105,6 @@ class CreatePossessionInsuranceRecord
             action: UserActionEnum::PossessionInsuranceRecordCreation,
             parameters: ['name' => $this->possession->name],
             loggable: $this->record,
-        )->onQueue('low');
+        );
     }
 }

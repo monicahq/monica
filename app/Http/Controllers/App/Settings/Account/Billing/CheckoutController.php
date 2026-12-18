@@ -26,14 +26,14 @@ class CheckoutController extends Controller
 
         try {
             $checkout = new StartCheckout(
-                account: $request->user()->account,
+                account: $account,
                 priceId: $price,
                 currency: $currency,
             )->execute();
-        } catch (AccountAlreadyOwnsTheProduct $e) {
+        } catch (AccountAlreadyOwnsTheProduct) {
             return back()->withErrors(['offer' => __('That plan is not one this account can take up.')]);
         } catch (ProviderUnreachable $e) {
-            Log::error('CheckoutController: Provider unreachable: '.$e->getMessage(), [
+            Log::error("CheckoutController: Provider unreachable: {$e->getMessage()}", [
                 'accountId' => $account->id,
                 'stripeId' => $account->stripe_id,
                 'priceId' => $price,

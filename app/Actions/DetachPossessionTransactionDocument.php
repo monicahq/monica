@@ -61,6 +61,6 @@ class DetachPossessionTransactionDocument
             action: UserActionEnum::PossessionTransactionDocumentRemoval,
             parameters: ['file' => $this->file->original_name, 'name' => $this->transaction->possession->name],
             loggable: $this->transaction,
-        )->onQueue('low');
+        );
     }
 }

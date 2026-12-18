@@ -16,16 +16,19 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
+use App\Models\SmartList;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
 class McpSensitiveFieldsTest extends TestCase
 {
+    use BuildsVersionedTemplates;
     use RefreshDatabase;
 
     #[Test]
@@ -94,6 +97,31 @@ class McpSensitiveFieldsTest extends TestCase
             [['id' => $therapy->id, 'label' => 'In therapy']],
             json_decode($shown->json('result.content.0.text'), true)['data'][0]['attributes']['categories'],
         );
+    }
+
+    #[Test]
+    public function it_keeps_a_smart_list_reading_a_sensitive_field_and_says_so_to_a_key_without_the_ability(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $sectionVersion = $this->sectionVersionOf($this->sectionFor($user, 'Medical'), [['key' => 'diagnosis', 'type' => FieldTypeEnum::Text, 'is_sensitive' => true]]);
+        $this->versionOf($this->templateFor($user, 'Friend'), [$sectionVersion]);
+        $smartList = SmartList::factory()->create([
+            'vault_id' => $vault->id,
+            'definition' => ['match' => 'all', 'conditions' => [$this->fieldCondition($sectionVersion->fields->first(), 'contains', 'flu')]],
+        ]);
+
+        $answer = $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->postJson('/mcp', [
+                'jsonrpc' => '2.0',
+                'id' => 9,
+                'method' => 'tools/call',
+                'params' => ['name' => 'delete-smart-list', 'arguments' => ['vault' => $vault->uuid, 'smart_list' => $smartList->uuid]],
+            ])
+            ->assertOk();
+
+        $this->assertTrue($answer->json('result.isError'));
+        $this->assertModelExists($smartList);
     }
 
     /** @return array{User, Vault, LifeEvent} */

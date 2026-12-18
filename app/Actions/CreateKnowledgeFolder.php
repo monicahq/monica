@@ -77,6 +77,6 @@ class CreateKnowledgeFolder
             action: UserActionEnum::KnowledgeFolderCreation,
             parameters: ['name' => $this->folder->name],
             loggable: $this->folder,
-        )->onQueue('low');
+        );
     }
 }

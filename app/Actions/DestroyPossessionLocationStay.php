@@ -61,6 +61,6 @@ class DestroyPossessionLocationStay
             action: UserActionEnum::PossessionLocationStayDeletion,
             parameters: ['name' => $this->stay->possession->name],
             loggable: $this->stay,
-        )->onQueue('low');
+        );
     }
 }

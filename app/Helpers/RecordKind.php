@@ -110,11 +110,6 @@ class RecordKind
             ->where('entities.entity_type_id', $this->entityType->id);
     }
 
-    public function recordTable(): string
-    {
-        return $this->isPeople() ? 'contacts' : 'entities';
-    }
-
     /** @return Collection<int, Template> */
     public function templates(): Collection
     {

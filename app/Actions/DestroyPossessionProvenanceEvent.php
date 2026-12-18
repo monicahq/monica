@@ -48,6 +48,6 @@ class DestroyPossessionProvenanceEvent
             action: UserActionEnum::PossessionProvenanceEventDeletion,
             parameters: ['name' => $this->event->possession->name],
             loggable: $this->event,
-        )->onQueue('low');
+        );
     }
 }

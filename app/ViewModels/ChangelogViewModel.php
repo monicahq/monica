@@ -38,11 +38,6 @@ class ChangelogViewModel
         return $this->user !== null;
     }
 
-    public function currentPeriod(): int
-    {
-        return $this->period;
-    }
-
     /** @return list<array{days: int, label: string, url: string, current: bool}> */
     public function periods(): array
     {

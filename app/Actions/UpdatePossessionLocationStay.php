@@ -94,6 +94,6 @@ class UpdatePossessionLocationStay
             action: UserActionEnum::PossessionLocationStayUpdate,
             parameters: ['name' => $this->stay->possession->name],
             loggable: $this->stay,
-        )->onQueue('low');
+        );
     }
 }

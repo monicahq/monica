@@ -63,6 +63,6 @@ class DestroyPossessionCondition
             action: UserActionEnum::PossessionConditionDeletion,
             parameters: ['name' => $this->possessionCondition->name],
             loggable: $this->possessionCondition,
-        )->onQueue('low');
+        );
     }
 }

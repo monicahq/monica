@@ -93,6 +93,6 @@ class UpdatePossessionTransaction
             action: UserActionEnum::PossessionTransactionUpdate,
             parameters: ['name' => $this->transaction->possession->name],
             loggable: $this->transaction,
-        )->onQueue('low');
+        );
     }
 }

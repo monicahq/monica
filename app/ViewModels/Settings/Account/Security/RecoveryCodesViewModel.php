@@ -29,9 +29,4 @@ class RecoveryCodesViewModel
     {
         return $this->codes;
     }
-
-    public function hasCodes(): bool
-    {
-        return $this->codes !== [];
-    }
 }

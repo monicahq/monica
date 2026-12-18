@@ -79,6 +79,6 @@ class CreateKnowledgeListColumn
             action: UserActionEnum::KnowledgeListColumnCreation,
             parameters: ['label' => $this->column->name, 'name' => $this->list->title],
             loggable: $this->column,
-        )->onQueue('low');
+        );
     }
 }

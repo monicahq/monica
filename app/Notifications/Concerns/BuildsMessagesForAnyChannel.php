@@ -32,6 +32,16 @@ use NotificationChannels\Telegram\TelegramMessage;
  */
 trait BuildsMessagesForAnyChannel
 {
+    /**
+     * @return array<int, string>
+     */
+    public function via(User $notifiable): array
+    {
+        $driver = $this->notificationChannel()->channel->laravelChannel();
+
+        return $driver === null ? [] : [$driver];
+    }
+
     public function toTelegram(User $notifiable): TelegramMessage
     {
         return TelegramMessage::create()

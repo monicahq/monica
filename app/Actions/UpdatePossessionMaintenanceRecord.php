@@ -98,6 +98,6 @@ class UpdatePossessionMaintenanceRecord
             action: UserActionEnum::PossessionMaintenanceRecordUpdate,
             parameters: ['name' => $this->record->possession->name],
             loggable: $this->record,
-        )->onQueue('low');
+        );
     }
 }

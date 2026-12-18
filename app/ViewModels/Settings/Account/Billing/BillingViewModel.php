@@ -175,11 +175,6 @@ class BillingViewModel
         return __('The payment was refunded on :date, so the account is back on the free plan. Nothing was deleted.', ['date' => $date]);
     }
 
-    public function billingEmail(): ?string
-    {
-        return $this->account()->billing_email;
-    }
-
     public function paymentCount(): int
     {
         return once(fn (): int => $this->account()->payments()->count());

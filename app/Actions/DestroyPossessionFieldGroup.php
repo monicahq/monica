@@ -75,6 +75,6 @@ class DestroyPossessionFieldGroup
             action: UserActionEnum::PossessionFieldGroupDeletion,
             parameters: ['name' => $this->name, 'type' => $this->typeName],
             loggable: $this->group,
-        )->onQueue('low');
+        );
     }
 }

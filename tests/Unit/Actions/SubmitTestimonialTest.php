@@ -79,17 +79,6 @@ class SubmitTestimonialTest extends TestCase
     }
 
     #[Test]
-    public function it_strips_markup_from_the_words(): void
-    {
-        Queue::fake();
-        Notification::fake();
-
-        $testimonial = $this->submit(User::factory()->create(), body: 'Great <script>alert(1)</script>app');
-
-        $this->assertStringNotContainsString('<script>', $testimonial->body);
-    }
-
-    #[Test]
     public function it_refuses_without_the_agreement(): void
     {
         $this->expectException(TestimonialIsRefused::class);

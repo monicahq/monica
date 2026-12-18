@@ -127,6 +127,6 @@ class UpdateLocation
             action: UserActionEnum::LocationUpdate,
             parameters: ['name' => $this->location->name],
             loggable: $this->location,
-        )->onQueue('low');
+        );
     }
 }

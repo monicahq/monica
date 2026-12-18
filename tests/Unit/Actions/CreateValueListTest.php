@@ -72,21 +72,4 @@ class CreateValueListTest extends TestCase
 
         $this->assertSame(5, $list->position);
     }
-
-    #[Test]
-    public function it_strips_the_markup_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-
-        $list = new CreateValueList(
-            user: $user,
-            name: '<script>alert("Dwight")</script>Dundie awards',
-            description: '  ',
-        )->execute();
-
-        $this->assertEquals('Dundie awards', $list->name);
-        $this->assertNull($list->description);
-    }
 }

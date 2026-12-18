@@ -87,6 +87,6 @@ class UpdateKnowledgeNote
             action: UserActionEnum::KnowledgeNoteUpdate,
             parameters: ['name' => $this->note->title],
             loggable: $this->note,
-        )->onQueue('low');
+        );
     }
 }

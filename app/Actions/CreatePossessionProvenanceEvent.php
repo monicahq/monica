@@ -94,6 +94,6 @@ class CreatePossessionProvenanceEvent
             action: UserActionEnum::PossessionProvenanceEventCreation,
             parameters: ['name' => $this->possession->name],
             loggable: $this->event,
-        )->onQueue('low');
+        );
     }
 }

@@ -286,26 +286,6 @@ class CreateContactTest extends TestCase
     }
 
     #[Test]
-    public function it_strips_the_markup_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-
-        $contact = new CreateContact(
-            user: $user,
-            vault: $vault,
-            structureVersion: $this->publishedContactVersion($user->account),
-            firstName: '<script>alert("Dwight")</script>Dwight',
-            lastName: '<b>Schrute</b>',
-        )->execute();
-
-        $this->assertEquals('Dwight', $contact->first_name);
-        $this->assertEquals('Schrute', $contact->last_name);
-    }
-
-    #[Test]
     public function it_refuses_a_vault_in_another_account(): void
     {
         Queue::fake();

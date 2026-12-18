@@ -46,7 +46,11 @@ class ConfirmTestimonialRemoval extends Tool
 
         $testimonial = $this->testimonial($validated['testimonial']);
 
-        $this->answerThroughApi($request, $testimonial->uuid);
+        $answer = $this->answerThroughApi($request, $testimonial->uuid);
+
+        if ($answer->isError()) {
+            return $answer;
+        }
 
         return Response::text(__('The testimonial was deleted.'));
     }

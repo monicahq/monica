@@ -20,15 +20,10 @@ class PasskeyAvailability
 
     public static function reason(): ?string
     {
-        if (! self::isSecureContext()) {
+        if (! request()->secure()) {
             return self::NOT_SECURE;
         }
 
         return null;
-    }
-
-    private static function isSecureContext(): bool
-    {
-        return request()->secure();
     }
 }

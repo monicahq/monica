@@ -96,6 +96,6 @@ class UpdatePossessionCondition
             action: UserActionEnum::PossessionConditionUpdate,
             parameters: ['name' => $this->possessionCondition->name],
             loggable: $this->possessionCondition,
-        )->onQueue('low');
+        );
     }
 }

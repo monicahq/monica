@@ -345,15 +345,15 @@ Route::middleware(['portal.timing', 'searchable'])->group(function (): void {
 });
 
 // Redirect .well-known urls (https://en.wikipedia.org/wiki/List_of_/.well-known/_services_offered_by_webservers)
-Route::get('/.well-known/security.txt', fn () => redirect('/security.txt', 301));
-Route::get('/.well-known/passkey-endpoints', fn () => response()->json([
+Route::get('.well-known/security.txt', fn () => redirect('/security.txt', 301));
+Route::get('.well-known/passkey-endpoints', fn () => response()->json([
     'enroll' => route('settings.security.index').'#passkeys',
     'manage' => route('settings.security.index').'#passkeys',
 ]));
-Route::get('/.well-known/webauthn', fn () => response()->json([
+Route::get('.well-known/webauthn', fn () => response()->json([
     'origins' => config('passkeys.allowed_origins'),
 ]));
-Route::get('/.well-known/openai-apps-challenge', function () {
+Route::get('.well-known/openai-apps-challenge', function () {
     $token = config('services.openai.apps_challenge_token');
 
     abort_if(blank($token), 404);
@@ -361,8 +361,8 @@ Route::get('/.well-known/openai-apps-challenge', function () {
     return response($token, 200, ['Content-Type' => 'text/plain']);
 });
 Route::middleware(['flag:carddav'])->group(function (): void {
-    Route::match(['GET', 'HEAD', 'PROPFIND', 'OPTIONS'], '/.well-known/carddav', fn () => redirect('/dav', 301));
-    Route::match(['GET', 'HEAD', 'PROPFIND', 'OPTIONS'], '/.well-known/caldav', fn () => redirect('/dav', 301));
+    Route::match(['GET', 'HEAD', 'PROPFIND', 'OPTIONS'], '.well-known/carddav', fn () => redirect('/dav', 301));
+    Route::match(['GET', 'HEAD', 'PROPFIND', 'OPTIONS'], '.well-known/caldav', fn () => redirect('/dav', 301));
 });
 
 /*

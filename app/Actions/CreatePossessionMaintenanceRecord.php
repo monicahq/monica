@@ -107,6 +107,6 @@ class CreatePossessionMaintenanceRecord
             action: UserActionEnum::PossessionMaintenanceRecordCreation,
             parameters: ['name' => $this->possession->name],
             loggable: $this->record,
-        )->onQueue('low');
+        );
     }
 }

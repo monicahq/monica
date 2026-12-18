@@ -24,7 +24,6 @@ use App\Models\Testimonial;
 use App\Models\User;
 use App\Notifications\TestimonialRemovalRequested;
 use Exception;
-use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
@@ -250,7 +249,7 @@ class DestroyAccount
         try {
             if ($this->user?->hasPhoto() === true) {
                 foreach (User::photoPixelSizes() as $pixels) {
-                    $this->disk()->delete($this->user->photoVariantPath($pixels));
+                    Storage::disk()->delete($this->user->photoVariantPath($pixels));
                 }
             }
         } catch (Throwable $exception) {
@@ -264,10 +263,5 @@ class DestroyAccount
                 report(new RuntimeException("The files of the deleted account {$this->account->id} could not be removed from the disk {$directory['disk']}.", 0, $exception));
             }
         }
-    }
-
-    private function disk(): Filesystem
-    {
-        return Storage::disk((string) config('filesystems.default'));
     }
 }

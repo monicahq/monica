@@ -95,6 +95,6 @@ class ImportPossessionType
             action: UserActionEnum::PossessionTypeImport,
             parameters: ['name' => $this->possessionType->name],
             loggable: $this->possessionType,
-        )->onQueue('low');
+        );
     }
 }

@@ -82,6 +82,6 @@ class DestroyKnowledgeListColumn
             action: UserActionEnum::KnowledgeListColumnDeletion,
             parameters: ['label' => $this->column->name, 'name' => $this->column->list->title],
             loggable: $this->column,
-        )->onQueue('low');
+        );
     }
 }

@@ -87,6 +87,6 @@ class UpdateKnowledgeList
             action: UserActionEnum::KnowledgeListUpdate,
             parameters: ['name' => $this->list->title],
             loggable: $this->list,
-        )->onQueue('low');
+        );
     }
 }

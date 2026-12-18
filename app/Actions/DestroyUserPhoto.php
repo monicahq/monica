@@ -12,7 +12,6 @@ namespace App\Actions;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\User;
-use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Storage;
 
 /**
@@ -37,17 +36,12 @@ class DestroyUserPhoto
         $this->user->save();
 
         foreach (User::photoPixelSizes() as $pixels) {
-            $this->disk()->delete($path.'_'.$pixels.'.webp');
+            Storage::disk()->delete("{$path}_{$pixels}.webp");
         }
 
         $this->log();
 
         return $this->user;
-    }
-
-    private function disk(): Filesystem
-    {
-        return Storage::disk((string) config('filesystems.default'));
     }
 
     private function log(): void

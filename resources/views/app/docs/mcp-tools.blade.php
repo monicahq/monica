@@ -61,7 +61,7 @@
                   @if ($tool['params'] === [])
                     No parameters
                   @else
-                    {{ count($tool['params']) === 1 ? '1 parameter' : count($tool['params']).' parameters' }}
+                    {{ count($tool['params']) }} {{ Str::plural('parameter', count($tool['params'])) }}
                   @endif
                 </span>
                 <span class="flex text-muted transition-transform duration-(--duration-fast) ease-out motion-reduce:transition-none" :class="isOpen({{ Js::from($tool['name']) }}) && 'rotate-180'">

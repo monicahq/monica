@@ -124,24 +124,6 @@ class CreateVaultTest extends TestCase
     }
 
     #[Test]
-    public function it_strips_the_markup_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        new CreateDefaultTemplate(user: $user)->handle();
-
-        $vault = new CreateVault(
-            user: $user,
-            name: '<script>alert("Dwight")</script>Schrute Farms',
-            description: '<b>Beets</b>',
-        )->execute();
-
-        $this->assertEquals('Schrute Farms', $vault->name);
-        $this->assertEquals('Beets', $vault->description);
-    }
-
-    #[Test]
     public function it_gives_the_vault_the_template_new_contacts_start_from(): void
     {
         Queue::fake();

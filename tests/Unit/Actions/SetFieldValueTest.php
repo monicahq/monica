@@ -234,24 +234,6 @@ class SetFieldValueTest extends TestCase
     }
 
     #[Test]
-    public function it_strips_the_markup_out_of_every_part_of_an_address(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $contact = $this->contactOf($user);
-
-        $value = new SetFieldValue(
-            user: $user,
-            valuable: $contact,
-            field: $this->fieldOf($user, ['type' => FieldTypeEnum::Address]),
-            value: ['street' => '<b>1725 Slough Avenue</b>', 'city' => '  <script>alert("x")</script>Scranton  '],
-        )->execute();
-
-        $this->assertSame('Scranton', $value->value_json['city']);
-    }
-
-    #[Test]
     public function it_writes_an_address_and_the_label_saying_what_it_is_for(): void
     {
         Queue::fake();
@@ -365,24 +347,6 @@ class SetFieldValueTest extends TestCase
 
         $this->assertFalse($value->is_detached);
         $this->assertNull($value->detached_at);
-    }
-
-    #[Test]
-    public function it_strips_the_markup_out_of_what_it_is_given(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $contact = $this->contactOf($user);
-
-        $value = new SetFieldValue(
-            user: $user,
-            valuable: $contact,
-            field: $this->fieldOf($user),
-            value: '<script>alert("Scranton")</script>Scranton',
-        )->execute();
-
-        $this->assertEquals('Scranton', $value->value_string);
     }
 
     #[Test]

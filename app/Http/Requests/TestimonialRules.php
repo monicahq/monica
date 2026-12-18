@@ -12,7 +12,7 @@ namespace App\Http\Requests;
 use App\Models\Testimonial;
 use Illuminate\Validation\Rules\File;
 
-final class TestimonialRules
+class TestimonialRules
 {
     /** @return array<string, list<string|File>> */
     public static function submission(): array

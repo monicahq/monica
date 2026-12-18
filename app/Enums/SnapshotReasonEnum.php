@@ -17,9 +17,4 @@ enum SnapshotReasonEnum: string
     case Import = 'import';
     case Restore = 'restore';
     case Api = 'api';
-
-    public function isAutomatic(): bool
-    {
-        return in_array($this, [self::TemplateChange, self::Merge, self::Import, self::Restore], true);
-    }
 }
