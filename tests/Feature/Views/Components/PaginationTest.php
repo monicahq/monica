@@ -15,7 +15,7 @@ use Tests\TestCase;
 
 class PaginationTest extends TestCase
 {
-    private const CALL = '<x-pagination :paginator="$paginator" :size="$size" :default="20" />';
+    private const string CALL = '<x-pagination :paginator="$paginator" :size="$size" :default="20" />';
 
     /** @return LengthAwarePaginator<int, int> */
     private function paginator(int $total, int $perPage, int $currentPage): LengthAwarePaginator

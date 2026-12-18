@@ -14,7 +14,7 @@ use Tests\TestCase;
 
 class DeleteActionTest extends TestCase
 {
-    private const CALL = '<x-delete-action title="Delete the list?" confirm="Delete the list" action="/lists/1" label="Delete"><p>Every value goes with it.</p></x-delete-action>';
+    private const string CALL = '<x-delete-action title="Delete the list?" confirm="Delete the list" action="/lists/1" label="Delete"><p>Every value goes with it.</p></x-delete-action>';
 
     #[Test]
     public function it_always_warns_that_the_action_is_final(): void
