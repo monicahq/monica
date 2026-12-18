@@ -565,7 +565,7 @@ class VCardMerger
         }
 
         return $query
-            ->with('field')
+            ->with(['field', 'valueListItem'])
             ->orderBy('field_id')
             ->orderByRaw('field_value_row_id is null desc')
             ->orderBy('field_value_row_id');

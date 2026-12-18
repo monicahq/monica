@@ -442,7 +442,7 @@ class SetFieldValues
             monthIsUnknown: (bool) ($this->monthIsUnknown[$field->id] ?? false),
             writesToTheJournal: false,
             validateNumberRange: true,
-            heldValues: $this->heldValues,
+            heldValues: $this->valuesHeldIn($row),
             calendarDate: $calendarDate,
         )->execute();
 
@@ -525,7 +525,7 @@ class SetFieldValues
                 ? null
                 : Entity::query()->where('vault_id', $this->record->vault_id)->where('uuid', $uuid)->first(),
             writesToTheJournal: false,
-            heldValues: $this->heldValues,
+            heldValues: $this->valuesHeldIn($row),
         )->execute();
 
         $this->changed = $this->changed || $value->wasRecentlyCreated || $value->wasChanged();
@@ -556,7 +556,7 @@ class SetFieldValues
             row: $row,
             file: $file,
             writesToTheJournal: false,
-            heldValues: $this->heldValues,
+            heldValues: $this->valuesHeldIn($row),
         )->execute();
 
         $this->changed = true;
@@ -568,6 +568,7 @@ class SetFieldValues
         $given = $this->given($field);
         $submitted = is_array($given) ? $given : [];
         $existing = $this->repetitionsOf($field);
+        $held = $existing->count();
         $children = $this->childrenOf($field);
         $kept = [];
         $ordered = [];
@@ -590,12 +591,17 @@ class SetFieldValues
                 continue;
             }
 
-            $row ??= new CreateFieldValueRow(
-                user: $this->user,
-                valuable: $this->record,
-                field: $field,
-                writesToTheJournal: false,
-            )->execute();
+            if ($row === null) {
+                $row = new CreateFieldValueRow(
+                    user: $this->user,
+                    valuable: $this->record,
+                    field: $field,
+                    writesToTheJournal: false,
+                    heldRepetitions: $held,
+                )->execute();
+
+                $held++;
+            }
 
             $kept[] = $row->id;
             $ordered[] = $row;
@@ -675,10 +681,23 @@ class SetFieldValues
         return $children->every(fn (Field $child): bool => $this->isBlank($values[$child->id] ?? null));
     }
 
+    /** @return Collection<int, FieldValue>|null */
+    private function valuesHeldIn(?FieldValueRow $row): ?Collection
+    {
+        if (! $row instanceof FieldValueRow) {
+            return $this->heldValues;
+        }
+
+        // A repetition added by this save holds nothing yet, and each of its fields is written once.
+        return $row->wasRecentlyCreated ? new Collection : null;
+    }
+
     private function clear(Field $field, ?FieldValueRow $row): void
     {
-        $existing = $row === null
-            ? $this->heldValues->get($field->id)
+        $held = $this->valuesHeldIn($row);
+
+        $existing = $held instanceof Collection
+            ? $held->get($field->id)
             : FieldValue::query()
                 ->where('valuable_type', $this->record->getMorphClass())
                 ->where('valuable_id', $this->record->id)

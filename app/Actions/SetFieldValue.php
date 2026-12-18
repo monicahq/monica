@@ -397,7 +397,7 @@ class SetFieldValue
 
     private function readTheExistingValue(): void
     {
-        if ($this->heldValues instanceof Collection && ! $this->row instanceof FieldValueRow) {
+        if ($this->heldValues instanceof Collection) {
             $this->existing = $this->heldValues->get($this->field->id);
 
             return;

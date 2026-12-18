@@ -209,7 +209,7 @@ class StructureWriter
         $type = FieldTypeEnum::from($payload['type']);
         $reference = $payload['value_list_reference'];
 
-        return Field::query()->create([
+        $field = Field::query()->make([
             'account_id' => $this->user->account_id,
             'section_version_id' => $version->id,
             'type' => $type,
@@ -234,5 +234,10 @@ class StructureWriter
             'relation_target' => $payload['relation_target'] === null ? null : RelationTargetEnum::from($payload['relation_target']),
             'relation_entity_type_id' => $this->entityType($payload['relation_entity_type'])?->id,
         ]);
+
+        $field->setRelation('sectionVersion', $version);
+        $field->save();
+
+        return $field;
     }
 }
