@@ -40,7 +40,7 @@ class CreateSectionVersionDraftTest extends TestCase
 
         $this->assertInstanceOf(SectionVersion::class, $draft);
         $this->assertEquals(2, $draft->version_number);
-        $this->assertEquals(VersionStatusEnum::Draft, $draft->status);
+        $this->assertSame(VersionStatusEnum::Draft, $draft->status);
         $this->assertEquals($published->id, $draft->previous_version_id);
         $this->assertEquals(0, $draft->usage_count);
 

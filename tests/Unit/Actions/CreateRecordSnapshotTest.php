@@ -277,7 +277,7 @@ class CreateRecordSnapshotTest extends TestCase
             reason: SnapshotReasonEnum::Import,
         )->execute();
 
-        $this->assertEquals(SnapshotReasonEnum::Import, $snapshot->reason);
+        $this->assertSame(SnapshotReasonEnum::Import, $snapshot->reason);
     }
 
     #[Test]

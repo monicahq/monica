@@ -13,9 +13,11 @@ use App\Enums\DateFormatEnum;
 use App\Enums\VaultColourEnum;
 use App\Helpers\AvailableLocales;
 use App\Helpers\FieldValueFormatter;
+use App\Helpers\FlagState;
 use App\Helpers\LocationTree;
 use App\Helpers\PossessionTimeline;
 use App\Helpers\PossessionValueFormatter;
+use App\Models\File;
 use App\Models\Location;
 use App\Models\Possession;
 use App\Models\PossessionField;
@@ -32,7 +34,7 @@ use Illuminate\Support\Collection;
 
 /**
  * The page of one possession: its type, where it is kept, its tags, and its Overview, which gives its
- * description, the values of its type's fields, its declared value and the facts about it. The
+ * photos, its description, the values of its type's fields, its declared value and the facts about it. The
  * header and the list of sections are shared with the Transactions and Insurance sections; the other
  * sections are listed but come in a later version.
  */
@@ -53,6 +55,7 @@ class PossessionViewModel
             'insuranceRecords',
             'maintenanceRecords',
             'valuations',
+            'photos',
         ]);
     }
 
@@ -390,6 +393,119 @@ class PossessionViewModel
     public function featuredUrl(): string
     {
         return route('possessions.featured.update', [$this->possession->vault, $this->possession]);
+    }
+
+    /**
+     * The photos, the main one first, each with the copy that names it for a screen reader. A
+     * possession holding photos always has exactly one main photo, so the first is the main one.
+     *
+     * @return list<array{id: string, url: string, previewUrl: string, width: int, height: int, description: string, choiceLabel: string, position: string, counter: string, isMain: bool, makeMainUrl: string, removeUrl: string}>
+     */
+    public function photos(): array
+    {
+        $total = $this->possession->photos->count();
+
+        return $this->possession->photos->values()->map(function (File $file, int $index) use ($total): array {
+            $description = __(':name, photo :position of :total', [
+                'name' => $this->possession->name,
+                'position' => $index + 1,
+                'total' => $total,
+            ]);
+
+            return [
+                'id' => $file->uuid,
+                'url' => route('files.show', [$this->possession->vault, $file]),
+                'previewUrl' => route('files.variants.show', [$this->possession->vault, $file, Possession::PHOTO_PREVIEW_PIXELS]),
+                'width' => (int) $file->width,
+                'height' => (int) $file->height,
+                'description' => $description,
+                'choiceLabel' => $index === 0 ? __(':photo, the main photo', ['photo' => $description]) : $description,
+                'position' => __(':position of :total', ['position' => $index + 1, 'total' => $total]),
+                'counter' => __(':position / :total', ['position' => $index + 1, 'total' => $total]),
+                'isMain' => $index === 0,
+                'makeMainUrl' => route('possessions.photos.main.update', [$this->possession->vault, $this->possession, $file]),
+                'removeUrl' => route('possessions.photos.destroy', [$this->possession->vault, $this->possession, $file]),
+            ];
+        })->all();
+    }
+
+    public function photoCount(): string
+    {
+        $count = $this->possession->photos->count();
+
+        if ($count === 0) {
+            return __('None yet');
+        }
+
+        return trans_choice('[0,*]:count of :total', $count, ['total' => Possession::MAX_PHOTOS]);
+    }
+
+    public function photoRoom(): int
+    {
+        return max(0, Possession::MAX_PHOTOS - $this->possession->photos->count());
+    }
+
+    public function mainPhotoUrl(): ?string
+    {
+        $main = $this->possession->photos->first();
+
+        if (! $main instanceof File) {
+            return null;
+        }
+
+        return route('files.variants.show', [$this->possession->vault, $main, Possession::PHOTO_PREVIEW_PIXELS]);
+    }
+
+    /**
+     * The copy the upload script shows while photos are sent one after the other. A phrase
+     * holding a number is given for every number from zero to the most photos a possession
+     * holds, since the script cannot choose a plural form itself.
+     *
+     * @return array<string, string|list<string>>
+     */
+    public function photoUploadLabels(): array
+    {
+        $counted = fn (string $phrase): array => array_map(
+            fn (int $count): string => trans_choice($phrase, $count),
+            range(0, Possession::MAX_PHOTOS),
+        );
+
+        return [
+            'adding' => $counted('Adding :count photo|Adding :count photos'),
+            'added' => $counted(':count added|:count added'),
+            'notAdded' => $counted(':count could not be added|:count could not be added'),
+            'dropCount' => $counted('Drop to add :count photo|Drop to add :count photos'),
+            'room' => $counted('There is room for :count more. They are added after the photos already here, and the main photo stays the same.|There is room for :count more. They are added after the photos already here, and the main photo stays the same.'),
+            'drop' => __('Drop to add photos'),
+            'firstIsMain' => __('The first one becomes the main photo.'),
+            'full' => __('There is no room for another photo.'),
+            'noRoom' => __('There is no room left for this photo.'),
+            'format' => __(':format photos can’t be added. Save it as JPEG, PNG or WebP and try again.'),
+            'unknownFormat' => __('This file can’t be added. Save it as JPEG, PNG or WebP and try again.'),
+            'failed' => __('This photo could not be added. Try again.'),
+            'size' => __(':size MB'),
+            'progress' => __(':done of :total MB'),
+            'waiting' => __('Waiting for the photo before it'),
+            'waitingShort' => __('Waiting'),
+            'uploading' => __('Uploading :name'),
+        ];
+    }
+
+    public function offersPhotoUpload(): bool
+    {
+        return FlagState::isOn('file-upload', $this->user->account);
+    }
+
+    public function addPhotoRefusal(): ?string
+    {
+        $answer = $this->user->inspect('addPhoto', $this->possession);
+
+        return $answer->denied() ? $answer->message() : null;
+    }
+
+    public function addPhotosUrl(): string
+    {
+        return route('possessions.photos.create', [$this->possession->vault, $this->possession]);
     }
 
     public function destroyUrl(): string

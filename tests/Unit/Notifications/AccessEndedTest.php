@@ -60,6 +60,6 @@ class AccessEndedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_access_that_ended(): void
     {
-        $this->assertEquals(EmailType::AccessEnded, new AccessEnded(reason: AccessEndReasonEnum::Cancelled)->emailType());
+        $this->assertSame(EmailType::AccessEnded, new AccessEnded(reason: AccessEndReasonEnum::Cancelled)->emailType());
     }
 }

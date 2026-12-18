@@ -64,7 +64,7 @@ class PreferencesViewModelTest extends TestCase
         $formats = $viewModel->timeFormats();
 
         $this->assertCount(2, $formats);
-        $this->assertEquals(TimeFormatEnum::TwelveHour, $viewModel->timeFormat());
+        $this->assertSame(TimeFormatEnum::TwelveHour, $viewModel->timeFormat());
         $this->assertTrue(collect($formats)->firstWhere('value', '12')['selected']);
         $this->assertFalse(collect($formats)->firstWhere('value', '24')['selected']);
     }
@@ -133,7 +133,7 @@ class PreferencesViewModelTest extends TestCase
         $formats = $viewModel->dateFormats();
 
         $this->assertCount(count(DateFormatEnum::cases()) + 1, $formats);
-        $this->assertEquals(DateFormatEnum::MonthFirst, $viewModel->dateFormat());
+        $this->assertSame(DateFormatEnum::MonthFirst, $viewModel->dateFormat());
         $this->assertTrue(collect($formats)->firstWhere('value', 'm/d/Y')['selected']);
         $this->assertFalse(collect($formats)->firstWhere('value', '')['selected']);
     }
@@ -192,7 +192,7 @@ class PreferencesViewModelTest extends TestCase
         $formats = $viewModel->numberFormats();
 
         $this->assertCount(count(NumberFormatEnum::cases()) + 1, $formats);
-        $this->assertEquals(NumberFormatEnum::DotAndComma, $viewModel->numberFormat());
+        $this->assertSame(NumberFormatEnum::DotAndComma, $viewModel->numberFormat());
         $this->assertEquals('1.234,56', $viewModel->numberFormatLabel());
         $this->assertTrue(collect($formats)->firstWhere('value', 'dot_comma')['selected']);
         $this->assertFalse(collect($formats)->firstWhere('value', '')['selected']);

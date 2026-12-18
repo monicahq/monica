@@ -31,6 +31,6 @@ class PasswordChangedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_password_that_was_changed(): void
     {
-        $this->assertEquals(EmailType::PasswordChanged, new PasswordChanged()->emailType());
+        $this->assertSame(EmailType::PasswordChanged, new PasswordChanged()->emailType());
     }
 }

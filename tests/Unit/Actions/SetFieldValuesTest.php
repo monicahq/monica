@@ -1029,7 +1029,7 @@ class SetFieldValuesTest extends TestCase
         $value = FieldValue::query()->where('field_id', $field->id)->firstOrFail();
 
         $this->assertTrue($value->year_is_unknown);
-        $this->assertEquals(FieldValue::PLACEHOLDER_YEAR, (int) $value->value_date->format('Y'));
+        $this->assertSame(FieldValue::PLACEHOLDER_YEAR, (int) $value->value_date->format('Y'));
     }
 
     #[Test]

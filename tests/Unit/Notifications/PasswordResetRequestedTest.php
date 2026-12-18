@@ -73,7 +73,7 @@ class PasswordResetRequestedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_password_reset(): void
     {
-        $this->assertEquals(
+        $this->assertSame(
             EmailType::PasswordResetRequested,
             new PasswordResetRequested(token: self::TOKEN)->emailType(),
         );

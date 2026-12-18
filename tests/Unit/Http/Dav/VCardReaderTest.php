@@ -193,7 +193,7 @@ class VCardReaderTest extends TestCase
         $reader = new VCardReader("BEGIN:VCARD\r\nVERSION:3.0\r\nN:Schrute;Dwight;;;\r\nFN:Dwight Schrute\r\nBDAY;X-APPLE-OMIT-YEAR=1604:1604-01-20\r\nEND:VCARD\r\n");
 
         $this->assertEquals('4.0', (string) $reader->document()->VERSION);
-        $this->assertEquals('--01-20', (string) $reader->document()->BDAY);
+        $this->assertSame('--01-20', (string) $reader->document()->BDAY);
     }
 
     #[Test]

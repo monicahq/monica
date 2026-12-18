@@ -40,7 +40,7 @@ class StructureVersionControllerTest extends TestCase
 
         $this->assertEquals(2, $draft->version_number);
         $this->assertEquals($published->id, $draft->previous_version_id);
-        $this->assertEquals(VersionStatusEnum::Published, $published->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $published->fresh()->status);
     }
 
     #[Test]

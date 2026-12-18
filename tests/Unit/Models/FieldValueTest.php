@@ -80,7 +80,7 @@ class FieldValueTest extends TestCase
             'value_string' => null,
         ]);
 
-        $this->assertEquals(FieldTypeEnum::Divider, $value->field->type);
+        $this->assertSame(FieldTypeEnum::Divider, $value->field->type);
         $this->assertNull($value->value);
     }
 

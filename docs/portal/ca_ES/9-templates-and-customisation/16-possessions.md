@@ -4,7 +4,7 @@ title: Afegeix una cosa que tens
 description: Registra en una caixa forta una cosa que tens, amb el seu tipus, on es guarda, què val i les seves paraules clau.
 slug: afegeix-una-cosa-que-tens
 section: plantilles-i-personalitzacio
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Afegeix una cosa que tens
@@ -35,7 +35,7 @@ Obre el menú al costat d’**Edita** per:
 
 - **Destacar** o **Treu dels destacats**. Un bé que destaques va darrere dels que ja són destacats.
 - **Registra una valoració**, que obre el formulari a **Valoracions**.
-- **Esborra aquest bé**. Abans se’t pregunta, i el bé se’n va amb els valors dels seus camps, les transaccions, els registres d’assegurança, els registres de manteniment, les valoracions i els esdeveniments de procedència. Això no es pot desfer.
+- **Esborra aquest bé**. Abans se’t pregunta, i el bé se’n va amb els valors dels seus camps, les transaccions, els registres d’assegurança, els registres de manteniment, les valoracions, els esdeveniments de procedència i les fotos. Això no es pot desfer.
 
 ## Canviar-ne les paraules clau
 
@@ -46,6 +46,27 @@ Les paraules clau que hi ha sota el nom d’un bé es poden canviar des de la se
 - La creu d’una paraula clau, o desmarcar-la a la llista, la treu. Abans se’t pregunta. La paraula clau es queda al teu compte per als altres béns.
 
 Mou-te per la llista amb les tecles de fletxa, prem Retorn per marcar o desmarcar, i Escape per tancar-la.
+
+## Afegir fotos
+
+Una foto fa que un bé sigui fàcil de reconèixer i mostra com era quan el vas registrar. Les fotos es troben a **Fotos**, sota la part superior de la pàgina del bé, i la principal també apareix en un cercle al costat del nom.
+
+Mentre no en té cap, tria **Tria fotos**, o deixa anar imatges JPEG, PNG o WebP sobre el bloc. Quan ja en té, tria **Afegeix fotos** o el quadrat **Afegir** al costat de les fotos petites, o deixa anar imatges sobre el bloc. Les fotos s’envien una darrere l’altra, cadascuna amb el seu progrés. Pots cancel·lar-ne una que no ha acabat i seguir fent servir la pàgina mentrestant. Si una foto no es pot afegir, se’n diu el motiu, i **Descarta** treu la línia.
+
+Un bé pot tenir fins a deu fotos. Quan en té deu, **Afegeix fotos** continua a la pàgina però no es pot fer servir, i el bloc diu que cal treure’n una primer.
+
+Cada foto es fa més petita, fins a 2048 píxels com a màxim pel costat més llarg, i es desa com a WebP, sense el lloc on es va fer ni la càmera que la va fer. Així les fotos ocupen poc a l’espai d’emmagatzematge del teu compte. La imatge original no es conserva, de manera que guarda’n una còpia pròpia si la necessites a mida completa.
+
+La primera foto que afegeixes passa a ser la **Foto principal**. Una foto es mostra gran i les altres queden al costat, més petites, en l’ordre en què les has afegit, i la principal porta una estrella.
+
+- Tria una foto petita, o els botons anterior i següent, per mostrar-ne una altra en gran.
+- Tria la foto gran per veure-la a pantalla completa. Passa d’una foto a l’altra amb les tecles de fletxa o amb els botons anterior i següent. Prem Escape, tria **Tancar** o fes clic al costat de la foto per tancar-la.
+- **Fes-la foto principal**, sota la foto gran, la posa al lloc principal.
+- **Treu**, sota la foto gran, l’elimina, un cop confirmes amb **Treu la foto**. Si treus la foto principal, la següent passa a ser la foto principal.
+
+:::warning
+Una foto treta no es pot recuperar. Per tornar-la a mostrar, afegeix-la des de la teva còpia.
+:::
 
 ## Posar-li nom i triar-ne el tipus
 
@@ -83,8 +104,8 @@ Escriu una paraula clau i prem Retorn o una coma. Una paraula clau que el teu co
 
 Marca **Destaca aquest bé** per posar-lo a dalt de **Tots els béns**, darrere dels béns que ja són destacats.
 
-Les fotos arribaran en una versió posterior.
+Les fotos s’afegeixen des de la pàgina del bé un cop afegit, a **Fotos**.
 
 ## Des de l’API o d’un assistent
 
-Tot el que es fa en aquesta pantalla també es pot fer amb la [referència de l’API](/docs/api) i amb un assistent connectat, tal com explica la [guia MCP](/docs/mcp).
+Tot el que es fa en aquesta pantalla també es pot fer amb la [referència de l’API](/docs/api) i amb un assistent connectat, tal com explica la [guia MCP](/docs/mcp). Les fotos es llisten, s’afegeixen, es fan principals i es treuen mitjançant l’API. Un assistent veu les fotos d’un bé que llegeix, però no les afegeix ni les treu.

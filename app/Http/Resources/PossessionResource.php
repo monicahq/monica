@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Helpers\PossessionFieldValueFormat;
+use App\Models\File;
 use App\Models\Possession;
 use App\Models\PossessionField;
 use App\Models\PossessionFieldGroup;
@@ -26,7 +27,7 @@ class PossessionResource extends JsonResource
     #[Override]
     public function toArray(Request $request): array
     {
-        $this->resource->loadMissing(['vault', 'possessionType.groups.fields', 'possessionType.standaloneFields', 'location', 'values', 'transactions', 'tags', 'valuations']);
+        $this->resource->loadMissing(['vault', 'possessionType.groups.fields', 'possessionType.standaloneFields', 'location', 'values', 'transactions', 'tags', 'valuations', 'photos']);
         $currentValue = $this->currentValue();
         $valueSource = ($currentValue['isValuation'] ?? false) ? 'valuation' : 'declared_value';
         $acquisition = $this->acquisitionTransaction();
@@ -75,6 +76,7 @@ class PossessionResource extends JsonResource
                     'name' => $tag->name,
                     'colour' => $tag->colour,
                 ])->all(),
+                'photos' => $this->photos->values()->map(fn (File $file, int $index): array => new PossessionPhotoResource($file, $this->resource, isMain: $index === 0)->resolve($request))->all(),
                 'created_at' => $this->created_at->timestamp,
                 'updated_at' => $this->updated_at?->timestamp,
             ],

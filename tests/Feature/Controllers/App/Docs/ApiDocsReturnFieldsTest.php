@@ -1668,6 +1668,35 @@ class ApiDocsReturnFieldsTest extends TestCase
                 ]);
             }),
 
+            'possession-photos-index' => $this->asSomebody(function (User $user): TestResponse {
+                $mug = $this->worldsBestBossMug($user);
+
+                return $this->json('GET', "/api/v1/vaults/{$mug->vault->slug}/possessions/{$mug->uuid}/photos");
+            }),
+
+            'possession-photos-create' => $this->asSomebody(function (User $user): TestResponse {
+                Storage::fake('local');
+                $mug = $this->worldsBestBossMug($user);
+
+                return $this->post("/api/v1/vaults/{$mug->vault->slug}/possessions/{$mug->uuid}/photos", [
+                    'photos' => [UploadedFile::fake()->image('bottom.jpg', 400, 300)],
+                ], ['Accept' => 'application/json']);
+            }),
+
+            'possession-photos-main-update' => $this->asSomebody(function (User $user): TestResponse {
+                $mug = $this->worldsBestBossMug($user);
+                $bottom = File::factory()->image()->used(1)->create(['account_id' => $user->account_id, 'vault_id' => $mug->vault_id, 'mime_type' => 'image/webp']);
+                $mug->photos()->attach($bottom, ['is_main' => false]);
+
+                return $this->json('PUT', "/api/v1/vaults/{$mug->vault->slug}/possessions/{$mug->uuid}/photos/{$bottom->uuid}/main");
+            }),
+
+            'possession-photos-destroy' => $this->asSomebody(function (User $user): TestResponse {
+                $mug = $this->worldsBestBossMug($user);
+
+                return $this->json('DELETE', "/api/v1/vaults/{$mug->vault->slug}/possessions/{$mug->uuid}/photos/{$mug->photos()->firstOrFail()->uuid}");
+            }),
+
             'possession-tags-index' => $this->asSomebody(function (User $user): TestResponse {
                 PossessionTag::factory()->create(['account_id' => $user->account_id, 'name' => 'Insured']);
 
@@ -4014,6 +4043,14 @@ class ApiDocsReturnFieldsTest extends TestCase
             'currency' => null,
         ]);
         $mug->tags()->attach(PossessionTag::factory()->create(['account_id' => $user->account_id, 'name' => 'insured']));
+        $mug->photos()->attach(File::factory()->image()->used(1)->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $vault->id,
+            'original_name' => 'front.webp',
+            'mime_type' => 'image/webp',
+            'width' => 2048,
+            'height' => 1536,
+        ]), ['is_main' => true]);
 
         PossessionFieldValue::factory()->create([
             'possession_id' => $mug->id,

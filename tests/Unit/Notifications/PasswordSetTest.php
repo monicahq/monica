@@ -31,6 +31,6 @@ class PasswordSetTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_password_that_was_set(): void
     {
-        $this->assertEquals(EmailType::PasswordSet, new PasswordSet()->emailType());
+        $this->assertSame(EmailType::PasswordSet, new PasswordSet()->emailType());
     }
 }

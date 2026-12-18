@@ -44,7 +44,7 @@ class PublishSectionVersionTest extends TestCase
 
         $version->refresh();
 
-        $this->assertEquals(VersionStatusEnum::Published, $version->status);
+        $this->assertSame(VersionStatusEnum::Published, $version->status);
         $this->assertNotNull($version->published_at);
         $this->assertEquals($version->id, $section->fresh()->published_version_id);
 

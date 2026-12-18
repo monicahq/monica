@@ -49,7 +49,7 @@ class SendSupportReplyTest extends TestCase
             'author_name' => 'Jim Halpert',
             'kind' => 'reply',
         ]);
-        $this->assertEquals(SupportRequestStatusEnum::WaitingOnUser, $supportRequest->refresh()->status);
+        $this->assertSame(SupportRequestStatusEnum::WaitingOnUser, $supportRequest->refresh()->status);
         $this->assertDatabaseHas('support_status_changes', [
             'support_request_id' => $supportRequest->id,
             'from_status' => 'to_handle',
@@ -94,7 +94,7 @@ class SendSupportReplyTest extends TestCase
             statusAfter: SupportRequestStatusEnum::Solved,
         )->execute();
 
-        $this->assertEquals(SupportRequestStatusEnum::Solved, $supportRequest->refresh()->status);
+        $this->assertSame(SupportRequestStatusEnum::Solved, $supportRequest->refresh()->status);
         $this->assertNotNull($supportRequest->solved_at);
     }
 

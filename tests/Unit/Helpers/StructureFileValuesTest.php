@@ -20,7 +20,7 @@ class StructureFileValuesTest extends TestCase
     public function it_refuses_a_block_that_is_not_a_block(): void
     {
         $this->assertRefused(
-            fn () => StructureFileValues::object('words', 'template', [], []),
+            fn (): array => StructureFileValues::object('words', 'template', [], []),
         );
     }
 
@@ -28,7 +28,7 @@ class StructureFileValuesTest extends TestCase
     public function it_refuses_a_name_this_version_does_not_know_and_says_where(): void
     {
         $this->assertRefused(
-            fn () => StructureFileValues::object(['surprise' => 1], 'template', ['name'], []),
+            fn (): array => StructureFileValues::object(['surprise' => 1], 'template', ['name'], []),
         );
     }
 
@@ -48,7 +48,7 @@ class StructureFileValuesTest extends TestCase
     public function it_refuses_a_block_that_says_nothing_about_what_it_must(): void
     {
         $this->assertRefused(
-            fn () => StructureFileValues::object(['name' => 'Contact'], 'template', ['name', 'pages'], ['pages']),
+            fn (): array => StructureFileValues::object(['name' => 'Contact'], 'template', ['name', 'pages'], ['pages']),
         );
     }
 
@@ -64,11 +64,11 @@ class StructureFileValuesTest extends TestCase
     public function it_refuses_a_list_that_is_not_a_list_and_one_that_is_too_long(): void
     {
         $this->assertRefused(
-            fn () => StructureFileValues::collection(['key' => 'value'], 'template.pages', 5),
+            fn (): array => StructureFileValues::collection(['key' => 'value'], 'template.pages', 5),
         );
 
         $this->assertRefused(
-            fn () => StructureFileValues::collection([1, 2, 3], 'template.pages', 2),
+            fn (): array => StructureFileValues::collection([1, 2, 3], 'template.pages', 2),
         );
     }
 
@@ -84,11 +84,11 @@ class StructureFileValuesTest extends TestCase
     public function it_refuses_words_that_are_not_words_and_words_that_are_too_many(): void
     {
         $this->assertRefused(
-            fn () => StructureFileValues::nullableString(['name' => 12], 'name', 'template', 255),
+            fn (): ?string => StructureFileValues::nullableString(['name' => 12], 'name', 'template', 255),
         );
 
         $this->assertRefused(
-            fn () => StructureFileValues::nullableString(['name' => 'Dunder'], 'name', 'template', 4),
+            fn (): ?string => StructureFileValues::nullableString(['name' => 'Dunder'], 'name', 'template', 4),
         );
     }
 
@@ -98,7 +98,7 @@ class StructureFileValuesTest extends TestCase
         $this->assertSame('contact', StructureFileValues::string([], 'applies_to', 'template', 32, 'contact'));
 
         $this->assertRefused(
-            fn () => StructureFileValues::string([], 'applies_to', 'template', 32),
+            fn (): string => StructureFileValues::string([], 'applies_to', 'template', 32),
         );
     }
 
@@ -111,7 +111,7 @@ class StructureFileValuesTest extends TestCase
 
         foreach (['First_Name', 'first name', '_leading', 'trailing_', 'two__underscores'] as $refused) {
             $this->assertRefused(
-                fn () => StructureFileValues::identifier(['key' => $refused], 'key', 'template', 64),
+                fn (): ?string => StructureFileValues::identifier(['key' => $refused], 'key', 'template', 64),
             );
         }
     }
@@ -129,7 +129,7 @@ class StructureFileValuesTest extends TestCase
     {
         foreach ([11, -1, '7', 7.5] as $refused) {
             $this->assertRefused(
-                fn () => StructureFileValues::nullableInteger(['position' => $refused], 'position', 'template', 0, 10),
+                fn (): ?int => StructureFileValues::nullableInteger(['position' => $refused], 'position', 'template', 0, 10),
             );
         }
     }
@@ -143,7 +143,7 @@ class StructureFileValuesTest extends TestCase
 
         foreach (['true', 1, 0] as $refused) {
             $this->assertRefused(
-                fn () => StructureFileValues::boolean(['is_required' => $refused], 'is_required', 'template'),
+                fn (): bool => StructureFileValues::boolean(['is_required' => $refused], 'is_required', 'template'),
             );
         }
     }
@@ -191,7 +191,7 @@ class StructureFileValuesTest extends TestCase
     public function it_refuses_a_block_that_names_no_word_at_all(): void
     {
         $this->assertRefused(
-            fn () => StructureFileValues::word([], 'label', 'label_translation_key', 'template', 255),
+            fn (): string => StructureFileValues::word([], 'label', 'label_translation_key', 'template', 255),
         );
     }
 

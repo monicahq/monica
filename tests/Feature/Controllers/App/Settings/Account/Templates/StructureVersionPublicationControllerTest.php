@@ -35,7 +35,7 @@ class StructureVersionPublicationControllerTest extends TestCase
             ->assertRedirect()
             ->assertSessionHas('status');
 
-        $this->assertEquals(VersionStatusEnum::Published, $draft->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $draft->fresh()->status);
         $this->assertEquals($draft->id, $template->structure->fresh()->published_version_id);
     }
 
@@ -78,7 +78,7 @@ class StructureVersionPublicationControllerTest extends TestCase
             ->assertRedirect()
             ->assertSessionHas('error');
 
-        $this->assertEquals(VersionStatusEnum::Draft, $second->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Draft, $second->fresh()->status);
     }
 
     #[Test]
@@ -93,6 +93,6 @@ class StructureVersionPublicationControllerTest extends TestCase
         $this->actingAs($user)->put(route('settings.templateVersionPublication.update', [$template, $elsewhere]))
             ->assertNotFound();
 
-        $this->assertEquals(VersionStatusEnum::Draft, $elsewhere->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Draft, $elsewhere->fresh()->status);
     }
 }

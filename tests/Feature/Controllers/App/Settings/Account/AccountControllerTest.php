@@ -92,7 +92,7 @@ class AccountControllerTest extends TestCase
         Exceptions::fake();
 
         $michael = User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
-        Event::listen('eloquent.deleting: '.Account::class, fn () => throw new RuntimeException('The database went away.'));
+        Event::listen('eloquent.deleting: '.Account::class, fn (): never => throw new RuntimeException('The database went away.'));
 
         $response = $this->withConfirmedPassword()->actingAs($michael)
             ->from(route('settings.profile.index'))

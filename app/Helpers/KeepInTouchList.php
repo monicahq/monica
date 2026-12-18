@@ -41,9 +41,15 @@ class KeepInTouchList
     public function schedules(?Vault $vault = null): Collection
     {
         return $this->rhythms($vault)
-            ->with(['contact.vault', 'contact.avatar'])
+            ->with($vault === null ? ['contact.vault', 'contact.avatar'] : ['contact.avatar'])
             ->get()
-            ->map(fn (ContactRhythm $rhythm): KeepInTouchSchedule => KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->user))
+            ->map(function (ContactRhythm $rhythm) use ($vault): KeepInTouchSchedule {
+                if ($vault !== null) {
+                    $rhythm->contact->setRelation('vault', $vault);
+                }
+
+                return KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->user);
+            })
             ->values();
     }
 

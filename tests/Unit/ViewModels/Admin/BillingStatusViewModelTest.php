@@ -71,7 +71,7 @@ class BillingStatusViewModelTest extends TestCase
     public function it_is_not_reachable_when_stripe_does_not_answer(): void
     {
         config(['cashier.secret' => 'sk_test_scranton']);
-        Http::fake(['api.stripe.com/*' => fn () => throw new ConnectionException('timed out')]);
+        Http::fake(['api.stripe.com/*' => fn (): never => throw new ConnectionException('timed out')]);
 
         $viewModel = new BillingStatusViewModel(connection: new CheckStripeConnection()->execute());
 
@@ -97,7 +97,7 @@ class BillingStatusViewModelTest extends TestCase
     public function it_shows_the_figures_when_stripe_is_unreachable(): void
     {
         config(['cashier.secret' => 'sk_test_scranton']);
-        Http::fake(['api.stripe.com/*' => fn () => throw new ConnectionException('timed out')]);
+        Http::fake(['api.stripe.com/*' => fn (): never => throw new ConnectionException('timed out')]);
 
         $viewModel = new BillingStatusViewModel(connection: new CheckStripeConnection()->execute());
 

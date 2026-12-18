@@ -57,7 +57,7 @@ class RejectMarketplaceListingVersionTest extends TestCase
 
         $version->refresh();
 
-        $this->assertEquals(MarketplaceVersionStatusEnum::Rejected, $version->status);
+        $this->assertSame(MarketplaceVersionStatusEnum::Rejected, $version->status);
         $this->assertEquals('The description says nothing about what the fields are for.', $version->rejection_reason);
     }
 
@@ -75,7 +75,7 @@ class RejectMarketplaceListingVersionTest extends TestCase
 
         $listing->refresh();
 
-        $this->assertEquals(MarketplaceListingStatusEnum::Rejected, $listing->status);
+        $this->assertSame(MarketplaceListingStatusEnum::Rejected, $listing->status);
         $this->assertEquals('The description says nothing about what the fields are for.', $listing->rejection_reason);
         $this->assertEquals('Michael Scott', $listing->moderated_by);
     }
@@ -102,7 +102,7 @@ class RejectMarketplaceListingVersionTest extends TestCase
 
         $listing->refresh();
 
-        $this->assertEquals(MarketplaceListingStatusEnum::Published, $listing->status);
+        $this->assertSame(MarketplaceListingStatusEnum::Published, $listing->status);
         $this->assertEquals($approved->id, $listing->published_version_id);
     }
 

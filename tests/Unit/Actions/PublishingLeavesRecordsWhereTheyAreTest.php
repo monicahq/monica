@@ -65,7 +65,7 @@ class PublishingLeavesRecordsWhereTheyAreTest extends TestCase
 
         $this->assertEquals($second->id, $lifeEventType->structure->refresh()->published_version_id);
         $this->assertEquals($first->id, $second->previous_version_id);
-        $this->assertEquals(VersionStatusEnum::Published, $first->refresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $first->refresh()->status);
     }
 
     private function publishedVersion(User $user, Template $template): StructureVersion

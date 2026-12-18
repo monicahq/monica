@@ -26,8 +26,8 @@ class ErrorPageTest extends TestCase
 
         Route::middleware('web')->get('failing-request/{status}', fn (string $status) => abort((int) $status));
         Route::middleware('web')->get('refused-expense', fn () => abort(403, 'Only Michael Scott can approve an expense this large.'));
-        Route::middleware('web')->get('failing-server', fn () => throw new RuntimeException('SELECT * FROM dunder_mifflin_payroll'));
-        Route::middleware('web')->post('failing-submission', fn () => throw new RuntimeException('The paper order could not be saved.'));
+        Route::middleware('web')->get('failing-server', fn (): never => throw new RuntimeException('SELECT * FROM dunder_mifflin_payroll'));
+        Route::middleware('web')->post('failing-submission', fn (): never => throw new RuntimeException('The paper order could not be saved.'));
     }
 
     /**

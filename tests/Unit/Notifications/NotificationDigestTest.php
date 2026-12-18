@@ -60,7 +60,7 @@ class NotificationDigestTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_summary(): void
     {
-        $this->assertEquals(EmailType::NotificationDigest, $this->notification()->emailType());
+        $this->assertSame(EmailType::NotificationDigest, $this->notification()->emailType());
     }
 
     private function notification(NotificationChannelEnum $channel = NotificationChannelEnum::Email): NotificationDigest

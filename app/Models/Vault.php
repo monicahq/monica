@@ -22,7 +22,6 @@ use Database\Factories\VaultFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\RouteKey;
 use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -429,7 +428,9 @@ class Vault extends Model
             return [];
         }
 
-        $counts = FieldValue::query()
+        // Read as plain rows: a vault holds one per categorised person, and building a model for each
+        // cost ten times the query on a vault of five thousand people.
+        $rows = FieldValue::query()
             ->where('vault_id', $this->id)
             ->where('valuable_type', new Contact()->getMorphClass())
             ->whereIn('valuable_id', $this->contacts()->inGrouping($grouping)->select('id'))
@@ -439,20 +440,23 @@ class Vault extends Model
                 ->select('id'))
             ->where('is_detached', false)
             ->whereNotNull('value_list_item_ids')
-            ->get(['valuable_id', 'value_list_item_ids'])
-            ->groupBy('valuable_id')
-            ->flatMap(fn (EloquentCollection $values): array => $values
-                ->flatMap(fn (FieldValue $value): array => array_map(intval(...), $value->value_list_item_ids ?? []))
-                ->unique()
-                ->all())
-            ->countBy();
+            ->toBase()
+            ->get(['valuable_id', 'value_list_item_ids']);
+
+        $holders = [];
+
+        foreach ($rows as $row) {
+            foreach (json_decode((string) $row->value_list_item_ids, true) ?? [] as $itemId) {
+                $holders[(int) $itemId][$row->valuable_id] = true;
+            }
+        }
 
         return ValueListItem::query()
             ->where('value_list_id', $list->id)
-            ->whereIn('id', $counts->keys())
+            ->whereIn('id', array_keys($holders))
             ->orderBy('position')
             ->get()
-            ->map(fn (ValueListItem $item): array => ['item' => $item, 'contacts' => (int) $counts->get($item->id)])
+            ->map(fn (ValueListItem $item): array => ['item' => $item, 'contacts' => count($holders[$item->id])])
             ->values()
             ->all();
     }

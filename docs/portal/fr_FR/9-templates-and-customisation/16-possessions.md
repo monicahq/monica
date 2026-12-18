@@ -4,7 +4,7 @@ title: Ajouter ce que vous possédez
 description: Enregistrez ce que vous possédez dans un coffre, avec son type, son emplacement, sa valeur et ses mots-clés.
 slug: ajouter-ce-que-vous-possedez
 section: modeles-et-personnalisation
-last_updated: 2026-11-20
+last_updated: 2026-12-17
 ---
 
 # Ajouter ce que vous possédez
@@ -35,7 +35,7 @@ Ouvrez le menu à côté d’**Éditer** pour :
 
 - **Mettre en avant** ou **Ne plus mettre en avant**. Un bien que vous mettez en avant passe après ceux qui le sont déjà.
 - **Enregistrer une estimation**, ce qui ouvre le formulaire dans **Estimations**.
-- **Supprimer ce bien**. Une confirmation vous est d’abord demandée, puis le bien disparaît avec les valeurs de ses champs, ses transactions, ses fiches d’assurance, ses fiches d’entretien, ses estimations et ses événements de provenance. Cette action est définitive.
+- **Supprimer ce bien**. Une confirmation vous est d’abord demandée, puis le bien disparaît avec les valeurs de ses champs, ses transactions, ses fiches d’assurance, ses fiches d’entretien, ses estimations, ses événements de provenance et ses photos. Cette action est définitive.
 
 ## Changer ses mots-clés
 
@@ -46,6 +46,27 @@ Les mots-clés sous le nom d’un bien peuvent être modifiés depuis sa page.
 - La croix sur un mot-clé, ou le fait de le décocher dans la liste, le retire. Une confirmation vous est d’abord demandée. Le mot-clé reste dans votre compte pour vos autres biens.
 
 Parcourez la liste avec les flèches du clavier, appuyez sur Entrée pour cocher ou décocher, et sur Échap pour la fermer.
+
+## Ajouter des photos
+
+Une photo permet de reconnaître facilement un bien, et montre à quoi il ressemblait quand vous l’avez enregistré. Les photos se trouvent dans **Photos**, sous le haut de la page du bien, et la photo principale apparaît aussi dans un cercle à côté de son nom.
+
+Tant qu’il n’en a aucune, choisissez **Choisir des photos**, ou déposez des images JPEG, PNG ou WebP sur le bloc. Dès qu’il en a, choisissez **Ajouter des photos** ou le carré **Ajouter** à côté des petites photos, ou déposez des images sur le bloc. Les photos sont envoyées l’une après l’autre, chacune avec sa progression. Vous pouvez annuler une photo qui n’est pas terminée, et continuer à utiliser la page pendant ce temps. Une photo qui ne peut pas être ajoutée en donne la raison, et **Écarter** retire la ligne.
+
+Un bien contient jusqu’à dix photos. Dès qu’il en contient dix, **Ajouter des photos** reste sur la page mais ne peut plus être utilisé, et le bloc demande d’en retirer une d’abord.
+
+Chaque photo est réduite, à 2048 pixels au plus sur son plus grand côté, et enregistrée en WebP, sans le lieu de prise de vue ni l’appareil utilisé. Cela garde vos photos légères dans l’espace de stockage de votre compte. L’image d’origine n’est pas conservée, gardez donc votre propre copie si vous en avez besoin en pleine taille.
+
+La première photo que vous ajoutez devient la **Photo principale**. Une photo est affichée en grand, et les autres se trouvent à côté, plus petites, dans l’ordre où vous les avez ajoutées, la principale étant marquée d’une étoile.
+
+- Choisissez une petite photo, ou les boutons précédent et suivant, pour en afficher une autre en grand.
+- Choisissez la grande photo pour la voir en plein écran. Passez d’une photo à l’autre avec les flèches du clavier ou les boutons précédent et suivant. Appuyez sur Échap, choisissez **Fermer** ou cliquez à côté de la photo pour fermer.
+- **Définir comme photo principale** sous la grande photo la place en première position.
+- **Retirer** sous la grande photo la supprime, une fois que vous confirmez avec **Retirer la photo**. Retirer la photo principale fait de la suivante la photo principale.
+
+:::warning
+Une photo retirée ne peut pas être récupérée. Pour l’afficher de nouveau, ajoutez-la depuis votre propre copie.
+:::
 
 ## Le nommer et choisir son type
 
@@ -83,8 +104,8 @@ Saisissez un mot-clé et appuyez sur Entrée ou sur une virgule. Un mot-clé que
 
 Cochez **Mettre ce bien en avant** pour le placer en haut de **Tous les biens**, après les biens déjà mis en avant.
 
-Les photos viendront dans une prochaine version.
+Les photos s’ajoutent depuis la page du bien, sous **Photos**, une fois le bien ajouté.
 
 ## Depuis l’API ou un assistant
 
-Tout ce que permet cet écran peut aussi se faire par la [référence de l’API](/docs/api) et par un assistant connecté, comme l’explique le [guide MCP](/docs/mcp).
+Tout ce que permet cet écran peut aussi se faire par la [référence de l’API](/docs/api) et par un assistant connecté, comme l’explique le [guide MCP](/docs/mcp). Les photos se listent, s’ajoutent, deviennent principales et se retirent par l’API. Un assistant voit les photos d’un bien qu’il lit, mais ne peut ni en ajouter ni en retirer.

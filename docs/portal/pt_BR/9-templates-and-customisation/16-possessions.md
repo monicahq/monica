@@ -4,7 +4,7 @@ title: Adicione algo que você possui
 description: Registre algo que você possui em um cofre, com o tipo, o local onde fica guardado, o valor e as palavras-chave.
 slug: adicione-algo-que-voce-possui
 section: modelos-e-personalizacao
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Adicione algo que você possui
@@ -35,7 +35,7 @@ Abra o menu ao lado de **Editar** para:
 
 - **Destacar** ou **Remover dos destaques**. Um bem que você destaca vai depois dos que já estão em destaque.
 - **Registrar uma avaliação**, que abre o formulário em **Avaliações**.
-- **Excluir este bem**. Você é avisado antes, e o bem vai embora com os valores dos seus campos, as suas transações, os seus registros de seguro, os seus registros de manutenção, as suas avaliações e os seus eventos de procedência. Isso não pode ser desfeito.
+- **Excluir este bem**. Você é avisado antes, e o bem vai embora com os valores dos seus campos, as suas transações, os seus registros de seguro, os seus registros de manutenção, as suas avaliações, os seus eventos de procedência e as suas fotografias. Isso não pode ser desfeito.
 
 ## Altere as palavras-chave dele
 
@@ -46,6 +46,27 @@ As palavras-chave sob o nome de um bem podem ser alteradas pela página dele.
 - O X em uma palavra-chave, ou desmarcá-la na lista, a retira. Você é avisado antes. A palavra-chave continua na sua conta para os seus outros bens.
 
 Percorra a lista com as setas, pressione Enter para marcar ou desmarcar e Esc para fechá-la.
+
+## Adicione fotografias
+
+Uma fotografia torna um bem fácil de reconhecer e mostra como ele estava quando você o registrou. As fotografias ficam em **Fotografias**, abaixo do topo da página do bem, e a principal também aparece num círculo ao lado do nome dele.
+
+Enquanto o bem não tem nenhuma, escolha **Escolher fotografias** ou solte imagens JPEG, PNG ou WebP sobre o bloco. Quando já tem, escolha **Adicionar fotografias** ou o quadrado **Adicionar** ao lado das fotografias pequenas, ou solte imagens sobre o bloco. As fotografias são enviadas uma depois da outra, cada uma com seu progresso. Você pode cancelar uma que ainda não terminou e continuar usando a página nesse meio tempo. Uma fotografia que não pode ser adicionada diz o motivo, e **Fechar** tira a linha da tela.
+
+Um bem guarda até dez fotografias. Quando guarda dez, **Adicionar fotografias** continua na página, mas não pode ser usado, e o bloco pede que você retire uma primeiro.
+
+Cada fotografia é reduzida, até no máximo 2048 pixels no lado mais longo, e salva como WebP, sem o local onde foi tirada nem a câmera de onde veio. Isso mantém suas fotografias pequenas no armazenamento da sua conta. A imagem original não é guardada, então mantenha sua própria cópia se precisar dela em tamanho completo.
+
+A primeira fotografia que você adiciona vira a **Fotografia principal**. Uma fotografia é mostrada grande, e as outras ficam ao lado, menores, na ordem em que você as adicionou, com a principal marcada por uma estrela.
+
+- Escolha uma fotografia pequena, ou os botões de anterior e próxima, para mostrar outra em tamanho grande.
+- Escolha a fotografia grande para vê-la em tela cheia. Passe de uma fotografia a outra com as teclas de seta ou com os botões de anterior e próxima. Pressione Esc, escolha **Fechar** ou clique ao lado da fotografia para fechar.
+- **Tornar fotografia principal**, abaixo da fotografia grande, coloca-a no lugar principal.
+- **Retirar**, abaixo da fotografia grande, apaga-a, depois que você confirma com **Retirar fotografia**. Retirar a fotografia principal faz da próxima a principal.
+
+:::warning
+Uma fotografia retirada não pode ser recuperada. Para mostrá-la de novo, adicione-a a partir da sua própria cópia.
+:::
 
 ## Dê um nome a ele e escolha o tipo
 
@@ -83,8 +104,8 @@ Digite uma palavra-chave e pressione Enter ou vírgula. Uma palavra-chave que a 
 
 Marque **Destacar este bem** para colocá-lo no alto de **Todos os bens**, depois dos bens que já estão em destaque.
 
-As fotos virão em uma versão futura.
+As fotografias são adicionadas pela página do bem, depois que ele é adicionado, em **Fotografias**.
 
 ## Pela API ou por um assistente
 
-Tudo o que esta tela faz também pode ser feito pela [referência da API](/docs/api) e por um assistente conectado, como explica o [guia do MCP](/docs/mcp).
+Tudo o que esta tela faz também pode ser feito pela [referência da API](/docs/api) e por um assistente conectado, como explica o [guia do MCP](/docs/mcp). As fotografias são listadas, adicionadas, definidas como principais e retiradas pela API. Um assistente vê as fotografias de um bem que lê, mas não as adiciona nem as retira.

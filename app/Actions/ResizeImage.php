@@ -21,9 +21,10 @@ use RuntimeException;
 use Throwable;
 
 /**
- * Resize an uploaded image to a box and write it to disk as WebP. An image too large to decode in the
- * memory left is refused before it is decoded, and a photo is cropped before it is turned upright,
- * since turning it at full size holds three copies of every pixel.
+ * Resize an uploaded image to a box and write it to disk as WebP, cropped to fill the box or scaled down
+ * to fit inside it. An image too large to decode in the memory left is refused before it is decoded, and
+ * a photo is resized before it is turned upright, since turning it at full size holds three copies of
+ * every pixel.
  */
 class ResizeImage
 {
@@ -38,6 +39,7 @@ class ResizeImage
         private readonly string $path,
         private readonly string $name,
         private readonly string $disk,
+        private readonly bool $crop = true,
     ) {}
 
     public function execute(): string
@@ -77,8 +79,11 @@ class ResizeImage
             $orientation = $image->exif('IFD0.Orientation');
             $turnedOnItsSide = is_numeric($orientation) && in_array((int) $orientation, [5, 6, 7, 8], true);
 
-            $webp = $image
-                ->cover($turnedOnItsSide ? $this->height : $this->width, $turnedOnItsSide ? $this->width : $this->height)
+            $width = $turnedOnItsSide ? $this->height : $this->width;
+            $height = $turnedOnItsSide ? $this->width : $this->height;
+            $resized = $this->crop ? $image->cover($width, $height) : $image->scaleDown($width, $height);
+
+            $webp = $resized
                 ->orient()
                 ->encode(new WebpEncoder(quality: self::QUALITY))
                 ->toString();

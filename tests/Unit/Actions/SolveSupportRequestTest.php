@@ -36,7 +36,7 @@ class SolveSupportRequestTest extends TestCase
         new SolveSupportRequest(user: $user, supportRequest: $supportRequest)->execute();
 
         $supportRequest->refresh();
-        $this->assertEquals(SupportRequestStatusEnum::Solved, $supportRequest->status);
+        $this->assertSame(SupportRequestStatusEnum::Solved, $supportRequest->status);
         $this->assertNotNull($supportRequest->solved_at);
         $this->assertDatabaseHas('support_status_changes', [
             'support_request_id' => $supportRequest->id,

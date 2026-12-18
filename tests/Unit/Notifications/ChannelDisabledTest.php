@@ -29,7 +29,7 @@ class ChannelDisabledTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_channel_switched_off(): void
     {
-        $this->assertEquals(EmailType::ChannelDisabled, $this->notification()->emailType());
+        $this->assertSame(EmailType::ChannelDisabled, $this->notification()->emailType());
     }
 
     private function notification(): ChannelDisabled

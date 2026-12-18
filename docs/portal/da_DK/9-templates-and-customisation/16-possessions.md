@@ -4,7 +4,7 @@ title: Tilføj noget, du ejer
 description: Registrer noget, du ejer, i en boks med dets type, hvor det opbevares, hvad det er værd og dets nøgleord.
 slug: tilfoj-noget-du-ejer
 section: skabeloner-og-tilpasning
-last_updated: 2026-12-14
+last_updated: 2026-12-17
 ---
 
 # Tilføj noget, du ejer
@@ -35,7 +35,7 @@ Vælg en ejendel i **Alle ejendele** for at åbne dens side. Øverst på siden s
 
 - **Tilføj til fremhævede** eller **Fjern fra fremhævede**. En ejendel, du fremhæver, kommer efter dem, der allerede er fremhævet.
 - **Registrer en vurdering**, som åbner formularen i **Vurderinger**.
-- **Slet denne ejendel**. Du bliver spurgt først, og ejendelen forsvinder sammen med værdierne i dens felter, dens transaktioner, dens forsikringsposter, dens vedligeholdelsesposter, dens vurderinger og dens begivenheder i proveniensen. Det kan ikke fortrydes.
+- **Slet denne ejendel**. Du bliver spurgt først, og ejendelen forsvinder sammen med værdierne i dens felter, dens transaktioner, dens forsikringsposter, dens vedligeholdelsesposter, dens vurderinger, dens begivenheder i proveniensen og dens fotos. Det kan ikke fortrydes.
 
 ## Ændr dens nøgleord
 
@@ -46,6 +46,27 @@ Nøgleordene under en ejendels navn kan ændres fra dens side.
 - Krydset på et nøgleord, eller at fjerne fluebenet i listen, tager det af. Du bliver spurgt først. Nøgleordet bliver på din konto til dine andre ejendele.
 
 Gå gennem listen med piletasterne, tryk på Enter for at sætte eller fjerne et flueben, og på Escape for at lukke den.
+
+## Tilføj fotos
+
+Et foto gør det let at genkende en ejendel og viser, hvordan den så ud, da du noterede den. Fotoene findes i **Fotos**, under toppen af ejendelens side, og hovedfotoet vises også i en cirkel ved siden af navnet.
+
+Så længe den ingen har, skal du vælge **Vælg fotos** eller slippe JPEG-, PNG- eller WebP-billeder på blokken. Når den har nogle, skal du vælge **Tilføj fotos** eller feltet **Tilføj** ved siden af de små fotos eller slippe billeder på blokken. Fotoene sendes et ad gangen, hver med sin fremdrift. Du kan annullere et, der ikke er færdigt, og blive ved med at bruge siden imens. Et foto, der ikke kan tilføjes, får en forklaring, og **Afvis** fjerner linjen.
+
+En ejendel kan have op til ti fotos. Når den har ti, bliver **Tilføj fotos** stående på siden, men kan ikke bruges, og blokken beder dig fjerne et først.
+
+Hvert foto gøres mindre, højst 2048 pixel på den længste led, og gemmes som WebP uden stedet, det blev taget, og kameraet, det kom fra. Det holder dine fotos små i din kontos lager. Originalbilledet gemmes ikke, så behold din egen kopi, hvis du får brug for den i fuld størrelse.
+
+Det første foto, du tilføjer, bliver **Hovedfoto**. Et foto vises stort, og de andre står ved siden af, mindre, i den rækkefølge du tilføjede dem, og hovedfotoet er markeret med en stjerne.
+
+- Vælg et lille foto eller knapperne forrige og næste for at vise et andet stort.
+- Vælg det store foto for at se det på fuld skærm. Skift mellem fotos med piletasterne eller knapperne forrige og næste. Tryk på Escape, vælg **Luk**, eller klik ved siden af fotoet for at lukke.
+- **Gør til hovedfoto** under det store foto sætter det på hovedpladsen.
+- **Fjern** under det store foto sletter det, når du bekræfter med **Fjern foto**. Når du fjerner hovedfotoet, bliver det næste hovedfoto.
+
+:::warning
+Et fjernet foto kan ikke bringes tilbage. Vil du vise det igen, skal du tilføje det fra din egen kopi.
+:::
 
 ## Giv den et navn, og vælg dens type
 
@@ -83,8 +104,8 @@ Skriv et nøgleord, og tryk på Enter eller komma. Et nøgleord, din konto aller
 
 Sæt flueben ved **Fremhæv denne ejendel** for at placere den øverst i **Alle ejendele**, efter de ejendele, der allerede er fremhævet.
 
-Fotos kommer i en senere udgivelse.
+Fotos tilføjes fra ejendelens side, når den er tilføjet, under **Fotos**.
 
 ## Fra API’et eller en assistent
 
-Alt på denne skærm kan også gøres gennem [API-referencen](/docs/api) og af en assistent, der er tilsluttet, som [MCP-vejledningen](/docs/mcp) forklarer.
+Alt på denne skærm kan også gøres gennem [API-referencen](/docs/api) og af en assistent, der er tilsluttet, som [MCP-vejledningen](/docs/mcp) forklarer. Fotos kan listes, tilføjes, gøres til hovedfoto og fjernes gennem API’et. En assistent ser fotos på en ejendel, den læser, men tilføjer eller fjerner dem ikke.

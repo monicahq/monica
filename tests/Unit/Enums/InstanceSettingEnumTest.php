@@ -88,7 +88,7 @@ class InstanceSettingEnumTest extends TestCase
             $this->assertEquals($configKey, $setting->configKey());
             $this->assertEquals($environmentVariable, $setting->environmentVariable());
             $this->assertEquals($kind, $setting->kind());
-            $this->assertEquals(InstanceSettingGroupEnum::SingleSignOn, $setting->group());
+            $this->assertSame(InstanceSettingGroupEnum::SingleSignOn, $setting->group());
         }
     }
 
@@ -107,7 +107,7 @@ class InstanceSettingEnumTest extends TestCase
             $this->assertEquals($configKey, $setting->configKey());
             $this->assertEquals($environmentVariable, $setting->environmentVariable());
             $this->assertEquals($kind, $setting->kind());
-            $this->assertEquals(InstanceSettingGroupEnum::SingleSignOn, $setting->group());
+            $this->assertSame(InstanceSettingGroupEnum::SingleSignOn, $setting->group());
         }
     }
 
@@ -118,7 +118,7 @@ class InstanceSettingEnumTest extends TestCase
 
         $this->assertEquals('monica.changelog_enabled', $setting->configKey());
         $this->assertEquals('MONICA_CHANGELOG_ENABLED', $setting->environmentVariable());
-        $this->assertEquals(InstanceSettingKindEnum::Boolean, $setting->kind());
+        $this->assertSame(InstanceSettingKindEnum::Boolean, $setting->kind());
         $this->assertFalse($setting->fixedAtDeployment());
     }
 
@@ -129,8 +129,8 @@ class InstanceSettingEnumTest extends TestCase
 
         $this->assertEquals('monica.testimonials_enabled', $setting->configKey());
         $this->assertEquals('TESTIMONIALS_ENABLED', $setting->environmentVariable());
-        $this->assertEquals(InstanceSettingKindEnum::Boolean, $setting->kind());
-        $this->assertEquals(InstanceSettingGroupEnum::Testimonials, $setting->group());
+        $this->assertSame(InstanceSettingKindEnum::Boolean, $setting->kind());
+        $this->assertSame(InstanceSettingGroupEnum::Testimonials, $setting->group());
         $this->assertEquals('switchedOff', $setting->warnsWhen());
         $this->assertFalse($setting->fixedAtDeployment());
     }

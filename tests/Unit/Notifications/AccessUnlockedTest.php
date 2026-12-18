@@ -132,6 +132,6 @@ class AccessUnlockedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_access_that_was_unlocked(): void
     {
-        $this->assertEquals(EmailType::AccessUnlocked, new AccessUnlocked(kind: AccessKindEnum::Lifetime)->emailType());
+        $this->assertSame(EmailType::AccessUnlocked, new AccessUnlocked(kind: AccessKindEnum::Lifetime)->emailType());
     }
 }

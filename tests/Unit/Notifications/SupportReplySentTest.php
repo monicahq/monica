@@ -35,7 +35,7 @@ class SupportReplySentTest extends TestCase
         $this->assertEquals('https://example.com/support/requests/1', $message->actionUrl);
         $this->assertEquals(['Replying to this email does not reach us. To answer, write from the request page.'], $message->outroLines);
         $this->assertStringContainsString('We changed it to Michael Scott Paper Company.', (string) $message->render());
-        $this->assertEquals(EmailType::SupportReplySent, $notification->emailType());
+        $this->assertSame(EmailType::SupportReplySent, $notification->emailType());
     }
 
     #[Test]

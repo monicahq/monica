@@ -45,7 +45,7 @@ class MarketplaceListingApprovedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_an_approved_listing(): void
     {
-        $this->assertEquals(EmailType::MarketplaceListingApproved, $this->notification()->emailType());
+        $this->assertSame(EmailType::MarketplaceListingApproved, $this->notification()->emailType());
     }
 
     private function notification(): MarketplaceListingApproved

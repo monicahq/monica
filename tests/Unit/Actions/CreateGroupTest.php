@@ -75,7 +75,7 @@ class CreateGroupTest extends TestCase
             startedPrecision: DatePrecisionEnum::Year,
         )->execute();
 
-        $this->assertEquals(DatePrecisionEnum::Unknown, $group->started_precision);
+        $this->assertSame(DatePrecisionEnum::Unknown, $group->started_precision);
     }
 
     #[Test]

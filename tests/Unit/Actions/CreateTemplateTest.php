@@ -125,7 +125,7 @@ class CreateTemplateTest extends TestCase
         )->execute();
 
         $this->assertEquals($entityType->id, $template->structure->entity_type_id);
-        $this->assertEquals(StructureAppliesToEnum::Entity, $template->structure->applies_to);
+        $this->assertSame(StructureAppliesToEnum::Entity, $template->structure->applies_to);
     }
 
     #[Test]

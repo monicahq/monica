@@ -340,7 +340,7 @@ class StructureVersionControllerTest extends TestCase
             ->assertUnprocessable()
             ->assertJsonValidationErrors(['version']);
 
-        $this->assertEquals(VersionStatusEnum::Draft, $version->refresh()->status);
+        $this->assertSame(VersionStatusEnum::Draft, $version->refresh()->status);
     }
 
     #[Test]
@@ -373,6 +373,6 @@ class StructureVersionControllerTest extends TestCase
         $this->json('DELETE', "/api/v1/templates/{$template->uuid}/versions/1")->assertNotFound();
 
         $this->assertModelExists($version);
-        $this->assertEquals(VersionStatusEnum::Draft, $version->refresh()->status);
+        $this->assertSame(VersionStatusEnum::Draft, $version->refresh()->status);
     }
 }

@@ -48,7 +48,7 @@ class PublishStructureVersionTest extends TestCase
 
         $version->refresh();
 
-        $this->assertEquals(VersionStatusEnum::Published, $version->status);
+        $this->assertSame(VersionStatusEnum::Published, $version->status);
         $this->assertNotNull($version->published_at);
 
         Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
@@ -129,8 +129,8 @@ class PublishStructureVersionTest extends TestCase
 
         new PublishStructureVersion(user: $user, structureVersion: $version)->execute();
 
-        $this->assertEquals(VersionStatusEnum::Published, $sectionVersion->fresh()->status);
-        $this->assertEquals(VersionStatusEnum::Published, $version->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $sectionVersion->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $version->fresh()->status);
     }
 
     #[Test]
@@ -155,7 +155,7 @@ class PublishStructureVersionTest extends TestCase
             //
         }
 
-        $this->assertEquals(VersionStatusEnum::Draft, $sectionVersion->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Draft, $sectionVersion->fresh()->status);
     }
 
     #[Test]
@@ -180,9 +180,9 @@ class PublishStructureVersionTest extends TestCase
             $this->assertEquals('The page Sales has nothing on it.', $exception->getMessage());
         }
 
-        $this->assertEquals(VersionStatusEnum::Draft, $sectionVersion->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Draft, $sectionVersion->fresh()->status);
         $this->assertNull($sectionVersion->section->fresh()->published_version_id);
-        $this->assertEquals(VersionStatusEnum::Draft, $version->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Draft, $version->fresh()->status);
     }
 
     #[Test]
@@ -196,7 +196,7 @@ class PublishStructureVersionTest extends TestCase
 
         new PublishStructureVersion(user: $user, structureVersion: $version)->execute();
 
-        $this->assertEquals(VersionStatusEnum::Published, $version->fresh()->status);
+        $this->assertSame(VersionStatusEnum::Published, $version->fresh()->status);
     }
 
     #[Test]

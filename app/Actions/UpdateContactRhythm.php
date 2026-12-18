@@ -50,7 +50,7 @@ class UpdateContactRhythm
 
         $this->user->authorize('keepInTouch', $this->contact);
 
-        $this->rhythm = $this->contact->rhythm()->firstOr(fn () => throw new ModelNotFoundException('Keep in touch is off for this contact.'));
+        $this->rhythm = $this->contact->rhythm()->firstOr(fn (): never => throw new ModelNotFoundException('Keep in touch is off for this contact.'));
 
         if ($this->frequency === RhythmFrequencyEnum::Days && ($this->days === null || $this->days < 1 || $this->days > RhythmFrequencyEnum::MAXIMUM_DAYS)) {
             throw new RhythmIsNotValid(trans_choice('Choose a number of days between 1 and :count.|Choose a number of days between 1 and :count.', RhythmFrequencyEnum::MAXIMUM_DAYS), 'days');

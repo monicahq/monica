@@ -31,6 +31,6 @@ class PasswordRemovedTest extends TestCase
     #[Test]
     public function it_belongs_in_the_journal_as_a_password_that_was_removed(): void
     {
-        $this->assertEquals(EmailType::PasswordRemoved, new PasswordRemoved()->emailType());
+        $this->assertSame(EmailType::PasswordRemoved, new PasswordRemoved()->emailType());
     }
 }

@@ -15,6 +15,7 @@ use App\Models\SupportRequest;
 use App\Models\User;
 use App\ViewModels\Admin\SupportQueueViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -38,6 +39,32 @@ class SupportQueueViewModelTest extends TestCase
         $this->assertEquals('Free plan', $row['access']);
         $this->assertEquals('1 week ago', $row['age']);
         $this->assertEquals(['To handle', 'Waiting on the user', 'Solved', 'All'], array_column($viewModel->views(), 'label'));
+    }
+
+    #[Test]
+    public function it_reads_the_access_of_twenty_five_rows_without_a_query_per_row(): void
+    {
+        SupportRequest::factory()->toHandle()->create();
+        (new SupportQueueViewModel(queue: new SupportQueue))->rows();
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $oneRow = (new SupportQueueViewModel(queue: new SupportQueue))->rows();
+        $queriesForOneRow = count(DB::getRawQueryLog());
+        DB::disableQueryLog();
+
+        SupportRequest::factory()->count(24)->toHandle()->create();
+
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+        $rows = (new SupportQueueViewModel(queue: new SupportQueue))->rows();
+        $queriesForTwentyFiveRows = count(DB::getRawQueryLog());
+        DB::disableQueryLog();
+
+        $this->assertCount(1, $oneRow);
+        $this->assertCount(25, $rows);
+        $this->assertSame(['Free plan'], array_values(array_unique(array_column($rows, 'access'))));
+        $this->assertSame($queriesForOneRow, $queriesForTwentyFiveRows);
     }
 
     #[Test]

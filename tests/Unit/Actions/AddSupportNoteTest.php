@@ -47,7 +47,7 @@ class AddSupportNoteTest extends TestCase
             'kind' => 'note',
             'author_name' => 'Oscar Martinez',
         ]);
-        $this->assertEquals(SupportRequestStatusEnum::ToHandle, $supportRequest->refresh()->status);
+        $this->assertSame(SupportRequestStatusEnum::ToHandle, $supportRequest->refresh()->status);
         $this->assertDatabaseCount('support_status_changes', 0);
         Notification::assertNothingSent();
         Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::SupportNoteAdded);

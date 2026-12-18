@@ -52,7 +52,7 @@ class TelegramRegistrationCheckControllerTest extends TestCase
     #[Test]
     public function it_says_telegram_could_not_be_reached(): void
     {
-        Http::fake(fn () => throw new ConnectionException('Connection timed out'));
+        Http::fake(fn (): never => throw new ConnectionException('Connection timed out'));
 
         $response = $this->actingAs($this->administrator())
             ->from('/admin/configuration')

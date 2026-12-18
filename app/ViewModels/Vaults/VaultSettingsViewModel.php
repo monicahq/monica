@@ -12,6 +12,7 @@ namespace App\ViewModels\Vaults;
 use App\Enums\StructureAppliesToEnum;
 use App\Enums\VaultColourEnum;
 use App\Enums\VersionStatusEnum;
+use App\Helpers\AccountUsage;
 use App\Helpers\VaultTrash;
 use App\Models\AccountExport;
 use App\Models\StructureVersion;
@@ -194,9 +195,7 @@ class VaultSettingsViewModel
 
     public function isTheLastVault(): bool
     {
-        return Vault::query()
-            ->where('account_id', $this->user->account_id)
-            ->count() === 1;
+        return AccountUsage::for($this->user->account)->vaultCount() === 1;
     }
 
     public function contactCount(): int

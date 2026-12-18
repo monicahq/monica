@@ -30,9 +30,9 @@ class ContactListColumnSourceEnumTest extends TestCase
     #[Test]
     public function it_sorts_only_by_what_the_contact_itself_holds(): void
     {
-        $this->assertEquals(ContactSortEnum::Nickname, ContactListColumnSourceEnum::Nickname->sort());
-        $this->assertEquals(ContactSortEnum::LastSpoke, ContactListColumnSourceEnum::LastSpoke->sort());
-        $this->assertEquals(ContactSortEnum::Added, ContactListColumnSourceEnum::Added->sort());
+        $this->assertSame(ContactSortEnum::Nickname, ContactListColumnSourceEnum::Nickname->sort());
+        $this->assertSame(ContactSortEnum::LastSpoke, ContactListColumnSourceEnum::LastSpoke->sort());
+        $this->assertSame(ContactSortEnum::Added, ContactListColumnSourceEnum::Added->sort());
         $this->assertNull(ContactListColumnSourceEnum::Email->sort());
         $this->assertNull(ContactListColumnSourceEnum::Field->sort());
     }
