@@ -31,12 +31,12 @@ class LinkSupportIssue extends Tool
 
     public function shouldRegister(Request $request): bool
     {
-        return $this->administers($request);
+        return $this->administersSupport($request);
     }
 
     public function handle(Request $request): Response
     {
-        if (! $this->administers($request)) {
+        if (! $this->administersSupport($request)) {
             throw $this->doesNotExist(__('That support request does not exist.'));
         }
 
