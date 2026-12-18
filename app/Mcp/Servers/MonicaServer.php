@@ -324,11 +324,13 @@ use App\Mcp\Tools\UpdateValueList;
 use App\Mcp\Tools\UpdateValueListItem;
 use App\Mcp\Tools\UpdateVault;
 use App\Mcp\Tools\WithdrawTestimonial;
+use Illuminate\Support\Str;
 use Laravel\Mcp\Server;
 use Laravel\Mcp\Server\Attributes\Instructions;
 use Laravel\Mcp\Server\Attributes\Name;
 use Laravel\Mcp\Server\Attributes\Version;
 use Laravel\Mcp\Server\Tool;
+use Laravel\Mcp\Server\Transport\HttpTransport;
 use Override;
 
 #[Name('Monica')]
@@ -763,5 +765,12 @@ class MonicaServer extends Server
     protected function boot(): void
     {
         $this->addMethod('tools/call', RecordedCallTool::class);
+
+        // HTTP serves one message per server. Keep discovery intact and let Laravel MCP
+        // check registration for just the requested tool before it can be called.
+        if ($this->transport instanceof HttpTransport && request()->json('method') === 'tools/call') {
+            $name = request()->json('params.name');
+            $this->tools = array_filter($this->tools, fn (string $class): bool => Str::kebab(class_basename($class)) === $name);
+        }
     }
 }

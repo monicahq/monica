@@ -18,6 +18,7 @@ use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 use Laravel\Mcp\Server\Tool;
 use Laravel\Sanctum\PersonalAccessToken;
 use PHPUnit\Framework\Attributes\Test;
@@ -27,6 +28,14 @@ use Tests\TestCase;
 class McpCatalogueTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function every_tool_uses_the_name_derived_from_its_class_for_http_calls(): void
+    {
+        foreach ($this->registeredTools() as $class) {
+            $this->assertSame(Str::kebab(class_basename($class)), app($class)->name());
+        }
+    }
 
     #[Test]
     public function the_public_smart_lists_reference_includes_every_registered_smart_list_tool(): void
