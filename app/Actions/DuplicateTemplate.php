@@ -125,9 +125,11 @@ class DuplicateTemplate
                     'shows_title' => $row->shows_title,
                     'is_collapsed_by_default' => $row->is_collapsed_by_default,
                 ]);
-
-                SectionVersion::query()->whereKey($row->section_version_id)->increment('usage_count');
             });
+
+            SectionVersion::query()
+                ->whereKey($this->source->assembly->pluck('section_version_id'))
+                ->increment('usage_count');
         });
     }
 

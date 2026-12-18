@@ -122,6 +122,29 @@ class McpCatalogueTest extends TestCase
     }
 
     #[Test]
+    public function it_asks_once_whether_anybody_administers_the_instance(): void
+    {
+        $user = User::factory()->create();
+        Administrator::factory()->create(['user_id' => $user->id]);
+        $key = $user->createToken('Every scope', ['*', 'administration']);
+
+        $lookupsOfTheInstance = 0;
+        DB::listen(function (QueryExecuted $query) use (&$lookupsOfTheInstance): void {
+            if (str_contains(str_replace(['"', '`'], '', $query->sql), 'from administrators where users.id = administrators.user_id')) {
+                $lookupsOfTheInstance++;
+            }
+        });
+
+        $this->withToken($key->plainTextToken)->postJson('/mcp', [
+            'jsonrpc' => '2.0',
+            'id' => 1,
+            'method' => 'tools/list',
+        ])->assertOk();
+
+        $this->assertSame(1, $lookupsOfTheInstance);
+    }
+
+    #[Test]
     public function the_catalogue_covers_every_tool_class_that_exists(): void
     {
         $onDisk = collect(glob(app_path('Mcp/Tools/*.php')))

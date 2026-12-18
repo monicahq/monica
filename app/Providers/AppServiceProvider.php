@@ -14,6 +14,7 @@ use App\Enums\SsoProviderEnum;
 use App\Helpers\ContactResolutionPrivacy;
 use App\Helpers\CountryCodes;
 use App\Helpers\FlagState;
+use App\Helpers\InstanceAdministrators;
 use App\Helpers\InstanceSettings;
 use App\Helpers\LocaleCollation;
 use App\Helpers\MaterializedDatabaseEngine;
@@ -24,6 +25,7 @@ use App\Jobs\SendRecordsToSearch;
 use App\Jobs\WithdrawRecordsFromSearch;
 use App\Listeners\EraseIntegrationCallSubjectLabel;
 use App\Models\Account;
+use App\Models\Administrator;
 use App\Models\OAuthConnection;
 use App\Models\Passkey;
 use App\Models\User;
@@ -36,6 +38,7 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Foundation\Events\DiagnosingHealth;
+use Illuminate\Foundation\Http\Events\RequestHandled;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Log\Context\Repository;
@@ -99,6 +102,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configurePasskeys();
 
         $this->app->scoped(CountryCodes::class);
+        $this->app->scoped(InstanceAdministrators::class);
 
         Passport::$deviceCodeGrantEnabled = false;
     }
@@ -144,9 +148,31 @@ class AppServiceProvider extends ServiceProvider
         $this->configureHead();
         $this->configureNightwatch();
         $this->configureSignInWithApple();
+        $this->configureInstanceAdministrators();
         $this->refuseDeactivatedUsers();
 
         Event::listen('eloquent.deleted: *', [EraseIntegrationCallSubjectLabel::class, 'handle']);
+    }
+
+    /**
+     * The scoped answer to whether anybody administers the instance is read again once somebody
+     * becomes or stops being an active administrator in the same request or job, and after every
+     * request, including the ones a test sends one after another in the same application.
+     */
+    private function configureInstanceAdministrators(): void
+    {
+        $forget = fn () => $this->app->forgetInstance(InstanceAdministrators::class);
+
+        Event::listen(RequestHandled::class, $forget);
+        Administrator::created($forget);
+        Administrator::deleted($forget);
+        User::deleted($forget);
+        User::restored($forget);
+        User::updated(function (User $user) use ($forget): void {
+            if ($user->wasChanged('is_active')) {
+                $forget();
+            }
+        });
     }
 
     /**

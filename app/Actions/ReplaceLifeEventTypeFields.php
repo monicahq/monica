@@ -79,6 +79,14 @@ class ReplaceLifeEventTypeFields
     private ?array $entityTypes = null;
 
     /**
+     * Every key already in the section version being written, kept as fields
+     * are added so a new one is not checked against the database each time.
+     *
+     * @var list<string>
+     */
+    private array $takenKeys = [];
+
+    /**
      * @param  list<array{reference: string, placement_id: ?int, name: string}>  $groups
      * @param  list<array{key: ?string, group: string, label: string, type: string, is_required: bool, help_text: ?string, settings: array<string, string>, choices: list<string>}>  $fields
      */
@@ -269,14 +277,16 @@ class ReplaceLifeEventTypeFields
             ->keyBy('key');
 
         $kept = [];
+        $this->takenKeys = $this->keysIn($sectionVersion);
 
         foreach ($wanted as $index => $field) {
-            $written = $this->writeOneField($sectionVersion, $standing->get((string) $field['key']), $field);
+            $written = $this->writeOneField($sectionVersion, $standing->get((string) $field['key']), $field, $index + 1);
 
             $written->position = $index + 1;
             $written->save();
 
             $kept[] = $written->key;
+            $this->takenKeys[] = $written->key;
         }
 
         $standing->reject(fn (Field $field): bool => in_array($field->key, $kept, true))
@@ -286,7 +296,7 @@ class ReplaceLifeEventTypeFields
     /**
      * @param  array<string, mixed>  $wanted
      */
-    private function writeOneField(SectionVersion $sectionVersion, ?Field $standing, array $wanted): Field
+    private function writeOneField(SectionVersion $sectionVersion, ?Field $standing, array $wanted, int $position): Field
     {
         $type = FieldTypeEnum::from($wanted['type']);
         $settings = $this->settings($type, $wanted['settings']);
@@ -316,6 +326,8 @@ class ReplaceLifeEventTypeFields
 
         if ($standing !== null) {
             new DestroyField(user: $this->user, field: $standing)->execute();
+
+            $this->takenKeys = $this->keysIn($sectionVersion);
         }
 
         return new CreateField(
@@ -334,7 +346,18 @@ class ReplaceLifeEventTypeFields
             repetitionOrder: $settings['repetition_order'] ?? null,
             relationTarget: $settings['relation_target'] ?? null,
             relationEntityType: $settings['relation_entity_type'] ?? null,
+            position: $position,
+            takenKeys: $this->takenKeys,
         )->execute();
+    }
+
+    /** @return list<string> */
+    private function keysIn(SectionVersion $sectionVersion): array
+    {
+        return Field::query()
+            ->where('section_version_id', $sectionVersion->id)
+            ->pluck('key')
+            ->all();
     }
 
     /**

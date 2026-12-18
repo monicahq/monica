@@ -38,6 +38,7 @@ class CreateField
      * @param  array<array-key, mixed>|null  $defaultValue
      * @param  array<string, mixed>|null  $options
      * @param  array<string, mixed>|null  $validation
+     * @param  list<string>|null  $takenKeys
      */
     public function __construct(
         private readonly User $user,
@@ -62,6 +63,8 @@ class CreateField
         private readonly ?RepetitionOrderEnum $repetitionOrder = null,
         private readonly ?RelationTargetEnum $relationTarget = null,
         private readonly ?EntityType $relationEntityType = null,
+        private readonly ?int $position = null,
+        private readonly ?array $takenKeys = null,
     ) {}
 
     public function execute(): Field
@@ -134,11 +137,6 @@ class CreateField
 
     private function create(): void
     {
-        $positions = Field::query()
-            ->where('section_version_id', $this->sectionVersion->id)
-            ->where('parent_field_id', $this->parent?->id)
-            ->pluck('position');
-
         $this->field = $this->sectionVersion->fields()->create([
             'account_id' => $this->sectionVersion->account_id,
             'type' => $this->type,
@@ -147,7 +145,7 @@ class CreateField
             'label_translation_key' => null,
             'help_text' => $this->helpText,
             'placeholder' => $this->placeholder,
-            'position' => ($positions->max() ?? 0) + 1,
+            'position' => $this->position ?? $this->nextPosition(),
             'is_required' => $this->isRequired,
             'is_sensitive' => $this->isSensitive,
             'is_highlighted' => $this->isHighlighted,
@@ -167,6 +165,16 @@ class CreateField
         ]);
     }
 
+    private function nextPosition(): int
+    {
+        $positions = Field::query()
+            ->where('section_version_id', $this->sectionVersion->id)
+            ->where('parent_field_id', $this->parent?->id)
+            ->pluck('position');
+
+        return ($positions->max() ?? 0) + 1;
+    }
+
     private function key(): string
     {
         return SlugBuilder::build(
@@ -174,10 +182,12 @@ class CreateField
             derivedFrom: $this->label,
             maxLength: Field::KEY_LENGTH,
             whenEmpty: 'field',
-            isTaken: fn (string $key): bool => Field::query()
-                ->where('section_version_id', $this->sectionVersion->id)
-                ->where('key', $key)
-                ->exists(),
+            isTaken: fn (string $key): bool => $this->takenKeys === null
+                ? Field::query()
+                    ->where('section_version_id', $this->sectionVersion->id)
+                    ->where('key', $key)
+                    ->exists()
+                : in_array($key, $this->takenKeys, true),
             separator: '_',
         );
     }

@@ -24,6 +24,7 @@ use App\Enums\VersionStatusEnum;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\ReminderNeedsADate;
+use App\Exceptions\TooManyRepetitions;
 use App\Exceptions\ValueListItemIsStopped;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -120,6 +121,49 @@ class SetFieldValuesTest extends TestCase
         $this->assertDatabaseMissing('field_values', ['field_id' => $nickname->id]);
         $this->assertDatabaseHas('field_values', ['field_id' => $department->id, 'value_list_item_id' => $sales->id]);
         $this->assertSame([$sales->id, $accounting->id], array_map('intval', FieldValue::query()->where('field_id', $teams->id)->sole()->value_list_item_ids));
+    }
+
+    #[Test]
+    public function it_counts_the_repetitions_once_and_reads_nothing_in_a_new_one_whatever_the_number_of_repetitions(): void
+    {
+        Queue::fake();
+
+        $three = $this->readsWhileAddingRepetitions(3);
+        $twelve = $this->readsWhileAddingRepetitions(12);
+
+        $this->assertSame($three, $twelve);
+        $this->assertSame(['counts' => 0, 'field_values' => 1], $twelve);
+    }
+
+    #[Test]
+    public function it_refuses_more_new_repetitions_than_the_repeater_allows(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $phones = $this->fieldOn($contact, ['key' => 'phones', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true, 'repeat_max' => 2]);
+        $number = $this->childOf($phones, ['key' => 'number', 'type' => FieldTypeEnum::Text]);
+        $held = FieldValueRow::factory()->create([
+            'account_id' => $user->account_id,
+            'valuable_type' => $contact->getMorphClass(),
+            'valuable_id' => $contact->id,
+            'field_id' => $phones->id,
+            'position' => 1,
+        ]);
+
+        $this->expectException(TooManyRepetitions::class);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($phones),
+            values: [$phones->id => [
+                ['id' => $held->id, 'values' => [$number->id => '570-555-0100']],
+                ['values' => [$number->id => '570-555-0101']],
+                ['values' => [$number->id => '570-555-0102']],
+            ]],
+        )->execute();
     }
 
     #[Test]
@@ -2581,6 +2625,50 @@ class SetFieldValuesTest extends TestCase
             'first_name' => 'Pam',
             'last_name' => 'Beesly',
         ]);
+    }
+
+    /** @return array{counts: int, field_values: int} */
+    private function readsWhileAddingRepetitions(int $repetitions): array
+    {
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $phones = $this->fieldOn($contact, ['key' => 'phones', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true, 'repeat_max' => $repetitions]);
+        $number = $this->childOf($phones, ['key' => 'number', 'type' => FieldTypeEnum::Text]);
+        $section = $this->sectionOf($phones);
+        $given = array_map(
+            fn (int $index): array => ['values' => [$number->id => "570-555-01{$index}"]],
+            range(10, 9 + $repetitions),
+        );
+
+        $reads = ['counts' => 0, 'field_values' => 0];
+        DB::listen(function (QueryExecuted $query) use (&$reads): void {
+            $sql = str_replace(['"', '`'], '', $query->sql);
+
+            if (str_starts_with($sql, 'select count(*) as aggregate from field_value_rows')) {
+                $reads['counts']++;
+            }
+
+            if (str_starts_with($sql, 'select * from field_values')) {
+                $reads['field_values']++;
+            }
+        });
+
+        Contact::withoutSyncingToSearch(fn (): int => new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$phones->id => $given],
+        )->execute());
+
+        DB::getEventDispatcher()->forget(QueryExecuted::class);
+
+        $this->assertSame(
+            range(1, $repetitions),
+            FieldValueRow::query()->where('field_id', $phones->id)->orderBy('id')->pluck('position')->all(),
+        );
+        $this->assertSame($repetitions, FieldValue::query()->where('field_id', $number->id)->count());
+
+        return $reads;
     }
 
     /** @param  array<string, mixed>  $attributes */

@@ -28,11 +28,14 @@ class CreateFieldValueRow
 {
     private FieldValueRow $row;
 
+    private int $count;
+
     public function __construct(
         private readonly User $user,
         private readonly Contact|Entity|LifeEvent $valuable,
         private readonly Field $field,
         private readonly bool $writesToTheJournal = true,
+        private readonly ?int $heldRepetitions = null,
     ) {}
 
     public function execute(): FieldValueRow
@@ -58,9 +61,9 @@ class CreateFieldValueRow
             throw new InvalidArgumentException('This field is not a repeater, so it holds no repetitions.');
         }
 
-        $count = $this->countTheRepetitions();
+        $this->count = $this->heldRepetitions ?? $this->countTheRepetitions();
 
-        if ($this->field->repeat_max !== null && $count >= $this->field->repeat_max) {
+        if ($this->field->repeat_max !== null && $this->count >= $this->field->repeat_max) {
             throw new TooManyRepetitions("This field allows at most {$this->field->repeat_max} repetitions.");
         }
     }
@@ -72,7 +75,7 @@ class CreateFieldValueRow
             'valuable_type' => $this->valuable->getMorphClass(),
             'valuable_id' => $this->valuable->id,
             'field_id' => $this->field->id,
-            'position' => $this->countTheRepetitions() + 1,
+            'position' => $this->count + 1,
         ]);
     }
 

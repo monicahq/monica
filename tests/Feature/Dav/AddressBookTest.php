@@ -22,6 +22,8 @@ use App\Models\GroupMember;
 use App\Models\Log;
 use App\Models\StructureVersion;
 use App\Models\User;
+use App\Models\ValueList;
+use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -770,6 +772,39 @@ class AddressBookTest extends TestCase
         $this->multiget($vault, $few);
         DB::enableQueryLog();
         $this->multiget($vault, $few)->assertStatus(207);
+        $forFew = count(DB::getQueryLog());
+        DB::flushQueryLog();
+        $this->multiget($vault, $many)->assertStatus(207);
+        $forMany = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        $this->assertSame($forFew, $forMany);
+    }
+
+    #[Test]
+    public function it_reads_the_labels_of_a_batch_of_cards_without_a_query_per_value(): void
+    {
+        $vault = $this->vault();
+        $version = Structure::withFields($this->user, [
+            ['type' => FieldTypeEnum::Email, 'label' => 'Work email'],
+        ]);
+        $list = ValueList::factory()->create(['account_id' => $vault->account_id]);
+        $make = fn (int $count): array => Contact::factory()->count($count)
+            ->create($this->inVault($vault, ['structure_version_id' => $version->id]))
+            ->each(fn (Contact $contact): FieldValue => $this->value($contact, $version, 0, [
+                'value_string' => "{$contact->uuid}@dundermifflin.test",
+                'value_list_item_id' => ValueListItem::factory()->create(['account_id' => $vault->account_id, 'value_list_id' => $list->id, 'label' => 'Scranton branch'])->id,
+            ]))
+            ->map(fn (Contact $contact): string => $contact->uuid.'.vcf')
+            ->all();
+
+        $few = $make(2);
+        $many = $make(10);
+
+        $this->multiget($vault, $few);
+        $this->multiget($vault, $many);
+        DB::enableQueryLog();
+        $this->multiget($vault, $few)->assertStatus(207)->assertSee('Scranton branch', escape: false);
         $forFew = count(DB::getQueryLog());
         DB::flushQueryLog();
         $this->multiget($vault, $many)->assertStatus(207);
