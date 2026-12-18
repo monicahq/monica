@@ -106,8 +106,10 @@ jobs:
           MEILI_NO_ANALYTICS: true
         ports:
           - 7700:7700
+        # Not localhost: in the image it resolves to ::1 first, and Meilisearch
+        # listens on IPv4 only.
         options: >-
-          --health-cmd="wget --no-verbose --spider http://localhost:7700/health"
+          --health-cmd="wget --no-verbose --spider http://127.0.0.1:7700/health"
           --health-interval=5s
           --health-timeout=5s
           --health-retries=3
