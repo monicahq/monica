@@ -178,16 +178,28 @@ class LifeEventTimeline
             $condition = $this->matchingCondition();
             $year = $this->yearOf('happened_on');
 
-            return DB::table('life_events')
+            // Every life event of the vault goes through these sums, so they are kept to two: without a
+            // filter the matching counts are the totals, and upcoming is whatever is not past.
+            $query = DB::table('life_events')
                 ->where('vault_id', $this->vault->id)
                 ->whereNull('deleted_at')
                 ->selectRaw("{$year} as year")
+                ->selectRaw('count(*) as total_all')
                 ->selectRaw('sum(case when happened_on < ? then 1 else 0 end) as past_all', [$today])
-                ->selectRaw('sum(case when happened_on >= ? then 1 else 0 end) as upcoming_all', [$today])
-                ->selectRaw("sum(case when happened_on < ? and {$condition['sql']} then 1 else 0 end) as past", [$today, ...$condition['bindings']])
-                ->selectRaw("sum(case when happened_on >= ? and {$condition['sql']} then 1 else 0 end) as upcoming", [$today, ...$condition['bindings']])
-                ->groupByRaw($year)
-                ->get();
+                ->groupByRaw($year);
+
+            if ($condition['bindings'] !== []) {
+                $query
+                    ->selectRaw("sum(case when {$condition['sql']} then 1 else 0 end) as total", $condition['bindings'])
+                    ->selectRaw("sum(case when happened_on < ? and {$condition['sql']} then 1 else 0 end) as past", [$today, ...$condition['bindings']]);
+            }
+
+            return $query->get()->each(function (stdClass $row): void {
+                $row->past ??= $row->past_all;
+                $row->total ??= $row->total_all;
+                $row->upcoming_all = $row->total_all - $row->past_all;
+                $row->upcoming = $row->total - $row->past;
+            });
         });
     }
 
