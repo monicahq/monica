@@ -4,7 +4,7 @@ title: Lisää jotain omistamaasi
 description: Kirjaa holviin jotain omistamaasi tyyppineen, säilytyspaikkoineen, arvoineen ja avainsanoineen.
 slug: lisaa-jotain-omistamaasi
 section: mallit-ja-mukauttaminen
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Lisää jotain omistamaasi
@@ -15,7 +15,7 @@ Avaa holvi ja valitse sivupalkista **Kaikki omaisuus**. Kun holvissa ei ole viel
 
 ## Löydä omistamasi
 
-Kun holvissa on jotain, **Kaikki omaisuus** avautuu kohtaan **Kaikki sijainnit**: kuinka monta omaisuuserää holvissa on, kuinka monessa sijainnissa ja minkä arvoisiksi ne on ilmoitettu. Korostamasi omaisuuserät tulevat ensin kohtaan **Korostetut täällä**, ja kaikki muu seuraa nimen mukaan tyyppeineen, säilytyspaikkoineen ja arvoineen. Lainaamasi omaisuuserä saa **Lainattu**-merkin.
+Kun holvissa on jotain, **Kaikki omaisuus** avautuu kohtaan **Kaikki sijainnit**: kuinka monta omaisuuserää holvissa on, kuinka monessa sijainnissa ja minkä arvoisiksi ne on ilmoitettu. Korostamasi omaisuuserät tulevat ensin kohtaan **Korostetut täällä**, ja kaikki muu seuraa nimen mukaan tyyppeineen, säilytyspaikkoineen ja arvoineen. Lainaamasi omaisuuserä saa **Lainattu**-merkin. Omaisuuserä, jolla on kuvia, näyttää pääkuvansa ennen nimeään, joten tunnistat sen yhdellä silmäyksellä; muut näyttävät tyyppinsä kuvakkeen.
 
 Vasemman reunan sarake luettelee sijaintisi, kukin sisäkkäin sen paikan alla, jonka sisällä se on, sekä sen, kuinka monta tämän holvin omaisuuserää niissä tai niiden sisällä säilytetään. Valitse yksi nähdäksesi vain sen sisällön. Yläpaneeli näyttää sen osoitteen tai osoitteen, jonka se perii ympäröivältä paikalta, sekä palkin, joka jakaa sen omaisuuserät sen sisällä olevien paikkojen kesken. Paikan itsensä luona säilytettävät omaisuuserät lasketaan kohtaan **Ei tarkkaa paikkaa**. Jokaisella sijainnilla on selaimessa oma osoitteensa, joten voit lisätä sen kirjanmerkkeihin tai palata siihen.
 

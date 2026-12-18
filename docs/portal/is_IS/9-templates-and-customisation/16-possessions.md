@@ -4,7 +4,7 @@ title: Bættu við einhverju sem þú átt
 description: Skráðu eitthvað sem þú átt í hvelfingu, með tegund, hvar það er geymt, hvers virði það er og efnisorðum.
 slug: baettu-vid-einhverju-sem-thu-att
 section: snidmat-og-sersnid
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Bættu við einhverju sem þú átt
@@ -15,7 +15,7 @@ Opnaðu hvelfingu og veldu **Allar eigur** á hliðarstikunni. Meðan hvelfingin
 
 ## Finndu það sem þú átt
 
-Þegar hvelfingin geymir eitthvað opnast **Allar eigur** á **Allar staðsetningar**: hversu margar eignir hvelfingin geymir, á hversu mörgum staðsetningum og hvers virði þær eru taldar vera. Eignirnar sem þú settir í forgrunn koma fyrst undir **Í forgrunni hér**, og allt annað fylgir eftir nafni, með tegund, hvar það er geymt og verðmæti. Eign sem þú lánaðir ber merkið **Lánað**.
+Þegar hvelfingin geymir eitthvað opnast **Allar eigur** á **Allar staðsetningar**: hversu margar eignir hvelfingin geymir, á hversu mörgum staðsetningum og hvers virði þær eru taldar vera. Eignirnar sem þú settir í forgrunn koma fyrst undir **Í forgrunni hér**, og allt annað fylgir eftir nafni, með tegund, hvar það er geymt og verðmæti. Eign sem þú lánaðir ber merkið **Lánað**. Eign með myndum sýnir aðalmynd sína á undan nafninu, svo þú kemur auga á hana í sjónhendingu; hinar sýna táknmynd tegundar sinnar.
 
 Dálkurinn til vinstri telur upp staðsetningarnar þínar, hverja innan þess staðar sem hún er í, ásamt því hversu margar af eignum þessarar hvelfingar eru geymdar þar eða innan hans. Veldu eina til að sjá aðeins það sem hún geymir. Spjaldið efst gefur upp heimilisfang hennar, eða það heimilisfang sem hún tekur frá staðnum í kringum hana, og stiku sem skiptir eignum hennar milli staðanna innan hennar. Eignir sem eru geymdar á staðnum sjálfum eru taldar sem **Enginn tiltekinn staður**. Hver staðsetning hefur sitt eigið vistfang í vafranum, svo þú getur sett bókamerki við hana eða farið aftur á hana.
 

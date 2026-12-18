@@ -4,7 +4,7 @@ title: Añada algo que posee
 description: Registre en una bóveda algo que posee, con su tipo, dónde se guarda, cuánto vale y sus palabras clave.
 slug: anada-algo-que-posee
 section: plantillas-y-personalizacion
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Añada algo que posee
@@ -15,7 +15,7 @@ Abra una bóveda y elija **Todas las pertenencias** en la barra lateral. Mientra
 
 ## Encontrar lo que posee
 
-Cuando la bóveda ya contiene algo, **Todas las pertenencias** se abre en **Todas las ubicaciones**: cuántas pertenencias contiene la bóveda, en cuántas ubicaciones y cuánto se declara que valen. Las pertenencias que destacó van primero, en **Destacadas aquí**, y el resto sigue por nombre, con su tipo, dónde se guarda y su valor. Una pertenencia que prestó lleva una insignia **Prestada**.
+Cuando la bóveda ya contiene algo, **Todas las pertenencias** se abre en **Todas las ubicaciones**: cuántas pertenencias contiene la bóveda, en cuántas ubicaciones y cuánto se declara que valen. Las pertenencias que destacó van primero, en **Destacadas aquí**, y el resto sigue por nombre, con su tipo, dónde se guarda y su valor. Una pertenencia que prestó lleva una insignia **Prestada**. Una pertenencia con fotos muestra su foto principal antes de su nombre, para que la reconozca de un vistazo; las demás muestran el icono de su tipo.
 
 La columna de la izquierda enumera sus ubicaciones, cada una anidada bajo el lugar en el que está, con cuántas pertenencias de esta bóveda se guardan allí o en cualquier lugar de su interior. Elija una para ver solo lo que contiene. El panel de arriba da su dirección, o la dirección que toma del lugar que la rodea, y una barra que reparte sus pertenencias entre los lugares de su interior. Las pertenencias guardadas en el propio lugar se cuentan como **Sin un lugar concreto**. Cada ubicación tiene su propia dirección en el navegador, así que puede guardarla como marcador o volver a ella.
 

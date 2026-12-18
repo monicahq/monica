@@ -4,7 +4,7 @@ title: Magdagdag ng pag-aari
 description: Itala sa isang kaban ang isang pag-aari mo, kasama ang uri nito, kung saan ito itinatago, magkano ang halaga nito at ang mga tag nito.
 slug: magdagdag-ng-pag-aari
 section: mga-template-at-pag-personalize
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Magdagdag ng pag-aari
@@ -15,7 +15,7 @@ Magbukas ng kaban at piliin ang **Lahat ng ari-arian** sa sidebar. Habang wala p
 
 ## Hanapin ang mga pag-aari mo
 
-Kapag may laman na ang kaban, bubukas ang **Lahat ng ari-arian** sa **Lahat ng lokasyon**: kung ilang ari-arian ang laman ng kaban, sa ilang lokasyon, at magkano ang idineklarang halaga ng mga ito. Una ang mga ari-ariang itinampok mo sa ilalim ng **Itinatampok dito**, at kasunod ang lahat ng iba pa ayon sa pangalan, kasama ang uri nito, kung saan ito itinatago at ang halaga nito. May badge na **Ipinahiram** ang ari-ariang ipinahiram mo.
+Kapag may laman na ang kaban, bubukas ang **Lahat ng ari-arian** sa **Lahat ng lokasyon**: kung ilang ari-arian ang laman ng kaban, sa ilang lokasyon, at magkano ang idineklarang halaga ng mga ito. Una ang mga ari-ariang itinampok mo sa ilalim ng **Itinatampok dito**, at kasunod ang lahat ng iba pa ayon sa pangalan, kasama ang uri nito, kung saan ito itinatago at ang halaga nito. May badge na **Ipinahiram** ang ari-ariang ipinahiram mo. Ipinapakita ng ari-ariang may mga larawan ang pangunahing larawan nito bago ang pangalan nito, kaya makikilala mo ito sa isang tingin; ipinapakita naman ng iba ang icon ng uri nila.
 
 Nakalista sa column sa kaliwa ang mga lokasyon mo, bawat isa ay nakapaloob sa lugar na kinalalagyan nito, kasama ang bilang ng ari-arian ng kabang ito na nakatago roon o saanman sa loob nito. Pumili ng isa para makita lang ang laman nito. Ibinibigay ng panel sa itaas ang address nito, o ang address na hiniram nito sa lugar sa paligid, at isang bar na naghahati sa mga ari-arian nito sa mga lugar sa loob nito. Ang mga ari-ariang nakatago mismo sa lugar ay binibilang bilang **Walang tiyak na puwesto**. May sariling address sa browser ang bawat lokasyon, kaya puwede mo itong i-bookmark o balikan.
 

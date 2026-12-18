@@ -170,9 +170,13 @@
             <ul class="grid grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] gap-3">
               @foreach ($featured as $possession)
                 <li class="relative flex gap-3 rounded-lg border border-hairline bg-canvas px-4 py-3.5 shadow-panel transition-colors duration-(--duration-fast) ease-out hover:bg-hover">
-                  <span class="flex size-8 flex-none items-center justify-center rounded-md {{ $possession['tint'] }}" aria-hidden="true">
-                    <x-icon :name="$possession['icon']" :size="16" />
-                  </span>
+                  @if ($possession['photoUrl'])
+                    <x-image :src="$possession['photoUrl']" alt="" width="32" height="32" class="size-8 flex-none rounded-md bg-card object-cover ring-1 ring-hairline" />
+                  @else
+                    <span class="flex size-8 flex-none items-center justify-center rounded-md {{ $possession['tint'] }}" aria-hidden="true">
+                      <x-icon :name="$possession['icon']" :size="16" />
+                    </span>
+                  @endif
                   <span class="flex min-w-0 flex-1 flex-col gap-0.5">
                     <a href="{{ $possession['url'] }}" class="focus-ring rounded-sm text-sm font-semibold text-ink no-underline after:absolute after:inset-0 after:rounded-lg">{{ $possession['name'] }}</a>
                     <span class="text-sm text-muted">{{ $possession['place'] }} · {{ $possession['value'] }}</span>
@@ -199,9 +203,13 @@
               <ul class="divide-y divide-hairline">
                 @foreach ($others as $possession)
                   <li class="relative flex items-center gap-3 px-4 py-3 transition-colors duration-(--duration-fast) ease-out hover:bg-hover">
-                    <span class="flex size-8 flex-none items-center justify-center rounded-md {{ $possession['tint'] }}" aria-hidden="true">
-                      <x-icon :name="$possession['icon']" :size="16" />
-                    </span>
+                    @if ($possession['photoUrl'])
+                      <x-image :src="$possession['photoUrl']" alt="" width="32" height="32" class="size-8 flex-none rounded-md bg-card object-cover ring-1 ring-hairline" />
+                    @else
+                      <span class="flex size-8 flex-none items-center justify-center rounded-md {{ $possession['tint'] }}" aria-hidden="true">
+                        <x-icon :name="$possession['icon']" :size="16" />
+                      </span>
+                    @endif
                     <span class="min-w-0 flex-1">
                       <a href="{{ $possession['url'] }}" class="focus-ring block truncate rounded-sm text-sm font-semibold text-ink no-underline after:absolute after:inset-0">{{ $possession['name'] }}</a>
                       <span class="block truncate text-sm text-muted">{{ $possession['type'] }} · {{ $possession['place'] }}</span>

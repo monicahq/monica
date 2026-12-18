@@ -4,7 +4,7 @@ title: Sahip olduğunuz bir şeyi ekleyin
 description: Sahip olduğunuz bir şeyi türü, saklandığı yer, değeri ve anahtar kelimeleriyle bir kasaya kaydedin.
 slug: sahip-oldugunuz-bir-seyi-ekleyin
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Sahip olduğunuz bir şeyi ekleyin
@@ -15,7 +15,7 @@ Bir kasayı açın ve kenar çubuğunda **Tüm eşyalar** seçeneğini seçin. K
 
 ## Sahip olduklarınızı bulun
 
-Kasada bir şey olduktan sonra **Tüm eşyalar**, **Tüm konumlar** görünümüyle açılır: kasanın kaç eşya içerdiği, kaç konuma dağıldığı ve değerinin ne kadar beyan edildiği. Öne çıkardığınız eşyalar **Burada öne çıkanlar** altında en başta gelir, geri kalanı ada göre izler; her birinin türü, saklandığı yer ve değeri gösterilir. Ödünç verdiğiniz bir eşyada **Ödünç verildi** rozeti bulunur.
+Kasada bir şey olduktan sonra **Tüm eşyalar**, **Tüm konumlar** görünümüyle açılır: kasanın kaç eşya içerdiği, kaç konuma dağıldığı ve değerinin ne kadar beyan edildiği. Öne çıkardığınız eşyalar **Burada öne çıkanlar** altında en başta gelir, geri kalanı ada göre izler; her birinin türü, saklandığı yer ve değeri gösterilir. Ödünç verdiğiniz bir eşyada **Ödünç verildi** rozeti bulunur. Fotoğrafı olan bir eşya, adından önce ana fotoğrafını gösterir; böylece onu bir bakışta tanırsınız. Diğerleri türlerinin simgesini gösterir.
 
 Soldaki sütun konumlarınızı, her biri içinde bulunduğu yerin altına yerleştirilmiş olarak listeler; yanında bu kasadaki kaç eşyanın orada ya da onun içinde herhangi bir yerde saklandığı yazar. Yalnızca neyi içerdiğini görmek için birini seçin. Üstteki panel konumun adresini ya da çevresindeki yerden aldığı adresi ve eşyalarını içindeki yerler arasında bölüştüren bir çubuğu gösterir. Konumun kendisinde saklanan eşyalar **Belirli bir yer yok** olarak sayılır. Her konumun tarayıcıda kendi adresi vardır; böylece onu yer imi olarak kaydedebilir ya da sonra geri dönebilirsiniz.
 

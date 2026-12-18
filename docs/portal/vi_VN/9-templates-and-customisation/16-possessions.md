@@ -4,7 +4,7 @@ title: Thêm một thứ bạn sở hữu
 description: Ghi lại một thứ bạn sở hữu trong một kho, với loại, nơi cất giữ, giá trị và từ khóa của nó.
 slug: them-mot-thu-ban-so-huu
 section: mau-va-tuy-chinh
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Thêm một thứ bạn sở hữu
@@ -15,7 +15,7 @@ Mở một kho và chọn **Tất cả tài sản** trong thanh bên. Khi kho ch
 
 ## Tìm những gì bạn sở hữu
 
-Khi kho đã có tài sản, **Tất cả tài sản** mở ra ở **Tất cả vị trí**: kho có bao nhiêu tài sản, trải trên bao nhiêu vị trí, và chúng được khai báo là đáng giá bao nhiêu. Những tài sản bạn đánh dấu nổi bật đứng đầu dưới **Nổi bật tại đây**, mọi thứ còn lại theo sau theo tên, kèm loại, nơi cất giữ và giá trị. Một tài sản bạn đã cho mượn mang nhãn **Đã cho mượn**.
+Khi kho đã có tài sản, **Tất cả tài sản** mở ra ở **Tất cả vị trí**: kho có bao nhiêu tài sản, trải trên bao nhiêu vị trí, và chúng được khai báo là đáng giá bao nhiêu. Những tài sản bạn đánh dấu nổi bật đứng đầu dưới **Nổi bật tại đây**, mọi thứ còn lại theo sau theo tên, kèm loại, nơi cất giữ và giá trị. Một tài sản bạn đã cho mượn mang nhãn **Đã cho mượn**. Một tài sản có ảnh hiện ảnh chính trước tên, để bạn nhận ra nó ngay; các tài sản khác hiện biểu tượng theo loại của chúng.
 
 Cột bên trái liệt kê các vị trí của bạn, mỗi vị trí lồng dưới nơi chứa nó, kèm số tài sản của kho này được cất ở đó hoặc ở bất kỳ nơi nào bên trong. Chọn một vị trí để chỉ xem những gì nó chứa. Bảng ở trên cùng cho biết địa chỉ của vị trí, hoặc địa chỉ nó lấy từ nơi chứa quanh nó, và một thanh chia các tài sản của nó giữa những nơi bên trong. Các tài sản được cất ngay tại chính vị trí đó được tính là **Không có chỗ cụ thể**. Mỗi vị trí có địa chỉ riêng trong trình duyệt, nên bạn có thể đánh dấu trang hoặc quay lại nó.
 

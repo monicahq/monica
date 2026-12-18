@@ -4,7 +4,7 @@ title: Ajouter ce que vous possédez
 description: Enregistrez ce que vous possédez dans un coffre, avec son type, son emplacement, sa valeur et ses mots-clés.
 slug: ajouter-ce-que-vous-possedez
 section: modeles-et-personnalisation
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Ajouter ce que vous possédez
@@ -15,7 +15,7 @@ Ouvrez un coffre et choisissez **Tous les biens** dans la barre latérale. Tant 
 
 ## Retrouver ce que vous possédez
 
-Dès que le coffre contient quelque chose, **Tous les biens** s’ouvre sur **Tous les emplacements** : combien de biens le coffre contient, répartis sur combien d’emplacements, et ce qu’ils sont déclarés valoir. Les biens que vous avez mis en avant viennent d’abord sous **Mis en avant ici**, puis tout le reste suit par ordre alphabétique, avec son type, son emplacement et sa valeur. Un bien que vous avez prêté porte un badge **Prêté**.
+Dès que le coffre contient quelque chose, **Tous les biens** s’ouvre sur **Tous les emplacements** : combien de biens le coffre contient, répartis sur combien d’emplacements, et ce qu’ils sont déclarés valoir. Les biens que vous avez mis en avant viennent d’abord sous **Mis en avant ici**, puis tout le reste suit par ordre alphabétique, avec son type, son emplacement et sa valeur. Un bien que vous avez prêté porte un badge **Prêté**. Un bien qui a des photos montre sa photo principale avant son nom, pour que vous le repériez d’un coup d’œil ; les autres montrent l’icône de leur type.
 
 La colonne de gauche liste vos emplacements, chacun imbriqué sous celui dans lequel il se trouve, avec le nombre de biens de ce coffre qui y sont rangés ou qui s’y trouvent à un niveau quelconque. Choisissez-en un pour ne voir que ce qu’il contient. Le panneau du haut donne son adresse, ou celle qu’il reprend de l’emplacement qui l’entoure, et une barre qui répartit ses biens entre les emplacements qu’il contient. Les biens rangés à l’emplacement lui-même sont comptés dans **Sans emplacement précis**. Chaque emplacement a sa propre adresse dans le navigateur : vous pouvez donc l’ajouter à vos favoris ou y revenir.
 

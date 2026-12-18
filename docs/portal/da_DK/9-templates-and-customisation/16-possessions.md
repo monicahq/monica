@@ -4,7 +4,7 @@ title: Tilføj noget, du ejer
 description: Registrer noget, du ejer, i en boks med dets type, hvor det opbevares, hvad det er værd og dets nøgleord.
 slug: tilfoj-noget-du-ejer
 section: skabeloner-og-tilpasning
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Tilføj noget, du ejer
@@ -15,7 +15,7 @@ En ejendel er noget, du ejer, registreret i én boks: en bil, et ur, det gode ka
 
 ## Find det, du ejer
 
-Når boksen indeholder noget, åbner **Alle ejendele** på **Alle placeringer**: hvor mange ejendele boksen indeholder, på hvor mange placeringer, og hvad de er angivet til at være værd. De ejendele, du har fremhævet, kommer først under **Fremhævet her**, og alt det andet følger efter navn med sin type, sin placering og sin værdi. En ejendel, du har lånt ud, har et mærke med **Udlånt**.
+Når boksen indeholder noget, åbner **Alle ejendele** på **Alle placeringer**: hvor mange ejendele boksen indeholder, på hvor mange placeringer, og hvad de er angivet til at være værd. De ejendele, du har fremhævet, kommer først under **Fremhævet her**, og alt det andet følger efter navn med sin type, sin placering og sin værdi. En ejendel, du har lånt ud, har et mærke med **Udlånt**. En ejendel med fotos viser sit hovedfoto foran navnet, så du kan genkende den med et enkelt blik; de andre viser ikonet for deres type.
 
 Kolonnen til venstre viser dine placeringer, hver indlejret under det sted, den ligger inden i, med hvor mange af boksens ejendele der opbevares dér eller et sted inden i. Vælg en for kun at se det, den rummer. Panelet øverst giver dens adresse, eller den adresse den arver fra stedet omkring den, og en bjælke, der fordeler dens ejendele mellem stederne inden i den. Ejendele, der opbevares på selve stedet, tælles som **Intet bestemt sted**. Hver placering har sin egen adresse i browseren, så du kan lave et bogmærke til den eller vende tilbage til den.
 

@@ -4,7 +4,7 @@ title: Oʻzingizga tegishli narsani qoʻshish
 description: Oʻzingizga tegishli narsani seyfda turi, saqlanadigan joyi, qiymati va teglari bilan yozib qoʻying.
 slug: ozingizga-tegishli-narsani-qoshish
 section: shablonlar-va-moslashtirish
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Oʻzingizga tegishli narsani qoʻshish
@@ -15,7 +15,7 @@ Seyfni oching va yon panelda **Barcha mol-mulk** ni tanlang. Seyfda hali hech na
 
 ## Oʻzingizga tegishli narsalarni topish
 
-Seyfda biror narsa paydo boʻlgach, **Barcha mol-mulk** **Barcha joylar** bilan ochiladi: seyfda nechta mulk borligi, nechta joyda saqlanishi va ularning eʼlon qilingan qiymati qancha ekani. Ajratib koʻrsatgan mulklaringiz **Bu yerda ajratilganlar** ostida birinchi turadi, qolgan hammasi nom boʻyicha ketma-ket keladi, turi, saqlanadigan joyi va qiymati bilan. Qarzga bergan mulkingizda **Qarzga berilgan** belgisi boʻladi.
+Seyfda biror narsa paydo boʻlgach, **Barcha mol-mulk** **Barcha joylar** bilan ochiladi: seyfda nechta mulk borligi, nechta joyda saqlanishi va ularning eʼlon qilingan qiymati qancha ekani. Ajratib koʻrsatgan mulklaringiz **Bu yerda ajratilganlar** ostida birinchi turadi, qolgan hammasi nom boʻyicha ketma-ket keladi, turi, saqlanadigan joyi va qiymati bilan. Qarzga bergan mulkingizda **Qarzga berilgan** belgisi boʻladi. Suratlari bor mulk nomidan oldin asosiy suratini koʻrsatadi, shuning uchun uni bir qarashda tanib olasiz; qolganlari oʻz turining nishonchasini koʻrsatadi.
 
 Chap tomondagi ustunda joylaringiz roʻyxati koʻrsatiladi, har biri oʻzi ichida turgan joyning ostida joylashadi, shu seyfdagi nechta mulk u yerda yoki uning ichidagi istalgan joyda saqlanayotgani bilan. Faqat shu joyda nima borligini koʻrish uchun birini tanlang. Yuqoridagi panelda uning manzili yoki atrofidagi joydan oladigan manzili, hamda mulklarini ichidagi joylar oʻrtasida taqsimlovchi chiziq koʻrsatiladi. Joyning oʻzida saqlanayotgan mulklar **Aniq joy yoʻq** deb sanaladi. Har bir joyning brauzerda oʻz manzili bor, shuning uchun uni xatchoʻpga qoʻyish yoki keyin unga qaytish mumkin.
 

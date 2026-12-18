@@ -4,7 +4,7 @@ title: Adicionar algo que possui
 description: Registe num cofre algo que possui, com o seu tipo, onde está guardado, quanto vale e as suas palavras-chave.
 slug: bens
 section: modelos-e-personalizacao
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Adicionar algo que possui
@@ -15,7 +15,7 @@ Abra um cofre e escolha **Todos os bens** na barra lateral. Enquanto o cofre ain
 
 ## Encontrar o que possui
 
-Quando o cofre já tem algo, **Todos os bens** abre em **Todos os locais**: quantos bens o cofre contém, em quantos locais, e quanto se declara que valem. Os bens que pôs em destaque vêm primeiro, em **Em destaque aqui**, e todos os outros seguem por nome, com o seu tipo, onde estão guardados e o seu valor. Um bem que emprestou tem um selo **Emprestado**.
+Quando o cofre já tem algo, **Todos os bens** abre em **Todos os locais**: quantos bens o cofre contém, em quantos locais, e quanto se declara que valem. Os bens que pôs em destaque vêm primeiro, em **Em destaque aqui**, e todos os outros seguem por nome, com o seu tipo, onde estão guardados e o seu valor. Um bem que emprestou tem um selo **Emprestado**. Um bem com fotografias mostra a sua fotografia principal antes do nome, para que o reconheça num relance; os outros mostram o ícone do seu tipo.
 
 A coluna da esquerda lista os seus locais, cada um dentro daquele em que se encontra, com quantos bens deste cofre estão guardados aí ou em qualquer local no seu interior. Escolha um para ver só o que contém. O painel no topo indica a sua morada, ou a morada que herda do local à sua volta, e uma barra que reparte os seus bens pelos locais no seu interior. Os bens guardados no próprio local contam como **Sem um sítio específico**. Cada local tem o seu próprio endereço no navegador, por isso pode guardá-lo nos marcadores ou voltar a ele.
 

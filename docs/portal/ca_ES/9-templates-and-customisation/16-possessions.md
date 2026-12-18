@@ -4,7 +4,7 @@ title: Afegeix una cosa que tens
 description: Registra en una caixa forta una cosa que tens, amb el seu tipus, on es guarda, què val i les seves paraules clau.
 slug: afegeix-una-cosa-que-tens
 section: plantilles-i-personalitzacio
-last_updated: 2026-12-17
+last_updated: 2026-12-18
 ---
 
 # Afegeix una cosa que tens
@@ -15,7 +15,7 @@ Obre una caixa forta i tria **Tots els béns** a la barra lateral. Mentre la cai
 
 ## Trobar el que tens
 
-Quan la caixa forta ja té alguna cosa, **Tots els béns** s’obre a **Totes les ubicacions**: quants béns té la caixa forta, en quantes ubicacions, i quant es declara que valen. Els béns que has destacat van primer, a **Destacats aquí**, i la resta els segueix per ordre de nom, amb el seu tipus, on es guarden i el seu valor. Un bé que has deixat porta la insígnia **Prestat**.
+Quan la caixa forta ja té alguna cosa, **Tots els béns** s’obre a **Totes les ubicacions**: quants béns té la caixa forta, en quantes ubicacions, i quant es declara que valen. Els béns que has destacat van primer, a **Destacats aquí**, i la resta els segueix per ordre de nom, amb el seu tipus, on es guarden i el seu valor. Un bé que has deixat porta la insígnia **Prestat**. Un bé amb fotos mostra la seva foto principal abans del nom, perquè el reconeguis d’un cop d’ull; els altres mostren la icona del seu tipus.
 
 La columna de l’esquerra llista les teves ubicacions, cadascuna dins del lloc on és, amb quants béns d’aquesta caixa forta s’hi guarden o hi són a dins. Tria’n una per veure només el que conté. El quadre de dalt en dona l’adreça, o l’adreça que pren del lloc que l’envolta, i una barra que reparteix els seus béns entre els llocs que té a dins. Els béns guardats al lloc mateix es compten com a **Sense un lloc concret**. Cada ubicació té la seva pròpia adreça al navegador, de manera que la pots desar als preferits o tornar-hi.
 
