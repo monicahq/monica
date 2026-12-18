@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\View\Components\Vault;
 
+use App\Helpers\AccountUsage;
 use App\Models\EntityType;
 use App\Models\PossessionType;
 use App\Models\SmartList;
@@ -31,16 +32,23 @@ class Sidebar extends Component
     {
         $showsThings = $this->vault->shows_things && PossessionType::query()->where('account_id', $this->vault->account_id)->exists();
 
+        $vaults = VaultModel::query()
+            ->where('account_id', $this->vault->account_id)
+            ->orderByDesc('is_default')
+            ->orderBy('position')
+            ->get();
+
+        if ($this->vault->account_id === $this->user->account_id) {
+            $this->vault->setRelation('account', $this->user->account);
+            AccountUsage::for($this->user->account)->setVaultCount($vaults->count());
+        }
+
         return view('components.vault.sidebar', [
             'entityTypes' => $this->vault->shows_people ? $this->entityTypes() : [],
             'showsThings' => $showsThings,
             'searchShortcut' => $this->searchShortcut(),
             'smartLists' => $this->vault->shows_people ? $this->smartLists() : null,
-            'vaults' => VaultModel::query()
-                ->where('account_id', $this->vault->account_id)
-                ->orderByDesc('is_default')
-                ->orderBy('position')
-                ->get(),
+            'vaults' => $vaults,
             'isFree' => $this->user->account->isOnFreePlan(),
         ]);
     }

@@ -11,6 +11,7 @@ namespace App\ViewModels\Vaults;
 
 use App\Enums\StructureAppliesToEnum;
 use App\Enums\VaultColourEnum;
+use App\Helpers\AccountUsage;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
@@ -98,7 +99,7 @@ class VaultFormViewModel
 
     public function isFirstVault(): bool
     {
-        return once(fn (): bool => ! Vault::query()->where('account_id', $this->user->account_id)->exists());
+        return once(fn (): bool => AccountUsage::for($this->user->account)->vaultCount() === 0);
     }
 
     public function currentDefaultName(): ?string

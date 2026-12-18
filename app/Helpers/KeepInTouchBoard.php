@@ -72,10 +72,13 @@ class KeepInTouchBoard
                 ->where('is_deceased', false)
                 ->listed()
                 ->matchingSearch($this->query)
-                ->with(['rhythm', 'avatar', 'vault'])
+                ->with(['rhythm', 'avatar'])
                 ->get();
 
-            $contacts->each(fn (Contact $contact) => $contact->rhythm?->setRelation('contact', $contact));
+            foreach ($contacts as $contact) {
+                $contact->setRelation('vault', $this->vault);
+                $contact->rhythm?->setRelation('contact', $contact);
+            }
 
             return $contacts
                 ->groupBy(fn (Contact $contact): string => KeepInTouchLaneEnum::fromRhythm($contact->rhythm)->value)

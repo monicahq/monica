@@ -177,13 +177,14 @@ class KeepInTouchBoardViewModel
         $contact = Contact::query()
             ->where('account_id', $this->user->account_id)
             ->where('vault_id', $this->vault->id)
-            ->with(['rhythm', 'vault'])
+            ->with('rhythm')
             ->find($this->movedContactId);
 
         if ($contact === null) {
             return null;
         }
 
+        $contact->setRelation('vault', $this->vault);
         $contact->rhythm?->setRelation('contact', $contact);
 
         return [

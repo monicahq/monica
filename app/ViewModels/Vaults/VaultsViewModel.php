@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
+use App\Helpers\AccountUsage;
 use App\Helpers\ContactAvatar;
 use App\Models\Contact;
 use App\Models\User;
@@ -52,7 +53,10 @@ class VaultsViewModel
             ->orderedByRecentVisit()
             ->get();
 
+        AccountUsage::for($this->user->account)->setVaultCount($vaults->count());
+
         return $vaults
+            ->each(fn (Vault $vault) => $vault->setRelation('account', $this->user->account))
             ->map(fn (Vault $vault): array => [
                 'name' => $vault->name,
                 'initial' => mb_strtoupper((string) grapheme_substr($vault->name, 0, 1)),
