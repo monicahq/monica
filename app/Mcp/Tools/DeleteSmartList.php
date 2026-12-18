@@ -39,7 +39,11 @@ class DeleteSmartList extends Tool
         $vault = $this->vault($request, $validated['vault']);
         $smartList = $this->smartList($vault, $validated['smart_list']);
 
-        $this->answerThroughApi($request, $vault->uuid, $smartList->uuid);
+        $answer = $this->answerThroughApi($request, $vault->uuid, $smartList->uuid);
+
+        if ($answer->isError()) {
+            return $answer;
+        }
 
         return Response::text(__('The smart list is deleted.'));
     }
