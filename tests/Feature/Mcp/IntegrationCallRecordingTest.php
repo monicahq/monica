@@ -17,6 +17,7 @@ use App\Enums\LogSourceEnum;
 use App\Enums\MeasurementEnum;
 use App\Helpers\Measurement;
 use App\Http\Middleware\SetMcpLogSource;
+use App\Mcp\Tools\ListVaults;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\IntegrationCall;
@@ -28,6 +29,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Testing\TestResponse;
 use Laravel\Mcp\Facades\Mcp;
+use Laravel\Mcp\Server\Tool;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Mcp\Servers\ServerWithFixtureTools;
 use Tests\TestCase;
@@ -57,6 +59,27 @@ class IntegrationCallRecordingTest extends TestCase
             'first_name' => 'Dwight',
             'last_name' => 'Schrute',
         ]);
+    }
+
+    #[Test]
+    public function it_only_resolves_the_requested_tool(): void
+    {
+        $resolved = [];
+        $this->app->resolving(Tool::class, function (Tool $tool) use (&$resolved): void {
+            $resolved[] = $tool::class;
+        });
+
+        $this->callTool('list-vaults', [])->assertOk()->assertJsonPath('result.isError', false);
+
+        $this->assertSame([ListVaults::class], $resolved);
+    }
+
+    #[Test]
+    public function a_tool_hidden_from_the_key_still_looks_unknown_when_called_directly(): void
+    {
+        $this->callTool('list-agent-feedback', [])->assertBadRequest()->assertJsonPath('error.code', -32602);
+
+        $this->assertNull(IntegrationCall::query()->sole()->operation);
     }
 
     #[Test]
