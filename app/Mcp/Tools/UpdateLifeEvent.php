@@ -60,7 +60,7 @@ class UpdateLifeEvent extends Tool
             'fields' => $schema->object()->nullable()->description('Custom values by field id from get-life-event. A repeating group takes a list of {id, values} (id: the row from get-life-event; values by field id).'),
             'year_is_unknown' => $schema->object()->description('True when a date year is unknown, keyed by field id.'),
             'month_is_unknown' => $schema->object()->description('True when a date month is unknown too, keyed by field id.'),
-            'calendars' => $schema->object()->description('Calendar id from list-calendars, keyed by field id. A date in another calendar goes in fields as {year or null, month, day, is_leap_month}; get-calendar-year gives its months.'),
+            'calendars' => $schema->object()->description('Calendar id from list-calendars, keyed by field id; without one a date keeps its calendar. A date in another calendar goes in fields as {year or null, month, day, is_leap_month}; get-calendar-year gives its months.'),
         ];
     }
 }

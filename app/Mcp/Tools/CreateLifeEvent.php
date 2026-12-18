@@ -57,7 +57,7 @@ class CreateLifeEvent extends Tool
             'fields' => $schema->object()->description('Custom values keyed by field id from get-life-event-type-fields; a select field takes its choice id.'),
             'year_is_unknown' => $schema->object()->description('True when a date year is unknown, keyed by field id.'),
             'month_is_unknown' => $schema->object()->description('True when a date month is unknown too, keyed by field id.'),
-            'calendars' => $schema->object()->description('Calendar id from list-calendars, keyed by field id. A date in another calendar goes in fields as {year or null, month, day, is_leap_month}; get-calendar-year gives its months.'),
+            'calendars' => $schema->object()->description('Calendar id from list-calendars, keyed by field id; without one a date keeps its calendar. A date in another calendar goes in fields as {year or null, month, day, is_leap_month}; get-calendar-year gives its months.'),
         ];
     }
 }
