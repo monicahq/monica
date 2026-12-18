@@ -17,6 +17,7 @@ use App\Models\PreviewListEntry;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
 use Illuminate\Validation\Rules\Password;
 
 class RegistrationController extends Controller
@@ -48,6 +49,7 @@ class RegistrationController extends Controller
             email: $validated['email'],
             password: $validated['password'],
             timezone: $validated['timezone'] ?? null,
+            locale: App::currentLocale(),
             previewListEntry: $previewListEntry,
         )->execute();
 

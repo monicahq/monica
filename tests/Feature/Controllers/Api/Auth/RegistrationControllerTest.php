@@ -65,6 +65,16 @@ class RegistrationControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_language_the_client_announced(): void
+    {
+        Queue::fake();
+
+        $this->json('POST', '/api/v1/register', $this->payload(), ['Accept-Language' => 'fr-FR,fr;q=0.9'])->assertCreated();
+
+        $this->assertDatabaseHas('users', ['email' => 'michael.scott@dundermifflin.com', 'locale' => 'fr_FR']);
+    }
+
+    #[Test]
     public function it_names_the_key_after_the_device(): void
     {
         Queue::fake();
