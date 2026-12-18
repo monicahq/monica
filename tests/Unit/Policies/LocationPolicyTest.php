@@ -55,6 +55,19 @@ class LocationPolicyTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_deleting_a_location_using_its_preloaded_stay_count(): void
+    {
+        $user = User::factory()->create();
+        $shelf = Location::factory()->create();
+        $shelf->setAttribute('stays_count', 1);
+
+        $response = Gate::forUser($user)->inspect('delete', $shelf);
+
+        $this->assertTrue($response->denied());
+        $this->assertEquals('1 stay of a possession is here. Correct or delete it first.', $response->message());
+    }
+
+    #[Test]
     public function it_refuses_deleting_when_nobody_is_signed_in(): void
     {
         $shelf = Location::factory()->create();

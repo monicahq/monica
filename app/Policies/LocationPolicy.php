@@ -28,7 +28,7 @@ class LocationPolicy
             ));
         }
 
-        $stayCount = $location->stays()->count();
+        $stayCount = (int) ($location->stays_count ?? $location->stays()->count());
 
         if ($stayCount > 0) {
             return Response::deny(trans_choice(
