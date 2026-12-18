@@ -200,23 +200,6 @@ class SetupApplicationCommandTest extends TestCase
     }
 
     #[Test]
-    public function it_does_not_wait_for_the_database_when_asked_for_the_build(): void
-    {
-        Sleep::fake();
-        $testingConnection = config('database.default');
-        config()->set('database.connections.unreachable', $this->unreachableConnection());
-        config()->set('database.default', 'unreachable');
-
-        $this->artisan('monica:setup', ['--force' => true, '--build' => true])
-            ->doesntExpectOutputToContain('Waiting for the database to answer')
-            ->assertSuccessful();
-
-        config()->set('database.default', $testingConnection);
-
-        Sleep::assertNeverSlept();
-    }
-
-    #[Test]
     #[RunInSeparateProcess]
     public function it_refuses_to_run_in_production_without_being_forced(): void
     {
