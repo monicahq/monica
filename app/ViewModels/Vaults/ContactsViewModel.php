@@ -437,7 +437,17 @@ class ContactsViewModel
      */
     private function groupsInUrl(array $groupIds): ?array
     {
-        $uuids = $this->vaultGroups()->whereIn('id', $groupIds)->pluck('uuid')->values()->all();
+        // Every entry of the group menu builds its own URL, so a scan of the groups here costs the square of their number.
+        $positions = once(fn (): array => array_flip($this->vaultGroups()->modelKeys()));
+
+        $uuids = collect($groupIds)
+            ->map(fn (int $id): ?int => $positions[$id] ?? null)
+            ->reject(fn (?int $position): bool => $position === null)
+            ->unique()
+            ->sort()
+            ->map(fn (int $position): string => $this->vaultGroups()[$position]->uuid)
+            ->values()
+            ->all();
 
         return $uuids === [] ? null : $uuids;
     }
