@@ -21,13 +21,13 @@ use Illuminate\Support\Collection;
 class FieldCorrespondence
 {
     /** @var EloquentCollection<int, Field> */
-    private EloquentCollection $carriedFields;
+    private readonly EloquentCollection $carriedFields;
 
     /** @var Collection<array-key, Field> */
-    private Collection $inTheSameSection;
+    private readonly Collection $inTheSameSection;
 
     /** @var Collection<array-key, Collection<int, Field>> */
-    private Collection $anywhere;
+    private readonly Collection $anywhere;
 
     public function __construct(
         public readonly StructureVersion $target,

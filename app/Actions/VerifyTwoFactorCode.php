@@ -27,7 +27,7 @@ class VerifyTwoFactorCode
 
     private const int DECAY_SECONDS = 300;
 
-    private string $code;
+    private readonly string $code;
 
     public function __construct(
         private readonly User $user,
