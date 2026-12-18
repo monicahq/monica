@@ -61,7 +61,8 @@ class LoginController extends Controller
         )->execute();
 
         if ($user->usesTwoFactorAuthentication()) {
-            Auth::guard('web')->logout();
+            // Wait for the code without revoking remember cookies on other devices.
+            Auth::guard('web')->logoutCurrentDevice();
             $request->session()->put('twoFactor.user.id', $user->id);
             $request->session()->put('twoFactor.remember', $request->boolean('remember'));
             $request->session()->forget(['twoFactor.signInMethod', 'twoFactor.provider']);
