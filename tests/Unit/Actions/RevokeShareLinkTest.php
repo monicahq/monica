@@ -40,10 +40,8 @@ class RevokeShareLinkTest extends TestCase
         $this->assertNotNull($shareLink->refresh()->revoked_at);
         $this->assertFalse($shareLink->isUsable());
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::ShareLinkRevocation
-                && $job->parameters === ['label' => 'For the family'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::ShareLinkRevocation
+            && $job->parameters === ['label' => 'For the family']);
     }
 
     #[Test]

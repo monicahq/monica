@@ -54,10 +54,8 @@ class UpdateStructureVersionSectionPositionTest extends TestCase
         $this->assertEquals(2, $first->fresh()->position);
         $this->assertEquals(3, $second->fresh()->position);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateSectionPositionUpdate
-                && $job->parameters === ['section' => 'Address', 'name' => 'Contact'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateSectionPositionUpdate
+            && $job->parameters === ['section' => 'Address', 'name' => 'Contact']);
     }
 
     #[Test]

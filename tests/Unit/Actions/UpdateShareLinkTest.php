@@ -55,10 +55,8 @@ class UpdateShareLinkTest extends TestCase
         ]);
         $this->assertEquals([12], $shareLink->refresh()->included_section_ids);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::ShareLinkUpdate
-                && $job->parameters === ['label' => 'For the grandparents'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::ShareLinkUpdate
+            && $job->parameters === ['label' => 'For the grandparents']);
     }
 
     #[Test]

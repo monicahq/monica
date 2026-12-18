@@ -78,10 +78,8 @@ class CreateShareLinkTest extends TestCase
         $this->assertEquals($vault->id, $shareLink->shareable_id);
         $this->assertEquals($vault->id, $shareLink->vault_id);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::ShareLinkCreation
-                && $job->parameters === ['label' => 'For Michael', 'name' => 'Famille'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::ShareLinkCreation
+            && $job->parameters === ['label' => 'For Michael', 'name' => 'Famille']);
     }
 
     #[Test]

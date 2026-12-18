@@ -37,9 +37,7 @@ class CreateDefaultLifeEventCategoriesTest extends TestCase
         $this->assertInstanceOf(LifeEventCategory::class, $categories[0]);
         $this->assertEquals(8, LifeEventCategory::query()->where('account_id', $user->account_id)->count());
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::LifeEventCategoriesSeeded;
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventCategoriesSeeded);
     }
 
     #[Test]

@@ -41,10 +41,8 @@ class DestroyStructureVersionTest extends TestCase
 
         $this->assertModelMissing($version);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateVersionDeletion
-                && $job->parameters === ['name' => 'Contact', 'version' => 1];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateVersionDeletion
+            && $job->parameters === ['name' => 'Contact', 'version' => 1]);
     }
 
     #[Test]

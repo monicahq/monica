@@ -42,10 +42,8 @@ class DestroyFieldTest extends TestCase
 
         $this->assertModelMissing($field);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::FieldDeletion
-                && $job->parameters === ['label' => 'Street', 'name' => 'Address'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::FieldDeletion
+            && $job->parameters === ['label' => 'Street', 'name' => 'Address']);
     }
 
     #[Test]

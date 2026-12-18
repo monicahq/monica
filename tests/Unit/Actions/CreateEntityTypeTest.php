@@ -51,11 +51,9 @@ class CreateEntityTypeTest extends TestCase
             'entity_count' => 0,
         ]);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job) use ($user): bool {
-            return $job->action === UserActionEnum::EntityTypeCreation
-                && $job->parameters === ['name' => 'Wine bottles']
-                && $job->user->is($user);
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::EntityTypeCreation
+            && $job->parameters === ['name' => 'Wine bottles']
+            && $job->user->is($user));
     }
 
     #[Test]

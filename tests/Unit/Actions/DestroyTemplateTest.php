@@ -43,10 +43,8 @@ class DestroyTemplateTest extends TestCase
 
         $this->assertSoftDeleted($template);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateDeletion
-                && $job->parameters === ['name' => 'Contact'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateDeletion
+            && $job->parameters === ['name' => 'Contact']);
     }
 
     #[Test]

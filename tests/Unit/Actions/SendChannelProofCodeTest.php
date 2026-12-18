@@ -49,11 +49,9 @@ class SendChannelProofCodeTest extends TestCase
         NotificationFacade::assertSentTo(
             $user,
             ChannelProofCode::class,
-            function (ChannelProofCode $sent) use ($channel): bool {
-                return preg_match('/^\d{6}$/', $sent->code) === 1
-                    && Hash::check($sent->code, (string) $channel->proof_code_hash)
-                    && $sent->via($channel->account->user) === ['vonage'];
-            },
+            fn (ChannelProofCode $sent): bool => preg_match('/^\d{6}$/', $sent->code) === 1
+                && Hash::check($sent->code, (string) $channel->proof_code_hash)
+                && $sent->via($channel->account->user) === ['vonage'],
         );
 
         Queue::assertPushedOn(

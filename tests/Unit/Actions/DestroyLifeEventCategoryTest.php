@@ -38,10 +38,8 @@ class DestroyLifeEventCategoryTest extends TestCase
 
         $this->assertSoftDeleted($category);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::LifeEventCategoryDeletion
-                && $job->parameters === ['name' => 'Volunteering'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventCategoryDeletion
+            && $job->parameters === ['name' => 'Volunteering']);
     }
 
     #[Test]

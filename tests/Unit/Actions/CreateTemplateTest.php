@@ -63,11 +63,9 @@ class CreateTemplateTest extends TestCase
             'published_version_id' => null,
         ]);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job) use ($user): bool {
-            return $job->action === UserActionEnum::TemplateCreation
-                && $job->parameters === ['name' => 'Contact']
-                && $job->user->is($user);
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateCreation
+            && $job->parameters === ['name' => 'Contact']
+            && $job->user->is($user));
     }
 
     #[Test]

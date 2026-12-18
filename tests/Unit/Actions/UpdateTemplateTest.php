@@ -44,10 +44,8 @@ class UpdateTemplateTest extends TestCase
         $this->assertEquals('Companion animal', $template->name);
         $this->assertEquals('Everything the vet asks', $template->description);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateUpdate
-                && $job->parameters === ['name' => 'Companion animal'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateUpdate
+            && $job->parameters === ['name' => 'Companion animal']);
     }
 
     #[Test]

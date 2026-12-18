@@ -53,12 +53,10 @@ class UpdateEntityTypeTest extends TestCase
             'description' => 'The ones with fur',
         ]);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::EntityTypeUpdate
-                && $job->parameters === ['name' => 'Pets']
-                && $job->changes['name_singular'] === ['before' => 'Animal', 'after' => 'Pet']
-                && $job->changes['name_plural'] === ['before' => 'Animals', 'after' => 'Pets'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::EntityTypeUpdate
+            && $job->parameters === ['name' => 'Pets']
+            && $job->changes['name_singular'] === ['before' => 'Animal', 'after' => 'Pet']
+            && $job->changes['name_plural'] === ['before' => 'Animals', 'after' => 'Pets']);
     }
 
     #[Test]

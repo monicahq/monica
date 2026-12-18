@@ -39,9 +39,7 @@ class RevertInstanceSettingTest extends TestCase
 
         $this->assertModelMissing($row);
 
-        Queue::assertPushedOn('low', LogAdministratorAction::class, function (LogAdministratorAction $job): bool {
-            return $job->action === AdministratorActionEnum::InstanceSettingReverted;
-        });
+        Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::InstanceSettingReverted);
     }
 
     #[Test]

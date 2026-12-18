@@ -47,10 +47,8 @@ class DuplicateTemplateTest extends TestCase
         $this->assertEquals($template->applies_to, $copy->applies_to);
         $this->assertFalse($copy->is_system);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateDuplication
-                && $job->parameters === ['source' => 'Contact', 'name' => 'Copy of Contact'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateDuplication
+            && $job->parameters === ['source' => 'Contact', 'name' => 'Copy of Contact']);
     }
 
     #[Test]

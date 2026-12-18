@@ -50,10 +50,8 @@ class ExportSectionTest extends TestCase
         $this->assertEquals(StructureFile::FORMAT_VERSION, $file['monica']['format_version']);
         $this->assertCount(1, $file['section']['fields']);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::SectionExported
-                && $job->parameters === ['section' => 'Personal details', 'name' => 'Dunder Mifflin contact'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::SectionExported
+            && $job->parameters === ['section' => 'Personal details', 'name' => 'Dunder Mifflin contact']);
     }
 
     #[Test]

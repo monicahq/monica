@@ -46,10 +46,8 @@ class UpdateSectionTest extends TestCase
         $this->assertEquals('Street, town, country', $section->description);
         $this->assertEquals('info', $section->icon);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::SectionUpdate
-                && $job->parameters === ['name' => 'Where they live'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::SectionUpdate
+            && $job->parameters === ['name' => 'Where they live']);
     }
 
     #[Test]

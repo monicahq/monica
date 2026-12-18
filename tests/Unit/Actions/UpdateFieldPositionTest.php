@@ -48,10 +48,8 @@ class UpdateFieldPositionTest extends TestCase
         $this->assertEquals(2, $street->fresh()->position);
         $this->assertEquals(3, $city->fresh()->position);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::FieldPositionUpdate
-                && $job->parameters === ['label' => 'Country', 'name' => 'Address'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::FieldPositionUpdate
+            && $job->parameters === ['label' => 'Country', 'name' => 'Address']);
     }
 
     #[Test]

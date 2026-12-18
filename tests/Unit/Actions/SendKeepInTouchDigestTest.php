@@ -46,12 +46,10 @@ class SendKeepInTouchDigestTest extends TestCase
         $named = new SendKeepInTouchDigest(account: $user->account, since: CarbonImmutable::parse('2026-12-07 17:00:00'))->execute();
 
         $this->assertSame(2, $named);
-        Notification::assertSentTo($user, KeepInTouchDigest::class, function (KeepInTouchDigest $digest): bool {
-            return $digest->count === 2
-                && array_column($digest->vaults, 'name') === ['Accounting', 'Sales']
-                && array_column($digest->vaults[0]['people'], 'name') === ['Oscar']
-                && array_column($digest->vaults[1]['people'], 'name') === ['Jim'];
-        });
+        Notification::assertSentTo($user, KeepInTouchDigest::class, fn (KeepInTouchDigest $digest): bool => $digest->count === 2
+            && array_column($digest->vaults, 'name') === ['Accounting', 'Sales']
+            && array_column($digest->vaults[0]['people'], 'name') === ['Oscar']
+            && array_column($digest->vaults[1]['people'], 'name') === ['Jim']);
     }
 
     #[Test]
@@ -67,9 +65,7 @@ class SendKeepInTouchDigestTest extends TestCase
         new SendKeepInTouchDigest(account: $user->account, since: CarbonImmutable::parse('2026-12-07 17:00:00'))->execute();
 
         $this->assertSame('en', app()->getLocale());
-        Notification::assertSentTo($user, KeepInTouchDigest::class, function (KeepInTouchDigest $digest): bool {
-            return str_starts_with($digest->vaults[0]['people'][0]['lastInTouch'], 'Dernier contact');
-        });
+        Notification::assertSentTo($user, KeepInTouchDigest::class, fn (KeepInTouchDigest $digest): bool => str_starts_with($digest->vaults[0]['people'][0]['lastInTouch'], 'Dernier contact'));
     }
 
     #[Test]

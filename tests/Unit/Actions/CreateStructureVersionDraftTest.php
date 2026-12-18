@@ -49,10 +49,8 @@ class CreateStructureVersionDraftTest extends TestCase
         $this->assertEquals(0, $draft->record_count);
         $this->assertSame(VersionStatusEnum::Published, $published->refresh()->status);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateVersionDrafted
-                && $job->parameters === ['name' => 'Contact', 'version' => 2];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateVersionDrafted
+            && $job->parameters === ['name' => 'Contact', 'version' => 2]);
     }
 
     #[Test]

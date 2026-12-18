@@ -51,10 +51,8 @@ class PublishStructureVersionTest extends TestCase
         $this->assertSame(VersionStatusEnum::Published, $version->status);
         $this->assertNotNull($version->published_at);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateVersionPublished
-                && $job->parameters === ['name' => 'Contact', 'version' => 1];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateVersionPublished
+            && $job->parameters === ['name' => 'Contact', 'version' => 1]);
     }
 
     #[Test]
@@ -251,10 +249,8 @@ class PublishStructureVersionTest extends TestCase
 
         new PublishStructureVersion(user: $user, structureVersion: $draft, changeNote: 'Where we went.')->execute();
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::LifeEventTypeFieldsPublished
-                && $job->parameters === ['name' => 'Restaurant', 'version' => 2];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventTypeFieldsPublished
+            && $job->parameters === ['name' => 'Restaurant', 'version' => 2]);
     }
 
     private function lifeEventTypeDraft(User $user): StructureVersion

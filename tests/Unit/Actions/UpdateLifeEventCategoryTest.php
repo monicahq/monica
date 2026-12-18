@@ -38,10 +38,8 @@ class UpdateLifeEventCategoryTest extends TestCase
         $this->assertInstanceOf(LifeEventCategory::class, $updated);
         $this->assertEquals('Bénévolat', $category->refresh()->name);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::LifeEventCategoryUpdate
-                && $job->parameters === ['name' => 'Bénévolat'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventCategoryUpdate
+            && $job->parameters === ['name' => 'Bénévolat']);
     }
 
     #[Test]

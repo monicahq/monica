@@ -52,10 +52,8 @@ class CreateSectionTest extends TestCase
             'published_version_id' => null,
         ]);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::SectionCreation
-                && $job->parameters === ['name' => 'Medical follow up'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::SectionCreation
+            && $job->parameters === ['name' => 'Medical follow up']);
     }
 
     #[Test]

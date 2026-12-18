@@ -47,10 +47,8 @@ class ExportTemplateTest extends TestCase
         $this->assertEquals('Dunder Mifflin contact', $file['template']['name']);
         $this->assertArrayHasKey('exported_at', $file);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateExported
-                && $job->parameters === ['name' => 'Dunder Mifflin contact'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateExported
+            && $job->parameters === ['name' => 'Dunder Mifflin contact']);
     }
 
     #[Test]

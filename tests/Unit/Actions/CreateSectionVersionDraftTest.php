@@ -44,10 +44,8 @@ class CreateSectionVersionDraftTest extends TestCase
         $this->assertEquals($published->id, $draft->previous_version_id);
         $this->assertEquals(0, $draft->usage_count);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::SectionVersionDrafted
-                && $job->parameters === ['name' => 'Address', 'version' => 2];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::SectionVersionDrafted
+            && $job->parameters === ['name' => 'Address', 'version' => 2]);
     }
 
     #[Test]

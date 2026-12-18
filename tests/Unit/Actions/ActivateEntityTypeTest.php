@@ -40,10 +40,8 @@ class ActivateEntityTypeTest extends TestCase
         $this->assertInstanceOf(EntityType::class, $activated);
         $this->assertTrue($entityType->refresh()->is_active);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::EntityTypeActivated
-                && $job->parameters === ['name' => 'Wine bottles'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::EntityTypeActivated
+            && $job->parameters === ['name' => 'Wine bottles']);
     }
 
     #[Test]

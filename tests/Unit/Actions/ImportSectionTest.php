@@ -56,11 +56,9 @@ class ImportSectionTest extends TestCase
         $this->assertEquals($page->id, $row->structure_version_page_id);
         $this->assertCount(3, $row->sectionVersion->fields);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job) use ($template): bool {
-            return $job->action === UserActionEnum::SectionImported
-                && $job->isAbout($template)
-                && $job->parameters === ['section' => 'Personal details', 'name' => $template->name];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::SectionImported
+            && $job->isAbout($template)
+            && $job->parameters === ['section' => 'Personal details', 'name' => $template->name]);
     }
 
     #[Test]

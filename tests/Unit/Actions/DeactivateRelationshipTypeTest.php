@@ -40,10 +40,8 @@ class DeactivateRelationshipTypeTest extends TestCase
         $this->assertInstanceOf(RelationshipType::class, $settled);
         $this->assertFalse($relationshipType->refresh()->is_active);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::RelationshipTypeDeactivated
-                && $job->parameters === ['name' => 'Dunder Mifflin'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::RelationshipTypeDeactivated
+            && $job->parameters === ['name' => 'Dunder Mifflin']);
     }
 
     #[Test]

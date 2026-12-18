@@ -38,10 +38,8 @@ class RemoveOrphanedInstanceSettingTest extends TestCase
 
         $this->assertModelMissing($row);
 
-        Queue::assertPushedOn('low', LogAdministratorAction::class, function (LogAdministratorAction $job): bool {
-            return $job->action === AdministratorActionEnum::InstanceSettingReverted
-                && $job->parameters['name'] === 'a_setting_that_was_dropped';
-        });
+        Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::InstanceSettingReverted
+            && $job->parameters['name'] === 'a_setting_that_was_dropped');
     }
 
     #[Test]

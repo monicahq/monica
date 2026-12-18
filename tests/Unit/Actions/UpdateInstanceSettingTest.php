@@ -189,10 +189,8 @@ class UpdateInstanceSettingTest extends TestCase
             value: '5',
         )->execute();
 
-        Queue::assertPushedOn('low', LogAdministratorAction::class, function (LogAdministratorAction $job): bool {
-            return $job->action === AdministratorActionEnum::InstanceSettingUpdated
-                && $job->parameters['after'] === '5';
-        });
+        Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::InstanceSettingUpdated
+            && $job->parameters['after'] === '5');
     }
 
     #[Test]
@@ -206,11 +204,9 @@ class UpdateInstanceSettingTest extends TestCase
             value: 'that-is-what-she-said',
         )->execute();
 
-        Queue::assertPushedOn('low', LogAdministratorAction::class, function (LogAdministratorAction $job): bool {
-            return $job->action === AdministratorActionEnum::InstanceSettingUpdated
-                && ! array_key_exists('before', $job->parameters)
-                && ! array_key_exists('after', $job->parameters);
-        });
+        Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::InstanceSettingUpdated
+            && ! array_key_exists('before', $job->parameters)
+            && ! array_key_exists('after', $job->parameters));
     }
 
     #[Test]

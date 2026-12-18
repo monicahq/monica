@@ -40,10 +40,8 @@ class ActivateRelationshipCategoryTest extends TestCase
         $this->assertInstanceOf(RelationshipCategory::class, $settled);
         $this->assertTrue($relationshipCategory->refresh()->is_active);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::RelationshipCategoryActivated
-                && $job->parameters === ['name' => 'Dunder Mifflin'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::RelationshipCategoryActivated
+            && $job->parameters === ['name' => 'Dunder Mifflin']);
     }
 
     #[Test]

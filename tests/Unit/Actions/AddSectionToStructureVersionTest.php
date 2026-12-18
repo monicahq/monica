@@ -63,10 +63,8 @@ class AddSectionToStructureVersionTest extends TestCase
             'is_collapsed_by_default' => true,
         ]);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::SectionAddedToTemplate
-                && $job->parameters === ['section' => 'Address', 'name' => 'Contact'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::SectionAddedToTemplate
+            && $job->parameters === ['section' => 'Address', 'name' => 'Contact']);
     }
 
     #[Test]

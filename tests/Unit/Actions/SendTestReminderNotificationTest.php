@@ -50,10 +50,8 @@ class SendTestReminderNotificationTest extends TestCase
 
         new SendTestReminderNotification(user: $user, occurrence: $occurrence)->execute();
 
-        Notification::assertSentTo($user, ReminderDue::class, function (ReminderDue $notification) use ($occurrence): bool {
-            return $notification->reminderName === 'Stanley Hudson'
-                && $notification->whenItIsAbout === 'Due '.$occurrence->local_date->locale('en')->isoFormat('LL');
-        });
+        Notification::assertSentTo($user, ReminderDue::class, fn (ReminderDue $notification): bool => $notification->reminderName === 'Stanley Hudson'
+            && $notification->whenItIsAbout === 'Due '.$occurrence->local_date->locale('en')->isoFormat('LL'));
     }
 
     #[Test]

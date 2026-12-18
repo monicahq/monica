@@ -48,10 +48,8 @@ class PublishSectionVersionTest extends TestCase
         $this->assertNotNull($version->published_at);
         $this->assertEquals($version->id, $section->fresh()->published_version_id);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::SectionVersionPublished
-                && $job->parameters === ['name' => 'Address', 'version' => 1];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::SectionVersionPublished
+            && $job->parameters === ['name' => 'Address', 'version' => 1]);
     }
 
     #[Test]

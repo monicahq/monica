@@ -40,10 +40,8 @@ class DestroyEntityTypeTest extends TestCase
 
         $this->assertSoftDeleted($entityType);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::EntityTypeDeletion
-                && $job->parameters === ['name' => 'Wine bottles'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::EntityTypeDeletion
+            && $job->parameters === ['name' => 'Wine bottles']);
     }
 
     #[Test]

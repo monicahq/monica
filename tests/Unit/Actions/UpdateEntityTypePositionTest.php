@@ -45,10 +45,8 @@ class UpdateEntityTypePositionTest extends TestCase
         $this->assertSame(2, $animals->refresh()->position);
         $this->assertSame(3, $companies->refresh()->position);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::EntityTypePositionUpdate
-                && $job->parameters === ['name' => 'Recipes'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::EntityTypePositionUpdate
+            && $job->parameters === ['name' => 'Recipes']);
     }
 
     #[Test]

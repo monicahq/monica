@@ -72,9 +72,7 @@ class SectionExportControllerTest extends TestCase
             ->get(route('settings.sectionExport.show', [$row->structureVersion->structure->owner, $row->id]))
             ->streamedContent();
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::SectionExported;
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::SectionExported);
     }
 
     #[Test]

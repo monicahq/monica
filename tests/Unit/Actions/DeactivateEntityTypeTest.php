@@ -40,10 +40,8 @@ class DeactivateEntityTypeTest extends TestCase
         $this->assertInstanceOf(EntityType::class, $deactivated);
         $this->assertFalse($entityType->refresh()->is_active);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::EntityTypeDeactivated
-                && $job->parameters === ['name' => 'Wine bottles'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::EntityTypeDeactivated
+            && $job->parameters === ['name' => 'Wine bottles']);
     }
 
     #[Test]

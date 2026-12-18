@@ -40,10 +40,8 @@ class DeactivateLifeEventCategoryTest extends TestCase
         $this->assertInstanceOf(LifeEventCategory::class, $settled);
         $this->assertFalse($category->refresh()->is_active);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::LifeEventCategoryDeactivated
-                && $job->parameters === ['name' => 'Volunteering'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventCategoryDeactivated
+            && $job->parameters === ['name' => 'Volunteering']);
     }
 
     #[Test]

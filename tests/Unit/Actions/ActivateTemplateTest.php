@@ -36,10 +36,8 @@ class ActivateTemplateTest extends TestCase
 
         $this->assertTrue($template->fresh()->is_active);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateActivated
-                && $job->parameters === ['name' => 'Contact'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateActivated
+            && $job->parameters === ['name' => 'Contact']);
     }
 
     #[Test]

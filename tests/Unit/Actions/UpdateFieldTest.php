@@ -96,10 +96,8 @@ class UpdateFieldTest extends TestCase
         $this->assertTrue($field->is_required);
         $this->assertTrue($field->is_sensitive);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::FieldUpdate
-                && $job->parameters === ['label' => 'Street address', 'name' => 'Address'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::FieldUpdate
+            && $job->parameters === ['label' => 'Street address', 'name' => 'Address']);
     }
 
     #[Test]

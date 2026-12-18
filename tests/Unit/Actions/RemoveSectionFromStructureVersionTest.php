@@ -52,10 +52,8 @@ class RemoveSectionFromStructureVersionTest extends TestCase
 
         $this->assertModelMissing($row);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::SectionRemovedFromTemplate
-                && $job->parameters === ['section' => 'Address', 'name' => 'Contact'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::SectionRemovedFromTemplate
+            && $job->parameters === ['section' => 'Address', 'name' => 'Contact']);
     }
 
     #[Test]

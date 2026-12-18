@@ -89,10 +89,8 @@ class CreateFieldTest extends TestCase
             'is_required' => true,
         ]);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::FieldCreation
-                && $job->parameters === ['label' => 'Shoe size', 'name' => 'Address'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::FieldCreation
+            && $job->parameters === ['label' => 'Shoe size', 'name' => 'Address']);
     }
 
     #[Test]

@@ -40,10 +40,8 @@ class UpdateTemplatePositionTest extends TestCase
         $this->assertEquals(2, $contact->fresh()->position);
         $this->assertEquals(3, $pet->fresh()->position);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplatePositionUpdate
-                && $job->parameters === ['name' => 'Car'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplatePositionUpdate
+            && $job->parameters === ['name' => 'Car']);
     }
 
     #[Test]

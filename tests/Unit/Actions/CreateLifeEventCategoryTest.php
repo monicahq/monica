@@ -43,10 +43,8 @@ class CreateLifeEventCategoryTest extends TestCase
             'position' => 1,
         ]);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::LifeEventCategoryCreation
-                && $job->parameters === ['name' => 'Volunteering'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventCategoryCreation
+            && $job->parameters === ['name' => 'Volunteering']);
     }
 
     #[Test]

@@ -57,10 +57,8 @@ class UpdateStructureVersionSectionTest extends TestCase
         $this->assertEquals('Where they live', $row->title_override);
         $this->assertTrue($row->is_collapsed_by_default);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateSectionUpdate
-                && $job->parameters === ['section' => 'Address', 'name' => 'Contact'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateSectionUpdate
+            && $job->parameters === ['section' => 'Address', 'name' => 'Contact']);
     }
 
     #[Test]

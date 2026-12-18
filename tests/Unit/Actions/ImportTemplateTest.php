@@ -55,11 +55,9 @@ class ImportTemplateTest extends TestCase
             'is_system' => false,
         ]);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job) use ($template): bool {
-            return $job->action === UserActionEnum::TemplateImported
-                && $job->isAbout($template)
-                && $job->parameters === ['name' => 'Dunder Mifflin contact'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateImported
+            && $job->isAbout($template)
+            && $job->parameters === ['name' => 'Dunder Mifflin contact']);
     }
 
     #[Test]

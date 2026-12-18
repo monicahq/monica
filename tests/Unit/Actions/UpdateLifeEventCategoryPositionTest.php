@@ -38,10 +38,8 @@ class UpdateLifeEventCategoryPositionTest extends TestCase
         $this->assertSame(1, $second->refresh()->position);
         $this->assertSame(2, $first->refresh()->position);
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::LifeEventCategoryPositionUpdate
-                && $job->parameters === ['name' => 'Volunteering'];
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventCategoryPositionUpdate
+            && $job->parameters === ['name' => 'Volunteering']);
     }
 
     #[Test]

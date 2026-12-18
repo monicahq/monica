@@ -74,9 +74,7 @@ class TemplateExportControllerTest extends TestCase
 
         $this->actingAs($user)->get(route('settings.templateExport.show', $template))->streamedContent();
 
-        Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
-            return $job->action === UserActionEnum::TemplateExported;
-        });
+        Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::TemplateExported);
     }
 
     #[Test]
