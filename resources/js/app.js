@@ -54,6 +54,7 @@ import userDateInput from './user-date-input';
 window.Turbo = Turbo;
 
 Turbo.session.drive = false;
+Turbo.config.drive.progressBarDelay = 100;
 
 // A link Turbo drives is preloaded on hover by Turbo itself, and Turbo cannot reuse what instant.page
 // fetched, so instant.page is told to leave that link alone before its own listeners look at it.
