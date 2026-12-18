@@ -151,7 +151,11 @@ class CreateRelationshipTest extends TestCase
         $type = $this->typeOf($user, RelationshipTypeEnum::Sibling);
 
         $fromDwight = new CreateRelationship(
-            user: $user, vault: $vault, contact: $dwight, relationshipType: $type, otherContact: $michael,
+            user: $user,
+            vault: $vault,
+            contact: $dwight,
+            relationshipType: $type,
+            otherContact: $michael,
         )->execute();
 
         $this->assertEquals(min($michael->id, $dwight->id), $fromDwight->contact_a_id);
@@ -232,7 +236,12 @@ class CreateRelationshipTest extends TestCase
         new CreateRelationship(user: $user, vault: $vault, contact: $jim, relationshipType: $type, otherContact: $pam)->execute();
 
         $ended = new CreateRelationship(
-            user: $user, vault: $vault, contact: $pam, relationshipType: $type, otherContact: $jim, status: RelationshipStatusEnum::Ended,
+            user: $user,
+            vault: $vault,
+            contact: $pam,
+            relationshipType: $type,
+            otherContact: $jim,
+            status: RelationshipStatusEnum::Ended,
         )->execute();
 
         $this->assertDatabaseHas('relationships', ['id' => $ended->id, 'status' => RelationshipStatusEnum::Ended->value]);
@@ -318,11 +327,17 @@ class CreateRelationshipTest extends TestCase
         $type = $this->typeOf($user, RelationshipTypeEnum::ParentChild);
 
         $first = new CreateRelationship(
-            user: $user, vault: $vault, contact: $michael, relationshipType: $type,
+            user: $user,
+            vault: $vault,
+            contact: $michael,
+            relationshipType: $type,
         )->execute();
 
         $second = new CreateRelationship(
-            user: $user, vault: $vault, contact: $michael, relationshipType: $type,
+            user: $user,
+            vault: $vault,
+            contact: $michael,
+            relationshipType: $type,
         )->execute();
 
         $this->assertNotEquals($first->contact_b_id, $second->contact_b_id);
@@ -342,14 +357,22 @@ class CreateRelationshipTest extends TestCase
         $type = $this->typeOf($user, RelationshipTypeEnum::ParentChild);
 
         new CreateRelationship(
-            user: $user, vault: $vault, contact: $michael, relationshipType: $type, otherContact: $dwight,
+            user: $user,
+            vault: $vault,
+            contact: $michael,
+            relationshipType: $type,
+            otherContact: $dwight,
         )->execute();
 
         $contactsBefore = Contact::query()->count();
 
         try {
             new CreateRelationship(
-                user: $user, vault: $vault, contact: $dwight, relationshipType: $type, otherContact: $michael,
+                user: $user,
+                vault: $vault,
+                contact: $dwight,
+                relationshipType: $type,
+                otherContact: $michael,
             )->execute();
             $this->fail('The loop should have been refused.');
         } catch (RelationshipWouldLoopParentage) {
@@ -460,7 +483,11 @@ class CreateRelationshipTest extends TestCase
         $this->expectException(RelationshipTypeIsNotAvailable::class);
 
         new CreateRelationship(
-            user: $user, vault: $vault, contact: $michael, relationshipType: $type, otherContact: $dwight,
+            user: $user,
+            vault: $vault,
+            contact: $michael,
+            relationshipType: $type,
+            otherContact: $dwight,
         )->execute();
     }
 
