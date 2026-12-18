@@ -44,6 +44,9 @@ class UpdateLifeEvent
      * @param  bool  $removesAFileSentEmpty  whether a file field sent empty loses its file and one left out keeps it, as the API asks
      * @param  bool  $changesInPerson  whether the caller sent an answer at all, so that leaving it out keeps what is saved and sending null clears it
      * @param  bool|null  $inPerson  the new answer, which is only kept when the user was there with somebody else
+     * @param  array<int, bool>  $yearIsUnknown  the dates whose year nobody knows, keyed by field id
+     * @param  array<int, bool>  $monthIsUnknown  the dates reduced to a year, keyed by field id
+     * @param  array<int, string|null>  $calendars  the calendar each recurring date is written in, keyed by field id
      */
     public function __construct(
         private readonly User $user,
@@ -64,6 +67,9 @@ class UpdateLifeEvent
         private readonly bool $removesAFileSentEmpty = false,
         private readonly bool $changesInPerson = false,
         private readonly ?bool $inPerson = null,
+        private readonly array $yearIsUnknown = [],
+        private readonly array $monthIsUnknown = [],
+        private readonly array $calendars = [],
     ) {}
 
     public function execute(): LifeEvent
@@ -108,6 +114,9 @@ class UpdateLifeEvent
                         values: $this->values ?? [],
                         keptFieldIds: $changesType ? [] : $this->keptFieldIds,
                         removesAFileSentEmpty: ! $changesType && $this->removesAFileSentEmpty,
+                        yearIsUnknown: $this->yearIsUnknown,
+                        monthIsUnknown: $this->monthIsUnknown,
+                        calendars: $this->calendars,
                     )->execute();
                 }
             }

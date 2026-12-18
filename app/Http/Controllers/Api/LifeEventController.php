@@ -15,6 +15,7 @@ use App\Actions\UpdateLifeEvent;
 use App\Enums\ApiKeyScopeEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\LogSourceEnum;
+use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\LifeEventCannotBeInPerson;
@@ -118,7 +119,7 @@ class LifeEventController extends Controller
 
         $lifeEventType = $this->lifeEventType($request, $validated['life_event_type']);
         $people = $this->participants($vault, $validated['participants']);
-        $values = $this->values($request, $vault, $lifeEventType->structure?->publishedVersion, keepsTheFilesLeftOut: false);
+        $fieldInput = $this->fieldInput($request, $vault, $lifeEventType->structure?->publishedVersion, keepsTheFilesLeftOut: false);
 
         try {
             $lifeEvent = new CreateLifeEvent(
@@ -132,7 +133,10 @@ class LifeEventController extends Controller
                 location: $validated['location'] ?? null,
                 durationInMinutes: isset($validated['duration_in_minutes']) ? (int) $validated['duration_in_minutes'] : null,
                 participants: array_slice($people, 1),
-                values: $values ?? [],
+                values: $fieldInput['values'] ?? [],
+                yearIsUnknown: $fieldInput['yearIsUnknown'] ?? [],
+                monthIsUnknown: $fieldInput['monthIsUnknown'] ?? [],
+                calendars: $fieldInput['calendars'] ?? [],
                 createdFrom: request()->attributes->get('log_source') === LogSourceEnum::Mcp ? LifeEventSourceEnum::Mcp : LifeEventSourceEnum::Api,
                 userWasThere: isset($validated['user_was_there']) ? (bool) $validated['user_was_there'] : null,
                 inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
@@ -144,7 +148,7 @@ class LifeEventController extends Controller
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
         } catch (AuthorizationException $e) {
             throw ValidationException::withMessages(['user_was_there' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
+        } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
 
@@ -176,7 +180,8 @@ class LifeEventController extends Controller
             ? $lifeEvent->structureVersion
             : $lifeEventType->structure?->publishedVersion;
 
-        $values = $this->values($request, $vault, $version, keepsTheFilesLeftOut: $version?->id === $lifeEvent->structure_version_id);
+        $fieldInput = $this->fieldInput($request, $vault, $version, keepsTheFilesLeftOut: $version?->id === $lifeEvent->structure_version_id);
+        $values = $fieldInput['values'] ?? null;
 
         $hiddenFieldIds = $this->reachesSensitiveFields($request->user()) ? [] : ($version?->inputFields() ?? new Collection)
             ->filter(fn (Field $field): bool => $field->is_sensitive && ! array_key_exists($field->id, $values ?? []))
@@ -204,6 +209,9 @@ class LifeEventController extends Controller
                 durationInMinutes: $durationInMinutes,
                 participants: array_slice($people, 1),
                 values: $values,
+                yearIsUnknown: $fieldInput['yearIsUnknown'] ?? [],
+                monthIsUnknown: $fieldInput['monthIsUnknown'] ?? [],
+                calendars: $fieldInput['calendars'] ?? [],
                 keptFieldIds: $hiddenFieldIds,
                 removesAFileSentEmpty: true,
                 changesInPerson: array_key_exists('is_in_person', $validated),
@@ -215,7 +223,7 @@ class LifeEventController extends Controller
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
         } catch (AuthorizationException $e) {
             throw ValidationException::withMessages(['user_was_there' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
+        } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
 
@@ -322,8 +330,8 @@ class LifeEventController extends Controller
         return $subject;
     }
 
-    /** @return array<int, mixed>|null */
-    private function values(Request $request, Vault $vault, ?StructureVersion $version, bool $keepsTheFilesLeftOut): ?array
+    /** @return array{values: array<int, mixed>, yearIsUnknown: array<int, bool>, monthIsUnknown: array<int, bool>, calendars: array<int, string|null>}|null */
+    private function fieldInput(Request $request, Vault $vault, ?StructureVersion $version, bool $keepsTheFilesLeftOut): ?array
     {
         if ($request->input('fields') === null && $request->file('fields') === null) {
             return null;
@@ -338,11 +346,18 @@ class LifeEventController extends Controller
             }
         }
 
-        return $request->validate(
-            $rules,
+        $validated = $request->validate(
+            [...$rules, 'year_is_unknown' => ['array'], 'month_is_unknown' => ['array']],
             [],
             $fields->mapWithKeys(fn (Field $field): array => ["fields.{$field->id}" => mb_strtolower($field->label)])->all(),
-        )['fields'] ?? [];
+        );
+
+        return [
+            'values' => $validated['fields'] ?? [],
+            'yearIsUnknown' => $validated['year_is_unknown'] ?? [],
+            'monthIsUnknown' => $validated['month_is_unknown'] ?? [],
+            'calendars' => $validated['calendars'] ?? [],
+        ];
     }
 
     private function reachesSensitiveFields(User $user): bool

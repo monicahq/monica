@@ -30,7 +30,7 @@
 
 <div
   class="flex flex-col gap-3"
-  x-data="fieldReminder(@js([...$reminder->live(), 'dateId' => $dateId, 'yearId' => $yearId]))"
+  x-data="fieldReminder(@js(array_replace_recursive($reminder->live(), ['dateId' => $dateId, 'yearId' => $yearId, 'words' => ['onlyYearly' => __('A date in another calendar comes back once a year: choose Only once or a yearly rhythm.')]])))"
 >
   <div class="flex flex-wrap gap-x-6 gap-y-2">
     {{ $beside ?? '' }}
@@ -71,7 +71,7 @@
           :error="$messages?->get($reminder->errorKey().'.cadence') ?: $messages?->get($reminder->errorKey().'.interval')"
         >
           @foreach ($reminder->repeats() as $value => $label)
-            <option value="{{ $value }}" @selected($reminder->repeat() === $value)>{{ $label }}</option>
+            <option value="{{ $value }}" @selected($reminder->repeat() === $value) @if ($value !== 'once' && ! str_starts_with($value, 'yearly:')) x-bind:disabled="! fitsTheCalendar('{{ $value }}')" @endif>{{ $label }}</option>
           @endforeach
         </x-select>
 

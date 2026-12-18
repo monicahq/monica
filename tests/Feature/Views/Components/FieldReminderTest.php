@@ -63,6 +63,19 @@ class FieldReminderTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_rhythm_a_date_in_another_calendar_cannot_keep_before_saving(): void
+    {
+        $rendered = $this->render($this->rule([
+            'cadence' => ReminderCadenceEnum::Monthly,
+            'frequency_interval' => 4,
+        ]));
+
+        $rendered->assertSee('x-bind:disabled="! fitsTheCalendar(\'monthly:4\')"', escape: false);
+        $rendered->assertDontSee('fitsTheCalendar(\'once\')', escape: false);
+        $rendered->assertSee('A date in another calendar comes back once a year: choose Only once or a yearly rhythm.', escape: false);
+    }
+
+    #[Test]
     public function it_warns_before_a_save_takes_a_reminder_away(): void
     {
         $rendered = $this->render($this->rule());

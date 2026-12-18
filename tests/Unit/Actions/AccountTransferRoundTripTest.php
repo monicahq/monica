@@ -23,11 +23,13 @@ use App\Actions\SetFieldValue;
 use App\Actions\StartAccountImport;
 use App\Actions\WriteAccountExport;
 use App\Enums\AccountImportStatusEnum;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultTemplateEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
+use App\Helpers\CalendarDate;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\SeedLifeEventCategories;
@@ -217,6 +219,39 @@ class AccountTransferRoundTripTest extends TestCase
         $this->assertSame([], $import->items()->whereNotNull('reason')->pluck('reason', 'kind')->all());
     }
 
+    #[Test]
+    public function it_brings_a_date_written_in_every_other_calendar_with_its_reminder(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-17 06:00:00');
+        $dates = [
+            new CalendarDate(calendar: CalendarSystemEnum::Chinese, year: null, month: 1, day: 15),
+            new CalendarDate(calendar: CalendarSystemEnum::Korean, year: null, month: 4, day: 8, isLeapMonth: true),
+            new CalendarDate(calendar: CalendarSystemEnum::Hebrew, year: 5744, month: 4, day: 10),
+            new CalendarDate(calendar: CalendarSystemEnum::IslamicCivil, year: null, month: 9, day: 1),
+            new CalendarDate(calendar: CalendarSystemEnum::IslamicUmmAlQura, year: 1414, month: 6, day: 15),
+            new CalendarDate(calendar: CalendarSystemEnum::Persian, year: null, month: 1, day: 1),
+        ];
+        $contacts = Contact::query()->where('vault_id', $this->dunderMifflin->id)->where('is_me', false)->orderBy('id')->take(count($dates))->get();
+
+        foreach ($contacts as $index => $contact) {
+            $field = Field::query()
+                ->where('key', 'birthday')
+                ->whereIn('section_version_id', $contact->structureVersion->sectionVersions()->pluck('section_versions.id'))
+                ->firstOrFail();
+            $value = new SetFieldValue(user: $this->michael, valuable: $contact, field: $field, calendarDate: $dates[$index])->execute();
+
+            if ($index === 0) {
+                Reminder::factory()->create(['field_value_id' => $value->id, 'cadence' => ReminderCadenceEnum::Yearly, 'name' => 'Lantern festival']);
+            }
+        }
+
+        $import = $this->importedByPam();
+
+        $this->assertSame($this->described($this->dunderMifflin), $this->described(Vault::query()->findOrFail($import->vault_id)));
+        $this->assertSame(CalendarSystemEnum::Chinese, Reminder::query()->where('vault_id', $import->vault_id)->where('name', 'Lantern festival')->sole()->fieldValue->calendar_system);
+        $this->assertSame([], $import->items()->whereNotNull('reason')->pluck('reason', 'kind')->all());
+    }
+
     private function importedByPam(): AccountImport
     {
         $pam = $this->accountHolder('Pam', 'Beesly');
@@ -383,6 +418,8 @@ class AccountTransferRoundTripTest extends TestCase
                 ValueListItem::query()->whereIn('id', $value->value_list_item_ids ?? [])->pluck('key')->sort()->values()->all(),
                 $value->label_wording,
                 $value->year_is_unknown,
+                $value->calendar_system->value,
+                [$value->calendar_year, $value->calendar_month, $value->calendar_day, $value->calendar_is_leap_month],
                 $value->file?->checksum,
                 $this->nameOf($value->relatedContact ?? $value->relatedEntity),
             ])

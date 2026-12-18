@@ -11,6 +11,7 @@ namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreateLifeEvent;
 use App\Enums\LifeEventSourceEnum;
+use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\LifeEventCannotBeInPerson;
@@ -73,7 +74,7 @@ class GroupLifeEventController extends Controller
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             return back()->withInput()->withErrors(['is_in_person' => $e->getMessage()]);
-        } catch (LifeEventTypeIsNotAvailable|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|TooManyRepetitions $e) {
+        } catch (DateFallsOutsideItsCalendar|LifeEventTypeIsNotAvailable|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|TooManyRepetitions $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
         }
 

@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Helpers;
 
 use App\Actions\GenerateReminderOccurrences;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\DefaultFieldEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Helpers\VaultReminderDate;
@@ -171,6 +172,32 @@ class VaultReminderDatesTest extends TestCase
         $this->assertTrue($dwight->is($dates->items()[0]->subject));
         $this->assertSame('2026-09-06', $dates->items()[0]->date->toDateString());
         $this->assertSame(52, $dates->items()[0]->age);
+    }
+
+    #[Test]
+    public function it_lists_a_birthday_in_another_calendar_on_the_day_it_comes_round_with_its_gregorian_age(): void
+    {
+        $oscar = $this->contact('Oscar', 'Martinez');
+        $this->birthday($oscar, '1975-08-31')->update([
+            'calendar_system' => CalendarSystemEnum::Hebrew,
+            'calendar_year' => 5735,
+            'calendar_month' => 12,
+            'calendar_day' => 24,
+        ]);
+        $kevin = $this->contact('Kevin', 'Malone');
+        $this->birthday($kevin, '2000-01-01')->update([
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Hebrew,
+            'calendar_month' => 12,
+            'calendar_day' => 25,
+        ]);
+
+        $dates = $this->page(kind: VaultReminderDates::BIRTHDAYS);
+
+        $this->assertSame(['2026-09-06', '2026-09-07'], $this->days($dates));
+        $this->assertSame(51, $dates->items()[0]->age);
+        $this->assertNull($dates->items()[1]->age);
     }
 
     #[Test]

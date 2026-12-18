@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\NotifyReminderOccurrence;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\NotificationChannelEnum;
 use App\Enums\NotificationTypeEnum;
 use App\Enums\ReminderInactiveReasonEnum;
@@ -248,6 +249,25 @@ class NotifyReminderOccurrenceTest extends TestCase
         $this->assertDatabaseHas('notifications', [
             'notifiable_id' => $occurrence->id,
             'body' => 'Due '.$occurrence->local_date->locale('en')->isoFormat('LL'),
+        ]);
+    }
+
+    #[Test]
+    public function it_names_the_day_in_the_calendar_the_date_is_written_in(): void
+    {
+        $occurrence = $this->dueOccurrence();
+        $occurrence->reminder->fieldValue?->update([
+            'calendar_system' => CalendarSystemEnum::Hebrew,
+            'calendar_year' => 5744,
+            'calendar_month' => 8,
+            'calendar_day' => 5,
+        ]);
+
+        new NotifyReminderOccurrence(occurrence: $occurrence->refresh())->execute();
+
+        $this->assertDatabaseHas('notifications', [
+            'notifiable_id' => $occurrence->id,
+            'body' => 'Due May 12, 2027 (5 Iyar 5787)',
         ]);
     }
 

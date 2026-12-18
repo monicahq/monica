@@ -197,6 +197,11 @@ class CreateRecordSnapshot
                 'related_entity_id' => $value->related_entity_id,
                 'year_is_unknown' => $value->year_is_unknown,
                 'month_is_unknown' => $value->month_is_unknown,
+                'calendar_system' => $value->calendar_system->value,
+                'calendar_year' => $value->calendar_year,
+                'calendar_month' => $value->calendar_month,
+                'calendar_day' => $value->calendar_day,
+                'calendar_is_leap_month' => $value->calendar_is_leap_month,
                 'is_detached' => $value->is_detached,
                 'detached_at' => $value->detached_at?->format('Y-m-d H:i:s'),
             ])

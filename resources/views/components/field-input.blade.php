@@ -14,6 +14,7 @@
   @var string|null $labelName
   @var string|null $wordingName
   @var string|null $yearName
+  @var string|null $calendarName
   @var array<string, mixed>|null $reminder
   @var string|null $reminderName
   @var \Illuminate\Support\ViewErrorBag|null $messages
@@ -30,6 +31,7 @@
   'labelName' => null,
   'wordingName' => null,
   'yearName' => null,
+  'calendarName' => null,
   'reminder' => null,
   'reminderName' => null,
   'messages' => null,
@@ -37,17 +39,21 @@
 ])
 
 @php
+  use App\Enums\CalendarSystemEnum;
   use App\Enums\FieldTypeEnum;
   use App\Enums\ValueListEnum;
+  use App\Helpers\CalendarDate;
   use App\Helpers\Duration;
   use App\Helpers\FieldValueFormatter;
   use App\Helpers\FlagState;
   use App\Models\FieldValue;
+  use App\ViewModels\CalendarDateControlViewModel;
   use Carbon\CarbonImmutable;
 
   $name ??= "fields[{$field->id}]";
   $id ??= "field-{$field->id}";
   $yearName ??= "year_is_unknown[{$field->id}]";
+  $calendarName ??= "calendars[{$field->id}]";
   $reminderName ??= "reminders[{$field->id}]";
   $type = $field->type;
   $uploadsAreOn = ! $type->holdsAFile() || FlagState::isOn('file-upload', $vault?->account ?? auth()->user()?->account);
@@ -296,6 +302,10 @@
     @php
       $monthChosen = $yearIsUnknown ? (int) $value->value_date->format('n') : null;
       $dayChosen = $yearIsUnknown ? (int) $value->value_date->format('j') : null;
+      $calendarState = new CalendarDateControlViewModel(
+          user: auth()->user(),
+          date: $value?->calendarDate() ?? new CalendarDate(calendar: CalendarSystemEnum::Gregorian, year: null, month: null, day: null),
+      )->toArray();
       $partsDescribedBy = mb_trim(($field->help_text ? $id.'-parts-help' : '').' '.($error ? $id.'-parts-error' : ''));
       $months = collect(range(1, 12))->mapWithKeys(fn (int $month): array => [
           $month => CarbonImmutable::create($leapYear, $month, 1)->locale(app()->getLocale())->isoFormat('MMMM'),
@@ -306,59 +316,72 @@
       class="flex flex-col gap-3"
       x-data="dateWithoutYear(@js(['dateId' => $id, 'yearId' => $id.'-year-unknown', 'leapYear' => $leapYear, 'required' => $field->is_required]))"
     >
-      <div x-show="! yearUnknown" @if ($yearIsUnknown) x-cloak @endif>
-        <x-input
-          type="date"
-          :id="$id"
-          :name="$name"
-          :label="$field->label"
-          :value="$dateShown"
-          :help="$field->help_text"
-          :error="$error"
-          :required="$field->is_required && ! $yearIsUnknown"
-          :optional="! $field->is_required"
-        />
-      </div>
-
-      <fieldset
-        x-show="yearUnknown"
-        x-bind:disabled="! yearUnknown"
-        class="flex flex-col gap-1.5"
-        @if (! $yearIsUnknown) x-cloak @endif
-        @disabled(! $yearIsUnknown)
+      <x-field-calendar-date
+        :id="$id"
+        :name="$name"
+        :calendar-name="$calendarName"
+        :label="$field->label"
+        :date-id="$id"
+        :required="$field->is_required"
+        :state="$calendarState"
+        :calendars="CalendarDateControlViewModel::calendars()"
+        :help="$field->help_text"
+        :error="$error"
       >
-        <legend class="text-label text-ink">
-          {{ $field->label }}
-
-          @if (! $field->is_required)
-            <span class="text-xs font-normal text-muted">{{ __('optional') }}</span>
-          @endif
-        </legend>
-
-        <div class="flex flex-wrap gap-3">
-          <x-select :id="$id.'-month'" name="" :aria-describedby="$partsDescribedBy ?: null" :aria-invalid="$error ? 'true' : null" :label="__('Month')" size="small" x-model="month" x-bind:required="{{ $field->is_required ? 'true' : 'false' }} || day !== ''">
-            <option value="">{{ __('Not recorded') }}</option>
-
-            @foreach ($months as $month => $monthName)
-              <option value="{{ $month }}" @selected($monthChosen === $month)>{{ $monthName }}</option>
-            @endforeach
-          </x-select>
-
-          <x-select :id="$id.'-day'" name="" :aria-describedby="$partsDescribedBy ?: null" :aria-invalid="$error ? 'true' : null" :label="__('Day')" size="small" x-model="day" x-bind:required="{{ $field->is_required ? 'true' : 'false' }} || month !== ''">
-            <option value="">{{ __('Not recorded') }}</option>
-
-            @for ($day = 1; $day <= 31; $day++)
-              <option value="{{ $day }}" @selected($dayChosen === $day) x-bind:disabled="{{ $day }} > daysIn()">{{ $day }}</option>
-            @endfor
-          </x-select>
+        <div x-show="! yearUnknown" @if ($yearIsUnknown) x-cloak @endif>
+          <x-input
+            type="date"
+            :id="$id"
+            :name="$name"
+            :label="$field->label"
+            :value="$dateShown"
+            :help="$field->help_text"
+            :error="$error"
+            :required="$field->is_required && ! $yearIsUnknown"
+            :optional="! $field->is_required"
+          />
         </div>
 
-        @if ($field->help_text)
-          <p id="{{ $id }}-parts-help" class="text-xs text-muted">{{ $field->help_text }}</p>
-        @endif
+        <fieldset
+          x-show="yearUnknown"
+          x-bind:disabled="! yearUnknown"
+          class="flex flex-col gap-1.5"
+          @if (! $yearIsUnknown) x-cloak @endif
+          @disabled(! $yearIsUnknown)
+        >
+          <legend class="text-label text-ink">
+            {{ $field->label }}
 
-        <x-error :id="$error ? $id.'-parts-error' : null" :messages="$error" />
-      </fieldset>
+            @if (! $field->is_required)
+              <span class="text-xs font-normal text-muted">{{ __('optional') }}</span>
+            @endif
+          </legend>
+
+          <div class="flex flex-wrap gap-3">
+            <x-select :id="$id.'-month'" name="" :aria-describedby="$partsDescribedBy ?: null" :aria-invalid="$error ? 'true' : null" :label="__('Month')" size="small" x-model="month" x-bind:required="{{ $field->is_required ? 'true' : 'false' }} || day !== ''">
+              <option value="">{{ __('Not recorded') }}</option>
+
+              @foreach ($months as $month => $monthName)
+                <option value="{{ $month }}" @selected($monthChosen === $month)>{{ $monthName }}</option>
+              @endforeach
+            </x-select>
+
+            <x-select :id="$id.'-day'" name="" :aria-describedby="$partsDescribedBy ?: null" :aria-invalid="$error ? 'true' : null" :label="__('Day')" size="small" x-model="day" x-bind:required="{{ $field->is_required ? 'true' : 'false' }} || month !== ''">
+              <option value="">{{ __('Not recorded') }}</option>
+
+              @for ($day = 1; $day <= 31; $day++)
+                <option value="{{ $day }}" @selected($dayChosen === $day) x-bind:disabled="{{ $day }} > daysIn()">{{ $day }}</option>
+              @endfor
+            </x-select>
+          </div>
+
+          @if ($field->help_text)
+            <p id="{{ $id }}-parts-help" class="text-xs text-muted">{{ $field->help_text }}</p>
+          @endif
+
+          <x-error :id="$error ? $id.'-parts-error' : null" :messages="$error" />
+        </fieldset>
+      </x-field-calendar-date>
 
       @if ($reminder !== null)
         <x-field-reminder :field="$field" :reminder="$reminder" :name="$reminderName" :id="$id.'-reminder'" :date-id="$id" :year-id="$id.'-year-unknown'" :messages="$messages">

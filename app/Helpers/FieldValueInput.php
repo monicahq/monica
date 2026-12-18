@@ -11,11 +11,17 @@ namespace App\Helpers;
 
 use App\Enums\FieldTypeEnum;
 use App\Models\FieldValue;
+use Carbon\CarbonImmutable;
 
 class FieldValueInput
 {
-    /** @return array{value: mixed, label_id: int|null, label_wording: string|null, year_is_unknown: bool, month_is_unknown: bool}|null */
-    public static function of(FieldValue $value): ?array
+    /**
+     * A recurring date adds the calendar it is written in, its parts in that calendar (null for a
+     * Gregorian date) and the next Gregorian day it falls on.
+     *
+     * @return array{value: mixed, label_id: int|null, label_wording: string|null, year_is_unknown: bool, month_is_unknown: bool, calendar?: string, calendar_date?: array{year: int|null, month: int|null, day: int|null, is_leap_month: bool}|null, next_occurrence_on?: string|null}|null
+     */
+    public static function of(FieldValue $value, ?string $timezone = null): ?array
     {
         $type = $value->field->type;
 
@@ -31,6 +37,22 @@ class FieldValueInput
             'label_wording' => $carriesALabel ? $value->label_wording : null,
             'year_is_unknown' => $value->year_is_unknown,
             'month_is_unknown' => $value->month_is_unknown,
+            ...($type === FieldTypeEnum::RecurringDate ? self::calendarOf($value, $timezone) : []),
+        ];
+    }
+
+    /** @return array{calendar: string, calendar_date: array{year: int|null, month: int|null, day: int|null, is_leap_month: bool}|null, next_occurrence_on: string|null} */
+    private static function calendarOf(FieldValue $value, ?string $timezone): array
+    {
+        return [
+            'calendar' => $value->calendar_system->value,
+            'calendar_date' => $value->calendar_system->isGregorian() ? null : [
+                'year' => $value->calendar_year,
+                'month' => $value->calendar_month,
+                'day' => $value->calendar_day,
+                'is_leap_month' => $value->calendar_is_leap_month,
+            ],
+            'next_occurrence_on' => $value->calendarDate()?->nextOccurrence(CarbonImmutable::today($timezone))?->toDateString(),
         ];
     }
 

@@ -9,14 +9,17 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\RelationTargetEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\ValueListEnum;
+use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\ReminderNeedsADate;
+use App\Helpers\CalendarDate;
 use App\Helpers\CountryCodes;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
@@ -31,6 +34,8 @@ use App\Models\StructureVersionSection;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
+use App\Rules\RecurringDateValue;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\UploadedFile;
@@ -58,6 +63,7 @@ class SetFieldValues
      * @param  array<int, array<int, string>>  $newChoices  the wordings typed beside a multiselect, keyed by field id, found or added to its list
      * @param  array<int, int>  $keptReminderFieldIds  the dates whose reminder is left exactly as it is, because the caller said nothing about it
      * @param  bool  $removesAFileSentEmpty  whether a file field sent empty loses its file, as the API asks; a form's empty file input keeps it
+     * @param  array<int, string|null>  $calendars  the calendar each recurring date is written in, keyed by field id; a date sent without one keeps the calendar it holds
      */
     public function __construct(
         private readonly User $user,
@@ -73,6 +79,7 @@ class SetFieldValues
         private readonly array $newChoices = [],
         private readonly array $keptReminderFieldIds = [],
         private readonly bool $removesAFileSentEmpty = false,
+        private readonly array $calendars = [],
     ) {}
 
     /** @var Collection<int, FieldValue> */
@@ -235,7 +242,7 @@ class SetFieldValues
     private function hasNoDate(Field $field): bool
     {
         if (in_array($field->id, $this->keptFieldIds, true)) {
-            return $this->valueOn($field)?->value_date === null;
+            return $this->valueOn($field)?->holdsADate() !== true;
         }
 
         return $this->isBlank($this->given($field));
@@ -250,7 +257,7 @@ class SetFieldValues
         $rule = $this->ruleOn($field);
         $value = $this->valueOn($field);
 
-        if ($value?->value_date === null) {
+        if ($value?->holdsADate() !== true) {
             if ($rule instanceof Reminder && $rule->is_active) {
                 new DeactivateReminders(
                     user: $this->user,
@@ -266,6 +273,23 @@ class SetFieldValues
             if ($rule instanceof Reminder) {
                 new DestroyReminder(user: $this->user, reminder: $rule)->execute();
             }
+
+            return;
+        }
+
+        if ($rule instanceof Reminder && $rule->field_value_id === $value->id
+            && $rule->inactive_reason === ReminderInactiveReasonEnum::CalendarNotSupported) {
+            // The browser omits the selected weekly or monthly option while it is disabled.
+            if ($this->asked($field, 'recurs') === null) {
+                return;
+            }
+
+            $this->changeTheRule($field, $rule);
+            new ReactivateReminders(
+                user: $this->user,
+                subject: $rule,
+                reason: ReminderInactiveReasonEnum::CalendarNotSupported,
+            )->execute();
 
             return;
         }
@@ -373,10 +397,11 @@ class SetFieldValues
             $this->labels[$field->id] ?? null,
             $this->labelWordings[$field->id] ?? null,
             wasSent: array_key_exists($field->id, $this->values),
+            calendar: $this->calendars[$field->id] ?? null,
         );
     }
 
-    private function saveOne(Field $field, mixed $given, ?FieldValueRow $row, mixed $label = null, mixed $wording = null, ?bool $yearIsUnknown = null, bool $wasSent = false): void
+    private function saveOne(Field $field, mixed $given, ?FieldValueRow $row, mixed $label = null, mixed $wording = null, ?bool $yearIsUnknown = null, bool $wasSent = false, ?string $calendar = null): void
     {
         if ($field->type->holdsAFile()) {
             $this->saveTheFile($field, $given, $row, $wasSent);
@@ -397,27 +422,91 @@ class SetFieldValues
         }
 
         $address = is_array($given) ? $given : [];
+        $yearIsUnknown ??= (bool) ($this->yearIsUnknown[$field->id] ?? false);
+        $calendarDate = $this->calendarDateFor($field, $given, $row, $calendar, $yearIsUnknown);
 
         $value = new SetFieldValue(
             user: $this->user,
             valuable: $this->record,
             field: $field,
             row: $row,
-            value: $field->type === FieldTypeEnum::Address
-                ? $this->addressFor($field, $address, $row)
-                : $this->scalarFor($field, $given),
+            value: match (true) {
+                $calendarDate instanceof CalendarDate => null,
+                $field->type === FieldTypeEnum::Address => $this->addressFor($field, $address, $row),
+                default => $this->scalarFor($field, $given),
+            },
             valueListItem: $this->chosenItem($field, $given) ?? $this->chosenLabel($field, $label),
             labelWording: $wording === null ? null : (string) $wording,
             valueListItems: $this->chosenItems($field, $given),
-            yearIsUnknown: $yearIsUnknown ?? (bool) ($this->yearIsUnknown[$field->id] ?? false),
+            yearIsUnknown: $yearIsUnknown,
             monthIsUnknown: (bool) ($this->monthIsUnknown[$field->id] ?? false),
             writesToTheJournal: false,
             validateNumberRange: true,
             heldValues: $this->heldValues,
+            calendarDate: $calendarDate,
         )->execute();
 
         $this->changed = $this->changed || $value->wasRecentlyCreated || $value->wasChanged();
         $this->written++;
+    }
+
+    /**
+     * The date in the calendar it is written in, or null for a Gregorian date. A date sent
+     * without a calendar keeps the one it holds: the same Gregorian day changes nothing, and
+     * another complete day is converted into that calendar. A day without its year cannot be
+     * converted, so it becomes Gregorian.
+     */
+    private function calendarDateFor(Field $field, mixed $given, ?FieldValueRow $row, ?string $calendar, bool $yearIsUnknown): ?CalendarDate
+    {
+        if ($field->type !== FieldTypeEnum::RecurringDate) {
+            return null;
+        }
+
+        if ($calendar !== null) {
+            return $this->calendarDateIn(CalendarSystemEnum::from($calendar), $given);
+        }
+
+        $held = $row instanceof FieldValueRow
+            ? FieldValue::query()->where('field_value_row_id', $row->id)->where('field_id', $field->id)->first()
+            : $this->heldValues->get($field->id);
+
+        if (! $held instanceof FieldValue || $held->calendar_system->isGregorian()) {
+            return null;
+        }
+
+        if (is_array($given)) {
+            return $this->calendarDateIn($held->calendar_system, $given);
+        }
+
+        if ($given === $held->value_date?->format('Y-m-d')) {
+            return $held->calendarDate();
+        }
+
+        if ($yearIsUnknown) {
+            return null;
+        }
+
+        return $held->calendar_system->system()->fromGregorian(CarbonImmutable::parse((string) $given))
+            ?? throw new DateFallsOutsideItsCalendar(__('This calendar covers :from to :to only.', ['from' => $held->calendar_system->coveredYears()[0], 'to' => $held->calendar_system->coveredYears()[1]]));
+    }
+
+    private function calendarDateIn(CalendarSystemEnum $calendar, mixed $given): ?CalendarDate
+    {
+        if ($calendar->isGregorian()) {
+            return null;
+        }
+
+        if (! is_array($given)) {
+            throw new InvalidArgumentException('A date in another calendar is given as its year, month and day.');
+        }
+
+        return new CalendarDate(
+            calendar: $calendar,
+            year: filter_var($given['year'] ?? null, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE),
+            month: filter_var($given['month'] ?? null, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE),
+            day: filter_var($given['day'] ?? null, FILTER_VALIDATE_INT, FILTER_NULL_ON_FAILURE),
+            isLeapMonth: filter_var($given['is_leap_month'] ?? false, FILTER_VALIDATE_BOOLEAN),
+        );
     }
 
     private function saveTheRelation(Field $field, string $uuid, ?FieldValueRow $row): void
@@ -494,6 +583,7 @@ class SetFieldValues
             $labels = is_array($repetition['labels'] ?? null) ? $repetition['labels'] : [];
             $wordings = is_array($repetition['label_wordings'] ?? null) ? $repetition['label_wordings'] : [];
             $unknownYears = is_array($repetition['unknown_year'] ?? null) ? $repetition['unknown_year'] : [];
+            $calendars = is_array($repetition['calendars'] ?? null) ? $repetition['calendars'] : [];
             $row = $existing->get((int) ($repetition['id'] ?? 0));
 
             if ($row === null && $this->nothingWasFilledIn($children, $values)) {
@@ -511,7 +601,16 @@ class SetFieldValues
             $ordered[] = $row;
 
             foreach ($children as $child) {
-                $this->saveOne($child, $values[$child->id] ?? null, $row, $labels[$child->id] ?? null, $wordings[$child->id] ?? null, array_key_exists($child->id, $unknownYears) ? (bool) $unknownYears[$child->id] : null, array_key_exists($child->id, $values));
+                $this->saveOne(
+                    $child,
+                    $values[$child->id] ?? null,
+                    $row,
+                    $labels[$child->id] ?? null,
+                    $wordings[$child->id] ?? null,
+                    array_key_exists($child->id, $unknownYears) ? (bool) $unknownYears[$child->id] : null,
+                    array_key_exists($child->id, $values),
+                    $calendars[$child->id] ?? null,
+                );
             }
         }
 
@@ -671,7 +770,7 @@ class SetFieldValues
         }
 
         if (is_array($given)) {
-            return array_all($given, fn (mixed $part): bool => $this->isBlank($part));
+            return RecurringDateValue::isEmptyControl($given) || array_all($given, fn (mixed $part): bool => $this->isBlank($part));
         }
 
         return $given === null || mb_trim((string) $given) === '';

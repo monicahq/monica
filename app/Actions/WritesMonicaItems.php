@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Actions;
 
 use App\Enums\AccountImportReasonEnum;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\DatePrecisionEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\RelationshipCategoryEnum;
@@ -26,6 +27,7 @@ use App\Exceptions\RelationshipIsAlreadyRecorded;
 use App\Exceptions\RelationshipWouldLoopParentage;
 use App\Exceptions\ReminderIsNotValid;
 use App\Exceptions\ValueListItemIsStopped;
+use App\Helpers\CalendarDate;
 use App\Helpers\StructureFileReader;
 use App\Helpers\StructureWriter;
 use App\Helpers\TextSanitizer;
@@ -811,7 +813,32 @@ trait WritesMonicaItems
             yearIsUnknown: (bool) ($value['year_is_unknown'] ?? false),
             monthIsUnknown: (bool) ($value['month_is_unknown'] ?? false),
             writesToTheJournal: false,
+            calendarDate: $this->calendarDateOf($value),
         )->execute();
+    }
+
+    /**
+     * The date of a value written in another calendar. A file written before calendars existed,
+     * or naming one this Monica does not know, gives none, and the value is read as Gregorian.
+     *
+     * @param  array<string, mixed>  $value
+     */
+    private function calendarDateOf(array $value): ?CalendarDate
+    {
+        $calendar = CalendarSystemEnum::tryFrom(is_string($value['calendar'] ?? null) ? $value['calendar'] : '');
+        $date = $value['calendar_date'] ?? null;
+
+        if ($calendar === null || $calendar->isGregorian() || ! is_array($date)) {
+            return null;
+        }
+
+        return new CalendarDate(
+            calendar: $calendar,
+            year: is_numeric($date['year'] ?? null) ? (int) $date['year'] : null,
+            month: is_numeric($date['month'] ?? null) ? (int) $date['month'] : null,
+            day: is_numeric($date['day'] ?? null) ? (int) $date['day'] : null,
+            isLeapMonth: (bool) ($date['is_leap_month'] ?? false),
+        );
     }
 
     private function choiceAddedTo(Field $field, mixed $name): ?ValueListItem

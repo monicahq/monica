@@ -50,6 +50,9 @@ class CreateLifeEvent
      * @param  bool|null  $userWasThere  null when nobody said, and then the user was there when their own contact is among the people
      * @param  bool|null  $inPerson  the answer to whether the user met the people in person, null for unspecified; only kept when the user was there with somebody else
      * @param  bool  $suggestInPerson  whether to take the type's own suggestion when nobody answered, which only the ways in that ask the question do
+     * @param  array<int, bool>  $yearIsUnknown  the dates whose year nobody knows, keyed by field id
+     * @param  array<int, bool>  $monthIsUnknown  the dates reduced to a year, keyed by field id
+     * @param  array<int, string|null>  $calendars  the calendar each recurring date is written in, keyed by field id
      */
     public function __construct(
         private readonly User $user,
@@ -70,6 +73,9 @@ class CreateLifeEvent
         private readonly ?bool $inPerson = null,
         private readonly bool $suggestInPerson = false,
         private readonly ?CarbonImmutable $endedOn = null,
+        private readonly array $yearIsUnknown = [],
+        private readonly array $monthIsUnknown = [],
+        private readonly array $calendars = [],
     ) {}
 
     public function execute(): LifeEvent
@@ -105,6 +111,9 @@ class CreateLifeEvent
                     record: $this->lifeEvent,
                     section: $section,
                     values: $this->values,
+                    yearIsUnknown: $this->yearIsUnknown,
+                    monthIsUnknown: $this->monthIsUnknown,
+                    calendars: $this->calendars,
                 )->execute();
             }
         });

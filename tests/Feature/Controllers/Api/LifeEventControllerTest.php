@@ -297,6 +297,31 @@ class LifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_down_a_date_in_another_calendar_whose_year_is_unknown(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim, $pam] = $this->office();
+        $wedding = $this->lifeEventTypeAsking($user, 'Wedding', ['Anniversary' => FieldTypeEnum::RecurringDate]);
+        $anniversary = $wedding->structure->publishedVersion->inputFields()->firstOrFail();
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('POST', "/api/v1/vaults/{$vault->uuid}/life-events", [
+            'life_event_type' => $wedding->uuid,
+            'happened_on' => '2026-10-09',
+            'participants' => [$pam->uuid, $jim->uuid],
+            'calendars' => [$anniversary->id => 'islamic-civil'],
+            'fields' => [$anniversary->id => ['year' => null, 'month' => 9, 'day' => 1, 'is_leap_month' => false]],
+            'year_is_unknown' => [$anniversary->id => true],
+        ]);
+
+        $response->assertCreated();
+        $response->assertJsonPath('data.attributes.fields.0.input.calendar', 'islamic-civil');
+        $response->assertJsonPath('data.attributes.fields.0.input.year_is_unknown', true);
+        $this->assertDatabaseHas('field_values', ['field_id' => $anniversary->id, 'calendar_system' => 'islamic-civil', 'calendar_year' => null, 'calendar_month' => 9, 'value_date' => null]);
+    }
+
+    #[Test]
     public function it_finds_each_participant_by_either_address_in_the_order_sent(): void
     {
         Queue::fake();

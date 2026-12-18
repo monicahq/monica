@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\SetFieldValues;
+use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\NotEnoughRepetitions;
@@ -67,10 +68,11 @@ class ContactSectionController extends Controller
                 labelWordings: $request->validated('label_wordings', []),
                 yearIsUnknown: $request->validated('year_is_unknown', []),
                 monthIsUnknown: $request->validated('month_is_unknown', []),
+                calendars: $request->validated('calendars', []),
                 reminders: $request->validated('reminders', []),
                 newChoices: $request->validated('new_choices', []),
             )->execute();
-        } catch (AuthorizationException|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder|ValueListItemIsStopped $e) {
+        } catch (DateFallsOutsideItsCalendar|AuthorizationException|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder|ValueListItemIsStopped $e) {
             return redirect()
                 ->route('contacts.sections.edit', ['vault' => $vault, 'contact' => $contact, 'structureVersionSection' => $structureVersionSection])
                 ->withInput()

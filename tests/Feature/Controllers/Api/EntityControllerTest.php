@@ -20,6 +20,7 @@ use App\Models\FieldValue;
 use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
@@ -124,6 +125,32 @@ class EntityControllerTest extends TestCase
         $response->assertJsonPath('data.attributes.name', 'Mose’s goat');
         $response->assertJsonPath('data.attributes.entity_type_id', $type->uuid);
         $this->assertDatabaseHas('field_values', ['field_id' => $species->id, 'value_string' => 'Goat']);
+    }
+
+    #[Test]
+    public function it_creates_an_entity_with_a_date_in_another_calendar_and_reads_its_parts_back(): void
+    {
+        Queue::fake();
+        [$user, $vault, $type, $version] = $this->farm();
+        CarbonImmutable::setTestNow('2027-03-22 01:00:00 UTC');
+        $user->update(['timezone' => 'America/Toronto']);
+        $bornOn = $version->inputFields()->firstOrFail(fn (Field $field): bool => $field->key === 'born_on');
+
+        Sanctum::actingAs($user);
+
+        $response = $this->json('POST', "/api/v1/vaults/{$vault->uuid}/entity-types/{$type->uuid}/entities", [
+            'name' => 'Mose’s goat',
+            'calendars' => [$bornOn->id => 'persian'],
+            'fields' => [$bornOn->id => ['year' => null, 'month' => 1, 'day' => 1, 'is_leap_month' => false]],
+            'year_is_unknown' => [$bornOn->id => true],
+        ]);
+
+        $response->assertCreated();
+        $field = collect($response->json('data.attributes.fields'))->firstWhere('key', 'born_on');
+        $this->assertSame('persian', $field['input']['calendar']);
+        $this->assertSame('2027-03-21', $field['input']['next_occurrence_on']);
+        $this->assertSame(['year' => null, 'month' => 1, 'day' => 1, 'is_leap_month' => false], $field['input']['calendar_date']);
+        $this->assertNull($field['input']['value']);
     }
 
     #[Test]

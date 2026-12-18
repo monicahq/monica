@@ -10,6 +10,7 @@ declare(strict_types=1);
 use App\Enums\ContactGroupingEnum;
 use App\Enums\PossessionTimelineSectionEnum;
 use App\Enums\SsoProviderEnum;
+use App\Http\Controllers\App\CalendarDateControlController;
 use App\Http\Controllers\App\ChangelogCommentController;
 use App\Http\Controllers\App\ChangelogController;
 use App\Http\Controllers\App\ChangelogVoteController;
@@ -391,6 +392,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
     Route::get('welcome', [WelcomeController::class, 'index'])->name('welcome.index');
     Route::put('welcome', [WelcomeController::class, 'update'])->name('welcome.update');
     Route::put('full-access-offer', [FullAccessOfferController::class, 'update'])->name('fullAccessOffer.update');
+    Route::get('calendar-date-control', [CalendarDateControlController::class, 'show'])->name('calendarDateControl.show');
 
     Route::get('vaults', [VaultController::class, 'index'])->name('vaults.index');
     Route::get('vaults/new', [VaultController::class, 'new'])->name('vaults.new');

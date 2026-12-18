@@ -11,6 +11,7 @@ namespace App\Http\Controllers\App\Vaults;
 
 use App\Actions\CreateLifeEvent;
 use App\Enums\LifeEventSourceEnum;
+use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\LifeEventCannotBeInPerson;
@@ -81,7 +82,7 @@ class VaultLifeEventController extends Controller
 
         $lifeEventType = $request->lifeEventType();
 
-        $values = $request->values($lifeEventType->structure?->publishedVersion);
+        $fieldInput = $request->fieldInput($lifeEventType->structure?->publishedVersion);
 
         try {
             $lifeEvent = new CreateLifeEvent(
@@ -95,7 +96,10 @@ class VaultLifeEventController extends Controller
                 location: $validated['location'] ?? null,
                 durationInMinutes: isset($validated['duration_in_minutes']) ? (int) $validated['duration_in_minutes'] : null,
                 participants: $request->participants($contact)->all(),
-                values: $values,
+                values: $fieldInput['values'],
+                yearIsUnknown: $fieldInput['yearIsUnknown'],
+                monthIsUnknown: $fieldInput['monthIsUnknown'],
+                calendars: $fieldInput['calendars'],
                 createdFrom: LifeEventSourceEnum::Dashboard,
                 userWasThere: $request->boolean('user_was_there'),
                 inPerson: $request->inPerson(),
@@ -107,7 +111,7 @@ class VaultLifeEventController extends Controller
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
         } catch (AuthorizationException $e) {
             return back()->withInput()->withErrors(['user_was_there' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
+        } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             return back()->withInput()->withErrors(['fields' => $e->getMessage()]);
         }
 

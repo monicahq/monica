@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\CreateReminder;
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderSourceEnum;
@@ -170,6 +171,26 @@ class CreateReminderTest extends TestCase
             user: $user,
             fieldValue: $this->dateOf($user),
             cadence: ReminderCadenceEnum::Once,
+            timeOfDay: '09:00',
+        )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_weekly_reminder_on_a_date_in_another_calendar(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $value = $this->dateOf($user);
+        $value->update(['calendar_system' => CalendarSystemEnum::Hebrew, 'calendar_year' => 5744, 'calendar_month' => 5, 'calendar_day' => 1]);
+
+        $this->expectException(ReminderIsNotValid::class);
+        $this->expectExceptionMessage('Only once or yearly for a date in this calendar.');
+
+        new CreateReminder(
+            user: $user,
+            fieldValue: $value,
+            cadence: ReminderCadenceEnum::Weekly,
             timeOfDay: '09:00',
         )->execute();
     }

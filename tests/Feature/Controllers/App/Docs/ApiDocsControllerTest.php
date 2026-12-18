@@ -60,11 +60,12 @@ class ApiDocsControllerTest extends TestCase
             new ApiDocsViewModel()->sections(),
         );
 
-        $this->assertCount(423, $ids);
+        $this->assertCount(426, $ids);
         $this->assertContains('contacts-resolve', $ids);
 
         $this->get(route('docs.api.show', ['section' => 'knowledge-folders-index']))
             ->assertSee('Knowledge folders')
+            ->assertSee('List occurrences')
             ->assertSee('Knowledge notes')
             ->assertSee('Knowledge lists')
             ->assertSee('Possession valuations')

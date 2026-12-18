@@ -11,6 +11,7 @@ namespace App\Http\Dav;
 
 use App\Actions\UpdateContactNameRepresentations;
 use App\Enums\NameOrderEnum;
+use App\Helpers\VCardFieldMatching;
 use Sabre\DAV\Exception\BadRequest;
 use Sabre\VObject\Component\VCard;
 use Sabre\VObject\Document;
@@ -83,7 +84,7 @@ class VCardReader
 
     public function valuesWithNoField(): int
     {
-        $understood = ['VERSION', 'PRODID', 'UID', 'REV', 'N', 'FN', 'NICKNAME', 'PHOTO', 'CATEGORIES', 'EMAIL', 'TEL', 'URL', 'ADR', 'BDAY', 'X-ABDATE', 'X-ABLABEL'];
+        $understood = ['VERSION', 'PRODID', 'UID', 'REV', 'N', 'FN', 'NICKNAME', 'PHOTO', 'CATEGORIES', 'EMAIL', 'TEL', 'URL', 'ADR', 'BDAY', 'X-ABDATE', 'X-ABLABEL', VCardFieldMatching::CALENDAR_DATE];
 
         return count(array_filter(
             $this->card->children(),

@@ -12,6 +12,7 @@ namespace App\Http\Controllers\Api;
 use App\Actions\CreateLifeEvent;
 use App\Enums\ApiKeyScopeEnum;
 use App\Enums\LifeEventSourceEnum;
+use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\LifeEventCannotBeInPerson;
@@ -105,16 +106,16 @@ class GroupLifeEventController extends Controller
             $validated['participants'],
         ));
 
-        $values = null;
+        $fieldInput = [];
 
         if ($request->input('fields') !== null || $request->file('fields') !== null) {
             $fields = $lifeEventType->structure?->publishedVersion?->inputFields() ?? new Collection;
 
-            $values = $request->validate(
-                FieldValueRules::for($fields, $vault),
+            $fieldInput = $request->validate(
+                [...FieldValueRules::for($fields, $vault), 'year_is_unknown' => ['array'], 'month_is_unknown' => ['array']],
                 [],
                 $fields->mapWithKeys(fn (Field $field): array => ["fields.{$field->id}" => mb_strtolower($field->label)])->all(),
-            )['fields'] ?? [];
+            );
         }
 
         try {
@@ -129,7 +130,10 @@ class GroupLifeEventController extends Controller
                 location: $validated['location'] ?? null,
                 durationInMinutes: isset($validated['duration_in_minutes']) ? (int) $validated['duration_in_minutes'] : null,
                 participants: array_slice($people, 1),
-                values: $values ?? [],
+                values: $fieldInput['fields'] ?? [],
+                yearIsUnknown: $fieldInput['year_is_unknown'] ?? [],
+                monthIsUnknown: $fieldInput['month_is_unknown'] ?? [],
+                calendars: $fieldInput['calendars'] ?? [],
                 createdFrom: LifeEventSourceEnum::Group,
                 group: $group,
                 inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
@@ -139,7 +143,7 @@ class GroupLifeEventController extends Controller
             throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
-        } catch (FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
+        } catch (DateFallsOutsideItsCalendar|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|TooManyRepetitions $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
 

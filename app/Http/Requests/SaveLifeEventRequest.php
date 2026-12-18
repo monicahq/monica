@@ -76,20 +76,36 @@ class SaveLifeEventRequest extends FormRequest
             ->findOrFail($this->validated('life_event_type_id'));
     }
 
-    /** @return array<int, mixed> */
-    public function values(?StructureVersion $version): array
+    /**
+     * What was written in the fields of the life event type, with what is not known of each date and
+     * the calendar it is written in.
+     *
+     * @return array{values: array<int, mixed>, yearIsUnknown: array<int, bool>, monthIsUnknown: array<int, bool>, calendars: array<int, mixed>}
+     */
+    public function fieldInput(?StructureVersion $version): array
     {
         $fields = $version?->inputFields() ?? new Collection;
 
         try {
-            return $this->validate(
-                FieldValueRules::for($fields, $this->vault()),
+            $validated = $this->validate(
+                [
+                    'year_is_unknown' => ['array'],
+                    'month_is_unknown' => ['array'],
+                    ...FieldValueRules::for($fields, $this->vault()),
+                ],
                 [],
                 $fields->mapWithKeys(fn (Field $field): array => ["fields.{$field->id}" => mb_strtolower($field->label)])->all(),
-            )['fields'] ?? [];
+            );
         } catch (ValidationException $e) {
             throw $e->redirectTo($this->getRedirectUrl());
         }
+
+        return [
+            'values' => $validated['fields'] ?? [],
+            'yearIsUnknown' => $validated['year_is_unknown'] ?? [],
+            'monthIsUnknown' => $validated['month_is_unknown'] ?? [],
+            'calendars' => $validated['calendars'] ?? [],
+        ];
     }
 
     /** @return Collection<int, Contact> */

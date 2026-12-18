@@ -22,6 +22,12 @@ class Birthday
 
     public function next(): ?CarbonImmutable
     {
+        if (! $this->value->calendar_system->isGregorian()) {
+            $next = $this->value->calendarDate()?->nextOccurrence(CarbonImmutable::parse($this->today->toDateString()));
+
+            return $next === null ? null : CarbonImmutable::parse($next->toDateString(), $this->today->timezone);
+        }
+
         if ($this->value->month_is_unknown || $this->value->value_date === null) {
             return null;
         }
@@ -60,6 +66,21 @@ class Birthday
         }
 
         return $this->today->year - $date->year - ($this->inYear($date, $this->today->year)->toDateString() > $this->today->toDateString() ? 1 : 0);
+    }
+
+    /**
+     * How many years the next birthday completes, counted in the calendar the date is written in,
+     * which is not the age when that calendar's years are shorter.
+     */
+    public function yearsTurnedOnNext(): ?int
+    {
+        $next = $this->next();
+
+        if ($next === null) {
+            return null;
+        }
+
+        return $this->value->calendarDate()?->yearsCountedOn(CarbonImmutable::parse($next->toDateString()));
     }
 
     private function nextAnniversary(CarbonImmutable $birthday): CarbonImmutable

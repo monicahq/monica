@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\DateFormatEnum;
 use App\Enums\DefaultFieldEnum;
 use App\Enums\FieldTypeEnum;
@@ -377,6 +378,25 @@ class ContactViewModelTest extends TestCase
         $this->assertSame(
             ['age' => '47 years old', 'upcoming' => 'Turns 48 in 6 days, on Thursday 26 November'],
             $this->birthdayLineOf($this->contactWithBirthday('1978-11-26')),
+        );
+    }
+
+    #[Test]
+    public function the_header_counts_a_birthday_in_another_calendar_in_its_own_years(): void
+    {
+        CarbonImmutable::setTestNow('2026-11-20');
+
+        $jim = $this->contactWithBirthday('1993-11-30');
+        FieldValue::query()->where('valuable_id', $jim->id)->update([
+            'calendar_system' => CalendarSystemEnum::IslamicCivil->value,
+            'calendar_year' => 1414,
+            'calendar_month' => 6,
+            'calendar_day' => 15,
+        ]);
+
+        $this->assertSame(
+            ['age' => '32 years old', 'upcoming' => 'Turns 34 in Hijri years, in 6 days, on Thursday 26 November'],
+            $this->birthdayLineOf($jim),
         );
     }
 

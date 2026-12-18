@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Vaults;
 
+use App\Enums\CalendarSystemEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\VersionStatusEnum;
 use App\Models\Contact;
@@ -42,6 +43,48 @@ use Tests\TestCase;
 class ContactSectionControllerTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_keeps_a_disabled_weekly_rhythm_until_the_calendar_or_rhythm_changes(): void
+    {
+        Queue::fake();
+        CarbonImmutable::setTestNow('2027-01-01 06:00:00');
+
+        $user = User::factory()->create(['timezone' => 'Europe/Paris']);
+        $vault = $this->vaultReadyForContacts($user);
+        $contact = $this->contact($vault, 'Michael', 'Scott');
+        [$version, $field] = $this->versionWithADate($user, FieldTypeEnum::RecurringDate);
+        $contact->update(['structure_version_id' => $version->id]);
+        $url = route('contacts.sections.update', [
+            'vault' => $vault,
+            'contact' => $contact,
+            'structureVersionSection' => $this->sectionNamed($version, 'Dates'),
+        ]);
+        $weekly = [
+            'fields' => [$field->id => '1984-02-03'],
+            'calendars' => [$field->id => 'gregorian'],
+            'reminders' => [$field->id => $this->askedFor(['repeat' => 'weekly:1'])],
+        ];
+        $this->actingAs($user)->put($url, $weekly)->assertSessionHasNoErrors();
+        $rule = Reminder::query()->sole();
+
+        $lunar = [
+            'fields' => [$field->id => ['month' => 1, 'day' => 15]],
+            'calendars' => [$field->id => 'chinese'],
+            'reminders' => $weekly['reminders'],
+        ];
+        unset($lunar['reminders'][$field->id]['repeat']);
+        $this->put($url, $lunar)->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('reminders', ['id' => $rule->id, 'cadence' => 'weekly', 'inactive_reason' => 'calendar_not_supported', 'deleted_at' => null]);
+
+        $this->put($url, $weekly)->assertSessionHasNoErrors();
+        $this->assertTrue($rule->refresh()->is_active);
+
+        $this->put($url, $lunar)->assertSessionHasNoErrors();
+        $lunar['reminders'][$field->id]['repeat'] = 'yearly:1';
+        $this->put($url, $lunar)->assertSessionHasNoErrors();
+        $this->assertDatabaseHas('reminders', ['id' => $rule->id, 'cadence' => 'yearly', 'is_active' => true, 'deleted_at' => null]);
+    }
 
     #[Test]
     public function it_opens_one_block_for_editing(): void
@@ -322,6 +365,43 @@ class ContactSectionControllerTest extends TestCase
             )
             ->assertNotFound()
             ->assertSessionDoesntHaveErrors();
+    }
+
+    #[Test]
+    public function it_saves_a_date_written_in_another_calendar_and_refuses_one_it_does_not_hold(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+        $michael = $this->contact($vault, 'Michael', 'Scott');
+
+        $version = $this->versionWithSections($user, 'Health', ['Dates' => 'Birthday']);
+        $michael->update(['structure_version_id' => $version->id]);
+        $birthday = Field::query()->where('label', 'Birthday')->firstOrFail();
+        $birthday->sectionVersion->update(['status' => VersionStatusEnum::Draft]);
+        $birthday->update(['type' => FieldTypeEnum::RecurringDate]);
+
+        $section = $this->sectionNamed($version, 'Dates');
+        $url = route('contacts.sections.update', ['vault' => $vault, 'contact' => $michael, 'structureVersionSection' => $section]);
+
+        $this->actingAs($user)->put($url, [
+            'fields' => [$birthday->id => ['year' => '', 'month' => '1', 'is_leap_month' => '0', 'day' => '15']],
+            'calendars' => [$birthday->id => 'chinese'],
+            'year_is_unknown' => [$birthday->id => '1'],
+        ])->assertSessionHasNoErrors();
+
+        $stored = FieldValue::query()->where('field_id', $birthday->id)->firstOrFail();
+
+        $this->assertSame(CalendarSystemEnum::Chinese, $stored->calendar_system);
+        $this->assertSame(1, $stored->calendar_month);
+        $this->assertSame(15, $stored->calendar_day);
+        $this->assertNull($stored->value_date);
+
+        $this->actingAs($user)->put($url, [
+            'fields' => [$birthday->id => ['year' => '2027', 'month' => '6', 'is_leap_month' => '1', 'day' => '1']],
+            'calendars' => [$birthday->id => 'chinese'],
+        ])->assertSessionHasErrors(['fields.'.$birthday->id => 'This year has no leap month 6.']);
     }
 
     #[Test]

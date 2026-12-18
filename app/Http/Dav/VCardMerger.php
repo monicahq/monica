@@ -68,6 +68,7 @@ class VCardMerger
         $this->writeNickname($card, $contact);
         $this->writePhoto($card, $contact);
         $this->writeFields($card, $contact);
+        $this->writeCalendarDates($card, $contact);
         $this->writeCategories($card, $contact);
         $this->writeIdentity($card, $contact);
 
@@ -279,6 +280,37 @@ class VCardMerger
             foreach ($matched['pairs'] as $pair) {
                 $this->writeSlot($card, $property, $pair['field'], $pair['value'], $pair['line']);
             }
+        }
+    }
+
+    /**
+     * A date in another calendar travels in Monica's own property, beside the Gregorian equivalent
+     * `BDAY` or `X-ABDATE` carry when there is one, so that a card coming back keeps its calendar.
+     */
+    private function writeCalendarDates(VCard $card, Contact $contact): void
+    {
+        $card->remove(VCardFieldMatching::CALENDAR_DATE);
+
+        foreach ($this->valuesOf($contact) as $value) {
+            $date = $value->calendarDate();
+
+            if ($date === null || $date->calendar->isGregorian()) {
+                continue;
+            }
+
+            if (! in_array(OwnedFields::propertyFor($value->field), ['BDAY', 'X-ABDATE'], true)) {
+                continue;
+            }
+
+            if ($value->field->is_sensitive && ! $this->reachesSensitiveFields) {
+                continue;
+            }
+
+            $card->add(
+                VCardFieldMatching::CALENDAR_DATE,
+                [$date->calendar->value, (string) $date->year, (string) $date->month, $date->isLeapMonth ? '1' : '0', (string) $date->day],
+                ['X-MONICA-FIELD' => $value->field->key],
+            );
         }
     }
 

@@ -11,6 +11,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Actions\SetFieldValues;
 use App\Enums\ReminderCadenceEnum;
+use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\NotEnoughRepetitions;
@@ -119,13 +120,14 @@ class ContactSectionController extends Controller
                 labelWordings: $validated['label_wordings'] ?? [],
                 yearIsUnknown: $validated['year_is_unknown'] ?? [],
                 monthIsUnknown: $validated['month_is_unknown'] ?? [],
+                calendars: $validated['calendars'] ?? [],
                 reminders: $reminders,
                 keptFieldIds: $keptFieldIds,
                 newChoices: $validated['new_choices'] ?? [],
                 keptReminderFieldIds: array_values(array_diff($dateFieldIds, array_keys($reminders))),
                 removesAFileSentEmpty: true,
             )->execute();
-        } catch (AuthorizationException|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder|ValueListItemIsStopped $e) {
+        } catch (DateFallsOutsideItsCalendar|AuthorizationException|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder|ValueListItemIsStopped $e) {
             throw ValidationException::withMessages(['fields' => $e->getMessage()]);
         }
 

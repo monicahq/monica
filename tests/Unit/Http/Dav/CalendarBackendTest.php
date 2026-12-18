@@ -9,9 +9,14 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Http\Dav;
 
+use App\Enums\CalendarSystemEnum;
 use App\Http\Dav\CalendarBackend;
+use App\Models\Contact;
+use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Closure;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -82,6 +87,92 @@ class CalendarBackendTest extends TestCase
     }
 
     #[Test]
+    public function it_holds_one_event_a_year_for_a_date_in_another_calendar(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-17 10:00:00');
+        [$user, $vault, $contact, $value] = $this->lunarBirthday();
+
+        $uris = array_column(new CalendarBackend($user)->getCalendarObjects($vault->id.':dates'), 'uri');
+
+        $this->assertCount(6, $uris);
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2027.ics", $uris);
+    }
+
+    #[Test]
+    public function it_sends_the_new_years_to_a_device_that_last_looked_last_year(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-17 10:00:00');
+        [$user, $vault, $contact, $value] = $this->lunarBirthday();
+        $lastYear = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', null, 1)['syncToken'];
+
+        CarbonImmutable::setTestNow('2027-01-02 10:00:00');
+        $changes = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', $lastYear, 1);
+
+        $this->assertSame((string) CarbonImmutable::parse('2027-01-01')->getTimestamp(), $changes['syncToken']);
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2031.ics", [...$changes['added'], ...$changes['modified']]);
+        $this->assertSame(["{$contact->uuid}-{$value->id}-chinese-2025.ics"], $changes['deleted']);
+    }
+
+    #[Test]
+    public function it_keeps_the_events_of_a_date_in_another_calendar_whose_day_changed(): void
+    {
+        CarbonImmutable::setTestNow('2026-06-17 10:00:00');
+        [$user, $vault, $contact, $value] = $this->lunarBirthday();
+        CarbonImmutable::setTestNow('2026-06-18 10:00:00');
+        $contact->touch();
+        $token = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', null, 1)['syncToken'];
+
+        CarbonImmutable::setTestNow('2026-06-19 10:00:00');
+        $value->update(['calendar_day' => 16]);
+        $changes = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', $token, 1);
+
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2027.ics", $changes['modified']);
+        $this->assertEmpty(array_intersect($changes['modified'], $changes['deleted']));
+        $this->assertCount(6, $changes['modified']);
+    }
+
+    #[Test]
+    public function it_reports_the_events_of_a_date_moved_to_another_calendar_as_gone(): void
+    {
+        CarbonImmutable::setTestNow('2026-06-17 10:00:00');
+        [$user, $vault, $contact, $value] = $this->lunarBirthday();
+        CarbonImmutable::setTestNow('2026-06-18 10:00:00');
+        $contact->touch();
+        $token = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', null, 1)['syncToken'];
+
+        CarbonImmutable::setTestNow('2026-06-19 10:00:00');
+        $value->update(['calendar_system' => CalendarSystemEnum::Hebrew, 'calendar_month' => 1, 'calendar_day' => 1]);
+        $changes = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', $token, 1);
+
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2027.ics", $changes['deleted']);
+        $this->assertContains("{$contact->uuid}-{$value->id}-hebrew-5787.ics", $changes['modified']);
+        $this->assertNotContains("{$contact->uuid}-{$value->id}-hebrew-5787.ics", $changes['deleted']);
+    }
+
+    #[Test]
+    public function it_reports_the_events_of_a_date_moved_to_the_gregorian_calendar_as_gone(): void
+    {
+        CarbonImmutable::setTestNow('2026-06-17 10:00:00');
+        [$user, $vault, $contact, $value] = $this->lunarBirthday();
+        CarbonImmutable::setTestNow('2026-06-18 10:00:00');
+        $contact->touch();
+        $token = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', null, 1)['syncToken'];
+
+        CarbonImmutable::setTestNow('2026-06-19 10:00:00');
+        $value->update([
+            'calendar_system' => CalendarSystemEnum::Gregorian,
+            'calendar_month' => null,
+            'calendar_day' => null,
+            'value_date' => '1900-03-04',
+        ]);
+        $changes = new CalendarBackend($user)->getChangesForCalendar($vault->id.':dates', $token, 1);
+
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2025.ics", $changes['deleted']);
+        $this->assertContains("{$contact->uuid}-{$value->id}-chinese-2030.ics", $changes['deleted']);
+        $this->assertSame(["{$contact->uuid}-{$value->id}.ics"], $changes['modified']);
+    }
+
+    #[Test]
     #[DataProvider('writes')]
     public function it_refuses_every_write_a_device_asks_of_a_calendar(Closure $write): void
     {
@@ -103,5 +194,29 @@ class CalendarBackendTest extends TestCase
             'change an entry' => [fn (CalendarBackend $backend, User $user, string $calendarId): ?string => $backend->updateCalendarObject($calendarId, 'invented.ics', 'BEGIN:VCALENDAR')],
             'remove an entry' => [fn (CalendarBackend $backend, User $user, string $calendarId) => $backend->deleteCalendarObject($calendarId, 'invented.ics')],
         ];
+    }
+
+    /** @return array{0: User, 1: Vault, 2: Contact, 3: FieldValue} */
+    private function lunarBirthday(): array
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $contact = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+        $field = Field::factory()->recurringDate()->create(['account_id' => $user->account_id]);
+        $value = FieldValue::factory()->create([
+            'valuable_type' => $contact->getMorphClass(),
+            'valuable_id' => $contact->id,
+            'account_id' => $contact->account_id,
+            'vault_id' => $contact->vault_id,
+            'field_id' => $field->id,
+            'value_string' => null,
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+        ]);
+
+        return [$user, $vault, $contact, $value];
     }
 }

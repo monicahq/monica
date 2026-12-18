@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Actions\DeactivateReminders;
+use App\Enums\CalendarSystemEnum;
+use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderOccurrenceCategoryEnum;
 use App\Enums\UserActionEnum;
@@ -131,6 +133,25 @@ class ReminderViewModelTest extends TestCase
         }
 
         $this->assertCount(count(ReminderInactiveReasonEnum::cases()), array_unique($titles));
+    }
+
+    #[Test]
+    public function it_names_the_day_a_yearly_reminder_comes_back_in_the_calendar_of_its_date(): void
+    {
+        $user = User::factory()->create();
+        $reminder = $this->reminderAbout($user);
+        $reminder->update(['cadence' => ReminderCadenceEnum::Yearly, 'frequency_interval' => 1, 'time_of_day' => '09:00', 'timezone' => 'UTC']);
+        $reminder->fieldValue?->update([
+            'value_date' => null,
+            'year_is_unknown' => true,
+            'calendar_system' => CalendarSystemEnum::Chinese,
+            'calendar_month' => 8,
+            'calendar_day' => 15,
+        ]);
+
+        $line = $this->viewModel($user, $reminder->refresh())->scheduleLine();
+
+        $this->assertStringStartsWith('Every year on Day 15 of the eighth month (Chinese calendar) at ', $line);
     }
 
     #[Test]

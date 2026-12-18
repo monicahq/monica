@@ -32,6 +32,9 @@ use App\Http\Controllers\Api\ApiKeyController;
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\Auth\RegistrationController;
 use App\Http\Controllers\Api\BillingController;
+use App\Http\Controllers\Api\CalendarController;
+use App\Http\Controllers\Api\CalendarOccurrenceController;
+use App\Http\Controllers\Api\CalendarYearController;
 use App\Http\Controllers\Api\ChangelogCommentController;
 use App\Http\Controllers\Api\ChangelogEntryController;
 use App\Http\Controllers\Api\ChangelogSeenController;
@@ -453,6 +456,9 @@ Route::prefix('v1')->name('api.v1.')->group(function (): void {
         Route::put('relationship-types/{relationshipType}/activation', [RelationshipTypeActivationController::class, 'update'])->where('relationshipType', '[0-9a-fA-F-]{36}')->name('relationshipTypes.activation.update');
         Route::put('relationship-types/{relationshipType}/position', [RelationshipTypePositionController::class, 'update'])->where('relationshipType', '[0-9a-fA-F-]{36}')->name('relationshipTypes.position.update');
 
+        Route::match(['GET', 'QUERY'], 'calendars', [CalendarController::class, 'index'])->name('calendars');
+        Route::match(['GET', 'QUERY'], 'calendars/{calendar}/years/{year}', [CalendarYearController::class, 'show'])->where('year', '[0-9]{1,5}')->name('calendars.years.show');
+        Route::match(['GET', 'QUERY'], 'calendars/{calendar}/occurrences', [CalendarOccurrenceController::class, 'index'])->name('calendars.occurrences');
         Route::match(['GET', 'QUERY'], 'countries', [CountryController::class, 'index'])->name('countries');
         Route::match(['GET', 'QUERY'], 'currencies', [CurrencyController::class, 'index'])->name('currencies');
         Route::match(['GET', 'QUERY'], 'languages', [LanguageController::class, 'index'])->name('languages');

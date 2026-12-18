@@ -601,6 +601,13 @@ class WriteAccountExport
                     'label_wording' => $value->label_wording,
                     'year_is_unknown' => $value->year_is_unknown,
                     'month_is_unknown' => $value->month_is_unknown,
+                    'calendar' => $value->calendar_system->value,
+                    'calendar_date' => $value->calendar_system->isGregorian() ? null : [
+                        'year' => $value->calendar_year,
+                        'month' => $value->calendar_month,
+                        'day' => $value->calendar_day,
+                        'is_leap_month' => $value->calendar_is_leap_month,
+                    ],
                     'file' => $this->fileReference($value->file),
                     'related_contact' => $value->related_contact_id === null ? null : ($this->contactUuids[$value->related_contact_id] ?? null),
                     'related_entity' => $value->related_entity_id === null ? null : ($this->entityUuids[$value->related_entity_id] ?? null),

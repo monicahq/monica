@@ -120,3 +120,36 @@ SPDX-FileCopyrightText = [
     "2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>",
 ]
 SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "tests/Fixtures/Calendars/chinese-month-starts.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2017-2022 元谷 (sxtwl, <https://github.com/yuangu/sxtwl_cpp>)"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+[[annotations]]
+path = "tests/Fixtures/Calendars/korean-month-starts.txt"
+precedence = "override"
+SPDX-FileCopyrightText = [
+    "2018-2026 Jinil Lee (korean_lunar_calendar, <https://github.com/usingsky/korean_lunar_calendar_py>)",
+    "Korea Astronomy and Space Science Institute",
+]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "tests/Fixtures/Calendars/umm-al-qura-month-starts.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Mohammed Alshehri (hijridate, <https://github.com/dralshehri/hijridate>)"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "tests/Fixtures/Calendars/persian-new-years.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "Center for Calendar and Geophysics, University of Tehran, as transcribed by the persiancalendar project <https://github.com/ebraminio/persiancalendar>"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = ["tests/Fixtures/Calendars/hebrew.csv", "tests/Fixtures/Calendars/islamic-civil.csv"]
+precedence = "override"
+SPDX-FileCopyrightText = "2014-2022 Neil Freeman (convertdate, <https://github.com/fitnr/convertdate>)"
+SPDX-License-Identifier = "MIT"

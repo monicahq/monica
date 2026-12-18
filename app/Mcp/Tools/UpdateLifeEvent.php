@@ -58,6 +58,9 @@ class UpdateLifeEvent extends Tool
             'user_was_there' => $schema->boolean()->description('Whether the person you are working for was there. True adds the contact that represents them to the participants, false takes it out. A life event recorded for that contact cannot say they were not. A life event counts towards Last in touch only when they were and its type says so.'),
             'is_in_person' => $schema->boolean()->nullable()->description('Whether the person you are working for met the participants in person. Only meaningful when they were there with somebody else. Left out on a new life event, it takes the suggestion of its type; left out on a change, it keeps the saved answer; null clears it. Unspecified is not the same as remote.'),
             'fields' => $schema->object()->nullable()->description('Custom field values, keyed by the field id get-life-event gives. A repeating group takes a list of repetitions, each as {id, values}: the id is the row get-life-event gives, and the values are keyed by the ids of the fields inside the group.'),
+            'year_is_unknown' => $schema->object()->description('For a date, true when its year is not known, keyed by the id of the field.'),
+            'month_is_unknown' => $schema->object()->description('For a date, true when its month is not known either, keyed by the id of the field.'),
+            'calendars' => $schema->object()->description('For a recurring date, the calendar it is written in, keyed by the id of the field: gregorian, chinese, dangi, hebrew, islamic-civil, islamic-umalqura or persian, as list-calendars gives them. A date in another calendar is then given in fields as {year, month, day, is_leap_month}, year null when unknown; get-calendar-year gives the months of a year. Without an entry the date keeps the calendar it holds.'),
         ];
     }
 }

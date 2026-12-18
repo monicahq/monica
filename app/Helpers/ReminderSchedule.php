@@ -17,14 +17,26 @@ use Carbon\CarbonImmutable;
 /**
  * Every candidate is computed from the anchor in one step rather than by stepping repeatedly, so a
  * rule anchored on 29 February does not drift to the 28th, and every step is taken without overflow,
- * so a rule anchored on the 31st lands on the last day of a shorter month.
+ * so a rule anchored on the 31st lands on the last day of a shorter month. A date written in another
+ * calendar comes round in that calendar's years, so a rhythm of several years counts them too.
  */
 class ReminderSchedule
 {
     private const int MAXIMUM_CYCLES = 1000;
 
+    private const int LONGEST_YEAR_IN_DAYS = 385;
+
     public static function nextDate(Reminder $reminder, ?CarbonImmutable $from = null): ?CarbonImmutable
     {
+        $calendarDate = self::calendarDateOf($reminder);
+
+        if ($calendarDate instanceof CalendarDate) {
+            $from = $calendarDate->searchFrom($from ?? self::today($reminder));
+            $years = max(1, $reminder->frequency_interval) + 1;
+
+            return self::calendarCycles($reminder, $calendarDate, $from, $from->addDays($years * self::LONGEST_YEAR_IN_DAYS))[0] ?? null;
+        }
+
         $anchor = self::anchor($reminder, $from);
 
         if ($anchor === null) {
@@ -51,18 +63,11 @@ class ReminderSchedule
             return [];
         }
 
-        $anchor = self::anchor($reminder, $from->setTimezone($reminder->timezone)->startOfDay());
-
-        if ($anchor === null) {
-            return [];
-        }
-
         $scanStart = $from->setTimezone($reminder->timezone)->startOfDay();
         $scanEnd = $to->setTimezone($reminder->timezone)->startOfDay();
-
         $occurrences = [];
 
-        foreach (self::cycles($reminder, $anchor, $scanStart, $scanEnd) as $cycle) {
+        foreach (self::cyclesBetween($reminder, $scanStart, $scanEnd) as $cycle) {
             $instant = self::instantOf($reminder, $cycle);
 
             if ($instant->lessThan($from) || $instant->greaterThan($to)) {
@@ -127,6 +132,98 @@ class ReminderSchedule
         }
 
         return $cycles;
+    }
+
+    /** @return list<CarbonImmutable> */
+    private static function cyclesBetween(Reminder $reminder, CarbonImmutable $scanStart, CarbonImmutable $scanEnd): array
+    {
+        $calendarDate = self::calendarDateOf($reminder);
+
+        if ($calendarDate instanceof CalendarDate) {
+            return self::calendarCycles($reminder, $calendarDate, $scanStart, $scanEnd);
+        }
+
+        $anchor = self::anchor($reminder, $scanStart);
+
+        if ($anchor === null) {
+            return [];
+        }
+
+        return self::cycles($reminder, $anchor, $scanStart, $scanEnd);
+    }
+
+    private static function calendarDateOf(Reminder $reminder): ?CalendarDate
+    {
+        if ($reminder->source !== ReminderSourceEnum::FieldValue) {
+            return null;
+        }
+
+        $value = $reminder->fieldValue;
+
+        if ($value === null || $value->calendar_system->isGregorian()) {
+            return null;
+        }
+
+        return $value->calendarDate();
+    }
+
+    /**
+     * The days a date written in another calendar gives the rule between two local days. Only once
+     * and yearly apply to it.
+     *
+     * @return list<CarbonImmutable>
+     */
+    private static function calendarCycles(Reminder $reminder, CalendarDate $date, CarbonImmutable $scanStart, CarbonImmutable $scanEnd): array
+    {
+        if (! $date->recurs()) {
+            return [];
+        }
+
+        $start = $scanStart->toDateString();
+        $end = $scanEnd->toDateString();
+
+        if (! $reminder->cadence->recurs()) {
+            $once = $date->year === null
+                ? $date->nextOccurrence(CarbonImmutable::parse(self::scheduleChangedOn($reminder)->toDateString()))
+                : $date->toGregorian();
+
+            return $once !== null && $once->toDateString() >= $start && $once->toDateString() <= $end
+                ? [self::localDay($reminder, $once)]
+                : [];
+        }
+
+        if ($reminder->cadence !== ReminderCadenceEnum::Yearly) {
+            return [];
+        }
+
+        $system = $date->calendar->system();
+        [$first, $last] = $system->supportedRange();
+        $firstYear = $system->fromGregorian(CarbonImmutable::parse($start)->max($first))?->year;
+        $lastYear = $system->fromGregorian(CarbonImmutable::parse($end)->min($last))?->year;
+
+        if ($firstYear === null || $lastYear === null) {
+            return [];
+        }
+
+        $interval = max(1, $reminder->frequency_interval);
+        $changedOn = CarbonImmutable::parse(self::scheduleChangedOn($reminder)->toDateString())->max($first)->min($last);
+        $baseYear = $date->year ?? $system->fromGregorian($changedOn)->year ?? $firstYear;
+        $cycles = [];
+
+        for ($year = $firstYear - 1; $year <= $lastYear; $year++) {
+            $occurrence = ($year - $baseYear) % $interval === 0 ? $date->occurrenceIn($year) : null;
+
+            if ($occurrence !== null && $occurrence->toDateString() >= $start && $occurrence->toDateString() <= $end) {
+                $cycles[] = self::localDay($reminder, $occurrence);
+            }
+        }
+
+        return $cycles;
+    }
+
+    private static function localDay(Reminder $reminder, CarbonImmutable $date): CarbonImmutable
+    {
+        return CarbonImmutable::parse($date->toDateString(), $reminder->timezone)->startOfDay();
     }
 
     private static function anchor(Reminder $reminder, ?CarbonImmutable $from): ?CarbonImmutable

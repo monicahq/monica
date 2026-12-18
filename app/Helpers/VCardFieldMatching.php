@@ -25,6 +25,8 @@ use Sabre\VObject\Property;
  */
 class VCardFieldMatching
 {
+    public const string CALENDAR_DATE = 'X-MONICA-CALENDAR-DATE';
+
     private readonly OwnedFields $owned;
 
     public function __construct(

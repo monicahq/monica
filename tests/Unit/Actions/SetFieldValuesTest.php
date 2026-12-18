@@ -1248,6 +1248,95 @@ class SetFieldValuesTest extends TestCase
     }
 
     #[Test]
+    public function it_saves_a_date_in_the_calendar_named_beside_it(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOn($contact, ['type' => FieldTypeEnum::RecurringDate]);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($field),
+            values: [$field->id => ['year' => null, 'month' => '1', 'day' => '15', 'is_leap_month' => '0']],
+            calendars: [$field->id => 'chinese'],
+        )->execute();
+
+        $this->assertDatabaseHas('field_values', [
+            'field_id' => $field->id,
+            'value_date' => null,
+            'calendar_system' => 'chinese',
+            'calendar_year' => null,
+            'calendar_month' => 1,
+            'calendar_day' => 15,
+            'year_is_unknown' => true,
+        ]);
+    }
+
+    #[Test]
+    public function it_keeps_the_calendar_of_a_date_sent_back_without_one(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOn($contact, ['type' => FieldTypeEnum::RecurringDate]);
+        $section = $this->sectionOf($field);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$field->id => ['year' => 2020, 'month' => 4, 'day' => 1, 'is_leap_month' => true]],
+            calendars: [$field->id => 'chinese'],
+        )->execute();
+
+        new SetFieldValues(user: $user, record: $contact, section: $section, values: [$field->id => '2020-05-23'])->execute();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $field->id, 'calendar_system' => 'chinese', 'calendar_month' => 4, 'calendar_is_leap_month' => true]);
+
+        new SetFieldValues(user: $user, record: $contact, section: $section, values: [$field->id => '2027-02-06'])->execute();
+
+        $this->assertDatabaseHas('field_values', [
+            'field_id' => $field->id,
+            'value_date' => '2027-02-06 00:00:00',
+            'calendar_system' => 'chinese',
+            'calendar_year' => 2027,
+            'calendar_month' => 1,
+            'calendar_day' => 1,
+            'calendar_is_leap_month' => false,
+        ]);
+
+        new SetFieldValues(user: $user, record: $contact, section: $section, values: [$field->id => '1964-03-15'], yearIsUnknown: [$field->id => true])->execute();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $field->id, 'calendar_system' => 'gregorian', 'year_is_unknown' => true]);
+    }
+
+    #[Test]
+    public function it_carries_the_calendar_of_a_date_inside_a_repetition(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $anniversaries = $this->fieldOn($contact, ['key' => 'anniversaries', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true]);
+        $date = $this->childOf($anniversaries, ['key' => 'date', 'type' => FieldTypeEnum::RecurringDate]);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $this->sectionOf($anniversaries),
+            values: [$anniversaries->id => [
+                ['values' => [$date->id => ['year' => 5784, 'month' => 6, 'day' => 14, 'is_leap_month' => false]], 'calendars' => [$date->id => 'hebrew']],
+            ]],
+        )->execute();
+
+        $this->assertDatabaseHas('field_values', ['field_id' => $date->id, 'calendar_system' => 'hebrew', 'calendar_year' => 5784, 'value_date' => '2024-03-24 00:00:00']);
+    }
+
+    #[Test]
     public function it_carries_the_unknown_year_of_a_date_inside_a_repetition(): void
     {
         Queue::fake();

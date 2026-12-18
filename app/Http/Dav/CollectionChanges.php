@@ -23,11 +23,13 @@ class CollectionChanges
     /**
      * @param  Closure(Contact): array<int, string>  $urisFor
      * @param  (Closure(Group): string)|null  $groupUriFor  null when the collection holds no group card
+     * @param  (Closure(Contact): array<int, string>)|null  $possibleUrisFor  every URI a contact could have held, so those it no longer holds are reported gone
      */
     public function __construct(
         private readonly Vault $vault,
         private readonly Closure $urisFor,
         private readonly ?Closure $groupUriFor = null,
+        private readonly ?Closure $possibleUrisFor = null,
     ) {}
 
     public function token(): string
@@ -91,15 +93,17 @@ class CollectionChanges
 
         $since = CarbonImmutable::createFromTimestamp((int) $syncToken);
         $groups = $this->groupChanges($since);
+        $modified = $this->visible()
+            ->where('updated_at', '>=', $since)
+            ->where('created_at', '<', $since)
+            ->get();
+        $gone = $this->gone($since);
 
         return [
             'syncToken' => $token,
             'added' => [...$this->urisOf($this->visible()->where('created_at', '>=', $since)->get()), ...$groups['added']],
-            'modified' => [...$this->urisOf($this->visible()
-                ->where('updated_at', '>=', $since)
-                ->where('created_at', '<', $since)
-                ->get()), ...$groups['modified']],
-            'deleted' => [...$this->urisOf($this->gone($since)), ...$groups['deleted']],
+            'modified' => [...$this->urisOf($modified), ...$groups['modified']],
+            'deleted' => [...$this->urisOf($gone), ...$this->urisNoLongerHeld($modified->concat($gone)), ...$groups['deleted']],
         ];
     }
 
@@ -195,6 +199,22 @@ class CollectionChanges
     {
         return $contacts
             ->flatMap(fn (Contact $contact): array => ($this->urisFor)($contact))
+            ->values()
+            ->all();
+    }
+
+    /**
+     * @param  Collection<int, Contact>  $contacts
+     * @return array<int, string>
+     */
+    private function urisNoLongerHeld(Collection $contacts): array
+    {
+        if ($this->possibleUrisFor === null) {
+            return [];
+        }
+
+        return $contacts
+            ->flatMap(fn (Contact $contact): array => array_diff(($this->possibleUrisFor)($contact), ($this->urisFor)($contact)))
             ->values()
             ->all();
     }
