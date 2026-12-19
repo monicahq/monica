@@ -124,6 +124,8 @@ class UndoContactMerge
             'name_representation_moved' => $this->giveTheNameBack($entry),
             'display_name_replaced' => $this->showTheOldNameAgain($entry),
             'partial_cleared' => $this->makeItPartialAgain(),
+            'rhythm_moved' => $this->kept->rhythm()->whereKey($entry['id'])->update(['contact_id' => $this->absorbed->id]),
+            'favourite_set' => $this->stopBeingAFavourite(),
             default => null,
         };
     }
@@ -310,6 +312,12 @@ class UndoContactMerge
     private function makeItPartialAgain(): void
     {
         $this->kept->is_partial = true;
+        $this->kept->save();
+    }
+
+    private function stopBeingAFavourite(): void
+    {
+        $this->kept->is_favourite = false;
         $this->kept->save();
     }
 

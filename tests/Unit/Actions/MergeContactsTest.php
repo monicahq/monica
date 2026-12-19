@@ -26,6 +26,7 @@ use App\Models\AccountImport;
 use App\Models\Contact;
 use App\Models\ContactMerge;
 use App\Models\ContactNameRepresentation;
+use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
@@ -323,6 +324,51 @@ class MergeContactsTest extends TestCase
         new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
 
         $this->assertEquals($file->id, $jim->refresh()->avatar_file_id);
+    }
+
+    #[Test]
+    public function it_takes_the_keep_in_touch_rhythm_of_the_absorbed_contact_when_the_survivor_has_none(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $rhythm = ContactRhythm::factory()->everyDays(14)->create(['contact_id' => $james->id]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertDatabaseHas('contact_rhythms', ['id' => $rhythm->id, 'contact_id' => $jim->id]);
+    }
+
+    #[Test]
+    public function it_keeps_the_keep_in_touch_rhythm_of_the_survivor(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $mine = ContactRhythm::factory()->everyDays(30)->create(['contact_id' => $jim->id]);
+        $theirs = ContactRhythm::factory()->everyDays(14)->create(['contact_id' => $james->id]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertDatabaseHas('contact_rhythms', ['id' => $mine->id, 'contact_id' => $jim->id, 'interval_count' => 30]);
+        $this->assertDatabaseHas('contact_rhythms', ['id' => $theirs->id, 'contact_id' => $james->id]);
+    }
+
+    #[Test]
+    public function it_does_not_start_keeping_in_touch_with_the_user(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $jim->update(['is_me' => true]);
+        $rhythm = ContactRhythm::factory()->create(['contact_id' => $james->id]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertDatabaseHas('contact_rhythms', ['id' => $rhythm->id, 'contact_id' => $james->id]);
     }
 
     #[Test]
