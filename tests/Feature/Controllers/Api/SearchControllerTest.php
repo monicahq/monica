@@ -33,7 +33,7 @@ class SearchControllerTest extends TestCase
                 'total',
                 'next_page',
                 'results' => [
-                    '*' => ['type', 'id', 'name', 'vault' => ['id', 'name'], 'archived', 'date', 'matched'],
+                    '*' => ['type', 'id', 'name', 'vault' => ['id', 'name'], 'archived', 'partial', 'date', 'matched'],
                 ],
             ],
         ],
@@ -55,8 +55,25 @@ class SearchControllerTest extends TestCase
             ->assertJsonStructure($this->jsonStructure)
             ->assertJsonPath('data.0.group', 'people')
             ->assertJsonPath('data.0.results.0.id', $dwight->uuid)
+            ->assertJsonPath('data.0.results.0.partial', false)
             ->assertJsonPath('data.0.results.0.matched.label', 'Employer')
             ->assertJsonPath('meta.scope', 'vault');
+    }
+
+    #[Test]
+    public function it_marks_a_partial_contact(): void
+    {
+        $this->useSearchEngine();
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $dwight = $this->dwightIn($vault);
+        $dwight->update(['is_partial' => true]);
+        $this->waitForSearchEngine();
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/search", ['query' => 'farms'])
+            ->assertOk()
+            ->assertJsonPath('data.0.results.0.partial', true);
     }
 
     #[Test]
