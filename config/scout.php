@@ -29,14 +29,14 @@ $typesenseSchema = [
 $algoliaSettings = [
     'searchableAttributes' => $searchableAttributes,
     'attributesForFaceting' => ['filterOnly(account_id)', 'filterOnly(vault_id)', 'filterOnly(entity_type_id)'],
-    'ranking' => ['words', 'filters', 'attribute', 'typo', 'proximity', 'exact', 'custom'],
+    'ranking' => ['words', 'filters', 'typo', 'attribute', 'proximity', 'exact', 'custom'],
     'removeWordsIfNoResults' => 'none',
 ];
 
 $meilisearchSettings = [
     'filterableAttributes' => ['account_id', 'vault_id', 'entity_type_id'],
     'searchableAttributes' => $searchableAttributes,
-    'rankingRules' => ['words', 'attribute', 'typo', 'proximity', 'exactness'],
+    'rankingRules' => ['words', 'typo', 'attribute', 'proximity', 'exactness'],
 ];
 
 return [
