@@ -673,7 +673,8 @@ trait WritesMonicaFourItems
             ->where('is_me', true)
             ->firstOrFail();
 
-        $date = $this->dateOf($this->payload('date'));
+        // A Monica 4 day rating has no `date`; it carries the rated day as day, month and year.
+        $date = $this->payload('type') === 'day' ? $this->dayRatingDate() : $this->dateOf($this->payload('date'));
 
         if (! $date instanceof CarbonImmutable) {
             $this->leaveOut(AccountImportReasonEnum::DateNotValid);
@@ -700,6 +701,27 @@ trait WritesMonicaFourItems
             narrative: $this->text($this->payload('post')),
             createdFrom: LifeEventSourceEnum::Import,
         )->execute();
+    }
+
+    private function dayRatingDate(): ?CarbonImmutable
+    {
+        $day = $this->payload('day');
+        $month = $this->payload('month');
+        $year = $this->payload('year');
+
+        foreach ([$day, $month, $year] as $part) {
+            if (! is_int($part) && ! (is_string($part) && preg_match('/^-?\d+$/', $part) === 1)) {
+                return null;
+            }
+        }
+
+        [$day, $month, $year] = [(int) $day, (int) $month, (int) $year];
+
+        if (! checkdate($month, $day, $year)) {
+            return null;
+        }
+
+        return $this->dateOf(sprintf('%04d-%02d-%02d', $year, $month, $day));
     }
 
     /** @param  array<string, Field>  $fields */

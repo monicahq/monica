@@ -643,11 +643,10 @@ class WriteAccountImportItemTest extends TestCase
         $import = $this->started();
         $item = $import->items()->where('kind', 'journal_entry')->get()
             ->firstOrFail(fn (AccountImportItem $entry): bool => $entry->payload['type'] === 'day');
-        $item->update(['payload' => [
-            ...$item->payload,
-            'date' => '2021-05-02T12:00:00Z',
-            'created_at' => '2021-05-04T12:00:00Z',
-        ]]);
+        $payload = $item->payload;
+        unset($payload['date']);
+        $payload['created_at'] = '2021-05-04T12:00:00Z';
+        $item->update(['payload' => $payload]);
 
         $this->writeEveryItem($import);
 
@@ -655,6 +654,55 @@ class WriteAccountImportItemTest extends TestCase
         $note = $row->values()->where('field_key', 'note')->sole();
         $this->assertSame('2021-05-02', $row->created_at->toDateString());
         $this->assertSame('2021-05-02', $note->created_at->toDateString());
+        $this->assertStringContainsString('The day of 2021-05-02 was rated 2 out of 3.', $note->value_text);
+        $this->assertStringEndsWith('Long day at the office.', $note->value_text);
+
+        $entry = $import->items()->where('kind', 'journal_entry')->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => $candidate->record_id !== null && $candidate->record_type === LifeEvent::class);
+        $this->assertInstanceOf(LifeEvent::class, $entry->refresh()->record);
+    }
+
+    #[Test]
+    public function it_leaves_out_a_day_rating_whose_day_is_not_a_calendar_date(): void
+    {
+        Exceptions::fake();
+
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'journal_entry')->get()
+            ->firstOrFail(fn (AccountImportItem $entry): bool => $entry->payload['type'] === 'day');
+        $payload = $item->payload;
+        unset($payload['date']);
+        $payload['day'] = 30;
+        $payload['month'] = 2;
+        $payload['year'] = 2021;
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertSame(AccountImportOutcomeEnum::LeftOut, $item->refresh()->outcome);
+        $this->assertSame(AccountImportReasonEnum::DateNotValid->value, $item->reason);
+
+        Exceptions::assertNothingReported();
+    }
+
+    #[Test]
+    public function it_leaves_out_a_day_rating_with_a_missing_date_part(): void
+    {
+        Exceptions::fake();
+
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'journal_entry')->get()
+            ->firstOrFail(fn (AccountImportItem $entry): bool => $entry->payload['type'] === 'day');
+        $payload = $item->payload;
+        unset($payload['date'], $payload['month']);
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertSame(AccountImportOutcomeEnum::LeftOut, $item->refresh()->outcome);
+        $this->assertSame(AccountImportReasonEnum::DateNotValid->value, $item->reason);
+
+        Exceptions::assertNothingReported();
     }
 
     #[Test]
