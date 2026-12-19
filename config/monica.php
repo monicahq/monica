@@ -8,21 +8,21 @@ declare(strict_types=1);
  */
 
 use App\Enums\SsoProviderEnum;
-use Illuminate\Support\Str;
 use Laravel\Socialite\SocialiteServiceProvider;
 use SocialiteProviders\Apple\Provider as AppleProvider;
 
 if (! function_exists('readVersion')) {
-    function readVersion(string $file, string $gitCommand, ?string $default = null): ?string
+    function readVersion(string $file, string $gitArguments, ?string $default = null): ?string
     {
         $content = null;
+        $nullDevice = substr(php_uname(), 0, 7) === 'Windows' ? 'NUL' : '/dev/null';
+        $git = 'git -C "'.base_path().'"';
+
         if (is_file($file)) {
             $content = file_get_contents($file);
-        } elseif (is_dir(base_path('.git'))) {
-            $command = Str::of($gitCommand)
-                ->start('git ')
-                ->replaceStart('git', 'git --git-dir "'.base_path('.git').'"');
-            $content = trim(exec("$command 2>".(substr(php_uname(), 0, 7) === 'Windows' ? 'NUL' : '/dev/null')));
+        } elseif (exec("{$git} rev-parse --is-inside-work-tree 2>{$nullDevice}") === 'true') {
+            // prints "true" only when git is installed and base_path() is inside a work tree
+            $content = trim(exec("{$git} {$gitArguments} 2>{$nullDevice}"));
         }
 
         return trim($content ?? $default);
@@ -397,7 +397,21 @@ return [
     |
     */
 
-    'version' => env('MONICA_VERSION', readVersion(__DIR__.'/.version', 'git describe --abbrev=0 --tags', '0.0.0')),
+    'version' => env('MONICA_VERSION', readVersion(__DIR__.'/.version', 'describe --abbrev=0 --tags', '0.0.0')),
+
+    /*
+    |--------------------------------------------------------------------------
+    | The commit the application was built from
+    |--------------------------------------------------------------------------
+    |
+    | The release changes rarely, so monica:setup compares the commit instead to
+    | decide whether the reference data needs seeding again. Images and packages
+    | carry it in config/.commit; a checkout asks git. It is empty when neither
+    | answers, and setup then falls back to the version above.
+    |
+    */
+
+    'commit' => env('MONICA_COMMIT', readVersion(__DIR__.'/.commit', 'rev-parse HEAD', '')),
 
     'instance' => env('MONICA_INSTANCE', parse_url((string) env('APP_URL', 'http://localhost'), PHP_URL_HOST)),
 

@@ -286,11 +286,11 @@ bun run build
 Kurulum komutunun iki yarısını bu sırayla çalıştırın.
 
 ```
-php artisan monica:setup --deploy --force
 php artisan monica:setup --build --force
+php artisan monica:setup --deploy --force
 ```
 
-İlki tabloları oluşturur. Henüz başlamakta olan bir veritabanını en fazla bir dakika bekler ve dosya yoksa SQLite dosyasını oluşturur. İkincisi depolama klasörünü bağlar, yapay zekâ asistanlarının belirteçlerini imzalayan anahtarları oluşturur ve yapılandırmayı derler.
+İlki depolama klasörünü bağlar, yapay zekâ asistanlarının belirteçlerini imzalayan anahtarları oluşturur ve yapılandırmayı derler. İkincisi tabloları oluşturur ve pazarın kategorileri gibi başvuru verilerini doldurur. İkisi de henüz başlamakta olan bir veritabanını en fazla bir dakika bekler ve dosya yoksa SQLite dosyasını oluşturur.
 :::
 
 :::step title="Dosyaları web sunucusuna verin"

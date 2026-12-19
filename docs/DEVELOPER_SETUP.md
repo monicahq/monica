@@ -78,25 +78,23 @@ php artisan monica:setup
 
 This command links the storage folder into `public`, so that uploaded files can be shown. It creates
 the keys that sign OAuth tokens, which the API and the MCP server need. It clears the compiled files
-and brings the database up to date.
+and brings the database up to date. Then it fills the reference data, the first time it runs and each
+time the code changed since it last did.
 
 You can run it as often as you like. It keeps the keys that are already there. Run it again each time
 you fetch new code, because that is what runs the new migrations.
 
-### 4. Create the example account
+### 4. The example account
 
-```bash
-php artisan db:seed
-```
+The first run of the command of step 3 also creates an account for Monica Geller, with the cast of
+Friends as her contacts, so that every screen has something to show.
 
-This creates an account for Monica Geller, with the cast of Friends as her contacts, so that every
-screen has something to show.
+That run takes several minutes, because it writes a whole life of records. Run it as
+`php artisan monica:setup -v` to see the address and the password it prints when it has finished. The
+address is `monica.geller@centralperk.example`.
 
-The command takes several minutes, because it writes a whole life of records. When it has
-finished, it prints the address and the password to sign in with. The address is
-`monica.geller@centralperk.example`.
-
-The command writes nothing when the account is already there, so running it twice is safe.
+To create the account again after deleting it, run `php artisan db:seed`. It writes nothing when the
+account is already there, so running it twice is safe.
 
 ### 5. Start the application
 
