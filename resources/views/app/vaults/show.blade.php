@@ -7,7 +7,7 @@
 @php
   $vault = $viewModel->vault();
   $ceiling = $viewModel->ceilingMessage();
-  $lifeEventForm = $viewModel->lifeEventForm();
+  $newLifeEventUrl = $viewModel->newLifeEventUrl();
 @endphp
 <x-shell :title="$viewModel->title()" full-width>
   <x-slot:breadcrumb>
@@ -18,33 +18,19 @@
     <x-vault.sidebar :user="$viewModel->user()" :vault="$vault" current="dashboard" />
   </x-slot:sidebar>
 
-  <section
-    id="contact-timeline"
-    x-merge="replace"
-    @if ($lifeEventForm !== null)
-      x-data="lifeEventPanel(@js($lifeEventForm->projection()))"
-      data-life-event-panel
-    @endif
-    class="flex flex-col gap-7"
-  >
+  <section @class(['flex flex-col gap-7', 'max-sm:pb-16' => $newLifeEventUrl !== null])>
     <x-page-header :title="__('Dashboard')">
       <x-slot:actions>
-        @if ($lifeEventForm !== null)
-          <x-button.secondary
-            type="button"
-            x-ref="addButton"
-            x-on:click="show()"
-            x-bind:aria-expanded="open ? 'true' : 'false'"
-            :aria-controls="$lifeEventForm->isRendered() ? 'life-event-panel' : null"
-            x-bind:disabled="open"
-            class="max-sm:w-full"
-          >
-            <x-slot:icon><x-icon name="plus" :size="16" /></x-slot:icon>
-            {{ __('Add a life event') }}
-          </x-button.secondary>
+        @if ($newLifeEventUrl !== null)
+          <div class="max-sm:hidden">
+            <x-button :href="$newLifeEventUrl">
+              <x-slot:icon><x-icon name="plus" :size="16" :stroke-width="1.6" /></x-slot:icon>
+              {{ __('Add a life event') }}
+            </x-button>
+          </div>
         @endif
 
-        <x-button
+        <x-button.secondary
           :href="$ceiling === null ? $viewModel->newContactUrl() : null"
           type="button"
           :aria-disabled="$ceiling !== null ? 'true' : null"
@@ -53,13 +39,22 @@
           class="max-sm:w-full"
         >
           <x-slot:icon>
-            <x-icon name="plus" :size="16" :stroke-width="1.6" />
+            <x-icon name="plus" :size="16" />
           </x-slot:icon>
 
           {{ __('Add somebody') }}
-        </x-button>
+        </x-button.secondary>
       </x-slot:actions>
     </x-page-header>
+
+    @if ($newLifeEventUrl !== null)
+      <div data-floating-action class="fixed bottom-4 left-1/2 z-20 w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 sm:hidden print:hidden">
+        <x-button :href="$newLifeEventUrl" size="floating" class="shadow-pop">
+          <x-slot:icon><x-icon name="plus" :size="18" :stroke-width="1.6" /></x-slot:icon>
+          {{ __('Add a life event') }}
+        </x-button>
+      </div>
+    @endif
 
     @if ($ceiling !== null)
       <x-paywall-prompt :message="$ceiling" id="contact-ceiling" />
@@ -68,10 +63,6 @@
     <div class="flex flex-wrap items-start gap-8">
       <div class="flex min-w-0 flex-[3_1_30rem] flex-col gap-5">
         <h2 class="sr-only">{{ __('Timeline') }}</h2>
-
-        @if ($lifeEventForm?->isRendered())
-          @include('app.vaults.contacts._life-event-panel', ['form' => $lifeEventForm])
-        @endif
 
         @include('app.vaults._timeline', ['timeline' => $viewModel->timeline()])
       </div>

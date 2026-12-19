@@ -1,9 +1,12 @@
-{{-- The panel that records a life event from a contact’s page: choose what happened, then fill it in. --}}
+{{-- The panel recording a life event, inline or as its own page: choose what happened, then fill it in. --}}
 {{--
   SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
-{{-- @var \App\ViewModels\Vaults\LifeEventFormBlock $form --}}
+{{--
+  @var \App\ViewModels\Vaults\LifeEventFormBlock $form
+  @var string|null $exitUrl
+--}}
 @php
   $oldType = $form->oldType();
   $presenceLine = $form->userWasThere()
@@ -12,11 +15,18 @@
   $row = 'focus-ring-inset flex w-full items-center gap-3 border-b border-hairline px-5 py-2.5 text-start last:border-b-0 hover:bg-hover';
   $line = 'grid gap-2 border-b border-hairline-soft px-4 py-3.5 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-4';
   $label = 'text-[13px] font-medium text-ink';
+  $typeHeading = $exitUrl === null ? 'h3' : 'h2';
   $person = 'inline-flex h-7.5 items-center gap-1.5 rounded-full border border-hairline text-[13px] font-medium text-ink';
 @endphp
 
 <div id="life-event-panel" x-show="open" x-cloak class="rounded-lg border border-hairline bg-canvas shadow-panel">
-  <x-form :method="$form->method()" :action="$form->action()" upload x-target="contact-timeline" x-on:keydown.escape="cancel($el)">
+  <x-form
+    :method="$form->method()"
+    :action="$form->action()"
+    upload
+    :x-target="$exitUrl === null ? 'contact-timeline' : null"
+    :x-on:keydown.escape="$exitUrl === null ? 'cancel($el)' : null"
+  >
     <input type="hidden" name="life_event_type_id" x-bind:value="type ? type.id : ''" />
 
     @if ($form->choosesSubject())
@@ -25,7 +35,10 @@
 
     <div class="flex flex-wrap items-center gap-3 border-b border-hairline p-5" x-show="step !== 'details'">
       <div class="flex min-w-0 flex-col">
-        <h3 class="text-card-title text-ink">{{ $form->title() }}</h3>
+        @if ($exitUrl === null)
+          <h3 class="text-card-title text-ink">{{ $form->title() }}</h3>
+        @endif
+
         <p class="text-xs text-muted" x-show="step === 'pick'">{{ $form->captions()['pick'] }}</p>
         <p class="text-xs text-muted" x-show="step === 'details'" x-cloak>{{ $form->captions()['details'] }}</p>
       </div>
@@ -43,9 +56,11 @@
         />
       </div>
 
-      <button type="button" x-on:click="cancel($el)" class="focus-ring ms-auto flex size-8 items-center justify-center rounded-md text-muted hover:bg-hover hover:text-ink" aria-label="{{ __('Close') }}">
-        <x-icon name="close" :size="16" />
-      </button>
+      @if ($exitUrl === null)
+        <button type="button" x-on:click="cancel($el)" class="focus-ring ms-auto flex size-8 items-center justify-center rounded-md text-muted hover:bg-hover hover:text-ink" aria-label="{{ __('Close') }}">
+          <x-icon name="close" :size="16" />
+        </button>
+      @endif
     </div>
 
     <div x-show="step === 'pick'">
@@ -147,7 +162,7 @@
 
         <div class="flex min-w-0 flex-1 flex-col">
           <span class="text-[12.5px] font-medium" x-bind:class="type ? type.ink : ''" x-text="type ? type.categoryName : ''"></span>
-          <h3 class="text-[15px] font-semibold tracking-[-0.01em] text-ink" x-text="type ? type.name : ''">{{ $oldType?->name }}</h3>
+          <{{ $typeHeading }} class="text-[15px] font-semibold tracking-[-0.01em] text-ink" x-text="type ? type.name : ''">{{ $oldType?->name }}</{{ $typeHeading }}>
         </div>
 
         <x-button.secondary type="button" size="small" x-on:click="changeType($el)">{{ __('Change type') }}</x-button.secondary>
@@ -342,7 +357,11 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-3 rounded-b-[7px] border-t border-hairline bg-card px-4 py-3">
-        <x-button.secondary type="button" x-on:click="cancel($el)">{{ __('Cancel') }}</x-button.secondary>
+        @if ($exitUrl === null)
+          <x-button.secondary type="button" x-on:click="cancel($el)">{{ __('Cancel') }}</x-button.secondary>
+        @else
+          <x-button.secondary :href="$exitUrl">{{ __('Cancel') }}</x-button.secondary>
+        @endif
 
         <x-button x-bind:disabled="! date || (! subject && ! userWasThere)">
           @unless ($form->isEditing())
