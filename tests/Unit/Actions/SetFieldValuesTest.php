@@ -120,7 +120,7 @@ class SetFieldValuesTest extends TestCase
         $this->assertDatabaseHas('field_values', ['field_id' => $street->id, 'value_string' => '1725 Slough Avenue']);
         $this->assertDatabaseMissing('field_values', ['field_id' => $nickname->id]);
         $this->assertDatabaseHas('field_values', ['field_id' => $department->id, 'value_list_item_id' => $sales->id]);
-        $this->assertSame([$sales->id, $accounting->id], array_map('intval', FieldValue::query()->where('field_id', $teams->id)->sole()->value_list_item_ids));
+        $this->assertSame([$sales->id, $accounting->id], array_map(intval(...), FieldValue::query()->where('field_id', $teams->id)->sole()->value_list_item_ids));
     }
 
     #[Test]

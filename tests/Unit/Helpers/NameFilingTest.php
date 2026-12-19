@@ -74,7 +74,7 @@ class NameFilingTest extends TestCase
 
         asort($sortKeys, SORT_STRING);
 
-        $this->assertSame($expectedGivenNames, array_map('strval', array_keys($sortKeys)));
+        $this->assertSame($expectedGivenNames, array_map(strval(...), array_keys($sortKeys)));
     }
 
     #[Test]
