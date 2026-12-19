@@ -21,8 +21,8 @@
 ])
 
 @php
-  $base = 'inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border '
-    .'font-sans font-medium whitespace-nowrap no-underline '
+  $base = 'inline-flex cursor-pointer items-center justify-center gap-2 border '
+    .'font-sans font-medium no-underline '
     .'transition duration-(--duration-fast) ease-out '
     .'disabled:pointer-events-none disabled:cursor-default disabled:shadow-none '
     .'aria-disabled:pointer-events-none aria-disabled:cursor-default aria-disabled:shadow-none aria-disabled:focus-visible:opacity-100 '
@@ -41,9 +41,10 @@
   };
 
   $dimensions = match ($size) {
-    'small' => 'h-8 px-3 text-sm',
-    'top-bar' => 'h-8 w-8 px-0 text-sm topbar-labels:w-auto topbar-labels:px-3',
-    default => 'h-9 px-3.75 text-base',
+    'small' => 'h-8 rounded-md px-3 text-sm whitespace-nowrap',
+    'top-bar' => 'h-8 w-8 rounded-md px-0 text-sm whitespace-nowrap topbar-labels:w-auto topbar-labels:px-3',
+    'floating' => 'min-h-12 rounded-full px-5 py-2.5 text-center text-base focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
+    default => 'h-9 rounded-md px-3.75 text-base whitespace-nowrap',
   };
 
   $classes = [$base, $fill, $dimensions];
