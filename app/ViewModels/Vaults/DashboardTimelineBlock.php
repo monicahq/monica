@@ -15,17 +15,22 @@ use App\Enums\VaultColourEnum;
 use App\Helpers\AvailableLocales;
 use App\Helpers\LifeEventTimeline;
 use App\Models\Contact;
+use App\Models\LifeEvent;
 use App\Models\LifeEventType;
 use App\Models\Section;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Closure;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Collection as SupportCollection;
 use stdClass;
 
 class DashboardTimelineBlock
 {
+    public const string OVERVIEW = 'overview';
+
     public const int PER_PAGE = 100;
 
     private const int RELATIVE_DAYS = 56;
@@ -63,7 +68,13 @@ class DashboardTimelineBlock
     /** @return list<array{slice: string, label: string, count: int, isCurrent: bool, isYear: bool}> */
     public function index(): array
     {
-        $index = [];
+        $index = [[
+            'slice' => self::OVERVIEW,
+            'label' => __('Overview'),
+            'count' => $this->filteredCount(LifeEventTimeline::UPCOMING) + $this->filteredCount(LifeEventTimeline::PAST),
+            'isCurrent' => $this->isOverview(),
+            'isYear' => false,
+        ]];
 
         foreach ($this->timeline()->slices() as $slice) {
             $index[] = [
@@ -78,68 +89,97 @@ class DashboardTimelineBlock
         return $index;
     }
 
+    /**
+     * The name of the list the block pages through: the past section in the overview, the
+     * selected slice otherwise.
+     */
     public function title(): string
     {
-        return $this->labelOf($this->selectedSlice());
+        return $this->labelOf($this->mainSlice());
     }
 
     public function countLabel(): string
     {
-        $count = collect($this->timeline()->slices())->firstWhere('slice', $this->selectedSlice())['count'] ?? 0;
-
-        return trans_choice(':count entry|:count entries', $count);
+        return trans_choice(':count entry|:count entries', $this->filteredCount($this->mainSlice()));
     }
 
-    /** @return list<array{key: string, label: string, showsHeading: bool, entries: list<array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}>}> */
+    /** The words a screen reader hears when the timeline changes without a page load. */
+    public function announcement(): string
+    {
+        if (! $this->isOverview()) {
+            return $this->title().', '.$this->countLabel();
+        }
+
+        $parts = [];
+        $upcoming = $this->filteredCount(LifeEventTimeline::UPCOMING);
+
+        if ($upcoming > 0) {
+            $parts[] = __('Upcoming').', '.trans_choice(':count entry|:count entries', $upcoming);
+        }
+
+        if ($this->overviewShowsPast()) {
+            $parts[] = $this->title().', '.$this->countLabel();
+        }
+
+        return $parts === [] ? __('Nothing matches here') : implode('. ', $parts);
+    }
+
+    /** @return list<array{key: string, label: string, showsHeading: bool, startsOpen: bool, entries: list<array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}>}> */
     public function months(): array
     {
-        $months = [];
-        $imprecise = [];
-        $continued = $this->groupThePreviousPageEndedIn();
-        $isUpcoming = $this->selectedSlice() === LifeEventTimeline::UPCOMING;
-        $spansYears = $isUpcoming || $this->selectedSlice() === LifeEventTimeline::PAST;
+        $main = $this->mainSlice();
 
-        foreach ($this->lifeEvents() as $lifeEvent) {
-            $date = $lifeEvent->happenedOn;
-            $key = $this->groupOf($lifeEvent);
+        return $this->grouped(
+            events: $this->lifeEvents(),
+            peopleByEvent: $this->people(),
+            isUpcoming: $main === LifeEventTimeline::UPCOMING,
+            spansYears: in_array($main, [LifeEventTimeline::UPCOMING, LifeEventTimeline::PAST], true),
+            continued: $this->groupThePreviousPageEndedIn(),
+            startsOpen: fn (string $key, array $entries): bool => true,
+        );
+    }
 
-            if ($key === "{$date->year}-sometime") {
-                $imprecise[$date->year] ??= [
-                    'key' => $key,
-                    'label' => __('Sometime in :year', ['year' => $date->year]),
-                    'showsHeading' => $key !== $continued,
-                    'entries' => [],
-                ];
-                $imprecise[$date->year]['entries'][] = $this->entry($lifeEvent);
-
-                continue;
-            }
-
-            $months[$key] ??= [
-                'key' => $key,
-                'label' => DateFormatEnum::write($date, $spansYears ? 'F Y' : 'F'),
-                'showsHeading' => $key !== $continued,
-                'entries' => [],
-            ];
-            $months[$key]['entries'][] = $this->entry($lifeEvent);
+    /**
+     * The upcoming section of the overview: the nearest events by month, every month collapsed
+     * but the one holding today or the event just added. Null outside the overview, and when
+     * nothing upcoming matches the filters.
+     *
+     * @return array{months: list<array{key: string, label: string, showsHeading: bool, startsOpen: bool, entries: list<array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}>}>, countLabel: string, viewAllUrl: string|null, viewAllLabel: string|null}|null
+     */
+    public function overviewUpcoming(): ?array
+    {
+        if (! $this->isOverview()) {
+            return null;
         }
 
-        $groups = [];
+        $count = $this->filteredCount(LifeEventTimeline::UPCOMING);
 
-        foreach ($months as $key => $month) {
-            $year = (int) substr($key, 0, 4);
-
-            foreach ($imprecise as $impreciseYear => $group) {
-                if ($isUpcoming ? $impreciseYear < $year : $impreciseYear > $year) {
-                    $groups[] = $group;
-                    unset($imprecise[$impreciseYear]);
-                }
-            }
-
-            $groups[] = $month;
+        if ($count === 0) {
+            return null;
         }
 
-        return [...$groups, ...array_values($imprecise)];
+        $hasMore = $this->upcomingFetched()->count() > self::PER_PAGE;
+
+        return [
+            'months' => $this->grouped(
+                events: $this->upcomingLifeEvents(),
+                peopleByEvent: $this->upcomingPeople(),
+                isUpcoming: true,
+                spansYears: true,
+                continued: null,
+                startsOpen: fn (string $key, array $entries): bool => $key === $this->today()->format('Y-m')
+                    || in_array(true, array_column($entries, 'isJustAdded'), true),
+            ),
+            'countLabel' => trans_choice(':count entry|:count entries', $count),
+            'viewAllUrl' => $hasMore ? $this->url(slice: LifeEventTimeline::UPCOMING) : null,
+            'viewAllLabel' => $hasMore ? trans_choice('[0,*]View all :count upcoming', $count) : null,
+        ];
+    }
+
+    /** Whether the overview draws a past section under the upcoming one. */
+    public function overviewShowsPast(): bool
+    {
+        return $this->isOverview() && $this->filteredCount(LifeEventTimeline::PAST) > 0;
     }
 
     public function nextPageUrl(): ?string
@@ -154,6 +194,10 @@ class DashboardTimelineBlock
     /** @return array{label: string, url: string}|null */
     public function newer(): ?array
     {
+        if ($this->isOverview()) {
+            return null;
+        }
+
         $slices = $this->slicesToPageThrough();
         $position = array_search($this->selectedSlice(), $slices, true);
 
@@ -170,6 +214,10 @@ class DashboardTimelineBlock
     /** @return array{label: string, url: string}|null */
     public function older(): ?array
     {
+        if ($this->isOverview()) {
+            return null;
+        }
+
         $slices = $this->slicesToPageThrough();
         $position = array_search($this->selectedSlice(), $slices, true);
 
@@ -185,9 +233,16 @@ class DashboardTimelineBlock
 
     public function selectedSlice(): string
     {
-        return once(fn (): string => $this->slice !== null && $this->timeline()->holds($this->slice)
-            ? $this->slice
-            : $this->timeline()->defaultSlice());
+        return once(fn (): string => match (true) {
+            $this->slice === null, $this->slice === self::OVERVIEW => self::OVERVIEW,
+            $this->timeline()->holds($this->slice) => $this->slice,
+            default => self::OVERVIEW,
+        });
+    }
+
+    public function isOverview(): bool
+    {
+        return $this->selectedSlice() === self::OVERVIEW;
     }
 
     /** @return array{uuid: string, name: string}|null */
@@ -250,6 +305,21 @@ class DashboardTimelineBlock
         ));
     }
 
+    /**
+     * The slice the list below the filters reads: the past in the overview, where the upcoming
+     * section has its own read, the selected slice otherwise.
+     */
+    private function mainSlice(): string
+    {
+        return $this->isOverview() ? LifeEventTimeline::PAST : $this->selectedSlice();
+    }
+
+    /** The count of the slice as the filters leave it. */
+    private function filteredCount(string $slice): int
+    {
+        return (int) (collect($this->timeline()->slices())->firstWhere('slice', $slice)['count'] ?? 0);
+    }
+
     private function chosenType(): ?LifeEventType
     {
         if ($this->type === null) {
@@ -289,11 +359,42 @@ class DashboardTimelineBlock
             return collect();
         }
 
-        return once(fn (): SupportCollection => $this->timeline()
-            ->query($this->selectedSlice())
+        return once(fn (): SupportCollection => $this->fetchRows(
+            $this->timeline()->query($this->mainSlice()),
+            max(0, ($this->page - 1) * self::PER_PAGE - 1),
+            self::PER_PAGE + ($this->page > 1 ? 2 : 1),
+        ));
+    }
+
+    /**
+     * The nearest upcoming life events, one more than the overview shows, to know whether the
+     * section points to the full upcoming slice.
+     *
+     * @return SupportCollection<int, DashboardTimelineEvent>
+     */
+    private function upcomingFetched(): SupportCollection
+    {
+        if ($this->holdsNothing()) {
+            return collect();
+        }
+
+        return once(fn (): SupportCollection => $this->fetchRows(
+            $this->timeline()->query(LifeEventTimeline::UPCOMING),
+            0,
+            self::PER_PAGE + 1,
+        ));
+    }
+
+    /**
+     * @param  Builder<LifeEvent>  $query
+     * @return SupportCollection<int, DashboardTimelineEvent>
+     */
+    private function fetchRows(Builder $query, int $offset, int $limit): SupportCollection
+    {
+        return $query
             ->select(['life_events.id', 'life_events.uuid', 'life_events.life_event_type_id', 'life_events.title', 'life_events.happened_on', 'life_events.date_precision', 'life_events.user_was_there'])
-            ->offset(max(0, ($this->page - 1) * self::PER_PAGE - 1))
-            ->limit(self::PER_PAGE + ($this->page > 1 ? 2 : 1))
+            ->offset($offset)
+            ->limit($limit)
             ->toBase()
             ->get()
             ->map(fn (stdClass $row): DashboardTimelineEvent => new DashboardTimelineEvent(
@@ -304,13 +405,19 @@ class DashboardTimelineBlock
                 happenedOn: CarbonImmutable::parse($row->happened_on),
                 precision: DatePrecisionEnum::from($row->date_precision),
                 userWasThere: (bool) $row->user_was_there,
-            )));
+            ));
     }
 
     /** @return list<DashboardTimelineEvent> */
     private function lifeEvents(): array
     {
         return array_values($this->fetched()->slice($this->page > 1 ? 1 : 0, self::PER_PAGE)->all());
+    }
+
+    /** @return list<DashboardTimelineEvent> */
+    private function upcomingLifeEvents(): array
+    {
+        return array_values($this->upcomingFetched()->slice(0, self::PER_PAGE)->all());
     }
 
     /**
@@ -320,49 +427,138 @@ class DashboardTimelineBlock
      */
     private function people(): SupportCollection
     {
-        return once(function (): SupportCollection {
-            $ids = array_map(fn (DashboardTimelineEvent $lifeEvent): int => $lifeEvent->id, $this->lifeEvents());
-
-            if ($ids === []) {
-                return collect();
-            }
-
-            $rows = Contact::query()
-                ->join('life_event_participants', 'life_event_participants.participant_id', '=', 'contacts.id')
-                ->where('life_event_participants.participant_type', new Contact()->getMorphClass())
-                ->whereIn('life_event_participants.life_event_id', $ids)
-                ->orderBy('life_event_participants.position')
-                ->toBase()
-                ->get([
-                    'life_event_participants.life_event_id',
-                    'contacts.id', 'contacts.account_id', 'contacts.uuid', 'contacts.slug',
-                    'contacts.is_me', 'contacts.is_partial', 'contacts.name_order', 'contacts.formatted_name',
-                    'contacts.first_name', 'contacts.middle_name', 'contacts.last_name', 'contacts.nickname', 'contacts.maiden_name',
-                ]);
-
-            // A contact can appear in many entries. Share one model across the page.
-            $contacts = [];
-            $people = [];
-            $contact = new Contact;
-
-            foreach ($rows as $row) {
-                $eventId = $row->life_event_id;
-                unset($row->life_event_id);
-                $contacts[$row->id] ??= $contact->newFromBuilder((array) $row);
-                $people[$eventId] ??= new Collection;
-                $people[$eventId]->push($contacts[$row->id]);
-            }
-
-            return collect($people);
-        });
+        return once(fn (): SupportCollection => $this->peopleFor(
+            array_map(fn (DashboardTimelineEvent $lifeEvent): int => $lifeEvent->id, $this->lifeEvents()),
+        ));
     }
 
-    /** @return array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool} */
-    private function entry(DashboardTimelineEvent $lifeEvent): array
+    /**
+     * Every contact who took part in a life event of the upcoming section, in one read.
+     *
+     * @return SupportCollection<int|string, Collection<int, Contact>>
+     */
+    private function upcomingPeople(): SupportCollection
+    {
+        return once(fn (): SupportCollection => $this->peopleFor(
+            array_map(fn (DashboardTimelineEvent $lifeEvent): int => $lifeEvent->id, $this->upcomingLifeEvents()),
+        ));
+    }
+
+    /**
+     * @param  list<int>  $ids
+     * @return SupportCollection<int|string, Collection<int, Contact>>
+     */
+    private function peopleFor(array $ids): SupportCollection
+    {
+        if ($ids === []) {
+            return collect();
+        }
+
+        $rows = Contact::query()
+            ->join('life_event_participants', 'life_event_participants.participant_id', '=', 'contacts.id')
+            ->where('life_event_participants.participant_type', new Contact()->getMorphClass())
+            ->whereIn('life_event_participants.life_event_id', $ids)
+            ->orderBy('life_event_participants.position')
+            ->toBase()
+            ->get([
+                'life_event_participants.life_event_id',
+                'contacts.id', 'contacts.account_id', 'contacts.uuid', 'contacts.slug',
+                'contacts.is_me', 'contacts.is_partial', 'contacts.name_order', 'contacts.formatted_name',
+                'contacts.first_name', 'contacts.middle_name', 'contacts.last_name', 'contacts.nickname', 'contacts.maiden_name',
+            ]);
+
+        // A contact can appear in many entries. Share one model across the page.
+        $contacts = [];
+        /** @var array<int|string, Collection<int, Contact>> $people */
+        $people = [];
+        $contact = new Contact;
+
+        foreach ($rows as $row) {
+            $eventId = $row->life_event_id;
+            unset($row->life_event_id);
+            $contacts[$row->id] ??= $contact->newFromBuilder((array) $row);
+
+            if (! isset($people[$eventId])) {
+                /** @var Collection<int, Contact> $group */
+                $group = new Collection;
+                $people[$eventId] = $group;
+            }
+
+            $people[$eventId]->push($contacts[$row->id]);
+        }
+
+        return collect($people);
+    }
+
+    /**
+     * Cut life events into month groups, with the years known only to the year placed after the
+     * months of their year in the past, before them when upcoming.
+     *
+     * @param  list<DashboardTimelineEvent>  $events
+     * @param  SupportCollection<int|string, Collection<int, Contact>>  $peopleByEvent
+     * @param  Closure(string, list<array<string, mixed>>): bool  $startsOpen
+     * @return list<array{key: string, label: string, showsHeading: bool, startsOpen: bool, entries: list<array<string, mixed>>}>
+     */
+    private function grouped(array $events, SupportCollection $peopleByEvent, bool $isUpcoming, bool $spansYears, ?string $continued, Closure $startsOpen): array
+    {
+        $months = [];
+        $imprecise = [];
+
+        foreach ($events as $lifeEvent) {
+            $date = $lifeEvent->happenedOn;
+            $key = $this->groupOf($lifeEvent);
+
+            if ($key === "{$date->year}-sometime") {
+                $imprecise[$date->year] ??= [
+                    'key' => $key,
+                    'label' => __('Sometime in :year', ['year' => $date->year]),
+                    'showsHeading' => $key !== $continued,
+                    'entries' => [],
+                ];
+                $imprecise[$date->year]['entries'][] = $this->entry($lifeEvent, $peopleByEvent);
+
+                continue;
+            }
+
+            $months[$key] ??= [
+                'key' => $key,
+                'label' => DateFormatEnum::write($date, $spansYears ? 'F Y' : 'F'),
+                'showsHeading' => $key !== $continued,
+                'entries' => [],
+            ];
+            $months[$key]['entries'][] = $this->entry($lifeEvent, $peopleByEvent);
+        }
+
+        $groups = [];
+
+        foreach ($months as $key => $month) {
+            $year = (int) substr($key, 0, 4);
+
+            foreach ($imprecise as $impreciseYear => $group) {
+                if ($isUpcoming ? $impreciseYear < $year : $impreciseYear > $year) {
+                    $groups[] = $group;
+                    unset($imprecise[$impreciseYear]);
+                }
+            }
+
+            $groups[] = $month;
+        }
+
+        return array_map(
+            fn (array $group): array => [...$group, 'startsOpen' => $startsOpen($group['key'], $group['entries'])],
+            [...$groups, ...array_values($imprecise)],
+        );
+    }
+
+    /**
+     * @param  SupportCollection<int|string, Collection<int, Contact>>  $peopleByEvent
+     * @return array{id: int, icon: string, tint: string, title: string, typeName: string, date: string, relative: string|null, with: list<array{name: string, url: string|null}>, userWasThere: bool, editUrl: string|null, detailsUrl: string, detailsId: string, isJustAdded: bool}
+     */
+    private function entry(DashboardTimelineEvent $lifeEvent, SupportCollection $peopleByEvent): array
     {
         $type = $this->types()->get($lifeEvent->typeId);
         $icon = $type?->icon;
-        $people = $this->people()->get($lifeEvent->id, new Collection);
+        $people = $peopleByEvent->get($lifeEvent->id, new Collection);
         $others = $people->reject(fn (Contact $contact): bool => $lifeEvent->userWasThere && $contact->is_me);
         $editable = $people->first(fn (Contact $contact): bool => ! $contact->is_partial);
 
