@@ -17,6 +17,7 @@ use App\Models\Group;
 use App\Models\GroupFile;
 use App\Models\GroupMember;
 use App\Models\GroupNote;
+use App\Models\LifeEvent;
 use App\Models\Reminder;
 use App\Models\User;
 use App\Models\Vault;
@@ -71,6 +72,23 @@ class DestroyGroupTest extends TestCase
             'is_active' => false,
             'inactive_reason' => ReminderInactiveReasonEnum::RecordDeleted->value,
         ]);
+    }
+
+    #[Test]
+    public function it_takes_the_group_out_of_what_search_finds_its_life_events_by(): void
+    {
+        Queue::fake();
+        config(['scout.driver' => 'database']);
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $group = Group::factory()->create(['vault_id' => $vault->id, 'name' => 'Scranton branch']);
+        $dinner = LifeEvent::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'group_id' => $group->id]);
+        $this->assertStringContainsStringIgnoringCase('Scranton branch', $dinner->fresh()->search_linked_names);
+
+        new DestroyGroup(user: $user, vault: $vault, group: $group)->execute();
+
+        $this->assertSame('', $dinner->fresh()->search_linked_names);
     }
 
     #[Test]

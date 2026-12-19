@@ -17,6 +17,7 @@ use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\Group;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\Relationship;
@@ -224,6 +225,35 @@ class SearchRecordsTest extends TestCase
     }
 
     #[Test]
+    public function it_ranks_an_exact_match_above_a_tolerant_one(): void
+    {
+        $this->useSearchEngine();
+        [$user, $vault] = $this->dunderMifflin();
+        $exact = $this->contact($vault, 'Jim', 'Halpert', ['City' => 'Madrid']);
+        $tolerant = $this->contact($vault, 'Mdrid', 'Office');
+        $this->waitForSearchEngine();
+
+        $this->assertSame([$exact->id, $tolerant->id], $this->found($user, $vault, 'madrid'));
+    }
+
+    #[Test]
+    public function it_finds_a_life_event_by_its_title_and_its_group(): void
+    {
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            $this->markTestSkipped('A full-text index sees only committed rows, and RefreshDatabase never commits.');
+        }
+
+        config(['scout.driver' => 'database']);
+        [$user, $vault] = $this->dunderMifflin();
+        $alumni = Group::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'name' => 'Dunder alumni']);
+        $dinner = LifeEvent::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'title' => 'Altera alumni dinner', 'group_id' => $alumni->id]);
+
+        $this->assertSame([$dinner->id], $this->foundLifeEvents($user, $vault, 'dinner'));
+        $this->assertSame([$dinner->id], $this->foundLifeEvents($user, $vault, 'altera'));
+        $this->assertSame([$dinner->id], $this->foundLifeEvents($user, $vault, 'dunder'));
+    }
+
+    #[Test]
     public function it_does_not_search_a_term_under_two_letters(): void
     {
         [$user, $vault] = $this->dunderMifflin();
@@ -308,12 +338,24 @@ class SearchRecordsTest extends TestCase
     /** @return list<int> */
     private function found(User $user, Vault $vault, string $query, bool $acrossAccount = false, bool $withSensitive = true, bool $respectsHiddenSections = false): array
     {
+        return $this->foundIn($user, $vault, $query, 'people', $acrossAccount, $withSensitive, $respectsHiddenSections);
+    }
+
+    /** @return list<int> */
+    private function foundLifeEvents(User $user, Vault $vault, string $query): array
+    {
+        return $this->foundIn($user, $vault, $query, 'life-events');
+    }
+
+    /** @return list<int> */
+    private function foundIn(User $user, Vault $vault, string $query, string $group, bool $acrossAccount = false, bool $withSensitive = true, bool $respectsHiddenSections = false): array
+    {
         $result = new SearchRecords(user: $user, vault: $vault, query: $query, acrossAccount: $acrossAccount, withSensitive: $withSensitive, respectsHiddenSections: $respectsHiddenSections)->execute();
 
         $this->assertSame(SearchRecords::SEARCHED, $result['status']);
 
-        $people = collect($result['groups'])->firstWhere('key', 'people');
+        $found = collect($result['groups'])->firstWhere('key', $group);
 
-        return $people === null ? [] : $people['results']->pluck('id')->all();
+        return $found === null ? [] : $found['results']->pluck('id')->all();
     }
 }

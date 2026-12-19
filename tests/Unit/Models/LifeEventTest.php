@@ -12,6 +12,7 @@ namespace Tests\Unit\Models;
 use App\Enums\DateFormatEnum;
 use App\Models\Contact;
 use App\Models\ContactNameRepresentation;
+use App\Models\Group;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
 use App\Models\LifeEventType;
@@ -67,6 +68,19 @@ class LifeEventTest extends TestCase
         $this->assertStringContainsString('The condo', (string) $document['body']);
         $this->assertSame('Jan Levinson', $document['linked_names']);
         $this->assertSame([['name' => 'Jan Levinson', 'label' => 'With Jan Levinson']], $dinner->searchableLinkedNames());
+    }
+
+    #[Test]
+    public function it_sends_the_search_engine_the_group_it_was_recorded_on(): void
+    {
+        $dinner = LifeEvent::factory()->create(['title' => 'Alumni dinner']);
+        $alumni = Group::factory()->create(['account_id' => $dinner->account_id, 'vault_id' => $dinner->vault_id, 'name' => 'Altera alumni']);
+        $dinner->update(['group_id' => $alumni->id]);
+
+        $document = $dinner->refresh()->toSearchableArray();
+
+        $this->assertSame('Altera alumni', $document['linked_names']);
+        $this->assertSame([['name' => 'Altera alumni', 'label' => 'In Altera alumni']], $dinner->searchableLinkedNames());
     }
 
     #[Test]
