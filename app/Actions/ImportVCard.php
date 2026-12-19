@@ -747,7 +747,8 @@ class ImportVCard
     /** @return array{value: string|null, yearIsUnknown: bool} */
     private function date(Property $onTheCard): array
     {
-        $written = preg_replace('/[^0-9-]/', '', (string) $onTheCard->getValue());
+        $date = preg_replace('/^([0-9-]+)T\d{2}[0-9:.,+-]*Z?$/i', '$1', mb_trim((string) $onTheCard->getValue()));
+        $written = preg_replace('/[^0-9-]/', '', (string) $date);
 
         if (preg_match('/^--(\d{2})-?(\d{2})$/', (string) $written, $yearless) === 1) {
             return [
