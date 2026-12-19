@@ -22,15 +22,6 @@ class PossessionValueFormatter
 {
     public function __construct(private readonly User $user) {}
 
-    public function format(?string $amount, ?string $currency): string
-    {
-        if ($amount === null || $currency === null) {
-            return '—';
-        }
-
-        return $this->currencyFormatter()->formatCurrency((float) $amount, mb_strtoupper($currency)) ?: '—';
-    }
-
     /**
      * An amount that may carry cents, such as a price paid: written whole when it is a round number,
      * with its cents otherwise.
@@ -57,7 +48,7 @@ class PossessionValueFormatter
             }
 
             $currency = $possession->declared_value_currency;
-            $sums[$currency] = ($sums[$currency] ?? 0) + (float) $possession->declared_value;
+            $sums[$currency] = bcadd($sums[$currency] ?? '0', $possession->declared_value, 2);
         }
 
         if ($sums === []) {
@@ -67,11 +58,11 @@ class PossessionValueFormatter
         arsort($sums);
 
         return collect($sums)
-            ->map(fn (float $sum, string $currency): string => $this->format((string) $sum, $currency))
+            ->map(fn (string $sum, string $currency): string => $this->formatExact($sum, $currency))
             ->implode(__(', '));
     }
 
-    private function currencyFormatter(int $digits = 0): NumberFormatter
+    private function currencyFormatter(int $digits): NumberFormatter
     {
         $numberFormat = $this->user->number_format
             ?? NumberFormatEnum::tryFrom((string) AvailableLocales::details(app()->getLocale())['number_format'])
