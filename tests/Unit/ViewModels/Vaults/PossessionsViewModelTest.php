@@ -275,6 +275,22 @@ class PossessionsViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_cents_of_declared_values_so_they_add_up_to_the_total(): void
+    {
+        app()->setLocale('en');
+        [$user, $vault] = $this->scranton();
+        Possession::factory()
+            ->count(3)
+            ->sequence(['name' => 'Dundie award'], ['name' => 'Paper shredder'], ['name' => 'Teapot'])
+            ->create(['vault_id' => $vault->id, 'declared_value' => '2.50', 'declared_value_currency' => 'gbp']);
+        $viewModel = new PossessionsViewModel(user: $user, vault: $vault);
+
+        $this->assertSame(['£2.50', '£2.50', '£2.50'], array_column($viewModel->others(), 'value'));
+        $this->assertSame('3 possessions, £7.50 declared.', $viewModel->summary());
+        $this->assertSame('£7.50', $viewModel->selection()['value']);
+    }
+
+    #[Test]
     public function it_splits_only_held_possessions_between_locations(): void
     {
         app()->setLocale('en');

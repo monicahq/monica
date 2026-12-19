@@ -26,7 +26,7 @@ class PossessionValueFormatterTest extends TestCase
 
         $formatter = new PossessionValueFormatter(user: $user);
 
-        $this->assertSame('€18,400', $formatter->format('18400.00', 'eur'));
+        $this->assertSame('€18,400', $formatter->formatExact('18400.00', 'eur'));
     }
 
     #[Test]
@@ -37,7 +37,7 @@ class PossessionValueFormatterTest extends TestCase
 
         $formatter = new PossessionValueFormatter(user: $user);
 
-        $this->assertSame("18.400\u{00A0}€", $formatter->format('18400.00', 'eur'));
+        $this->assertSame("18.400\u{00A0}€", $formatter->formatExact('18400.00', 'eur'));
     }
 
     #[Test]
@@ -48,7 +48,7 @@ class PossessionValueFormatterTest extends TestCase
 
         $formatter = new PossessionValueFormatter(user: $user);
 
-        $this->assertSame('€18400', $formatter->format('18400.00', 'eur'));
+        $this->assertSame('€18400', $formatter->formatExact('18400.00', 'eur'));
     }
 
     #[Test]
@@ -56,8 +56,8 @@ class PossessionValueFormatterTest extends TestCase
     {
         $formatter = new PossessionValueFormatter(user: new User);
 
-        $this->assertSame('—', $formatter->format(null, 'eur'));
-        $this->assertSame('—', $formatter->format('2100.00', null));
+        $this->assertSame('—', $formatter->formatExact(null, 'eur'));
+        $this->assertSame('—', $formatter->formatExact('2100.00', null));
     }
 
     #[Test]
@@ -74,6 +74,23 @@ class PossessionValueFormatterTest extends TestCase
         ]);
 
         $this->assertSame('€20,500, $950', $total);
+    }
+
+    #[Test]
+    public function it_keeps_the_cents_of_a_total_and_drops_them_from_a_round_one(): void
+    {
+        app()->setLocale('en');
+        $user = User::factory()->make(['account_id' => null, 'number_format' => NumberFormatEnum::CommaAndDot]);
+        $formatter = new PossessionValueFormatter(user: $user);
+        $possessions = Possession::factory()->state([
+            'vault_id' => null,
+            'account_id' => null,
+            'possession_type_id' => null,
+            'declared_value_currency' => 'gbp',
+        ]);
+
+        $this->assertSame('£7.50', $formatter->total($possessions->count(3)->make(['declared_value' => '2.50'])));
+        $this->assertSame('£3', $formatter->total($possessions->count(2)->make(['declared_value' => '1.50'])));
     }
 
     #[Test]
