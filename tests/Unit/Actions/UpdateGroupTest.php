@@ -14,6 +14,7 @@ use App\Enums\DatePrecisionEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Group;
+use App\Models\LifeEvent;
 use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
@@ -56,6 +57,33 @@ class UpdateGroupTest extends TestCase
         ]);
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::GroupUpdate);
+    }
+
+    #[Test]
+    public function it_sends_the_life_events_recorded_on_it_to_search_again_when_renamed(): void
+    {
+        Queue::fake();
+        $engine = $this->useRecordingSearchEngine();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $group = Group::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'name' => 'Stamford branch']);
+        $dinner = LifeEvent::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'group_id' => $group->id]);
+        $engine->forget();
+
+        new UpdateGroup(
+            user: $user,
+            vault: $vault,
+            group: $group,
+            name: 'Scranton branch',
+            description: null,
+            startedOn: null,
+            startedPrecision: DatePrecisionEnum::Unknown,
+            endedOn: null,
+            endedPrecision: DatePrecisionEnum::Unknown,
+        )->execute();
+
+        $this->assertTrue($engine->wasSent($dinner));
     }
 
     #[Test]

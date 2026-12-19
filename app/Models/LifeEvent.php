@@ -327,6 +327,10 @@ class LifeEvent extends Model
             $linked[] = ['name' => $participant instanceof Contact ? $participant->searchableName() : $name, 'label' => __('With :name', ['name' => $name])];
         }
 
+        if ($this->group !== null) {
+            $linked[] = ['name' => $this->group->name, 'label' => __('In :group', ['group' => $this->group->name])];
+        }
+
         return $linked;
     }
 
@@ -341,8 +345,8 @@ class LifeEvent extends Model
     }
 
     /**
-     * The type that names an untitled life event, and who took part, with every name a contact
-     * among them is found under.
+     * The type that names an untitled life event, the group it was recorded on, and who took part,
+     * with every name a contact among them is found under.
      *
      * @return array<int|string, string|Closure>
      */
@@ -350,6 +354,7 @@ class LifeEvent extends Model
     {
         return [
             'lifeEventType',
+            'group',
             'participants.participant' => fn (MorphTo $participant): MorphTo => $participant->morphWith([Contact::class => ['nameRepresentations']]),
         ];
     }
