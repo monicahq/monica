@@ -28,9 +28,15 @@ const lifeEventPanel = (projection) => ({
     durationAmount: projection.duration.amount,
     flashing: null,
     flashTimer: null,
+    wideViewport: window.matchMedia('(width >= 40rem)').matches,
+    catalogueOpen: window.matchMedia('(width >= 40rem)').matches,
 
     init() {
         this.watchMeetingEligibility();
+
+        window.matchMedia('(width >= 40rem)').addEventListener('change', (event) => {
+            this.wideViewport = event.matches;
+        });
 
         if (this.open && this.step === 'pick') {
             this.focusOn('life-event-type-search');

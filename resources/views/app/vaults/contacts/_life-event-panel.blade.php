@@ -9,13 +9,16 @@
 --}}
 @php
   $oldType = $form->oldType();
+  $suggestedTypes = $form->suggestedTypes();
   $presenceLine = $form->userWasThere()
       ? __('Yes, I took part in this :type', ['type' => mb_strtolower($oldType->name ?? '')])
       : __('No, someone told me about it');
-  $row = 'focus-ring-inset flex w-full items-center gap-3 border-b border-hairline px-5 py-2.5 text-start last:border-b-0 hover:bg-hover';
+  $row = 'focus-ring-inset flex w-full items-center gap-3 border-b border-hairline px-5 py-2.5 text-start text-sm last:border-b-0 hover:bg-hover';
   $line = 'grid gap-2 border-b border-hairline-soft px-4 py-3.5 sm:grid-cols-[140px_minmax(0,1fr)] sm:gap-4';
   $label = 'text-[13px] font-medium text-ink';
   $typeHeading = $exitUrl === null ? 'h3' : 'h2';
+  $sectionHeading = $exitUrl === null ? 'h4' : 'h2';
+  $groupHeading = $suggestedTypes === [] ? $sectionHeading : ($exitUrl === null ? 'h5' : 'h3');
   $person = 'inline-flex h-7.5 items-center gap-1.5 rounded-full border border-hairline text-[13px] font-medium text-ink';
 @endphp
 
@@ -75,44 +78,81 @@
           <x-link :href="$form->settingsUrl()">{{ __('Add one in the settings.') }}</x-link>
         </p>
       @else
-        <div x-show="! searching" class="flex flex-wrap items-stretch">
-          <div class="flex flex-[1_1_11rem] flex-col gap-0.5 border-e border-hairline bg-card px-3 py-5">
-            <x-caption class="px-2 pb-2">{{ __('Categories') }}</x-caption>
+        <div x-show="! searching">
+          @if ($suggestedTypes !== [])
+            <div class="border-b border-hairline p-5">
+              <{{ $sectionHeading }} id="life-event-suggested-types" class="pb-3"><x-caption tone="muted">{{ __('Suggestions') }}</x-caption></{{ $sectionHeading }}>
 
-            @foreach ($form->categories() as $category)
+              <ul class="grid list-none grid-cols-[repeat(auto-fit,minmax(6rem,1fr))] gap-2" aria-labelledby="life-event-suggested-types">
+                @foreach ($suggestedTypes as $type)
+                  <li class="flex">
+                    <button
+                      type="button"
+                      x-on:click="pick({{ $type['id'] }}, @js($type['name']), @js($type['categoryName']), @js($type['fieldsUrl']))"
+                      class="focus-ring flex w-full flex-col items-center gap-2 rounded-lg border border-hairline bg-card px-2 py-3 text-center text-sm font-medium text-ink hover:bg-hover"
+                    >
+                      <x-section-mark :icon="$type['icon']" :colour="$type['colour']" />
+                      <span class="min-w-0 text-balance break-words">{{ $type['name'] }}</span>
+                      <span x-show="changing && type && type.id === {{ $type['id'] }}" x-cloak><x-badge>{{ __('Current') }}</x-badge></span>
+                    </button>
+                  </li>
+                @endforeach
+              </ul>
+            </div>
+
+            <{{ $sectionHeading }} class="border-b border-hairline">
               <button
                 type="button"
-                x-on:click="category = {{ $category['id'] }}"
-                x-bind:aria-current="category === {{ $category['id'] }} ? 'true' : null"
-                class="focus-ring flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm text-body hover:bg-hover aria-current:bg-hover aria-current:font-medium aria-current:text-ink"
+                x-on:click="catalogueOpen = ! catalogueOpen"
+                x-bind:aria-expanded="catalogueOpen ? 'true' : 'false'"
+                aria-controls="life-event-catalogue"
+                class="focus-ring-inset flex w-full items-center gap-2 px-5 py-3.5 text-start text-sm font-medium text-ink hover:bg-hover"
               >
-                <span class="min-w-0 flex-1">{{ $category['name'] }}</span>
-                <span class="text-xs text-muted tabular-nums">{{ $category['typeCount'] }}</span>
+                <span class="min-w-0 flex-1">{{ __('All types') }}</span>
+                <span class="text-muted transition-transform motion-reduce:transition-none" x-bind:class="catalogueOpen ? 'rotate-90 rtl:-rotate-90' : ''" aria-hidden="true"><x-icon name="chevron-right" :size="16" /></span>
               </button>
-            @endforeach
-          </div>
+            </{{ $sectionHeading }}>
+          @endif
 
-          <div class="flex min-w-0 flex-[2_1_17rem] flex-col">
-            @foreach ($form->categories() as $category)
-              <div x-show="category === {{ $category['id'] }}" @if (! $loop->first) x-cloak @endif>
-                <x-caption class="px-5 pt-5 pb-2">{{ __('Types in :category', ['category' => $category['name']]) }}</x-caption>
+          <div id="life-event-catalogue" @if ($suggestedTypes !== []) x-show="catalogueOpen" @endif class="flex flex-wrap items-stretch">
+            <div class="flex flex-[1_1_11rem] flex-col gap-0.5 border-e border-hairline bg-card px-3 py-5 max-sm:hidden">
+              <x-caption tone="muted" class="px-2 pb-2">{{ __('Categories') }}</x-caption>
 
-                <div class="border-t border-hairline">
-                  @forelse ($category['types'] as $type)
-                    <button type="button" x-on:click="pick({{ $type['id'] }}, @js($type['name']), @js($type['categoryName']), @js($type['fieldsUrl']))" class="{{ $row }}">
-                      <x-section-mark :icon="$type['icon']" :colour="$type['colour']" />
-                      <span class="min-w-0 flex-1 font-medium text-ink">{{ $type['name'] }}</span>
-                      <span x-show="changing && type && type.id === {{ $type['id'] }}" x-cloak><x-badge>{{ __('Current') }}</x-badge></span>
-                      <span class="text-sm text-muted">{{ $type['fieldCountLabel'] }}</span>
-                      <span class="text-muted" aria-hidden="true"><x-icon name="chevron-right" :size="16" /></span>
-                    </button>
-                  @empty
-                    <p class="px-5 py-3 text-sm text-muted">{{ __('No type in this category yet.') }}</p>
-                  @endforelse
+              @foreach ($form->categories() as $category)
+                <button
+                  type="button"
+                  x-on:click="category = {{ $category['id'] }}"
+                  x-bind:aria-current="category === {{ $category['id'] }} ? 'true' : null"
+                  class="focus-ring flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-sm text-body hover:bg-hover aria-current:bg-hover aria-current:font-medium aria-current:text-ink"
+                >
+                  <span class="min-w-0 flex-1">{{ $category['name'] }}</span>
+                  <span class="text-xs text-muted tabular-nums">{{ $category['typeCount'] }}</span>
+                </button>
+              @endforeach
+            </div>
+
+            <div class="flex min-w-0 flex-[2_1_17rem] flex-col">
+              @foreach ($form->categories() as $category)
+                <div x-show="! wideViewport || category === {{ $category['id'] }}" @if (! $loop->first) x-cloak @endif>
+                  <{{ $groupHeading }} class="px-5 pt-5 pb-2"><x-caption tone="muted">{{ __('Types in :category', ['category' => $category['name']]) }}</x-caption></{{ $groupHeading }}>
+
+                  <div class="border-t border-hairline">
+                    @forelse ($category['types'] as $type)
+                      <button type="button" x-on:click="pick({{ $type['id'] }}, @js($type['name']), @js($type['categoryName']), @js($type['fieldsUrl']))" class="{{ $row }}">
+                        <x-section-mark :icon="$type['icon']" :colour="$type['colour']" />
+                        <span class="min-w-0 flex-1 font-medium text-ink">{{ $type['name'] }}</span>
+                        <span x-show="changing && type && type.id === {{ $type['id'] }}" x-cloak><x-badge>{{ __('Current') }}</x-badge></span>
+                        <span class="text-muted" aria-hidden="true"><x-icon name="chevron-right" :size="16" /></span>
+                      </button>
+                    @empty
+                      <p class="px-5 py-3 text-sm text-muted">{{ __('No type in this category yet.') }}</p>
+                    @endforelse
+                  </div>
                 </div>
-              </div>
-            @endforeach
+              @endforeach
+            </div>
           </div>
+        </div>
         </div>
 
         <div x-show="searching" x-cloak>
