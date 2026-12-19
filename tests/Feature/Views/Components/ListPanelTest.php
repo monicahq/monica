@@ -16,7 +16,7 @@ use Tests\TestCase;
 
 class ListPanelTest extends TestCase
 {
-    private const CALL = '<x-list-panel :items="$items">The rows<x-slot:empty>Nothing here yet</x-slot:empty></x-list-panel>';
+    private const string CALL = '<x-list-panel :items="$items">The rows<x-slot:empty>Nothing here yet</x-slot:empty></x-list-panel>';
 
     #[Test]
     public function it_shows_the_rows_when_it_holds_something(): void

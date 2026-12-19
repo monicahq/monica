@@ -23,11 +23,11 @@ use PragmaRX\Google2FA\Google2FA;
  */
 class VerifyTwoFactorCode
 {
-    private const MAX_ATTEMPTS = 5;
+    private const int MAX_ATTEMPTS = 5;
 
-    private const DECAY_SECONDS = 300;
+    private const int DECAY_SECONDS = 300;
 
-    private string $code;
+    private readonly string $code;
 
     public function __construct(
         private readonly User $user,
