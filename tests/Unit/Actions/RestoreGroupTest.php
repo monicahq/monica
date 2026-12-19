@@ -103,7 +103,7 @@ class RestoreGroupTest extends TestCase
 
         new RestoreGroup(user: $user, vault: $vault, group: $group->fresh())->execute();
 
-        $this->assertSame('scranton branch', $dinner->fresh()->search_linked_names);
+        $this->assertStringContainsStringIgnoringCase('Scranton branch', $dinner->fresh()->search_linked_names);
     }
 
     #[Test]

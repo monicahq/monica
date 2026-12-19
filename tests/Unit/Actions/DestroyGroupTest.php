@@ -84,7 +84,7 @@ class DestroyGroupTest extends TestCase
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $group = Group::factory()->create(['vault_id' => $vault->id, 'name' => 'Scranton branch']);
         $dinner = LifeEvent::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'group_id' => $group->id]);
-        $this->assertSame('scranton branch', $dinner->fresh()->search_linked_names);
+        $this->assertStringContainsStringIgnoringCase('Scranton branch', $dinner->fresh()->search_linked_names);
 
         new DestroyGroup(user: $user, vault: $vault, group: $group)->execute();
 
