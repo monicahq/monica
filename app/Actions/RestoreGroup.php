@@ -62,6 +62,8 @@ class RestoreGroup
             )->execute();
         });
 
+        $this->group->resendTheLifeEventsRecordedOnIt();
+
         LogUserAction::dispatch(
             account: $this->user->account,
             user: $this->user,

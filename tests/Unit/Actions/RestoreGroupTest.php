@@ -18,6 +18,7 @@ use App\Models\Group;
 use App\Models\GroupFile;
 use App\Models\GroupMember;
 use App\Models\GroupNote;
+use App\Models\LifeEvent;
 use App\Models\Reminder;
 use App\Models\User;
 use App\Models\Vault;
@@ -86,6 +87,23 @@ class RestoreGroupTest extends TestCase
         new RestoreGroup(user: $user, vault: $vault, group: $group)->execute();
 
         $this->assertDatabaseHas('reminders', ['id' => $reminder->id, 'is_active' => true, 'inactive_reason' => null]);
+    }
+
+    #[Test]
+    public function it_puts_the_group_back_in_what_search_finds_its_life_events_by(): void
+    {
+        Queue::fake();
+        config(['scout.driver' => 'database']);
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $group = Group::factory()->create(['vault_id' => $vault->id, 'name' => 'Scranton branch']);
+        $dinner = LifeEvent::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'group_id' => $group->id]);
+        new DestroyGroup(user: $user, vault: $vault, group: $group)->execute();
+
+        new RestoreGroup(user: $user, vault: $vault, group: $group->fresh())->execute();
+
+        $this->assertSame('scranton branch', $dinner->fresh()->search_linked_names);
     }
 
     #[Test]

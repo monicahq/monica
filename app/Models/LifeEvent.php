@@ -308,7 +308,8 @@ class LifeEvent extends Model
     }
 
     /**
-     * Who was there, each read as the line a result shows: with Jan Levinson.
+     * Who was there, and the group it was recorded on unless that group is in the trash, each read
+     * as the line a result shows: with Jan Levinson, in Scranton branch.
      *
      * @return list<array{name: string, label: string}>
      */
@@ -327,7 +328,7 @@ class LifeEvent extends Model
             $linked[] = ['name' => $participant instanceof Contact ? $participant->searchableName() : $name, 'label' => __('With :name', ['name' => $name])];
         }
 
-        if ($this->group !== null) {
+        if ($this->group !== null && ! $this->group->trashed()) {
             $linked[] = ['name' => $this->group->name, 'label' => __('In :group', ['group' => $this->group->name])];
         }
 
