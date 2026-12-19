@@ -37,7 +37,7 @@ class SendRecordsToSearchTest extends TestCase
 
         $job = DB::table('jobs')->sole();
         $payload = json_decode($job->payload, true);
-        $this->assertSame('high', $job->queue);
+        $this->assertSame('default', $job->queue);
         $this->assertSame(SendRecordsToSearch::class, $payload['displayName']);
     }
 

@@ -109,15 +109,6 @@ trait SearchesRecords
     }
 
     /**
-     * A record somebody just saved has to be found moments later, so its sync jumps the ordinary
-     * background work.
-     */
-    public function syncWithSearchUsingQueue(): string
-    {
-        return 'high';
-    }
-
-    /**
      * What the search engine reads. An outside engine is sent the document. The database engine
      * searches the columns the document is written to, and reads only their names from here, on a
      * record it has not loaded.

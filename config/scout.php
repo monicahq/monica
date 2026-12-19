@@ -80,14 +80,14 @@ return [
     | This option allows you to control if the operations that sync your data
     | with your search engines are queued. When this is set to "true" then
     | all automatic data syncing will get queued for better performance.
-    | Saving a record never waits for the engine, so this stays on. The sync
-    | of a record somebody just saved goes on the high priority queue.
+    | Saving a record never waits for the engine, so this stays on, on the
+    | "default" queue.
     |
     */
 
     'queue' => env('SCOUT_QUEUE', true) ? [
         'connection' => env('SCOUT_QUEUE_CONNECTION'),
-        'queue' => 'high',
+        'queue' => 'default',
     ] : false,
 
     /*
