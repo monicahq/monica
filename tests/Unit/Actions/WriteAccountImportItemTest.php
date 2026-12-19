@@ -230,6 +230,22 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_day_of_a_monthly_reminder_from_monica_four_on_the_last_days_of_a_month(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 10:00'));
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Book the Dundies venue');
+        $item->update(['payload' => [...$item->payload, 'reminder' => [...$item->payload['reminder'], 'initial_date' => '2025-01-31T00:00:00.000000Z', 'frequency_type' => 'month']]]);
+
+        $this->writeEveryItem($import);
+
+        $reminder = Reminder::query()->where('name', 'Book the Dundies venue')->firstOrFail();
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertSame(['2026-12-31', '2027-01-31', '2027-02-28'], $reminder->occurrences()->orderBy('local_date')->get()->map(fn ($occurrence): string => $occurrence->local_date->format('Y-m-d'))->all());
+    }
+
+    #[Test]
     public function it_writes_a_gender_and_a_birthday_with_no_field_to_hold_them_as_notes_naming_them(): void
     {
         Field::query()->where('account_id', $this->michael->account_id)->where('key', 'gender')->update(['key' => 'gender_elsewhere']);

@@ -14,7 +14,6 @@ use App\Enums\AccountImportOutcomeEnum;
 use App\Enums\AccountImportReasonEnum;
 use App\Enums\AccountImportSourceEnum;
 use App\Enums\LogSourceEnum;
-use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Enums\UserActionEnum;
@@ -380,19 +379,6 @@ class WriteAccountImportItem implements SourceFormatVisitor
 
         return ValueListItem::query()->where('value_list_id', $field->value_list_id)->where('key', $key)->first()
             ?? ValueListItem::query()->where('value_list_id', $field->value_list_id)->whereNull('key')->where('label', $key)->first();
-    }
-
-    private function nextOccurrence(CarbonImmutable $date, ReminderCadenceEnum $cadence, int $interval): CarbonImmutable
-    {
-        while ($date->isBefore(today())) {
-            $date = match ($cadence) {
-                ReminderCadenceEnum::Weekly => $date->addWeeks($interval),
-                ReminderCadenceEnum::Monthly => $date->addMonthsNoOverflow($interval),
-                default => $date->addYearsNoOverflow($interval),
-            };
-        }
-
-        return $date;
     }
 
     private function contactOf(mixed $sourceUuid): ?Contact
