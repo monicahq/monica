@@ -62,7 +62,7 @@ class ApiChangelogViewModel
 
             uksort($groups, fn (string $a, string $b): int => array_search($a, $shown, true) <=> array_search($b, $shown, true));
 
-            $count = array_sum(array_map('count', $groups));
+            $count = array_sum(array_map(count(...), $groups));
 
             $releases[] = [
                 'date' => $date,

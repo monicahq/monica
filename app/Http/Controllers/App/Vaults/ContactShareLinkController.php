@@ -212,7 +212,7 @@ class ContactShareLinkController extends Controller
     /** @return list<int> */
     private function includedSectionIds(Request $request, Contact $contact): array
     {
-        $ticked = array_map('intval', $request->input('sections') ?? []);
+        $ticked = array_map(intval(...), $request->input('sections') ?? []);
         [$included, $excluded] = $contact->structureVersion->assembly
             ->partition(fn (StructureVersionSection $row): bool => in_array($row->id, $ticked, true));
 
