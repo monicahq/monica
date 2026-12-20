@@ -53,7 +53,7 @@ class KnowledgeFolderTreeBlock
             }
 
             $documentCount = $folder->notes->count() + $folder->lists->count();
-            $refusal = $this->user->inspect('delete', $folder);
+            $refusal = $this->user->inspect('delete', [$folder, $lastIndex > 0]);
 
             $rows[] = [
                 'id' => $folder->uuid,
