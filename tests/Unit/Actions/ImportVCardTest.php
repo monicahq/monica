@@ -280,6 +280,25 @@ class ImportVCardTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_the_date_of_a_birthday_that_arrives_with_a_time(): void
+    {
+        $version = Structure::asTheDefaultOf($this->user, $this->vault, [
+            ['type' => FieldTypeEnum::RecurringDate, 'key' => 'birthday', 'label' => 'Birthday'],
+        ]);
+
+        $contact = new ImportVCard(
+            user: $this->user,
+            vault: $this->vault,
+            card: "BEGIN:VCARD\r\nVERSION:3.0\r\nUID:dwight\r\nN:Schrute;Dwight;;;\r\nFN:Dwight Schrute\r\nBDAY:1970-01-20T23:10:00Z\r\nEND:VCARD\r\n",
+        )->execute();
+
+        $value = $this->valueOf($contact, $version, 0);
+
+        $this->assertFalse($value->year_is_unknown);
+        $this->assertEquals('1970-01-20', $value->value_date->format('Y-m-d'));
+    }
+
+    #[Test]
     public function it_keeps_the_calendar_of_a_date_when_a_device_changes_something_else(): void
     {
         [$version, $contact] = $this->oscarBornInTheHebrewCalendar();
