@@ -169,14 +169,27 @@ class DeliverDueNotificationsTest extends TestCase
         NotificationFacade::fake();
         $failing = $this->dueOccurrence();
         $next = $this->dueOccurrence();
-        ReminderOccurrence::saving(fn (ReminderOccurrence $occurrence) => $occurrence->is($failing) && $occurrence->isDirty('notifications_created_at')
-            ? throw new RuntimeException('Lost the connection.')
-            : null);
+        $shouldFail = true;
+        ReminderOccurrence::saving(function (ReminderOccurrence $occurrence) use ($failing, &$shouldFail): void {
+            if ($shouldFail && $occurrence->is($failing) && $occurrence->isDirty('notifications_created_at')) {
+                throw new RuntimeException('Lost the connection.');
+            }
+        });
 
         new DeliverDueNotifications()->handle();
 
         Exceptions::assertReported(RuntimeException::class);
         $this->assertNotNull($next->refresh()->notifications_created_at);
+        $this->assertNull($failing->refresh()->notifications_created_at);
+        $this->assertDatabaseMissing('notifications', ['notifiable_id' => $failing->id]);
+        NotificationFacade::assertSentTimes(ReminderDue::class, 1);
+
+        $shouldFail = false;
+        new DeliverDueNotifications()->handle();
+
+        $this->assertNotNull($failing->refresh()->notifications_created_at);
+        $this->assertSame(2, Notification::query()->where('notifiable_id', $failing->id)->whereNotNull('sent_at')->count());
+        NotificationFacade::assertSentTimes(ReminderDue::class, 2);
     }
 
     #[Test]
