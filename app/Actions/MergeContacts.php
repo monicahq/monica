@@ -98,6 +98,8 @@ class MergeContacts
             $this->takeTheLoans();
             $this->takeTheRelationships();
             $this->takeTheLifeEventParticipations();
+            $this->takeTheRhythm();
+            $this->takeTheFavourite();
             $this->setAsideWhatTheStructureDoesNotCarry();
             $this->stopBeingPartial();
 
@@ -457,6 +459,36 @@ class MergeContacts
         }
 
         $this->recountLifeEventsOf([$this->kept->id, $this->absorbed->id]);
+    }
+
+    private function takeTheRhythm(): void
+    {
+        if ($this->kept->is_me || $this->kept->rhythm()->exists()) {
+            return;
+        }
+
+        $theirs = $this->absorbed->rhythm()->first();
+
+        if ($theirs === null) {
+            return;
+        }
+
+        $theirs->contact_id = $this->kept->id;
+        $theirs->save();
+
+        $this->ledger[] = ['kind' => 'rhythm_moved', 'id' => $theirs->id, 'from' => $this->absorbed->id];
+    }
+
+    private function takeTheFavourite(): void
+    {
+        if ($this->kept->is_favourite || ! $this->absorbed->is_favourite) {
+            return;
+        }
+
+        $this->kept->is_favourite = true;
+        $this->kept->save();
+
+        $this->ledger[] = ['kind' => 'favourite_set', 'id' => $this->kept->id];
     }
 
     private function takeTheMemberships(): void

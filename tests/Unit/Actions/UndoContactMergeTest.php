@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\MergeContacts;
 use App\Actions\UndoContactMerge;
 use App\Enums\DatePrecisionEnum;
+use App\Enums\RhythmUnitEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
 use App\Exceptions\ContactMergeCannotBeUndone;
@@ -19,6 +20,7 @@ use App\Jobs\LogUserAction;
 use App\Models\Contact;
 use App\Models\ContactMerge;
 use App\Models\ContactNameRepresentation;
+use App\Models\ContactRhythm;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\File;
@@ -236,6 +238,57 @@ class UndoContactMergeTest extends TestCase
         new UndoContactMerge(user: $user, merge: $merge)->execute();
 
         $this->assertNull($jim->fresh()->avatar_file_id);
+    }
+
+    #[Test]
+    public function it_gives_the_keep_in_touch_rhythm_back(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $james->update(['is_favourite' => true]);
+        $rhythm = ContactRhythm::factory()->create([
+            'contact_id' => $james->id,
+            'interval_count' => 2,
+            'interval_unit' => RhythmUnitEnum::Week,
+        ]);
+
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        $this->assertDatabaseHas('contacts', ['id' => $jim->id, 'is_favourite' => true]);
+        $this->assertDatabaseHas('contact_rhythms', [
+            'id' => $rhythm->id,
+            'contact_id' => $jim->id,
+            'interval_count' => 2,
+            'interval_unit' => RhythmUnitEnum::Week,
+        ]);
+
+        new UndoContactMerge(user: $user, merge: $merge)->execute();
+
+        $this->assertDatabaseHas('contact_rhythms', [
+            'id' => $rhythm->id,
+            'contact_id' => $james->id,
+            'interval_count' => 2,
+            'interval_unit' => RhythmUnitEnum::Week,
+        ]);
+    }
+
+    #[Test]
+    public function it_stops_the_survivor_being_a_favourite_again(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $james->update(['is_favourite' => true]);
+
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        $this->assertDatabaseHas('contacts', ['id' => $jim->id, 'is_favourite' => true]);
+
+        new UndoContactMerge(user: $user, merge: $merge)->execute();
+
+        $this->assertDatabaseHas('contacts', ['id' => $jim->id, 'is_favourite' => false]);
+        $this->assertDatabaseHas('contacts', ['id' => $james->id, 'is_favourite' => true]);
     }
 
     #[Test]
