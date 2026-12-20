@@ -180,6 +180,8 @@ return [
             'cluster' => env('REDIS_CLUSTER', 'redis'),
             'prefix' => env('REDIS_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-database-'),
             'persistent' => env('REDIS_PERSISTENT', false),
+            'serializer' => env('REDIS_SERIALIZER'),
+            'compression' => env('REDIS_COMPRESSION'),
         ],
 
         'default' => [
