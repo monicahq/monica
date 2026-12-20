@@ -246,6 +246,18 @@ class GenerateReminderOccurrencesTest extends TestCase
     }
 
     #[Test]
+    public function it_notes_a_next_deadline_centuries_away(): void
+    {
+        CarbonImmutable::setTestNow('2027-05-01 06:00:00');
+        config(['monica.reminder_generation_window_in_days' => 90]);
+        $reminder = $this->rule('2965-12-31', ReminderCadenceEnum::Once);
+
+        new GenerateReminderOccurrences(reminder: $reminder)->execute();
+
+        $this->assertSame('2965-10-02 08:00:00', $reminder->refresh()->generate_from->format('Y-m-d H:i:s'));
+    }
+
+    #[Test]
     public function it_notes_nothing_to_come_once_a_rule_has_written_its_last_deadline(): void
     {
         CarbonImmutable::setTestNow('2027-05-01 06:00:00');
