@@ -120,6 +120,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | හැඹිලිය, සැසි හෝ පෝලිම Redis භාවිත කරන විට Redis සේවාදායකය. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | කිසිවක් නැත | Monica Redis වෙත සම්බන්ධ වන ගිණුම. |
 | `REDIS_URL` | කිසිවක් නැත | සම්පූර්ණ Redis සම්බන්ධතාව එක් ලිපිනයක් ලෙස. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | කිසිවක් නැත | Redis හැඹිලිය එහි අගයන් ගබඩා කරන ආකාරය: `php`, `igbinary`, `msgpack` හෝ `json`, ඉන්පසු `lzf`, `zstd` හෝ `lz4`. PHP Redis දිගුව ඔබ තෝරන එකෙන් සාදා තිබිය යුතුය. එකක් වෙනස් කළ පසු `php artisan cache:clear` ධාවනය කරන්න. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | හැඹිලිය හෝ සැසි එය භාවිත කරන විට Memcached සේවාදායකය. |
 
 මේවායින් කිසිවක් පරිපාලන අවකාශයෙන් වෙනස් කළ නොහැක.

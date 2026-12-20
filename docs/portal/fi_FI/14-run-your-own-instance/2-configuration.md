@@ -120,6 +120,7 @@ Mitään näistä ei voi muuttaa ylläpitoalueella.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Redis-palvelin, kun välimuisti, istunnot tai jono käyttävät Redisiä. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Ei mitään | Tili, jolla Monica ottaa yhteyden Redisiin. |
 | `REDIS_URL` | Ei mitään | Koko Redis-yhteys yhtenä osoitteena. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Ei mitään | Tapa, jolla Redis-välimuisti tallentaa arvonsa: `php`, `igbinary`, `msgpack` tai `json`, sitten `lzf`, `zstd` tai `lz4`. PHP:n Redis-laajennus on käännettävä valitsemasi vaihtoehdon tuella. Aja `php artisan cache:clear` kumman tahansa muutoksen jälkeen. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Memcached-palvelin, kun välimuisti tai istunnot käyttävät sitä. |
 
 Mitään näistä ei voi muuttaa ylläpitoalueella.

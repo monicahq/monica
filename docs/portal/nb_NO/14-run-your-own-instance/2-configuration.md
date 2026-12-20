@@ -120,6 +120,7 @@ Ingen av disse kan endres fra administratorområdet.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Redis-serveren, når hurtigbufferen, øktene eller køen bruker Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Ingen | Kontoen Monica kobler til Redis med. |
 | `REDIS_URL` | Ingen | Hele Redis-tilkoblingen som én adresse. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Ingen | Hvordan Redis-hurtigbufferen lagrer verdiene sine: `php`, `igbinary`, `msgpack` eller `json`, deretter `lzf`, `zstd` eller `lz4`. PHP Redis-utvidelsen må være bygget med den du velger. Kjør `php artisan cache:clear` etter at du har endret en av dem. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Memcached-serveren, når hurtigbufferen eller øktene bruker den. |
 
 Ingen av disse kan endres fra administratorområdet.

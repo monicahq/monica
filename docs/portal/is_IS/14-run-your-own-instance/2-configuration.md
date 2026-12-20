@@ -120,6 +120,7 @@ Engri þeirra er hægt að breyta af stjórnendasvæðinu.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Redis-þjónninn, þegar skyndiminnið, loturnar eða biðröðin nota Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Engin | Aðgangurinn sem Monica tengist Redis með. |
 | `REDIS_URL` | Engin | Öll Redis-tengingin sem eitt vistfang. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Engin | Hvernig Redis-skyndiminnið geymir gildi sín: `php`, `igbinary`, `msgpack` eða `json`, síðan `lzf`, `zstd` eða `lz4`. PHP Redis viðbótin verður að vera smíðuð með því sem þú velur. Keyrðu `php artisan cache:clear` eftir að hafa breytt öðru hvoru. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Memcached-þjónninn, þegar skyndiminnið eða loturnar nota hann. |
 
 Engri þeirra er hægt að breyta af stjórnendasvæðinu.

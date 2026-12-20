@@ -120,6 +120,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | خادم Redis، حين تستخدمه الذاكرة المؤقتة أو الجلسات أو الطابور. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | لا شيء | الحساب الذي يتصل به Monica بـRedis. |
 | `REDIS_URL` | لا شيء | اتصال Redis كله في عنوان واحد. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | لا شيء | الطريقة التي تخزّن بها ذاكرة Redis المؤقتة قيمها: `php` أو `igbinary` أو `msgpack` أو `json`، ثم `lzf` أو `zstd` أو `lz4`. يجب أن يكون امتداد PHP Redis مبنيًا بما تختاره. شغّل `php artisan cache:clear` بعد تغيير أي منهما. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | خادم Memcached، حين تستخدمه الذاكرة المؤقتة أو الجلسات. |
 
 لا يمكن تغيير أي منها من مساحة المسؤول.

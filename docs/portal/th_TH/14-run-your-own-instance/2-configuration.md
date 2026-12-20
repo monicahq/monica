@@ -120,6 +120,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | เซิร์ฟเวอร์ Redis เมื่อแคช เซสชัน หรือคิวใช้ Redis |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | ไม่มี | บัญชีที่ Monica ใช้เชื่อมต่อ Redis |
 | `REDIS_URL` | ไม่มี | การเชื่อมต่อ Redis ทั้งหมดในรูปที่อยู่เดียว |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | ไม่มี | วิธีที่แคช Redis จัดเก็บค่าต่าง ๆ: `php`, `igbinary`, `msgpack` หรือ `json` แล้วตามด้วย `lzf`, `zstd` หรือ `lz4` ต้องคอมไพล์ส่วนขยาย PHP Redis มาพร้อมตัวที่คุณเลือก เรียกใช้ `php artisan cache:clear` หลังเปลี่ยนค่าใดค่าหนึ่ง |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | เซิร์ฟเวอร์ Memcached เมื่อแคชหรือเซสชันใช้มัน |
 
 การตั้งค่าเหล่านี้ไม่มีอันใดเปลี่ยนได้จากพื้นที่ผู้ดูแล

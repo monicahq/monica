@@ -120,6 +120,7 @@ Klucze dostępu opierają się na `PASSKEYS_USER_HANDLE_SECRET`, który przyjmuj
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Serwer Redis, gdy pamięć podręczna, sesje lub kolejka używają Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Brak | Konto, z którym Monica łączy się z Redis. |
 | `REDIS_URL` | Brak | Całe połączenie z Redis jako jeden adres. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Brak | Sposób, w jaki pamięć podręczna Redis przechowuje swoje wartości: `php`, `igbinary`, `msgpack` lub `json`, a potem `lzf`, `zstd` lub `lz4`. Rozszerzenie PHP Redis musi być zbudowane z wybraną opcją. Po zmianie jednej z nich uruchom `php artisan cache:clear`. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Serwer Memcached, gdy używa go pamięć podręczna lub sesje. |
 
 Żadnego z nich nie można zmienić w panelu administracyjnym.

@@ -120,6 +120,7 @@ Bularning hech birini administrator maydonidan oʻzgartirib boʻlmaydi.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Kesh, sessiyalar yoki navbat Redisdan foydalanganda Redis serveri. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Yoʻq | Monica Redisga ulanadigan hisob. |
 | `REDIS_URL` | Yoʻq | Butun Redis ulanishi bitta manzil sifatida. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Yoʻq | Redis keshi qiymatlarini qanday saqlashi: `php`, `igbinary`, `msgpack` yoki `json`, keyin `lzf`, `zstd` yoki `lz4`. PHP Redis kengaytmasi siz tanlagan variant bilan qurilgan boʻlishi kerak. Ikkalasidan birini oʻzgartirgach, `php artisan cache:clear` buyrugʻini ishga tushiring. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Kesh yoki sessiyalar Memcacheddan foydalanganda Memcached serveri. |
 
 Bularning hech birini administrator maydonidan oʻzgartirib boʻlmaydi.

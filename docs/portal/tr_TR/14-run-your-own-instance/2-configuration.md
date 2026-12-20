@@ -120,6 +120,7 @@ Bunların hiçbiri yönetim alanından değiştirilemez.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Önbellek, oturumlar veya kuyruk Redis kullandığında Redis sunucusu. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Yok | Monica’nın Redis’e bağlandığı hesap. |
 | `REDIS_URL` | Yok | Redis bağlantısının tamamı tek bir adres olarak. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Yok | Redis önbelleğinin değerlerini nasıl depoladığı: `php`, `igbinary`, `msgpack` veya `json`, ardından `lzf`, `zstd` veya `lz4`. PHP Redis eklentisi seçtiğiniz seçenekle derlenmiş olmalıdır. Herhangi birini değiştirdikten sonra `php artisan cache:clear` komutunu çalıştırın. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Önbellek veya oturumlar Memcached kullandığında Memcached sunucusu. |
 
 Bunların hiçbiri yönetim alanından değiştirilemez.

@@ -120,6 +120,7 @@ Ezek közül egyik sem módosítható a rendszergazdai területről.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | A Redis-kiszolgáló, ha a gyorsítótár, a munkamenetek vagy a sor Redist használ. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Nincs | A fiók, amellyel a Monica a Redishez csatlakozik. |
 | `REDIS_URL` | Nincs | A teljes Redis-kapcsolat egyetlen címként. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Nincs | Így tárolja a Redis-gyorsítótár az értékeit: `php`, `igbinary`, `msgpack` vagy `json`, majd `lzf`, `zstd` vagy `lz4`. A PHP Redis bővítményt a kiválasztott opcióval kell lefordítani. Bármelyik módosítása után futtasd a `php artisan cache:clear` parancsot. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | A Memcached-kiszolgáló, ha a gyorsítótár vagy a munkamenetek használják. |
 
 Ezek közül egyik sem módosítható a rendszergazdai területről.

@@ -120,6 +120,7 @@ Geen van deze instellingen kan in de beheerruimte worden gewijzigd.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | De Redis-server, als de cache, de sessies of de wachtrij Redis gebruiken. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Geen | Het account waarmee Monica verbinding maakt met Redis. |
 | `REDIS_URL` | Geen | De hele Redis-verbinding als één adres. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Geen | Hoe de Redis-cache zijn waarden opslaat: `php`, `igbinary`, `msgpack` of `json`, daarna `lzf`, `zstd` of `lz4`. De PHP Redis-extensie moet zijn gebouwd met wat je kiest. Voer `php artisan cache:clear` uit nadat je een van beide hebt gewijzigd. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | De Memcached-server, als de cache of de sessies die gebruiken. |
 
 Geen van deze instellingen kan in de beheerruimte worden gewijzigd.

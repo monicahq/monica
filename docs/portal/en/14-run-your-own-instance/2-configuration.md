@@ -121,6 +121,7 @@ None of these can be changed from the admin space.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | The Redis server, when the cache, the sessions or the queue use Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | None | The account Monica connects to Redis with. |
 | `REDIS_URL` | None | The whole Redis connection as one address. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | None | How the Redis cache stores its values: `php`, `igbinary`, `msgpack` or `json`, then `lzf`, `zstd` or `lz4`. The PHP Redis extension must be built with the one you choose. Run `php artisan cache:clear` after changing either. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | The Memcached server, when the cache or the sessions use it. |
 
 None of these can be changed from the admin space.
