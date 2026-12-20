@@ -120,6 +120,7 @@ Ninguno de estos ajustes se puede cambiar desde el espacio de administración.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | El servidor Redis, cuando la caché, las sesiones o la cola usan Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Ninguno | La cuenta con la que Monica se conecta a Redis. |
 | `REDIS_URL` | Ninguno | Toda la conexión a Redis como una sola dirección. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Ninguno | Cómo guarda la caché de Redis sus valores: `php`, `igbinary`, `msgpack` o `json`, y después `lzf`, `zstd` o `lz4`. La extensión PHP Redis debe estar compilada con la que elija. Ejecute `php artisan cache:clear` tras cambiar cualquiera de las dos. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | El servidor Memcached, cuando la caché o las sesiones lo usan. |
 
 Ninguno de estos ajustes se puede cambiar desde el espacio de administración.

@@ -120,6 +120,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | キャッシュ、セッション、キューが Redis を使うときの Redis サーバーです。 |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | なし | Monica が Redis への接続に使うアカウントです。 |
 | `REDIS_URL` | なし | Redis への接続全体を1つのアドレスで指定します。 |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | なし | Redis キャッシュが値を保存する方式です。`php`、`igbinary`、`msgpack`、`json` から選び、続けて `lzf`、`zstd`、`lz4` から選びます。PHP Redis 拡張は、選んだものに対応してビルドされている必要があります。どちらかを変更したら `php artisan cache:clear` を実行してください。 |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | キャッシュまたはセッションが Memcached を使うときの Memcached サーバーです。 |
 
 これらは、管理者エリアからは変更できません。

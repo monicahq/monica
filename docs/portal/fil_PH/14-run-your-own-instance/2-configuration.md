@@ -120,6 +120,7 @@ Walang isa man dito ang mababago mula sa espasyo ng admin.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Ang Redis server, kapag Redis ang gamit ng cache, mga session o queue. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Wala | Ang account na ginagamit ng Monica sa pagkonekta sa Redis. |
 | `REDIS_URL` | Wala | Ang buong koneksyon sa Redis bilang isang address. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Wala | Kung paano iniimbak ng Redis cache ang mga value nito: `php`, `igbinary`, `msgpack` o `json`, pagkatapos ay `lzf`, `zstd` o `lz4`. Dapat naka-build ang PHP Redis extension gamit ang pipiliin mo. Patakbuhin ang `php artisan cache:clear` pagkatapos baguhin ang alinman sa dalawa. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Ang Memcached server, kapag ito ang gamit ng cache o mga session. |
 
 Walang isa man dito ang mababago mula sa espasyo ng admin.

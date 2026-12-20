@@ -120,6 +120,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | 캐시, 세션, 큐가 Redis를 쓸 때의 Redis 서버입니다. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | 없음 | Monica가 Redis에 접속하는 계정입니다. |
 | `REDIS_URL` | 없음 | 하나의 주소로 된 Redis 전체 연결 정보입니다. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | 없음 | Redis 캐시가 값을 저장하는 방식입니다. `php`, `igbinary`, `msgpack`, `json` 중에서 고른 뒤 `lzf`, `zstd`, `lz4` 중에서 고릅니다. PHP Redis 확장은 선택한 항목을 지원하도록 빌드되어 있어야 합니다. 둘 중 하나를 바꾼 뒤에는 `php artisan cache:clear`를 실행하세요. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | 캐시나 세션이 Memcached를 쓸 때의 Memcached 서버입니다. |
 
 이 설정은 어느 것도 관리자 공간에서 바꿀 수 없습니다.

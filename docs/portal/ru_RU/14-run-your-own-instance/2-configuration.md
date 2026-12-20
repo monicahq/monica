@@ -120,6 +120,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Сервер Redis, если кэш, сеансы или очередь используют Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Не задано | Учётная запись, под которой Monica подключается к Redis. |
 | `REDIS_URL` | Не задано | Всё подключение к Redis одним адресом. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Не задано | Как кэш Redis хранит свои значения: `php`, `igbinary`, `msgpack` или `json`, затем `lzf`, `zstd` или `lz4`. Расширение PHP Redis должно быть собрано с выбранным вариантом. После изменения любого из них выполните `php artisan cache:clear`. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Сервер Memcached, если его используют кэш или сеансы. |
 
 Ни одну из этих настроек нельзя изменить в панели администратора.

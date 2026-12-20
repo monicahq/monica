@@ -120,6 +120,7 @@ Nė vieno iš jų negalima keisti iš administravimo erdvės.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Redis serveris, kai talpyklai, sesijoms ar eilei naudojamas Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Nėra | Paskyra, su kuria Monica jungiasi prie Redis. |
 | `REDIS_URL` | Nėra | Visas Redis ryšys vienu adresu. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Nėra | Kaip Redis talpykla saugo savo reikšmes: `php`, `igbinary`, `msgpack` arba `json`, tada `lzf`, `zstd` arba `lz4`. PHP Redis plėtinys turi būti sukompiliuotas su tuo, kurį pasirinksite. Pakeitę bet kurį iš jų, paleiskite `php artisan cache:clear`. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Memcached serveris, kai jį naudoja talpykla ar sesijos. |
 
 Nė vieno iš jų negalima keisti iš administravimo erdvės.

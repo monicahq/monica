@@ -120,6 +120,7 @@ Ingen av dessa kan ändras i administratörsytan.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Redis-servern, när cachen, sessionerna eller kön använder Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Ingen | Kontot som Monica ansluter till Redis med. |
 | `REDIS_URL` | Ingen | Hela Redis-anslutningen som en enda adress. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Ingen | Hur Redis-cachen lagrar sina värden: `php`, `igbinary`, `msgpack` eller `json`, sedan `lzf`, `zstd` eller `lz4`. PHP Redis-tillägget måste vara byggt med det du väljer. Kör `php artisan cache:clear` efter att du har ändrat någon av dem. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Memcached-servern, när cachen eller sessionerna använder den. |
 
 Ingen av dessa kan ändras i administratörsytan.

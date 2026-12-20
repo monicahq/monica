@@ -120,6 +120,7 @@ Cap d’aquests es pot canviar des de l’espai d’administració.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | El servidor Redis, quan la memòria cau, les sessions o la cua fan servir Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Cap | El compte amb què Monica es connecta a Redis. |
 | `REDIS_URL` | Cap | Tota la connexió a Redis com una sola adreça. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Cap | Com la memòria cau de Redis desa els seus valors: `php`, `igbinary`, `msgpack` o `json`, i després `lzf`, `zstd` o `lz4`. L’extensió PHP Redis s’ha de compilar amb la que triïs. Executa `php artisan cache:clear` després de canviar-ne qualsevol dels dos. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | El servidor Memcached, quan la memòria cau o les sessions el fan servir. |
 
 Cap d’aquests es pot canviar des de l’espai d’administració.

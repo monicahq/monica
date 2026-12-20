@@ -120,6 +120,7 @@ Ní féidir aon cheann acu seo a athrú ón spás riaracháin.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | An freastalaí Redis, nuair a úsáideann an taisce, na seisiúin nó an scuaine Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Ceann ar bith | An cuntas lena nasctar Monica le Redis. |
 | `REDIS_URL` | Ceann ar bith | An nasc Redis iomlán mar sheoladh amháin. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Ceann ar bith | An chaoi a stórálann taisce Redis a luachanna: `php`, `igbinary`, `msgpack` nó `json`, agus ansin `lzf`, `zstd` nó `lz4`. Caithfear an breiseán PHP Redis a thógáil leis an gceann a roghnaíonn tú. Rith `php artisan cache:clear` tar éis ceachtar acu a athrú. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | An freastalaí Memcached, nuair a úsáideann an taisce nó na seisiúin é. |
 
 Ní féidir aon cheann acu seo a athrú ón spás riaracháin.

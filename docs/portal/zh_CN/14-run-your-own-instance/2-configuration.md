@@ -120,6 +120,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | 缓存、会话或队列使用 Redis 时的 Redis 服务器。 |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | 无 | Monica 连接 Redis 所用的账户。 |
 | `REDIS_URL` | 无 | 把整个 Redis 连接写成一个地址。 |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | 无 | Redis 缓存存储值的方式：`php`、`igbinary`、`msgpack` 或 `json`，再加上 `lzf`、`zstd` 或 `lz4`。PHP Redis 扩展必须用你所选的方式编译。更改其中任何一项后，请运行 `php artisan cache:clear`。 |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | 缓存或会话使用 Memcached 时的 Memcached 服务器。 |
 
 这些设置都不能在管理区中更改。

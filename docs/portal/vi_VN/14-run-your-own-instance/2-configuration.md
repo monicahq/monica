@@ -120,6 +120,7 @@ Không thiết lập nào trong số này đổi được từ khu quản trị.
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Máy chủ Redis, khi bộ nhớ đệm, các phiên hoặc hàng đợi dùng Redis. |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | Không có | Tài khoản Monica dùng để kết nối tới Redis. |
 | `REDIS_URL` | Không có | Toàn bộ kết nối Redis gói trong một địa chỉ. |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | Không có | Cách bộ nhớ đệm Redis lưu các giá trị của nó: `php`, `igbinary`, `msgpack` hoặc `json`, rồi `lzf`, `zstd` hoặc `lz4`. Phần mở rộng PHP Redis phải được biên dịch với tùy chọn bạn chọn. Hãy chạy `php artisan cache:clear` sau khi đổi một trong hai. |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Máy chủ Memcached, khi bộ nhớ đệm hoặc các phiên dùng nó. |
 
 Không thiết lập nào trong số này đổi được từ khu quản trị.

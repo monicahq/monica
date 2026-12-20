@@ -120,6 +120,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `REDIS_HOST`, `REDIS_PORT` | `127.0.0.1`, `6379` | Redis सर्वर, जब कैश, सत्र या क्यू Redis का इस्तेमाल करें। |
 | `REDIS_USERNAME`, `REDIS_PASSWORD` | कोई नहीं | वह खाता जिससे Monica Redis से जुड़ता है। |
 | `REDIS_URL` | कोई नहीं | पूरा Redis कनेक्शन एक पते के रूप में। |
+| `REDIS_SERIALIZER`, `REDIS_COMPRESSION` | कोई नहीं | Redis कैश अपने मान कैसे सहेजता है: `php`, `igbinary`, `msgpack` या `json`, फिर `lzf`, `zstd` या `lz4`। PHP Redis एक्सटेंशन उसी के साथ बना होना चाहिए जिसे आप चुनें। इनमें से किसी को बदलने के बाद `php artisan cache:clear` चलाएँ। |
 | `MEMCACHED_HOST`, `MEMCACHED_PORT` | `127.0.0.1`, `11211` | Memcached सर्वर, जब कैश या सत्र उसका इस्तेमाल करें। |
 
 इनमें से कोई भी प्रशासन क्षेत्र से नहीं बदली जा सकती।
