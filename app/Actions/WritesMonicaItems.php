@@ -716,11 +716,12 @@ trait WritesMonicaItems
                     user: $this->user,
                     record: $group,
                     name: $this->shortText($reminder['name'] ?? null) ?? __('Reminder'),
-                    startsOn: $this->nextOccurrence($startsOn, $cadence, $interval)->format('Y-m-d'),
+                    startsOn: $startsOn->format('Y-m-d'),
                     cadence: $cadence,
                     timeOfDay: $this->text($reminder['time_of_day'] ?? null) ?? Reminder::DEFAULT_TIME,
                     frequencyInterval: $interval,
                     timezone: $this->text($reminder['timezone'] ?? null),
+                    allowPastStart: $cadence->recurs(),
                 )->execute();
             } catch (ReminderIsNotValid) {
                 $this->valuesNotWritten++;

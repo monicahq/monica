@@ -195,6 +195,28 @@ class AccountTransferRoundTripTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_day_of_a_monthly_group_reminder_on_the_last_days_of_a_month(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-18 06:00:00');
+        $committee = Group::factory()->create(['vault_id' => $this->dunderMifflin->id, 'name' => 'Party planning committee']);
+        new CreateManualReminder(
+            user: $this->michael,
+            record: $committee,
+            name: 'Pay the party budget',
+            startsOn: '2025-01-31',
+            cadence: ReminderCadenceEnum::Monthly,
+            timeOfDay: '09:00',
+            allowPastStart: true,
+        )->execute();
+
+        $import = $this->importedByPam();
+
+        $copy = Group::query()->where('vault_id', $import->vault_id)->where('name', 'Party planning committee')->firstOrFail();
+        $reminder = $copy->reminders()->sole();
+        $this->assertSame(['2026-12-31', '2027-01-31', '2027-02-28'], $reminder->occurrences()->orderBy('local_date')->get()->map(fn ($occurrence): string => $occurrence->local_date->format('Y-m-d'))->all());
+    }
+
+    #[Test]
     public function it_brings_a_deceased_contact_with_the_date_and_the_reminders_the_death_suspended(): void
     {
         CarbonImmutable::setTestNow('2026-12-11 06:00:00');

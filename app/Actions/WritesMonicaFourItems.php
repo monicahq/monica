@@ -439,10 +439,11 @@ trait WritesMonicaFourItems
                 user: $this->user,
                 record: $contact,
                 name: $this->shortText($reminder['title'] ?? null) ?? __('Reminder'),
-                startsOn: $this->nextOccurrence($initial, $cadence, $interval)->format('Y-m-d'),
+                startsOn: $initial->format('Y-m-d'),
                 cadence: $cadence,
                 timeOfDay: Reminder::DEFAULT_TIME,
                 frequencyInterval: $interval,
+                allowPastStart: $cadence->recurs(),
             )->execute();
 
         $this->record = $rule;
