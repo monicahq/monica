@@ -14,7 +14,7 @@ use Tests\TestCase;
 
 class CopyButtonTest extends TestCase
 {
-    private const CALL = '<x-copy-button text="dunder-mifflin" :label="__(\'Copy to the clipboard\')" failure="No luck." />';
+    private const string CALL = '<x-copy-button text="dunder-mifflin" :label="__(\'Copy to the clipboard\')" failure="No luck." />';
 
     #[Test]
     public function it_carries_the_value_rather_than_reading_it_back_off_the_screen(): void
