@@ -107,6 +107,30 @@ class ContactShareLinkControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_holds_back_every_section_when_the_form_sends_an_empty_sections_value(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+
+        $response = $this->actingAs($user)
+            ->post(route('contacts.shareLinks.create', ['vault' => $contact->vault, 'contact' => $contact]), [
+                'label' => 'For nobody in particular',
+                'expiry' => 'never',
+                'sections' => '',
+            ]);
+
+        $link = ShareLink::query()->sole();
+
+        $response->assertRedirect(route('contacts.shareLinks.show', [
+            'vault' => $contact->vault,
+            'contact' => $contact,
+            'shareLink' => $link,
+        ]));
+        $this->assertSame([], $link->included_section_ids);
+    }
+
+    #[Test]
     public function it_refuses_a_span_it_does_not_offer(): void
     {
         $user = User::factory()->create();
