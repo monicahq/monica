@@ -18,6 +18,7 @@ use App\Models\NotificationPreference;
 use App\Models\ReminderOccurrence;
 use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Support\Traits\Localizable;
 
@@ -41,11 +42,13 @@ class NotifyReminderOccurrence
             return 0;
         }
 
-        if ($this->occurrence->isStillWarranted()) {
-            $this->write();
-        }
+        DB::transaction(function (): void {
+            if ($this->occurrence->isStillWarranted()) {
+                $this->write();
+            }
 
-        $this->markTheDeadlineDealtWith();
+            $this->markTheDeadlineDealtWith();
+        });
 
         return $this->written;
     }
