@@ -12,6 +12,9 @@ namespace App\Helpers;
 use App\Enums\NumberFormatEnum;
 use App\Models\Possession;
 use App\Models\User;
+use Money\Currencies\ISOCurrencies;
+use Money\Currency;
+use Money\Exception\UnknownCurrencyException;
 use NumberFormatter;
 
 /**
@@ -20,11 +23,17 @@ use NumberFormatter;
  */
 class PossessionValueFormatter
 {
+    /**
+     * Enough decimals to add amounts in any currency of ISO 4217 without losing a minor unit.
+     */
+    private const int SUM_SCALE = 4;
+
     public function __construct(private readonly User $user) {}
 
     /**
-     * An amount that may carry cents, such as a price paid: written whole when it is a round number,
-     * with its cents otherwise.
+     * An amount that may carry a fraction, such as a price paid: written whole when it is a round
+     * number, otherwise with every minor unit of its currency (two for the euro, none for the yen,
+     * three for the Kuwaiti dinar).
      */
     public function formatExact(?string $amount, ?string $currency): string
     {
@@ -32,9 +41,10 @@ class PossessionValueFormatter
             return '—';
         }
 
-        $digits = str_ends_with($amount, '.00') ? 0 : 2;
+        $currency = mb_strtoupper($currency);
+        $digits = $this->isWhole($amount) ? 0 : $this->minorUnitsOf($currency);
 
-        return $this->currencyFormatter($digits)->formatCurrency((float) $amount, mb_strtoupper($currency)) ?: '—';
+        return $this->currencyFormatter($digits)->formatCurrency((float) $amount, $currency) ?: '—';
     }
 
     /** @param  iterable<Possession>  $possessions */
@@ -48,7 +58,7 @@ class PossessionValueFormatter
             }
 
             $currency = $possession->declared_value_currency;
-            $sums[$currency] = bcadd($sums[$currency] ?? '0', $possession->declared_value, 2);
+            $sums[$currency] = bcadd($sums[$currency] ?? '0', $possession->declared_value, self::SUM_SCALE);
         }
 
         if ($sums === []) {
@@ -60,6 +70,23 @@ class PossessionValueFormatter
         return collect($sums)
             ->map(fn (string $sum, string $currency): string => $this->formatExact($sum, $currency))
             ->implode(__(', '));
+    }
+
+    private function isWhole(string $amount): bool
+    {
+        return bccomp($amount, bcadd($amount, '0', 0), self::SUM_SCALE) === 0;
+    }
+
+    /**
+     * The decimals of a currency in ISO 4217. A code ISO 4217 does not know keeps two.
+     */
+    private function minorUnitsOf(string $currency): int
+    {
+        try {
+            return new ISOCurrencies()->subunitFor(new Currency($currency));
+        } catch (UnknownCurrencyException) {
+            return 2;
+        }
     }
 
     private function currencyFormatter(int $digits): NumberFormatter

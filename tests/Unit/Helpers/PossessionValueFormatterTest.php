@@ -113,4 +113,45 @@ class PossessionValueFormatterTest extends TestCase
         $this->assertSame('$1,450', $formatter->formatExact('1450.00', 'usd'));
         $this->assertSame('—', $formatter->formatExact(null, 'usd'));
     }
+
+    #[Test]
+    public function it_writes_as_many_decimals_as_the_currency_has_minor_units(): void
+    {
+        app()->setLocale('en');
+        $formatter = new PossessionValueFormatter(user: new User(['number_format' => NumberFormatEnum::CommaAndDot]));
+
+        $this->assertSame('¥1,500', $formatter->formatExact('1500.50', 'jpy'));
+        $this->assertSame("KWD\u{00A0}2.500", $formatter->formatExact('2.50', 'kwd'));
+        $this->assertSame("KWD\u{00A0}2", $formatter->formatExact('2.00', 'kwd'));
+        $this->assertSame('£2.50', $formatter->formatExact('2.5', 'gbp'));
+    }
+
+    #[Test]
+    public function it_writes_a_round_amount_whole_however_it_is_stored(): void
+    {
+        app()->setLocale('en');
+        $formatter = new PossessionValueFormatter(user: new User(['number_format' => NumberFormatEnum::CommaAndDot]));
+
+        $this->assertSame('£50', $formatter->formatExact('50', 'gbp'));
+        $this->assertSame('£50', $formatter->formatExact('50.00', 'gbp'));
+        $this->assertSame('£50', $formatter->formatExact('50.0000', 'gbp'));
+        $this->assertSame('¥1,500', $formatter->formatExact('1500', 'jpy'));
+    }
+
+    #[Test]
+    public function it_writes_a_total_with_the_minor_units_of_its_currency(): void
+    {
+        app()->setLocale('en');
+        $user = new User(['number_format' => NumberFormatEnum::CommaAndDot]);
+
+        $total = new PossessionValueFormatter(user: $user)->total([
+            new Possession(['declared_value' => '2.50', 'declared_value_currency' => 'kwd']),
+            new Possession(['declared_value' => '2.50', 'declared_value_currency' => 'kwd']),
+            new Possession(['declared_value' => '2.50', 'declared_value_currency' => 'kwd']),
+            new Possession(['declared_value' => '1500', 'declared_value_currency' => 'jpy']),
+            new Possession(['declared_value' => '1500', 'declared_value_currency' => 'jpy']),
+        ]);
+
+        $this->assertSame("¥3,000, KWD\u{00A0}7.500", $total);
+    }
 }
