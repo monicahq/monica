@@ -8,6 +8,7 @@ declare(strict_types=1);
  */
 
 use App\Helpers\ContactResolutionPrivacy;
+use League\OAuth2\Server\Exception\OAuthServerException;
 use Symfony\Component\Console\Exception\NamespaceNotFoundException;
 
 /**
@@ -75,6 +76,7 @@ return [
     // @see: https://docs.sentry.io/platforms/php/guides/laravel/configuration/options/#ignore_exceptions
     'ignore_exceptions' => [
         NamespaceNotFoundException::class,
+        OAuthServerException::class,
     ],
 
     // @see: https://docs.sentry.io/platforms/php/guides/laravel/configuration/options/#ignore_transactions
