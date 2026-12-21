@@ -272,6 +272,43 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_a_note_body_as_written_through_an_import(): void
+    {
+        $import = $this->started();
+        $dwight = $this->itemOfDwight($import);
+        $body = "    \$award = 'Hottest';\n\nsecond line\n\n";
+        $dwight->update(['payload' => [...$dwight->payload, 'notes' => [['body' => $body], ['body' => "  \n\t "]]]]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertContains($body, $this->notesOf($this->contactCalled($import, 'Dwight')));
+        $this->assertSame(1, $dwight->refresh()->payload['written']['notes']);
+    }
+
+    #[Test]
+    public function it_still_trims_a_note_fall_back_for_an_address_while_keeping_a_note_body_as_written(): void
+    {
+        Field::query()->where('account_id', $this->michael->account_id)->where('key', 'address')->update(['key' => 'address_elsewhere']);
+
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')->get()->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['addresses'] ?? []));
+        $payload = $item->payload;
+        $payload['addresses'][0]['street'] = ' '.$payload['addresses'][0]['street'];
+        $payload['addresses'][0]['country'] = ($payload['addresses'][0]['country'] ?? '').' ';
+        $body = "  first line\n\nsecond line\n";
+        $payload['notes'] = [...($payload['notes'] ?? []), ['body' => $body]];
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $notes = $this->notesOf($this->me($import));
+        $addressNote = array_values(array_filter($notes, fn (string $note): bool => str_contains($note, 'Kellum Court')));
+        $this->assertCount(1, $addressNote);
+        $this->assertSame('126 Kellum Court, Scranton, PA, 18510, US', $addressNote[0]);
+        $this->assertContains($body, $notes);
+    }
+
+    #[Test]
     public function it_does_not_count_a_value_it_could_not_write_inside_a_contact(): void
     {
         Field::query()->where('account_id', $this->michael->account_id)->where('key', 'note')->update(['key' => 'note_elsewhere']);
