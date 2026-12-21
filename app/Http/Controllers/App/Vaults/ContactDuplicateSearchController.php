@@ -25,7 +25,7 @@ class ContactDuplicateSearchController extends Controller
                 ->with('status_description', __('An import is writing into this vault. Monica looks for duplicates on its own once the import has finished.'));
         }
 
-        DetectDuplicateContacts::dispatch($vault)->onQueue('low');
+        DetectDuplicateContacts::dispatch($vault);
 
         return redirect()
             ->route('vaults.duplicates.index', $vault)
