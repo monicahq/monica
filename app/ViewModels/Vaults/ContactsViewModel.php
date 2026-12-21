@@ -585,11 +585,6 @@ class ContactsViewModel
             ->when($this->templateFilter->isActive(), fn (Builder $query): Builder => $this->templateFilter->apply($query));
     }
 
-    private function searchTerm(): string
-    {
-        return mb_trim($this->query);
-    }
-
     private function splitsFavourites(): bool
     {
         return $this->grouping === ContactGroupingEnum::Everyone && $this->runCount(true) > 0;
@@ -684,7 +679,7 @@ class ContactsViewModel
 
     private function isNarrowed(): bool
     {
-        return $this->searchTerm() !== '' || $this->grouping !== ContactGroupingEnum::Everyone || $this->categoryIds !== [] || $this->templateFilter->isActive() || $this->lifeState !== null || $this->groupIds !== [];
+        return mb_trim($this->query) !== '' || $this->grouping !== ContactGroupingEnum::Everyone || $this->categoryIds !== [] || $this->templateFilter->isActive() || $this->lifeState !== null || $this->groupIds !== [];
     }
 
     /** @param  array{grouping?: ContactGroupingEnum, lifeState?: string|null, categoryIds?: list<int>, groupIds?: list<int>}  $changes */

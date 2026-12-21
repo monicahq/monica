@@ -463,7 +463,11 @@ class MergeContacts
 
     private function takeTheRhythm(): void
     {
-        if ($this->kept->is_me || $this->kept->rhythm()->exists()) {
+        if ($this->kept->is_me) {
+            return;
+        }
+
+        if ($this->kept->rhythm()->exists()) {
             return;
         }
 
@@ -481,7 +485,11 @@ class MergeContacts
 
     private function takeTheFavourite(): void
     {
-        if ($this->kept->is_favourite || ! $this->absorbed->is_favourite) {
+        if ($this->kept->is_favourite) {
+            return;
+        }
+
+        if (! $this->absorbed->is_favourite) {
             return;
         }
 

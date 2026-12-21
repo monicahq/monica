@@ -105,7 +105,7 @@ class AttemptLogin
         $this->user = Auth::guard('web')->user();
     }
 
-    private function fail(?User $candidate): void
+    private function fail(?User $candidate): never
     {
         Measurement::count(MeasurementEnum::SignIn, ['method' => 'password', 'outcome' => 'refused']);
 

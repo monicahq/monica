@@ -17,6 +17,10 @@ use App\Models\User;
 use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\PersonalAccessToken;
 
+/**
+ * Find the contacts of a vault holding an email address or a phone number, leaving sensitive
+ * fields out unless the key may read them.
+ */
 class ResolveContact
 {
     public function __construct(

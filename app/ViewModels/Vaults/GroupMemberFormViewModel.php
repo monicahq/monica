@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
-use App\Enums\DatePrecisionEnum;
 use App\Models\Group;
 use App\Models\GroupMember;
 use App\Models\User;
@@ -81,9 +80,9 @@ class GroupMemberFormViewModel
         return [
             'role' => old('role', $this->membership->role ?? ''),
             'joinedOn' => old('joined_on', $this->membership?->joined_on?->format('Y-m-d') ?? ''),
-            'joinedPrecision' => old('joined_precision', $this->knownPrecision($this->membership?->joined_precision)),
+            'joinedPrecision' => old('joined_precision', GroupFormViewModel::knownPrecision($this->membership?->joined_precision)),
             'leftOn' => old('left_on', $this->membership?->left_on?->format('Y-m-d') ?? ''),
-            'leftPrecision' => old('left_precision', $this->knownPrecision($this->membership?->left_precision)),
+            'leftPrecision' => old('left_precision', GroupFormViewModel::knownPrecision($this->membership?->left_precision)),
         ];
     }
 
@@ -91,10 +90,5 @@ class GroupMemberFormViewModel
     public function precisions(): array
     {
         return GroupFormViewModel::precisionChoices();
-    }
-
-    private function knownPrecision(?DatePrecisionEnum $precision): string
-    {
-        return $precision === null || $precision === DatePrecisionEnum::Unknown ? DatePrecisionEnum::Day->value : $precision->value;
     }
 }

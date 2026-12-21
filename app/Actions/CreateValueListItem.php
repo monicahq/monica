@@ -118,8 +118,6 @@ class CreateValueListItem
 
         if ($this->currencyCode === null) {
             $this->refuseAValueWithoutACurrency();
-
-            return;
         }
 
         if (! in_array($this->currencyCode, CurrencyCodes::known(), true)) {
@@ -139,7 +137,7 @@ class CreateValueListItem
         }
     }
 
-    private function refuseAValueWithoutACurrency(): void
+    private function refuseAValueWithoutACurrency(): never
     {
         throw ValidationException::withMessages([
             'currency_code' => __('Pick a currency from the list.'),

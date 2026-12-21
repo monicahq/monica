@@ -65,7 +65,7 @@ class UpdateUserPhoto
     {
         $this->previousPath = $this->user->photo_path;
 
-        $directory = 'photos/'.$this->user->id;
+        $directory = "photos/{$this->user->id}";
         $stem = Str::uuid()->toString();
 
         foreach (User::photoPixelSizes() as $pixels) {
@@ -74,12 +74,12 @@ class UpdateUserPhoto
                 width: $pixels,
                 height: $pixels,
                 path: $directory,
-                name: $stem.'_'.$pixels.'.webp',
-                disk: $this->diskName(),
+                name: "{$stem}_{$pixels}.webp",
+                disk: (string) config('filesystems.default'),
             )->execute();
         }
 
-        $this->path = $directory.'/'.$stem;
+        $this->path = "{$directory}/{$stem}";
     }
 
     private function save(): void
@@ -98,11 +98,6 @@ class UpdateUserPhoto
         foreach (User::photoPixelSizes() as $pixels) {
             Storage::disk()->delete("{$this->previousPath}_{$pixels}.webp");
         }
-    }
-
-    private function diskName(): string
-    {
-        return (string) config('filesystems.default');
     }
 
     private function log(): void

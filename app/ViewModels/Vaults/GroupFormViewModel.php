@@ -91,9 +91,9 @@ class GroupFormViewModel
             'name' => old('name', $this->group->name ?? ''),
             'description' => old('description', $this->group->description ?? ''),
             'startedOn' => old('started_on', $this->group?->started_on?->format('Y-m-d') ?? ''),
-            'startedPrecision' => old('started_precision', $this->knownPrecision($this->group?->started_precision)),
+            'startedPrecision' => old('started_precision', self::knownPrecision($this->group?->started_precision)),
             'endedOn' => old('ended_on', $this->group?->ended_on?->format('Y-m-d') ?? ''),
-            'endedPrecision' => old('ended_precision', $this->knownPrecision($this->group?->ended_precision)),
+            'endedPrecision' => old('ended_precision', self::knownPrecision($this->group?->ended_precision)),
         ];
     }
 
@@ -119,7 +119,7 @@ class GroupFormViewModel
         ];
     }
 
-    private function knownPrecision(?DatePrecisionEnum $precision): string
+    public static function knownPrecision(?DatePrecisionEnum $precision): string
     {
         return $precision === null || $precision === DatePrecisionEnum::Unknown ? DatePrecisionEnum::Day->value : $precision->value;
     }
