@@ -81,7 +81,7 @@ class CheckSearchEngineTest extends TestCase
     }
 
     #[Test]
-    public function it_reads_meilisearch(): void
+    public function it_reads_the_health_version_and_index_sizes_of_meilisearch(): void
     {
         $this->useEngine('meilisearch');
         Contact::factory()->count(2)->create();

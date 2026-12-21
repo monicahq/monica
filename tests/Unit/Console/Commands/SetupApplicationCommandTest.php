@@ -298,9 +298,7 @@ class SetupApplicationCommandTest extends TestCase
             ->assertFailed();
     }
 
-    /**
-     * @return array<string, mixed>
-     */
+    /** @return array<string, mixed> */
     private function unreachableConnection(): array
     {
         return [

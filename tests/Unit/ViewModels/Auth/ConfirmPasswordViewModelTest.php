@@ -54,7 +54,7 @@ class ConfirmPasswordViewModelTest extends TestCase
     }
 
     #[Test]
-    public function it_offers_both(): void
+    public function it_offers_both_the_password_and_a_passkey_when_the_account_holds_both(): void
     {
         $user = User::factory()->create(['password' => Hash::make('dundermifflin')]);
         Passkey::factory()->create(['user_id' => $user->id]);
