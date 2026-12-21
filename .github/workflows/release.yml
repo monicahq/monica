@@ -117,6 +117,25 @@ jobs:
           subject-path: monica-v${{ needs.semantic.outputs.new_release_version }}.tar.bz2
           sbom-path: monica-v${{ needs.semantic.outputs.new_release_version }}.js.cdx.json
 
+      - name: Upload release archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: monica-v${{ needs.semantic.outputs.new_release_version }}.tar.bz2
+          path: monica-v${{ needs.semantic.outputs.new_release_version }}.tar.bz2
+
+      - name: Upload PHP SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: monica-v${{ needs.semantic.outputs.new_release_version }}.php.cdx.json
+          path: monica-v${{ needs.semantic.outputs.new_release_version }}.php.cdx.json
+
+      - name: Upload JavaScript SBOM
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: monica-v${{ needs.semantic.outputs.new_release_version }}.js.cdx.json
+          path: monica-v${{ needs.semantic.outputs.new_release_version }}.js.cdx.json
+
+
   publish:
     needs: [semantic, package, attest]
     runs-on: ubuntu-latest
@@ -213,11 +232,11 @@ jobs:
           client-id: ${{ vars.APP_CLIENT_ID }}
           private-key: ${{ secrets.APP_PRIVATE_KEY }}
           permission-actions: write
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.repository }},docker
 
       - name: Dispatch docker release
         run: |
-          gh workflow run "Release update" \
-            --repo monicahq/docker \
-            --ref main
+          gh workflow run "Release update" --repo monicahq/docker --ref main
         env:
           GH_TOKEN: ${{ steps.generate_token.outputs.token }}
