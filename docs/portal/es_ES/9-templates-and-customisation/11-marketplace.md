@@ -4,7 +4,7 @@ title: El mercado de plantillas
 description: Explore el catálogo público de plantillas y secciones que ha construido la gente, y vea qué todavía no puede hacer con él.
 slug: el-mercado-de-plantillas
 section: plantillas-y-personalizacion
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # El mercado de plantillas
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 El mercado es un catálogo público de plantillas y secciones que la gente construyó para sí misma: un perfil para un perro, una plantilla para los clientes de un terapeuta, una sección para los contactos de un grupo de música. La idea es simple: alguien suele haber construido ya lo que necesita.
 
 ## Qué puede hacer hoy
+
+:::note
+El mercado todavía se está construyendo, así que se activa cuenta por cuenta. Mientras no esté activado para la suya, **Mercado** no aparece en la parte superior de las pantallas, y un visitante sin cuenta solo lo ve cuando está activado para todas las cuentas.
+:::
 
 Puede explorar el catálogo. Elija **Mercado** en la parte superior de cualquier pantalla, o ábralo sin cuenta. Busque por nombre y reduzca la lista por tipo (**Plantillas** o **Secciones**), por categoría y por idioma, ordenada por **Actualizadas recientemente**, **Publicadas recientemente**, **Más instalados** o **Nombre**.
 

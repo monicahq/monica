@@ -4,7 +4,7 @@ title: Hvernig Monica er skipulögð
 description: Skildu hvernig aðgangar, hvelfingar, tengiliðir, prófílar og sniðmát passa saman og hvað tilheyrir hverju í Monicu.
 slug: hvernig-monica-er-skipulogd
 section: byrjadu-her
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Hvernig Monica er skipulögð
@@ -51,7 +51,7 @@ Munurinn skiptir máli fyrir tengsl. Ross getur verið **vinur** Rachel, því b
 
 ## Sniðmát móta hverja síðu
 
-Sniðmát ákveður hvað síða geymir: hvaða flipa hún hefur, hvaða hluta hver flipi sýnir og hvaða reiti hver hluti býður. Monica byrjar þig með tveimur, **Einfaldur tengiliður** fyrir fólk og **Einfalt dýr** fyrir gæludýr.
+Sniðmát ákveður hvað síða geymir: hvaða flipa hún hefur, hvaða hluta hver flipi sýnir og hvaða reiti hver hluti býður. Hver ný hvelfing notar **Einfaldur tengiliður** fyrir fólk og **Einfalt dýr** fyrir gæludýr. Monica gefur þér líka **Grunnatriði**, **Vinir og fjölskylda**, **Tengslanet í starfi** og **Heildarmynd** fyrir fólk, og **Dýr** fyrir gæludýr, til að velja í staðinn.
 
 Þegar þú opnaðir síðu Rachel í @doc(start.first-contact) komu flipar hennar **Almennt** og **Leiðir til að ná sambandi** úr **Einfaldur tengiliður**. Flipinn **Yfirlit** og flipinn **Tengsl** eru alltaf til staðar, hvert sem sniðmátið er.
 
@@ -65,7 +65,7 @@ Allt annað mótar þú með sniðmátum. Afmælisdagur eða kyn er ekki innbygg
 
 ## Tengiliðurinn sem stendur fyrir þig
 
-Monica hefur hugmynd um tengilið sem stendur fyrir þig, kallaðan Ég-tengiliðinn. Enginn skjár býr hann til enn, svo þú sérð hann ekki í hvelfingunni þinni í dag.
+Hver hvelfing geymir tengilið sem stendur fyrir þig, kallaðan Ég-tengiliðinn. Monica býr hann til með hvelfingunni, undir þínu nafni, og síða hans er merkt **Þú**. Hann telst ekki með í fríu leiðinni á monicahq.com.
 
 ## Næstu skref
 

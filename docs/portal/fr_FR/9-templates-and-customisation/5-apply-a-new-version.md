@@ -4,7 +4,7 @@ title: Faire passer un contact à une nouvelle version du modèle
 description: Faites passer un contact à une version plus récente du modèle quand vous voulez que sa page affiche les nouvelles sections et les nouveaux champs.
 slug: faire-passer-un-contact-a-une-nouvelle-version-du-modele
 section: modeles-et-personnalisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Faire passer un contact à une nouvelle version du modèle
@@ -31,7 +31,7 @@ Monica dit **Rachel Green est désormais sur la version 2**, et que rien de ce q
 
 Pour laisser un contact sur sa version, ne faites rien. Le bandeau reste tant que vous n’appliquez pas la nouvelle version.
 
-Chaque contact passe individuellement. Il n’existe pas de moyen de faire passer d’un coup tous les contacts d’un modèle depuis le web.
+Chaque contact passe individuellement depuis sa page. Pour faire passer d’un coup tous les contacts encore sur une version plus ancienne, utilisez **Passer à la v2…** dans les statistiques de la liste, comme l’explique @doc(templates.change-many).
 
 ## Ce qui arrive à ce que vous avez écrit
 
@@ -55,7 +55,7 @@ Choisissez **Revenir** pour revenir en arrière, ou **Rester sur la version 2** 
 :::
 ::::
 
-Vous ne pouvez revenir qu’à une version publiée du même modèle. Le changement est consigné dans l’historique des versions, comme tout autre.
+Vous ne pouvez revenir qu’à une version publiée, de ce modèle ou d’un autre modèle que le contact a utilisé auparavant et qui est toujours activé. Le changement est consigné dans l’historique des versions, comme tout autre.
 
 Sous l’historique, une ligne indique combien de valeurs écrites sous d’autres versions sont masquées, avec un lien vers **Réponses inutilisées**.
 

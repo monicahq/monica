@@ -4,7 +4,7 @@ title: Guardar o registo de um animal de estimação ou de outra coisa
 description: Registe um animal de estimação ou qualquer outra coisa que não seja uma pessoa como perfil, e veja em que difere de um contacto.
 slug: guardar-o-registo-de-um-animal-de-estimacao
 section: pessoas
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Guardar o registo de um animal de estimação ou de outra coisa
@@ -13,7 +13,7 @@ Nem tudo o que quer recordar é uma pessoa. O Ross tinha um macaco chamado Marce
 
 ## Perfis e contactos
 
-Um perfil é o registo de algo que não é uma pessoa. Cada perfil pertence a um tipo de perfil, e o Monica prepara um tipo para si: **Animais**. Pode criar outros tipos nas definições da sua conta, em **Tipos de perfil**.
+Um perfil é o registo de algo que não é uma pessoa. Cada perfil pertence a um tipo de perfil, e o Monica prepara um tipo para si: **Animais**. Pode criar outros tipos nas definições da sua conta, em **Contactos e mais**.
 
 Um perfil difere de um contacto em dois aspetos:
 
@@ -24,7 +24,7 @@ Um perfil difere de um contacto em dois aspetos:
 
 ## Adicionar um animal de estimação
 
-Cada tipo de perfil tem a sua própria entrada na barra lateral do cofre, em **As suas relações**, a seguir a **Pessoas**. Um tipo aparece em todos os cofres depois de ativado e de um dos seus modelos estar publicado.
+Cada tipo de perfil tem a sua própria entrada no grupo **Pessoas** da barra lateral do cofre, a seguir a **Pessoas**. Um tipo aparece em todos os cofres depois de ativado e de um dos seus modelos estar publicado.
 
 ::::steps
 :::step title="Abrir a lista de animais"
@@ -85,18 +85,18 @@ Escolha **Guardar**. O Monica diz **Marcel está guardado** e mostra de novo a p
 
 Corrigir um perfil nunca o passa para uma versão mais recente do modelo. Se o modelo **Animal básico** ganhou um campo desde que o Marcel foi anotado, o formulário dele continua a pedir o que a sua própria versão pede.
 
-Ainda não pode eliminar um perfil a partir da web.
+Para eliminar um perfil, abra o formulário **Editar** dele e escolha **Excluir Marcel** no fim, e depois confirme. Vai para a Reciclagem do cofre, de onde o pode restaurar nas definições do cofre durante 30 dias.
 
 ## Quando falta um tipo de perfil na barra lateral
 
-O tipo está desativado nas definições da sua conta, ou nenhum dos seus modelos está publicado. Volte a ativá-lo em **Tipos de perfil** e verifique se o respetivo modelo, **Animal básico** para os animais, está publicado e ativado. Os perfis já anotados são mantidos em qualquer dos casos, e a pesquisa continua a encontrá-los.
+O tipo está desativado nas definições da sua conta, ou nenhum dos seus modelos está publicado. Volte a ativá-lo em **Contactos e mais** e verifique se o respetivo modelo, **Animal básico** para os animais, está publicado e ativado. Os perfis já anotados são mantidos em qualquer dos casos, e a pesquisa continua a encontrá-los.
 
 ## Quando Adicionar está indisponível
 
 A lista de um tipo de perfil diz porquê, quando não pode adicionar nada:
 
-- **Este tipo está desativado.** O tipo de perfil está desligado nas definições da sua conta. Volte a ativá-lo em **Tipos de perfil**.
-- **Não é possível adicionar nada até ser publicado um modelo.** Nenhum modelo deste tipo de perfil está publicado e ativado. Nas definições da sua conta, verifique se o modelo, **Animal básico** para os animais, está publicado e ativado.
+- **Este tipo está desativado.** O tipo de perfil está desligado nas definições da sua conta. Volte a ativá-lo em **Contactos e mais**.
+- **Não é possível adicionar nada até ser publicado um modelo para Animais.** Nenhum modelo deste tipo de perfil está publicado e ativado. Nas definições da sua conta, verifique se o modelo, **Animal básico** para os animais, está publicado e ativado.
 
 ## Passos seguintes
 

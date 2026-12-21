@@ -4,7 +4,7 @@ title: Slet din konto
 description: Se, hvad sletning af din konto fjerner for altid, hvad du bør gemme først, og trinene til at slette den.
 slug: slet-din-konto
 section: din-konto-og-sikkerhed
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Slet din konto
@@ -15,7 +15,7 @@ Når du sletter din konto, slettes alt i den: hver boks, hver person i dem, hver
 
 ## Før du sletter den
 
-- **Gem det, du vil beholde.** Monica kan endnu ikke eksportere en hel konto. Du kan gemme kontakter én ad gangen, som @doc(export.vcard) viser, eller først holde dem i takt med din telefon med [CardDAV](/docs/carddav).
+- **Gem det, du vil beholde.** Vælg **Eksport** i dine indstillinger og derefter **Klargør eksporten** for at downloade én fil med alle de bokse, du vælger. Du kan også gemme kontakter én ad gangen, som @doc(export.vcard) viser, eller først holde dem i takt med din telefon med [CardDAV](/docs/carddav).
 - **Et abonnement stopper.** På monicahq.com stopper et løbende abonnement i det øjeblik, kontoen er væk. Skærmen siger, hvad der sker med de dage, der allerede er betalt for.
 
 ## Slet den

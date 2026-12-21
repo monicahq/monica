@@ -4,7 +4,7 @@ title: Importera en vCard-fil
 description: Hämta in kontakterna i en .vcf-fil till ett valv, se vad filen innehåller först och välj vad som händer med personer som valvet redan har.
 slug: importera-en-vcard-fil
 section: delning-export-och-synkronisering
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importera en vCard-fil
@@ -18,7 +18,7 @@ Du kan starta importen på två ställen:
 
 ## Innan du börjar
 
-- **Ett sätt att bekräfta att det är du.** Importskärmarna ber om ditt lösenord, eller en länk som skickas till din e-postadress, innan de öppnas.
+- **Ett sätt att bekräfta att det är du.** När du väljer **Läs den här filen** ber Monica dig bekräfta att det är du, med ditt lösenord, en passnyckel eller en länk som skickas till din e-postadress.
 - **Ett valv för kontakterna, eller plats för ett nytt.** Gratisplanen begränsar hur många kontakter och valv ett konto rymmer, som @doc(reference.limits) listar. Om filen skulle passera en gräns vägrar Monica att starta och säger vilken.
 
 ## Importera filen till ett valv
@@ -82,7 +82,7 @@ Varje kort i filen importeras eller listas, så inget försvinner i det tysta.
 
 ## Ångra en import
 
-Medan importen skriver väljer du **Stoppa importen** för att ta bort allt den skrev. Ditt konto lämnas som det var innan den startade.
+Medan importen skriver väljer du **Stoppa importen** och sedan **Stoppa och ångra den** för att ta bort allt den skrev. Ditt konto lämnas som det var innan den startade.
 
 ## Nästa steg
 

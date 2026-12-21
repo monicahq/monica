@@ -4,7 +4,7 @@ title: Abair cén riocht ina bhfuil do chuid rudaí
 description: Socraigh na riochtaí inar féidir le sealúchas a bheith, ón gceann is fearr go dtí an ceann is measa, gach ceann lena dhath.
 slug: abair-cen-riocht-ina-bhfuil-do-chuid-rudai
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Abair cén riocht ina bhfuil do chuid rudaí
@@ -15,7 +15,7 @@ Oscail do shocruithe, agus faoi **Sealúchais** roghnaigh **Riochtaí sealúchai
 
 Tosaíonn do chuntas le sé cinn, ón gceann is fearr go dtí an ceann is measa: **Nua**, **Mar nua**, **Úsáidte**, **Caite**, **Damáistithe** agus **Briste**. Scríobhtar iad sa teanga a d’úsáid tú nuair a chruthaigh tú do chuntas, agus is féidir leat aon cheann acu a athrú, a bhogadh nó a scriosadh.
 
-Tagann riocht a thabhairt do shealúchas i scaoileadh níos déanaí. Faoi láthair, ullmhaíonn tú an liosta.
+Níl riocht ag sealúchas as féin go fóill. Tairgtear an liosta nuair a thaifeadann tú an riocht roimh agus tar éis @doc(customise.possession-maintenance, "jab cothabhála"), agus an riocht inar fhág an rud ar @doc(customise.possession-loans, "iasacht") agus inar fhill sé.
 
 ## Cuir riocht leis
 

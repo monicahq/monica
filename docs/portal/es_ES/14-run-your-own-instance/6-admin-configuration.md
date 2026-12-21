@@ -4,7 +4,7 @@ title: Cambiar los ajustes de la instancia desde el espacio de administración
 description: Cambie un ajuste de su instancia desde el espacio de administración, devuélvalo al valor del despliegue, lea los avisos y registre el bot de Telegram.
 slug: cambiar-los-ajustes-de-la-instancia
 section: ejecutar-su-propia-instancia
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Cambiar los ajustes de la instancia desde el espacio de administración
@@ -78,6 +78,7 @@ Algunos cambios quitan algo. Para ellos, el primer clic en **Guardar** muestra u
 | --- | --- |
 | Desactivar los enlaces de acceso | Los enlaces ya enviados por correo dejan de funcionar, y quien tenga uno necesita otra forma de entrar. |
 | Abrir el registro | Cualquiera que llegue a la instancia puede crear una cuenta hasta que lo cierre de nuevo. |
+| Desactivar los testimonios | Nadie podrá ya compartir ni editar un testimonio. |
 | Conservar las notificaciones menos meses | Las notificaciones más antiguas se eliminan en la siguiente limpieza, definitivamente. |
 | Conservar los archivos sin vincular menos días | Los archivos desvinculados hace más tiempo pueden eliminarse, y restaurar un registro ya no los recupera. |
 | Sustituir el token o el secreto del bot de Telegram | Telegram deja de llegar a la instancia hasta que vuelva a registrar el bot. |

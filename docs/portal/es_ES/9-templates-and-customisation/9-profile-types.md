@@ -4,7 +4,7 @@ title: Crear un tipo de perfil
 description: Cree un tipo de perfil para cosas que no son personas, como plantas o empresas, junto a los Animales integrados.
 slug: crear-un-tipo-de-perfil
 section: plantillas-y-personalizacion
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Crear un tipo de perfil
@@ -47,7 +47,7 @@ Una vez guardado, un perfil aparece en su lista y se abre en una página propia,
 
 - **Ordenar.** Arrastre una fila para cambiar el orden en que los tipos aparecen en la barra lateral de la bóveda.
 - **Desactivar.** En el tipo, desactive **Se pueden crear nuevos registros de este tipo**. Nadie podrá añadir nuevos, y los perfiles existentes se quedan.
-- **Eliminar.** Elija **Eliminar** y después **Eliminar el tipo**. Esto solo funciona mientras no exista ningún perfil de ese tipo. Si no, Monica dice **El tipo aún tiene registros y se queda**, y sugiere desactivarlo.
+- **Eliminar.** Elija **Eliminar este tipo** y después **Eliminar el tipo**. Esto solo funciona mientras no exista ningún perfil de ese tipo. Si no, Monica dice **El tipo aún tiene registros y se queda**, y sugiere desactivarlo.
 
 ## Pasos siguientes
 

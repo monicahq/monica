@@ -4,7 +4,7 @@ title: Grenzen und Standardwerte
 description: Schlagen Sie jede Zahl nach, mit der Monica arbeitet, etwa Passwortlänge, Gültigkeit von Links und Speicher, und wer jede ändern kann.
 slug: grenzen-und-standardwerte
 section: referenz
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Grenzen und Standardwerte
@@ -15,8 +15,8 @@ Jede Zahl, mit der Monica arbeitet. **Wer es ändern kann** sagt, ob sie überal
 
 | Was | Standard | Wer es ändern kann |
 | --- | --- | --- |
-| Passwortlänge | Mindestens 8 Zeichen | Fest |
-| Mich merken | 30 Tage | Administrator |
+| Passwort | Mindestens 12 Zeichen, mit Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen, und keines, das aus einem Datenleck bekannt ist. Mindestens 8 Zeichen bei einer Instanz, die nicht im Produktivbetrieb läuft | Fest |
+| Mich merken | 400 Tage | Administrator |
 | Anmeldelink | Funktioniert einmal, 5 Minuten lang | Administrator, der Links auch abschalten kann |
 | Link, um ein neues Passwort zu wählen | Gilt 60 Minuten, ein neuer Link pro Minute | Fest |
 | Link, um Ihre E-Mail-Adresse zu bestätigen | Gilt 60 Minuten | Fest |
@@ -42,7 +42,7 @@ Eine Instanz, die jemand auf dem eigenen Server betreibt, hat keine dieser Grenz
 | --- | --- | --- |
 | Eine Datei | Bis zu 10 MB | Administrator |
 | Ein Foto einer Person oder von Ihnen selbst | JPEG, PNG oder WebP, bis zu 5 MB | Fest |
-| Ein Foto, das einem Bildfeld hinzugefügt wird | So gespeichert, wie es hochgeladen wurde. Ein Administrator kann es auf eine festgelegte Größe verkleinern und als WebP speichern lassen | Administrator |
+| Ein Foto, das einem Bildfeld hinzugefügt wird | So gespeichert, wie es hochgeladen wurde. Es kann auf eine festgelegte Größe verkleinert und als WebP gespeichert werden | Konfiguration der Instanz |
 | Eine Datei, die von ihrem Datensatz gelöst wurde | 30 Tage aufbewahrt, bevor sie entfernt wird | Administrator |
 
 ## Erinnerungen und Benachrichtigungen
@@ -62,17 +62,17 @@ Eine Instanz, die jemand auf dem eigenen Server betreibt, hat keine dieser Grenz
 | Was | Standard | Wer es ändern kann |
 | --- | --- | --- |
 | Wann ein Freigabelink nicht mehr funktioniert | In 7 Tagen, in 30 Tagen, in 3 Monaten oder nie | Fest |
-| Aufrufe eines Freigabelinks | Dauerhaft aufbewahrt | Administrator |
+| Aufrufe eines Freigabelinks | Dauerhaft aufbewahrt | Konfiguration der Instanz |
 
 ## Skripte, Telefone und Assistenten
 
 | Was | Standard | Wer es ändern kann |
 | --- | --- | --- |
 | Anfragen der API und der Telefonsynchronisierung | 60 pro Minute und Person, gemeinsam | Fest |
-| Anfragen von KI-Assistenten | 60 pro Minute und Person auf monicahq.com, keine bei einer Instanz, die jemand anderes betreibt | Fest |
+| Anfragen von KI-Assistenten | 60 pro Minute für jeden API-Schlüssel oder verbundenen Assistenten auf monicahq.com, keine bei einer Instanz, die jemand anderes betreibt | Konfiguration der Instanz |
 | Einträge pro Seite in der API | 25, höchstens 100 | Administrator |
 | API-Schlüssel | Laufen nie ab | Fest |
 
 ## Sprachen
 
-Monica ist in 31 Sprachen verfügbar. Lesen Sie @doc(account.preferences).
+Monica ist in 33 Sprachen verfügbar. Lesen Sie @doc(account.preferences).

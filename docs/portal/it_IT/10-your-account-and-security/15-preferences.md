@@ -4,7 +4,7 @@ title: Scegli lingua, formati e fuso orario
 description: Imposta la lingua, i formati di ora e data, i separatori dei numeri, il fuso orario e la lista delle casseforti che Monica usa per te su ogni dispositivo.
 slug: preferenze
 section: il-tuo-account-e-la-sicurezza
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Scegli lingua, formati e fuso orario
@@ -15,7 +15,7 @@ Apri le impostazioni e scegli **Preferenze**. Ogni opzione si salva appena la sc
 
 ## Lingua e formati
 
-- **Lingua** è la lingua in cui Monica ti viene mostrata. Monica parla 31 lingue. I nomi dei tuoi contatti sono ordinati anche nel modo in cui li ordina quella lingua.
+- **Lingua** è la lingua in cui Monica ti viene mostrata. Monica parla 33 lingue. I nomi dei tuoi contatti sono ordinati anche nel modo in cui li ordina quella lingua.
 - **Formato dell’ora** è **24 ore**, come in 14:00, oppure **12 ore**, come in 2:00 PM.
 - **Formato della data** decide l’ordine di giorno, mese e anno. L’elenco mostra ogni scelta come una data di esempio, per esempio 21/09/2026. La prima segue l’ordine abituale della tua lingua.
 - **Formato dei numeri** decide i separatori in un numero. L’elenco mostra ogni scelta come un esempio, per esempio 1,234.56. La prima segue la tua lingua.

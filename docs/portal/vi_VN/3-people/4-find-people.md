@@ -4,7 +4,7 @@ title: Tìm người trong một kho
 description: Tìm người trong một kho theo tên hoặc tên gọi thân mật, lọc danh sách, sắp xếp nó, chọn các cột hiện ra và thao tác trên nhiều người cùng lúc.
 slug: tim-nguoi
 section: moi-nguoi
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Tìm người trong một kho
@@ -38,7 +38,7 @@ Tìm kiếm hoạt động bên trong các bộ lọc bạn đã chọn. Để t
 
 ## Sắp xếp danh sách
 
-Chọn một tiêu đề cột để sắp xếp theo nó: **Tên**, **Tên gọi thân mật**, **Nói chuyện lần cuối** hoặc **Đã thêm**, khi các cột đó đang hiện. Chọn lại cùng tiêu đề để đảo thứ tự. Tiêu đề bạn đã sắp xếp theo được đánh dấu bằng một mũi tên.
+Chọn một tiêu đề cột để sắp xếp theo nó: **Tên**, **Tên gọi thân mật**, **Nói chuyện lần cuối** hoặc **Ngày thêm**, khi các cột đó đang hiện. Chọn lại cùng tiêu đề để đảo thứ tự. Tiêu đề bạn đã sắp xếp theo được đánh dấu bằng một mũi tên.
 
 Việc sắp xếp theo **Tên** dựa vào ngôn ngữ bạn đọc Monica. Phần lớn các ngôn ngữ xếp người theo họ. Tiếng Iceland, tiếng Sinhala, tiếng Tamil và tiếng Việt xếp theo tên riêng. Tiếng Hà Lan, Đức, Pháp, Tây Ban Nha và Bồ Đào Nha xếp một họ như van Gogh hay de la Cruz theo từ đầu tiên không phải là từ nhỏ như van, de hay la. Tiếng Nhật xếp ai đó theo cách phát âm tên của họ, khi nó được viết bằng hiragana hoặc katakana. @doc(account.preferences) giải thích cách đổi ngôn ngữ.
 

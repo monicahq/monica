@@ -4,7 +4,7 @@ title: Finn personer i et hvelv
 description: Søk i personene i et hvelv etter navn eller kallenavn, filtrer listen, sorter den, velg hvilke kolonner den viser og gjør noe med flere personer samtidig.
 slug: finn-personer
 section: personer
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Finn personer i et hvelv
@@ -38,7 +38,7 @@ Søket virker innenfor filtrene du har valgt. For å finne en ufullstendig konta
 
 ## Sorter listen
 
-Velg en kolonneoverskrift for å sortere etter den: **Navn**, **Kallenavn**, **Snakket sammen sist** eller **Lagt til**, når disse kolonnene vises. Velg den samme overskriften igjen for å snu rekkefølgen. Overskriften du sorterte etter, er merket med en pil.
+Velg en kolonneoverskrift for å sortere etter den: **Navn**, **Kallenavn**, **Snakket sammen sist** eller **Dato lagt til**, når disse kolonnene vises. Velg den samme overskriften igjen for å snu rekkefølgen. Overskriften du sorterte etter, er merket med en pil.
 
 Sortering etter **Navn** følger språket du leser Monica på. De fleste språk sorterer personer etter etternavn. Islandsk, singalesisk, tamil og vietnamesisk sorterer dem etter fornavn. Nederlandsk, tysk, fransk, spansk og portugisisk sorterer et etternavn som van Gogh eller de la Cruz under det første ordet som ikke er et lite ord som van, de eller la. Japansk sorterer noen etter uttalen av navnet, når det er skrevet med hiragana eller katakana. @doc(account.preferences) forklarer hvordan du bytter språk.
 

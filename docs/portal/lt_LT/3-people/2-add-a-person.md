@@ -4,7 +4,7 @@ title: Pridėkite žmogų
 description: Užrašykite žmogų seife kaip pilną arba dalinį kontaktą, kad turėtumėte puslapį, kuriame saugosite, ką apie jį žinote.
 slug: pridekite-zmogu
 section: zmones
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Pridėkite žmogų
@@ -25,7 +25,7 @@ Seifo šoninėje juostoje pasirinkite **Žmonės**, tada **Pridėti žmogų**. S
 :::
 
 :::step title="Įveskite vardą"
-Į **Vardas** įrašykite `Mike`, o į **Pavardė** įrašykite `Hannigan`. Privalomas tik vardas.
+Į **Vardas** įrašykite `Mike`, o į **Pavardė** įrašykite `Hannigan`. Pakanka vienos vardo dalies, todėl kurį nors iš laukų galite palikti tuščią.
 
 ::screenshot{label="Naujo kontakto forma su skyriumi Vardas, jungikliais Mėgstamas ir Dalinis kontaktas bei mygtuku Sukurti kontaktą" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica parodo **Mike Hannigan užrašytas.** ir atidaro jo puslapį. Puslapis tu
 
 ## Pasirinkite, kaip skaitomas vardas
 
-**Vardų tvarka** nusprendžia, ar Monica pirmiau rašo vardą, ar pavardę, ir pagal tai rikiuoja žmogų jūsų sąrašuose. Palikus **Sekti mano nustatymą**, pirmas rašomas vardas. Pasirinkite **Pavardė pirma** žmogui, kurio vardas rašomas būtent taip, pavyzdžiui, japoniškai ar vengriškai. Po lauku **Rašoma kaip** rodo vardą tiksliai taip, kaip jį rašys Monica.
+**Skaitoma kaip** nusprendžia, ar Monica pirmiau rašo vardą, ar pavardę, ir pagal tai rikiuoja žmogų jūsų sąrašuose. Palikus **Sekti mano nustatymą**, pirmas rašomas vardas. Pasirinkite **Pavardė pirma** žmogui, kurio vardas rašomas būtent taip, pavyzdžiui, japoniškai ar vengriškai.
 
 ## Pažymėkite mėgstamą žmogų
 
@@ -73,7 +73,7 @@ Prieš pasirinkdami **Sukurti kontaktą** pažymėkite **Po šio sukurti dar vie
 
 ## Jei forma atsisako
 
-- **Seifas neturi šablono.** Forma rodo **Šis seifas neturi šablono, nuo kurio pradedami nauji kontaktai.** Iškart po registracijos Monica dar ruošia jūsų šablonus: šiek tiek palaukite ir vėl atidarykite formą. Kitu atveju seifo nustatymuose nurodykite jam numatytąjį šabloną.
+- **Seifas neturi šablono.** Forma rodo **Šis seifas neturi šablono, nuo kurio pradedami nauji kontaktai.** Seifo nustatymuose nurodykite jam numatytąjį šabloną.
 - **Pasiekėte nemokamo plano limitą.** Monicahq.com nemokamas planas talpina tam tikrą kontaktų skaičių visuose jūsų seifuose. Kai jį pasiekiate, forma tai pasako, o **Sukurti kontaktą** lieka neveikiantis. Pilna prieiga limitą panaikina. Daliniai kontaktai į jį neįskaičiuojami.
 
 ## Po išsaugojimo

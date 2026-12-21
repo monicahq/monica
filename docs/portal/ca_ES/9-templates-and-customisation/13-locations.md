@@ -4,7 +4,7 @@ title: Les ubicacions on es guarden les teves coses
 description: Descriu els llocs on es guarden les teves coses, des d’una casa fins a la caixa d’un prestatge.
 slug: les-ubicacions-on-es-guarden-les-teves-coses
 section: plantilles-i-personalitzacio
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Les ubicacions on es guarden les teves coses
@@ -49,4 +49,4 @@ Tria **Esborrar** en una ubicació. El botó es queda en gris mentre la ubicaci�
 
 ## Què va en una ubicació
 
-Les ubicacions són on es guardaran les coses que tens, quan les coses mateixes es puguin registrar. Fins aleshores, construeix els llocs que necessitaràs. Les menes de coses, i els detalls que porta cada mena, són els [tipus de bé](possession-types).
+Les ubicacions són on es guarden els teus @doc(customise.possessions, "béns"), tal com mostra @doc(customise.possession-locations). Les menes de coses, i els detalls que porta cada mena, són els @doc(customise.possession-types, "tipus de bé").

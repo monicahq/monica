@@ -4,7 +4,7 @@ title: Mô tả những thứ bạn sở hữu
 description: Thiết lập các loại đồ bạn sở hữu và những chi tiết mỗi loại mang, dùng chung cho mọi kho của tài khoản.
 slug: loai-tai-san
 section: mau-va-tuy-chinh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Mô tả những thứ bạn sở hữu
@@ -19,7 +19,7 @@ Tài khoản của bạn đi kèm 25 loại đã viết sẵn, mỗi loại có 
 
 Chúng được viết bằng ngôn ngữ bạn chọn khi đăng ký. Chúng là của bạn như mọi loại bạn tạo: đổi tên, đổi các trường của chúng, hoặc xóa những loại bạn không cần. Một loại bạn đã xóa không quay lại.
 
-Một loại mô tả một kiểu đồ. Nơi đồ được cất là danh sách riêng về [vị trí](locations), còn bản thân những món đồ là các @doc(customise.possessions, "tài sản") của bạn.
+Một loại mô tả một kiểu đồ. Nơi đồ được cất là danh sách riêng về @doc(customise.locations, "vị trí"), còn bản thân những món đồ là các @doc(customise.possessions, "tài sản") của bạn.
 
 ## Thêm một loại
 
@@ -55,6 +55,7 @@ Bỏ một nhóm giữ lại các trường của nó. Chúng trở thành các 
 | --- | --- |
 | Văn bản | Vài từ, chẳng hạn một số sê-ri |
 | Số | Một số lượng, chẳng hạn một công suất |
+| Năm | Một năm, chẳng hạn năm sản xuất |
 | Ngày | Một ngày, chẳng hạn ngày hết hạn bảo hành |
 | Có hoặc không | Một trong hai câu trả lời |
 | Chọn từ danh sách | Một trong các lựa chọn bạn đã viết |

@@ -4,7 +4,7 @@ title: Slaptažodžio keitimas, nustatymas ar šalinimas
 description: Pakeiskite slaptažodį, kai jį žinote, nustatykite, jei paskyra jo neturi, arba pašalinkite ir naudokitės kitais prisijungimo būdais.
 slug: jusu-slaptazodis
 section: jusu-paskyra-ir-sauga
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Slaptažodžio keitimas, nustatymas ar šalinimas
@@ -23,7 +23,7 @@ Pasirinkite slaptažodį, kurio niekur kitur nenaudojate. Ilgas slaptažodis ger
 :::
 
 :::step title="Įveskite naują"
-Įrašykite jį lauke **Naujas slaptažodis** ir dar kartą lauke **Patvirtinkite naują slaptažodį**. Jis turi būti bent 8 simbolių.
+Įrašykite jį lauke **Naujas slaptažodis** ir dar kartą lauke **Patvirtinkite naują slaptažodį**. Jis turi būti bent 12 simbolių, su didžiosiomis ir mažosiomis raidėmis, skaitmeniu ir simboliu, ir negali būti žinomas iš duomenų nutekėjimų.
 :::
 
 :::step title="Išsaugokite"
@@ -33,13 +33,13 @@ Pasirinkite **Išsaugoti**.
 
 Monica parašo **Jūsų slaptažodis pakeistas.** Lieka prisijungta, o kitą kartą įrašote naują slaptažodį. Monica atsiunčia laišką su tema **Jūsų Monica slaptažodis pakeistas**. **Paskutinį kartą pakeista** po forma parodo, kada jį keitėte paskutinį kartą.
 
-Pakeitus slaptažodį, kituose įrenginiuose neatjungiama.
+Pakeitus slaptažodį, atjungiama visose kitose naršyklėse, kuriose buvote prisijungę. Prijungtos programėlės ir API raktai toliau veikia.
 
 Jei pamiršote dabartinį slaptažodį, vietoj to atlikite @doc(signin.forgot-password).
 
 ## Nustatykite slaptažodį
 
-Paskyra, sukurta su išorine paslauga ar prieigos raktu, slaptažodžio neturi. Tada eilutėje **Slaptažodis** rašoma **Nenustatyta**, o ją atidarius: **Ši paskyra neturi slaptažodžio.** Norėdami jį pridėti, įrašykite jį laukuose **Naujas slaptažodis** ir **Patvirtinkite naują slaptažodį**, bent 8 simbolių, ir pasirinkite **Nustatyti slaptažodį**.
+Paskyra, sukurta su išorine paslauga ar prieigos raktu, slaptažodžio neturi. Tada eilutėje **Slaptažodis** rašoma **Nenustatyta**, o ją atidarius: **Ši paskyra neturi slaptažodžio.** Norėdami jį pridėti, įrašykite jį laukuose **Naujas slaptažodis** ir **Patvirtinkite naują slaptažodį**, laikydamiesi tų pačių taisyklių, ir pasirinkite **Nustatyti slaptažodį**.
 
 Monica parašo **Jūsų slaptažodis nustatytas.** ir atsiunčia laišką su tema **Jūsų Monica paskyroje nustatytas slaptažodis**.
 

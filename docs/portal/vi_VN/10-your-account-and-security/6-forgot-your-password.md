@@ -4,7 +4,7 @@ title: Chọn mật khẩu mới khi bạn quên mật khẩu
 description: Xin một liên kết qua thư để chọn mật khẩu mới, và biết liên kết có hiệu lực bao lâu và Monica làm gì tiếp theo.
 slug: quen-mat-khau
 section: tai-khoan-va-bao-mat
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Chọn mật khẩu mới khi bạn quên mật khẩu
@@ -25,7 +25,7 @@ Monica nói rằng một liên kết đang được gửi nếu địa chỉ có
 :::
 
 :::step title="Chọn mật khẩu mới"
-Gõ nó vào **Mật khẩu mới** và gõ lại vào **Xác nhận mật khẩu**. Mật khẩu cần ít nhất 8 ký tự. Chọn **Đổi mật khẩu của tôi**.
+Gõ nó vào **Mật khẩu mới** và gõ lại vào **Xác nhận mật khẩu**. Mật khẩu cần ít nhất 12 ký tự, gồm chữ hoa, chữ thường, một chữ số và một ký hiệu, và không được là mật khẩu đã biết từ một vụ rò rỉ dữ liệu. Chọn **Đổi mật khẩu của tôi**.
 :::
 
 :::step title="Đăng nhập"
@@ -39,7 +39,7 @@ Sau đó Monica gửi thư cho bạn với chủ đề **Mật khẩu Monica c�
 
 - **Thông báo giống nhau cho mọi người.** Monica xác nhận rằng một liên kết đang được gửi dù địa chỉ có tài khoản hay không, nên không ai dùng được màn hình này để dò xem ai đã đăng ký.
 - **Mỗi phút một liên kết.** Xin lại ngay sẽ không gửi thêm gì. Hãy chờ một phút.
-- **Liên kết cũ không còn hiệu lực.** Nếu bạn thấy **Liên kết đó không còn chạy. Hãy xin một liên kết khác.**, nghĩa là đã quá một giờ hoặc bạn đã dùng nó rồi.
-- **Bạn vẫn đăng nhập ở nơi khác.** Đổi mật khẩu không đăng xuất bạn trên các thiết bị khác.
+- **Liên kết cũ không còn hiệu lực.** Khi đã quá một giờ hoặc bạn đã dùng nó, Monica từ chối liên kết đó. Hãy xin một liên kết khác.
+- **Bạn bị đăng xuất ở nơi khác.** Đổi mật khẩu đăng xuất bạn khỏi mọi trình duyệt khác mà bạn đã đăng nhập. Các ứng dụng đã kết nối và khóa API vẫn hoạt động.
 
 Nếu không có thư nào đến, hãy xem trong thư mục thư rác, rồi xin lại.

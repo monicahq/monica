@@ -4,7 +4,7 @@ title: Búðu til prófílategund
 description: Búðu til prófílategund fyrir hluti sem eru ekki fólk, svo sem plöntur eða fyrirtæki, við hliðina á innbyggðu dýrunum.
 slug: budu-til-profilategund
 section: snidmat-og-sersnid
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Búðu til prófílategund
@@ -47,7 +47,7 @@ Ný prófílategund birtist í hliðarstiku hverrar hvelfingar þegar eitt af sn
 
 - **Endurraða.** Dragðu línu til að breyta röðinni sem tegundirnar birtast í hliðarstiku hvelfingarinnar.
 - **Slökkva.** Slökktu á **Hægt er að búa til nýjar færslur af þessari tegund** við tegundina. Enginn getur bætt við nýjum og prófílarnir sem eru til haldast.
-- **Eyða.** Veldu **Eyða** og síðan **Eyða tegundinni**. Þetta virkar aðeins á meðan enginn prófíll af þeirri tegund er til. Annars segir Monica **Tegundin inniheldur enn færslur og verður áfram.** og leggur til að þú slökkvir frekar á henni.
+- **Eyða.** Veldu **Eyða þessari tegund** og síðan **Eyða tegundinni**. Þetta virkar aðeins á meðan enginn prófíll af þeirri tegund er til. Annars segir Monica **Tegundin inniheldur enn færslur og verður áfram.** og leggur til að þú slökkvir frekar á henni.
 
 ## Næstu skref
 

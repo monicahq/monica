@@ -4,7 +4,7 @@ title: Añadir sus propios tipos de relación
 description: Añada tipos de relación propios, como Padrino, y archívelos en una categoría.
 slug: anadir-sus-propios-tipos-de-relacion
 section: plantillas-y-personalizacion
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Añadir sus propios tipos de relación
@@ -52,7 +52,7 @@ La dirección de un tipo queda fijada cuando hay relaciones que lo usan, y siemp
 ## Dejar de ofrecer un tipo o eliminarlo
 
 - **Dejar de ofrecerlo.** En el tipo, desactive **Ofrecer este tipo para nuevas relaciones**. Sale del formulario de relaciones, y todo lo ya escrito con él se sigue leyendo igual.
-- **Eliminarlo.** Elija **Eliminar** y después **Eliminar el tipo**. Esto solo funciona con un tipo que añadió y que ninguna relación usa. Monica rechaza los demás: **El tipo vino con su cuenta y se queda**, o **Hay relaciones escritas con este tipo, así que se queda**.
+- **Eliminarlo.** Elija **Eliminar este tipo** y después **Eliminar el tipo**. Esto solo funciona con un tipo que añadió y que ninguna relación usa. Monica rechaza los demás: **El tipo vino con su cuenta y se queda**, o **Hay relaciones escritas con este tipo, así que se queda**.
 
 ## Categorías
 

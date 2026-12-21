@@ -4,7 +4,7 @@ title: Miten Monica on jäsennelty
 description: Ymmärrä, miten tilit, holvit, yhteystiedot, profiilit ja mallit liittyvät toisiinsa ja mikä kuuluu mihinkin Monicassa.
 slug: miten-monica-on-jasennelty
 section: aloita-tasta
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Miten Monica on jäsennelty
@@ -51,7 +51,7 @@ Ero on tärkeä suhteiden kannalta. Ross voi olla Rachelin **ystävä**, koska m
 
 ## Mallit muotoilevat jokaisen sivun
 
-Malli päättää, mitä sivulla on: mitä välilehtiä sillä on, mitä osioita kukin välilehti näyttää ja mitä kenttiä kukin osio tarjoaa. Monica aloittaa sinulle kahdella mallilla: **Perusyhteystieto** ihmisille ja **Peruseläin** lemmikeille.
+Malli päättää, mitä sivulla on: mitä välilehtiä sillä on, mitä osioita kukin välilehti näyttää ja mitä kenttiä kukin osio tarjoaa. Jokainen uusi holvi käyttää mallia **Perusyhteystieto** ihmisille ja mallia **Peruseläin** lemmikeille. Monica antaa sinulle myös mallit **Perusasiat**, **Ystävät ja perhe**, **Ammatillinen verkosto** ja **Täysi muotokuva** ihmisille ja **Eläin** lemmikeille, joista voit valita niiden sijaan.
 
 Kun avasit Rachelin sivun ohjeessa @doc(start.first-contact), sen **Yleistä**- ja **Tapoja pitää yhteyttä** -välilehdet tulivat mallista **Perusyhteystieto**. **Yleiskatsaus**- ja **Suhteet**-välilehdet ovat aina mukana, mallista riippumatta.
 
@@ -65,7 +65,7 @@ Kaiken muun voit muotoilla malleilla. Syntymäpäivä tai sukupuoli ei ole sisä
 
 ## Yhteystieto, joka edustaa sinua
 
-Monicassa on ajatus yhteystiedosta, joka edustaa sinua, ja sitä kutsutaan Minä-yhteystiedoksi. Mikään näyttö ei vielä luo sitä, joten et näe sitä holvissasi tänään.
+Jokainen holvi sisältää yhteystiedon, joka edustaa sinua ja jota kutsutaan Minä-yhteystiedoksi. Monica luo sen holvin mukana nimelläsi, ja sen sivu on merkitty tekstillä **Sinä**. Se ei lasketa mukaan palvelun monicahq.com ilmaiseen pakettiin.
 
 ## Seuraavat vaiheet
 

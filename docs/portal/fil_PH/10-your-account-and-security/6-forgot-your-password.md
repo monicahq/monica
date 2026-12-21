@@ -4,7 +4,7 @@ title: Pumili ng bagong password kapag nakalimutan mo ito
 description: Humingi ng link sa email na magpapapili sa iyo ng bagong password, at alamin kung gaano katagal ang link at ano ang susunod na gagawin ng Monica.
 slug: pumili-ng-bagong-password-kapag-nakalimutan-mo-ito
 section: ang-iyong-account-at-seguridad
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Pumili ng bagong password kapag nakalimutan mo ito
@@ -25,7 +25,7 @@ Sinasabi ng Monica na may link na paparating kung may account ang address. Buksa
 :::
 
 :::step title="Piliin ang bagong password"
-I-type ito sa **Bagong password** at muli sa **Kumpirmahin ang password**. Kailangan nito ng hindi bababa sa 8 character. Piliin ang **Baguhin ang password ko**.
+I-type ito sa **Bagong password** at muli sa **Kumpirmahin ang password**. Kailangan nito ng hindi bababa sa 12 character, na may malalaking at maliliit na titik, isang numero at isang simbolo, at hindi ito dapat kilala mula sa isang data leak. Piliin ang **Baguhin ang password ko**.
 :::
 
 :::step title="Mag-sign in"
@@ -39,7 +39,7 @@ Pagkatapos ay ini-email ka ng Monica na may paksang **Nabago ang password mo sa 
 
 - **Pareho ang mensahe para sa lahat.** Kinukumpirma ng Monica na may link na paparating kahit may account man o wala ang address, kaya walang makagagamit sa screen na ito para alamin kung sino ang nakarehistro.
 - **Isang link bawat minuto.** Kapag humingi ka ulit agad, walang bagong ipapadala. Maghintay ng isang minuto.
-- **Humihinto sa paggana ang lumang link.** Kung nakikita mo ang **Hindi na gumagana ang link na iyon. Humingi ng iba.**, lumipas na ang isang oras o nagamit mo na ito.
-- **Mananatili kang naka-sign in sa iba.** Hindi ka isa-sign out sa iba mong device kapag binago mo ang password mo.
+- **Humihinto sa paggana ang lumang link.** Kapag lumipas na ang isang oras o nagamit mo na ito, tinatanggihan ito ng Monica. Humingi ng iba.
+- **Isa-sign out ka sa iba.** Kapag binago mo ang password mo, isa-sign out ka sa bawat ibang browser kung saan ka naka-sign in. Patuloy na gagana ang mga nakakonektang app at ang mga API key.
 
 Kung walang dumating na email, tingnan ang spam folder mo, pagkatapos ay humingi ulit.

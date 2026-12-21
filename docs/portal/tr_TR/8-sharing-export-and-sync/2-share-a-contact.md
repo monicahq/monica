@@ -4,7 +4,7 @@ title: Bir kişiyi bağlantıyla paylaşın
 description: Yalnızca seçtiklerinizi gösteren, süresi dolabilen ve istediğiniz zaman durdurulabilen, tek bir kişiye ait özel, salt okunur bir bağlantı oluşturun.
 slug: bir-kisiyi-baglantiyla-paylasin
 section: paylasma-disa-aktarma-ve-esitleme
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Bir kişiyi bağlantıyla paylaşın
@@ -19,11 +19,11 @@ Bu şekilde yalnızca kişiler paylaşılabilir. Bütün bir kasa için bağlant
 
 ::::steps
 :::step title="Paylaşım bağlantılarını açın"
-Joey’nin sayfasında **Kişiyi düzenle** düğmesinin yanındaki menüyü açın ve **Paylaş**’ı seçin. Ekran, onun için oluşturduğunuz bağlantıları listeler.
+Joey’nin sayfasında **Kişiyi düzenle** düğmesinin yanındaki menüyü açın ve **Paylaş**’ı seçin. Onun için canlı bir bağlantı varken öğe bunun yerine kaç tane olduğunu söyler, örneğin **1 bağlantıyla paylaşıldı**. Ekran, onun için oluşturduğunuz bağlantıları listeler.
 :::
 
 :::step title="Yeni bir bağlantı başlatın"
-**Paylaşım bağlantısı oluştur**’u seçin; henüz bağlantı yoksa **İlk paylaşım bağlantınızı oluşturun**’u seçin.
+**Paylaşım bağlantısı oluştur**’u seçin. Henüz bağlantı yoksa ekran, aynı düğmenin üstünde **İlk paylaşım bağlantınızı oluşturun** der.
 
 ::screenshot{label="Joey Tribbiani’yi paylaş formu: Bu bağlantıya bir ad verin, Kim için, Çalışmayı bırakır, Parola ve alıcının göreceklerine ilişkin seçenekler" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica her ziyareti saklar. Monica’yı çalıştıran kişi, belirli bir gün 
 
 ## Bir bağlantının gösterdiğini değiştirin
 
-Bağlantıda **Değiştir**’i ya da **Rachel için, doğum günü partisi bağlantısının gösterdiklerini değiştir**’i seçin, bölümleri, bitiş tarihini ya da parolayı ayarlayın, ardından **Gösterdiklerini kaydet**’i seçin. Monica **Bağlantı değiştirildi** der. Adres aynı kalır ve Rachel değişikliği bir sonraki sayfa açışında görür.
+Bağlantıda **Değiştir**’i seçin. **Rachel için, doğum günü partisi bağlantısının gösterdiklerini değiştir** ekranında bölümleri, bitiş tarihini ya da parolayı ayarlayın, ardından **Gösterdiklerini kaydet**’i seçin. Monica **Bağlantı değiştirildi** der. Adres aynı kalır ve Rachel değişikliği bir sonraki sayfa açışında görür.
 
 Parolayı kaldırmak için **Artık parola sorulmasın**’ı işaretleyin. Mevcut parolayı korumak için **Parola** alanını boş bırakın.
 

@@ -4,7 +4,7 @@ title: GitHub, Google, Apple, Microsoft veya Facebook ile oturum açın
 description: Oturum açmak için bir GitHub, Google, Apple, Microsoft veya Facebook hesabı kullanın ve bunlardan birini var olan hesabınıza bağlayın.
 slug: github-google-apple-microsoft-veya-facebook-ile-oturum-acin
 section: hesabiniz-ve-guvenliginiz
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # GitHub, Google, Apple, Microsoft veya Facebook ile oturum açın
@@ -43,7 +43,7 @@ Ayarlarınızı açın ve **Güvenlik ve erişim** seçeneğini seçin.
 :::
 ::::
 
-Hesabınız aynı anda bir hizmete bağlanabilir. Değiştirmek için önce mevcut olanın bağlantısını kesin.
+Hesabınız birkaç hizmete bağlanabilir, her biri yalnızca bir kez. Bir hizmeti bağlamak bir giriş yolu ekler, hiçbirini kaldırmaz.
 
 ## Bir hizmetin bağlantısını kesin
 

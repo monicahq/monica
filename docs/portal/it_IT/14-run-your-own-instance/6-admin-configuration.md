@@ -4,7 +4,7 @@ title: Modifica le impostazioni dell’istanza dallo spazio di amministrazione
 description: Modifica un’impostazione della tua istanza dallo spazio di amministrazione, riportala al valore del deployment, leggi gli avvisi e registra il bot Telegram.
 slug: modifica-le-impostazioni-dell-istanza
 section: gestisci-la-tua-istanza
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Modifica le impostazioni dell’istanza dallo spazio di amministrazione
@@ -78,6 +78,7 @@ Alcune modifiche tolgono qualcosa. Per queste, il primo clic su **Salva** mostra
 | --- | --- |
 | Disattivare i link di accesso | I link già inviati per email smettono di funzionare, e chi ne ha uno ha bisogno di un altro modo per entrare. |
 | Aprire la registrazione | Chiunque raggiunga l’istanza può creare un account finché non la richiudi. |
+| Disattivare le testimonianze | Nessuno potrà più condividere o modificare una testimonianza. |
 | Conservare le notifiche per meno mesi | Le notifiche più vecchie vengono rimosse alla prossima pulizia, definitivamente. |
 | Conservare i file non collegati per meno giorni | I file scollegati da più tempo possono essere rimossi, e ripristinare un elemento non li riporta più indietro. |
 | Sostituire il token o il segreto del bot Telegram | Telegram smette di raggiungere l’istanza finché non registri di nuovo il bot. |

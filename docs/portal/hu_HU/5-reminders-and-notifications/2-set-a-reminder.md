@@ -4,7 +4,7 @@ title: Emlékeztető beállítása
 description: Kérd meg a Monicát, hogy szóljon egy személyről egy általad választott napon és időpontban, egyszer vagy ismétlődő ütemezéssel.
 slug: emlekezteto-beallitasa
 section: emlekeztetok-es-ertesitesek
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Emlékeztető beállítása
@@ -31,7 +31,7 @@ A teljes űrlaphoz válaszd a panel alján az **Az összes emlékeztető erről:
 :::
 
 :::step title="Mondd meg, miről szól"
-A **Mi álljon benne** mezőbe írd be: `Kérdezd meg Joey-t, hogyan ment a meghallgatás`. Ez a kapott értesítés szövege.
+A **Mi álljon benne** mezőbe (a rövid űrlapon **Mire emlékeztessünk?**) írd be: `Kérdezd meg Joey-t, hogyan ment a meghallgatás`. Ez a kapott értesítés szövege.
 
 ::screenshot{label="Az Emlékeztető hozzáadása űrlap a Mi álljon benne, a Dátum, a Helyi idő, a Milyen gyakran és az Időzóna mezőkkel" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ A **Dátum** mezőben válaszd ki az első napot, amelyen szólni szeretnél. Ne
 :::
 
 :::step title="Válaszd ki, milyen gyakran"
-A **Milyen gyakran** mezőben válaszd az **Egyszer és nem többször**, **Hetente**, **Havonta** vagy **Évente** lehetőséget. Ismétlődő emlékeztetőnél a **Meghatározott időközönként** az időközt állítja be: a **Havonta** a `3` értékkel három havonta szól.
+A **Milyen gyakran** mezőben (a rövid űrlapon **Ismétlés**) válaszd az **Egyszer és nem többször**, **Hetente**, **Havonta** vagy **Évente** lehetőséget. Ismétlődő emlékeztetőnél a **Meghatározott időközönként** az időközt állítja be: a **Havonta** a `3` értékkel három havonta szól.
 :::
 
 :::step title="Válaszd ki az időpontot"
-A **Helyi idő** mezőben válaszd ki az órát, amikor szeretnél értesülni róla. Az alapértelmezett 9:00. A rövid űrlapon válaszd a **Módosítás** gombot az **Értesítés ideje** mellett, hogy lásd az időt és az időzónát.
+A **Helyi idő** mezőben válaszd ki az órát, amikor szeretnél értesülni róla. Az alapértelmezett 9:00. A rövid űrlapon válaszd a **Módosítás** gombot az **Értesítés ideje** mellett, hogy lásd az **Idő** mezőt és az időzónát.
 :::
 
 :::step title="Add hozzá"
@@ -68,7 +68,7 @@ A névjegy emlékeztetőinek oldalán nyisd meg az emlékeztető menüjét, és 
 A dátummezőből felépített emlékeztetőnek nincs saját szerkeszthető dátuma. Inkább módosítsd a dátumot a névjegy szakaszában, vagy vedd ki a jelölést az **Emlékeztess erre a dátumra** négyzetből, hogy leállítsd.
 
 :::warning
-Egy emlékeztető törlése nem vonható vissza. Semmi több nem megy ki, és a válaszra váró dátumok elvesznek. A már megadott válaszok megmaradnak.
+Egy emlékeztető törlése leállítja azt. Semmi több nem megy ki, és a válaszra váró dátumok elvesznek. A már megadott válaszok megmaradnak. Az emlékeztető 30 napig a széf kukájában vár, ahol visszaállítható.
 :::
 
 A törléshez nyisd meg az emlékeztető menüjét, és válaszd a **Törlés**, majd az **Emlékeztető törlése** pontot.

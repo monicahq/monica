@@ -4,7 +4,7 @@ title: Accedi con GitHub, Google, Apple, Microsoft o Facebook
 description: Usa un account GitHub, Google, Apple, Microsoft o Facebook per accedere, e collegane uno a un account che hai già.
 slug: accedi-con-un-provider
 section: il-tuo-account-e-la-sicurezza
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Accedi con GitHub, Google, Apple, Microsoft o Facebook
@@ -43,7 +43,7 @@ Accedi al servizio se te lo chiede, e consenti a Monica. Torni a Monica, che dic
 :::
 ::::
 
-Il tuo account può essere collegato a un solo servizio alla volta. Per cambiare, scollega prima quello attuale.
+Il tuo account può essere collegato a più servizi, ciascuno una sola volta. Collegarne uno aggiunge un modo per accedere e non ne toglie nessuno.
 
 ## Scollega un servizio
 

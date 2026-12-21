@@ -4,7 +4,7 @@ title: Logga in med GitHub, Google, Apple, Microsoft eller Facebook
 description: Använd ett konto hos GitHub, Google, Apple, Microsoft eller Facebook för att logga in, och anslut ett till ett konto du redan har.
 slug: logga-in-med-en-leverantor
 section: ditt-konto-och-din-sakerhet
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Logga in med GitHub, Google, Apple, Microsoft eller Facebook
@@ -43,7 +43,7 @@ Logga in hos tjänsten om du blir ombedd och tillåt Monica. Du kommer tillbaka 
 :::
 ::::
 
-Ditt konto kan vara anslutet till en tjänst åt gången. Om du vill byta måste du först koppla bort den nuvarande.
+Ditt konto kan vara anslutet till flera tjänster, var och en en gång. När du ansluter en får du ett sätt till att logga in, och inget tas bort.
 
 ## Koppla bort en tjänst
 

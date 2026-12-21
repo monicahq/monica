@@ -4,7 +4,7 @@ title: Ajouter une personne
 description: Notez quelqu’un dans un coffre comme contact complet ou partiel, pour avoir une page où garder ce que vous savez de lui.
 slug: ajouter-une-personne
 section: personnes
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Ajouter une personne
@@ -25,7 +25,7 @@ Dans la barre latérale du coffre, choisissez **Personnes**, puis **Ajouter quel
 :::
 
 :::step title="Saisir le nom"
-Saisissez `Mike` dans **Prénom** et `Hannigan` dans **Nom**. Seul le prénom est obligatoire.
+Saisissez `Mike` dans **Prénom** et `Hannigan` dans **Nom**. Une seule partie du nom suffit, vous pouvez donc laisser l’une ou l’autre vide.
 
 ::screenshot{label="Le formulaire Nouveau contact, avec la section Nom, les interrupteurs Favori et Contact partiel, et le bouton Créer le contact" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica indique **Mike Hannigan est noté** et ouvre sa page. La page est vide, p
 
 ## Choisir comment se lit le nom
 
-**Ordre du nom** décide si Monica écrit le prénom ou le nom de famille en premier, et classe la personne ainsi dans vos listes. Laissé sur **Suivre votre préférence**, le prénom vient en premier. Choisissez **Nom de famille en premier** pour quelqu’un dont le nom s’écrit de cette façon, par exemple en japonais ou en hongrois. Sous le champ, **Écrit comme** montre le nom exactement tel que Monica l’écrira.
+**Se lit** décide si Monica écrit le prénom ou le nom de famille en premier, et classe la personne ainsi dans vos listes. Laissé sur **Suivre ma préférence**, le prénom vient en premier. Choisissez **Nom de famille en premier** pour quelqu’un dont le nom s’écrit de cette façon, par exemple en japonais ou en hongrois.
 
 ## Marquer un favori
 
@@ -73,7 +73,7 @@ Un modèle décide des onglets et des sections que contient la page d’un conta
 
 ## Si le formulaire refuse
 
-- **Le coffre n’a aucun modèle.** Le formulaire indique **Ce coffre n’a aucun modèle pour démarrer un nouveau contact**. Juste après votre inscription, Monica prépare encore vos modèles : patientez un instant et rouvrez le formulaire. Sinon, donnez au coffre un modèle par défaut dans ses paramètres.
+- **Le coffre n’a aucun modèle.** Le formulaire indique **Ce coffre n’a aucun modèle pour démarrer un nouveau contact**. Donnez au coffre un modèle par défaut dans ses paramètres.
 - **Vous avez atteint la limite de la formule gratuite.** Sur monicahq.com, la formule gratuite contient un nombre fixe de contacts, tous coffres confondus. Quand vous l’atteignez, le formulaire l’indique et **Créer le contact** reste indisponible. L’accès complet lève la limite. Les contacts partiels n’en font pas partie.
 
 ## Après l’enregistrement

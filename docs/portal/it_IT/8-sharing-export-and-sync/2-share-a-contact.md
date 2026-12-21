@@ -4,7 +4,7 @@ title: Condividi un contatto con un link
 description: Crea un link privato di sola lettura a un contatto che mostra solo ciò che scegli, può scadere e può essere interrotto in qualsiasi momento.
 slug: condividi-un-contatto-con-un-link
 section: condivisione-esportazione-e-sincronizzazione
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Condividi un contatto con un link
@@ -19,11 +19,11 @@ Solo i contatti si possono condividere così. Non esiste un link a un’intera c
 
 ::::steps
 :::step title="Apri i link di condivisione"
-Sulla pagina di Joey, apri il menu accanto a **Modifica il contatto** e scegli **Condividi**. La schermata elenca i link che hai già creato per lui.
+Sulla pagina di Joey, apri il menu accanto a **Modifica il contatto** e scegli **Condividi**. Finché un link verso di lui è attivo, la voce indica invece quanti, per esempio **Condiviso da un link**. La schermata elenca i link che hai già creato per lui.
 :::
 
 :::step title="Inizia un nuovo link"
-Scegli **Crea link di condivisione**, oppure **Crea il tuo primo link di condivisione** quando non ce n’è ancora nessuno.
+Scegli **Crea link di condivisione**. Quando non ce n’è ancora nessuno, la schermata dice **Crea il tuo primo link di condivisione** sopra lo stesso pulsante.
 
 ::screenshot{label="Il modulo Condividi Joey Tribbiani, con Dai un nome a questo link, Per chi è, Smette di funzionare, Password e le scelte su ciò che vede il destinatario" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica conserva tutte le visite. Chi gestisce la tua istanza di Monica può sceg
 
 ## Cambia ciò che mostra un link
 
-Sul link, scegli **Modifica** oppure **Modifica quello che mostra Per Rachel, la festa di compleanno**, regola le sezioni, la scadenza o la password, poi scegli **Salva quello che mostra**. Monica dice **Il link è modificato.** L’indirizzo resta lo stesso, e Rachel vede il cambiamento alla prossima pagina che apre.
+Sul link, scegli **Modifica**. In **Modifica quello che mostra Per Rachel, la festa di compleanno**, regola le sezioni, la scadenza o la password, poi scegli **Salva quello che mostra**. Monica dice **Il link è modificato.** L’indirizzo resta lo stesso, e Rachel vede il cambiamento alla prossima pagina che apre.
 
 Per togliere la password, spunta **Non chiedere più una password**. Per tenere quella attuale, lascia **Password** vuota.
 

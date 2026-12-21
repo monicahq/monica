@@ -4,7 +4,7 @@ title: Activar la autenticación de dos factores
 description: Añada a su inicio de sesión un código de seis dígitos de una aplicación de autenticación, para que una contraseña robada no baste para abrir su cuenta.
 slug: autenticacion-de-dos-factores
 section: su-cuenta-y-su-seguridad
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Activar la autenticación de dos factores
@@ -62,7 +62,7 @@ Una llave de seguridad solo añade un paso después de su contraseña. Una clave
 En **Seguridad y acceso**, abra **Autenticación de dos factores**, elija **Desactivar** y confirme.
 
 :::warning
-Al desactivarla se olvida la vinculación con su aplicación y se pierden sus códigos de recuperación. Su contraseña sola vuelve a iniciar su sesión. Para volver a activarla, tiene que vincular de nuevo su aplicación desde el principio.
+Al desactivarla se olvida la vinculación con su aplicación y se pierden sus códigos de recuperación. Su contraseña sola vuelve a iniciar su sesión, salvo que haya añadido una llave de seguridad: seguirá pidiendo esa llave, y sus códigos de recuperación seguirán funcionando. Para volver a activarla, tiene que vincular de nuevo su aplicación desde el principio.
 :::
 
 Monica no envía ningún correo cuando activa o desactiva la autenticación de dos factores.

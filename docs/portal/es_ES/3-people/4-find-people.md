@@ -4,7 +4,7 @@ title: Encontrar personas en una bóveda
 description: Busque a las personas de una bóveda por nombre o apodo, filtre la lista, ordénela, elija las columnas que muestra y actúe sobre varias personas a la vez.
 slug: encontrar-personas-en-una-boveda
 section: personas
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Encontrar personas en una bóveda
@@ -38,7 +38,7 @@ Las **Estadísticas** de las personas de la bóveda están en el menú junto a *
 
 ## Ordenar la lista
 
-Elija el encabezado de una columna para ordenar por ella: **Nombre**, **Apodo**, **Último contacto** o **Añadido**, cuando esas columnas se muestran. Vuelva a elegir el mismo encabezado para invertir el orden. El encabezado por el que ordenó queda marcado con una flecha.
+Elija el encabezado de una columna para ordenar por ella: **Nombre**, **Apodo**, **Último contacto** o **Fecha de alta**, cuando esas columnas se muestran. Vuelva a elegir el mismo encabezado para invertir el orden. El encabezado por el que ordenó queda marcado con una flecha.
 
 Ordenar por **Nombre** sigue el idioma en que lee Monica. La mayoría de los idiomas ordenan a las personas por apellido. El islandés, el cingalés, el tamil y el vietnamita las ordenan por nombre de pila. El neerlandés, el alemán, el francés, el español y el portugués ordenan un apellido como van Gogh o de la Cruz por su primera palabra que no sea una palabra pequeña como van, de o la. El japonés ordena a alguien por la pronunciación de su nombre, cuando está escrito en hiragana o katakana. @doc(account.preferences) explica cómo cambiar el idioma.
 

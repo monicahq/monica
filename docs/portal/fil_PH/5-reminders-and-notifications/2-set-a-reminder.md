@@ -4,7 +4,7 @@ title: Magtakda ng paalala
 description: Ipasabi sa Monica ang tungkol sa isang tao sa araw at oras na pipiliin mo, minsan lang o sa paulit-ulit na iskedyul.
 slug: magtakda-ng-paalala
 section: mga-paalala-at-notipikasyon
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Magtakda ng paalala
@@ -31,7 +31,7 @@ Para sa buong form, piliin ang **Lahat ng paalala ni Joey** sa ibaba ng panel, s
 :::
 
 :::step title="Sabihin kung tungkol saan ito"
-Sa **Ang dapat nitong sabihin**, i-type ang `Tanungin si Joey kung kumusta ang audition`. Ito ang teksto ng notipikasyong matatanggap mo.
+Sa **Ang dapat nitong sabihin** (**Ano ang dapat naming ipaalala sa iyo?** sa maikling form), i-type ang `Tanungin si Joey kung kumusta ang audition`. Ito ang teksto ng notipikasyong matatanggap mo.
 
 ::screenshot{label="Ang form na Magdagdag ng paalala, na may Ang dapat nitong sabihin, Petsa, Lokal na oras, Gaano kadalas at Time zone" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Sa **Petsa**, piliin ang unang araw na gusto mong masabihan. Hindi ito maaaring 
 :::
 
 :::step title="Piliin kung gaano kadalas"
-Sa **Gaano kadalas**, piliin ang **Minsan lang**, **Bawat linggo**, **Bawat buwan** o **Bawat taon**. Para sa paulit-ulit na paalala, itinatakda ng **Tuwing may bilang** ang pagitan: ang **Bawat buwan** na may `3` ay magsasabi sa iyo bawat tatlong buwan.
+Sa **Gaano kadalas** (**Ulitin** sa maikling form), piliin ang **Minsan lang**, **Bawat linggo**, **Bawat buwan** o **Bawat taon**. Para sa paulit-ulit na paalala, itinatakda ng **Tuwing may bilang** ang pagitan: ang **Bawat buwan** na may `3` ay magsasabi sa iyo bawat tatlong buwan.
 :::
 
 :::step title="Piliin ang oras"
-Sa **Lokal na oras**, piliin ang oras na gusto mong masabihan. Ang default ay 9:00. Sa maikling form, piliin ang **Baguhin** sa tabi ng **Oras ng notipikasyon** para makita ang oras at ang time zone.
+Sa **Lokal na oras**, piliin ang oras na gusto mong masabihan. Ang default ay 9:00. Sa maikling form, piliin ang **Baguhin** sa tabi ng **Oras ng notipikasyon** para makita ang **Oras** at ang time zone.
 :::
 
 :::step title="Idagdag ito"
@@ -68,7 +68,7 @@ Sa pahina ng mga paalala ng contact, buksan ang menu ng paalala at piliin ang **
 Walang sariling petsang ie-edit ang paalalang binuo mula sa field ng petsa. Palitan na lang ang petsa sa seksyon ng contact, o alisin ang tsek sa **Paalalahanan ako tungkol sa petsang ito** para ihinto ito.
 
 :::warning
-Hindi na maibabalik ang pagbura ng paalala. Wala nang ipapadala pa, at ibabasura ang mga petsang naghihintay pa ng sagot. Pinapanatili ang mga sagot na naibigay mo na.
+Ihihinto ng pagbura ang paalala. Wala nang ipapadala pa, at ibabasura ang mga petsang naghihintay pa ng sagot. Pinapanatili ang mga sagot na naibigay mo na. Maghihintay ang paalala nang 30 araw sa basurahan ng kaban, kung saan maibabalik ito.
 :::
 
 Para burahin ito, buksan ang menu ng paalala at piliin ang **Tanggalin**, saka **Burahin ang paalala**.

@@ -4,7 +4,7 @@ title: Vezess nyilvántartást egy kedvencről vagy bármi másról
 description: Rögzíts egy házi kedvencet vagy bármi mást, ami nem személy, profilként, és nézd meg, miben különbözik a névjegytől.
 slug: vezess-nyilvantartast-egy-kedvencrol-vagy-barmi-masrol
 section: emberek
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Vezess nyilvántartást egy kedvencről vagy bármi másról
@@ -13,7 +13,7 @@ Nem minden, amire emlékezni szeretnél, személy. Rossnak volt egy Marcel nevű
 
 ## Profilok és névjegyek
 
-A profil olyasvalaminek a rekordja, ami nem személy. Minden profil egy profilfajtához tartozik, és a Monica egy fajtát készít elő neked: az **Állatok** fajtát. Más fajtákat a fiókbeállításaidban hozhatsz létre, a **Profilfajták** alatt.
+A profil olyasvalaminek a rekordja, ami nem személy. Minden profil egy profilfajtához tartozik, és a Monica egy fajtát készít elő neked: az **Állatok** fajtát. Más fajtákat a fiókbeállításaidban hozhatsz létre, a **Névjegyek és egyebek** alatt.
 
 A profil két dologban különbözik a névjegytől:
 
@@ -24,7 +24,7 @@ A @doc(concepts.model) elmagyarázza, hogyan illeszkednek a profilok a széfekhe
 
 ## Házi kedvenc hozzáadása
 
-Minden profilfajtának saját bejegyzése van a széf oldalsávjában, a **Kapcsolataid** alatt, az **Emberek** után. Egy fajta minden széfben megjelenik, amint be van kapcsolva, és egy sablonja közzé van téve.
+Minden profilfajtának saját bejegyzése van a széf oldalsávjában, az **Emberek** címszó alatt, az **Emberek** után. Egy fajta minden széfben megjelenik, amint be van kapcsolva, és egy sablonja közzé van téve.
 
 ::::steps
 :::step title="Nyisd meg az állatok listáját"
@@ -85,18 +85,18 @@ Válaszd a **Mentés** gombot. A Monica azt írja: **Marcel mentve**, és újra 
 
 A profil javítása soha nem helyezi át a sablonja újabb verziójára. Ha az **Egyszerű állat** sablon kapott egy mezőt azóta, hogy Marcel fel lett írva, az űrlapja még mindig azt kérdezi, amit a saját verziója.
 
-A profilt a weben még nem törölheted.
+Egy profil törléséhez nyisd meg a **Szerkesztés** űrlapját, válaszd alul a **Törölje a Marcel** gombot, majd erősítsd meg. A széf kukájába kerül, ahol 30 napig visszaállíthatod a széf beállításaiból.
 
 ## Ha egy profilfajta hiányzik az oldalsávból
 
-A fajta ki van kapcsolva a fiókbeállításaidban, vagy egyetlen sablonja sincs közzétéve. Kapcsold be újra a **Profilfajták** alatt, és ellenőrizd, hogy a sablonja, az állatoknál az **Egyszerű állat**, közzé van téve és be van kapcsolva. A már felírt profilok így is, úgy is megmaradnak, és a keresés továbbra is megtalálja őket.
+A fajta ki van kapcsolva a fiókbeállításaidban, vagy egyetlen sablonja sincs közzétéve. Kapcsold be újra a **Névjegyek és egyebek** alatt, és ellenőrizd, hogy a sablonja, az állatoknál az **Egyszerű állat**, közzé van téve és be van kapcsolva. A már felírt profilok így is, úgy is megmaradnak, és a keresés továbbra is megtalálja őket.
 
 ## Ha a Hozzáadás nem használható
 
 A profilfajta listája megmondja, miért nem adhatsz hozzá semmit:
 
-- **Ez a fajta ki van kapcsolva.** A profilfajta ki van kapcsolva a fiókbeállításaidban. Kapcsold be újra a **Profilfajták** alatt.
-- **Semmit sem lehet hozzáadni, amíg nincs közzétéve sablon.** A profilfajtának egyetlen sablonja sincs közzétéve és bekapcsolva. A fiókbeállításaidban ellenőrizd, hogy a sablon, az állatoknál az **Egyszerű állat**, közzé van téve és be van kapcsolva.
+- **Ez a fajta ki van kapcsolva.** A profilfajta ki van kapcsolva a fiókbeállításaidban. Kapcsold be újra a **Névjegyek és egyebek** alatt.
+- **Semmit sem lehet hozzáadni, amíg nincs közzétéve sablon az Állatok fajtához.** A profilfajtának egyetlen sablonja sincs közzétéve és bekapcsolva. A fiókbeállításaidban ellenőrizd, hogy a sablon, az állatoknál az **Egyszerű állat**, közzé van téve és be van kapcsolva.
 
 ## Következő lépések
 

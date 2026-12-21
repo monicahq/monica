@@ -4,7 +4,7 @@ title: Aanmelden met GitHub, Google, Apple, Microsoft of Facebook
 description: Gebruik een GitHub-, Google-, Apple-, Microsoft- of Facebook-account om je aan te melden, en koppel er een aan een account dat je al hebt.
 slug: aanmelden-via-een-aanbieder
 section: je-account-en-beveiliging
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Aanmelden met GitHub, Google, Apple, Microsoft of Facebook
@@ -43,7 +43,7 @@ Meld je aan bij de dienst als erom gevraagd wordt en sta Monica toe. Je komt ter
 :::
 ::::
 
-Je account kan met één dienst tegelijk verbonden zijn. Koppel eerst de huidige los als je wilt wisselen.
+Je account kan met meerdere diensten verbonden zijn, elk één keer. Een dienst koppelen voegt een manier toe om je aan te melden en haalt er geen weg.
 
 ## Een dienst loskoppelen
 

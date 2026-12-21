@@ -4,7 +4,7 @@ title: Platserna där dina saker förvaras
 description: Beskriv platserna där dina saker förvaras, från ett hus ner till lådan på en hylla.
 slug: platser
 section: mallar-och-anpassning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Platserna där dina saker förvaras
@@ -49,4 +49,4 @@ Välj **Radera** på en plats. Knappen förblir nedtonad så länge platsen inne
 
 ## Vad som hör hemma på en plats
 
-Platser är där de saker du äger kommer att förvaras, när sakerna själva kan registreras. Fram till dess kan du bygga de platser du kommer att behöva. Sorterna av saker, och de uppgifter varje sort har, är [ägodelstyperna](possession-types).
+Platser är där dina @doc(customise.possessions, "ägodelar") förvaras, som @doc(customise.possession-locations) visar. Sorterna av saker, och de uppgifter varje sort har, är @doc(customise.possession-types, "ägodelstyperna").

@@ -4,7 +4,7 @@ title: Pag-ugnayin ang dalawang tao
 description: Itala kung paano magkaugnay ang dalawang tao para makita ng bawat pahina ang isa, kahit hindi mo pa alam ang pangalan ng isa.
 slug: pag-ugnayin-ang-dalawang-tao
 section: mga-relasyon-at-aktibidad
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Pag-ugnayin ang dalawang tao
@@ -58,7 +58,7 @@ Sa huling dalawang opsyon, iniaalok din ng form ang **Gumawa ng contact para sa 
 
 ## Mga relasyon sa pamilya at ang puno ng angkan
 
-Lumalabas din ang mga magulang, anak at kapareha sa labas ng tab na **Mga relasyon**. Ipinapakita ng tab na **Pangkalahatang tanaw** ang **Malapit na pamilya**, kasama ang mga anak at ang kasalukuyang kapareha, at gumuguhit ang tab na **Mga relasyon** ng **Puno ng angkan** ng mga magulang, kapareha at anak. Sa listahan lang lumalabas ang mga kaibigan, katrabaho at iba pang relasyon.
+Lumalabas din ang mga magulang, anak at kapareha sa labas ng tab na **Mga relasyon**. Ipinapakita ng tab na **Pangkalahatang tanaw** ang **Malapit na pamilya**, kasama ang mga magulang, mga anak at ang kasalukuyang kapareha, at gumuguhit ang tab na **Mga relasyon** ng **Puno ng angkan** ng mga magulang, kapareha at anak. Sa listahan lang lumalabas ang mga kaibigan, katrabaho at iba pang relasyon.
 
 ## Kung tumatanggi ang form
 

@@ -4,7 +4,7 @@ title: Canvia la configuració de la instància des de l’espai d’administrac
 description: Canvia un paràmetre de la teva instància des de l’espai d’administració, torna’l al valor del desplegament, llegeix els avisos i registra el bot de Telegram.
 slug: canvia-la-configuracio-de-la-instancia
 section: executa-la-teva-propia-instancia
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Canvia la configuració de la instància des de l’espai d’administració
@@ -78,6 +78,7 @@ Alguns canvis treuen alguna cosa. Per a aquests, el primer clic a **Desar** most
 | --- | --- |
 | Desactivar els enllaços d’inici de sessió | Els enllaços ja enviats per correu deixen de funcionar, i qui en tingui un necessita una altra manera d’entrar. |
 | Obrir el registre | Qualsevol persona que arribi a la instància pot crear un compte fins que el tanquis un altre cop. |
+| Desactivar els testimonis | Ningú no pot compartir ni editar un testimoni. |
 | Conservar les notificacions durant menys mesos | Les notificacions més antigues s’eliminen a la propera neteja, definitivament. |
 | Conservar els fitxers sense adjuntar durant menys dies | Els fitxers deslligats fa més temps es poden eliminar, i restaurar un registre ja no els recupera. |
 | Substituir el testimoni o el secret del bot de Telegram | Telegram deixa d’arribar a la instància fins que tornis a registrar el bot. |

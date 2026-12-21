@@ -4,7 +4,7 @@ title: Ríomhphoist a sheolann Monica
 description: Faigh gach ríomhphost is féidir le Monica a sheoladh chugat de réir a ábhair, cathain a sheoltar é, agus cén leathanach a mhíníonn cad atá le déanamh faoi.
 slug: riomhphoist
 section: tagairt
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 ---
 
 # Ríomhphoist a sheolann Monica
@@ -18,6 +18,7 @@ Liostaítear gach ceann i **Ríomhphoist seolta** nuair a sheoltar é, i do shoc
 | Ábhar | Seolta nuair | Léigh ansin |
 | --- | --- | --- |
 | Deimhnigh do sheoladh ríomhphoist | Cláraíonn tú, nó athraíonn tú do sheoladh ríomhphoist | @doc(start.create-account) |
+| Fáilte go Monica! | Cúpla nóiméad tar éis duit do chuntas a chruthú | @doc(start.create-account) |
 | Do nasc síniú isteach do Monica | Iarrann tú nasc síniú isteach | @doc(signin.magic-link) |
 | Roghnaigh pasfhocal nua do Monica | Iarrann tú nasc chun pasfhocal nua a roghnú | @doc(signin.forgot-password) |
 | Deimhnigh gur tusa atá ann ar Monica | Iarrann tú nasc chun athrú ar do shocruithe slándála a dheimhniú | @doc(security.password) |
@@ -28,6 +29,8 @@ Liostaítear gach ceann i **Ríomhphoist seolta** nuair a sheoltar é, i do shoc
 | Síniú isteach ó áit nua ar do chuntas Monica | Síníonn duine isteach ó sheoladh idirlín difriúil ón gceann deireanach | @doc(security.suspicious-activity) |
 | Cuireadh paseochair le do chuntas Monica | Cuirtear paseochair leis | @doc(security.passkeys) |
 | Baineadh paseochair de do chuntas Monica | Baintear paseochair | @doc(security.passkeys) |
+| Cuireadh eochair slándála le do chuntas Monica | Cuirtear eochair slándála leis don fhíordheimhniú dhá fhachtóir | @doc(security.two-factor) |
+| Baineadh eochair slándála de do chuntas Monica | Baintear eochair slándála | @doc(security.two-factor) |
 | Socraíodh pasfhocal ar do chuntas Monica | Socraítear pasfhocal ar chuntas nach raibh ceann aige | @doc(security.password) |
 | Athraíodh do phasfhocal Monica | Athraítear an pasfhocal, nó athshocraítear é ó nasc | @doc(security.password) |
 | Baineadh do phasfhocal Monica | Baintear an pasfhocal | @doc(security.password) |
@@ -49,8 +52,31 @@ Tagann tástáil cainéil eile, agus an cód a chruthaíonn uimhir ghutháin, ar
 
 | Ábhar | Seolta nuair |
 | --- | --- |
-| Tá rochtain iomlán ag do chuntas Monica anois | Tosaíonn síntiús, téann ceannach tríd, nó tugtar rochtain iomlán duit |
+| Go raibh maith agat as tacú le Monica! | Tosaíonn síntiús, nó téann ceannach tríd |
+| Tá rochtain iomlán ag do chuntas Monica anois | Filleann rochtain iomlán tar éis aisíocaíocht a chur ar ceal nó díospóid a bhuachan |
 | Tá do chuntas Monica ar an bplean saor in aisce arís | Críochnaíonn síntiús, teipeann ar íocaíocht roinnt uaireanta, nó aisíoctar nó cuirtear íocaíocht faoi dhíospóid. Ní scriostar aon rud |
+
+## Easpórtálacha agus iompórtálacha
+
+| Ábhar | Seolta nuair | Léigh ansin |
+| --- | --- | --- |
+| Tá d’easpórtáil réidh | Is féidir an easpórtáil a d’iarr tú faoi **Easpórtáil** i do shocruithe a íoslódáil | |
+| Theip ar d’easpórtáil | Níorbh fhéidir an easpórtáil a d’iarr tú a thógáil | |
+| Tá d’iompórtáil críochnaithe | Tá iompórtáil isteach i do chuntas déanta | @doc(import.monica-classic) |
+| Aisiompaíodh d’iompórtáil | Stop iompórtáil roimh an deireadh, agus baineadh an méid a bhí scríofa aici | @doc(import.monica-classic) |
+
+## Tacaíocht, teistiméireachtaí agus Nuacht
+
+| Ábhar | Seolta nuair | Léigh ansin |
+| --- | --- | --- |
+| Tá d’iarratas MON-482913 againn | Seolann tú iarratas ar thacaíocht. Athraíonn an uimhir | @doc(account.support) |
+| Freagra ar d’iarratas MON-482913 | Freagraíonn duine d’iarratas ar thacaíocht. Athraíonn an uimhir | @doc(account.support) |
+| Ceadaíodh do theistiméireacht | Ceadaíonn riarthóir do theistiméireacht | |
+| Níor ceadaíodh do theistiméireacht | Ní cheadaíonn riarthóir do theistiméireacht, agus an chúis leis | |
+| Freagra ar do thrácht in Nuacht | Freagraíonn riarthóir do thrácht príobháideach a d’fhág tú in Nuacht | |
+| Is féidir leat do chuntas a chruthú ar Monica anois | D’fhág tú do sheoladh ar an liosta feithimh, agus lig riarthóir isteach thú | |
+
+Más tusa a riarann an t-ásc, seolann Monica ríomhphost chugat freisin nuair a thagann iarratas ar thacaíocht nó teachtaireacht in iarratas, nuair a bhíonn teistiméireacht ag fanacht le hathbhreithniú, agus nuair a chaithfear teistiméireacht fhoilsithe a bhaint den suíomh gréasáin.
 
 ## An margadh
 

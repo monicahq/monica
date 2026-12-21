@@ -4,7 +4,7 @@ title: Com s’organitza Monica
 description: Entén com encaixen els comptes, les caixes fortes, els contactes, els perfils i les plantilles, i què pertany a què a Monica.
 slug: com-sorganitza-monica
 section: comenca-aqui
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Com s’organitza Monica
@@ -51,7 +51,7 @@ La diferència importa per a les relacions. Ross pot ser **amic** de Rachel, per
 
 ## Les plantilles donen forma a cada pàgina
 
-Una plantilla decideix què conté una pàgina: quines pestanyes té, quines seccions mostra cada pestanya i quins camps ofereix cada secció. Monica te’n dona dues per començar, **Contacte bàsic** per a persones i **Animal bàsic** per a animals de companyia.
+Una plantilla decideix què conté una pàgina: quines pestanyes té, quines seccions mostra cada pestanya i quins camps ofereix cada secció. Cada caixa forta nova fa servir **Contacte bàsic** per a persones i **Animal bàsic** per a animals de companyia. Monica també t’ofereix **Essencial**, **Amics i família**, **Xarxa professional** i **Retrat complet** per a persones, i **Animal** per a animals de companyia, perquè en triïs una altra.
 
 Quan vas obrir la pàgina de Rachel a @doc(start.first-contact), les pestanyes **General** i **Maneres de contactar** venien de **Contacte bàsic**. Les pestanyes **Resum** i **Relacions** sempre hi són, sigui quina sigui la plantilla.
 
@@ -65,7 +65,7 @@ Tota la resta la pots modelar tu mitjançant plantilles. Un aniversari o un gèn
 
 ## El contacte que et representa
 
-Monica té el concepte d’un contacte que et representa, anomenat contacte Jo. Cap pantalla no el crea encara, així que avui no el veuràs a la teva caixa forta.
+Cada caixa forta conté un contacte que et representa, anomenat contacte Jo. Monica el crea amb la caixa forta, amb el teu nom, i la seva pàgina porta la marca **Tu**. No compta per al pla gratuït a monicahq.com.
 
 ## Passos següents
 

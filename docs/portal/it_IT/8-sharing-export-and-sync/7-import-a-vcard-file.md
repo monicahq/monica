@@ -4,7 +4,7 @@ title: Importa un file vCard
 description: Porta i contatti di un file .vcf in una cassaforte, guarda prima cosa contiene il file, e scegli cosa succede alle persone che la cassaforte ha già.
 slug: importa-un-file-vcard
 section: condivisione-esportazione-e-sincronizzazione
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importa un file vCard
@@ -18,7 +18,7 @@ Puoi avviare l’importazione in due posti:
 
 ## Prima di iniziare
 
-- **Un modo per confermare che sei tu.** Le schermate di importazione chiedono la tua password, o un link inviato al tuo indirizzo email, prima di aprirsi.
+- **Un modo per confermare che sei tu.** Quando scegli **Leggi questo file**, Monica ti chiede di confermare che sei tu, con la tua password, una passkey o un link inviato al tuo indirizzo email.
 - **Una cassaforte per i contatti, o spazio per una nuova.** Il piano gratuito limita quanti contatti e quante casseforti può contenere un account, come elenca @doc(reference.limits). Se il file supererebbe un limite, Monica rifiuta di iniziare e dice quale.
 
 ## Importa il file in una cassaforte
@@ -82,7 +82,7 @@ Ogni scheda del file è o importata o elencata, quindi nessuna sparisce in silen
 
 ## Annulla un’importazione
 
-Mentre l’importazione scrive, seleziona **Ferma l’importazione** per rimuovere tutto ciò che ha scritto. Il tuo account resta com’era prima dell’inizio.
+Mentre l’importazione scrive, seleziona **Ferma l’importazione**, poi **Fermala e annullala**, per rimuovere tutto ciò che ha scritto. Il tuo account resta com’era prima dell’inizio.
 
 ## Passi successivi
 

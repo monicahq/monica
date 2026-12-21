@@ -4,7 +4,7 @@ title: سجّل الدخول عبر GitHub أو Google أو Apple أو Microsoft
 description: استخدم حساب GitHub أو Google أو Apple أو Microsoft أو Facebook لتسجيل الدخول، واربط واحدًا بحساب لديك بالفعل.
 slug: sajjil-al-dukhul-abr-muzawwid
 section: hisabuk-wa-amanuh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # سجّل الدخول عبر GitHub أو Google أو Apple أو Microsoft أو Facebook
@@ -43,7 +43,7 @@ last_updated: 2026-11-20
 :::
 ::::
 
-يمكن ربط حسابك بخدمة واحدة في كل مرة. وللتبديل، افصل الخدمة الحالية أولًا.
+يمكن ربط حسابك بعدة خدمات، كل واحدة منها مرة واحدة. وربط خدمة يضيف طريقة دخول ولا يزيل أي طريقة.
 
 ## افصل خدمة
 

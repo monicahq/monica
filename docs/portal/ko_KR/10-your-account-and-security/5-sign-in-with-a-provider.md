@@ -4,7 +4,7 @@ title: GitHub, Google, Apple, Microsoft, Facebook으로 로그인하기
 description: GitHub, Google, Apple, Microsoft 또는 Facebook 계정으로 로그인하고, 이미 가진 계정에 하나를 연결하세요.
 slug: github-google-apple-microsoft-facebookeuro-login
 section: gyejeonggwa-boan
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # GitHub, Google, Apple, Microsoft, Facebook으로 로그인하기
@@ -43,7 +43,7 @@ Monica는 로그인할 때마다 **Google 로 Monica에 로그인했습니다** 
 :::
 ::::
 
-계정은 한 번에 하나의 서비스에만 연결할 수 있습니다. 바꾸려면 먼저 현재 서비스의 연결을 해제하세요.
+계정에는 여러 서비스를 연결할 수 있으며, 서비스마다 한 번씩만 연결됩니다. 서비스를 연결하면 로그인 방법이 하나 늘어나고, 줄어드는 것은 없습니다.
 
 ## 서비스 연결 해제하기
 

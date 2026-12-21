@@ -4,7 +4,7 @@ title: Markaðstorg sniðmátanna
 description: Skoðaðu opinbera skrá yfir sniðmát og hluta sem fólk bjó til og sjáðu hvað þú getur ekki gert með henni enn.
 slug: markadstorg-snidmatanna
 section: snidmat-og-sersnid
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Markaðstorg sniðmátanna
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Markaðstorgið er opinber skrá yfir sniðmát og hluta sem fólk bjó til fyrir sig: prófíl fyrir hund, sniðmát fyrir skjólstæðinga meðferðaraðila, hluta fyrir tengiliði hljómsveitar. Hugmyndin er einföld: einhver hefur yfirleitt þegar búið til það sem þú þarft.
 
 ## Hvað þú getur gert í dag
+
+:::note
+Markaðstorgið er enn í smíðum, svo kveikt er á því aðgang fyrir aðgang. Þar til kveikt er á því fyrir þinn vantar **Markaðstorg** efst á skjáina, og gestur án aðgangs sér það aðeins þegar kveikt er á því fyrir alla aðganga.
+:::
 
 Þú getur skoðað skrána. Veldu **Markaðstorg** efst á hvaða skjá sem er, eða opnaðu það án aðgangs. Leitaðu eftir nafni og þrengdu listann eftir tegund (**Sniðmát** eða **Hlutar**), eftir flokki og eftir tungumáli, raðað eftir **Nýlega uppfært**, **Nýlega birt**, **Mest uppsett** eða **Nafn**.
 

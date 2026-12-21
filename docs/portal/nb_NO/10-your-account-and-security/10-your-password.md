@@ -4,7 +4,7 @@ title: Endre, opprett eller fjern passordet ditt
 description: Endre passordet når du kjenner det, opprett ett hvis kontoen ikke har noe, eller fjern det og stol på andre måter å logge inn på.
 slug: passordet-ditt
 section: kontoen-din-og-sikkerhet
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Endre, opprett eller fjern passordet ditt
@@ -23,7 +23,7 @@ Skriv det i **Nåværende passord**.
 :::
 
 :::step title="Skriv inn det nye"
-Skriv det i **Nytt passord** og igjen i **Bekreft nytt passord**. Det må ha minst 8 tegn.
+Skriv det i **Nytt passord** og igjen i **Bekreft nytt passord**. Det må ha minst 12 tegn, med store og små bokstaver, et tall og et symbol, og det må ikke være et som er kjent fra en datalekkasje.
 :::
 
 :::step title="Lagre"
@@ -33,13 +33,13 @@ Velg **Lagre**.
 
 Monica sier **Passordet ditt er endret.** Du forblir innlogget, og det nye passordet er det du skriver neste gang. Monica sender deg en e-post med emnet **Monica-passordet ditt ble endret**. **Sist endret** under skjemaet sier når du sist endret det.
 
-Når du endrer passordet, blir du ikke logget ut på de andre enhetene dine.
+Når du endrer passordet, blir du logget ut i alle andre nettlesere der du var innlogget. Tilkoblede apper og API-nøkler fortsetter å virke.
 
 Hvis du har glemt det nåværende passordet, følger du i stedet @doc(signin.forgot-password).
 
 ## Opprett et passord
 
-En konto som er opprettet med en ekstern tjeneste eller en passnøkkel, har ikke noe passord. Linjen **Passord** sier da **Ikke angitt**, og når den åpnes, **Denne kontoen har ikke passord.** For å legge til ett skriver du det i **Nytt passord** og **Bekreft nytt passord**, minst 8 tegn, og velger **Opprett et passord**.
+En konto som er opprettet med en ekstern tjeneste eller en passnøkkel, har ikke noe passord. Linjen **Passord** sier da **Ikke angitt**, og når den åpnes, **Denne kontoen har ikke passord.** For å legge til ett skriver du det i **Nytt passord** og **Bekreft nytt passord**, etter de samme reglene, og velger **Opprett et passord**.
 
 Monica sier **Passordet ditt er opprettet.** og sender deg en e-post med emnet **Et passord ble opprettet på Monica-kontoen din**.
 

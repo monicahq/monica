@@ -4,26 +4,24 @@ title: Fusiona dos contactes
 description: Fusiona dos registres d’una mateixa persona en un de sol, tria què conservar quan no coincideixen i desfés la fusió si cal.
 slug: fusiona-dos-contactes
 section: mantenir-els-registres-ordenats
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Fusiona dos contactes
 
-Quan una persona té dos registres, fusiona’ls. Un registre es queda i l’altre s’hi absorbeix: les seves respostes, la seva foto, els seus recordatoris i els seus enllaços per compartir hi passen. No es llença res, i pots desfer la fusió.
+Quan una persona té dos registres, fusiona’ls. Un registre es queda i l’altre s’hi absorbeix: les seves respostes, la seva foto, els seus recordatoris, els seus enllaços per compartir, les seves pertinences a grups, les seves relacions i les activitats en què participa hi passen. No es llença res, i pots desfer la fusió.
 
 Imagina que el teu telèfon ha sincronitzat una segona Phoebe Buffay, amb el seu correu de feina, al costat de la Phoebe que vas escriure a mà. Et quedes amb el teu registre i hi portes l’altre.
 
 ## Triar quin registre es queda
 
-El registre des de la pàgina del qual comences és el que es queda. Se’n conserven el nom, l’adreça i la plantilla. Per tant, comença pel millor dels dos, normalment el que has omplert tu.
+El registre des de la pàgina del qual comences és el que es queda. Se’n conserven l’adreça i la plantilla, i també el nom, tret que triïs el de l’altre allà on els dos noms difereixen. Per tant, comença pel millor dels dos, normalment el que has omplert tu.
 
 El contacte que et representa a tu pot quedar-se, però mai no es pot absorbir dins d’un altre contacte.
 
-## Moure primer les relacions i les activitats
+## Relacions i activitats
 
-Una fusió porta el que hi ha escrit a l’altre registre, però no les seves relacions ni les activitats en què participa. Aquestes es queden amb el registre absorbit, fora de la vista.
-
-Abans de fusionar, obre la pestanya **Relacions** del registre que marxa, afegeix de nou cadascuna de les seves relacions al registre que es queda, i treu-les després del que marxa. Pel que fa a les activitats, obre-les una a una des del registre que marxa i afegeix la persona que es queda sota **Qui hi era**. @doc(relationships.edit) i @doc(life-events.record) t’ho mostren.
+Una fusió també mou les relacions de l’altre registre i les activitats en què participa al registre que es queda. Una relació que el registre que es queda ja té, amb la mateixa persona i del mateix tipus, es conserva una sola vegada. Una activitat en què han participat tots dos registres llista la persona una sola vegada.
 
 ## Fusionar-los
 

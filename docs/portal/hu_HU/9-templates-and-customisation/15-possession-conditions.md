@@ -4,7 +4,7 @@ title: Add meg, milyen állapotban vannak a dolgaid
 description: Állítsd be azokat az állapotokat, amelyekben egy vagyontárgy lehet, a legjobbtól a legrosszabbig, mindegyiket a saját színével.
 slug: add-meg-milyen-allapotban-vannak-a-dolgaid
 section: sablonok-es-testreszabas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Add meg, milyen állapotban vannak a dolgaid
@@ -15,7 +15,7 @@ Nyisd meg a beállításaidat, és a **Javak** alatt válaszd a **Javak állapot
 
 A fiókod hattal indul, a legjobbtól a legrosszabbig: **Új**, **Szinte új**, **Használt**, **Kopott**, **Sérült** és **Törött**. Azon a nyelven vannak megírva, amelyet a fiókod létrehozásakor használtál, és bármelyiket módosíthatod, áthelyezheted vagy törölheted.
 
-Az, hogy egy vagyontárgynak állapotot adj, egy későbbi kiadásban érkezik. Egyelőre a listát készíted elő.
+Egy vagyontárgynak még nincs saját állapota. A listát akkor kínáljuk fel, amikor egy @doc(customise.possession-maintenance, "karbantartási munka") előtti és utáni állapotot rögzíted, valamint azt az állapotot, amelyben egy @doc(customise.possession-loans, "kölcsönzés") során elment és visszajött.
 
 ## Állapot hozzáadása
 

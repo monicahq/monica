@@ -4,7 +4,7 @@ title: Håll reda på ett husdjur eller något annat
 description: Registrera ett husdjur eller något annat som inte är en person som en profil, och se hur den skiljer sig från en kontakt.
 slug: hall-reda-pa-ett-husdjur
 section: personer
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Håll reda på ett husdjur eller något annat
@@ -13,7 +13,7 @@ Allt du vill komma ihåg är inte en person. Ross hade en apa som hette Marcel, 
 
 ## Profiler och kontakter
 
-En profil är en post för något som inte är en person. Varje profil hör till en sorts profil, och Monica förbereder en sort åt dig: **Djur**. Du kan skapa andra sorter i dina kontoinställningar, under **Sorters profil**.
+En profil är en post för något som inte är en person. Varje profil hör till en sorts profil, och Monica förbereder en sort åt dig: **Djur**. Du kan skapa andra sorter i dina kontoinställningar, under **Kontakter med mera**.
 
 En profil skiljer sig från en kontakt på två sätt:
 
@@ -24,7 +24,7 @@ En profil skiljer sig från en kontakt på två sätt:
 
 ## Lägg till ett husdjur
 
-Varje sorts profil har en egen post i valvets sidofält, under **Dina relationer**, efter **Personer**. En sort visas i varje valv när den är påslagen och en av dess mallar är publicerad.
+Varje sorts profil har en egen post i gruppen **Personer** i valvets sidofält, efter **Personer**. En sort visas i varje valv när den är påslagen och en av dess mallar är publicerad.
 
 ::::steps
 :::step title="Öppna listan över djur"
@@ -85,18 +85,18 @@ Välj **Spara**. Monica säger **Marcel är sparad** och visar hans sida igen.
 
 Att rätta en profil flyttar den aldrig till en nyare version av sin mall. Om mallen **Enkelt djur** har fått ett fält sedan Marcel skrevs ner frågar hans formulär fortfarande efter det som hans egen version frågar efter.
 
-Du kan inte radera en profil från webben ännu.
+För att radera en profil öppnar du dess formulär **Redigera** och väljer **Radera Marcel** längst ned, och bekräftar sedan. Den hamnar i valvets papperskorg, där du kan återställa den från valvets inställningar i 30 dagar.
 
 ## När en sorts profil saknas i sidofältet
 
-Sorten är avstängd i dina kontoinställningar, eller så är ingen av dess mallar publicerad. Slå på den igen under **Sorters profil**, och kontrollera att dess mall, **Enkelt djur** för djur, är publicerad och påslagen. Profiler som redan är nedskrivna finns kvar i båda fallen, och sökningen hittar dem fortfarande.
+Sorten är avstängd i dina kontoinställningar, eller så är ingen av dess mallar publicerad. Slå på den igen under **Kontakter med mera**, och kontrollera att dess mall, **Enkelt djur** för djur, är publicerad och påslagen. Profiler som redan är nedskrivna finns kvar i båda fallen, och sökningen hittar dem fortfarande.
 
 ## När Lägg till är otillgänglig
 
 Listan över en sorts profil säger varför du inte kan lägga till i den:
 
-- **Den här typen är avstängd.** Sorten av profil är avstängd i dina kontoinställningar. Slå på den igen under **Sorters profil**.
-- **Inget kan läggas till förrän en mall är publicerad.** Ingen mall för den här sortens profil är publicerad och påslagen. Kontrollera i dina kontoinställningar att mallen, **Enkelt djur** för djur, är publicerad och påslagen.
+- **Den här typen är avstängd.** Sorten av profil är avstängd i dina kontoinställningar. Slå på den igen under **Kontakter med mera**.
+- **Inget kan läggas till förrän en mall för Djur är publicerad.** Ingen mall för den här sortens profil är publicerad och påslagen. Kontrollera i dina kontoinställningar att mallen, **Enkelt djur** för djur, är publicerad och påslagen.
 
 ## Nästa steg
 

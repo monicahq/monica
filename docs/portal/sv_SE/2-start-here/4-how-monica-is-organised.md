@@ -4,7 +4,7 @@ title: Så är Monica organiserat
 description: Förstå hur konton, valv, kontakter, profiler och mallar hänger ihop och vad som hör till vad i Monica.
 slug: sa-ar-monica-organiserat
 section: borja-har
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Så är Monica organiserat
@@ -51,7 +51,7 @@ Skillnaden spelar roll för relationer. Ross kan vara Rachels **vän**, eftersom
 
 ## Mallar formar varje sida
 
-En mall avgör vad en sida innehåller: vilka flikar den har, vilka avsnitt varje flik visar och vilka fält varje avsnitt erbjuder. Monica ger dig två från början, **Enkel kontakt** för personer och **Enkelt djur** för husdjur.
+En mall avgör vad en sida innehåller: vilka flikar den har, vilka avsnitt varje flik visar och vilka fält varje avsnitt erbjuder. Varje nytt valv använder **Enkel kontakt** för personer och **Enkelt djur** för husdjur. Monica ger dig också **Det viktigaste**, **Vänner och familj**, **Professionellt nätverk** och **Fullständigt porträtt** för personer, och **Djur** för husdjur, som du kan välja i stället.
 
 När du öppnade Rachels sida i @doc(start.first-contact) kom flikarna **Allmänt** och **Sätt att nå varandra** från **Enkel kontakt**. Flikarna **Översikt** och **Relationer** finns alltid, oavsett mall.
 
@@ -65,7 +65,7 @@ Allt annat kan du forma genom mallar. En födelsedag eller ett kön är inte inb
 
 ## Kontakten som står för dig
 
-Monica har idén om en kontakt som representerar dig, kallad Jag-kontakten. Ingen skärm skapar den ännu, så du ser den inte i ditt valv i dag.
+Varje valv innehåller en kontakt som representerar dig, kallad Jag-kontakten. Monica skapar den tillsammans med valvet, under ditt namn, och dess sida är märkt **Du**. Den räknas inte mot gratisplanen på monicahq.com.
 
 ## Nästa steg
 

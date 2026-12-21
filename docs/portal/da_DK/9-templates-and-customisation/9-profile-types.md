@@ -4,7 +4,7 @@ title: Opret en slags profil
 description: Opret en slags profil til ting, der ikke er personer, såsom planter eller virksomheder, ved siden af de indbyggede Dyr.
 slug: opret-en-slags-profil
 section: skabeloner-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Opret en slags profil
@@ -47,7 +47,7 @@ Når en profil er gemt, vises den i sin liste og åbner på en side for sig, hvo
 
 - **Skift rækkefølge.** Træk en række for at ændre rækkefølgen, de slags profiler vises i, i boksens sidepanel.
 - **Slå fra.** Slå **Der kan oprettes nye poster af denne type** fra på den slags profil. Ingen kan tilføje nye, og de eksisterende profiler bliver.
-- **Slet.** Vælg **Slet** og derefter **Slet typen**. Det virker kun, så længe ingen profil af den slags findes. Ellers siger Monica **Typen indeholder stadig poster og bliver.** og foreslår at slå den fra i stedet.
+- **Slet.** Vælg **Slet denne type** og derefter **Slet typen**. Det virker kun, så længe ingen profil af den slags findes. Ellers siger Monica **Typen indeholder stadig poster og bliver.** og foreslår at slå den fra i stedet.
 
 ## Næste skridt
 

@@ -4,7 +4,7 @@ title: Opprett et hvelv
 description: Start et nytt hvelv for en annen del av livet, for eksempel jobb, og se hva gratisplanen tillater.
 slug: opprett-et-hvelv
 section: hvelv
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Opprett et hvelv
@@ -47,7 +47,7 @@ Monica sier **Hvelvet er opprettet.** og viser det på **Hvelvene dine**. Åpne 
 
 ## Hva det nye hvelvet starter med
 
-Et nytt hvelv starter tomt. For nye kontakter bruker det **Enkel kontakt**, malen Monica klargjorde for deg, og for dyr **Enkelt dyr**. Når kontoen din har mer enn én kontaktmal, viser skjemaet også **Hva en ny kontakt tar utgangspunkt i**, med en liste **Standardmal**, slik at du kan velge en annen fra starten. Du kan endre det senere i hvelvets innstillinger.
+Et nytt hvelv starter med én kontakt: den som står for deg, slik at du kan knytte personene du legger til, til deg selv. For nye kontakter bruker det **Enkel kontakt**, malen Monica klargjorde for deg, og for dyr **Enkelt dyr**. Når kontoen din har mer enn én kontaktmal, viser skjemaet også **Hva en ny kontakt tar utgangspunkt i**, med en liste **Standardmal**, slik at du kan velge en annen fra starten. Du kan endre det senere i hvelvets innstillinger.
 
 ## Standardhvelvet
 

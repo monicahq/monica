@@ -4,7 +4,7 @@ title: I luoghi in cui sono riposte le tue cose
 description: Descrivi i luoghi in cui sono riposte le tue cose, da una casa fino alla scatola su uno scaffale.
 slug: luoghi
 section: modelli-e-personalizzazione
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # I luoghi in cui sono riposte le tue cose
@@ -49,4 +49,4 @@ Scegli **Elimina** su un luogo. Il pulsante resta grigio finché il luogo ne con
 
 ## Cosa va in un luogo
 
-I luoghi sono dove saranno riposte le cose che possiedi, una volta che le cose stesse si potranno registrare. Fino ad allora, costruisci i posti che ti serviranno. I generi di cose, e i dettagli che ciascun genere porta, sono i [tipi di bene](possession-types).
+I luoghi sono dove sono riposti i tuoi @doc(customise.possessions, "beni"), come mostra @doc(customise.possession-locations). I generi di cose, e i dettagli che ciascun genere porta, sono i @doc(customise.possession-types, "tipi di bene").

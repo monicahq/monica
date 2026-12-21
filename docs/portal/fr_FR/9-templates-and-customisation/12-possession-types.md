@@ -4,7 +4,7 @@ title: Décrire ce que vous possédez
 description: Définissez les types de choses que vous possédez et les détails que porte chaque type, partagés par tous les coffres de votre compte.
 slug: decrire-ce-que-vous-possedez
 section: modeles-et-personnalisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Décrire ce que vous possédez
@@ -19,7 +19,7 @@ Votre compte arrive avec 25 types déjà écrits, chacun avec des champs adapté
 
 Ils sont écrits dans la langue que vous avez choisie à votre inscription. Ils sont à vous comme n’importe quel type que vous créez : renommez-les, modifiez leurs champs, ou supprimez ceux dont vous n’avez pas besoin. Un type que vous supprimez ne revient pas.
 
-Un type décrit une sorte de chose. L’endroit où les choses sont rangées est la liste distincte des [emplacements](locations), et les choses elles-mêmes sont vos @doc(customise.possessions, "biens").
+Un type décrit une sorte de chose. L’endroit où les choses sont rangées est la liste distincte des @doc(customise.locations, "emplacements"), et les choses elles-mêmes sont vos @doc(customise.possessions, "biens").
 
 ## Ajouter un type
 
@@ -55,6 +55,7 @@ Retirer un groupe garde ses champs. Ils deviennent des champs indépendants, pla
 | --- | --- |
 | Texte | Quelques mots, comme un numéro de série |
 | Nombre | Une quantité, comme une puissance |
+| Année | Une année, comme un millésime |
 | Date | Un jour, comme la fin d’une garantie |
 | Oui ou non | L’une de deux réponses |
 | Choix dans une liste | L’un des choix que vous avez écrits |

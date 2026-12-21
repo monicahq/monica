@@ -4,7 +4,7 @@ title: ものを置いておく場所
 description: 家から、棚の上の箱まで、ものを置いておく場所を説明します。
 slug: mono-wo-oite-oku-basho
 section: tenpureto-to-kasutamaizu
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # ものを置いておく場所
@@ -49,4 +49,4 @@ last_updated: 2026-11-20
 
 ## 場所に入るもの
 
-場所は、持っているものを置いておく場所です。ものそのものを記録できるようになったときに使います。それまでは、必要になる場所を作っておいてください。ものの種類と、それぞれの種類が持つ詳細は、[所有物の種類](possession-types)です。
+場所は、あなたの @doc(customise.possessions, "所有物") が置かれる場所で、@doc(customise.possession-locations) で説明しています。ものの種類と、それぞれの種類が持つ詳細は、@doc(customise.possession-types, "所有物の種類") です。

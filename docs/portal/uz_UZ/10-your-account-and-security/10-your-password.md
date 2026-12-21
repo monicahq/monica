@@ -4,7 +4,7 @@ title: Parolingizni oʻzgartirish, oʻrnatish yoki olib tashlash
 description: Parolingizni bilsangiz, oʻzgartiring, hisobingizda yoʻq boʻlsa, birini oʻrnating yoki uni olib tashlab, kirishning boshqa yoʻllariga tayaning.
 slug: parolingiz
 section: hisobingiz-va-xavfsizlik
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Parolingizni oʻzgartirish, oʻrnatish yoki olib tashlash
@@ -23,7 +23,7 @@ Uni **Hozirgi parol** maydoniga yozing.
 :::
 
 :::step title="Yangisini kiriting"
-Uni **Yangi parol** maydoniga va yana **Yangi parolni tasdiqlash** maydoniga yozing. Kamida 8 ta belgi kerak.
+Uni **Yangi parol** maydoniga va yana **Yangi parolni tasdiqlash** maydoniga yozing. Kamida 12 ta belgi kerak: bosh va kichik harflar, raqam va belgi boʻlishi hamda parol maʻlumotlar sizib chiqishidan maʻlum boʻlmasligi lozim.
 :::
 
 :::step title="Saqlang"
@@ -33,13 +33,13 @@ Uni **Yangi parol** maydoniga va yana **Yangi parolni tasdiqlash** maydoniga yoz
 
 Monica **Parolingiz oʻzgartirildi.** deydi. Siz tizimda qolasiz va keyingi safar yangi parolni yozasiz. Monica sizga **Monica parolingiz oʻzgartirildi** mavzusi bilan xat yuboradi. Shakl ostidagi **Oxirgi oʻzgarish** parolni oxirgi marta qachon oʻzgartirganingizni aytadi.
 
-Parolni oʻzgartirish sizni boshqa qurilmalaringizda tizimdan chiqarmaydi.
+Parolni oʻzgartirish sizni tizimga kirgan boshqa har bir brauzerda tizimdan chiqaradi. Ulangan ilovalar va API kalitlari ishlashda davom etadi.
 
 Hozirgi parolni unutgan boʻlsangiz, buning oʻrniga @doc(signin.forgot-password) sahifasiga qarang.
 
 ## Parol oʻrnatish
 
-Tashqi xizmat yoki kirish kaliti bilan yaratilgan hisobda parol boʻlmaydi. U holda **Parol** qatori **Oʻrnatilmagan** deydi, ochilganda esa **Bu hisobda parol yo’q.** deydi. Qoʻshish uchun uni **Yangi parol** va **Yangi parolni tasdiqlash** maydonlariga, kamida 8 ta belgi, yozing va **Parol oʻrnatish** tugmasini bosing.
+Tashqi xizmat yoki kirish kaliti bilan yaratilgan hisobda parol boʻlmaydi. U holda **Parol** qatori **Oʻrnatilmagan** deydi, ochilganda esa **Bu hisobda parol yo’q.** deydi. Qoʻshish uchun uni **Yangi parol** va **Yangi parolni tasdiqlash** maydonlariga, xuddi shu qoidalarga amal qilib, yozing va **Parol oʻrnatish** tugmasini bosing.
 
 Monica **Parolingiz oʻrnatildi.** deydi va sizga **Monica hisobingizda parol oʻrnatildi** mavzusi bilan xat yuboradi.
 

@@ -4,7 +4,7 @@ title: Afegeix una cosa que tens
 description: Registra en una caixa forta una cosa que tens, amb el seu tipus, on es guarda, què val i les seves paraules clau.
 slug: afegeix-una-cosa-que-tens
 section: plantilles-i-personalitzacio
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Afegeix una cosa que tens
@@ -27,7 +27,7 @@ Tria un bé a **Tots els béns** per obrir-ne la pàgina. La part de dalt de la 
 
 **Resum** mostra la descripció i, a **Detalls**, els camps del seu tipus que has omplert, en els grups que defineix el tipus. Els camps que s’han deixat buits no es mostren. Al costat, **Valor estimat actual** dona la seva darrera @doc(customise.possession-valuations, "valoració"), d’on ve i com ha variat respecte de l’anterior, o el seu valor declarat mentre no té cap valoració. Una llista breu dona el tipus, on es guarda, l’estat, com i quan el vas aconseguir i de part de qui (tots dos es llegeixen de les seves @doc(customise.possession-transactions, "transaccions")), qui l’assegura i per quant (es llegeix de la seva @doc(customise.possession-insurance, "assegurança")), i quants en tens quan és més d’un.
 
-**Transaccions** registra els diners i la propietat que canvien de mans per a aquest bé, **Assegurança** registra com s’assegura, un registre per període de pòlissa, **Valoracions** registra què val al llarg dels anys, **Procedència** registra @doc(customise.possession-provenance, "d’on ve") i qui l’ha tingut, **Manteniment** registra la @doc(customise.possession-maintenance, "feina que s’hi ha fet"), un registre per tasca, **Préstecs** registra @doc(customise.possession-loans, "qui el té") quan surt de les teves mans sense canviar de propietari, i **Ubicacions** registra @doc(customise.possession-locations, "on es guarda") ara i tots els llocs on ha estat. L’última secció de la pàgina, **Documents**, ja surt a la llista però arribarà en una versió posterior.
+**Cronologia** reuneix tot el que s’ha registrat a les altres seccions en una sola llista, tal com mostra @doc(customise.possession-timeline). **Transaccions** registra els diners i la propietat que canvien de mans per a aquest bé, **Assegurança** registra com s’assegura, un registre per període de pòlissa, **Valoracions** registra què val al llarg dels anys, **Procedència** registra @doc(customise.possession-provenance, "d’on ve") i qui l’ha tingut, **Manteniment** registra la @doc(customise.possession-maintenance, "feina que s’hi ha fet"), un registre per tasca, **Préstecs** registra @doc(customise.possession-loans, "qui el té") quan surt de les teves mans sense canviar de propietari, i **Ubicacions** registra @doc(customise.possession-locations, "on es guarda") ara i tots els llocs on ha estat. L’última secció de la pàgina, **Documents**, ja surt a la llista però arribarà en una versió posterior.
 
 **Edita** obre el formulari amb què vas afegir el bé, omplert amb el que conté: el nom, la descripció, els camps del seu tipus, on es guarda, el valor declarat, les paraules clau i si és destacat. Canvia el que calgui i tria **Desa els canvis**. El tipus no es pot canviar. Si buides un camp, s’elimina el que contenia.
 

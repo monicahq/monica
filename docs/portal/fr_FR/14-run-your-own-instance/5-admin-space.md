@@ -4,7 +4,7 @@ title: À quoi sert l’espace d’administration
 description: Comprenez ce qu’un administrateur peut faire dans l’espace d’administration, ce que contient chaque zone, ce qui reste hors de portée, et comment chaque action est enregistrée.
 slug: a-quoi-sert-l-espace-d-administration
 section: heberger-votre-propre-instance
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # À quoi sert l’espace d’administration
@@ -31,6 +31,7 @@ Les autres zones sont regroupées selon ce que vous y faites.
 
 - **Modération** : les modèles que les gens ont proposés à la @doc(marketplace.overview, "place de marché"), que vous approuvez ou refusez. Voir @doc(admin.moderation).
 - **Rapports des agents** : les problèmes que des agents IA ont rencontrés en travaillant dans le compte de quelqu’un, chacun avec ce qui a été demandé et la correction que l’agent propose.
+- **Liste d’attente** : les adresses que des visiteurs ont laissées pour attendre un compte pendant que les inscriptions sont fermées. En admettre une envoie à cette personne un lien pour créer son compte.
 
 **Personnes** contient qui se trouve sur l’instance :
 

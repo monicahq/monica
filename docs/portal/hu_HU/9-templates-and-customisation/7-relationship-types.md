@@ -4,7 +4,7 @@ title: Adj hozzá saját kapcsolattípusokat
 description: Adj hozzá saját kapcsolattípusokat, például Keresztszülő, és sorold őket egy kategóriába.
 slug: adj-hozza-sajat-kapcsolattipusokat
 section: sablonok-es-testreszabas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Adj hozzá saját kapcsolattípusokat
@@ -52,7 +52,7 @@ A **Szülő / Gyermek** rajzolja a családfát, az **Élettárs**, a **Jegyes** 
 ## A típus felkínálásának megszüntetése, vagy törlése
 
 - **A felkínálás megszüntetése.** A típusnál kapcsold ki az **Ennek a típusnak a felkínálása új kapcsolatokhoz** beállítást. Kikerül a kapcsolat űrlapjáról, és minden, amit már leírtál vele, ugyanúgy olvasható tovább.
-- **Törlés.** Válaszd a **Törlés**, majd a **Típus törlése** gombot. Ez csak az általad hozzáadott olyan típusnál működik, amelyet egyetlen kapcsolat sem használ. A Monica a többit elutasítja: **A típus a fiókoddal érkezett, és megmarad.** vagy **Ezzel a típussal vannak rögzített kapcsolatok, ezért megmarad.**
+- **Törlés.** Válaszd az **Ennek a típusnak a törlése**, majd a **Típus törlése** gombot. Ez csak az általad hozzáadott olyan típusnál működik, amelyet egyetlen kapcsolat sem használ. A Monica a többit elutasítja: **A típus a fiókoddal érkezett, és megmarad.** vagy **Ezzel a típussal vannak rögzített kapcsolatok, ezért megmarad.**
 
 ## Kategóriák
 

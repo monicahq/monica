@@ -4,7 +4,7 @@ title: Magbahagi ng contact gamit ang link
 description: Gumawa ng pribadong read only na link sa isang contact na nagpapakita lang ng pinili mo, maaaring mag-expire, at maaaring itigil anumang oras.
 slug: magbahagi-ng-contact-gamit-ang-link
 section: pagbabahagi-pag-export-at-sync
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Magbahagi ng contact gamit ang link
@@ -19,11 +19,11 @@ Mga contact lang ang maibabahagi sa ganitong paraan. Walang link para sa buong k
 
 ::::steps
 :::step title="Buksan ang mga sharing link"
-Sa pahina ni Joey, buksan ang menu sa tabi ng **I-edit ang contact** at piliin ang **Ibahagi**. Inililista ng screen ang mga link na nagawa mo na para sa kanya.
+Sa pahina ni Joey, buksan ang menu sa tabi ng **I-edit ang contact** at piliin ang **Ibahagi**. Habang may live na link sa kanya, sinasabi na lang ng item kung ilan, gaya ng **Ibinahagi ng isang link**. Inililista ng screen ang mga link na nagawa mo na para sa kanya.
 :::
 
 :::step title="Magsimula ng bagong link"
-Piliin ang **Gumawa ng sharing link**, o **Gumawa ng iyong unang sharing link** kapag wala pa.
+Piliin ang **Gumawa ng sharing link**. Kapag wala pa, sinasabi ng screen ang **Gumawa ng iyong unang sharing link** sa itaas ng parehong button.
 
 ::screenshot{label="Ang form na Ibahagi si Joey Tribbiani, na may Pangalanan ang link na ito, Kung para kanino ito, Titigil sa paggana, Password at ang mga pagpipilian kung ano ang nakikita ng tumatanggap" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Itinatago ng Monica ang bawat pagbisita. Ang nagpapatakbo ng Monica mo ay maaari
 
 ## Baguhin ang ipinapakita ng link
 
-Sa link, piliin ang **Baguhin** o **Baguhin ang ipinapakita ng Para kay Rachel, sa birthday party**, ayusin ang mga seksyon, ang expiry o ang password, saka piliin ang **I-save ang ipinapakita nito**. Sasabihin ng Monica na **Nabago ang link.** Mananatili ang address, at makikita ni Rachel ang pagbabago sa susunod niyang pagbukas ng pahina.
+Sa link, piliin ang **Baguhin**. Sa **Baguhin ang ipinapakita ng Para kay Rachel, sa birthday party**, ayusin ang mga seksyon, ang expiry o ang password, saka piliin ang **I-save ang ipinapakita nito**. Sasabihin ng Monica na **Nabago ang link.** Mananatili ang address, at makikita ni Rachel ang pagbabago sa susunod niyang pagbukas ng pahina.
 
 Para alisin ang password, lagyan ng tsek ang **Tumigil sa paghingi ng password**. Para panatilihin ang kasalukuyan, iwanang walang laman ang **Password**.
 

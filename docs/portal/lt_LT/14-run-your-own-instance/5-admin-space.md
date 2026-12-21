@@ -4,7 +4,7 @@ title: Kam skirta administravimo erdvė
 description: Sužinokite, ką administratorius gali daryti administravimo erdvėje, ką laiko kiekviena sritis, kas lieka nepasiekiama ir kaip įrašomas kiekvienas veiksmas.
 slug: administravimo-erdve
 section: paleiskite-savo-egzemplioriu
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Kam skirta administravimo erdvė
@@ -31,6 +31,7 @@ Skiltyje **Tvarkytinos** yra tai, kas laukia sprendimo:
 
 - **Prekyvietės peržiūra**: šablonai, kuriuos žmonės pateikė @doc(marketplace.overview, "prekyvietei") ir kuriuos jūs patvirtinate arba atmetate. Žr. @doc(admin.moderation).
 - **Agentų ataskaitos**: problemos, su kuriomis DI agentai susidūrė dirbdami kieno nors paskyroje, kiekviena su tuo, kas buvo prašyta, ir agento siūlomu sprendimu.
+- **Laukiančiųjų sąrašas**: adresai, kuriuos lankytojai paliko, kad lauktų paskyros, kol registracija uždaryta. Įleidus vieną, tam žmogui išsiunčiamas laiškas su nuoroda paskyrai susikurti.
 
 Skiltyje **Žmonės** yra tai, kas yra egzemplioriuje:
 

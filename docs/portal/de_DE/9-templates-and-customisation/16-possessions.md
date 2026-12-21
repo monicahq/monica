@@ -4,7 +4,7 @@ title: Etwas hinzufügen, das Sie besitzen
 description: Erfassen Sie in einem Tresor etwas, das Sie besitzen, mit seinem Typ, seinem Aufbewahrungsort, seinem Wert und seinen Schlagwörtern.
 slug: etwas-hinzufuegen-das-sie-besitzen
 section: vorlagen-und-anpassung
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Etwas hinzufügen, das Sie besitzen
@@ -27,7 +27,7 @@ Wählen Sie in **Gesamter Besitz** ein Besitztum, um seine Seite zu öffnen. Der
 
 **Überblick** zeigt seine Beschreibung und darunter unter **Details** die Felder seines Typs, die Sie ausgefüllt haben, in den Gruppen, die der Typ festlegt. Leere Felder werden nicht angezeigt. Daneben nennt **Aktueller Schätzwert** seine letzte @doc(customise.possession-valuations, "Bewertung"), woher sie stammt und wie sie sich gegenüber der vorherigen verändert hat, oder seinen angegebenen Wert, solange es keine Bewertung hat. Eine kurze Liste nennt seinen Typ, seinen Aufbewahrungsort, seinen Status, wie und wann Sie es erhalten haben und von wem es stammt (beides wird aus seinen @doc(customise.possession-transactions, "Transaktionen") gelesen), wer es versichert und für wie viel (gelesen aus seiner @doc(customise.possession-insurance, "Versicherung")) und wie viele Sie davon haben, wenn es mehr als eines ist.
 
-**Transaktionen** erfasst, wann Geld oder Eigentum dafür den Besitzer wechselte, **Versicherung** erfasst, wie es versichert ist, ein Eintrag je Policenzeitraum, **Bewertungen** erfasst, was es über die Jahre wert ist, **Provenienz** erfasst, @doc(customise.possession-provenance, "woher es stammt") und wer es besessen hat, **Wartung** erfasst die @doc(customise.possession-maintenance, "daran ausgeführten Arbeiten"), ein Eintrag je Auftrag, **Leihgaben** erfasst, @doc(customise.possession-loans, "wer es hat"), wenn es Ihre Hände verlässt, ohne den Eigentümer zu wechseln, und **Standorte** erfasst, @doc(customise.possession-locations, "wo es aufbewahrt wird"), jetzt und überall, wo es gewesen ist. Der letzte Abschnitt der Seite, **Dokumente**, ist aufgeführt, kommt aber mit einer späteren Version.
+**Chronik** führt alles, was in den anderen Abschnitten erfasst ist, in einer Liste zusammen, wie @doc(customise.possession-timeline) zeigt. **Transaktionen** erfasst, wann Geld oder Eigentum dafür den Besitzer wechselte, **Versicherung** erfasst, wie es versichert ist, ein Eintrag je Policenzeitraum, **Bewertungen** erfasst, was es über die Jahre wert ist, **Provenienz** erfasst, @doc(customise.possession-provenance, "woher es stammt") und wer es besessen hat, **Wartung** erfasst die @doc(customise.possession-maintenance, "daran ausgeführten Arbeiten"), ein Eintrag je Auftrag, **Leihgaben** erfasst, @doc(customise.possession-loans, "wer es hat"), wenn es Ihre Hände verlässt, ohne den Eigentümer zu wechseln, und **Standorte** erfasst, @doc(customise.possession-locations, "wo es aufbewahrt wird"), jetzt und überall, wo es gewesen ist. Der letzte Abschnitt der Seite, **Dokumente**, ist aufgeführt, kommt aber mit einer späteren Version.
 
 **Bearbeiten** öffnet das Formular, mit dem Sie das Besitztum hinzugefügt haben, gefüllt mit dem, was es enthält: seinen Namen, seine Beschreibung, die Felder seines Typs, seinen Aufbewahrungsort, seinen angegebenen Wert, seine Schlagwörter und ob es hervorgehoben ist. Ändern Sie, was Sie brauchen, und wählen Sie **Änderungen speichern**. Sein Typ lässt sich nicht ändern. Wenn Sie ein Feld leeren, wird entfernt, was es enthielt.
 

@@ -4,7 +4,7 @@ title: A helyek, ahol a dolgaid vannak
 description: Írd le a helyeket, ahol a dolgaid vannak, a háztól a polcon lévő dobozig.
 slug: helyek-ahol-a-dolgaid-vannak
 section: sablonok-es-testreszabas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # A helyek, ahol a dolgaid vannak
@@ -49,4 +49,4 @@ Válaszd a **Törlés** gombot egy helyszínnél. A gomb szürke marad, amíg a 
 
 ## Mi kerül egy helyszínre
 
-A helyszínek azok a helyek, ahol a birtokolt dolgaidat tartod majd, amint maguk a dolgok is rögzíthetők. Addig építsd meg a helyeket, amelyekre szükséged lesz. A dolgok fajtái és az egyes fajták adatai a [javaktípusok](possession-types).
+A helyszínek azok a helyek, ahol a @doc(customise.possessions, "vagyontárgyaid") vannak elhelyezve, ahogy a @doc(customise.possession-locations) megmutatja. A dolgok fajtái és az egyes fajták adatai a @doc(customise.possession-types, "javaktípusok").

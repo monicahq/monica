@@ -4,7 +4,7 @@ title: Mihin ylläpitoaluetta käytetään
 description: Ymmärrä, mitä ylläpitäjä voi tehdä ylläpitoalueella, mitä kukin alue sisältää, mikä jää ulottumattomiin ja miten jokainen toimenpide kirjataan.
 slug: mihin-yllapitoaluetta-kaytetaan
 section: yllapida-omaa-instanssia
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Mihin ylläpitoaluetta käytetään
@@ -31,6 +31,7 @@ Muut alueet on ryhmitelty sen mukaan, mitä niissä tehdään.
 
 - **Markkinapaikan tarkistus**: mallit, jotka ihmiset ehdottivat @doc(marketplace.overview, "markkinapaikalle") ja jotka sinä hyväksyt tai hylkäät. Katso @doc(admin.moderation).
 - **Agenttiraportit**: ongelmat, joita tekoälyagentit kohtasivat työskennellessään jonkun tilillä, kukin tietoineen siitä, mitä pyydettiin, ja korjauksesta, jota agentti ehdottaa.
+- **Jonotuslista**: osoitteet, jotka vierailijat ovat jättäneet odottaakseen tiliä, kun rekisteröityminen on suljettu. Kun päästät yhden sisään, hän saa sähköpostin, jossa on linkki tilin luomiseen.
 
 **Ihmiset** sisältää sen, ketä instanssissa on:
 

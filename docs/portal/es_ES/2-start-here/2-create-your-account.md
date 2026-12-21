@@ -4,7 +4,7 @@ title: Crear su cuenta
 description: Regístrese con una clave de acceso o una contraseña, confirme su dirección de correo y abra la primera bóveda que Monica le prepara.
 slug: crear-su-cuenta
 section: empezar-aqui
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Crear su cuenta
@@ -21,10 +21,10 @@ Vaya a monicahq.com, o a la dirección de la instancia que usa si alguien admini
 
 ## Elegir cómo iniciará sesión
 
-Monica ofrece dos formas de iniciar sesión, y el formulario empieza con la primera.
+Monica ofrece dos formas de iniciar sesión, y el formulario empieza con una contraseña.
 
-- **Una clave de acceso.** Su dispositivo la desbloquea con su huella digital, su rostro o el PIN del dispositivo. No hay nada que recordar ni que escribir. Una clave de acceso necesita una conexión segura: si el formulario dice **Las claves de acceso necesitan una conexión segura**, la dirección no empieza por `https` y la cuenta se crea con una contraseña.
-- **Una contraseña.** De al menos 8 caracteres.
+- **Una clave de acceso.** Su dispositivo la desbloquea con su huella digital, su rostro o el PIN del dispositivo. No hay nada que recordar ni que escribir. Una clave de acceso necesita una conexión segura: si la dirección no empieza por `https`, el formulario ofrece solo una contraseña.
+- **Una contraseña.** El formulario dice qué necesita bajo los campos de la contraseña. En monicahq.com, son al menos 12 caracteres con mayúsculas y minúsculas, un número y un símbolo, y Monica rechaza una contraseña conocida por una filtración de datos.
 
 Puede añadir la otra forma más adelante, desde **Ajustes**, en **Seguridad y acceso**.
 
@@ -41,8 +41,8 @@ Rellene **Nombre**, **Apellido** y **Dirección de correo**. Monica rechaza las 
 ::screenshot{label="El formulario Crear su cuenta, listo para una clave de acceso" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Elija una contraseña, si quiere una"
-Para usar una contraseña en lugar de una clave de acceso, elija **Otras opciones** y rellene **Contraseña** y **Confirmar contraseña**. Para volver a una clave de acceso, elija **Usar una clave de acceso**.
+:::step title="Elija una contraseña o una clave de acceso"
+Rellene **Contraseña** y **Confirmar contraseña**. Para usar una clave de acceso en lugar de una contraseña, elija **Usar una clave de acceso**. Para volver a una contraseña, elija **Establecer una contraseña**.
 :::
 
 :::step title="Acepte las condiciones"
@@ -50,7 +50,7 @@ Marque la casilla que indica que acepta las condiciones de uso y la política de
 :::
 
 :::step title="Cree la cuenta"
-Elija **Crear una clave de acceso**, o **Siguiente paso: valide su dirección de correo** si eligió una contraseña.
+Elija **Siguiente paso: valide su dirección de correo**, o **Crear una clave de acceso** si eligió una clave de acceso.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Llega a **Sus bóvedas**. Monica ya ha creado una bóveda para usted, llamada **
 Abra **Personal**. Su panel está vacío por ahora, como es de esperar: todavía no hay nadie en ella.
 
 :::note
-Justo después de registrarse, Monica prepara sus plantillas y sus listas en segundo plano. Si, durante el primer minuto, el formulario de una persona nueva dice que la bóveda no tiene ninguna plantilla de la que partan los contactos nuevos, espere un momento y ábralo de nuevo.
+Justo después de registrarse, Monica prepara en segundo plano sus otras plantillas, sus tipos de relación y sus tipos de actividad. Si, durante el primer minuto, un formulario dice que todavía no hay nada que elegir, espere un momento y ábralo de nuevo.
 :::
 
 ## Registrarse con otro servicio

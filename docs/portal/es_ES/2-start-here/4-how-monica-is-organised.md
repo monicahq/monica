@@ -4,7 +4,7 @@ title: Cómo está organizado Monica
 description: Entienda cómo encajan las cuentas, las bóvedas, los contactos, los perfiles y las plantillas, y qué pertenece a qué en Monica.
 slug: como-esta-organizado-monica
 section: empezar-aqui
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Cómo está organizado Monica
@@ -51,7 +51,7 @@ La diferencia importa para las relaciones. Ross puede ser **amigo** de Rachel, p
 
 ## Las plantillas dan forma a cada página
 
-Una plantilla decide qué contiene una página: qué pestañas tiene, qué secciones muestra cada pestaña y qué campos ofrece cada sección. Monica le da dos para empezar, **Contacto básico** para las personas y **Animal básico** para las mascotas.
+Una plantilla decide qué contiene una página: qué pestañas tiene, qué secciones muestra cada pestaña y qué campos ofrece cada sección. Cada bóveda nueva usa **Contacto básico** para las personas y **Animal básico** para las mascotas. Monica le da además **Esencial**, **Amigos y familia**, **Red profesional** y **Retrato completo** para las personas, y **Animal** para las mascotas, para que elija en su lugar.
 
 Cuando abrió la página de Rachel en @doc(start.first-contact), sus pestañas **General** y **Formas de contactar** venían de **Contacto básico**. Las pestañas **Resumen** y **Relaciones** siempre están, sea cual sea la plantilla.
 
@@ -65,7 +65,7 @@ Todo lo demás lo configura usted mediante plantillas. Un cumpleaños o un géne
 
 ## El contacto que le representa
 
-Monica tiene la idea de un contacto que le representa a usted, llamado el contacto Yo. Ninguna pantalla lo crea todavía, así que hoy no lo verá en su bóveda.
+Cada bóveda contiene un contacto que le representa a usted, llamado el contacto Yo. Monica lo crea con la bóveda, con su nombre, y su página lleva la marca **Usted**. No cuenta para el plan gratuito en monicahq.com.
 
 ## Pasos siguientes
 

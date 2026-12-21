@@ -4,7 +4,7 @@ title: Tạo một kho
 description: Bắt đầu một kho mới cho một phần khác của cuộc sống, chẳng hạn công việc, và xem gói miễn phí cho phép những gì.
 slug: tao-mot-kho
 section: kho
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Tạo một kho
@@ -47,7 +47,7 @@ Monica báo **Đã tạo kho.** và hiển thị nó trong **Kho của bạn**. 
 
 ## Kho mới bắt đầu với những gì
 
-Một kho mới bắt đầu trống. Với các liên hệ mới, nó dùng **Liên hệ cơ bản**, mẫu Monica đã chuẩn bị cho bạn, và với động vật, **Động vật cơ bản**. Khi tài khoản của bạn có nhiều hơn một mẫu liên hệ, biểu mẫu cũng hiển thị **Một liên hệ mới bắt đầu từ đâu**, với một danh sách **Mẫu mặc định**, để bạn chọn mẫu khác ngay từ đầu. Bạn có thể đổi nó sau trong thiết lập của kho.
+Một kho mới bắt đầu với một liên hệ: liên hệ đại diện cho bạn, để bạn liên kết những người bạn thêm với chính mình. Với các liên hệ mới, nó dùng **Liên hệ cơ bản**, mẫu Monica đã chuẩn bị cho bạn, và với động vật, **Động vật cơ bản**. Khi tài khoản của bạn có nhiều hơn một mẫu liên hệ, biểu mẫu cũng hiển thị **Một liên hệ mới bắt đầu từ đâu**, với một danh sách **Mẫu mặc định**, để bạn chọn mẫu khác ngay từ đầu. Bạn có thể đổi nó sau trong thiết lập của kho.
 
 ## Kho mặc định
 

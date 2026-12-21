@@ -4,7 +4,7 @@ title: Búðu til aðgang
 description: Skráðu þig með aðgangslykli eða lykilorði, staðfestu netfangið og opnaðu fyrstu hvelfinguna sem Monica útbýr fyrir þig.
 slug: budu-til-adgang
 section: byrjadu-her
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Búðu til aðgang
@@ -21,10 +21,10 @@ Farðu á monicahq.com, eða á slóð uppsetningarinnar sem þú notar ef einhv
 
 ## Veldu hvernig þú skráir þig inn
 
-Monica býður tvær leiðir til að skrá sig inn og eyðublaðið byrjar á þeirri fyrri.
+Monica býður tvær leiðir til að skrá sig inn og eyðublaðið byrjar á lykilorði.
 
-- **Aðgangslykill.** Tækið þitt opnar hann með fingrafari, andliti eða PIN-númeri tækisins. Það er ekkert að muna og ekkert að slá inn. Aðgangslykill krefst öruggrar tengingar: ef eyðublaðið segir **Aðgangslyklar krefjast öruggrar tengingar** byrjar slóðin ekki á `https` og aðgangurinn er þá búinn til með lykilorði í staðinn.
-- **Lykilorð.** Að minnsta kosti 8 stafir.
+- **Aðgangslykill.** Tækið þitt opnar hann með fingrafari, andliti eða PIN-númeri tækisins. Það er ekkert að muna og ekkert að slá inn. Aðgangslykill krefst öruggrar tengingar: ef slóðin byrjar ekki á `https` býður eyðublaðið aðeins lykilorð.
+- **Lykilorð.** Eyðublaðið segir undir lykilorðsreitunum hvað það þarf. Á monicahq.com eru það að minnsta kosti 12 stafir með há- og lágstöfum, tölustaf og tákni, og Monica hafnar lykilorði sem er þekkt úr gagnaleka.
 
 Þú getur bætt hinni leiðinni við síðar, í **Stillingar**, undir **Öryggi og aðgangur**.
 
@@ -41,8 +41,8 @@ Fylltu út **Fornafn**, **Eftirnafn** og **Netfang**. Monica hafnar netföngum f
 ::screenshot{label="Eyðublaðið Búa til aðgang, tilbúið fyrir aðgangslykil" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Veldu lykilorð, ef þú vilt"
-Til að nota lykilorð í stað aðgangslykils skaltu velja **Fleiri valkostir** og fylla út **Lykilorð** og **Staðfesta lykilorð**. Til að fara aftur í aðgangslykil skaltu velja **Nota aðgangslykil í staðinn**.
+:::step title="Veldu lykilorð eða aðgangslykil"
+Fylltu út **Lykilorð** og **Staðfesta lykilorð**. Til að nota aðgangslykil í stað lykilorðs skaltu velja **Nota aðgangslykil í staðinn**. Til að fara aftur í lykilorð skaltu velja **Setja lykilorð í staðinn**.
 :::
 
 :::step title="Samþykktu skilmálana"
@@ -50,7 +50,7 @@ Hakaðu í reitinn sem segir að þú samþykkir notkunarskilmálana og persónu
 :::
 
 :::step title="Búðu til aðganginn"
-Veldu **Búa til aðgangslykil**, eða **Næsta skref: staðfestu netfangið þitt** ef þú valdir lykilorð.
+Veldu **Næsta skref: staðfestu netfangið þitt**, eða **Búa til aðgangslykil** ef þú valdir aðgangslykil.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Monica opnast og segir **Netfangið þitt er staðfest**.
 Opnaðu **Einkamál**. Stjórnborðið er tómt í bili, sem er eðlilegt: enginn er í henni enn.
 
 :::note
-Rétt eftir að þú skráir þig útbýr Monica sniðmátin þín og listana í bakgrunni. Ef eyðublaðið fyrir nýja manneskju segir fyrstu mínútuna að hvelfingin hafi ekkert sniðmát sem nýir tengiliðir byggja á skaltu bíða augnablik og opna það aftur.
+Rétt eftir að þú skráir þig útbýr Monica hin sniðmátin þín, tegundir tengsla og tegundir athafna í bakgrunni. Ef eyðublað segir fyrstu mínútuna að ekkert sé enn til að velja úr skaltu bíða augnablik og opna það aftur.
 :::
 
 ## Skráðu þig með annarri þjónustu

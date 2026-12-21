@@ -4,7 +4,7 @@ title: அமைப்புகள் குறிப்பு
 description: ஓர் இன்ஸ்டன்ஸ் தனது சூழலிலிருந்து படிக்கும் ஒவ்வோர் அமைப்பையும், அதன் இயல்பு மதிப்பு, அது என்ன செய்கிறது, நிர்வாக இடத்தால் அதை மாற்ற முடியுமா என்பவற்றுடன் பாருங்கள்.
 slug: amaippugal-kurippu
 section: ungal-sontha-instance-iyakkungal
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # அமைப்புகள் குறிப்பு
@@ -78,10 +78,12 @@ echo -n 'base64:'; openssl rand -base64 32
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE` | `file`, `database` | `php artisan down` இன் நிலை எங்கே வைக்கப்படுகிறது. | இல்லை |
 | `MONICA_INSTANCE` | `APP_URL` இன் ஹோஸ்ட் | `/api/status` இல் இன்ஸ்டன்ஸ் தெரிவிக்கும் பெயர். | இல்லை |
 | `MONICA_VERSION` | நிறுவப்பட்ட வெளியீடு | `/api/status` இல் இன்ஸ்டன்ஸ் தெரிவிக்கும் பதிப்பு. இதை அமைக்காமல் விடுங்கள். | இல்லை |
-| `MONICA_TERMS_URL` | `https://monicahq.com/terms` | உங்கள் இன்ஸ்டன்ஸின் பயன்பாட்டு விதிமுறைகள் எங்கே உள்ளன. | இல்லை |
-| `MONICA_PRIVACY_URL` | `https://monicahq.com/privacy` | உங்கள் இன்ஸ்டன்ஸின் தனியுரிமைக் கொள்கை எங்கே உள்ளது. | இல்லை |
+| `MONICA_COMMIT` | நிறுவப்பட்ட கமிட் | குறிப்புத் தரவை மீண்டும் விதைக்க வேண்டுமா என்பதைத் தீர்மானிக்க `monica:setup` ஒப்பிடும் கமிட். இதை அமைக்காமல் விடுங்கள். | இல்லை |
+| `MONICA_TERMS_URL` | `https://monicahq.com/en/terms` | உங்கள் இன்ஸ்டன்ஸின் பயன்பாட்டு விதிமுறைகள் எங்கே உள்ளன. | இல்லை |
+| `MONICA_PRIVACY_URL` | `https://monicahq.com/en/privacy` | உங்கள் இன்ஸ்டன்ஸின் தனியுரிமைக் கொள்கை எங்கே உள்ளது. | இல்லை |
 | `MONICA_MARKETING_URL` | `https://www.monicahq.com` | இந்த வழிகாட்டியின் தலைப்புப் பட்டை இணைக்கும் பொதுத் தளம். | இல்லை |
 | `MONICA_SEARCH_ENGINE_INDEXING` | `true` | யாரும் படிக்கக்கூடிய பக்கங்களை, அதாவது இந்த வழிகாட்டி, உருவாக்குநர் ஆவணங்கள், சந்தை ஆகியவற்றைத் தேடுபொறிகள் பட்டியலிடலாமா. இது எதைச் சொன்னாலும் மற்ற எல்லாப் பக்கங்களும் விலக்கப்படுகின்றன. | இல்லை |
+| `MONICA_SHARE_LINK_VISIT_RETENTION_IN_DAYS` | எதுவுமில்லை | ஒரு பகிர்வு இணைப்பின் வருகைகள் எத்தனை நாட்கள் வைக்கப்படுகின்றன. காலியாக விட்டால் ஒவ்வொரு வருகையும் வைக்கப்படும். | இல்லை |
 | `MONICA_SUPPORT_ENABLED` | `false` | Monica வுக்குள்ளிருந்தே நிர்வாகிகளுக்கு மக்கள் எழுதலாமா. | இல்லை |
 | `MONICA_CHANGELOG_ENABLED` | `false` | இன்ஸ்டன்ஸ் புதிதாக என்ன என்பதை அதன் வாக்குகள், கருத்துகளுடன் காட்டுகிறதா. | ஆம் |
 
@@ -100,6 +102,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `MYSQL_ATTR_SSL_CA` | எதுவுமில்லை | MySQL அல்லது MariaDB ஐ TLS வழியாக அடைவதற்கான சான்றிதழ் வழங்குநர் கோப்பு. |
 | `DB_SSLMODE` | `prefer` | PostgreSQL TLS ஐ எப்படிப் பயன்படுத்துகிறது. |
 | `DB_FOREIGN_KEYS` | `true` | SQLite வெளிநிலை விசைகளைக் கட்டாயப்படுத்துகிறதா. இதை இயக்கத்திலேயே வையுங்கள். |
+| `MONICA_SMART_LIST_QUERY_TIMEOUT_IN_SECONDS` | `5` | MySQL, MariaDB அல்லது PostgreSQL இல் ஒரு ஸ்மார்ட் பட்டியலுக்குப் பின்னால் உள்ள வினவல் கைவிடப்படுவதற்கு முன் எவ்வளவு நேரம் இயங்கலாம். SQLite க்கு அப்படி வரம்பு இல்லை. |
 
 இவற்றில் எதையும் நிர்வாக இடத்திலிருந்து மாற்ற முடியாது.
 
@@ -166,6 +169,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `AWS_USE_PATH_STYLE_ENDPOINT` | `false` | MinIO போன்ற சேவைகளுக்கு இதை `true` என அமையுங்கள். | இல்லை |
 | `AWS_URL` | எதுவுமில்லை | முனைப்புள்ளியிலிருந்து வேறுபடும்போது, வாளியின் பொது முகவரி. | இல்லை |
 | `MONICA_MAX_FILE_SIZE_IN_KILOBYTES` | `10240` | ஒற்றைப் பதிவேற்றத்தின் அதிகபட்ச அளவு. இதை PHP உள்ளமைவில் உள்ள `upload_max_filesize`, `post_max_size` ஆகியவற்றுக்குக் கீழே வையுங்கள். | ஆம் |
+| `MONICA_PHOTO_MAX_SIDE_IN_PIXELS` | எதுவுமில்லை | ஒரு பட புலத்தில் சேர்க்கப்படும் JPEG, PNG அல்லது WebP புகைப்படம் வைத்திருக்கக்கூடிய மிக நீளமான பக்கம், பிக்சல்களில். அதைவிடப் பெரியது சுருக்கப்பட்டு, அதன் EXIF தரவு இல்லாமல் WebP ஆகச் சேமிக்கப்படும், அசல் வைக்கப்படாது. காலியாக விட்டால் ஒவ்வொரு புகைப்படமும் பதிவேற்றியபடியே வைக்கப்படும். | இல்லை |
 | `MONICA_ORPHANED_FILE_GRACE_PERIOD_IN_DAYS` | `30` | எதுவும் சுட்டாத கோப்பு அகற்றப்படுவதற்கு முன் எத்தனை நாட்கள் வைக்கப்படுகிறது. நீக்கிய பதிவு குப்பைத்தொட்டியில் காத்திருக்கும் நாட்களான 30 அல்லது அதற்கு மேல் வையுங்கள். | ஆம் |
 
 ## உள்நுழைவு
@@ -173,6 +177,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | அமைப்பு | இயல்பு | இது என்ன செய்கிறது | நிர்வாக இடம் |
 | --- | --- | --- | --- |
 | `MONICA_REGISTRATION_ENABLED` | `true` | ஒருவர் கணக்கை உருவாக்கலாமா. ஏற்கெனவே கணக்கு உள்ளவர்கள் பாதிக்கப்படுவதில்லை. | ஆம் |
+| `MONICA_PREVIEW_LIST_ENABLED` | `false` | பதிவு மூடப்பட்டிருக்கும்போது, ஒரு கணக்குக்காகக் காத்திருக்க ஒரு பார்வையாளர் மின்னஞ்சல் முகவரியை விட்டுச் செல்லலாமா. ஒரு நிர்வாகி அவர்களை நிர்வாக இடத்தின் **காத்திருப்புப் பட்டியல்** என்பதிலிருந்து அனுமதிக்கிறார். | ஆம் |
 | `MONICA_MAGIC_LINK_ENABLED` | `true` | ஒருவர் தனக்கு மின்னஞ்சலில் அனுப்பிய இணைப்பு மூலம் உள்நுழையலாமா. | ஆம் |
 | `MONICA_MAGIC_LINK_DURATION_MINUTES` | `5` | உள்நுழைவு இணைப்பு எவ்வளவு நேரம் செயல்படும். | ஆம் |
 | `MONICA_REMEMBER_DURATION_DAYS` | `400` | “என்னை நினைவில் வை” என்பதைத் தேர்ந்தெடுத்த ஒருவர் எவ்வளவு காலம் உள்நுழைந்தே இருப்பார். | ஆம் |
@@ -279,7 +284,7 @@ Telegram க்கு `laravel-notification-channels/telegram` தொகுப�
 
 இவை Monica வையே உருவாக்குபவர்களுக்கானவை. மக்கள் பயன்படுத்தும் இன்ஸ்டன்ஸில் இவற்றை அமைக்காமல் விடுங்கள்.
 
-`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_ALIGN`, `LOCALIZATION_FILTER_ENABLED`, `LOCALIZATION_INLINE`, `LANG_PUBLISHER_ALIGN`, `LANG_PUBLISHER_INLINE`, `VENDOR_PATH`, `TRANSLATION_GOOGLE_ENABLED`, `TRANSLATION_GOOGLE_PRIORITY`, `TRANSLATION_DEEPL_ENABLED`, `TRANSLATION_DEEPL_KEY`, `TRANSLATION_DEEPL_PRIORITY`, `TRANSLATION_YANDEX_ENABLED`, `TRANSLATION_YANDEX_KEY`, `TRANSLATION_YANDEX_FOLDER_ID`, `TRANSLATION_YANDEX_PRIORITY`.
+`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_FILTER_ENABLED`, `VENDOR_PATH`.
 
 Laravel Telescope ஒரு பிழைத்திருத்தக் கருவி, இயல்பாக நிறுத்தப்பட்டுள்ளது: `TELESCOPE_ENABLED`, `TELESCOPE_DOMAIN`, `TELESCOPE_PATH`, `TELESCOPE_DRIVER`, `TELESCOPE_QUEUE_CONNECTION`, `TELESCOPE_QUEUE`, `TELESCOPE_QUEUE_DELAY`, `TELESCOPE_RESPONSE_SIZE_LIMIT`, `TELESCOPE_BATCH_WATCHER`, `TELESCOPE_CACHE_WATCHER`, `TELESCOPE_CLIENT_REQUEST_WATCHER`, `TELESCOPE_COMMAND_WATCHER`, `TELESCOPE_DUMP_WATCHER`, `TELESCOPE_DUMP_WATCHER_ALWAYS`, `TELESCOPE_EVENT_WATCHER`, `TELESCOPE_EXCEPTION_WATCHER`, `TELESCOPE_GATE_WATCHER`, `TELESCOPE_JOB_WATCHER`, `TELESCOPE_LOG_WATCHER`, `TELESCOPE_MAIL_WATCHER`, `TELESCOPE_MODEL_WATCHER`, `TELESCOPE_NOTIFICATION_WATCHER`, `TELESCOPE_QUERY_WATCHER`, `TELESCOPE_REDIS_WATCHER`, `TELESCOPE_REQUEST_WATCHER`, `TELESCOPE_SCHEDULE_WATCHER`, `TELESCOPE_VIEW_WATCHER`.
 
@@ -295,8 +300,10 @@ Monica இவற்றையும் படிக்கிறது. ஒவ்�
 - **பிற வரிசைகள்.** `BEANSTALKD_QUEUE_HOST`, `BEANSTALKD_QUEUE`, `BEANSTALKD_QUEUE_RETRY_AFTER`, `SQS_PREFIX`, `SQS_QUEUE`, `SQS_SUFFIX`.
 - **SQL Server**, Monica ஆதரிக்காதது. `DB_ENCRYPT`, `DB_TRUST_SERVER_CERTIFICATE`.
 - **Cloudflare.** `LARAVEL_CLOUDFLARE_REPLACE_IP`.
+- **Octane**, `main-octane-frankenphp` படிமத்துக்கு. `OCTANE_SERVER`, `OCTANE_HTTPS`, `OCTANE_STATE_FILE`, `OCTANE_ROADRUNNER_COMMAND`, `OCTANE_ROADRUNNER_HTTP_MIDDLEWARE`.
+- **MCP செயலிகள்.** `OPENAI_APPS_CHALLENGE_TOKEN`, MCP சேவையகத்தின் டொமைனைச் சரிபார்க்க OpenAI தரும் டோக்கன். ஒரு செயலியை நீங்கள் வெளியிடாவிட்டால் இதைக் காலியாக விடுங்கள்.
 - **பதிவுகள்.** `LOG_DEPRECATIONS_CHANNEL`, `LOG_DEPRECATIONS_TRACE`, `LOG_STDERR_FORMATTER`, `LOG_SYSLOG_FACILITY`, `LOG_SLACK_WEBHOOK_URL`, `LOG_SLACK_USERNAME`, `LOG_SLACK_EMOJI`, `LOG_PAPERTRAIL_HANDLER`, `PAPERTRAIL_URL`, `PAPERTRAIL_PORT`, `SLACK_BOT_USER_OAUTH_TOKEN`, `SLACK_BOT_USER_DEFAULT_CHANNEL`.
 - **தேடல்.** `SCOUT_IDENTIFY`, `TYPESENSE_PATH`, `TYPESENSE_CONNECTION_TIMEOUT_SECONDS`, `TYPESENSE_HEALTHCHECK_INTERVAL_SECONDS`, `TYPESENSE_NUM_RETRIES`, `TYPESENSE_RETRY_INTERVAL_SECONDS`, `TYPESENSE_IMPORT_ACTION`, `TYPESENSE_MAX_TOTAL_RESULTS`, `TURBOPUFFER_API_KEY`, `TURBOPUFFER_BASE_URL`, `TURBOPUFFER_REGION`, `TURBOPUFFER_TIMEOUT`, `TURBOPUFFER_CONNECT_TIMEOUT`, `TURBOPUFFER_RETRIES`.
 - **குறுஞ்செய்திகள்.** `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY`, `VONAGE_SIGNATURE_SECRET`, `VONAGE_APP_NAME`, `VONAGE_APP_VERSION`.
-- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
+- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_CRONS_MONITOR_SCHEDULED_TASKS`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EVALUATE_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
 - **Nightwatch.** `NIGHTWATCH_SERVER`, `NIGHTWATCH_DEPLOY`, `LARAVEL_CLOUD_DEPLOY_UUID`, `FORGE_DEPLOY_COMMIT`, `VAPOR_COMMIT_HASH`, `NIGHTWATCH_LOG_LEVEL`, `NIGHTWATCH_INGEST_URI`, `NIGHTWATCH_INGEST_TIMEOUT`, `NIGHTWATCH_INGEST_CONNECTION_TIMEOUT`, `NIGHTWATCH_INGEST_EVENT_BUFFER`, `NIGHTWATCH_COMMAND_SAMPLE_RATE`, `NIGHTWATCH_EXCEPTION_SAMPLE_RATE`, `NIGHTWATCH_FEATURE_SAMPLE_RATE`, `NIGHTWATCH_SCHEDULED_TASK_SAMPLE_RATE`, `NIGHTWATCH_CAPTURE_EXCEPTION_SOURCE_CODE`, `NIGHTWATCH_IGNORE_CACHE_EVENTS`, `NIGHTWATCH_IGNORE_MAIL`, `NIGHTWATCH_IGNORE_NOTIFICATIONS`, `NIGHTWATCH_IGNORE_OUTGOING_REQUESTS`, `NIGHTWATCH_IGNORE_QUERIES`, `NIGHTWATCH_REDACT_HEADERS`, `NIGHTWATCH_REDACT_PAYLOAD_FIELDS`.

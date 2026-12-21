@@ -4,7 +4,7 @@ title: I-export ang contact bilang vCard
 description: I-download ang isang contact bilang .vcf file na maaaring i-import ng anumang address book, para maibigay ito nang isang beses.
 slug: i-export-ang-contact-bilang-vcard
 section: pagbabahagi-pag-export-at-sync
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # I-export ang contact bilang vCard
@@ -31,15 +31,16 @@ Buksan ang file sa device o program na tatanggap ng contact. Karamihan sa mga ad
 
 ## Ang laman ng file
 
-Ang laman ng file ay ang naiintindihan ng address book: ang pangalan, ang palayaw, ang birthday, ang mga email address, ang mga numero ng telepono, ang mga postal address, ang website at ang larawan. Nananatili sa Monica ang lahat ng iba pang isinulat mo roon, gaya ng mga tala, relasyon at aktibidad.
+Ang laman ng file ay ang naiintindihan ng address book: ang pangalan, ang palayaw, ang birthday at ang iba pang taunang petsa, ang mga email address, ang mga numero ng telepono, ang mga postal address, ang website, ang mga kategorya at ang larawan. Nananatili sa Monica ang lahat ng iba pang isinulat mo roon, gaya ng mga tala, relasyon at aktibidad.
 
 :::warning
 Kasama sa file ang mga field na minarkahan mong sensitibo. Mababasa ang mga ito ng sinumang makatanggap nito. Para magbahagi lang ng ilang detalye, gamitin na lang ang @doc(sharing.create-link, "sharing link").
 :::
 
-## Ang hindi available
+## Higit sa isang contact
 
-- **Isang contact lang sa bawat pagkakataon.** Wala pang paraan para i-export mula sa web ang buong kaban o ang buong account mo.
+- **Isang grupo.** Sa pahina ng grupo, buksan ang menu sa tabi ng **Magdagdag ng tao** at piliin ang **I-export bilang vCard**. Ang laman ng file ay ang sariling card ng grupo, kasunod ang card ng bawat tao rito.
+- **Isang buong kaban o ang buong account mo.** Ang **I-export** sa mga setting mo, o ang **I-export ang kabang ito** sa mga setting ng kaban, ay naghahanda ng Monica export, isang `.json` file at hindi vCard, na maida-download mo sa loob ng pitong araw.
 
 Para magpasok ng file ng mga contact, sundan ang @doc(import.vcard). Para magpasok ng mga contact mula sa telepono, o panatilihing magkasabay ang telepono at kaban sa lahat ng oras, i-set up ang [CardDAV at CalDAV](/docs/carddav). Gumagana ito sa magkabilang direksyon.
 

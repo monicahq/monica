@@ -4,7 +4,7 @@ title: Beskriv de ting, du ejer
 description: Sæt de slags ting, du ejer, og de detaljer, hver slags har, op, delt af alle bokse på din konto.
 slug: beskriv-de-ting-du-ejer
 section: skabeloner-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Beskriv de ting, du ejer
@@ -19,7 +19,7 @@ Din konto kommer med 25 typer, der allerede er skrevet, hver med felter, der pas
 
 De er skrevet på det sprog, du valgte, da du tilmeldte dig. De er dine som enhver type, du opretter: omdøb dem, ændr deres felter, eller slet dem, du ikke har brug for. En type, du sletter, kommer ikke tilbage.
 
-En type beskriver en slags ting. Hvor tingene opbevares, er den separate liste over [placeringer](locations), og tingene selv er dine @doc(customise.possessions, "ejendele").
+En type beskriver en slags ting. Hvor tingene opbevares, er den separate liste over @doc(customise.locations, "placeringer"), og tingene selv er dine @doc(customise.possessions, "ejendele").
 
 ## Tilføj en type
 
@@ -55,6 +55,7 @@ Hvis du fjerner en gruppe, beholdes dens felter. De bliver enkeltstående felter
 | --- | --- |
 | Tekst | Nogle få ord, såsom et serienummer |
 | Tal | En mængde, såsom en effekt |
+| År | Et årstal, såsom en årgang |
 | Dato | En dag, såsom udløbet af en garanti |
 | Ja eller nej | Ét af to svar |
 | Valg fra en liste | Ét af de valg, du skrev |

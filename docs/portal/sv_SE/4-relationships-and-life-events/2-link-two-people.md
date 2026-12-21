@@ -4,7 +4,7 @@ title: Länka två personer
 description: Registrera hur två personer hänger ihop så att varje sida visar den andra, även när du ännu inte vet den andra personens namn.
 slug: lanka-tva-personer
 section: relationer-och-aktiviteter
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Länka två personer
@@ -58,7 +58,7 @@ Med de två sista alternativen erbjuder formuläret också **Skapa en kontakt f�
 
 ## Familjerelationer och släktträdet
 
-Föräldrar, barn och partner syns också utanför fliken **Relationer**. Fliken **Översikt** visar **Närmaste familj**, med barn och nuvarande partner, och fliken **Relationer** ritar ett **Släktträd** över föräldrar, partner och barn. Vänner, kollegor och andra relationer syns bara i listan.
+Föräldrar, barn och partner syns också utanför fliken **Relationer**. Fliken **Översikt** visar **Närmaste familj**, med föräldrar, barn och nuvarande partner, och fliken **Relationer** ritar ett **Släktträd** över föräldrar, partner och barn. Vänner, kollegor och andra relationer syns bara i listan.
 
 ## Om formuläret vägrar
 

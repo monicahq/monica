@@ -4,7 +4,7 @@ title: Se connecter avec GitHub, Google, Apple, Microsoft ou Facebook
 description: Utilisez un compte GitHub, Google, Apple, Microsoft ou Facebook pour vous connecter, et reliez-en un à un compte que vous avez déjà.
 slug: se-connecter-avec-github-google-apple-microsoft-ou-facebook
 section: votre-compte-et-securite
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Se connecter avec GitHub, Google, Apple, Microsoft ou Facebook
@@ -43,7 +43,7 @@ Connectez-vous au service si on vous le demande, et autorisez Monica. Vous reven
 :::
 ::::
 
-Votre compte ne peut être relié qu’à un service à la fois. Pour en changer, déconnectez d’abord le service actuel.
+Votre compte peut être relié à plusieurs services, chacun une seule fois. En relier un ajoute un moyen de se connecter et n’en retire aucun.
 
 ## Déconnecter un service
 

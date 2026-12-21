@@ -4,7 +4,7 @@ title: Lehetséges duplikátumok áttekintése
 description: Nézd meg, a Monica mely névjegyeket tartja ugyanannak a személynek, miért javasolta őket, és jelöld meg azokat a párokat, amelyek nem azok.
 slug: lehetseges-duplikatumok-attekintese
 section: rendezett-nyilvantartas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Lehetséges duplikátumok áttekintése
@@ -22,7 +22,7 @@ Minden pár megmondja, miért javasolta a Monica, például: **a nevük hasonló
 
 Azt a névjegyet, amely téged jelent, a Monica soha nem javasolja.
 
-A Monica a háttérben keres, három alkalommal: nem sokkal egy névjegy hozzáadása után, minden éjjel a teljes széfben, és valahányszor megkéred rá. Az éjszakai keresés veszi észre azt is, ha egy sablon éppen kapott egy azonosító mezőt. Amíg egy importálás ír egy széfbe, a Monica vár, és az importálás végén egyszer átkeresi azt a széfet.
+A Monica a háttérben keres, három alkalommal: nem sokkal egy névjegy hozzáadása vagy nevének módosítása után, minden éjjel a teljes széfben, és valahányszor megkéred rá. Az éjszakai keresés veszi észre azt is, ha egy sablon éppen kapott egy azonosító mezőt. Amíg egy importálás ír egy széfbe, a Monica vár, és az importálás végén egyszer átkeresi azt a széfet.
 
 ## A lista megnyitása
 

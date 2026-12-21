@@ -4,7 +4,7 @@ title: Cruthaigh cineál próifíle
 description: Cruthaigh cineál próifíle do rudaí nach daoine iad, mar plandaí nó comhlachtaí, in aice leis na hAinmhithe ionsuite.
 slug: cruthaigh-cineal-proifile
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Cruthaigh cineál próifíle
@@ -47,7 +47,7 @@ Nuair a shábháiltear í, tagann próifíl chun solais ina liosta agus osclaío
 
 - **Athordaigh.** Tarraing sraith chun an t-ord a athrú ina dtaispeántar na cineálacha i mbarra taoibh an taisceadáin.
 - **Múch.** Ar an gcineál, múch **Is féidir taifid nua den chineál seo a chruthú**. Ní féidir le duine ar bith cinn nua a chur leis, agus fanann na próifílí atá ann.
-- **Scrios.** Roghnaigh **Scrios**, ansin **Scrios an cineál**. Ní oibríonn sé seo ach fad is nach bhfuil aon phróifíl den chineál sin ann. Seachas sin deir Monica **Tá taifid ag an gcineál fós agus fanann sé.**, agus molann sí é a mhúchadh ina ionad.
+- **Scrios.** Roghnaigh **Scrios an cineál seo**, ansin **Scrios an cineál**. Ní oibríonn sé seo ach fad is nach bhfuil aon phróifíl den chineál sin ann. Seachas sin deir Monica **Tá taifid ag an gcineál fós agus fanann sé.**, agus molann sí é a mhúchadh ina ionad.
 
 ## Na chéad chéimeanna eile
 

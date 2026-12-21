@@ -4,7 +4,7 @@ title: Slå på tvåfaktorsautentisering
 description: Lägg till en sexsiffrig kod från en autentiseringsapp i inloggningen, så att enbart ett stulet lösenord inte kan öppna ditt konto.
 slug: tvafaktorsautentisering
 section: ditt-konto-och-din-sakerhet
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Slå på tvåfaktorsautentisering
@@ -62,7 +62,7 @@ En säkerhetsnyckel lägger bara till ett steg efter ditt lösenord. En passnyck
 På **Säkerhet och åtkomst**, öppna **Tvåfaktorsautentisering**, välj **Stäng av den** och bekräfta sedan.
 
 :::warning
-Att stänga av den glömmer ihopparningen med din app och dina återställningskoder. Enbart ditt lösenord loggar in dig igen. För att slå på den igen parar du ihop din app på nytt från början.
+Att stänga av den glömmer ihopparningen med din app och dina återställningskoder. Enbart ditt lösenord loggar in dig igen, om du inte har lagt till en säkerhetsnyckel: då frågar Monica fortfarande efter den nyckeln, och dina återställningskoder fungerar fortfarande. För att slå på den igen parar du ihop din app på nytt från början.
 :::
 
 Monica skickar ingen e-post när du slår på eller stänger av tvåfaktorsautentisering.

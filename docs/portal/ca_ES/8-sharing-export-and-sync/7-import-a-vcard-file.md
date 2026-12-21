@@ -4,7 +4,7 @@ title: Importa un fitxer vCard
 description: Porta els contactes d’un fitxer .vcf a una caixa forta, mira primer què conté el fitxer i tria què passa amb les persones que la caixa forta ja té.
 slug: importa-un-fitxer-vcard
 section: comparticio-exportacio-i-sincronitzacio
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importa un fitxer vCard
@@ -18,7 +18,7 @@ Pots començar la importació en dos llocs:
 
 ## Abans de començar
 
-- **Una manera de confirmar que ets tu.** Les pantalles d’importació et demanen la contrasenya, o un enllaç enviat a la teva adreça de correu electrònic, abans d’obrir-se.
+- **Una manera de confirmar que ets tu.** Quan tries **Llegeix aquest fitxer**, Monica et demana que confirmis que ets tu, amb la contrasenya, una clau d’accés o un enllaç enviat a la teva adreça de correu electrònic.
 - **Una caixa forta per als contactes, o lloc per a una de nova.** El pla gratuït limita quants contactes i quantes caixes fortes pot tenir un compte, com llista @doc(reference.limits). Si el fitxer superés un límit, Monica es nega a començar i diu quin.
 
 ## Importar el fitxer a una caixa forta
@@ -82,7 +82,7 @@ Cada targeta del fitxer o s’importa o es llista, de manera que cap desapareix 
 
 ## Desfer una importació
 
-Mentre la importació escriu, selecciona **Atura la importació** per treure tot el que ha escrit. El teu compte queda com estava abans de començar.
+Mentre la importació escriu, selecciona **Atura la importació** i després **Atura-la i desfés-la** per treure tot el que ha escrit. El teu compte queda com estava abans de començar.
 
 ## Passos següents
 

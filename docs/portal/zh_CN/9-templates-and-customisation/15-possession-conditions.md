@@ -4,7 +4,7 @@ title: 说明物品处于什么状态
 description: 设置物品可能处于的状态，从最好到最差，每个状态带有自己的颜色。
 slug: shuoming-wupin-chuyu-shenme-zhuangtai
 section: moban-yu-gexinghua
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # 说明物品处于什么状态
@@ -15,7 +15,7 @@ last_updated: 2026-11-20
 
 你的账户一开始有六个，从最好到最差依次是：**全新**、**几乎全新**、**二手**、**有磨损**、**有损伤** 和 **已坏**。它们使用你创建账户时所用的语言书写，你可以更改、移动或删除其中任何一个。
 
-给物品指定品相的功能将在后续版本中推出。目前你可以先准备好列表。
+物品本身目前还没有自己的品相。记录 @doc(customise.possession-maintenance, "维护工作") 前后的品相，以及 @doc(customise.possession-loans, "借出") 时出借和归还时的品相，这两种情况会用到这份列表。
 
 ## 添加品相
 

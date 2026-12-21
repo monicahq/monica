@@ -4,7 +4,7 @@ title: Chợ mẫu
 description: Duyệt danh mục công khai các mẫu và mục do mọi người xây dựng, và xem điều bạn chưa làm được với nó.
 slug: cho
 section: mau-va-tuy-chinh
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Chợ mẫu
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Chợ là một danh mục công khai các mẫu và mục mà mọi người đã xây cho chính họ: một hồ sơ cho một con chó, một mẫu cho thân chủ của một nhà trị liệu, một mục cho các liên hệ của một ban nhạc. Ý tưởng rất đơn giản: thường đã có người xây thứ bạn cần rồi.
 
 ## Điều bạn làm được hôm nay
+
+:::note
+Chợ vẫn đang được xây dựng, nên nó được bật theo từng tài khoản. Cho đến khi nó được bật cho tài khoản của bạn, **Chợ** không có ở đầu các màn hình, và một khách truy cập không có tài khoản chỉ thấy nó khi nó đã được bật cho mọi tài khoản.
+:::
 
 Bạn có thể duyệt danh mục. Chọn **Chợ** ở đầu mọi màn hình, hoặc mở nó mà không cần tài khoản. Tìm theo tên, và thu hẹp danh sách theo loại (**Mẫu** hoặc **Mục**), theo danh mục và theo ngôn ngữ, sắp xếp theo **Mới cập nhật**, **Mới công bố**, **Cài nhiều nhất** hoặc **Tên**.
 

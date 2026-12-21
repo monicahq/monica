@@ -4,7 +4,7 @@ title: O que um link de compartilhamento mostra
 description: Veja exatamente o que uma pessoa com um link de compartilhamento pode ler sobre um contato e o que ela nunca vê.
 slug: o-que-um-link-mostra
 section: compartilhamento-exportacao-e-sincronizacao
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # O que um link de compartilhamento mostra
@@ -20,6 +20,7 @@ Tudo o que uma pessoa com um link de compartilhamento pode ver e tudo o que ela 
 | Uma seção da página do contato | A menos que você a desmarque. Todas as seções começam marcadas |
 | Uma aba cujas seções estão todas ocultas | Nunca. Ela não aparece como uma aba vazia |
 | Campos marcados como sensíveis | Somente quando você ativa **Campos que você marcou como sensíveis**. Desativado por padrão, mesmo dentro de uma seção compartilhada |
+| Os nomes dos grupos de que a pessoa faz parte hoje | Somente quando você ativa **Grupos do contato**, onde o formulário o oferece. Desativado por padrão. As outras pessoas desses grupos nunca são mostradas |
 | O seu nome, como quem compartilhou | Sempre, com as palavras **Compartilhado com você por** |
 | A data de término do link | Sempre, quando o link tem uma |
 

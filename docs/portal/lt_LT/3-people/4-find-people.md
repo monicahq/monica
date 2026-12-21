@@ -4,7 +4,7 @@ title: Raskite žmones seife
 description: Ieškokite seife esančių žmonių pagal vardą ar pravardę, filtruokite ir rikiuokite sąrašą, pasirinkite rodomus stulpelius ir veikite su keliais žmonėmis iš karto.
 slug: raskite-zmones-seife
 section: zmones
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Raskite žmones seife
@@ -38,7 +38,7 @@ Paieška veikia pagal pasirinktus filtrus. Kad dalinį kontaktą rastumėte paga
 
 ## Rikiuokite sąrašą
 
-Pasirinkite stulpelio antraštę, kad rikiuotumėte pagal ją: **Pavadinimas**, **Pravardė**, **Paskutinį kartą kalbėta** arba **Pridėta**, kai tie stulpeliai rodomi. Dar kartą pasirinkite tą pačią antraštę, kad apverstumėte tvarką. Antraštė, pagal kurią surikiavote, pažymėta rodykle.
+Pasirinkite stulpelio antraštę, kad rikiuotumėte pagal ją: **Pavadinimas**, **Pravardė**, **Paskutinį kartą kalbėta** arba **Pridėjimo data**, kai tie stulpeliai rodomi. Dar kartą pasirinkite tą pačią antraštę, kad apverstumėte tvarką. Antraštė, pagal kurią surikiavote, pažymėta rodykle.
 
 Rikiavimas pagal **Pavadinimas** seka kalbą, kuria skaitote Monica. Dauguma kalbų žmones rikiuoja pagal pavardę. Islandų, sinhalų, tamilų ir vietnamiečių kalbomis jie rikiuojami pagal vardą. Olandų, vokiečių, prancūzų, ispanų ir portugalų kalbomis pavardė, pavyzdžiui, van Gogh ar de la Cruz, rikiuojama pagal pirmą žodį, kuris nėra mažas žodelis, pavyzdžiui, van, de ar la. Japonų kalba žmogų rikiuoja pagal jo vardo tarimą, kai jis parašytas hiragana ar katakana. @doc(account.preferences) paaiškina, kaip pakeisti kalbą.
 

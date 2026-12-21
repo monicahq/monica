@@ -4,7 +4,7 @@ title: Tạo tài khoản của bạn
 description: Đăng ký bằng khóa truy cập hoặc mật khẩu, xác nhận địa chỉ thư và mở kho đầu tiên mà Monica chuẩn bị cho bạn.
 slug: tao-tai-khoan-cua-ban
 section: bat-dau-tai-day
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Tạo tài khoản của bạn
@@ -21,10 +21,10 @@ Vào monicahq.com, hoặc vào địa chỉ của phiên bản Monica bạn đan
 
 ## Chọn cách đăng nhập
 
-Monica có hai cách đăng nhập, và biểu mẫu bắt đầu bằng cách thứ nhất.
+Monica có hai cách đăng nhập, và biểu mẫu bắt đầu bằng mật khẩu.
 
-- **Khóa truy cập.** Thiết bị của bạn mở khóa bằng vân tay, khuôn mặt hoặc mã PIN của thiết bị. Không có gì phải nhớ và không có gì phải gõ. Khóa truy cập cần một kết nối an toàn: nếu biểu mẫu báo **Khóa truy cập cần một kết nối an toàn**, địa chỉ không bắt đầu bằng `https`, và tài khoản sẽ được tạo bằng mật khẩu.
-- **Mật khẩu.** Ít nhất 8 ký tự.
+- **Khóa truy cập.** Thiết bị của bạn mở khóa bằng vân tay, khuôn mặt hoặc mã PIN của thiết bị. Không có gì phải nhớ và không có gì phải gõ. Khóa truy cập cần một kết nối an toàn: nếu địa chỉ không bắt đầu bằng `https`, biểu mẫu chỉ đưa ra mật khẩu.
+- **Mật khẩu.** Biểu mẫu nói rõ cần gì ngay dưới các ô mật khẩu. Trên monicahq.com, đó là ít nhất 12 ký tự gồm chữ hoa, chữ thường, một chữ số và một ký hiệu, và Monica từ chối mật khẩu đã biết từ một vụ rò rỉ dữ liệu.
 
 Bạn có thể thêm cách còn lại sau, từ **Cài đặt**, trong **Bảo mật và quyền truy cập**.
 
@@ -41,8 +41,8 @@ Trên màn hình đăng nhập, dưới **Bạn mới dùng Monica?**, chọn **
 ::screenshot{label="Biểu mẫu Tạo tài khoản, sẵn sàng cho khóa truy cập" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Chọn mật khẩu, nếu bạn muốn"
-Để dùng mật khẩu thay cho khóa truy cập, chọn **Tùy chọn khác**, rồi điền **Mật khẩu** và **Xác nhận mật khẩu**. Để quay lại với khóa truy cập, chọn **Hãy dùng khóa truy cập**.
+:::step title="Chọn mật khẩu hoặc khóa truy cập"
+Điền **Mật khẩu** và **Xác nhận mật khẩu**. Để dùng khóa truy cập thay cho mật khẩu, chọn **Hãy dùng khóa truy cập**. Để quay lại với mật khẩu, chọn **Đặt mật khẩu thay thế**.
 :::
 
 :::step title="Đồng ý với điều khoản"
@@ -50,7 +50,7 @@ Trên màn hình đăng nhập, dưới **Bạn mới dùng Monica?**, chọn **
 :::
 
 :::step title="Tạo tài khoản"
-Chọn **Tạo khóa truy cập**, hoặc **Bước tiếp theo: xác thực địa chỉ thư của bạn** nếu bạn đã chọn mật khẩu.
+Chọn **Bước tiếp theo: xác thực địa chỉ thư của bạn**, hoặc **Tạo khóa truy cập** nếu bạn đã chọn khóa truy cập.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Bạn đến màn hình **Kho của bạn**. Monica đã tạo sẵn cho bạn m
 Mở **Cá nhân**. Bảng điều khiển của nó lúc này còn trống, và điều đó là bình thường: chưa có ai trong đó.
 
 :::note
-Ngay sau khi bạn đăng ký, Monica chuẩn bị các mẫu và danh sách của bạn ở chế độ nền. Nếu trong phút đầu tiên, biểu mẫu thêm người mới báo kho chưa có mẫu nào để liên hệ mới bắt đầu từ đó, hãy chờ một lát rồi mở lại.
+Ngay sau khi bạn đăng ký, Monica chuẩn bị các mẫu khác, các loại quan hệ và các loại hoạt động của bạn ở chế độ nền. Nếu trong phút đầu tiên, một biểu mẫu báo chưa có gì để chọn, hãy chờ một lát rồi mở lại.
 :::
 
 ## Đăng ký bằng dịch vụ khác

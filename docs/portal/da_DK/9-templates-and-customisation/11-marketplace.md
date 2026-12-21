@@ -4,7 +4,7 @@ title: Skabelonmarkedspladsen
 description: Gennemse det offentlige katalog over skabeloner og afsnit, som folk har bygget, og se, hvad du endnu ikke kan med det.
 slug: skabelonmarkedspladsen
 section: skabeloner-og-tilpasning
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Skabelonmarkedspladsen
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Markedspladsen er et offentligt katalog over skabeloner og afsnit, som folk har bygget til sig selv: en profil til en hund, en skabelon til en terapeuts klienter, et afsnit til et bands kontakter. Tanken er enkel: nogen har som regel allerede bygget det, du har brug for.
 
 ## Hvad du kan i dag
+
+:::note
+Markedspladsen er stadig under udvikling, så den slås til konto for konto. Indtil den er slået til på din, mangler **Markedsplads** øverst på skærmene, og en besøgende uden konto ser den først, når den er slået til for alle konti.
+:::
 
 Du kan gennemse kataloget. Vælg **Markedsplads** øverst på en hvilken som helst skærm, eller åbn den uden en konto. Søg på navn, og indsnævr listen efter slags (**Skabeloner** eller **Afsnit**), efter kategori og efter sprog, sorteret efter **Opdateret for nylig**, **Udgivet for nylig**, **Mest installerede** eller **Navn**.
 

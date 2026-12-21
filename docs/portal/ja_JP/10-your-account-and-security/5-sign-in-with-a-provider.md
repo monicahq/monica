@@ -4,7 +4,7 @@ title: GitHub、Google、Apple、Microsoft、Facebook でサインインする
 description: GitHub、Google、Apple、Microsoft、Facebook のアカウントでサインインします。すでにあるアカウントに接続する方法も説明します。
 slug: github-google-apple-microsoft-facebook-de-sainin-suru
 section: akaunto-to-sekyuriti
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # GitHub、Google、Apple、Microsoft、Facebook でサインインする
@@ -43,7 +43,7 @@ Monica は、Keycloak、Auth0、Okta、または組織のアイデンティテ�
 :::
 ::::
 
-アカウントに接続できるサービスは、一度に1つです。切り替えるには、先に現在のサービスの接続を解除してください。
+アカウントには複数のサービスを接続できますが、同じサービスは1回だけです。サービスを接続すると、サインイン方法が1つ増え、減ることはありません。
 
 ## サービスの接続を解除する
 

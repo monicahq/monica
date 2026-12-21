@@ -4,7 +4,7 @@ title: Bir kişi ekleyin
 description: Birini bir kasaya tam kişi ya da kısmi kayıt olarak yazın, böylece onun hakkında bildiklerinizi tutacak bir sayfanız olsun.
 slug: bir-kisi-ekleyin
 section: kisiler
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Bir kişi ekleyin
@@ -25,7 +25,7 @@ Kasanın kenar çubuğunda **Kişiler** seçeneğini, ardından **Birini ekle** 
 :::
 
 :::step title="Adı girin"
-**Ad** alanına `Mike`, **Soyadı** alanına `Hannigan` yazın. Yalnızca ad zorunludur.
+**Ad** alanına `Mike`, **Soyadı** alanına `Hannigan` yazın. Adın bir kısmı yeterlidir, bu yüzden ikisinden birini boş bırakabilirsiniz.
 
 ::screenshot{label="Yeni kişi formu: Ad bölümü, Sık kullanılan ve Kısmi kayıt anahtarları ve Kişiyi oluştur düğmesi" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica **Mike Hannigan yazıldı** der ve sayfasını açar. Sayfa boştur, onun
 
 ## Adın nasıl okunacağını seçin
 
-**Ad sırası**, Monica’nın önce verilen adı mı yoksa soyadını mı yazacağını belirler ve kişiyi listelerinizde bu şekilde sıralar. **Kendi tercihinizi izle** üzerinde bırakılırsa verilen ad önce gelir. Adı bu şekilde yazılan biri için, örneğin Japonca veya Macarca, **Önce soyadı** seçeneğini seçin. Alanın altında **Yazılışı**, adı Monica’nın tam olarak yazacağı şekilde gösterir.
+**Şöyle okunur**, Monica’nın önce verilen adı mı yoksa soyadını mı yazacağını belirler ve kişiyi listelerinizde bu şekilde sıralar. **Tercihimi izle** üzerinde bırakılırsa verilen ad önce gelir. Adı bu şekilde yazılan biri için, örneğin Japonca veya Macarca, **Önce soyadı** seçeneğini seçin.
 
 ## Sık kullanılan olarak işaretleyin
 
@@ -73,7 +73,7 @@ Bir şablon, bir kişinin sayfasının hangi sekmeleri ve bölümleri tuttuğunu
 
 ## Form reddederse
 
-- **Kasanın şablonu yok.** Form **Bu kasanın, yeni kişilerin başlayacağı bir şablonu yok** der. Kaydolduktan hemen sonra Monica hâlâ şablonlarınızı hazırlıyordur: biraz bekleyin ve formu yeniden açın. Aksi hâlde kasa ayarlarından kasaya varsayılan bir şablon verin.
+- **Kasanın şablonu yok.** Form **Bu kasanın, yeni kişilerin başlayacağı bir şablonu yok** der. Kasa ayarlarından kasaya varsayılan bir şablon verin.
 - **Ücretsiz plana ulaştınız.** monicahq.com’da ücretsiz plan, tüm kasalarınızda belirli sayıda kişi tutar. Buna ulaştığınızda form bunu söyler ve **Kişiyi oluştur** kullanılamaz kalır. Tam erişim sınırı kaldırır. Kısmi kayıtlar bu sınıra dahil edilmez.
 
 ## Kaydettikten sonra

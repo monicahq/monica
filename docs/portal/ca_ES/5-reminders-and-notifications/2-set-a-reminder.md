@@ -4,7 +4,7 @@ title: Crea un recordatori
 description: Demana a Monica que t’avisi sobre una persona el dia i l’hora que triïs, una sola vegada o amb una periodicitat.
 slug: crea-un-recordatori
 section: recordatoris-i-notificacions
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Crea un recordatori
@@ -31,7 +31,7 @@ Per veure el formulari complet, tria **Tots els recordatoris sobre Joey** a la p
 :::
 
 :::step title="Indica de què tracta"
-A **Què hauria de dir**, escriu `Pregunta-li a Joey com ha anat l’audició`. Aquest és el text de la notificació que reps.
+A **Què hauria de dir** (**Què vols que et recordem?** al formulari curt), escriu `Pregunta-li a Joey com ha anat l’audició`. Aquest és el text de la notificació que reps.
 
 ::screenshot{label="El formulari Afegeix un recordatori, amb Què hauria de dir, Data, Hora local, Cada quant i Fus horari" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ A **Data**, tria el primer dia en què vols rebre l’avís. No pot ser al passa
 :::
 
 :::step title="Tria cada quant"
-A **Cada quant**, tria **Una vegada i prou**, **Cada setmana**, **Cada mes** o **Cada any**. Per a un recordatori periòdic, **Cada tants** fixa l’interval: **Cada mes** amb `3` t’avisa cada tres mesos.
+A **Cada quant** (**Repetició** al formulari curt), tria **Una vegada i prou**, **Cada setmana**, **Cada mes** o **Cada any**. Per a un recordatori periòdic, **Cada tants** fixa l’interval: **Cada mes** amb `3` t’avisa cada tres mesos.
 :::
 
 :::step title="Tria l’hora"
-A **Hora local**, tria l’hora a la qual vols rebre l’avís. La predeterminada són les 9:00. Al formulari curt, tria **Canvia** al costat de **Hora de l’avís** per veure l’hora i el fus horari.
+A **Hora local**, tria l’hora a la qual vols rebre l’avís. La predeterminada són les 9:00. Al formulari curt, tria **Canvia** al costat de **Hora de l’avís** per veure l’**Hora** i el fus horari.
 :::
 
 :::step title="Afegeix-lo"
@@ -68,7 +68,7 @@ A la pàgina de recordatoris del contacte, obre el menú del recordatori i tria 
 Un recordatori construït a partir d’un camp de data no té data pròpia per editar. Canvia la data a la secció del contacte, o desmarca **Recorda’m aquesta data** per aturar-lo.
 
 :::warning
-Esborrar un recordatori no es pot desfer. No s’envia res més, i les dates que esperen resposta se suprimeixen. Les respostes que ja has donat es conserven.
+Esborrar un recordatori l’atura. No s’envia res més, i les dates que esperen resposta se suprimeixen. Les respostes que ja has donat es conserven. El recordatori espera 30 dies a la paperera de la caixa forta, d’on es pot restaurar.
 :::
 
 Per esborrar-lo, obre el menú del recordatori i tria **Esborrar**, i després **Esborra el recordatori**.

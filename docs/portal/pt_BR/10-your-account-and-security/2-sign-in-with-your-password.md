@@ -4,7 +4,7 @@ title: Entrar com a sua senha
 description: Entre com seu endereço de e-mail e sua senha, escolha se quer continuar conectado e entenda o que o Monica diz quando recusa.
 slug: entrar-com-a-sua-senha
 section: sua-conta-e-seguranca
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Entrar com a sua senha
@@ -23,7 +23,7 @@ Digite seu **Endereço de e-mail** e sua **Senha**.
 :::
 
 :::step title="Escolha se quer continuar conectado"
-Marque **Continuar conectado por 30 dias** apenas em um computador que só você usa. A tela mostra o número de dias em que o seu Monica mantém você conectado. Deixe desmarcado em um computador compartilhado ou público.
+**Continuar conectado por … dias** já vem marcado. Ele mostra o número de dias em que o seu Monica mantém você conectado, 400 a menos que quem o administra tenha escolhido outro número. Deixe marcado em um computador que só você usa e desmarque em um computador compartilhado ou público.
 :::
 
 :::step title="Continue"

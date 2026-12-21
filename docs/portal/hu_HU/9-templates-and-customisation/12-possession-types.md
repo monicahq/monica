@@ -4,7 +4,7 @@ title: Írd le, amit birtokolsz
 description: Állítsd be a birtokolt dolgok fajtáit és az egyes fajták adatait, amelyek a fiókod minden széfjében közösek.
 slug: ird-le-amit-birtokolsz
 section: sablonok-es-testreszabas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Írd le, amit birtokolsz
@@ -19,7 +19,7 @@ A fiókod 25 már megírt típussal érkezik, mindegyik hozzá illő mezőkkel �
 
 A regisztrációkor választott nyelven vannak megírva. Ugyanúgy a tieid, mint bármelyik általad létrehozott típus: nevezd át őket, módosítsd a mezőiket, vagy töröld azokat, amelyekre nincs szükséged. A törölt típus nem tér vissza.
 
-A típus a dolgok egy fajtáját írja le. Hogy hol tartod őket, azt a [helyszínek](locations) külön listája mondja meg, maguk a dolgok pedig a @doc(customise.possessions, "vagyontárgyaid").
+A típus a dolgok egy fajtáját írja le. Hogy hol tartod őket, azt a @doc(customise.locations, "helyszínek") külön listája mondja meg, maguk a dolgok pedig a @doc(customise.possessions, "vagyontárgyaid").
 
 ## Típus hozzáadása
 
@@ -55,6 +55,7 @@ A csoport eltávolítása megtartja a mezőit. Önálló mezők lesznek, a már 
 | --- | --- |
 | Szöveg | Néhány szó, például egy sorozatszám |
 | Szám | Egy mennyiség, például egy teljesítmény |
+| Év | Egy év, például az évjárat |
 | Dátum | Egy nap, például a garancia vége |
 | Igen vagy nem | A két válasz egyike |
 | Választás listából | Az általad megírt lehetőségek egyike |

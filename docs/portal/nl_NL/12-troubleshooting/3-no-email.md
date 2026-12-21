@@ -4,7 +4,7 @@ title: Ik ontvang geen e-mails
 description: Controleer je spammap, je adres en het logboek Verzonden e-mails om te ontdekken waarom een e-mail over aanmelden, een wachtwoord of een herinnering niet aankwam.
 slug: geen-e-mails-ontvangen
 section: problemen-oplossen
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Ik ontvang geen e-mails
@@ -31,7 +31,7 @@ Als je je kunt aanmelden, open dan je instellingen, kies **Logboek** en kijk bij
 
 Wanneer er helemaal geen e-mail uitgaat, controleer dan dit, in volgorde:
 
-1. **Een wachtrijverwerker draait en bedient de wachtrij `high`.** Elke e-mail die Monica verstuurt, wacht in de wachtrij `high`, behalve het testbericht van een meldingskanaal. Zonder verwerker die die wachtrij afhandelt, wordt er niets verzonden.
+1. **Een wachtrijverwerker draait en bedient de wachtrijen `high` en `low`.** Elke e-mail die Monica verstuurt, wacht in de wachtrij `high`, behalve het testbericht van een meldingskanaal, dat meteen wordt verstuurd, en de dagelijkse samenvatting en de e-mail Contact houden, die uit de wachtrij `low` komen. Zonder verwerker die die wachtrijen afhandelt, wordt er niets verzonden.
 2. **Een e-maildienst is geconfigureerd.** Controleer de e-mailinstellingen van de instantie, in de omgeving of op het configuratiescherm van de beheerder.
 3. **De mailer schrijft niet naar het logboek.** Met de mailer `log` worden e-mails naar het logboek van de applicatie geschreven in plaats van verstuurd. Dat is handig op een ontwikkelmachine, en nooit wat je wilt in het dagelijks gebruik.
 

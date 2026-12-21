@@ -4,7 +4,7 @@ title: La place de marché des modèles
 description: Parcourez le catalogue public des modèles et des sections créés par d’autres, et voyez ce que vous ne pouvez pas encore en faire.
 slug: la-place-de-marche-des-modeles
 section: modeles-et-personnalisation
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # La place de marché des modèles
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 La place de marché est un catalogue public de modèles et de sections que des gens ont créés pour eux-mêmes : un profil pour un chien, un modèle pour les clients d’un thérapeute, une section pour les contacts d’un groupe de musique. L’idée est simple : quelqu’un a souvent déjà créé ce dont vous avez besoin.
 
 ## Ce que vous pouvez faire aujourd’hui
+
+:::note
+La place de marché est encore en construction, elle est donc activée compte par compte. Tant qu’elle n’est pas activée pour le vôtre, **Place de marché** est absente du haut des écrans, et un visiteur sans compte ne la voit qu’une fois qu’elle est activée pour tous les comptes.
+:::
 
 Vous pouvez parcourir le catalogue. Choisissez **Place de marché** en haut de n’importe quel écran, ou ouvrez-la sans compte. Cherchez par nom, et affinez la liste par type (**Modèles** ou **Sections**), par catégorie et par langue, triée par **Modifiés récemment**, **Publiés récemment**, **Les plus installés** ou **Nom**.
 

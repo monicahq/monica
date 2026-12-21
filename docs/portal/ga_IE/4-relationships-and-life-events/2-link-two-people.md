@@ -4,7 +4,7 @@ title: Nasc beirt le chéile
 description: Taifead conas atá beirt ceangailte le chéile ionas go dtaispeánann gach leathanach an duine eile, fiú nuair nach bhfuil ainm an duine eile ar eolas agat go fóill.
 slug: nasc-beirt-le-cheile
 section: gaolta-agus-gniomhaiochtai
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Nasc beirt le chéile
@@ -58,7 +58,7 @@ Leis an dá rogha dheireanacha, tairgeann an fhoirm **Cruthaigh teagmhálaí don
 
 ## Gaolta teaghlaigh agus an crann ginealais
 
-Taispeántar tuismitheoirí, leanaí agus páirtithe lasmuigh den chluaisín **Gaolta** freisin. Taispeánann an cluaisín **Forbhreathnú** **Teaghlach díreach**, le leanaí agus an páirtí reatha, agus tarraingíonn an cluaisín **Gaolta** **Crann ginealais** de thuismitheoirí, de pháirtithe agus de leanaí. Ní fheictear cairde, comhghleacaithe agus gaolta eile ach sa liosta.
+Taispeántar tuismitheoirí, leanaí agus páirtithe lasmuigh den chluaisín **Gaolta** freisin. Taispeánann an cluaisín **Forbhreathnú** **Teaghlach díreach**, le tuismitheoirí, le leanaí agus leis an bpáirtí reatha, agus tarraingíonn an cluaisín **Gaolta** **Crann ginealais** de thuismitheoirí, de pháirtithe agus de leanaí. Ní fheictear cairde, comhghleacaithe agus gaolta eile ach sa liosta.
 
 ## Má dhiúltaíonn an fhoirm
 

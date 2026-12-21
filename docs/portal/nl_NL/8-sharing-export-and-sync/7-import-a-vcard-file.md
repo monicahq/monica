@@ -4,7 +4,7 @@ title: Een vCard-bestand importeren
 description: Haal de contacten uit een .vcf-bestand binnen in een kluis, bekijk eerst wat het bestand bevat, en kies wat er gebeurt met personen die de kluis al heeft.
 slug: een-vcard-bestand-importeren
 section: delen-exporteren-en-synchroniseren
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Een vCard-bestand importeren
@@ -18,7 +18,7 @@ Je kunt de import op twee plekken starten:
 
 ## Voordat je begint
 
-- **Een manier om te bevestigen dat jij het bent.** De importschermen vragen om je wachtwoord, of om een link die naar je e-mailadres is gestuurd, voordat ze opengaan.
+- **Een manier om te bevestigen dat jij het bent.** Als je **Dit bestand lezen** kiest, vraagt Monica je te bevestigen dat jij het bent, met je wachtwoord, een passkey of een link die naar je e-mailadres is gestuurd.
 - **Een kluis voor de contacten, of ruimte voor een nieuwe.** Het gratis pakket beperkt hoeveel contacten en kluizen een account bevat, zoals @doc(reference.limits) opsomt. Zou het bestand een limiet overschrijden, dan weigert Monica te starten en zegt ze welke.
 
 ## Het bestand in een kluis importeren
@@ -82,7 +82,7 @@ Elke kaart van het bestand wordt geïmporteerd of genoemd, dus er verdwijnt er n
 
 ## Een import ongedaan maken
 
-Terwijl de import schrijft, selecteer je **De import stoppen** om alles wat hij schreef te verwijderen. Je account blijft zoals het was voordat hij begon.
+Terwijl de import schrijft, selecteer je **De import stoppen** en daarna **Stoppen en ongedaan maken** om alles wat hij schreef te verwijderen. Je account blijft zoals het was voordat hij begon.
 
 ## Volgende stappen
 

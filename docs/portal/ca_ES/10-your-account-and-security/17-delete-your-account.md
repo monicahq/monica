@@ -4,7 +4,7 @@ title: Esborra el teu compte
 description: Descobreix què elimina definitivament esborrar el teu compte, què cal conservar abans i els passos per esborrar-lo.
 slug: esborra-el-teu-compte
 section: el-teu-compte-i-la-seguretat
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Esborra el teu compte
@@ -15,7 +15,7 @@ Esborrar el teu compte esborra tot el que conté: cada caixa forta, cada persona
 
 ## Abans d’esborrar-lo
 
-- **Conserva el que vulguis.** Monica encara no pot exportar un compte sencer. Pots desar els contactes d’un en un, tal com mostra @doc(export.vcard), o mantenir-los sincronitzats amb el mòbil primer, amb [CardDAV](/docs/carddav).
+- **Conserva el que vulguis.** A la configuració, tria **Exporta** i després **Prepara l’exportació** per baixar un fitxer amb totes les caixes fortes que triïs. També pots desar els contactes d’un en un, tal com mostra @doc(export.vcard), o mantenir-los sincronitzats amb el mòbil primer, amb [CardDAV](/docs/carddav).
 - **Una subscripció s’atura.** A monicahq.com, una subscripció en curs s’atura en el moment que el compte desapareix. La pantalla diu què passa amb els dies ja pagats.
 
 ## Esborra’l

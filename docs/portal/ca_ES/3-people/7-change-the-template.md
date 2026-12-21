@@ -4,7 +4,7 @@ title: Canvia la plantilla d’un contacte
 description: Passa algú a una altra plantilla, mira abans què passa amb tot el que has escrit sobre la persona, i torna enrere si canvies d’idea.
 slug: canvia-la-plantilla-dun-contacte
 section: persones
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Canvia la plantilla d’un contacte
@@ -122,8 +122,7 @@ Els scripts i els assistents d’IA poden fer el mateix, amb les mateixes regles
 
 ## Què encara no pots fer
 
-- **Canviar la plantilla d’alguna cosa que no és una persona**, com un animal. Per ara, només els contactes poden canviar de plantilla.
-- **Canviar moltes persones alhora.** A la pantalla, canvies una persona cada vegada.
+- **Canviar la plantilla d’un sol perfil**, com un animal. Els perfils canvien de plantilla tots alhora, des de la pàgina **Estadístiques** de la seva llista, tal com explica @doc(templates.change-many).
 - **Triar una plantilla que està desactivada.** Una plantilla desactivada no s’ofereix. Una persona que ja hi és la conserva fins que la moguis.
 
 ## Passos següents

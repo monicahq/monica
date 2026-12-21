@@ -4,7 +4,7 @@ title: Giữ các danh sách
 description: Giữ một bảng có các cột do bạn chọn, cho những thứ bạn liên tục thêm vào và muốn so sánh thoáng qua.
 slug: giu-cac-danh-sach
 section: kien-thuc
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Giữ các danh sách
@@ -35,7 +35,7 @@ Bấm **Sửa các cột** để đổi hình dạng của danh sách:
 - Chọn **Bỏ** trong menu của một cột để bỏ nó.
 
 :::warning
-Việc bỏ một cột xóa vĩnh viễn những gì mọi mục chứa trong cột đó.
+Việc bỏ một cột xóa vĩnh viễn những gì mọi mục chứa trong cột đó. Một mục không chứa gì ở bất kỳ cột nào khác sẽ bị xóa cùng.
 :::
 
 Một danh sách luôn giữ ít nhất một cột, nên cột cuối cùng không thể bị bỏ.

@@ -4,7 +4,7 @@ title: Excluir sua conta
 description: Saiba o que excluir sua conta remove para sempre, o que guardar antes e os passos para excluí-la.
 slug: excluir-sua-conta
 section: sua-conta-e-seguranca
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Excluir sua conta
@@ -15,7 +15,7 @@ Excluir sua conta exclui tudo o que há nela: todos os cofres, todas as pessoas 
 
 ## Antes de excluí-la
 
-- **Guarde o que quiser.** O Monica ainda não consegue exportar uma conta inteira. Você pode salvar os contatos um a um, como mostra @doc(export.vcard), ou antes mantê-los sincronizados com o celular, com [CardDAV](/docs/carddav).
+- **Guarde o que quiser.** Nas suas configurações, escolha **Exportar** e depois **Preparar a exportação** para baixar um arquivo com todos os cofres que você escolher. Você também pode salvar os contatos um a um, como mostra @doc(export.vcard), ou antes mantê-los sincronizados com o celular, com [CardDAV](/docs/carddav).
 - **Uma assinatura termina.** No monicahq.com, uma assinatura em andamento termina no momento em que a conta desaparece. A tela diz o que acontece com os dias já pagos.
 
 ## Exclua-a

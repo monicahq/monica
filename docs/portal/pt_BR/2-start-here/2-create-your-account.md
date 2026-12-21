@@ -4,7 +4,7 @@ title: Crie sua conta
 description: Cadastre-se com uma chave de acesso ou uma senha, confirme seu endereço de e-mail e abra o primeiro cofre que o Monica prepara para você.
 slug: crie-sua-conta
 section: comece-aqui
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Crie sua conta
@@ -21,10 +21,10 @@ Acesse monicahq.com, ou o endereço da instância que você usa, se alguém admi
 
 ## Escolha como você vai entrar
 
-O Monica oferece duas formas de entrar, e o formulário começa pela primeira.
+O Monica oferece duas formas de entrar, e o formulário começa por uma senha.
 
-- **Uma chave de acesso.** Seu dispositivo a desbloqueia com sua digital, seu rosto ou o PIN do aparelho. Não há nada para lembrar nem para digitar. Uma chave de acesso exige uma conexão segura: se o formulário mostrar **As chaves de acesso precisam de uma conexão segura**, o endereço não começa por `https`, e a conta é criada com uma senha.
-- **Uma senha.** Com pelo menos 8 caracteres.
+- **Uma chave de acesso.** Seu dispositivo a desbloqueia com sua digital, seu rosto ou o PIN do aparelho. Não há nada para lembrar nem para digitar. Uma chave de acesso exige uma conexão segura: se o endereço não começa por `https`, o formulário oferece apenas uma senha.
+- **Uma senha.** O formulário diz o que ela precisa, abaixo dos campos de senha. No monicahq.com, são pelo menos 12 caracteres com letras maiúsculas e minúsculas, um número e um símbolo, e o Monica recusa uma senha conhecida por um vazamento de dados.
 
 Você pode adicionar a outra forma mais tarde, em **Configurações**, em **Segurança e acessos**.
 
@@ -41,8 +41,8 @@ Preencha **Nome próprio**, **Apelido** e **Endereço de e-mail**. O Monica recu
 ::screenshot{label="O formulário Criar uma conta, pronto para uma chave de acesso" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Escolha uma senha, se quiser"
-Para usar uma senha em vez de uma chave de acesso, escolha **Outras opções** e preencha **Senha** e **Confirmar a senha**. Para voltar à chave de acesso, escolha **Usar uma chave de acesso**.
+:::step title="Escolha uma senha ou uma chave de acesso"
+Preencha **Senha** e **Confirmar a senha**. Para usar uma chave de acesso em vez de uma senha, escolha **Usar uma chave de acesso**. Para voltar a uma senha, escolha **Definir uma senha**.
 :::
 
 :::step title="Aceite os termos"
@@ -50,7 +50,7 @@ Marque a caixa que indica que você concorda com os termos de uso e com a polít
 :::
 
 :::step title="Crie a conta"
-Escolha **Criar uma chave de acesso**, ou **Passo seguinte: valide o seu endereço de e-mail** se você escolheu uma senha.
+Escolha **Passo seguinte: valide o seu endereço de e-mail**, ou **Criar uma chave de acesso** se você escolheu uma chave de acesso.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Você chega a **Os seus cofres**. O Monica já criou um cofre para você, chamad
 Abra **Pessoal**. O painel dele está vazio por enquanto, e isso é esperado: ainda não há ninguém nele.
 
 :::note
-Logo depois do cadastro, o Monica prepara seus modelos e suas listas em segundo plano. Se, no primeiro minuto, o formulário de uma nova pessoa disser que o cofre não tem um modelo de onde os novos contatos possam partir, espere um instante e abra o formulário de novo.
+Logo depois do cadastro, o Monica prepara seus outros modelos, seus tipos de relação e seus tipos de atividade em segundo plano. Se, no primeiro minuto, um formulário disser que ainda não há nada para escolher, espere um instante e abra-o de novo.
 :::
 
 ## Cadastre-se com outro serviço

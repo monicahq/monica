@@ -4,7 +4,7 @@ title: Suriin ang mga posibleng duplicate
 description: Tingnan kung aling mga contact ang iminumungkahi ng Monica na maaaring iisang tao, kung bakit, at markahan ang mga pares na hindi.
 slug: suriin-ang-mga-posibleng-duplicate
 section: pag-aayos-ng-mga-record
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Suriin ang mga posibleng duplicate
@@ -22,7 +22,7 @@ Sinasabi ng bawat pares kung bakit ito iminungkahi, halimbawa **magkatulad ang m
 
 Hindi kailanman iminumungkahi ang contact na kumakatawan sa iyo.
 
-Naghahanap ang Monica sa background, sa tatlong pagkakataon: ilang sandali pagkatapos kang magdagdag ng contact, gabi-gabi sa buong kaban, at tuwing hihilingin mo. Ang paghahanap tuwing gabi rin ang nakakapansin sa template na kakadagdag lang ng field na nakakakilanlan. Habang may import na sumusulat sa isang kaban, naghihintay ang Monica, at hahanapin nang isang beses ang kabang iyon pagkatapos ng import.
+Naghahanap ang Monica sa background, sa tatlong pagkakataon: ilang sandali pagkatapos kang magdagdag ng contact o magpalit ng pangalan nito, gabi-gabi sa buong kaban, at tuwing hihilingin mo. Ang paghahanap tuwing gabi rin ang nakakapansin sa template na kakadagdag lang ng field na nakakakilanlan. Habang may import na sumusulat sa isang kaban, naghihintay ang Monica, at hahanapin nang isang beses ang kabang iyon pagkatapos ng import.
 
 ## Buksan ang listahan
 

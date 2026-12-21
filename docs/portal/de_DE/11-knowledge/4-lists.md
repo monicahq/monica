@@ -4,7 +4,7 @@ title: Listen führen
 description: Führen Sie eine Tabelle mit Spalten Ihrer Wahl, für Dinge, die Sie ergänzen und auf einen Blick vergleichen.
 slug: listen
 section: wissen
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Listen führen
@@ -35,7 +35,7 @@ Klicken Sie auf **Spalten bearbeiten**, um die Form der Liste zu ändern:
 - Wählen Sie **Entfernen** im Menü einer Spalte, um sie zu entfernen.
 
 :::warning
-Wer eine Spalte entfernt, löscht endgültig, was jeder Eintrag in dieser Spalte enthält.
+Wer eine Spalte entfernt, löscht endgültig, was jeder Eintrag in dieser Spalte enthält. Ein Eintrag, der in keiner anderen Spalte etwas enthält, wird mit ihr gelöscht.
 :::
 
 Eine Liste behält immer mindestens eine Spalte, die letzte lässt sich also nicht entfernen.

@@ -4,7 +4,7 @@ title: Pidä kirjaa lemmikistä tai muusta
 description: Kirjaa lemmikki tai jokin muu, mikä ei ole henkilö, profiilina ja katso, miten se eroaa yhteystiedosta.
 slug: pida-kirjaa-lemmikista
 section: ihmiset
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Pidä kirjaa lemmikistä tai muusta
@@ -13,7 +13,7 @@ Kaikki, minkä haluat muistaa, ei ole ihminen. Rossilla oli apina nimeltä Marce
 
 ## Profiilit ja yhteystiedot
 
-Profiili on tietue jostakin, mikä ei ole henkilö. Jokainen profiili kuuluu johonkin profiilityyppiin, ja Monica valmistelee sinulle yhden tyypin: **Eläimet**. Voit luoda muita tyyppejä tilisi asetuksissa kohdassa **Profiilien tyypit**.
+Profiili on tietue jostakin, mikä ei ole henkilö. Jokainen profiili kuuluu johonkin profiilityyppiin, ja Monica valmistelee sinulle yhden tyypin: **Eläimet**. Voit luoda muita tyyppejä tilisi asetuksissa kohdassa **Yhteystiedot ja muut**.
 
 Profiili eroaa yhteystiedosta kahdella tavalla:
 
@@ -24,7 +24,7 @@ Profiili eroaa yhteystiedosta kahdella tavalla:
 
 ## Lisää lemmikki
 
-Jokaisella profiilityypillä on oma kohtansa holvin sivupalkissa otsikon **Suhteesi** alla, kohdan **Ihmiset** jälkeen. Tyyppi näkyy jokaisessa holvissa, kun se on otettu käyttöön ja yksi sen malleista on julkaistu.
+Jokaisella profiilityypillä on oma kohtansa holvin sivupalkin **Ihmiset**-ryhmässä, kohdan **Ihmiset** jälkeen. Tyyppi näkyy jokaisessa holvissa, kun se on otettu käyttöön ja yksi sen malleista on julkaistu.
 
 ::::steps
 :::step title="Avaa eläinten luettelo"
@@ -85,18 +85,18 @@ Valitse **Tallenna**. Monica ilmoittaa **Marcel on tallennettu.** ja näyttää 
 
 Profiilin korjaaminen ei koskaan siirrä sitä mallinsa uudempaan versioon. Jos **Peruseläin**-malliin tuli kenttä sen jälkeen, kun Marcel kirjattiin, hänen lomakkeensa kysyy yhä sitä, mitä hänen oma versionsa kysyy.
 
-Profiilia ei voi vielä poistaa verkossa.
+Poistaaksesi profiilin avaa sen **Muokkaa**-lomake, valitse alareunasta **Poista Marcel** ja vahvista. Profiili siirtyy holvin roskakoriin, josta voit palauttaa sen holvin asetuksista 30 päivän ajan.
 
 ## Kun profiilityyppi puuttuu sivupalkista
 
-Tyyppi on poistettu käytöstä tilisi asetuksissa, tai yhtäkään sen mallia ei ole julkaistu. Ota se uudelleen käyttöön kohdassa **Profiilien tyypit** ja tarkista, että sen malli, eläimillä **Peruseläin**, on julkaistu ja käytössä. Jo kirjatut profiilit säilyvät kummassakin tapauksessa, ja haku löytää ne edelleen.
+Tyyppi on poistettu käytöstä tilisi asetuksissa, tai yhtäkään sen mallia ei ole julkaistu. Ota se uudelleen käyttöön kohdassa **Yhteystiedot ja muut** ja tarkista, että sen malli, eläimillä **Peruseläin**, on julkaistu ja käytössä. Jo kirjatut profiilit säilyvät kummassakin tapauksessa, ja haku löytää ne edelleen.
 
 ## Kun Lisää ei ole käytettävissä
 
 Profiilityypin luettelo kertoo syyn, kun siihen ei voi lisätä:
 
-- **Tämä tyyppi on poistettu käytöstä.** Profiilityyppi on kytketty pois tilisi asetuksissa. Ota se uudelleen käyttöön kohdassa **Profiilien tyypit**.
-- **Mitään ei voi lisätä, ennen kuin malli on julkaistu.** Yhtäkään tämän profiilityypin mallia ei ole julkaistu ja otettu käyttöön. Tarkista tilisi asetuksissa, että malli, eläimillä **Peruseläin**, on julkaistu ja käytössä.
+- **Tämä tyyppi on poistettu käytöstä.** Profiilityyppi on kytketty pois tilisi asetuksissa. Ota se uudelleen käyttöön kohdassa **Yhteystiedot ja muut**.
+- **Mitään ei voi lisätä, ennen kuin Eläimet-tyypin malli on julkaistu.** Yhtäkään tämän profiilityypin mallia ei ole julkaistu ja otettu käyttöön. Tarkista tilisi asetuksissa, että malli, eläimillä **Peruseläin**, on julkaistu ja käytössä.
 
 ## Seuraavat vaiheet
 

@@ -4,7 +4,7 @@ title: Costruisci un modello di contatto tutto tuo
 description: Copia Contatto essenziale, aggiungi una sezione Come ci siamo conosciuti, pubblica il tuo modello e aggiungi un amico con esso, passo dopo passo.
 slug: costruisci-un-modello-di-contatto-tutto-tuo
 section: modelli-e-personalizzazione
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Costruisci un modello di contatto tutto tuo
@@ -91,7 +91,7 @@ Nella tua cassaforte **Personale**, scegli **Persone**, poi **Aggiungi qualcuno*
 :::
 
 :::step title="Scegli il modello"
-Sotto **Da cosa parte questo contatto**, scegli **Amici** in **Modello**. L’elenco compare perché il tuo account ha ora più di un modello di contatto.
+Sotto **Da cosa parte questo contatto**, scegli **Amici** in **Modello**. L’elenco contiene ogni modello di contatto pubblicato che il tuo account offre.
 :::
 
 :::step title="Inserisci il nome"
@@ -109,8 +109,8 @@ Hai copiato un modello, lo hai modificato come bozza, lo hai pubblicato e hai da
 
 Se un passo non corrisponde a ciò che vedi:
 
-- **Nessun elenco Modello nel modulo del nuovo contatto.** Compare solo quando hai più di un modello di contatto pubblicato. Controlla di aver pubblicato **Amici** nel Passo 3.
-- **Aggiungi un campo viene rifiutato.** Il costruttore sta mostrando una versione pubblicata. Scegli **Crea una nuova versione** per avviare prima una bozza.
+- **Amici non è nell’elenco Modello.** L’elenco contiene solo modelli pubblicati. Controlla di aver pubblicato **Amici** nel Passo 3.
+- **Non c’è Aggiungi un campo.** Il costruttore sta mostrando una versione pubblicata. Scegli **Crea una nuova versione** per avviare prima una bozza.
 
 ## Passi successivi
 

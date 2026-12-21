@@ -4,7 +4,7 @@ title: Xây dựng mẫu liên hệ của riêng bạn
 description: Chép Liên hệ cơ bản, thêm một mục Chúng tôi đã gặp nhau như thế nào, công bố mẫu rồi thêm một người bạn bằng mẫu đó, từng bước một.
 slug: xay-dung-mau-lien-he-cua-rieng-ban
 section: mau-va-tuy-chinh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Xây dựng mẫu liên hệ của riêng bạn
@@ -91,7 +91,7 @@ Trong kho **Cá nhân** của bạn, chọn **Người**, rồi **Thêm một ng
 :::
 
 :::step title="Chọn mẫu"
-Dưới **Liên hệ này bắt đầu từ đâu**, chọn **Bạn bè** trong **Mẫu**. Danh sách xuất hiện vì tài khoản của bạn giờ có nhiều hơn một mẫu liên hệ.
+Dưới **Liên hệ này bắt đầu từ đâu**, chọn **Bạn bè** trong **Mẫu**. Danh sách có mọi mẫu liên hệ đã công bố mà tài khoản của bạn đưa ra.
 :::
 
 :::step title="Nhập tên"
@@ -109,8 +109,8 @@ Bạn đã chép một mẫu, chỉnh sửa nó dưới dạng bản nháp, côn
 
 Nếu một bước không khớp với những gì bạn thấy:
 
-- **Không có danh sách Mẫu trên biểu mẫu liên hệ mới.** Nó chỉ xuất hiện khi bạn có nhiều hơn một mẫu liên hệ đã công bố. Hãy kiểm tra rằng bạn đã công bố **Bạn bè** ở Bước 3.
-- **Thêm một trường bị từ chối.** Trình xây dựng đang hiển thị một bản đã công bố. Hãy chọn **Tạo bản mới** để bắt đầu một bản nháp trước.
+- **Bạn bè không có trong danh sách Mẫu.** Danh sách chỉ có các mẫu đã công bố. Hãy kiểm tra rằng bạn đã công bố **Bạn bè** ở Bước 3.
+- **Không có Thêm một trường.** Trình xây dựng đang hiển thị một bản đã công bố. Hãy chọn **Tạo bản mới** để bắt đầu một bản nháp trước.
 
 ## Các bước tiếp theo
 

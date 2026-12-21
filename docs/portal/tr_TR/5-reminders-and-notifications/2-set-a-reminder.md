@@ -4,7 +4,7 @@ title: Hatırlatıcı ayarlayın
 description: Monica’dan bir kişi hakkında, seçtiğiniz bir gün ve saatte, bir kez ya da yinelenen bir takvimle size haber vermesini isteyin.
 slug: hatirlatici-ayarlayin
 section: hatirlaticilar-ve-bildirimler
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Hatırlatıcı ayarlayın
@@ -31,7 +31,7 @@ Tam form için panelin altındaki **Joey hakkındaki tüm hatırlatıcılar** se
 :::
 
 :::step title="Ne hakkında olduğunu söyleyin"
-**Ne yazması gerektiği** alanına `Joey’ye seçmenin nasıl geçtiğini sor` yazın. Bu, aldığınız bildirimin metnidir.
+**Ne yazması gerektiği** alanına (kısa formda **Size neyi hatırlatalım?**) `Joey’ye seçmenin nasıl geçtiğini sor` yazın. Bu, aldığınız bildirimin metnidir.
 
 ::screenshot{label="Ne yazması gerektiği, Tarih, Yerel saat, Ne sıklıkla ve Saat dilimi alanlarıyla Hatırlatıcı ekle formu" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Tam form için panelin altındaki **Joey hakkındaki tüm hatırlatıcılar** se
 :::
 
 :::step title="Ne sıklıkla olacağını seçin"
-**Ne sıklıkla** alanında **yalnızca bir kez**, **Her hafta**, **Her ay** ya da **Her yıl** seçeneğini seçin. Yinelenen bir hatırlatıcı için **Her** aralığı belirler: `3` ile **Her ay**, sizi üç ayda bir bilgilendirir.
+**Ne sıklıkla** alanında (kısa formda **Tekrarla**) **yalnızca bir kez**, **Her hafta**, **Her ay** ya da **Her yıl** seçeneğini seçin. Yinelenen bir hatırlatıcı için **Her** aralığı belirler: `3` ile **Her ay**, sizi üç ayda bir bilgilendirir.
 :::
 
 :::step title="Saati seçin"
-**Yerel saat** alanında bunu duymak istediğiniz saati seçin. Varsayılan 9:00’dır. Kısa formda saati ve saat dilimini görmek için **Bildirim saati** seçeneğinin yanındaki **Değiştir** seçeneğini seçin.
+**Yerel saat** alanında bunu duymak istediğiniz saati seçin. Varsayılan 9:00’dır. Kısa formda **Saat** ve saat dilimini görmek için **Bildirim saati** seçeneğinin yanındaki **Değiştir** seçeneğini seçin.
 :::
 
 :::step title="Ekleyin"
@@ -68,7 +68,7 @@ Kişinin hatırlatıcılar sayfasında, hatırlatıcının menüsünü açın ve
 Bir tarih alanından kurulmuş hatırlatıcının düzenlenecek kendi tarihi yoktur. Bunun yerine tarihi kişinin bölümünde değiştirin ya da durdurmak için **Bu tarihi bana hatırlat** işaretini kaldırın.
 
 :::warning
-Bir hatırlatıcıyı silmek geri alınamaz. Bundan sonra hiçbir şey gönderilmez ve yanıt bekleyen tarihler atılır. Daha önce verdiğiniz yanıtlar korunur.
+Bir hatırlatıcıyı silmek onu durdurur. Bundan sonra hiçbir şey gönderilmez ve yanıt bekleyen tarihler atılır. Daha önce verdiğiniz yanıtlar korunur. Hatırlatıcı, kasanın çöp kutusunda 30 gün bekler ve oradan geri yüklenebilir.
 :::
 
 Silmek için hatırlatıcının menüsünü açın ve **Sil**, ardından **Hatırlatmayı sil** seçeneğini seçin.

@@ -4,7 +4,7 @@ title: Trova le persone in una cassaforte
 description: Cerca le persone di una cassaforte per nome o soprannome, filtra l’elenco, ordinalo, scegli quali colonne mostra e agisci su più persone insieme.
 slug: trova-le-persone
 section: persone
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Trova le persone in una cassaforte
@@ -38,7 +38,7 @@ Le **Statistiche** sulle persone della cassaforte si trovano nel menu accanto a 
 
 ## Ordina l’elenco
 
-Scegli l’intestazione di una colonna per ordinare in base a essa: **Nome**, **Soprannome**, **Ultimo contatto** o **Aggiunto**, quando quelle colonne sono mostrate. Scegli di nuovo la stessa intestazione per invertire l’ordine. L’intestazione per cui hai ordinato è segnata da una freccia.
+Scegli l’intestazione di una colonna per ordinare in base a essa: **Nome**, **Soprannome**, **Ultimo contatto** o **Data di aggiunta**, quando quelle colonne sono mostrate. Scegli di nuovo la stessa intestazione per invertire l’ordine. L’intestazione per cui hai ordinato è segnata da una freccia.
 
 L’ordinamento per **Nome** segue la lingua in cui leggi Monica. La maggior parte delle lingue ordina le persone per cognome. L’islandese, il singalese, il tamil e il vietnamita le ordinano per nome. L’olandese, il tedesco, il francese, lo spagnolo e il portoghese ordinano un cognome come van Gogh o de la Cruz sotto la sua prima parola che non è una particella come van, de o la. Il giapponese ordina una persona in base alla pronuncia del suo nome, quando è scritto in hiragana o katakana. @doc(account.preferences) spiega come cambiare la lingua.
 

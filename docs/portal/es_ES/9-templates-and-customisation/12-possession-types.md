@@ -4,7 +4,7 @@ title: Describir las cosas que posee
 description: Configure las clases de cosas que posee y los detalles que lleva cada clase, compartidos por todas las bóvedas de su cuenta.
 slug: describir-las-cosas-que-posee
 section: plantillas-y-personalizacion
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Describir las cosas que posee
@@ -19,7 +19,7 @@ Su cuenta viene con 25 tipos ya escritos, cada uno con campos que le convienen y
 
 Están escritos en el idioma que eligió al registrarse. Son suyos como cualquier tipo que cree: renómbrelos, cambie sus campos o elimine los que no necesite. Un tipo que elimina no vuelve.
 
-Un tipo describe una clase de cosa. Dónde se guardan las cosas es la lista aparte de [ubicaciones](locations), y las cosas en sí son sus @doc(customise.possessions, "pertenencias").
+Un tipo describe una clase de cosa. Dónde se guardan las cosas es la lista aparte de @doc(customise.locations, "ubicaciones"), y las cosas en sí son sus @doc(customise.possessions, "pertenencias").
 
 ## Añadir un tipo
 
@@ -55,6 +55,7 @@ Quitar un grupo conserva sus campos. Pasan a ser campos sueltos, detrás de los 
 | --- | --- |
 | Texto | Unas pocas palabras, como un número de serie |
 | Número | Una cantidad, como una potencia |
+| Año | Un año, como una añada |
 | Fecha | Un día, como el final de una garantía |
 | Sí o no | Una de dos respuestas |
 | Opción de una lista | Una de las opciones que escribió |

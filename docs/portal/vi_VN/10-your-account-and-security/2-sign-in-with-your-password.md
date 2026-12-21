@@ -4,7 +4,7 @@ title: Đăng nhập bằng mật khẩu
 description: Đăng nhập bằng địa chỉ thư và mật khẩu, chọn có ở lại trong phiên đăng nhập hay không, và hiểu Monica nói gì khi từ chối.
 slug: dang-nhap-bang-mat-khau
 section: tai-khoan-va-bao-mat
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Đăng nhập bằng mật khẩu
@@ -23,7 +23,7 @@ Gõ **Địa chỉ thư** và **Mật khẩu** của bạn.
 :::
 
 :::step title="Chọn có ở lại trong phiên đăng nhập hay không"
-Hãy đánh dấu **Ghi nhớ tôi trong 30 ngày** trên máy tính chỉ mình bạn dùng. Màn hình cho biết số ngày Monica của bạn giữ bạn ở trạng thái đã đăng nhập. Hãy bỏ trống ô này trên máy dùng chung hoặc máy công cộng.
+**Ghi nhớ tôi trong … ngày** được đánh dấu sẵn. Ô này cho biết số ngày Monica của bạn giữ bạn ở trạng thái đã đăng nhập, là 400 trừ khi người vận hành chọn số khác. Hãy để nguyên dấu trên máy tính chỉ mình bạn dùng, và bỏ dấu trên máy dùng chung hoặc máy công cộng.
 :::
 
 :::step title="Tiếp tục"

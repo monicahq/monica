@@ -4,7 +4,7 @@ title: Ich erhalte keine E-Mails
 description: Prüfen Sie Ihren Spam-Ordner, Ihre Adresse und das Protokoll „Gesendete E-Mails“, um herauszufinden, warum eine Anmelde-, Passwort- oder Erinnerungs-E-Mail nicht angekommen ist.
 slug: ich-erhalte-keine-e-mails
 section: fehlerbehebung
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Ich erhalte keine E-Mails
@@ -31,7 +31,7 @@ Können Sie sich anmelden, öffnen Sie Ihre Einstellungen, wählen Sie **Protoko
 
 Geht überhaupt keine E-Mail hinaus, prüfen Sie diese Punkte der Reihe nach:
 
-1. **Ein Queue-Worker läuft und bedient die Queue `high`.** Jede E-Mail, die Monica sendet, wartet in der Queue `high`, außer der Testnachricht eines Benachrichtigungskanals. Ohne einen Worker, der diese Queue abarbeitet, wird nichts gesendet.
+1. **Ein Queue-Worker läuft und bedient die Queues `high` und `low`.** Jede E-Mail, die Monica sendet, wartet in der Queue `high`, außer der Testnachricht eines Benachrichtigungskanals, die sofort gesendet wird, und der täglichen Zusammenfassung und der E-Mail In Kontakt bleiben, die aus der Queue `low` kommen. Ohne einen Worker, der diese Queues abarbeitet, wird nichts gesendet.
 2. **Ein Mail-Dienst ist konfiguriert.** Prüfen Sie die Mail-Einstellungen der Instanz, in der Umgebung oder auf dem Konfigurationsbildschirm des Administrators.
 3. **Der Mailer schreibt nicht ins Protokoll.** Beim Mailer `log` werden E-Mails ins Anwendungsprotokoll geschrieben, statt gesendet zu werden. Das ist auf einem Entwicklungsrechner nützlich und im Betrieb nie das, was Sie wollen.
 

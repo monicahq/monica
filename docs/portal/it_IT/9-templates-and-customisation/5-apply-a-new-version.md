@@ -4,7 +4,7 @@ title: Sposta un contatto su una nuova versione del modello
 description: Sposta un contatto su una versione più recente del modello quando vuoi che la sua pagina mostri le nuove sezioni e i nuovi campi.
 slug: sposta-un-contatto-su-una-nuova-versione
 section: modelli-e-personalizzazione
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Sposta un contatto su una nuova versione del modello
@@ -31,7 +31,7 @@ Monica dice **Rachel Green è sulla versione 2 adesso**, e che nulla di ciò che
 
 Per lasciare un contatto sulla sua versione, non fare nulla. Il banner resta finché non applichi la nuova versione.
 
-Ogni contatto si sposta per conto suo. Dal web non c’è modo di spostare tutti i contatti di un modello in una volta sola.
+Ogni contatto si sposta per conto suo dalla sua pagina. Per spostare in una volta sola tutti i contatti ancora su una versione precedente, usa **Aggiorna alla v2…** nelle statistiche dell’elenco, come spiega @doc(templates.change-many).
 
 ## Cosa succede a ciò che hai scritto
 
@@ -55,7 +55,7 @@ Scegli **Ripristina** per tornare indietro, oppure **Resta sulla versione 2** pe
 :::
 ::::
 
-Puoi ripristinare solo una versione pubblicata dello stesso modello. Lo spostamento viene registrato nella storia delle versioni, come ogni altro.
+Puoi ripristinare solo una versione pubblicata, di questo modello o di un altro modello che il contatto ha usato prima e che è ancora attivo. Lo spostamento viene registrato nella storia delle versioni, come ogni altro.
 
 Sotto la storia, una riga dice quanti valori scritti con altre versioni sono nascosti, con un link a **Risposte non usate**.
 

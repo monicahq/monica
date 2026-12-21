@@ -4,7 +4,7 @@ title: Aggiungi qualcosa che possiedi
 description: Registra in una cassaforte qualcosa che possiedi, con il suo tipo, il luogo in cui è conservato, il suo valore e le sue parole chiave.
 slug: aggiungi-qualcosa-che-possiedi
 section: modelli-e-personalizzazione
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Aggiungi qualcosa che possiedi
@@ -27,7 +27,7 @@ Scegli un bene in **Tutti i beni** per aprirne la pagina. La parte alta della pa
 
 **Panoramica** mostra la sua descrizione, poi, sotto **Dettagli**, i campi del suo tipo che hai compilato, nei gruppi che il tipo definisce. I campi lasciati vuoti non vengono mostrati. Accanto, **Valore stimato attuale** indica la sua ultima @doc(customise.possession-valuations, "valutazione"), da dove viene e come è cambiata rispetto alla precedente, oppure il suo valore dichiarato finché non ha alcuna valutazione. Un breve elenco indica il suo tipo, il luogo in cui è conservato, il suo stato, come e quando l’hai ottenuto e da chi proviene (entrambi letti dalle sue @doc(customise.possession-transactions, "transazioni")), chi lo assicura e per quanto (letto dalla sua @doc(customise.possession-insurance, "assicurazione")), e quanti ne hai quando sono più di uno.
 
-**Transazioni** registra il denaro e la proprietà che passano di mano per quel bene, **Assicurazione** registra come è assicurato, una scheda per ogni periodo di polizza, **Stime** registra quanto vale nel corso degli anni, **Provenienza** registra @doc(customise.possession-provenance, "da dove viene") e chi l’ha posseduto, **Manutenzione** registra i @doc(customise.possession-maintenance, "lavori eseguiti"), una scheda per ogni intervento, **Prestiti** registra @doc(customise.possession-loans, "chi lo ha") quando esce dalle tue mani senza cambiare proprietario, e **Luoghi** registra @doc(customise.possession-locations, "dove è conservato") adesso e in ogni posto in cui è stato. L’ultima sezione della pagina, **Documenti**, è elencata ma arriverà in una versione successiva.
+**Cronologia** riunisce in un unico elenco tutto ciò che è registrato nelle altre sezioni, come mostra @doc(customise.possession-timeline). **Transazioni** registra il denaro e la proprietà che passano di mano per quel bene, **Assicurazione** registra come è assicurato, una scheda per ogni periodo di polizza, **Stime** registra quanto vale nel corso degli anni, **Provenienza** registra @doc(customise.possession-provenance, "da dove viene") e chi l’ha posseduto, **Manutenzione** registra i @doc(customise.possession-maintenance, "lavori eseguiti"), una scheda per ogni intervento, **Prestiti** registra @doc(customise.possession-loans, "chi lo ha") quando esce dalle tue mani senza cambiare proprietario, e **Luoghi** registra @doc(customise.possession-locations, "dove è conservato") adesso e in ogni posto in cui è stato. L’ultima sezione della pagina, **Documenti**, è elencata ma arriverà in una versione successiva.
 
 **Modifica** apre il modulo con cui hai aggiunto il bene, compilato con ciò che contiene: il suo nome, la sua descrizione, i campi del suo tipo, il luogo in cui è conservato, il suo valore dichiarato, le sue parole chiave e se è in evidenza. Cambia ciò che serve e scegli **Salva le modifiche**. Il suo tipo non può essere cambiato. Svuotare un campo rimuove ciò che conteneva.
 

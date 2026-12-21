@@ -4,7 +4,7 @@ title: Cambia, imposta o rimuovi la password
 description: Cambia la password quando la conosci, impostane una se il tuo account non ne ha, oppure rimuovila e affidati agli altri modi di accedere.
 slug: la-tua-password
 section: il-tuo-account-e-la-sicurezza
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Cambia, imposta o rimuovi la password
@@ -23,7 +23,7 @@ Scrivila in **Password attuale**.
 :::
 
 :::step title="Inserisci la nuova"
-Scrivila in **Nuova password** e di nuovo in **Conferma la nuova password**. Servono almeno 8 caratteri.
+Scrivila in **Nuova password** e di nuovo in **Conferma la nuova password**. Servono almeno 12 caratteri, con lettere maiuscole e minuscole, un numero e un simbolo, e non deve essere una password nota da una fuga di dati.
 :::
 
 :::step title="Salva"
@@ -33,13 +33,13 @@ Scegli **Salva**.
 
 Monica dice **La tua password è cambiata.** L’accesso resta attivo, e la prossima volta scriverai la nuova password. Monica ti scrive con l’oggetto **La tua password Monica è stata cambiata**. **Ultima modifica** sotto il modulo dice quando l’hai cambiata l’ultima volta.
 
-Cambiare la password non ti disconnette dagli altri dispositivi.
+Cambiare la password ti disconnette da ogni altro browser in cui avevi effettuato l’accesso. Le app collegate e le chiavi API continuano a funzionare.
 
 Se hai dimenticato la password attuale, segui invece @doc(signin.forgot-password).
 
 ## Imposta una password
 
-Un account creato con un servizio esterno o con una passkey non ha una password. La riga **Password** dice allora **Non impostata**, e una volta aperta, **Questo account non ha una password.** Per aggiungerne una, scrivila in **Nuova password** e **Conferma la nuova password**, almeno 8 caratteri, e scegli **Ha impostato una password**.
+Un account creato con un servizio esterno o con una passkey non ha una password. La riga **Password** dice allora **Non impostata**, e una volta aperta, **Questo account non ha una password.** Per aggiungerne una, scrivila in **Nuova password** e **Conferma la nuova password**, seguendo le stesse regole, e scegli **Imposta una password**.
 
 Monica dice **La tua password è stata impostata.** e ti scrive con l’oggetto **È stata impostata una password sul tuo account Monica**.
 

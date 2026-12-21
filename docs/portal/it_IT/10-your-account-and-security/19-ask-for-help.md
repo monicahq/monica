@@ -4,7 +4,7 @@ title: Chiedi aiuto
 description: Scrivi alle persone che gestiscono la tua Monica dall’interno dell’applicazione, segui la loro risposta, e chiudi la richiesta quando è risolta.
 slug: chiedi-aiuto
 section: il-tuo-account-e-la-sicurezza
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Quando qualcosa è rotto, poco chiaro o mancante, puoi scrivere alle persone che gestiscono la tua Monica senza uscirne. Sulla versione ospitata, siamo noi. Su un’istanza che qualcuno gestisce per te, è chi la amministra.
 
-Apri il menu sotto la tua immagine e scegli **Aiuto e assistenza**. Se la voce non c’è, nessuno amministra ancora questa istanza, quindi non c’è nessuno a cui scrivere.
+Apri il menu sotto la tua immagine e scegli **Aiuto e assistenza**. Se la voce non c’è, chi gestisce questa istanza non ha attivato l’assistenza, oppure nessuno la amministra ancora, quindi non c’è nessuno a cui scrivere.
 
 ## Invia una richiesta
 

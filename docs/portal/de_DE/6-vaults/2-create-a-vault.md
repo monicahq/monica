@@ -4,7 +4,7 @@ title: Einen Tresor erstellen
 description: Beginnen Sie einen neuen Tresor für einen anderen Teil Ihres Lebens, etwa die Arbeit, und sehen Sie, was der kostenlose Tarif erlaubt.
 slug: tresor-erstellen
 section: tresore
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Einen Tresor erstellen
@@ -47,7 +47,7 @@ Monica meldet **Der Tresor ist erstellt.** und zeigt ihn unter **Ihre Tresore**.
 
 ## Womit der neue Tresor beginnt
 
-Ein neuer Tresor beginnt leer. Für neue Kontakte nutzt er **Einfacher Kontakt**, die Vorlage, die Monica für Sie vorbereitet hat, und für Tiere **Einfaches Tier**. Hat Ihr Konto mehr als eine Kontaktvorlage, zeigt das Formular auch **Womit ein neuer Kontakt beginnt**, mit einer Liste **Standardvorlage**, sodass Sie von Anfang an eine andere wählen können. Sie können sie später in den Einstellungen des Tresors ändern.
+Ein neuer Tresor beginnt mit einem Kontakt: dem, der Sie darstellt, damit Sie die Personen, die Sie hinzufügen, mit sich verknüpfen können. Für neue Kontakte nutzt er **Einfacher Kontakt**, die Vorlage, die Monica für Sie vorbereitet hat, und für Tiere **Einfaches Tier**. Hat Ihr Konto mehr als eine Kontaktvorlage, zeigt das Formular auch **Womit ein neuer Kontakt beginnt**, mit einer Liste **Standardvorlage**, sodass Sie von Anfang an eine andere wählen können. Sie können sie später in den Einstellungen des Tresors ändern.
 
 ## Der Standardtresor
 

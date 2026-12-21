@@ -4,7 +4,7 @@ title: Athraigh socruithe an áisc ón spás riaracháin
 description: Athraigh socrú d’áisc ón spás riaracháin, cuir ar ais é go luach an imlonnaithe, léigh na rabhaidh, agus cláraigh an róbat Telegram.
 slug: athraigh-socruithe-an-aisc
 section: rith-do-asc-fein
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Athraigh socruithe an áisc ón spás riaracháin
@@ -78,6 +78,7 @@ Baineann cúpla athrú rud éigin ar shiúl. Do na cinn sin, taispeánann an ch�
 | --- | --- |
 | Naisc síniú isteach a mhúchadh | Stopann naisc a seoladh cheana trí ríomhphost ag obair, agus teastaíonn bealach isteach eile ó cibé duine a bhfuil ceann acu. |
 | An clárú a oscailt | Féadann aon duine a shroicheann an t-ásc cuntas a chruthú go dtí go ndúnann tú arís é. |
+| Teistiméireachtaí a mhúchadh | Ní féidir le haon duine teistiméireacht a chomhroinnt ná a chur in eagar a thuilleadh. |
 | Fógraí a choinneáil ar feadh níos lú míonna | Bainfear fógraí níos sine ag an gcéad ghlanadh eile, go buan. |
 | Comhaid neamhcheangailte a choinneáil ar feadh níos lú laethanta | Féadfar comhaid a dícheanglaíodh níos faide ó shin a bhaint, agus ní thugann taifead a athchóiriú ar ais iad a thuilleadh. |
 | Comhartha nó rún an róbait Telegram a athsholáthar | Stopann Telegram ag an ásc a shroicheadh go dtí go gclárófar an róbat arís. |

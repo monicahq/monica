@@ -4,7 +4,7 @@ title: Del en kontakt med et link
 description: Lav et privat skrivebeskyttet link til én kontakt, der kun viser det, du vælger, kan udløbe og kan stoppes når som helst.
 slug: del-en-kontakt-med-et-link
 section: deling-eksport-og-synkronisering
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Del en kontakt med et link
@@ -19,11 +19,11 @@ Kun kontakter kan deles på denne måde. Der findes ikke noget link til en hel b
 
 ::::steps
 :::step title="Åbn delingslinkene"
-Åbn menuen ved siden af **Rediger kontakt** på Joeys side, og vælg **Del**. Skærmen viser de links, du allerede har lavet til ham.
+Åbn menuen ved siden af **Rediger kontakt** på Joeys side, og vælg **Del**. Så længe et link til ham er i brug, siger punktet i stedet, hvor mange, såsom **Delt med ét link**. Skærmen viser de links, du allerede har lavet til ham.
 :::
 
 :::step title="Start et nyt link"
-Vælg **Opret delingslink**, eller **Opret dit første delingslink**, når der ikke er nogen endnu.
+Vælg **Opret delingslink**. Når der ikke er nogen endnu, står der **Opret dit første delingslink** over den samme knap.
 
 ::screenshot{label="Formularen Del Joey Tribbiani med Giv dette link et navn, Hvem den er til, Holder op med at virke, Adgangskode og valgene for, hvad modtageren ser" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica gemmer alle besøg. Den, der driver din Monica, kan vælge at fjerne bes�
 
 ## Ændr, hvad et link viser
 
-Vælg **Ændr** eller **Ændr hvad Til Rachel, fødselsdagsfesten viser** på linket, justér afsnittene, udløbet eller adgangskoden, og vælg derefter **Gem hvad den viser**. Monica siger **Linket er ændret.** Adressen forbliver den samme, og Rachel ser ændringen, næste gang hun åbner en side.
+Vælg **Ændr** på linket. Justér afsnittene, udløbet eller adgangskoden i **Ændr hvad Til Rachel, fødselsdagsfesten viser**, og vælg derefter **Gem hvad den viser**. Monica siger **Linket er ændret.** Adressen forbliver den samme, og Rachel ser ændringen, næste gang hun åbner en side.
 
 For at fjerne adgangskoden skal du sætte flueben ved **Hold op med at bede om en adgangskode**. For at beholde den nuværende skal du lade **Adgangskode** stå tom.
 

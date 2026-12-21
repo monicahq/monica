@@ -4,26 +4,24 @@ title: Sujunkite du kontaktus
 description: Sujunkite du to paties žmogaus įrašus į vieną, pasirinkite, ką palikti ten, kur jie nesutampa, ir prireikus atšaukite sujungimą.
 slug: sujunkite-du-kontaktus
 section: tvarkingi-irasai
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Sujunkite du kontaktus
 
-Kai vienas žmogus turi du įrašus, juos sujunkite. Vienas įrašas lieka, o kitas įtraukiamas į jį: į jį pereina atsakymai, nuotrauka, priminimai ir bendrinimo nuorodos. Nieko neišmetama, ir sujungimą galite atšaukti.
+Kai vienas žmogus turi du įrašus, juos sujunkite. Vienas įrašas lieka, o kitas įtraukiamas į jį: į jį pereina atsakymai, nuotrauka, priminimai, bendrinimo nuorodos, narystės grupėse, ryšiai ir veiklos, kuriose jis dalyvauja. Nieko neišmetama, ir sujungimą galite atšaukti.
 
 Tarkime, jūsų telefonas sinchronizavo antrą Phoebe Buffay su jos darbo el. paštu šalia Phoebe, kurią įrašėte ranka. Savo įrašą paliekate, o kitą įtraukiate į jį.
 
 ## Pasirinkite, kuris įrašas lieka
 
-Lieka tas įrašas, kurio lapą atidarote pradėdami. Išsaugomas jo vardas, adresas ir šablonas. Todėl pradėkite nuo geresnio iš dviejų, dažniausiai to, kurį užpildėte patys.
+Lieka tas įrašas, kurio lapą atidarote pradėdami. Išsaugomas jo adresas ir šablonas, taip pat vardas, nebent pasirenkate kitą ten, kur du vardai nesutampa. Todėl pradėkite nuo geresnio iš dviejų, dažniausiai to, kurį užpildėte patys.
 
 Kontaktas, kuris reiškia jus, gali likti, bet niekada negali būti įtrauktas į kitą kontaktą.
 
-## Pirmiausia perkelkite ryšius ir veiklas
+## Ryšiai ir veiklos
 
-Sujungimas perneša tai, kas parašyta kitame įraše, bet ne jo ryšius ir veiklas, kuriose jis dalyvauja. Jie lieka prie įtraukiamo įrašo, nematomi.
-
-Prieš sujungdami atidarykite išnykstančio įrašo skirtuką **Ryšiai**, kiekvieną jo ryšį pridėkite iš naujo prie likančio įrašo, tada pašalinkite juos iš išnykstančio. Dėl veiklų atidarykite kiekvieną iš išnykstančio įrašo ir prie likančio asmens skiltyje **Kas ten buvo** pridėkite jį. Kaip tai daroma, parodo @doc(relationships.edit) ir @doc(life-events.record).
+Sujungimas taip pat perkelia kito įrašo ryšius ir veiklas, kuriose jis dalyvauja, į likantį įrašą. Ryšys, kurį likantis įrašas jau turi, su tuo pačiu žmogumi ir to paties tipo, išsaugomas vieną kartą. Veikla, kurioje dalyvavo abu įrašai, asmenį nurodo vieną kartą.
 
 ## Sujunkite juos
 

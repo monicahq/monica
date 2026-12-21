@@ -4,7 +4,7 @@ title: Athbhreithnigh dúblaigh a d’fhéadfadh a bheith ann
 description: Féach cé na teagmhálaithe a mholann Monica a d’fhéadfadh a bheith mar an duine céanna, cén fáth ar mhol sí iad, agus marcáil na péirí nach ea.
 slug: athbhreithnigh-dublaigh-a-dfheadfadh-a-bheith-ann
 section: taifid-neata-a-choinneail
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Athbhreithnigh dúblaigh a d’fhéadfadh a bheith ann
@@ -22,7 +22,7 @@ Insíonn gach péire cén fáth ar moladh é, mar shampla **tá a n-ainmneacha c
 
 Ní mholtar riamh an teagmhálaí a sheasann ar do shon.
 
-Féachann Monica sa chúlra, ag trí am: go gairid tar éis duit teagmhálaí a chur leis, gach oíche ar fud an taisceadáin ar fad, agus aon uair a iarrann tú uirthi é. Is é an cuardach oíche an ceann a thugann faoi deara teimpléad a fuair réimse aitheantais nua. Fad a bhíonn iompórtáil ag scríobh isteach i dtaisceadán, fanann Monica, agus cuardaíonn sí an taisceadán sin uair amháin nuair a chríochnaíonn an iompórtáil.
+Féachann Monica sa chúlra, ag trí am: go gairid tar éis duit teagmhálaí a chur leis nó a ainm a athrú, gach oíche ar fud an taisceadáin ar fad, agus aon uair a iarrann tú uirthi é. Is é an cuardach oíche an ceann a thugann faoi deara teimpléad a fuair réimse aitheantais nua. Fad a bhíonn iompórtáil ag scríobh isteach i dtaisceadán, fanann Monica, agus cuardaíonn sí an taisceadán sin uair amháin nuair a chríochnaíonn an iompórtáil.
 
 ## Oscail an liosta
 

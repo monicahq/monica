@@ -4,7 +4,7 @@ title: Importér en vCard-fil
 description: Hent kontakterne fra en .vcf-fil ind i en boks, se først, hvad filen rummer, og vælg, hvad der sker med de personer, boksen allerede har.
 slug: importer-en-vcard-fil
 section: deling-eksport-og-synkronisering
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importér en vCard-fil
@@ -18,7 +18,7 @@ Du kan starte importen to steder:
 
 ## Før du starter
 
-- **En måde at bekræfte, at det er dig.** Importskærmene beder om din adgangskode eller et link sendt til din e-mailadresse, før de åbner.
+- **En måde at bekræfte, at det er dig.** Når du vælger **Læs denne fil**, beder Monica dig om at bekræfte, at det er dig, med din adgangskode, en adgangsnøgle eller et link sendt til din e-mailadresse.
 - **En boks til kontakterne eller plads til en ny.** Den gratis plan begrænser, hvor mange kontakter og bokse en konto rummer, som @doc(reference.limits) opregner. Hvis filen ville overskride en grænse, nægter Monica at starte og siger, hvilken.
 
 ## Importér filen til en boks
@@ -82,7 +82,7 @@ Hvert kort i filen bliver enten importeret eller opregnet, så ingen forsvinder 
 
 ## Fortryd en import
 
-Mens importen skriver, kan du vælge **Stop importen** for at fjerne alt, den skrev. Din konto står, som den var, før importen startede.
+Mens importen skriver, kan du vælge **Stop importen** og derefter **Stop og fortryd den** for at fjerne alt, den skrev. Din konto står, som den var, før importen startede.
 
 ## Næste skridt
 

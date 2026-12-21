@@ -4,7 +4,7 @@ title: Narsalaringiz qanday holatda ekanini bildirish
 description: Mulk boʻlishi mumkin boʻlgan holatlarni, eng yaxshisidan eng yomonigacha, har birini oʻz rangi bilan belgilang.
 slug: narsalaringiz-qanday-holatda-ekanini-bildirish
 section: shablonlar-va-moslashtirish
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Narsalaringiz qanday holatda ekanini bildirish
@@ -15,7 +15,7 @@ Sozlamalaringizni oching, **Mol-mulk** ostida **Mulk holatlari** ni tanlang.
 
 Hisobingiz oltita holat bilan boshlanadi, eng yaxshisidan eng yomonigacha: **Yangi**, **Yangidek**, **Ishlatilgan**, **Eskirgan**, **Shikastlangan** va **Singan**. Ular hisobingizni yaratganingizda ishlatgan tilda yozilgan, va ularning istalganini oʻzgartirish, koʻchirish yoki oʻchirish mumkin.
 
-Mulkka holat berish keyingi versiyada keladi. Hozircha roʻyxatni tayyorlaysiz.
+Mulkning hozircha oʻz holati yoʻq. Roʻyxat @doc(customise.possession-maintenance, "parvarish ishi") oldidan va keyin holatni yozganingizda, shuningdek @doc(customise.possession-loans, "qarzga berilgan narsa") qaysi holatda ketgani va qaytgani yozilganda taklif etiladi.
 
 ## Holat qoʻshish
 

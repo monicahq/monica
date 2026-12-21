@@ -4,26 +4,24 @@ title: Fundir dois contactos
 description: Funda dois registos da mesma pessoa num só, escolha o que manter quando discordam, e anule a fusão se for preciso.
 slug: fundir-dois-contactos
 section: manter-os-registos-arrumados
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Fundir dois contactos
 
-Quando uma pessoa tem dois registos, funda-os. Um registo fica e o outro é absorvido por ele: as respostas, a fotografia, os lembretes e as ligações de partilha passam para o que fica. Nada é deitado fora, e pode anular a fusão.
+Quando uma pessoa tem dois registos, funda-os. Um registo fica e o outro é absorvido por ele: as respostas, a fotografia, os lembretes, as ligações de partilha, as participações em grupos, as relações e as atividades em que participa passam para o que fica. Nada é deitado fora, e pode anular a fusão.
 
 Imagine que o seu telemóvel sincronizou uma segunda Phoebe Buffay, com o e-mail do trabalho, ao lado da Phoebe que escreveu à mão. Mantém o seu registo e traz o outro para dentro dele.
 
 ## Escolher que registo fica
 
-O registo a partir de cuja página começa é o que fica. O nome, a morada e o modelo dele são mantidos. Por isso, comece pelo melhor dos dois, normalmente o que preencheu pessoalmente.
+O registo a partir de cuja página começa é o que fica. A morada e o modelo dele são mantidos, e o nome também, a menos que escolha o do outro onde os dois nomes divergem. Por isso, comece pelo melhor dos dois, normalmente o que preencheu pessoalmente.
 
 O contacto que o representa a si pode ficar, mas nunca pode ser absorvido por outro contacto.
 
-## Passar primeiro as relações e as atividades
+## Relações e atividades
 
-Uma fusão traz o que está escrito no outro registo, mas não as relações dele nem as atividades em que participa. Essas ficam no registo absorvido, fora de vista.
-
-Antes de fundir, abra o separador **Relações** do registo que sai e volte a adicionar cada uma das suas relações no registo que fica, retirando-as depois do que sai. Quanto às atividades, abra cada uma a partir do registo que sai e adicione a pessoa que fica em **Quem estava lá**. @doc(relationships.edit) e @doc(life-events.record) mostram como.
+Uma fusão move também as relações do outro registo e as atividades em que participa para o registo que fica. Uma relação que o registo que fica já tem, com a mesma pessoa e do mesmo tipo, é mantida uma só vez. Uma atividade em que os dois registos participaram lista a pessoa uma só vez.
 
 ## Fundir os dois registos
 

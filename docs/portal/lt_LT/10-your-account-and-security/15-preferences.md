@@ -4,7 +4,7 @@ title: Kalbos, formatų ir laiko juostos pasirinkimas
 description: Nustatykite kalbą, laiko ir datos formatus, skaičių skyriklius, laiko juostą ir seifų sąrašą, kuriuos Monica naudoja jums visuose įrenginiuose.
 slug: nustatymai
 section: jusu-paskyra-ir-sauga
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Kalbos, formatų ir laiko juostos pasirinkimas
@@ -15,7 +15,7 @@ Atidarykite nustatymus ir pasirinkite **Nustatymai**. Kiekviena parinktis išsau
 
 ## Kalba ir formatai
 
-- **Kalba** yra kalba, kuria Monica jums rodoma. Monica kalba 31 kalba. Jūsų kontaktų vardai taip pat rikiuojami taip, kaip rikiuoja ta kalba.
+- **Kalba** yra kalba, kuria Monica jums rodoma. Monica kalba 33 kalbomis. Jūsų kontaktų vardai taip pat rikiuojami taip, kaip rikiuoja ta kalba.
 - **Laiko formatas** yra **24 valandų**, kaip 14:00, arba **12 valandų**, kaip 2:00 PM.
 - **Datos formatas** nulemia dienos, mėnesio ir metų eiliškumą. Sąraše kiekvienas pasirinkimas parodytas kaip pavyzdinė data, pavyzdžiui, 21/09/2026. Pirmasis atitinka įprastą jūsų kalbos tvarką.
 - **Skaičių formatas** nulemia skaičiaus skyriklius. Sąraše kiekvienas pasirinkimas parodytas kaip pavyzdys, pavyzdžiui, 1,234.56. Pirmasis atitinka jūsų kalbą.

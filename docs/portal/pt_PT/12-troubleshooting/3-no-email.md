@@ -4,7 +4,7 @@ title: Não recebo e-mails
 description: Verifique a pasta de spam, o endereço e o registo de E-mails enviados para descobrir porque um e-mail de início de sessão, de palavra-passe ou de lembrete não chegou.
 slug: nao-recebo-e-mails
 section: resolucao-de-problemas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Não recebo e-mails
@@ -31,7 +31,7 @@ Se consegue iniciar sessão, abra as suas definições, escolha **Registos** e v
 
 Quando não sai nenhum e-mail, verifique isto, por ordem:
 
-1. **Um processo de filas está em execução e serve a fila `high`.** Todos os e-mails que o Monica envia esperam na fila `high`, exceto a mensagem de teste de um canal de notificação. Sem um processo a tratar essa fila, nada é enviado.
+1. **Um processo de filas está em execução e serve as filas `high` e `low`.** Todos os e-mails que o Monica envia esperam na fila `high`, exceto a mensagem de teste de um canal de notificação, que sai logo, e o resumo diário e o e-mail Manter contacto, que saem da fila `low`. Sem um processo a tratar essas filas, nada é enviado.
 2. **Um serviço de correio está configurado.** Verifique as definições de correio da instância, no ambiente ou no ecrã de configuração do administrador.
 3. **O sistema de envio não está a escrever no registo.** Com o sistema de envio `log`, os e-mails são escritos no registo da aplicação em vez de serem enviados. Isto é útil numa máquina de desenvolvimento, e nunca o que se quer em utilização.
 

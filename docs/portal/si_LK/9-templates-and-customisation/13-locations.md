@@ -4,7 +4,7 @@ title: ඔබේ දේවල් තබා ඇති ස්ථාන
 description: නිවසක සිට රාක්කයක ඇති පෙට්ටිය දක්වා, ඔබේ දේවල් තබා ඇති ස්ථාන විස්තර කරන්න.
 slug: obe-dewal-thaba-athi-sthana
 section: achchu-saha-abhiruchikaranaya
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # ඔබේ දේවල් තබා ඇති ස්ථාන
@@ -49,4 +49,4 @@ last_updated: 2026-11-20
 
 ## ස්ථානයක ඇත්තේ කුමක්ද
 
-ස්ථාන යනු ඔබට අයිති දේවල් තබා ගන්නා තැන් ය, දේවල්ම සටහන් කළ හැකි වූ පසු. ඒ වන තෙක්, ඔබට අවශ්‍ය වන තැන් සාදන්න. දේවල් වර්ග, සහ එක් එක් වර්ගය රැගෙන යන විස්තර, [සන්තක වර්ග](possession-types) ය.
+ස්ථාන යනු ඔබේ @doc(customise.possessions, "දේපළ") තබා ගන්නා තැන් ය, @doc(customise.possession-locations) පෙන්වන ආකාරයට. දේවල් වර්ග, සහ එක් එක් වර්ගය රැගෙන යන විස්තර, @doc(customise.possession-types, "සන්තක වර්ග") ය.

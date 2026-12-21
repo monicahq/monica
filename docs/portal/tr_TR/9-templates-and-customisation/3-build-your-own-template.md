@@ -4,7 +4,7 @@ title: Kendi kişi şablonunuzu oluşturun
 description: Temel kişi’yi kopyalayın, bir Nasıl tanıştık bölümü ekleyin, şablonunuzu yayımlayın ve onunla bir arkadaş ekleyin; adım adım.
 slug: kendi-kisi-sablonunuzu-olusturun
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Kendi kişi şablonunuzu oluşturun
@@ -91,7 +91,7 @@ Bir taslak kişilerinize görünmez. Yayımlamak onu, kişilerin kullanabileceğ
 :::
 
 :::step title="Şablonu seçin"
-**Bu kişinin neyle başladığı** altında, **Şablon** içinde **Arkadaşlar**’ı seçin. Liste, hesabınızda artık birden fazla kişi şablonu olduğu için görünür.
+**Bu kişinin neyle başladığı** altında, **Şablon** içinde **Arkadaşlar**’ı seçin. Liste, hesabınızın sunduğu yayımlanmış her kişi şablonunu içerir.
 :::
 
 :::step title="Adı girin"
@@ -109,8 +109,8 @@ Bir şablonu kopyaladınız, taslak olarak değiştirdiniz, yayımladınız ve y
 
 Bir adım gördüğünüzle uyuşmadıysa:
 
-- **Yeni kişi formunda Şablon listesi yok.** Liste yalnızca birden fazla yayımlanmış kişi şablonunuz olduğunda görünür. 3. adımda **Arkadaşlar**’ı yayımladığınızdan emin olun.
-- **Alan ekle reddediliyor.** Oluşturucu yayımlanmış bir sürümü gösteriyor. Önce bir taslak başlatmak için **Yeni bir sürüm oluştur**’u seçin.
+- **Arkadaşlar Şablon listesinde yok.** Liste yalnızca yayımlanmış şablonları içerir. 3. adımda **Arkadaşlar**’ı yayımladığınızdan emin olun.
+- **Alan ekle yok.** Oluşturucu yayımlanmış bir sürümü gösteriyor. Önce bir taslak başlatmak için **Yeni bir sürüm oluştur**’u seçin.
 
 ## Sonraki adımlar
 

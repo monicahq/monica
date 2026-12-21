@@ -4,7 +4,7 @@ title: Đổi mẫu của một liên hệ
 description: Chuyển ai đó sang mẫu khác, xem trước điều gì xảy ra với mọi thứ bạn đã viết về họ, và quay lại nếu bạn đổi ý.
 slug: doi-mau
 section: moi-nguoi
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Đổi mẫu của một liên hệ
@@ -122,8 +122,7 @@ Các tập lệnh và trợ lý AI có thể làm điều tương tự, với c�
 
 ## Những gì bạn chưa làm được
 
-- **Đổi mẫu của thứ không phải là người**, chẳng hạn một con vật. Hiện chỉ liên hệ mới đổi được mẫu.
-- **Đổi nhiều người cùng lúc.** Trên màn hình, bạn đổi từng người một.
+- **Đổi mẫu của một hồ sơ riêng lẻ**, chẳng hạn một con vật. Các hồ sơ đổi mẫu cùng nhau, từ trang **Thống kê** của danh sách của chúng, như @doc(templates.change-many) giải thích.
 - **Chọn một mẫu đã bị tắt.** Một mẫu đã bị tắt không được đưa ra. Một người đang dùng nó vẫn giữ nó cho đến khi bạn chuyển họ đi.
 
 ## Các bước tiếp theo

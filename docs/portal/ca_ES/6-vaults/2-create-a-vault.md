@@ -4,7 +4,7 @@ title: Crea una caixa forta
 description: Comença una caixa forta nova per a una altra part de la teva vida, com ara la feina, i mira què permet el pla gratuït.
 slug: crea-una-caixa-forta
 section: caixes-fortes
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Crea una caixa forta
@@ -47,7 +47,7 @@ Monica diu **S’ha creat la caixa forta.** i la mostra a **Les teves caixes for
 
 ## Amb què comença la caixa forta nova
 
-Una caixa forta nova comença buida. Per als contactes nous, fa servir **Contacte bàsic**, la plantilla que Monica t’ha preparat, i per als animals, **Animal bàsic**. Quan el teu compte té més d’una plantilla de contacte, el formulari també mostra **De què parteix un contacte nou**, amb una llista **Plantilla predeterminada**, de manera que pots triar-ne una altra des del principi. La pots canviar més tard a la configuració de la caixa forta.
+Una caixa forta nova comença amb un contacte: el que et representa, perquè puguis vincular-te les persones que afegeixis. Per als contactes nous, fa servir **Contacte bàsic**, la plantilla que Monica t’ha preparat, i per als animals, **Animal bàsic**. Quan el teu compte té més d’una plantilla de contacte, el formulari també mostra **De què parteix un contacte nou**, amb una llista **Plantilla predeterminada**, de manera que pots triar-ne una altra des del principi. La pots canviar més tard a la configuració de la caixa forta.
 
 ## La caixa forta predeterminada
 

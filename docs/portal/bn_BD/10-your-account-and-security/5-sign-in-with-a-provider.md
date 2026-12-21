@@ -4,7 +4,7 @@ title: GitHub, Google, Apple, Microsoft বা Facebook দিয়ে সা�
 description: GitHub, Google, Apple, Microsoft বা Facebook অ্যাকাউন্ট দিয়ে সাইন-ইন করুন এবং এর একটি আপনার বিদ্যমান অ্যাকাউন্টের সঙ্গে যুক্ত করুন।
 slug: github-google-apple-microsoft-ba-facebook-diye-sign-in-korun
 section: apnar-account-o-nirapotta
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # GitHub, Google, Apple, Microsoft বা Facebook দিয়ে সাইন-ইন করুন
@@ -43,7 +43,7 @@ last_updated: 2026-11-20
 :::
 ::::
 
-আপনার অ্যাকাউন্ট একবারে একটি পরিষেবার সঙ্গে যুক্ত থাকতে পারে। বদলাতে চাইলে আগে বর্তমানটি বিচ্ছিন্ন করুন।
+আপনার অ্যাকাউন্ট একাধিক পরিষেবার সঙ্গে যুক্ত থাকতে পারে, প্রতিটির সঙ্গে একবার করে। একটি যুক্ত করলে ঢোকার একটি উপায় বাড়ে, কোনোটি কমে না।
 
 ## একটি পরিষেবা বিচ্ছিন্ন করুন
 

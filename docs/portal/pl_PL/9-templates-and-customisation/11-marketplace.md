@@ -4,7 +4,7 @@ title: Rynek szablonów
 description: Przeglądaj publiczny katalog szablonów i sekcji stworzonych przez ludzi i zobacz, czego jeszcze nie możesz z nim zrobić.
 slug: rynek
 section: szablony-i-personalizacja
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Rynek szablonów
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Rynek to publiczny katalog szablonów i sekcji, które ludzie zbudowali dla siebie: profil psa, szablon dla klientów terapeuty, sekcja dla kontaktów zespołu muzycznego. Pomysł jest prosty: ktoś zwykle już zbudował to, czego potrzebujesz.
 
 ## Co możesz zrobić dziś
+
+:::note
+Rynek jest wciąż w budowie, więc włączamy go konto po koncie. Dopóki nie jest włączony na twoim koncie, **Rynek** nie pojawia się u góry ekranów, a odwiedzający bez konta widzi go dopiero wtedy, gdy jest włączony na każdym koncie.
+:::
 
 Możesz przeglądać katalog. Wybierz **Rynek** u góry dowolnego ekranu albo otwórz go bez konta. Szukaj po nazwie i zawężaj listę według rodzaju (**Szablony** lub **Sekcje**), kategorii i języka, posortowaną według **Ostatnio zaktualizowane**, **Ostatnio opublikowane**, **Najczęściej instalowane** lub **Nazwa**.
 

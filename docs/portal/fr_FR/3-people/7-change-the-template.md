@@ -4,7 +4,7 @@ title: Changer le modèle d’un contact
 description: Faites passer quelqu’un sur un autre modèle, voyez d’avance ce qu’il advient de tout ce que vous avez écrit sur lui, et revenez en arrière si vous changez d’avis.
 slug: changer-le-modele-d-un-contact
 section: personnes
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Changer le modèle d’un contact
@@ -122,8 +122,7 @@ Des scripts et des assistants IA peuvent faire la même chose, avec les mêmes r
 
 ## Ce que vous ne pouvez pas encore faire
 
-- **Changer le modèle de quelque chose qui n’est pas une personne**, comme un animal. Seuls les contacts peuvent changer de modèle pour l’instant.
-- **Changer beaucoup de personnes à la fois.** À l’écran, vous changez une personne à la fois.
+- **Changer le modèle d’un seul profil**, par exemple un animal. Les profils changent de modèle tous ensemble, depuis la page **Statistiques** de leur liste, comme l’explique @doc(templates.change-many).
 - **Choisir un modèle désactivé.** Un modèle désactivé n’est pas proposé. Une personne qui l’utilise déjà le garde jusqu’à ce que vous la fassiez passer sur un autre.
 
 ## Pour aller plus loin

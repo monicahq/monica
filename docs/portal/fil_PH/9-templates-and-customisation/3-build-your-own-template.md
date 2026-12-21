@@ -4,7 +4,7 @@ title: Gumawa ng sarili mong template ng contact
 description: Kopyahin ang Payak na contact, magdagdag ng seksyong Paano kami nagkakilala, ilabas ang template mo at magdagdag ng kaibigan gamit ito, hakbang-hakbang.
 slug: gumawa-ng-sarili-mong-template-ng-contact
 section: mga-template-at-pag-personalize
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Gumawa ng sarili mong template ng contact
@@ -91,7 +91,7 @@ Sa kabang **Personal** mo, piliin ang **Mga tao**, pagkatapos **Magdagdag ng tao
 :::
 
 :::step title="Piliin ang template"
-Sa ilalim ng **Ang pinagsisimulan ng contact na ito**, piliin ang **Mga kaibigan** sa **Template**. Lumalabas ang listahan dahil mayroon nang higit sa isang template ng contact ang account mo.
+Sa ilalim ng **Ang pinagsisimulan ng contact na ito**, piliin ang **Mga kaibigan** sa **Template**. Nasa listahan ang bawat nailabas na template ng contact na iniaalok ng account mo.
 :::
 
 :::step title="Ilagay ang pangalan"
@@ -109,8 +109,8 @@ Nakopya mo ang isang template, binago ito bilang draft, inilabas ito, at binigya
 
 Kung may hakbang na hindi tumugma sa nakikita mo:
 
-- **Walang listahan ng Template sa form ng bagong contact.** Lumalabas lang ito kapag mahigit isa ang nailabas mong template ng contact. Tiyaking nailabas mo ang **Mga kaibigan** sa Hakbang 3.
-- **Tinatanggihan ang Magdagdag ng field.** Nagpapakita ang tagabuo ng nailabas na bersyon. Piliin muna ang **Gumawa ng bagong bersyon** para magsimula ng draft.
+- **Wala ang Mga kaibigan sa listahan ng Template.** Mga nailabas na template lang ang laman ng listahan. Tiyaking nailabas mo ang **Mga kaibigan** sa Hakbang 3.
+- **Walang Magdagdag ng field.** Nagpapakita ang tagabuo ng nailabas na bersyon. Piliin muna ang **Gumawa ng bagong bersyon** para magsimula ng draft.
 
 ## Mga susunod na hakbang
 

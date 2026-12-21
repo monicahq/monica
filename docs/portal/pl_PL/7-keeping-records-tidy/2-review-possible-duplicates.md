@@ -4,7 +4,7 @@ title: Przejrzyj możliwe duplikaty
 description: Zobacz, które kontakty Monica uważa za tę samą osobę, dlaczego je zaproponowała, i oznacz pary, które nią nie są.
 slug: przejrzyj-mozliwe-duplikaty
 section: utrzymywanie-porzadku-w-rekordach
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Przejrzyj możliwe duplikaty
@@ -22,7 +22,7 @@ Każda para podaje powód, dla którego została zaproponowana, na przykład **i
 
 Kontakt, który reprezentuje ciebie, nigdy nie jest proponowany.
 
-Monica szuka w tle, w trzech momentach: krótko po dodaniu kontaktu, co noc w całym sejfie i za każdym razem, gdy o to poprosisz. Wyszukiwanie nocne zauważa też szablon, który właśnie zyskał pole identyfikujące. Gdy import zapisuje dane do sejfu, Monica czeka i przeszukuje ten sejf raz, po zakończeniu importu.
+Monica szuka w tle, w trzech momentach: krótko po dodaniu kontaktu lub zmianie jego nazwy, co noc w całym sejfie i za każdym razem, gdy o to poprosisz. Wyszukiwanie nocne zauważa też szablon, który właśnie zyskał pole identyfikujące. Gdy import zapisuje dane do sejfu, Monica czeka i przeszukuje ten sejf raz, po zakończeniu importu.
 
 ## Otwórz listę
 

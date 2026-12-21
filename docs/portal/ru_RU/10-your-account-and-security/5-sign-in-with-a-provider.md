@@ -4,7 +4,7 @@ title: Вход через GitHub, Google, Apple, Microsoft или Facebook
 description: Используйте для входа аккаунт GitHub, Google, Apple, Microsoft или Facebook и подключите его к уже существующему аккаунту.
 slug: vkhod-cherez-vneshnego-provaydera
 section: vash-akkaunt-i-bezopasnost
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Вход через GitHub, Google, Apple, Microsoft или Facebook
@@ -43,7 +43,7 @@ Monica может также предлагать Keycloak, Auth0, Okta или �
 :::
 ::::
 
-К аккаунту можно подключить только один сервис одновременно. Чтобы заменить его, сначала отключите текущий.
+К аккаунту можно подключить несколько сервисов, каждый по одному разу. Подключение добавляет способ входа и ничего не отнимает.
 
 ## Отключение сервиса
 

@@ -4,7 +4,7 @@ title: Een contact delen met een link
 description: Maak een privélink naar één contact, alleen om te lezen, die alleen toont wat jij kiest, kan verlopen en op elk moment kan worden gestopt.
 slug: een-contact-delen
 section: delen-exporteren-en-synchroniseren
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Een contact delen met een link
@@ -19,11 +19,11 @@ Alleen contacten kunnen op deze manier worden gedeeld. Er is geen link naar een 
 
 ::::steps
 :::step title="De deellinks openen"
-Open op Joeys pagina het menu naast **Contact bewerken** en kies **Delen**. Het scherm toont de links die je al voor hem hebt gemaakt.
+Open op Joeys pagina het menu naast **Contact bewerken** en kies **Delen**. Zolang er een link naar hem actief is, zegt het item hoeveel, zoals **Gedeeld via één link**. Het scherm toont de links die je al voor hem hebt gemaakt.
 :::
 
 :::step title="Een nieuwe link beginnen"
-Kies **Deellink maken**, of **Maak je eerste deellink** wanneer er nog geen is.
+Kies **Deellink maken**. Als er nog geen is, zegt het scherm **Maak je eerste deellink** boven dezelfde knop.
 
 ::screenshot{label="Het formulier Joey Tribbiani delen, met Geef deze link een naam, Voor wie hij is, Stopt met werken, Wachtwoord en de keuzes van wat de ontvanger ziet" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica bewaart elk bezoek. Wie jouw Monica beheert, kan ervoor kiezen de bezoeke
 
 ## Wijzigen wat een link laat zien
 
-Kies bij de link **Wijzigen** of **Wijzigen wat Voor Rachel, het verjaardagsfeest laat zien**, pas de secties, de vervaldatum of het wachtwoord aan en kies dan **Bewaar wat hij laat zien**. Monica meldt **De link is gewijzigd.** Het adres blijft hetzelfde, en Rachel ziet de wijziging de volgende keer dat ze een pagina opent.
+Kies bij de link **Wijzigen**. Pas in **Wijzigen wat Voor Rachel, het verjaardagsfeest laat zien** de secties, de vervaldatum of het wachtwoord aan en kies dan **Bewaar wat hij laat zien**. Monica meldt **De link is gewijzigd.** Het adres blijft hetzelfde, en Rachel ziet de wijziging de volgende keer dat ze een pagina opent.
 
 Vink **Niet meer om een wachtwoord vragen** aan om het wachtwoord te verwijderen. Laat **Wachtwoord** leeg om het huidige te behouden.
 

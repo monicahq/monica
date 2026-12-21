@@ -4,7 +4,7 @@ title: Jaa yhteystieto linkillä
 description: Tee yksityinen, vain luku -tilassa oleva linkki yhteen yhteystietoon, joka näyttää vain valitsemasi, voi vanhentua ja jonka voi lopettaa milloin tahansa.
 slug: jaa-yhteystieto-linkilla
 section: jakaminen-vienti-ja-synkronointi
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Jaa yhteystieto linkillä
@@ -19,11 +19,11 @@ Vain yhteystietoja voi jakaa tällä tavalla. Koko holville ei ole linkkiä.
 
 ::::steps
 :::step title="Avaa jakolinkit"
-Avaa Joeyn sivulla **Muokkaa yhteystietoa** -painikkeen vieressä oleva valikko ja valitse **Jaa**. Näyttö listaa linkit, jotka olet jo tehnyt hänelle.
+Avaa Joeyn sivulla **Muokkaa yhteystietoa** -painikkeen vieressä oleva valikko ja valitse **Jaa**. Kun hänelle on voimassa oleva linkki, kohta kertoo sen sijaan, kuinka monta, esimerkiksi **Jaettu yhdellä linkillä**. Näyttö listaa linkit, jotka olet jo tehnyt hänelle.
 :::
 
 :::step title="Aloita uusi linkki"
-Valitse **Luo jakolinkki**, tai **Luo ensimmäinen jakolinkkisi**, jos linkkejä ei vielä ole.
+Valitse **Luo jakolinkki**. Kun linkkejä ei vielä ole, näytöllä lukee saman painikkeen yläpuolella **Luo ensimmäinen jakolinkkisi**.
 
 ::screenshot{label="Lomake Jaa Joey Tribbiani, jossa kentät Nimeä tämä linkki, Kenelle se on, Lakkaa toimimasta ja Salasana sekä valinnat siitä, mitä vastaanottaja näkee" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica säilyttää kaikki käynnit. Se, joka ylläpitää Monicaasi, voi päät
 
 ## Muuta sitä, mitä linkki näyttää
 
-Valitse linkillä **Muuta** tai **Muuta mitä Rachelille, syntymäpäiväjuhlat näyttää**, säädä osioita, vanhenemista tai salasanaa ja valitse sitten **Tallenna mitä se näyttää**. Monica sanoo **Linkki on muutettu.** Osoite pysyy samana, ja Rachel näkee muutoksen seuraavalla kerralla, kun hän avaa sivun.
+Valitse linkillä **Muuta**. Säädä kohdassa **Muuta mitä Rachelille, syntymäpäiväjuhlat näyttää** osioita, vanhenemista tai salasanaa ja valitse sitten **Tallenna mitä se näyttää**. Monica sanoo **Linkki on muutettu.** Osoite pysyy samana, ja Rachel näkee muutoksen seuraavalla kerralla, kun hän avaa sivun.
 
 Jos haluat poistaa salasanan, valitse **Lakkaa kysymästä salasanaa**. Jos haluat säilyttää nykyisen, jätä **Salasana** tyhjäksi.
 

@@ -4,26 +4,24 @@ title: Fusionner deux contacts
 description: Fusionnez deux fiches d’une même personne en une seule, choisissez ce qu’il faut garder quand elles se contredisent, et annulez la fusion si besoin.
 slug: fusionner-deux-contacts
 section: garder-vos-fiches-en-ordre
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Fusionner deux contacts
 
-Quand une personne a deux fiches, fusionnez-les. Une fiche reste, et l’autre est absorbée par elle : ses réponses, sa photo, ses rappels et ses liens de partage passent sur la première. Rien n’est jeté, et vous pouvez annuler la fusion.
+Quand une personne a deux fiches, fusionnez-les. Une fiche reste, et l’autre est absorbée par elle : ses réponses, sa photo, ses rappels, ses liens de partage, ses appartenances à des groupes, ses relations et les événements de vie auxquels elle participe passent sur la première. Rien n’est jeté, et vous pouvez annuler la fusion.
 
 Imaginons que votre téléphone ait synchronisé une seconde Phoebe Buffay, avec son e-mail professionnel, à côté de la Phoebe que vous avez saisie à la main. Vous gardez votre propre fiche, et vous y intégrez l’autre.
 
 ## Choisir quelle fiche reste
 
-La fiche dont vous partez est celle qui reste. Son nom, son adresse et son modèle sont conservés. Partez donc de la meilleure des deux, en général celle que vous avez remplie vous-même.
+La fiche dont vous partez est celle qui reste. Son adresse et son modèle sont conservés, ainsi que son nom, sauf si vous choisissez l’autre là où les deux noms diffèrent. Partez donc de la meilleure des deux, en général celle que vous avez remplie vous-même.
 
 Le contact qui vous représente peut rester, mais il ne peut jamais être absorbé par un autre contact.
 
-## Déplacer d’abord les relations et les événements de vie
+## Relations et événements de vie
 
-Une fusion reprend ce qui est écrit sur l’autre fiche, mais pas ses relations ni les événements de vie auxquels elle participe. Ceux-ci restent avec la fiche absorbée, hors de vue.
-
-Avant de fusionner, ouvrez l’onglet **Relations** de la fiche qui disparaît, et ajoutez de nouveau chacune de ses relations sur la fiche qui reste, puis retirez-les de celle qui disparaît. Pour ses événements de vie, ouvrez-les un par un depuis la fiche qui disparaît, et ajoutez la personne qui reste sous **Qui était là**. @doc(relationships.edit) et @doc(life-events.record) montrent comment faire.
+Une fusion déplace aussi les relations de l’autre fiche et les événements de vie auxquels elle participe vers la fiche qui reste. Une relation que la fiche qui reste a déjà, avec la même personne et du même type, n’est gardée qu’une fois. Un événement de vie auquel les deux fiches ont participé ne liste la personne qu’une fois.
 
 ## Les fusionner
 

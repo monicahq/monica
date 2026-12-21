@@ -4,7 +4,7 @@ title: Bir şablonu dosya olarak paylaşın
 description: Bir şablonu ya da tek bir bölümü dosya olarak dışa aktarın ve başka bir hesaba ya da örneğe içe aktarın.
 slug: sablonu-dosya-olarak-paylasin
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Bir şablonu dosya olarak paylaşın
@@ -25,7 +25,7 @@ Yalnızca yayımlanmış bir sürümü olan bir şablon dışa aktarılabilir.
 
 ::::steps
 :::step title="Paylaşma ekranını açın"
-Şablonu ayarlarınızda açın, **Yeni bir sürüm oluştur**’un menüsünü açın ve **Pazar yerinde paylaş**’ı seçin. Şablonunuzun adını taşıyan **Arkadaşlar paylaş** ekranı, paylaşmanın iki yolunu sunar.
+Şablonu ayarlarınızda açın, **Yeni bir sürüm oluştur**’un menüsünü açın ve **Pazar yerinde paylaş**’ı seçin; pazar hesabınızda açık değilse bu **Şablonu dışa aktar** olarak görünür. Şablonunuzun adını taşıyan **Arkadaşlar paylaş** ekranı, paylaşmanın iki yolunu sunar.
 :::
 
 :::step title="Dosyayı açın"

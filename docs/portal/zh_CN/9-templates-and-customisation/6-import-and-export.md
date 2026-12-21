@@ -4,7 +4,7 @@ title: 将模板作为文件分享
 description: 把模板或某个区块导出为文件，并导入到另一个账户或实例中。
 slug: jiang-moban-zuowei-wenjian-fenxiang
 section: moban-yu-gexinghua
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # 将模板作为文件分享
@@ -25,7 +25,7 @@ last_updated: 2026-09-29
 
 ::::steps
 :::step title="打开分享页面"
-在设置中打开该模板，打开 **创建新版本** 的菜单，选择 **在市场上分享**。名为 **分享 Friends**（带有你的模板名称）的页面提供两种分享方式。
+在设置中打开该模板，打开 **创建新版本** 的菜单，选择 **在市场上分享**（如果你的账户尚未开放市场，则显示为 **导出模板**）。名为 **分享 Friends**（带有你的模板名称）的页面提供两种分享方式。
 :::
 
 :::step title="打开文件"

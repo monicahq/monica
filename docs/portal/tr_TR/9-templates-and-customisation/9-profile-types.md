@@ -4,7 +4,7 @@ title: Bir profil türü oluşturun
 description: Yerleşik Hayvanlar’ın yanında, bitkiler ya da şirketler gibi kişi olmayan şeyler için bir profil türü oluşturun.
 slug: profil-turleri
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Bir profil türü oluşturun
@@ -47,7 +47,7 @@ Kaydedildikten sonra bir profil kendi listesinde görünür ve kendi sayfasında
 
 - **Sıralayın.** Türlerin kasanın kenar çubuğunda görünme sırasını değiştirmek için bir satırı sürükleyin.
 - **Kapatın.** Türün üzerinde **Bu türde yeni kayıtlar oluşturulabilir**’i kapatın. Kimse yenisini ekleyemez ve mevcut profiller kalır.
-- **Silin.** **Sil**’i, ardından **Türü sil**’i seçin. Bu yalnızca o türden hiçbir profil yokken çalışır. Aksi halde Monica **Tür hâlâ kayıtlar içeriyor ve kalıyor** der ve onun yerine kapatmayı önerir.
+- **Silin.** **Bu türü sil**’i, ardından **Türü sil**’i seçin. Bu yalnızca o türden hiçbir profil yokken çalışır. Aksi halde Monica **Tür hâlâ kayıtlar içeriyor ve kalıyor** der ve onun yerine kapatmayı önerir.
 
 ## Sonraki adımlar
 

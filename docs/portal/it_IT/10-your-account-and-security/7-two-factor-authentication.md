@@ -4,7 +4,7 @@ title: Attiva l’autenticazione a due fattori
 description: Aggiungi all’accesso un codice a sei cifre di un’app di autenticazione, così una password rubata da sola non può aprire il tuo account.
 slug: autenticazione-a-due-fattori
 section: il-tuo-account-e-la-sicurezza
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Attiva l’autenticazione a due fattori
@@ -62,7 +62,7 @@ Una chiave di sicurezza aggiunge solo un passaggio dopo la password. Una passkey
 In **Sicurezza e accessi**, apri **Autenticazione a due fattori**, scegli **Spegnilo**, poi conferma.
 
 :::warning
-Disattivarla cancella l’abbinamento con la tua app e i tuoi codici di recupero. Torna a bastare la sola password per accedere. Per riattivarla, devi abbinare di nuovo la tua app da capo.
+Disattivarla cancella l’abbinamento con la tua app e i tuoi codici di recupero. Torna a bastare la sola password per accedere, a meno che tu abbia aggiunto una chiave di sicurezza: continua a essere richiesta, e i tuoi codici di recupero continuano a funzionare. Per riattivarla, devi abbinare di nuovo la tua app da capo.
 :::
 
 Monica non invia nessuna email quando attivi o disattivi l’autenticazione a due fattori.

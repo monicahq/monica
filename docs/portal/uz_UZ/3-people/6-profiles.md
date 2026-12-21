@@ -4,7 +4,7 @@ title: Uy hayvoni yoki boshqa narsa yozuvini yuritish
 description: Uy hayvonini yoki odam boʻlmagan boshqa narsani profil sifatida yozing va u kontaktdan nimasi bilan farq qilishini koʻring.
 slug: uy-hayvoni-yoki-boshqa-narsa-yozuvini-yuritish
 section: odamlar
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Uy hayvoni yoki boshqa narsa yozuvini yuritish
@@ -13,7 +13,7 @@ Eslab qolmoqchi boʻlgan hamma narsa odam emas. Ross’ning Marcel ismli maymuni
 
 ## Profillar va kontaktlar
 
-Profil odam boʻlmagan narsaning yozuvi. Har bir profil bir profil turiga tegishli va Monica siz uchun bitta turni tayyorlaydi: **Hayvonlar**. Boshqa turlarni hisob sozlamalaringizda **Profil turlari** ostida yaratishingiz mumkin.
+Profil odam boʻlmagan narsaning yozuvi. Har bir profil bir profil turiga tegishli va Monica siz uchun bitta turni tayyorlaydi: **Hayvonlar**. Boshqa turlarni hisob sozlamalaringizda **Kontaktlar va boshqalar** ostida yaratishingiz mumkin.
 
 Profil kontaktdan ikki jihati bilan farq qiladi:
 
@@ -24,7 +24,7 @@ Profillar seyflar va kontaktlarga qanday mos kelishini @doc(concepts.model) tush
 
 ## Uy hayvonini qoʻshing
 
-Har bir profil turining seyfning yon panelida, **Odamlar** dan keyin, **Munosabatlaringiz** ostida oʻz joyi bor. Tur yoqilganda va uning shablonlaridan biri eʼlon qilinganda har bir seyfda chiqadi.
+Har bir profil turining seyfning yon panelidagi **Odamlar** guruhida, **Odamlar** dan keyin oʻz joyi bor. Tur yoqilganda va uning shablonlaridan biri eʼlon qilinganda har bir seyfda chiqadi.
 
 ::::steps
 :::step title="Hayvonlar roʻyxatini oching"
@@ -85,18 +85,18 @@ Nomni yoki istalgan maydonni tuzating. Maydondagini olib tashlash uchun uni boʻ
 
 Profilni tuzatish uni shablonining yangiroq versiyasiga hech qachon oʻtkazmaydi. Marcel yozilganidan beri **Oddiy hayvon** shabloniga maydon qoʻshilgan boʻlsa ham, uning shakli oʻz versiyasi soʻraganini soʻrayveradi.
 
-Profilni hozircha vebdan oʻchirib boʻlmaydi.
+Profilni oʻchirish uchun uning **Tahrirlash** shaklini oching, pastda **Marcel ni oʻchirish** ni tanlang va tasdiqlang. U seyfning chiqindi qutisiga tushadi, u yerdan 30 kun davomida seyf sozlamalarida qayta tiklashingiz mumkin.
 
 ## Profil turi yon panelda koʻrinmasa
 
-Tur hisob sozlamalaringizda oʻchirilgan yoki uning shablonlaridan hech biri eʼlon qilinmagan. Uni **Profil turlari** ostida qayta yoqing va uning shabloni, hayvonlar uchun **Oddiy hayvon**, eʼlon qilingan va yoqilganini tekshiring. Yozilgan profillar har ikki holatda ham saqlanadi va qidiruv ularni hamon topadi.
+Tur hisob sozlamalaringizda oʻchirilgan yoki uning shablonlaridan hech biri eʼlon qilinmagan. Uni **Kontaktlar va boshqalar** ostida qayta yoqing va uning shabloni, hayvonlar uchun **Oddiy hayvon**, eʼlon qilingan va yoqilganini tekshiring. Yozilgan profillar har ikki holatda ham saqlanadi va qidiruv ularni hamon topadi.
 
 ## Qoʻshish bosilmasa
 
 Profil turining roʻyxati qoʻshib boʻlmaganda sababini aytadi:
 
-- **Bu tur oʻchirilgan.** Profil turi hisob sozlamalaringizda oʻchirilgan. Uni **Profil turlari** ostida qayta yoqing.
-- **Shablon eʼlon qilinmaguncha hech narsa qoʻshib boʻlmaydi.** Bu profil turining hech bir shabloni eʼlon qilinmagan va yoqilmagan. Hisob sozlamalaringizda shablon, hayvonlar uchun **Oddiy hayvon**, eʼlon qilingan va yoqilganini tekshiring.
+- **Bu tur oʻchirilgan.** Profil turi hisob sozlamalaringizda oʻchirilgan. Uni **Kontaktlar va boshqalar** ostida qayta yoqing.
+- **Hayvonlar uchun shablon eʼlon qilinmaguncha hech narsa qoʻshib boʻlmaydi.** Bu profil turining hech bir shabloni eʼlon qilinmagan va yoqilmagan. Hisob sozlamalaringizda shablon, hayvonlar uchun **Oddiy hayvon**, eʼlon qilingan va yoqilganini tekshiring.
 
 ## Keyingi qadamlar
 

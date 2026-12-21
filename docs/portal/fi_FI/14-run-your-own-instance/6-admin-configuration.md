@@ -4,7 +4,7 @@ title: Muuta instanssin asetuksia ylläpitoalueella
 description: Muuta instanssisi asetusta ylläpitoalueella, palauta se käyttöönoton arvoon, lue varoitukset ja rekisteröi Telegram-botti.
 slug: muuta-instanssin-asetuksia-yllapitoalueella
 section: yllapida-omaa-instanssia
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Muuta instanssin asetuksia ylläpitoalueella
@@ -78,6 +78,7 @@ Jotkin muutokset vievät jotain pois. Niille ensimmäinen **Tallenna**-napsautus
 | --- | --- |
 | Kirjautumislinkkien kytkeminen pois | Jo sähköpostilla lähetetyt linkit lakkaavat toimimasta, ja jokainen, jolla sellainen on, tarvitsee toisen tavan päästä sisään. |
 | Rekisteröitymisen avaaminen | Kuka tahansa, joka tavoittaa instanssin, voi luoda tilin, kunnes suljet sen uudelleen. |
+| Suositusten poistaminen käytöstä | Kukaan ei voi enää jakaa tai muokata suositusta. |
 | Ilmoitusten säilyttäminen vähemmän kuukausia | Vanhemmat ilmoitukset poistetaan seuraavassa siivouksessa pysyvästi. |
 | Irrotettujen tiedostojen säilyttäminen vähemmän päiviä | Aiemmin irrotetut tiedostot voidaan poistaa, eikä tietueen palauttaminen enää tuo niitä takaisin. |
 | Telegram-botin tunnisteen tai salaisuuden vaihtaminen | Telegram ei tavoita instanssia, ennen kuin rekisteröit botin uudelleen. |

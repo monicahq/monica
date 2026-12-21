@@ -4,7 +4,7 @@ title: Finndu fólk í hvelfingu
 description: Leitaðu í fólkinu í hvelfingu eftir nafni eða gælunafni, síaðu listann, raðaðu honum, veldu dálkana sem hann sýnir og framkvæmdu aðgerðir á mörgum í einu.
 slug: finndu-folk-i-hvelfingu
 section: folk
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Finndu fólk í hvelfingu
@@ -38,7 +38,7 @@ Leitin virkar innan síanna sem þú valdir. Til að finna ófullgerðan tengili
 
 ## Raðaðu listanum
 
-Veldu dálkafyrirsögn til að raða eftir henni: **Nafn**, **Gælunafn**, **Töluðum saman síðast** eða **Bætt við**, þegar þeir dálkar eru sýndir. Veldu sömu fyrirsögn aftur til að snúa röðinni við. Fyrirsögnin sem þú raðaðir eftir er merkt með ör.
+Veldu dálkafyrirsögn til að raða eftir henni: **Nafn**, **Gælunafn**, **Töluðum saman síðast** eða **Dagsetning skráningar**, þegar þeir dálkar eru sýndir. Veldu sömu fyrirsögn aftur til að snúa röðinni við. Fyrirsögnin sem þú raðaðir eftir er merkt með ör.
 
 Röðun eftir **Nafn** fylgir tungumálinu sem þú lest Monicu á. Flest tungumál raða fólki eftir ættarnafni. Íslenska, singalíska, tamílska og víetnamska raða því eftir eiginnafni. Hollenska, þýska, franska, spænska og portúgalska raða ættarnafni eins og van Gogh eða de la Cruz undir fyrsta orðinu sem er ekki smáorð eins og van, de eða la. Japanska raðar einhverjum eftir framburði nafnsins, þegar það er skrifað með hiragana eða katakana. @doc(account.preferences) útskýrir hvernig á að skipta um tungumál.
 

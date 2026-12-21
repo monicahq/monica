@@ -4,7 +4,7 @@ title: Sådan er Monica organiseret
 description: Forstå, hvordan konti, bokse, kontakter, profiler og skabeloner hænger sammen, og hvad der hører til hvad i Monica.
 slug: sadan-er-monica-organiseret
 section: kom-godt-i-gang
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Sådan er Monica organiseret
@@ -51,7 +51,7 @@ Forskellen har betydning for relationer. Ross kan være Rachels **ven**, fordi b
 
 ## Skabeloner former hver side
 
-En skabelon bestemmer, hvad en side rummer: hvilke faner den har, hvilke afsnit hver fane viser, og hvilke felter hvert afsnit tilbyder. Monica starter dig med to, **Enkel kontakt** til mennesker og **Enkelt dyr** til kæledyr.
+En skabelon bestemmer, hvad en side rummer: hvilke faner den har, hvilke afsnit hver fane viser, og hvilke felter hvert afsnit tilbyder. Hver ny boks bruger **Enkel kontakt** til mennesker og **Enkelt dyr** til kæledyr. Monica giver dig også **Det væsentlige**, **Venner og familie**, **Professionelt netværk** og **Det fulde billede** til mennesker og **Dyr** til kæledyr, som du kan vælge i stedet.
 
 Da du åbnede Rachels side i @doc(start.first-contact), kom fanerne **Generelt** og **Måder at få fat i hinanden på** fra **Enkel kontakt**. Fanerne **Overblik** og **Relationer** er der altid, uanset skabelonen.
 
@@ -65,7 +65,7 @@ Alt andet kan du forme gennem skabeloner. En fødselsdag eller et køn er ikke i
 
 ## Kontakten, der står for dig
 
-Monica har ideen om en kontakt, der repræsenterer dig, kaldet Mig-kontakten. Ingen skærm opretter den endnu, så du ser den ikke i din boks i dag.
+Hver boks rummer en kontakt, der repræsenterer dig, kaldet Mig-kontakten. Monica opretter den sammen med boksen, under dit navn, og dens side er markeret med **Dig**. Den tæller ikke med i den gratis plan på monicahq.com.
 
 ## Næste skridt
 

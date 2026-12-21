@@ -4,7 +4,7 @@ title: Utwórz konto
 description: Zarejestruj się za pomocą klucza dostępu lub hasła, potwierdź swój adres e-mail i otwórz pierwszy sejf, który przygotowuje dla ciebie Monica.
 slug: utworz-konto
 section: zacznij-tutaj
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Utwórz konto
@@ -21,10 +21,10 @@ Wejdź na monicahq.com albo pod adres instancji, z której korzystasz, jeśli kt
 
 ## Wybierz sposób logowania
 
-Monica oferuje dwa sposoby logowania, a formularz zaczyna się od pierwszego z nich.
+Monica oferuje dwa sposoby logowania, a formularz zaczyna się od hasła.
 
-- **Klucz dostępu.** Twoje urządzenie odblokowuje go odciskiem palca, twarzą albo kodem PIN urządzenia. Nie musisz niczego pamiętać ani wpisywać. Klucz dostępu wymaga bezpiecznego połączenia: jeśli formularz pokazuje komunikat **Klucze dostępu wymagają bezpiecznego połączenia**, adres nie zaczyna się od `https`, a konto zostanie utworzone z hasłem.
-- **Hasło.** Co najmniej 8 znaków.
+- **Klucz dostępu.** Twoje urządzenie odblokowuje go odciskiem palca, twarzą albo kodem PIN urządzenia. Nie musisz niczego pamiętać ani wpisywać. Klucz dostępu wymaga bezpiecznego połączenia: jeśli adres nie zaczyna się od `https`, formularz oferuje tylko hasło.
+- **Hasło.** Formularz pod polami hasła podaje, czego potrzebuje. Na monicahq.com jest to co najmniej 12 znaków, w tym wielkie i małe litery, cyfra i symbol, a Monica odrzuca hasło znane z wycieku danych.
 
 Drugi sposób możesz dodać później, wybierając **Ustawienia**, a w nich **Bezpieczeństwo i dostęp**.
 
@@ -41,8 +41,8 @@ Wypełnij **Imię**, **Nazwisko** i **Adres e-mail**. Monica odrzuca adresy z je
 ::screenshot{label="Formularz Utwórz konto, gotowy na klucz dostępu" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Wybierz hasło, jeśli chcesz"
-Aby użyć hasła zamiast klucza dostępu, wybierz **Inne opcje**, a potem wypełnij **Hasło** i **Potwierdź hasło**. Aby wrócić do klucza dostępu, wybierz **Użyj zamiast tego klucza dostępu**.
+:::step title="Wybierz hasło albo klucz dostępu"
+Wypełnij **Hasło** i **Potwierdź hasło**. Aby użyć klucza dostępu zamiast hasła, wybierz **Użyj zamiast tego klucza dostępu**. Aby wrócić do hasła, wybierz **Ustaw zamiast tego hasło**.
 :::
 
 :::step title="Zaakceptuj warunki"
@@ -50,7 +50,7 @@ Zaznacz pole, w którym potwierdzasz zgodę na warunki korzystania z usługi i p
 :::
 
 :::step title="Utwórz konto"
-Wybierz **Utwórz klucz dostępu** albo **Następny krok: potwierdź swój adres e-mail**, jeśli używasz hasła.
+Wybierz **Następny krok: potwierdź swój adres e-mail** albo **Utwórz klucz dostępu**, jeśli używasz klucza dostępu.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Trafiasz na **Twoje sejfy**. Monica utworzyła już dla ciebie jeden sejf o nazw
 Otwórz **Osobiste**. Jego pulpit jest na razie pusty, i tak ma być: nikogo jeszcze w nim nie ma.
 
 :::note
-Zaraz po rejestracji Monica przygotowuje w tle twoje szablony i listy. Jeśli w pierwszej minucie formularz nowej osoby informuje, że sejf nie ma szablonu, od którego mogłyby zaczynać nowe kontakty, poczekaj chwilę i otwórz go ponownie.
+Zaraz po rejestracji Monica przygotowuje w tle twoje pozostałe szablony, typy relacji i typy aktywności. Jeśli w pierwszej minucie formularz informuje, że nie ma jeszcze z czego wybierać, poczekaj chwilę i otwórz go ponownie.
 :::
 
 ## Zarejestruj się przez inną usługę

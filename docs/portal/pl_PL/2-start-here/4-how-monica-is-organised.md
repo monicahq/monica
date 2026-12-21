@@ -4,7 +4,7 @@ title: Jak zorganizowana jest Monica
 description: Zrozum, jak konta, sejfy, kontakty, profile i szablony łączą się ze sobą i co do czego należy w Monice.
 slug: jak-zorganizowana-jest-monica
 section: zacznij-tutaj
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Jak zorganizowana jest Monica
@@ -51,7 +51,7 @@ Różnica ma znaczenie dla relacji. Ross może być **przyjacielem** Rachel, bo 
 
 ## Szablony kształtują każdą stronę
 
-Szablon decyduje, co zawiera strona: jakie ma karty, jakie sekcje pokazuje każda karta i jakie pola oferuje każda sekcja. Monica zaczyna od dwóch, **Podstawowy kontakt** dla osób i **Podstawowe zwierzę** dla zwierząt.
+Szablon decyduje, co zawiera strona: jakie ma karty, jakie sekcje pokazuje każda karta i jakie pola oferuje każda sekcja. Każdy nowy sejf używa szablonu **Podstawowy kontakt** dla osób i **Podstawowe zwierzę** dla zwierząt. Monica daje ci też **Podstawy**, **Przyjaciele i rodzina**, **Sieć zawodowa** i **Pełny portret** dla osób oraz **Zwierzę** dla zwierząt, do wyboru zamiast nich.
 
 Strona Rachel z @doc(start.first-contact) miała karty **Ogólne** i **Sposoby kontaktu** dzięki szablonowi **Podstawowy kontakt**. Karty **Przegląd** i **Relacje** są zawsze obecne, niezależnie od szablonu.
 
@@ -65,7 +65,7 @@ Cała reszta zależy od ciebie i kształtujesz ją przez szablony. Urodziny ani 
 
 ## Kontakt, który reprezentuje ciebie
 
-Monica zna pojęcie kontaktu, który reprezentuje ciebie, zwanego kontaktem Ja. Żaden ekran jeszcze go nie tworzy, więc dziś nie zobaczysz go w swoim sejfie.
+Każdy sejf zawiera kontakt, który reprezentuje ciebie, zwany kontaktem Ja. Monica tworzy go razem z sejfem, pod twoim imieniem i nazwiskiem, a jego strona jest oznaczona **Ty**. Nie liczy się do planu darmowego na monicahq.com.
 
 ## Dalsze kroki
 

@@ -4,7 +4,7 @@ title: İki adımlı doğrulamayı açın
 description: Oturum açmanıza bir kimlik doğrulama uygulamasından altı haneli bir kod ekleyin; böylece çalınan bir parola tek başına hesabınızı açamaz.
 slug: iki-adimli-dogrulamayi-acin
 section: hesabiniz-ve-guvenliginiz
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # İki adımlı doğrulamayı açın
@@ -62,7 +62,7 @@ Güvenlik anahtarı yalnızca parolanızdan sonra bir adım ekler. Geçiş anaht
 **Güvenlik ve erişim** sayfasında **İki adımlı doğrulama** bölümünü açın, **Kapat** düğmesini seçin, sonra onaylayın.
 
 :::warning
-Kapatmak, uygulamanızla eşleşmeyi ve kurtarma kodlarınızı unutturur. Oturum açmak için yine yalnızca parolanız yeter. Yeniden açmak için uygulamanızı baştan eşleştirirsiniz.
+Kapatmak, uygulamanızla eşleşmeyi ve kurtarma kodlarınızı unutturur. Bir güvenlik anahtarı eklemediyseniz oturum açmak için yine yalnızca parolanız yeter; eklediyseniz o anahtar yine istenir ve kurtarma kodlarınız çalışmaya devam eder. Yeniden açmak için uygulamanızı baştan eşleştirirsiniz.
 :::
 
 Monica, iki adımlı doğrulamayı açtığınızda ya da kapattığınızda e-posta göndermez.

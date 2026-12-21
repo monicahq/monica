@@ -4,7 +4,7 @@ title: Iniciar sessão com a palavra-passe
 description: Inicie sessão com o seu endereço de e-mail e a sua palavra-passe, escolha se quer manter a sessão iniciada e perceba o que o Monica diz quando recusa.
 slug: iniciar-sessao-com-a-palavra-passe
 section: a-sua-conta-e-a-seguranca
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Iniciar sessão com a palavra-passe
@@ -23,7 +23,7 @@ Escreva o seu **Endereço de e-mail** e a sua **Palavra-passe**.
 :::
 
 :::step title="Escolher se quer manter a sessão iniciada"
-Assinale **Manter a sessão iniciada durante 30 dias** apenas num computador que só você utilize. O ecrã mostra o número de dias durante os quais o seu Monica mantém a sua sessão iniciada. Deixe a opção por assinalar num computador partilhado ou público.
+**Manter a sessão iniciada durante … dias** já vem assinalado. Mostra o número de dias durante os quais o seu Monica mantém a sua sessão iniciada, 400 a menos que quem o administra tenha escolhido outro número. Deixe-o assinalado num computador que só você utilize e desassinale-o num computador partilhado ou público.
 :::
 
 :::step title="Prosseguir"

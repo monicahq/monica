@@ -4,7 +4,7 @@ title: Breyttu stillingum uppsetningar af stjórnendasvæðinu
 description: Breyttu stillingu uppsetningarinnar af stjórnendasvæðinu, settu hana aftur á gildi uppsetningarinnar, lestu viðvaranirnar og skráðu Telegram-vélmennið.
 slug: breyttu-stillingum-uppsetningar-af-stjornendasvaedinu
 section: rekstur-eigin-uppsetningar
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Breyttu stillingum uppsetningar af stjórnendasvæðinu
@@ -78,6 +78,7 @@ Fáeinar breytingar taka eitthvað burt. Fyrir þær sýnir fyrsti smellur á **
 | --- | --- |
 | Að slökkva á innskráningartenglum | Tenglar sem þegar voru sendir í tölvupósti hætta að virka og sá sem á einn þarf aðra leið inn. |
 | Að opna skráningu | Hver sem nær til uppsetningarinnar getur stofnað aðgang þar til þú lokar henni aftur. |
+| Að slökkva á umsögnum | Enginn getur lengur deilt eða breytt umsögn. |
 | Að geyma tilkynningar í færri mánuði | Eldri tilkynningar eru fjarlægðar við næstu tiltekt, fyrir fullt og allt. |
 | Að geyma ótengdar skrár í færri daga | Skrár sem voru aftengdar fyrr má fjarlægja og endurheimt færslu færir þær ekki lengur aftur. |
 | Að skipta um lykil eða leyndarmál Telegram-vélmennisins | Telegram nær ekki lengur til uppsetningarinnar fyrr en þú skráir vélmennið aftur. |

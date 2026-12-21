@@ -4,7 +4,7 @@ title: Beschrijf wat je bezit
 description: Stel de soorten dingen in die je bezit en de gegevens die elk soort bevat, gedeeld door elke kluis van je account.
 slug: bezittingstypen
 section: sjablonen-en-aanpassen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Beschrijf wat je bezit
@@ -55,6 +55,7 @@ Als je een groep verwijdert, blijven de velden bestaan. Ze worden losse velden, 
 | --- | --- |
 | Tekst | Een paar woorden, zoals een serienummer |
 | Getal | Een hoeveelheid, zoals een vermogen |
+| Jaar | Een jaar, zoals een jaargang |
 | Datum | Een dag, zoals het einde van een garantie |
 | Ja of nee | Een van twee antwoorden |
 | Keuze uit een lijst | Een van de keuzes die je hebt geschreven |

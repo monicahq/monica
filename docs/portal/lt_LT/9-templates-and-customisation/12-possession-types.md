@@ -4,7 +4,7 @@ title: Apibūdinkite tai, ką turite
 description: Nustatykite daiktų, kuriuos turite, rūšis ir kiekvienos rūšies detales, bendras visiems jūsų paskyros seifams.
 slug: apibudinkite-tai-ka-turite
 section: sablonai-ir-pritaikymas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Apibūdinkite tai, ką turite
@@ -19,7 +19,7 @@ Jūsų paskyra ateina su 25 jau parašytais tipais, kiekvienas su jam tinkančia
 
 Jie parašyti kalba, kurią pasirinkote registruodamiesi. Jie jūsų kaip ir bet kuris jūsų sukurtas tipas: pervardykite juos, keiskite jų laukus ar ištrinkite nereikalingus. Ištrintas tipas negrįžta.
 
-Tipas apibūdina daikto rūšį. Kur daiktai laikomi, yra atskiras [vietų](locations) sąrašas, o patys daiktai yra jūsų @doc(customise.possessions, "turto objektai").
+Tipas apibūdina daikto rūšį. Kur daiktai laikomi, yra atskiras @doc(customise.locations, "vietų") sąrašas, o patys daiktai yra jūsų @doc(customise.possessions, "turto objektai").
 
 ## Tipo pridėjimas
 
@@ -55,6 +55,7 @@ Grupės pašalinimas išsaugo jos laukus. Jie tampa pavieniais laukais, po jau e
 | --- | --- |
 | Tekstas | Kelis žodžius, pavyzdžiui, serijos numerį |
 | Skaičius | Kiekį, pavyzdžiui, galią |
+| Metai | Metai, pavyzdžiui, pagaminimo metai |
 | Data | Dieną, pavyzdžiui, garantijos pabaigą |
 | Taip arba ne | Vieną iš dviejų atsakymų |
 | Pasirinkimas iš sąrašo | Vieną jūsų parašytą pasirinkimą |

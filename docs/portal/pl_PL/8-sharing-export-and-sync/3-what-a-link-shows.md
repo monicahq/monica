@@ -4,7 +4,7 @@ title: Co pokazuje link do udostępniania
 description: Zobacz dokładnie, co osoba z linkiem do udostępniania może przeczytać o kontakcie i czego nigdy nie widzi.
 slug: co-pokazuje-link
 section: udostepnianie-eksport-i-synchronizacja
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Co pokazuje link do udostępniania
@@ -20,6 +20,7 @@ Wszystko, co osoba z linkiem do udostępniania może zobaczyć, i wszystko, czeg
 | Sekcja strony kontaktu | Chyba że ją odznaczysz. Każda sekcja jest na początku zaznaczona |
 | Karta, której wszystkie sekcje są ukryte | Nigdy. Nie pojawia się jako pusta karta |
 | Pola oznaczone jako wrażliwe | Tylko gdy włączysz **Pola oznaczone jako wrażliwe**. Domyślnie wyłączone, nawet wewnątrz udostępnionej sekcji |
+| Nazwy grup, w których osoba jest dziś | Tylko gdy włączysz **Ich grupy**, tam gdzie formularz to oferuje. Domyślnie wyłączone. Pozostałe osoby z tych grup nigdy nie są pokazywane |
 | Twoje imię, jako osoby, która udostępniła | Zawsze, ze słowami **Udostępnione tobie przez** |
 | Data końcowa linku | Zawsze, gdy link ją ma |
 

@@ -4,7 +4,7 @@ title: Ändra, sätt eller ta bort ditt lösenord
 description: Ändra ditt lösenord när du känner till det, sätt ett om ditt konto saknar lösenord, eller ta bort det och lita på andra sätt att logga in.
 slug: ditt-losenord
 section: ditt-konto-och-din-sakerhet
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Ändra, sätt eller ta bort ditt lösenord
@@ -23,7 +23,7 @@ Skriv det i **Nuvarande lösenord**.
 :::
 
 :::step title="Ange det nya"
-Skriv det i **Nytt lösenord** och igen i **Bekräfta nytt lösenord**. Det måste vara minst 8 tecken.
+Skriv det i **Nytt lösenord** och igen i **Bekräfta nytt lösenord**. Det måste vara minst 12 tecken, med stora och små bokstäver, en siffra och en symbol, och det får inte vara ett som är känt från ett dataläckage.
 :::
 
 :::step title="Spara"
@@ -33,13 +33,13 @@ Välj **Spara**.
 
 Monica säger **Ditt lösenord är ändrat.** Du förblir inloggad, och det nya lösenordet är det du skriver nästa gång. Monica skickar e-post till dig med ämnet **Ditt Monica-lösenord ändrades**. **Senast ändrad** under formuläret säger när du senast ändrade det.
 
-Att ändra lösenordet loggar inte ut dig på dina andra enheter.
+Att ändra lösenordet loggar ut dig i alla andra webbläsare där du var inloggad. Anslutna appar och API-nycklar fortsätter att fungera.
 
 Om du har glömt det nuvarande lösenordet, följ i stället @doc(signin.forgot-password).
 
 ## Sätt ett lösenord
 
-Ett konto som skapades med en extern tjänst eller en passnyckel har inget lösenord. Raden **Lösenord** säger då **Inte angett**, och när den öppnas **Det här kontot har inget lösenord.** För att lägga till ett, skriv det i **Nytt lösenord** och **Bekräfta nytt lösenord**, minst 8 tecken, och välj **Sätt ett lösenord**.
+Ett konto som skapades med en extern tjänst eller en passnyckel har inget lösenord. Raden **Lösenord** säger då **Inte angett**, och när den öppnas **Det här kontot har inget lösenord.** För att lägga till ett, skriv det i **Nytt lösenord** och **Bekräfta nytt lösenord**, enligt samma regler, och välj **Sätt ett lösenord**.
 
 Monica säger **Ditt lösenord är satt.** och skickar e-post till dig med ämnet **Ett lösenord sattes på ditt Monica-konto**.
 

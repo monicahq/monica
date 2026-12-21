@@ -4,7 +4,7 @@ title: Mit GitHub, Google, Apple, Microsoft oder Facebook anmelden
 description: Melden Sie sich mit einem GitHub-, Google-, Apple-, Microsoft- oder Facebook-Konto an und verbinden Sie eines mit einem Konto, das Sie bereits haben.
 slug: mit-einem-anbieter-anmelden
 section: ihr-konto-und-die-sicherheit
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Mit GitHub, Google, Apple, Microsoft oder Facebook anmelden
@@ -43,7 +43,7 @@ Melden Sie sich beim Dienst an, falls danach gefragt wird, und erlauben Sie Moni
 :::
 ::::
 
-Ihr Konto kann jeweils mit einem Dienst verbunden sein. Um zu wechseln, trennen Sie zuerst den aktuellen.
+Ihr Konto kann mit mehreren Diensten verbunden sein, mit jedem einmal. Einen Dienst zu verbinden fügt einen Weg zur Anmeldung hinzu und nimmt keinen davon weg.
 
 ## Einen Dienst trennen
 

@@ -4,7 +4,7 @@ title: Hesabınızı oluşturun
 description: Geçiş anahtarı veya parolayla kaydolun, e-posta adresinizi doğrulayın ve Monica’nın sizin için hazırladığı ilk kasayı açın.
 slug: hesabinizi-olusturun
 section: buradan-baslayin
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Hesabınızı oluşturun
@@ -21,10 +21,10 @@ monicahq.com adresine gidin. Monica’yı sizin için başka biri çalıştırı
 
 ## Nasıl oturum açacağınızı seçin
 
-Monica iki oturum açma yolu sunar ve form ilkiyle başlar.
+Monica iki oturum açma yolu sunar ve form bir parolayla başlar.
 
-- **Bir geçiş anahtarı.** Cihazınız onu parmak iziniz, yüzünüz veya cihaz PIN’inizle açar. Hatırlanacak ya da yazılacak hiçbir şey yoktur. Geçiş anahtarı güvenli bir bağlantı gerektirir: form **Geçiş anahtarları güvenli bir bağlantı gerektirir** diyorsa adres `https` ile başlamıyordur ve hesap bunun yerine bir parolayla oluşturulur.
-- **Bir parola.** En az 8 karakter.
+- **Bir geçiş anahtarı.** Cihazınız onu parmak iziniz, yüzünüz veya cihaz PIN’inizle açar. Hatırlanacak ya da yazılacak hiçbir şey yoktur. Geçiş anahtarı güvenli bir bağlantı gerektirir: adres `https` ile başlamıyorsa form yalnızca bir parola sunar.
+- **Bir parola.** Form, parola alanlarının altında nelerin gerektiğini söyler. monicahq.com’da bu, büyük ve küçük harf, bir rakam ve bir sembol içeren en az 12 karakterdir; Monica ayrıca bir veri ihlalinden bilinen parolayı reddeder.
 
 Diğer yolu daha sonra **Ayarlar** içinde, **Güvenlik ve erişim** altından ekleyebilirsiniz.
 
@@ -41,8 +41,8 @@ Oturum açma ekranında, **Monica’da yeni misiniz?** altında **Hesap oluştur
 ::screenshot{label="Geçiş anahtarına hazır Hesabınızı oluşturun formu" src="1-auth.register.new.webp"}
 :::
 
-:::step title="İsterseniz bir parola seçin"
-Geçiş anahtarı yerine parola kullanmak için **Diğer seçenekler** seçeneğini seçin, ardından **Parola** ve **Parolayı doğrulayın** alanlarını doldurun. Geçiş anahtarına dönmek için **Onun yerine geçiş anahtarı kullan** seçeneğini seçin.
+:::step title="Bir parola ya da bir geçiş anahtarı seçin"
+**Parola** ve **Parolayı doğrulayın** alanlarını doldurun. Parola yerine geçiş anahtarı kullanmak için **Onun yerine geçiş anahtarı kullan** seçeneğini seçin. Parolaya dönmek için **Bir parola belirle** seçeneğini seçin.
 :::
 
 :::step title="Koşulları kabul edin"
@@ -50,7 +50,7 @@ Kullanım koşullarını ve gizlilik politikasını kabul ettiğinizi belirten k
 :::
 
 :::step title="Hesabı oluşturun"
-**Geçiş anahtarı oluştur** seçeneğini seçin. Parola seçtiyseniz **Sonraki adım: e-posta adresinizi doğrulayın** seçeneğini seçin.
+**Sonraki adım: e-posta adresinizi doğrulayın** seçeneğini seçin. Bir geçiş anahtarı seçtiyseniz **Geçiş anahtarı oluştur** seçeneğini seçin.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Adresi doğrulayana kadar Monica, hesabınız yerine doğrulama ekranını göst
 **Kişisel** adlı kasayı açın. Paneli şimdilik boştur, bu beklenen bir durumdur: henüz kimse yok.
 
 :::note
-Kaydolduktan hemen sonra Monica şablonlarınızı ve listelerinizi arka planda hazırlar. İlk dakika içinde yeni bir kişi formu, kasanın yeni kişilerin başlayacağı bir şablonu olmadığını söylerse biraz bekleyin ve formu yeniden açın.
+Kaydolduktan hemen sonra Monica diğer şablonlarınızı, ilişki türlerinizi ve etkinlik türlerinizi arka planda hazırlar. İlk dakika içinde bir form henüz seçilecek bir şey olmadığını söylerse biraz bekleyin ve formu yeniden açın.
 :::
 
 ## Başka bir hizmetle kaydolun

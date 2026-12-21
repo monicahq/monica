@@ -4,7 +4,7 @@ title: Importar un archivo vCard
 description: Traiga a una bóveda los contactos de un archivo .vcf, vea primero qué contiene el archivo y elija qué pasa con las personas que la bóveda ya tiene.
 slug: importar-un-archivo-vcard
 section: compartir-exportar-y-sincronizar
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importar un archivo vCard
@@ -18,7 +18,7 @@ Puede iniciar la importación en dos lugares:
 
 ## Antes de empezar
 
-- **Una forma de confirmar que es usted.** Las pantallas de importación piden su contraseña, o un enlace enviado a su dirección de correo electrónico, antes de abrirse.
+- **Una forma de confirmar que es usted.** Cuando elige **Leer este archivo**, Monica le pide que confirme que es usted, con su contraseña, una clave de acceso o un enlace enviado a su dirección de correo electrónico.
 - **Una bóveda para los contactos, o sitio para una nueva.** El plan gratuito limita cuántos contactos y bóvedas tiene una cuenta, como enumera @doc(reference.limits). Si el archivo superara un límite, Monica se niega a empezar y dice cuál.
 
 ## Importar el archivo a una bóveda
@@ -82,7 +82,7 @@ Cada tarjeta del archivo o se importa o se enumera, de modo que ninguna desapare
 
 ## Deshacer una importación
 
-Mientras la importación está escribiendo, seleccione **Detener la importación** para eliminar todo lo que escribió. Su cuenta queda como estaba antes de empezar.
+Mientras la importación está escribiendo, seleccione **Detener la importación** y después **Detenerla y deshacerla** para eliminar todo lo que escribió. Su cuenta queda como estaba antes de empezar.
 
 ## Pasos siguientes
 

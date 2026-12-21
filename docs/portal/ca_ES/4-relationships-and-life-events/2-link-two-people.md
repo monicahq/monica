@@ -4,7 +4,7 @@ title: Enllaça dues persones
 description: Registra com estan connectades dues persones perquè cada pàgina mostri l’altra, fins i tot quan encara no saps com es diu l’altra persona.
 slug: enllaca-dues-persones
 section: relacions-i-activitats
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Enllaça dues persones
@@ -58,7 +58,7 @@ Amb les dues darreres opcions, el formulari també ofereix **Crea una fitxa de c
 
 ## Relacions familiars i arbre genealògic
 
-Els pares, els fills i les parelles també apareixen fora de la pestanya **Relacions**. La pestanya **Resum** mostra **Família propera**, amb els fills i la parella actual, i la pestanya **Relacions** dibuixa un **Arbre genealògic** amb pares, parelles i fills. Els amics, els companys de feina i les altres relacions només apareixen a la llista.
+Els pares, els fills i les parelles també apareixen fora de la pestanya **Relacions**. La pestanya **Resum** mostra **Família propera**, amb els pares, els fills i la parella actual, i la pestanya **Relacions** dibuixa un **Arbre genealògic** amb pares, parelles i fills. Els amics, els companys de feina i les altres relacions només apareixen a la llista.
 
 ## Si el formulari ho rebutja
 

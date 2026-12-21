@@ -4,7 +4,7 @@ title: Prisijungimas slaptažodžiu
 description: Prisijunkite el. pašto adresu ir slaptažodžiu, pasirinkite, ar likti prisijungę, ir sužinokite, ką Monica sako, kai atsisako jus įleisti.
 slug: prisijungimas-slaptazodziu
 section: jusu-paskyra-ir-sauga
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Prisijungimas slaptažodžiu
@@ -23,7 +23,7 @@ Laukuose **El. pašto adresas** ir **Slaptažodis** įrašykite savo duomenis.
 :::
 
 :::step title="Pasirinkite, ar likti prisijungus"
-Pažymėkite **Prisiminti mane 30 dienų** tik kompiuteryje, kuriuo naudojatės vien jūs. Ekrane parodoma, kiek dienų Monica jus laiko prisijungusius. Bendrame ar viešame kompiuteryje palikite nepažymėtą.
+**Prisiminti mane … dienų** iš pradžių yra pažymėta. Parodoma, kiek dienų Monica jus laiko prisijungusius: 400, nebent jos valdytojas pasirinko kitą skaičių. Kompiuteryje, kuriuo naudojatės vien jūs, palikite pažymėtą, o bendrame ar viešame kompiuteryje nuimkite žymėjimą.
 :::
 
 :::step title="Tęskite"

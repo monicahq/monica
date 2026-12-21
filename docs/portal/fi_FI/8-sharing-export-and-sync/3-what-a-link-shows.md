@@ -4,7 +4,7 @@ title: Mitä jakolinkki näyttää
 description: Katso täsmälleen, mitä jakolinkin haltija voi lukea yhteystiedosta ja mitä hän ei koskaan näe.
 slug: mita-jakolinkki-nayttaa
 section: jakaminen-vienti-ja-synkronointi
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Mitä jakolinkki näyttää
@@ -20,6 +20,7 @@ Kaikki, minkä jakolinkin haltija voi nähdä, ja kaikki, mitä hän ei koskaan 
 | Yhteystiedon sivun osio | Ellet poista sen valintaa. Jokainen osio on aluksi valittuna |
 | Välilehti, jonka kaikki osiot on piilotettu | Ei koskaan. Se ei näy tyhjänä välilehtenä |
 | Arkaluonteisiksi merkityt kentät | Vain kun otat käyttöön **Arkaluonteisiksi merkitsemäsi kentät**. Oletuksena pois päältä, myös jaetun osion sisällä |
+| Niiden ryhmien nimet, joissa he tällä hetkellä ovat | Vain kun otat käyttöön kohdan **Heidän ryhmänsä**, jos lomake sen tarjoaa. Oletuksena pois päältä. Muita ihmisiä näissä ryhmissä ei koskaan näytetä |
 | Sinun nimesi jakajana | Aina, sanoilla **Jakoi tämän kanssasi** |
 | Linkin päättymispäivä | Aina, kun linkillä on sellainen |
 

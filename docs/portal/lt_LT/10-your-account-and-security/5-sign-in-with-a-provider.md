@@ -4,7 +4,7 @@ title: Prisijungimas per GitHub, Google, Apple, Microsoft ar Facebook
 description: Prisijunkite su GitHub, Google, Apple, Microsoft ar Facebook paskyra ir prijunkite ją prie jau turimos paskyros.
 slug: prisijungimas-per-islini-tiekeja
 section: jusu-paskyra-ir-sauga
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Prisijungimas per GitHub, Google, Apple, Microsoft ar Facebook
@@ -43,7 +43,7 @@ Jei prašoma, prisijunkite prie paslaugos ir leiskite Monica. Grįžtate į Moni
 :::
 ::::
 
-Jūsų paskyra gali būti prijungta prie vienos paslaugos vienu metu. Norėdami pakeisti, pirmiausia atjunkite dabartinę.
+Jūsų paskyra gali būti prijungta prie kelių paslaugų, kiekvienos po vieną kartą. Prijungus paslaugą atsiranda dar vienas prisijungimo būdas, ir nė vienas nedingsta.
 
 ## Atjunkite paslaugą
 

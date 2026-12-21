@@ -4,7 +4,7 @@ title: Utwórz sejf
 description: Zacznij nowy sejf dla innej części swojego życia, na przykład pracy, i zobacz, na co pozwala plan darmowy.
 slug: utworz-sejf
 section: sejfy
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Utwórz sejf
@@ -47,7 +47,7 @@ Monica mówi **Sejf został utworzony.** i pokazuje go w **Twoje sejfy**. Otwór
 
 ## Od czego zaczyna nowy sejf
 
-Nowy sejf jest na początku pusty. Dla nowych kontaktów używa **Podstawowy kontakt**, czyli szablonu przygotowanego przez Monicę, a dla zwierząt **Podstawowe zwierzę**. Gdy twoje konto ma więcej niż jeden szablon kontaktu, formularz pokazuje też **Od czego zaczyna się nowy kontakt**, z listą **Domyślny szablon**, więc od początku możesz wybrać inny. Możesz to później zmienić w ustawieniach sejfu.
+Nowy sejf zaczyna od jednego kontaktu: tego, który reprezentuje ciebie, żeby można było powiązać z tobą osoby, które dodajesz. Dla nowych kontaktów używa **Podstawowy kontakt**, czyli szablonu przygotowanego przez Monicę, a dla zwierząt **Podstawowe zwierzę**. Gdy twoje konto ma więcej niż jeden szablon kontaktu, formularz pokazuje też **Od czego zaczyna się nowy kontakt**, z listą **Domyślny szablon**, więc od początku możesz wybrać inny. Możesz to później zmienić w ustawieniach sejfu.
 
 ## Sejf domyślny
 

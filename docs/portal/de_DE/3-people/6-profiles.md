@@ -4,7 +4,7 @@ title: Ein Haustier oder etwas anderes erfassen
 description: Halten Sie ein Haustier oder etwas anderes, das keine Person ist, als Profil fest, und sehen Sie, wie es sich von einem Kontakt unterscheidet.
 slug: ein-haustier-oder-etwas-anderes-erfassen
 section: personen
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Ein Haustier oder etwas anderes erfassen
@@ -13,7 +13,7 @@ Nicht alles, woran Sie sich erinnern möchten, ist eine Person. Ross hatte einen
 
 ## Profile und Kontakte
 
-Ein Profil ist ein Eintrag zu etwas, das keine Person ist. Jedes Profil gehört zu einer Profilart, und Monica bereitet eine Art für Sie vor: **Tiere**. Weitere Arten können Sie in Ihren Kontoeinstellungen unter **Profilarten** anlegen.
+Ein Profil ist ein Eintrag zu etwas, das keine Person ist. Jedes Profil gehört zu einer Profilart, und Monica bereitet eine Art für Sie vor: **Tiere**. Weitere Arten können Sie in Ihren Kontoeinstellungen unter **Kontakte und mehr** anlegen.
 
 Ein Profil unterscheidet sich in zwei Punkten von einem Kontakt:
 
@@ -24,7 +24,7 @@ Ein Profil unterscheidet sich in zwei Punkten von einem Kontakt:
 
 ## Ein Haustier hinzufügen
 
-Jede Profilart hat in der Seitenleiste des Tresors einen eigenen Eintrag unter **Ihre Beziehungen**, nach **Personen**. Eine Art erscheint in jedem Tresor, sobald sie eingeschaltet ist und eine ihrer Vorlagen veröffentlicht wurde.
+Jede Profilart hat in der Seitenleiste des Tresors einen eigenen Eintrag in der Gruppe **Personen**, nach **Personen**. Eine Art erscheint in jedem Tresor, sobald sie eingeschaltet ist und eine ihrer Vorlagen veröffentlicht wurde.
 
 ::::steps
 :::step title="Die Liste der Tiere öffnen"
@@ -85,18 +85,18 @@ Wählen Sie **Speichern**. Monica meldet **Marcel ist gespeichert** und zeigt wi
 
 Das Korrigieren eines Profils bringt es nie auf eine neuere Version seiner Vorlage. Wenn die Vorlage **Einfaches Tier** ein Feld dazubekommen hat, seit Marcel festgehalten wurde, fragt sein Formular weiterhin, was seine eigene Version fragt.
 
-Ein Profil können Sie im Web noch nicht löschen.
+Um ein Profil zu löschen, öffnen Sie sein Formular **Bearbeiten** und wählen unten **Marcel löschen**, dann bestätigen Sie. Es kommt in den Papierkorb des Tresors, wo Sie es 30 Tage lang in den Einstellungen des Tresors wiederherstellen können.
 
 ## Wenn eine Profilart in der Seitenleiste fehlt
 
-Die Art ist in Ihren Kontoeinstellungen ausgeschaltet, oder keine ihrer Vorlagen ist veröffentlicht. Schalten Sie sie unter **Profilarten** wieder ein und prüfen Sie, ob ihre Vorlage, **Einfaches Tier** bei Tieren, veröffentlicht und eingeschaltet ist. Bereits festgehaltene Profile bleiben in beiden Fällen erhalten, und die Suche findet sie weiterhin.
+Die Art ist in Ihren Kontoeinstellungen ausgeschaltet, oder keine ihrer Vorlagen ist veröffentlicht. Schalten Sie sie unter **Kontakte und mehr** wieder ein und prüfen Sie, ob ihre Vorlage, **Einfaches Tier** bei Tieren, veröffentlicht und eingeschaltet ist. Bereits festgehaltene Profile bleiben in beiden Fällen erhalten, und die Suche findet sie weiterhin.
 
 ## Wenn Hinzufügen nicht möglich ist
 
 Die Liste einer Profilart sagt, warum Sie nichts hinzufügen können:
 
-- **Dieser Typ ist deaktiviert.** Die Profilart ist in Ihren Kontoeinstellungen ausgeschaltet. Schalten Sie sie unter **Profilarten** wieder ein.
-- **Es kann nichts hinzugefügt werden, bis eine Vorlage veröffentlicht ist.** Keine Vorlage dieser Profilart ist veröffentlicht und eingeschaltet. Prüfen Sie in Ihren Kontoeinstellungen, ob die Vorlage, **Einfaches Tier** bei Tieren, veröffentlicht und eingeschaltet ist.
+- **Dieser Typ ist deaktiviert.** Die Profilart ist in Ihren Kontoeinstellungen ausgeschaltet. Schalten Sie sie unter **Kontakte und mehr** wieder ein.
+- **Es kann nichts hinzugefügt werden, bis eine Vorlage für Tiere veröffentlicht ist.** Keine Vorlage dieser Profilart ist veröffentlicht und eingeschaltet. Prüfen Sie in Ihren Kontoeinstellungen, ob die Vorlage, **Einfaches Tier** bei Tieren, veröffentlicht und eingeschaltet ist.
 
 ## Nächste Schritte
 

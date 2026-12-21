@@ -4,7 +4,7 @@ title: Scegli una nuova password quando l’hai dimenticata
 description: Chiedi un link per email che ti permette di scegliere una nuova password, e scopri quanto dura il link e cosa fa Monica dopo.
 slug: scegli-una-nuova-password-quando-l-hai-dimenticata
 section: il-tuo-account-e-la-sicurezza
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Scegli una nuova password quando l’hai dimenticata
@@ -25,7 +25,7 @@ Monica dice che un link è in arrivo se l’indirizzo ha un account. Apri l’em
 :::
 
 :::step title="Scegli la nuova password"
-Scrivila in **Nuova password** e di nuovo in **Conferma la password**. Servono almeno 8 caratteri. Scegli **Cambia la mia password**.
+Scrivila in **Nuova password** e di nuovo in **Conferma la password**. Servono almeno 12 caratteri, con lettere maiuscole e minuscole, un numero e un simbolo, e non deve essere una password nota da una fuga di dati. Scegli **Cambia la mia password**.
 :::
 
 :::step title="Accedi"
@@ -39,7 +39,7 @@ Monica ti scrive poi con l’oggetto **La tua password Monica è stata cambiata*
 
 - **Il messaggio è uguale per tutti.** Monica conferma che un link è in arrivo che l’indirizzo abbia un account oppure no, così nessuno può usare questa schermata per scoprire chi è registrato.
 - **Un link al minuto.** Chiederne un altro subito dopo non invia nulla di nuovo. Aspetta un minuto.
-- **Un vecchio link smette di funzionare.** Se vedi **Quel collegamento non funziona più. Chiedine un altro.**, è passata l’ora oppure lo hai già usato.
-- **L’accesso resta attivo altrove.** Cambiare la password non ti disconnette dagli altri dispositivi.
+- **Un vecchio link smette di funzionare.** Passata l’ora, o dopo che lo hai usato, Monica rifiuta il link. Chiedine un altro.
+- **Vieni disconnesso altrove.** Cambiare la password ti disconnette da ogni altro browser in cui avevi effettuato l’accesso. Le app collegate e le chiavi API continuano a funzionare.
 
 Se non arriva nessuna email, guarda nella cartella dello spam, poi chiedi di nuovo.

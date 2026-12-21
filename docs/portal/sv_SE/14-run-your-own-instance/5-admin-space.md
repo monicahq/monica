@@ -4,7 +4,7 @@ title: Vad administratörsytan är till för
 description: Förstå vad en administratör kan göra i administratörsytan, vad varje område innehåller, vad som ligger utom räckhåll och hur varje åtgärd registreras.
 slug: administratorsytan
 section: kora-din-egen-instans
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Vad administratörsytan är till för
@@ -31,6 +31,7 @@ De andra områdena är grupperade efter vad du gör där.
 
 - **Granskning av marknadsplats**: de mallar som människor skickade in till @doc(marketplace.overview, "marknadsplatsen"), som du godkänner eller avvisar. Se @doc(admin.moderation).
 - **Agentrapporter**: problem som AI-agenter stötte på när de arbetade i någons konto, var och en med vad som begärdes och den åtgärd som agenten föreslår.
+- **Väntelista**: de adresser besökare har lämnat för att vänta på ett konto medan registreringen är stängd. När du släpper in en får personen ett e-postmeddelande med en länk för att skapa sitt konto.
 
 **Personer** innehåller vilka som finns på instansen:
 

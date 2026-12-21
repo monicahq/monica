@@ -4,7 +4,7 @@ title: Cuir duine leis
 description: Scríobh duine síos i dtaisceadán mar theagmhálaí iomlán nó mar cheann páirteach, ionas go mbeidh leathanach agat chun an méid atá ar eolas agat fúthu a choinneáil.
 slug: cuir-duine-leis
 section: daoine
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Cuir duine leis
@@ -25,7 +25,7 @@ Sa bharra taoibh den taisceadán, roghnaigh **Daoine**, ansin **Cuir duine leis*
 :::
 
 :::step title="Cuir isteach an t-ainm"
-Clóscríobh `Mike` i **Céadainm** agus `Hannigan` i **Sloinne**. Is é an chéad ainm amháin atá riachtanach.
+Clóscríobh `Mike` i **Céadainm** agus `Hannigan` i **Sloinne**. Is leor cuid amháin den ainm, mar sin is féidir leat ceachtar acu a fhágáil folamh.
 
 ::screenshot{label="An fhoirm Teagmhálaí nua, leis an rannán Ainm, na lasca Ceanán agus Teagmhálaí páirteach, agus an cnaipe Cruthaigh an teagmhálaí" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Deir Monica **Tá Mike Hannigan scríofa síos** agus osclaíonn sí a leathanac
 
 ## Roghnaigh conas a léitear an t-ainm
 
-Socraíonn **Ord ainmneacha** an scríobhann Monica an t-ainm bronnta nó an sloinne ar dtús, agus sórtálann sí an duine i do liostaí sa chaoi sin. Nuair a fhágtar é ar **Lean do rogha féin**, tagann an t-ainm bronnta ar dtús. Roghnaigh **Sloinne ar dtús** do dhuine a scríobhtar a ainm ar an gcaoi sin, mar shampla sa tSeapáinis nó san Ungáiris. Faoin réimse, taispeánann **Scríofa mar** an t-ainm go díreach mar a scríobhfaidh Monica é.
+Socraíonn **Léitear mar** an scríobhann Monica an t-ainm bronnta nó an sloinne ar dtús, agus sórtálann sí an duine i do liostaí sa chaoi sin. Nuair a fhágtar é ar **Lean mo rogha**, tagann an t-ainm bronnta ar dtús. Roghnaigh **Sloinne ar dtús** do dhuine a scríobhtar a ainm ar an gcaoi sin, mar shampla sa tSeapáinis nó san Ungáiris.
 
 ## Marcáil ceanán
 
@@ -73,7 +73,7 @@ Socraíonn teimpléad cé na cluaisíní agus na rannáin atá ar leathanach tea
 
 ## Má dhiúltaíonn an fhoirm
 
-- **Níl aon teimpléad ag an taisceadán.** Deir an fhoirm **Níl aon teimpléad ag an taisceadán seo as ar féidir le teagmhálaithe nua tosú.** Díreach tar éis duit clárú, bíonn Monica ag ullmhú do theimpléad fós: fan nóiméad agus oscail an fhoirm arís. Seachas sin, tabhair teimpléad réamhshocraithe don taisceadán ina shocruithe.
+- **Níl aon teimpléad ag an taisceadán.** Deir an fhoirm **Níl aon teimpléad ag an taisceadán seo as ar féidir le teagmhálaithe nua tosú.** Tabhair teimpléad réamhshocraithe don taisceadán ina shocruithe.
 - **Shroich tú an plean saor in aisce.** Ar monicahq.com, coinníonn an plean saor in aisce líon socraithe teagmhálaithe ar fud do thaisceadáin uile. Nuair a shroicheann tú é, deir an fhoirm amhlaidh agus fanann **Cruthaigh an teagmhálaí** as feidhm. Cuireann rochtain iomlán deireadh leis an teorainn. Ní áirítear teagmhálaithe páirteacha ann.
 
 ## Tar éis duit sábháil

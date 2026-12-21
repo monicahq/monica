@@ -4,7 +4,7 @@ title: Ang ipinapakita ng sharing link
 description: Tingnan kung ano mismo ang mababasa ng taong may hawak ng sharing link tungkol sa isang contact at kung ano ang hindi niya kailanman makikita.
 slug: ang-ipinapakita-ng-sharing-link
 section: pagbabahagi-pag-export-at-sync
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Ang ipinapakita ng sharing link
@@ -20,6 +20,7 @@ Lahat ng makikita ng taong may hawak ng sharing link, at lahat ng hindi niya kai
 | Isang seksyon ng pahina ng contact | Maliban kung aalisan mo ng tsek. May tsek ang bawat seksyon sa simula |
 | Isang tab na nakatago ang lahat ng seksyon | Hindi kailanman. Hindi ito lumalabas bilang walang lamang tab |
 | Mga field na minarkahang sensitibo | Kapag binuksan mo lang ang **Mga field na minarkahan mong sensitibo**. Nakapatay bilang default, kahit sa loob ng seksyong ibinahagi mo |
+| Ang mga pangalan ng mga grupong kinabibilangan nila ngayon | Kapag binuksan mo lang ang **Ang kanilang mga grupo**, kung iniaalok ito ng form. Nakapatay bilang default. Hindi kailanman ipinapakita ang ibang tao sa mga grupong iyon |
 | Ang pangalan mo, bilang nagbahagi | Palagi, kasama ang mga salitang **Ibinahagi sa iyo ni** |
 | Ang petsa ng pagtatapos ng link | Palagi, kapag may petsa ang link |
 

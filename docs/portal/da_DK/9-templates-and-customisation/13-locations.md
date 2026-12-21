@@ -4,7 +4,7 @@ title: De steder, dine ting opbevares
 description: Beskriv de steder, dine ting opbevares, fra et hus og ned til kassen på en hylde.
 slug: de-steder-dine-ting-opbevares
 section: skabeloner-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # De steder, dine ting opbevares
@@ -49,4 +49,4 @@ Vælg **Slet** på en placering. Knappen forbliver grå, mens placeringen rummer
 
 ## Hvad der kommer i en placering
 
-Placeringer er der, hvor de ting, du ejer, vil blive opbevaret, når selve tingene kan noteres. Indtil da kan du bygge de steder, du får brug for. De slags ting og de detaljer, hver slags har, er [ejendelstyper](possession-types).
+Placeringer er der, hvor dine @doc(customise.possessions, "ejendele") opbevares, som @doc(customise.possession-locations) viser. De slags ting og de detaljer, hver slags har, er @doc(customise.possession-types, "ejendelstyper").

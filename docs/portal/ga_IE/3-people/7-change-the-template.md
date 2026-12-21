@@ -4,7 +4,7 @@ title: Athraigh teimpléad teagmhálaí
 description: Bog duine chuig teimpléad eile, féach roimh ré cad a tharlaíonn do gach a scríobh tú fúthu, agus téigh ar ais má athraíonn tú d’intinn.
 slug: athraigh-teimplead-teagmhalai
 section: daoine
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Athraigh teimpléad teagmhálaí
@@ -122,8 +122,7 @@ Is féidir le scripteanna agus cúntóirí AI an rud céanna a dhéanamh, leis n
 
 ## An méid nach féidir leat a dhéanamh go fóill
 
-- **Teimpléad rud nach duine é a athrú**, mar ainmhí. Ní féidir ach le teagmhálaithe teimpléid a athrú go fóill.
-- **Go leor daoine a athrú ag an am céanna.** Ar an scáileán, athraíonn tú duine amháin ag an am.
+- **Teimpléad próifíle aonair a athrú**, mar ainmhí amháin. Athraíonn próifílí teimpléad le chéile, ó leathanach **Staitisticí** a liosta, mar a mhíníonn @doc(templates.change-many).
 - **Teimpléad atá múchta a roghnú.** Ní thairgtear teimpléad atá múchta. Coinníonn duine atá air cheana é go dtí go mbogann tú é.
 
 ## Na chéad chéimeanna eile

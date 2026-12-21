@@ -4,7 +4,7 @@ title: Opret en påmindelse
 description: Bed Monica fortælle dig om en person på en dag og et tidspunkt, du vælger, én gang eller efter en tilbagevendende plan.
 slug: opret-en-pamindelse
 section: pamindelser-og-notifikationer
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Opret en påmindelse
@@ -31,7 +31,7 @@ For den fulde formular vælger du **Alle påmindelser om Joey** nederst i panele
 :::
 
 :::step title="Angiv, hvad den handler om"
-Skriv `Spørg Joey, hvordan prøvespilningen gik` i **Hvad der burde stå**. Det er teksten i den notifikation, du modtager.
+Skriv `Spørg Joey, hvordan prøvespilningen gik` i **Hvad der burde stå** (**Hvad skal vi minde dig om?** i den korte formular). Det er teksten i den notifikation, du modtager.
 
 ::screenshot{label="Formularen Tilføj en påmindelse, med Hvad der burde stå, Dato, Lokal tid, Hvor ofte og Tidszone" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Vælg den første dag, du vil have besked, i **Dato**. Den kan ikke ligge i fort
 :::
 
 :::step title="Vælg, hvor ofte"
-Vælg **Én gang og ikke mere**, **Hver uge**, **Hver måned** eller **Hvert år** i **Hvor ofte**. For en tilbagevendende påmindelse angiver **Med jævne mellemrum** afstanden: **Hver måned** med `3` giver dig besked hver tredje måned.
+Vælg **Én gang og ikke mere**, **Hver uge**, **Hver måned** eller **Hvert år** i **Hvor ofte** (**Gentag** i den korte formular). For en tilbagevendende påmindelse angiver **Med jævne mellemrum** afstanden: **Hver måned** med `3` giver dig besked hver tredje måned.
 :::
 
 :::step title="Vælg tidspunktet"
-Vælg i **Lokal tid** den time, du vil have besked. Standarden er 9.00. I den korte formular vælger du **Ændr** ved siden af **Tidspunkt for besked** for at se tidspunktet og tidszonen.
+Vælg i **Lokal tid** den time, du vil have besked. Standarden er 9.00. I den korte formular vælger du **Ændr** ved siden af **Tidspunkt for besked** for at se **Tid** og tidszonen.
 :::
 
 :::step title="Tilføj den"
@@ -68,7 +68,7 @@ På kontaktens påmindelsesside åbner du påmindelsens menu og vælger **Redig�
 En påmindelse bygget på et datofelt har ingen egen dato at redigere. Ændr i stedet datoen i kontaktens afsnit, eller fjern fluebenet ved **Mind mig om denne dato** for at stoppe den.
 
 :::warning
-Sletning af en påmindelse kan ikke fortrydes. Der sendes ikke mere, og datoer, der stadig venter på et svar, fjernes. De svar, du allerede har givet, bevares.
+Sletning af en påmindelse stopper den. Der sendes ikke mere, og datoer, der stadig venter på et svar, fjernes. De svar, du allerede har givet, bevares. Påmindelsen venter 30 dage i boksens papirkurv, hvor den kan genoprettes.
 :::
 
 For at slette den åbner du påmindelsens menu og vælger **Slet** og derefter **Slet påmindelsen**.

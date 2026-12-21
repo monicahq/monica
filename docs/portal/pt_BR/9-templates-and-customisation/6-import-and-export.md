@@ -4,7 +4,7 @@ title: Compartilhar um modelo como arquivo
 description: Exporte um modelo ou uma seção como arquivo e importe-o em outra conta ou instância.
 slug: compartilhar-um-modelo-como-arquivo
 section: modelos-e-personalizacao
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Compartilhar um modelo como arquivo
@@ -25,7 +25,7 @@ Só um modelo com uma versão publicada pode ser exportado.
 
 ::::steps
 :::step title="Abra a tela de compartilhamento"
-Abra o modelo nas suas configurações, abra o menu de **Criar uma nova versão** e escolha **Compartilhar no mercado**. A tela **Compartilhar Amigos**, com o nome do seu modelo, oferece duas maneiras de compartilhar.
+Abra o modelo nas suas configurações, abra o menu de **Criar uma nova versão** e escolha **Compartilhar no mercado**, que diz **Exportar o modelo** quando o mercado não está aberto na sua conta. A tela **Compartilhar Amigos**, com o nome do seu modelo, oferece duas maneiras de compartilhar.
 :::
 
 :::step title="Abra o arquivo"

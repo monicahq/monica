@@ -4,7 +4,7 @@ title: Hvað deilitengill sýnir
 description: Sjáðu nákvæmlega hvað sá sem hefur deilitengil getur lesið um tengilið og hvað hann sér aldrei.
 slug: hvad-deilitengill-synir
 section: deiling-utflutningur-og-samstilling
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Hvað deilitengill sýnir
@@ -20,6 +20,7 @@ Allt sem sá sem hefur deilitengil getur séð, og allt sem hann sér aldrei. @d
 | Hluti af síðu tengiliðarins | Nema þú takir hakið af honum. Hakað er við alla hluta í byrjun |
 | Flipi þar sem allir hlutar eru faldir | Aldrei. Hann birtist ekki sem tómur flipi |
 | Reitir merktir viðkvæmir | Aðeins þegar þú kveikir á **Reitirnir sem þú merktir viðkvæma**. Slökkt sjálfgefið, jafnvel inni í hluta sem þú deildir |
+| Heiti hópanna sem viðkomandi er í í dag | Aðeins þegar þú kveikir á **Hóparnir þeirra**, þar sem eyðublaðið býður það. Slökkt sjálfgefið. Hitt fólkið í þessum hópum er aldrei sýnt |
 | Nafn þitt, sem þess sem deildi | Alltaf, með orðunum **Deilt með þér af** |
 | Lokadagsetning tengilsins | Alltaf, þegar tengillinn hefur slíka |
 

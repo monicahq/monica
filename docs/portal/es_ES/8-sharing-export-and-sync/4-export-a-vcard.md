@@ -4,7 +4,7 @@ title: Exportar un contacto como vCard
 description: Descargue un contacto como archivo .vcf que cualquier libreta de direcciones puede importar, para entregarlo una sola vez.
 slug: exportar-un-contacto-como-vcard
 section: compartir-exportar-y-sincronizar
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Exportar un contacto como vCard
@@ -31,15 +31,16 @@ Abra el archivo en el dispositivo o en el programa que deba recibir el contacto.
 
 ## Qué contiene el archivo
 
-El archivo contiene lo que entiende una libreta de direcciones: el nombre, el apodo, el cumpleaños, las direcciones de correo electrónico, los números de teléfono, las direcciones postales, el sitio web y la foto. Todo lo demás que escribió en Monica, como las notas, las relaciones y las actividades, se queda en Monica.
+El archivo contiene lo que entiende una libreta de direcciones: el nombre, el apodo, el cumpleaños y las demás fechas anuales, las direcciones de correo electrónico, los números de teléfono, las direcciones postales, el sitio web, las categorías y la foto. Todo lo demás que escribió en Monica, como las notas, las relaciones y las actividades, se queda en Monica.
 
 :::warning
 El archivo incluye los campos que marcó como sensibles. Cualquiera que lo reciba puede leerlos. Para compartir solo algunos datos, use en su lugar @doc(sharing.create-link, "un enlace para compartir").
 :::
 
-## Qué no está disponible
+## Más de un contacto
 
-- **Un contacto cada vez.** Todavía no hay forma de exportar desde la web una bóveda entera ni toda su cuenta.
+- **Un grupo.** En la página de un grupo, abra el menú junto a **Añadir a alguien** y elija **Exportar como vCard**. El archivo contiene la tarjeta del propio grupo y después una tarjeta por cada persona que hay en él.
+- **Una bóveda entera o toda su cuenta.** **Exportar** en sus ajustes, o **Exportar esta bóveda** en los ajustes de la bóveda, prepara una exportación de Monica, un archivo `.json` y no una vCard, que puede descargar durante siete días.
 
 Para traer un archivo de contactos, siga @doc(import.vcard). Para traer contactos desde un teléfono, o mantener un teléfono y una bóveda sincronizados todo el tiempo, configure [CardDAV y CalDAV](/docs/carddav). Funciona en ambos sentidos.
 

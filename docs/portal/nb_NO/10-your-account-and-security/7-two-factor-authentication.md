@@ -4,7 +4,7 @@ title: Slå på tofaktorautentisering
 description: Legg til en sekssifret kode fra en autentiseringsapp i innloggingen, slik at et stjålet passord alene ikke kan åpne kontoen din.
 slug: tofaktorautentisering
 section: kontoen-din-og-sikkerhet
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Slå på tofaktorautentisering
@@ -62,7 +62,7 @@ En sikkerhetsnøkkel legger bare til et trinn etter passordet. En passnøkkel er
 Under **Sikkerhet og tilgang** åpner du **Tofaktorautentisering**, velger **Slå den av**, og bekrefter.
 
 :::warning
-Når du slår den av, glemmes paringen med appen din og gjenopprettingskodene dine. Passordet alene logger deg inn igjen. For å slå den på igjen må du pare appen din på nytt fra begynnelsen.
+Når du slår den av, glemmes paringen med appen din og gjenopprettingskodene dine. Passordet alene logger deg inn igjen, med mindre du har lagt til en sikkerhetsnøkkel: da spør Monica fortsatt etter den nøkkelen, og gjenopprettingskodene dine virker fortsatt. For å slå den på igjen må du pare appen din på nytt fra begynnelsen.
 :::
 
 Monica sender ingen e-post når du slår tofaktorautentisering på eller av.

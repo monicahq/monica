@@ -4,7 +4,7 @@ title: Lägg till en person
 description: Skriv ner någon i ett valv som fullständig kontakt eller som ofullständig, så att du har en sida där du kan samla det du vet om personen.
 slug: lagg-till-en-person
 section: personer
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Lägg till en person
@@ -25,7 +25,7 @@ I valvets sidofält väljer du **Personer** och sedan **Lägg till någon**. Val
 :::
 
 :::step title="Ange namnet"
-Skriv `Mike` i **Förnamn** och `Hannigan` i **Efternamn**. Bara förnamnet är obligatoriskt.
+Skriv `Mike` i **Förnamn** och `Hannigan` i **Efternamn**. En del av namnet räcker, så du kan lämna den ena tom.
 
 ::screenshot{label="Formuläret Ny kontakt, med avsnittet Namn, reglagen Favorit och Ofullständig kontakt och knappen Skapa kontakten" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica säger **Mike Hannigan är nedskriven** och öppnar hans sida. Sidan är 
 
 ## Välj hur namnet läses
 
-**Namnordning** avgör om Monica skriver förnamnet eller efternamnet först, och sorterar personen i dina listor på det sättet. Om det står kvar på **Följ din egen inställning** kommer förnamnet först. Välj **Efternamn först** för någon vars namn skrivs så, till exempel på japanska eller ungerska. Under fältet visar **Skrivs som** namnet exakt så som Monica kommer att skriva det.
+**Läses som** avgör om Monica skriver förnamnet eller efternamnet först, och sorterar personen i dina listor på det sättet. Om det står kvar på **Följ min inställning** kommer förnamnet först. Välj **Efternamn först** för någon vars namn skrivs så, till exempel på japanska eller ungerska.
 
 ## Markera en favorit
 
@@ -73,7 +73,7 @@ En mall avgör vilka flikar och avsnitt en kontakts sida innehåller. Varje valv
 
 ## Om formuläret vägrar
 
-- **Valvet saknar mall.** Formuläret säger **Det här valvet har ingen mall för nya kontakter att utgå från**. Direkt efter att du har registrerat dig förbereder Monica fortfarande dina mallar: vänta en stund och öppna formuläret igen. Annars ger du valvet en standardmall i dess inställningar.
+- **Valvet saknar mall.** Formuläret säger **Det här valvet har ingen mall för nya kontakter att utgå från**. Ge valvet en standardmall i dess inställningar.
 - **Du har nått gränsen för gratisplanen.** På monicahq.com rymmer gratisplanen ett visst antal kontakter över alla dina valv. När du når det säger formuläret det och **Skapa kontakten** förblir otillgänglig. Full åtkomst tar bort gränsen. Ofullständiga kontakter räknas inte mot den.
 
 ## Efter att du har sparat

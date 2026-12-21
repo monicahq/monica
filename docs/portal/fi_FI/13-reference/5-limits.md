@@ -4,7 +4,7 @@ title: Rajat ja oletukset
 description: Katso jokainen luku, jonka kanssa Monica toimii, esimerkiksi salasanan pituus, linkkien kestot ja tallennustila, ja kuka voi muuttaa kutakin.
 slug: rajat-ja-oletukset
 section: viite
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Rajat ja oletukset
@@ -15,8 +15,8 @@ Jokainen luku, jonka kanssa Monica toimii. **Kuka voi muuttaa sen** kertoo, onko
 
 | Mitä | Oletus | Kuka voi muuttaa sen |
 | --- | --- | --- |
-| Salasanan pituus | Vähintään 8 merkkiä | Kiinteä |
-| Muista minut | 30 päivää | Ylläpitäjä |
+| Salasana | Vähintään 12 merkkiä, isoja ja pieniä kirjaimia, numero ja symboli, eikä tietovuodosta tuttu. Vähintään 8 merkkiä instanssissa, joka ei ole tuotantokäytössä | Kiinteä |
+| Muista minut | 400 päivää | Ylläpitäjä |
 | Kirjautumislinkki | Toimii kerran, 5 minuuttia | Ylläpitäjä, joka voi myös poistaa linkit käytöstä |
 | Linkki uuden salasanan valitsemiseksi | Toimii 60 minuuttia, yksi uusi linkki minuutissa | Kiinteä |
 | Linkki sähköpostiosoitteesi vahvistamiseksi | Toimii 60 minuuttia | Kiinteä |
@@ -42,7 +42,7 @@ Instanssissa, jota joku ylläpitää omalla palvelimellaan, näitä rajoja ei ol
 | --- | --- | --- |
 | Yksi tiedosto | Enintään 10 Mt | Ylläpitäjä |
 | Henkilön tai oma kuvasi | JPEG, PNG tai WebP, enintään 5 Mt | Kiinteä |
-| Kuvakenttään lisätty kuva | Säilytetään sellaisena kuin ladattiin. Ylläpitäjä voi pienentää sen asetettuun kokoon ja tallentaa WebP-muotoon | Ylläpitäjä |
+| Kuvakenttään lisätty kuva | Säilytetään sellaisena kuin ladattiin. Sen voi pienentää asetettuun kokoon ja tallentaa WebP-muotoon | Instanssin ympäristöasetukset |
 | Tietueestaan irrotettu tiedosto | Säilytetään 30 päivää ennen poistamista | Ylläpitäjä |
 
 ## Muistutukset ja ilmoitukset
@@ -62,17 +62,17 @@ Instanssissa, jota joku ylläpitää omalla palvelimellaan, näitä rajoja ei ol
 | Mitä | Oletus | Kuka voi muuttaa sen |
 | --- | --- | --- |
 | Milloin jakolinkki lakkaa toimimasta | 7 päivän, 30 päivän tai 3 kuukauden kuluttua, tai ei koskaan | Kiinteä |
-| Jakolinkin käyntikerrat | Säilytetään pysyvästi | Ylläpitäjä |
+| Jakolinkin käyntikerrat | Säilytetään pysyvästi | Instanssin ympäristöasetukset |
 
 ## Komentosarjat, puhelimet ja avustajat
 
 | Mitä | Oletus | Kuka voi muuttaa sen |
 | --- | --- | --- |
 | API- ja puhelinsynkronointipyynnöt | 60 minuutissa henkilöä kohden, jaettuna | Kiinteä |
-| Tekoälyavustajan pyynnöt | 60 minuutissa henkilöä kohden palvelussa monicahq.com, ei rajaa instanssissa, jota joku muu ylläpitää | Kiinteä |
+| Tekoälyavustajan pyynnöt | 60 minuutissa jokaista API-avainta tai yhdistettyä avustajaa kohden palvelussa monicahq.com, ei rajaa instanssissa, jota joku muu ylläpitää | Instanssin ympäristöasetukset |
 | Kohteita sivulla API:ssa | 25, ja enintään 100 | Ylläpitäjä |
 | API-avaimet | Eivät vanhene koskaan | Kiinteä |
 
 ## Kielet
 
-Monica on saatavilla 31 kielellä. Katso @doc(account.preferences).
+Monica on saatavilla 33 kielellä. Katso @doc(account.preferences).

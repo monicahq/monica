@@ -4,7 +4,7 @@ title: Chia sẻ một liên hệ bằng liên kết
 description: Tạo một liên kết riêng tư chỉ đọc tới một liên hệ, chỉ cho thấy những gì bạn chọn, có thể hết hạn và có thể dừng bất cứ lúc nào.
 slug: chia-se-mot-lien-he-bang-lien-ket
 section: chia-se-xuat-va-dong-bo
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Chia sẻ một liên hệ bằng liên kết
@@ -19,11 +19,11 @@ Chỉ liên hệ mới được chia sẻ theo cách này. Không có liên kế
 
 ::::steps
 :::step title="Mở các liên kết chia sẻ"
-Trên trang của Joey, mở menu bên cạnh **Sửa liên hệ** và chọn **Chia sẻ**. Màn hình liệt kê các liên kết bạn đã tạo cho anh ấy.
+Trên trang của Joey, mở menu bên cạnh **Sửa liên hệ** và chọn **Chia sẻ**. Khi một liên kết tới anh ấy đang hoạt động, mục này cho biết số lượng thay vào đó, chẳng hạn **Chia sẻ qua 1 liên kết**. Màn hình liệt kê các liên kết bạn đã tạo cho anh ấy.
 :::
 
 :::step title="Bắt đầu một liên kết mới"
-Chọn **Tạo liên kết chia sẻ**, hoặc **Tạo liên kết chia sẻ đầu tiên của bạn** khi chưa có liên kết nào.
+Chọn **Tạo liên kết chia sẻ**. Khi chưa có liên kết nào, màn hình nói **Tạo liên kết chia sẻ đầu tiên của bạn** phía trên cùng nút đó.
 
 ::screenshot{label="Biểu mẫu Chia sẻ Joey Tribbiani, với Đặt tên cho liên kết này, Nó dành cho ai, Thôi hoạt động, Mật khẩu và các lựa chọn về những gì người nhận thấy" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica giữ mọi lượt truy cập. Người quản trị Monica của bạn 
 
 ## Đổi những gì một liên kết cho thấy
 
-Trên liên kết, chọn **Đổi** hoặc **Đổi những gì Cho Rachel, tiệc sinh nhật cho thấy**, chỉnh các mục, thời hạn hoặc mật khẩu, rồi chọn **Lưu những gì nó cho thấy**. Monica báo **Đã đổi liên kết.** Địa chỉ vẫn như cũ, và Rachel thấy thay đổi vào lần cô ấy mở một trang tiếp theo.
+Trên liên kết, chọn **Đổi**. Trong **Đổi những gì Cho Rachel, tiệc sinh nhật cho thấy**, chỉnh các mục, thời hạn hoặc mật khẩu, rồi chọn **Lưu những gì nó cho thấy**. Monica báo **Đã đổi liên kết.** Địa chỉ vẫn như cũ, và Rachel thấy thay đổi vào lần cô ấy mở một trang tiếp theo.
 
 Để bỏ mật khẩu, đánh dấu **Thôi hỏi mật khẩu**. Để giữ mật khẩu hiện tại, để trống **Mật khẩu**.
 

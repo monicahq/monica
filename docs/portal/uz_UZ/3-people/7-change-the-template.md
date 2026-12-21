@@ -4,7 +4,7 @@ title: Kontakt shablonini almashtirish
 description: Kimnidir boshqa shablonga oʻtkazing, yozganingiz hammasiga nima boʻlishini oldindan koʻring va fikringizni oʻzgartirsangiz, ortga qayting.
 slug: kontakt-shablonini-almashtirish
 section: odamlar
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Kontakt shablonini almashtirish
@@ -122,8 +122,7 @@ Skriptlar va AI yordamchilar xuddi shu qoidalar va xuddi shu rad etishlar bilan 
 
 ## Hozircha qila olmaydigan narsalaringiz
 
-- **Odam boʻlmagan narsaning shablonini almashtirish**, masalan hayvonniki. Hozircha faqat kontaktlar shablonini almashtira oladi.
-- **Koʻp odamni birdaniga oʻzgartirish.** Ekranda bir vaqtda bitta odamni oʻzgartirasiz.
+- **Bitta profilning shablonini almashtirish**, masalan bitta hayvonniki. Profillar shablonni birgalikda almashtiradi, ular roʻyxatining **Statistika** sahifasidan, buni @doc(templates.change-many) tushuntiradi.
 - **Oʻchirilgan shablonni tanlash.** Oʻchirilgan shablon taklif qilinmaydi. Allaqachon unda turgan odam uni siz boshqa shablonga oʻtkazmaguningizcha saqlaydi.
 
 ## Keyingi qadamlar

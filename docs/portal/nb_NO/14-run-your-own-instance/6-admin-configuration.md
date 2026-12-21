@@ -4,7 +4,7 @@ title: Endre instansinnstillinger fra administratorområdet
 description: Endre en innstilling på instansen din fra administratorområdet, sett den tilbake til verdien fra utrullingen, les advarslene og registrer Telegram-boten.
 slug: endre-instansinnstillinger
 section: kjor-din-egen-instans
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Endre instansinnstillinger fra administratorområdet
@@ -78,6 +78,7 @@ Noen få endringer tar noe bort. For dem viser første klikk på **Lagre** en ad
 | --- | --- |
 | Å slå av innloggingslenker | Lenker som allerede er sendt på e-post, slutter å virke, og den som har en, trenger en annen måte inn. |
 | Å åpne registrering | Alle som når instansen, kan opprette en konto helt til du stenger den igjen. |
+| Å slå av omtaler | Ingen kan lenger dele eller endre en omtale. |
 | Å beholde varsler i færre måneder | Eldre varsler fjernes ved neste opprydding, for godt. |
 | Å beholde frakoblede filer i færre dager | Filer som ble frakoblet for lenger siden, kan fjernes, og å gjenopprette en post henter dem ikke lenger tilbake. |
 | Å bytte token eller hemmelighet for Telegram-boten | Telegram når ikke lenger instansen før du registrerer boten på nytt. |

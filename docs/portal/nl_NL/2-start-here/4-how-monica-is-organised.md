@@ -4,7 +4,7 @@ title: Hoe Monica is opgebouwd
 description: Begrijp hoe accounts, kluizen, contacten, profielen en sjablonen in elkaar passen en wat in Monica bij wat hoort.
 slug: hoe-monica-is-opgebouwd
 section: begin-hier
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Hoe Monica is opgebouwd
@@ -51,7 +51,7 @@ Het verschil is belangrijk voor relaties. Ross kan Rachels **vriend** zijn, omda
 
 ## Sjablonen geven elke pagina vorm
 
-Een sjabloon bepaalt wat een pagina bevat: welke tabbladen hij heeft, welke secties elk tabblad toont en welke velden elke sectie biedt. Monica levert twee sjablonen mee, **Basiscontact** voor personen en **Basisdier** voor huisdieren.
+Een sjabloon bepaalt wat een pagina bevat: welke tabbladen hij heeft, welke secties elk tabblad toont en welke velden elke sectie biedt. Elke nieuwe kluis gebruikt **Basiscontact** voor personen en **Basisdier** voor huisdieren. Monica biedt ook **Essentieel**, **Vrienden en familie**, **Professioneel netwerk** en **Volledig portret** voor personen, en **Dier** voor huisdieren, om in plaats daarvan te kiezen.
 
 Toen je Rachels pagina opende in @doc(start.first-contact), kwamen de tabbladen **Algemeen** en **Manieren om contact te houden** uit **Basiscontact**. De tabbladen **Overzicht** en **Relaties** zijn er altijd, wat het sjabloon ook is.
 
@@ -65,7 +65,7 @@ Al het andere kun je zelf vormgeven met sjablonen. Een verjaardag of een geslach
 
 ## Het contact dat jou voorstelt
 
-Monica kent het idee van een contact dat jou voorstelt. Er is nog geen scherm dat het aanmaakt, dus je ziet het vandaag nog niet in je kluis.
+Elke kluis bevat een contact dat jou voorstelt. Monica maakt het aan met de kluis, onder je naam, en de pagina ervan is gemarkeerd met **Jij**. Het telt niet mee voor het gratis pakket op monicahq.com.
 
 ## Volgende stappen
 

@@ -4,7 +4,7 @@ title: Compartir un contacto con un enlace
 description: Cree un enlace privado de solo lectura a un contacto que muestre solo lo que elija, que pueda caducar y que pueda detener en cualquier momento.
 slug: compartir-un-contacto
 section: compartir-exportar-y-sincronizar
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Compartir un contacto con un enlace
@@ -19,11 +19,11 @@ Solo se pueden compartir así los contactos. No existe un enlace a una bóveda e
 
 ::::steps
 :::step title="Abra los enlaces para compartir"
-En la página de Joey, abra el menú junto a **Editar contacto** y elija **Compartir**. La pantalla muestra los enlaces que ya creó para él.
+En la página de Joey, abra el menú junto a **Editar contacto** y elija **Compartir**. Mientras haya un enlace activo hacia él, la opción dice en cambio cuántos, por ejemplo **Compartido por un enlace**. La pantalla muestra los enlaces que ya creó para él.
 :::
 
 :::step title="Empiece un enlace nuevo"
-Elija **Crear enlace para compartir**, o **Crea tu primer enlace para compartir** cuando todavía no hay ninguno.
+Elija **Crear enlace para compartir**. Cuando todavía no hay ninguno, la pantalla dice **Crea tu primer enlace para compartir** encima del mismo botón.
 
 ::screenshot{label="El formulario Compartir Joey Tribbiani, con Póngale nombre a este enlace, Para quién es, Deja de funcionar, Contraseña y las opciones de lo que ve el destinatario" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica conserva todas las visitas. Quien administre su Monica puede decidir elim
 
 ## Cambiar lo que muestra un enlace
 
-En el enlace, elija **Cambiar** o **Cambiar lo que muestra For Rachel, the birthday party**, ajuste las secciones, la caducidad o la contraseña y elija **Guardar lo que muestra**. Monica dice **El enlace está cambiado**. La dirección sigue siendo la misma, y Rachel ve el cambio la próxima vez que abra una página.
+En el enlace, elija **Cambiar**. En **Cambiar lo que muestra For Rachel, the birthday party**, ajuste las secciones, la caducidad o la contraseña y elija **Guardar lo que muestra**. Monica dice **El enlace está cambiado**. La dirección sigue siendo la misma, y Rachel ve el cambio la próxima vez que abra una página.
 
 Para quitar la contraseña, marque **Dejar de pedir una contraseña**. Para conservar la actual, deje **Contraseña** vacía.
 

@@ -4,7 +4,7 @@ title: GitHub, Google, Apple, Microsoft या Facebook से साइन इ�
 description: साइन इन करने के लिए GitHub, Google, Apple, Microsoft या Facebook के खाते का उपयोग करें, और ऐसा कोई खाता अपने मौजूदा खाते से जोड़ें।
 slug: provider-se-sign-in-karen
 section: apna-khata-aur-suraksha
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # GitHub, Google, Apple, Microsoft या Facebook से साइन इन करें
@@ -43,7 +43,7 @@ Monica हर बार आपको ईमेल करता है, ऐसे
 :::
 ::::
 
-आपका खाता एक समय में एक ही सेवा से जुड़ सकता है। बदलने के लिए पहले मौजूदा सेवा को अलग करें।
+आपका खाता कई सेवाओं से जुड़ सकता है, हर एक से एक बार। एक सेवा जोड़ने से अंदर आने का एक तरीक़ा बढ़ता है, कोई तरीक़ा घटता नहीं।
 
 ## किसी सेवा को अलग करना
 

@@ -4,7 +4,7 @@ title: Mag-angkat ng vCard file
 description: Ipasok ang mga contact ng isang .vcf file sa isang kaban, tingnan muna ang laman ng file, at piliin kung ano ang mangyayari sa mga taong nasa kaban na.
 slug: mag-angkat-ng-vcard-file
 section: pagbabahagi-pag-export-at-sync
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Mag-angkat ng vCard file
@@ -18,7 +18,7 @@ Maaari mong simulan ang import sa dalawang lugar:
 
 ## Bago magsimula
 
-- **Paraan para kumpirmahing ikaw ito.** Hihingin ng mga import screen ang password mo, o link na ipinadala sa email address mo, bago magbukas.
+- **Paraan para kumpirmahing ikaw ito.** Kapag pinili mo ang **Basahin ang file na ito**, hihilingin ng Monica na kumpirmahin mong ikaw ito, gamit ang password mo, isang passkey o link na ipinadala sa email address mo.
 - **Kaban para sa mga contact, o lugar para sa bago.** Nililimitahan ng libreng plano kung ilang contact at kaban ang hawak ng account, gaya ng inililista ng @doc(reference.limits). Kung lalampas sa limitasyon ang file, tatangging magsimula ang Monica at sasabihin kung alin.
 
 ## Ipasok ang file sa isang kaban
@@ -82,7 +82,7 @@ Ang bawat card ng file ay naipapasok o nakalista, kaya walang nawawalang hindi n
 
 ## Ibalik ang import
 
-Habang sumusulat ang import, i-select ang **Itigil ang import** para alisin ang lahat ng naisulat nito. Maiiwan ang account mo sa kalagayan nito bago nagsimula.
+Habang sumusulat ang import, i-select ang **Itigil ang import**, pagkatapos ang **Itigil at bawiin ito**, para alisin ang lahat ng naisulat nito. Maiiwan ang account mo sa kalagayan nito bago nagsimula.
 
 ## Mga susunod na hakbang
 

@@ -4,7 +4,7 @@ title: Manter listas
 description: Mantenha uma tabela cujas colunas você escolhe, para o que você vai acrescentando e quer comparar de relance.
 slug: listas
 section: conhecimento
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Manter listas
@@ -35,7 +35,7 @@ Clique em **Editar colunas** para mudar o formato da lista:
 - Escolha **Retirar** no menu de uma coluna para removê-la.
 
 :::warning
-Remover uma coluna exclui para sempre o que cada item contém nessa coluna.
+Remover uma coluna exclui para sempre o que cada item contém nessa coluna. Um item que não contém nada em nenhuma outra coluna é excluído junto.
 :::
 
 Uma lista sempre mantém pelo menos uma coluna, então a última não pode ser removida.

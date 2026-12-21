@@ -4,7 +4,7 @@ title: Mallarnas marknadsplats
 description: Bläddra i den offentliga katalogen över mallar och avsnitt som människor har byggt, och se vad du ännu inte kan göra med den.
 slug: marknadsplats
 section: mallar-och-anpassning
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Mallarnas marknadsplats
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Marknadsplatsen är en offentlig katalog över mallar och avsnitt som människor har byggt åt sig själva: en profil för en hund, en mall för en terapeuts klienter, ett avsnitt för ett band och dess kontakter. Tanken är enkel: någon har oftast redan byggt det du behöver.
 
 ## Vad du kan göra i dag
+
+:::note
+Marknadsplatsen byggs fortfarande, så den slås på konto för konto. Tills den är på för ditt konto saknas **Marknadsplats** överst på skärmarna, och en besökare utan konto ser den först när den är på för alla konton.
+:::
 
 Du kan bläddra i katalogen. Välj **Marknadsplats** överst på varje skärm, eller öppna den utan konto. Sök på namn och smalna av listan efter sort (**Mallar** eller **Avsnitt**), efter kategori och efter språk, sorterad efter **Nyligen uppdaterat**, **Nyligen publicerat**, **Mest installerade** eller **Namn**.
 

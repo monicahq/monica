@@ -4,7 +4,7 @@ title: Byt mall för en kontakt
 description: Flytta någon till en annan mall, se i förväg vad som händer med allt du skrev om personen, och gå tillbaka om du ångrar dig.
 slug: byt-mall-for-en-kontakt
 section: personer
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Byt mall för en kontakt
@@ -122,8 +122,7 @@ Skript och AI-assistenter kan göra samma sak, med samma regler och samma avslag
 
 ## Vad du ännu inte kan göra
 
-- **Byta mall på något som inte är en person**, till exempel ett djur. Än så länge kan bara kontakter byta mall.
-- **Ändra många personer samtidigt.** På skärmen ändrar du en person i taget.
+- **Byta mall på en enskild profil**, till exempel ett djur. Profiler byter mall alla tillsammans, från sidan **Statistik** i deras lista, som @doc(templates.change-many) förklarar.
 - **Välja en mall som är avstängd.** En mall som är avstängd erbjuds inte. En person som redan använder den behåller den tills du flyttar personen.
 
 ## Nästa steg

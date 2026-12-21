@@ -4,7 +4,7 @@ title: E-posta almıyorum
 description: Bir oturum açma, parola ya da hatırlatıcı e-postasının neden gelmediğini öğrenmek için spam klasörünüzü, adresinizi ve Gönderilen e-postalar günlüğünü kontrol edin.
 slug: e-posta-almiyorum
 section: sorun-giderme
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # E-posta almıyorum
@@ -31,7 +31,7 @@ Oturum açabiliyorsanız ayarlarınızı açın, **Günlükler**’i seçin ve *
 
 Hiç e-posta çıkmadığında bunları sırayla kontrol edin:
 
-1. **Bir kuyruk işçisi çalışıyor ve `high` kuyruğuna hizmet veriyor.** Monica’nın gönderdiği her e-posta, bir bildirim kanalının test iletisi dışında, `high` kuyruğunda bekler. O kuyruğu işleyen bir işçi yoksa hiçbir şey gönderilmez.
+1. **Bir kuyruk işçisi çalışıyor ve `high` ile `low` kuyruklarına hizmet veriyor.** Monica’nın gönderdiği her e-posta, hemen giden bir bildirim kanalının test iletisi ile `low` kuyruğundan giden günlük özet ve İletişimde kal e-postası dışında, `high` kuyruğunda bekler. Bu kuyrukları işleyen bir işçi yoksa hiçbir şey gönderilmez.
 2. **Bir posta hizmeti yapılandırılmış.** Bu örneğin posta ayarlarını, ortamda ya da yöneticinin yapılandırma ekranında kontrol edin.
 3. **Posta gönderici günlüğe yazmıyor.** `log` posta göndericisiyle e-postalar gönderilmek yerine uygulama günlüğüne yazılır. Bu bir geliştirme makinesinde yararlıdır, ama gerçek kullanımda asla istemeyeceğiniz bir şeydir.
 

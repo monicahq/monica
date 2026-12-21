@@ -4,7 +4,7 @@ title: Jaa malli tiedostona
 description: Vie malli tai yksi osio tiedostona ja tuo se toiselle tilille tai toiseen instanssiin.
 slug: jaa-malli-tiedostona
 section: mallit-ja-mukauttaminen
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Jaa malli tiedostona
@@ -25,7 +25,7 @@ Voit viedä vain mallin, jolla on julkaistu versio.
 
 ::::steps
 :::step title="Avaa jakonäyttö"
-Avaa malli asetuksissasi, avaa kohdan **Luo uusi versio** valikko ja valitse **Jaa markkinapaikalla**. Näyttö **Jaa Ystävät**, jossa on mallisi nimi, tarjoaa kaksi tapaa jakaa.
+Avaa malli asetuksissasi, avaa kohdan **Luo uusi versio** valikko ja valitse **Jaa markkinapaikalla**, jonka nimi on **Vie malli**, kun markkinapaikka ei ole avoinna tililläsi. Näyttö **Jaa Ystävät**, jossa on mallisi nimi, tarjoaa kaksi tapaa jakaa.
 :::
 
 :::step title="Avaa tiedosto"

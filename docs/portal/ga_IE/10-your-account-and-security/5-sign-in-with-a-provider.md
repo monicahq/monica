@@ -4,7 +4,7 @@ title: Sínigh isteach le GitHub, Google, Apple, Microsoft nó Facebook
 description: Úsáid cuntas GitHub, Google, Apple, Microsoft nó Facebook chun síniú isteach, agus nasc ceann acu le cuntas atá agat cheana.
 slug: sinigh-isteach-le-solathrai
 section: do-chuntas-agus-slandail
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Sínigh isteach le GitHub, Google, Apple, Microsoft nó Facebook
@@ -43,7 +43,7 @@ Sínigh isteach sa tseirbhís má iarrann sí sin, agus ceadaigh Monica. Fillean
 :::
 ::::
 
-Is féidir do chuntas a nascadh le seirbhís amháin ag an am. Chun athrú, dínasc an ceann reatha ar dtús.
+Is féidir do chuntas a nascadh le roinnt seirbhísí, gach ceann acu uair amháin. Má nascann tú ceann, cuirtear bealach isteach leis agus ní bhaintear aon cheann.
 
 ## Dínasc seirbhís
 

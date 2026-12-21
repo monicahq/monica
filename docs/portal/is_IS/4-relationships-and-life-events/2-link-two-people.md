@@ -4,7 +4,7 @@ title: Tengdu tvær manneskjur
 description: Skráðu hvernig tvær manneskjur tengjast svo að síða hvorrar um sig sýni hina, jafnvel þótt þú vitir ekki enn nafn hinnar manneskjunnar.
 slug: tengdu-tvaer-manneskjur
 section: tengsl-og-athafnir
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Tengdu tvær manneskjur
@@ -58,7 +58,7 @@ Með síðustu tveimur valkostunum býður eyðublaðið einnig **Búa til tengi
 
 ## Fjölskyldutengsl og ættartré
 
-Foreldrar, börn og makar birtast líka utan flipans **Tengsl**. Flipinn **Yfirlit** sýnir **Nánasta fjölskylda**, með börnum og núverandi maka, og flipinn **Tengsl** teiknar **Ættartré** með foreldrum, mökum og börnum. Vinir, samstarfsfólk og önnur tengsl birtast aðeins í listanum.
+Foreldrar, börn og makar birtast líka utan flipans **Tengsl**. Flipinn **Yfirlit** sýnir **Nánasta fjölskylda**, með foreldrum, börnum og núverandi maka, og flipinn **Tengsl** teiknar **Ættartré** með foreldrum, mökum og börnum. Vinir, samstarfsfólk og önnur tengsl birtast aðeins í listanum.
 
 ## Ef eyðublaðið hafnar tengslunum
 

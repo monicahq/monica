@@ -4,7 +4,7 @@ title: Alterar as definições da instância a partir do espaço de administraç
 description: Altere uma definição da instância a partir do espaço de administração, reponha-a no valor da instalação, leia os avisos e registe o bot do Telegram.
 slug: alterar-as-definicoes-da-instancia
 section: gerir-a-sua-propria-instancia
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Alterar as definições da instância a partir do espaço de administração
@@ -78,6 +78,7 @@ Algumas alterações tiram alguma coisa. Para essas, o primeiro clique em **Guar
 | --- | --- |
 | Desligar os links de início de sessão | Os links já enviados por e-mail deixam de funcionar, e quem tem uma precisa de outra maneira de entrar. |
 | Abrir o registo | Qualquer pessoa que chegue à instância pode criar uma conta até voltar a fechá-lo. |
+| Desativar os depoimentos | Ninguém pode partilhar nem editar um depoimento. |
 | Guardar as notificações durante menos meses | As notificações mais antigas são removidas na próxima limpeza, definitivamente. |
 | Guardar os ficheiros não associados durante menos dias | Os ficheiros desassociados há mais tempo podem ser removidos, e restaurar um registo já não os traz de volta. |
 | Substituir o token ou o segredo do bot do Telegram | O Telegram deixa de chegar à instância até registar o bot de novo. |

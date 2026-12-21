@@ -4,7 +4,7 @@ title: Entrar com GitHub, Google, Apple, Microsoft ou Facebook
 description: Use uma conta do GitHub, Google, Apple, Microsoft ou Facebook para entrar e conecte uma a uma conta que você já tem.
 slug: entrar-com-um-provedor
 section: sua-conta-e-seguranca
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Entrar com GitHub, Google, Apple, Microsoft ou Facebook
@@ -43,7 +43,7 @@ Entre no serviço, se ele pedir, e permita o Monica. Você volta ao Monica, que 
 :::
 ::::
 
-Sua conta pode estar conectada a um serviço de cada vez. Para trocar, desconecte primeiro o atual.
+Sua conta pode estar conectada a vários serviços, cada um uma única vez. Conectar um acrescenta uma forma de entrar e não tira nenhuma.
 
 ## Desconecte um serviço
 

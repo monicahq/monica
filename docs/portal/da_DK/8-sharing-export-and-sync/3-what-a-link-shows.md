@@ -4,7 +4,7 @@ title: Hvad et delingslink viser
 description: Se præcis, hvad en person med et delingslink kan læse om en kontakt, og hvad vedkommende aldrig ser.
 slug: hvad-et-delingslink-viser
 section: deling-eksport-og-synkronisering
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Hvad et delingslink viser
@@ -20,6 +20,7 @@ Alt, hvad en person med et delingslink kan se, og alt, vedkommende aldrig ser. @
 | Et afsnit af kontaktens side | Medmindre du fjerner fluebenet. Alle afsnit er valgt fra start |
 | En fane, hvor alle afsnit er skjult | Aldrig. Den vises ikke som en tom fane |
 | Felter markeret som følsomme | Kun når du slår **Felter du har markeret som følsomme** til. Slået fra som standard, også inden i et afsnit, du delte |
+| Navnene på de grupper, de er med i i dag | Kun når du slår **Deres grupper** til, hvor formularen tilbyder det. Slået fra som standard. De andre personer i de grupper vises aldrig |
 | Dit navn som den, der delte | Altid, med ordene **Delt med dig af** |
 | Linkets slutdato | Altid, når linket har en |
 

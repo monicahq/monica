@@ -4,7 +4,7 @@ title: Kendi etkinlik türlerinizi ekleyin
 description: Bir yılbaşı yemeği gibi ihtiyacınız olan etkinlik türlerini bir simge, bir renk ve bir kategoriyle ekleyin.
 slug: etkinlik-turleri
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Kendi etkinlik türlerinizi ekleyin
@@ -27,7 +27,7 @@ Bir simge seçin; zaman çizelgesinde gösterdiği simge ve renk budur. **Ad** a
 :::
 
 :::step title="Alanlarını ekleyin"
-**Alanlar** altında her seferinde sorulmasını istediğiniz şeyleri ekleyin; örneğin **Aldığı yanıt türü** olarak **Kısa metin** seçili `Kim ağırladı` ya da **Açılır liste** seçili `Getirdiğiniz yemek`. Bir seçenek için, ifadelerini **Sunulan seçenekler** altına ekleyin. Bir alan her zaman doldurulmalıysa **Zorunlu**’yu işaretleyin. Çok alan olduğunda alanları **Grup ekle** ile gruplayın.
+**Alanlar** altında her seferinde sorulmasını istediğiniz şeyleri ekleyin; örneğin **Aldığı yanıt türü** olarak **Kısa metin** seçili `Kim ağırladı` ya da **Açılır liste** seçili `Getirdiğiniz yemek`. Bir seçenek için, ifadelerini **Sunulan seçenekler** altına ekleyin. Bir alan her zaman doldurulmalıysa **Zorunlu**’yu işaretleyin. Çok alan olduğunda alanları **Blok ekle** ile gruplayın.
 :::
 
 :::step title="Ekleyin"

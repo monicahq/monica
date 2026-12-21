@@ -4,7 +4,7 @@ title: Ang marketplace ng mga template
 description: Mag-browse sa pampublikong katalogo ng mga template at seksyong ginawa ng mga tao, at alamin ang hindi mo pa magagawa rito.
 slug: ang-marketplace-ng-mga-template
 section: mga-template-at-pag-personalize
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Ang marketplace ng mga template
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Ang marketplace ay pampublikong katalogo ng mga template at seksyong ginawa ng mga tao para sa sarili nila: profile para sa aso, template para sa mga kliyente ng isang therapist, seksyon para sa mga contact ng isang banda. Simple ang ideya: kadalasan, may nakagawa na ng kailangan mo.
 
 ## Ang magagawa mo ngayon
+
+:::note
+Patuloy pang binubuo ang marketplace, kaya isa-isang account ang binubuksan nito. Hangga’t hindi pa ito bukas para sa iyo, wala ang **Marketplace** sa itaas ng mga screen, at makikita lang ito ng bisitang walang account kapag bukas na ito para sa bawat account.
+:::
 
 Maaari kang mag-browse sa katalogo. Piliin ang **Marketplace** sa itaas ng alinmang screen, o buksan ito nang walang account. Maghanap ayon sa pangalan, at paliitin ang listahan ayon sa uri (**Mga template** o **Mga seksyon**), ayon sa kategorya at ayon sa wika, na inayos ayon sa **Kailan lang na-update**, **Kailan lang nailabas**, **Pinakamaraming na-install** o **Pangalan**.
 

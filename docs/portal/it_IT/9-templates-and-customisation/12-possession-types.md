@@ -4,7 +4,7 @@ title: Descrivi le cose che possiedi
 description: Imposta i tipi di cose che possiedi e i dettagli che ciascun tipo porta, condivisi da ogni cassaforte del tuo account.
 slug: tipi-di-bene
 section: modelli-e-personalizzazione
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Descrivi le cose che possiedi
@@ -19,7 +19,7 @@ Il tuo account arriva con 25 tipi già scritti, ciascuno con campi adatti e un�
 
 Sono scritti nella lingua che hai scelto quando hai creato l’account. Sono tuoi come qualsiasi tipo che crei: rinominali, cambia i loro campi, o elimina quelli che non ti servono. Un tipo che elimini non torna.
 
-Un tipo descrive un genere di cosa. Dove le cose sono riposte è l’elenco separato dei [luoghi](locations), e le cose stesse sono i tuoi @doc(customise.possessions, "beni").
+Un tipo descrive un genere di cosa. Dove le cose sono riposte è l’elenco separato dei @doc(customise.locations, "luoghi"), e le cose stesse sono i tuoi @doc(customise.possessions, "beni").
 
 ## Aggiungi un tipo
 
@@ -55,6 +55,7 @@ Rimuovere un gruppo ne conserva i campi. Diventano campi senza gruppo, dopo quel
 | --- | --- |
 | Testo | Poche parole, come un numero di serie |
 | Numero | Una quantità, come una potenza nominale |
+| Anno | Un anno, come un’annata |
 | Data | Un giorno, come la fine di una garanzia |
 | Sì o no | Una di due risposte |
 | Scelta da un elenco | Una delle scelte che hai scritto |

@@ -4,7 +4,7 @@ title: Kétlépcsős azonosítás bekapcsolása
 description: Adj a bejelentkezéshez egy hatjegyű kódot egy hitelesítő alkalmazásból, hogy egy ellopott jelszó önmagában ne nyithassa meg a fiókodat.
 slug: ketlepcsos-azonositas
 section: fiok-es-biztonsag
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Kétlépcsős azonosítás bekapcsolása
@@ -62,7 +62,7 @@ A biztonsági kulcs csak egy lépést ad a jelszavad után. Az azonosítókulcs 
 A **Biztonság és hozzáférés** oldalon nyisd meg a **Kétlépcsős azonosítás** részt, válaszd a **Kikapcsolás** gombot, majd erősítsd meg.
 
 :::warning
-A kikapcsolás elfelejti az alkalmazással való párosítást és a helyreállítási kódjaidat. A jelszavad megint önmagában bejelentkeztet. Az újbóli bekapcsoláshoz az alkalmazást elölről kell párosítanod.
+A kikapcsolás elfelejti az alkalmazással való párosítást és a helyreállítási kódjaidat. A jelszavad megint önmagában bejelentkeztet, hacsak nem adtál hozzá biztonsági kulcsot: akkor továbbra is azt kéri, és a helyreállítási kódjaid is tovább működnek. Az újbóli bekapcsoláshoz az alkalmazást elölről kell párosítanod.
 :::
 
 A Monica nem küld e-mailt, amikor a kétlépcsős azonosítást be- vagy kikapcsolod.

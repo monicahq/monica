@@ -4,7 +4,7 @@ title: Encontre pessoas em um cofre
 description: Pesquise as pessoas de um cofre por nome ou alcunha, filtre a lista, ordene-a, escolha as colunas que ela mostra e aja sobre várias pessoas de uma vez.
 slug: encontre-pessoas-em-um-cofre
 section: pessoas
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Encontre pessoas em um cofre
@@ -38,7 +38,7 @@ As **Estatísticas** sobre as pessoas do cofre ficam no menu ao lado de **Adicio
 
 ## Ordene a lista
 
-Escolha o título de uma coluna para ordenar por ela: **Nome**, **Alcunha**, **Último contato** ou **Acrescentado**, quando essas colunas estão visíveis. Escolha o mesmo título de novo para inverter a ordem. O título pelo qual você ordenou fica marcado com uma seta.
+Escolha o título de uma coluna para ordenar por ela: **Nome**, **Alcunha**, **Último contato** ou **Data de adição**, quando essas colunas estão visíveis. Escolha o mesmo título de novo para inverter a ordem. O título pelo qual você ordenou fica marcado com uma seta.
 
 Ordenar por **Nome** segue o idioma em que você lê o Monica. A maioria dos idiomas lista as pessoas pelo sobrenome. Islandês, cingalês, tâmil e vietnamita as listam pelo nome próprio. Neerlandês, alemão, francês, espanhol e português listam um sobrenome como van Gogh ou de la Cruz sob a sua primeira palavra que não seja uma palavra pequena, como van, de ou la. O japonês lista alguém pela pronúncia do nome, quando ele está escrito em hiragana ou katakana. @doc(account.preferences) explica como mudar o idioma.
 

@@ -4,7 +4,7 @@ title: Cambiar, establecer o eliminar su contraseña
 description: Cambie su contraseña cuando la conozca, establezca una si su cuenta no tiene, o elimínela y use otras formas de iniciar sesión.
 slug: su-contrasena
 section: su-cuenta-y-su-seguridad
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Cambiar, establecer o eliminar su contraseña
@@ -23,7 +23,7 @@ Escríbala en **Contraseña actual**.
 :::
 
 :::step title="Introduzca la nueva"
-Escríbala en **Contraseña nueva** y de nuevo en **Confirme la nueva contraseña**. Necesita al menos 8 caracteres.
+Escríbala en **Contraseña nueva** y de nuevo en **Confirme la nueva contraseña**. Necesita al menos 12 caracteres, con mayúsculas y minúsculas, un número y un símbolo, y no puede ser una contraseña conocida por una filtración de datos.
 :::
 
 :::step title="Guarde"
@@ -33,13 +33,13 @@ Elija **Guardar**.
 
 Monica dice **Su contraseña está cambiada.** Su sesión sigue abierta y la contraseña nueva es la que escribirá la próxima vez. Monica le envía un correo con el asunto **Su contraseña de Monica ha cambiado**. **Última modificación** bajo el formulario indica cuándo la cambió por última vez.
 
-Cambiar su contraseña no cierra su sesión en sus otros dispositivos.
+Cambiar su contraseña cierra su sesión en todos los demás navegadores donde la tenía abierta. Las aplicaciones conectadas y las claves de API siguen funcionando.
 
 Si olvidó la contraseña actual, siga en su lugar @doc(signin.forgot-password).
 
 ## Establezca una contraseña
 
-Una cuenta creada con un servicio externo o con una clave de acceso no tiene contraseña. La línea **Contraseña** dice entonces **Sin definir** y, una vez abierta, **Esta cuenta no tiene contraseña.** Para añadir una, escríbala en **Contraseña nueva** y **Confirme la nueva contraseña**, con al menos 8 caracteres, y elija **Ha establecido una contraseña**.
+Una cuenta creada con un servicio externo o con una clave de acceso no tiene contraseña. La línea **Contraseña** dice entonces **Sin definir** y, una vez abierta, **Esta cuenta no tiene contraseña.** Para añadir una, escríbala en **Contraseña nueva** y **Confirme la nueva contraseña**, con las mismas reglas, y elija **Establecer una contraseña**.
 
 Monica dice **Su contraseña está establecida.** y le envía un correo con el asunto **Se estableció una contraseña en su cuenta de Monica**.
 
