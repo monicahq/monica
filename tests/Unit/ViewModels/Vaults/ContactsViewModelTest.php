@@ -523,6 +523,28 @@ class ContactsViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_labels_the_first_page_after_the_favourites_without_loading_the_previous_contact(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+
+        $this->contact($vault, 'Michael', 'Scott', ['is_favourite' => true]);
+        $dwight = $this->contact($vault, 'Dwight', 'Schrute');
+
+        Paginator::currentPageResolver(fn (): int => 2);
+
+        $loaded = [];
+        Contact::retrieved(function (Contact $contact) use (&$loaded): void {
+            $loaded[] = $contact->id;
+        });
+
+        $groups = new ContactsViewModel(user: $user, vault: $vault, size: 1)->groups();
+
+        $this->assertSame('Everybody else', $groups[0]['label']);
+        $this->assertSame([$dwight->id], $loaded);
+    }
+
+    #[Test]
     public function it_repeats_no_heading_when_a_page_opens_inside_a_run(): void
     {
         $user = User::factory()->create();

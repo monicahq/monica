@@ -602,15 +602,15 @@ class ContactsViewModel
 
     private function favouriteBefore(): ?bool
     {
-        if ($this->contacts()->currentPage() === 1) {
+        $page = $this->contacts();
+
+        if ($page->currentPage() === 1) {
             return null;
         }
 
-        $contact = $this->ordered()
-            ->skip(($this->contacts()->currentPage() - 1) * $this->contacts()->perPage() - 1)
-            ->first();
+        $previousPosition = ($page->currentPage() - 1) * $page->perPage();
 
-        return $contact?->is_favourite;
+        return $previousPosition <= $this->runCount(true);
     }
 
     private function countOf(ContactGroupingEnum $grouping): int
