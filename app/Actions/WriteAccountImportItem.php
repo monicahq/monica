@@ -479,11 +479,13 @@ class WriteAccountImportItem implements SourceFormatVisitor
     {
         $text = is_scalar($value) ? (string) $value : '';
 
-        if (! $keepAsWritten) {
-            $text = mb_trim($text);
+        if ($keepAsWritten) {
+            return mb_trim($text) === '' ? null : $text;
         }
 
-        return mb_trim($text) === '' ? null : $text;
+        $text = mb_trim($text);
+
+        return $text === '' ? null : $text;
     }
 
     private function shortText(mixed $value): ?string

@@ -107,7 +107,7 @@ class AccountTransferRoundTripTest extends TestCase
         $row = new CreateFieldValueRow(user: $this->michael, valuable: $contact, field: $field->parent)->execute();
         $body = "    \$award = 'Hottest';\n\nsecond line\n\n";
 
-        new SetFieldValue(user: $this->michael, valuable: $contact, field: $field, row: $row, value: $body, keepValueAsWritten: true)->execute();
+        new SetFieldValue(user: $this->michael, valuable: $contact, field: $field, row: $row, value: $body, keepAsWritten: true)->execute();
 
         $import = $this->importedByPam();
 

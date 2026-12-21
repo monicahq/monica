@@ -99,6 +99,39 @@ class SetFieldValueTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_leading_and_trailing_whitespace_in_a_textarea_when_asked(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOf($user, ['type' => FieldTypeEnum::Textarea, 'key' => 'note']);
+        $body = "    \$award = 'Dundie';\n\n";
+
+        $kept = new SetFieldValue(user: $user, valuable: $contact, field: $field, value: $body, keepAsWritten: true)->execute();
+
+        $this->assertSame($body, $kept->value_text);
+
+        $trimmed = new SetFieldValue(user: $user, valuable: $contact, field: $field, value: $body, keepAsWritten: false)->execute();
+
+        $this->assertSame("\$award = 'Dundie';", $trimmed->value_text);
+    }
+
+    #[Test]
+    public function it_still_trims_a_short_text_value_when_asked_to_keep_text_as_written(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $field = $this->fieldOf($user, ['type' => FieldTypeEnum::Text, 'key' => 'city']);
+
+        $value = new SetFieldValue(user: $user, valuable: $contact, field: $field, value: '  Scranton  ', keepAsWritten: true)->execute();
+
+        $this->assertSame('Scranton', $value->value_string);
+    }
+
+    #[Test]
     public function it_writes_nothing_in_the_journal_when_asked_not_to(): void
     {
         Queue::fake();

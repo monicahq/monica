@@ -286,7 +286,7 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
-    public function it_still_trims_a_note_fall_back_for_an_address_while_keeping_a_note_body_as_written(): void
+    public function it_still_trims_a_note_fallback_for_an_address_while_keeping_a_note_body_as_written(): void
     {
         Field::query()->where('account_id', $this->michael->account_id)->where('key', 'address')->update(['key' => 'address_elsewhere']);
 

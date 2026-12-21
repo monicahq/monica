@@ -76,7 +76,7 @@ class SetFieldValue
         private readonly bool $validateNumberRange = false,
         private readonly ?Collection $heldValues = null,
         private readonly ?CalendarDate $calendarDate = null,
-        private readonly bool $keepValueAsWritten = false,
+        private readonly bool $keepAsWritten = false,
     ) {}
 
     public function execute(): FieldValue
@@ -429,7 +429,7 @@ class SetFieldValue
 
         $this->columnValue = match ($this->column) {
             'value_string' => TextSanitizer::nullablePlainText($this->value === null ? null : (string) $this->value),
-            'value_text' => $this->keepValueAsWritten
+            'value_text' => $this->keepAsWritten
                 ? TextSanitizer::nullablePlainTextAsWritten($this->value === null ? null : (string) $this->value)
                 : TextSanitizer::nullablePlainText($this->value === null ? null : (string) $this->value),
             'value_number' => $this->value === null ? null : (float) $this->value,
