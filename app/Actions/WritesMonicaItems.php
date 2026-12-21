@@ -815,6 +815,7 @@ trait WritesMonicaItems
             monthIsUnknown: (bool) ($value['month_is_unknown'] ?? false),
             writesToTheJournal: false,
             calendarDate: $this->calendarDateOf($value),
+            keepAsWritten: $record instanceof Contact && $field->key === 'note' && $field->parent?->key === 'notes',
         )->execute();
     }
 
