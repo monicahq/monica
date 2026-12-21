@@ -172,8 +172,9 @@ trait WritesMonicaFourItems
     private function writeThePersonalDetails(Contact $contact, array $fields, array $properties): void
     {
         $contactCreatedAt = $this->payload('created_at');
+        $contactUpdatedAt = $this->payload('updated_at');
         $createdAt = $this->dateOf($contactCreatedAt);
-        $updatedAt = $this->dateOf($this->payload('updated_at')) ?? $createdAt;
+        $updatedAt = $this->dateOf($contactUpdatedAt) ?? $createdAt;
         $gender = $properties['gender'] ?? null;
 
         if (is_string($gender)) {
@@ -182,7 +183,7 @@ trait WritesMonicaFourItems
             $item = $this->itemOf($fields['/gender'] ?? null, $wanted->value);
 
             if ($item === null || ! $this->setValue($contact, $fields, '/gender', valueListItem: $item, createdAt: $createdAt, updatedAt: $updatedAt)) {
-                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Gender'), 'value' => __($wanted->label())]), $contactCreatedAt);
+                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Gender'), 'value' => __($wanted->label())]), $contactCreatedAt, $contactUpdatedAt);
             }
         }
 
@@ -195,18 +196,18 @@ trait WritesMonicaFourItems
             $yearIsUnknown = (bool) ($birthdate['is_year_unknown'] ?? false);
 
             if ($isAgeBased) {
-                $this->addANote($contact, $fields, __('Born around :year', ['year' => $date->year]), $contactCreatedAt);
+                $this->addANote($contact, $fields, __('Born around :year', ['year' => $date->year]), $contactCreatedAt, $contactUpdatedAt);
             }
 
             if (! $isAgeBased && ! $this->setValue($contact, $fields, '/birthday', value: $date->format('Y-m-d'), yearIsUnknown: $yearIsUnknown, createdAt: $createdAt, updatedAt: $updatedAt)) {
-                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Birthday'), 'value' => $date->format($yearIsUnknown ? 'm-d' : 'Y-m-d')]), $contactCreatedAt);
+                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Birthday'), 'value' => $date->format($yearIsUnknown ? 'm-d' : 'Y-m-d')]), $contactCreatedAt, $contactUpdatedAt);
             }
         }
 
         $description = $this->text($properties['description'] ?? null);
 
         if ($description !== null && ! $this->setValue($contact, $fields, '/description', value: $description, createdAt: $createdAt, updatedAt: $updatedAt)) {
-            $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Description'), 'value' => $description]), $contactCreatedAt);
+            $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Description'), 'value' => $description]), $contactCreatedAt, $contactUpdatedAt);
         }
     }
 
@@ -751,15 +752,21 @@ trait WritesMonicaFourItems
                     writesToTheJournal: false,
                 )->execute();
 
-                if ($createdAt instanceof CarbonImmutable) {
+                if ($createdAt instanceof CarbonImmutable || $updatedAt instanceof CarbonImmutable) {
                     if ($this->lastRow !== null) {
-                        $this->lastRow->setAttribute('created_at', $createdAt);
+                        if ($createdAt instanceof CarbonImmutable) {
+                            $this->lastRow->setAttribute('created_at', $createdAt);
+                        }
+
                         $this->lastRow->setAttribute('updated_at', $updatedAt ?? $createdAt);
                         $this->lastRow->saveQuietly();
                     }
 
                     if ($written->wasRecentlyCreated) {
-                        $written->setAttribute('created_at', $createdAt);
+                        if ($createdAt instanceof CarbonImmutable) {
+                            $written->setAttribute('created_at', $createdAt);
+                        }
+
                         $written->setAttribute('updated_at', $updatedAt ?? $createdAt);
                         $written->saveQuietly();
                     }

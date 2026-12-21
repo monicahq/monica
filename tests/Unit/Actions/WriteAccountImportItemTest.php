@@ -697,6 +697,8 @@ class WriteAccountImportItemTest extends TestCase
     #[Test]
     public function it_keeps_when_a_contact_was_created_in_a_monica_4_file(): void
     {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 12:00:00', 'UTC'));
+
         $import = $this->started();
         $item = $this->itemOfDwight($import);
         $payload = $item->payload;
@@ -707,18 +709,44 @@ class WriteAccountImportItemTest extends TestCase
         $payload['contact_fields'][0]['updated_at'] = '2013-08-09T09:00:00Z';
         $payload['contact_fields'][1]['created_at'] = '2014-10-11T09:00:00Z';
         $payload['contact_fields'][1]['updated_at'] = null;
+        $payload['contact_fields'][] = [
+            'type' => '70000000-0000-4000-8000-000000000002',
+            'data' => 'tel:+1 570 555 0100',
+            'created_at' => '2015-01-02T09:00:00Z',
+            'updated_at' => '2015-03-04T09:00:00Z',
+        ];
+        $payload['addresses'] = [
+            [
+                'name' => 'Farm',
+                'street' => '1725 Slough Avenue',
+                'city' => 'Scranton',
+                'province' => 'PA',
+                'postal_code' => '18505',
+                'country' => 'US',
+                'created_at' => '2016-05-06T09:00:00Z',
+                'updated_at' => '2016-07-08T09:00:00Z',
+            ],
+        ];
         $item->update(['payload' => $payload]);
 
         $this->writeEveryItem($import);
 
         $dwight = $this->contactCalled($import, 'Dwight');
         $this->assertSame('2010-02-03', $dwight->created_at->format('Y-m-d'));
-        $this->assertTrue($dwight->updated_at->isToday());
+        $this->assertSame('2026-12-21', $dwight->updated_at->format('Y-m-d'));
 
         $email = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'email')->sole();
         $this->assertSame('2012-06-07', $email->created_at->format('Y-m-d'));
         $this->assertSame('2013-08-09', $email->updated_at->format('Y-m-d'));
         $this->assertSame('2013-08-09', FieldValueRow::query()->findOrFail($email->field_value_row_id)->updated_at->format('Y-m-d'));
+
+        $phone = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'phone')->sole();
+        $this->assertSame('2015-01-02', $phone->created_at->format('Y-m-d'));
+        $this->assertSame('2015-03-04', $phone->updated_at->format('Y-m-d'));
+
+        $address = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'address')->sole();
+        $this->assertSame('2016-05-06', $address->created_at->format('Y-m-d'));
+        $this->assertSame('2016-07-08', $address->updated_at->format('Y-m-d'));
 
         $website = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'website')->sole();
         $this->assertSame('2014-10-11', $website->created_at->format('Y-m-d'));
@@ -730,13 +758,82 @@ class WriteAccountImportItemTest extends TestCase
 
         $gender = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'gender')->sole();
         $this->assertSame('2010-02-03', $gender->created_at->format('Y-m-d'));
+        $this->assertSame('2011-04-05', $gender->updated_at->format('Y-m-d'));
 
         $description = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'note')->where('value_text', 'like', '%Beet farmer.%')->sole();
         $this->assertSame('2010-02-03', $description->created_at->format('Y-m-d'));
+        $this->assertSame('2011-04-05', $description->updated_at->format('Y-m-d'));
     }
 
     #[Test]
-    public function a_device_that_already_synced_the_vault_sees_imported_contacts(): void
+    public function it_dates_a_real_description_field_from_the_contact_timestamps(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 12:00:00', 'UTC'));
+
+        $import = $this->started();
+        $birthdayField = Field::query()
+            ->where('account_id', $this->michael->account_id)
+            ->where('key', 'birthday')
+            ->firstOrFail();
+        $birthdayField->sectionVersion->update(['status' => VersionStatusEnum::Draft]);
+        Field::factory()->create([
+            'account_id' => $this->michael->account_id,
+            'section_version_id' => $birthdayField->section_version_id,
+            'key' => 'description',
+            'label' => 'Description',
+            'type' => FieldTypeEnum::Textarea,
+        ]);
+        $birthdayField->sectionVersion->update(['status' => VersionStatusEnum::Published]);
+
+        $item = $this->itemOfDwight($import);
+        $payload = $item->payload;
+        $payload['created_at'] = '2010-02-03T09:00:00Z';
+        $payload['updated_at'] = '2011-04-05T09:00:00Z';
+        $payload['properties']['description'] = 'Beet farmer.';
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $dwight = $this->contactCalled($import, 'Dwight');
+        $description = FieldValue::query()
+            ->where('valuable_type', $dwight->getMorphClass())
+            ->where('valuable_id', $dwight->id)
+            ->where('field_key', 'description')
+            ->sole();
+        $this->assertSame('2010-02-03', $description->created_at->format('Y-m-d'));
+        $this->assertSame('2011-04-05', $description->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_applies_updated_at_even_when_created_at_is_missing(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 12:00:00', 'UTC'));
+
+        $import = $this->started();
+        $item = $this->itemOfDwight($import);
+        $payload = $item->payload;
+        $payload['created_at'] = null;
+        $payload['updated_at'] = '2018-09-10T09:00:00Z';
+        $payload['properties']['description'] = 'Beet farmer.';
+        $payload['contact_fields'][0]['created_at'] = null;
+        $payload['contact_fields'][0]['updated_at'] = '2019-10-11T09:00:00Z';
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $dwight = $this->contactCalled($import, 'Dwight');
+        $email = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'email')->sole();
+        $this->assertSame('2026-12-21', $email->created_at->format('Y-m-d'));
+        $this->assertSame('2019-10-11', $email->updated_at->format('Y-m-d'));
+        $this->assertSame('2019-10-11', FieldValueRow::query()->findOrFail($email->field_value_row_id)->updated_at->format('Y-m-d'));
+
+        $description = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'note')->where('value_text', 'like', '%Beet farmer.%')->sole();
+        $this->assertSame('2026-12-21', $description->created_at->format('Y-m-d'));
+        $this->assertSame('2018-09-10', $description->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_shows_imported_contacts_to_a_device_that_already_synced_the_vault(): void
     {
         $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
         $changes = new CollectionChanges($scranton, fn (Contact $contact): array => [$contact->first_name]);
@@ -752,6 +849,8 @@ class WriteAccountImportItemTest extends TestCase
     #[Test]
     public function it_dates_a_contact_with_no_date_in_the_file_at_the_import(): void
     {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 12:00:00', 'UTC'));
+
         $import = $this->started();
         $item = $this->itemOfDwight($import);
         $payload = $item->payload;
@@ -765,20 +864,22 @@ class WriteAccountImportItemTest extends TestCase
         $this->writeEveryItem($import);
 
         $dwight = $this->contactCalled($import, 'Dwight');
-        $this->assertTrue($dwight->created_at->isToday());
-        $this->assertTrue($dwight->updated_at->isToday());
+        $this->assertSame('2026-12-21', $dwight->created_at->format('Y-m-d'));
+        $this->assertSame('2026-12-21', $dwight->updated_at->format('Y-m-d'));
 
         $email = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'email')->sole();
-        $this->assertTrue($email->created_at->isToday());
-        $this->assertTrue($email->updated_at->isToday());
+        $this->assertSame('2026-12-21', $email->created_at->format('Y-m-d'));
+        $this->assertSame('2026-12-21', $email->updated_at->format('Y-m-d'));
 
         $description = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'note')->where('value_text', 'like', '%Beet farmer.%')->sole();
-        $this->assertTrue($description->created_at->isToday());
+        $this->assertSame('2026-12-21', $description->created_at->format('Y-m-d'));
     }
 
     #[Test]
     public function it_dates_what_it_writes_onto_me_from_the_file_without_backdating_me(): void
     {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 12:00:00', 'UTC'));
+
         $import = $this->started();
         $me = $this->me($import);
         $createdAt = $me->created_at;
@@ -797,7 +898,7 @@ class WriteAccountImportItemTest extends TestCase
 
         $me->refresh();
         $this->assertTrue($createdAt->equalTo($me->created_at));
-        $this->assertTrue($me->created_at->isToday());
+        $this->assertSame('2026-12-21', $me->created_at->format('Y-m-d'));
 
         $email = FieldValue::query()->where('valuable_type', $me->getMorphClass())->where('valuable_id', $me->id)->where('field_key', 'email')->sole();
         $this->assertSame('2012-06-07', $email->created_at->format('Y-m-d'));

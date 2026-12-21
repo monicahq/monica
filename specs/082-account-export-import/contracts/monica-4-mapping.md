@@ -1,6 +1,6 @@
 # Contract: reading a Monica 4 file
 
-Accepted when `version` is `1.0-preview.1`. Each row says where a value lands; anything not listed is counted in the report as not imported. Notes are written in the importer's locale.
+Accepted when `version` is `1.0-preview.1`. Each row says where a value lands; anything not listed is counted in the report as not imported. Notes are written in the importer's locale. Imported contact field values and their rows keep the `created_at` and `updated_at` timestamps from their source record (`updated_at` is applied independently when `created_at` is missing, and falls back to `created_at` when missing). Birthday, gender, and description use the contact's timestamps, while the contact's own `updated_at` stays at import time so CardDAV sync sees the new contact.
 
 ## A contact
 
