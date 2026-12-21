@@ -248,7 +248,7 @@ return [
                     'description' => 'The published version of one of your active contact templates. Every new contact in this vault starts from it, beginning with the contact standing for you, which is created with the vault. Left out, the vault starts from Basic contact, or from the next template Monica supplied when Basic contact is gone. A draft, a version belonging to somebody else, and a version describing something other than a contact are each refused.',
                 ],
             ],
-            'returns' => 'The new vault object. Keep its id: every other call here names the vault by it.',
+            'returns' => 'The new vault object. Keep its id: every other call here names the vault by it. An account on the free plan that already holds as many vaults as the plan allows answers 422 on name, with a message such as: The free plan holds 1 vault, and this account already has it. Full access lifts the ceiling. An account with no template for contacts to start from answers 422 on name with: This account has no template for contacts to start from, so the vault cannot be created.',
             'responseStatus' => 201,
             'response' => ['data' => $vault],
         ],

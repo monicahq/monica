@@ -109,7 +109,7 @@ return [
                 'The file is prepared in the background. Ask for the export until its status is ready, then download it with GET /exports/{accountExport}/download.',
                 'An account prepares one export at a time. Asking for another while one is being prepared answers 422.',
             ],
-            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'rateLimit' => 'Twenty requests per minute, per user, shared by every key and device.',
             'bodyParams' => [
                 ['name' => 'vaults', 'type' => 'array', 'required' => false, 'description' => 'The vaults to put in the file, each named by its slug or its id. Leave it out to export every vault of the account. An empty list answers 422, and a vault of another account answers 404.', 'example' => [$scrantonId]],
             ],

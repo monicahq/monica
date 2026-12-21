@@ -173,7 +173,7 @@ return [
             'path' => '/vaults/{vault}/possessions/{possession}/provenance/{event}',
             'examplePath' => "/vaults/{$vaultSlug}/possessions/{$pressId}/provenance/{$giftId}",
             'description' => 'Change a provenance event of a possession.',
-            'body' => ['What you leave out keeps its value, and what you send as null is cleared. When the precision changes and no date is sent, the date is kept in the shape of the new precision. The change is written to the account log.'],
+            'body' => ['What you leave out keeps its value, and what you send as null is cleared, except the type, the date precision and is_verified, which cannot be null. When the precision changes and no date is sent, the date is kept in the shape of the new precision. The change is written to the account log.'],
             'rateLimit' => $rateLimit,
             'pathParams' => [$vaultParam, $possessionParam, $eventParam],
             'bodyParams' => $withoutNullDefaults($bodyParams(false)),

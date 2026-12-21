@@ -4,7 +4,7 @@ title: Import a vCard file
 description: Bring the contacts of a .vcf file into a vault, see what the file holds first, and choose what happens to people the vault already has.
 slug: import-a-vcard-file
 section: sharing-export-and-sync
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Import a vCard file
@@ -18,7 +18,7 @@ You can start the import in two places:
 
 ## Before you start
 
-- **A way to confirm it is you.** The import screens ask for your password, or a link sent to your email address, before they open.
+- **A way to confirm it is you.** When you choose **Read this file**, Monica asks you to confirm it is you, with your password, a passkey or a link sent to your email address.
 - **A vault for the contacts, or room for a new one.** The free plan limits how many contacts and vaults an account holds, as @doc(reference.limits) lists. If the file would cross a limit, Monica refuses to start and says which one.
 
 ## Import the file into a vault
@@ -82,7 +82,7 @@ Every card of the file is either imported or listed, so none disappears silently
 
 ## Undo an import
 
-While the import is writing, select **Stop the import** to remove everything it wrote. Your account is left as it was before it started.
+While the import is writing, select **Stop the import**, then **Stop and undo it**, to remove everything it wrote. Your account is left as it was before it started.
 
 ## Next steps
 

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Mcp\Tools;
 
+use App\Enums\ContactSortEnum;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
 use Laravel\Mcp\Request;
@@ -21,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Description('Set the order, direction and hidden columns of a smart list.')]
 #[IsReadOnly(false)]
-#[IsDestructive(false)]
+#[IsDestructive]
 #[IsOpenWorld(false)]
 class SetSmartListView extends Tool
 {
@@ -48,7 +49,7 @@ class SetSmartListView extends Tool
         return [
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
-            'sort' => $schema->string()->nullable()->description('name, added, updated or another people list order.'),
+            'sort' => $schema->string()->nullable()->enum(ContactSortEnum::values())->description('People list order.'),
             'direction' => $schema->string()->nullable()->enum(['asc', 'desc'])->description('Sort direction.'),
             'hidden_column_ids' => $schema->array()->items($schema->integer())->description('The ids from get-contact-list-columns to hide.'),
         ];

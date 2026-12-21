@@ -4,7 +4,7 @@ title: What the admin space is for
 description: Understand what an administrator can do in the admin space, what each area holds, what stays out of reach, and how every action is recorded.
 slug: admin-space
 section: run-your-own-instance
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # What the admin space is for
@@ -31,6 +31,7 @@ The other areas are grouped by what you do there.
 
 - **Marketplace review**: the templates people submitted to the @doc(marketplace.overview, "marketplace"), which you approve or reject. See @doc(admin.moderation).
 - **Agent reports**: problems AI agents met while working in somebody’s account, each with what was asked and the fix the agent suggests.
+- **Waiting list**: the addresses visitors left to wait for an account while registration is closed. Admitting one emails that person a link to create their account.
 
 **People** holds who is on the instance:
 

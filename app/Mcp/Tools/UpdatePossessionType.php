@@ -49,7 +49,7 @@ class UpdatePossessionType extends Tool
             'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
             'name' => $schema->string()->description('New name.'),
             'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour, hex.'),
-            'icon' => $schema->string()->enum(Section::ICONS)->nullable()->description('Icon.'),
+            'icon' => $schema->string()->enum(Section::ICONS)->nullable(),
         ];
     }
 }

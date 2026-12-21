@@ -14,6 +14,7 @@ $base = ApiDocsViewModel::baseUrl();
 $rateLimit = 'Sixty requests per minute, per user, shared by every key and device.';
 
 $vaultSlug = 'dunder-mifflin';
+$vaultId = '1f4e8b27-6c93-4d05-a8e2-3b7c9d1f5a64';
 $costumeId = '5e2c8a14-7d39-4b61-a0f3-c9e18b2d4f70';
 $loanId = '8a3f1c60-2b47-4e9d-b1a5-7c0e9d3f2b48';
 $maintenanceId = '2c9d4e71-6a15-4f38-9b02-e7f1a3c5d846';
@@ -29,7 +30,7 @@ $returned = [
         'is_acquisition' => false,
         'record_id' => $loanId,
     ],
-    'links' => ['record' => "{$base}/vaults/{$vaultSlug}/possessions/{$costumeId}/loans/{$loanId}"],
+    'links' => ['record' => "{$base}/vaults/{$vaultId}/possessions/{$costumeId}/loans/{$loanId}"],
 ];
 
 $cleaning = [
@@ -43,7 +44,7 @@ $cleaning = [
         'is_acquisition' => false,
         'record_id' => $maintenanceId,
     ],
-    'links' => ['record' => "{$base}/vaults/{$vaultSlug}/possessions/{$costumeId}/maintenance-records/{$maintenanceId}"],
+    'links' => ['record' => "{$base}/vaults/{$vaultId}/possessions/{$costumeId}/maintenance-records/{$maintenanceId}"],
 ];
 
 return [

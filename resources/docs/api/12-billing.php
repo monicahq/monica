@@ -201,10 +201,17 @@ return [
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'queryParams' => [
                 [
+                    'name' => 'page',
+                    'type' => 'integer',
+                    'required' => false,
+                    'description' => 'Which page to answer with.',
+                    'default' => '1',
+                ],
+                [
                     'name' => 'per_page',
                     'type' => 'integer',
                     'required' => false,
-                    'description' => 'How many payments one page holds. Brought into the allowed range rather than refused.',
+                    'description' => 'How many payments one page holds, between 1 and 100. Brought into the allowed range rather than refused.',
                     'default' => '25',
                     'example' => '50',
                 ],
@@ -270,7 +277,7 @@ return [
                     'example' => 'eur',
                 ],
             ],
-            'returns' => 'A checkout_session object carrying the URL. 422 when the price is not a plan this account may take up, and 503 when Stripe did not answer, in which case nothing was charged and nothing changed.',
+            'returns' => 'A checkout_session object carrying the URL. 422 on price_id when the price is not a plan this account may take up (This account cannot take up that plan.), and 503 when Stripe did not answer, in which case nothing was charged and nothing changed.',
             'responseStatus' => 201,
             'response' => [
                 'data' => [
@@ -304,7 +311,7 @@ return [
                     'example' => 'price_1QdundieYearly',
                 ],
             ],
-            'returns' => 'The billing object as it now stands, with scheduled_offer set. 422 when there is no subscription, when it is already ending, when a move is already waiting, or when the price is not a longer subscription.',
+            'returns' => 'The billing object as it now stands, with scheduled_offer set. 422 on price_id when there is no subscription (There is no subscription on this account.), when it is already ending (The subscription is already ending.), when a move is already waiting (The subscription already moves up at its next renewal.), when the price is not a subscription this account can move to (This plan is not a subscription this account can move to.), when it is not a longer subscription (The subscription can only move up to a longer one.), or when Stripe refused the change (Stripe refused the change, so nothing was changed.).',
             'response' => ['data' => $billing],
         ],
         [
@@ -320,7 +327,7 @@ return [
                 'Until that day the cancellation can be taken back, at no charge, with the endpoint below.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
-            'returns' => 'Nothing. 422 when there is no subscription to cancel, or when it is already ending.',
+            'returns' => 'Nothing. 422 on subscription when there is no subscription to cancel (There is no subscription on this account.), or when it is already ending (The subscription is already ending.).',
             'responseStatus' => 204,
         ],
         [
@@ -335,7 +342,7 @@ return [
                 'The renewal date does not move and nothing is charged for changing your mind. It works only while the paid period is still running, which is exactly while the billing object carries ends_at.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
-            'returns' => 'The billing object, with ends_at back to null. 422 when there is no subscription, or when it is not ending.',
+            'returns' => 'The billing object, with ends_at back to null. 422 on subscription when there is no subscription (There is no subscription on this account.), when it is not ending (The subscription is not ending, so there is nothing to keep.), or when Stripe refused the change (Stripe refused the change, so nothing was changed.).',
             'response' => ['data' => $billing],
         ],
         [
@@ -350,7 +357,7 @@ return [
                 'The portal is where invoices are read and the card on file is changed. Cancelling, resuming and moving up are turned off there on purpose, so that those decisions are made in one place, through this API or the product.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
-            'returns' => 'A portal_session object carrying the URL. 422 when Stripe does not know the account yet, which is the case until something has been paid, and 503 when Stripe did not answer.',
+            'returns' => 'A portal_session object carrying the URL. 422 on account when Stripe does not know the account yet, which is the case until something has been paid (Stripe does not know this account yet, because nothing has been paid from it.), and 503 when Stripe did not answer.',
             'responseStatus' => 201,
             'response' => [
                 'data' => [

@@ -4,7 +4,7 @@ title: Keep a record of a pet or anything else
 description: Record a pet or anything else that is not a person as a profile, and see how it differs from a contact.
 slug: keep-a-record-of-a-pet
 section: people
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Keep a record of a pet or anything else
@@ -13,7 +13,7 @@ Not everything you want to remember is a person. Ross had a monkey called Marcel
 
 ## Profiles and contacts
 
-A profile is a record of something that is not a person. Each profile belongs to a kind of profile, and Monica prepares one kind for you: **Animals**. You can create other kinds in your account settings, under **Kinds of profile**.
+A profile is a record of something that is not a person. Each profile belongs to a kind of profile, and Monica prepares one kind for you: **Animals**. You can create other kinds in your account settings, under **Contacts and more**.
 
 A profile differs from a contact in two ways:
 
@@ -24,7 +24,7 @@ A profile differs from a contact in two ways:
 
 ## Add a pet
 
-Each kind of profile has its own entry in the vault’s sidebar, under **Your relationships**, after **People**. A kind appears in every vault once it is turned on and one of its templates is published.
+Each kind of profile has its own entry in the **People** group of the vault’s sidebar, after **People**. A kind appears in every vault once it is turned on and one of its templates is published.
 
 ::::steps
 :::step title="Open the list of animals"
@@ -85,18 +85,18 @@ Choose **Save**. Monica says **Marcel is saved** and shows his page again.
 
 Correcting a profile never moves it to a newer version of its template. If the **Basic animal** template gained a field since Marcel was written down, his form still asks what his own version asks.
 
-You cannot delete a profile from the web yet.
+To delete a profile, open its **Edit** form and choose **Delete Marcel** at the bottom, then confirm. It goes to the trash of the vault, where you can restore it from the vault settings for 30 days.
 
 ## When a kind of profile is missing from the sidebar
 
-The kind is turned off in your account settings, or none of its templates is published. Turn it on again under **Kinds of profile**, and check that its template, **Basic animal** for animals, is published and turned on. Profiles already written down are kept either way, and search still finds them.
+The kind is turned off in your account settings, or none of its templates is published. Turn it on again under **Contacts and more**, and check that its template, **Basic animal** for animals, is published and turned on. Profiles already written down are kept either way, and search still finds them.
 
 ## When Add is unavailable
 
 The list of a kind of profile says why when you cannot add to it:
 
-- **This type is turned off.** The kind of profile is switched off in your account settings. Turn it on again under **Kinds of profile**.
-- **Nothing can be added until a template is published.** No template of this kind of profile is published and turned on. In your account settings, check that the template, **Basic animal** for animals, is published and turned on.
+- **This type is turned off.** The kind of profile is switched off in your account settings. Turn it on again under **Contacts and more**.
+- **Nothing can be added until a template for Animals is published.** No template of this kind of profile is published and turned on. In your account settings, check that the template, **Basic animal** for animals, is published and turned on.
 
 ## Next steps
 

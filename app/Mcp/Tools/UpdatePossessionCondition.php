@@ -49,7 +49,7 @@ class UpdatePossessionCondition extends Tool
             'possession_condition' => $schema->string()->description('The id from list-possession-conditions.')->required(),
             'name' => $schema->string()->description('New name, up to 50 characters.'),
             'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour, hex.'),
-            'icon' => $schema->string()->enum(Section::ICONS)->nullable()->description('Icon.'),
+            'icon' => $schema->string()->enum(Section::ICONS)->nullable(),
         ];
     }
 }

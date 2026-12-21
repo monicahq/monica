@@ -4,7 +4,7 @@ title: Keep lists
 description: Keep a table whose columns you choose, for things you add to and compare at a glance.
 slug: lists
 section: knowledge
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Keep lists
@@ -35,7 +35,7 @@ Click **Edit columns** to change the shape of the list:
 - Choose **Remove** in a column's menu to remove it.
 
 :::warning
-Removing a column deletes what every item holds in that column, for good.
+Removing a column deletes what every item holds in that column, for good. An item that holds nothing in any other column is deleted with it.
 :::
 
 A list always keeps at least one column, so the last one cannot be removed.

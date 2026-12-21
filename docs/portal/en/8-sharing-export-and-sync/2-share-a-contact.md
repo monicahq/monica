@@ -4,7 +4,7 @@ title: Share a contact with a link
 description: Make a private read only link to one contact that shows only what you choose, can expire and can be stopped at any time.
 slug: share-a-contact
 section: sharing-export-and-sync
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Share a contact with a link
@@ -19,11 +19,11 @@ Only contacts can be shared this way. There is no link to a whole vault.
 
 ::::steps
 :::step title="Open the sharing links"
-On Joey’s page, open the menu next to **Edit contact** and choose **Share**. The screen lists the links you already made for him.
+On Joey’s page, open the menu next to **Edit contact** and choose **Share**. While a link to him is live, the item says how many instead, such as **Shared by one link**. The screen lists the links you already made for him.
 :::
 
 :::step title="Start a new link"
-Choose **Create sharing link**, or **Create your first sharing link** when there is none yet.
+Choose **Create sharing link**. When there is none yet, the screen says **Create your first sharing link** above the same button.
 
 ::screenshot{label="The Share Joey Tribbiani form, with Name this link, Who it is for, Stops working, Password and the choices of what the recipient sees" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica keeps every visit. Whoever runs your Monica can choose to remove the visi
 
 ## Change what a link shows
 
-On the link, choose **Change** or **Change what For Rachel, the birthday party shows**, adjust the sections, the expiry or the password, then choose **Save what it shows**. Monica says **The link is changed**. The address stays the same, and Rachel sees the change the next time she opens a page.
+On the link, choose **Change**. In **Change what For Rachel, the birthday party shows**, adjust the sections, the expiry or the password, then choose **Save what it shows**. Monica says **The link is changed**. The address stays the same, and Rachel sees the change the next time she opens a page.
 
 To remove the password, tick **Stop asking for a password**. To keep the current one, leave **Password** empty.
 

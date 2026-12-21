@@ -4,7 +4,7 @@ title: Set a reminder
 description: Ask Monica to tell you about a person on a day and time you choose, once or on a repeating schedule.
 slug: set-a-reminder
 section: reminders-and-notifications
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Set a reminder
@@ -31,7 +31,7 @@ For the full form, choose **All of Joey’s reminders** at the bottom of the pan
 :::
 
 :::step title="Say what it is about"
-In **What it should say**, type `Ask Joey how the audition went`. This is the text of the notification you receive.
+In **What it should say** (**What should we remind you about?** in the short form), type `Ask Joey how the audition went`. This is the text of the notification you receive.
 
 ::screenshot{label="The Add a reminder form, with What it should say, Date, Local time, How often and Time zone" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ In **Date**, choose the first day you want to be told. It cannot be in the past,
 :::
 
 :::step title="Choose how often"
-In **How often**, choose **Once and no more**, **Every week**, **Every month** or **Every year**. For a repeating reminder, **Every so many** sets the gap: **Every month** with `3` tells you every three months.
+In **How often** (**Repeat** in the short form), choose **Once and no more**, **Every week**, **Every month** or **Every year**. For a repeating reminder, **Every so many** sets the gap: **Every month** with `3` tells you every three months.
 :::
 
 :::step title="Choose the time"
-In **Local time**, choose the hour you want to hear about it. The default is 9:00. In the short form, choose **Change** next to **Notification time** to see the time and the time zone.
+In **Local time**, choose the hour you want to hear about it. The default is 9:00. In the short form, choose **Change** next to **Notification time** to see the **Time** and the time zone.
 :::
 
 :::step title="Add it"
@@ -68,7 +68,7 @@ On the contact’s reminders page, open the menu of the reminder and choose **Ed
 A reminder built from a date field has no date of its own to edit. Change the date in the contact’s section instead, or untick **Remind me about this date** to stop it.
 
 :::warning
-Deleting a reminder cannot be undone. Nothing further is sent, and dates still waiting for an answer are dropped. The answers you already gave are kept.
+Deleting a reminder stops it. Nothing further is sent, and dates still waiting for an answer are dropped. The answers you already gave are kept. The reminder waits 30 days in the trash of the vault, where it can be restored.
 :::
 
 To delete it, open the menu of the reminder and choose **Delete**, then **Delete the reminder**.

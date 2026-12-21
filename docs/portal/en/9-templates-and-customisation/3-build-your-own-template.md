@@ -4,7 +4,7 @@ title: Build your own contact template
 description: Copy Basic contact, add a How we met section, publish your template and add a friend with it, step by step.
 slug: build-your-own-template
 section: templates-and-customisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Build your own contact template
@@ -91,7 +91,7 @@ In your **Personal** vault, choose **People**, then **Add somebody**.
 :::
 
 :::step title="Choose the template"
-Under **What this contact starts from**, choose **Friends** in **Template**. The list appears because your account now has more than one contact template.
+Under **What this contact starts from**, choose **Friends** in **Template**. The list holds every published contact template your account offers.
 :::
 
 :::step title="Enter the name"
@@ -109,8 +109,8 @@ You copied a template, changed it as a draft, published it, and gave a new conta
 
 If a step did not match what you see:
 
-- **No Template list on the new contact form.** It appears only when you have more than one published contact template. Check that you published **Friends** in Step 3.
-- **Add a field is refused.** The builder is showing a published version. Choose **Create a new version** to start a draft first.
+- **Friends is not in the Template list.** The list holds only published templates. Check that you published **Friends** in Step 3.
+- **There is no Add a field.** The builder is showing a published version. Choose **Create a new version** to start a draft first.
 
 ## Next steps
 

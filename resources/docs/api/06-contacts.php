@@ -240,7 +240,7 @@ $listParams = [
         'name' => 'groups[]',
         'type' => 'uuid',
         'required' => false,
-        'description' => 'Narrow the list to the people who are current members of any of these groups of the vault, by the ids the list of groups gives. Somebody who left a group is not one of its members. It narrows together with every other filter. An id that is not a group of this vault answers 422.',
+        'description' => 'Narrow the list to the people who are current members of any of these groups of the vault, by the ids the list of groups gives. Somebody who left a group is not one of its members. It narrows together with every other filter. An id that is not a group of this vault answers 422. Ignored while groups are not available to your account.',
     ],
 ];
 
@@ -694,8 +694,8 @@ return [
             'pathParams' => [$vaultParam],
             'bodyParams' => [
                 ['name' => 'type', 'type' => 'string', 'required' => true, 'description' => 'email or phone.', 'example' => 'email'],
-                ['name' => 'value', 'type' => 'string', 'required' => true, 'description' => 'The identifier to resolve.', 'example' => 'thomas@example.com'],
-                ['name' => 'country', 'type' => 'string', 'required' => false, 'description' => 'Two-letter ISO country code for a national phone number.'],
+                ['name' => 'value', 'type' => 'string', 'required' => true, 'description' => 'The identifier to resolve, up to 1024 characters.', 'example' => 'thomas@example.com'],
+                ['name' => 'country', 'type' => 'string', 'required' => false, 'description' => 'Two-letter ISO country code for a national phone number. Refused when type is email.'],
             ],
             'returnFields' => [
                 ['name' => 'status', 'type' => 'string', 'description' => 'matched, ambiguous, or not_found.'],
@@ -805,8 +805,8 @@ return [
             'examplePath' => '/vaults/'.$vaultId.'/contacts/'.$contactId,
             'description' => 'Retrieve one contact: their name, how they are drawn, and which structure their page renders from.',
             'body' => [
-                'What is actually written on the contact, the dates, the addresses and the notes their template asks for, is not in here. That comes from the template version named below and is a surface of its own, still to be built. This endpoint answers with the part of a contact the product imposes rather than the part you designed.',
-                'Reading a contact is not written to your account log, and it does not count as somebody having consulted the record.',
+                'What is actually written on the contact, the dates, the addresses and the notes their template asks for, is not in here. That comes from the template version named below, and Get the pages of a contact answers it. This endpoint answers with the part of a contact the product imposes rather than the part you designed.',
+                'Reading a contact is not written to your account log, but it counts as somebody having consulted the record: last_consulted_at moves to the moment of the read.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $identifier,
@@ -909,7 +909,7 @@ return [
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => [$vaultParam],
             'bodyParams' => $writeParams,
-            'returns' => 'The contact object as it now reads, including the name assembled from the parts you sent. A vault belonging to somebody else answers 404 and nobody is written down.',
+            'returns' => 'The contact object as it now reads, including the name assembled from the parts you sent. A vault belonging to somebody else answers 404 and nobody is written down. An account on the free plan already holding every contact the plan allows answers 422 on first_name, with a message such as: The free plan holds 30 contacts across every vault, and this account already has them. Full access lifts the ceiling. A vault with no template for new contacts answers 422 on structure_version_id with: This vault has no template for new contacts to start from. Choose one in the vault settings.',
             'responseStatus' => 201,
             'response' => ['data' => $newContact],
         ],
@@ -990,7 +990,7 @@ return [
             'body' => [
                 'Nothing the contact was part of is destroyed. Relationships, life events and files outlive them, because those describe things that happened rather than the row itself.',
                 'The reminders about this person go quiet and say why, rather than disappearing. Private links onto their page stop opening.',
-                'The contact representing you cannot be deleted, and asking answers 422. Relationships and life events are written from that contact\'s point of view, so a vault that lost it would be talking about nobody.',
+                'The contact representing you cannot be deleted. Asking answers 422 on contact with: This is the contact that represents you, and it stays. Everything on the record is written from its point of view. Relationships and life events are written from that contact\'s point of view, so a vault that lost it would be talking about nobody.',
                 'The deletion is soft, so nothing is destroyed, but no endpoint here brings a contact back today. Treat it as final.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
@@ -1061,7 +1061,7 @@ return [
                 ['name' => 'life_event', 'type' => 'object', 'required' => false, 'description' => 'Record the death as a life event: type, the id of an active life event type of your account, type_name, the name of a new type to create, or existing, the id of an existing life event involving the contact. Send one choice.'],
                 ['name' => 'remembrance', 'type' => 'boolean', 'required' => false, 'description' => 'True to add a reminder every year on the anniversary of the death.', 'example' => true],
             ],
-            'returns' => 'The contact object as it now reads. A contact belonging to somebody else, or reached through the wrong vault, answers 404. Each of these answers 422 and changes nothing: the contact representing you, under deceased; a contact already marked as deceased, under deceased; a date in the future, before the birthday, or a day or a month without what it needs, under date; a life event or a remembrance reminder asked for without the parts of the date it needs. A reminder or a life event that does not belong to the contact, or a life event type outside the account, answers 404.',
+            'returns' => 'The contact object as it now reads. A contact belonging to somebody else, or reached through the wrong vault, answers 404. Each of these answers 422 and changes nothing: the contact representing you, under deceased; a contact already marked as deceased, under deceased; a date in the future, before the birthday, or a day or a month without what it needs, under date; a life event or a remembrance reminder asked for without the parts of the date it needs. A reminder or a life event that does not belong to the contact, or a life event type outside the account, answers 404. So does a year sent for a contact whose birthday sits in a field marked sensitive, when the key lacks the sensitive fields scope.',
             'response' => ['data' => $deceasedContact],
         ],
         [
@@ -1079,7 +1079,7 @@ return [
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $identifier,
             'bodyParams' => $deathParams,
-            'returns' => 'The contact object as it now reads. A contact belonging to somebody else, or reached through the wrong vault, answers 404. A contact not marked as deceased answers 422 under deceased, and a date in the future, before the birthday, or a day or a month without what it needs answers 422 under date.',
+            'returns' => 'The contact object as it now reads. A contact belonging to somebody else, or reached through the wrong vault, answers 404. A contact not marked as deceased answers 422 under deceased, and a date in the future, before the birthday, or a day or a month without what it needs answers 422 under date. A date sent for a contact whose birthday sits in a field marked sensitive answers 404 when the key lacks the sensitive fields scope.',
             'response' => ['data' => $deceasedContact],
         ],
         [
@@ -1149,6 +1149,7 @@ return [
         ],
         [
             'id' => 'contacts-avatar-update',
+            'flag' => ['file-upload'],
             'returnFields' => ApiDocsFields::one('contact', 'contact', $contactAttributes, webLink: $webLink),
             'title' => 'Put a picture on a contact',
             'label' => 'Put a picture on a contact',
@@ -1157,6 +1158,7 @@ return [
             'examplePath' => '/vaults/'.$vaultId.'/contacts/'.$contactId.'/avatar',
             'description' => 'Upload the picture a contact is drawn as, in place of their initials.',
             'body' => [
+                'Files need file upload to be available to your account. Until it is, this endpoint answers 404.',
                 'Send the file as multipart form data, in a field called avatar. This is a POST rather than a PUT because PHP reads an uploaded file on a POST and on nothing else.',
                 'The picture is cropped square and becomes a file of the vault like any other, which is what makes your storage quota apply to it. An upload that would take the account past what it has left answers 422 and the contact keeps whatever picture it had.',
                 'A contact has one picture. Replacing it lets the previous file go rather than deleting it outright, because a vault\'s files outlive what pointed at them.',
@@ -1165,7 +1167,7 @@ return [
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $identifier,
             'bodyParams' => [
-                ['name' => 'avatar', 'type' => 'file', 'required' => true, 'description' => 'A jpeg, png or webp image, at most 5 MB. The type is checked on what the file actually is rather than on what its name claims.'],
+                ['name' => 'avatar', 'type' => 'file', 'required' => true, 'description' => 'A jpeg, png or webp image, at most 5 MB and 8192 pixels on each side. The type is checked on what the file actually is rather than on what its name claims.'],
             ],
             'returns' => 'The contact object as it now reads, with avatar filled in. A contact belonging to somebody else, or reached through the wrong vault, answers 404 and nothing is uploaded.',
             'response' => ['data' => $contact],

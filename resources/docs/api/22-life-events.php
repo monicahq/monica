@@ -283,7 +283,7 @@ return [
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $lifeEventIdentifier,
-            'returns' => 'The life event object, restored.',
+            'returns' => 'The life event object, restored. A life event none of whose participants is left answers 422 on participants with: Nobody who took part in this life event is left, so it cannot be changed here.',
             'response' => ['data' => $lifeEvent],
         ],
         [

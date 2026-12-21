@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Mcp\Tools;
 
+use App\Enums\VaultColourEnum;
 use App\Models\SmartList;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Illuminate\JsonSchema\Types\Type;
@@ -51,8 +52,8 @@ class UpdateSmartList extends Tool
             'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
             'name' => $schema->string()->description('List name.'),
             'description' => $schema->string()->nullable()->description('Purpose.'),
-            'icon' => $schema->string()->nullable()->enum(SmartList::ICONS)->description('Icon.'),
-            'colour' => $schema->string()->description('Hex colour of a vault colour.'),
+            'icon' => $schema->string()->nullable()->enum(SmartList::ICONS),
+            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour.'),
             'template_ids' => $schema->array()->items($schema->string())->nullable()->description('The ids from list-templates to read. Null: all, future ones too.'),
             'definition' => $schema->object()->description('{match: all or any, conditions: [{criterion, operator, value, fields, parameters}]} as list-smart-list-criteria says; nests five levels deep.'),
         ];

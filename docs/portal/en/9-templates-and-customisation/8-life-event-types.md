@@ -4,7 +4,7 @@ title: Add your own life event types
 description: Add the life event types you need, such as a Thanksgiving dinner, with an icon, a colour and a category.
 slug: life-event-types
 section: templates-and-customisation
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Add your own life event types
@@ -27,7 +27,7 @@ Pick a mark, the icon and colour it shows on the timeline. In **Name**, type `Th
 :::
 
 :::step title="Add its fields"
-Under **Fields**, add what you want to be asked each time, such as `Who hosted`, with **Short text** as the **Kind of answer it takes**, or `Dish you brought`, with **Dropdown**. For a choice, add its wordings under **Choices offered**. Tick **Required** when a field must always be filled in. Group fields with **Add a group** when there are many.
+Under **Fields**, add what you want to be asked each time, such as `Who hosted`, with **Short text** as the **Kind of answer it takes**, or `Dish you brought`, with **Dropdown**. For a choice, add its wordings under **Choices offered**. Tick **Required** when a field must always be filled in. Group fields with **Add a block** when there are many.
 :::
 
 :::step title="Add it"

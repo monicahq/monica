@@ -35,6 +35,10 @@ from its name or its API route's HTTP verb.
   Saving or discarding a draft reply replaces or removes the one draft of a
   request without reaching anybody, so both are destructive, closed-world
   writes. Sending the draft is a reply, and is destructive and open-world.
+- Submitting, revising or withdrawing a testimonial notifies the
+  administrators, and approving or rejecting one emails its author, so these
+  are open-world writes. Submitting is additive; the others change its status
+  or text and are destructive.
 - A possession transaction records information. It does not execute a payment
   or contact a bank, so creation is additive and closed-world.
 

@@ -40,7 +40,7 @@ class CreatePossessionType extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'name' => $schema->string()->description('Name.')->required(),
+            'name' => $schema->string()->required(),
             'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour, hex. Blue by default.'),
             'icon' => $schema->string()->enum(Section::ICONS)->description('Icon. None by default.'),
         ];

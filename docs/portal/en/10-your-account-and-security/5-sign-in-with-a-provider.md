@@ -4,7 +4,7 @@ title: Sign in with GitHub, Google, Apple, Microsoft or Facebook
 description: Use a GitHub, Google, Apple, Microsoft or Facebook account to sign in, and connect one to an account you already have.
 slug: sign-in-with-a-provider
 section: your-account-and-security
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Sign in with GitHub, Google, Apple, Microsoft or Facebook
@@ -43,7 +43,7 @@ Sign in to the service if it asks, and allow Monica. You come back to Monica, wh
 :::
 ::::
 
-Your account can be connected to one service at a time. To switch, disconnect the current one first.
+Your account can be connected to several services, each of them once. Connecting one adds a way in and takes none away.
 
 ## Disconnect a service
 

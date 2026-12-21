@@ -55,7 +55,7 @@ return [
                     'name' => 'password',
                     'type' => 'string',
                     'required' => true,
-                    'description' => 'At least 8 characters. Only a hash of it is ever written down.',
+                    'description' => 'At least 8 characters, and at most 255. A production instance asks for at least 12, mixing upper and lower case letters, numbers and symbols, and refuses one found in a known data leak. Only a hash of it is ever written down.',
                     'example' => 'a-very-strong-password',
                 ],
                 [

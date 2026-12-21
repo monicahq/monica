@@ -19,9 +19,9 @@ $mergeId = 'e58c3a17-90d2-4b6e-8f14-7a3c05d9b2e8';
 
 $vaultParam = [
     'name' => 'vault',
-    'type' => 'uuid',
+    'type' => 'string',
     'required' => true,
-    'description' => 'The id of the vault the contacts live in. A path that is not a uuid answers 404 without a query being run.',
+    'description' => 'The vault the contacts live in, named either by the readable name it reports as slug or by its id. Both answer.',
 ];
 
 $pairParams = [
@@ -31,8 +31,8 @@ $pairParams = [
 
 $mergeParams = [
     $vaultParam,
-    ['name' => 'contact', 'type' => 'uuid', 'required' => true, 'description' => 'The contact that survives. Everything the other holds comes to it.'],
-    ['name' => 'other', 'type' => 'uuid', 'required' => true, 'description' => 'The contact that is absorbed. It is kept, soft deleted, and its address lands on the survivor.'],
+    ['name' => 'contact', 'type' => 'string', 'required' => true, 'description' => 'The contact that survives, named either by its slug or by its id. Everything the other holds comes to it.'],
+    ['name' => 'other', 'type' => 'string', 'required' => true, 'description' => 'The contact that is absorbed, named either by its slug or by its id. It is kept, soft deleted, and its address lands on the survivor.'],
 ];
 
 $candidateAttributes = [
@@ -188,6 +188,22 @@ return [
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => [$vaultParam],
+            'queryParams' => [
+                [
+                    'name' => 'page',
+                    'type' => 'integer',
+                    'required' => false,
+                    'description' => 'Which page to answer with.',
+                    'default' => '1',
+                ],
+                [
+                    'name' => 'per_page',
+                    'type' => 'integer',
+                    'required' => false,
+                    'description' => 'How many pairs one page holds, between 1 and 100. A number outside the range is brought back into it rather than refused.',
+                    'default' => '25',
+                ],
+            ],
             'returns' => 'A page of pairs, and how many there are in all. A vault belonging to somebody else answers 404.',
             'response' => [
                 'data' => [$candidate],

@@ -84,7 +84,7 @@ $identifier = [
     ],
 ];
 
-$icons = 'One of profile, logs, security, preferences, key, device, info, life event, mail, sun, moon or check.';
+$icons = 'One of profile, logs, security, preferences, key, device, info, activity, mail, sun, moon, check or pet.';
 
 $colours = 'Exactly one of #3f5fd0, #4f8a49, #9a6a24, #9a3f2b, #5d5f96 or #1d1d20, written in lower case.';
 
@@ -359,8 +359,8 @@ return [
             'examplePath' => '/entity-types/4c2b9f10-5e37-4a6d-8b91-0f7c3d2a8e64',
             'description' => 'Delete a kind of object, which is only allowed while no record of it exists.',
             'body' => [
-                'A type that still holds records refuses to go, and answers 422 saying how many it holds. Taking a hundred animals down with the word "Animal" is not something one call should be able to do. The two ways forward are to delete those records first, deliberately, or to stop the type being offered and keep everything filed under it.',
-                'The deletion is soft, so nothing is destroyed, but no endpoint here brings a type back today. The slug is not released with it either: a link that went out pointing at this type must not later land on a different one, so declaring a new type with the same slug is refused.',
+                'A type that still holds records refuses to go, and answers 422 on entityType with: The type still holds records and stays. Taking a hundred animals down with the word "Animal" is not something one call should be able to do. The two ways forward are to delete those records first, deliberately, or to stop the type being offered and keep everything filed under it.',
+                'The deletion is soft, so nothing is destroyed, but no endpoint here brings a type back today. The slug is not released with it either: a new type whose slug is made from its name passes over it, and only a new type that asks for that slug by name takes it.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $identifier,

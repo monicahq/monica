@@ -19,8 +19,8 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Description('Admin: approve a pending testimonial without publishing it. Emails the author. version must be current.')]
 #[IsReadOnly(false)]
-#[IsDestructive(false)]
-#[IsOpenWorld(false)]
+#[IsDestructive]
+#[IsOpenWorld]
 class ApproveTestimonial extends Tool
 {
     use HandlesTestimonialReview;

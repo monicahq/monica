@@ -4,26 +4,24 @@ title: Merge two contacts
 description: Merge two records of one person into one, choose what to keep where they disagree, and undo the merge if needed.
 slug: merge-two-contacts
 section: keeping-records-tidy
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Merge two contacts
 
-When one person has two records, merge them. One record stays, and the other is absorbed into it: its answers, its photo, its reminders and its sharing links come over. Nothing is thrown away, and you can undo the merge.
+When one person has two records, merge them. One record stays, and the other is absorbed into it: its answers, its photo, its reminders, its sharing links, its group memberships, its relationships and the life events it takes part in come over. Nothing is thrown away, and you can undo the merge.
 
 Say your phone synced a second Phoebe Buffay, with her work email, next to the Phoebe you wrote by hand. You keep your own record, and bring the other one into it.
 
 ## Choose which record stays
 
-The record whose page you start from is the one that stays. Its name, its address and its template are kept. So start from the better of the two, usually the one you filled in yourself.
+The record whose page you start from is the one that stays. Its address and its template are kept, and so is its name, unless you pick the other one where the two names disagree. So start from the better of the two, usually the one you filled in yourself.
 
 The contact that stands for you can stay, but it can never be absorbed into another contact.
 
-## Move relationships and life events first
+## Relationships and life events
 
-A merge brings over what is written on the other record, but not its relationships or the life events it takes part in. Those stay with the absorbed record, out of sight.
-
-Before you merge, open the **Relationships** tab of the record that goes, and add each of its relationships again on the record that stays, then remove them from the one that goes. For its life events, open each one from the record that goes, and add the person who stays under **Who was there**. @doc(relationships.edit) and @doc(life-events.record) show how.
+A merge also moves the relationships of the other record and the life events it takes part in to the record that stays. A relationship the record that stays already has, with the same person and of the same type, is kept once. A life event both records took part in lists the person once.
 
 ## Merge them
 

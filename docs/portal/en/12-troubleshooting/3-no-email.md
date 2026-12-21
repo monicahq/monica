@@ -4,7 +4,7 @@ title: I am not receiving emails
 description: Check your spam folder, your address and the Emails sent log to find out why a sign in, password or reminder email did not arrive.
 slug: no-email
 section: troubleshooting
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # I am not receiving emails
@@ -31,7 +31,7 @@ If you can sign in, open your settings, choose **Logs**, and look at **Emails se
 
 When no email goes out at all, check these, in order:
 
-1. **A queue worker is running, and serves the `high` queue.** Every email Monica sends waits on the `high` queue, except the test message of a notification channel. Without a worker processing that queue, nothing is sent.
+1. **A queue worker is running, and serves the `high` and `low` queues.** Every email Monica sends waits on the `high` queue, except the test message of a notification channel, which goes out at once, and the daily summary and the Keep in touch email, which go out from the `low` queue. Without a worker processing those queues, nothing is sent.
 2. **A mail service is configured.** Check the mail settings of the instance, in the environment or on the administrator’s configuration screen.
 3. **The mailer is not writing to the log.** With the `log` mailer, emails are written to the application log instead of being sent. That is useful on a development machine, and never what you want in use.
 

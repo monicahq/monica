@@ -4,7 +4,7 @@ title: Sign in with your password
 description: Sign in with your email address and password, choose whether to stay signed in, and understand what Monica says when it refuses.
 slug: sign-in-with-your-password
 section: your-account-and-security
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Sign in with your password
@@ -23,7 +23,7 @@ Type your **Email address** and your **Password**.
 :::
 
 :::step title="Choose whether to stay signed in"
-Tick **Remember me for 30 days** on a computer only you use. The screen shows the number of days your Monica keeps you signed in. Leave it unticked on a shared or public computer.
+**Remember me for … days** is ticked to start with. It shows the number of days your Monica keeps you signed in, 400 unless whoever runs it chose another number. Keep it ticked on a computer only you use, and untick it on a shared or public computer.
 :::
 
 :::step title="Continue"

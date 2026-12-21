@@ -102,7 +102,7 @@ $vaultParam = ['name' => 'vault', 'type' => 'string', 'required' => true, 'descr
 $possessionParam = ['name' => 'possession', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the possession. A possession of another vault or of another account answers 404.'];
 $recordParam = ['name' => 'insuranceRecord', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the insurance record. A record of another possession answers 404.'];
 
-$figure = 'Zero or more, up to 9999999999.99. A figure below zero is refused with “Write an amount of zero or more.”';
+$figure = 'Zero or more, up to 9999999999.99. A figure below zero answers 422 on that figure, and one above 9999999999.99 is refused with “Write an amount of zero or more.”';
 
 $optionalParams = [
     ['name' => 'policy_number', 'type' => 'string', 'required' => false, 'description' => 'The number of the policy, up to 255 characters.', 'example' => 'SAB-2026-0042'],
@@ -186,7 +186,7 @@ return [
             'examplePath' => "/vaults/{$vaultSlug}/possessions/{$dundieId}/insurance-records/{$sabreId}",
             'description' => 'Change what one insurance record says, under the rules that recorded it.',
             'body' => [
-                'A field left out of the request keeps its value, and a field sent as null is cleared. The other records are not touched.',
+                'A field left out of the request keeps its value, and a field sent as null is cleared, except the insurer, the status, the insured value and the currency, which cannot be null. The other records are not touched.',
                 'The change is written to the account log.',
             ],
             'rateLimit' => $rateLimit,

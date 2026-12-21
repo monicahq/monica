@@ -54,7 +54,7 @@ class UpdatePossessionProvenanceEvent extends Tool
             'possession' => $schema->string()->description('The id from list-possessions.')->required(),
             'event' => $schema->string()->description('The id from list-possession-provenance-events.')->required(),
             'type' => $schema->string()->enum(array_column(PossessionProvenanceEventTypeEnum::cases(), 'value'))->description('What happened.'),
-            'date_precision' => $schema->string()->enum(array_column(PossessionProvenanceDatePrecisionEnum::cases(), 'value'))->description('Date precision.'),
+            'date_precision' => $schema->string()->enum(array_column(PossessionProvenanceDatePrecisionEnum::cases(), 'value')),
             'occurred_on' => $schema->string()->description('YYYY-MM-DD, YYYY-MM or YYYY per date_precision.'),
             'title' => $schema->string()->description('A few words.'),
             'from' => $schema->string()->description('Who it came from.'),

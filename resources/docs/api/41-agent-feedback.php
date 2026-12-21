@@ -124,13 +124,14 @@ return [
                 ['name' => 'kind', 'type' => 'string', 'required' => false, 'description' => 'Keep only one kind: bug, missing_tool, unclear_description or improvement.', 'example' => 'bug'],
                 ['name' => 'severity', 'type' => 'string', 'required' => false, 'description' => 'Keep only one severity: blocks_task, needs_workaround or minor.', 'example' => 'minor'],
                 ['name' => 'page', 'type' => 'integer', 'required' => false, 'description' => 'Which page to answer with.', 'default' => '1', 'example' => 2],
+                ['name' => 'per_page', 'type' => 'integer', 'required' => false, 'description' => 'How many records one page holds, between 1 and 100. A number outside the range is brought back into it rather than refused.', 'default' => '25', 'example' => 10],
             ],
             'returns' => 'A page of report objects, how many there are in all, and in meta.counts how many each status holds.',
             'response' => [
                 'data' => [$report],
                 'meta' => [
                     'page' => 1,
-                    'per_page' => 10,
+                    'per_page' => 25,
                     'total' => 1,
                     'counts' => ['new' => 1, 'accepted' => 0, 'fixed' => 0, 'dismissed' => 0, 'all' => 1],
                 ],

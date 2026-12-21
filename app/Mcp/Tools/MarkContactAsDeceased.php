@@ -21,8 +21,8 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Description('Mark a contact as deceased, optionally with a life event and a yearly anniversary reminder, all at once.')]
 #[IsReadOnly(false)]
-#[IsDestructive(false)]
-#[IsOpenWorld(false)]
+#[IsDestructive]
+#[IsOpenWorld]
 class MarkContactAsDeceased extends Tool
 {
     use MirrorsAnApiCapability;

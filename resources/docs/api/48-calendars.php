@@ -110,7 +110,7 @@ return [
                 ['name' => 'month', 'type' => 'integer', 'required' => true, 'description' => 'The month, from 1 to 12.'],
                 ['name' => 'day', 'type' => 'integer', 'required' => true, 'description' => 'The day, from 1 to 31.'],
                 ['name' => 'is_leap_month', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the month is the leap month.', 'default' => 'false'],
-                ['name' => 'year', 'type' => 'integer', 'required' => false, 'description' => 'The year, in the calendar\'s own numbering, to get the Gregorian equivalent of the date itself.'],
+                ['name' => 'year', 'type' => 'integer', 'required' => false, 'description' => 'The year, in the calendar\'s own numbering, from 1 to 9999, to get the Gregorian equivalent of the date itself.'],
                 ['name' => 'from', 'type' => 'string', 'required' => false, 'description' => 'The first day to look from, as Y-m-d. Today in the user\'s time zone when left out.'],
                 ['name' => 'count', 'type' => 'integer', 'required' => false, 'description' => 'How many days to give, from 1 to 10.', 'default' => '1'],
             ],
