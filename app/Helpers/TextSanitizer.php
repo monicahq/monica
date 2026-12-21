@@ -36,7 +36,6 @@ class TextSanitizer
         return $sanitized === '' ? null : $sanitized;
     }
 
-    // A note is Markdown, where leading indentation and a closing newline are part of the text.
     public static function nullablePlainTextAsWritten(?string $value): ?string
     {
         if ($value === null) {
