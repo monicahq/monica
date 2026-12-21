@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('The months of one year of a calendar, in order: number, is_leap_month, name, days. A leap month carries the number of the month it doubles.')]
+#[Description('The months of one year of a calendar, in order: month, is_leap_month, name, days. A leap month carries the number of the month it doubles.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

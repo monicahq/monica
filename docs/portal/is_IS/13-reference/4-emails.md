@@ -4,7 +4,7 @@ title: Tölvupóstar sem Monica sendir
 description: Finndu hvern tölvupóst sem Monica getur sent þér eftir efni hans, hvenær hann er sendur og hvaða síða útskýrir hvað á að gera við hann.
 slug: tolvuposta-sem-monica-sendir
 section: uppflettiefni
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 ---
 
 # Tölvupóstar sem Monica sendir
@@ -18,6 +18,7 @@ Hver og einn er á lista undir **Sendir tölvupóstar** þegar hann hefur verið
 | Efni | Sendur þegar | Lestu næst |
 | --- | --- | --- |
 | Staðfestu netfangið þitt | Þú stofnar aðgang eða breytir netfanginu þínu | @doc(start.create-account) |
+| Velkomin í Monica! | Nokkrum mínútum eftir að þú býrð til aðganginn þinn | @doc(start.create-account) |
 | Innskráningartengillinn þinn fyrir Monica | Þú biður um innskráningartengil | @doc(signin.magic-link) |
 | Veldu nýtt lykilorð fyrir Monica | Þú biður um tengil til að velja nýtt lykilorð | @doc(signin.forgot-password) |
 | Staðfestu að þetta sért þú á Monica | Þú biður um tengil til að staðfesta breytingu á öryggisstillingunum þínum | @doc(security.password) |
@@ -28,6 +29,8 @@ Hver og einn er á lista undir **Sendir tölvupóstar** þegar hann hefur verið
 | Innskráning frá nýjum stað á Monica-aðganginn þinn | Einhver skráir sig inn frá netvistfangi sem er annað en það síðasta | @doc(security.suspicious-activity) |
 | Aðgangslykli var bætt við Monica-aðganginn þinn | Aðgangslykli er bætt við | @doc(security.passkeys) |
 | Aðgangslykill var fjarlægður af Monica-aðgangnum þínum | Aðgangslykill er fjarlægður | @doc(security.passkeys) |
+| Öryggislykli var bætt við Monica-aðganginn þinn | Öryggislykli er bætt við fyrir tveggja þátta auðkenningu | @doc(security.two-factor) |
+| Öryggislykill var fjarlægður af Monica-aðgangnum þínum | Öryggislykill er fjarlægður | @doc(security.two-factor) |
 | Lykilorð var sett á Monica-aðganginn þinn | Lykilorð er sett á aðgang sem átti ekkert | @doc(security.password) |
 | Lykilorðinu þínu í Monica var breytt | Lykilorðinu er breytt, eða það endurstillt með tengli | @doc(security.password) |
 | Lykilorðið þitt í Monica var fjarlægt | Lykilorðið er fjarlægt | @doc(security.password) |
@@ -49,8 +52,31 @@ Prófun á annarri rás, og kóðinn sem sannar símanúmer, berast á þeirri r
 
 | Efni | Sendur þegar |
 | --- | --- |
-| Monica reikningurinn þinn hefur nú fullan aðgang | Áskrift byrjar, kaup ganga í gegn eða þér er veittur fullur aðgangur |
+| Takk fyrir að styðja Monica! | Áskrift byrjar eða kaup ganga í gegn |
+| Monica reikningurinn þinn hefur nú fullan aðgang | Fullur aðgangur kemur aftur eftir að endurgreiðsla er afturkölluð eða vefengd greiðsla er úrskurðuð þér í hag |
 | Monica reikningurinn þinn er aftur á fríu leiðinni | Áskrift lýkur, greiðsla mistekst nokkrum sinnum eða greiðsla er endurgreidd eða vefengd. Engu er eytt |
+
+## Útflutningur og innflutningur
+
+| Efni | Sendur þegar | Lestu næst |
+| --- | --- | --- |
+| Útflutningurinn þinn er tilbúinn | Hægt er að sækja útflutninginn sem þú baðst um undir **Útflutningur** í stillingunum þínum | |
+| Útflutningurinn þinn mistókst | Ekki var hægt að búa til útflutninginn sem þú baðst um | |
+| Innflutningnum þínum er lokið | Innflutningi í aðganginn þinn er lokið | @doc(import.monica-classic) |
+| Innflutningurinn þinn var afturkallaður | Innflutningur stöðvaðist áður en honum lauk og það sem hann hafði skrifað var fjarlægt | @doc(import.monica-classic) |
+
+## Aðstoð, umsagnir og Nýjungar
+
+| Efni | Sendur þegar | Lestu næst |
+| --- | --- | --- |
+| Við erum með beiðnina þína MON-482913 | Þú sendir aðstoðarbeiðni. Númerið er breytilegt | @doc(account.support) |
+| Svar við beiðninni þinni MON-482913 | Einhver svarar aðstoðarbeiðni þinni. Númerið er breytilegt | @doc(account.support) |
+| Umsögnin þín var samþykkt | Stjórnandi samþykkir umsögn þína | |
+| Umsögnin þín var ekki samþykkt | Stjórnandi samþykkir ekki umsögn þína, með ástæðunni | |
+| Svar við athugasemd þinni í Nýjungum | Stjórnandi svarar einkaathugasemd sem þú skildir eftir í Nýjungum | |
+| Þú getur nú búið til aðganginn þinn á Monica | Þú skildir netfangið þitt eftir á biðlistanum og stjórnandi hleypti þér inn | |
+
+Ef þú stjórnar uppsetningunni sendir Monica þér líka tölvupóst þegar aðstoðarbeiðni eða skilaboð í henni berast, þegar umsögn bíður yfirferðar og þegar birta umsögn þarf að fjarlægja af vefsíðunni.
 
 ## Markaðstorgið
 

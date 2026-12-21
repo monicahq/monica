@@ -4,7 +4,7 @@ title: Aimsigh daoine i dtaisceadán
 description: Cuardaigh na daoine i dtaisceadán de réir ainm nó leasainm, scag an liosta, sórtáil é, roghnaigh na colúin a thaispeánann sé agus gníomhaigh ar roinnt daoine ag an am céanna.
 slug: aimsigh-daoine
 section: daoine
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Aimsigh daoine i dtaisceadán
@@ -38,7 +38,7 @@ Tá **Staitisticí** faoi na daoine sa taisceadán sa roghchlár le hais **Cuir 
 
 ## Sórtáil an liosta
 
-Roghnaigh ceannteideal colúin chun sórtáil de réir é: **Ainm**, **Leasainm**, **Ag caint go deireanach** nó **Curtha leis**, nuair a thaispeántar na colúin sin. Roghnaigh an ceannteideal céanna arís chun an t-ord a aisiompú. Marcáiltear an ceannteideal a ndearna tú sórtáil de réir le saighead.
+Roghnaigh ceannteideal colúin chun sórtáil de réir é: **Ainm**, **Leasainm**, **Ag caint go deireanach** nó **Dáta curtha leis**, nuair a thaispeántar na colúin sin. Roghnaigh an ceannteideal céanna arís chun an t-ord a aisiompú. Marcáiltear an ceannteideal a ndearna tú sórtáil de réir le saighead.
 
 Leanann sórtáil de réir **Ainm** an teanga a léann tú Monica inti. Liostaíonn formhór na dteangacha daoine de réir sloinne. Liostaíonn an Ioslainnis, an tSinhala, an Tamailis agus an Vítneaimis iad de réir an ainm bhronnta. Liostaíonn an Ísiltíris, an Ghearmáinis, an Fhraincis, an Spáinnis agus an Phortaingéilis sloinne mar van Gogh nó de la Cruz faoina chéad fhocal nach focal beag é mar van, de nó la. Liostaíonn an tSeapáinis duine de réir fhuaimniú a ainm, nuair a scríobhtar é i hiragana nó i katakana. Míníonn @doc(account.preferences) conas an teanga a athrú.
 

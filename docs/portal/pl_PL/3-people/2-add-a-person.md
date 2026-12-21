@@ -4,7 +4,7 @@ title: Dodaj osobę
 description: Zapisz kogoś w sejfie jako kontakt pełny lub częściowy, aby mieć stronę, na której zachowasz to, co o nim wiesz.
 slug: dodaj-osobe
 section: osoby
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Dodaj osobę
@@ -25,7 +25,7 @@ W pasku bocznym sejfu wybierz **Osoby**, a potem **Dodaj kogoś**. Pulpit sejfu 
 :::
 
 :::step title="Wpisz imię i nazwisko"
-Wpisz `Mike` w **Imię** i `Hannigan` w **Nazwisko**. Wymagane jest tylko imię.
+Wpisz `Mike` w **Imię** i `Hannigan` w **Nazwisko**. Wystarczy jedna część nazwy, więc możesz zostawić puste dowolne z pól.
 
 ::screenshot{label="Formularz Nowy kontakt, z sekcją imienia i nazwiska, przełącznikami Ulubiony i Kontakt częściowy oraz przyciskiem Utwórz kontakt" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica pokazuje **Mike Hannigan zostało zapisane.** i otwiera jego stronę. Str
 
 ## Wybierz, jak zapisać imię i nazwisko
 
-**Kolejność nazwy** decyduje, czy Monica zapisuje na początku imię, czy nazwisko, i w tej kolejności sortuje osobę na twoich listach. Przy ustawieniu **Zgodnie z twoją preferencją** na początku jest imię. Wybierz **Najpierw nazwisko** dla kogoś, kogo imię i nazwisko zapisuje się w tej kolejności, na przykład po japońsku lub węgiersku. Pod polem **Zapisane jako** widać imię i nazwisko dokładnie tak, jak zapisze je Monica.
+**Czyta się jako** decyduje, czy Monica zapisuje na początku imię, czy nazwisko, i w tej kolejności sortuje osobę na twoich listach. Przy ustawieniu **Zgodnie z moją preferencją** na początku jest imię. Wybierz **Najpierw nazwisko** dla kogoś, kogo imię i nazwisko zapisuje się w tej kolejności, na przykład po japońsku lub węgiersku.
 
 ## Oznacz ulubionego
 
@@ -73,7 +73,7 @@ Szablon decyduje, jakie karty i sekcje zawiera strona kontaktu. Każdy sejf ma d
 
 ## Jeśli formularz nie pozwala zapisać
 
-- **Sejf nie ma szablonu.** Formularz mówi **Ten sejf nie ma szablonu, od którego mogłyby zaczynać nowe kontakty**. Zaraz po rejestracji Monica wciąż przygotowuje twoje szablony: poczekaj chwilę i otwórz formularz ponownie. W przeciwnym razie nadaj sejfowi domyślny szablon w jego ustawieniach.
+- **Sejf nie ma szablonu.** Formularz mówi **Ten sejf nie ma szablonu, od którego mogłyby zaczynać nowe kontakty**. Nadaj sejfowi domyślny szablon w jego ustawieniach.
 - **Osiągnięto limit planu darmowego.** Na monicahq.com plan darmowy mieści określoną liczbę kontaktów we wszystkich twoich sejfach. Gdy ją osiągniesz, formularz o tym informuje, a **Utwórz kontakt** pozostaje niedostępne. Pełny dostęp znosi limit. Kontakty częściowe się do niego nie wliczają.
 
 ## Po zapisaniu

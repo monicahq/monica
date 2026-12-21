@@ -4,7 +4,7 @@ title: Yönetim alanı ne işe yarar
 description: Bir yöneticinin yönetim alanında neler yapabileceğini, her alanda neyin bulunduğunu, neyin erişim dışında kaldığını ve her işlemin nasıl kaydedildiğini öğrenin.
 slug: yonetim-alani
 section: kendi-orneginizi-calistirin
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Yönetim alanı ne işe yarar
@@ -31,6 +31,7 @@ Diğer alanlar orada ne yaptığınıza göre gruplanmıştır.
 
 - **Pazar incelemesi**: insanların @doc(marketplace.overview, "pazara") gönderdiği şablonlar; bunları onaylarsınız ya da reddedersiniz. Bkz. @doc(admin.moderation).
 - **Ajan raporları**: yapay zekâ ajanlarının birinin hesabında çalışırken karşılaştığı sorunlar; her biri, ne istendiğiyle ve ajanın önerdiği düzeltmeyle birlikte.
+- **Bekleme listesi**: ziyaretçilerin kayıt kapalıyken bir hesap beklemek için bıraktığı adresler. Birini kabul etmek, o kişiye hesabını oluşturması için bir bağlantı içeren bir e-posta gönderir.
 
 **Kişiler** örnekte kimlerin olduğunu tutar:
 

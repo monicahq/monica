@@ -4,7 +4,7 @@ title: Luo holvi
 description: Aloita uusi holvi toiselle elämäsi osalle, kuten työlle, ja katso, mitä ilmainen paketti sallii.
 slug: luo-holvi
 section: holvit
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Luo holvi
@@ -47,7 +47,7 @@ Monica sanoo **Holvi on luotu.** ja näyttää sen kohdassa **Holvisi**. Avaa se
 
 ## Mistä uusi holvi alkaa
 
-Uusi holvi alkaa tyhjänä. Uusille yhteystiedoille se käyttää mallia **Perusyhteystieto**, jonka Monica valmisti sinulle, ja eläimille mallia **Peruseläin**. Kun tililläsi on useampi kuin yksi yhteystietomalli, lomakkeessa näkyy myös **Mistä uusi yhteystieto alkaa** ja **Oletusmalli**-luettelo, jotta voit valita toisen heti alussa. Voit muuttaa sitä myöhemmin holvin asetuksissa.
+Uusi holvi alkaa yhdellä yhteystiedolla: sinua edustavalla, jotta voit liittää lisäämäsi ihmiset itseesi. Uusille yhteystiedoille se käyttää mallia **Perusyhteystieto**, jonka Monica valmisti sinulle, ja eläimille mallia **Peruseläin**. Kun tililläsi on useampi kuin yksi yhteystietomalli, lomakkeessa näkyy myös **Mistä uusi yhteystieto alkaa** ja **Oletusmalli**-luettelo, jotta voit valita toisen heti alussa. Voit muuttaa sitä myöhemmin holvin asetuksissa.
 
 ## Oletusholvi
 

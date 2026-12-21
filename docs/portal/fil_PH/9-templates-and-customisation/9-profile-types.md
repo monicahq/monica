@@ -4,7 +4,7 @@ title: Gumawa ng uri ng profile
 description: Gumawa ng uri ng profile para sa mga bagay na hindi tao, gaya ng mga halaman o kompanya, kasunod ng built in na Mga hayop.
 slug: gumawa-ng-uri-ng-profile
 section: mga-template-at-pag-personalize
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Gumawa ng uri ng profile
@@ -47,7 +47,7 @@ Kapag na-save na, lumalabas ang profile sa listahan nito at bumubukas sa sarili 
 
 - **Muling isunod-sunod.** I-drag ang isang hanay para baguhin ang pagkakasunod ng paglabas ng mga uri sa sidebar ng kaban.
 - **I-off.** Sa uri, i-off ang **Maaaring gumawa ng mga bagong record ng uring ito**. Walang makakapagdagdag ng bago, at nananatili ang mga umiiral na profile.
-- **Tanggalin.** Piliin ang **Tanggalin**, pagkatapos **Burahin ang uri**. Gumagana lang ito habang walang profile ng uring iyon. Kung hindi, sasabihin ng Monica na **May taglay pang mga record ang uri at nananatili ito.**, at iminumungkahing i-off na lang.
+- **Tanggalin.** Piliin ang **Burahin ang uring ito**, pagkatapos **Burahin ang uri**. Gumagana lang ito habang walang profile ng uring iyon. Kung hindi, sasabihin ng Monica na **May taglay pang mga record ang uri at nananatili ito.**, at iminumungkahing i-off na lang.
 
 ## Mga susunod na hakbang
 

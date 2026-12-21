@@ -4,7 +4,7 @@ title: Descrever o que você possui
 description: Defina os tipos de coisas que você possui e os detalhes que cada tipo traz, compartilhados por todos os cofres da sua conta.
 slug: descrever-o-que-voce-possui
 section: modelos-e-personalizacao
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Descrever o que você possui
@@ -19,7 +19,7 @@ A sua conta vem com 25 tipos já escritos, cada um com campos adequados e um íc
 
 Eles são escritos no idioma que você escolheu ao se inscrever. São seus como qualquer tipo que você criar: renomeie-os, mude os campos deles ou exclua os de que você não precisa. Um tipo que você exclui não volta.
 
-Um tipo descreve um gênero de coisa. Onde as coisas ficam guardadas é a lista separada de [locais](locations), e as coisas em si são os seus @doc(customise.possessions, "bens").
+Um tipo descreve um gênero de coisa. Onde as coisas ficam guardadas é a lista separada de @doc(customise.locations, "locais"), e as coisas em si são os seus @doc(customise.possessions, "bens").
 
 ## Adicione um tipo
 
@@ -55,6 +55,7 @@ Retirar um grupo mantém os campos dele. Eles passam a ser campos avulsos, depoi
 | --- | --- |
 | Texto | Poucas palavras, como um número de série |
 | Número | Uma quantidade, como uma potência |
+| Ano | Um ano, como uma safra |
 | Data | Um dia, como o fim de uma garantia |
 | Sim ou não | Uma de duas respostas |
 | Escolha de uma lista | Uma das opções que você escreveu |

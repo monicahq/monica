@@ -4,7 +4,7 @@ title: Créer un rappel
 description: Demandez à Monica de vous prévenir au sujet d’une personne, un jour et à une heure de votre choix, une seule fois ou selon un calendrier répété.
 slug: creer-un-rappel
 section: rappels-et-notifications
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Créer un rappel
@@ -31,7 +31,7 @@ Pour le formulaire complet, choisissez **Tous les rappels sur Joey** en bas du p
 :::
 
 :::step title="Dire de quoi il s’agit"
-Dans **Ce qu’il doit dire**, saisissez `Demander à Joey comment s’est passée l’audition`. C’est le texte de la notification que vous recevez.
+Dans **Ce qu’il doit dire** (**Que faut-il vous rappeler ?** dans le court formulaire), saisissez `Demander à Joey comment s’est passée l’audition`. C’est le texte de la notification que vous recevez.
 
 ::screenshot{label="Le formulaire Ajouter un rappel, avec Ce qu’il doit dire, Date, Heure locale, À quelle fréquence et Fuseau horaire" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Dans **Date**, choisissez le premier jour où vous voulez être prévenu. Il ne 
 :::
 
 :::step title="Choisir la fréquence"
-Dans **À quelle fréquence**, choisissez **Une seule fois**, **Chaque semaine**, **Chaque mois** ou **Chaque année**. Pour un rappel répété, **Tous les** règle l’écart : **Chaque mois** avec `3` vous prévient tous les trois mois.
+Dans **À quelle fréquence** (**Répétition** dans le court formulaire), choisissez **Une seule fois**, **Chaque semaine**, **Chaque mois** ou **Chaque année**. Pour un rappel répété, **Tous les** règle l’écart : **Chaque mois** avec `3` vous prévient tous les trois mois.
 :::
 
 :::step title="Choisir l’heure"
-Dans **Heure locale**, choisissez l’heure à laquelle vous voulez être prévenu. Par défaut, c’est 9:00. Dans le court formulaire, choisissez **Modifier** à côté de **Heure de notification** pour voir l’heure et le fuseau horaire.
+Dans **Heure locale**, choisissez l’heure à laquelle vous voulez être prévenu. Par défaut, c’est 9:00. Dans le court formulaire, choisissez **Modifier** à côté de **Heure de notification** pour voir l’**Heure** et le fuseau horaire.
 :::
 
 :::step title="L’ajouter"
@@ -68,7 +68,7 @@ Sur la page des rappels du contact, ouvrez le menu du rappel et choisissez **Éd
 Un rappel construit à partir d’un champ de date n’a pas de date propre à modifier. Changez plutôt la date dans la section du contact, ou décochez **Me rappeler cette date** pour l’arrêter.
 
 :::warning
-Supprimer un rappel est irréversible. Plus rien n’est envoyé, et les dates qui attendent encore une réponse sont abandonnées. Les réponses déjà données sont conservées.
+Supprimer un rappel l’arrête. Plus rien n’est envoyé, et les dates qui attendent encore une réponse sont abandonnées. Les réponses déjà données sont conservées. Le rappel attend 30 jours dans la corbeille du coffre, où il peut être restauré.
 :::
 
 Pour le supprimer, ouvrez le menu du rappel et choisissez **Supprimer**, puis **Supprimer le rappel**.

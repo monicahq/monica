@@ -4,7 +4,7 @@ title: Tilingiz, formatlaringiz va vaqt mintaqangizni tanlash
 description: Monica har bir qurilmada siz uchun ishlatadigan tilni, vaqt va sana formatlarini, son ajratgichlarini, vaqt mintaqasini va seyflar roʻyxatini sozlang.
 slug: sozlamalar
 section: hisobingiz-va-xavfsizlik
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Tilingiz, formatlaringiz va vaqt mintaqangizni tanlash
@@ -15,7 +15,7 @@ Sozlamalarni oching va **Sozlamalar** boʻlimini tanlang. Har bir variant tanlas
 
 ## Til va formatlar
 
-- **Til** Monica sizga koʻrsatiladigan tildir. Monica 31 tilda gapiradi. Kontaktlaringiz ismlari ham shu til saralaydigan tartibda saralanadi.
+- **Til** Monica sizga koʻrsatiladigan tildir. Monica 33 tilda gapiradi. Kontaktlaringiz ismlari ham shu til saralaydigan tartibda saralanadi.
 - **Vaqt formati** **24 soatlik**, masalan, 14:00, yoki **12 soatlik**, masalan, 2:00 PM.
 - **Sana formati** kun, oy va yil tartibini belgilaydi. Roʻyxat har bir tanlovni namuna sana bilan koʻrsatadi, masalan, 21/09/2026. Birinchisi tilingizdagi odatiy tartibga amal qiladi.
 - **Son formati** sondagi ajratgichlarni belgilaydi. Roʻyxat har bir tanlovni namuna bilan koʻrsatadi, masalan, 1,234.56. Birinchisi tilingizga amal qiladi.

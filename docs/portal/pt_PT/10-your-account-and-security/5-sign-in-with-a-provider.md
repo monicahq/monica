@@ -4,7 +4,7 @@ title: Iniciar sessão com GitHub, Google, Apple, Microsoft ou Facebook
 description: Use uma conta do GitHub, Google, Apple, Microsoft ou Facebook para iniciar sessão e associe uma a uma conta que já tem.
 slug: iniciar-sessao-com-um-fornecedor
 section: a-sua-conta-e-a-seguranca
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Iniciar sessão com GitHub, Google, Apple, Microsoft ou Facebook
@@ -43,7 +43,7 @@ Inicie sessão no serviço, se lho pedir, e permita o Monica. Volta ao Monica, q
 :::
 ::::
 
-A sua conta só pode estar associada a um serviço de cada vez. Para mudar, desligue primeiro o atual.
+A sua conta pode estar associada a vários serviços, cada um uma só vez. Associar um acrescenta uma forma de iniciar sessão e não tira nenhuma.
 
 ## Desligar um serviço
 

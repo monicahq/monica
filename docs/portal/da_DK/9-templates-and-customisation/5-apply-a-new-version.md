@@ -4,7 +4,7 @@ title: Flyt en kontakt til en ny skabelonversion
 description: Flyt en kontakt til en nyere skabelonversion, når du vil have, at deres side viser de nye afsnit og felter.
 slug: flyt-en-kontakt-til-en-ny-skabelonversion
 section: skabeloner-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Flyt en kontakt til en ny skabelonversion
@@ -31,7 +31,7 @@ Monica siger **Rachel Green er på version 2 nu.** og at intet af det, der er sk
 
 For at lade en kontakt blive på sin version gør du ingenting. Banneret bliver, indtil du anvender den nye version.
 
-Hver kontakt flyttes for sig. Der er ingen måde at flytte alle en skabelons kontakter på én gang fra nettet.
+Hver kontakt flyttes for sig fra deres side. For at flytte alle kontakter, der stadig er på en ældre version, på én gang, så brug **Opdater til v2…** i listens statistik, som @doc(templates.change-many) forklarer.
 
 ## Hvad der sker med det, du skrev
 
@@ -55,7 +55,7 @@ Vælg **Gå tilbage** for at gå tilbage, eller **Bliv på version 2** for at be
 :::
 ::::
 
-Du kan kun gå tilbage til en udgivet version af den samme skabelon. Flytningen registreres i versionshistorikken som enhver anden.
+Du kan kun gå tilbage til en udgivet version, af denne skabelon eller af en anden skabelon, som kontakten brugte før, og som stadig er slået til. Flytningen registreres i versionshistorikken som enhver anden.
 
 Under historikken siger en linje, hvor mange værdier skrevet under andre versioner der er skjult, med et link til **Ubrugte svar**.
 

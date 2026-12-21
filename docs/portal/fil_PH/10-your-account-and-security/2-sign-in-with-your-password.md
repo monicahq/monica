@@ -4,7 +4,7 @@ title: Mag-sign in gamit ang password mo
 description: Mag-sign in gamit ang email address at password mo, piliin kung mananatili kang naka-sign in, at unawain ang sinasabi ng Monica kapag tumanggi ito.
 slug: mag-sign-in-gamit-ang-password-mo
 section: ang-iyong-account-at-seguridad
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Mag-sign in gamit ang password mo
@@ -23,7 +23,7 @@ I-type ang iyong **Email address** at ang iyong **Password**.
 :::
 
 :::step title="Piliin kung mananatili kang naka-sign in"
-Lagyan ng tsek ang **Tandaan ako sa loob ng 30 araw** sa computer na ikaw lang ang gumagamit. Ipinapakita ng screen ang bilang ng araw na pananatilihin kang naka-sign in ng Monica mo. Huwag itong lagyan ng tsek sa computer na pinagsasaluhan o pampubliko.
+Naka-tsek na agad ang **Tandaan ako sa loob ng … araw**. Ipinapakita nito ang bilang ng araw na pananatilihin kang naka-sign in ng Monica mo, 400 maliban kung ibang bilang ang pinili ng nagpapatakbo nito. Panatilihin itong may tsek sa computer na ikaw lang ang gumagamit, at alisin ang tsek sa computer na pinagsasaluhan o pampubliko.
 :::
 
 :::step title="Magpatuloy"

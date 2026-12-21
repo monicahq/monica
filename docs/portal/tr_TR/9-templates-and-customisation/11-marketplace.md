@@ -4,7 +4,7 @@ title: Şablon pazarı
 description: İnsanların oluşturduğu şablonların ve bölümlerin herkese açık kataloğuna göz atın ve onunla henüz neleri yapamayacağınızı görün.
 slug: sablon-pazari
 section: sablonlar-ve-ozellestirme
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Şablon pazarı
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 Pazar, insanların kendileri için oluşturduğu şablonların ve bölümlerin herkese açık bir kataloğudur: bir köpek için bir profil, bir terapistin danışanları için bir şablon, bir grubun kişileri için bir bölüm. Fikir basit: ihtiyacınız olanı genellikle biri zaten oluşturmuştur.
 
 ## Bugün neler yapabilirsiniz
+
+:::note
+Pazar hâlâ geliştiriliyor, bu yüzden hesap hesap açılıyor. Sizin hesabınız için açılana kadar ekranların üstünde **Pazar** görünmez; hesabı olmayan bir ziyaretçi de onu ancak her hesap için açıldığında görür.
+:::
 
 Kataloğa göz atabilirsiniz. Herhangi bir ekranın üstündeki **Pazar**’ı seçin ya da hesapsız açın. Ada göre arayın ve listeyi türe (**Şablonlar** ya da **Bölümler**), kategoriye ve dile göre daraltın; **Yakınlarda güncellenenler**, **Yakınlarda yayımlananlar**, **En çok kurulanlar** ya da **Ad**’a göre sıralayın.
 

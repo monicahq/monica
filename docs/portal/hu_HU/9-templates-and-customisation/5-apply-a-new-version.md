@@ -4,7 +4,7 @@ title: Helyezz át egy névjegyet új sablonverzióra
 description: Helyezz át egy névjegyet a sablon újabb verziójára, ha azt szeretnéd, hogy az oldala az új szakaszokat és mezőket mutassa.
 slug: helyezz-at-egy-nevjegyet-uj-sablonverziora
 section: sablonok-es-testreszabas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Helyezz át egy névjegyet új sablonverzióra
@@ -31,7 +31,7 @@ A Monica ezt mondja: **Rachel Green mostantól a(z) 2. verzión van.**, és hogy
 
 Ha egy névjegyet a saját verzióján szeretnél hagyni, ne tegyél semmit. A szalag addig marad, amíg nem alkalmazod az új verziót.
 
-Minden névjegy egyenként lép tovább. A weben nincs mód arra, hogy egy sablon összes névjegyét egyszerre helyezd át.
+Minden névjegy egyenként lép tovább, a saját oldaláról. Ha az összes régebbi verzión lévő névjegyet egyszerre szeretnéd áthelyezni, használd a **Frissítés v2 verzióra…** lehetőséget a lista statisztikáján, ahogy a @doc(templates.change-many) elmagyarázza.
 
 ## Mi történik azzal, amit leírtál
 
@@ -55,7 +55,7 @@ Válaszd a **Visszaállítás** gombot a visszatéréshez, vagy a **Maradás a(z
 :::
 ::::
 
-Csak ugyanannak a sablonnak közzétett verziójára állíthatsz vissza. Az áthelyezés bekerül a verzióelőzményekbe, mint bármelyik másik.
+Csak közzétett verzióra állíthatsz vissza, ennek a sablonnak vagy egy másik sablonnak a verziójára, amelyet a névjegy korábban használt, és amely még be van kapcsolva. Az áthelyezés bekerül a verzióelőzményekbe, mint bármelyik másik.
 
 Az előzmények alatt egy sor megmondja, hány más verzió alatt leírt érték van elrejtve, és egy hivatkozás vezet a **Nem használt válaszok** oldalra.
 

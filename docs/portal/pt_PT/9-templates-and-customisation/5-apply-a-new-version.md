@@ -4,7 +4,7 @@ title: Mover um contacto para uma nova versão do modelo
 description: Mova um contacto para uma versão mais recente do modelo quando quiser que a sua página mostre as novas secções e campos.
 slug: mover-um-contacto-para-uma-nova-versao-do-modelo
 section: modelos-e-personalizacao
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Mover um contacto para uma nova versão do modelo
@@ -31,7 +31,7 @@ O Monica diz **Rachel Green está agora na versão 2** e que nada do que estava 
 
 Para deixar um contacto na sua versão, não faça nada. O aviso fica até aplicar a nova versão.
 
-Cada contacto muda por si. Não há forma de mover de uma só vez, a partir da web, todos os contactos de um modelo.
+Cada contacto muda por si, a partir da sua página. Para mover de uma só vez todos os contactos que ainda estão numa versão mais antiga, use **Atualizar para a v2…** nas estatísticas da lista, como @doc(templates.change-many) explica.
 
 ## O que acontece ao que escreveu
 
@@ -55,7 +55,7 @@ Escolha **Reverter** para voltar atrás, ou **Ficar na versão 2** para manter a
 :::
 ::::
 
-Só pode reverter para uma versão publicada do mesmo modelo. A mudança fica registada no histórico de versões, como qualquer outra.
+Só pode reverter para uma versão publicada, deste modelo ou de outro modelo que o contacto usou antes e que ainda está ativado. A mudança fica registada no histórico de versões, como qualquer outra.
 
 Por baixo do histórico, uma linha diz quantos valores escritos noutras versões estão escondidos, com uma ligação para **Respostas por usar**.
 

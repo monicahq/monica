@@ -4,7 +4,7 @@ title: Instellingen van de instantie wijzigen in de beheerruimte
 description: Wijzig een instelling van je instantie in de beheerruimte, zet haar terug naar de waarde van de uitrol, lees de waarschuwingen en registreer de Telegram-bot.
 slug: instellingen-van-de-instantie-wijzigen
 section: je-eigen-instantie-draaien
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Instellingen van de instantie wijzigen in de beheerruimte
@@ -78,6 +78,7 @@ Een paar wijzigingen nemen iets weg. Bij die wijzigingen toont de eerste klik op
 | --- | --- |
 | Aanmeldlinks uitschakelen | Links die al per e-mail zijn verstuurd, werken niet meer, en wie er een heeft, heeft een andere manier nodig om binnen te komen. |
 | Registratie openen | Iedereen die de instantie bereikt, kan een account aanmaken totdat je de registratie weer sluit. |
+| Testimonials uitschakelen | Niemand kan nog een testimonial delen of bewerken. |
 | Meldingen minder maanden bewaren | Oudere meldingen worden bij de volgende opruiming voorgoed verwijderd. |
 | Losse bestanden minder dagen bewaren | Bestanden die langer geleden zijn losgekoppeld, kunnen worden verwijderd, en een record herstellen brengt ze niet meer terug. |
 | Het token of geheim van de Telegram-bot vervangen | Telegram bereikt de instantie niet meer totdat je de bot opnieuw registreert. |

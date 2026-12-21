@@ -4,7 +4,7 @@ title: Mantén llistes
 description: Mantén una taula amb les columnes que triïs, per a coses a les quals vas afegint i que vols comparar d’un cop d’ull.
 slug: llistes
 section: coneixement
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Mantén llistes
@@ -35,7 +35,7 @@ Fes clic a **Edita les columnes** per canviar la forma de la llista:
 - Tria **Treu** al menú d’una columna per treure-la.
 
 :::warning
-Treure una columna esborra per sempre el que tots els elements tenen en aquesta columna.
+Treure una columna esborra per sempre el que tots els elements tenen en aquesta columna. Un element que no té res a cap altra columna s’esborra amb ella.
 :::
 
 Una llista conserva sempre almenys una columna, de manera que l’última no es pot treure.

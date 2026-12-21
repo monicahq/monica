@@ -4,7 +4,7 @@ title: Twee personen koppelen
 description: Leg vast hoe twee personen met elkaar verbonden zijn, zodat elke pagina de ander toont, ook als je de naam van de andere persoon nog niet weet.
 slug: twee-personen-koppelen
 section: relaties-en-activiteiten
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Twee personen koppelen
@@ -58,7 +58,7 @@ Bij de laatste twee opties biedt het formulier ook **Een contact aanmaken voor d
 
 ## Familierelaties en de stamboom
 
-Ouders, kinderen en partners verschijnen ook buiten het tabblad **Relaties**. Het tabblad **Overzicht** toont **Naaste familie**, met de kinderen en de huidige partner, en het tabblad **Relaties** tekent een **Stamboom** van ouders, partners en kinderen. Vrienden, collega’s en andere relaties staan alleen in de lijst.
+Ouders, kinderen en partners verschijnen ook buiten het tabblad **Relaties**. Het tabblad **Overzicht** toont **Naaste familie**, met de ouders, de kinderen en de huidige partner, en het tabblad **Relaties** tekent een **Stamboom** van ouders, partners en kinderen. Vrienden, collega’s en andere relaties staan alleen in de lijst.
 
 ## Als het formulier weigert
 

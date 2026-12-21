@@ -4,7 +4,7 @@ title: Einen Kontakt per Link teilen
 description: Erstellen Sie einen privaten Nur-Lese-Link zu einem Kontakt, der nur zeigt, was Sie wählen, ablaufen kann und jederzeit beendet werden kann.
 slug: einen-kontakt-per-link-teilen
 section: teilen-export-und-synchronisierung
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Einen Kontakt per Link teilen
@@ -19,11 +19,11 @@ Auf diese Weise lassen sich nur Kontakte teilen. Einen Link zu einem ganzen Tres
 
 ::::steps
 :::step title="Die Freigabelinks öffnen"
-Öffnen Sie auf Joeys Seite das Menü neben **Kontakt bearbeiten** und wählen Sie **Teilen**. Der Bildschirm listet die Links auf, die Sie für ihn bereits erstellt haben.
+Öffnen Sie auf Joeys Seite das Menü neben **Kontakt bearbeiten** und wählen Sie **Teilen**. Solange ein Link zu ihm aktiv ist, nennt der Eintrag stattdessen die Zahl, etwa **Geteilt über einen Link**. Der Bildschirm listet die Links auf, die Sie für ihn bereits erstellt haben.
 :::
 
 :::step title="Einen neuen Link anlegen"
-Wählen Sie **Freigabelink erstellen**, oder **Erstellen Sie Ihren ersten Freigabelink**, wenn es noch keinen gibt.
+Wählen Sie **Freigabelink erstellen**. Wenn es noch keinen gibt, steht auf dem Bildschirm **Erstellen Sie Ihren ersten Freigabelink** über derselben Schaltfläche.
 
 ::screenshot{label="Das Formular „Joey Tribbiani teilen“ mit „Geben Sie diesem Link einen Namen“, „Für wen er ist“, „Hört auf zu funktionieren“, „Passwort“ und den Auswahlmöglichkeiten dafür, was der Empfänger sieht" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica behält jeden Besuch. Wer Ihr Monica betreibt, kann wählen, die Besuche 
 
 ## Ändern, was ein Link zeigt
 
-Wählen Sie beim Link **Ändern** oder **Ändern, was For Rachel, the birthday party zeigt**, passen Sie die Abschnitte, den Ablauf oder das Passwort an und wählen Sie dann **Speichern, was er zeigt**. Monica meldet **Der Link ist geändert**. Die Adresse bleibt gleich, und Rachel sieht die Änderung beim nächsten Öffnen einer Seite.
+Wählen Sie beim Link **Ändern**. Passen Sie unter **Ändern, was For Rachel, the birthday party zeigt** die Abschnitte, den Ablauf oder das Passwort an und wählen Sie dann **Speichern, was er zeigt**. Monica meldet **Der Link ist geändert**. Die Adresse bleibt gleich, und Rachel sieht die Änderung beim nächsten Öffnen einer Seite.
 
 Um das Passwort zu entfernen, haken Sie **Kein Passwort mehr abfragen** an. Um das aktuelle zu behalten, lassen Sie **Passwort** leer.
 

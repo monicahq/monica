@@ -4,7 +4,7 @@ title: Parolni unutganingizda yangisini tanlash
 description: Yangi parol tanlashga imkon beradigan havolani elektron pochta orqali soʻrang, havola qancha amal qilishini va Monica keyin nima qilishini bilib oling.
 slug: parolni-unutdingizmi
 section: hisobingiz-va-xavfsizlik
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Parolni unutganingizda yangisini tanlash
@@ -25,7 +25,7 @@ Manzilda hisob boʻlsa, Monica havola yoʻlda ekanini aytadi. **Monica uchun yan
 :::
 
 :::step title="Yangi parolni tanlang"
-Uni **Yangi parol** maydoniga va yana **Parolni tasdiqlash** maydoniga yozing. Kamida 8 ta belgi kerak. **Parolimni oʻzgartirish** tugmasini bosing.
+Uni **Yangi parol** maydoniga va yana **Parolni tasdiqlash** maydoniga yozing. Kamida 12 ta belgi kerak: bosh va kichik harflar, raqam va belgi boʻlishi hamda parol maʻlumotlar sizib chiqishidan maʻlum boʻlmasligi lozim. **Parolimni oʻzgartirish** tugmasini bosing.
 :::
 
 :::step title="Kiring"
@@ -39,7 +39,7 @@ Keyin Monica sizga **Monica parolingiz oʻzgartirildi** mavzusi bilan xat yubora
 
 - **Xabar hamma uchun bir xil.** Monica manzilda hisob boʻlsa ham, boʻlmasa ham havola yoʻlda ekanini tasdiqlaydi, shuning uchun bu ekrandan kim roʻyxatdan oʻtganini bilib boʻlmaydi.
 - **Daqiqada bitta havola.** Darhol yana soʻrasangiz, yangi narsa yuborilmaydi. Bir daqiqa kuting.
-- **Eski havola ishlamay qoladi.** **Bu havola endi ishlamaydi. Boshqasini soʻrang.** xabarini koʻrsangiz, bir soat oʻtib ketgan yoki uni allaqachon ishlatgansiz.
-- **Boshqa joylarda tizimda qolasiz.** Parolni oʻzgartirish sizni boshqa qurilmalaringizda tizimdan chiqarmaydi.
+- **Eski havola ishlamay qoladi.** Bir soat oʻtgach yoki uni ishlatib boʻlgach, Monica havolani rad etadi. Boshqasini soʻrang.
+- **Boshqa joylarda tizimdan chiqarilasiz.** Parolni oʻzgartirish sizni tizimga kirgan boshqa har bir brauzerda tizimdan chiqaradi. Ulangan ilovalar va API kalitlari ishlashda davom etadi.
 
 Xat kelmasa, spam jildini tekshiring, soʻng yana soʻrang.

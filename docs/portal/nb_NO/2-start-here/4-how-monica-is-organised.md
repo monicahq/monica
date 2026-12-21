@@ -4,7 +4,7 @@ title: Slik er Monica organisert
 description: Forstå hvordan kontoer, hvelv, kontakter, profiler og maler henger sammen, og hva som hører til hva i Monica.
 slug: slik-er-monica-organisert
 section: kom-i-gang
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Slik er Monica organisert
@@ -51,7 +51,7 @@ Forskjellen har betydning for relasjoner. Ross kan være **venn** av Rachel, for
 
 ## Maler former hver side
 
-En mal bestemmer hva en side inneholder: hvilke faner den har, hvilke seksjoner hver fane viser, og hvilke felt hver seksjon tilbyr. Monica starter deg med to, **Enkel kontakt** for mennesker og **Enkelt dyr** for kjæledyr.
+En mal bestemmer hva en side inneholder: hvilke faner den har, hvilke seksjoner hver fane viser, og hvilke felt hver seksjon tilbyr. Hvert nytt hvelv bruker **Enkel kontakt** for mennesker og **Enkelt dyr** for kjæledyr. Monica gir deg også **Det viktigste**, **Venner og familie**, **Faglig nettverk** og **Fullt portrett** for mennesker, og **Dyr** for kjæledyr, som du kan velge i stedet.
 
 Da du åpnet Rachels side i @doc(start.first-contact), kom fanene **Generelt** og **Måter å få tak i hverandre på** fra **Enkel kontakt**. Fanene **Oversikt** og **Relasjoner** er alltid der, uansett mal.
 
@@ -65,7 +65,7 @@ Alt annet kan du forme gjennom maler. En fødselsdag eller et kjønn er ikke byg
 
 ## Kontakten som står for deg
 
-Monica har ideen om en kontakt som representerer deg, kalt Meg-kontakten. Ingen skjerm oppretter den ennå, så du ser den ikke i hvelvet ditt i dag.
+Hvert hvelv inneholder en kontakt som representerer deg, kalt Meg-kontakten. Monica oppretter den sammen med hvelvet, under navnet ditt, og siden dens er merket **Deg**. Den teller ikke med i gratisplanen på monicahq.com.
 
 ## Neste steg
 

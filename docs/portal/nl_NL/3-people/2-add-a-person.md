@@ -4,7 +4,7 @@ title: Een persoon toevoegen
 description: Noteer iemand in een kluis als volledig of gedeeltelijk contact, zodat je een pagina hebt om te bewaren wat je over die persoon weet.
 slug: een-persoon-toevoegen
 section: personen
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Een persoon toevoegen
@@ -25,7 +25,7 @@ Kies in de zijbalk van de kluis **Personen** en dan **Iemand toevoegen**. Het da
 :::
 
 :::step title="Vul de naam in"
-Typ `Mike` in **Voornaam** en `Hannigan` in **Achternaam**. Alleen de voornaam is verplicht.
+Typ `Mike` in **Voornaam** en `Hannigan` in **Achternaam**. Eén deel van de naam is genoeg, dus je kunt elk van beide leeg laten.
 
 ::screenshot{label="Het formulier Nieuw contact, met de sectie Naam, de schakelaars Favoriet en Gedeeltelijk contact en de knop Contact aanmaken" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica meldt **Mike Hannigan is genoteerd.** Daarna opent Monica zijn pagina. De
 
 ## Kies hoe de naam leest
 
-**Volgorde van de naam** bepaalt of Monica de voornaam of de achternaam eerst schrijft, en sorteert de persoon in je lijsten op die manier. Laat je het op **Mijn voorkeur volgen** staan, dan komt de voornaam eerst. Kies **Achternaam eerst** voor iemand van wie de naam zo wordt geschreven, bijvoorbeeld in het Japans of Hongaars. Onder het veld toont **Geschreven als** de naam precies zoals Monica hem gaat schrijven.
+**Leest als** bepaalt of Monica de voornaam of de achternaam eerst schrijft, en sorteert de persoon in je lijsten op die manier. Laat je het op **Mijn voorkeur volgen** staan, dan komt de voornaam eerst. Kies **Achternaam eerst** voor iemand van wie de naam zo wordt geschreven, bijvoorbeeld in het Japans of Hongaars.
 
 ## Een favoriet markeren
 
@@ -73,7 +73,7 @@ Een sjabloon bepaalt welke tabbladen en secties de pagina van een contact bevat.
 
 ## Als het formulier weigert
 
-- **De kluis heeft geen sjabloon.** Het formulier meldt **Deze kluis heeft geen sjabloon om een nieuw contact mee te beginnen**. Direct nadat je een account hebt aangemaakt, is Monica nog bezig je sjablonen klaar te zetten: wacht even en open het formulier opnieuw. Geef anders de kluis een standaardsjabloon in de instellingen.
+- **De kluis heeft geen sjabloon.** Het formulier meldt **Deze kluis heeft geen sjabloon om een nieuw contact mee te beginnen**. Geef de kluis een standaardsjabloon in de instellingen.
 - **Je hebt het gratis pakket bereikt.** Op monicahq.com bevat het gratis pakket een vast aantal contacten, verspreid over al je kluizen. Als je dat bereikt, meldt het formulier dat, en blijft **Contact aanmaken** niet beschikbaar. Volledige toegang heft de limiet op. Gedeeltelijke contacten tellen er niet voor mee.
 
 ## Nadat je hebt opgeslagen

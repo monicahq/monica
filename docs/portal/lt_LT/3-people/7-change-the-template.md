@@ -4,7 +4,7 @@ title: Pakeiskite kontakto šabloną
 description: Perkelkite žmogų į kitą šabloną, iš anksto pamatykite, kas nutinka viskam, ką apie jį parašėte, ir grįžkite, jei apsigalvojate.
 slug: pakeiskite-kontakto-sablona
 section: zmones
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Pakeiskite kontakto šabloną
@@ -122,8 +122,7 @@ Scenarijai ir DI asistentai gali padaryti tą patį, pagal tas pačias taisykles
 
 ## Ko dar negalite daryti
 
-- **Keisti šablono kam nors, kas nėra žmogus**, pavyzdžiui, gyvūnui. Kol kas šablonus gali keisti tik kontaktai.
-- **Keisti daug žmonių iš karto.** Ekrane keičiate po vieną žmogų.
+- **Keisti šablono vienam profiliui**, pavyzdžiui, vienam gyvūnui. Profiliai keičia šabloną visi kartu, jų sąrašo puslapyje **Statistika**, kaip paaiškina @doc(templates.change-many).
 - **Pasirinkti išjungto šablono.** Išjungtas šablonas nesiūlomas. Jį jau naudojantis žmogus jį išlaiko, kol jį perkeliate.
 
 ## Kiti žingsniai

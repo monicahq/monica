@@ -4,7 +4,7 @@ title: Descrever as coisas que possui
 description: Configure os tipos de coisas que possui e os detalhes que cada tipo traz, partilhados por todos os cofres da sua conta.
 slug: tipos-de-bem
 section: modelos-e-personalizacao
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Descrever as coisas que possui
@@ -19,7 +19,7 @@ A sua conta vem com 25 tipos já escritos, cada um com campos adequados e um íc
 
 Estão escritos na língua que escolheu ao registar-se. São seus como qualquer tipo que crie: renomeie-os, altere os seus campos ou elimine os de que não precisa. Um tipo que eliminar não volta.
 
-Um tipo descreve um género de coisa. Onde as coisas são guardadas é a lista separada de [locais](locations), e as próprias coisas são os seus @doc(customise.possessions, "bens").
+Um tipo descreve um género de coisa. Onde as coisas são guardadas é a lista separada de @doc(customise.locations, "locais"), e as próprias coisas são os seus @doc(customise.possessions, "bens").
 
 ## Adicionar um tipo
 
@@ -55,6 +55,7 @@ Retirar um grupo mantém os seus campos. Passam a ser campos soltos, depois dos 
 | --- | --- |
 | Texto | Algumas palavras, como um número de série |
 | Número | Uma quantidade, como uma potência |
+| Ano | Um ano, como uma colheita |
 | Data | Um dia, como o fim de uma garantia |
 | Sim ou não | Uma de duas respostas |
 | Escolha numa lista | Uma das escolhas que escreveu |

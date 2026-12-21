@@ -4,7 +4,7 @@ title: Kérj segítséget
 description: Írj a Monicát üzemeltető embereknek az alkalmazásból, kövesd a válaszukat, és zárd le a kérést, ha megoldódott.
 slug: segitseg-kerese
 section: fiok-es-biztonsag
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Ha valami elromlott, zavaros, vagy hiányzik, anélkül írhatsz a Monicát üzemeltető embereknek, hogy elhagynád. A felhőben futó változatnál ez mi vagyunk. Azon a példányon, amelyet valaki neked üzemeltet, az, aki adminisztrálja.
 
-Nyisd meg a képed alatti menüt, és válaszd a **Súgó és támogatás** pontot. Ha a menüpont nincs ott, ezt a példányt még senki nem adminisztrálja, így nincs kinek írni.
+Nyisd meg a képed alatti menüt, és válaszd a **Súgó és támogatás** pontot. Ha a menüpont nincs ott, akkor aki ezt a példányt üzemelteti, nem kapcsolta be a támogatást, vagy még senki nem adminisztrálja, így nincs kinek írni.
 
 ## Kérés küldése
 

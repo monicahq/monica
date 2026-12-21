@@ -4,7 +4,7 @@ title: Exportar um contato como vCard
 description: Baixe um contato como um arquivo .vcf que qualquer agenda de contatos consegue importar, para entregá-lo uma única vez.
 slug: exportar-um-vcard
 section: compartilhamento-exportacao-e-sincronizacao
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Exportar um contato como vCard
@@ -31,15 +31,16 @@ Abra o arquivo no dispositivo ou no programa que deve receber o contato. A maior
 
 ## O que o arquivo contém
 
-O arquivo contém o que uma agenda de contatos entende: o nome, a alcunha, o aniversário, os endereços de e-mail, os números de telefone, os endereços postais, o site e a foto. Tudo o mais que você escreveu no Monica, como notas, relações e atividades, fica no Monica.
+O arquivo contém o que uma agenda de contatos entende: o nome, a alcunha, o aniversário e as outras datas anuais, os endereços de e-mail, os números de telefone, os endereços postais, o site, as categorias e a foto. Tudo o mais que você escreveu no Monica, como notas, relações e atividades, fica no Monica.
 
 :::warning
 O arquivo inclui os campos que você marcou como sensíveis. Qualquer pessoa que o receba pode lê-los. Para compartilhar apenas alguns dados, use @doc(sharing.create-link, "um link de compartilhamento") em vez disso.
 :::
 
-## O que não está disponível
+## Mais de um contato
 
-- **Um contato por vez.** Ainda não há como exportar um cofre inteiro ou toda a sua conta pela web.
+- **Um grupo.** Na página de um grupo, abra o menu ao lado de **Adicionar alguém** e escolha **Exportar como vCard**. O arquivo contém o cartão do próprio grupo e depois um cartão para cada pessoa nele.
+- **Um cofre inteiro ou toda a sua conta.** **Exportar** nas suas configurações, ou **Exportar este cofre** nas configurações do cofre, prepara uma exportação do Monica, um arquivo `.json` e não um vCard, que você pode baixar por sete dias.
 
 Para trazer um arquivo de contatos, siga @doc(import.vcard). Para trazer contatos de um celular, ou manter um celular e um cofre sempre em sincronia, configure [CardDAV e CalDAV](/docs/carddav). Funciona nos dois sentidos.
 

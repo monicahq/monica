@@ -4,7 +4,7 @@ title: Inicia la sessió amb GitHub, Google, Apple, Microsoft o Facebook
 description: Fes servir un compte de GitHub, Google, Apple, Microsoft o Facebook per iniciar la sessió, i connecta’n un a un compte que ja tens.
 slug: inicia-la-sessio-amb-github-google-apple-microsoft-o-facebook
 section: el-teu-compte-i-la-seguretat
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Inicia la sessió amb GitHub, Google, Apple, Microsoft o Facebook
@@ -43,7 +43,7 @@ Inicia la sessió al servei si t’ho demana, i permet Monica. Tornes a Monica, 
 :::
 ::::
 
-El teu compte només es pot connectar a un servei alhora. Per canviar-ne, desconnecta primer l’actual.
+El teu compte es pot connectar a diversos serveis, cadascun una sola vegada. Connectar-ne un afegeix una manera d’entrar i no en treu cap.
 
 ## Desconnecta un servei
 

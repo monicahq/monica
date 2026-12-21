@@ -4,7 +4,7 @@ title: Dodaj coś, co posiadasz
 description: Zapisz w sejfie coś, co posiadasz, z typem, miejscem przechowywania, wartością i tagami.
 slug: dodaj-cos-co-posiadasz
 section: szablony-i-personalizacja
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Dodaj coś, co posiadasz
@@ -27,7 +27,7 @@ Wybierz składnik mienia w **Całe mienie**, aby otworzyć jego stronę. Góra s
 
 **Przegląd** pokazuje opis, a potem w sekcji **Szczegóły** pola jego typu, które zostały wypełnione, w grupach określonych przez typ. Puste pola nie są wyświetlane. Obok nich **Aktualna szacunkowa wartość** podaje jego ostatnią @doc(customise.possession-valuations, "wycenę"), jej źródło i zmianę względem poprzedniej albo wartość zadeklarowaną, dopóki nie ma wyceny. Krótka lista podaje jego typ, miejsce przechowywania, status, sposób i datę nabycia oraz od kogo pochodzi (oba odczytane z jego @doc(customise.possession-transactions, "transakcji")), kto go ubezpiecza i na jaką kwotę (odczytane z jego @doc(customise.possession-insurance, "ubezpieczenia")) oraz ile sztuk masz, jeśli więcej niż jedną.
 
-**Transakcje** zapisują pieniądze i zmiany własności, **Ubezpieczenie** zapisuje, jak jest ubezpieczony, po jednym wpisie na okres polisy, **Wyceny** zapisują, ile jest wart na przestrzeni lat, **Pochodzenie** zapisuje @doc(customise.possession-provenance, "skąd pochodzi") i kto go miał, **Konserwacja** zapisuje @doc(customise.possession-maintenance, "prace, które przy nim wykonano"), po jednym wpisie na każdą czynność, **Wypożyczenia** zapisują @doc(customise.possession-loans, "u kogo jest"), gdy opuszcza twoje ręce bez zmiany właściciela, a **Lokalizacje** zapisują @doc(customise.possession-locations, "gdzie jest przechowywany") teraz i wszędzie, gdzie był. Ostatnia sekcja strony, **Dokumenty**, jest wymieniona na liście, ale pojawi się w jednej z kolejnych wersji.
+**Oś czasu** zbiera w jednej liście wszystko, co zapisano w pozostałych sekcjach, jak pokazuje @doc(customise.possession-timeline). **Transakcje** zapisują pieniądze i zmiany własności, **Ubezpieczenie** zapisuje, jak jest ubezpieczony, po jednym wpisie na okres polisy, **Wyceny** zapisują, ile jest wart na przestrzeni lat, **Pochodzenie** zapisuje @doc(customise.possession-provenance, "skąd pochodzi") i kto go miał, **Konserwacja** zapisuje @doc(customise.possession-maintenance, "prace, które przy nim wykonano"), po jednym wpisie na każdą czynność, **Wypożyczenia** zapisują @doc(customise.possession-loans, "u kogo jest"), gdy opuszcza twoje ręce bez zmiany właściciela, a **Lokalizacje** zapisują @doc(customise.possession-locations, "gdzie jest przechowywany") teraz i wszędzie, gdzie był. Ostatnia sekcja strony, **Dokumenty**, jest wymieniona na liście, ale pojawi się w jednej z kolejnych wersji.
 
 **Edytuj** otwiera formularz, którym dodano składnik mienia, wypełniony tym, co zawiera: nazwą, opisem, polami typu, miejscem przechowywania, zadeklarowaną wartością, tagami i informacją, czy jest wyróżniony. Zmień, co trzeba, i wybierz **Zapisz zmiany**. Jego typu nie można zmienić. Opróżnienie pola usuwa to, co zawierało.
 

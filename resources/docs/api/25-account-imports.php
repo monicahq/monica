@@ -161,7 +161,7 @@ return [
                 'An account runs one import at a time. Sending a file while another import is reading, waiting for a decision, writing or being undone answers 422.',
                 'Send vault with a vCard file to import it into that vault and no other. The import is then bound to it: any other kind of file ends as refused once read, and PUT /imports/{accountImport} needs no vault and refuses another one or a new one.',
             ],
-            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'rateLimit' => 'Twenty requests per minute, per user, shared by every key and device.',
             'bodyParams' => [
                 ['name' => 'file', 'type' => 'file', 'required' => true, 'description' => 'The export, as the JSON file Monica 4 or this application wrote it, or a .vcf file holding one or more cards, at most 512 MB.'],
                 ['name' => 'vault', 'type' => 'string', 'required' => false, 'description' => 'A vault of the account the contacts of a vCard file go into, named by its slug or its id. Only a vCard file is then read. A vault of another account answers 404.'],
@@ -192,7 +192,7 @@ return [
                 ['name' => 'vault', 'type' => 'string', 'required' => false, 'description' => 'A vault of the account to write the file into, named by its slug or its id. Left out for an import sent with a vault. A vault of another account answers 404.'],
                 ['name' => 'vault_name', 'type' => 'string', 'required' => false, 'description' => 'The name of a new vault to write the file into, up to 255 characters. Required when vault is left out, unless the file holds several vaults or the import was sent with a vault.', 'example' => 'Dunder Mifflin'],
                 ['name' => 'add_contacts_already_held', 'type' => 'boolean', 'required' => false, 'description' => 'For a vCard file: true adds the cards the chosen vault already holds as new contacts, false or left out leaves them out. Ignored for a new vault and for any other file.', 'example' => false],
-                ['name' => 'me_contact', 'type' => 'string', 'required' => false, 'description' => 'The id, in the file, of the contact who is you, or null for none. A contact the file does not hold answers 422.', 'example' => $michaelInTheFile],
+                ['name' => 'me_contact', 'type' => 'string', 'required' => false, 'description' => 'The id, in the file, of the contact who is you, up to 64 characters, or null for none. A contact the file does not hold answers 422.', 'example' => $michaelInTheFile],
             ],
             'returns' => 'The import object, writing.',
             'responseStatus' => 202,

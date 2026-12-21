@@ -4,7 +4,7 @@ title: Comhroinn teagmhálaí le nasc
 description: Déan nasc príobháideach inléite amháin chuig teagmhálaí amháin a thaispeánann an méid a roghnaíonn tú amháin, a féadfaidh dul in éag agus a féadfar a stopadh am ar bith.
 slug: comhroinn-teagmhalai-le-nasc
 section: comhroinnt-easportail-agus-sioncronu
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Comhroinn teagmhálaí le nasc
@@ -19,11 +19,11 @@ Ní féidir ach teagmhálaithe a chomhroinnt ar an mbealach seo. Níl aon nasc c
 
 ::::steps
 :::step title="Oscail na naisc chomhroinnte"
-Ar leathanach Joey, oscail an roghchlár in aice le **Cuir an teagmhálaí in eagar** agus roghnaigh **Comhroinn**. Liostaíonn an scáileán na naisc a rinne tú dó cheana.
+Ar leathanach Joey, oscail an roghchlár in aice le **Cuir an teagmhálaí in eagar** agus roghnaigh **Comhroinn**. Fad a bhíonn nasc leis beo, insíonn an mhír an líon ina ionad, mar shampla **Comhroinnte le nasc amháin**. Liostaíonn an scáileán na naisc a rinne tú dó cheana.
 :::
 
 :::step title="Tosaigh nasc nua"
-Roghnaigh **Cruthaigh nasc comhroinnte**, nó **Cruthaigh do chéad nasc comhroinnte** nuair nach bhfuil ceann ann go fóill.
+Roghnaigh **Cruthaigh nasc comhroinnte**. Nuair nach bhfuil ceann ann go fóill, deir an scáileán **Cruthaigh do chéad nasc comhroinnte** os cionn an chnaipe chéanna.
 
 ::screenshot{label="An fhoirm Comhroinn Joey Tribbiani, le Ainmnigh an nasc seo, Cé dó a bhfuil sé, Stopann ag obair, Pasfhocal agus na roghanna ar cad a fheiceann an faighteoir" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Coinníonn Monica gach cuairt. Is féidir leis an duine a ritheann do Monica rog
 
 ## Athraigh an méid a thaispeánann nasc
 
-Ar an nasc, roghnaigh **Athraigh** nó **Athraigh cad a thaispeánann Do Rachel, an chóisir bhreithlae**, coigeartaigh na rannáin, an dáta éaga nó an pasfhocal, ansin roghnaigh **Sábháil a thaispeánann sé**. Deir Monica **Athraítear an nasc.** Fanann an seoladh mar a bhí, agus feiceann Rachel an t-athrú an chéad uair eile a osclaíonn sí leathanach.
+Ar an nasc, roghnaigh **Athraigh**. In **Athraigh cad a thaispeánann Do Rachel, an chóisir bhreithlae**, coigeartaigh na rannáin, an dáta éaga nó an pasfhocal, ansin roghnaigh **Sábháil a thaispeánann sé**. Deir Monica **Athraítear an nasc.** Fanann an seoladh mar a bhí, agus feiceann Rachel an t-athrú an chéad uair eile a osclaíonn sí leathanach.
 
 Chun an pasfhocal a bhaint, ticeáil **Stop ag iarraidh pasfhocail**. Chun an ceann reatha a choinneáil, fág **Pasfhocal** folamh.
 

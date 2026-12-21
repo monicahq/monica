@@ -4,7 +4,7 @@ title: Konfigūracijos žinynas
 description: Raskite kiekvieną nustatymą, kurį egzempliorius skaito iš aplinkos, jo numatytąją reikšmę, ką jis veikia ir ar jį gali keisti administravimo erdvė.
 slug: konfiguracijos-zinynas
 section: paleiskite-savo-egzemplioriu
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Konfigūracijos žinynas
@@ -78,10 +78,12 @@ Prieigos raktai remiasi `PASSKEYS_USER_HANDLE_SECRET`, kurio reikšmė yra `APP_
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE` | `file`, `database` | Kur laikoma `php artisan down` būsena. | Ne |
 | `MONICA_INSTANCE` | `APP_URL` serveris | Pavadinimas, kurį egzempliorius nurodo adresu `/api/status`. | Ne |
 | `MONICA_VERSION` | Įdiegtas leidimas | Versija, kurią egzempliorius nurodo adresu `/api/status`. Palikite nenustatytą. | Ne |
-| `MONICA_TERMS_URL` | `https://monicahq.com/terms` | Kur yra jūsų egzemplioriaus naudojimo sąlygos. | Ne |
-| `MONICA_PRIVACY_URL` | `https://monicahq.com/privacy` | Kur yra jūsų egzemplioriaus privatumo politika. | Ne |
+| `MONICA_COMMIT` | Įdiegtas commit | Commit, kurį `monica:setup` palygina, kad nuspręstų, ar pradinius duomenis reikia įrašyti iš naujo. Palikite nenustatytą. | Ne |
+| `MONICA_TERMS_URL` | `https://monicahq.com/en/terms` | Kur yra jūsų egzemplioriaus naudojimo sąlygos. | Ne |
+| `MONICA_PRIVACY_URL` | `https://monicahq.com/en/privacy` | Kur yra jūsų egzemplioriaus privatumo politika. | Ne |
 | `MONICA_MARKETING_URL` | `https://www.monicahq.com` | Viešoji svetainė, į kurią veda šio vadovo antraštė. | Ne |
 | `MONICA_SEARCH_ENGINE_INDEXING` | `true` | Ar paieškos sistemos gali įtraukti į sąrašą puslapius, kuriuos gali skaityti bet kas: šį vadovą, programuotojų dokumentaciją ir prekyvietę. Kiti puslapiai neįtraukiami, kad ir kas čia nurodyta. | Ne |
+| `MONICA_SHARE_LINK_VISIT_RETENTION_IN_DAYS` | Nėra | Kiek dienų saugomi bendrinimo nuorodos apsilankymai. Tuščia reikšmė saugo visus apsilankymus. | Ne |
 | `MONICA_SUPPORT_ENABLED` | `false` | Ar žmonės gali rašyti administratoriams iš Monica vidaus. | Ne |
 | `MONICA_CHANGELOG_ENABLED` | `false` | Ar egzempliorius rodo skiltį „Naujienos“ su balsais ir komentarais. | Taip |
 
@@ -100,6 +102,7 @@ Prieigos raktai remiasi `PASSKEYS_USER_HANDLE_SECRET`, kurio reikšmė yra `APP_
 | `MYSQL_ATTR_SSL_CA` | Nėra | Liudijimų institucijos failas, skirtas prisijungti prie MySQL ar MariaDB per TLS. |
 | `DB_SSLMODE` | `prefer` | Kaip PostgreSQL naudoja TLS. |
 | `DB_FOREIGN_KEYS` | `true` | Ar SQLite taiko išorinius raktus. Palikite įjungtą. |
+| `MONICA_SMART_LIST_QUERY_TIMEOUT_IN_SECONDS` | `5` | Kiek ilgai užklausa, kuria remiasi išmanusis sąrašas, gali veikti MySQL, MariaDB ar PostgreSQL, kol ji nutraukiama. SQLite tokios ribos neturi. |
 
 Nė vieno iš jų negalima keisti iš administravimo erdvės.
 
@@ -166,6 +169,7 @@ Nė vieno iš jų negalima keisti iš administravimo erdvės.
 | `AWS_USE_PATH_STYLE_ENDPOINT` | `false` | Nustatykite `true` tokioms paslaugoms kaip MinIO. | Ne |
 | `AWS_URL` | Nėra | Viešasis krepšelio adresas, kai jis skiriasi nuo galinio taško. | Ne |
 | `MONICA_MAX_FILE_SIZE_IN_KILOBYTES` | `10240` | Didžiausias vieno įkėlimo dydis. Laikykite jį mažesnį už `upload_max_filesize` ir `post_max_size` PHP konfigūracijoje. | Taip |
+| `MONICA_PHOTO_MAX_SIDE_IN_PIXELS` | Nėra | Ilgiausia kraštinė pikseliais, kurią gali išlaikyti į vaizdo lauką pridėta JPEG, PNG ar WebP nuotrauka. Didesnė sumažinama ir išsaugoma kaip WebP, be EXIF duomenų, o originalas nesaugomas. Tuščia reikšmė palieka kiekvieną nuotrauką tokią, kokia įkelta. | Ne |
 | `MONICA_ORPHANED_FILE_GRACE_PERIOD_IN_DAYS` | `30` | Kiek dienų laikomas failas, į kurį niekas nenurodo, kol jis pašalinamas. Laikykite ne mažiau nei 30, tiek dienų ištrintas įrašas laukia šiukšlinėje. | Taip |
 
 ## Prisijungimas
@@ -173,6 +177,7 @@ Nė vieno iš jų negalima keisti iš administravimo erdvės.
 | Nustatymas | Numatytoji reikšmė | Ką veikia | Administravimo erdvė |
 | --- | --- | --- | --- |
 | `MONICA_REGISTRATION_ENABLED` | `true` | Ar kas nors gali susikurti paskyrą. Tai neturi įtakos žmonėms, kurie jau ją turi. | Taip |
+| `MONICA_PREVIEW_LIST_ENABLED` | `false` | Ar lankytojas gali palikti el. pašto adresą ir laukti paskyros, kol registracija uždaryta. Administratorius jį įleidžia administravimo erdvės skiltyje **Laukiančiųjų sąrašas**. | Taip |
 | `MONICA_MAGIC_LINK_ENABLED` | `true` | Ar kas nors gali prisijungti per el. paštu atsiųstą nuorodą. | Taip |
 | `MONICA_MAGIC_LINK_DURATION_MINUTES` | `5` | Kiek laiko veikia prisijungimo nuoroda. | Taip |
 | `MONICA_REMEMBER_DURATION_DAYS` | `400` | Kiek laiko prisijungęs lieka tas, kas pažymi „prisiminti mane“. | Taip |
@@ -279,7 +284,7 @@ Keturi apribojimai ir `CASHIER_CURRENCY` rodomi administravimo erdvės ekrane **
 
 Jie skirti žmonėms, kurie dirba su pačia Monica. Egzemplioriuje, kuriuo naudojasi žmonės, palikite juos nenustatytus.
 
-`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_ALIGN`, `LOCALIZATION_FILTER_ENABLED`, `LOCALIZATION_INLINE`, `LANG_PUBLISHER_ALIGN`, `LANG_PUBLISHER_INLINE`, `VENDOR_PATH`, `TRANSLATION_GOOGLE_ENABLED`, `TRANSLATION_GOOGLE_PRIORITY`, `TRANSLATION_DEEPL_ENABLED`, `TRANSLATION_DEEPL_KEY`, `TRANSLATION_DEEPL_PRIORITY`, `TRANSLATION_YANDEX_ENABLED`, `TRANSLATION_YANDEX_KEY`, `TRANSLATION_YANDEX_FOLDER_ID`, `TRANSLATION_YANDEX_PRIORITY`.
+`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_FILTER_ENABLED`, `VENDOR_PATH`.
 
 Laravel Telescope yra derinimo įrankis, pagal numatytąją reikšmę išjungtas: `TELESCOPE_ENABLED`, `TELESCOPE_DOMAIN`, `TELESCOPE_PATH`, `TELESCOPE_DRIVER`, `TELESCOPE_QUEUE_CONNECTION`, `TELESCOPE_QUEUE`, `TELESCOPE_QUEUE_DELAY`, `TELESCOPE_RESPONSE_SIZE_LIMIT`, `TELESCOPE_BATCH_WATCHER`, `TELESCOPE_CACHE_WATCHER`, `TELESCOPE_CLIENT_REQUEST_WATCHER`, `TELESCOPE_COMMAND_WATCHER`, `TELESCOPE_DUMP_WATCHER`, `TELESCOPE_DUMP_WATCHER_ALWAYS`, `TELESCOPE_EVENT_WATCHER`, `TELESCOPE_EXCEPTION_WATCHER`, `TELESCOPE_GATE_WATCHER`, `TELESCOPE_JOB_WATCHER`, `TELESCOPE_LOG_WATCHER`, `TELESCOPE_MAIL_WATCHER`, `TELESCOPE_MODEL_WATCHER`, `TELESCOPE_NOTIFICATION_WATCHER`, `TELESCOPE_QUERY_WATCHER`, `TELESCOPE_REDIS_WATCHER`, `TELESCOPE_REQUEST_WATCHER`, `TELESCOPE_SCHEDULE_WATCHER`, `TELESCOPE_VIEW_WATCHER`.
 
@@ -295,8 +300,10 @@ Monica skaito ir šiuos. Kiekvienas jų derina pirmiau minėtą paslaugą arba s
 - **Kitos eilės.** `BEANSTALKD_QUEUE_HOST`, `BEANSTALKD_QUEUE`, `BEANSTALKD_QUEUE_RETRY_AFTER`, `SQS_PREFIX`, `SQS_QUEUE`, `SQS_SUFFIX`.
 - **SQL Server**, kurio Monica nepalaiko. `DB_ENCRYPT`, `DB_TRUST_SERVER_CERTIFICATE`.
 - **Cloudflare.** `LARAVEL_CLOUDFLARE_REPLACE_IP`.
+- **Octane**, skirta vaizdui `main-octane-frankenphp`. `OCTANE_SERVER`, `OCTANE_HTTPS`, `OCTANE_STATE_FILE`, `OCTANE_ROADRUNNER_COMMAND`, `OCTANE_ROADRUNNER_HTTP_MIDDLEWARE`.
+- **MCP programėlės.** `OPENAI_APPS_CHALLENGE_TOKEN`, žetonas, kurį OpenAI duoda MCP serverio domenui patvirtinti. Palikite tuščią, nebent skelbiate programėlę.
 - **Žurnalai.** `LOG_DEPRECATIONS_CHANNEL`, `LOG_DEPRECATIONS_TRACE`, `LOG_STDERR_FORMATTER`, `LOG_SYSLOG_FACILITY`, `LOG_SLACK_WEBHOOK_URL`, `LOG_SLACK_USERNAME`, `LOG_SLACK_EMOJI`, `LOG_PAPERTRAIL_HANDLER`, `PAPERTRAIL_URL`, `PAPERTRAIL_PORT`, `SLACK_BOT_USER_OAUTH_TOKEN`, `SLACK_BOT_USER_DEFAULT_CHANNEL`.
 - **Paieška.** `SCOUT_IDENTIFY`, `TYPESENSE_PATH`, `TYPESENSE_CONNECTION_TIMEOUT_SECONDS`, `TYPESENSE_HEALTHCHECK_INTERVAL_SECONDS`, `TYPESENSE_NUM_RETRIES`, `TYPESENSE_RETRY_INTERVAL_SECONDS`, `TYPESENSE_IMPORT_ACTION`, `TYPESENSE_MAX_TOTAL_RESULTS`, `TURBOPUFFER_API_KEY`, `TURBOPUFFER_BASE_URL`, `TURBOPUFFER_REGION`, `TURBOPUFFER_TIMEOUT`, `TURBOPUFFER_CONNECT_TIMEOUT`, `TURBOPUFFER_RETRIES`.
 - **Tekstinės žinutės.** `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY`, `VONAGE_SIGNATURE_SECRET`, `VONAGE_APP_NAME`, `VONAGE_APP_VERSION`.
-- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
+- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_CRONS_MONITOR_SCHEDULED_TASKS`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EVALUATE_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
 - **Nightwatch.** `NIGHTWATCH_SERVER`, `NIGHTWATCH_DEPLOY`, `LARAVEL_CLOUD_DEPLOY_UUID`, `FORGE_DEPLOY_COMMIT`, `VAPOR_COMMIT_HASH`, `NIGHTWATCH_LOG_LEVEL`, `NIGHTWATCH_INGEST_URI`, `NIGHTWATCH_INGEST_TIMEOUT`, `NIGHTWATCH_INGEST_CONNECTION_TIMEOUT`, `NIGHTWATCH_INGEST_EVENT_BUFFER`, `NIGHTWATCH_COMMAND_SAMPLE_RATE`, `NIGHTWATCH_EXCEPTION_SAMPLE_RATE`, `NIGHTWATCH_FEATURE_SAMPLE_RATE`, `NIGHTWATCH_SCHEDULED_TASK_SAMPLE_RATE`, `NIGHTWATCH_CAPTURE_EXCEPTION_SOURCE_CODE`, `NIGHTWATCH_IGNORE_CACHE_EVENTS`, `NIGHTWATCH_IGNORE_MAIL`, `NIGHTWATCH_IGNORE_NOTIFICATIONS`, `NIGHTWATCH_IGNORE_OUTGOING_REQUESTS`, `NIGHTWATCH_IGNORE_QUERIES`, `NIGHTWATCH_REDACT_HEADERS`, `NIGHTWATCH_REDACT_PAYLOAD_FIELDS`.

@@ -4,7 +4,7 @@ title: Névjegy megosztása hivatkozással
 description: Készíts egyetlen névjegyhez privát, csak olvasható hivatkozást, amely csak azt mutatja, amit te választasz, lejárhat, és bármikor leállítható.
 slug: nevjegy-megosztasa
 section: megosztas-exportalas-es-szinkronizalas
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Névjegy megosztása hivatkozással
@@ -19,11 +19,11 @@ Csak névjegyeket lehet így megosztani. Egy teljes széfhez nincs hivatkozás.
 
 ::::steps
 :::step title="Nyisd meg a megosztási hivatkozásokat"
-Joey oldalán nyisd meg a **Névjegy szerkesztése** melletti menüt, és válaszd a **Megosztás** lehetőséget. A képernyő felsorolja a hozzá már elkészített hivatkozásokat.
+Joey oldalán nyisd meg a **Névjegy szerkesztése** melletti menüt, és válaszd a **Megosztás** lehetőséget. Amíg él egy hozzá tartozó hivatkozás, a menüpont ehelyett megmondja, hányról van szó, például **Egy hivatkozással megosztva**. A képernyő felsorolja a hozzá már elkészített hivatkozásokat.
 :::
 
 :::step title="Indíts egy új hivatkozást"
-Válaszd a **Megosztási hivatkozás létrehozása** lehetőséget, vagy ha még nincs egy sem, a **Hozd létre az első megosztási hivatkozásodat** lehetőséget.
+Válaszd a **Megosztási hivatkozás létrehozása** lehetőséget. Ha még nincs egy sem, a képernyő ugyanezen gomb fölött ezt írja: **Hozd létre az első megosztási hivatkozásodat**.
 
 ::screenshot{label="A Joey Tribbiani megosztása űrlap a Nevezd el ezt a hivatkozást, Kinek szól, Megszűnik működni, Jelszó mezővel és a címzett által látott tartalom választásaival" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ A Monica minden látogatást megőriz. Aki a Monicádat üzemelteti, dönthet ú
 
 ## Módosítsd, mit mutat a hivatkozás
 
-A hivatkozáson válaszd a **Módosítás** vagy a **Módosítsd, mit mutat a(z) Rachelnek, a szülinapi buli** lehetőséget, módosítsd a szakaszokat, a lejáratot vagy a jelszót, majd válaszd az **Annak mentése, amit mutat** lehetőséget. A Monica ezt írja: **A hivatkozás módosítva.** A cím ugyanaz marad, és Rachel a változást akkor látja, amikor legközelebb megnyit egy oldalt.
+A hivatkozáson válaszd a **Módosítás** lehetőséget. A **Módosítsd, mit mutat a(z) Rachelnek, a szülinapi buli** alatt módosítsd a szakaszokat, a lejáratot vagy a jelszót, majd válaszd az **Annak mentése, amit mutat** lehetőséget. A Monica ezt írja: **A hivatkozás módosítva.** A cím ugyanaz marad, és Rachel a változást akkor látja, amikor legközelebb megnyit egy oldalt.
 
 A jelszó eltávolításához jelöld be a **Ne kérjen többé jelszót** lehetőséget. A jelenlegi megtartásához hagyd üresen a **Jelszó** mezőt.
 

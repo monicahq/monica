@@ -4,7 +4,7 @@ title: Prowadź rekord zwierzęcia lub czegoś innego
 description: Zapisz zwierzę lub cokolwiek innego, co nie jest osobą, jako profil i zobacz, czym różni się od kontaktu.
 slug: prowadz-rekord-zwierzecia-lub-czegos-innego
 section: osoby
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Prowadź rekord zwierzęcia lub czegoś innego
@@ -13,7 +13,7 @@ Nie wszystko, co chcesz zapamiętać, jest osobą. Ross miał małpkę o imieniu
 
 ## Profile i kontakty
 
-Profil to rekord czegoś, co nie jest osobą. Każdy profil należy do jakiegoś rodzaju profilu, a Monica przygotowuje dla ciebie jeden rodzaj: **Zwierzęta**. Inne rodzaje możesz tworzyć w ustawieniach konta, w części **Rodzaje profili**.
+Profil to rekord czegoś, co nie jest osobą. Każdy profil należy do jakiegoś rodzaju profilu, a Monica przygotowuje dla ciebie jeden rodzaj: **Zwierzęta**. Inne rodzaje możesz tworzyć w ustawieniach konta, w części **Kontakty i nie tylko**.
 
 Profil różni się od kontaktu na dwa sposoby:
 
@@ -24,7 +24,7 @@ Profil różni się od kontaktu na dwa sposoby:
 
 ## Dodaj zwierzę
 
-Każdy rodzaj profilu ma własną pozycję w pasku bocznym sejfu, w części **Twoje relacje**, po **Osoby**. Rodzaj pojawia się w każdym sejfie, gdy zostanie włączony i opublikowany zostanie jeden z jego szablonów.
+Każdy rodzaj profilu ma własną pozycję w pasku bocznym sejfu, pod nagłówkiem **Osoby**, po **Osoby**. Rodzaj pojawia się w każdym sejfie, gdy zostanie włączony i opublikowany zostanie jeden z jego szablonów.
 
 ::::steps
 :::step title="Otwórz listę zwierząt"
@@ -85,18 +85,18 @@ Wybierz **Zapisz**. Monica mówi **Marcel zostało zapisane.** i znowu pokazuje 
 
 Poprawienie profilu nigdy nie przenosi go do nowszej wersji jego szablonu. Jeśli szablon **Podstawowe zwierzę** zyskał pole od czasu zapisania Marcela, jego formularz nadal pyta o to, o co pyta jego własna wersja.
 
-Profilu nie możesz jeszcze usunąć w wersji internetowej.
+Aby usunąć profil, otwórz jego formularz **Edytuj** i na dole wybierz **Usuń Marcel**, a potem potwierdź. Trafia do kosza sejfu, skąd możesz go przywrócić w ustawieniach sejfu przez 30 dni.
 
 ## Gdy w pasku bocznym brakuje rodzaju profilu
 
-Rodzaj jest wyłączony w ustawieniach konta albo żaden z jego szablonów nie jest opublikowany. Włącz go ponownie w części **Rodzaje profili** i sprawdź, czy jego szablon, **Podstawowe zwierzę** dla zwierząt, jest opublikowany i włączony. Zapisane już profile są zachowane w obu przypadkach, a wyszukiwanie nadal je znajduje.
+Rodzaj jest wyłączony w ustawieniach konta albo żaden z jego szablonów nie jest opublikowany. Włącz go ponownie w części **Kontakty i nie tylko** i sprawdź, czy jego szablon, **Podstawowe zwierzę** dla zwierząt, jest opublikowany i włączony. Zapisane już profile są zachowane w obu przypadkach, a wyszukiwanie nadal je znajduje.
 
 ## Gdy nie można dodać profilu
 
 Lista rodzaju profilu mówi, dlaczego nie możesz do niej dodawać:
 
-- **Ten typ jest wyłączony.** Rodzaj profilu jest wyłączony w ustawieniach konta. Włącz go ponownie w części **Rodzaje profili**.
-- **Nie można nic dodać, dopóki nie zostanie opublikowany szablon.** Żaden szablon tego rodzaju profilu nie jest opublikowany i włączony. W ustawieniach konta sprawdź, czy szablon, **Podstawowe zwierzę** dla zwierząt, jest opublikowany i włączony.
+- **Ten typ jest wyłączony.** Rodzaj profilu jest wyłączony w ustawieniach konta. Włącz go ponownie w części **Kontakty i nie tylko**.
+- **Nie można nic dodać, dopóki nie zostanie opublikowany szablon dla rodzaju Zwierzęta.** Żaden szablon tego rodzaju profilu nie jest opublikowany i włączony. W ustawieniach konta sprawdź, czy szablon, **Podstawowe zwierzę** dla zwierząt, jest opublikowany i włączony.
 
 ## Dalsze kroki
 

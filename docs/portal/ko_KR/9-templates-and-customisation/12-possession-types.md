@@ -4,7 +4,7 @@ title: 가진 것을 설명하기
 description: 가지고 있는 것의 종류와 각 종류가 담는 세부 정보를 설정하세요. 계정의 모든 보관함이 함께 씁니다.
 slug: gajin-geoseul-seolmyeonghagi
 section: tempeullitgwa-sayongja-jijeong
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # 가진 것을 설명하기
@@ -19,7 +19,7 @@ last_updated: 2026-11-20
 
 가입할 때 고른 언어로 쓰여 있습니다. 직접 만든 유형과 마찬가지로 내 것입니다. 이름을 바꾸고, 필드를 바꾸고, 필요 없는 것은 삭제하세요. 삭제한 유형은 돌아오지 않습니다.
 
-유형은 물건의 종류를 설명합니다. 물건이 보관된 곳은 별도의 [위치](locations) 목록이고, 물건 자체는 나의 @doc(customise.possessions, "소유물")입니다.
+유형은 물건의 종류를 설명합니다. 물건이 보관된 곳은 별도의 @doc(customise.locations, "위치") 목록이고, 물건 자체는 나의 @doc(customise.possessions, "소유물")입니다.
 
 ## 유형 추가하기
 
@@ -55,6 +55,7 @@ last_updated: 2026-11-20
 | --- | --- |
 | 텍스트 | 일련 번호처럼 몇 단어 |
 | 숫자 | 정격 출력처럼 수량 |
+| 연도 | 빈티지 연도처럼 한 해 |
 | 날짜 | 보증 만료일처럼 하루 |
 | 예 또는 아니요 | 두 가지 답 중 하나 |
 | 목록에서 선택 | 직접 쓴 선택지 중 하나 |

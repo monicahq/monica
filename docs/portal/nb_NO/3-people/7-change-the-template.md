@@ -4,7 +4,7 @@ title: Bytt mal for en kontakt
 description: Flytt noen over på en annen mal, se på forhånd hva som skjer med alt du skrev om dem, og gå tilbake hvis du ombestemmer deg.
 slug: bytt-mal
 section: personer
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Bytt mal for en kontakt
@@ -122,8 +122,7 @@ Skript og KI-assistenter kan gjøre det samme, med de samme reglene og de samme 
 
 ## Hva du ikke kan gjøre ennå
 
-- **Bytte mal for noe som ikke er en person**, som et dyr. Foreløpig kan bare kontakter bytte mal.
-- **Endre mange personer samtidig.** På skjermen endrer du én person om gangen.
+- **Bytte mal for én enkelt profil**, som ett dyr. Profiler bytter mal alle sammen, fra siden **Statistikk** i listen deres, slik @doc(templates.change-many) forklarer.
 - **Velge en mal som er slått av.** En mal som er slått av, tilbys ikke. En person som allerede bruker den, beholder den til du flytter dem.
 
 ## Neste steg

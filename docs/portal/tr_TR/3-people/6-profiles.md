@@ -4,7 +4,7 @@ title: Bir evcil hayvanın ya da başka bir şeyin kaydını tutun
 description: Bir evcil hayvanı ya da kişi olmayan başka bir şeyi profil olarak kaydedin ve kişiden nasıl ayrıldığını görün.
 slug: bir-evcil-hayvanin-ya-da-baska-bir-seyin-kaydini-tutun
 section: kisiler
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Bir evcil hayvanın ya da başka bir şeyin kaydını tutun
@@ -13,7 +13,7 @@ Hatırlamak istediğiniz her şey bir insan değildir. Ross’un Marcel adında 
 
 ## Profiller ve kişiler
 
-Profil, insan olmayan bir şeyin kaydıdır. Her profil bir profil türüne aittir ve Monica sizin için tek bir tür hazırlar: **Hayvanlar**. Başka türleri hesap ayarlarınızda **Profil türleri** altında oluşturabilirsiniz.
+Profil, insan olmayan bir şeyin kaydıdır. Her profil bir profil türüne aittir ve Monica sizin için tek bir tür hazırlar: **Hayvanlar**. Başka türleri hesap ayarlarınızda **Kişiler ve daha fazlası** altında oluşturabilirsiniz.
 
 Bir profil, bir kişiden iki bakımdan ayrılır:
 
@@ -24,7 +24,7 @@ Bir profil, bir kişiden iki bakımdan ayrılır:
 
 ## Bir evcil hayvan ekleyin
 
-Her profil türünün kasanın kenar çubuğunda, **İlişkileriniz** altında, **Kişiler** seçeneğinden sonra kendi girişi vardır. Bir tür, açıldığında ve şablonlarından biri yayımlandığında her kasada görünür.
+Her profil türünün kasanın kenar çubuğundaki **Kişiler** grubunda, **Kişiler** seçeneğinden sonra kendi girişi vardır. Bir tür, açıldığında ve şablonlarından biri yayımlandığında her kasada görünür.
 
 ::::steps
 :::step title="Hayvanlar listesini açın"
@@ -85,18 +85,18 @@ Adı ya da herhangi bir alanı düzeltin. Bir alanın tuttuğunu kaldırmak içi
 
 Bir profili düzeltmek onu şablonunun daha yeni bir sürümüne asla taşımaz. **Temel hayvan** şablonu Marcel yazıldığından beri bir alan kazandıysa, formu yine kendi sürümünün sorduklarını sorar.
 
-Bir profili henüz web üzerinden silemezsiniz.
+Bir profili silmek için **Düzenle** formunu açın, altta **Marcel’u sil** seçeneğini seçin ve onaylayın. Profil kasanın çöp kutusuna gider; 30 gün boyunca kasa ayarlarından geri yükleyebilirsiniz.
 
 ## Bir profil türü kenar çubuğunda yoksa
 
-Tür hesap ayarlarınızda kapatılmıştır ya da şablonlarından hiçbiri yayımlanmamıştır. **Profil türleri** altından yeniden açın ve şablonunun, hayvanlar için **Temel hayvan**, yayımlandığını ve açık olduğunu kontrol edin. Önceden yazılmış profiller her iki durumda da korunur ve arama onları yine bulur.
+Tür hesap ayarlarınızda kapatılmıştır ya da şablonlarından hiçbiri yayımlanmamıştır. **Kişiler ve daha fazlası** altından yeniden açın ve şablonunun, hayvanlar için **Temel hayvan**, yayımlandığını ve açık olduğunu kontrol edin. Önceden yazılmış profiller her iki durumda da korunur ve arama onları yine bulur.
 
 ## Ekle kullanılamıyorsa
 
 Bir profil türünün listesi, ona ekleme yapamadığınızda nedenini söyler:
 
-- **Bu tür devre dışı.** Profil türü hesap ayarlarınızda kapatılmıştır. **Profil türleri** altından yeniden açın.
-- **Bir şablon yayımlanana kadar hiçbir şey eklenemez.** Bu profil türünün hiçbir şablonu yayımlanmamış ve açılmamıştır. Hesap ayarlarınızda şablonun, hayvanlar için **Temel hayvan**, yayımlandığını ve açık olduğunu kontrol edin.
+- **Bu tür devre dışı.** Profil türü hesap ayarlarınızda kapatılmıştır. **Kişiler ve daha fazlası** altından yeniden açın.
+- **Hayvanlar için bir şablon yayımlanana kadar hiçbir şey eklenemez.** Bu profil türünün hiçbir şablonu yayımlanmamış ve açılmamıştır. Hesap ayarlarınızda şablonun, hayvanlar için **Temel hayvan**, yayımlandığını ve açık olduğunu kontrol edin.
 
 ## Sonraki adımlar
 

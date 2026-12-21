@@ -216,7 +216,7 @@ return [
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $identifier,
-            'returns' => 'Nothing. A type that is supplied or in use answers 422 naming that reason, and one belonging to somebody else answers 404.',
+            'returns' => 'Nothing. A supplied type answers 422 on relationshipType with The type came with your account and stays., one in use answers 422 on relationshipType with Relationships are written with this type, so it stays., and one belonging to somebody else answers 404.',
             'responseStatus' => 204,
             'response' => [],
         ],

@@ -4,7 +4,7 @@ title: Cambiar la plantilla de un contacto
 description: Pase a alguien a otra plantilla, vea de antemano qué ocurre con todo lo que escribió sobre esa persona y dé marcha atrás si cambia de opinión.
 slug: cambiar-la-plantilla
 section: personas
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Cambiar la plantilla de un contacto
@@ -122,8 +122,7 @@ Los scripts y los asistentes de IA pueden hacer lo mismo, con las mismas reglas 
 
 ## Lo que todavía no puede hacer
 
-- **Cambiar la plantilla de algo que no es una persona**, como un animal. Por ahora solo los contactos pueden cambiar de plantilla.
-- **Cambiar a muchas personas a la vez.** En la pantalla, cambia a una persona cada vez.
+- **Cambiar la plantilla de un solo perfil**, como un animal. Los perfiles cambian de plantilla todos juntos, desde la página **Estadísticas** de su lista, como explica @doc(templates.change-many).
 - **Elegir una plantilla que está desactivada.** Una plantilla desactivada no se ofrece. Una persona que ya la usa la conserva hasta que la cambie.
 
 ## Pasos siguientes

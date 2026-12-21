@@ -4,7 +4,7 @@ title: How Monica is organised
 description: Understand how accounts, vaults, contacts, profiles and templates fit together and what belongs to what in Monica.
 slug: how-monica-is-organised
 section: start-here
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # How Monica is organised
@@ -51,7 +51,7 @@ The difference matters for relationships. Ross can be Rachel’s **friend**, bec
 
 ## Templates shape every page
 
-A template decides what a page holds: which tabs it has, which sections each tab shows, and which fields each section offers. Monica starts you with two, **Basic contact** for people and **Basic animal** for pets.
+A template decides what a page holds: which tabs it has, which sections each tab shows, and which fields each section offers. Every new vault uses **Basic contact** for people and **Basic animal** for pets. Monica also gives you **Essentials**, **Friends and family**, **Professional network** and **Full portrait** for people, and **Animal** for pets, to pick from instead.
 
 When you opened Rachel’s page in @doc(start.first-contact), its **General** and **Ways to connect** tabs came from **Basic contact**. The **Overview** and **Relationships** tabs are always there, whatever the template.
 
@@ -65,7 +65,7 @@ Everything else is yours to shape through templates. A birthday or a gender is n
 
 ## The contact that stands for you
 
-Monica has the idea of a contact that represents you, called the Me contact. No screen creates it yet, so you will not see it in your vault today.
+Every vault holds a contact that represents you, called the Me contact. Monica creates it with the vault, under your name, and its page is marked **You**. It does not count toward the free plan on monicahq.com.
 
 ## Next steps
 

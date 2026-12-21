@@ -4,7 +4,7 @@ title: Adicionar os seus próprios tipos de relação
 description: Adicione tipos de relação seus, como Padrinho, e arrume-os numa categoria.
 slug: tipos-de-relacao
 section: modelos-e-personalizacao
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Adicionar os seus próprios tipos de relação
@@ -52,7 +52,7 @@ O sentido de um tipo fica fixo depois de haver relações a usá-lo, e sempre nu
 ## Deixar de oferecer um tipo, ou eliminá-lo
 
 - **Deixar de o oferecer.** No tipo, desative **Oferecer este tipo para novas relações**. Sai do formulário de relação, e tudo o que já foi escrito com ele continua a ler-se como está.
-- **Eliminá-lo.** Escolha **Eliminar** e depois **Eliminar o tipo**. Isto só funciona para um tipo que adicionou e que nenhuma relação usa. O Monica recusa os outros: **O tipo veio com a sua conta e fica**, ou **Há relações escritas com este tipo, por isso ele fica**.
+- **Eliminá-lo.** Escolha **Eliminar este tipo** e depois **Eliminar o tipo**. Isto só funciona para um tipo que adicionou e que nenhuma relação usa. O Monica recusa os outros: **O tipo veio com a sua conta e fica**, ou **Há relações escritas com este tipo, por isso ele fica**.
 
 ## Categorias
 

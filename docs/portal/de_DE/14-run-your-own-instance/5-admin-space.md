@@ -4,7 +4,7 @@ title: Wofür der Verwaltungsbereich da ist
 description: Verstehen Sie, was ein Administrator im Verwaltungsbereich tun kann, was jeder Bereich enthält, was außer Reichweite bleibt und wie jede Aktion festgehalten wird.
 slug: verwaltungsbereich
 section: eigene-instanz-betreiben
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Wofür der Verwaltungsbereich da ist
@@ -31,6 +31,7 @@ Die übrigen Bereiche sind danach gruppiert, was Sie dort tun.
 
 - **Marktplatz-Prüfung**: die Vorlagen, die Menschen für den @doc(marketplace.overview, "Marktplatz") eingereicht haben und die Sie genehmigen oder ablehnen. Siehe @doc(admin.moderation).
 - **Agent-Berichte**: Probleme, auf die KI-Agenten bei der Arbeit im Konto einer Person gestoßen sind, jeweils mit dem, was gefragt wurde, und der Korrektur, die der Agent vorschlägt.
+- **Warteliste**: die Adressen, die Besucher hinterlassen haben, um auf ein Konto zu warten, während die Registrierung geschlossen ist. Wer zugelassen wird, bekommt per E-Mail einen Link, um sein Konto zu erstellen.
 
 **Personen** enthält, wer auf der Instanz ist:
 

@@ -4,7 +4,7 @@ title: Før lister
 description: Før en tabel med de kolonner, du vælger, til ting, du tilføjer til og sammenligner med et blik.
 slug: for-lister
 section: viden
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Før lister
@@ -35,7 +35,7 @@ Klik på **Redigér kolonner** for at ændre listens form:
 - Vælg **Fjern** i en kolonnes menu for at fjerne den.
 
 :::warning
-Hvis du fjerner en kolonne, slettes det, hver række rummer i den kolonne, for altid.
+Hvis du fjerner en kolonne, slettes det, hver række rummer i den kolonne, for altid. En række, der ikke rummer noget i nogen anden kolonne, slettes sammen med den.
 :::
 
 En liste beholder altid mindst én kolonne, så den sidste kan ikke fjernes.

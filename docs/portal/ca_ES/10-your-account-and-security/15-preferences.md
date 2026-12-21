@@ -4,7 +4,7 @@ title: Tria la llengua, els formats i el fus horari
 description: Defineix la llengua, els formats d’hora i de data, els separadors dels números, el fus horari i la llista de caixes fortes que Monica fa servir per a tu a tots els dispositius.
 slug: tria-la-llengua-els-formats-i-el-fus-horari
 section: el-teu-compte-i-la-seguretat
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Tria la llengua, els formats i el fus horari
@@ -15,7 +15,7 @@ Obre la configuració i tria **Preferències**. Cada opció es desa tan bon punt
 
 ## Llengua i formats
 
-- **Llengua** és la llengua en què es mostra Monica. Monica està disponible en 31 llengües. Els noms dels teus contactes també s’ordenen com ho fa aquella llengua.
+- **Llengua** és la llengua en què es mostra Monica. Monica està disponible en 33 llengües. Els noms dels teus contactes també s’ordenen com ho fa aquella llengua.
 - **Format de l’hora** és **24 hores**, com a 14:00, o **12 hores**, com a 2:00 PM.
 - **Format de data** decideix l’ordre del dia, el mes i l’any. La llista mostra cada opció com una data d’exemple, com 21/09/2026. La primera segueix l’ordre habitual de la teva llengua.
 - **Format dels números** decideix els separadors d’un número. La llista mostra cada opció com un exemple, com 1,234.56. La primera segueix la teva llengua.

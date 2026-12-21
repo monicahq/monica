@@ -4,7 +4,7 @@ title: Adicionar os seus próprios tipos de atividade
 description: Adicione os tipos de atividade de que precisa, como um jantar de Natal, com um ícone, uma cor e uma categoria.
 slug: tipos-de-atividade
 section: modelos-e-personalizacao
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Adicionar os seus próprios tipos de atividade
@@ -27,7 +27,7 @@ Escolha uma marca, o ícone e a cor com que aparece na cronologia. Em **Nome**, 
 :::
 
 :::step title="Adicionar os seus campos"
-Em **Campos**, adicione o que quer que lhe seja perguntado de cada vez, como `Quem recebeu`, com **Texto curto** como **Tipo de resposta que aceita**, ou `Prato que levou`, com **Lista pendente**. Para uma escolha, adicione as suas formulações em **Escolhas oferecidas**. Marque **Obrigatório** quando um campo tiver de ser sempre preenchido. Agrupe os campos com **Adicionar um grupo** quando forem muitos.
+Em **Campos**, adicione o que quer que lhe seja perguntado de cada vez, como `Quem recebeu`, com **Texto curto** como **Tipo de resposta que aceita**, ou `Prato que levou`, com **Lista pendente**. Para uma escolha, adicione as suas formulações em **Escolhas oferecidas**. Marque **Obrigatório** quando um campo tiver de ser sempre preenchido. Agrupe os campos com **Adicionar um bloco** quando forem muitos.
 :::
 
 :::step title="Adicioná-lo"

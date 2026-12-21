@@ -4,7 +4,7 @@ title: Beskriv det du äger
 description: Ställ in de sorters saker du äger och de uppgifter varje sort har, delade av alla valv på ditt konto.
 slug: agodelstyper
 section: mallar-och-anpassning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Beskriv det du äger
@@ -19,7 +19,7 @@ Ditt konto levereras med 25 färdigskrivna typer, var och en med fält som passa
 
 De är skrivna på det språk du valde när du registrerade dig. De är dina precis som varje typ du skapar: byt namn på dem, ändra deras fält eller radera de du inte behöver. En typ som du raderar kommer inte tillbaka.
 
-En typ beskriver en sorts sak. Var sakerna förvaras är den separata listan över [platser](locations), och sakerna själva är dina @doc(customise.possessions, "ägodelar").
+En typ beskriver en sorts sak. Var sakerna förvaras är den separata listan över @doc(customise.locations, "platser"), och sakerna själva är dina @doc(customise.possessions, "ägodelar").
 
 ## Lägg till en typ
 
@@ -55,6 +55,7 @@ Att ta bort en grupp behåller dess fält. De blir fristående fält, efter de s
 | --- | --- |
 | Text | Några ord, till exempel ett serienummer |
 | Tal | En kvantitet, till exempel en effekt |
+| År | Ett år, till exempel en årgång |
 | Datum | En dag, till exempel när en garanti går ut |
 | Ja eller nej | Ett av två svar |
 | Val från en lista | Ett av de val du skrev |

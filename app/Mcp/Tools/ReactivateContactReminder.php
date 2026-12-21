@@ -21,8 +21,8 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Description('Reactivate a reminder suspended by marking its contact deceased; others are refused.')]
 #[IsReadOnly(false)]
-#[IsDestructive(false)]
-#[IsOpenWorld(false)]
+#[IsDestructive]
+#[IsOpenWorld]
 class ReactivateContactReminder extends Tool
 {
     use MirrorsAnApiCapability;

@@ -4,7 +4,7 @@ title: Crea un tipo di profilo
 description: Crea un tipo di profilo per cose che non sono persone, come piante o aziende, accanto agli Animali integrati.
 slug: tipi-di-profilo
 section: modelli-e-personalizzazione
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Crea un tipo di profilo
@@ -47,7 +47,7 @@ Una volta salvato, un profilo compare nel suo elenco e si apre su una pagina tut
 
 - **Riordina.** Trascina una riga per cambiare l’ordine in cui i tipi compaiono nella barra laterale della cassaforte.
 - **Disattiva.** Sul tipo, disattiva **Si possono creare nuove schede di questo tipo**. Nessuno può aggiungerne di nuove, e i profili esistenti restano.
-- **Elimina.** Scegli **Elimina**, poi **Elimina il tipo**. Funziona solo finché non esiste alcun profilo di quel tipo. Altrimenti Monica dice **Il tipo contiene ancora delle schede e resta**, e suggerisce invece di disattivarlo.
+- **Elimina.** Scegli **Elimina questo tipo**, poi **Elimina il tipo**. Funziona solo finché non esiste alcun profilo di quel tipo. Altrimenti Monica dice **Il tipo contiene ancora delle schede e resta**, e suggerisce invece di disattivarlo.
 
 ## Passi successivi
 

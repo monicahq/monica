@@ -4,7 +4,7 @@ title: Gränser och standardvärden
 description: Slå upp varje tal som Monica arbetar med, till exempel lösenordets längd, länkarnas livslängd och lagring, och vem som kan ändra vart och ett.
 slug: granser-och-standardvarden
 section: referens
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Gränser och standardvärden
@@ -15,8 +15,8 @@ Varje tal som Monica arbetar med. **Vem som kan ändra det** säger om det är d
 
 | Vad | Standard | Vem som kan ändra det |
 | --- | --- | --- |
-| Lösenordets längd | Minst 8 tecken | Fast |
-| Kom ihåg mig | 30 dagar | Administratör |
+| Lösenord | Minst 12 tecken, med stora och små bokstäver, en siffra och en symbol, och inte ett som är känt från ett dataläckage. Minst 8 tecken på en instans som inte körs i produktion | Fast |
+| Kom ihåg mig | 400 dagar | Administratör |
 | Inloggningslänk | Fungerar en gång, i 5 minuter | Administratör, som också kan stänga av länkar |
 | Länk för att välja ett nytt lösenord | Fungerar i 60 minuter, en ny länk per minut | Fast |
 | Länk för att bekräfta din e-postadress | Fungerar i 60 minuter | Fast |
@@ -42,7 +42,7 @@ En instans som någon driver på sin egen server har inga av de här gränserna.
 | --- | --- | --- |
 | En fil | Upp till 10 MB | Administratör |
 | Ett foto av en person, eller ditt eget | JPEG, PNG eller WebP, upp till 5 MB | Fast |
-| Ett foto som läggs till i ett bildfält | Sparas som det laddades upp. En administratör kan låta det skalas ned till en angiven storlek och sparas som WebP | Administratör |
+| Ett foto som läggs till i ett bildfält | Sparas som det laddades upp. Det kan skalas ned till en angiven storlek och sparas som WebP | Instansens konfiguration |
 | En fil som kopplats loss från sin post | Sparas i 30 dagar innan den tas bort | Administratör |
 
 ## Påminnelser och aviseringar
@@ -62,17 +62,17 @@ En instans som någon driver på sin egen server har inga av de här gränserna.
 | Vad | Standard | Vem som kan ändra det |
 | --- | --- | --- |
 | När en delningslänk slutar fungera | Om 7 dagar, om 30 dagar, om 3 månader eller aldrig | Fast |
-| Besök på en delningslänk | Sparas för alltid | Administratör |
+| Besök på en delningslänk | Sparas för alltid | Instansens konfiguration |
 
 ## Skript, mobiler och assistenter
 
 | Vad | Standard | Vem som kan ändra det |
 | --- | --- | --- |
 | API- och mobilsynkroniseringsförfrågningar | 60 per minut och person, delat | Fast |
-| Förfrågningar från AI-assistenter | 60 per minut och person på monicahq.com, inga på en instans som någon annan driver | Fast |
+| Förfrågningar från AI-assistenter | 60 per minut för varje API-nyckel eller ansluten assistent på monicahq.com, inga på en instans som någon annan driver | Instansens konfiguration |
 | Poster per sida i API:et | 25, och högst 100 | Administratör |
 | API-nycklar | Går aldrig ut | Fast |
 
 ## Språk
 
-Monica finns på 31 språk. Se @doc(account.preferences).
+Monica finns på 33 språk. Se @doc(account.preferences).

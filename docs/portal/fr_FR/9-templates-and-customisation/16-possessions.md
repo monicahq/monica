@@ -4,7 +4,7 @@ title: Ajouter ce que vous possédez
 description: Enregistrez ce que vous possédez dans un coffre, avec son type, son emplacement, sa valeur et ses mots-clés.
 slug: ajouter-ce-que-vous-possedez
 section: modeles-et-personnalisation
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Ajouter ce que vous possédez
@@ -27,7 +27,7 @@ Choisissez un bien dans **Tous les biens** pour ouvrir sa page. Le haut de la pa
 
 **Vue d’ensemble** affiche sa description, puis, sous **Détails**, les champs de son type que vous avez remplis, dans les groupes que définit le type. Les champs laissés vides ne sont pas affichés. À côté, **Valeur estimée actuelle** donne sa dernière @doc(customise.possession-valuations, "estimation"), d’où elle vient et comment elle a évolué par rapport à la précédente, ou sa valeur déclarée tant qu’il n’a aucune estimation. Une courte liste donne son type, son emplacement, son statut, comment et quand vous l’avez obtenu et de qui il vient (les deux sont lus dans ses @doc(customise.possession-transactions, "transactions")), qui l’assure et pour combien (lu dans son @doc(customise.possession-insurance, "assurance")), et combien vous en avez quand il y en a plus d’un.
 
-**Transactions** enregistre l’argent et la propriété qui changent de mains à son sujet, **Assurance** enregistre comment il est assuré, une fiche par période de contrat, **Estimations** enregistre ce qu’il vaut au fil des ans, **Provenance** enregistre @doc(customise.possession-provenance, "d’où il vient") et qui l’a détenu, **Entretien** enregistre les @doc(customise.possession-maintenance, "travaux effectués dessus"), une fiche par intervention, **Prêts** enregistre @doc(customise.possession-loans, "qui l’a") quand il quitte vos mains sans changer de propriétaire, et **Emplacements** enregistre @doc(customise.possession-locations, "où il est rangé") maintenant et partout où il est passé. La dernière section de la page, **Documents**, est listée mais viendra dans une prochaine version.
+**Chronologie** rassemble dans une seule liste tout ce qui est enregistré dans les autres sections, comme le montre @doc(customise.possession-timeline). **Transactions** enregistre l’argent et la propriété qui changent de mains à son sujet, **Assurance** enregistre comment il est assuré, une fiche par période de contrat, **Estimations** enregistre ce qu’il vaut au fil des ans, **Provenance** enregistre @doc(customise.possession-provenance, "d’où il vient") et qui l’a détenu, **Entretien** enregistre les @doc(customise.possession-maintenance, "travaux effectués dessus"), une fiche par intervention, **Prêts** enregistre @doc(customise.possession-loans, "qui l’a") quand il quitte vos mains sans changer de propriétaire, et **Emplacements** enregistre @doc(customise.possession-locations, "où il est rangé") maintenant et partout où il est passé. La dernière section de la page, **Documents**, est listée mais viendra dans une prochaine version.
 
 **Éditer** ouvre le formulaire avec lequel vous avez ajouté le bien, rempli avec ce qu’il contient : son nom, sa description, les champs de son type, son emplacement, sa valeur déclarée, ses mots-clés et s’il est mis en avant. Changez ce qu’il faut puis choisissez **Enregistrer les modifications**. Son type ne peut pas être changé. Vider un champ supprime ce qu’il contenait.
 

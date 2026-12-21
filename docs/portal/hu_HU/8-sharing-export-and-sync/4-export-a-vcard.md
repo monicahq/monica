@@ -4,7 +4,7 @@ title: Névjegy exportálása vCardként
 description: Töltsd le egy névjegyet .vcf fájlként, amelyet bármely címjegyzék importálni tud, hogy egyszeri alkalommal átadd.
 slug: nevjegy-exportalasa-vcardkent
 section: megosztas-exportalas-es-szinkronizalas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Névjegy exportálása vCardként
@@ -31,15 +31,16 @@ Nyisd meg a fájlt azon az eszközön vagy abban a programban, amelynek a névje
 
 ## Mit tartalmaz a fájl
 
-A fájl azt tartalmazza, amit egy címjegyzék megért: a nevet, a becenevet, a születésnapot, az e-mail-címeket, a telefonszámokat, a postai címeket, a weboldalt és a fotót. Minden más, amit a Monicában írtál, például jegyzetek, kapcsolatok és tevékenységek, a Monicában marad.
+A fájl azt tartalmazza, amit egy címjegyzék megért: a nevet, a becenevet, a születésnapot és a többi éves dátumot, az e-mail-címeket, a telefonszámokat, a postai címeket, a weboldalt, a kategóriákat és a fotót. Minden más, amit a Monicában írtál, például jegyzetek, kapcsolatok és tevékenységek, a Monicában marad.
 
 :::warning
 A fájl tartalmazza a bizalmasnak jelölt mezőket is. Bárki, aki megkapja, elolvashatja őket. Ha csak néhány adatot akarsz megosztani, használj inkább @doc(sharing.create-link, "megosztási hivatkozást").
 :::
 
-## Ami nem érhető el
+## Több névjegy
 
-- **Egyszerre egy névjegy.** A weben még nincs mód egy teljes széf vagy a teljes fiókod exportálására.
+- **Egy csoport.** A csoport oldalán nyisd meg a **Valaki hozzáadása** melletti menüt, és válaszd az **Exportálás vCard formátumban** lehetőséget. A fájl a csoport saját névjegykártyáját tartalmazza, utána pedig egy kártyát a csoport minden tagjáról.
+- **Egy teljes széf vagy a teljes fiókod.** A beállításaidban az **Exportálás**, vagy a széf beállításaiban **A széf exportálása** egy Monica-exportot készít elő, egy `.json` fájlt vCard helyett, amelyet hét napig letölthetsz.
 
 Egy névjegyfájl behozatalához kövesd a @doc(import.vcard) oldalt. Ha telefonról hoznál be névjegyeket, vagy folyamatosan szinkronban akarod tartani a telefont és egy széfet, állítsd be a [CardDAV-ot és a CalDAV-ot](/docs/carddav). Mindkét irányban működik.
 

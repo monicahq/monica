@@ -4,7 +4,7 @@ title: 물건을 보관하는 장소
 description: 집부터 선반 위의 상자까지, 물건을 보관하는 장소를 설명하세요.
 slug: mulgeoneul-bogwanhaneun-jangso
 section: tempeullitgwa-sayongja-jijeong
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # 물건을 보관하는 장소
@@ -49,4 +49,4 @@ last_updated: 2026-11-20
 
 ## 위치에 들어가는 것
 
-위치는 가지고 있는 물건이 보관될 곳입니다. 물건 자체를 기록할 수 있게 되면 쓰입니다. 그때까지는 필요한 장소를 만들어 두세요. 물건의 종류와 각 종류가 담는 세부 정보는 [소유물 유형](possession-types)입니다.
+위치는 내 @doc(customise.possessions, "소유물")이 보관되는 곳이며, @doc(customise.possession-locations)에서 보여 줍니다. 물건의 종류와 각 종류가 담는 세부 정보는 @doc(customise.possession-types, "소유물 유형")입니다.

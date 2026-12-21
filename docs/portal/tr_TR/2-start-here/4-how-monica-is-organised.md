@@ -4,7 +4,7 @@ title: Monica nasıl düzenlenmiştir
 description: Hesapların, kasaların, kişilerin, profillerin ve şablonların Monica’da nasıl bir araya geldiğini ve neyin neye ait olduğunu anlayın.
 slug: monica-nasil-duzenlenmistir
 section: buradan-baslayin
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Monica nasıl düzenlenmiştir
@@ -51,7 +51,7 @@ Fark ilişkiler açısından önemlidir. Ross, Rachel’in **arkadaşı** olabil
 
 ## Şablonlar her sayfayı şekillendirir
 
-Bir şablon, bir sayfanın neyi tuttuğunu belirler: hangi sekmelere sahip olduğunu, her sekmenin hangi bölümleri gösterdiğini ve her bölümün hangi alanları sunduğunu. Monica sizi iki şablonla başlatır: insanlar için **Temel kişi** ve evcil hayvanlar için **Temel hayvan**.
+Bir şablon, bir sayfanın neyi tuttuğunu belirler: hangi sekmelere sahip olduğunu, her sekmenin hangi bölümleri gösterdiğini ve her bölümün hangi alanları sunduğunu. Her yeni kasa, insanlar için **Temel kişi** ve evcil hayvanlar için **Temel hayvan** şablonunu kullanır. Monica ayrıca size, ilklerin yerine seçebileceğiniz, insanlar için **Temel bilgiler**, **Arkadaşlar ve aile**, **Profesyonel ağ** ve **Tam portre**, evcil hayvanlar için **Hayvan** şablonlarını da verir.
 
 @doc(start.first-contact) sayfasında Rachel’in sayfasını açtığınızda, **Genel** ve **İletişim yolları** sekmeleri **Temel kişi** şablonundan geliyordu. **Genel bakış** ve **İlişkiler** sekmeleri, şablon ne olursa olsun her zaman vardır.
 
@@ -65,7 +65,7 @@ Geri kalan her şeyi şablonlar aracılığıyla şekillendirmek size kalmışt�
 
 ## Sizi temsil eden kişi
 
-Monica’da sizi temsil eden, Ben kişisi denen bir kişi fikri vardır. Henüz hiçbir ekran onu oluşturmaz, bu yüzden bugün kasanızda onu görmezsiniz.
+Her kasada sizi temsil eden, Ben kişisi denen bir kişi bulunur. Monica onu kasayla birlikte, adınızla oluşturur ve sayfası **Siz** ile işaretlenir. monicahq.com’daki ücretsiz plana sayılmaz.
 
 ## Sonraki adımlar
 

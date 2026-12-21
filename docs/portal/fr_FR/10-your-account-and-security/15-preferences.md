@@ -4,7 +4,7 @@ title: Choisir votre langue, vos formats et votre fuseau horaire
 description: Réglez la langue, les formats d’heure et de date, les séparateurs de nombres, le fuseau horaire et la liste des coffres que Monica utilise pour vous sur chaque appareil.
 slug: choisir-votre-langue-vos-formats-et-votre-fuseau-horaire
 section: votre-compte-et-securite
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Choisir votre langue, vos formats et votre fuseau horaire
@@ -15,7 +15,7 @@ Ouvrez vos paramètres et choisissez **Préférences**. Chaque option s’enregi
 
 ## Langue et formats
 
-- **Langue** est la langue dans laquelle Monica s’affiche. Monica parle 31 langues. Les noms de vos contacts sont aussi triés comme le fait cette langue.
+- **Langue** est la langue dans laquelle Monica s’affiche. Monica parle 33 langues. Les noms de vos contacts sont aussi triés comme le fait cette langue.
 - **Format de l’heure** est **24 heures**, comme 14:00, ou **12 heures**, comme 2:00 PM.
 - **Format de date** décide de l’ordre du jour, du mois et de l’année. La liste montre chaque choix sous forme de date d’exemple, par exemple 21/09/2026. Le premier suit l’ordre habituel de votre langue.
 - **Format des nombres** décide des séparateurs dans un nombre. La liste montre chaque choix sous forme d’exemple, par exemple 1,234.56. Le premier suit votre langue.

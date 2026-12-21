@@ -4,7 +4,7 @@ title: Créer un type de profil
 description: Créez un type de profil pour des choses qui ne sont pas des personnes, comme des plantes ou des entreprises, à côté des animaux intégrés.
 slug: creer-un-type-de-profil
 section: modeles-et-personnalisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Créer un type de profil
@@ -47,7 +47,7 @@ Une fois enregistré, un profil apparaît dans sa liste et s’ouvre sur une pag
 
 - **Réordonner.** Faites glisser une ligne pour changer l’ordre dans lequel les types apparaissent dans la barre latérale du coffre.
 - **Désactiver.** Sur le type, désactivez **De nouveaux enregistrements de ce type peuvent être créés**. Personne ne peut en ajouter de nouveaux, et les profils existants restent.
-- **Supprimer.** Choisissez **Supprimer**, puis **Supprimer le type**. Cela ne marche que tant qu’aucun profil de ce type n’existe. Sinon Monica dit **Le type contient encore des enregistrements et reste en place**, et suggère de le désactiver à la place.
+- **Supprimer.** Choisissez **Supprimer ce type**, puis **Supprimer le type**. Cela ne marche que tant qu’aucun profil de ce type n’existe. Sinon Monica dit **Le type contient encore des enregistrements et reste en place**, et suggère de le désactiver à la place.
 
 ## Pour aller plus loin
 

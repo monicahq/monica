@@ -4,7 +4,7 @@ title: Afegeix els teus propis tipus de relació
 description: Afegeix tipus de relació propis, com ara Padrí, i arxiva’ls en una categoria.
 slug: afegeix-els-teus-propis-tipus-de-relacio
 section: plantilles-i-personalitzacio
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Afegeix els teus propis tipus de relació
@@ -52,7 +52,7 @@ La direcció d’un tipus es queda fixada quan hi ha relacions que el fan servir
 ## Deixa d’oferir un tipus, o esborra’l
 
 - **Deixa d’oferir-lo.** En el tipus, desactiva **Ofereix aquest tipus per a relacions noves**. Surt del formulari de relació, i tot el que ja s’ha escrit amb ell continua llegint-se igual.
-- **Esborra-ho.** Tria **Esborrar** i després **Esborra el tipus**. Només funciona per a un tipus que has afegit i que no fa servir cap relació. Monica rebutja els altres: **El tipus venia amb el teu compte i es queda.** o **Hi ha relacions escrites amb aquest tipus, així que es queda.**
+- **Esborra-ho.** Tria **Esborra aquest tipus** i després **Esborra el tipus**. Només funciona per a un tipus que has afegit i que no fa servir cap relació. Monica rebutja els altres: **El tipus venia amb el teu compte i es queda.** o **Hi ha relacions escrites amb aquest tipus, així que es queda.**
 
 ## Categories
 

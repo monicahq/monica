@@ -4,7 +4,7 @@ title: De sjabloonmarktplaats
 description: Blader door de openbare catalogus van sjablonen en secties die mensen hebben gebouwd, en zie wat je er nog niet mee kunt doen.
 slug: marktplaats
 section: sjablonen-en-aanpassen
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # De sjabloonmarktplaats
@@ -12,6 +12,10 @@ last_updated: 2026-09-29
 De marktplaats is een openbare catalogus van sjablonen en secties die mensen voor zichzelf hebben gebouwd: een profiel voor een hond, een sjabloon voor de cliënten van een therapeut, een sectie voor de contacten van een band. Het idee is simpel: iemand heeft het ding dat je nodig hebt meestal al gebouwd.
 
 ## Wat je nu kunt doen
+
+:::note
+De marktplaats wordt nog gebouwd, dus ze wordt account voor account ingeschakeld. Zolang ze voor jouw account niet aan staat, ontbreekt **Marktplaats** bovenaan de schermen, en een bezoeker zonder account ziet haar pas als ze voor elk account aan staat.
+:::
 
 Je kunt door de catalogus bladeren. Kies **Marktplaats** bovenaan elk scherm, of open haar zonder account. Zoek op naam en versmal de lijst op soort (**Sjablonen** of **Secties**), op categorie en op taal, gesorteerd op **Onlangs bijgewerkt**, **Onlangs gepubliceerd**, **Meest geïnstalleerd** of **Naam**.
 

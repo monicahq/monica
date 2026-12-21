@@ -4,7 +4,7 @@ title: Lisää muistutus
 description: Pyydä Monicaa kertomaan sinulle henkilöstä valitsemanamme päivänä ja kellonaikana, kerran tai toistuvasti.
 slug: lisaa-muistutus
 section: muistutukset-ja-ilmoitukset
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Lisää muistutus
@@ -31,7 +31,7 @@ Täydellistä lomaketta varten valitse paneelin alareunasta **Kaikki muistutukse
 :::
 
 :::step title="Kerro, mistä on kyse"
-Kirjoita kohtaan **Mitä siinä pitäisi lukea** `Kysy Joeylta, miten koe-esiintyminen meni`. Tämä on saamasi ilmoituksen teksti.
+Kirjoita kohtaan **Mitä siinä pitäisi lukea** (lyhyessä lomakkeessa **Mistä muistutamme sinua?**) `Kysy Joeylta, miten koe-esiintyminen meni`. Tämä on saamasi ilmoituksen teksti.
 
 ::screenshot{label="Lomake Lisää muistutus, kentät Mitä siinä pitäisi lukea, Päivämäärä, Paikallinen aika, Kuinka usein ja Aikavyöhyke" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Valitse kohdassa **Päivämäärä** ensimmäinen päivä, jona haluat saada tie
 :::
 
 :::step title="Valitse, kuinka usein"
-Valitse kohdassa **Kuinka usein** **Vain kerran**, **Joka viikko**, **Joka kuukausi** tai **Joka vuosi**. Toistuvalle muistutukselle **Tasaisin välein** asettaa välin: **Joka kuukausi** ja `3` kertoo sinulle kolmen kuukauden välein.
+Valitse kohdassa **Kuinka usein** (lyhyessä lomakkeessa **Toisto**) **Vain kerran**, **Joka viikko**, **Joka kuukausi** tai **Joka vuosi**. Toistuvalle muistutukselle **Tasaisin välein** asettaa välin: **Joka kuukausi** ja `3` kertoo sinulle kolmen kuukauden välein.
 :::
 
 :::step title="Valitse kellonaika"
-Valitse kohdassa **Paikallinen aika** tunti, jona haluat kuulla siitä. Oletus on 9.00. Valitse lyhyessä lomakkeessa **Ilmoitusaika** vieressä **Muuta** nähdäksesi kellonajan ja aikavyöhykkeen.
+Valitse kohdassa **Paikallinen aika** tunti, jona haluat kuulla siitä. Oletus on 9.00. Valitse lyhyessä lomakkeessa **Ilmoitusaika** vieressä **Muuta** nähdäksesi kohdan **Aika** ja aikavyöhykkeen.
 :::
 
 :::step title="Lisää se"
@@ -68,7 +68,7 @@ Avaa yhteystiedon muistutussivulla muistutuksen valikko ja valitse **Muokkaa**. 
 Päivämääräkentästä rakennetulla muistutuksella ei ole omaa muokattavaa päivämäärää. Muuta sen sijaan päivämäärää yhteystiedon osiossa tai poista **Muistuta minua tästä päivästä** -valinta lopettaaksesi sen.
 
 :::warning
-Muistutuksen poistamista ei voi kumota. Mitään ei lähetetä enää, ja vastausta odottavat päivät jäävät pois. Jo antamasi vastaukset säilyvät.
+Muistutuksen poistaminen pysäyttää sen. Mitään ei lähetetä enää, ja vastausta odottavat päivät jäävät pois. Jo antamasi vastaukset säilyvät. Muistutus odottaa 30 päivää holvin roskakorissa, josta sen voi palauttaa.
 :::
 
 Poistaaksesi sen avaa muistutuksen valikko ja valitse **Poista**, sitten **Poista muistutus**.

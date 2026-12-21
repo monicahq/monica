@@ -145,7 +145,7 @@ return [
             'bodyParams' => [
                 ['name' => 'name', 'type' => 'string', 'required' => false, 'description' => 'What the category is called. Up to 255 characters. It cannot be null.', 'example' => 'Neighbourhood'],
             ],
-            'returns' => 'The relationship category object as it now reads. A supplied category answers 422.',
+            'returns' => 'The relationship category object as it now reads. A supplied category answers 422 on name with This category came with the account.',
             'response' => ['data' => $otherCategory],
         ],
         [
@@ -162,7 +162,7 @@ return [
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $identifier,
-            'returns' => 'Nothing. A supplied category, and one still holding a type, each answer 422 naming that reason, and one belonging to somebody else answers 404.',
+            'returns' => 'Nothing. A supplied category answers 422 on relationshipCategory with This category came with the account and stays., one still holding types answers 422 on relationshipCategory with a message such as This category still holds 2 types., and one belonging to somebody else answers 404.',
             'responseStatus' => 204,
             'response' => [],
         ],

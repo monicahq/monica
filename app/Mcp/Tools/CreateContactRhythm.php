@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Set a contact\'s Keep in touch rhythm. Refused for the user\'s own, archived or partial contacts, or when one is set.')]
+#[Description('Set a contact\'s Keep in touch rhythm. Refused for the user\'s own, archived, partial or deceased contacts, or when one is set.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

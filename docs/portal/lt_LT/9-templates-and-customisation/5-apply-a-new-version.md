@@ -4,7 +4,7 @@ title: Perkelkite kontaktą į naują šablono versiją
 description: Perkelkite kontaktą į naujesnę šablono versiją, kai norite, kad jo puslapyje būtų rodomi nauji skyriai ir laukai.
 slug: perkelkite-kontakta-i-nauja-sablono-versija
 section: sablonai-ir-pritaikymas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Perkelkite kontaktą į naują šablono versiją
@@ -31,7 +31,7 @@ Monica parašo **Rachel Green dabar yra 2 versijos.** ir kad niekas, kas užraš
 
 Norėdami palikti kontaktą jo versijoje, nieko nedarykite. Pranešimas lieka, kol netaikote naujos versijos.
 
-Kiekvienas kontaktas perkeliamas atskirai. Žiniatinklyje nėra būdo perkelti visų šablono kontaktų iš karto.
+Kiekvienas kontaktas perkeliamas atskirai iš savo puslapio. Norėdami visus kontaktus, kurie vis dar naudoja senesnę versiją, perkelti iš karto, sąrašo statistikoje naudokite **Atnaujinti į v2…**, kaip paaiškina @doc(templates.change-many).
 
 ## Kas nutinka tam, ką parašėte
 
@@ -55,7 +55,7 @@ Pasirinkite **Grąžinti**, kad grįžtumėte, arba **Likti 2 versijoje**, kad p
 :::
 ::::
 
-Grįžti galima tik į to paties šablono paskelbtą versiją. Perkėlimas įrašomas versijų istorijoje, kaip ir bet kuris kitas.
+Grįžti galima tik į paskelbtą versiją, šio šablono arba kito šablono, kurį kontaktas naudojo anksčiau ir kuris vis dar įjungtas. Perkėlimas įrašomas versijų istorijoje, kaip ir bet kuris kitas.
 
 Po istorija eilutėje nurodoma, kiek kitose versijose užrašytų verčių paslėpta, su nuoroda į **Nenaudojami atsakymai**.
 

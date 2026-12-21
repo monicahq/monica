@@ -4,7 +4,7 @@ title: Escolher uma nova palavra-passe quando se esqueceu da atual
 description: Peça um link por e-mail que lhe permite escolher uma nova palavra-passe, e saiba quanto tempo dura o link e o que o Monica faz a seguir.
 slug: esqueceu-se-da-palavra-passe
 section: a-sua-conta-e-a-seguranca
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Escolher uma nova palavra-passe quando se esqueceu da atual
@@ -25,7 +25,7 @@ O Monica diz que um link está a caminho, se o endereço tiver conta. Abra o e-m
 :::
 
 :::step title="Escolher a nova palavra-passe"
-Escreva-a em **Nova palavra-passe** e outra vez em **Confirmar a palavra-passe**. Tem de ter pelo menos 8 caracteres. Escolha **Alterar a minha palavra-passe**.
+Escreva-a em **Nova palavra-passe** e outra vez em **Confirmar a palavra-passe**. Tem de ter pelo menos 12 carateres, com letras maiúsculas e minúsculas, um número e um símbolo, e não pode ser uma palavra-passe conhecida de uma fuga de dados. Escolha **Alterar a minha palavra-passe**.
 :::
 
 :::step title="Iniciar sessão"
@@ -39,7 +39,7 @@ O Monica envia-lhe depois um e-mail com o assunto **A sua palavra-passe Monica f
 
 - **A mensagem é igual para toda a gente.** O Monica confirma que um link está a caminho quer o endereço tenha conta quer não, para que ninguém use este ecrã para descobrir quem está registado.
 - **Um link por minuto.** Pedir de novo logo a seguir não envia nada de novo. Aguarde um minuto.
-- **Um link antigo deixa de funcionar.** Se vir **Esse link já não funciona. Peça outro.**, a hora passou ou já o utilizou.
-- **Mantém a sessão iniciada nos outros dispositivos.** Alterar a palavra-passe não termina a sua sessão nos outros dispositivos.
+- **Um link antigo deixa de funcionar.** Passada a hora, ou depois de o utilizar, o Monica recusa o link. Peça outro.
+- **A sua sessão termina nos outros sítios.** Alterar a palavra-passe termina a sua sessão em todos os outros navegadores onde a tinha iniciada. As aplicações ligadas e as chaves API continuam a funcionar.
 
 Se não chegar nenhum e-mail, veja na pasta de spam e peça outra vez.

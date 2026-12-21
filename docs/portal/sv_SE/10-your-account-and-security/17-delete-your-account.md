@@ -4,7 +4,7 @@ title: Radera ditt konto
 description: Lär dig vad som raderas för gott när du raderar ditt konto, vad du bör spara först och stegen för att radera det.
 slug: radera-ditt-konto
 section: ditt-konto-och-din-sakerhet
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Radera ditt konto
@@ -15,7 +15,7 @@ Att radera ditt konto raderar allt i det: varje valv, varje person i dem, varje 
 
 ## Innan du raderar det
 
-- **Spara det du vill ha.** Monica kan ännu inte exportera ett helt konto. Du kan spara kontakter en i taget, som @doc(export.vcard) visar, eller först hålla dem synkade med din mobil, med [CardDAV](/docs/carddav).
+- **Spara det du vill ha.** Välj **Exportera** i dina inställningar och sedan **Förbered exporten** för att ladda ner en fil med alla valv du väljer. Du kan också spara kontakter en i taget, som @doc(export.vcard) visar, eller först hålla dem synkade med din mobil, med [CardDAV](/docs/carddav).
 - **En prenumeration upphör.** På monicahq.com upphör en pågående prenumeration i samma stund som kontot är borta. Skärmen säger vad som händer med de dagar som redan är betalda.
 
 ## Radera det

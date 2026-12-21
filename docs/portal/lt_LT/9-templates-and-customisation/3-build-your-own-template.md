@@ -4,7 +4,7 @@ title: Susikurkite savo kontaktų šabloną
 description: Žingsnis po žingsnio nukopijuokite Paprastą kontaktą, pridėkite skyrių Kaip susipažinome, paskelbkite šabloną ir pridėkite draugą su juo.
 slug: susikurkite-savo-kontaktu-sablona
 section: sablonai-ir-pritaikymas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Susikurkite savo kontaktų šabloną
@@ -91,7 +91,7 @@ Savo seife **Asmeninis** pasirinkite **Žmonės**, tada **Pridėti žmogų**.
 :::
 
 :::step title="Pasirinkite šabloną"
-Skiltyje **Nuo ko pradedamas šis kontaktas** lauke **Šablonas** pasirinkite **Draugai**. Sąrašas atsiranda todėl, kad jūsų paskyroje dabar yra daugiau nei vienas kontaktų šablonas.
+Skiltyje **Nuo ko pradedamas šis kontaktas** lauke **Šablonas** pasirinkite **Draugai**. Sąraše yra kiekvienas paskelbtas kontaktų šablonas, kurį siūlo jūsų paskyra.
 :::
 
 :::step title="Įrašykite vardą"
@@ -109,8 +109,8 @@ Nukopijavote šabloną, pakeitėte jį kaip juodraštį, paskelbėte ir suteikė
 
 Jei koks nors žingsnis neatitiko to, ką matote:
 
-- **Naujo kontakto formoje nėra sąrašo Šablonas.** Jis atsiranda tik tada, kai turite daugiau nei vieną paskelbtą kontaktų šabloną. Patikrinkite, ar 3 žingsnyje paskelbėte **Draugai**.
-- **Lauko pridėti nepavyksta.** Kūrėjas rodo paskelbtą versiją. Pirma pasirinkite **Sukurti naują versiją**, kad pradėtumėte juodraštį.
+- **Draugai nėra sąraše Šablonas.** Sąraše yra tik paskelbti šablonai. Patikrinkite, ar 3 žingsnyje paskelbėte **Draugai**.
+- **Nėra Pridėti lauką.** Kūrėjas rodo paskelbtą versiją. Pirma pasirinkite **Sukurti naują versiją**, kad pradėtumėte juodraštį.
 
 ## Kiti žingsniai
 

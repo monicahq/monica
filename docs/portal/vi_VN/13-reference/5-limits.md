@@ -4,7 +4,7 @@ title: Giới hạn và giá trị mặc định
 description: Tra cứu mọi con số Monica dùng, chẳng hạn độ dài mật khẩu, thời hạn liên kết và dung lượng lưu trữ, và ai có thể đổi từng con số.
 slug: gioi-han-va-mac-dinh
 section: tra-cuu
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Giới hạn và giá trị mặc định
@@ -15,8 +15,8 @@ Mọi con số Monica dùng. **Ai có thể đổi nó** cho biết nó giống 
 
 | Gì | Mặc định | Ai có thể đổi nó |
 | --- | --- | --- |
-| Độ dài mật khẩu | Ít nhất 8 ký tự | Cố định |
-| Ghi nhớ tôi | 30 ngày | Người quản trị |
+| Mật khẩu | Ít nhất 12 ký tự, gồm chữ hoa, chữ thường, một chữ số và một ký hiệu, và không là mật khẩu đã biết từ một vụ rò rỉ. Ít nhất 8 ký tự trên một bản chạy không chạy ở môi trường production | Cố định |
+| Ghi nhớ tôi | 400 ngày | Người quản trị |
 | Liên kết đăng nhập | Dùng một lần, trong 5 phút | Người quản trị, người cũng có thể tắt các liên kết |
 | Liên kết để chọn mật khẩu mới | Có hiệu lực 60 phút, mỗi phút một liên kết mới | Cố định |
 | Liên kết để xác nhận địa chỉ thư của bạn | Có hiệu lực 60 phút | Cố định |
@@ -42,7 +42,7 @@ Một bản chạy do ai đó tự vận hành trên máy chủ của họ khôn
 | --- | --- | --- |
 | Một tệp | Tới 10 MB | Người quản trị |
 | Ảnh của một người, hoặc ảnh của chính bạn | JPEG, PNG hoặc WebP, tới 5 MB | Cố định |
-| Ảnh thêm vào một trường hình ảnh | Giữ nguyên như đã tải lên. Người quản trị có thể cho thu nhỏ về một kích thước đặt trước và lưu thành WebP | Người quản trị |
+| Ảnh thêm vào một trường hình ảnh | Giữ nguyên như đã tải lên. Có thể thu nhỏ về một kích thước đặt trước và lưu thành WebP | Cấu hình bản chạy |
 | Một tệp đã tách khỏi bản ghi của nó | Được giữ 30 ngày trước khi bị xóa | Người quản trị |
 
 ## Lời nhắc và thông báo
@@ -62,17 +62,17 @@ Một bản chạy do ai đó tự vận hành trên máy chủ của họ khôn
 | Gì | Mặc định | Ai có thể đổi nó |
 | --- | --- | --- |
 | Khi một liên kết chia sẻ ngừng hoạt động | Sau 7 ngày, sau 30 ngày, sau 3 tháng, hoặc không bao giờ | Cố định |
-| Lượt truy cập một liên kết chia sẻ | Được giữ vĩnh viễn | Người quản trị |
+| Lượt truy cập một liên kết chia sẻ | Được giữ vĩnh viễn | Cấu hình bản chạy |
 
 ## Tập lệnh, điện thoại và trợ lý
 
 | Gì | Mặc định | Ai có thể đổi nó |
 | --- | --- | --- |
 | Yêu cầu API và đồng bộ điện thoại | 60 lần một phút cho mỗi người, dùng chung | Cố định |
-| Yêu cầu của trợ lý AI | 60 lần một phút cho mỗi người trên monicahq.com, không giới hạn trên một bản chạy do người khác vận hành | Cố định |
+| Yêu cầu của trợ lý AI | 60 lần một phút cho mỗi khóa API hoặc trợ lý đã kết nối trên monicahq.com, không giới hạn trên một bản chạy do người khác vận hành | Cấu hình bản chạy |
 | Số mục mỗi trang trong API | 25, và tối đa 100 | Người quản trị |
 | Khóa API | Không bao giờ hết hạn | Cố định |
 
 ## Ngôn ngữ
 
-Monica có 31 ngôn ngữ. Xem @doc(account.preferences).
+Monica có 33 ngôn ngữ. Xem @doc(account.preferences).

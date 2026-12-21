@@ -4,7 +4,7 @@ title: Fiók létrehozása
 description: Regisztrálj azonosítókulccsal vagy jelszóval, erősítsd meg az e-mail-címedet, és nyisd meg az első széfet, amelyet a Monica előkészít neked.
 slug: fiok-letrehozasa
 section: kezdd-itt
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Fiók létrehozása
@@ -21,10 +21,10 @@ Nyisd meg a monicahq.com oldalt, vagy annak a példánynak a címét, amelyet ha
 
 ## Válaszd ki, hogyan jelentkezel be
 
-A Monica két bejelentkezési módot kínál, és az űrlap az elsővel indul.
+A Monica két bejelentkezési módot kínál, és az űrlap jelszóval indul.
 
-- **Azonosítókulcs.** Az eszközöd az ujjlenyomatoddal, az arcoddal vagy az eszköz PIN-kódjával oldja fel. Nem kell semmit megjegyezned, és semmit sem kell begépelned. Az azonosítókulcshoz biztonságos kapcsolat kell: ha az űrlap azt írja, hogy **Az azonosítókulcsokhoz biztonságos kapcsolat kell**, akkor a cím nem `https`-sel kezdődik, és a fiók helyette jelszóval jön létre.
-- **Jelszó.** Legalább 8 karakter.
+- **Azonosítókulcs.** Az eszközöd az ujjlenyomatoddal, az arcoddal vagy az eszköz PIN-kódjával oldja fel. Nem kell semmit megjegyezned, és semmit sem kell begépelned. Az azonosítókulcshoz biztonságos kapcsolat kell: ha a cím nem `https`-sel kezdődik, az űrlap csak jelszót kínál.
+- **Jelszó.** Az űrlap a jelszómezők alatt megmondja, mi kell hozzá. A monicahq.com oldalon ez legalább 12 karakter kis- és nagybetűkkel, egy számmal és egy szimbólummal, és a Monica elutasítja az adatszivárgásból ismert jelszót.
 
 A másik módot később is hozzáadhatod, a **Beállítások** között, a **Biztonság és hozzáférés** alatt.
 
@@ -41,8 +41,8 @@ Töltsd ki a **Keresztnév**, a **Vezetéknév** és az **E-mail-cím** mezőt. 
 ::screenshot{label="A Fiók létrehozása űrlap, azonosítókulcshoz előkészítve" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Válassz jelszót, ha szeretnél"
-Ha azonosítókulcs helyett jelszót szeretnél használni, válaszd az **Egyéb lehetőségek** pontot, majd töltsd ki a **Jelszó** és a **Jelszó megerősítése** mezőt. Ha vissza szeretnél térni az azonosítókulcshoz, válaszd a **Használj inkább azonosítókulcsot** lehetőséget.
+:::step title="Válassz jelszót vagy azonosítókulcsot"
+Töltsd ki a **Jelszó** és a **Jelszó megerősítése** mezőt. Ha jelszó helyett azonosítókulcsot szeretnél használni, válaszd a **Használj inkább azonosítókulcsot** lehetőséget. Ha vissza szeretnél térni a jelszóhoz, válaszd az **Állíts be inkább jelszót** lehetőséget.
 :::
 
 :::step title="Fogadd el a feltételeket"
@@ -50,7 +50,7 @@ Jelöld be a négyzetet, amely szerint elfogadod a felhasználási feltételeket
 :::
 
 :::step title="Hozd létre a fiókot"
-Válaszd az **Azonosítókulcs létrehozása** gombot, vagy a **Következő lépés: erősítsd meg az e-mail-címedet** gombot, ha jelszót választottál.
+Válaszd a **Következő lépés: erősítsd meg az e-mail-címedet** gombot, vagy az **Azonosítókulcs létrehozása** gombot, ha azonosítókulcsot választottál.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Ide érkezel: **A széfjeid**. A Monica már létrehozott neked egy széfet **Sz
 Nyisd meg a **Személyes** széfet. Az irányítópultja egyelőre üres, ami rendben van: még senki sincs benne.
 
 :::note
-Közvetlenül a regisztráció után a Monica a háttérben előkészíti a sablonjaidat és a listáidat. Ha az első percben az új személy űrlapja azt írja, hogy a széfben nincs sablon, amelyből az új névjegyek indulhatnak, várj egy kicsit, és nyisd meg újra.
+Közvetlenül a regisztráció után a Monica a háttérben előkészíti a többi sablonodat, a kapcsolattípusaidat és a tevékenységtípusaidat. Ha az első percben egy űrlap azt írja, hogy még nincs miből választani, várj egy kicsit, és nyisd meg újra.
 :::
 
 ## Regisztráció másik szolgáltatással

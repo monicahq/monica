@@ -4,7 +4,7 @@ title: Beschreiben, was Sie besitzen
 description: Richten Sie die Arten von Dingen ein, die Sie besitzen, und die Angaben, die jede Art trägt, geteilt von jedem Tresor Ihres Kontos.
 slug: beschreiben-was-sie-besitzen
 section: vorlagen-und-anpassung
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Beschreiben, was Sie besitzen
@@ -19,7 +19,7 @@ Ihr Konto kommt mit 25 fertig angelegten Typen, jeweils mit passenden Feldern un
 
 Sie sind in der Sprache geschrieben, die Sie bei der Anmeldung gewählt haben. Sie gehören Ihnen wie jeder Typ, den Sie erstellen: Benennen Sie sie um, ändern Sie ihre Felder oder löschen Sie die, die Sie nicht brauchen. Ein Typ, den Sie löschen, kommt nicht zurück.
 
-Ein Typ beschreibt eine Art von Ding. Wo die Dinge aufbewahrt werden, steht in der eigenen Liste der [Standorte](locations), und die Dinge selbst sind Ihr @doc(customise.possessions, "Besitz").
+Ein Typ beschreibt eine Art von Ding. Wo die Dinge aufbewahrt werden, steht in der eigenen Liste der @doc(customise.locations, "Standorte"), und die Dinge selbst sind Ihr @doc(customise.possessions, "Besitz").
 
 ## Einen Typ hinzufügen
 
@@ -55,6 +55,7 @@ Wenn Sie eine Gruppe entfernen, bleiben ihre Felder erhalten. Sie werden zu eige
 | --- | --- |
 | Text | Ein paar Wörter, etwa eine Seriennummer |
 | Zahl | Eine Menge, etwa eine Leistungsangabe |
+| Jahr | Ein Jahr, etwa ein Jahrgang |
 | Datum | Einen Tag, etwa das Ende einer Garantie |
 | Ja oder Nein | Eine von zwei Antworten |
 | Auswahl aus einer Liste | Eine der Auswahlmöglichkeiten, die Sie geschrieben haben |

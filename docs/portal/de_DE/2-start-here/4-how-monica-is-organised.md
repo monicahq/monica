@@ -4,7 +4,7 @@ title: Wie Monica aufgebaut ist
 description: Verstehen Sie, wie Konten, Tresore, Kontakte, Profile und Vorlagen in Monica zusammenpassen und was wozu gehört.
 slug: wie-monica-aufgebaut-ist
 section: hier-beginnen
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Wie Monica aufgebaut ist
@@ -51,7 +51,7 @@ Der Unterschied spielt bei Beziehungen eine Rolle. Ross kann Rachels **befreunde
 
 ## Vorlagen formen jede Seite
 
-Eine Vorlage bestimmt, was eine Seite enthält: welche Tabs sie hat, welche Abschnitte jeder Tab zeigt und welche Felder jeder Abschnitt anbietet. Monica beginnt für Sie mit zweien, **Einfacher Kontakt** für Personen und **Einfaches Tier** für Haustiere.
+Eine Vorlage bestimmt, was eine Seite enthält: welche Tabs sie hat, welche Abschnitte jeder Tab zeigt und welche Felder jeder Abschnitt anbietet. Jeder neue Tresor verwendet **Einfacher Kontakt** für Personen und **Einfaches Tier** für Haustiere. Monica gibt Ihnen außerdem **Das Wesentliche**, **Freunde und Familie**, **Berufliches Netzwerk** und **Vollständiges Porträt** für Personen und **Tier** für Haustiere zur Auswahl.
 
 Als Sie in @doc(start.first-contact) Rachels Seite geöffnet haben, stammten ihre Tabs **Allgemein** und **Wege, in Kontakt zu bleiben** aus **Einfacher Kontakt**. Der Tabn **Überblick** und **Beziehungen** gibt es immer, gleich welche Vorlage gilt.
 
@@ -65,7 +65,7 @@ Alles andere formen Sie selbst mit Vorlagen. Ein Geburtstag oder ein Geschlecht 
 
 ## Der Kontakt, der Sie selbst darstellt
 
-Monica kennt die Idee eines Kontakts, der Sie darstellt, genannt der Kontakt „Ich“. Noch legt ihn kein Bildschirm an, deshalb sehen Sie ihn heute nicht in Ihrem Tresor.
+Jeder Tresor enthält einen Kontakt, der Sie darstellt, genannt der Kontakt „Ich“. Monica legt ihn mit dem Tresor unter Ihrem Namen an, und seine Seite trägt die Markierung **Sie**. Er zählt auf monicahq.com nicht zum kostenlosen Tarif.
 
 ## Nächste Schritte
 

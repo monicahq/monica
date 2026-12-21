@@ -4,7 +4,7 @@ title: Ilarawan ang mga bagay na pag-aari mo
 description: Itakda ang mga uri ng bagay na pag-aari mo at ang mga detalyeng taglay ng bawat uri, na pinagsasaluhan ng bawat kaban ng account mo.
 slug: ilarawan-ang-mga-bagay-na-pag-aari-mo
 section: mga-template-at-pag-personalize
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Ilarawan ang mga bagay na pag-aari mo
@@ -19,7 +19,7 @@ Kasama sa account mo ang 25 uring naisulat na, bawat isa ay may mga field na ang
 
 Nakasulat ang mga ito sa wikang pinili mo nang mag-sign up ka. Sa iyo ang mga ito gaya ng anumang uring gagawin mo: palitan ang pangalan, baguhin ang mga field nila, o burahin ang hindi mo kailangan. Hindi na bumabalik ang uring binura mo.
 
-Inilalarawan ng uri ang klase ng bagay. Kung saan iniingatan ang mga bagay ay hiwalay na listahan ng [mga lokasyon](locations), at ang mga bagay mismo ay ang iyong @doc(customise.possessions, "mga ari-arian").
+Inilalarawan ng uri ang klase ng bagay. Kung saan iniingatan ang mga bagay ay hiwalay na listahan ng @doc(customise.locations, "mga lokasyon"), at ang mga bagay mismo ay ang iyong @doc(customise.possessions, "mga ari-arian").
 
 ## Magdagdag ng uri
 
@@ -55,6 +55,7 @@ Ang pag-alis ng grupo ay nagpapanatili sa mga field nito. Nagiging nag-iisang fi
 | --- | --- |
 | Teksto | Ilang salita, gaya ng serial number |
 | Numero | Dami, gaya ng power rating |
+| Taon | Isang taon, gaya ng vintage |
 | Petsa | Isang araw, gaya ng katapusan ng warranty |
 | Oo o hindi | Isa sa dalawang sagot |
 | Pagpipilian mula sa listahan | Isa sa mga pagpipiliang isinulat mo |

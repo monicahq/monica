@@ -4,7 +4,7 @@ title: Tilføj noget, du ejer
 description: Registrer noget, du ejer, i en boks med dets type, hvor det opbevares, hvad det er værd og dets nøgleord.
 slug: tilfoj-noget-du-ejer
 section: skabeloner-og-tilpasning
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Tilføj noget, du ejer
@@ -27,7 +27,7 @@ Vælg en ejendel i **Alle ejendele** for at åbne dens side. Øverst på siden s
 
 **Overblik** viser dens beskrivelse og derefter under **Oplysninger** de felter fra dens type, som du har udfyldt, i de grupper, typen fastlægger. Felter, der er tomme, vises ikke. Ved siden af står **Nuværende anslåede værdi** med dens seneste @doc(customise.possession-valuations, "vurdering"), hvor den kommer fra, og hvordan den har ændret sig fra den forrige, eller dens angivne værdi, så længe den ikke har nogen vurdering. En kort liste giver dens type, hvor den opbevares, dens status, hvordan og hvornår du fik den, og hvem den kom fra (begge dele læses fra dens @doc(customise.possession-transactions, "transaktioner")), hvem der forsikrer den, og for hvor meget (læst fra dens @doc(customise.possession-insurance, "forsikring")), og hvor mange du har, når der er mere end én.
 
-**Transaktioner** registrerer de penge og det ejerskab, der skifter hænder for den. **Forsikring** registrerer, hvordan den er forsikret, én post pr. policeperiode. **Vurderinger** registrerer, hvad den er værd gennem årene. **Proveniens** registrerer, @doc(customise.possession-provenance, "hvor den kommer fra") og hvem der har haft den. **Vedligeholdelse** registrerer det @doc(customise.possession-maintenance, "arbejde, der er udført på den"), én post pr. opgave. **Udlån** registrerer, @doc(customise.possession-loans, "hvem der har den"), når den forlader dine hænder uden at skifte ejer. **Placeringer** registrerer, @doc(customise.possession-locations, "hvor den opbevares") nu og alle de steder, den har været. Sidens sidste afsnit, **Dokumenter**, står i listen, men kommer i en senere udgivelse.
+**Tidslinje** samler alt, hvad der er registreret i de andre afsnit, i én liste, som @doc(customise.possession-timeline) viser. **Transaktioner** registrerer de penge og det ejerskab, der skifter hænder for den. **Forsikring** registrerer, hvordan den er forsikret, én post pr. policeperiode. **Vurderinger** registrerer, hvad den er værd gennem årene. **Proveniens** registrerer, @doc(customise.possession-provenance, "hvor den kommer fra") og hvem der har haft den. **Vedligeholdelse** registrerer det @doc(customise.possession-maintenance, "arbejde, der er udført på den"), én post pr. opgave. **Udlån** registrerer, @doc(customise.possession-loans, "hvem der har den"), når den forlader dine hænder uden at skifte ejer. **Placeringer** registrerer, @doc(customise.possession-locations, "hvor den opbevares") nu og alle de steder, den har været. Sidens sidste afsnit, **Dokumenter**, står i listen, men kommer i en senere udgivelse.
 
 **Redigér** åbner den formular, du tilføjede ejendelen med, udfyldt med det, den indeholder: dens navn, dens beskrivelse, felterne fra dens type, hvor den opbevares, dens angivne værdi, dens nøgleord og om den er fremhævet. Ændr det, du skal ændre, og vælg **Gem ændringer**. Dens type kan ikke ændres. Når du tømmer et felt, fjernes det, det indeholdt.
 

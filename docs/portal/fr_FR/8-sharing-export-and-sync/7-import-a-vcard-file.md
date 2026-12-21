@@ -4,7 +4,7 @@ title: Importer un fichier vCard
 description: Importez les contacts d’un fichier .vcf dans un coffre, voyez d’abord ce que contient le fichier, et choisissez ce qui arrive aux personnes que le coffre contient déjà.
 slug: importer-un-fichier-vcard
 section: partage-export-et-synchronisation
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Importer un fichier vCard
@@ -18,7 +18,7 @@ Vous pouvez lancer l’import à deux endroits :
 
 ## Avant de commencer
 
-- **Un moyen de confirmer que c’est vous.** Les écrans d’import demandent votre mot de passe, ou un lien envoyé à votre adresse e-mail, avant de s’ouvrir.
+- **Un moyen de confirmer que c’est vous.** Quand vous choisissez **Lire ce fichier**, Monica vous demande de confirmer que c’est vous, avec votre mot de passe, une clé d’accès ou un lien envoyé à votre adresse e-mail.
 - **Un coffre pour les contacts, ou la place pour un nouveau.** La formule gratuite limite le nombre de contacts et de coffres d’un compte, comme le liste @doc(reference.limits). Si le fichier dépasse une limite, Monica refuse de commencer et dit laquelle.
 
 ## Importer le fichier dans un coffre
@@ -82,7 +82,7 @@ Chaque fiche du fichier est soit importée, soit listée : aucune ne disparaît
 
 ## Annuler un import
 
-Pendant que l’import écrit, choisissez **Arrêter l’import** pour supprimer tout ce qu’il a écrit. Votre compte est laissé comme il était avant le début.
+Pendant que l’import écrit, choisissez **Arrêter l’import**, puis **L’arrêter et l’annuler**, pour supprimer tout ce qu’il a écrit. Votre compte est laissé comme il était avant le début.
 
 ## Pour aller plus loin
 

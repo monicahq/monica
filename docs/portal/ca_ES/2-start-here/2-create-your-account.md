@@ -4,7 +4,7 @@ title: Crea el teu compte
 description: Registra’t amb una clau d’accés o una contrasenya, confirma la teva adreça de correu i obre la primera caixa forta que Monica et prepara.
 slug: crea-el-teu-compte
 section: comenca-aqui
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Crea el teu compte
@@ -21,10 +21,10 @@ Vés a monicahq.com, o a l’adreça de la instància que fas servir si algú al
 
 ## Tria com iniciaràs la sessió
 
-Monica ofereix dues maneres d’iniciar la sessió, i el formulari comença per la primera.
+Monica ofereix dues maneres d’iniciar la sessió, i el formulari comença per una contrasenya.
 
-- **Una clau d’accés.** El teu dispositiu la desbloqueja amb l’empremta digital, la cara o el PIN del dispositiu. No cal recordar res ni escriure res. Una clau d’accés necessita una connexió segura: si el formulari diu **Les claus d’accés necessiten una connexió segura**, l’adreça no comença per `https`, i el compte es crea amb una contrasenya.
-- **Una contrasenya.** Almenys 8 caràcters.
+- **Una clau d’accés.** El teu dispositiu la desbloqueja amb l’empremta digital, la cara o el PIN del dispositiu. No cal recordar res ni escriure res. Una clau d’accés necessita una connexió segura: si l’adreça no comença per `https`, el formulari només ofereix una contrasenya.
+- **Una contrasenya.** El formulari diu què necessita, sota els camps de la contrasenya. A monicahq.com són almenys 12 caràcters amb majúscules i minúscules, un número i un símbol, i Monica rebutja una contrasenya coneguda per una filtració de dades.
 
 Pots afegir l’altra manera més tard, des de **Configuració**, a **Seguretat i accés**.
 
@@ -41,8 +41,8 @@ Omple **Nom**, **Cognom** i **Adreça de correu**. Monica rebutja les adreces de
 ::screenshot{label="El formulari Crea el teu compte, a punt per a una clau d’accés" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Tria una contrasenya, si en vols una"
-Per fer servir una contrasenya en lloc d’una clau d’accés, tria **Altres opcions** i omple **Contrasenya** i **Confirma la contrasenya**. Per tornar a una clau d’accés, tria **Fes servir una clau d’accés**.
+:::step title="Tria una contrasenya o una clau d’accés"
+Omple **Contrasenya** i **Confirma la contrasenya**. Per fer servir una clau d’accés en lloc d’una contrasenya, tria **Fes servir una clau d’accés**. Per tornar a una contrasenya, tria **Estableix una contrasenya**.
 :::
 
 :::step title="Accepta les condicions"
@@ -50,7 +50,7 @@ Marca la casella que diu que estàs d’acord amb les condicions d’ús i la po
 :::
 
 :::step title="Crea el compte"
-Tria **Crea una clau d’accés**, o **Pas següent: valida la teva adreça de correu** si has triat una contrasenya.
+Tria **Pas següent: valida la teva adreça de correu**, o **Crea una clau d’accés** si has triat una clau d’accés.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Arribes a **Les teves caixes fortes**. Monica ja t’ha creat una caixa forta, a
 Obre **Personal**. El tauler és buit per ara, com és d’esperar: encara no hi ha ningú.
 
 :::note
-Just després de registrar-te, Monica prepara en segon pla les teves plantilles i llistes. Si, durant el primer minut, el formulari d’una persona nova diu que la caixa forta no té cap plantilla de la qual parteixin els contactes nous, espera un moment i torna’l a obrir.
+Just després de registrar-te, Monica prepara en segon pla les teves altres plantilles, els teus tipus de relació i els teus tipus d’activitat. Si, durant el primer minut, un formulari diu que encara no hi ha res per triar, espera un moment i torna’l a obrir.
 :::
 
 ## Registra’t amb un altre servei

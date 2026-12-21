@@ -4,26 +4,24 @@ title: Slå samman två kontakter
 description: Slå samman två poster för en person till en, välj vad som ska behållas där de skiljer sig och ångra sammanslagningen vid behov.
 slug: sla-samman-tva-kontakter
 section: halla-ordning-pa-uppgifterna
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Slå samman två kontakter
 
-När en person har två poster slår du samman dem. En post blir kvar och den andra tas upp i den: dess svar, dess foto, dess påminnelser och dess delningslänkar följer med. Ingenting kastas bort, och du kan ångra sammanslagningen.
+När en person har två poster slår du samman dem. En post blir kvar och den andra tas upp i den: dess svar, dess foto, dess påminnelser, dess delningslänkar, dess gruppmedlemskap, dess relationer och de aktiviteter den deltar i följer med. Ingenting kastas bort, och du kan ångra sammanslagningen.
 
 Säg att din telefon har synkat en andra Phoebe Buffay, med hennes jobbe-post, bredvid den Phoebe du skrev in för hand. Du behåller din egen post och tar in den andra i den.
 
 ## Välj vilken post som blir kvar
 
-Posten vars sida du utgår från är den som blir kvar. Dess namn, dess adress och dess mall behålls. Utgå därför från den bättre av de två, oftast den du fyllde i själv.
+Posten vars sida du utgår från är den som blir kvar. Dess adress och dess mall behålls, och det gör även dess namn, om du inte väljer den andras där de två namnen skiljer sig åt. Utgå därför från den bättre av de två, oftast den du fyllde i själv.
 
 Kontakten som står för dig kan bli kvar, men den kan aldrig tas upp i en annan kontakt.
 
-## Flytta relationer och aktiviteter först
+## Relationer och aktiviteter
 
-En sammanslagning för över det som står på den andra posten, men inte dess relationer eller de aktiviteter den deltar i. De blir kvar hos den upptagna posten, utom synhåll.
-
-Innan du slår samman öppnar du fliken **Relationer** på posten som försvinner och lägger till var och en av dess relationer igen på posten som blir kvar. Ta sedan bort dem från den som försvinner. För dess aktiviteter öppnar du var och en från posten som försvinner och lägger till personen som blir kvar under **Vilka var där**. @doc(relationships.edit) och @doc(life-events.record) visar hur.
+En sammanslagning flyttar också den andra postens relationer och de aktiviteter den deltar i till posten som blir kvar. En relation som posten som blir kvar redan har, med samma person och av samma typ, behålls bara en gång. En aktivitet som båda posterna deltog i nämner personen bara en gång.
 
 ## Slå samman dem
 

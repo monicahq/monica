@@ -150,7 +150,7 @@ return [
             'path' => '/notification-channels',
             'description' => 'List every way this account can be reached, and the state each one is in.',
             'body' => [
-                'Every account has one record per channel from the moment it exists, so this list is never short and never has to be filled in first.',
+                'Every account has one record per channel from the moment it exists, so this list never has to be filled in first. Text messages are left out while they are not available to your account, and the sms channel then answers 404 everywhere except Remove the setup of a notification channel.',
                 'No channel asks the account for a credential. In app and email need none, and the provider account behind Telegram and the text message belongs to the instance, so all the account supplies is where to send.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
@@ -241,6 +241,14 @@ return [
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $channelPathParam,
+            'bodyParams' => [
+                [
+                    'name' => 'destination',
+                    'type' => 'string',
+                    'required' => false,
+                    'description' => 'Where to send the code, up to 255 characters. Sent, it is saved as the destination of the channel before the code goes out. Left out or null, the code goes to the destination already saved.',
+                ],
+            ],
             'returns' => 'The channel, still unproven. The code itself is never returned: it goes to the destination and nowhere else.',
             'response' => ['data' => $sms],
         ],

@@ -4,7 +4,7 @@ title: Pidä listoja
 description: Pidä taulukkoa, jonka sarakkeet valitset, asioille, joita lisäät ja vertailet yhdellä silmäyksellä.
 slug: listat
 section: tietopankki
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Pidä listoja
@@ -35,7 +35,7 @@ Napsauta **Muokkaa sarakkeita** muuttaaksesi listan muotoa:
 - Valitse sarakkeen valikosta **Poista** poistaaksesi sen.
 
 :::warning
-Sarakkeen poistaminen poistaa pysyvästi sen, mitä jokaisella rivillä on kyseisessä sarakkeessa.
+Sarakkeen poistaminen poistaa pysyvästi sen, mitä jokaisella rivillä on kyseisessä sarakkeessa. Rivi, jolla ei ole mitään missään muussa sarakkeessa, poistetaan sen mukana.
 :::
 
 Listassa on aina vähintään yksi sarake, joten viimeistä ei voi poistaa.

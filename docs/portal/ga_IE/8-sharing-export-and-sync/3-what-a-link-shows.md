@@ -4,7 +4,7 @@ title: Cad a thaispeánann nasc comhroinnte
 description: Féach go beacht cad is féidir le duine a bhfuil nasc comhroinnte aige a léamh faoi theagmhálaí agus cad nach bhfeiceann sé riamh.
 slug: cad-a-thaispeanann-nasc-comhroinnte
 section: comhroinnt-easportail-agus-sioncronu
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Cad a thaispeánann nasc comhroinnte
@@ -20,6 +20,7 @@ An méid ar fad is féidir le duine a bhfuil nasc comhroinnte aige a fheiceáil,
 | Rannán de leathanach an teagmhálaí | Mura ndíthiceálann tú é. Tosaíonn gach rannán marcáilte |
 | Cluaisín a bhfuil a rannáin ar fad folaithe | Riamh. Ní thaispeántar mar chluaisín folamh é |
 | Réimsí marcáilte íogair | Ach nuair a chasann tú **Réimsí a mharcáil tú mar íogair** air. As de réir réamhshocraithe, fiú taobh istigh de rannán a chomhroinn tú |
+| Ainmneacha na ngrúpaí a bhfuil siad iontu inniu | Ach amháin nuair a chasann tú air **A ngrúpaí**, nuair a thairgeann an fhoirm é. Múchta de réir réamhshocraithe. Ní thaispeántar na daoine eile sna grúpaí sin go deo |
 | D’ainm, mar an duine a chomhroinn é | I gcónaí, leis na focail **Comhroinnte leat ag** |
 | Dáta deiridh an naisc | I gcónaí, nuair a bhíonn ceann ag an nasc |
 

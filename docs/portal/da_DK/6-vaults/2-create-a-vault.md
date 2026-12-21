@@ -4,7 +4,7 @@ title: Opret en boks
 description: Start en ny boks til en anden del af dit liv, for eksempel arbejde, og se, hvad den gratis plan tillader.
 slug: opret-en-boks
 section: bokse
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Opret en boks
@@ -47,7 +47,7 @@ Monica siger **Boksen er oprettet.** og viser den under **Dine bokse**. Åbn den
 
 ## Hvad den nye boks starter med
 
-En ny boks starter tom. Til nye kontakter bruger den **Enkel kontakt**, den skabelon Monica har forberedt til dig, og til dyr **Enkelt dyr**. Når din konto har mere end én kontaktskabelon, viser formularen også **Hvad en ny kontakt tager udgangspunkt i**, med en liste **Standardskabelon**, så du kan vælge en anden fra start. Du kan ændre det senere i boksens indstillinger.
+En ny boks starter med én kontakt: den, der står for dig, så du kan linke de personer, du tilføjer, til dig selv. Til nye kontakter bruger den **Enkel kontakt**, den skabelon Monica har forberedt til dig, og til dyr **Enkelt dyr**. Når din konto har mere end én kontaktskabelon, viser formularen også **Hvad en ny kontakt tager udgangspunkt i**, med en liste **Standardskabelon**, så du kan vælge en anden fra start. Du kan ændre det senere i boksens indstillinger.
 
 ## Standardboksen
 

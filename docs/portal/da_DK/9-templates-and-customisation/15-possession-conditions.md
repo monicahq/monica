@@ -4,7 +4,7 @@ title: Angiv, hvilken stand dine ting er i
 description: Fastlæg de stande, en ejendel kan være i, fra den bedste til den dårligste, hver med sin farve.
 slug: angiv-hvilken-stand-dine-ting-er-i
 section: skabeloner-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Angiv, hvilken stand dine ting er i
@@ -15,7 +15,7 @@ En ejendelsstand siger, hvilken stand en ting er i: **Ny**, **Brugt**, **I stykk
 
 Din konto starter med seks, fra den bedste til den dårligste: **Ny**, **Som ny**, **Brugt**, **Slidt**, **Beskadiget** og **I stykker**. De er skrevet på det sprog, du brugte, da du oprettede din konto, og du kan ændre, flytte eller slette hver af dem.
 
-At give en ejendel dens stand kommer i en senere udgivelse. Indtil videre forbereder du listen.
+En ejendel har endnu ingen stand af sig selv. Listen tilbydes, når du registrerer standen før og efter et @doc(customise.possession-maintenance, "vedligeholdelsesarbejde"), og den stand, et @doc(customise.possession-loans, "udlån") forlod og kom tilbage i.
 
 ## Tilføj en stand
 

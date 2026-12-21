@@ -4,7 +4,7 @@ title: Què mostra un enllaç per compartir
 description: Mira exactament què pot llegir sobre un contacte una persona que té un enllaç per compartir i què no veu mai.
 slug: que-mostra-un-enllac
 section: comparticio-exportacio-i-sincronitzacio
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Què mostra un enllaç per compartir
@@ -20,6 +20,7 @@ Tot el que pot veure una persona que té un enllaç per compartir, i tot el que 
 | Una secció de la pàgina del contacte | Tret que la desmarquis. Totes les seccions comencen marcades |
 | Una pestanya amb totes les seccions amagades | Mai. No apareix com a pestanya buida |
 | Camps marcats com a sensibles | Només quan actives **Camps que has marcat com a sensibles**. Desactivat per defecte, fins i tot dins d’una secció compartida |
+| Els noms dels grups on és la persona ara | Només quan actives **Els seus grups**, allà on el formulari ho ofereix. Desactivat per defecte. Les altres persones d’aquests grups no es mostren mai |
 | El teu nom, com a persona que l’ha compartit | Sempre, amb les paraules **Compartit amb tu per** |
 | La data de final de l’enllaç | Sempre, quan l’enllaç en té una |
 

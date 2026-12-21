@@ -48,7 +48,7 @@ class CreateSmartList extends Tool
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'name' => $schema->string()->description('List name.')->required(),
             'description' => $schema->string()->nullable()->description('Purpose.'),
-            'icon' => $schema->string()->nullable()->enum(SmartList::ICONS)->description('Icon.'),
+            'icon' => $schema->string()->nullable()->enum(SmartList::ICONS),
             'colour' => $schema->string()->description('Hex colour of a vault colour.'),
             'template_ids' => $schema->array()->items($schema->string())->nullable()->description('The ids from list-templates to read. Null: all, future ones too.'),
             'definition' => $schema->object()->description('{match: all or any, conditions: [{criterion, operator, value, fields, parameters}]} as list-smart-list-criteria says; nests five levels deep.')->required(),

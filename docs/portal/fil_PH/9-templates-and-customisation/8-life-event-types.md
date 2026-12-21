@@ -4,7 +4,7 @@ title: Magdagdag ng sarili mong mga uri ng aktibidad
 description: Idagdag ang mga uri ng aktibidad na kailangan mo, gaya ng hapunan sa Thanksgiving, na may icon, kulay at kategorya.
 slug: magdagdag-ng-sarili-mong-mga-uri-ng-aktibidad
 section: mga-template-at-pag-personalize
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Magdagdag ng sarili mong mga uri ng aktibidad
@@ -27,7 +27,7 @@ Pumili ng marka, ang icon at kulay na ipinapakita nito sa timeline. Sa **Pangala
 :::
 
 :::step title="Idagdag ang mga field nito"
-Sa ilalim ng **Mga field**, idagdag ang gusto mong itanong sa bawat pagkakataon, gaya ng `Sino ang nag-host`, na may **Maikling teksto** bilang **Uri ng sagot na tinatanggap**, o `Pagkaing dinala mo`, na may **Dropdown**. Para sa pagpipilian, idagdag ang mga pananalita nito sa **Mga pagpipiliang inaalok**. Lagyan ng tsek ang **Kailangan** kapag laging kailangang punan ang isang field. Pagsama-samahin ang mga field gamit ang **Magdagdag ng grupo** kapag marami.
+Sa ilalim ng **Mga field**, idagdag ang gusto mong itanong sa bawat pagkakataon, gaya ng `Sino ang nag-host`, na may **Maikling teksto** bilang **Uri ng sagot na tinatanggap**, o `Pagkaing dinala mo`, na may **Dropdown**. Para sa pagpipilian, idagdag ang mga pananalita nito sa **Mga pagpipiliang inaalok**. Lagyan ng tsek ang **Kailangan** kapag laging kailangang punan ang isang field. Pagsama-samahin ang mga field gamit ang **Magdagdag ng block** kapag marami.
 :::
 
 :::step title="Idagdag ito"

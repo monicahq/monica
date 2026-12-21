@@ -54,7 +54,7 @@ $attributes = [
 $formParams = [
     ['name' => 'display_name', 'type' => 'string', 'required' => true, 'description' => 'The name to show, up to 100 characters.', 'example' => 'Pam B.'],
     ['name' => 'body', 'type' => 'string', 'required' => true, 'description' => 'The testimonial, as plain text, up to 1,000 characters.', 'example' => 'I keep a note on everyone I care about.'],
-    ['name' => 'website', 'type' => 'string', 'required' => false, 'description' => 'An address starting with https:// or http://. Anything else answers 422 on website.', 'example' => 'https://pam.example'],
+    ['name' => 'website', 'type' => 'string', 'required' => false, 'description' => 'An address starting with https:// or http://, up to 2,048 characters. Anything else answers 422 on website.', 'example' => 'https://pam.example'],
     ['name' => 'photo', 'type' => 'file', 'required' => false, 'description' => 'A jpeg, png or webp image of at most 2 MB. It is separate from the photo of the account, and kept private until the testimonial is published.'],
     ['name' => 'consent', 'type' => 'boolean', 'required' => true, 'description' => 'Must be true: the author agrees that the testimonial, the display name and the photo and website provided may be published on monicahq.com, and may withdraw it at any time. Anything else answers 422 on consent.', 'example' => true],
 ];

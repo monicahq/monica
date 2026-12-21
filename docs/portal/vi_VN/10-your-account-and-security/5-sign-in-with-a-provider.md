@@ -4,7 +4,7 @@ title: Đăng nhập bằng GitHub, Google, Apple, Microsoft hoặc Facebook
 description: Dùng tài khoản GitHub, Google, Apple, Microsoft hoặc Facebook để đăng nhập, và kết nối một tài khoản như vậy với tài khoản bạn đã có.
 slug: dang-nhap-bang-nha-cung-cap
 section: tai-khoan-va-bao-mat
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Đăng nhập bằng GitHub, Google, Apple, Microsoft hoặc Facebook
@@ -43,7 +43,7 @@ Mở **Nhà cung cấp bên ngoài**, dưới **Đăng nhập**, và chọn **K�
 :::
 ::::
 
-Tài khoản của bạn chỉ kết nối được với một dịch vụ tại một thời điểm. Muốn đổi, hãy ngắt kết nối dịch vụ hiện tại trước.
+Tài khoản của bạn có thể kết nối với nhiều dịch vụ, mỗi dịch vụ một lần. Kết nối thêm một dịch vụ là thêm một cách đăng nhập và không làm mất cách nào.
 
 ## Ngắt kết nối một dịch vụ
 

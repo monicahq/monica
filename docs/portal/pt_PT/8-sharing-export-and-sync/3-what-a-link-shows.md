@@ -4,7 +4,7 @@ title: O que mostra uma ligação de partilha
 description: Veja exatamente o que uma pessoa com uma ligação de partilha pode ler sobre um contacto e o que nunca vê.
 slug: o-que-mostra-uma-ligacao
 section: partilha-exportacao-e-sincronizacao
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # O que mostra uma ligação de partilha
@@ -20,6 +20,7 @@ Tudo o que uma pessoa com uma ligação de partilha pode ver, e tudo o que nunca
 | Uma secção da página do contacto | A menos que a desmarque. Todas as secções começam marcadas |
 | Um separador cujas secções estão todas ocultas | Nunca. Não aparece como um separador vazio |
 | Campos marcados como sensíveis | Só quando ativa **Campos que marcou como sensíveis**. Desativado por predefinição, mesmo dentro de uma secção partilhada |
+| Os nomes dos grupos em que a pessoa está hoje | Só quando ativa **Grupos do contacto**, onde o formulário o oferece. Desativado por predefinição. As outras pessoas desses grupos nunca são mostradas |
 | O seu nome, como a pessoa que partilhou | Sempre, com as palavras **Partilhado consigo por** |
 | A data de fim da ligação | Sempre, quando a ligação tem uma |
 

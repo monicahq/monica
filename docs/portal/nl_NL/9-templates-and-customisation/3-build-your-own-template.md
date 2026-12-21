@@ -4,7 +4,7 @@ title: Je eigen contactsjabloon bouwen
 description: Kopieer Basiscontact, voeg een sectie Hoe we elkaar hebben leren kennen toe, publiceer je sjabloon en voeg er stap voor stap een vriend mee toe.
 slug: je-eigen-sjabloon-bouwen
 section: sjablonen-en-aanpassen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Je eigen contactsjabloon bouwen
@@ -91,7 +91,7 @@ Kies in je kluis **Persoonlijk** voor **Personen** en daarna voor **Iemand toevo
 :::
 
 :::step title="Kies het sjabloon"
-Kies onder **Waar dit contact van uitgaat** bij **Sjabloon** voor **Vrienden**. De lijst verschijnt omdat je account nu meer dan één contactsjabloon heeft.
+Kies onder **Waar dit contact van uitgaat** bij **Sjabloon** voor **Vrienden**. De lijst bevat elk gepubliceerd contactsjabloon dat je account aanbiedt.
 :::
 
 :::step title="Voer de naam in"
@@ -109,8 +109,8 @@ Je hebt een sjabloon gekopieerd, als concept gewijzigd, gepubliceerd en een nieu
 
 Als een stap niet overeenkwam met wat je ziet:
 
-- **Geen lijst Sjabloon in het formulier voor een nieuw contact.** Die verschijnt alleen als je meer dan één gepubliceerd contactsjabloon hebt. Controleer of je **Vrienden** in stap 3 hebt gepubliceerd.
-- **Een veld toevoegen wordt geweigerd.** De bouwer toont een gepubliceerde versie. Kies eerst **Een nieuwe versie maken** om een concept te beginnen.
+- **Vrienden staat niet in de lijst Sjabloon.** De lijst bevat alleen gepubliceerde sjablonen. Controleer of je **Vrienden** in stap 3 hebt gepubliceerd.
+- **Er is geen Een veld toevoegen.** De bouwer toont een gepubliceerde versie. Kies eerst **Een nieuwe versie maken** om een concept te beginnen.
 
 ## Volgende stappen
 

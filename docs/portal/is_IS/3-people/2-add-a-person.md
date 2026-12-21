@@ -4,7 +4,7 @@ title: Bættu við manneskju
 description: Skrifaðu einhvern niður í hvelfingu sem fullgerðan eða ófullgerðan tengilið, svo þú hafir síðu til að geyma það sem þú veist um viðkomandi.
 slug: baettu-vid-manneskju
 section: folk
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Bættu við manneskju
@@ -25,7 +25,7 @@ Opnaðu hvelfinguna sem manneskjan á heima í. Tengiliður helst í hvelfingunn
 :::
 
 :::step title="Sláðu inn nafnið"
-Sláðu inn `Mike` í **Fornafn** og `Hannigan` í **Eftirnafn**. Aðeins fornafnið er skylda.
+Sláðu inn `Mike` í **Fornafn** og `Hannigan` í **Eftirnafn**. Einn hluti nafnsins nægir, svo þú getur skilið annan hvorn reitinn eftir auðan.
 
 ::screenshot{label="Eyðublaðið Nýr tengiliður, með hlutanum Nafn, rofunum Eftirlæti og Ófullgerður tengiliður og hnappnum Búa til tengiliðinn" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica segir **Mike Hannigan er skráð** og opnar síðu hans. Síðan er tóm,
 
 ## Veldu hvernig nafnið er lesið
 
-**Röð nafns** ákveður hvort Monica skrifar eiginnafnið eða ættarnafnið fyrst og raðar manneskjunni þannig á listunum þínum. Ef þú lætur **Fylgja þinni eigin stillingu** vera kemur eiginnafnið fyrst. Veldu **Eftirnafn fyrst** fyrir einhvern sem nafnið er skrifað þannig hjá, til dæmis á japönsku eða ungversku. Fyrir neðan reitinn sýnir **Skrifað sem** nafnið nákvæmlega eins og Monica skrifar það.
+**Lesist sem** ákveður hvort Monica skrifar eiginnafnið eða ættarnafnið fyrst og raðar manneskjunni þannig á listunum þínum. Ef þú lætur **Fylgja stillingunni minni** vera kemur eiginnafnið fyrst. Veldu **Eftirnafn fyrst** fyrir einhvern sem nafnið er skrifað þannig hjá, til dæmis á japönsku eða ungversku.
 
 ## Merktu eftirlæti
 
@@ -73,7 +73,7 @@ Sniðmát ákveður hvaða flipa og hluta síða tengiliðs geymir. Hver hvelfin
 
 ## Ef eyðublaðið neitar
 
-- **Hvelfingin hefur ekkert sniðmát.** Eyðublaðið segir **Þessi hvelfing hefur ekkert sniðmát sem nýir tengiliðir byggja á**. Rétt eftir að þú skráir þig er Monica enn að útbúa sniðmátin þín: bíddu augnablik og opnaðu eyðublaðið aftur. Annars skaltu gefa hvelfingunni sjálfgefið sniðmát í stillingum hennar.
+- **Hvelfingin hefur ekkert sniðmát.** Eyðublaðið segir **Þessi hvelfing hefur ekkert sniðmát sem nýir tengiliðir byggja á**. Gefðu hvelfingunni sjálfgefið sniðmát í stillingum hennar.
 - **Þú náðir mörkum ókeypis leiðarinnar.** Á monicahq.com geymir ókeypis leiðin tiltekinn fjölda tengiliða í öllum hvelfingunum þínum. Þegar þú nærð honum segir eyðublaðið það og **Búa til tengiliðinn** er óvirkur. Fullur aðgangur afléttir mörkunum. Ófullgerðir tengiliðir telja ekki með.
 
 ## Eftir að þú vistar

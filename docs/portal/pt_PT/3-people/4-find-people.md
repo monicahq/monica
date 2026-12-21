@@ -4,7 +4,7 @@ title: Encontrar pessoas num cofre
 description: Pesquise as pessoas de um cofre por nome ou alcunha, filtre a lista, ordene-a, escolha as colunas que mostra e atue sobre várias pessoas de uma só vez.
 slug: encontrar-pessoas
 section: pessoas
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Encontrar pessoas num cofre
@@ -38,7 +38,7 @@ As **Estatísticas** sobre as pessoas do cofre estão no menu ao lado de **Adici
 
 ## Ordenar a lista
 
-Escolha o título de uma coluna para ordenar por ela: **Nome**, **Alcunha**, **Último contacto** ou **Acrescentado**, quando essas colunas estão visíveis. Escolha o mesmo título outra vez para inverter a ordem. O título pelo qual ordenou fica marcado com uma seta.
+Escolha o título de uma coluna para ordenar por ela: **Nome**, **Alcunha**, **Último contacto** ou **Data de adição**, quando essas colunas estão visíveis. Escolha o mesmo título outra vez para inverter a ordem. O título pelo qual ordenou fica marcado com uma seta.
 
 Ordenar por **Nome** segue o idioma em que lê o Monica. A maioria dos idiomas ordena as pessoas por apelido. O islandês, o cingalês, o tâmil e o vietnamita ordenam-nas por nome próprio. O neerlandês, o alemão, o francês, o espanhol e o português colocam um apelido como van Gogh ou de la Cruz sob a primeira palavra que não seja uma palavra pequena como van, de ou la. O japonês ordena alguém pela pronúncia do nome, quando está escrito em hiragana ou katakana. @doc(account.preferences) explica como mudar o idioma.
 

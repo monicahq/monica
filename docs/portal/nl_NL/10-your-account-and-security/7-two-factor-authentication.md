@@ -4,7 +4,7 @@ title: Tweestapsverificatie aanzetten
 description: Voeg een zescijferige code uit een authenticator-app toe aan je aanmelding, zodat een gestolen wachtwoord alleen je account niet kan openen.
 slug: tweestapsverificatie
 section: je-account-en-beveiliging
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Tweestapsverificatie aanzetten
@@ -62,7 +62,7 @@ Een beveiligingssleutel voegt alleen een stap toe na je wachtwoord. Een passkey 
 Open op **Beveiliging en toegang** **Tweestapsverificatie**, kies **Uitzetten** en bevestig.
 
 :::warning
-Als je het uitzet, vergeet Monica de koppeling met je app en je herstelcodes. Je wachtwoord alleen meldt je weer aan. Wil je het weer aanzetten, dan koppel je je app helemaal opnieuw.
+Als je het uitzet, vergeet Monica de koppeling met je app en je herstelcodes. Je wachtwoord alleen meldt je weer aan, tenzij je een beveiligingssleutel hebt toegevoegd: Monica blijft die sleutel vragen, en je herstelcodes blijven werken. Wil je het weer aanzetten, dan koppel je je app helemaal opnieuw.
 :::
 
 Monica stuurt geen e-mail wanneer je tweestapsverificatie aan- of uitzet.

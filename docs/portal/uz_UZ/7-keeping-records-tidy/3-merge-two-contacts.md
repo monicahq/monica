@@ -4,26 +4,24 @@ title: Ikki kontaktni birlashtirish
 description: Bir odamning ikki yozuvini bittaga birlashtiring, ular mos kelmaydigan joyda nimani saqlashni tanlang va kerak boʻlsa birlashtirishni bekor qiling.
 slug: ikki-kontaktni-birlashtirish
 section: yozuvlarni-tartibda-saqlash
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Ikki kontaktni birlashtirish
 
-Bir odamning ikkita yozuvi boʻlsa, ularni birlashtiring. Bir yozuv qoladi, ikkinchisi unga qoʻshib olinadi: uning javoblari, surati, eslatmalari va ulashish havolalari oʻtadi. Hech narsa tashlab yuborilmaydi va birlashtirishni bekor qilishingiz mumkin.
+Bir odamning ikkita yozuvi boʻlsa, ularni birlashtiring. Bir yozuv qoladi, ikkinchisi unga qoʻshib olinadi: uning javoblari, surati, eslatmalari, ulashish havolalari, guruhlardagi aʼzoligi, munosabatlari va u qatnashgan faoliyatlar oʻtadi. Hech narsa tashlab yuborilmaydi va birlashtirishni bekor qilishingiz mumkin.
 
 Aytaylik, telefoningiz ikkinchi Phoebe Buffay’ni ish elektron pochtasi bilan sinxronlab qoʻydi, bu esa qoʻlda yozgan Phoebe’ning yonida turibdi. Oʻz yozuvingizni saqlaysiz, ikkinchisini esa unga qoʻshasiz.
 
 ## Qaysi yozuv qolishini tanlang
 
-Sahifasidan boshlagan yozuvingiz qoladi. Uning nomi, manzili va shabloni saqlanadi. Shuning uchun ikkisidan yaxshisidan, odatda oʻzingiz toʻldirganidan boshlang.
+Sahifasidan boshlagan yozuvingiz qoladi. Uning manzili va shabloni saqlanadi, nomi ham, ikki nom bir-biriga mos kelmagan joyda boshqasini tanlamasangiz. Shuning uchun ikkisidan yaxshisidan, odatda oʻzingiz toʻldirganidan boshlang.
 
 Siz uchun turgan kontakt qolishi mumkin, lekin u hech qachon boshqa kontaktga qoʻshib olinmaydi.
 
-## Avval munosabatlar va faoliyatlarni koʻchiring
+## Munosabatlar va faoliyatlar
 
-Birlashtirish boshqa yozuvda yozilgan narsani olib oʻtadi, lekin uning munosabatlarini va u qatnashgan faoliyatlarni emas. Ular qoʻshib olingan yozuv bilan qoladi va koʻzdan yashirin boʻladi.
-
-Birlashtirishdan oldin ketadigan yozuvning **Munosabatlar** yorligʻini oching, uning har bir munosabatini qoladigan yozuvga qayta qoʻshing, keyin ularni ketadigan yozuvdan olib tashlang. Uning faoliyatlari uchun har birini ketadigan yozuvdan oching va qoladigan odamni **Kimlar bor edi** ostiga qoʻshing. @doc(relationships.edit) va @doc(life-events.record) buni koʻrsatadi.
+Birlashtirish boshqa yozuvning munosabatlarini va u qatnashgan faoliyatlarni ham qoladigan yozuvga koʻchiradi. Qoladigan yozuvda allaqachon bor, xuddi shu odam bilan va xuddi shu turdagi munosabat bir marta saqlanadi. Ikkala yozuv ham qatnashgan faoliyat odamni bir marta koʻrsatadi.
 
 ## Ularni birlashtiring
 

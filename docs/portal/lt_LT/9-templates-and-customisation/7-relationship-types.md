@@ -4,7 +4,7 @@ title: Pridėkite savo ryšių tipų
 description: Pridėkite savo ryšių tipų, pavyzdžiui, Krikštatėvis arba krikštamotė, ir priskirkite juos kategorijai.
 slug: pridekite-savo-rysiu-tipu
 section: sablonai-ir-pritaikymas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Pridėkite savo ryšių tipų
@@ -52,7 +52,7 @@ Tipo kryptis lieka nekeičiama, kai ryšiai jį jau naudoja, o pateikto tipo vis
 ## Tipo siūlymo nutraukimas ar ištrynimas
 
 - **Nustoti jį siūlyti.** Prie tipo išjunkite **Siūlyti šį tipą naujiems ryšiams**. Jis išnyksta iš ryšio formos, o viskas, kas jau užrašyta su juo, skaitoma kaip anksčiau.
-- **Ištrinti jį.** Pasirinkite **Ištrinti**, tada **Ištrinti tipą**. Tai veikia tik jūsų pridėtam tipui, kurio nenaudoja jokie ryšiai. Kitus Monica atmeta: **Tipas atėjo su jūsų paskyra ir lieka.** arba **Su šiuo tipu yra užrašytų ryšių, todėl jis lieka.**
+- **Ištrinti jį.** Pasirinkite **Ištrinti šį tipą**, tada **Ištrinti tipą**. Tai veikia tik jūsų pridėtam tipui, kurio nenaudoja jokie ryšiai. Kitus Monica atmeta: **Tipas atėjo su jūsų paskyra ir lieka.** arba **Su šiuo tipu yra užrašytų ryšių, todėl jis lieka.**
 
 ## Kategorijos
 

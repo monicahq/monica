@@ -4,7 +4,7 @@ title: Zmiana, ustawienie i usunięcie hasła
 description: Zmień hasło, gdy je znasz, ustaw je, jeśli konto go nie ma, albo usuń je i polegaj na innych sposobach logowania.
 slug: twoje-haslo
 section: twoje-konto-i-bezpieczenstwo
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Zmiana, ustawienie i usunięcie hasła
@@ -23,7 +23,7 @@ Wpisz je w polu **Aktualne hasło**.
 :::
 
 :::step title="Wpisz nowe"
-Wpisz je w polu **Nowe hasło** i jeszcze raz w polu **Potwierdź nowe hasło**. Musi mieć co najmniej 8 znaków.
+Wpisz je w polu **Nowe hasło** i jeszcze raz w polu **Potwierdź nowe hasło**. Musi mieć co najmniej 12 znaków, w tym wielkie i małe litery, cyfrę i symbol, i nie może być hasłem znanym z wycieku danych.
 :::
 
 :::step title="Zapisz"
@@ -33,13 +33,13 @@ Wybierz **Zapisz**.
 
 Monica mówi **Twoje hasło zostało zmienione.** Sesja trwa dalej, a następnym razem wpisujesz nowe hasło. Monica wysyła ci e-mail z tematem **Twoje hasło do Monica zostało zmienione**. **Ostatnia zmiana** pod formularzem mówi, kiedy hasło zmieniono po raz ostatni.
 
-Zmiana hasła nie wylogowuje cię na innych urządzeniach.
+Zmiana hasła wylogowuje cię w każdej innej przeglądarce, w której masz otwartą sesję. Połączone aplikacje i klucze API nadal działają.
 
 Jeśli nie pamiętasz obecnego hasła, skorzystaj zamiast tego z @doc(signin.forgot-password).
 
 ## Ustaw hasło
 
-Konto utworzone przez zewnętrzną usługę lub klucz dostępu nie ma hasła. Wiersz **Hasło** mówi wtedy **Nieustawione**, a po otwarciu **To konto nie ma hasła.** Aby je dodać, wpisz je w polach **Nowe hasło** i **Potwierdź nowe hasło**, co najmniej 8 znaków, i wybierz **Ustaw hasło**.
+Konto utworzone przez zewnętrzną usługę lub klucz dostępu nie ma hasła. Wiersz **Hasło** mówi wtedy **Nieustawione**, a po otwarciu **To konto nie ma hasła.** Aby je dodać, wpisz je w polach **Nowe hasło** i **Potwierdź nowe hasło**, zgodnie z tymi samymi zasadami, i wybierz **Ustaw hasło**.
 
 Monica mówi **Twoje hasło zostało ustawione.** i wysyła ci e-mail z tematem **Na twoim koncie Monica ustawiono hasło**.
 

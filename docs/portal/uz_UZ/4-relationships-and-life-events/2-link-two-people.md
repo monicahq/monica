@@ -4,7 +4,7 @@ title: Ikki odamni bogʻlash
 description: Ikki odam qanday bogʻlanganini yozib qoʻying, shunda boshqa odamning ismini hali bilmasangiz ham, har bir sahifa ikkinchisini koʻrsatadi.
 slug: ikki-odamni-boglash
 section: munosabatlar-va-faoliyatlar
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Ikki odamni bogʻlash
@@ -58,7 +58,7 @@ Oxirgi ikki variantda shakl **Bu odam uchun kontakt yaratish** ni ham taklif qil
 
 ## Oilaviy munosabatlar va nasl daraxti
 
-Ota-onalar, farzandlar va turmush oʻrtoqlar **Munosabatlar** yorligʻidan tashqarida ham koʻrinadi. **Umumiy koʻrinish** yorligʻi farzandlar va hozirgi turmush oʻrtogʻi bilan **Yaqin oila** ni koʻrsatadi, **Munosabatlar** yorligʻi esa ota-onalar, turmush oʻrtoqlar va farzandlarning **Nasl daraxti** ni chizadi. Doʻstlar, hamkasblar va boshqa munosabatlar faqat roʻyxatda koʻrinadi.
+Ota-onalar, farzandlar va turmush oʻrtoqlar **Munosabatlar** yorligʻidan tashqarida ham koʻrinadi. **Umumiy koʻrinish** yorligʻi ota-onalar, farzandlar va hozirgi turmush oʻrtogʻi bilan **Yaqin oila** ni koʻrsatadi, **Munosabatlar** yorligʻi esa ota-onalar, turmush oʻrtoqlar va farzandlarning **Nasl daraxti** ni chizadi. Doʻstlar, hamkasblar va boshqa munosabatlar faqat roʻyxatda koʻrinadi.
 
 ## Shakl rad etsa
 

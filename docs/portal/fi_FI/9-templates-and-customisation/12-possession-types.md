@@ -4,7 +4,7 @@ title: Kuvaile omistamasi asiat
 description: Määritä omistamiesi asioiden lajit ja kunkin lajin tiedot, jotka ovat tilisi jokaisen holvin yhteisiä.
 slug: kuvaile-omistamasi-asiat
 section: mallit-ja-mukauttaminen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Kuvaile omistamasi asiat
@@ -19,7 +19,7 @@ Tililläsi on valmiina 25 valmiiksi kirjoitettua tyyppiä, kullakin sille sopiva
 
 Ne on kirjoitettu kielellä, jonka valitsit rekisteröityessäsi. Ne ovat sinun kuten mikä tahansa luomasi tyyppi: nimeä ne uudelleen, muuta niiden kenttiä tai poista ne, joita et tarvitse. Poistettu tyyppi ei palaa.
 
-Tyyppi kuvaa asian lajia. Missä asiat säilytetään, on erillinen [sijaintien](locations) lista, ja itse asiat ovat @doc(customise.possessions, "omaisuuttasi").
+Tyyppi kuvaa asian lajia. Missä asiat säilytetään, on erillinen @doc(customise.locations, "sijaintien") lista, ja itse asiat ovat @doc(customise.possessions, "omaisuuttasi").
 
 ## Lisää tyyppi
 
@@ -55,6 +55,7 @@ Ryhmän poistaminen säilyttää sen kentät. Niistä tulee erillisiä kenttiä 
 | --- | --- |
 | Teksti | Muutaman sanan, kuten sarjanumeron |
 | Luku | Määrän, kuten tehon |
+| Vuosi | Vuoden, kuten valmistusvuoden |
 | Päivämäärä | Päivän, kuten takuun päättymisen |
 | Kyllä tai ei | Yhden kahdesta vastauksesta |
 | Valinta listasta | Yhden kirjoittamistasi vaihtoehdoista |

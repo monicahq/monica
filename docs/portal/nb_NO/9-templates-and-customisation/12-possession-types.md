@@ -4,7 +4,7 @@ title: Beskriv tingene du eier
 description: Sett opp hva slags ting du eier og detaljene hver type har, delt av alle hvelv på kontoen din.
 slug: beskriv-tingene-du-eier
 section: maler-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Beskriv tingene du eier
@@ -19,7 +19,7 @@ Kontoen din kommer med 25 typer som allerede er skrevet, hver med felt som passe
 
 De er skrevet på språket du valgte da du registrerte deg. De er dine, som alle typer du oppretter: gi dem nytt navn, endre feltene deres, eller slett de du ikke trenger. En type du sletter, kommer ikke tilbake.
 
-En type beskriver en slags ting. Hvor tingene oppbevares, står i en egen liste over [plasseringer](locations), og tingene selv er @doc(customise.possessions, "eiendelene") dine.
+En type beskriver en slags ting. Hvor tingene oppbevares, står i en egen liste over @doc(customise.locations, "plasseringer"), og tingene selv er @doc(customise.possessions, "eiendelene") dine.
 
 ## Legg til en type
 
@@ -55,6 +55,7 @@ Flytt en gruppe eller et felt med opp- og nedknappene. Et felt flyttes blant fel
 | --- | --- |
 | Tekst | Noen få ord, for eksempel et serienummer |
 | Tall | En mengde, for eksempel en effekt |
+| År | Et årstall, for eksempel en årgang |
 | Dato | En dag, for eksempel slutten på en garanti |
 | Ja eller nei | Ett av to svar |
 | Valg fra en liste | Ett av valgene du skrev |

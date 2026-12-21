@@ -4,7 +4,7 @@ title: Add hozzá, amid van
 description: Rögzíts egy széfben valamit, ami a tiéd, a típusával, az őrzési helyével, az értékével és a kulcsszavaival együtt.
 slug: add-hozza-amid-van
 section: sablonok-es-testreszabas
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Add hozzá, amid van
@@ -27,7 +27,7 @@ Válassz egy vagyontárgyat a **Minden javak** között, hogy megnyisd az oldal�
 
 Az **Áttekintés** megmutatja a leírását, majd a **Részletek** alatt a típusa azon mezőit, amelyeket kitöltöttél, a típus által meghatározott csoportokban. Az üresen hagyott mezők nem látszanak. Mellettük a **Jelenlegi becsült érték** megadja a legutóbbi @doc(customise.possession-valuations, "értékbecslését"), honnan származik, és hogyan változott az előzőhöz képest, vagy a bejelentett értékét, amíg nincs értékbecslése. Egy rövid lista megadja a típusát, az őrzési helyét, a státuszát, hogyan és mikor szerezted, és kitől kaptad (mindkettő a @doc(customise.possession-transactions, "tranzakcióiból") olvasható ki), ki biztosítja és mekkora összegre (ez a @doc(customise.possession-insurance, "biztosításából") olvasható ki), és hány darabod van belőle, ha egynél több.
 
-A **Tranzakciók** rögzíti a pénz és a tulajdonjog gazdát cserélését, a **Biztosítás** azt, hogyan van biztosítva, egy bejegyzéssel biztosítási időszakonként, az **Értékbecslések** azt, mennyit ér az évek során, az **Eredet** rögzíti, @doc(customise.possession-provenance, "honnan származik") és ki tartotta a kezében, a **Karbantartás** rögzíti a @doc(customise.possession-maintenance, "rajta végzett munkát"), egy bejegyzéssel munkánként, a **Kölcsönzések** rögzítik, @doc(customise.possession-loans, "kinél van"), amikor a tulajdonosváltás nélkül kikerül a kezedből, a **Helyszínek** pedig azt rögzítik, @doc(customise.possession-locations, "hol őrzik") most, és hol járt eddig mindenütt. Az oldal utolsó szakasza, a **Dokumentumok**, látszik, de egy későbbi kiadásban érkezik.
+Az **Idővonal** egyetlen listában gyűjti össze mindazt, amit a többi szakasz rögzít, ahogy a @doc(customise.possession-timeline) megmutatja. A **Tranzakciók** rögzíti a pénz és a tulajdonjog gazdát cserélését, a **Biztosítás** azt, hogyan van biztosítva, egy bejegyzéssel biztosítási időszakonként, az **Értékbecslések** azt, mennyit ér az évek során, az **Eredet** rögzíti, @doc(customise.possession-provenance, "honnan származik") és ki tartotta a kezében, a **Karbantartás** rögzíti a @doc(customise.possession-maintenance, "rajta végzett munkát"), egy bejegyzéssel munkánként, a **Kölcsönzések** rögzítik, @doc(customise.possession-loans, "kinél van"), amikor a tulajdonosváltás nélkül kikerül a kezedből, a **Helyszínek** pedig azt rögzítik, @doc(customise.possession-locations, "hol őrzik") most, és hol járt eddig mindenütt. Az oldal utolsó szakasza, a **Dokumentumok**, látszik, de egy későbbi kiadásban érkezik.
 
 A **Szerkesztés** azt az űrlapot nyitja meg, amellyel hozzáadtad a vagyontárgyat, kitöltve azzal, amit tartalmaz: a nevével, a leírásával, a típusa mezőivel, az őrzési helyével, a bejelentett értékével, a kulcsszavaival, és hogy ki van-e emelve. Módosítsd, amit szükséges, és válaszd a **Módosítások mentése** gombot. A típusa nem módosítható. Ha kiürítesz egy mezőt, eltávolítod, amit tartalmazott.
 

@@ -4,7 +4,7 @@ title: Koble to personer
 description: Registrer hvordan to personer henger sammen, slik at hver side viser den andre, selv om du ikke vet navnet på den andre personen ennå.
 slug: koble-to-personer
 section: relasjoner-og-aktiviteter
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Koble to personer
@@ -58,7 +58,7 @@ Med de to siste alternativene tilbyr skjemaet også **Opprett en kontakt for den
 
 ## Familierelasjoner og slektstreet
 
-Foreldre, barn og partnere vises også utenfor fanen **Relasjoner**. Fanen **Oversikt** viser **Nærmeste familie**, med barn og nåværende partner, og fanen **Relasjoner** tegner et **Slektstre** over foreldre, partnere og barn. Venner, kolleger og andre relasjoner vises bare i listen.
+Foreldre, barn og partnere vises også utenfor fanen **Relasjoner**. Fanen **Oversikt** viser **Nærmeste familie**, med foreldre, barn og nåværende partner, og fanen **Relasjoner** tegner et **Slektstre** over foreldre, partnere og barn. Venner, kolleger og andre relasjoner vises bare i listen.
 
 ## Hvis skjemaet avviser det
 

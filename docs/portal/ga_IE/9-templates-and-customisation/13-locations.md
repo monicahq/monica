@@ -4,7 +4,7 @@ title: Na háiteanna a gcoinnítear do chuid rudaí
 description: Déan cur síos ar na háiteanna a gcoinnítear do chuid rudaí, ó theach síos go dtí an bosca ar sheilf.
 slug: suiomhanna
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Na háiteanna a gcoinnítear do chuid rudaí
@@ -49,4 +49,4 @@ Roghnaigh **Scrios** ar shuíomh. Fanann an cnaipe liath fad is a choinníonn an
 
 ## Cad a théann i suíomh
 
-Is iad suíomhanna na háiteanna a gcoinneofar na rudaí atá agat, nuair is féidir na rudaí féin a thaifeadadh. Go dtí sin, tóg na háiteanna a bheidh uait. Tá na cineálacha rudaí, agus na sonraí a ghlacann gach cineál, sna [cineálacha sealúchais](possession-types).
+Is iad suíomhanna na háiteanna a gcoinnítear do chuid @doc(customise.possessions, "sealúchas"), mar a thaispeánann @doc(customise.possession-locations). Tá na cineálacha rudaí, agus na sonraí a ghlacann gach cineál, sna @doc(customise.possession-types, "cineálacha sealúchais").

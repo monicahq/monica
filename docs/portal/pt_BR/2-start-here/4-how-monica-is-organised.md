@@ -4,7 +4,7 @@ title: Como o Monica é organizado
 description: Entenda como contas, cofres, contatos, perfis e modelos se encaixam e o que pertence a quê no Monica.
 slug: como-o-monica-e-organizado
 section: comece-aqui
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Como o Monica é organizado
@@ -51,7 +51,7 @@ A diferença importa para as relações. Ross pode ter com Rachel uma relação 
 
 ## Os modelos dão forma a cada página
 
-Um modelo decide o que uma página guarda: quais abas ela tem, quais seções cada aba mostra e quais campos cada seção oferece. O Monica já traz dois: **Contato básico** para pessoas e **Animal básico** para animais de estimação.
+Um modelo decide o que uma página guarda: quais abas ela tem, quais seções cada aba mostra e quais campos cada seção oferece. Todo cofre novo usa **Contato básico** para pessoas e **Animal básico** para animais de estimação. O Monica também oferece **Essencial**, **Amigos e família**, **Rede profissional** e **Retrato completo** para pessoas, e **Animal** para animais de estimação, para você escolher no lugar deles.
 
 Quando você abriu a página de Rachel em @doc(start.first-contact), as abas **Geral** e **Formas de contactar** vinham de **Contato básico**. As abas **Vista geral** e **Relações** estão sempre lá, seja qual for o modelo.
 
@@ -65,7 +65,7 @@ Tudo o mais é seu para moldar por meio de modelos. Um aniversário ou um gêner
 
 ## O contato que representa você
 
-O Monica tem a ideia de um contato que representa você, chamado contato Eu. Nenhuma tela o cria ainda, então você não o verá no seu cofre hoje.
+Todo cofre guarda um contato que representa você, chamado contato Eu. O Monica o cria junto com o cofre, com o seu nome, e a página dele é marcada com **Você**. Ele não conta para o plano gratuito no monicahq.com.
 
 ## Próximos passos
 

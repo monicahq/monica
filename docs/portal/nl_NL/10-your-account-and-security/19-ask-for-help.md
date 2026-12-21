@@ -4,7 +4,7 @@ title: Hulp vragen
 description: Schrijf vanuit de applicatie naar de mensen die jouw Monica beheren, volg hun antwoord en sluit het verzoek zodra het is opgelost.
 slug: hulp-vragen
 section: je-account-en-beveiliging
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 Als iets kapot is, verwarrend is of ontbreekt, kun je schrijven naar de mensen die jouw Monica beheren zonder haar te verlaten. Bij de gehoste versie zijn dat wij. Bij een instantie die iemand voor je draait, is het degene die haar beheert.
 
-Open het menu onder je foto en kies **Hulp en support**. Staat de vermelding er niet, dan beheert nog niemand deze instantie, dus er is niemand om naar te schrijven.
+Open het menu onder je foto en kies **Hulp en support**. Staat de vermelding er niet, dan heeft wie deze instantie draait support niet aangezet, of beheert nog niemand de instantie, dus er is niemand om naar te schrijven.
 
 ## Een verzoek versturen
 

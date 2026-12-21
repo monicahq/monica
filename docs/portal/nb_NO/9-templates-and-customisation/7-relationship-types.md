@@ -4,7 +4,7 @@ title: Legg til dine egne relasjonstyper
 description: Legg til egne relasjonstyper, for eksempel Gudforelder, og plasser dem i en kategori.
 slug: relasjonstyper
 section: maler-og-tilpasning
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Legg til dine egne relasjonstyper
@@ -52,7 +52,7 @@ Retningen til en type blir fast når relasjoner bruker den, og alltid for en med
 ## Slutt å tilby en type, eller slett den
 
 - **Slutt å tilby den.** På typen slår du av **Tilby denne typen for nye relasjoner**. Den forsvinner fra relasjonsskjemaet, og alt som allerede er skrevet med den, leses som før.
-- **Slett den.** Velg **Slett**, og så **Slett typen**. Dette fungerer bare for en type du la til og som ingen relasjon bruker. Monica avviser de andre: **Typen fulgte med kontoen din og blir**, eller **Det er skrevet relasjoner med denne typen, så den blir**.
+- **Slett den.** Velg **Slett denne typen**, og så **Slett typen**. Dette fungerer bare for en type du la til og som ingen relasjon bruker. Monica avviser de andre: **Typen fulgte med kontoen din og blir**, eller **Det er skrevet relasjoner med denne typen, så den blir**.
 
 ## Kategorier
 

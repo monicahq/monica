@@ -4,7 +4,7 @@ title: Legg til noe du eier
 description: Registrer noe du eier i et hvelv, med type, hvor det oppbevares, hva det er verdt og stikkordene.
 slug: legg-til-noe-du-eier
 section: maler-og-tilpasning
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Legg til noe du eier
@@ -27,7 +27,7 @@ Velg en eiendel i **Alle eiendeler** for å åpne siden dens. Øverst på siden 
 
 **Oversikt** viser beskrivelsen, og under **Detaljer** feltene i typen som du har fylt ut, i gruppene typen definerer. Felt som er tomme, vises ikke. Ved siden av dem gir **Nåværende anslåtte verdi** den siste @doc(customise.possession-valuations, "verdivurderingen"), hvor den kommer fra og hvordan den har endret seg fra den forrige, eller den oppgitte verdien så lenge det ikke finnes noen verdivurdering. En kort liste gir typen, hvor den oppbevares, statusen, hvordan og når du fikk den og hvem den kom fra (begge leses fra @doc(customise.possession-transactions, "transaksjonene")), hvem som forsikrer den og for hvor mye (leses fra @doc(customise.possession-insurance, "forsikringen")), og hvor mange du har når det er mer enn én.
 
-**Transaksjoner** registrerer pengene og eierskapet som bytter hender for den, **Forsikring** registrerer hvordan den er forsikret, én oppføring per polisperiode, **Verdivurderinger** registrerer hva den er verdt gjennom årene, **Proveniens** registrerer @doc(customise.possession-provenance, "hvor den kommer fra") og hvem som har eid den, **Vedlikehold** registrerer @doc(customise.possession-maintenance, "arbeidet som er gjort på den"), én oppføring per jobb, **Lån** registrerer @doc(customise.possession-loans, "hvem som har den") når den forlater hendene dine uten å skifte eier, og **Plasseringer** registrerer @doc(customise.possession-locations, "hvor den oppbevares") nå og overalt den har vært. Den siste delen av siden, **Dokumenter**, står i listen, men kommer i en senere utgivelse.
+**Tidslinje** samler alt som er registrert i de andre delene, i én liste, slik @doc(customise.possession-timeline) viser. **Transaksjoner** registrerer pengene og eierskapet som bytter hender for den, **Forsikring** registrerer hvordan den er forsikret, én oppføring per polisperiode, **Verdivurderinger** registrerer hva den er verdt gjennom årene, **Proveniens** registrerer @doc(customise.possession-provenance, "hvor den kommer fra") og hvem som har eid den, **Vedlikehold** registrerer @doc(customise.possession-maintenance, "arbeidet som er gjort på den"), én oppføring per jobb, **Lån** registrerer @doc(customise.possession-loans, "hvem som har den") når den forlater hendene dine uten å skifte eier, og **Plasseringer** registrerer @doc(customise.possession-locations, "hvor den oppbevares") nå og overalt den har vært. Den siste delen av siden, **Dokumenter**, står i listen, men kommer i en senere utgivelse.
 
 **Endre** åpner skjemaet du la til eiendelen med, utfylt med det den rommer: navnet, beskrivelsen, feltene i typen, hvor den oppbevares, den oppgitte verdien, stikkordene og om den er fremhevet. Endre det du trenger og velg **Lagre endringer**. Typen kan ikke endres. Når du tømmer et felt, fjernes det som stod i det.
 

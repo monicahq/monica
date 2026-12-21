@@ -4,7 +4,7 @@ title: Sukurkite seifą
 description: Pradėkite naują seifą kitai savo gyvenimo daliai, pavyzdžiui, darbui, ir pažiūrėkite, ką leidžia nemokamas planas.
 slug: sukurkite-seifa
 section: seifai
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Sukurkite seifą
@@ -47,7 +47,7 @@ Monica parodo **Seifas sukurtas.** ir rodo jį skiltyje **Jūsų seifai**. Atida
 
 ## Nuo ko prasideda naujas seifas
 
-Naujas seifas prasideda tuščias. Naujiems kontaktams jis naudoja **Paprastas kontaktas**, šabloną, kurį Monica paruošė jums, o gyvūnams **Paprastas gyvūnas**. Kai jūsų paskyroje yra daugiau nei vienas kontaktų šablonas, forma taip pat rodo **Nuo ko pradedamas naujas kontaktas** su sąrašu **Numatytasis šablonas**, todėl nuo pat pradžių galite pasirinkti kitą. Vėliau jį galite pakeisti seifo nustatymuose.
+Naujas seifas prasideda su vienu kontaktu: tuo, kuris atstovauja jums, kad galėtumėte susieti pridedamus žmones su savimi. Naujiems kontaktams jis naudoja **Paprastas kontaktas**, šabloną, kurį Monica paruošė jums, o gyvūnams **Paprastas gyvūnas**. Kai jūsų paskyroje yra daugiau nei vienas kontaktų šablonas, forma taip pat rodo **Nuo ko pradedamas naujas kontaktas** su sąrašu **Numatytasis šablonas**, todėl nuo pat pradžių galite pasirinkti kitą. Vėliau jį galite pakeisti seifo nustatymuose.
 
 ## Numatytasis seifas
 

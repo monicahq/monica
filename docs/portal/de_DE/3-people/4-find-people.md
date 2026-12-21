@@ -4,7 +4,7 @@ title: Personen in einem Tresor finden
 description: Durchsuchen Sie die Personen eines Tresors nach Name oder Spitzname, filtern und sortieren Sie die Liste, wählen Sie ihre Spalten und bearbeiten Sie mehrere Personen auf einmal.
 slug: personen-in-einem-tresor-finden
 section: personen
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Personen in einem Tresor finden
@@ -38,7 +38,7 @@ Die **Statistik** zu den Personen im Tresor finden Sie im Menü neben **Jemanden
 
 ## Die Liste sortieren
 
-Wählen Sie eine Spaltenüberschrift, um danach zu sortieren: **Name**, **Spitzname**, **Letzter Kontakt** oder **Hinzugefügt**, wenn diese Spalten angezeigt werden. Wählen Sie dieselbe Überschrift erneut, um die Reihenfolge umzukehren. Die Überschrift, nach der Sie sortiert haben, ist mit einem Pfeil markiert.
+Wählen Sie eine Spaltenüberschrift, um danach zu sortieren: **Name**, **Spitzname**, **Letzter Kontakt** oder **Hinzugefügt am**, wenn diese Spalten angezeigt werden. Wählen Sie dieselbe Überschrift erneut, um die Reihenfolge umzukehren. Die Überschrift, nach der Sie sortiert haben, ist mit einem Pfeil markiert.
 
 Die Sortierung nach **Name** folgt der Sprache, in der Sie Monica lesen. Die meisten Sprachen ordnen Personen nach Familiennamen. Isländisch, Singhalesisch, Tamil und Vietnamesisch ordnen sie nach Vornamen. Niederländisch, Deutsch, Französisch, Spanisch und Portugiesisch ordnen einen Familiennamen wie van Gogh oder de la Cruz unter seinem ersten Wort ein, das kein kleines Wort wie van, de oder la ist. Japanisch ordnet jemanden nach der Aussprache seines Namens, wenn er in Hiragana oder Katakana geschrieben ist. @doc(account.preferences) erklärt, wie Sie die Sprache ändern.
 

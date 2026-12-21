@@ -4,7 +4,7 @@ title: Seyfdagi odamlarni topish
 description: Seyfdagi odamlarni ism yoki taxallus boʻyicha qidiring, roʻyxatni filtrlang, tartiblang, qaysi ustunlar chiqishini tanlang va bir nechta odam ustida birdaniga amal bajaring.
 slug: seyfdagi-odamlarni-topish
 section: odamlar
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Seyfdagi odamlarni topish
@@ -38,7 +38,7 @@ Seyfdagi odamlar haqidagi **Statistika** **Kimnidir qoʻshish** yonidagi menyuda
 
 ## Roʻyxatni tartiblang
 
-Ustun sarlavhasini tanlasangiz, shu boʻyicha tartiblanadi: ular koʻrsatilgan boʻlsa, **Nom**, **Taxallus**, **Oxirgi suhbat** yoki **Qoʻshildi**. Tartibni teskari qilish uchun xuddi shu sarlavhani yana tanlang. Tartiblangan sarlavha oʻq bilan belgilanadi.
+Ustun sarlavhasini tanlasangiz, shu boʻyicha tartiblanadi: ular koʻrsatilgan boʻlsa, **Nom**, **Taxallus**, **Oxirgi suhbat** yoki **Qoʻshilgan sana**. Tartibni teskari qilish uchun xuddi shu sarlavhani yana tanlang. Tartiblangan sarlavha oʻq bilan belgilanadi.
 
 **Nom** boʻyicha tartiblash Monica’ni oʻqiydigan tilingizga amal qiladi. Koʻp tillar odamlarni familiya boʻyicha tartiblaydi. Island, singal, tamil va vetnam tillari ularni berilgan ism boʻyicha tartiblaydi. Golland, nemis, fransuz, ispan va portugal tillari van Gogh yoki de la Cruz kabi familiyani van, de yoki la kabi kichik soʻz boʻlmagan birinchi soʻzi ostida joylashtiradi. Yapon tili kimnidir ismi hiragana yoki katakanada yozilgan boʻlsa, uning talaffuzi boʻyicha tartiblaydi. Tilni qanday oʻzgartirishni @doc(account.preferences) tushuntiradi.
 

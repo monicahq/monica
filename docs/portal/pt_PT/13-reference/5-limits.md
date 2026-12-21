@@ -4,7 +4,7 @@ title: Limites e valores por omissão
 description: Consulte todos os números com que o Monica trabalha, como o comprimento da palavra-passe, a duração dos links e o armazenamento, e quem pode alterar cada um.
 slug: limites
 section: referencia
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Limites e valores por omissão
@@ -15,8 +15,8 @@ Todos os números com que o Monica trabalha. **Quem o pode alterar** indica se �
 
 | O quê | Por omissão | Quem o pode alterar |
 | --- | --- | --- |
-| Comprimento da palavra-passe | Pelo menos 8 caracteres | Fixo |
-| Manter a sessão iniciada | 30 dias | Administrador |
+| Palavra-passe | Pelo menos 12 carateres, com letras maiúsculas e minúsculas, um número e um símbolo, e não pode ser uma palavra-passe conhecida de uma fuga de dados. Pelo menos 8 carateres numa instância que não corre em produção | Fixo |
+| Manter a sessão iniciada | 400 dias | Administrador |
 | Link de início de sessão | Funciona uma vez, durante 5 minutos | Administrador, que também pode desativar os links |
 | Link para escolher uma nova palavra-passe | Funciona durante 60 minutos, um novo link por minuto | Fixo |
 | Link para confirmar o seu endereço de e-mail | Funciona durante 60 minutos | Fixo |
@@ -42,7 +42,7 @@ Uma instância gerida por alguém no seu próprio servidor não tem nenhum deste
 | --- | --- | --- |
 | Um ficheiro | Até 10 MB | Administrador |
 | Uma fotografia de uma pessoa, ou sua | JPEG, PNG ou WebP, até 5 MB | Fixo |
-| Uma fotografia adicionada a um campo de imagem | Guardada tal como foi carregada. Um administrador pode fazer com que seja reduzida a um tamanho definido e guardada como WebP | Administrador |
+| Uma fotografia adicionada a um campo de imagem | Guardada tal como foi carregada. Pode ser reduzida a um tamanho definido e guardada como WebP | Configuração da instância |
 | Um ficheiro desassociado do seu registo | Guardado durante 30 dias antes de ser removido | Administrador |
 
 ## Lembretes e notificações
@@ -62,17 +62,17 @@ Uma instância gerida por alguém no seu próprio servidor não tem nenhum deste
 | O quê | Por omissão | Quem o pode alterar |
 | --- | --- | --- |
 | Quando um link de partilha deixa de funcionar | Em 7 dias, em 30 dias, em 3 meses ou nunca | Fixo |
-| Visitas de um link de partilha | Guardadas para sempre | Administrador |
+| Visitas de um link de partilha | Guardadas para sempre | Configuração da instância |
 
 ## Scripts, telemóveis e assistentes
 
 | O quê | Por omissão | Quem o pode alterar |
 | --- | --- | --- |
 | Pedidos de API e de sincronização do telemóvel | 60 por minuto por pessoa, partilhados | Fixo |
-| Pedidos de assistentes de IA | 60 por minuto por pessoa em monicahq.com, nenhum numa instância gerida por outra pessoa | Fixo |
+| Pedidos de assistentes de IA | 60 por minuto por cada chave API ou assistente ligado em monicahq.com, nenhum numa instância gerida por outra pessoa | Configuração da instância |
 | Itens por página na API | 25, e no máximo 100 | Administrador |
 | Chaves API | Nunca expiram | Fixo |
 
 ## Idiomas
 
-O Monica está disponível em 31 idiomas. Consulte @doc(account.preferences).
+O Monica está disponível em 33 idiomas. Consulte @doc(account.preferences).

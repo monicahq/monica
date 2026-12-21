@@ -4,7 +4,7 @@ title: Alterar o modelo de um contacto
 description: Passe alguém para outro modelo, veja de antemão o que acontece a tudo o que escreveu sobre essa pessoa e volte atrás se mudar de ideias.
 slug: alterar-o-modelo
 section: pessoas
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Alterar o modelo de um contacto
@@ -122,8 +122,7 @@ Os scripts e os assistentes de IA podem fazer a mesma coisa, com as mesmas regra
 
 ## O que ainda não pode fazer
 
-- **Alterar o modelo de algo que não é uma pessoa**, como um animal. Por agora, só os contactos podem mudar de modelo.
-- **Alterar muitas pessoas de uma vez.** No ecrã, altera uma pessoa de cada vez.
+- **Alterar o modelo de um único perfil**, como um animal. Os perfis mudam de modelo todos juntos, na página **Estatísticas** da lista deles, como @doc(templates.change-many) explica.
 - **Escolher um modelo que está desativado.** Um modelo desativado não é oferecido. Quem já o usa mantém-no até o passar para outro.
 
 ## Passos seguintes

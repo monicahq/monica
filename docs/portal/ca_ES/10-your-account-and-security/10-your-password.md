@@ -4,7 +4,7 @@ title: Canvia, estableix o treu la contrasenya
 description: Canvia la contrasenya quan la saps, estableix-ne una si el compte no en té, o treu-la i fes servir altres maneres d’iniciar la sessió.
 slug: canvia-estableix-o-treu-la-contrasenya
 section: el-teu-compte-i-la-seguretat
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Canvia, estableix o treu la contrasenya
@@ -23,7 +23,7 @@ Escriu-la a **Contrasenya actual**.
 :::
 
 :::step title="Introdueix la nova"
-Escriu-la a **Contrasenya nova** i un altre cop a **Confirma la contrasenya nova**. Ha de tenir almenys 8 caràcters.
+Escriu-la a **Contrasenya nova** i un altre cop a **Confirma la contrasenya nova**. Ha de tenir almenys 12 caràcters, amb majúscules i minúscules, un número i un símbol, i no pot ser una contrasenya coneguda per una filtració de dades.
 :::
 
 :::step title="Desa"
@@ -33,13 +33,13 @@ Tria **Desar**.
 
 Monica diu **S’ha canviat la teva contrasenya.** Continues amb la sessió iniciada, i la propera vegada escriuràs la contrasenya nova. Monica t’envia un correu amb l’assumpte **La teva contrasenya de Monica s’ha canviat**. **Darrer canvi** sota el formulari diu quan la vas canviar per darrer cop.
 
-Canviar la contrasenya no et tanca la sessió als altres dispositius.
+Canviar la contrasenya et tanca la sessió a tots els altres navegadors on la tenies iniciada. Les aplicacions connectades i les claus API continuen funcionant.
 
 Si has oblidat la contrasenya actual, segueix @doc(signin.forgot-password).
 
 ## Estableix una contrasenya
 
-Un compte creat amb un servei extern o amb una clau d’accés no té contrasenya. La línia **Contrasenya** diu llavors **No definida**, i un cop oberta, **Aquest compte no té contrasenya.** Per afegir-ne una, escriu-la a **Contrasenya nova** i **Confirma la contrasenya nova**, almenys 8 caràcters, i tria **Estableix una contrasenya**.
+Un compte creat amb un servei extern o amb una clau d’accés no té contrasenya. La línia **Contrasenya** diu llavors **No definida**, i un cop oberta, **Aquest compte no té contrasenya.** Per afegir-ne una, escriu-la a **Contrasenya nova** i **Confirma la contrasenya nova**, seguint les mateixes regles, i tria **Estableix una contrasenya**.
 
 Monica diu **S’ha establert la teva contrasenya.** i t’envia un correu amb l’assumpte **S’ha establert una contrasenya al teu compte de Monica**.
 

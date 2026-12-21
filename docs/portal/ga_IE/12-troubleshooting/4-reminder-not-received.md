@@ -4,7 +4,7 @@ title: Níor tháinig meabhrúchán
 description: Oibrigh tríd na seiceálacha in ord, ó dháta agus crios ama an mheabhrúcháin go do chainéil, chun a fháil amach cén fáth nár tháinig sé.
 slug: nior-thainig-meabhruchan
 section: fabhtcheartu
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Níor tháinig meabhrúchán
@@ -13,7 +13,7 @@ Téigh trí na seiceálacha seo in ord. Insíonn gach ceann acu cá bhféachaint
 
 ## 1. An bhfuil an meabhrúchán ann, agus an bhfuil sé gníomhach?
 
-Oscail leathanach an teagmhálaí, ansin **Gach ceann de … meabhrúchán** ag bun an phainéil **Meabhrúcháin**. Oscail an meabhrúchán.
+Oscail leathanach an teagmhálaí, ansin **Na meabhrúcháin go léir faoi …** ag bun an phainéil **Meabhrúcháin**. Oscail an meabhrúchán.
 
 - **Deir a leathanach go bhfuil sé stoptha**, mar shampla **Ní sheoltar aon rud fad atá an taifead scriosta** nó **Níl aon dáta ag an meabhrúchán seo le leanúint**. Scriosadh a theagmhálaí, nó glanadh an dáta a léigh sé nó baineadh den teimpléad é. Liostaíonn @doc(reminders.answer) gach cás agus cad atá le déanamh.
 - **Níl an dáta liostaithe go fóill.** Pleanálann Monica dátaí na míonna atá le teacht gach oíche. B’fhéidir nach dtaispeánfaidh meabhrúchán a chuir tú leis le haghaidh lae i bhfad amach a dháta go fóill.

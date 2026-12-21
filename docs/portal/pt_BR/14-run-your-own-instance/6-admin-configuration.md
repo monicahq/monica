@@ -4,7 +4,7 @@ title: Altere as configurações da instância pelo espaço de administração
 description: Altere uma configuração da sua instância pelo espaço de administração, restaure o valor da implantação, leia os avisos e registre o bot do Telegram.
 slug: altere-as-configuracoes-da-instancia
 section: execute-sua-propria-instancia
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Altere as configurações da instância pelo espaço de administração
@@ -78,6 +78,7 @@ Algumas alterações tiram algo. Para essas, o primeiro clique em **Salvar** mos
 | --- | --- |
 | Desativar os links de acesso | Os links já enviados por e-mail deixam de funcionar, e quem tem um precisa de outro meio de entrar. |
 | Abrir o registro | Qualquer pessoa que alcance a instância pode criar uma conta até você fechá-lo de novo. |
+| Desativar os depoimentos | Ninguém mais pode compartilhar nem editar um depoimento. |
 | Manter as notificações por menos meses | As notificações mais antigas são removidas na próxima limpeza, em definitivo. |
 | Manter os arquivos sem vínculo por menos dias | Os arquivos desvinculados há mais tempo podem ser removidos, e restaurar um registro não os traz mais de volta. |
 | Substituir o token ou o segredo do bot do Telegram | O Telegram deixa de alcançar a instância até você registrar o bot de novo. |

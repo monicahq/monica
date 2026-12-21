@@ -4,7 +4,7 @@ title: Segðu í hvaða ástandi hlutirnir þínir eru
 description: Settu ástöndin sem eign getur verið í, frá besta til versta, hvert með sínum lit.
 slug: segdu-i-hvada-astandi-hlutirnir-thinir-eru
 section: snidmat-og-sersnid
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Segðu í hvaða ástandi hlutirnir þínir eru
@@ -15,7 +15,7 @@ Opnaðu stillingarnar þínar og veldu **Eignaástönd** undir **Eigur**.
 
 Aðgangurinn þinn byrjar með sex ástöndum, frá því besta til þess versta: **Nýtt**, **Eins og nýtt**, **Notað**, **Slitið**, **Skemmt** og **Bilað**. Þau eru skrifuð á því tungumáli sem þú notaðir þegar þú bjóst til aðganginn og þú getur breytt þeim, fært þau eða eytt hverju sem er.
 
-Að gefa eign ástand kemur í síðari útgáfu. Í bili undirbýrðu listann.
+Eign hefur ekki enn sitt eigið ástand. Listinn er boðinn þegar þú skráir ástandið fyrir og eftir @doc(customise.possession-maintenance, "viðhaldsverk"), og ástandið sem hluturinn fór í @doc(customise.possession-loans, "lán") og kom til baka í.
 
 ## Bættu við ástandi
 

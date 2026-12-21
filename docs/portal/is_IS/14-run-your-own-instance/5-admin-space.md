@@ -4,7 +4,7 @@ title: Til hvers stjórnendasvæðið er
 description: Skildu hvað stjórnandi getur gert á stjórnendasvæðinu, hvað hvert svæði geymir, hvað er utan seilingar og hvernig hver aðgerð er skráð.
 slug: til-hvers-stjornendasvaedid-er
 section: rekstur-eigin-uppsetningar
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Til hvers stjórnendasvæðið er
@@ -31,6 +31,7 @@ Hin svæðin eru flokkuð eftir því sem þú gerir þar.
 
 - **Yfirferð markaðstorgs**: sniðmátin sem fólk sendi á @doc(marketplace.overview, "markaðstorgið") og þú samþykkir eða hafnar. Sjá @doc(admin.moderation).
 - **Skýrslur frá aðstoðarmönnum**: vandamál sem gervigreindaraðstoðarmenn rákust á við vinnu í aðgangi einhvers, hvert með því sem var beðið um og lagfæringunni sem aðstoðarmaðurinn leggur til.
+- **Biðlisti**: netföngin sem gestir skildu eftir til að bíða eftir aðgangi meðan skráning er lokuð. Þegar einhver er tekinn inn fær viðkomandi tölvupóst með tengli til að búa til aðganginn sinn.
 
 **Fólk** geymir hverjir eru á uppsetningunni:
 

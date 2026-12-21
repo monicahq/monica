@@ -4,7 +4,7 @@ title: The places your things are kept in
 description: Describe the places your things are kept in, from a house down to the box on a shelf.
 slug: locations
 section: templates-and-customisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # The places your things are kept in
@@ -49,4 +49,4 @@ Choose **Delete** on a location. The button stays greyed out while the location 
 
 ## What goes in a location
 
-Locations are where the things you own will be kept, once the things themselves can be recorded. Until then, build the places you will need. The kinds of things, and the details each kind carries, are the [possession types](possession-types).
+Locations are where your @doc(customise.possessions, "possessions") are kept, as @doc(customise.possession-locations) shows. The kinds of things, and the details each kind carries, are the @doc(customise.possession-types, "possession types").

@@ -4,7 +4,7 @@ title: Voeg iets toe wat je bezit
 description: Leg iets vast wat je bezit in een kluis, met zijn type, waar het wordt bewaard, wat het waard is en zijn tags.
 slug: bezittingen
 section: sjablonen-en-aanpassen
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Voeg iets toe wat je bezit
@@ -27,7 +27,7 @@ Kies een bezitting in **Alle bezittingen** om haar pagina te openen. Bovenaan de
 
 **Overzicht** toont haar beschrijving, daarna onder **Informatie** de velden van haar type die je hebt ingevuld, in de groepen die het type bepaalt. Lege velden worden niet getoond. Ernaast geeft **Huidige geschatte waarde** haar laatste @doc(customise.possession-valuations, "waardering"), waar die vandaan komt en hoe ze is veranderd ten opzichte van de vorige, of haar opgegeven waarde zolang ze geen waardering heeft. Een korte lijst geeft haar type, waar ze wordt bewaard, haar status, hoe en wanneer je haar kreeg en van wie je haar kreeg (beide afgelezen uit haar @doc(customise.possession-transactions, "transacties")), wie haar verzekert en voor hoeveel (afgelezen uit haar @doc(customise.possession-insurance, "verzekering")), en hoeveel je er hebt als dat er meer dan één zijn.
 
-**Transacties** legt vast hoe geld en eigendom ervoor van hand wisselen, **Verzekering** legt vast hoe ze is verzekerd, één registratie per polisperiode, **Waarderingen** legt vast wat ze in de loop der jaren waard is, **Herkomst** legt vast @doc(customise.possession-provenance, "waar ze vandaan komt") en wie haar heeft gehad, **Onderhoud** legt vast @doc(customise.possession-maintenance, "welk werk eraan is gedaan"), één registratie per klus, **Uitleningen** legt vast @doc(customise.possession-loans, "wie haar heeft") wanneer ze je handen verlaat zonder van eigenaar te veranderen, en **Locaties** legt vast @doc(customise.possession-locations, "waar ze wordt bewaard") nu en overal waar ze is geweest. Het laatste onderdeel van de pagina, **Documenten**, staat in de lijst maar komt in een latere versie.
+**Tijdlijn** verzamelt alles wat in de andere onderdelen is vastgelegd in één lijst, zoals @doc(customise.possession-timeline) laat zien. **Transacties** legt vast hoe geld en eigendom ervoor van hand wisselen, **Verzekering** legt vast hoe ze is verzekerd, één registratie per polisperiode, **Waarderingen** legt vast wat ze in de loop der jaren waard is, **Herkomst** legt vast @doc(customise.possession-provenance, "waar ze vandaan komt") en wie haar heeft gehad, **Onderhoud** legt vast @doc(customise.possession-maintenance, "welk werk eraan is gedaan"), één registratie per klus, **Uitleningen** legt vast @doc(customise.possession-loans, "wie haar heeft") wanneer ze je handen verlaat zonder van eigenaar te veranderen, en **Locaties** legt vast @doc(customise.possession-locations, "waar ze wordt bewaard") nu en overal waar ze is geweest. Het laatste onderdeel van de pagina, **Documenten**, staat in de lijst maar komt in een latere versie.
 
 **Bewerken** opent het formulier waarmee je de bezitting hebt toegevoegd, ingevuld met wat ze bevat: haar naam, haar beschrijving, de velden van haar type, waar ze wordt bewaard, haar opgegeven waarde, haar tags en of ze is uitgelicht. Wijzig wat je nodig hebt en kies **Wijzigingen opslaan**. Haar type kan niet worden gewijzigd. Een veld leegmaken verwijdert wat het bevatte.
 

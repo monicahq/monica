@@ -4,7 +4,7 @@ title: Keress embereket egy széfben
 description: Keress a széf emberei között név vagy becenév alapján, szűrd és rendezd a listát, válaszd ki, mely oszlopokat mutassa, és hajts végre műveletet egyszerre több emberen.
 slug: keress-embereket-egy-szefben
 section: emberek
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Keress embereket egy széfben
@@ -38,7 +38,7 @@ A széf embereire vonatkozó **Statisztika** a **Valaki hozzáadása** melletti 
 
 ## A lista rendezése
 
-Válassz egy oszlopfejlécet, hogy aszerint rendezz: **Név**, **Becenév**, **Utoljára beszéltünk** vagy **Hozzáadva**, ha ezek az oszlopok láthatók. Ugyanazt a fejlécet újra választva megfordul a sorrend. Az a fejléc, amely szerint rendeztél, nyíllal van jelölve.
+Válassz egy oszlopfejlécet, hogy aszerint rendezz: **Név**, **Becenév**, **Utoljára beszéltünk** vagy **Hozzáadás dátuma**, ha ezek az oszlopok láthatók. Ugyanazt a fejlécet újra választva megfordul a sorrend. Az a fejléc, amely szerint rendeztél, nyíllal van jelölve.
 
 A **Név** szerinti rendezés azt a nyelvet követi, amelyen a Monicát olvasod. A legtöbb nyelv vezetéknév szerint sorolja fel az embereket. Az izlandi, a szingaléz, a tamil és a vietnami keresztnév szerint. A holland, a német, a francia, a spanyol és a portugál az olyan vezetéknevet, mint van Gogh vagy de la Cruz, az első olyan szava alatt sorolja be, amely nem kis szó, mint a van, a de vagy a la. A japán a név kiejtése szerint sorol, ha hiraganával vagy katakanával van írva. A @doc(account.preferences) elmagyarázza, hogyan változtathatod meg a nyelvet.
 

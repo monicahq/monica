@@ -4,7 +4,7 @@ title: Een kluis aanmaken
 description: Begin een nieuwe kluis voor een ander deel van je leven, zoals werk, en zie wat het gratis pakket toestaat.
 slug: een-kluis-aanmaken
 section: kluizen
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Een kluis aanmaken
@@ -47,7 +47,7 @@ Monica zegt **De kluis is aangemaakt.** en toont haar bij **Je kluizen**. Open h
 
 ## Waarmee de nieuwe kluis begint
 
-Een nieuwe kluis begint leeg. Voor nieuwe contacten gebruikt ze **Basiscontact**, het sjabloon dat Monica voor je heeft klaargezet, en voor dieren **Basisdier**. Als je account meer dan één contactsjabloon heeft, toont het formulier ook **Waarmee een nieuw contact begint**, met een lijst **Standaardsjabloon**, zodat je meteen een ander kunt kiezen. Je kunt het later wijzigen in de instellingen van de kluis.
+Een nieuwe kluis begint met één contact: dat van jou, zodat je de personen die je toevoegt aan jezelf kunt koppelen. Voor nieuwe contacten gebruikt ze **Basiscontact**, het sjabloon dat Monica voor je heeft klaargezet, en voor dieren **Basisdier**. Als je account meer dan één contactsjabloon heeft, toont het formulier ook **Waarmee een nieuw contact begint**, met een lijst **Standaardsjabloon**, zodat je meteen een ander kunt kiezen. Je kunt het later wijzigen in de instellingen van de kluis.
 
 ## De standaardkluis
 

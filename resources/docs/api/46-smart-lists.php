@@ -175,7 +175,7 @@ return [
             'examplePath' => '/vaults/'.$vaultSlug.'/smart-lists/'.$smartListId,
             'description' => 'Change the details, the templates or the conditions of a smart list. What is left out is kept; what is sent as null is cleared.',
             'body' => [
-                'The definition sent replaces the whole definition. It is refused as on create.',
+                'The definition sent replaces the whole definition. It is refused as on create. The name, the colour and the definition cannot be sent as null.',
             ],
             'rateLimit' => $rateLimit,
             'pathParams' => $smartListIdentifier,
@@ -247,7 +247,7 @@ return [
             'rateLimit' => $rateLimit,
             'pathParams' => $smartListIdentifier,
             'queryParams' => [
-                ['name' => 'query', 'type' => 'string', 'required' => false, 'description' => 'Only people whose name or nickname holds this.'],
+                ['name' => 'query', 'type' => 'string', 'required' => false, 'description' => 'Only people whose name or nickname holds this, up to 255 characters.'],
                 ['name' => 'sort', 'type' => 'string', 'required' => false, 'description' => 'An order the people list offers. The order saved for the list when left out.'],
                 ['name' => 'direction', 'type' => 'string', 'required' => false, 'description' => 'asc or desc.'],
                 ...$pageParams,
@@ -290,6 +290,7 @@ return [
             ],
             'rateLimit' => $rateLimit,
             'pathParams' => $vaultIdentifier,
+            'queryParams' => $pageParams,
             'bodyParams' => [
                 ['name' => 'definition', 'type' => 'object', 'required' => true, 'description' => $definitionDescription, 'example' => $definition],
                 ['name' => 'template_ids', 'type' => 'array', 'required' => false, 'description' => 'The ids of the templates to read, or null for every template.'],

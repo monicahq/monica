@@ -4,7 +4,7 @@ title: Je eigen activiteittypen toevoegen
 description: Voeg de activiteittypen toe die je nodig hebt, zoals een Thanksgiving-diner, met een pictogram, een kleur en een categorie.
 slug: activiteittypen
 section: sjablonen-en-aanpassen
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Je eigen activiteittypen toevoegen
@@ -27,7 +27,7 @@ Kies een merkteken, het pictogram en de kleur waarmee het op de tijdlijn staat. 
 :::
 
 :::step title="Voeg de velden toe"
-Voeg onder **Velden** toe waar je elke keer naar gevraagd wilt worden, zoals `Wie gastheer was`, met **Korte tekst** als **Soort antwoord dat het aanneemt**, of `Gerecht dat je meebracht`, met **Uitklaplijst**. Voeg voor een keuze de bewoordingen toe onder **Aangeboden keuzes**. Vink **Verplicht** aan als een veld altijd ingevuld moet zijn. Groepeer velden met **Een groep toevoegen** als het er veel zijn.
+Voeg onder **Velden** toe waar je elke keer naar gevraagd wilt worden, zoals `Wie gastheer was`, met **Korte tekst** als **Soort antwoord dat het aanneemt**, of `Gerecht dat je meebracht`, met **Uitklaplijst**. Voeg voor een keuze de bewoordingen toe onder **Aangeboden keuzes**. Vink **Verplicht** aan als een veld altijd ingevuld moet zijn. Groepeer velden met **Blok toevoegen** als het er veel zijn.
 :::
 
 :::step title="Voeg het toe"

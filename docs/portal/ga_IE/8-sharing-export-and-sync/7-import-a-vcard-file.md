@@ -4,7 +4,7 @@ title: Iompórtáil comhad vCard
 description: Tabhair teagmhálaithe comhaid .vcf isteach i dtaisceadán, féach cad atá sa chomhad ar dtús, agus roghnaigh cad a tharlaíonn do dhaoine atá sa taisceadán cheana.
 slug: iomportail-comhad-vcard
 section: comhroinnt-easportail-agus-sioncronu
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Iompórtáil comhad vCard
@@ -18,7 +18,7 @@ Is féidir leat an iompórtáil a thosú in dhá áit:
 
 ## Sula dtosaíonn tú
 
-- **Bealach chun a dheimhniú gur tusa atá ann.** Iarrann na scáileáin iompórtála do phasfhocal, nó nasc a sheoltar chuig do sheoladh ríomhphoist, sula n-osclaíonn siad.
+- **Bealach chun a dheimhniú gur tusa atá ann.** Nuair a roghnaíonn tú **Léigh an comhad seo**, iarrann Monica ort a dheimhniú gur tusa atá ann, le do phasfhocal, le paseochair nó le nasc a sheoltar chuig do sheoladh ríomhphoist.
 - **Taisceadán do na teagmhálaithe, nó spás do cheann nua.** Cuireann an plean saor in aisce teorainn le líon na dteagmhálaithe agus na dtaisceadán a choinníonn cuntas, mar a liostaíonn @doc(reference.limits). Dá sáródh an comhad teorainn, diúltaíonn Monica tosú agus deir sí cén ceann.
 
 ## Iompórtáil an comhad isteach i dtaisceadán
@@ -82,7 +82,7 @@ Tá gach cárta den chomhad iompórtáilte nó liostaithe, mar sin ní imíonn a
 
 ## Cuir iompórtáil ar ceal
 
-Fad a bhíonn an iompórtáil ag scríobh, roghnaigh **Stop an iompórtáil** chun gach rud a scríobh sí a bhaint. Fágtar do chuntas mar a bhí sula dtosaigh sé.
+Fad a bhíonn an iompórtáil ag scríobh, roghnaigh **Stop an iompórtáil**, ansin **Stop agus aisiompaigh í**, chun gach rud a scríobh sí a bhaint. Fágtar do chuntas mar a bhí sula dtosaigh sé.
 
 ## Na chéad chéimeanna eile
 

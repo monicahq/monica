@@ -4,7 +4,7 @@ title: Bog teagmhálaí chuig leagan nua teimpléid
 description: Bog teagmhálaí chuig leagan teimpléid níos nuaí nuair is mian leat go dtaispeánfadh a leathanach na rannáin agus na réimsí nua.
 slug: bog-teagmhalai-chuig-leagan-nua-teimpleid
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Bog teagmhálaí chuig leagan nua teimpléid
@@ -31,7 +31,7 @@ Deir Monica **Tá Rachel Green ar leagan 2 anois.**, agus nár athraíodh aon ru
 
 Chun teagmhálaí a fhágáil ar a leagan, ná déan aon rud. Fanann an meirge go dtí go gcuireann tú an leagan nua i bhfeidhm.
 
-Bogtar gach teagmhálaí ina aonar. Níl aon bhealach chun gach teagmhálaí de theimpléad a bhogadh ag an am céanna ón ngréasán.
+Bogtar gach teagmhálaí ina aonar óna leathanach. Chun gach teagmhálaí atá fós ar leagan níos sine a bhogadh ag an am céanna, úsáid **Nuashonraigh go v2…** ar staitisticí an liosta, mar a mhíníonn @doc(templates.change-many).
 
 ## Cad a tharlaíonn don mhéid a scríobh tú
 
@@ -55,7 +55,7 @@ Roghnaigh **Fill ar ais** chun dul ar ais, nó **Fan ar leagan 2** chun an ceann
 :::
 ::::
 
-Ní féidir filleadh ach ar leagan foilsithe den teimpléad céanna. Taifeadtar an t-aistriú i stair na leaganacha, cosúil le haon cheann eile.
+Ní féidir filleadh ach ar leagan foilsithe, den teimpléad seo nó de theimpléad eile a d’úsáid an teagmhálaí roimhe seo agus atá fós casta air. Taifeadtar an t-aistriú i stair na leaganacha, cosúil le haon cheann eile.
 
 Faoin stair, deir líne cé mhéad luach a scríobhadh faoi leaganacha eile atá i bhfolach, le nasc chuig **Freagraí neamhúsáidte**.
 

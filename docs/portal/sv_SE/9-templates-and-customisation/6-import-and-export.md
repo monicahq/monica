@@ -4,7 +4,7 @@ title: Dela en mall som en fil
 description: Exportera en mall eller ett avsnitt som en fil och importera den till ett annat konto eller en annan instans.
 slug: importera-och-exportera
 section: mallar-och-anpassning
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Dela en mall som en fil
@@ -25,7 +25,7 @@ Bara en mall med en publicerad version kan exporteras.
 
 ::::steps
 :::step title="Öppna delningsskärmen"
-Öppna mallen i dina inställningar, öppna menyn för **Skapa en ny version** och välj **Dela på marknadsplatsen**. Skärmen **Dela Vänner**, med namnet på din mall, erbjuder två sätt att dela.
+Öppna mallen i dina inställningar, öppna menyn för **Skapa en ny version** och välj **Dela på marknadsplatsen**, som heter **Exportera mallen** när marknadsplatsen inte är öppen för ditt konto. Skärmen **Dela Vänner**, med namnet på din mall, erbjuder två sätt att dela.
 :::
 
 :::step title="Öppna filen"

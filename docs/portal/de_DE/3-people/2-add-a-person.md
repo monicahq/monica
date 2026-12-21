@@ -4,7 +4,7 @@ title: Person hinzufügen
 description: Halten Sie jemanden in einem Tresor als vollständigen oder als Teilkontakt fest, damit Sie eine Seite haben, auf der Sie festhalten, was Sie über die Person wissen.
 slug: person-hinzufuegen
 section: personen
-last_updated: 2026-12-12
+last_updated: 2026-12-20
 ---
 
 # Person hinzufügen
@@ -25,7 +25,7 @@ Wählen Sie in der Seitenleiste des Tresors **Personen** und dann **Jemanden hin
 :::
 
 :::step title="Den Namen eingeben"
-Geben Sie `Mike` bei **Vorname** und `Hannigan` bei **Nachname** ein. Nur der Vorname ist erforderlich.
+Geben Sie `Mike` bei **Vorname** und `Hannigan` bei **Nachname** ein. Ein Teil des Namens genügt, Sie können also eines der beiden Felder leer lassen.
 
 ::screenshot{label="Das Formular Neuer Kontakt, mit dem Abschnitt Name, den Schaltern Favorit und Teilkontakt und der Schaltfläche Kontakt erstellen" src="1-contacts.new.webp"}
 :::
@@ -43,7 +43,7 @@ Monica meldet **Mike Hannigan ist notiert** und öffnet seine Seite. Die Seite i
 
 ## Festlegen, wie der Name gelesen wird
 
-**Namensreihenfolge** bestimmt, ob Monica den Vornamen oder den Familiennamen zuerst schreibt und die Person in Ihren Listen entsprechend sortiert. Bei **Meiner Einstellung folgen** steht der Vorname zuerst. Wählen Sie **Nachname zuerst** für jemanden, dessen Name so geschrieben wird, zum Beispiel im Japanischen oder Ungarischen. Unter dem Feld zeigt **Geschrieben als** den Namen genau so, wie Monica ihn schreiben wird.
+**Liest sich als** bestimmt, ob Monica den Vornamen oder den Familiennamen zuerst schreibt und die Person in Ihren Listen entsprechend sortiert. Bei **Meiner Einstellung folgen** steht der Vorname zuerst. Wählen Sie **Nachname zuerst** für jemanden, dessen Name so geschrieben wird, zum Beispiel im Japanischen oder Ungarischen.
 
 ## Einen Favoriten markieren
 
@@ -73,7 +73,7 @@ Eine Vorlage bestimmt, welche Tabs und Abschnitte die Seite eines Kontakts enth�
 
 ## Wenn das Formular Sie nicht weiterlässt
 
-- **Der Tresor hat keine Vorlage.** Das Formular sagt **Dieser Tresor hat keine Vorlage, von der neue Kontakte ausgehen**. Direkt nach der Registrierung bereitet Monica Ihre Vorlagen noch vor: Warten Sie einen Moment und öffnen Sie das Formular erneut. Andernfalls geben Sie dem Tresor in seinen Einstellungen eine Standardvorlage.
+- **Der Tresor hat keine Vorlage.** Das Formular sagt **Dieser Tresor hat keine Vorlage, von der neue Kontakte ausgehen**. Geben Sie dem Tresor in seinen Einstellungen eine Standardvorlage.
 - **Sie haben den kostenlosen Tarif ausgeschöpft.** Auf monicahq.com umfasst der kostenlose Tarif eine feste Zahl von Kontakten über alle Ihre Tresore hinweg. Wenn Sie sie erreichen, sagt das Formular es, und **Kontakt erstellen** bleibt gesperrt. Der volle Zugang hebt die Grenze auf. Teilkontakte zählen nicht dazu.
 
 ## Nach dem Speichern

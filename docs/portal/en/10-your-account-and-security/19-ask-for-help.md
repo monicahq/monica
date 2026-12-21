@@ -4,7 +4,7 @@ title: Ask for help
 description: Write to the people who run your Monica from inside the application, follow their reply, and close the request once it is solved.
 slug: ask-for-help
 section: your-account-and-security
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 requires: support
 ---
 
@@ -12,7 +12,7 @@ requires: support
 
 When something is broken, confusing, or missing, you can write to the people who run your Monica without leaving it. On the hosted version, that is us. On an instance someone runs for you, it is whoever administers it.
 
-Open the menu under your picture and choose **Help and support**. If the entry is not there, nobody administers this instance yet, so there is nobody to write to.
+Open the menu under your picture and choose **Help and support**. If the entry is not there, whoever runs this instance has not switched support on, or nobody administers it yet, so there is nobody to write to.
 
 ## Send a request
 

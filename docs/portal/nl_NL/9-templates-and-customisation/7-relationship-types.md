@@ -4,7 +4,7 @@ title: Je eigen relatiesoorten toevoegen
 description: Voeg eigen relatiesoorten toe, zoals Peetouder, en schik ze onder een categorie.
 slug: relatiesoorten
 section: sjablonen-en-aanpassen
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Je eigen relatiesoorten toevoegen
@@ -52,7 +52,7 @@ De richting van een soort ligt vast zodra er relaties gebruik van maken, en bij 
 ## Een soort niet meer aanbieden, of verwijderen
 
 - **Niet meer aanbieden.** Zet bij de soort **Deze soort aanbieden voor nieuwe relaties** uit. De soort verdwijnt uit het relatieformulier, en alles wat er al mee is geschreven blijft lezen zoals het leest.
-- **Verwijderen.** Kies **Verwijderen** en daarna **Het type verwijderen**. Dit werkt alleen voor een soort die je hebt toegevoegd en die geen enkele relatie gebruikt. Monica weigert de andere: **De soort kwam met je account en blijft** of **Er zijn relaties met deze soort opgeschreven, dus ze blijft**.
+- **Verwijderen.** Kies **Dit type verwijderen** en daarna **Het type verwijderen**. Dit werkt alleen voor een soort die je hebt toegevoegd en die geen enkele relatie gebruikt. Monica weigert de andere: **De soort kwam met je account en blijft** of **Er zijn relaties met deze soort opgeschreven, dus ze blijft**.
 
 ## Categorieën
 

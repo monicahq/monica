@@ -54,7 +54,7 @@ class UpdatePossessionInsuranceRecord extends Tool
             'insurance_record' => $schema->string()->description('The id from list-possession-insurance-records.')->required(),
             'insurer' => $schema->string()->description('Insurer name.'),
             'status' => $schema->string()->enum(array_column(PossessionInsuranceStatusEnum::cases(), 'value'))->description('Policy status.'),
-            'policy_number' => $schema->string()->description('Policy number.'),
+            'policy_number' => $schema->string(),
             'coverage' => $schema->string()->description('Such as theft or fire.'),
             'insured_value' => $schema->number()->description('0 or more.'),
             'excess' => $schema->number()->description('0 or more.'),

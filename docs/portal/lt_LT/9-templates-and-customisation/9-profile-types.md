@@ -4,7 +4,7 @@ title: Sukurkite profilio rūšį
 description: Sukurkite profilio rūšį dalykams, kurie nėra žmonės, pavyzdžiui, augalams ar įmonėms, šalia integruotų Gyvūnų.
 slug: sukurkite-profilio-rusi
 section: sablonai-ir-pritaikymas
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Sukurkite profilio rūšį
@@ -47,7 +47,7 @@ Išsaugotas profilis atsiranda savo sąraše ir atsidaro savo puslapyje, kur gal
 
 - **Pertvarkyti.** Vilkite eilutę, kad pakeistumėte tvarką, kuria rūšys rodomos seifo šoninėje juostoje.
 - **Išjungti.** Prie rūšies išjunkite **Galima kurti naujus šio tipo įrašus**. Niekas negali pridėti naujų, o esami profiliai lieka.
-- **Ištrinti.** Pasirinkite **Ištrinti**, tada **Ištrinti tipą**. Tai veikia tik tol, kol tos rūšies profilių nėra. Kitaip Monica parašo **Tipas vis dar turi įrašų ir lieka.** ir siūlo vietoj to jį išjungti.
+- **Ištrinti.** Pasirinkite **Ištrinti šį tipą**, tada **Ištrinti tipą**. Tai veikia tik tol, kol tos rūšies profilių nėra. Kitaip Monica parašo **Tipas vis dar turi įrašų ir lieka.** ir siūlo vietoj to jį išjungti.
 
 ## Kiti žingsniai
 

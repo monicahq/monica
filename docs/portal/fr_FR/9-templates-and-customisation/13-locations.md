@@ -4,7 +4,7 @@ title: Les emplacements où sont rangées vos affaires
 description: Décrivez les emplacements où sont rangées vos affaires, d’une maison jusqu’à la boîte posée sur une étagère.
 slug: les-emplacements-ou-sont-rangees-vos-affaires
 section: modeles-et-personnalisation
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Les emplacements où sont rangées vos affaires
@@ -49,4 +49,4 @@ Choisissez **Supprimer** sur un emplacement. Le bouton reste grisé tant que l�
 
 ## Ce que contient un emplacement
 
-Les emplacements sont les endroits où seront rangées les choses que vous possédez, une fois que ces choses pourront elles-mêmes être enregistrées. D’ici là, créez les lieux dont vous aurez besoin. Les sortes de choses, et les détails que chacune porte, sont les [types de bien](possession-types).
+Les emplacements sont les endroits où sont rangés vos @doc(customise.possessions, "biens"), comme le montre @doc(customise.possession-locations). Les sortes de choses, et les détails que chacune porte, sont les @doc(customise.possession-types, "types de bien").

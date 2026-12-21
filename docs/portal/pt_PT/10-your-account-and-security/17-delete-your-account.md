@@ -4,7 +4,7 @@ title: Eliminar a sua conta
 description: Saiba o que a eliminação da sua conta remove em definitivo, o que guardar antes e os passos para a eliminar.
 slug: eliminar-a-sua-conta
 section: a-sua-conta-e-a-seguranca
-last_updated: 2026-11-27
+last_updated: 2026-12-20
 ---
 
 # Eliminar a sua conta
@@ -15,7 +15,7 @@ Eliminar a sua conta elimina tudo o que há nela: todos os cofres, todas as pess
 
 ## Antes de a eliminar
 
-- **Guarde o que quiser.** O Monica ainda não consegue exportar uma conta inteira. Pode guardar os contactos um a um, como mostra @doc(export.vcard), ou mantê-los primeiro em sincronia com o telemóvel, com [CardDAV](/docs/carddav).
+- **Guarde o que quiser.** Nas suas definições, escolha **Exportar** e depois **Preparar a exportação** para descarregar um ficheiro com todos os cofres que escolher. Pode também guardar os contactos um a um, como mostra @doc(export.vcard), ou mantê-los primeiro em sincronia com o telemóvel, com [CardDAV](/docs/carddav).
 - **Uma subscrição termina.** Em monicahq.com, uma subscrição em curso termina no momento em que a conta desaparece. O ecrã diz o que acontece aos dias já pagos.
 
 ## Eliminá-la

@@ -4,7 +4,7 @@ title: Oʻz munosabat turlaringizni qoʻshing
 description: Choʻqintirgan ota-ona kabi oʻz munosabat turlaringizni qoʻshing va ularni turkumga joylang.
 slug: munosabat-turlari
 section: shablonlar-va-moslashtirish
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Oʻz munosabat turlaringizni qoʻshing
@@ -52,7 +52,7 @@ Munosabatlar ishlata boshlagandan keyin turning yoʻnalishi qotib qoladi, berilg
 ## Turni taklif qilishni toʻxtatish yoki uni oʻchirish
 
 - **Taklif qilishni toʻxtating.** Turda **Bu turni yangi munosabatlar uchun taklif qilish** ni oʻchiring. U munosabat shaklidan chiqadi va u bilan allaqachon yozilgan hamma narsa oʻqilishda davom etadi.
-- **O’chirish.** **O’chirish** ni, keyin **Turni oʻchirish** ni tanlang. Bu faqat siz qoʻshgan va hech bir munosabat ishlatmaydigan tur uchun ishlaydi. Monica boshqalarini rad etadi: **Tur hisobingiz bilan kelgan va qoladi.** yoki **Bu tur bilan munosabatlar yozilgan, shuning uchun u qoladi.**
+- **O’chirish.** **Bu turni oʻchirish** ni, keyin **Turni oʻchirish** ni tanlang. Bu faqat siz qoʻshgan va hech bir munosabat ishlatmaydigan tur uchun ishlaydi. Monica boshqalarini rad etadi: **Tur hisobingiz bilan kelgan va qoladi.** yoki **Bu tur bilan munosabatlar yozilgan, shuning uchun u qoladi.**
 
 ## Turkumlar
 

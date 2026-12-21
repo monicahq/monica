@@ -4,7 +4,7 @@ title: Tilføj dine egne aktivitetstyper
 description: Tilføj de aktivitetstyper, du har brug for, såsom en julefrokost, med et ikon, en farve og en kategori.
 slug: tilfoj-dine-egne-aktivitetstyper
 section: skabeloner-og-tilpasning
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Tilføj dine egne aktivitetstyper
@@ -27,7 +27,7 @@ Vælg et mærke, det ikon og den farve, den viser på tidslinjen. I **Navn** skr
 :::
 
 :::step title="Tilføj dens felter"
-Under **Felter** tilføjer du det, du vil spørges om hver gang, såsom `Hvem var vært`, med **Kort tekst** som **Slags svar det tager imod**, eller `Ret du medbragte`, med **Rullemenu**. For et valg tilføjer du dets formuleringer under **Valg der tilbydes**. Sæt kryds ved **Påkrævet**, når et felt altid skal udfyldes. Saml felter med **Tilføj en gruppe**, når der er mange.
+Under **Felter** tilføjer du det, du vil spørges om hver gang, såsom `Hvem var vært`, med **Kort tekst** som **Slags svar det tager imod**, eller `Ret du medbragte`, med **Rullemenu**. For et valg tilføjer du dets formuleringer under **Valg der tilbydes**. Sæt kryds ved **Påkrævet**, når et felt altid skal udfyldes. Saml felter med **Tilføj en blok**, når der er mange.
 :::
 
 :::step title="Tilføj den"

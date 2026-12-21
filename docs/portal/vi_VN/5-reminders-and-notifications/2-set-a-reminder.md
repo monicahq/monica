@@ -4,7 +4,7 @@ title: Đặt lời nhắc
 description: Nhờ Monica báo cho bạn về một người vào ngày và giờ bạn chọn, một lần hoặc theo lịch lặp lại.
 slug: dat-loi-nhac
 section: loi-nhac-va-thong-bao
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Đặt lời nhắc
@@ -31,7 +31,7 @@ Trên trang của Joey, chọn thẻ **Tổng quan**. Trong bảng **Lời nhắ
 :::
 
 :::step title="Cho biết nó nói về điều gì"
-Trong **Nó nên viết gì**, gõ `Hỏi Joey buổi thử vai diễn ra thế nào`. Đây là nội dung của thông báo bạn nhận được.
+Trong **Nó nên viết gì** (**Bạn muốn được nhắc về điều gì?** trong biểu mẫu ngắn), gõ `Hỏi Joey buổi thử vai diễn ra thế nào`. Đây là nội dung của thông báo bạn nhận được.
 
 ::screenshot{label="Biểu mẫu Thêm một lời nhắc, với Nó nên viết gì, Ngày, Giờ địa phương, Bao lâu một lần và Múi giờ" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Trong **Ngày**, chọn ngày đầu tiên bạn muốn được báo. Ngày đ�
 :::
 
 :::step title="Chọn tần suất"
-Trong **Bao lâu một lần**, chọn **Một lần rồi thôi**, **Mỗi tuần**, **Mỗi tháng** hoặc **Mỗi năm**. Với lời nhắc lặp lại, **Cứ mỗi bao nhiêu** đặt khoảng cách: **Mỗi tháng** với `3` báo cho bạn mỗi ba tháng.
+Trong **Bao lâu một lần** (**Lặp lại** trong biểu mẫu ngắn), chọn **Một lần rồi thôi**, **Mỗi tuần**, **Mỗi tháng** hoặc **Mỗi năm**. Với lời nhắc lặp lại, **Cứ mỗi bao nhiêu** đặt khoảng cách: **Mỗi tháng** với `3` báo cho bạn mỗi ba tháng.
 :::
 
 :::step title="Chọn giờ"
-Trong **Giờ địa phương**, chọn giờ bạn muốn được báo. Mặc định là 9:00. Trong biểu mẫu ngắn, chọn **Đổi** cạnh **Giờ thông báo** để xem giờ và múi giờ.
+Trong **Giờ địa phương**, chọn giờ bạn muốn được báo. Mặc định là 9:00. Trong biểu mẫu ngắn, chọn **Đổi** cạnh **Giờ thông báo** để xem **Giờ** và múi giờ.
 :::
 
 :::step title="Thêm nó"
@@ -68,7 +68,7 @@ Trên trang lời nhắc của liên hệ, mở menu của lời nhắc và ch�
 Một lời nhắc được tạo từ một trường ngày không có ngày riêng để sửa. Hãy đổi ngày trong mục của liên hệ, hoặc bỏ đánh dấu **Nhắc tôi về ngày này** để dừng nó.
 
 :::warning
-Xóa một lời nhắc không thể hoàn tác. Sẽ không có gì được gửi thêm, và các ngày còn đang chờ câu trả lời sẽ bị bỏ. Những câu trả lời bạn đã đưa ra vẫn được giữ.
+Xóa một lời nhắc làm nó dừng lại. Sẽ không có gì được gửi thêm, và các ngày còn đang chờ câu trả lời sẽ bị bỏ. Những câu trả lời bạn đã đưa ra vẫn được giữ. Lời nhắc nằm 30 ngày trong thùng rác của kho, nơi có thể khôi phục nó.
 :::
 
 Để xóa nó, mở menu của lời nhắc và chọn **Xóa**, rồi **Xóa lời nhắc**.

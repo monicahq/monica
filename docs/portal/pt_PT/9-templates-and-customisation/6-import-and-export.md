@@ -4,7 +4,7 @@ title: Partilhar um modelo como um ficheiro
 description: Exporte um modelo ou uma secção como um ficheiro e importe-o para outra conta ou instância.
 slug: partilhar-um-modelo-como-um-ficheiro
 section: modelos-e-personalizacao
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Partilhar um modelo como um ficheiro
@@ -25,7 +25,7 @@ Só um modelo com uma versão publicada pode ser exportado.
 
 ::::steps
 :::step title="Abrir o ecrã de partilha"
-Abra o modelo nas suas definições, abra o menu de **Criar uma nova versão** e escolha **Partilhar no mercado**. O ecrã **Partilhar Amigos**, com o nome do seu modelo, oferece duas formas de partilhar.
+Abra o modelo nas suas definições, abra o menu de **Criar uma nova versão** e escolha **Partilhar no mercado**, que diz **Exportar o modelo** quando o mercado não está aberto na sua conta. O ecrã **Partilhar Amigos**, com o nome do seu modelo, oferece duas formas de partilhar.
 :::
 
 :::step title="Abrir o ficheiro"

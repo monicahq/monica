@@ -4,7 +4,7 @@ title: Pridėkite tai, ką turite
 description: Užrašykite seife tai, ką turite, nurodydami tipą, kur tai laikoma, kiek tai vertas ir raktažodžius.
 slug: pridekite-tai-ka-turite
 section: sablonai-ir-pritaikymas
-last_updated: 2026-12-18
+last_updated: 2026-12-20
 ---
 
 # Pridėkite tai, ką turite
@@ -27,7 +27,7 @@ Pasirinkite turto objektą skiltyje **Visas turtas**, kad atidarytumėte jo pusl
 
 **Apžvalga** rodo jo aprašą, o po juo, skiltyje **Informacija**, jūsų užpildytus jo tipo laukus tipo apibrėžtomis grupėmis. Tušti laukai nerodomi. Šalia jų **Dabartinė numatoma vertė** nurodo naujausią jo @doc(customise.possession-valuations, "vertinimą"), iš kur jis kilęs ir kiek pasikeitė, palyginti su ankstesniu, arba jo deklaruotą vertę, kol vertinimo nėra. Trumpas sąrašas nurodo jo tipą, kur jis laikomas, jo būseną, kaip ir kada jį gavote bei iš ko (abu paimama iš jo @doc(customise.possession-transactions, "sandorių")), kas jį apdraudė ir kokia suma (paimama iš jo @doc(customise.possession-insurance, "draudimo")) ir kiek jų turite, kai jų daugiau nei vienas.
 
-**Sandoriai** užrašo pinigus ir nuosavybę, perėjusius iš rankų į rankas, **Draudimas** užrašo, kaip jis apdraustas, po vieną įrašą kiekvienam poliso laikotarpiui, **Vertinimai** užrašo, kiek jis vertas per metus, **Kilmė** užrašo @doc(customise.possession-provenance, "iš kur jis kilęs") ir kas jį yra turėjęs, **Priežiūra** užrašo @doc(customise.possession-maintenance, "ant jo atliktus darbus"), po vieną įrašą kiekvienam darbui, **Paskolinimai** užrašo @doc(customise.possession-loans, "pas ką jis yra"), kai jis išeina iš jūsų rankų nekeisdamas savininko, o **Vietos** užrašo @doc(customise.possession-locations, "kur jis laikomas") dabar ir visur, kur yra buvęs. Paskutinė puslapio skiltis, **Dokumentai**, jau matoma, bet bus vėlesniame leidime.
+**Laiko juosta** vienu sąrašu surenka viską, kas užrašyta kitose skiltyse, kaip parodo @doc(customise.possession-timeline). **Sandoriai** užrašo pinigus ir nuosavybę, perėjusius iš rankų į rankas, **Draudimas** užrašo, kaip jis apdraustas, po vieną įrašą kiekvienam poliso laikotarpiui, **Vertinimai** užrašo, kiek jis vertas per metus, **Kilmė** užrašo @doc(customise.possession-provenance, "iš kur jis kilęs") ir kas jį yra turėjęs, **Priežiūra** užrašo @doc(customise.possession-maintenance, "ant jo atliktus darbus"), po vieną įrašą kiekvienam darbui, **Paskolinimai** užrašo @doc(customise.possession-loans, "pas ką jis yra"), kai jis išeina iš jūsų rankų nekeisdamas savininko, o **Vietos** užrašo @doc(customise.possession-locations, "kur jis laikomas") dabar ir visur, kur yra buvęs. Paskutinė puslapio skiltis, **Dokumentai**, jau matoma, bet bus vėlesniame leidime.
 
 **Redaguoti** atidaro formą, kuria pridėjote turto objektą, užpildytą tuo, ką jis laiko: pavadinimą, aprašą, jo tipo laukus, kur jis laikomas, deklaruotą vertę, raktažodžius ir ar jis išskirtinis. Pakeiskite, ką reikia, ir pasirinkite **Išsaugoti pakeitimus**. Jo tipo pakeisti negalima. Ištuštinus lauką, tai, ką jis laikė, pašalinama.
 

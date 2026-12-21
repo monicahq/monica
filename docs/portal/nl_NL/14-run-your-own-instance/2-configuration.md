@@ -4,7 +4,7 @@ title: Configuratiereferentie
 description: Zoek elke instelling op die een instantie uit de omgeving leest, met de standaardwaarde, wat de instelling doet en of de beheerruimte haar kan wijzigen.
 slug: configuratiereferentie
 section: je-eigen-instantie-draaien
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Configuratiereferentie
@@ -78,10 +78,12 @@ Passkeys steunen op `PASSKEYS_USER_HANDLE_SECRET`, dat de waarde van `APP_KEY` o
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE` | `file`, `database` | Waar de status van `php artisan down` wordt bewaard. | Nee |
 | `MONICA_INSTANCE` | De host van `APP_URL` | De naam die de instantie meldt op `/api/status`. | Nee |
 | `MONICA_VERSION` | De geïnstalleerde release | De versie die de instantie meldt op `/api/status`. Stel deze niet in. | Nee |
-| `MONICA_TERMS_URL` | `https://monicahq.com/terms` | Waar de gebruiksvoorwaarden van jouw instantie staan. | Nee |
-| `MONICA_PRIVACY_URL` | `https://monicahq.com/privacy` | Waar het privacybeleid van jouw instantie staat. | Nee |
+| `MONICA_COMMIT` | De geïnstalleerde commit | De commit die `monica:setup` vergelijkt om te bepalen of de referentiegegevens opnieuw moeten worden ingeladen. Stel deze niet in. | Nee |
+| `MONICA_TERMS_URL` | `https://monicahq.com/en/terms` | Waar de gebruiksvoorwaarden van jouw instantie staan. | Nee |
+| `MONICA_PRIVACY_URL` | `https://monicahq.com/en/privacy` | Waar het privacybeleid van jouw instantie staat. | Nee |
 | `MONICA_MARKETING_URL` | `https://www.monicahq.com` | De openbare site waarnaar de kop van deze handleiding verwijst. | Nee |
 | `MONICA_SEARCH_ENGINE_INDEXING` | `true` | Of zoekmachines de pagina’s mogen opnemen die iedereen kan lezen: deze handleiding, de documentatie voor ontwikkelaars en de marktplaats. Elke andere pagina blijft erbuiten, wat deze instelling ook zegt. | Nee |
+| `MONICA_SHARE_LINK_VISIT_RETENTION_IN_DAYS` | Geen | Hoeveel dagen de bezoeken aan een deellink worden bewaard. Leeg bewaart elk bezoek. | Nee |
 | `MONICA_SUPPORT_ENABLED` | `false` | Of mensen de beheerders kunnen schrijven vanuit Monica zelf. | Nee |
 | `MONICA_CHANGELOG_ENABLED` | `false` | Of de instantie Wat is er nieuw toont, met stemmen en reacties. | Ja |
 
@@ -100,6 +102,7 @@ Passkeys steunen op `PASSKEYS_USER_HANDLE_SECRET`, dat de waarde van `APP_KEY` o
 | `MYSQL_ATTR_SSL_CA` | Geen | Het bestand van de certificeringsinstantie, om MySQL of MariaDB via TLS te bereiken. |
 | `DB_SSLMODE` | `prefer` | Hoe PostgreSQL TLS gebruikt. |
 | `DB_FOREIGN_KEYS` | `true` | Of SQLite refererende sleutels afdwingt. Laat dit aan staan. |
+| `MONICA_SMART_LIST_QUERY_TIMEOUT_IN_SECONDS` | `5` | Hoe lang de query achter een slimme lijst mag draaien op MySQL, MariaDB of PostgreSQL voordat ze wordt afgebroken. SQLite kent zo’n limiet niet. |
 
 Geen van deze instellingen kan in de beheerruimte worden gewijzigd.
 
@@ -166,6 +169,7 @@ De mailer `ses` gebruikt de instellingen `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS
 | `AWS_USE_PATH_STYLE_ENDPOINT` | `false` | Zet de waarde op `true` voor diensten zoals MinIO. | Nee |
 | `AWS_URL` | Geen | Het openbare adres van de bucket, als dat afwijkt van het endpoint. | Nee |
 | `MONICA_MAX_FILE_SIZE_IN_KILOBYTES` | `10240` | De grootste afzonderlijke upload. Houd de waarde onder `upload_max_filesize` en `post_max_size` in de PHP-configuratie. | Ja |
+| `MONICA_PHOTO_MAX_SIDE_IN_PIXELS` | Geen | De langste zijde, in pixels, die een JPEG-, PNG- of WebP-foto die aan een afbeeldingsveld is toegevoegd mag houden. Een grotere foto wordt verkleind en opgeslagen als WebP, zonder EXIF-gegevens, en het origineel wordt niet bewaard. Leeg bewaart elke foto zoals geüpload. | Nee |
 | `MONICA_ORPHANED_FILE_GRACE_PERIOD_IN_DAYS` | `30` | Hoeveel dagen een bestand waarnaar niets verwijst wordt bewaard voordat het wordt verwijderd. Houd de waarde op 30 of hoger, het aantal dagen dat een verwijderd record in de prullenbak wacht. | Ja |
 
 ## Aanmelden
@@ -173,6 +177,7 @@ De mailer `ses` gebruikt de instellingen `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS
 | Instelling | Standaard | Wat het doet | Beheerruimte |
 | --- | --- | --- | --- |
 | `MONICA_REGISTRATION_ENABLED` | `true` | Of iemand een account mag aanmaken. Mensen die er al een hebben, merken hier niets van. | Ja |
+| `MONICA_PREVIEW_LIST_ENABLED` | `false` | Of een bezoeker een e-mailadres mag achterlaten om op een account te wachten terwijl de registratie gesloten is. Een beheerder laat hem toe vanuit de **Wachtlijst** van de beheerruimte. | Ja |
 | `MONICA_MAGIC_LINK_ENABLED` | `true` | Of iemand zich mag aanmelden met een link die per e-mail is verstuurd. | Ja |
 | `MONICA_MAGIC_LINK_DURATION_MINUTES` | `5` | Hoe lang een aanmeldlink werkt. | Ja |
 | `MONICA_REMEMBER_DURATION_DAYS` | `400` | Hoe lang iemand die “Onthoud mij” aanvinkt aangemeld blijft. | Ja |
@@ -279,7 +284,7 @@ De vier limieten en `CASHIER_CURRENCY` staan op het scherm **Instantie-instellin
 
 Deze bestaan voor mensen die aan Monica zelf werken. Stel ze niet in op een instantie die mensen gebruiken.
 
-`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_ALIGN`, `LOCALIZATION_FILTER_ENABLED`, `LOCALIZATION_INLINE`, `LANG_PUBLISHER_ALIGN`, `LANG_PUBLISHER_INLINE`, `VENDOR_PATH`, `TRANSLATION_GOOGLE_ENABLED`, `TRANSLATION_GOOGLE_PRIORITY`, `TRANSLATION_DEEPL_ENABLED`, `TRANSLATION_DEEPL_KEY`, `TRANSLATION_DEEPL_PRIORITY`, `TRANSLATION_YANDEX_ENABLED`, `TRANSLATION_YANDEX_KEY`, `TRANSLATION_YANDEX_FOLDER_ID`, `TRANSLATION_YANDEX_PRIORITY`.
+`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_FILTER_ENABLED`, `VENDOR_PATH`.
 
 Laravel Telescope is een hulpmiddel voor foutopsporing en staat standaard uit: `TELESCOPE_ENABLED`, `TELESCOPE_DOMAIN`, `TELESCOPE_PATH`, `TELESCOPE_DRIVER`, `TELESCOPE_QUEUE_CONNECTION`, `TELESCOPE_QUEUE`, `TELESCOPE_QUEUE_DELAY`, `TELESCOPE_RESPONSE_SIZE_LIMIT`, `TELESCOPE_BATCH_WATCHER`, `TELESCOPE_CACHE_WATCHER`, `TELESCOPE_CLIENT_REQUEST_WATCHER`, `TELESCOPE_COMMAND_WATCHER`, `TELESCOPE_DUMP_WATCHER`, `TELESCOPE_DUMP_WATCHER_ALWAYS`, `TELESCOPE_EVENT_WATCHER`, `TELESCOPE_EXCEPTION_WATCHER`, `TELESCOPE_GATE_WATCHER`, `TELESCOPE_JOB_WATCHER`, `TELESCOPE_LOG_WATCHER`, `TELESCOPE_MAIL_WATCHER`, `TELESCOPE_MODEL_WATCHER`, `TELESCOPE_NOTIFICATION_WATCHER`, `TELESCOPE_QUERY_WATCHER`, `TELESCOPE_REDIS_WATCHER`, `TELESCOPE_REQUEST_WATCHER`, `TELESCOPE_SCHEDULE_WATCHER`, `TELESCOPE_VIEW_WATCHER`.
 
@@ -295,8 +300,10 @@ Monica leest ook deze. Elke instelling stemt een hierboven genoemde dienst af of
 - **Andere wachtrijen.** `BEANSTALKD_QUEUE_HOST`, `BEANSTALKD_QUEUE`, `BEANSTALKD_QUEUE_RETRY_AFTER`, `SQS_PREFIX`, `SQS_QUEUE`, `SQS_SUFFIX`.
 - **SQL Server**, dat Monica niet ondersteunt. `DB_ENCRYPT`, `DB_TRUST_SERVER_CERTIFICATE`.
 - **Cloudflare.** `LARAVEL_CLOUDFLARE_REPLACE_IP`.
+- **Octane**, voor de image `main-octane-frankenphp`. `OCTANE_SERVER`, `OCTANE_HTTPS`, `OCTANE_STATE_FILE`, `OCTANE_ROADRUNNER_COMMAND`, `OCTANE_ROADRUNNER_HTTP_MIDDLEWARE`.
+- **MCP-apps.** `OPENAI_APPS_CHALLENGE_TOKEN`, het token dat OpenAI geeft om het domein van de MCP-server te verifiëren. Laat het leeg tenzij je een app publiceert.
 - **Logboeken.** `LOG_DEPRECATIONS_CHANNEL`, `LOG_DEPRECATIONS_TRACE`, `LOG_STDERR_FORMATTER`, `LOG_SYSLOG_FACILITY`, `LOG_SLACK_WEBHOOK_URL`, `LOG_SLACK_USERNAME`, `LOG_SLACK_EMOJI`, `LOG_PAPERTRAIL_HANDLER`, `PAPERTRAIL_URL`, `PAPERTRAIL_PORT`, `SLACK_BOT_USER_OAUTH_TOKEN`, `SLACK_BOT_USER_DEFAULT_CHANNEL`.
 - **Zoeken.** `SCOUT_IDENTIFY`, `TYPESENSE_PATH`, `TYPESENSE_CONNECTION_TIMEOUT_SECONDS`, `TYPESENSE_HEALTHCHECK_INTERVAL_SECONDS`, `TYPESENSE_NUM_RETRIES`, `TYPESENSE_RETRY_INTERVAL_SECONDS`, `TYPESENSE_IMPORT_ACTION`, `TYPESENSE_MAX_TOTAL_RESULTS`, `TURBOPUFFER_API_KEY`, `TURBOPUFFER_BASE_URL`, `TURBOPUFFER_REGION`, `TURBOPUFFER_TIMEOUT`, `TURBOPUFFER_CONNECT_TIMEOUT`, `TURBOPUFFER_RETRIES`.
 - **Sms-berichten.** `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY`, `VONAGE_SIGNATURE_SECRET`, `VONAGE_APP_NAME`, `VONAGE_APP_VERSION`.
-- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
+- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_CRONS_MONITOR_SCHEDULED_TASKS`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EVALUATE_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
 - **Nightwatch.** `NIGHTWATCH_SERVER`, `NIGHTWATCH_DEPLOY`, `LARAVEL_CLOUD_DEPLOY_UUID`, `FORGE_DEPLOY_COMMIT`, `VAPOR_COMMIT_HASH`, `NIGHTWATCH_LOG_LEVEL`, `NIGHTWATCH_INGEST_URI`, `NIGHTWATCH_INGEST_TIMEOUT`, `NIGHTWATCH_INGEST_CONNECTION_TIMEOUT`, `NIGHTWATCH_INGEST_EVENT_BUFFER`, `NIGHTWATCH_COMMAND_SAMPLE_RATE`, `NIGHTWATCH_EXCEPTION_SAMPLE_RATE`, `NIGHTWATCH_FEATURE_SAMPLE_RATE`, `NIGHTWATCH_SCHEDULED_TASK_SAMPLE_RATE`, `NIGHTWATCH_CAPTURE_EXCEPTION_SOURCE_CODE`, `NIGHTWATCH_IGNORE_CACHE_EVENTS`, `NIGHTWATCH_IGNORE_MAIL`, `NIGHTWATCH_IGNORE_NOTIFICATIONS`, `NIGHTWATCH_IGNORE_OUTGOING_REQUESTS`, `NIGHTWATCH_IGNORE_QUERIES`, `NIGHTWATCH_REDACT_HEADERS`, `NIGHTWATCH_REDACT_PAYLOAD_FIELDS`.

@@ -4,7 +4,7 @@ title: Find people in a vault
 description: Search the people in a vault by name or nickname, filter the list, sort it, choose which columns it shows and act on several people at once.
 slug: find-people
 section: people
-last_updated: 2026-12-14
+last_updated: 2026-12-20
 ---
 
 # Find people in a vault
@@ -38,7 +38,7 @@ Search works inside the filters you chose. To find a partial contact by name, ch
 
 ## Sort the list
 
-Choose a column heading to sort by it: **Name**, **Nickname**, **Last spoke** or **Added**, when those columns are shown. Choose the same heading again to reverse the order. The heading you sorted by is marked with an arrow.
+Choose a column heading to sort by it: **Name**, **Nickname**, **Last spoke** or **Date added**, when those columns are shown. Choose the same heading again to reverse the order. The heading you sorted by is marked with an arrow.
 
 Sorting by **Name** follows the language you read Monica in. Most languages list people by family name. Icelandic, Sinhala, Tamil and Vietnamese list them by given name. Dutch, German, French, Spanish and Portuguese list a family name such as van Gogh or de la Cruz under its first word that is not a small word such as van, de or la. Japanese lists somebody by the pronunciation of their name, when it is written in hiragana or katakana. @doc(account.preferences) explains how to change the language.
 

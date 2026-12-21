@@ -4,7 +4,7 @@ title: Lijsten bijhouden
 description: Houd een tabel bij waarvan je de kolommen kiest, voor dingen waaraan je blijft toevoegen en die je in één oogopslag vergelijkt.
 slug: lijsten-bijhouden
 section: kennis
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Lijsten bijhouden
@@ -35,7 +35,7 @@ Klik op **Kolommen bewerken** om de vorm van de lijst te wijzigen:
 - Kies **Verwijderen** in het menu van een kolom om hem te verwijderen.
 
 :::warning
-Een kolom verwijderen verwijdert voorgoed wat elk item in die kolom bevat.
+Een kolom verwijderen verwijdert voorgoed wat elk item in die kolom bevat. Een item dat in geen enkele andere kolom iets bevat, wordt mee verwijderd.
 :::
 
 Een lijst houdt altijd minstens één kolom, dus de laatste kan niet worden verwijderd.

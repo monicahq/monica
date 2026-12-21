@@ -145,7 +145,7 @@ return [
             'examplePath' => "/vaults/{$vaultSlug}/possessions/{$pressId}/location-stays/{$barnStayId}",
             'description' => 'Correct one stay of a possession.',
             'body' => [
-                'What you leave out keeps its value, and what you send as null is cleared. Only this stay changes: the stays before and after it are not moved. Correcting the location of the open stay changes where the possession is now. The change is written to the account log.',
+                'What you leave out keeps its value, and what you send as null is cleared, except the location, which cannot be null. Only this stay changes: the stays before and after it are not moved. Correcting the location of the open stay changes where the possession is now. The change is written to the account log.',
                 'A past stay without a day it left answers 422 on left_on ("Enter the day it left."), as does a day it left before the day it arrived ("This is before the day it arrived."). The open stay cannot be given a day it left ("Move the possession to close the current stay.").',
             ],
             'rateLimit' => $rateLimit,

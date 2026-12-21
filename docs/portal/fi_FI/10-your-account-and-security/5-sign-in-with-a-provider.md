@@ -4,7 +4,7 @@ title: Kirjaudu GitHubilla, Googlella, Applella, Microsoftilla tai Facebookilla
 description: Käytä GitHub-, Google-, Apple-, Microsoft- tai Facebook-tiliä kirjautumiseen ja yhdistä sellainen tiliin, joka sinulla jo on.
 slug: kirjaudu-ulkoisella-palvelulla
 section: tilisi-ja-turvallisuus
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Kirjaudu GitHubilla, Googlella, Applella, Microsoftilla tai Facebookilla
@@ -43,7 +43,7 @@ Kirjaudu palveluun, jos sitä pyydetään, ja salli Monica. Palaat Monicaan, jok
 :::
 ::::
 
-Tilisi voi olla yhdistetty vain yhteen palveluun kerrallaan. Vaihtaaksesi irrota ensin nykyinen.
+Tilisi voi olla yhdistetty useampaan palveluun, kuhunkin kerran. Yhdistäminen lisää kirjautumistavan eikä poista yhtään.
 
 ## Irrota palvelu
 

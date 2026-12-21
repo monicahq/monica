@@ -4,7 +4,7 @@ title: Tagairt chumraíochta
 description: Féach suas gach socrú a léann ásc óna thimpeallacht, a réamhshocrú, cad a dhéanann sé, agus an féidir leis an spás riaracháin é a athrú.
 slug: tagairt-chumrachta
 section: rith-do-asc-fein
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Tagairt chumraíochta
@@ -78,10 +78,12 @@ Braitheann paseochracha ar `PASSKEYS_USER_HANDLE_SECRET`, a ghlacann luach `APP_
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE` | `file`, `database` | An áit a gcoinnítear staid `php artisan down`. | Níl |
 | `MONICA_INSTANCE` | Óstach `APP_URL` | An t-ainm a thuairiscíonn an t-ásc ag `/api/status`. | Níl |
 | `MONICA_VERSION` | An scaoileadh suiteáilte | An leagan a thuairiscíonn an t-ásc ag `/api/status`. Fág gan socrú é. | Níl |
-| `MONICA_TERMS_URL` | `https://monicahq.com/terms` | An áit a bhfuil téarmaí úsáide d’áisc. | Níl |
-| `MONICA_PRIVACY_URL` | `https://monicahq.com/privacy` | An áit a bhfuil polasaí príobháideachta d’áisc. | Níl |
+| `MONICA_COMMIT` | An commit suiteáilte | An commit a chuireann `monica:setup` i gcomparáid chun cinneadh an gá na sonraí tagartha a líonadh arís. Fág gan socrú é. | Níl |
+| `MONICA_TERMS_URL` | `https://monicahq.com/en/terms` | An áit a bhfuil téarmaí úsáide d’áisc. | Níl |
+| `MONICA_PRIVACY_URL` | `https://monicahq.com/en/privacy` | An áit a bhfuil polasaí príobháideachta d’áisc. | Níl |
 | `MONICA_MARKETING_URL` | `https://www.monicahq.com` | An suíomh poiblí a nasctar le ceanntásc an treorach seo. | Níl |
 | `MONICA_SEARCH_ENGINE_INDEXING` | `true` | An bhfuil cead ag cuardaitheoirí gréasáin na leathanaigh a fhéadann aon duine a léamh a liostú: an treoir seo, na doiciméid forbróra agus an margadh. Fágtar gach leathanach eile ar lár is cuma cad a deir sé. | Níl |
+| `MONICA_SHARE_LINK_VISIT_RETENTION_IN_DAYS` | Ceann ar bith | Cé mhéad lá a choinnítear cuairteanna ar nasc comhroinnte. Má fhágtar folamh é, coinnítear gach cuairt. | Níl |
 | `MONICA_SUPPORT_ENABLED` | `false` | An bhfuil cead ag daoine scríobh chuig na riarthóirí ó istigh i Monica. | Níl |
 | `MONICA_CHANGELOG_ENABLED` | `false` | An dtaispeánann an t-ásc Nuacht, lena vótaí agus a thráchtanna. | Tá |
 
@@ -100,6 +102,7 @@ Braitheann paseochracha ar `PASSKEYS_USER_HANDLE_SECRET`, a ghlacann luach `APP_
 | `MYSQL_ATTR_SSL_CA` | Ceann ar bith | Comhad an údaráis dheimhniúcháin, chun MySQL nó MariaDB a shroicheadh thar TLS. |
 | `DB_SSLMODE` | `prefer` | Conas a úsáideann PostgreSQL TLS. |
 | `DB_FOREIGN_KEYS` | `true` | An gcuireann SQLite eochracha eachtracha i bhfeidhm. Fág air é. |
+| `MONICA_SMART_LIST_QUERY_TIMEOUT_IN_SECONDS` | `5` | An fhad a fhéadann an fiosrúchán taobh thiar de liosta cliste rith ar MySQL, MariaDB nó PostgreSQL sula dtréigtear é. Níl aon teorainn den sórt sin ag SQLite. |
 
 Ní féidir aon cheann acu seo a athrú ón spás riaracháin.
 
@@ -166,6 +169,7 @@ Ní féidir aon cheann acu seo a athrú ón spás riaracháin.
 | `AWS_USE_PATH_STYLE_ENDPOINT` | `false` | Socraigh é go `true` do sheirbhísí mar MinIO. | Níl |
 | `AWS_URL` | Ceann ar bith | Seoladh poiblí an bhuicéid, nuair a bhíonn sé difriúil ón gcríochphointe. | Níl |
 | `MONICA_MAX_FILE_SIZE_IN_KILOBYTES` | `10240` | An uaslódáil aonair is mó. Coinnigh faoi bhun `upload_max_filesize` agus `post_max_size` i gcumraíocht PHP é. | Tá |
+| `MONICA_PHOTO_MAX_SIDE_IN_PIXELS` | Ceann ar bith | An taobh is faide, i bpixil, a fhéadann grianghraf JPEG, PNG nó WebP a cuireadh le réimse íomhá a choinneáil. Laghdaítear ceann níos mó agus sábháiltear mar WebP é, gan a shonraí EXIF, agus ní choinnítear an bunchóip. Má fhágtar folamh é, coinnítear gach grianghraf mar a uaslódáladh é. | Níl |
 | `MONICA_ORPHANED_FILE_GRACE_PERIOD_IN_DAYS` | `30` | Cé mhéad lá a choinnítear comhad nach dtugann aon rud air tagairt sula mbaintear é. Coinnigh ag 30 nó níos mó é, líon na laethanta a fhanann taifead scriosta sa bhruscar. | Tá |
 
 ## Síniú isteach
@@ -173,6 +177,7 @@ Ní féidir aon cheann acu seo a athrú ón spás riaracháin.
 | Socrú | Réamhshocrú | Cad a dhéanann sé | Spás riaracháin |
 | --- | --- | --- | --- |
 | `MONICA_REGISTRATION_ENABLED` | `true` | An bhfuil cead ag duine cuntas a chruthú. Ní bhíonn tionchar aige ar dhaoine a bhfuil ceann acu cheana. | Tá |
+| `MONICA_PREVIEW_LIST_ENABLED` | `false` | An bhfuil cead ag cuairteoir seoladh ríomhphoist a fhágáil chun fanacht le cuntas agus clárú dúnta. Ligeann riarthóir isteach iad ó **Liosta feithimh** an spáis riaracháin. | Tá |
 | `MONICA_MAGIC_LINK_ENABLED` | `true` | An bhfuil cead ag duine síniú isteach le nasc a seoladh chuige trí ríomhphost. | Tá |
 | `MONICA_MAGIC_LINK_DURATION_MINUTES` | `5` | Cé chomh fada a oibríonn nasc síniú isteach. | Tá |
 | `MONICA_REMEMBER_DURATION_DAYS` | `400` | Cé chomh fada a fhanann duine a chuireann tic le “cuimhnigh orm” sínithe isteach. | Tá |
@@ -279,7 +284,7 @@ Tá na ceithre theorainn agus `CASHIER_CURRENCY` ar scáileán **Socruithe an ts
 
 Tá siad seo ann do dhaoine a oibríonn ar Monica féin. Fág gan socrú iad ar ásc a úsáideann daoine.
 
-`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_ALIGN`, `LOCALIZATION_FILTER_ENABLED`, `LOCALIZATION_INLINE`, `LANG_PUBLISHER_ALIGN`, `LANG_PUBLISHER_INLINE`, `VENDOR_PATH`, `TRANSLATION_GOOGLE_ENABLED`, `TRANSLATION_GOOGLE_PRIORITY`, `TRANSLATION_DEEPL_ENABLED`, `TRANSLATION_DEEPL_KEY`, `TRANSLATION_DEEPL_PRIORITY`, `TRANSLATION_YANDEX_ENABLED`, `TRANSLATION_YANDEX_KEY`, `TRANSLATION_YANDEX_FOLDER_ID`, `TRANSLATION_YANDEX_PRIORITY`.
+`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_FILTER_ENABLED`, `VENDOR_PATH`.
 
 Is uirlis dífhabhtaithe é Laravel Telescope, as de réir réamhshocraithe: `TELESCOPE_ENABLED`, `TELESCOPE_DOMAIN`, `TELESCOPE_PATH`, `TELESCOPE_DRIVER`, `TELESCOPE_QUEUE_CONNECTION`, `TELESCOPE_QUEUE`, `TELESCOPE_QUEUE_DELAY`, `TELESCOPE_RESPONSE_SIZE_LIMIT`, `TELESCOPE_BATCH_WATCHER`, `TELESCOPE_CACHE_WATCHER`, `TELESCOPE_CLIENT_REQUEST_WATCHER`, `TELESCOPE_COMMAND_WATCHER`, `TELESCOPE_DUMP_WATCHER`, `TELESCOPE_DUMP_WATCHER_ALWAYS`, `TELESCOPE_EVENT_WATCHER`, `TELESCOPE_EXCEPTION_WATCHER`, `TELESCOPE_GATE_WATCHER`, `TELESCOPE_JOB_WATCHER`, `TELESCOPE_LOG_WATCHER`, `TELESCOPE_MAIL_WATCHER`, `TELESCOPE_MODEL_WATCHER`, `TELESCOPE_NOTIFICATION_WATCHER`, `TELESCOPE_QUERY_WATCHER`, `TELESCOPE_REDIS_WATCHER`, `TELESCOPE_REQUEST_WATCHER`, `TELESCOPE_SCHEDULE_WATCHER`, `TELESCOPE_VIEW_WATCHER`.
 
@@ -295,8 +300,10 @@ Léann Monica iad seo freisin. Tiúnann gach ceann acu seirbhís a ainmníodh th
 - **Scuaineanna eile.** `BEANSTALKD_QUEUE_HOST`, `BEANSTALKD_QUEUE`, `BEANSTALKD_QUEUE_RETRY_AFTER`, `SQS_PREFIX`, `SQS_QUEUE`, `SQS_SUFFIX`.
 - **SQL Server**, nach dtacaíonn Monica leis. `DB_ENCRYPT`, `DB_TRUST_SERVER_CERTIFICATE`.
 - **Cloudflare.** `LARAVEL_CLOUDFLARE_REPLACE_IP`.
+- **Octane**, don íomhá `main-octane-frankenphp`. `OCTANE_SERVER`, `OCTANE_HTTPS`, `OCTANE_STATE_FILE`, `OCTANE_ROADRUNNER_COMMAND`, `OCTANE_ROADRUNNER_HTTP_MIDDLEWARE`.
+- **Aipeanna MCP.** `OPENAI_APPS_CHALLENGE_TOKEN`, an comhartha a thugann OpenAI chun fearann fhreastalaí MCP a fhíorú. Fág folamh é mura bhfoilsíonn tú aip.
 - **Logaí.** `LOG_DEPRECATIONS_CHANNEL`, `LOG_DEPRECATIONS_TRACE`, `LOG_STDERR_FORMATTER`, `LOG_SYSLOG_FACILITY`, `LOG_SLACK_WEBHOOK_URL`, `LOG_SLACK_USERNAME`, `LOG_SLACK_EMOJI`, `LOG_PAPERTRAIL_HANDLER`, `PAPERTRAIL_URL`, `PAPERTRAIL_PORT`, `SLACK_BOT_USER_OAUTH_TOKEN`, `SLACK_BOT_USER_DEFAULT_CHANNEL`.
 - **Cuardach.** `SCOUT_IDENTIFY`, `TYPESENSE_PATH`, `TYPESENSE_CONNECTION_TIMEOUT_SECONDS`, `TYPESENSE_HEALTHCHECK_INTERVAL_SECONDS`, `TYPESENSE_NUM_RETRIES`, `TYPESENSE_RETRY_INTERVAL_SECONDS`, `TYPESENSE_IMPORT_ACTION`, `TYPESENSE_MAX_TOTAL_RESULTS`, `TURBOPUFFER_API_KEY`, `TURBOPUFFER_BASE_URL`, `TURBOPUFFER_REGION`, `TURBOPUFFER_TIMEOUT`, `TURBOPUFFER_CONNECT_TIMEOUT`, `TURBOPUFFER_RETRIES`.
 - **Teachtaireachtaí téacs.** `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY`, `VONAGE_SIGNATURE_SECRET`, `VONAGE_APP_NAME`, `VONAGE_APP_VERSION`.
-- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
+- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_CRONS_MONITOR_SCHEDULED_TASKS`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EVALUATE_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
 - **Nightwatch.** `NIGHTWATCH_SERVER`, `NIGHTWATCH_DEPLOY`, `LARAVEL_CLOUD_DEPLOY_UUID`, `FORGE_DEPLOY_COMMIT`, `VAPOR_COMMIT_HASH`, `NIGHTWATCH_LOG_LEVEL`, `NIGHTWATCH_INGEST_URI`, `NIGHTWATCH_INGEST_TIMEOUT`, `NIGHTWATCH_INGEST_CONNECTION_TIMEOUT`, `NIGHTWATCH_INGEST_EVENT_BUFFER`, `NIGHTWATCH_COMMAND_SAMPLE_RATE`, `NIGHTWATCH_EXCEPTION_SAMPLE_RATE`, `NIGHTWATCH_FEATURE_SAMPLE_RATE`, `NIGHTWATCH_SCHEDULED_TASK_SAMPLE_RATE`, `NIGHTWATCH_CAPTURE_EXCEPTION_SOURCE_CODE`, `NIGHTWATCH_IGNORE_CACHE_EVENTS`, `NIGHTWATCH_IGNORE_MAIL`, `NIGHTWATCH_IGNORE_NOTIFICATIONS`, `NIGHTWATCH_IGNORE_OUTGOING_REQUESTS`, `NIGHTWATCH_IGNORE_QUERIES`, `NIGHTWATCH_REDACT_HEADERS`, `NIGHTWATCH_REDACT_PAYLOAD_FIELDS`.

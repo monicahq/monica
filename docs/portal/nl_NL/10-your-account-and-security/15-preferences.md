@@ -4,7 +4,7 @@ title: Je taal, notaties en tijdzone kiezen
 description: Stel de taal, de tijd- en datumnotatie, de getalscheidingstekens, de tijdzone en de lijst met kluizen in die Monica voor je gebruikt op elk apparaat.
 slug: voorkeuren
 section: je-account-en-beveiliging
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Je taal, notaties en tijdzone kiezen
@@ -15,7 +15,7 @@ Open je instellingen en kies **Voorkeuren**. Elke optie wordt opgeslagen zodra j
 
 ## Taal en notaties
 
-- **Taal** is de taal waarin Monica wordt getoond. Monica spreekt 31 talen. De namen van je contacten worden ook gesorteerd zoals die taal sorteert.
+- **Taal** is de taal waarin Monica wordt getoond. Monica spreekt 33 talen. De namen van je contacten worden ook gesorteerd zoals die taal sorteert.
 - **Tijdnotatie** is **24-uurs**, zoals 14:00, of **12-uurs**, zoals 2:00 PM.
 - **Datumnotatie** bepaalt de volgorde van dag, maand en jaar. De lijst toont elke keuze als voorbeelddatum, zoals 21/09/2026. De eerste volgt de gebruikelijke volgorde van je taal.
 - **Getalnotatie** bepaalt de scheidingstekens in een getal. De lijst toont elke keuze als voorbeeld, zoals 1,234.56. De eerste volgt je taal.

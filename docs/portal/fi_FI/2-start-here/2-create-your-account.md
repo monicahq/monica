@@ -4,7 +4,7 @@ title: Luo tili
 description: Rekisteröidy avainkoodilla tai salasanalla, vahvista sähköpostiosoitteesi ja avaa ensimmäinen holvi, jonka Monica valmistelee sinulle.
 slug: luo-tili
 section: aloita-tasta
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Luo tili
@@ -21,10 +21,10 @@ Siirry osoitteeseen monicahq.com tai käyttämäsi instanssin osoitteeseen, jos 
 
 ## Valitse, miten kirjaudut sisään
 
-Monica tarjoaa kaksi tapaa kirjautua sisään, ja lomake alkaa ensimmäisestä.
+Monica tarjoaa kaksi tapaa kirjautua sisään, ja lomake alkaa salasanasta.
 
-- **Avainkoodi.** Laitteesi avaa sen sormenjäljellä, kasvoilla tai laitteen PIN-koodilla. Mitään ei tarvitse muistaa eikä kirjoittaa. Avainkoodi vaatii suojatun yhteyden: jos lomakkeessa lukee **Avainkoodit vaativat suojatun yhteyden**, osoite ei ala merkeillä `https`, ja tili luodaan salasanalla.
-- **Salasana.** Vähintään 8 merkkiä.
+- **Avainkoodi.** Laitteesi avaa sen sormenjäljellä, kasvoilla tai laitteen PIN-koodilla. Mitään ei tarvitse muistaa eikä kirjoittaa. Avainkoodi vaatii suojatun yhteyden: jos osoite ei ala merkeillä `https`, lomake tarjoaa vain salasanaa.
+- **Salasana.** Lomake kertoo salasanakenttien alla, mitä se vaatii. Palvelussa monicahq.com se on vähintään 12 merkkiä, isoja ja pieniä kirjaimia, numero ja symboli, ja Monica hylkää salasanan, joka tunnetaan tietomurrosta.
 
 Voit lisätä toisen tavan myöhemmin kohdasta **asetukset**, otsikon **Turvallisuus ja pääsy** alta.
 
@@ -41,8 +41,8 @@ Täytä **Etunimi**, **Sukunimi** ja **Sähköpostiosoite**. Monica hylkää ker
 ::screenshot{label="Tilin luontilomake, valmiina avainkoodia varten" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Valitse salasana, jos haluat sellaisen"
-Jos haluat käyttää avainkoodin sijaan salasanaa, valitse **Muut vaihtoehdot** ja täytä sitten **Salasana** ja **Vahvista salasana**. Voit palata avainkoodiin valitsemalla **Käytä sen sijaan avainkoodia**.
+:::step title="Valitse salasana tai avainkoodi"
+Täytä **Salasana** ja **Vahvista salasana**. Jos haluat käyttää salasanan sijaan avainkoodia, valitse **Käytä sen sijaan avainkoodia**. Voit palata salasanaan valitsemalla **Aseta sen sijaan salasana**.
 :::
 
 :::step title="Hyväksy ehdot"
@@ -50,7 +50,7 @@ Merkitse ruutu, jolla hyväksyt käyttöehdot ja tietosuojakäytännön. Alla ol
 :::
 
 :::step title="Luo tili"
-Valitse **Luo avainkoodi**, tai **Seuraava vaihe: vahvista sähköpostiosoitteesi**, jos valitsit salasanan.
+Valitse **Seuraava vaihe: vahvista sähköpostiosoitteesi**, tai **Luo avainkoodi**, jos valitsit avainkoodin.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Pääset näytölle **Holvisi**. Monica on jo luonut sinulle yhden holvin nimelt
 Avaa **Henkilökohtainen**. Sen yleiskatsaus on toistaiseksi tyhjä, kuten kuuluukin: siinä ei ole vielä ketään.
 
 :::note
-Heti rekisteröitymisen jälkeen Monica valmistelee mallisi ja listasi taustalla. Jos uuden henkilön lomake sanoo ensimmäisen minuutin aikana, ettei holvissa ole mallia, josta uudet yhteystiedot alkavat, odota hetki ja avaa se uudelleen.
+Heti rekisteröitymisen jälkeen Monica valmistelee taustalla muut mallisi, suhdetyyppisi ja aktiviteettityyppisi. Jos lomake sanoo ensimmäisen minuutin aikana, ettei valittavaa ole vielä mitään, odota hetki ja avaa se uudelleen.
 :::
 
 ## Rekisteröidy toisella palvelulla

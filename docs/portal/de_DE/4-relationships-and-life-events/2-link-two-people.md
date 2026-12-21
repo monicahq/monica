@@ -4,7 +4,7 @@ title: Zwei Personen verknüpfen
 description: Halten Sie fest, wie zwei Personen zusammenhängen, damit jede Seite die andere zeigt, auch wenn Sie den Namen der anderen Person noch nicht kennen.
 slug: zwei-personen-verknuepfen
 section: beziehungen-und-aktivitaeten
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Zwei Personen verknüpfen
@@ -58,7 +58,7 @@ Bei den letzten beiden Möglichkeiten bietet das Formular zusätzlich **Einen Ko
 
 ## Familienbeziehungen und der Stammbaum
 
-Eltern, Kinder und Partner erscheinen auch außerhalb des Tabs **Beziehungen**. Der Tab **Überblick** zeigt die **Engste Familie** mit den Kindern und dem aktuellen Partner, und der Tab **Beziehungen** zeichnet einen **Stammbaum** mit Eltern, Partnern und Kindern. Freunde, Kollegen und andere Beziehungen erscheinen nur in der Liste.
+Eltern, Kinder und Partner erscheinen auch außerhalb des Tabs **Beziehungen**. Der Tab **Überblick** zeigt die **Engste Familie** mit den Eltern, den Kindern und dem aktuellen Partner, und der Tab **Beziehungen** zeichnet einen **Stammbaum** mit Eltern, Partnern und Kindern. Freunde, Kollegen und andere Beziehungen erscheinen nur in der Liste.
 
 ## Wenn das Formular Sie nicht weiterlässt
 

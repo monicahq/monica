@@ -4,7 +4,7 @@ title: Beállítások referenciája
 description: Nézd meg a példány által a környezetből olvasott összes beállítást az alapértelmezett értékükkel, a hatásukkal, és azzal, hogy a rendszergazdai terület módosíthatja-e őket.
 slug: beallitasok-referenciaja
 section: sajat-peldany-uzemeltetese
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Beállítások referenciája
@@ -78,10 +78,12 @@ Az azonosítókulcsok a `PASSKEYS_USER_HANDLE_SECRET` értékére támaszkodnak,
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE` | `file`, `database` | Hol tárolja a `php artisan down` állapotát. | Nem |
 | `MONICA_INSTANCE` | Az `APP_URL` gazdagépe | A név, amelyet a példány az `/api/status` címen jelent. | Nem |
 | `MONICA_VERSION` | A telepített kiadás | A verzió, amelyet a példány az `/api/status` címen jelent. Hagyd beállítatlanul. | Nem |
-| `MONICA_TERMS_URL` | `https://monicahq.com/terms` | Hol találhatók a példányod használati feltételei. | Nem |
-| `MONICA_PRIVACY_URL` | `https://monicahq.com/privacy` | Hol található a példányod adatvédelmi szabályzata. | Nem |
+| `MONICA_COMMIT` | A telepített commit | A commit, amelyet a `monica:setup` összehasonlít annak eldöntéséhez, hogy a referenciaadatokat újra fel kell-e tölteni. Hagyd beállítatlanul. | Nem |
+| `MONICA_TERMS_URL` | `https://monicahq.com/en/terms` | Hol találhatók a példányod használati feltételei. | Nem |
+| `MONICA_PRIVACY_URL` | `https://monicahq.com/en/privacy` | Hol található a példányod adatvédelmi szabályzata. | Nem |
 | `MONICA_MARKETING_URL` | `https://www.monicahq.com` | A nyilvános oldal, amelyre az útmutató fejléce hivatkozik. | Nem |
 | `MONICA_SEARCH_ENGINE_INDEXING` | `true` | Listázhatják-e a keresőmotorok azokat az oldalakat, amelyeket bárki elolvashat: ezt az útmutatót, a fejlesztői dokumentációt és a piacteret. Minden más oldal kimarad, bármit mond is ez. | Nem |
+| `MONICA_SHARE_LINK_VISIT_RETENTION_IN_DAYS` | Nincs | Hány napig őrzi meg egy megosztási hivatkozás látogatásait. Üresen hagyva minden látogatást megőriz. | Nem |
 | `MONICA_SUPPORT_ENABLED` | `false` | Írhatnak-e az emberek a rendszergazdáknak a Monicán belülről. | Nem |
 | `MONICA_CHANGELOG_ENABLED` | `false` | Megjeleníti-e a példány az Újdonságokat a szavazataival és a hozzászólásaival. | Igen |
 
@@ -100,6 +102,7 @@ Az azonosítókulcsok a `PASSKEYS_USER_HANDLE_SECRET` értékére támaszkodnak,
 | `MYSQL_ATTR_SSL_CA` | Nincs | A tanúsítványkiadó fájlja, a MySQL vagy MariaDB TLS-en keresztüli eléréséhez. |
 | `DB_SSLMODE` | `prefer` | Hogyan használja a PostgreSQL a TLS-t. |
 | `DB_FOREIGN_KEYS` | `true` | Érvényesíti-e az SQLite az idegen kulcsokat. Hagyd bekapcsolva. |
+| `MONICA_SMART_LIST_QUERY_TIMEOUT_IN_SECONDS` | `5` | Mennyi ideig futhat egy okos lista mögötti lekérdezés MySQL-en, MariaDB-n vagy PostgreSQL-en, mielőtt félbehagyja. Az SQLite-nak nincs ilyen korlátja. |
 
 Ezek közül egyik sem módosítható a rendszergazdai területről.
 
@@ -166,6 +169,7 @@ Az `ses` levélküldő a Fájlok alatt felsorolt `AWS_ACCESS_KEY_ID`, `AWS_SECRE
 | `AWS_USE_PATH_STYLE_ENDPOINT` | `false` | Állítsd `true` értékre az olyan szolgáltatásokhoz, mint a MinIO. | Nem |
 | `AWS_URL` | Nincs | A bucket nyilvános címe, ha eltér a végponttól. | Nem |
 | `MONICA_MAX_FILE_SIZE_IN_KILOBYTES` | `10240` | A legnagyobb egyedi feltöltés. Tartsd a PHP-konfiguráció `upload_max_filesize` és `post_max_size` értéke alatt. | Igen |
+| `MONICA_PHOTO_MAX_SIDE_IN_PIXELS` | Nincs | A leghosszabb oldal pixelben, amelyet egy képmezőhöz hozzáadott JPEG-, PNG- vagy WebP-fénykép megtarthat. A nagyobbat kicsinyíti, WebP-ként menti, az EXIF-adatai nélkül, az eredetit pedig nem őrzi meg. Üresen hagyva minden fényképet úgy tart meg, ahogy feltöltötték. | Nem |
 | `MONICA_ORPHANED_FILE_GRACE_PERIOD_IN_DAYS` | `30` | Hány napig őrzi meg azt a fájlt, amelyre semmi sem mutat, mielőtt eltávolítja. Állítsd legalább 30 napra: ennyi ideig vár egy törölt rekord a kukában. | Igen |
 
 ## Bejelentkezés
@@ -173,6 +177,7 @@ Az `ses` levélküldő a Fájlok alatt felsorolt `AWS_ACCESS_KEY_ID`, `AWS_SECRE
 | Beállítás | Alapértelmezett | Mit csinál | Rendszergazdai terület |
 | --- | --- | --- | --- |
 | `MONICA_REGISTRATION_ENABLED` | `true` | Létrehozhat-e valaki fiókot. Akinek már van fiókja, azt ez nem érinti. | Igen |
+| `MONICA_PREVIEW_LIST_ENABLED` | `false` | Hagyhat-e egy látogató e-mail-címet, hogy fiókra várjon, amíg a regisztráció zárva van. A rendszergazda a rendszergazdai terület **Várólista** részén engedi be őket. | Igen |
 | `MONICA_MAGIC_LINK_ENABLED` | `true` | Bejelentkezhet-e valaki az e-mailben kapott hivatkozással. | Igen |
 | `MONICA_MAGIC_LINK_DURATION_MINUTES` | `5` | Meddig működik egy bejelentkezési hivatkozás. | Igen |
 | `MONICA_REMEMBER_DURATION_DAYS` | `400` | Meddig marad bejelentkezve az, aki bejelöli az „Emlékezz rám” lehetőséget. | Igen |
@@ -279,7 +284,7 @@ A négy korlát és a `CASHIER_CURRENCY` megjelenik a rendszergazdai terület **
 
 Ezek azoknak szólnak, akik magán a Monicán dolgoznak. Az emberek által használt példányon hagyd őket beállítatlanul.
 
-`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_ALIGN`, `LOCALIZATION_FILTER_ENABLED`, `LOCALIZATION_INLINE`, `LANG_PUBLISHER_ALIGN`, `LANG_PUBLISHER_INLINE`, `VENDOR_PATH`, `TRANSLATION_GOOGLE_ENABLED`, `TRANSLATION_GOOGLE_PRIORITY`, `TRANSLATION_DEEPL_ENABLED`, `TRANSLATION_DEEPL_KEY`, `TRANSLATION_DEEPL_PRIORITY`, `TRANSLATION_YANDEX_ENABLED`, `TRANSLATION_YANDEX_KEY`, `TRANSLATION_YANDEX_FOLDER_ID`, `TRANSLATION_YANDEX_PRIORITY`.
+`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_FILTER_ENABLED`, `VENDOR_PATH`.
 
 A Laravel Telescope egy hibakereső eszköz, alapértelmezés szerint kikapcsolva: `TELESCOPE_ENABLED`, `TELESCOPE_DOMAIN`, `TELESCOPE_PATH`, `TELESCOPE_DRIVER`, `TELESCOPE_QUEUE_CONNECTION`, `TELESCOPE_QUEUE`, `TELESCOPE_QUEUE_DELAY`, `TELESCOPE_RESPONSE_SIZE_LIMIT`, `TELESCOPE_BATCH_WATCHER`, `TELESCOPE_CACHE_WATCHER`, `TELESCOPE_CLIENT_REQUEST_WATCHER`, `TELESCOPE_COMMAND_WATCHER`, `TELESCOPE_DUMP_WATCHER`, `TELESCOPE_DUMP_WATCHER_ALWAYS`, `TELESCOPE_EVENT_WATCHER`, `TELESCOPE_EXCEPTION_WATCHER`, `TELESCOPE_GATE_WATCHER`, `TELESCOPE_JOB_WATCHER`, `TELESCOPE_LOG_WATCHER`, `TELESCOPE_MAIL_WATCHER`, `TELESCOPE_MODEL_WATCHER`, `TELESCOPE_NOTIFICATION_WATCHER`, `TELESCOPE_QUERY_WATCHER`, `TELESCOPE_REDIS_WATCHER`, `TELESCOPE_REQUEST_WATCHER`, `TELESCOPE_SCHEDULE_WATCHER`, `TELESCOPE_VIEW_WATCHER`.
 
@@ -295,8 +300,10 @@ A Monica ezeket is olvassa. Mindegyik a fent megnevezett szolgáltatások valame
 - **Más sorok.** `BEANSTALKD_QUEUE_HOST`, `BEANSTALKD_QUEUE`, `BEANSTALKD_QUEUE_RETRY_AFTER`, `SQS_PREFIX`, `SQS_QUEUE`, `SQS_SUFFIX`.
 - **SQL Server**, amelyet a Monica nem támogat. `DB_ENCRYPT`, `DB_TRUST_SERVER_CERTIFICATE`.
 - **Cloudflare.** `LARAVEL_CLOUDFLARE_REPLACE_IP`.
+- **Octane**, a `main-octane-frankenphp` képhez. `OCTANE_SERVER`, `OCTANE_HTTPS`, `OCTANE_STATE_FILE`, `OCTANE_ROADRUNNER_COMMAND`, `OCTANE_ROADRUNNER_HTTP_MIDDLEWARE`.
+- **MCP-alkalmazások.** `OPENAI_APPS_CHALLENGE_TOKEN`, az a token, amelyet az OpenAI ad az MCP-kiszolgáló domainjének igazolásához. Hagyd üresen, hacsak nem teszel közzé alkalmazást.
 - **Naplók.** `LOG_DEPRECATIONS_CHANNEL`, `LOG_DEPRECATIONS_TRACE`, `LOG_STDERR_FORMATTER`, `LOG_SYSLOG_FACILITY`, `LOG_SLACK_WEBHOOK_URL`, `LOG_SLACK_USERNAME`, `LOG_SLACK_EMOJI`, `LOG_PAPERTRAIL_HANDLER`, `PAPERTRAIL_URL`, `PAPERTRAIL_PORT`, `SLACK_BOT_USER_OAUTH_TOKEN`, `SLACK_BOT_USER_DEFAULT_CHANNEL`.
 - **Keresés.** `SCOUT_IDENTIFY`, `TYPESENSE_PATH`, `TYPESENSE_CONNECTION_TIMEOUT_SECONDS`, `TYPESENSE_HEALTHCHECK_INTERVAL_SECONDS`, `TYPESENSE_NUM_RETRIES`, `TYPESENSE_RETRY_INTERVAL_SECONDS`, `TYPESENSE_IMPORT_ACTION`, `TYPESENSE_MAX_TOTAL_RESULTS`, `TURBOPUFFER_API_KEY`, `TURBOPUFFER_BASE_URL`, `TURBOPUFFER_REGION`, `TURBOPUFFER_TIMEOUT`, `TURBOPUFFER_CONNECT_TIMEOUT`, `TURBOPUFFER_RETRIES`.
 - **Szöveges üzenetek.** `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY`, `VONAGE_SIGNATURE_SECRET`, `VONAGE_APP_NAME`, `VONAGE_APP_VERSION`.
-- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
+- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_CRONS_MONITOR_SCHEDULED_TASKS`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EVALUATE_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
 - **Nightwatch.** `NIGHTWATCH_SERVER`, `NIGHTWATCH_DEPLOY`, `LARAVEL_CLOUD_DEPLOY_UUID`, `FORGE_DEPLOY_COMMIT`, `VAPOR_COMMIT_HASH`, `NIGHTWATCH_LOG_LEVEL`, `NIGHTWATCH_INGEST_URI`, `NIGHTWATCH_INGEST_TIMEOUT`, `NIGHTWATCH_INGEST_CONNECTION_TIMEOUT`, `NIGHTWATCH_INGEST_EVENT_BUFFER`, `NIGHTWATCH_COMMAND_SAMPLE_RATE`, `NIGHTWATCH_EXCEPTION_SAMPLE_RATE`, `NIGHTWATCH_FEATURE_SAMPLE_RATE`, `NIGHTWATCH_SCHEDULED_TASK_SAMPLE_RATE`, `NIGHTWATCH_CAPTURE_EXCEPTION_SOURCE_CODE`, `NIGHTWATCH_IGNORE_CACHE_EVENTS`, `NIGHTWATCH_IGNORE_MAIL`, `NIGHTWATCH_IGNORE_NOTIFICATIONS`, `NIGHTWATCH_IGNORE_OUTGOING_REQUESTS`, `NIGHTWATCH_IGNORE_QUERIES`, `NIGHTWATCH_REDACT_HEADERS`, `NIGHTWATCH_REDACT_PAYLOAD_FIELDS`.

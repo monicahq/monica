@@ -4,7 +4,7 @@ title: Comment Monica est organisée
 description: Comprenez comment les comptes, les coffres, les contacts, les profils et les modèles s’articulent, et ce qui appartient à quoi dans Monica.
 slug: comment-monica-est-organisee
 section: pour-commencer
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Comment Monica est organisée
@@ -51,7 +51,7 @@ La différence compte pour les relations. Ross peut être l’**ami** de Rachel,
 
 ## Les modèles façonnent chaque page
 
-Un modèle décide de ce que contient une page : quels onglets elle a, quelles sections chaque onglet montre, et quels champs chaque section offre. Monica vous en donne deux pour commencer, **Contact de base** pour les personnes et **Animal de base** pour les animaux.
+Un modèle décide de ce que contient une page : quels onglets elle a, quelles sections chaque onglet montre, et quels champs chaque section offre. Chaque nouveau coffre utilise **Contact de base** pour les personnes et **Animal de base** pour les animaux. Monica vous donne aussi **Essentiel**, **Amis et proches**, **Réseau professionnel** et **Portrait complet** pour les personnes, et **Animal** pour les animaux, à choisir à la place.
 
 Quand vous avez ouvert la page de Rachel dans @doc(start.first-contact), ses onglets **Général** et **Façons de se connecter** venaient de **Contact de base**. Les onglets **Vue d’ensemble** et **Relations** sont toujours là, quel que soit le modèle.
 
@@ -65,7 +65,7 @@ Tout le reste, vous le façonnez par les modèles. Un anniversaire ou un genre n
 
 ## Le contact qui vous représente
 
-Monica prévoit l’idée d’un contact qui vous représente, appelé le contact « Moi ». Aucun écran ne le crée encore, vous ne le verrez donc pas aujourd’hui dans votre coffre.
+Chaque coffre contient un contact qui vous représente, appelé le contact « Moi ». Monica le crée avec le coffre, à votre nom, et sa page porte la mention **Vous**. Il ne compte pas dans la formule gratuite sur monicahq.com.
 
 ## Pour aller plus loin
 

@@ -4,7 +4,7 @@ title: Búðu til þitt eigið sniðmát fyrir tengiliði
 description: Afritaðu Einfaldur tengiliður, bættu við hlutanum Hvernig við kynntumst, birtu sniðmátið og bættu við vini með því, skref fyrir skref.
 slug: budu-til-thitt-eigid-snidmat-fyrir-tengilidi
 section: snidmat-og-sersnid
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Búðu til þitt eigið sniðmát fyrir tengiliði
@@ -91,7 +91,7 @@ Veldu **Fólk** í hvelfingunni **Einkamál** og síðan **Bæta við manneskju*
 :::
 
 :::step title="Veldu sniðmátið"
-Veldu **Vinir** í **Sniðmát** undir **Á hverju þessi tengiliður byggir**. Listinn birtist vegna þess að aðgangurinn þinn hefur nú fleiri en eitt sniðmát fyrir tengiliði.
+Veldu **Vinir** í **Sniðmát** undir **Á hverju þessi tengiliður byggir**. Listinn geymir hvert birt tengiliðasniðmát sem aðgangurinn þinn býður.
 :::
 
 :::step title="Sláðu inn nafnið"
@@ -109,8 +109,8 @@ Skrifaðu `Mike` í **Fornafn** og `Hannigan` í **Eftirnafn** og veldu síðan 
 
 Ef skref stóðst ekki á við það sem þú sérð:
 
-- **Enginn listi Sniðmát á eyðublaðinu fyrir nýjan tengilið.** Hann birtist aðeins þegar þú hefur fleiri en eitt birt sniðmát fyrir tengiliði. Athugaðu að þú hafir birt **Vinir** í skrefi 3.
-- **Bæta við reit er hafnað.** Smiðurinn sýnir birta útgáfu. Veldu **Búa til nýja útgáfu** til að hefja drög fyrst.
+- **Vinir er ekki á listanum Sniðmát.** Listinn geymir aðeins birt sniðmát. Athugaðu að þú hafir birt **Vinir** í skrefi 3.
+- **Það er enginn Bæta við reit.** Smiðurinn sýnir birta útgáfu. Veldu **Búa til nýja útgáfu** til að hefja drög fyrst.
 
 ## Næstu skref
 

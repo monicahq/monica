@@ -4,7 +4,7 @@ title: Hogyan épül fel a Monica
 description: Értsd meg, hogyan illeszkednek össze a fiókok, a széfek, a névjegyek, a profilok és a sablonok, és mi mihez tartozik a Monicában.
 slug: hogyan-epul-fel-a-monica
 section: kezdd-itt
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Hogyan épül fel a Monica
@@ -51,7 +51,7 @@ A különbség a kapcsolatoknál számít. Ross lehet Rachel **barátja**, mert 
 
 ## A sablonok alakítják az oldalakat
 
-A sablon dönti el, mit tartalmaz egy oldal: milyen füleket, milyen szakaszokat mutat egy-egy fül, és milyen mezőket kínál egy-egy szakasz. A Monica kettővel indít: az **Egyszerű névjegy** az embereknek, az **Egyszerű állat** a házi kedvenceknek.
+A sablon dönti el, mit tartalmaz egy oldal: milyen füleket, milyen szakaszokat mutat egy-egy fül, és milyen mezőket kínál egy-egy szakasz. Minden új széf az **Egyszerű névjegy** sablont használja az embereknél és az **Egyszerű állat** sablont a házi kedvenceknél. A Monica ezenkívül ad neked **Alapok**, **Barátok és család**, **Szakmai hálózat** és **Teljes portré** sablont az emberekhez, valamint **Állat** sablont a házi kedvencekhez, hogy inkább azokat válaszd.
 
 Amikor megnyitottad Rachel oldalát itt: @doc(start.first-contact), az **Általános** és az **Elérési módok** fül az **Egyszerű névjegyből** származott. Az **Áttekintés** és a **Kapcsolatok** fül mindig ott van, bármi legyen a sablon.
 
@@ -65,7 +65,7 @@ Minden más a tiéd, sablonokon keresztül alakíthatod. A születésnap és a n
 
 ## A névjegy, amely téged jelképez
 
-A Monicában létezik egy olyan névjegy, amely téged képvisel, ez az Én névjegy. Egyelőre egyetlen képernyő sem hozza létre, ezért ma nem látod a széfedben.
+Minden széf tartalmaz egy olyan névjegyet, amely téged képvisel, ez az Én névjegy. A Monica a széffel együtt, a te neveden hozza létre, és az oldala **Te** jelzést kap. Nem számít bele az ingyenes csomagba a monicahq.com oldalon.
 
 ## Következő lépések
 

@@ -4,7 +4,7 @@ title: Een herinnering instellen
 description: Vraag Monica je te vertellen over een persoon op een dag en tijd die je kiest, één keer of volgens een herhalend schema.
 slug: herinnering-instellen
 section: herinneringen-en-meldingen
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Een herinnering instellen
@@ -31,7 +31,7 @@ Voor het volledige formulier kies je onderaan het paneel **Alle herinneringen va
 :::
 
 :::step title="Zeggen waar het over gaat"
-Typ bij **Wat hij moet zeggen** `Vraag Joey hoe de auditie ging`. Dit is de tekst van de melding die je ontvangt.
+Typ bij **Wat hij moet zeggen** (**Waaraan moeten we je herinneren?** in het korte formulier) `Vraag Joey hoe de auditie ging`. Dit is de tekst van de melding die je ontvangt.
 
 ::screenshot{label="Het formulier Een herinnering toevoegen, met Wat hij moet zeggen, Datum, Lokale tijd, Hoe vaak en Tijdzone" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Kies bij **Datum** de eerste dag waarop je het wilt horen. Die mag niet in het v
 :::
 
 :::step title="Kiezen hoe vaak"
-Kies bij **Hoe vaak** voor **één keer en niet meer**, **Elke week**, **Elke maand** of **Elk jaar**. Voor een herhalende herinnering stelt **Elke** de tussenruimte in: **Elke maand** met `3` laat het je elke drie maanden weten.
+Kies bij **Hoe vaak** (**Herhalen** in het korte formulier) voor **één keer en niet meer**, **Elke week**, **Elke maand** of **Elk jaar**. Voor een herhalende herinnering stelt **Elke** de tussenruimte in: **Elke maand** met `3` laat het je elke drie maanden weten.
 :::
 
 :::step title="De tijd kiezen"
-Kies bij **Lokale tijd** het uur waarop je het wilt horen. Standaard is dat 9:00. Kies in het korte formulier **Wijzigen** naast **Meldingstijd** om de tijd en de tijdzone te zien.
+Kies bij **Lokale tijd** het uur waarop je het wilt horen. Standaard is dat 9:00. Kies in het korte formulier **Wijzigen** naast **Meldingstijd** om de **Tijd** en de tijdzone te zien.
 :::
 
 :::step title="Toevoegen"
@@ -68,7 +68,7 @@ Open op de herinneringenpagina van het contact het menu van de herinnering en ki
 Een herinnering die uit een datumveld is gebouwd heeft geen eigen datum om te bewerken. Wijzig in plaats daarvan de datum in de sectie van het contact, of vink **Herinner mij aan deze datum** uit om haar te stoppen.
 
 :::warning
-Een herinnering verwijderen kan niet ongedaan worden gemaakt. Er wordt niets meer verstuurd, en data die nog op een antwoord wachten, vervallen. De antwoorden die je al gaf blijven bewaard.
+Een herinnering verwijderen stopt haar. Er wordt niets meer verstuurd, en data die nog op een antwoord wachten, vervallen. De antwoorden die je al gaf blijven bewaard. De herinnering wacht 30 dagen in de prullenbak van de kluis, waar ze kan worden teruggezet.
 :::
 
 Om haar te verwijderen, open je het menu van de herinnering en kies je **Verwijderen**, en dan **Herinnering verwijderen**.

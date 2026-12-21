@@ -4,7 +4,7 @@ title: Aanmelden met je wachtwoord
 description: Meld je aan met je e-mailadres en wachtwoord, kies of je aangemeld blijft en begrijp wat Monica zegt als ze je weigert.
 slug: aanmelden-met-je-wachtwoord
 section: je-account-en-beveiliging
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Aanmelden met je wachtwoord
@@ -23,7 +23,7 @@ Typ je **E-mailadres** en je **Wachtwoord**.
 :::
 
 :::step title="Kies of je aangemeld blijft"
-Vink **Onthoud mij 30 dagen** aan op een computer die alleen jij gebruikt. Het scherm toont het aantal dagen dat jouw Monica je aangemeld houdt. Laat het uit op een gedeelde of openbare computer.
+**Onthoud mij … dagen** staat al aangevinkt. Het toont het aantal dagen dat jouw Monica je aangemeld houdt, 400 tenzij wie haar draait een ander aantal heeft gekozen. Laat het aangevinkt op een computer die alleen jij gebruikt, en vink het uit op een gedeelde of openbare computer.
 :::
 
 :::step title="Doorgaan"

@@ -4,7 +4,7 @@ title: Digues en quin estat són les teves coses
 description: Defineix els estats en què pot ser un bé, del millor al pitjor, cadascun amb el seu color.
 slug: digues-en-quin-estat-son-les-teves-coses
 section: plantilles-i-personalitzacio
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Digues en quin estat són les teves coses
@@ -15,7 +15,7 @@ Obre la configuració i, a **Béns**, tria **Estats de bé**.
 
 El teu compte comença amb sis, del millor al pitjor: **Nou**, **Com nou**, **Usat**, **Gastat**, **Malmès** i **Trencat**. Estan escrits en l’idioma que vas fer servir en crear el compte, i en pots canviar, moure o esborrar qualsevol.
 
-Donar un estat a un bé arribarà en una versió posterior. De moment, només prepares la llista.
+Un bé encara no té un estat propi. La llista s’ofereix quan registres l’estat abans i després d’una @doc(customise.possession-maintenance, "tasca de manteniment"), i l’estat en què un @doc(customise.possession-loans, "préstec") va sortir i va tornar.
 
 ## Afegir un estat
 

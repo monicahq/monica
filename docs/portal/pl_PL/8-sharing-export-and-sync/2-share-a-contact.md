@@ -4,7 +4,7 @@ title: Udostępnij kontakt przez link
 description: Utwórz prywatny link tylko do odczytu do jednego kontaktu, który pokazuje tylko to, co wybierzesz, może wygasać i można go zatrzymać w dowolnej chwili.
 slug: udostepnij-kontakt
 section: udostepnianie-eksport-i-synchronizacja
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Udostępnij kontakt przez link
@@ -19,11 +19,11 @@ W ten sposób można udostępniać tylko kontakty. Nie ma linku do całego sejfu
 
 ::::steps
 :::step title="Otwórz linki do udostępniania"
-Na stronie Joeya otwórz menu obok **Edytuj kontakt** i wybierz **Udostępnij**. Ekran wyświetla linki, które już dla niego utworzono.
+Na stronie Joeya otwórz menu obok **Edytuj kontakt** i wybierz **Udostępnij**. Dopóki działa link do niego, pozycja zamiast tego podaje ich liczbę, na przykład **Udostępnione jednym linkiem**. Ekran wyświetla linki, które już dla niego utworzono.
 :::
 
 :::step title="Zacznij nowy link"
-Wybierz **Utwórz link do udostępniania**, a gdy żadnego jeszcze nie ma, **Utwórz swój pierwszy link do udostępniania**.
+Wybierz **Utwórz link do udostępniania**. Gdy żadnego jeszcze nie ma, ekran nad tym samym przyciskiem mówi **Utwórz swój pierwszy link do udostępniania**.
 
 ::screenshot{label="Formularz Udostępnij Joey Tribbiani, z polami Nazwij ten link, Dla kogo jest, Przestaje działać, Hasło oraz wyborem tego, co widzi odbiorca" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica zachowuje każdą wizytę. Osoba, która prowadzi twoją Monicę, może z
 
 ## Zmień, co link pokazuje
 
-Na linku wybierz **Zmień** albo **Zmień to, co pokazuje Dla Rachel, przyjęcie urodzinowe**, dostosuj sekcje, wygaśnięcie lub hasło, a potem wybierz **Zapisz to, co pokazuje**. Monica odpowiada **Link został zmieniony.** Adres pozostaje taki sam, a Rachel zobaczy zmianę przy następnym otwarciu strony.
+Na linku wybierz **Zmień**. W **Zmień to, co pokazuje Dla Rachel, przyjęcie urodzinowe** dostosuj sekcje, wygaśnięcie lub hasło, a potem wybierz **Zapisz to, co pokazuje**. Monica odpowiada **Link został zmieniony.** Adres pozostaje taki sam, a Rachel zobaczy zmianę przy następnym otwarciu strony.
 
 Aby usunąć hasło, zaznacz **Przestań pytać o hasło**. Aby zachować obecne, zostaw pole **Hasło** puste.
 

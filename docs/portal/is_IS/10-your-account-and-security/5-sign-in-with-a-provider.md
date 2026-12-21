@@ -4,7 +4,7 @@ title: Skráðu þig inn með GitHub, Google, Apple, Microsoft eða Facebook
 description: Notaðu GitHub-, Google-, Apple-, Microsoft- eða Facebook-aðgang til að skrá þig inn og tengdu einn við aðgang sem þú átt nú þegar.
 slug: skradu-thig-inn-med-github-google-apple-microsoft-eda-facebook
 section: adgangurinn-thinn-og-oryggi
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Skráðu þig inn með GitHub, Google, Apple, Microsoft eða Facebook
@@ -43,7 +43,7 @@ Skráðu þig inn hjá þjónustunni ef það er beðið um það og leyfðu Mon
 :::
 ::::
 
-Aðgangurinn þinn getur verið tengdur einni þjónustu í einu. Til að skipta skaltu fyrst aftengja þá sem er tengd.
+Aðgangurinn þinn getur verið tengdur nokkrum þjónustum, hverri einu sinni. Þegar þú tengir þjónustu bætist við leið inn og engin er tekin í burtu.
 
 ## Aftengja þjónustu
 

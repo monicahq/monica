@@ -4,7 +4,7 @@ title: Não estou recebendo e-mails
 description: Confira sua pasta de spam, seu endereço e o registro de E-mails enviados para descobrir por que um e-mail de entrada, de senha ou de lembrete não chegou.
 slug: sem-e-mail
 section: solucao-de-problemas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Não estou recebendo e-mails
@@ -31,7 +31,7 @@ Se você consegue entrar, abra suas configurações, escolha **Registros** e vej
 
 Quando nenhum e-mail sai, confira estes pontos, em ordem:
 
-1. **Um worker de fila está rodando e atende a fila `high`.** Todo e-mail que o Monica envia espera na fila `high`, exceto a mensagem de teste de um canal de notificação. Sem um worker processando essa fila, nada é enviado.
+1. **Um worker de fila está rodando e atende as filas `high` e `low`.** Todo e-mail que o Monica envia espera na fila `high`, exceto a mensagem de teste de um canal de notificação, que sai na hora, e o resumo diário e o e-mail Manter contato, que saem da fila `low`. Sem um worker processando essas filas, nada é enviado.
 2. **Um serviço de e-mail está configurado.** Confira as configurações de e-mail da instância, no ambiente ou na tela de configuração do administrador.
 3. **O mailer não está gravando no log.** Com o mailer `log`, os e-mails são gravados no log da aplicação em vez de enviados. Isso é útil em uma máquina de desenvolvimento e nunca é o que você quer em uso.
 

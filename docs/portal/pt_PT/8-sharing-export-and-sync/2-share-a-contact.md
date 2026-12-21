@@ -4,7 +4,7 @@ title: Partilhar um contacto com uma ligação
 description: Crie uma ligação privada, só de leitura, para um contacto, que mostra apenas o que escolher, pode expirar e pode ser interrompida a qualquer momento.
 slug: partilhar-um-contacto
 section: partilha-exportacao-e-sincronizacao
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Partilhar um contacto com uma ligação
@@ -19,11 +19,11 @@ Só os contactos podem ser partilhados assim. Não existe ligação para um cofr
 
 ::::steps
 :::step title="Abrir as ligações de partilha"
-Na página do Joey, abra o menu junto a **Editar contacto** e escolha **Partilhar**. O ecrã lista as ligações que já criou para ele.
+Na página do Joey, abra o menu junto a **Editar contacto** e escolha **Partilhar**. Enquanto houver uma ligação para ele ativa, o item indica quantas, como **Partilhado por uma ligação**. O ecrã lista as ligações que já criou para ele.
 :::
 
 :::step title="Começar uma nova ligação"
-Escolha **Criar ligação de partilha**, ou **Crie a sua primeira ligação de partilha** quando ainda não há nenhuma.
+Escolha **Criar ligação de partilha**. Quando ainda não há nenhuma, o ecrã indica **Crie a sua primeira ligação de partilha** acima do mesmo botão.
 
 ::screenshot{label="O formulário Partilhar Joey Tribbiani, com Dê um nome a esta ligação, Para quem é, Deixa de funcionar, Palavra-passe e as opções do que o destinatário vê" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ O Monica guarda todas as visitas. Quem gere o seu Monica pode optar por remover 
 
 ## Alterar o que uma ligação mostra
 
-Na ligação, escolha **Alterar** ou **Alterar o que Para a Rachel, a festa de anos mostra**, ajuste as secções, o prazo ou a palavra-passe e escolha **Guardar o que mostra**. O Monica indica **A ligação foi alterada**. O endereço mantém-se e a Rachel vê a alteração da próxima vez que abrir uma página.
+Na ligação, escolha **Alterar**. Em **Alterar o que Para a Rachel, a festa de anos mostra**, ajuste as secções, o prazo ou a palavra-passe e escolha **Guardar o que mostra**. O Monica indica **A ligação foi alterada**. O endereço mantém-se e a Rachel vê a alteração da próxima vez que abrir uma página.
 
 Para retirar a palavra-passe, marque **Deixar de pedir palavra-passe**. Para manter a atual, deixe **Palavra-passe** vazio.
 

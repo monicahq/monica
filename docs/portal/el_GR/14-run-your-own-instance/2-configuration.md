@@ -4,7 +4,7 @@ title: Αναφορά ρυθμίσεων
 description: Βρείτε κάθε ρύθμιση που διαβάζει μια εγκατάσταση από το περιβάλλον της, με την προεπιλογή της, τι κάνει και αν ο χώρος διαχείρισης μπορεί να την αλλάξει.
 slug: anafora-rythmiseon
 section: trexte-ti-diki-sas-egkatastasi
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Αναφορά ρυθμίσεων
@@ -78,10 +78,12 @@ echo -n 'base64:'; openssl rand -base64 32
 | `APP_MAINTENANCE_DRIVER`, `APP_MAINTENANCE_STORE` | `file`, `database` | Πού κρατιέται η κατάσταση του `php artisan down`. | Όχι |
 | `MONICA_INSTANCE` | Ο κεντρικός υπολογιστής του `APP_URL` | Το όνομα που αναφέρει η εγκατάσταση στο `/api/status`. | Όχι |
 | `MONICA_VERSION` | Η έκδοση που έχει εγκατασταθεί | Η έκδοση που αναφέρει η εγκατάσταση στο `/api/status`. Μην το ορίσετε. | Όχι |
-| `MONICA_TERMS_URL` | `https://monicahq.com/terms` | Πού βρίσκονται οι όροι χρήσης της εγκατάστασής σας. | Όχι |
-| `MONICA_PRIVACY_URL` | `https://monicahq.com/privacy` | Πού βρίσκεται η πολιτική απορρήτου της εγκατάστασής σας. | Όχι |
+| `MONICA_COMMIT` | Το commit που έχει εγκατασταθεί | Το commit με το οποίο το `monica:setup` συγκρίνει για να αποφασίσει αν τα δεδομένα αναφοράς χρειάζονται ξανά φόρτωση. Μην το ορίσετε. | Όχι |
+| `MONICA_TERMS_URL` | `https://monicahq.com/en/terms` | Πού βρίσκονται οι όροι χρήσης της εγκατάστασής σας. | Όχι |
+| `MONICA_PRIVACY_URL` | `https://monicahq.com/en/privacy` | Πού βρίσκεται η πολιτική απορρήτου της εγκατάστασής σας. | Όχι |
 | `MONICA_MARKETING_URL` | `https://www.monicahq.com` | Ο δημόσιος ιστότοπος στον οποίο οδηγεί η κεφαλίδα αυτού του οδηγού. | Όχι |
 | `MONICA_SEARCH_ENGINE_INDEXING` | `true` | Αν οι μηχανές αναζήτησης μπορούν να καταχωρίζουν τις σελίδες που μπορεί να διαβάσει οποιοσδήποτε: αυτόν τον οδηγό, την τεκμηρίωση για προγραμματιστές και την αγορά. Κάθε άλλη σελίδα μένει εκτός, όποια τιμή κι αν έχει. | Όχι |
+| `MONICA_SHARE_LINK_VISIT_RETENTION_IN_DAYS` | Καμία | Πόσες ημέρες κρατιούνται οι επισκέψεις ενός συνδέσμου κοινοποίησης. Αν μείνει κενό, κρατιούνται όλες. | Όχι |
 | `MONICA_SUPPORT_ENABLED` | `false` | Αν οι χρήστες μπορούν να γράφουν στους διαχειριστές μέσα από το Monica. | Όχι |
 | `MONICA_CHANGELOG_ENABLED` | `false` | Αν η εγκατάσταση εμφανίζει το «Τι νέο υπάρχει», με τις ψήφους και τα σχόλιά του. | Ναι |
 
@@ -100,6 +102,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `MYSQL_ATTR_SSL_CA` | Καμία | Το αρχείο της αρχής πιστοποίησης, για σύνδεση με MySQL ή MariaDB μέσω TLS. |
 | `DB_SSLMODE` | `prefer` | Πώς χρησιμοποιεί η PostgreSQL το TLS. |
 | `DB_FOREIGN_KEYS` | `true` | Αν η SQLite επιβάλλει τα ξένα κλειδιά. Αφήστε το ενεργό. |
+| `MONICA_SMART_LIST_QUERY_TIMEOUT_IN_SECONDS` | `5` | Πόσο μπορεί να τρέχει το ερώτημα πίσω από μια έξυπνη λίστα σε MySQL, MariaDB ή PostgreSQL πριν εγκαταλειφθεί. Η SQLite δεν έχει τέτοιο όριο. |
 
 Καμία από αυτές δεν αλλάζει από τον χώρο διαχείρισης.
 
@@ -166,6 +169,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | `AWS_USE_PATH_STYLE_ENDPOINT` | `false` | Ορίστε το σε `true` για υπηρεσίες όπως το MinIO. | Όχι |
 | `AWS_URL` | Καμία | Η δημόσια διεύθυνση του κάδου, όταν διαφέρει από το endpoint. | Όχι |
 | `MONICA_MAX_FILE_SIZE_IN_KILOBYTES` | `10240` | Το μεγαλύτερο μεμονωμένο αρχείο που ανεβαίνει. Κρατήστε το κάτω από τα `upload_max_filesize` και `post_max_size` στις ρυθμίσεις της PHP. | Ναι |
+| `MONICA_PHOTO_MAX_SIDE_IN_PIXELS` | Καμία | Η μεγαλύτερη πλευρά, σε pixel, που μπορεί να κρατήσει μια φωτογραφία JPEG, PNG ή WebP που προστίθεται σε πεδίο εικόνας. Μια μεγαλύτερη μικραίνει και αποθηκεύεται ως WebP, χωρίς τα δεδομένα EXIF, και το πρωτότυπο δεν κρατιέται. Αν μείνει κενό, κάθε φωτογραφία κρατιέται όπως ανέβηκε. | Όχι |
 | `MONICA_ORPHANED_FILE_GRACE_PERIOD_IN_DAYS` | `30` | Πόσες ημέρες κρατιέται ένα αρχείο στο οποίο δεν δείχνει τίποτα πριν αφαιρεθεί. Κρατήστε το στις 30 ή περισσότερες, όσες ημέρες περιμένει στον κάδο ανακύκλωσης μια διαγραμμένη εγγραφή. | Ναι |
 
 ## Σύνδεση
@@ -173,6 +177,7 @@ echo -n 'base64:'; openssl rand -base64 32
 | Ρύθμιση | Προεπιλογή | Τι κάνει | Χώρος διαχείρισης |
 | --- | --- | --- | --- |
 | `MONICA_REGISTRATION_ENABLED` | `true` | Αν μπορεί κάποιος να δημιουργήσει λογαριασμό. Όσοι έχουν ήδη έναν δεν επηρεάζονται. | Ναι |
+| `MONICA_PREVIEW_LIST_ENABLED` | `false` | Αν ένας επισκέπτης μπορεί να αφήσει μια διεύθυνση email για να περιμένει έναν λογαριασμό όσο οι εγγραφές είναι κλειστές. Ένας διαχειριστής τον δέχεται από τη **Λίστα αναμονής** του χώρου διαχείρισης. | Ναι |
 | `MONICA_MAGIC_LINK_ENABLED` | `true` | Αν μπορεί κάποιος να συνδεθεί με έναν σύνδεσμο που του στέλνεται με email. | Ναι |
 | `MONICA_MAGIC_LINK_DURATION_MINUTES` | `5` | Πόσο λειτουργεί ένας σύνδεσμος σύνδεσης. | Ναι |
 | `MONICA_REMEMBER_DURATION_DAYS` | `400` | Πόσο μένει συνδεδεμένος όποιος επιλέγει «Να με θυμάσαι». | Ναι |
@@ -279,7 +284,7 @@ echo -n 'base64:'; openssl rand -base64 32
 
 Αυτές υπάρχουν για όσους εργάζονται στο ίδιο το Monica. Μην τις ορίσετε σε μια εγκατάσταση που χρησιμοποιούν άνθρωποι.
 
-`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_ALIGN`, `LOCALIZATION_FILTER_ENABLED`, `LOCALIZATION_INLINE`, `LANG_PUBLISHER_ALIGN`, `LANG_PUBLISHER_INLINE`, `VENDOR_PATH`, `TRANSLATION_GOOGLE_ENABLED`, `TRANSLATION_GOOGLE_PRIORITY`, `TRANSLATION_DEEPL_ENABLED`, `TRANSLATION_DEEPL_KEY`, `TRANSLATION_DEEPL_PRIORITY`, `TRANSLATION_YANDEX_ENABLED`, `TRANSLATION_YANDEX_KEY`, `TRANSLATION_YANDEX_FOLDER_ID`, `TRANSLATION_YANDEX_PRIORITY`.
+`APP_FAKER_LOCALE`, `MONICA_SCREENSHOT_LINK_ENABLED`, `MONICA_SCREENSHOT_LINK_LIFETIME_IN_MINUTES`, `DEBUGBAR_ENABLED`, `DEBUGBAR_EDITOR`, `DEBUGBAR_THEME`, `DEBUGBAR_LOCAL_SITES_PATH`, `DEBUGBAR_REMOTE_SITES_PATH`, `DB_TEST_DRIVER`, `DB_TEST_HOST`, `DB_TEST_PORT`, `DB_TEST_DATABASE`, `DB_TEST_USERNAME`, `DB_TEST_PASSWORD`, `LOCALIZATION_FILTER_ENABLED`, `VENDOR_PATH`.
 
 Το Laravel Telescope είναι ένα εργαλείο εντοπισμού σφαλμάτων, απενεργοποιημένο από προεπιλογή: `TELESCOPE_ENABLED`, `TELESCOPE_DOMAIN`, `TELESCOPE_PATH`, `TELESCOPE_DRIVER`, `TELESCOPE_QUEUE_CONNECTION`, `TELESCOPE_QUEUE`, `TELESCOPE_QUEUE_DELAY`, `TELESCOPE_RESPONSE_SIZE_LIMIT`, `TELESCOPE_BATCH_WATCHER`, `TELESCOPE_CACHE_WATCHER`, `TELESCOPE_CLIENT_REQUEST_WATCHER`, `TELESCOPE_COMMAND_WATCHER`, `TELESCOPE_DUMP_WATCHER`, `TELESCOPE_DUMP_WATCHER_ALWAYS`, `TELESCOPE_EVENT_WATCHER`, `TELESCOPE_EXCEPTION_WATCHER`, `TELESCOPE_GATE_WATCHER`, `TELESCOPE_JOB_WATCHER`, `TELESCOPE_LOG_WATCHER`, `TELESCOPE_MAIL_WATCHER`, `TELESCOPE_MODEL_WATCHER`, `TELESCOPE_NOTIFICATION_WATCHER`, `TELESCOPE_QUERY_WATCHER`, `TELESCOPE_REDIS_WATCHER`, `TELESCOPE_REQUEST_WATCHER`, `TELESCOPE_SCHEDULE_WATCHER`, `TELESCOPE_VIEW_WATCHER`.
 
@@ -295,8 +300,10 @@ echo -n 'base64:'; openssl rand -base64 32
 - **Άλλες ουρές.** `BEANSTALKD_QUEUE_HOST`, `BEANSTALKD_QUEUE`, `BEANSTALKD_QUEUE_RETRY_AFTER`, `SQS_PREFIX`, `SQS_QUEUE`, `SQS_SUFFIX`.
 - **SQL Server**, που το Monica δεν υποστηρίζει. `DB_ENCRYPT`, `DB_TRUST_SERVER_CERTIFICATE`.
 - **Cloudflare.** `LARAVEL_CLOUDFLARE_REPLACE_IP`.
+- **Octane**, για την εικόνα `main-octane-frankenphp`. `OCTANE_SERVER`, `OCTANE_HTTPS`, `OCTANE_STATE_FILE`, `OCTANE_ROADRUNNER_COMMAND`, `OCTANE_ROADRUNNER_HTTP_MIDDLEWARE`.
+- **Εφαρμογές MCP.** `OPENAI_APPS_CHALLENGE_TOKEN`, το διακριτικό που δίνει η OpenAI για να επαληθευτεί το domain του διακομιστή MCP. Αφήστε το κενό αν δεν δημοσιεύετε εφαρμογή.
 - **Αρχεία καταγραφής.** `LOG_DEPRECATIONS_CHANNEL`, `LOG_DEPRECATIONS_TRACE`, `LOG_STDERR_FORMATTER`, `LOG_SYSLOG_FACILITY`, `LOG_SLACK_WEBHOOK_URL`, `LOG_SLACK_USERNAME`, `LOG_SLACK_EMOJI`, `LOG_PAPERTRAIL_HANDLER`, `PAPERTRAIL_URL`, `PAPERTRAIL_PORT`, `SLACK_BOT_USER_OAUTH_TOKEN`, `SLACK_BOT_USER_DEFAULT_CHANNEL`.
 - **Αναζήτηση.** `SCOUT_IDENTIFY`, `TYPESENSE_PATH`, `TYPESENSE_CONNECTION_TIMEOUT_SECONDS`, `TYPESENSE_HEALTHCHECK_INTERVAL_SECONDS`, `TYPESENSE_NUM_RETRIES`, `TYPESENSE_RETRY_INTERVAL_SECONDS`, `TYPESENSE_IMPORT_ACTION`, `TYPESENSE_MAX_TOTAL_RESULTS`, `TURBOPUFFER_API_KEY`, `TURBOPUFFER_BASE_URL`, `TURBOPUFFER_REGION`, `TURBOPUFFER_TIMEOUT`, `TURBOPUFFER_CONNECT_TIMEOUT`, `TURBOPUFFER_RETRIES`.
 - **Μηνύματα κειμένου.** `VONAGE_APPLICATION_ID`, `VONAGE_PRIVATE_KEY`, `VONAGE_SIGNATURE_SECRET`, `VONAGE_APP_NAME`, `VONAGE_APP_VERSION`.
-- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
+- **Sentry.** `SENTRY_ORG_ID`, `SENTRY_SEND_DEFAULT_PII`, `SENTRY_SPOTLIGHT`, `SENTRY_ENABLE_LOGS`, `SENTRY_ENABLE_METRICS`, `SENTRY_LOG_LEVEL`, `SENTRY_LOGS_LEVEL`, `SENTRY_LOG_FLUSH_THRESHOLD`, `SENTRY_STRICT_TRACE_CONTINUATION`, `SENTRY_BREADCRUMBS_CACHE_ENABLED`, `SENTRY_BREADCRUMBS_COMMAND_JOBS_ENABLED`, `SENTRY_BREADCRUMBS_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_BREADCRUMBS_LIVEWIRE_ENABLED`, `SENTRY_BREADCRUMBS_LOGS_ENABLED`, `SENTRY_BREADCRUMBS_NOTIFICATIONS_ENABLED`, `SENTRY_BREADCRUMBS_QUEUE_INFO_ENABLED`, `SENTRY_BREADCRUMBS_SQL_BINDINGS_ENABLED`, `SENTRY_BREADCRUMBS_SQL_QUERIES_ENABLED`, `SENTRY_CRONS_MONITOR_SCHEDULED_TASKS`, `SENTRY_TRACE_CACHE_ENABLED`, `SENTRY_TRACE_CONTINUE_AFTER_RESPONSE`, `SENTRY_TRACE_DEFAULT_INTEGRATIONS_ENABLED`, `SENTRY_TRACE_GEN_AI_ENABLED`, `SENTRY_TRACE_GEN_AI_CHAT_ENABLED`, `SENTRY_TRACE_GEN_AI_EMBEDDINGS_ENABLED`, `SENTRY_TRACE_GEN_AI_EVALUATE_ENABLED`, `SENTRY_TRACE_GEN_AI_EXECUTE_TOOL_ENABLED`, `SENTRY_TRACE_GEN_AI_INVOKE_AGENT_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_ENABLED`, `SENTRY_TRACE_HTTP_CLIENT_REQUESTS_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_LIVEWIRE_ENABLED`, `SENTRY_TRACE_MISSING_ROUTES_ENABLED`, `SENTRY_TRACE_NOTIFICATIONS_ENABLED`, `SENTRY_TRACE_QUEUE_ENABLED`, `SENTRY_TRACE_QUEUE_JOBS_ENABLED`, `SENTRY_TRACE_REDIS_COMMANDS`, `SENTRY_TRACE_REDIS_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_BINDINGS_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_ENABLED`, `SENTRY_TRACE_SQL_ORIGIN_THRESHOLD_MS`, `SENTRY_TRACE_SQL_QUERIES_ENABLED`, `SENTRY_TRACE_VIEWS_ENABLED`.
 - **Nightwatch.** `NIGHTWATCH_SERVER`, `NIGHTWATCH_DEPLOY`, `LARAVEL_CLOUD_DEPLOY_UUID`, `FORGE_DEPLOY_COMMIT`, `VAPOR_COMMIT_HASH`, `NIGHTWATCH_LOG_LEVEL`, `NIGHTWATCH_INGEST_URI`, `NIGHTWATCH_INGEST_TIMEOUT`, `NIGHTWATCH_INGEST_CONNECTION_TIMEOUT`, `NIGHTWATCH_INGEST_EVENT_BUFFER`, `NIGHTWATCH_COMMAND_SAMPLE_RATE`, `NIGHTWATCH_EXCEPTION_SAMPLE_RATE`, `NIGHTWATCH_FEATURE_SAMPLE_RATE`, `NIGHTWATCH_SCHEDULED_TASK_SAMPLE_RATE`, `NIGHTWATCH_CAPTURE_EXCEPTION_SOURCE_CODE`, `NIGHTWATCH_IGNORE_CACHE_EVENTS`, `NIGHTWATCH_IGNORE_MAIL`, `NIGHTWATCH_IGNORE_NOTIFICATIONS`, `NIGHTWATCH_IGNORE_OUTGOING_REQUESTS`, `NIGHTWATCH_IGNORE_QUERIES`, `NIGHTWATCH_REDACT_HEADERS`, `NIGHTWATCH_REDACT_PAYLOAD_FIELDS`.

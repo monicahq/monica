@@ -27,7 +27,7 @@ return [
                 'A value of a field marked sensitive is searched only with a key holding the sensitive-fields scope. Any other key never finds a record through such a value.',
                 'Search needs the search engine of the instance. While it cannot be reached, the endpoint answers 503 and nothing else is affected.',
             ],
-            'rateLimit' => 'Sixty requests per minute, per token.',
+            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => [
                 ['name' => 'vault', 'type' => 'string', 'required' => true, 'description' => 'The vault to search, named either by the readable name it reports as slug or by its id. Both answer.'],
             ],

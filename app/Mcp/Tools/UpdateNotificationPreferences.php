@@ -23,7 +23,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Description('Change how the account is notified. The weekly Keep in touch email goes on Mondays at the summary hour, only when somebody needs attention.')]
 #[IsReadOnly(false)]
-#[IsDestructive(false)]
+#[IsDestructive]
 #[IsOpenWorld(false)]
 class UpdateNotificationPreferences extends Tool
 {
@@ -45,7 +45,7 @@ class UpdateNotificationPreferences extends Tool
             'quiet_hours_end' => $schema->string()->description('HH:MM.'),
             'delivery_mode' => $schema->string()->enum(NotificationDeliveryModeEnum::values())->description('One at a time or a daily summary.'),
             'digest_time' => $schema->string()->description('Summary hour, HH:MM.'),
-            'digest_weekdays' => $schema->array()->items($schema->integer())->description('Summary days, 0 Sunday to 6 Saturday. Empty or null: every day.'),
+            'digest_weekdays' => $schema->array()->nullable()->items($schema->integer())->description('Summary days, 0 Sunday to 6 Saturday. Empty or null: every day.'),
             'timezone' => $schema->string()->description('Time zone of these hours.'),
             'keep_in_touch_digest' => $schema->string()->enum(KeepInTouchDigestEnum::values())->description('Keep in touch email frequency.'),
         ];

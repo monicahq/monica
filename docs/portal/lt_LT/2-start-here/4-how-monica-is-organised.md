@@ -4,7 +4,7 @@ title: Kaip sutvarkyta Monica
 description: Supraskite, kaip Monica susijusios paskyros, seifai, kontaktai, profiliai ir šablonai bei kas kam priklauso.
 slug: kaip-sutvarkyta-monica
 section: pradekite-cia
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Kaip sutvarkyta Monica
@@ -51,7 +51,7 @@ Kiekvienas kontaktas yra lygiai viename seife. Monica dar negali perkelti kontak
 
 ## Šablonai formuoja kiekvieną puslapį
 
-Šablonas nusprendžia, ką puslapis turi: kokius skirtukus, kokius skyrius rodo kiekvienas skirtukas ir kokius laukus siūlo kiekvienas skyrius. Monica pradžiai duoda du: **Paprastas kontaktas** žmonėms ir **Paprastas gyvūnas** augintiniams.
+Šablonas nusprendžia, ką puslapis turi: kokius skirtukus, kokius skyrius rodo kiekvienas skirtukas ir kokius laukus siūlo kiekvienas skyrius. Kiekvienas naujas seifas naudoja **Paprastas kontaktas** žmonėms ir **Paprastas gyvūnas** augintiniams. Monica taip pat duoda jums **Svarbiausia**, **Draugai ir šeima**, **Profesinis tinklas** ir **Pilnas portretas** žmonėms bei **Gyvūnas** augintiniams, kad galėtumėte rinktis juos vietoj pirmųjų.
 
 Kai @doc(start.first-contact) atidarėte Rachel puslapį, jo skirtukai **Bendra** ir **Susisiekimo būdai** buvo paimti iš šablono **Paprastas kontaktas**. Skirtukai **Apžvalga** ir **Ryšiai** yra visada, kad ir koks būtų šablonas.
 
@@ -65,7 +65,7 @@ Viską kita formuojate patys per šablonus. Gimimo diena ar lytis nėra įtaisyt
 
 ## Kontaktas, žymintis jus
 
-Monica turi kontakto, atstovaujančio jums, sąvoką, vadinamą kontaktu Aš. Kol kas jo nekuria joks ekranas, todėl šiandien jo savo seife nematysite.
+Kiekviename seife yra kontaktas, atstovaujantis jums, vadinamas kontaktu Aš. Monica sukuria jį kartu su seifu, jūsų vardu, o jo puslapis pažymėtas **Jūs**. Jis neįskaičiuojamas į nemokamą planą monicahq.com.
 
 ## Kiti žingsniai
 

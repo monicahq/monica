@@ -4,7 +4,7 @@ title: Skift skabelon for en kontakt
 description: Flyt nogen til en anden skabelon, se på forhånd, hvad der sker med alt, du skrev om vedkommende, og gå tilbage, hvis du ombestemmer dig.
 slug: skift-skabelon
 section: mennesker
-last_updated: 2026-11-25
+last_updated: 2026-12-20
 ---
 
 # Skift skabelon for en kontakt
@@ -122,8 +122,7 @@ Scripts og AI-assistenter kan gøre det samme med de samme regler og de samme af
 
 ## Hvad du endnu ikke kan
 
-- **Skifte skabelon for noget, der ikke er et menneske**, som et dyr. Indtil videre kan kun kontakter skifte skabelon.
-- **Ændre mange personer på én gang.** På skærmen ændrer du én person ad gangen.
+- **Skifte skabelon for en enkelt profil**, som ét dyr. Profiler skifter skabelon alle sammen, fra siden **Statistik** i deres liste, som @doc(templates.change-many) forklarer.
 - **Vælge en skabelon, der er slået fra.** En skabelon, der er slået fra, tilbydes ikke. En person, der allerede bruger den, beholder den, indtil du flytter vedkommende.
 
 ## Næste skridt

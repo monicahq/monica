@@ -118,7 +118,7 @@ $vaultParam = ['name' => 'vault', 'type' => 'string', 'required' => true, 'descr
 $possessionParam = ['name' => 'possession', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the possession. A possession of another vault or of another account answers 404.'];
 $transactionParam = ['name' => 'transaction', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the transaction. A transaction of another possession answers 404.'];
 
-$figure = 'Zero or more, up to 9999999999.99. A figure below zero is refused with “Write an amount of zero or more.”';
+$figure = 'Zero or more, up to 9999999999.99. A figure below zero answers 422 on that figure, and one above 9999999999.99 is refused with “Write an amount of zero or more.”';
 
 return [
     'name' => 'Possession transactions',
@@ -196,7 +196,7 @@ return [
             'examplePath' => "/vaults/{$vaultSlug}/possessions/{$dundieId}/transactions/{$purchaseId}",
             'description' => 'Change what a transaction says, under the rules that recorded it.',
             'body' => [
-                'A field left out of the request keeps its value, and a field sent as null is cleared. The acquisition date and price of the possession follow, since they are read from its transactions.',
+                'A field left out of the request keeps its value, and a field sent as null is cleared, except the type, which cannot be null. The acquisition date and price of the possession follow, since they are read from its transactions.',
                 'The change is written to the account log.',
             ],
             'rateLimit' => $rateLimit,

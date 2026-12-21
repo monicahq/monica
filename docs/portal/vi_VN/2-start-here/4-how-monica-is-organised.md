@@ -4,7 +4,7 @@ title: Monica được tổ chức như thế nào
 description: Hiểu tài khoản, kho, liên hệ, hồ sơ và mẫu khớp với nhau ra sao, và cái gì thuộc về cái gì trong Monica.
 slug: monica-duoc-to-chuc-nhu-the-nao
 section: bat-dau-tai-day
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Monica được tổ chức như thế nào
@@ -51,7 +51,7 @@ Sự khác biệt này quan trọng với các quan hệ. Ross có thể là **b
 
 ## Mẫu định hình mọi trang
 
-Một mẫu quyết định một trang chứa gì: nó có những thẻ nào, mỗi thẻ hiện những mục nào, và mỗi mục đưa ra những trường nào. Monica khởi đầu cho bạn với hai mẫu, **Liên hệ cơ bản** cho người và **Động vật cơ bản** cho thú cưng.
+Một mẫu quyết định một trang chứa gì: nó có những thẻ nào, mỗi thẻ hiện những mục nào, và mỗi mục đưa ra những trường nào. Mỗi kho mới dùng **Liên hệ cơ bản** cho người và **Động vật cơ bản** cho thú cưng. Monica cũng có sẵn **Thông tin cốt lõi**, **Bạn bè và gia đình**, **Mạng lưới chuyên môn** và **Chân dung đầy đủ** cho người, và **Động vật** cho thú cưng, để bạn chọn thay.
 
 Khi bạn mở trang của Rachel trong @doc(start.first-contact), các thẻ **Chung** và **Cách liên lạc** của nó đến từ **Liên hệ cơ bản**. Các thẻ **Tổng quan** và **Quan hệ** luôn có, dù mẫu là gì.
 
@@ -65,7 +65,7 @@ Mọi thứ còn lại do bạn định hình qua các mẫu. Ngày sinh hay gi�
 
 ## Liên hệ đại diện cho bạn
 
-Monica có khái niệm một liên hệ đại diện cho bạn, gọi là liên hệ Tôi. Hiện chưa có màn hình nào tạo ra nó, nên bạn chưa thấy nó trong kho của mình.
+Mỗi kho có một liên hệ đại diện cho bạn, gọi là liên hệ Tôi. Monica tạo nó cùng với kho, dưới tên bạn, và trang của nó được đánh dấu **Bạn**. Nó không được tính vào gói miễn phí trên monicahq.com.
 
 ## Các bước tiếp theo
 

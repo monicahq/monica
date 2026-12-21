@@ -4,7 +4,7 @@ title: Crea una cassaforte
 description: Inizia una nuova cassaforte per un’altra parte della tua vita, come il lavoro, e vedi cosa consente il piano gratuito.
 slug: crea-una-cassaforte
 section: casseforti
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Crea una cassaforte
@@ -47,7 +47,7 @@ Monica dice **La cassaforte è creata.** e la mostra in **Le tue casseforti**. A
 
 ## Da cosa parte la nuova cassaforte
 
-Una nuova cassaforte parte vuota. Per i nuovi contatti usa **Contatto essenziale**, il modello che Monica ha preparato per te, e per gli animali **Animale essenziale**. Quando il tuo account ha più di un modello di contatto, il modulo mostra anche **Da cosa parte un nuovo contatto**, con un elenco **Modello predefinito**, così puoi scegliere fin da subito un altro modello. Puoi cambiarlo più tardi nelle impostazioni della cassaforte.
+Una nuova cassaforte parte con un contatto: quello che rappresenta te, così puoi collegare a te stesso le persone che aggiungi. Per i nuovi contatti usa **Contatto essenziale**, il modello che Monica ha preparato per te, e per gli animali **Animale essenziale**. Quando il tuo account ha più di un modello di contatto, il modulo mostra anche **Da cosa parte un nuovo contatto**, con un elenco **Modello predefinito**, così puoi scegliere fin da subito un altro modello. Puoi cambiarlo più tardi nelle impostazioni della cassaforte.
 
 ## La cassaforte predefinita
 

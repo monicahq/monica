@@ -4,7 +4,7 @@ title: Susikurkite paskyrą
 description: Užsiregistruokite su prieigos raktu arba slaptažodžiu, patvirtinkite el. pašto adresą ir atidarykite pirmąjį seifą, kurį Monica paruošia jums.
 slug: susikurkite-paskyra
 section: pradekite-cia
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Susikurkite paskyrą
@@ -21,10 +21,10 @@ Eikite į monicahq.com arba į jūsų naudojamo egzemplioriaus adresą, jei Moni
 
 ## Pasirinkite, kaip prisijungsite
 
-Monica siūlo du prisijungimo būdus, o forma prasideda nuo pirmojo.
+Monica siūlo du prisijungimo būdus, o forma prasideda nuo slaptažodžio.
 
-- **Prieigos raktas.** Įrenginys jį atrakina piršto atspaudu, veidu arba įrenginio PIN kodu. Nieko nereikia prisiminti ir nieko nereikia rašyti. Prieigos raktui reikia saugaus ryšio: jei forma rodo **Prieigos raktams reikia saugaus ryšio**, adresas nepradedamas `https`, todėl paskyra sukuriama su slaptažodžiu.
-- **Slaptažodis.** Bent 8 simboliai.
+- **Prieigos raktas.** Įrenginys jį atrakina piršto atspaudu, veidu arba įrenginio PIN kodu. Nieko nereikia prisiminti ir nieko nereikia rašyti. Prieigos raktui reikia saugaus ryšio: jei adresas nepradedamas `https`, forma siūlo tik slaptažodį.
+- **Slaptažodis.** Forma po slaptažodžio laukais nurodo, ko reikia. monicahq.com tai bent 12 simbolių su didžiosiomis ir mažosiomis raidėmis, skaitmeniu ir simboliu, o Monica atmeta slaptažodį, žinomą iš duomenų nutekėjimo.
 
 Kitą būdą galite pridėti vėliau, skiltyje **Nustatymai**, dalyje **Saugumas ir prieiga**.
 
@@ -41,8 +41,8 @@ Užpildykite **Vardas**, **Pavardė** ir **El. pašto adresas**. Monica atmeta v
 ::screenshot{label="Formos „Susikurkite paskyrą“ vaizdas, paruoštas prieigos raktui" src="1-auth.register.new.webp"}
 :::
 
-:::step title="Pasirinkite slaptažodį, jei norite"
-Jei vietoj prieigos rakto norite slaptažodžio, pasirinkite **Kiti būdai**, tada užpildykite **Slaptažodis** ir **Patvirtinkite slaptažodį**. Kad grįžtumėte prie prieigos rakto, pasirinkite **Verčiau naudokite prieigos raktą**.
+:::step title="Pasirinkite slaptažodį arba prieigos raktą"
+Užpildykite **Slaptažodis** ir **Patvirtinkite slaptažodį**. Kad vietoj slaptažodžio naudotumėte prieigos raktą, pasirinkite **Verčiau naudokite prieigos raktą**. Kad grįžtumėte prie slaptažodžio, pasirinkite **Verčiau nustatykite slaptažodį**.
 :::
 
 :::step title="Sutikite su sąlygomis"
@@ -50,7 +50,7 @@ Pažymėkite langelį, kuriuo patvirtinate sutikimą su naudojimo sąlygomis ir 
 :::
 
 :::step title="Sukurkite paskyrą"
-Pasirinkite **Sukurti prieigos raktą** arba, jei rinkotės slaptažodį, **Kitas žingsnis: patvirtinkite savo el. pašto adresą**.
+Pasirinkite **Kitas žingsnis: patvirtinkite savo el. pašto adresą** arba, jei rinkotės prieigos raktą, **Sukurti prieigos raktą**.
 :::
 ::::
 
@@ -95,7 +95,7 @@ Patenkate į **Jūsų seifai**. Monica jau sukūrė jums vieną seifą, pavadint
 Atidarykite **Asmeninis**. Jo skydelis kol kas tuščias, ir taip turi būti: dar nieko jame nėra.
 
 :::note
-Iškart po registracijos Monica fone paruošia jūsų šablonus ir sąrašus. Jei per pirmą minutę naujo žmogaus forma praneša, kad seifas neturi šablono, nuo kurio pradedami nauji kontaktai, šiek tiek palaukite ir atidarykite ją iš naujo.
+Iškart po registracijos Monica fone paruošia jūsų kitus šablonus, ryšių tipus ir veiklos tipus. Jei per pirmą minutę forma praneša, kad dar nėra iš ko rinktis, šiek tiek palaukite ir atidarykite ją iš naujo.
 :::
 
 ## Registracija per kitą paslaugą

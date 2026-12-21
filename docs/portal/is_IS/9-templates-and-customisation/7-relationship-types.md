@@ -4,7 +4,7 @@ title: Bættu við þínum eigin tengslategundum
 description: Bættu við tengslategundum, svo sem Guðforeldri, og settu þær í flokk.
 slug: baettu-vid-thinum-eigin-tengslategundum
 section: snidmat-og-sersnid
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Bættu við þínum eigin tengslategundum
@@ -52,7 +52,7 @@ Stefna tegundar helst föst þegar tengsl nota hana, og alltaf fyrir meðfylgjan
 ## Hættu að bjóða tegund, eða eyddu henni
 
 - **Hættu að bjóða hana.** Slökktu á **Bjóða þessa tegund fyrir ný tengsl** við tegundina. Hún fer úr tengslaeyðublaðinu og allt sem þegar er skrifað með henni lesist áfram eins og það gerir.
-- **Eyða því.** Veldu **Eyða** og síðan **Eyða tegundinni**. Þetta virkar aðeins fyrir tegund sem þú bættir við og engin tengsl nota. Monica neitar hinum: **Tegundin fylgdi aðgangnum þínum og verður áfram.** eða **Tengsl eru skráð með þessari tegund, svo hún verður áfram.**
+- **Eyða því.** Veldu **Eyða þessari tegund** og síðan **Eyða tegundinni**. Þetta virkar aðeins fyrir tegund sem þú bættir við og engin tengsl nota. Monica neitar hinum: **Tegundin fylgdi aðgangnum þínum og verður áfram.** eða **Tengsl eru skráð með þessari tegund, svo hún verður áfram.**
 
 ## Flokkar
 

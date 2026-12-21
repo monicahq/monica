@@ -4,7 +4,7 @@ title: Settu áminningu
 description: Biddu Monica að láta þig vita um manneskju á degi og tíma sem þú velur, einu sinni eða eftir endurteknri áætlun.
 slug: settu-aminningu
 section: aminningar-og-tilkynningar
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Settu áminningu
@@ -31,7 +31,7 @@ Fyrir fulla eyðublaðið velurðu **Allar áminningar um Joey** neðst í spjal
 :::
 
 :::step title="Segðu um hvað hún er"
-Í **Hvað þar ætti að standa** skrifarðu `Spyrja Joey hvernig prufan gekk`. Þetta er texti tilkynningarinnar sem þú færð.
+Í **Hvað þar ætti að standa** (**Á hvað eigum við að minna þig?** í stutta eyðublaðinu) skrifarðu `Spyrja Joey hvernig prufan gekk`. Þetta er texti tilkynningarinnar sem þú færð.
 
 ::screenshot{label="Eyðublaðið Bæta við áminningu, með Hvað þar ætti að standa, Dagsetning, Staðartími, Hversu oft og Tímabelti" src="1-contacts.reminders.new.webp"}
 :::
@@ -41,11 +41,11 @@ Fyrir fulla eyðublaðið velurðu **Allar áminningar um Joey** neðst í spjal
 :::
 
 :::step title="Veldu hversu oft"
-Í **Hversu oft** velurðu **Einu sinni og ekki oftar**, **Í hverri viku**, **Í hverjum mánuði** eða **Á hverju ári**. Fyrir endurtekna áminningu setur **Með jöfnu millibili** bilið: **Í hverjum mánuði** með `3` lætur þig vita á þriggja mánaða fresti.
+Í **Hversu oft** (**Endurtaka** í stutta eyðublaðinu) velurðu **Einu sinni og ekki oftar**, **Í hverri viku**, **Í hverjum mánuði** eða **Á hverju ári**. Fyrir endurtekna áminningu setur **Með jöfnu millibili** bilið: **Í hverjum mánuði** með `3` lætur þig vita á þriggja mánaða fresti.
 :::
 
 :::step title="Veldu tímann"
-Í **Staðartími** velurðu klukkustundina sem þú vilt heyra af því. Sjálfgefið er 9:00. Í stutta eyðublaðinu velurðu **Breyta** við hliðina á **Tími tilkynningar** til að sjá tímann og tímabeltið.
+Í **Staðartími** velurðu klukkustundina sem þú vilt heyra af því. Sjálfgefið er 9:00. Í stutta eyðublaðinu velurðu **Breyta** við hliðina á **Tími tilkynningar** til að sjá **Tími** og tímabeltið.
 :::
 
 :::step title="Bættu henni við"
@@ -68,7 +68,7 @@ Veldu annað belti í **Tímabelti** þegar dagurinn á heima annars staðar, ti
 Áminning sem er búin til úr dagsetningarreit hefur enga eigin dagsetningu til að breyta. Breyttu frekar dagsetningunni í hluta tengiliðarins, eða taktu hakið af **Minntu mig á þessa dagsetningu** til að stöðva hana.
 
 :::warning
-Ekki er hægt að afturkalla að eyða áminningu. Ekkert meira er sent og dagsetningar sem bíða enn eftir svari eru felldar niður. Svörin sem þú hefur þegar gefið haldast.
+Að eyða áminningu stöðvar hana. Ekkert meira er sent og dagsetningar sem bíða enn eftir svari eru felldar niður. Svörin sem þú hefur þegar gefið haldast. Áminningin bíður í 30 daga í ruslafötu hvelfingarinnar, þar sem hægt er að endurheimta hana.
 :::
 
 Til að eyða henni opnarðu valmynd áminningarinnar og velur **Eyða** og síðan **Eyða áminningunni**.

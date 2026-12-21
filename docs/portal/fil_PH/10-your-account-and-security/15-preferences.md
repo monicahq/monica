@@ -4,7 +4,7 @@ title: Piliin ang wika, format at time zone mo
 description: Itakda ang wika, mga format ng oras at petsa, mga separator ng numero, time zone at listahan ng mga kaban na ginagamit ng Monica para sa iyo sa bawat device.
 slug: piliin-ang-wika-format-at-time-zone-mo
 section: ang-iyong-account-at-seguridad
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Piliin ang wika, format at time zone mo
@@ -15,7 +15,7 @@ Buksan ang mga setting mo at piliin ang **Mga kagustuhan**. Nase-save ang bawat 
 
 ## Wika at mga format
 
-- Ang **Wika** ay ang wikang ginagamit sa pagpapakita ng Monica. Nagsasalita ang Monica ng 31 wika. Ang mga pangalan ng mga contact mo ay inaayos din ayon sa pag-aayos ng wikang iyon.
+- Ang **Wika** ay ang wikang ginagamit sa pagpapakita ng Monica. Nagsasalita ang Monica ng 33 wika. Ang mga pangalan ng mga contact mo ay inaayos din ayon sa pag-aayos ng wikang iyon.
 - Ang **Format ng oras** ay **24 oras**, gaya ng 14:00, o **12 oras**, gaya ng 2:00 PM.
 - Pinagpapasyahan ng **Format ng petsa** ang pagkakasunod-sunod ng araw, buwan at taon. Ipinapakita ng listahan ang bawat pagpipilian bilang halimbawang petsa, gaya ng 21/09/2026. Ang una ay sumusunod sa karaniwang pagkakasunod-sunod ng wika mo.
 - Pinagpapasyahan ng **Format ng numero** ang mga separator sa isang numero. Ipinapakita ng listahan ang bawat pagpipilian bilang halimbawa, gaya ng 1,234.56. Ang una ay sumusunod sa wika mo.

@@ -4,7 +4,7 @@ title: Link two people
 description: Record how two people are connected so each page shows the other, even when you do not know the other person’s name yet.
 slug: link-two-people
 section: relationships-and-life-events
-last_updated: 2026-11-26
+last_updated: 2026-12-20
 ---
 
 # Link two people
@@ -58,7 +58,7 @@ With the last two options, the form also offers **Create a contact record for th
 
 ## Family relationships and the family tree
 
-Parents, children and partners also appear outside the **Relationships** tab. The **Overview** tab shows **Immediate family**, with children and the current partner, and the **Relationships** tab draws a **Family tree** of parents, partners and children. Friends, colleagues and other relationships appear in the list only.
+Parents, children and partners also appear outside the **Relationships** tab. The **Overview** tab shows **Immediate family**, with parents, children and the current partner, and the **Relationships** tab draws a **Family tree** of parents, partners and children. Friends, colleagues and other relationships appear in the list only.
 
 ## If the form refuses
 

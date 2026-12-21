@@ -4,7 +4,7 @@ title: 使用密码登录
 description: 用邮箱地址和密码登录，选择是否保持登录，并了解 Monica 拒绝登录时说了什么。
 slug: shiyong-mima-denglu
 section: ni-de-zhanghu-yu-anquan
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # 使用密码登录
@@ -23,7 +23,7 @@ last_updated: 2026-09-29
 :::
 
 :::step title="选择是否保持登录"
-在只有你自己使用的电脑上，勾选 **保持登录 30 天**。页面会显示你的 Monica 会让你保持登录的天数。在共用或公共电脑上，请不要勾选。
+**保持登录 … 天** 默认是勾选的。它显示你的 Monica 会让你保持登录的天数，除非运行它的人另选了数字，否则是 400 天。在只有你自己使用的电脑上请保持勾选，在共用或公共电脑上请取消勾选。
 :::
 
 :::step title="继续"

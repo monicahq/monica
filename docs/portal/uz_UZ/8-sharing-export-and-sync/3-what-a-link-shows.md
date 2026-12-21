@@ -4,7 +4,7 @@ title: Ulashish havolasi nimani koʻrsatadi
 description: Ulashish havolasiga ega odam kontakt haqida aynan nimani oʻqiy olishini va nimani hech qachon koʻrmasligini bilib oling.
 slug: ulashish-havolasi-nimani-korsatadi
 section: ulashish-eksport-va-sinxronlash
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Ulashish havolasi nimani koʻrsatadi
@@ -20,6 +20,7 @@ Ulashish havolasiga ega odam koʻra oladigan hamma narsa va hech qachon koʻrmay
 | Kontakt sahifasining boʻlimi | Belgisini olib tashlamasangiz. Har bir boʻlim belgilangan holda boshlanadi |
 | Hamma boʻlimlari yashirilgan yorliq | Hech qachon. U boʻsh yorliq sifatida koʻrinmaydi |
 | Maxfiy deb belgilangan maydonlar | Faqat **Siz maxfiy deb belgilagan maydonlar** ni yoqqanda. Odatda oʻchiq, ulashilgan boʻlim ichida ham |
+| Hozir ular aʼzo boʻlgan guruhlarning nomlari | Faqat formada shunday imkon boʻlsa va siz **Ularning guruhlari** ni yoqqanda. Odatda oʻchiq. Bu guruhlardagi boshqa odamlar hech qachon koʻrsatilmaydi |
 | Sizning ismingiz, ulashgan odam sifatida | Har doim, ismdan keyin **siz bilan ulashgan** soʻzlari bilan |
 | Havolaning tugash sanasi | Havolada boʻlsa, har doim |
 

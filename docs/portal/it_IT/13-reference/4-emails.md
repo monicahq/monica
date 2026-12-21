@@ -4,7 +4,7 @@ title: Le email che invia Monica
 description: Trova ogni email che Monica può inviarti dal suo oggetto, quando viene inviata, e quale pagina spiega cosa fare.
 slug: email
 section: riferimento
-last_updated: 2026-12-07
+last_updated: 2026-12-20
 ---
 
 # Le email che invia Monica
@@ -18,6 +18,7 @@ Ognuna compare in **Email inviate** una volta inviata, nelle tue impostazioni so
 | Oggetto | Inviata quando | Da leggere dopo |
 | --- | --- | --- |
 | Conferma il tuo indirizzo email | Ti registri, o cambi il tuo indirizzo email | @doc(start.create-account) |
+| Ti diamo il benvenuto su Monica! | Passano pochi minuti da quando crei il tuo account | @doc(start.create-account) |
 | Il tuo collegamento di accesso per Monica | Chiedi un link di accesso | @doc(signin.magic-link) |
 | Scegli una nuova password per Monica | Chiedi un link per scegliere una nuova password | @doc(signin.forgot-password) |
 | Conferma che sei tu su Monica | Chiedi un link per confermare una modifica alle tue impostazioni di sicurezza | @doc(security.password) |
@@ -28,6 +29,8 @@ Ognuna compare in **Email inviate** una volta inviata, nelle tue impostazioni so
 | Un accesso da un posto nuovo sul tuo account Monica | Qualcuno accede da un indirizzo internet diverso dall’ultimo | @doc(security.suspicious-activity) |
 | È stata aggiunta una passkey al tuo account Monica | Viene aggiunta una passkey | @doc(security.passkeys) |
 | È stata rimossa una passkey dal tuo account Monica | Viene rimossa una passkey | @doc(security.passkeys) |
+| È stata aggiunta una chiave di sicurezza al tuo account Monica | Viene aggiunta una chiave di sicurezza per l’autenticazione a due fattori | @doc(security.two-factor) |
+| È stata rimossa una chiave di sicurezza dal tuo account Monica | Viene rimossa una chiave di sicurezza | @doc(security.two-factor) |
 | È stata impostata una password sul tuo account Monica | Viene impostata una password su un account che non ne aveva | @doc(security.password) |
 | La tua password Monica è stata cambiata | La password viene cambiata, o reimpostata da un link | @doc(security.password) |
 | La tua password Monica è stata rimossa | La password viene rimossa | @doc(security.password) |
@@ -49,8 +52,31 @@ La prova di un altro canale, e il codice che dimostra un numero di telefono, arr
 
 | Oggetto | Inviata quando |
 | --- | --- |
-| Il tuo account Monica ha ora l’accesso completo | Parte un abbonamento, va a buon fine un acquisto, o ti viene concesso l’accesso completo |
+| Grazie per sostenere Monica! | Parte un abbonamento, o va a buon fine un acquisto |
+| Il tuo account Monica ha ora l’accesso completo | L’accesso completo torna dopo che un rimborso è annullato o una contestazione è vinta |
 | Il tuo account Monica torna al piano gratuito | Un abbonamento termina, un pagamento fallisce più volte, o un pagamento viene rimborsato o contestato. Nulla viene eliminato |
+
+## Esportazioni e importazioni
+
+| Oggetto | Inviata quando | Da leggere dopo |
+| --- | --- | --- |
+| La tua esportazione è pronta | L’esportazione che hai chiesto sotto **Esporta** nelle tue impostazioni può essere scaricata | |
+| La tua esportazione non è riuscita | L’esportazione che hai chiesto non ha potuto essere creata | |
+| La tua importazione è terminata | Un’importazione nel tuo account è finita | @doc(import.monica-classic) |
+| La tua importazione è stata annullata | Un’importazione si è fermata prima della fine, e ciò che aveva scritto è stato rimosso | @doc(import.monica-classic) |
+
+## Assistenza, testimonianze e Novità
+
+| Oggetto | Inviata quando | Da leggere dopo |
+| --- | --- | --- |
+| Abbiamo la tua richiesta MON-482913 | Invii una richiesta di assistenza. Il numero varia | @doc(account.support) |
+| Risposta alla tua richiesta MON-482913 | Qualcuno risponde alla tua richiesta di assistenza. Il numero varia | @doc(account.support) |
+| La tua testimonianza è stata approvata | Un amministratore approva la tua testimonianza | |
+| La tua testimonianza non è stata approvata | Un amministratore non approva la tua testimonianza, con il motivo | |
+| Risposta al tuo commento in Novità | Un amministratore risponde a un commento privato che hai lasciato in Novità | |
+| Ora puoi creare il tuo account su Monica | Hai lasciato il tuo indirizzo nella lista d’attesa, e un amministratore ti ha ammesso | |
+
+Se amministri l’istanza, Monica ti scrive anche quando arriva una richiesta di assistenza o un messaggio in una di esse, quando una testimonianza aspetta di essere esaminata e quando una testimonianza pubblicata deve essere rimossa dal sito.
 
 ## Il mercato
 

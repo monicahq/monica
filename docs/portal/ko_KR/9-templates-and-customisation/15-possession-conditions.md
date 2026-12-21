@@ -4,7 +4,7 @@ title: 물건의 상태 알려 주기
 description: 소유물이 놓일 수 있는 상태를 가장 좋은 것부터 가장 나쁜 것까지 정하고, 각각에 색상을 지정합니다.
 slug: mulgeonui-sangtae-allyeo-jugi
 section: tempeullitgwa-sayongja-jijeong
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # 물건의 상태 알려 주기
@@ -15,7 +15,7 @@ last_updated: 2026-11-20
 
 계정에는 가장 좋은 것부터 나쁜 것까지 여섯 가지가 처음부터 들어 있습니다. **새것**, **새것 같음**, **중고**, **사용감 있음**, **손상됨**, **고장**입니다. 계정을 만들 때 사용한 언어로 쓰여 있으며, 어느 것이든 바꾸거나 옮기거나 삭제할 수 있습니다.
 
-소유물에 상태를 지정하는 기능은 이후 릴리스에서 제공됩니다. 지금은 목록을 준비하는 단계입니다.
+소유물 자체에는 아직 상태가 없습니다. 이 목록은 @doc(customise.possession-maintenance, "정비 작업") 전후의 상태와, @doc(customise.possession-loans, "대여")로 나갈 때와 돌아왔을 때의 상태를 기록할 때 제공됩니다.
 
 ## 상태 추가
 

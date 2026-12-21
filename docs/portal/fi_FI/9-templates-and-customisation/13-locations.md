@@ -4,7 +4,7 @@ title: Paikat, joissa asiasi säilytetään
 description: Kuvaile paikat, joissa asiasi säilytetään, talosta hyllyllä olevaan laatikkoon.
 slug: sijainnit
 section: mallit-ja-mukauttaminen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Paikat, joissa asiasi säilytetään
@@ -49,4 +49,4 @@ Valitse sijainnin kohdalla **Poista**. Painike pysyy harmaana, kun sijainnissa o
 
 ## Mitä sijaintiin kuuluu
 
-Sijainnit ovat paikkoja, joissa omistamasi asiat säilytetään, kun itse asiat voi kirjata. Siihen asti rakenna paikat, joita tarvitset. Asioiden lajit ja kunkin lajin tiedot ovat [omaisuustyypit](possession-types).
+Sijainnit ovat paikkoja, joissa @doc(customise.possessions, "omaisuuttasi") säilytetään, kuten @doc(customise.possession-locations) näyttää. Asioiden lajit ja kunkin lajin tiedot ovat @doc(customise.possession-types, "omaisuustyypit").

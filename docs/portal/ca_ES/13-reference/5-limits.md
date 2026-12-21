@@ -4,7 +4,7 @@ title: Límits i valors predeterminats
 description: Consulta tots els números amb què treballa Monica, com la longitud de la contrasenya, la durada dels enllaços i l’emmagatzematge, i qui pot canviar cadascun.
 slug: limits-i-valors-predeterminats
 section: referencia
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Límits i valors predeterminats
@@ -15,8 +15,8 @@ Tots els números amb què treballa Monica. **Qui ho pot canviar** diu si és el
 
 | Què | Valor predeterminat | Qui ho pot canviar |
 | --- | --- | --- |
-| Longitud de la contrasenya | Almenys 8 caràcters | Fix |
-| Recorda’m | 30 dies | Administrador |
+| Contrasenya | Almenys 12 caràcters, amb majúscules i minúscules, un número i un símbol, i que no sigui una contrasenya coneguda per una filtració de dades. Almenys 8 caràcters en una instància que no funciona en producció | Fix |
+| Recorda’m | 400 dies | Administrador |
 | Enllaç d’inici de sessió | Funciona una vegada, durant 5 minuts | Administrador, que també pot desactivar els enllaços |
 | Enllaç per triar una contrasenya nova | Funciona durant 60 minuts, un enllaç nou per minut | Fix |
 | Enllaç per confirmar la teva adreça de correu | Funciona durant 60 minuts | Fix |
@@ -42,7 +42,7 @@ Una instància que algú executa al seu propi servidor no té cap d’aquests l�
 | --- | --- | --- |
 | Un fitxer | Fins a 10 MB | Administrador |
 | Una foto d’una persona, o la teva | JPEG, PNG o WebP, fins a 5 MB | Fix |
-| Una foto afegida a un camp d’imatge | Es conserva tal com s’ha pujat. Un administrador pot fer que es redueixi a una mida fixada i es desi com a WebP | Administrador |
+| Una foto afegida a un camp d’imatge | Es conserva tal com s’ha pujat. Es pot reduir a una mida fixada i desar com a WebP | Configuració de la instància |
 | Un fitxer separat del seu registre | Es conserva 30 dies abans d’eliminar-lo | Administrador |
 
 ## Recordatoris i notificacions
@@ -62,17 +62,17 @@ Una instància que algú executa al seu propi servidor no té cap d’aquests l�
 | Què | Valor predeterminat | Qui ho pot canviar |
 | --- | --- | --- |
 | Quan un enllaç de compartició deixa de funcionar | D’aquí a 7 dies, a 30 dies, a 3 mesos, o mai | Fix |
-| Visites d’un enllaç de compartició | Es conserven per sempre | Administrador |
+| Visites d’un enllaç de compartició | Es conserven per sempre | Configuració de la instància |
 
 ## Scripts, mòbils i assistents
 
 | Què | Valor predeterminat | Qui ho pot canviar |
 | --- | --- | --- |
 | Sol·licituds de l’API i de sincronització del mòbil | 60 per minut per persona, compartides | Fix |
-| Sol·licituds de l’assistent d’IA | 60 per minut per persona a monicahq.com, cap en una instància gestionada per algú altre | Fix |
+| Sol·licituds de l’assistent d’IA | 60 per minut per a cada clau API o assistent connectat a monicahq.com, cap en una instància gestionada per algú altre | Configuració de la instància |
 | Elements per pàgina a l’API | 25, i com a màxim 100 | Administrador |
 | Claus API | Mai no caduquen | Fix |
 
 ## Llengües
 
-Monica està disponible en 31 llengües. Consulta @doc(account.preferences).
+Monica està disponible en 33 llengües. Consulta @doc(account.preferences).

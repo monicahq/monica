@@ -4,7 +4,7 @@ title: Monica qanday tartiblangan
 description: Hisoblar, seyflar, kontaktlar, profillar va shablonlar bir-biriga qanday mos kelishini va Monica’da nima nimaga tegishli ekanini tushuning.
 slug: monica-qanday-tartiblangan
 section: shu-yerdan-boshlang
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Monica qanday tartiblangan
@@ -51,7 +51,7 @@ Farq munosabatlar uchun muhim. Ross Rachel’ning **doʻsti** boʻla oladi, chun
 
 ## Shablonlar har bir sahifani shakllantiradi
 
-Shablon sahifada nima borligini belgilaydi: qanday yorliqlari bor, har bir yorliq qaysi boʻlimlarni koʻrsatadi va har bir boʻlim qaysi maydonlarni taklif qiladi. Monica sizni ikkitasi bilan boshlaydi: odamlar uchun **Oddiy kontakt** va uy hayvonlari uchun **Oddiy hayvon**.
+Shablon sahifada nima borligini belgilaydi: qanday yorliqlari bor, har bir yorliq qaysi boʻlimlarni koʻrsatadi va har bir boʻlim qaysi maydonlarni taklif qiladi. Har bir yangi seyf odamlar uchun **Oddiy kontakt** va uy hayvonlari uchun **Oddiy hayvon** dan foydalanadi. Monica sizga yana odamlar uchun **Muhim maʼlumotlar**, **Doʻstlar va oila**, **Kasbiy tarmoq** va **Toʻliq portret**, uy hayvonlari uchun **Hayvon** ni ham beradi, ularni birinchilarining oʻrniga tanlashingiz mumkin.
 
 @doc(start.first-contact) da Rachel sahifasini ochganingizda uning **Umumiy** va **Bogʻlanish yoʻllari** yorliqlari **Oddiy kontakt** dan kelgan. **Umumiy koʻrinish** va **Munosabatlar** yorliqlari shablondan qatʼi nazar har doim bor.
 
@@ -65,7 +65,7 @@ Qolgan hamma narsani shablonlar orqali oʻzingiz shakllantirasiz. Tugʻilgan kun
 
 ## Sizni ifodalovchi kontakt
 
-Monica’da sizni ifodalovchi kontakt tushunchasi bor, u Men kontakti deb ataladi. Uni hali hech bir ekran yaratmaydi, shuning uchun hozir seyfingizda uni koʻrmaysiz.
+Har bir seyfda sizni ifodalovchi kontakt bor, u Men kontakti deb ataladi. Monica uni seyf bilan birga, ismingiz bilan yaratadi va uning sahifasi **Siz** deb belgilanadi. U monicahq.com dagi bepul tarifga hisoblanmaydi.
 
 ## Keyingi qadamlar
 

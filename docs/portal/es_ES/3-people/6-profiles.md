@@ -4,7 +4,7 @@ title: Guardar el registro de una mascota o de cualquier otra cosa
 description: Anote una mascota o cualquier otra cosa que no sea una persona como un perfil, y vea en qué se diferencia de un contacto.
 slug: guardar-el-registro-de-una-mascota
 section: personas
-last_updated: 2026-12-03
+last_updated: 2026-12-20
 ---
 
 # Guardar el registro de una mascota o de cualquier otra cosa
@@ -13,7 +13,7 @@ No todo lo que quiere recordar es una persona. Ross tenía un mono llamado Marce
 
 ## Perfiles y contactos
 
-Un perfil es un registro de algo que no es una persona. Cada perfil pertenece a un tipo de perfil, y Monica le prepara uno: **Animales**. Puede crear otros tipos en los ajustes de su cuenta, en **Tipos de perfil**.
+Un perfil es un registro de algo que no es una persona. Cada perfil pertenece a un tipo de perfil, y Monica le prepara uno: **Animales**. Puede crear otros tipos en los ajustes de su cuenta, en **Contactos y más**.
 
 Un perfil se diferencia de un contacto en dos cosas:
 
@@ -24,7 +24,7 @@ Un perfil se diferencia de un contacto en dos cosas:
 
 ## Añadir una mascota
 
-Cada tipo de perfil tiene su propia entrada en la barra lateral de la bóveda, en **Sus relaciones**, después de **Personas**. Un tipo aparece en cada bóveda una vez activado y publicada una de sus plantillas.
+Cada tipo de perfil tiene su propia entrada en el grupo **Personas** de la barra lateral de la bóveda, después de **Personas**. Un tipo aparece en cada bóveda una vez activado y publicada una de sus plantillas.
 
 ::::steps
 :::step title="Abra la lista de animales"
@@ -85,18 +85,18 @@ Elija **Guardar**. Monica dice **Marcel está guardado** y vuelve a mostrar su p
 
 Corregir un perfil nunca lo pasa a una versión más reciente de su plantilla. Si la plantilla **Animal básico** ganó un campo desde que se anotó a Marcel, su formulario sigue pidiendo lo que pide su propia versión.
 
-Todavía no se puede eliminar un perfil desde la web.
+Para eliminar un perfil, abra su formulario **Editar** y elija **Eliminar Marcel** al final, y luego confirme. Va a la papelera de la bóveda, donde puede restaurarlo durante 30 días desde los ajustes de la bóveda.
 
 ## Cuando falta un tipo de perfil en la barra lateral
 
-El tipo está desactivado en los ajustes de su cuenta, o ninguna de sus plantillas está publicada. Vuelva a activarlo en **Tipos de perfil** y compruebe que su plantilla, **Animal básico** para los animales, está publicada y activada. Los perfiles ya anotados se conservan en ambos casos, y la búsqueda sigue encontrándolos.
+El tipo está desactivado en los ajustes de su cuenta, o ninguna de sus plantillas está publicada. Vuelva a activarlo en **Contactos y más** y compruebe que su plantilla, **Animal básico** para los animales, está publicada y activada. Los perfiles ya anotados se conservan en ambos casos, y la búsqueda sigue encontrándolos.
 
 ## Cuando Añadir no está disponible
 
 La lista de un tipo de perfil dice por qué cuando no puede añadir a ella:
 
-- **Este tipo está desactivado.** El tipo de perfil está desactivado en los ajustes de su cuenta. Vuelva a activarlo en **Tipos de perfil**.
-- **No se puede añadir nada hasta que se publique una plantilla.** No hay ninguna plantilla de este tipo de perfil publicada y activada. En los ajustes de su cuenta, compruebe que la plantilla, **Animal básico** para los animales, está publicada y activada.
+- **Este tipo está desactivado.** El tipo de perfil está desactivado en los ajustes de su cuenta. Vuelva a activarlo en **Contactos y más**.
+- **No se puede añadir nada hasta que se publique una plantilla para Animales.** No hay ninguna plantilla de este tipo de perfil publicada y activada. En los ajustes de su cuenta, compruebe que la plantilla, **Animal básico** para los animales, está publicada y activada.
 
 ## Pasos siguientes
 

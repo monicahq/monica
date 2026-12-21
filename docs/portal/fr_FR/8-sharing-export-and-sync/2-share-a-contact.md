@@ -4,7 +4,7 @@ title: Partager un contact avec un lien
 description: Créez un lien privé en lecture seule vers un contact, qui ne montre que ce que vous choisissez, peut expirer et peut être arrêté à tout moment.
 slug: partager-un-contact-avec-un-lien
 section: partage-export-et-synchronisation
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Partager un contact avec un lien
@@ -19,11 +19,11 @@ Seuls les contacts peuvent être partagés ainsi. Il n’existe pas de lien vers
 
 ::::steps
 :::step title="Ouvrir les liens de partage"
-Sur la page de Joey, ouvrez le menu à côté de **Modifier le contact** et choisissez **Partager**. L’écran liste les liens que vous avez déjà créés pour lui.
+Sur la page de Joey, ouvrez le menu à côté de **Modifier le contact** et choisissez **Partager**. Tant qu’un lien vers lui est actif, l’entrée indique plutôt combien, par exemple **Partagé par un lien**. L’écran liste les liens que vous avez déjà créés pour lui.
 :::
 
 :::step title="Commencer un nouveau lien"
-Choisissez **Créer un lien de partage**, ou **Créez votre premier lien de partage** quand il n’y en a pas encore.
+Choisissez **Créer un lien de partage**. Quand il n’y en a pas encore, l’écran affiche **Créez votre premier lien de partage** au-dessus du même bouton.
 
 ::screenshot{label="Le formulaire Partager Joey Tribbiani, avec Nommez ce lien, Pour qui c’est, Cesse de fonctionner, Mot de passe et les choix de ce que voit le destinataire" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica garde toutes les visites. La personne qui gère votre Monica peut choisir
 
 ## Changer ce que montre un lien
 
-Sur le lien, choisissez **Modifier** ou **Modifier ce que montre Pour Rachel, la fête d’anniversaire**, ajustez les sections, l’expiration ou le mot de passe, puis choisissez **Enregistrer ce qu’il montre**. Monica affiche **Le lien est modifié.** L’adresse reste la même, et Rachel voit le changement la prochaine fois qu’elle ouvre une page.
+Sur le lien, choisissez **Modifier**. Dans **Modifier ce que montre Pour Rachel, la fête d’anniversaire**, ajustez les sections, l’expiration ou le mot de passe, puis choisissez **Enregistrer ce qu’il montre**. Monica affiche **Le lien est modifié.** L’adresse reste la même, et Rachel voit le changement la prochaine fois qu’elle ouvre une page.
 
 Pour retirer le mot de passe, cochez **Ne plus demander de mot de passe**. Pour garder l’actuel, laissez **Mot de passe** vide.
 

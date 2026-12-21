@@ -4,7 +4,7 @@ title: Come è organizzato Monica
 description: Capisci come si combinano account, casseforti, contatti, profili e modelli, e cosa appartiene a cosa in Monica.
 slug: come-e-organizzato-monica
 section: inizia-da-qui
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Come è organizzato Monica
@@ -51,7 +51,7 @@ La differenza conta per le relazioni. Ross può essere l’**amico** di Rachel, 
 
 ## I modelli danno forma a ogni pagina
 
-Un modello decide cosa contiene una pagina: quali schede ha, quali sezioni mostra ogni scheda e quali campi offre ogni sezione. Monica ti fa partire con due modelli, **Contatto essenziale** per le persone e **Animale essenziale** per gli animali domestici.
+Un modello decide cosa contiene una pagina: quali schede ha, quali sezioni mostra ogni scheda e quali campi offre ogni sezione. Ogni nuova cassaforte usa **Contatto essenziale** per le persone e **Animale essenziale** per gli animali domestici. Monica ti dà anche **Essenziale**, **Amici e famiglia**, **Rete professionale** e **Ritratto completo** per le persone, e **Animale** per gli animali domestici, da scegliere al loro posto.
 
 Quando hai aperto la pagina di Rachel in @doc(start.first-contact), le sue schede **Generale** e **Modi per farsi sentire** venivano da **Contatto essenziale**. Le schede **Panoramica** e **Relazioni** ci sono sempre, qualunque sia il modello.
 
@@ -65,7 +65,7 @@ Tutto il resto lo definisci tu con i modelli. Un compleanno o un genere non sono
 
 ## Il contatto che rappresenta te
 
-Monica ha l’idea di un contatto che rappresenta te, chiamato contatto Io. Nessuna schermata lo crea ancora, quindi oggi non lo vedrai nella tua cassaforte.
+Ogni cassaforte contiene un contatto che rappresenta te, chiamato contatto Io. Monica lo crea con la cassaforte, con il tuo nome, e la sua pagina è segnata da **Tu**. Non conta per il piano gratuito su monicahq.com.
 
 ## Passi successivi
 

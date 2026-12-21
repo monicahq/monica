@@ -4,7 +4,7 @@ title: Den Zustand Ihrer Dinge festhalten
 description: Legen Sie die Zustände fest, in denen ein Besitztum sein kann, vom besten zum schlechtesten, jeweils mit seiner Farbe.
 slug: den-zustand-ihrer-dinge-festhalten
 section: vorlagen-und-anpassung
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Den Zustand Ihrer Dinge festhalten
@@ -15,7 +15,7 @@ Ein Besitzzustand sagt, in welchem Zustand ein Ding ist: **Neu**, **Gebraucht**,
 
 Ihr Konto beginnt mit sechs Zuständen, vom besten zum schlechtesten: **Neu**, **Wie neu**, **Gebraucht**, **Abgenutzt**, **Beschädigt** und **Kaputt**. Sie sind in der Sprache geschrieben, die Sie beim Anlegen Ihres Kontos verwendet haben, und Sie können jeden davon ändern, verschieben oder löschen.
 
-Einem Besitztum einen Zustand zuzuweisen, folgt in einer späteren Version. Vorerst bereiten Sie die Liste vor.
+Ein Besitztum hat noch keinen eigenen Zustand. Die Liste wird angeboten, wenn Sie den Zustand vor und nach einem @doc(customise.possession-maintenance, "Wartungsauftrag") festhalten, und den Zustand, in dem eine @doc(customise.possession-loans, "Leihgabe") wegging und zurückkam.
 
 ## Einen Zustand hinzufügen
 

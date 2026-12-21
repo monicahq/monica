@@ -4,7 +4,7 @@ title: Os locais onde as suas coisas são guardadas
 description: Descreva os locais onde as suas coisas são guardadas, de uma casa até à caixa numa prateleira.
 slug: locais
 section: modelos-e-personalizacao
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Os locais onde as suas coisas são guardadas
@@ -49,4 +49,4 @@ Escolha **Eliminar** num local. O botão fica acinzentado enquanto o local conti
 
 ## O que vai num local
 
-Os locais são onde as coisas que possui serão guardadas, quando as próprias coisas puderem ser registadas. Até lá, construa os sítios de que vai precisar. Os géneros de coisas, e os detalhes que cada género traz, são os [tipos de bem](possession-types).
+Os locais são onde os seus @doc(customise.possessions, "bens") são guardados, como @doc(customise.possession-locations) mostra. Os géneros de coisas, e os detalhes que cada género traz, são os @doc(customise.possession-types, "tipos de bem").

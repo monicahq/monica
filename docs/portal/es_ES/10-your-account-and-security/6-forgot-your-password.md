@@ -4,7 +4,7 @@ title: Elegir una contraseña nueva cuando la olvidó
 description: Pida un enlace por correo que le permita elegir una contraseña nueva, y vea cuánto dura el enlace y qué hace Monica a continuación.
 slug: contrasena-olvidada
 section: su-cuenta-y-su-seguridad
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Elegir una contraseña nueva cuando la olvidó
@@ -25,7 +25,7 @@ Monica dice que hay un enlace en camino si la dirección tiene una cuenta. Abra 
 :::
 
 :::step title="Elija la contraseña nueva"
-Escríbala en **Contraseña nueva** y de nuevo en **Confirmar contraseña**. Necesita al menos 8 caracteres. Elija **Cambiar mi contraseña**.
+Escríbala en **Contraseña nueva** y de nuevo en **Confirmar contraseña**. Necesita al menos 12 caracteres, con mayúsculas y minúsculas, un número y un símbolo, y no puede ser una contraseña conocida por una filtración de datos. Elija **Cambiar mi contraseña**.
 :::
 
 :::step title="Inicie sesión"
@@ -39,7 +39,7 @@ Monica le envía entonces un correo con el asunto **Su contraseña de Monica ha 
 
 - **El mensaje es el mismo para todo el mundo.** Monica confirma que hay un enlace en camino tenga o no cuenta la dirección, de modo que nadie pueda usar esta pantalla para averiguar quién está registrado.
 - **Un enlace por minuto.** Pedirlo de nuevo enseguida no envía nada nuevo. Espere un minuto.
-- **Un enlace antiguo deja de funcionar.** Si ve **Ese enlace ya no funciona. Pida otro.**, ha pasado la hora o ya lo usó.
-- **Su sesión sigue abierta en otros dispositivos.** Cambiar su contraseña no cierra su sesión en sus otros dispositivos.
+- **Un enlace antiguo deja de funcionar.** Cuando ha pasado la hora o ya lo ha usado, Monica rechaza el enlace. Pida otro.
+- **Se cierra su sesión en los demás sitios.** Cambiar su contraseña cierra su sesión en todos los demás navegadores donde la tenía abierta. Las aplicaciones conectadas y las claves de API siguen funcionando.
 
 Si no llega ningún correo, mire en su carpeta de correo no deseado y vuelva a pedirlo.

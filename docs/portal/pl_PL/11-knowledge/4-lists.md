@@ -4,7 +4,7 @@ title: Prowadź listy
 description: Prowadź tabelę z wybranymi przez siebie kolumnami, dla rzeczy, które dopisujesz i porównujesz na pierwszy rzut oka.
 slug: listy
 section: wiedza
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Prowadź listy
@@ -35,7 +35,7 @@ Kliknij **Edytuj kolumny**, aby zmienić kształt listy:
 - Wybierz **Usuń** w menu kolumny, aby ją usunąć.
 
 :::warning
-Usunięcie kolumny na stałe usuwa to, co zawiera w niej każda pozycja.
+Usunięcie kolumny na stałe usuwa to, co zawiera w niej każda pozycja. Pozycja, która nie zawiera niczego w żadnej innej kolumnie, jest usuwana razem z nią.
 :::
 
 Lista zawsze zachowuje co najmniej jedną kolumnę, więc ostatniej nie można usunąć.

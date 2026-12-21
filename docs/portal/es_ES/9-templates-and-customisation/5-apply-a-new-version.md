@@ -4,7 +4,7 @@ title: Mover un contacto a una nueva versión de la plantilla
 description: Mueva un contacto a una versión más reciente de la plantilla cuando quiera que su página muestre las secciones y campos nuevos.
 slug: mover-un-contacto-a-una-nueva-version-de-la-plantilla
 section: plantillas-y-personalizacion
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Mover un contacto a una nueva versión de la plantilla
@@ -31,7 +31,7 @@ Monica dice **Rachel Green ya está en la versión 2**, y que no se ha tocado na
 
 Para dejar un contacto en su versión, no haga nada. El aviso permanece hasta que aplique la nueva versión.
 
-Cada contacto se mueve por su cuenta. No hay forma de mover a la vez todos los contactos de una plantilla desde la web.
+Cada contacto se mueve por su cuenta desde su página. Para mover a la vez todos los contactos que siguen en una versión más antigua, use **Actualizar a v2…** en las estadísticas de la lista, como explica @doc(templates.change-many).
 
 ## Qué pasa con lo que escribió
 
@@ -55,7 +55,7 @@ Elija **Volver** para regresar, o **Quedarse en la versión 2** para mantener la
 :::
 ::::
 
-Solo puede volver a una versión publicada de la misma plantilla. El cambio queda registrado en el historial de versiones, como cualquier otro.
+Solo puede volver a una versión publicada, de esta plantilla o de otra plantilla que el contacto usó antes y que sigue activada. El cambio queda registrado en el historial de versiones, como cualquier otro.
 
 Bajo el historial, una línea indica cuántos valores escritos con otras versiones están ocultos, con un enlace a **Respuestas sin usar**.
 

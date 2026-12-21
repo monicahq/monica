@@ -90,7 +90,7 @@ return [
             'path' => '/emails-sent',
             'description' => 'List the emails we sent on behalf of your account, most recently sent first.',
             'body' => [
-                'This is the same record the emails screen in your settings shows, which is where to look when somebody says a sign-in link never arrived. Each email carries the three moments that can happen to it, when it left, when it arrived and when it came back, and one word that reads them for you.',
+                'This is the same record the emails screen in your settings shows, which is where to look when somebody says a sign-in link never arrived. Each email carries the four moments that can happen to it, when it left, when it arrived, when it came back and when the recipient marked it as spam, and one word that reads them for you.',
                 'The copy of each email is deliberately left out of this list. A page holds twenty five emails by default, and carrying the full text of each would turn a list somebody is scanning into a download. Ask for one email to read what it said.',
                 'The record belongs to the account rather than to you personally, so an email we sent to an address that has no account of its own is still listed here.',
                 'Nothing here can be written, changed or removed. The record is written as the mail leaves and updated only when the provider tells us what became of it.',
@@ -135,7 +135,7 @@ return [
             'description' => 'Retrieve one email we sent, including the copy that left.',
             'body' => [
                 'Everything a row in the list carries, and one field more: `body`, the text of the email as it was sent. That is what tells you what we actually said, rather than only that we said something.',
-                'The `delivery_status` is one of three words. `delivered` means it arrived, `bounced` means it came back, and `sent` means it left and nothing has come back yet. When a provider reports a delivery and a bounce for the same email, which it can do out of order, the email reads as `bounced`.',
+                'The `delivery_status` is one of four words. `delivered` means it arrived, `bounced` means it came back, `complained` means the recipient marked it as spam, and `sent` means it left and nothing has come back yet. When a provider reports several of these for the same email, which it can do out of order, a complaint outranks a bounce and a bounce outranks a delivery.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => [

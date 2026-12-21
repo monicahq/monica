@@ -487,7 +487,7 @@ return [
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => [$templateParam],
-            'returns' => 'Nothing. A template still rendering records, or the last contact template, answers 422, and one belonging to somebody else answers 404.',
+            'returns' => 'Nothing. A template still rendering records answers 422 on template with: The template still renders records and stays. The last contact template answers 422 on template with: This is the last template for contacts, and a new vault needs one, so it stays. One belonging to somebody else answers 404.',
             'responseStatus' => 204,
         ],
         [

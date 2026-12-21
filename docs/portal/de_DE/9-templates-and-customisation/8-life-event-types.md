@@ -4,7 +4,7 @@ title: Eigene Aktivitätstypen hinzufügen
 description: Fügen Sie die Aktivitätstypen hinzu, die Sie brauchen, etwa ein Weihnachtsessen, mit Symbol, Farbe und Kategorie.
 slug: aktivitaetstypen
 section: vorlagen-und-anpassung
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Eigene Aktivitätstypen hinzufügen
@@ -27,7 +27,7 @@ Wählen Sie ein Symbol, also das Zeichen und die Farbe, mit denen er in der Chro
 :::
 
 :::step title="Felder hinzufügen"
-Fügen Sie unter **Felder** hinzu, wonach Sie jedes Mal gefragt werden möchten, etwa `Wer eingeladen hat` mit **Kurzer Text** als **Art der erwarteten Antwort**, oder `Mitgebrachtes Gericht` mit **Auswahlliste**. Für eine Auswahl fügen Sie ihre Formulierungen unter **Angebotene Auswahl** hinzu. Haken Sie **Pflichtfeld** an, wenn ein Feld immer ausgefüllt sein muss. Fassen Sie Felder mit **Gruppe hinzufügen** zusammen, wenn es viele sind.
+Fügen Sie unter **Felder** hinzu, wonach Sie jedes Mal gefragt werden möchten, etwa `Wer eingeladen hat` mit **Kurzer Text** als **Art der erwarteten Antwort**, oder `Mitgebrachtes Gericht` mit **Auswahlliste**. Für eine Auswahl fügen Sie ihre Formulierungen unter **Angebotene Auswahl** hinzu. Haken Sie **Pflichtfeld** an, wenn ein Feld immer ausgefüllt sein muss. Fassen Sie Felder mit **Block hinzufügen** zusammen, wenn es viele sind.
 :::
 
 :::step title="Hinzufügen"

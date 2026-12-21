@@ -4,7 +4,7 @@ title: Bir vCard dosyasını içe aktarın
 description: Bir .vcf dosyasındaki kişileri bir kasaya alın, önce dosyanın içeriğini görün ve kasada zaten bulunan kişilere ne olacağını seçin.
 slug: bir-vcard-dosyasini-ice-aktarin
 section: paylasma-disa-aktarma-ve-esitleme
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Bir vCard dosyasını içe aktarın
@@ -18,7 +18,7 @@ last_updated: 2026-12-11
 
 ## Başlamadan önce
 
-- **Sizin olduğunuzu doğrulamanın bir yolu.** İçe aktarma ekranları açılmadan önce parolanızı ya da e-posta adresinize gönderilen bir bağlantıyı ister.
+- **Sizin olduğunuzu doğrulamanın bir yolu.** **Bu dosyayı oku** seçeneğini seçtiğinizde Monica, sizin olduğunuzu parolanızla, bir geçiş anahtarıyla ya da e-posta adresinize gönderilen bir bağlantıyla doğrulamanızı ister.
 - **Kişiler için bir kasa ya da yeni bir kasaya yer.** Ücretsiz plan, bir hesabın tutabileceği kişi ve kasa sayısını sınırlar; @doc(reference.limits) bunları listeler. Dosya bir sınırı aşacaksa Monica başlamayı reddeder ve hangisi olduğunu söyler.
 
 ## Dosyayı bir kasaya içe aktarın
@@ -82,7 +82,7 @@ Dosyanın her kartı ya içe aktarılır ya da listelenir; yani hiçbiri sessizc
 
 ## Bir içe aktarmayı geri alın
 
-İçe aktarma yazarken **İçe aktarmayı durdur**’u seçerek yazdığı her şeyi kaldırın. Hesabınız başlamadan önceki haline döner.
+İçe aktarma yazarken **İçe aktarmayı durdur**’u, ardından **Durdur ve geri al**’ı seçerek yazdığı her şeyi kaldırın. Hesabınız başlamadan önceki haline döner.
 
 ## Sonraki adımlar
 

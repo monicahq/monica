@@ -19,8 +19,8 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Description('Admin: reject a pending testimonial with a reason. Emails the author, who may revise it. version must be current.')]
 #[IsReadOnly(false)]
-#[IsDestructive(false)]
-#[IsOpenWorld(false)]
+#[IsDestructive]
+#[IsOpenWorld]
 class RejectTestimonial extends Tool
 {
     use HandlesTestimonialReview;

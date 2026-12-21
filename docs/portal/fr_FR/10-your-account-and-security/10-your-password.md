@@ -4,7 +4,7 @@ title: Changer, définir ou supprimer votre mot de passe
 description: Changez votre mot de passe quand vous le connaissez, définissez-en un si votre compte n’en a pas, ou supprimez-le et appuyez-vous sur d’autres façons de vous connecter.
 slug: changer-definir-ou-supprimer-votre-mot-de-passe
 section: votre-compte-et-securite
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Changer, définir ou supprimer votre mot de passe
@@ -23,7 +23,7 @@ Saisissez-le dans **Mot de passe actuel**.
 :::
 
 :::step title="Saisir le nouveau"
-Saisissez-le dans **Nouveau mot de passe** et de nouveau dans **Confirmez le nouveau mot de passe**. Il doit comporter au moins 8 caractères.
+Saisissez-le dans **Nouveau mot de passe** et de nouveau dans **Confirmez le nouveau mot de passe**. Il doit comporter au moins 12 caractères, avec des majuscules et des minuscules, un chiffre et un symbole, et ne doit pas être un mot de passe connu à la suite d’une fuite de données.
 :::
 
 :::step title="Enregistrer"
@@ -33,13 +33,13 @@ Choisissez **Sauvegarder**.
 
 Monica affiche **Votre mot de passe est changé.** Vous restez connecté, et le nouveau mot de passe est celui que vous saisirez la prochaine fois. Monica vous envoie un e-mail dont l’objet est **Votre mot de passe Monica a été changé**. **Dernière modification** sous le formulaire indique quand vous l’avez changé pour la dernière fois.
 
-Changer votre mot de passe ne vous déconnecte pas de vos autres appareils.
+Changer votre mot de passe vous déconnecte de tous les autres navigateurs où vous étiez connecté. Les applications connectées et les clés API continuent de fonctionner.
 
 Si vous avez oublié le mot de passe actuel, suivez plutôt @doc(signin.forgot-password).
 
 ## Définir un mot de passe
 
-Un compte créé avec un service externe ou une clé d’accès n’a pas de mot de passe. La ligne **Mot de passe** indique alors **Non défini**, et une fois ouverte, **Ce compte n’a pas de mot de passe.** Pour en ajouter un, saisissez-le dans **Nouveau mot de passe** et **Confirmez le nouveau mot de passe**, d’au moins 8 caractères, et choisissez **A défini un mot de passe**.
+Un compte créé avec un service externe ou une clé d’accès n’a pas de mot de passe. La ligne **Mot de passe** indique alors **Non défini**, et une fois ouverte, **Ce compte n’a pas de mot de passe.** Pour en ajouter un, saisissez-le dans **Nouveau mot de passe** et **Confirmez le nouveau mot de passe**, en suivant les mêmes règles, et choisissez **Définir un mot de passe**.
 
 Monica affiche **Votre mot de passe est défini.** et vous envoie un e-mail dont l’objet est **Un mot de passe a été défini sur votre compte Monica**.
 

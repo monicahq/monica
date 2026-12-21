@@ -4,7 +4,7 @@ title: Staðirnir þar sem hlutirnir þínir eru geymdir
 description: Lýstu stöðunum þar sem hlutirnir þínir eru geymdir, frá húsi niður í kassann á hillunni.
 slug: stadirnir-thar-sem-hlutirnir-thinir-eru-geymdir
 section: snidmat-og-sersnid
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Staðirnir þar sem hlutirnir þínir eru geymdir
@@ -49,4 +49,4 @@ Veldu **Eyða** við staðsetningu. Hnappurinn er áfram grár á meðan staðse
 
 ## Hvað fer í staðsetningu
 
-Staðsetningar eru þar sem hlutirnir sem þú átt verða geymdir, þegar hægt er að skrá hlutina sjálfa. Þar til þá skaltu byggja upp staðina sem þú munt þurfa. Tegundir hluta, og atriðin sem hver tegund ber, eru [eignategundirnar](possession-types).
+Staðsetningar eru þar sem @doc(customise.possessions, "eignirnar") þínar eru geymdar, eins og @doc(customise.possession-locations) sýnir. Tegundir hluta, og atriðin sem hver tegund ber, eru @doc(customise.possession-types, "eignategundirnar").

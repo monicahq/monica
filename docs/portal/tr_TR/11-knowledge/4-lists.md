@@ -4,7 +4,7 @@ title: Liste tutun
 description: Sütunlarını sizin seçtiğiniz bir tablo tutun; sürekli ekleme yaptığınız ve bir bakışta karşılaştırdığınız şeyler için.
 slug: liste-tutun
 section: bilgi
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Liste tutun
@@ -35,7 +35,7 @@ Listenin biçimini değiştirmek için **Sütunları düzenle**’ye tıklayın:
 - Bir sütunu kaldırmak için sütunun menüsünde **Kaldır**’ı seçin.
 
 :::warning
-Bir sütunu kaldırmak, her öğenin o sütunda tuttuğunu kalıcı olarak siler.
+Bir sütunu kaldırmak, her öğenin o sütunda tuttuğunu kalıcı olarak siler. Başka hiçbir sütunda hiçbir şey tutmayan bir öğe onunla birlikte silinir.
 :::
 
 Liste her zaman en az bir sütun tutar; bu yüzden sonuncusu kaldırılamaz.

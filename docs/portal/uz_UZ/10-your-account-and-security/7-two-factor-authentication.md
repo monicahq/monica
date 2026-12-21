@@ -4,7 +4,7 @@ title: Ikki bosqichli tasdiqlashni yoqish
 description: Kirishingizga autentifikator ilovasidagi olti raqamli kodni qoʻshing, shunda faqat oʻgʻirlangan parol hisobingizni ocha olmaydi.
 slug: ikki-bosqichli-tasdiqlash
 section: hisobingiz-va-xavfsizlik
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Ikki bosqichli tasdiqlashni yoqish
@@ -62,7 +62,7 @@ Xavfsizlik kaliti faqat parolingizdan keyin qadam qoʻshadi. Kirish kaliti esa p
 **Xavfsizlik va huquqlar** sahifasida **Ikki bosqichli tasdiqlash** boʻlimini oching, **Oʻchirib qoʻyish** tugmasini bosing, soʻng tasdiqlang.
 
 :::warning
-Oʻchirib qoʻyish ilovangiz bilan ulanishni va tiklash kodlaringizni unutadi. Yana faqat parolingiz sizni kiritadi. Qayta yoqish uchun ilovangizni boshidan yana ulaysiz.
+Oʻchirib qoʻyish ilovangiz bilan ulanishni va tiklash kodlaringizni unutadi. Yana faqat parolingiz sizni kiritadi, xavfsizlik kaliti qoʻshgan boʻlsangiz bundan tashqari: u hamon soʻraladi, tiklash kodlaringiz esa ishlashda davom etadi. Qayta yoqish uchun ilovangizni boshidan yana ulaysiz.
 :::
 
 Monica ikki bosqichli tasdiqlashni yoqqaningizda yoki oʻchirganingizda xat yubormaydi.

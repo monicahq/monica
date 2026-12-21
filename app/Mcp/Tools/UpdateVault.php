@@ -48,7 +48,7 @@ class UpdateVault extends Tool
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'name' => $schema->string()->description('Vault name.'),
             'description' => $schema->string()->nullable()->description('What the vault is for.'),
-            'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Colour.'),
+            'colour' => $schema->string()->enum(VaultColourEnum::values()),
             'is_default' => $schema->boolean()->description('True makes it the default vault.'),
             'structure_version_id' => $schema->integer()->description('Published contact template version new contacts start from.'),
             'shows_people' => $schema->boolean()->description('Show People (contacts, entities, groups).'),

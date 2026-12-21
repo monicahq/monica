@@ -4,7 +4,7 @@ title: Je wachtwoord wijzigen, instellen of verwijderen
 description: Wijzig je wachtwoord als je het kent, stel er een in als je account er geen heeft, of verwijder het en vertrouw op andere manieren om je aan te melden.
 slug: je-wachtwoord
 section: je-account-en-beveiliging
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Je wachtwoord wijzigen, instellen of verwijderen
@@ -23,7 +23,7 @@ Typ het in **Huidig wachtwoord**.
 :::
 
 :::step title="Vul het nieuwe in"
-Typ het in **Nieuw wachtwoord** en nogmaals in **Bevestig het nieuwe wachtwoord**. Het moet minstens 8 tekens hebben.
+Typ het in **Nieuw wachtwoord** en nogmaals in **Bevestig het nieuwe wachtwoord**. Het moet minstens 12 tekens hebben, met hoofdletters en kleine letters, een cijfer en een symbool, en mag geen wachtwoord zijn dat bekend is uit een datalek.
 :::
 
 :::step title="Sla op"
@@ -33,13 +33,13 @@ Kies **Opslaan**.
 
 Monica zegt **Je wachtwoord is gewijzigd.** Je blijft aangemeld, en het nieuwe wachtwoord typ je de volgende keer. Monica mailt je met het onderwerp **Je Monica-wachtwoord is gewijzigd**. **Laatst gewijzigd** onder het formulier zegt wanneer je het voor het laatst hebt gewijzigd.
 
-Als je je wachtwoord wijzigt, word je op je andere apparaten niet afgemeld.
+Als je je wachtwoord wijzigt, word je afgemeld in elke andere browser waarin je was aangemeld. Verbonden apps en API-sleutels blijven werken.
 
 Ben je het huidige wachtwoord vergeten, volg dan in plaats daarvan @doc(signin.forgot-password).
 
 ## Een wachtwoord instellen
 
-Een account dat is gemaakt met een externe dienst of een passkey heeft geen wachtwoord. De regel **Wachtwoord** zegt dan **Niet ingesteld**, en eenmaal geopend **Dit account heeft geen wachtwoord.** Om er een toe te voegen typ je het in **Nieuw wachtwoord** en **Bevestig het nieuwe wachtwoord**, minstens 8 tekens, en kies je **Een wachtwoord instellen**.
+Een account dat is gemaakt met een externe dienst of een passkey heeft geen wachtwoord. De regel **Wachtwoord** zegt dan **Niet ingesteld**, en eenmaal geopend **Dit account heeft geen wachtwoord.** Om er een toe te voegen typ je het in **Nieuw wachtwoord** en **Bevestig het nieuwe wachtwoord**, volgens dezelfde regels, en kies je **Een wachtwoord instellen**.
 
 Monica zegt **Je wachtwoord is ingesteld.** en mailt je met het onderwerp **Er is een wachtwoord ingesteld op je Monica-account**.
 

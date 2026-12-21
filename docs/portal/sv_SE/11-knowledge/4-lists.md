@@ -4,7 +4,7 @@ title: Håll listor
 description: Förvara en tabell vars kolumner du väljer, för sådant du fortsätter lägga till och vill jämföra med en blick.
 slug: hall-listor
 section: kunskap
-last_updated: 2026-10-27
+last_updated: 2026-12-20
 ---
 
 # Håll listor
@@ -35,7 +35,7 @@ Klicka på **Redigera kolumner** för att ändra listans form:
 - Välj **Ta bort** i en kolumns meny för att ta bort den.
 
 :::warning
-Att ta bort en kolumn raderar för alltid det som varje rad innehåller i den kolumnen.
+Att ta bort en kolumn raderar för alltid det som varje rad innehåller i den kolumnen. En rad som inte innehåller något i någon annan kolumn raderas tillsammans med den.
 :::
 
 En lista behåller alltid minst en kolumn, så den sista kan inte tas bort.

@@ -22,7 +22,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 #[Description('Show a deceased contact as living again: date cleared, Keep in touch resumed, reminders the death suspended reactivated.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
-#[IsOpenWorld(false)]
+#[IsOpenWorld]
 class RemoveContactDeceasedStatus extends Tool
 {
     use MirrorsAnApiCapability;

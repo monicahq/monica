@@ -4,7 +4,7 @@ title: Luo profiilityyppi
 description: Luo profiilityyppi asioille, jotka eivät ole ihmisiä, kuten kasveille tai yrityksille, sisäänrakennettujen Eläinten rinnalle.
 slug: profiilityypit
 section: mallit-ja-mukauttaminen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Luo profiilityyppi
@@ -47,7 +47,7 @@ Tallennuksen jälkeen profiili ilmestyy listaansa ja aukeaa omalle sivulleen, jo
 
 - **Järjestä uudelleen.** Vedä riviä muuttaaksesi järjestystä, jossa tyypit näkyvät holvin sivupalkissa.
 - **Ota pois käytöstä.** Ota tyypin kohdalla pois päältä **Tämän tyypin uusia tietueita voi luoda**. Kukaan ei voi lisätä uusia, ja nykyiset profiilit säilyvät.
-- **Poista.** Valitse **Poista** ja sitten **Poista tyyppi**. Tämä toimii vain, kun tämän tyypin profiileja ei ole. Muuten Monica sanoo **Tyyppi sisältää yhä tietueita ja säilyy.** ja ehdottaa sen sijaan sen pois käytöstä ottamista.
+- **Poista.** Valitse **Poista tämä tyyppi** ja sitten **Poista tyyppi**. Tämä toimii vain, kun tämän tyypin profiileja ei ole. Muuten Monica sanoo **Tyyppi sisältää yhä tietueita ja säilyy.** ja ehdottaa sen sijaan sen pois käytöstä ottamista.
 
 ## Seuraavat vaiheet
 

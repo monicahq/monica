@@ -4,7 +4,7 @@ title: Bir kişiyi vCard olarak dışa aktarın
 description: Tek bir kişiyi, herhangi bir adres defterinin içe aktarabileceği bir .vcf dosyası olarak indirin; bir kez teslim etmek için.
 slug: bir-kisiyi-vcard-olarak-disa-aktarin
 section: paylasma-disa-aktarma-ve-esitleme
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Bir kişiyi vCard olarak dışa aktarın
@@ -31,15 +31,16 @@ Dosyayı kişiyi alacak cihazda ya da programda açın. Çoğu adres defteri onu
 
 ## Dosyada neler var
 
-Dosya, bir adres defterinin anladıklarını içerir: ad, takma ad, doğum günü, e-posta adresleri, telefon numaraları, posta adresleri, web sitesi ve fotoğraf. Monica’da yazdığınız diğer her şey, örneğin notlar, ilişkiler ve etkinlikler, Monica’da kalır.
+Dosya, bir adres defterinin anladıklarını içerir: ad, takma ad, doğum günü ve diğer yıllık tarihler, e-posta adresleri, telefon numaraları, posta adresleri, web sitesi, kategoriler ve fotoğraf. Monica’da yazdığınız diğer her şey, örneğin notlar, ilişkiler ve etkinlikler, Monica’da kalır.
 
 :::warning
 Dosya, hassas olarak işaretlediğiniz alanları içerir. Onu alan herkes bunları okuyabilir. Yalnızca bazı ayrıntıları paylaşmak için bunun yerine @doc(sharing.create-link, "bir paylaşım bağlantısı") kullanın.
 :::
 
-## Neler mümkün değil
+## Birden fazla kişi
 
-- **Aynı anda yalnızca bir kişi.** Web üzerinden bütün bir kasayı ya da bütün hesabınızı dışa aktarmanın henüz bir yolu yok.
+- **Bir grup.** Bir grubun sayfasında **Birini ekle** seçeneğinin yanındaki menüyü açın ve **vCard olarak dışa aktar** seçeneğini seçin. Dosyada grubun kendi kartı, ardından içindeki her kişi için bir kart bulunur.
+- **Bir kasanın tamamı ya da hesabınızın tamamı.** Ayarlarınızdaki **Dışa aktar** ya da kasanın ayarlarındaki **Bu kasayı dışa aktar**, bir vCard değil, bir `.json` dosyası olan bir Monica dışa aktarması hazırlar; onu yedi gün boyunca indirebilirsiniz.
 
 Bir kişi dosyasını içeri almak için @doc(import.vcard) sayfasını izleyin. Bir telefondan kişi almak ya da bir telefonu ve bir kasayı sürekli eşitlenmiş tutmak için [CardDAV ve CalDAV](/docs/carddav)’ı kurun. İki yönde de çalışır.
 

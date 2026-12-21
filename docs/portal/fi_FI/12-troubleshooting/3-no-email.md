@@ -4,7 +4,7 @@ title: En saa sähköposteja
 description: Tarkista roskapostikansio, osoitteesi ja Lähetetyt sähköpostit -loki selvittääksesi, miksi kirjautumis-, salasana- tai muistutussähköposti ei saapunut.
 slug: en-saa-sahkopostia
 section: vianmaaritys
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # En saa sähköposteja
@@ -31,7 +31,7 @@ Jos pääset kirjautumaan sisään, avaa asetuksesi, valitse **Lokit** ja katso 
 
 Kun mitään sähköpostia ei lähde, tarkista nämä järjestyksessä:
 
-1. **Jonotyöntekijä on käynnissä ja palvelee `high`-jonoa.** Jokainen Monican lähettämä sähköposti odottaa `high`-jonossa, ilmoituskanavan testiviestiä lukuun ottamatta. Ilman työntekijää, joka käsittelee sitä jonoa, mitään ei lähetetä.
+1. **Jonotyöntekijä on käynnissä ja palvelee jonoja `high` ja `low`.** Jokainen Monican lähettämä sähköposti odottaa `high`-jonossa, lukuun ottamatta ilmoituskanavan testiviestiä, joka lähtee heti, sekä päivittäistä yhteenvetoa ja **Pidä yhteyttä** -sähköpostia, jotka lähtevät `low`-jonosta. Ilman työntekijää, joka käsittelee niitä jonoja, mitään ei lähetetä.
 2. **Sähköpostipalvelu on määritetty.** Tarkista instanssin sähköpostiasetukset ympäristöstä tai ylläpitäjän asetusnäytöstä.
 3. **Lähettäjä ei kirjoita lokiin.** `log`-lähettäjällä sähköpostit kirjoitetaan sovelluksen lokiin lähettämisen sijaan. Se on hyödyllistä kehityskoneella, eikä koskaan sitä, mitä käytössä haluat.
 

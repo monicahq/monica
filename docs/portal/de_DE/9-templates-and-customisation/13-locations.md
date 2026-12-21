@@ -4,7 +4,7 @@ title: Die Orte, an denen Ihre Dinge aufbewahrt werden
 description: Beschreiben Sie die Orte, an denen Ihre Dinge aufbewahrt werden, vom Haus bis zur Kiste im Regal.
 slug: standorte
 section: vorlagen-und-anpassung
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Die Orte, an denen Ihre Dinge aufbewahrt werden
@@ -49,4 +49,4 @@ Wählen Sie bei einem Standort **Löschen**. Die Schaltfläche bleibt ausgegraut
 
 ## Was in einen Standort gehört
 
-Standorte sind die Orte, an denen die Dinge, die Sie besitzen, aufbewahrt werden, sobald die Dinge selbst festgehalten werden können. Bis dahin legen Sie die Orte an, die Sie brauchen. Die Arten von Dingen und die Angaben, die jede Art trägt, sind die [Besitztypen](possession-types).
+Standorte sind die Orte, an denen Ihr @doc(customise.possessions, "Besitz") aufbewahrt wird, wie @doc(customise.possession-locations) zeigt. Die Arten von Dingen und die Angaben, die jede Art trägt, sind die @doc(customise.possession-types, "Besitztypen").

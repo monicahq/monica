@@ -4,7 +4,7 @@ title: Narsalaringiz saqlanadigan joylar
 description: Narsalaringiz saqlanadigan joylarni tasvirlang, uydan tortib javondagi qutigacha.
 slug: joylar
 section: shablonlar-va-moslashtirish
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Narsalaringiz saqlanadigan joylar
@@ -49,4 +49,4 @@ Joyda **O’chirish** ni tanlang. Joy boshqalarini saqlayotgan paytda tugma kulr
 
 ## Joyda nima turadi
 
-Joylar bu egalik qiladigan narsalaringiz saqlanadigan joy, narsalarning oʻzini yozish mumkin boʻlgandan keyin. Shungacha kerak boʻladigan joylarni yarating. Narsa turlari va har bir tur olib yuradigan tafsilotlar [mulk turlari](possession-types) hisoblanadi.
+Joylar sizning @doc(customise.possessions, "mol-mulklaringiz") saqlanadigan joydir, buni @doc(customise.possession-locations) koʻrsatadi. Narsa turlari va har bir tur olib yuradigan tafsilotlar @doc(customise.possession-types, "mulk turlari") hisoblanadi.

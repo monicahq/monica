@@ -4,7 +4,7 @@ title: Create a vault
 description: Start a new vault for another part of your life, such as work, and see what the free plan allows.
 slug: create-a-vault
 section: vaults
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Create a vault
@@ -47,7 +47,7 @@ Monica says **The vault is created** and shows it on **Your vaults**. Open it to
 
 ## What the new vault starts with
 
-A new vault starts empty. For new contacts, it uses **Basic contact**, the template Monica prepared for you, and for animals, **Basic animal**. When your account has more than one contact template, the form also shows **What a new contact starts from**, with a **Default template** list, so you can choose another from the start. You can change it later in the vault’s settings.
+A new vault starts with one contact: the one that stands for you, so you can link the people you add to yourself. For new contacts, it uses **Basic contact**, the template Monica prepared for you, and for animals, **Basic animal**. When your account has more than one contact template, the form also shows **What a new contact starts from**, with a **Default template** list, so you can choose another from the start. You can change it later in the vault’s settings.
 
 ## The default vault
 

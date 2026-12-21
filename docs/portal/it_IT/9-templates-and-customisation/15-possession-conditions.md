@@ -4,7 +4,7 @@ title: Indica in che stato sono le tue cose
 description: Imposta gli stati in cui può trovarsi un bene, dal migliore al peggiore, ciascuno con il suo colore.
 slug: condizioni-dei-beni
 section: modelli-e-personalizzazione
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Indica in che stato sono le tue cose
@@ -15,7 +15,7 @@ Apri le impostazioni e, sotto **Beni**, scegli **Condizioni dei beni**.
 
 Il tuo account ne ha sei all’inizio, dalla migliore alla peggiore: **Nuovo**, **Come nuovo**, **Usato**, **Consumato**, **Danneggiato** e **Rotto**. Sono scritte nella lingua che hai usato quando hai creato l’account e puoi modificarle, spostarle o eliminarle tutte.
 
-Assegnare a un bene la sua condizione arriverà in una versione successiva. Per ora prepari l’elenco.
+Un bene non ha ancora una condizione propria. L’elenco viene offerto quando registri la condizione prima e dopo un @doc(customise.possession-maintenance, "intervento di manutenzione"), e la condizione in cui un @doc(customise.possession-loans, "prestito") è partito ed è tornato.
 
 ## Aggiungi una condizione
 

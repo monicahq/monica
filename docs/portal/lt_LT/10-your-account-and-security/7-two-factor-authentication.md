@@ -4,7 +4,7 @@ title: Dviejų veiksnių tapatybės nustatymo įjungimas
 description: Prie prisijungimo pridėkite šešių skaitmenų kodą iš tapatybės nustatymo programos, kad pavogtas slaptažodis vienas negalėtų atidaryti jūsų paskyros.
 slug: dvieju-veiksniu-tapatybes-nustatymas
 section: jusu-paskyra-ir-sauga
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Dviejų veiksnių tapatybės nustatymo įjungimas
@@ -62,7 +62,7 @@ Saugos raktas tik prideda žingsnį po slaptažodžio. Prieigos raktas pakeičia
 Skiltyje **Saugumas ir prieiga** atidarykite **Dviejų veiksnių tapatybės nustatymas**, pasirinkite **Išjungti**, tada patvirtinkite.
 
 :::warning
-Išjungus pamirštamas susiejimas su jūsų programa ir atkūrimo kodai. Vėl prisijungiate vien slaptažodžiu. Norėdami įjungti iš naujo, programą susiejate nuo pradžių.
+Išjungus pamirštamas susiejimas su jūsų programa ir atkūrimo kodai. Vėl prisijungiate vien slaptažodžiu, nebent pridėjote saugos raktą: jo vis tiek prašoma, o atkūrimo kodai toliau veikia. Norėdami įjungti iš naujo, programą susiejate nuo pradžių.
 :::
 
 Monica nesiunčia laiško, kai dviejų veiksnių tapatybės nustatymą įjungiate ar išjungiate.

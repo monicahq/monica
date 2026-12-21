@@ -4,7 +4,7 @@ title: Oszd meg a sablont fájlként
 description: Exportálj egy sablont vagy egyetlen szakaszt fájlként, és hozd be egy másik fiókba vagy példányba.
 slug: oszd-meg-a-sablont-fajlkent
 section: sablonok-es-testreszabas
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Oszd meg a sablont fájlként
@@ -25,7 +25,7 @@ Csak a közzétett verzióval rendelkező sablon exportálható.
 
 ::::steps
 :::step title="Nyisd meg a megosztás képernyőt"
-Nyisd meg a sablont a beállításaidban, nyisd meg az **Új verzió létrehozása** menüjét, és válaszd a **Megosztás a piactéren** lehetőséget. A képernyő címe **A(z) Barátok megosztása**, a sablonod nevével, és két megosztási módot kínál.
+Nyisd meg a sablont a beállításaidban, nyisd meg az **Új verzió létrehozása** menüjét, és válaszd a **Megosztás a piactéren** lehetőséget, amely **A sablon exportálása** feliratú, ha a piactér nincs megnyitva a fiókodon. A képernyő címe **A(z) Barátok megosztása**, a sablonod nevével, és két megosztási módot kínál.
 :::
 
 :::step title="Nyisd meg a fájlt"

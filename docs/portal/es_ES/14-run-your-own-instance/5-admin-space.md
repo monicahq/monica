@@ -4,7 +4,7 @@ title: Para qué sirve el espacio de administración
 description: Comprenda qué puede hacer un administrador en el espacio de administración, qué contiene cada área, qué queda fuera de su alcance y cómo se registra cada acción.
 slug: espacio-de-administracion
 section: ejecutar-su-propia-instancia
-last_updated: 2026-12-06
+last_updated: 2026-12-20
 ---
 
 # Para qué sirve el espacio de administración
@@ -31,6 +31,7 @@ Las demás áreas se agrupan según lo que se hace en ellas.
 
 - **Revisión del mercado**: las plantillas que la gente envió al @doc(marketplace.overview, "mercado"), que aprueba o rechaza. Véase @doc(admin.moderation).
 - **Informes de agentes**: problemas que encontraron los agentes de IA al trabajar en la cuenta de alguien, cada uno con lo que se pidió y la corrección que sugiere el agente.
+- **Lista de espera**: las direcciones que dejaron los visitantes para esperar una cuenta mientras el registro está cerrado. Admitir una envía a esa persona un correo con un enlace para crear su cuenta.
 
 **Personas** contiene quién está en la instancia:
 

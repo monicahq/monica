@@ -339,14 +339,15 @@ use Override;
 Monica is a personal directory. It holds contacts, grouped into vaults, described by templates the
 account has shaped for itself.
 
-Every capability here is confined to the account the presented key belongs to. A vault or a contact
+Every capability here, except those offered only to an administrator of the instance, is confined to
+the account the presented key belongs to. A vault or a contact
 outside it does not exist as far as this server is concerned, and asking for one answers not found
 rather than forbidden. Reach a vault, a contact or any record by its id, the `id` every listing gives
 you.
 
 A vault, a contact and a life event each carry two links. links.web opens the page in Monica for the
 person you are working for, and is the one to show them. links.self is the JSON API address, which
-answers only to an API key and refuses a browser, so never hand it to the person.
+answers only to an API key or an OAuth token and refuses a browser, so never hand it to the person.
 
 Nothing here invents a rule of its own: each capability answers exactly as the equivalent JSON API
 endpoint would, and a change made here is written to the account log as having arrived from an

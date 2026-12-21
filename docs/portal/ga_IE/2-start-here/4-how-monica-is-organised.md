@@ -4,7 +4,7 @@ title: Conas a eagraítear Monica
 description: Tuig conas a oireann cuntais, taisceadáin, teagmhálaithe, próifílí agus teimpléid dá chéile agus cad a bhaineann le cad i Monica.
 slug: conas-a-eagraitear-monica
 section: tosaigh-anseo
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Conas a eagraítear Monica
@@ -51,7 +51,7 @@ Tá tábhacht leis an difríocht do ghaolta. Is féidir le Ross a bheith ina **c
 
 ## Múnlaíonn teimpléid gach leathanach
 
-Socraíonn teimpléad cad a choinníonn leathanach: cé na cluaisíní atá air, cé na rannáin a thaispeánann gach cluaisín, agus cé na réimsí a thairgeann gach rannán. Tosaíonn Monica thú le dhá cheann, **Teagmhálaí bunúsach** do dhaoine agus **Ainmhí bunúsach** do pheataí.
+Socraíonn teimpléad cad a choinníonn leathanach: cé na cluaisíní atá air, cé na rannáin a thaispeánann gach cluaisín, agus cé na réimsí a thairgeann gach rannán. Úsáideann gach taisceadán nua **Teagmhálaí bunúsach** do dhaoine agus **Ainmhí bunúsach** do pheataí. Tugann Monica **Na bunghnéithe**, **Cairde agus teaghlach**, **Líonra gairmiúil** agus **An pictiúr iomlán** duit freisin do dhaoine, agus **Ainmhí** do pheataí, le roghnú ina n-ionad.
 
 Nuair a d’oscail tú leathanach Rachel in @doc(start.first-contact), tháinig a cluaisíní **Ginearálta** agus **Slite chun teagmháil a dhéanamh** ó **Teagmhálaí bunúsach**. Bíonn na cluaisíní **Forbhreathnú** agus **Gaolta** ann i gcónaí, cibé teimpléad atá i gceist.
 
@@ -65,7 +65,7 @@ Is leatsa an chuid eile ar fad le múnlú trí theimpléid. Níl lá breithe ná
 
 ## An teagmhálaí a sheasann duit féin
 
-Tá smaoineamh ag Monica ar theagmhálaí a léiríonn tú, ar a dtugtar an teagmhálaí Mise. Ní chruthaíonn aon scáileán é fós, mar sin ní fheicfidh tú é i do thaisceadán inniu.
+Coinníonn gach taisceadán teagmhálaí a léiríonn tú, ar a dtugtar an teagmhálaí Mise. Cruthaíonn Monica é leis an taisceadán, faoi d’ainm, agus tá **Tú** marcáilte ar a leathanach. Ní áirítear é i dtreo an phlean shaor in aisce ar monicahq.com.
 
 ## Na chéad chéimeanna eile
 

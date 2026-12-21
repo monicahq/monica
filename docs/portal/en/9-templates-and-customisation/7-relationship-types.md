@@ -4,7 +4,7 @@ title: Add your own relationship types
 description: Add relationship types of your own, such as Godparent, and file them under a category.
 slug: relationship-types
 section: templates-and-customisation
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Add your own relationship types
@@ -52,7 +52,7 @@ The direction of a type stays fixed once relationships use it, and always for a 
 ## Stop offering a type, or delete it
 
 - **Stop offering it.** On the type, turn off **Offer this type for new relationships**. It leaves the relationship form, and everything already written with it keeps reading as it does.
-- **Delete it.** Choose **Delete**, then **Delete the type**. This works only for a type you added that no relationship uses. Monica refuses the others: **The type came with your account and stays**, or **Relationships are written with this type, so it stays**.
+- **Delete it.** Choose **Delete this type**, then **Delete the type**. This works only for a type you added that no relationship uses. Monica refuses the others: **The type came with your account and stays**, or **Relationships are written with this type, so it stays**.
 
 ## Categories
 

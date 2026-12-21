@@ -4,7 +4,7 @@ title: Déan cur síos ar na rudaí atá agat
 description: Socraigh na cineálacha rudaí atá agat agus na sonraí a ghlacann gach cineál, comhroinnte ag gach taisceadán de do chuntas.
 slug: cinealacha-sealuchais
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Déan cur síos ar na rudaí atá agat
@@ -19,7 +19,7 @@ Tagann 25 cineál scríofa cheana le do chuntas, gach ceann le réimsí a oirean
 
 Tá siad scríofa sa teanga a roghnaigh tú nuair a chláraigh tú. Is leatsa iad cosúil le haon chineál a chruthaíonn tú: athainmnigh iad, athraigh a réimsí, nó scrios na cinn nach bhfuil siad uait. Ní fhilleann cineál a scriosann tú.
 
-Déanann cineál cur síos ar chineál ruda. Is é an liosta ar leith de [shuíomhanna](locations) an áit a gcoinnítear na rudaí, agus is iad na rudaí féin do chuid @doc(customise.possessions, "sealúchas").
+Déanann cineál cur síos ar chineál ruda. Is é an liosta ar leith de @doc(customise.locations, "shuíomhanna") an áit a gcoinnítear na rudaí, agus is iad na rudaí féin do chuid @doc(customise.possessions, "sealúchas").
 
 ## Cuir cineál leis
 
@@ -55,6 +55,7 @@ Má bhaintear grúpa, coinnítear a réimsí. Éiríonn siad neamhspleách, i nd
 | --- | --- |
 | Téacs | Cúpla focal, mar shraithuimhir |
 | Uimhir | Cainníocht, mar rátáil chumhachta |
+| Bliain | Bliain, mar shampla an bhliain ar tháirgeadh é |
 | Dáta | Lá, mar dheireadh barántais |
 | Tá nó níl | Ceann de dhá fhreagra |
 | Rogha ó liosta | Ceann de na roghanna a scríobh tú |

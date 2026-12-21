@@ -4,7 +4,7 @@ title: Ihre Sprache, Formate und Zeitzone wählen
 description: Legen Sie die Sprache, die Zeit- und Datumsformate, die Trennzeichen für Zahlen, die Zeitzone und die Tresorliste fest, die Monica auf jedem Gerät für Sie verwendet.
 slug: einstellungen
 section: ihr-konto-und-die-sicherheit
-last_updated: 2026-12-17
+last_updated: 2026-12-20
 ---
 
 # Ihre Sprache, Formate und Zeitzone wählen
@@ -15,7 +15,7 @@ last_updated: 2026-12-17
 
 ## Sprache und Formate
 
-- **Sprache** ist die Sprache, in der Monica angezeigt wird. Monica spricht 31 Sprachen. Auch die Namen Ihrer Kontakte werden so sortiert, wie diese Sprache sortiert.
+- **Sprache** ist die Sprache, in der Monica angezeigt wird. Monica spricht 33 Sprachen. Auch die Namen Ihrer Kontakte werden so sortiert, wie diese Sprache sortiert.
 - **Zeitformat** ist **24-Stunden**, wie in 14:00, oder **12-Stunden**, wie in 2:00 PM.
 - **Datumsformat** bestimmt die Reihenfolge von Tag, Monat und Jahr. Die Liste zeigt jede Wahl als Beispieldatum, etwa 21.09.2026. Die erste folgt der üblichen Reihenfolge Ihrer Sprache.
 - **Zahlenformat** bestimmt die Trennzeichen in einer Zahl. Die Liste zeigt jede Wahl als Beispiel, etwa 1.234,56. Die erste folgt Ihrer Sprache.

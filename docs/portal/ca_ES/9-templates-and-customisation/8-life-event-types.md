@@ -4,7 +4,7 @@ title: Afegeix els teus propis tipus d’activitat
 description: Afegeix els tipus d’activitat que necessites, com un dinar d’Acció de Gràcies, amb una icona, un color i una categoria.
 slug: afegeix-els-teus-propis-tipus-d-activitat
 section: plantilles-i-personalitzacio
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Afegeix els teus propis tipus d’activitat
@@ -27,7 +27,7 @@ Escull una marca, la icona i el color que mostra a la cronologia. A **Nom**, esc
 :::
 
 :::step title="Afegeix-ne els camps"
-A **Camps**, afegeix el que vols que es pregunti cada vegada, com ara `Qui ho va organitzar`, amb **Text curt** com a **Mena de resposta que admet**, o `Plat que vas portar`, amb **Llista desplegable**. Per a una resposta amb opcions, afegeix-ne les redaccions a **Opcions ofertes**. Marca **Obligatori** quan un camp s’hagi d’omplir sempre. Agrupa els camps amb **Afegeix un grup** quan n’hi hagi molts.
+A **Camps**, afegeix el que vols que es pregunti cada vegada, com ara `Qui ho va organitzar`, amb **Text curt** com a **Mena de resposta que admet**, o `Plat que vas portar`, amb **Llista desplegable**. Per a una resposta amb opcions, afegeix-ne les redaccions a **Opcions ofertes**. Marca **Obligatori** quan un camp s’hagi d’omplir sempre. Agrupa els camps amb **Afegeix un bloc** quan n’hi hagi molts.
 :::
 
 :::step title="Afegeix-lo"

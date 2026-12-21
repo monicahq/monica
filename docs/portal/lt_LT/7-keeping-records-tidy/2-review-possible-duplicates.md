@@ -4,7 +4,7 @@ title: Peržiūrėkite galimus dublikatus
 description: Pažiūrėkite, kuriuos kontaktus Monica siūlo kaip galimai tą patį žmogų, kodėl juos pasiūlė, ir pažymėkite poras, kurios tokios nėra.
 slug: perziurekite-galimus-dublikatus
 section: tvarkingi-irasai
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Peržiūrėkite galimus dublikatus
@@ -22,7 +22,7 @@ Prie kiekvienos poros nurodyta, kodėl ji pasiūlyta, pavyzdžiui, **jų vardai 
 
 Kontaktas, kuris reiškia jus, niekada nesiūlomas.
 
-Monica ieško fone, trimis momentais: netrukus po to, kai pridedate kontaktą, kiekvieną naktį visame seife ir kai ją paprašote. Naktinė paieška taip pat pastebi šabloną, kuris ką tik gavo atpažįstamąjį lauką. Kol į seifą rašomas importas, Monica laukia ir, importui pasibaigus, seife ieško vieną kartą.
+Monica ieško fone, trimis momentais: netrukus po to, kai pridedate kontaktą arba pakeičiate jo vardą, kiekvieną naktį visame seife ir kai ją paprašote. Naktinė paieška taip pat pastebi šabloną, kuris ką tik gavo atpažįstamąjį lauką. Kol į seifą rašomas importas, Monica laukia ir, importui pasibaigus, seife ieško vieną kartą.
 
 ## Atidarykite sąrašą
 

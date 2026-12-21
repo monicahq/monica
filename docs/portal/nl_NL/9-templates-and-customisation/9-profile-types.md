@@ -4,7 +4,7 @@ title: Een profieltype aanmaken
 description: Maak een profieltype aan voor dingen die geen personen zijn, zoals planten of bedrijven, naast de ingebouwde Dieren.
 slug: profieltypen
 section: sjablonen-en-aanpassen
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Een profieltype aanmaken
@@ -47,7 +47,7 @@ Eenmaal opgeslagen verschijnt een profiel in zijn lijst en opent het op een eige
 
 - **Volgorde wijzigen.** Sleep een rij om de volgorde te wijzigen waarin de soorten in de zijbalk van de kluis staan.
 - **Uitschakelen.** Zet bij de soort **Er kunnen nieuwe records van dit type worden gemaakt** uit. Niemand kan nieuwe toevoegen, en de bestaande profielen blijven.
-- **Verwijderen.** Kies **Verwijderen** en daarna **Het type verwijderen**. Dit werkt alleen zolang er geen profiel van die soort bestaat. Anders zegt Monica **Het type bevat nog records en blijft**, en stelt voor het in plaats daarvan uit te schakelen.
+- **Verwijderen.** Kies **Dit type verwijderen** en daarna **Het type verwijderen**. Dit werkt alleen zolang er geen profiel van die soort bestaat. Anders zegt Monica **Het type bevat nog records en blijft**, en stelt voor het in plaats daarvan uit te schakelen.
 
 ## Volgende stappen
 

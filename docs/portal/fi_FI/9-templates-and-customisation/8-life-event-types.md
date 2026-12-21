@@ -4,7 +4,7 @@ title: Lisää omia aktiviteettityyppejä
 description: Lisää tarvitsemasi aktiviteettityypit, kuten kiitospäivän illallinen, kuvakkeen, värin ja luokan kera.
 slug: aktiviteettityypit
 section: mallit-ja-mukauttaminen
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Lisää omia aktiviteettityyppejä
@@ -27,7 +27,7 @@ Valitse merkki, kuvake ja väri, jolla se näkyy aikajanalla. Kirjoita kohtaan *
 :::
 
 :::step title="Lisää sen kentät"
-Lisää kohtaan **Kentät** se, mitä haluat kysyttävän joka kerta, kuten `Kuka isännöi`, jossa **Vastauksen laji** on **Lyhyt teksti**, tai `Tuomasi ruoka`, jossa se on **Pudotusvalikko**. Valintaa varten lisää sanamuodot kohtaan **Tarjotut vaihtoehdot**. Rastita **Pakollinen**, kun kenttä on aina täytettävä. Ryhmittele kenttiä valinnalla **Lisää ryhmä**, kun niitä on paljon.
+Lisää kohtaan **Kentät** se, mitä haluat kysyttävän joka kerta, kuten `Kuka isännöi`, jossa **Vastauksen laji** on **Lyhyt teksti**, tai `Tuomasi ruoka`, jossa se on **Pudotusvalikko**. Valintaa varten lisää sanamuodot kohtaan **Tarjotut vaihtoehdot**. Rastita **Pakollinen**, kun kenttä on aina täytettävä. Ryhmittele kenttiä valinnalla **Lisää lohko**, kun niitä on paljon.
 :::
 
 :::step title="Lisää se"

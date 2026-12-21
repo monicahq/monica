@@ -4,7 +4,7 @@ title: Valitse uusi salasana, kun unohdit vanhan
 description: Pyydä sähköpostilinkki, jolla valitset uuden salasanan, ja opi, kuinka kauan linkki kestää ja mitä Monica tekee seuraavaksi.
 slug: unohditko-salasanasi
 section: tilisi-ja-turvallisuus
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Valitse uusi salasana, kun unohdit vanhan
@@ -25,7 +25,7 @@ Monica kertoo, että linkki on tulossa, jos osoitteella on tili. Avaa viesti, jo
 :::
 
 :::step title="Valitse uusi salasana"
-Kirjoita se kenttään **Uusi salasana** ja uudelleen kenttään **Vahvista salasana**. Siinä on oltava vähintään 8 merkkiä. Valitse **Vaihda salasanani**.
+Kirjoita se kenttään **Uusi salasana** ja uudelleen kenttään **Vahvista salasana**. Siinä on oltava vähintään 12 merkkiä, isoja ja pieniä kirjaimia, numero ja symboli, eikä se saa olla tietovuodosta tuttu salasana. Valitse **Vaihda salasanani**.
 :::
 
 :::step title="Kirjaudu"
@@ -39,7 +39,7 @@ Sen jälkeen Monica lähettää sinulle sähköpostia aiheella **Salasanasi palv
 
 - **Viesti on kaikille sama.** Monica vahvistaa linkin olevan tulossa riippumatta siitä, onko osoitteella tili, joten kukaan ei voi selvittää tämän näkymän avulla, kuka on rekisteröitynyt.
 - **Yksi linkki minuutissa.** Uudelleen pyytäminen heti ei lähetä mitään uutta. Odota minuutti.
-- **Vanha linkki lakkaa toimimasta.** Jos näet **Tuo linkki ei enää toimi. Pyydä uusi.**, tunti on kulunut tai olet jo käyttänyt linkin.
-- **Pysyt kirjautuneena muualla.** Salasanan vaihtaminen ei kirjaa sinua ulos muilta laitteiltasi.
+- **Vanha linkki lakkaa toimimasta.** Kun tunti on kulunut tai olet käyttänyt linkin, Monica hylkää sen. Pyydä uusi.
+- **Sinut kirjataan ulos muualta.** Salasanan vaihtaminen kirjaa sinut ulos kaikista muista selaimista, joissa olit kirjautuneena. Yhdistetyt sovellukset ja API-avaimet toimivat edelleen.
 
 Jos sähköpostia ei tule, katso roskapostikansiosta ja pyydä sitten uudelleen.

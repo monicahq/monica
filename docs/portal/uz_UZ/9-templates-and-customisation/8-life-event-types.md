@@ -4,7 +4,7 @@ title: Oʻz faoliyat turlaringizni qoʻshing
 description: Kerakli faoliyat turlarini qoʻshing, masalan Shukrona kuni ziyofati, nishoncha, rang va turkum bilan.
 slug: faoliyat-turlari
 section: shablonlar-va-moslashtirish
-last_updated: 2026-11-29
+last_updated: 2026-12-20
 ---
 
 # Oʻz faoliyat turlaringizni qoʻshing
@@ -27,7 +27,7 @@ Belgi tanlang, bu uning Xronologiyada koʻrsatadigan nishoncha va rang. **Nom** 
 :::
 
 :::step title="Maydonlarini qoʻshing"
-**Maydonlar** ostida har safar soʻralishini xohlagan narsani qoʻshing, masalan `Kim mezbon boʻlgan`, **Qabul qilinadigan javob turi** sifatida **Qisqa matn** bilan, yoki `Olib kelgan taomingiz`, **Ochiladigan roʻyxat** bilan. Tanlov uchun uning variantlarini **Taklif etilgan tanlovlar** ostida qoʻshing. Maydon har doim toʻldirilishi kerak boʻlsa, **Majburiy** ni belgilang. Maydonlar koʻp boʻlsa, ularni **Guruh qoʻshish** bilan guruhlang.
+**Maydonlar** ostida har safar soʻralishini xohlagan narsani qoʻshing, masalan `Kim mezbon boʻlgan`, **Qabul qilinadigan javob turi** sifatida **Qisqa matn** bilan, yoki `Olib kelgan taomingiz`, **Ochiladigan roʻyxat** bilan. Tanlov uchun uning variantlarini **Taklif etilgan tanlovlar** ostida qoʻshing. Maydon har doim toʻldirilishi kerak boʻlsa, **Majburiy** ni belgilang. Maydonlar koʻp boʻlsa, ularni **Blok qoʻshish** bilan guruhlang.
 :::
 
 :::step title="Qoʻshing"

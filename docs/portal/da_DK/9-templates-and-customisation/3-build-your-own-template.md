@@ -4,7 +4,7 @@ title: Byg din egen kontaktskabelon
 description: Kopiér Enkel kontakt, tilføj et afsnit om Hvordan vi mødte hinanden, udgiv din skabelon og tilføj en ven med den, trin for trin.
 slug: byg-din-egen-kontaktskabelon
 section: skabeloner-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Byg din egen kontaktskabelon
@@ -91,7 +91,7 @@ I din boks **Privat** vælger du **Personer** og derefter **Tilføj nogen**.
 :::
 
 :::step title="Vælg skabelonen"
-Under **Hvad denne kontakt tager udgangspunkt i** vælger du **Venner** i **Skabelon**. Listen vises, fordi din konto nu har mere end én kontaktskabelon.
+Under **Hvad denne kontakt tager udgangspunkt i** vælger du **Venner** i **Skabelon**. Listen rummer alle udgivne kontaktskabeloner, din konto tilbyder.
 :::
 
 :::step title="Skriv navnet"
@@ -109,8 +109,8 @@ Du kopierede en skabelon, ændrede den som kladde, udgav den og gav en ny kontak
 
 Hvis et trin ikke svarede til det, du ser:
 
-- **Ingen liste Skabelon i formularen til en ny kontakt.** Den vises kun, når du har mere end én udgivet kontaktskabelon. Tjek, at du udgav **Venner** i trin 3.
-- **Tilføj et felt afvises.** Byggeren viser en udgivet version. Vælg **Opret en ny version** for først at starte en kladde.
+- **Venner findes ikke på listen Skabelon.** Listen rummer kun udgivne skabeloner. Tjek, at du udgav **Venner** i trin 3.
+- **Der er ingen Tilføj et felt.** Byggeren viser en udgivet version. Vælg **Opret en ny version** for først at starte en kladde.
 
 ## Næste skridt
 

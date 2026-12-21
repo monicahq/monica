@@ -4,26 +4,24 @@ title: Fusionar dos contactos
 description: Fusione dos fichas de una misma persona en una sola, elija qué conservar cuando no coinciden y deshaga la fusión si es necesario.
 slug: fusionar-dos-contactos
 section: mantener-los-registros-ordenados
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Fusionar dos contactos
 
-Cuando una persona tiene dos fichas, fusiónelas. Una ficha se queda y la otra se absorbe en ella: pasan a la primera sus respuestas, su foto, sus recordatorios y sus enlaces para compartir. No se descarta nada y puede deshacer la fusión.
+Cuando una persona tiene dos fichas, fusiónelas. Una ficha se queda y la otra se absorbe en ella: pasan a la primera sus respuestas, su foto, sus recordatorios, sus enlaces para compartir, sus pertenencias a grupos, sus relaciones y las actividades en las que participa. No se descarta nada y puede deshacer la fusión.
 
 Imagine que su teléfono sincronizó una segunda Phoebe Buffay, con su correo del trabajo, junto a la Phoebe que escribió a mano. Conserva su propia ficha y trae la otra a ella.
 
 ## Elegir qué ficha se queda
 
-La ficha desde cuya página empieza es la que se queda. Se conservan su nombre, su dirección y su plantilla. Por eso conviene empezar desde la mejor de las dos, normalmente la que mismo rellenó.
+La ficha desde cuya página empieza es la que se queda. Se conservan su dirección y su plantilla, y también su nombre, salvo que elija el otro donde los dos nombres no coincidan. Por eso conviene empezar desde la mejor de las dos, normalmente la que usted mismo rellenó.
 
 El contacto que le representa a usted puede quedarse, pero nunca puede ser absorbido por otro contacto.
 
-## Pasar primero las relaciones y las actividades
+## Relaciones y actividades
 
-Una fusión trae lo que está escrito en la otra ficha, pero no sus relaciones ni las actividades en las que participa. Esas se quedan con la ficha absorbida, fuera de la vista.
-
-Antes de fusionar, abra la pestaña **Relaciones** de la ficha que desaparece y vuelva a añadir cada una de sus relaciones en la ficha que se queda; después quítelas de la que desaparece. Para sus actividades, abra cada una desde la ficha que desaparece y añada a la persona que se queda en **Quién estaba**. @doc(relationships.edit) y @doc(life-events.record) muestran cómo.
+Una fusión también pasa a la ficha que se queda las relaciones de la otra ficha y las actividades en las que participa. Una relación que la ficha que se queda ya tiene, con la misma persona y del mismo tipo, se conserva una sola vez. Una actividad en la que participaron las dos fichas incluye a la persona una sola vez.
 
 ## Fusionarlas
 

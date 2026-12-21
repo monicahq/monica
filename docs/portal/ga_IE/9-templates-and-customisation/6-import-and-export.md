@@ -4,7 +4,7 @@ title: Comhroinn teimpléad mar chomhad
 description: Easpórtáil teimpléad nó rannán amháin mar chomhad agus iompórtáil é isteach i gcuntas nó ásc eile.
 slug: comhroinn-teimplead-mar-chomhad
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-09-29
+last_updated: 2026-12-20
 ---
 
 # Comhroinn teimpléad mar chomhad
@@ -25,7 +25,7 @@ Ní féidir ach teimpléad a bhfuil leagan foilsithe aige a easpórtáil.
 
 ::::steps
 :::step title="Oscail an scáileán comhroinnte"
-Oscail an teimpléad i do shocruithe, oscail roghchlár **Cruthaigh leagan nua**, agus roghnaigh **Comhroinn ar an margadh**. Tairgeann an scáileán **Comhroinn Cairde**, le hainm do theimpléid, dhá bhealach chun comhroinnt.
+Oscail an teimpléad i do shocruithe, oscail roghchlár **Cruthaigh leagan nua**, agus roghnaigh **Comhroinn ar an margadh**, a léann **Easpórtáil an teimpléad** nuair nach bhfuil an margadh oscailte ar do chuntas. Tairgeann an scáileán **Comhroinn Cairde**, le hainm do theimpléid, dhá bhealach chun comhroinnt.
 :::
 
 :::step title="Oscail an comhad"

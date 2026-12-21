@@ -4,7 +4,7 @@ title: Ange vilket skick dina saker är i
 description: Ställ in de skick en ägodel kan ha, från bäst till sämst, var och en med sin färg.
 slug: ange-vilket-skick-dina-saker-ar-i
 section: mallar-och-anpassning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Ange vilket skick dina saker är i
@@ -15,7 +15,7 @@ Ett ägodelsskick anger i vilket skick en sak är: **Ny**, **Begagnad**, **Trasi
 
 Ditt konto börjar med sex, från bäst till sämst: **Ny**, **Som ny**, **Begagnad**, **Sliten**, **Skadad** och **Trasig**. De är skrivna på det språk du använde när du skapade ditt konto, och du kan ändra, flytta eller radera vilket som helst av dem.
 
-Att ge en ägodel dess skick kommer i en senare version. Tills vidare förbereder du listan.
+En ägodel har ännu inget skick av sig själv. Listan erbjuds när du registrerar skicket före och efter ett @doc(customise.possession-maintenance, "underhållsjobb"), och det skick ett @doc(customise.possession-loans, "lån") lämnade den i och kom tillbaka i.
 
 ## Lägg till ett skick
 

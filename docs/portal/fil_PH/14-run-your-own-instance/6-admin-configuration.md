@@ -4,7 +4,7 @@ title: Baguhin ang mga setting ng instance mula sa espasyo ng admin
 description: Baguhin ang setting ng instance mo mula sa espasyo ng admin, ibalik ito sa halaga ng deployment, basahin ang mga babala, at irehistro ang Telegram bot.
 slug: baguhin-ang-mga-setting-ng-instance
 section: patakbuhin-ang-sarili-mong-instance
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Baguhin ang mga setting ng instance mula sa espasyo ng admin
@@ -78,6 +78,7 @@ May ilang pagbabagong nag-aalis ng isang bagay. Para sa mga iyon, nagpapakita ng
 | --- | --- |
 | Pag-off ng mga sign in link | Titigil sa paggana ang mga link na naipadala na sa email, at kakailanganin ng may hawak ng isa ang ibang paraan para makapasok. |
 | Pagbubukas ng pagpaparehistro | Makakagawa ng account ang sinumang makakaabot sa instance hangga’t hindi mo ito muling isinasara. |
+| Pag-off ng mga testimonial | Wala nang makapagbabahagi o makapag-e-edit ng testimonial. |
 | Pagtatago ng mga abiso nang mas kaunting buwan | Aalisin nang tuluyan ang mas lumang mga abiso sa susunod na paglilinis. |
 | Pagtatago ng mga hindi nakakabit na file nang mas kaunting araw | Maaaring alisin ang mga file na matagal nang nakalas, at hindi na ibabalik ang mga ito ng pagbawi ng isang record. |
 | Pagpalit ng token o sekreto ng Telegram bot | Hindi na maaabot ng Telegram ang instance hangga’t hindi mo muling nirerehistro ang bot. |

@@ -4,7 +4,7 @@ title: Eksportér en kontakt som vCard
 description: Download én kontakt som en .vcf-fil, som enhver adressebog kan importere, så du kan give den videre én gang.
 slug: eksporter-en-kontakt-som-vcard
 section: deling-eksport-og-synkronisering
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Eksportér en kontakt som vCard
@@ -31,15 +31,16 @@ Et vCard er en lille fil, der slutter på `.vcf`, og som enhver adressebog kan l
 
 ## Hvad filen rummer
 
-Filen rummer det, en adressebog forstår: navnet, kælenavnet, fødselsdagen, e-mailadresserne, telefonnumrene, postadresserne, hjemmesiden og fotoet. Alt andet, du skrev i Monica, som noter, relationer og aktiviteter, bliver i Monica.
+Filen rummer det, en adressebog forstår: navnet, kælenavnet, fødselsdagen og de andre årlige datoer, e-mailadresserne, telefonnumrene, postadresserne, hjemmesiden, kategorierne og fotoet. Alt andet, du skrev i Monica, som noter, relationer og aktiviteter, bliver i Monica.
 
 :::warning
 Filen indeholder felter, du markerede som følsomme. Enhver, der modtager den, kan læse dem. Hvis du kun vil dele nogle oplysninger, så brug i stedet @doc(sharing.create-link, "et delingslink").
 :::
 
-## Hvad der ikke er muligt
+## Mere end én kontakt
 
-- **Én kontakt ad gangen.** Der er endnu ingen måde at eksportere en hel boks eller hele din konto fra nettet.
+- **En gruppe.** Åbn menuen ved siden af **Tilføj nogen** på gruppens side, og vælg **Eksportér som vCard**. Filen rummer gruppens eget kort og derefter et kort for hver person i den.
+- **En hel boks eller hele din konto.** **Eksport** i dine indstillinger eller **Eksportér denne boks** i boksens indstillinger klargør en Monica-eksport, en `.json`-fil frem for et vCard, som du kan downloade i syv dage.
 
 Følg @doc(import.vcard) for at hente en fil med kontakter ind. For at hente kontakter ind fra en telefon eller holde en telefon og en boks i takt hele tiden skal du sætte [CardDAV og CalDAV](/docs/carddav) op. Det virker begge veje.
 

@@ -4,7 +4,7 @@ title: Egalik qiladigan narsalaringizni tasvirlang
 description: Egalik qiladigan narsa turlarini va har bir tur olib yuradigan tafsilotlarni sozlang, hisobingizning har bir seyfi baham koʻradi.
 slug: mulk-turlari
 section: shablonlar-va-moslashtirish
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Egalik qiladigan narsalaringizni tasvirlang
@@ -19,7 +19,7 @@ Hisobingiz allaqachon yozilgan 25 ta tur bilan keladi, har biri oʻziga mos mayd
 
 Ular roʻyxatdan oʻtganingizda tanlagan tilda yozilgan. Ular siz yaratgan har qanday tur kabi sizniki: nomini oʻzgartiring, maydonlarini oʻzgartiring yoki keraksizlarini oʻchiring. Oʻchirgan tur qaytmaydi.
 
-Tur narsaning turini tasvirlaydi. Narsalar saqlanadigan joylar alohida [joylar](locations) roʻyxati hisoblanadi, narsalarning oʻzi esa sizning @doc(customise.possessions, "mol-mulklaringiz") hisoblanadi.
+Tur narsaning turini tasvirlaydi. Narsalar saqlanadigan joylar alohida @doc(customise.locations, "joylar") roʻyxati hisoblanadi, narsalarning oʻzi esa sizning @doc(customise.possessions, "mol-mulklaringiz") hisoblanadi.
 
 ## Tur qoʻshish
 
@@ -55,6 +55,7 @@ Guruhni olib tashlash uning maydonlarini saqlaydi. Ular yakka maydonlarga aylana
 | --- | --- |
 | Matn | Bir necha soʻz, masalan seriya raqami |
 | Raqam | Miqdor, masalan quvvat koʻrsatkichi |
+| Yil | Yil, masalan ishlab chiqarilgan yil |
 | Sana | Kun, masalan kafolat tugashi |
 | Ha yoki yoʻq | Ikki javobdan biri |
 | Roʻyxatdan tanlov | Yozgan tanlovlaringizdan biri |

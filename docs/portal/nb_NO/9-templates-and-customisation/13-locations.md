@@ -4,7 +4,7 @@ title: Stedene tingene dine oppbevares
 description: Beskriv stedene tingene dine oppbevares, fra et hus ned til esken på en hylle.
 slug: stedene-tingene-dine-oppbevares
 section: maler-og-tilpasning
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Stedene tingene dine oppbevares
@@ -49,4 +49,4 @@ Velg **Slett** på en plassering. Knappen forblir grået ut så lenge plassering
 
 ## Hva som hører hjemme i en plassering
 
-Plasseringer er stedene tingene du eier skal oppbevares, så snart tingene selv kan registreres. Til da bygger du stedene du kommer til å trenge. Hva slags ting det er, og detaljene hver slags har, beskrives av [eiendelstypene](possession-types).
+Plasseringer er stedene @doc(customise.possessions, "eiendelene") dine oppbevares, slik @doc(customise.possession-locations) viser. Hva slags ting det er, og detaljene hver slags har, beskrives av @doc(customise.possession-types, "eiendelstypene").

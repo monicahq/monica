@@ -25,7 +25,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Description('Change the preferences of the account holder, as the Preferences screen does.')]
 #[IsReadOnly(false)]
-#[IsDestructive(false)]
+#[IsDestructive]
 #[IsOpenWorld(false)]
 class UpdateMyPreferences extends Tool
 {
@@ -44,8 +44,8 @@ class UpdateMyPreferences extends Tool
         return [
             'locale' => $schema->string()->enum(AvailableLocales::codes())->description('Interface language.'),
             'time_format' => $schema->string()->enum(array_column(TimeFormatEnum::cases(), 'value'))->description('24 or 12 hour clock.'),
-            'date_format' => $schema->string()->enum(array_column(DateFormatEnum::cases(), 'value'))->description('Date order. Null follows the language.'),
-            'number_format' => $schema->string()->enum(array_column(NumberFormatEnum::cases(), 'value'))->description('Number separators. Null follows the language.'),
+            'date_format' => $schema->string()->nullable()->enum(array_column(DateFormatEnum::cases(), 'value'))->description('Date order. Null follows the language.'),
+            'number_format' => $schema->string()->nullable()->enum(array_column(NumberFormatEnum::cases(), 'value'))->description('Number separators. Null follows the language.'),
             'uses_readable_addresses' => $schema->boolean()->description('Links name the vault and contact instead of ids.'),
             'uses_gravatar' => $schema->boolean()->description('Show a Gravatar for contacts without a photo; Gravatar gets only a hash.'),
         ];

@@ -4,7 +4,7 @@ title: vCard faylini import qilish
 description: .vcf fayldagi kontaktlarni seyfga olib kiring, avval fayl nimani oʻz ichiga olganini koʻring va seyfda allaqachon bor odamlarga nima boʻlishini tanlang.
 slug: vcard-faylini-import-qilish
 section: ulashish-eksport-va-sinxronlash
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # vCard faylini import qilish
@@ -18,7 +18,7 @@ Importni ikki joydan boshlashingiz mumkin:
 
 ## Boshlashdan oldin
 
-- **Bu siz ekaningizni tasdiqlash usuli.** Import ekranlari ochilishidan oldin parolingizni yoki elektron pochta manzilingizga yuborilgan havolani soʻraydi.
+- **Bu siz ekaningizni tasdiqlash usuli.** **Bu faylni oʻqish** ni tanlaganingizda, Monica bu siz ekaningizni parol, kirish kaliti yoki elektron pochta manzilingizga yuborilgan havola bilan tasdiqlashingizni soʻraydi.
 - **Kontaktlar uchun seyf yoki yangisi uchun joy.** Bepul tarif hisob qancha kontakt va seyf saqlashini cheklaydi, buni @doc(reference.limits) roʻyxatga chiqaradi. Fayl cheklovdan oshib ketsa, Monica boshlashni rad etadi va qaysi cheklov ekanini aytadi.
 
 ## Faylni seyfga import qiling
@@ -82,7 +82,7 @@ Faylning har bir kartasi yoki import qilinadi yoki roʻyxatga chiqariladi, shuni
 
 ## Importni bekor qilish
 
-Import yozayotgan paytda uning yozgan hamma narsasini olib tashlash uchun **Importni toʻxtatish** ni bosing. Hisobingiz u boshlanishidan oldingi holatda qoladi.
+Import yozayotgan paytda uning yozgan hamma narsasini olib tashlash uchun **Importni toʻxtatish** ni, keyin **Toʻxtatish va ortga qaytarish** ni bosing. Hisobingiz u boshlanishidan oldingi holatda qoladi.
 
 ## Keyingi qadamlar
 

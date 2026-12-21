@@ -4,26 +4,24 @@ title: Scal dwa kontakty
 description: Scal dwa rekordy jednej osoby w jeden, wybierz, co zachować tam, gdzie się różnią, i w razie potrzeby cofnij scalenie.
 slug: scal-dwa-kontakty
 section: utrzymywanie-porzadku-w-rekordach
-last_updated: 2026-11-23
+last_updated: 2026-12-20
 ---
 
 # Scal dwa kontakty
 
-Gdy jedna osoba ma dwa rekordy, scal je. Jeden rekord zostaje, a drugi jest w niego wchłaniany: przechodzą do niego jego odpowiedzi, zdjęcie, przypomnienia i linki do udostępniania. Nic nie jest wyrzucane i możesz cofnąć scalenie.
+Gdy jedna osoba ma dwa rekordy, scal je. Jeden rekord zostaje, a drugi jest w niego wchłaniany: przechodzą do niego jego odpowiedzi, zdjęcie, przypomnienia, linki do udostępniania, członkostwa w grupach, relacje i aktywności, w których bierze udział. Nic nie jest wyrzucane i możesz cofnąć scalenie.
 
 Powiedzmy, że telefon zsynchronizował drugą Phoebe Buffay, z jej służbowym adresem e-mail, obok Phoebe wpisanej ręcznie. Zostawiasz własny rekord i wprowadzasz do niego ten drugi.
 
 ## Wybierz, który rekord zostaje
 
-Zostaje rekord, z którego strony zaczynasz. Zachowuje swoje imię, adres i szablon. Zacznij więc od lepszego z dwóch, zwykle tego, który wypełniono samodzielnie.
+Zostaje rekord, z którego strony zaczynasz. Zachowuje swój adres i szablon, a także imię i nazwisko, chyba że tam, gdzie obie nazwy się różnią, wybierzesz drugą. Zacznij więc od lepszego z dwóch, zwykle tego, który wypełniono samodzielnie.
 
 Kontakt, który reprezentuje ciebie, może zostać, ale nigdy nie może zostać wchłonięty przez inny kontakt.
 
-## Najpierw przenieś relacje i aktywności
+## Relacje i aktywności
 
-Scalenie przenosi to, co zapisano na drugim rekordzie, ale nie jego relacje ani aktywności, w których bierze udział. Zostają one przy wchłoniętym rekordzie, poza widokiem.
-
-Przed scaleniem otwórz kartę **Relacje** rekordu, który odchodzi, dodaj każdą z jego relacji ponownie w rekordzie, który zostaje, a potem usuń je z tego, który odchodzi. Aby przenieść aktywności, otwórz każdą z nich z rekordu, który odchodzi, i dodaj osobę, która zostaje, w polu **Kto tam był**. @doc(relationships.edit) i @doc(life-events.record) pokazują, jak to zrobić.
+Scalenie przenosi też relacje drugiego rekordu i aktywności, w których bierze udział, do rekordu, który zostaje. Relacja, którą rekord zostający już ma, z tą samą osobą i tego samego typu, jest zachowana raz. Aktywność, w której brały udział oba rekordy, wymienia osobę raz.
 
 ## Scal je
 

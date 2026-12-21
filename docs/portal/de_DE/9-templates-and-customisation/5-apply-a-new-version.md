@@ -4,7 +4,7 @@ title: Einen Kontakt auf eine neue Vorlagenversion umstellen
 description: Stellen Sie einen Kontakt auf eine neuere Vorlagenversion um, wenn seine Seite die neuen Abschnitte und Felder zeigen soll.
 slug: einen-kontakt-auf-eine-neue-vorlagenversion-umstellen
 section: vorlagen-und-anpassung
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Einen Kontakt auf eine neue Vorlagenversion umstellen
@@ -31,7 +31,7 @@ Monica meldet **Rachel Green ist jetzt auf Version 2** und dass nichts von dem A
 
 Um einen Kontakt auf seiner Version zu lassen, tun Sie nichts. Der Hinweis bleibt, bis Sie die neue Version anwenden.
 
-Jeder Kontakt wird einzeln umgestellt. Es gibt im Web keine Möglichkeit, alle Kontakte einer Vorlage auf einmal umzustellen.
+Jeder Kontakt wird einzeln von seiner Seite aus umgestellt. Um alle Kontakte, die noch auf einer älteren Version sind, auf einmal umzustellen, verwenden Sie **Auf v2 aktualisieren…** in der Statistik der Liste, wie @doc(templates.change-many) erklärt.
 
 ## Was mit dem geschieht, was Sie geschrieben haben
 
@@ -55,7 +55,7 @@ Wählen Sie **Zurücksetzen**, um zurückzugehen, oder **Bei Version 2 bleiben**
 :::
 ::::
 
-Sie können nur auf eine veröffentlichte Version derselben Vorlage zurücksetzen. Der Wechsel wird im Versionsverlauf festgehalten, wie jeder andere auch.
+Sie können nur auf eine veröffentlichte Version zurücksetzen, von dieser Vorlage oder von einer anderen Vorlage, die der Kontakt zuvor verwendet hat und die noch eingeschaltet ist. Der Wechsel wird im Versionsverlauf festgehalten, wie jeder andere auch.
 
 Unter dem Verlauf sagt eine Zeile, wie viele Werte, die unter anderen Versionen geschrieben wurden, verborgen sind, mit einem Link zu **Unbenutzte Antworten**.
 

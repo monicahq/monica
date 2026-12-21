@@ -4,7 +4,7 @@ title: Kontaktni havola orqali ulashish
 description: Faqat siz tanlagan narsani koʻrsatadigan, muddati tugashi mumkin va istalgan vaqt toʻxtatiladigan, bitta kontaktga xususiy, faqat oʻqish uchun havola yarating.
 slug: kontaktni-havola-orqali-ulashish
 section: ulashish-eksport-va-sinxronlash
-last_updated: 2026-12-05
+last_updated: 2026-12-20
 ---
 
 # Kontaktni havola orqali ulashish
@@ -19,11 +19,11 @@ Bu usulda faqat kontaktlarni ulashish mumkin. Butun seyf uchun havola yoʻq.
 
 ::::steps
 :::step title="Ulashish havolalarini oching"
-Joey sahifasida **Kontaktni tahrirlash** yonidagi menyuni oching va **Ulashish** ni tanlang. Ekran siz u uchun yaratgan havolalarni roʻyxatga chiqaradi.
+Joey sahifasida **Kontaktni tahrirlash** yonidagi menyuni oching va **Ulashish** ni tanlang. Unga havola amalda boʻlganda, band oʻrniga ularning sonini koʻrsatadi, masalan **1 havola bilan ulashilgan**. Ekran siz u uchun yaratgan havolalarni roʻyxatga chiqaradi.
 :::
 
 :::step title="Yangi havolani boshlang"
-**Ulashish havolasini yaratish** ni tanlang yoki hali havola boʻlmasa, **Birinchi ulashish havolangizni yarating** ni tanlang.
+**Ulashish havolasini yaratish** ni tanlang. Hali havola boʻlmasa, ekran xuddi shu tugma ustida **Birinchi ulashish havolangizni yarating** deydi.
 
 ::screenshot{label="Joey Tribbiani ni ulashish shakli: Bu havolaga nom bering, U kim uchun, Ishlashdan toʻxtaydi, Parol va qabul qiluvchi koʻradigan narsalar tanlovi" src="1-contacts.shareLinks.new.webp"}
 :::
@@ -69,7 +69,7 @@ Monica har bir tashrifni saqlaydi. Monica’ngizni boshqaradigan kishi bir necha
 
 ## Havola nimani koʻrsatishini oʻzgartiring
 
-Havolada **Oʻzgartirish** yoki **Rachel uchun, tugʻilgan kun ziyofati nimani koʻrsatishini oʻzgartirish** ni tanlang, boʻlimlarni, muddatni yoki parolni sozlang, keyin **U koʻrsatayotgan narsani saqlash** ni tanlang. Monica **Havola oʻzgartirildi.** deydi. Manzil oʻsha-oʻsha qoladi, Rachel esa oʻzgarishni keyingi safar sahifa ochganida koʻradi.
+Havolada **Oʻzgartirish** ni tanlang. **Rachel uchun, tugʻilgan kun ziyofati nimani koʻrsatishini oʻzgartirish** ekranida boʻlimlarni, muddatni yoki parolni sozlang, keyin **U koʻrsatayotgan narsani saqlash** ni tanlang. Monica **Havola oʻzgartirildi.** deydi. Manzil oʻsha-oʻsha qoladi, Rachel esa oʻzgarishni keyingi safar sahifa ochganida koʻradi.
 
 Parolni olib tashlash uchun **Parol soʻrashni toʻxtatish** ni belgilang. Joriy parolni saqlash uchun **Parol** ni boʻsh qoldiring.
 

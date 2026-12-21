@@ -4,7 +4,7 @@ title: Esamina i possibili duplicati
 description: Scopri quali contatti Monica suggerisce come possibile stessa persona, perché li ha suggeriti, e segna le coppie che non lo sono.
 slug: esamina-i-possibili-duplicati
 section: tenere-in-ordine-le-schede
-last_updated: 2026-11-20
+last_updated: 2026-12-20
 ---
 
 # Esamina i possibili duplicati
@@ -22,7 +22,7 @@ Ogni coppia dice perché è stata suggerita, per esempio **i loro nomi si assomi
 
 Il contatto che rappresenta te non viene mai suggerito.
 
-Monica cerca in background, in tre momenti: poco dopo che aggiungi un contatto, ogni notte in tutta la cassaforte, e ogni volta che glielo chiedi. La ricerca notturna è anche quella che si accorge di un modello che ha appena ottenuto un campo identificativo. Mentre un’importazione scrive in una cassaforte, Monica aspetta, e cerca in quella cassaforte una sola volta alla fine dell’importazione.
+Monica cerca in background, in tre momenti: poco dopo che aggiungi un contatto o ne cambi il nome, ogni notte in tutta la cassaforte, e ogni volta che glielo chiedi. La ricerca notturna è anche quella che si accorge di un modello che ha appena ottenuto un campo identificativo. Mentre un’importazione scrive in una cassaforte, Monica aspetta, e cerca in quella cassaforte una sola volta alla fine dell’importazione.
 
 ## Apri l’elenco
 
