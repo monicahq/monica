@@ -66,7 +66,10 @@ use App\Models\Vault;
 use App\Notifications\AccountImportEnded;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Connection;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Log as LogFacade;
 use Illuminate\Support\Facades\Notification;
@@ -74,6 +77,7 @@ use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
 use Mockery;
+use PDOException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
@@ -867,6 +871,48 @@ class WriteAccountImportItemTest extends TestCase
         $description = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->where('field_key', 'note')->where('value_text', 'like', '%Beet farmer.%')->sole();
         $this->assertSame('2026-12-21', $description->created_at->format('Y-m-d'));
         $this->assertSame('2018-09-10', $description->updated_at->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_keeps_a_value_whose_date_the_database_refuses(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 12:00:00', 'UTC'));
+
+        $import = $this->started();
+        $item = $this->itemOfDwight($import);
+        $payload = $item->payload;
+        $payload['created_at'] = '2010-02-03T09:00:00Z';
+        $payload['updated_at'] = '2019-03-31T02:30:00Z';
+        $payload['properties']['description'] = 'Beet farmer.';
+        $payload['contact_fields'][0]['created_at'] = '2019-03-31T02:30:00Z';
+        $payload['contact_fields'][0]['updated_at'] = '2020-01-02T09:00:00Z';
+        $item->update(['payload' => $payload]);
+
+        DB::connection()->beforeExecuting(function (string $query, array $bindings, Connection $connection): void {
+            if (in_array('2019-03-31 02:30:00', $bindings, true)) {
+                throw new QueryException((string) $connection->getName(), $query, $bindings, new PDOException('Incorrect datetime value'));
+            }
+        });
+
+        $this->writeEveryItem($import);
+
+        $dwight = $this->contactCalled($import, 'Dwight');
+        $values = FieldValue::query()->where('valuable_type', $dwight->getMorphClass())->where('valuable_id', $dwight->id)->get();
+        $this->assertNull($item->refresh()->reason);
+
+        $email = $values->where('field_key', 'email')->sole();
+        $this->assertSame('2026-12-21', $email->created_at->format('Y-m-d'));
+
+        $birthday = $values->where('field_key', 'birthday')->sole();
+        $this->assertSame('2010-02-03', $birthday->created_at->format('Y-m-d'));
+        $this->assertSame('2010-02-03', $birthday->updated_at->format('Y-m-d'));
+
+        $gender = $values->where('field_key', 'gender')->sole();
+        $this->assertSame('2010-02-03', $gender->created_at->format('Y-m-d'));
+
+        $description = $values->where('value_text', 'Description: Beet farmer.')->sole();
+        $this->assertSame('2010-02-03', $description->created_at->format('Y-m-d'));
+        $this->assertSame('2010-02-03', FieldValueRow::query()->findOrFail($description->field_value_row_id)->created_at->format('Y-m-d'));
     }
 
     #[Test]

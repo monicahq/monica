@@ -28,6 +28,7 @@ use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
@@ -38,6 +39,7 @@ use App\Models\ValueListItem;
 use Carbon\CarbonImmutable;
 use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -754,24 +756,10 @@ trait WritesMonicaFourItems
                     keepAsWritten: $keepAsWritten,
                 )->execute();
 
-                if ($createdAt instanceof CarbonImmutable || $updatedAt instanceof CarbonImmutable) {
-                    if ($this->lastRow !== null) {
-                        if ($createdAt instanceof CarbonImmutable) {
-                            $this->lastRow->setAttribute('created_at', $createdAt);
-                        }
+                $dated = array_values(array_filter([$this->lastRow, $written->wasRecentlyCreated ? $written : null]));
 
-                        $this->lastRow->setAttribute('updated_at', $updatedAt ?? $createdAt);
-                        $this->lastRow->saveQuietly();
-                    }
-
-                    if ($written->wasRecentlyCreated) {
-                        if ($createdAt instanceof CarbonImmutable) {
-                            $written->setAttribute('created_at', $createdAt);
-                        }
-
-                        $written->setAttribute('updated_at', $updatedAt ?? $createdAt);
-                        $written->saveQuietly();
-                    }
+                if (! $this->keepTheDates($dated, $createdAt, $updatedAt ?? $createdAt)) {
+                    $this->keepTheDates($dated, $createdAt, $createdAt);
                 }
             });
         } catch (NotEnoughStorageLeft $exception) {
@@ -785,6 +773,38 @@ trait WritesMonicaFourItems
             ]);
 
             $this->lastRow = null;
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /** @param  list<FieldValueRow|FieldValue>  $records */
+    private function keepTheDates(array $records, ?CarbonImmutable $createdAt, ?CarbonImmutable $updatedAt): bool
+    {
+        if (! $updatedAt instanceof CarbonImmutable) {
+            return true;
+        }
+
+        // A database can refuse a date, such as an hour its time zone skipped. The value matters more than its date.
+        try {
+            DB::transaction(function () use ($records, $createdAt, $updatedAt): void {
+                foreach ($records as $record) {
+                    if ($createdAt instanceof CarbonImmutable) {
+                        $record->setAttribute('created_at', $createdAt);
+                    }
+
+                    $record->setAttribute('updated_at', $updatedAt);
+                    $record->saveQuietly();
+                }
+            });
+        } catch (QueryException $exception) {
+            Log::warning('Left out the dates of a value an import wrote.', [
+                'import' => $this->import->id,
+                'item' => $this->item->id,
+                'exception' => $exception->getMessage(),
+            ]);
 
             return false;
         }
