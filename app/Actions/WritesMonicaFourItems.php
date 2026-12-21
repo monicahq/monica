@@ -172,6 +172,8 @@ trait WritesMonicaFourItems
     private function writeThePersonalDetails(Contact $contact, array $fields, array $properties): void
     {
         $contactCreatedAt = $this->payload('created_at');
+        $createdAt = $this->dateOf($contactCreatedAt);
+        $updatedAt = $this->dateOf($this->payload('updated_at')) ?? $createdAt;
         $gender = $properties['gender'] ?? null;
 
         if (is_string($gender)) {
@@ -179,7 +181,7 @@ trait WritesMonicaFourItems
             $wanted = MonicaFourVocabulary::gender(is_string($type) ? $type : null);
             $item = $this->itemOf($fields['/gender'] ?? null, $wanted->value);
 
-            if ($item === null || ! $this->setValue($contact, $fields, '/gender', valueListItem: $item)) {
+            if ($item === null || ! $this->setValue($contact, $fields, '/gender', valueListItem: $item, createdAt: $createdAt, updatedAt: $updatedAt)) {
                 $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Gender'), 'value' => __($wanted->label())]), $contactCreatedAt);
             }
         }
@@ -196,14 +198,14 @@ trait WritesMonicaFourItems
                 $this->addANote($contact, $fields, __('Born around :year', ['year' => $date->year]), $contactCreatedAt);
             }
 
-            if (! $isAgeBased && ! $this->setValue($contact, $fields, '/birthday', value: $date->format('Y-m-d'), yearIsUnknown: $yearIsUnknown)) {
+            if (! $isAgeBased && ! $this->setValue($contact, $fields, '/birthday', value: $date->format('Y-m-d'), yearIsUnknown: $yearIsUnknown, createdAt: $createdAt, updatedAt: $updatedAt)) {
                 $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Birthday'), 'value' => $date->format($yearIsUnknown ? 'm-d' : 'Y-m-d')]), $contactCreatedAt);
             }
         }
 
         $description = $this->text($properties['description'] ?? null);
 
-        if ($description !== null && ! $this->setValue($contact, $fields, '/description', value: $description)) {
+        if ($description !== null && ! $this->setValue($contact, $fields, '/description', value: $description, createdAt: $createdAt, updatedAt: $updatedAt)) {
             $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Description'), 'value' => $description]), $contactCreatedAt);
         }
     }
@@ -227,11 +229,11 @@ trait WritesMonicaFourItems
             }
 
             $isWritten = match ($kind['type'] ?? null) {
-                'email' => $this->setValue($contact, $fields, 'emails/email', value: preg_replace('/^mailto:/i', '', $data)),
-                'phone' => $this->setValue($contact, $fields, 'phones/phone', value: preg_replace('/^tel:/i', '', $data)),
+                'email' => $this->setValue($contact, $fields, 'emails/email', value: preg_replace('/^mailto:/i', '', $data), createdAt: $this->dateOf($contactField['created_at'] ?? null), updatedAt: $this->dateOf($contactField['updated_at'] ?? null)),
+                'phone' => $this->setValue($contact, $fields, 'phones/phone', value: preg_replace('/^tel:/i', '', $data), createdAt: $this->dateOf($contactField['created_at'] ?? null), updatedAt: $this->dateOf($contactField['updated_at'] ?? null)),
                 default => ! $hasAWebsite
                     && preg_match('#^https?://#i', $data) === 1
-                    && ($hasAWebsite = $this->setValue($contact, $fields, '/website', value: $data)),
+                    && ($hasAWebsite = $this->setValue($contact, $fields, '/website', value: $data, createdAt: $this->dateOf($contactField['created_at'] ?? null), updatedAt: $this->dateOf($contactField['updated_at'] ?? null))),
             };
 
             if (! $isWritten) {
@@ -262,6 +264,8 @@ trait WritesMonicaFourItems
                 value: $parts,
                 valueListItem: $wording === null ? null : $this->itemOf($fields['addresses/address'] ?? null, ValueListItem::OPEN_KEY),
                 labelWording: $wording,
+                createdAt: $this->dateOf($address['created_at'] ?? null),
+                updatedAt: $this->dateOf($address['updated_at'] ?? null),
             );
 
             if (! $isWritten) {
