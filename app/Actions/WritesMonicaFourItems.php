@@ -28,6 +28,7 @@ use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
@@ -38,6 +39,7 @@ use App\Models\ValueListItem;
 use Carbon\CarbonImmutable;
 use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Throwable;
@@ -172,6 +174,9 @@ trait WritesMonicaFourItems
     private function writeThePersonalDetails(Contact $contact, array $fields, array $properties): void
     {
         $contactCreatedAt = $this->payload('created_at');
+        $contactUpdatedAt = $this->payload('updated_at');
+        $createdAt = $this->dateOf($contactCreatedAt);
+        $updatedAt = $this->dateOf($contactUpdatedAt) ?? $createdAt;
         $gender = $properties['gender'] ?? null;
 
         if (is_string($gender)) {
@@ -179,8 +184,8 @@ trait WritesMonicaFourItems
             $wanted = MonicaFourVocabulary::gender(is_string($type) ? $type : null);
             $item = $this->itemOf($fields['/gender'] ?? null, $wanted->value);
 
-            if ($item === null || ! $this->setValue($contact, $fields, '/gender', valueListItem: $item)) {
-                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Gender'), 'value' => __($wanted->label())]), $contactCreatedAt);
+            if ($item === null || ! $this->setValue($contact, $fields, '/gender', valueListItem: $item, createdAt: $createdAt, updatedAt: $updatedAt)) {
+                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Gender'), 'value' => __($wanted->label())]), $contactCreatedAt, $contactUpdatedAt);
             }
         }
 
@@ -193,18 +198,18 @@ trait WritesMonicaFourItems
             $yearIsUnknown = (bool) ($birthdate['is_year_unknown'] ?? false);
 
             if ($isAgeBased) {
-                $this->addANote($contact, $fields, __('Born around :year', ['year' => $date->year]), $contactCreatedAt);
+                $this->addANote($contact, $fields, __('Born around :year', ['year' => $date->year]), $contactCreatedAt, $contactUpdatedAt);
             }
 
-            if (! $isAgeBased && ! $this->setValue($contact, $fields, '/birthday', value: $date->format('Y-m-d'), yearIsUnknown: $yearIsUnknown)) {
-                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Birthday'), 'value' => $date->format($yearIsUnknown ? 'm-d' : 'Y-m-d')]), $contactCreatedAt);
+            if (! $isAgeBased && ! $this->setValue($contact, $fields, '/birthday', value: $date->format('Y-m-d'), yearIsUnknown: $yearIsUnknown, createdAt: $createdAt, updatedAt: $updatedAt)) {
+                $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Birthday'), 'value' => $date->format($yearIsUnknown ? 'm-d' : 'Y-m-d')]), $contactCreatedAt, $contactUpdatedAt);
             }
         }
 
         $description = $this->text($properties['description'] ?? null);
 
-        if ($description !== null && ! $this->setValue($contact, $fields, '/description', value: $description)) {
-            $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Description'), 'value' => $description]), $contactCreatedAt);
+        if ($description !== null && ! $this->setValue($contact, $fields, '/description', value: $description, createdAt: $createdAt, updatedAt: $updatedAt)) {
+            $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Description'), 'value' => $description]), $contactCreatedAt, $contactUpdatedAt);
         }
     }
 
@@ -227,11 +232,11 @@ trait WritesMonicaFourItems
             }
 
             $isWritten = match ($kind['type'] ?? null) {
-                'email' => $this->setValue($contact, $fields, 'emails/email', value: preg_replace('/^mailto:/i', '', $data)),
-                'phone' => $this->setValue($contact, $fields, 'phones/phone', value: preg_replace('/^tel:/i', '', $data)),
+                'email' => $this->setValue($contact, $fields, 'emails/email', value: preg_replace('/^mailto:/i', '', $data), createdAt: $this->dateOf($contactField['created_at'] ?? null), updatedAt: $this->dateOf($contactField['updated_at'] ?? null)),
+                'phone' => $this->setValue($contact, $fields, 'phones/phone', value: preg_replace('/^tel:/i', '', $data), createdAt: $this->dateOf($contactField['created_at'] ?? null), updatedAt: $this->dateOf($contactField['updated_at'] ?? null)),
                 default => ! $hasAWebsite
                     && preg_match('#^https?://#i', $data) === 1
-                    && ($hasAWebsite = $this->setValue($contact, $fields, '/website', value: $data)),
+                    && ($hasAWebsite = $this->setValue($contact, $fields, '/website', value: $data, createdAt: $this->dateOf($contactField['created_at'] ?? null), updatedAt: $this->dateOf($contactField['updated_at'] ?? null))),
             };
 
             if (! $isWritten) {
@@ -262,6 +267,8 @@ trait WritesMonicaFourItems
                 value: $parts,
                 valueListItem: $wording === null ? null : $this->itemOf($fields['addresses/address'] ?? null, ValueListItem::OPEN_KEY),
                 labelWording: $wording,
+                createdAt: $this->dateOf($address['created_at'] ?? null),
+                updatedAt: $this->dateOf($address['updated_at'] ?? null),
             );
 
             if (! $isWritten) {
@@ -281,9 +288,9 @@ trait WritesMonicaFourItems
     private function writeTheNotes(Contact $contact, array $fields, array $properties): void
     {
         foreach ((array) $this->payload('notes', []) as $note) {
-            $body = $this->text($note['body'] ?? null);
+            $body = $this->text($note['body'] ?? null, keepAsWritten: true);
 
-            if ($body !== null && $this->addANote($contact, $fields, $body, $note['created_at'] ?? null, $note['updated_at'] ?? null)) {
+            if ($body !== null && $this->addANote($contact, $fields, $body, $note['created_at'] ?? null, $note['updated_at'] ?? null, keepAsWritten: true)) {
                 $this->countWritten('notes');
             }
         }
@@ -716,6 +723,7 @@ trait WritesMonicaFourItems
         bool $yearIsUnknown = false,
         ?CarbonImmutable $createdAt = null,
         ?CarbonImmutable $updatedAt = null,
+        bool $keepAsWritten = false,
     ): bool {
         $field = $fields[$path] ?? null;
 
@@ -728,7 +736,7 @@ trait WritesMonicaFourItems
         }
 
         try {
-            DB::transaction(function () use ($record, $field, $value, $valueListItem, $labelWording, $file, $relatedContact, $yearIsUnknown, $createdAt, $updatedAt): void {
+            DB::transaction(function () use ($record, $field, $value, $valueListItem, $labelWording, $file, $relatedContact, $yearIsUnknown, $createdAt, $updatedAt, $keepAsWritten): void {
                 $this->lastRow = $field->parent_field_id === null
                     ? null
                     : new CreateFieldValueRow(user: $this->user, valuable: $record, field: $field->parent, writesToTheJournal: false)->execute();
@@ -745,20 +753,13 @@ trait WritesMonicaFourItems
                     relatedContact: $relatedContact,
                     yearIsUnknown: $yearIsUnknown,
                     writesToTheJournal: false,
+                    keepAsWritten: $keepAsWritten,
                 )->execute();
 
-                if ($createdAt instanceof CarbonImmutable) {
-                    if ($this->lastRow !== null) {
-                        $this->lastRow->setAttribute('created_at', $createdAt);
-                        $this->lastRow->setAttribute('updated_at', $updatedAt ?? $createdAt);
-                        $this->lastRow->saveQuietly();
-                    }
+                $dated = array_values(array_filter([$this->lastRow, $written->wasRecentlyCreated ? $written : null]));
 
-                    if ($written->wasRecentlyCreated) {
-                        $written->setAttribute('created_at', $createdAt);
-                        $written->setAttribute('updated_at', $updatedAt ?? $createdAt);
-                        $written->saveQuietly();
-                    }
+                if (! $this->keepTheDates($dated, $createdAt, $updatedAt ?? $createdAt)) {
+                    $this->keepTheDates($dated, $createdAt, $createdAt);
                 }
             });
         } catch (NotEnoughStorageLeft $exception) {
@@ -772,6 +773,38 @@ trait WritesMonicaFourItems
             ]);
 
             $this->lastRow = null;
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /** @param  list<FieldValueRow|FieldValue>  $records */
+    private function keepTheDates(array $records, ?CarbonImmutable $createdAt, ?CarbonImmutable $updatedAt): bool
+    {
+        if (! $updatedAt instanceof CarbonImmutable) {
+            return true;
+        }
+
+        // A database can refuse a date, such as an hour its time zone skipped. The value matters more than its date.
+        try {
+            DB::transaction(function () use ($records, $createdAt, $updatedAt): void {
+                foreach ($records as $record) {
+                    if ($createdAt instanceof CarbonImmutable) {
+                        $record->setAttribute('created_at', $createdAt);
+                    }
+
+                    $record->setAttribute('updated_at', $updatedAt);
+                    $record->saveQuietly();
+                }
+            });
+        } catch (QueryException $exception) {
+            Log::warning('Left out the dates of a value an import wrote.', [
+                'import' => $this->import->id,
+                'item' => $this->item->id,
+                'exception' => $exception->getMessage(),
+            ]);
 
             return false;
         }
@@ -838,9 +871,9 @@ trait WritesMonicaFourItems
     }
 
     /** @param array<string, Field> $fields */
-    private function addANote(Contact $contact, array $fields, string $text, mixed $createdAt = null, mixed $updatedAt = null): bool
+    private function addANote(Contact $contact, array $fields, string $text, mixed $createdAt = null, mixed $updatedAt = null, bool $keepAsWritten = false): bool
     {
-        if (! $this->setValue($contact, $fields, 'notes/note', value: $text, createdAt: $this->dateOf($createdAt), updatedAt: $this->dateOf($updatedAt))) {
+        if (! $this->setValue($contact, $fields, 'notes/note', value: $text, createdAt: $this->dateOf($createdAt), updatedAt: $this->dateOf($updatedAt), keepAsWritten: $keepAsWritten)) {
             $this->valuesNotWritten++;
 
             return false;

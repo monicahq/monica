@@ -475,9 +475,15 @@ class WriteAccountImportItem implements SourceFormatVisitor
         return Arr::get($this->item->payload ?? [], $key, $default);
     }
 
-    private function text(mixed $value): ?string
+    private function text(mixed $value, bool $keepAsWritten = false): ?string
     {
-        $text = is_scalar($value) ? mb_trim((string) $value) : '';
+        $text = is_scalar($value) ? (string) $value : '';
+
+        if ($keepAsWritten) {
+            return mb_trim($text) === '' ? null : $text;
+        }
+
+        $text = mb_trim($text);
 
         return $text === '' ? null : $text;
     }
