@@ -19,6 +19,7 @@ use App\Actions\CreateRelationship;
 use App\Actions\CreateStructureVersionDraft;
 use App\Actions\CreateVault;
 use App\Actions\GenerateReminderOccurrences;
+use App\Actions\MergeContacts;
 use App\Actions\PublishStructureVersion;
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
@@ -190,6 +191,20 @@ class RollBackAccountImportTest extends TestCase
         $this->assertDatabaseMissing('record_snapshots', ['snapshotable_type' => $imported->getMorphClass(), 'snapshotable_id' => $imported->id]);
         Queue::assertPushed(DetectDuplicateContacts::class, 1);
         Queue::assertPushedOn('low', DetectDuplicateContacts::class, fn (DetectDuplicateContacts $job): bool => $job->uniqueId() === $scranton->getMorphClass().':'.$scranton->id);
+    }
+
+    #[Test]
+    public function it_gives_back_the_count_of_a_vault_that_was_there_once_two_imported_contacts_were_merged(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $import = $this->imported(vault: $scranton);
+        [$kept, $absorbed] = Contact::query()->whereKey($this->createdBy($import, Contact::class))->where('is_partial', false)->take(2)->get()->all();
+        new MergeContacts(user: $this->michael, kept: $kept, absorbed: $absorbed)->execute();
+        Queue::fake();
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertSame(1, $scranton->refresh()->contact_count);
     }
 
     #[Test]

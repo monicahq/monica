@@ -201,7 +201,8 @@ class RollBackAccountImport
             ->orWhereIn('id', Contact::withTrashed()->whereIn('id', $contacts)->whereNotNull('avatar_file_id')->select('avatar_file_id'))
             ->get();
         $this->giveTheCountsBack($this->countedContacts()->whereIn('id', $contacts), 'structure_version_id', StructureVersion::class, 'record_count');
-        $this->giveTheCountsBack($this->countedContacts()->whereIn('id', $contacts), 'vault_id', Vault::class, 'contact_count');
+        // A merge already took the absorbed contact out of its vault's count, not out of its version's.
+        $this->giveTheCountsBack(Contact::query()->whereIn('id', $contacts), 'vault_id', Vault::class, 'contact_count');
         Contact::withdrawFromSearch(Contact::withTrashed()->whereIn('id', $contacts));
         Contact::withTrashed()->whereIn('id', $contacts)->forceDelete();
 

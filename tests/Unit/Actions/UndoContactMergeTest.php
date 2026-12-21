@@ -73,6 +73,21 @@ class UndoContactMergeTest extends TestCase
     }
 
     #[Test]
+    public function it_puts_the_absorbed_contact_back_in_the_vault_count(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        $jim->vault->update(['contact_count' => 1]);
+
+        new UndoContactMerge(user: $user, merge: $merge)->execute();
+
+        $this->assertSame(2, $jim->vault->fresh()->contact_count);
+    }
+
+    #[Test]
     public function it_gives_a_moved_value_back(): void
     {
         Queue::fake();
