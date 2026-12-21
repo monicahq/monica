@@ -420,6 +420,10 @@ trait MirrorsAnApiCapability
 
     protected function location(Request $request, string $address): Location
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That location does not exist.'));
+        }
+
         $location = $this->user($request)->account->locations()->where('uuid', $address)->first();
 
         if ($location === null) {
@@ -431,6 +435,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionType(Request $request, string $address): PossessionType
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That possession type does not exist.'));
+        }
+
         $possessionType = $this->user($request)->account->possessionTypes()->where('uuid', $address)->first();
 
         if ($possessionType === null) {
@@ -442,6 +450,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionTag(Request $request, string $address): PossessionTag
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That possession tag does not exist.'));
+        }
+
         $possessionTag = $this->user($request)->account->possessionTags()->where('uuid', $address)->first();
 
         if ($possessionTag === null) {
@@ -453,6 +465,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionCondition(Request $request, string $address): PossessionCondition
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That possession condition does not exist.'));
+        }
+
         $possessionCondition = $this->user($request)->account->possessionConditions()->where('uuid', $address)->first();
 
         if ($possessionCondition === null) {
@@ -464,6 +480,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionFieldGroup(PossessionType $possessionType, string $address): PossessionFieldGroup
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That group does not exist.'));
+        }
+
         $group = $possessionType->groups()->where('uuid', $address)->first();
 
         if ($group === null) {
@@ -475,6 +495,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionField(PossessionType $possessionType, string $address): PossessionField
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That field does not exist.'));
+        }
+
         $field = $possessionType->fields()->where('uuid', $address)->first();
 
         if ($field === null) {
@@ -486,6 +510,10 @@ trait MirrorsAnApiCapability
 
     protected function possession(Vault $vault, string $address): Possession
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That possession does not exist.'));
+        }
+
         $possession = $vault->possessions()->where('uuid', $address)->first();
 
         if ($possession === null) {
@@ -497,6 +525,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionTransaction(Possession $possession, string $address): PossessionTransaction
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That transaction does not exist.'));
+        }
+
         $transaction = $possession->transactions()->where('uuid', $address)->first();
 
         if ($transaction === null) {
@@ -508,6 +540,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionValuation(Possession $possession, string $address): PossessionValuation
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That valuation does not exist.'));
+        }
+
         $valuation = $possession->valuations()->where('uuid', $address)->first();
 
         if ($valuation === null) {
@@ -519,6 +555,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionProvenanceEvent(Possession $possession, string $address): PossessionProvenanceEvent
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That provenance event does not exist.'));
+        }
+
         $event = $possession->provenanceEvents()->where('uuid', $address)->first();
 
         if ($event === null) {
@@ -530,6 +570,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionLoan(Possession $possession, string $address): PossessionLoan
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That loan does not exist.'));
+        }
+
         $loan = $possession->loans()->where('uuid', $address)->first();
 
         if ($loan === null) {
@@ -541,6 +585,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionLocationStay(Possession $possession, string $address): PossessionLocationStay
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That stay does not exist.'));
+        }
+
         $stay = $possession->locationStays()->where('uuid', $address)->first();
 
         if ($stay === null) {
@@ -552,6 +600,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionInsuranceRecord(Possession $possession, string $address): PossessionInsuranceRecord
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That insurance record does not exist.'));
+        }
+
         $record = $possession->insuranceRecords()->where('uuid', $address)->first();
 
         if ($record === null) {
@@ -563,6 +615,10 @@ trait MirrorsAnApiCapability
 
     protected function possessionMaintenanceRecord(Possession $possession, string $address): PossessionMaintenanceRecord
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That maintenance record does not exist.'));
+        }
+
         $record = $possession->maintenanceRecords()->where('uuid', $address)->first();
 
         if ($record === null) {
@@ -574,6 +630,10 @@ trait MirrorsAnApiCapability
 
     protected function knowledgeFolder(Vault $vault, string $address): KnowledgeFolder
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That folder does not exist.'));
+        }
+
         $folder = $vault->knowledgeFolders()->where('uuid', $address)->first();
 
         if ($folder === null) {
@@ -585,6 +645,10 @@ trait MirrorsAnApiCapability
 
     protected function knowledgeNote(Vault $vault, string $address): KnowledgeNote
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That note does not exist.'));
+        }
+
         $note = KnowledgeNote::query()->where('vault_id', $vault->id)->where('uuid', $address)->first();
 
         if ($note === null) {
@@ -596,6 +660,10 @@ trait MirrorsAnApiCapability
 
     protected function knowledgeList(Vault $vault, string $address): KnowledgeList
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That list does not exist.'));
+        }
+
         $list = KnowledgeList::query()->where('vault_id', $vault->id)->where('uuid', $address)->first();
 
         if ($list === null) {
@@ -607,6 +675,10 @@ trait MirrorsAnApiCapability
 
     protected function knowledgeListColumn(KnowledgeList $list, string $address): KnowledgeListColumn
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That column does not exist.'));
+        }
+
         $column = $list->columns()->where('uuid', $address)->first();
 
         if ($column === null) {
@@ -618,6 +690,10 @@ trait MirrorsAnApiCapability
 
     protected function knowledgeListItem(KnowledgeList $list, string $address): KnowledgeListItem
     {
+        if (! Str::isUuid($address)) {
+            throw $this->doesNotExist(__('That item does not exist.'));
+        }
+
         $item = $list->items()->where('uuid', $address)->first();
 
         if ($item === null) {
@@ -742,6 +818,10 @@ trait MirrorsAnApiCapability
 
     protected function section(StructureVersion $version, string $id): StructureVersionSection
     {
+        if (preg_match('/^[1-9]\d*$/', $id) !== 1) {
+            throw $this->doesNotExist(__('That section does not exist.'));
+        }
+
         $section = $version->assembly()->where('structure_version_sections.id', $id)->first();
 
         if ($section === null) {
@@ -753,6 +833,10 @@ trait MirrorsAnApiCapability
 
     protected function field(SectionVersion $sectionVersion, string $id): Field
     {
+        if (preg_match('/^[1-9]\d*$/', $id) !== 1) {
+            throw $this->doesNotExist(__('That field does not exist.'));
+        }
+
         $field = $sectionVersion->fields()->whereKey($id)->first();
 
         if ($field === null) {

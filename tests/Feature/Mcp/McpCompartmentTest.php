@@ -17,6 +17,8 @@ use App\Mcp\Tools\ConfirmTestimonialRemoval;
 use App\Mcp\Tools\CreateContact;
 use App\Mcp\Tools\DiscardSupportReplyDraft;
 use App\Mcp\Tools\GetContact;
+use App\Mcp\Tools\GetKnowledgeNote;
+use App\Mcp\Tools\GetLocation;
 use App\Mcp\Tools\GetSupportQueueRequest;
 use App\Mcp\Tools\GetTestimonialForReview;
 use App\Mcp\Tools\LinkSupportIssue;
@@ -33,6 +35,7 @@ use App\Mcp\Tools\SendSupportReply;
 use App\Mcp\Tools\SendSupportReplyDraft;
 use App\Mcp\Tools\SetContactFavourite;
 use App\Mcp\Tools\UnlinkSupportIssue;
+use App\Mcp\Tools\UpdateTemplateSection;
 use App\Models\Contact;
 use App\Models\EmailSent;
 use App\Models\EntityType;
@@ -167,6 +170,22 @@ class McpCompartmentTest extends TestCase
     }
 
     /** @param  class-string<Tool>  $tool */
+    #[Test]
+    public function it_reports_an_address_of_the_wrong_shape_as_not_existing(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $template = Template::factory()->create(['account_id' => $user->account_id]);
+        StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+
+        MonicaServer::actingAs($user)->tool(GetLocation::class, ['location' => 'scranton'])
+            ->assertHasErrors(['That location does not exist.']);
+        MonicaServer::actingAs($user)->tool(GetKnowledgeNote::class, ['vault' => $vault->uuid, 'note' => 'scranton'])
+            ->assertHasErrors(['That note does not exist.']);
+        MonicaServer::actingAs($user)->tool(UpdateTemplateSection::class, ['template' => $template->uuid, 'version' => 1, 'section' => 'scranton'])
+            ->assertHasErrors(['That section does not exist.']);
+    }
+
     #[Test]
     #[DataProvider('registeredTools')]
     public function every_tool_reports_a_record_of_another_account_as_not_existing(string $tool): void
