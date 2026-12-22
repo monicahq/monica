@@ -193,6 +193,25 @@ class LifeEventTypeFieldControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_relation_that_does_not_say_which_entity_type_it_points_at(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $type = $this->lifeEventType($user);
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', "/api/v1/life-event-types/{$type->uuid}/fields", [
+            'fields' => [['label' => 'Pet', 'type' => 'relation', 'settings' => ['relation_target' => 'entity']]],
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['fields' => 'Choose what this field points at.']);
+
+        $this->assertDatabaseMissing('fields', ['label' => 'Pet']);
+    }
+
+    #[Test]
     public function it_returns_not_found_when_reading_the_fields_of_a_type_from_another_account(): void
     {
         $user = User::factory()->create();

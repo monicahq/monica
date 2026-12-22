@@ -25,6 +25,7 @@ use App\Models\ValueList;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 /**
  * Write what a life event of one nature asks for, as one whole.
@@ -299,7 +300,7 @@ class ReplaceLifeEventTypeFields
     private function writeOneField(SectionVersion $sectionVersion, ?Field $standing, array $wanted, int $position): Field
     {
         $type = FieldTypeEnum::from($wanted['type']);
-        $settings = $this->settings($type, $wanted['settings']);
+        $settings = $this->settings($type, $wanted['settings'], $standing);
         $valueList = $this->valueListFor($type, $standing, $wanted);
 
         if ($standing !== null && $this->keepsItsIdentity($standing, $type, $settings)) {
@@ -388,7 +389,7 @@ class ReplaceLifeEventTypeFields
      * @param  array<string, string>  $sent
      * @return array<string, mixed>
      */
-    private function settings(FieldTypeEnum $type, array $sent): array
+    private function settings(FieldTypeEnum $type, array $sent, ?Field $standing): array
     {
         $settled = ['options' => null];
         $options = [];
@@ -405,7 +406,7 @@ class ReplaceLifeEventTypeFields
                 'repeat_min' => $settled['repeat_min'] = (int) $value,
                 'repeat_max' => $settled['repeat_max'] = (int) $value,
                 'repetition_order' => $settled['repetition_order'] = RepetitionOrderEnum::tryFrom($value),
-                'relation_target' => $this->pointAt($settled, $value),
+                'relation_target' => $this->pointAt($settled, $value, $standing),
                 'accepted_mime_types' => $options['accepted_mime_types'] = FieldSettingsCatalogue::commaSeparated($value),
                 'max_length', 'min', 'max', 'decimals', 'max_choices' => $options[$setting['key']] = (int) $value,
                 default => $options[$setting['key']] = $value,
@@ -418,21 +419,41 @@ class ReplaceLifeEventTypeFields
     }
 
     /**
+     * The screen names an entity type by its number, and the API by its uuid,
+     * the only id it gives out. A field read through the API says `entity`
+     * without saying which, so one sent back that way keeps the type it has.
+     *
      * @param  array<string, mixed>  $settled
      */
-    private function pointAt(array &$settled, string $value): void
+    private function pointAt(array &$settled, string $value, ?Field $standing): void
     {
-        [$target, $entityTypeId] = FieldSettingsCatalogue::target($value) ?? [RelationTargetEnum::Entity, null];
+        if ($value === RelationTargetEnum::Contact->value) {
+            $settled['relation_target'] = RelationTargetEnum::Contact;
 
-        $settled['relation_target'] = $target;
-
-        if ($target === RelationTargetEnum::Contact) {
             return;
         }
 
-        $settled['relation_entity_type'] = EntityType::query()
+        $settled['relation_target'] = RelationTargetEnum::Entity;
+        $settled['relation_entity_type'] = $value === RelationTargetEnum::Entity->value && $standing?->relationEntityType !== null
+            ? $standing->relationEntityType
+            : $this->entityTypeNamedBy($value);
+    }
+
+    private function entityTypeNamedBy(string $value): EntityType
+    {
+        $uuid = Str::after($value, RelationTargetEnum::Entity->value.':');
+        [, $id] = FieldSettingsCatalogue::target($value) ?? [null, null];
+
+        if ($id === null && ($uuid === $value || ! Str::isUuid($uuid))) {
+            throw new ModelNotFoundException(__('Choose what this field points at.'));
+        }
+
+        $entityType = EntityType::query()
             ->where('account_id', $this->user->account_id)
-            ->find($entityTypeId);
+            ->where($id === null ? 'uuid' : 'id', $id ?? $uuid)
+            ->first();
+
+        return $entityType ?? throw new ModelNotFoundException(__('That entity type does not exist.'));
     }
 
     /**

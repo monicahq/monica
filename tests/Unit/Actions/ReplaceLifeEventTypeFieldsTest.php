@@ -11,7 +11,9 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\CreateLifeEventType;
 use App\Actions\ReplaceLifeEventTypeFields;
+use App\Enums\RelationTargetEnum;
 use App\Enums\VersionStatusEnum;
+use App\Models\EntityType;
 use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
 use App\Models\StructureVersionSection;
@@ -24,6 +26,7 @@ use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -456,6 +459,106 @@ class ReplaceLifeEventTypeFieldsTest extends TestCase
         $this->assertSame($before, $this->layout($type));
         $this->assertSame(2, $this->placements($type)->count());
         $this->assertSame(1, ValueList::query()->where('is_shared', false)->count());
+    }
+
+    #[Test]
+    public function it_points_a_relation_at_an_entity_type_named_by_its_uuid(): void
+    {
+        Queue::fake();
+
+        [$user, $type] = $this->aType();
+        EntityType::factory()->create(['account_id' => $user->account_id]);
+        $pet = EntityType::factory()->create(['account_id' => $user->account_id]);
+
+        new ReplaceLifeEventTypeFields(
+            user: $user,
+            lifeEventType: $type,
+            groups: [],
+            fields: [$this->aField(label: 'Which pet', type: 'relation', settings: ['relation_target' => "entity:{$pet->uuid}"])],
+        )->execute();
+
+        $field = $this->placements($type)->first()->sectionVersion->fields->first();
+
+        $this->assertSame(RelationTargetEnum::Entity, $field->relation_target);
+        $this->assertSame($pet->id, $field->relation_entity_type_id);
+    }
+
+    #[Test]
+    public function it_keeps_what_a_relation_points_at_when_it_is_sent_back_as_it_was_read(): void
+    {
+        Queue::fake();
+
+        [$user, $type] = $this->aType();
+        $pet = EntityType::factory()->create(['account_id' => $user->account_id]);
+
+        new ReplaceLifeEventTypeFields(
+            user: $user,
+            lifeEventType: $type,
+            groups: [],
+            fields: [$this->aField(label: 'Which pet', type: 'relation', settings: ['relation_target' => "entity:{$pet->id}"])],
+        )->execute();
+
+        $key = $this->placements($type)->first()->sectionVersion->fields->first()->key;
+
+        new ReplaceLifeEventTypeFields(
+            user: $user,
+            lifeEventType: $type->refresh(),
+            groups: [],
+            fields: [$this->aField(label: 'The pet', type: 'relation', settings: ['relation_target' => 'entity'], key: $key)],
+        )->execute();
+
+        $field = $this->placements($type)->first()->sectionVersion->fields->first();
+
+        $this->assertSame('The pet', $field->label);
+        $this->assertSame($key, $field->key);
+        $this->assertSame($pet->id, $field->relation_entity_type_id);
+    }
+
+    #[Test]
+    #[DataProvider('targetsThatNameNoEntityType')]
+    public function it_refuses_a_relation_that_names_no_entity_type(string $target): void
+    {
+        Queue::fake();
+
+        [$user, $type] = $this->aType();
+
+        $this->expectException(ModelNotFoundException::class);
+
+        new ReplaceLifeEventTypeFields(
+            user: $user,
+            lifeEventType: $type,
+            groups: [],
+            fields: [$this->aField(label: 'Which pet', type: 'relation', settings: ['relation_target' => $target])],
+        )->execute();
+    }
+
+    /** @return array<string, array{string}> */
+    public static function targetsThatNameNoEntityType(): array
+    {
+        return [
+            'an entity without its type' => ['entity'],
+            'a word that is not a target' => ['pet'],
+            'a number nobody holds' => ['entity:999999'],
+            'a uuid nobody holds' => ['entity:8b2e5c70-1a94-4f38-b6d2-0e7c94a35f18'],
+        ];
+    }
+
+    #[Test]
+    public function it_refuses_a_relation_pointing_at_an_entity_type_of_another_account(): void
+    {
+        Queue::fake();
+
+        [$user, $type] = $this->aType();
+        $foreign = EntityType::factory()->create(['account_id' => User::factory()->create()->account_id]);
+
+        $this->expectException(ModelNotFoundException::class);
+
+        new ReplaceLifeEventTypeFields(
+            user: $user,
+            lifeEventType: $type,
+            groups: [],
+            fields: [$this->aField(label: 'Which pet', type: 'relation', settings: ['relation_target' => "entity:{$foreign->uuid}"])],
+        )->execute();
     }
 
     #[Test]
