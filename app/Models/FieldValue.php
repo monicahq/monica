@@ -50,7 +50,7 @@ use Override;
  * @property string|null $resolution_key
  * @property string|null $value_string
  * @property string|null $value_text
- * @property string|null $value_number
+ * @property int|float|string|null $value_number
  * @property bool|null $value_boolean
  * @property CarbonImmutable|null $value_date
  * @property CarbonImmutable|null $value_datetime

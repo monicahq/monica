@@ -72,7 +72,7 @@ class FieldValueInput
         };
     }
 
-    private static function number(?string $stored): int|float|null
+    private static function number(int|float|string|null $stored): int|float|null
     {
         if ($stored === null) {
             return null;
