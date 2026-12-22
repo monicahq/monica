@@ -127,7 +127,7 @@ class RegisterTelegramWebhookTest extends TestCase
         new RegisterTelegramWebhook(administrator: null)->execute();
 
         $this->assertDatabaseHas('telegram_webhook_registrations', ['user_id' => null]);
-        Queue::assertPushed(LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->administrator === null);
+        Queue::assertPushed(LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => ! $job->administrator instanceof User);
     }
 
     #[Test]

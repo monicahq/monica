@@ -11,6 +11,7 @@ namespace Tests\Unit\ViewModels\Docs;
 
 use App\ViewModels\Docs\PortalCatalogue;
 use App\ViewModels\Docs\PortalMarkdown;
+use App\ViewModels\Docs\PortalPage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
@@ -170,7 +171,7 @@ class PortalCatalogueTest extends TestCase
 
             foreach ($catalogue->pages() as $page) {
                 foreach (PortalMarkdown::references(PortalMarkdown::body($page->contents())) as $id) {
-                    if ($catalogue->page($id) === null) {
+                    if (! $catalogue->page($id) instanceof PortalPage) {
                         $broken[] = "{$locale}/{$page->relativePath} -> @doc({$id})";
                     }
                 }

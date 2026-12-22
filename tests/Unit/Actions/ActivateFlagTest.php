@@ -91,7 +91,7 @@ class ActivateFlagTest extends TestCase
             flag: 'example-capability',
         )->execute();
 
-        Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->administrator === null);
+        Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => ! $job->administrator instanceof User);
     }
 
     #[Test]

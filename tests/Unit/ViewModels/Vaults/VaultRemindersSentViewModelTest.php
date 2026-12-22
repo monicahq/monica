@@ -133,7 +133,7 @@ class VaultRemindersSentViewModelTest extends TestCase
             'notifications_created_at' => $sent,
             'notified_at' => $sent,
             'answer' => $answer,
-            'answered_at' => $answer === null ? null : $sent->addHour(),
+            'answered_at' => ! $answer instanceof ReminderAnswerEnum ? null : $sent->addHour(),
         ]);
     }
 

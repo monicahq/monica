@@ -1932,7 +1932,7 @@ class WriteAccountImportItemTest extends TestCase
             user: $this->michael,
             import: $import,
             vault: $vault,
-            vaultName: $vault === null ? 'Dunder Mifflin' : null,
+            vaultName: ! $vault instanceof Vault ? 'Dunder Mifflin' : null,
             meSourceUuid: '10000000-0000-4000-8000-000000000001',
         )->execute();
 

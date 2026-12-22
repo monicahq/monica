@@ -198,7 +198,7 @@ class ContactRemindersViewModelTest extends TestCase
             'scheduled_for' => CarbonImmutable::parse("{$day} 09:00:00", 'UTC'),
             'local_date' => $day,
             'answer' => $answer,
-            'answered_at' => $answer === null ? null : CarbonImmutable::parse($answeredAt ?? "{$day} 10:00:00", 'UTC'),
+            'answered_at' => ! $answer instanceof ReminderAnswerEnum ? null : CarbonImmutable::parse($answeredAt ?? "{$day} 10:00:00", 'UTC'),
         ]);
     }
 }

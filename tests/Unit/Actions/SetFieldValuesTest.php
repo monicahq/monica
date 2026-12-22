@@ -2720,7 +2720,7 @@ class SetFieldValuesTest extends TestCase
         $version->status = VersionStatusEnum::Draft;
         $version->save();
 
-        $sectionVersion = $beside === null
+        $sectionVersion = ! $beside instanceof SectionVersion
             ? SectionVersion::factory()->create(['account_id' => $version->account_id])
             : $beside->refresh();
 
@@ -2732,7 +2732,7 @@ class SetFieldValuesTest extends TestCase
             'section_version_id' => $sectionVersion->id,
         ], $attributes));
 
-        if ($beside === null) {
+        if (! $beside instanceof SectionVersion) {
             StructureVersionSection::factory()->create([
                 'account_id' => $version->account_id,
                 'structure_version_id' => $version->id,
