@@ -87,7 +87,7 @@ class RegisterTelegramWebhookTest extends TestCase
         try {
             new RegisterTelegramWebhook(administrator: User::factory()->create())->execute();
             $this->fail('The registration went through without a secret.');
-        } catch (ValidationException $e) {
+        } catch (ValidationException) {
         }
 
         Http::assertNothingSent();
@@ -102,7 +102,7 @@ class RegisterTelegramWebhookTest extends TestCase
         try {
             new RegisterTelegramWebhook(administrator: User::factory()->create())->execute();
             $this->fail('A refusal from Telegram was taken for a registration.');
-        } catch (ValidationException $e) {
+        } catch (ValidationException) {
         }
 
         $this->assertDatabaseCount('telegram_webhook_registrations', 0);

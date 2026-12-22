@@ -340,7 +340,7 @@ class AttemptLoginTest extends TestCase
                 ip: '10.0.0.1',
             )->execute();
             $this->fail('A passwordless account should not be signed in with a password.');
-        } catch (ValidationException $exception) {
+        } catch (ValidationException) {
         }
 
         $this->assertGuest();

@@ -251,7 +251,7 @@ class SignInWithProviderTest extends TestCase
             )->execute();
 
             $this->fail('The sign in was not refused.');
-        } catch (ValidationException $exception) {
+        } catch (ValidationException) {
         }
 
         $this->assertEquals(0, User::query()->count());
