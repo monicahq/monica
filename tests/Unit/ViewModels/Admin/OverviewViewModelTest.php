@@ -45,10 +45,10 @@ class OverviewViewModelTest extends TestCase
 
         $viewModel = new OverviewViewModel(user: $this->viewer());
 
-        $this->assertEquals(2, $viewModel->accountCount());
-        $this->assertEquals(1, $viewModel->userCount());
-        $this->assertEquals(1, $viewModel->vaultCount());
-        $this->assertEquals(3, $viewModel->contactCount());
+        $this->assertSame(2, $viewModel->accountCount());
+        $this->assertSame(1, $viewModel->userCount());
+        $this->assertSame(1, $viewModel->vaultCount());
+        $this->assertSame(3, $viewModel->contactCount());
     }
 
     #[Test]
@@ -59,8 +59,8 @@ class OverviewViewModelTest extends TestCase
 
         $viewModel = new OverviewViewModel(user: $this->viewer());
 
-        $this->assertEquals(5 * 1024 * 1024, $viewModel->storageUsedInBytes());
-        $this->assertEquals('5 MB', $viewModel->storageUsed());
+        $this->assertSame(5 * 1024 * 1024, $viewModel->storageUsedInBytes());
+        $this->assertSame('5 MB', $viewModel->storageUsed());
     }
 
     #[Test]
@@ -71,7 +71,7 @@ class OverviewViewModelTest extends TestCase
         User::factory()->create(['last_login_at' => now()->subDays(30)]);
         User::factory()->create(['last_login_at' => null]);
 
-        $this->assertEquals(2, new OverviewViewModel(user: $this->viewer())->signedInRecently());
+        $this->assertSame(2, new OverviewViewModel(user: $this->viewer())->signedInRecently());
     }
 
     #[Test]
@@ -81,7 +81,7 @@ class OverviewViewModelTest extends TestCase
         MarketplaceListingVersion::factory()->approved()->create();
         MarketplaceListingVersion::factory()->withdrawn()->create();
 
-        $this->assertEquals(2, new OverviewViewModel(user: $this->viewer())->awaitingModeration());
+        $this->assertSame(2, new OverviewViewModel(user: $this->viewer())->awaitingModeration());
     }
 
     #[Test]
@@ -90,13 +90,13 @@ class OverviewViewModelTest extends TestCase
         $viewModel = new OverviewViewModel(user: $this->viewer());
 
         $this->assertTrue($viewModel->isEmpty());
-        $this->assertEquals(0, $viewModel->accountCount());
-        $this->assertEquals(0, $viewModel->userCount());
-        $this->assertEquals(0, $viewModel->vaultCount());
-        $this->assertEquals(0, $viewModel->contactCount());
-        $this->assertEquals(0, $viewModel->signedInRecently());
-        $this->assertEquals(0, $viewModel->awaitingModeration());
-        $this->assertEquals('0 B', $viewModel->storageUsed());
+        $this->assertSame(0, $viewModel->accountCount());
+        $this->assertSame(0, $viewModel->userCount());
+        $this->assertSame(0, $viewModel->vaultCount());
+        $this->assertSame(0, $viewModel->contactCount());
+        $this->assertSame(0, $viewModel->signedInRecently());
+        $this->assertSame(0, $viewModel->awaitingModeration());
+        $this->assertSame('0 B', $viewModel->storageUsed());
     }
 
     #[Test]

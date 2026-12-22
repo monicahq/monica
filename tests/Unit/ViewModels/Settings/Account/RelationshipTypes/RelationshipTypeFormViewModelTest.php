@@ -33,7 +33,7 @@ class RelationshipTypeFormViewModelTest extends TestCase
         $viewModel = new RelationshipTypeFormViewModel(user: $user);
 
         $this->assertFalse($viewModel->isEdit());
-        $this->assertEquals('post', $viewModel->method());
+        $this->assertSame('post', $viewModel->method());
         $this->assertEquals('', $viewModel->values()['name']);
         $this->assertTrue($viewModel->values()['isSymmetric']);
     }
@@ -59,7 +59,7 @@ class RelationshipTypeFormViewModelTest extends TestCase
         $viewModel = new RelationshipTypeFormViewModel(user: $user, relationshipType: $type);
 
         $this->assertTrue($viewModel->isEdit());
-        $this->assertEquals('put', $viewModel->method());
+        $this->assertSame('put', $viewModel->method());
         $this->assertEquals('Godparent', $viewModel->values()['roleA']);
         $this->assertEquals('Godchild', $viewModel->values()['roleB']);
         $this->assertFalse($viewModel->values()['isSymmetric']);

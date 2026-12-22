@@ -34,8 +34,8 @@ class SupportRequestsViewModelTest extends TestCase
 
         $this->assertEquals(['Late reminders', 'Invoice name'], array_column($open->rows(), 'subject'));
         $this->assertEquals(['Share one contact'], array_column($solved->rows(), 'subject'));
-        $this->assertEquals(2, $open->openCount());
-        $this->assertEquals(1, $open->solvedCount());
+        $this->assertSame(2, $open->openCount());
+        $this->assertSame(1, $open->solvedCount());
     }
 
     #[Test]

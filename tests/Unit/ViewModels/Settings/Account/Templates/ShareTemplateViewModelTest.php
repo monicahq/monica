@@ -32,7 +32,7 @@ class ShareTemplateViewModelTest extends TestCase
         $user = User::factory()->create();
         $viewModel = new ShareTemplateViewModel(user: $user, template: $this->publishedTemplate($user));
 
-        $this->assertEquals('dunder-mifflin-contact-v1.json', $viewModel->fileName());
+        $this->assertSame('dunder-mifflin-contact-v1.json', $viewModel->fileName());
     }
 
     #[Test]
@@ -41,9 +41,9 @@ class ShareTemplateViewModelTest extends TestCase
         $user = User::factory()->create();
         $viewModel = new ShareTemplateViewModel(user: $user, template: $this->publishedTemplate($user));
 
-        $this->assertEquals(1, $viewModel->sectionCount());
-        $this->assertEquals(2, $viewModel->fieldCount());
-        $this->assertEquals(0, $viewModel->valueListCount());
+        $this->assertSame(1, $viewModel->sectionCount());
+        $this->assertSame(2, $viewModel->fieldCount());
+        $this->assertSame(0, $viewModel->valueListCount());
     }
 
     #[Test]

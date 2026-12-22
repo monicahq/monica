@@ -55,7 +55,7 @@ class ImportFileViewModelTest extends TestCase
         $viewModel = new ImportFileViewModel(user: User::factory()->create(), raw: 'nope', refusal: 'This is not readable as JSON.');
 
         $this->assertTrue($viewModel->isRefused());
-        $this->assertEquals('This is not readable as JSON.', $viewModel->refusal());
+        $this->assertSame('This is not readable as JSON.', $viewModel->refusal());
         $this->assertEquals([], $viewModel->found());
     }
 }

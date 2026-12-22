@@ -165,7 +165,7 @@ class UpdateReminderTest extends TestCase
 
             $this->fail('The reminder should have been refused.');
         } catch (ReminderIsNotValid $e) {
-            $this->assertEquals('cadence', $e->field);
+            $this->assertSame('cadence', $e->field);
         }
     }
 

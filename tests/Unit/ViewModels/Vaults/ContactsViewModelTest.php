@@ -88,7 +88,7 @@ class ContactsViewModelTest extends TestCase
         $this->contact($vault, 'Michael', 'Scott');
         $this->contact($vault, 'Dwight', 'Schrute');
 
-        $this->assertEquals(
+        $this->assertSame(
             2,
             new ContactsViewModel(user: $user, vault: $vault, query: 'schrute')->headcount(),
         );

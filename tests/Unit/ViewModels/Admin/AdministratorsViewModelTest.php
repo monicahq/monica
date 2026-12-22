@@ -32,7 +32,7 @@ class AdministratorsViewModelTest extends TestCase
         $administrators = new AdministratorsViewModel()->administrators();
 
         $this->assertCount(2, $administrators);
-        $this->assertEquals(2, new AdministratorsViewModel()->count());
+        $this->assertSame(2, new AdministratorsViewModel()->count());
     }
 
     #[Test]

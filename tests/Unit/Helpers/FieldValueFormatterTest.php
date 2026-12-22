@@ -41,7 +41,7 @@ class FieldValueFormatterTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->assertEquals('Scranton', new FieldValueFormatter($user)->format(
+        $this->assertSame('Scranton', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Text, ['value_string' => 'Scranton']),
         ));
     }
@@ -79,7 +79,7 @@ class FieldValueFormatterTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->assertEquals('pam@dundermifflin.example', new FieldValueFormatter($user)->format(
+        $this->assertSame('pam@dundermifflin.example', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Email, ['value_string' => 'pam@dundermifflin.example']),
         ));
     }
@@ -89,7 +89,7 @@ class FieldValueFormatterTest extends TestCase
     {
         $user = User::factory()->create(['number_format' => NumberFormatEnum::DotAndComma]);
 
-        $this->assertEquals('1.234,56', new FieldValueFormatter($user)->format(
+        $this->assertSame('1.234,56', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Number, ['value_number' => '1234.560000']),
         ));
     }
@@ -123,7 +123,7 @@ class FieldValueFormatterTest extends TestCase
     {
         $user = User::factory()->create(['date_format' => DateFormatEnum::YearFirst]);
 
-        $this->assertEquals('2005-03-24', new FieldValueFormatter($user)->format(
+        $this->assertSame('2005-03-24', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Date, ['value_date' => '2005-03-24']),
         ));
     }
@@ -138,7 +138,7 @@ class FieldValueFormatterTest extends TestCase
             'year_is_unknown' => true,
         ]));
 
-        $this->assertEquals('15/03', $read);
+        $this->assertSame('15/03', $read);
         $this->assertStringNotContainsString((string) FieldValue::PLACEHOLDER_YEAR, (string) $read);
     }
 
@@ -152,7 +152,7 @@ class FieldValueFormatterTest extends TestCase
             'year_is_unknown' => true,
         ]));
 
-        $this->assertEquals('15 March', $read);
+        $this->assertSame('15 March', $read);
     }
 
     #[Test]
@@ -221,7 +221,7 @@ class FieldValueFormatterTest extends TestCase
         $user = User::factory()->create();
         $item = ValueListItem::factory()->create(['account_id' => $user->account_id, 'label' => 'Vegetarian']);
 
-        $this->assertEquals('Vegetarian', new FieldValueFormatter($user)->format(
+        $this->assertSame('Vegetarian', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Select, ['value_list_item_id' => $item->id]),
         ));
     }
@@ -244,7 +244,7 @@ class FieldValueFormatterTest extends TestCase
             'position' => 1,
         ]);
 
-        $this->assertEquals('Beets, Sailing', new FieldValueFormatter($user)->format(
+        $this->assertSame('Beets, Sailing', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Multiselect, [
                 'value_list_item_ids' => [$second->id, $first->id],
             ]),
@@ -267,7 +267,7 @@ class FieldValueFormatterTest extends TestCase
         FieldValue::loadChosenItems(new Collection([$value]));
         DB::enableQueryLog();
 
-        $this->assertEquals('Beets', new FieldValueFormatter($user)->format($value));
+        $this->assertSame('Beets', new FieldValueFormatter($user)->format($value));
         $this->assertSame([], DB::getQueryLog());
     }
 
@@ -325,7 +325,7 @@ class FieldValueFormatterTest extends TestCase
             'label' => 'Custom...',
         ]);
 
-        $this->assertEquals('Schrute Farms, Honesdale (Beet farm)', new FieldValueFormatter($user)->format(
+        $this->assertSame('Schrute Farms, Honesdale (Beet farm)', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Address, [
                 'value_json' => ['street' => 'Schrute Farms', 'city' => 'Honesdale'],
                 'value_list_item_id' => $custom->id,
@@ -410,7 +410,7 @@ class FieldValueFormatterTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->assertEquals('1725 Slough Avenue, 18505 Scranton, France', new FieldValueFormatter($user)->format(
+        $this->assertSame('1725 Slough Avenue, 18505 Scranton, France', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Address, [
                 'value_json' => ['street' => '1725 Slough Avenue', 'city' => 'Scranton', 'postal_code' => '18505', 'country' => 'France'],
             ]),
@@ -420,16 +420,16 @@ class FieldValueFormatterTest extends TestCase
     #[Test]
     public function it_groups_a_phone_number_written_with_its_international_prefix(): void
     {
-        $this->assertEquals('+33 6 12 34 56 78', FieldValueFormatter::phone('+33612345678'));
-        $this->assertEquals('+1 570-555-0123', FieldValueFormatter::phone('+15705550123'));
+        $this->assertSame('+33 6 12 34 56 78', FieldValueFormatter::phone('+33612345678'));
+        $this->assertSame('+1 570-555-0123', FieldValueFormatter::phone('+15705550123'));
     }
 
     #[Test]
     public function it_reads_any_other_phone_number_as_it_was_typed(): void
     {
-        $this->assertEquals('06 12 34 56 78', FieldValueFormatter::phone('06 12 34 56 78'));
-        $this->assertEquals('ask Pam', FieldValueFormatter::phone('ask Pam'));
-        $this->assertEquals('+33612345678 (ask Pam)', FieldValueFormatter::phone('+33612345678 (ask Pam)'));
+        $this->assertSame('06 12 34 56 78', FieldValueFormatter::phone('06 12 34 56 78'));
+        $this->assertSame('ask Pam', FieldValueFormatter::phone('ask Pam'));
+        $this->assertSame('+33612345678 (ask Pam)', FieldValueFormatter::phone('+33612345678 (ask Pam)'));
         $this->assertEquals('+999123', FieldValueFormatter::phone('+999123'));
     }
 
@@ -438,7 +438,7 @@ class FieldValueFormatterTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->assertEquals('+33 6 12 34 56 78', new FieldValueFormatter($user)->format(
+        $this->assertSame('+33 6 12 34 56 78', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Phone, ['value_string' => '+33612345678']),
         ));
     }
@@ -448,7 +448,7 @@ class FieldValueFormatterTest extends TestCase
     {
         $user = User::factory()->create(['number_format' => NumberFormatEnum::CommaAndDot]);
 
-        $this->assertEquals('1,250.5', new FieldValueFormatter($user)->formatPossessionValue(
+        $this->assertSame('1,250.5', new FieldValueFormatter($user)->formatPossessionValue(
             $this->possessionValue($user, PossessionFieldKindEnum::Number, '1250.5'),
         ));
     }
@@ -468,7 +468,7 @@ class FieldValueFormatterTest extends TestCase
     {
         $user = User::factory()->create(['date_format' => DateFormatEnum::DayFirst]);
 
-        $this->assertEquals('24/03/2005', new FieldValueFormatter($user)->formatPossessionValue(
+        $this->assertSame('24/03/2005', new FieldValueFormatter($user)->formatPossessionValue(
             $this->possessionValue($user, PossessionFieldKindEnum::Date, '2005-03-24'),
         ));
     }

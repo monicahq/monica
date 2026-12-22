@@ -92,7 +92,7 @@ class SupportQueueViewModelTest extends TestCase
     #[Test]
     public function it_says_why_the_list_is_empty(): void
     {
-        $this->assertEquals('Nothing to handle', new SupportQueueViewModel(queue: new SupportQueue)->emptyTitle());
-        $this->assertEquals('Nothing matches these filters', new SupportQueueViewModel(queue: new SupportQueue(search: 'Stamford'))->emptyTitle());
+        $this->assertSame('Nothing to handle', new SupportQueueViewModel(queue: new SupportQueue)->emptyTitle());
+        $this->assertSame('Nothing matches these filters', new SupportQueueViewModel(queue: new SupportQueue(search: 'Stamford'))->emptyTitle());
     }
 }
