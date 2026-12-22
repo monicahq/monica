@@ -154,6 +154,31 @@ class EntityControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_reads_back_the_number_written_on_an_entity(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id, 'name' => 'Schrute Farms']);
+        $type = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->entityDefaultCarrying($vault, $type, ['Purchase' => ['price' => FieldTypeEnum::Number]]);
+        $price = $version->inputFields()->firstOrFail();
+
+        Sanctum::actingAs($user);
+
+        $created = $this->json('POST', "/api/v1/vaults/{$vault->uuid}/entity-types/{$type->uuid}/entities", [
+            'name' => 'Mose’s goat',
+            'fields' => [$price->id => 49.99],
+        ]);
+
+        $created->assertCreated();
+
+        $url = "/api/v1/vaults/{$vault->uuid}/entities/{$created->json('data.id')}";
+
+        $this->json('GET', $url)->assertOk()->assertJsonPath('data.attributes.fields.0.input.value', 49.99);
+        $this->json('PUT', $url, ['fields' => [$price->id => 50]])->assertOk();
+        $this->json('GET', $url)->assertOk()->assertJsonPath('data.attributes.fields.0.input.value', 50);
+    }
+
+    #[Test]
     public function it_creates_an_entity_on_another_template_of_the_type(): void
     {
         Queue::fake();
