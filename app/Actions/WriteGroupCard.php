@@ -114,7 +114,7 @@ class WriteGroupCard
     private function writeMembers(Group $group): void
     {
         $named = $this->namedContacts();
-        $today = CarbonImmutable::today();
+        $today = CarbonImmutable::parse(CarbonImmutable::now($this->user->timezone)->toDateString());
 
         $current = GroupMember::query()
             ->where('group_id', $group->id)

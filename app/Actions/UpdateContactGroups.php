@@ -40,7 +40,7 @@ class UpdateContactGroups
         $this->validate();
 
         DB::transaction(function (): void {
-            $today = CarbonImmutable::today();
+            $today = CarbonImmutable::parse(CarbonImmutable::now($this->user->timezone)->toDateString());
 
             $current = GroupMember::query()
                 ->where('contact_id', $this->contact->id)

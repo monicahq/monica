@@ -20,6 +20,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -45,6 +46,33 @@ class UpdateContactGroupsTest extends TestCase
         $this->assertSame('2026-10-31', GroupMember::query()->where('group_id', $finerThings->id)->sole()->joined_on->format('Y-m-d'));
         $this->assertNull(GroupMember::query()->where('group_id', $salesTeam->id)->sole()->left_on);
         $this->assertSame('2026-10-31', GroupMember::query()->where('group_id', $stamford->id)->sole()->left_on->format('Y-m-d'));
+    }
+
+    /** @return array<string, array{string, string, string}> */
+    public static function daysOfTheUser(): array
+    {
+        return [
+            'east of UTC, already tomorrow' => ['2026-12-21 20:00:00', 'Asia/Tokyo', '2026-12-22'],
+            'west of UTC, still yesterday' => ['2026-12-22 05:00:00', 'America/Los_Angeles', '2026-12-21'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('daysOfTheUser')]
+    public function it_uses_the_day_of_the_user_to_join_and_leave_groups(string $now, string $timezone, string $today): void
+    {
+        Queue::fake();
+        CarbonImmutable::setTestNow($now);
+        [$user, $vault, $jim] = $this->jim();
+        $user->update(['timezone' => $timezone]);
+        $finerThings = Group::factory()->create(['vault_id' => $vault->id, 'name' => 'Finer things club']);
+        $salesTeam = Group::factory()->create(['vault_id' => $vault->id, 'name' => 'Sales team']);
+        GroupMember::factory()->create(['group_id' => $salesTeam->id, 'contact_id' => $jim->id, 'joined_on' => $today]);
+
+        new UpdateContactGroups(user: $user, vault: $vault, contact: $jim, groups: new Collection([$finerThings]))->execute();
+
+        $this->assertSame($today, GroupMember::query()->where('group_id', $finerThings->id)->sole()->joined_on->format('Y-m-d'));
+        $this->assertSame($today, GroupMember::query()->where('group_id', $salesTeam->id)->sole()->left_on->format('Y-m-d'));
     }
 
     #[Test]
