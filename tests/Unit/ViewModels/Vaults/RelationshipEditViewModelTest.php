@@ -21,7 +21,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RelationshipEditViewModelTest extends TestCase
+final class RelationshipEditViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyPossessionTest extends TestCase
+final class DestroyPossessionTest extends TestCase
 {
     use RefreshDatabase;
 

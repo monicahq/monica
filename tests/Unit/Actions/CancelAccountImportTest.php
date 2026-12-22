@@ -21,7 +21,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CancelAccountImportTest extends TestCase
+final class CancelAccountImportTest extends TestCase
 {
     use RefreshDatabase;
 

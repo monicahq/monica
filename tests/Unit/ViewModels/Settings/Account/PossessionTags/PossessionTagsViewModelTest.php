@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTagsViewModelTest extends TestCase
+final class PossessionTagsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

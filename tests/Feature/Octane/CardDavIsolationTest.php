@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Concerns\RunsRequestsOnOneWorker;
 use Tests\TestCase;
 
-class CardDavIsolationTest extends TestCase
+final class CardDavIsolationTest extends TestCase
 {
     use RefreshDatabase;
     use RunsRequestsOnOneWorker;

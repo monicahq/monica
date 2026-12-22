@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateDefaultValueListsTest extends TestCase
+final class CreateDefaultValueListsTest extends TestCase
 {
     use RefreshDatabase;
 

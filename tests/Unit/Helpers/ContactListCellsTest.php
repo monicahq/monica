@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactListCellsTest extends TestCase
+final class ContactListCellsTest extends TestCase
 {
     use RefreshDatabase;
 

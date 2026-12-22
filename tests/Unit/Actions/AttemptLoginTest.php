@@ -29,7 +29,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AttemptLoginTest extends TestCase
+final class AttemptLoginTest extends TestCase
 {
     use RefreshDatabase;
 

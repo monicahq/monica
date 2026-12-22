@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AgentFeedbackQueueViewModelTest extends TestCase
+final class AgentFeedbackQueueViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

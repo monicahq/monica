@@ -15,7 +15,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CarddavDocsViewModelTest extends TestCase
+final class CarddavDocsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

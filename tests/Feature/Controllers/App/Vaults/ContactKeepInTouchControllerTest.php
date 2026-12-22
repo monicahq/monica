@@ -19,7 +19,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactKeepInTouchControllerTest extends TestCase
+final class ContactKeepInTouchControllerTest extends TestCase
 {
     use RefreshDatabase;
 

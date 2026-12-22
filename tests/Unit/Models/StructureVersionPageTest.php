@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureVersionPageTest extends TestCase
+final class StructureVersionPageTest extends TestCase
 {
     use RefreshDatabase;
 

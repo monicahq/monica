@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureTest extends TestCase
+final class StructureTest extends TestCase
 {
     use RefreshDatabase;
 

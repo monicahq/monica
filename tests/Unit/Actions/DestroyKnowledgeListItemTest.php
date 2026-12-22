@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyKnowledgeListItemTest extends TestCase
+final class DestroyKnowledgeListItemTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountExportPolicyTest extends TestCase
+final class AccountExportPolicyTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -32,7 +32,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateLifeEventTest extends TestCase
+final class UpdateLifeEventTest extends TestCase
 {
     use RefreshDatabase;
 

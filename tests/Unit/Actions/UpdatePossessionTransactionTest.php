@@ -25,7 +25,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdatePossessionTransactionTest extends TestCase
+final class UpdatePossessionTransactionTest extends TestCase
 {
     use RefreshDatabase;
 

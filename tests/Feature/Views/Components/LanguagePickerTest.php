@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LanguagePickerTest extends TestCase
+final class LanguagePickerTest extends TestCase
 {
     #[Test]
     public function it_names_every_language_it_is_given_and_marks_the_one_in_use(): void

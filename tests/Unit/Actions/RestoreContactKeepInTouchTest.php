@@ -22,7 +22,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RestoreContactKeepInTouchTest extends TestCase
+final class RestoreContactKeepInTouchTest extends TestCase
 {
     use RefreshDatabase;
 

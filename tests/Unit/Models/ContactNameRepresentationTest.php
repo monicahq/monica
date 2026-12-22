@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactNameRepresentationTest extends TestCase
+final class ContactNameRepresentationTest extends TestCase
 {
     use RefreshDatabase;
 

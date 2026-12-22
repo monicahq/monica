@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KeepInTouchControllerTest extends TestCase
+final class KeepInTouchControllerTest extends TestCase
 {
     use RefreshDatabase;
 

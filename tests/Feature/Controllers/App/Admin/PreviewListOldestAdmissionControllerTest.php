@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PreviewListOldestAdmissionControllerTest extends TestCase
+final class PreviewListOldestAdmissionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

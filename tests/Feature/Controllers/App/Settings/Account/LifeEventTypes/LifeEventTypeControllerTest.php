@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventTypeControllerTest extends TestCase
+final class LifeEventTypeControllerTest extends TestCase
 {
     use RefreshDatabase;
 

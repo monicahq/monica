@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PurgeOrphanedFilesTest extends TestCase
+final class PurgeOrphanedFilesTest extends TestCase
 {
     use RefreshDatabase;
 

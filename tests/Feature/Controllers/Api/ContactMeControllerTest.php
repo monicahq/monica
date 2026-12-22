@@ -17,7 +17,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactMeControllerTest extends TestCase
+final class ContactMeControllerTest extends TestCase
 {
     use RefreshDatabase;
 

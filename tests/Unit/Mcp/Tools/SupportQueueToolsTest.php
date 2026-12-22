@@ -32,7 +32,7 @@ use Laravel\Sanctum\PersonalAccessToken;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportQueueToolsTest extends TestCase
+final class SupportQueueToolsTest extends TestCase
 {
     use RefreshDatabase;
 

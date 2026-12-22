@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RecordSnapshotTest extends TestCase
+final class RecordSnapshotTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -14,7 +14,7 @@ use App\Models\Contact;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CollationKeyTest extends TestCase
+final class CollationKeyTest extends TestCase
 {
     #[Test]
     public function it_reads_a_stream_as_the_bytes_it_holds_every_time(): void

@@ -31,7 +31,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultTest extends TestCase
+final class VaultTest extends TestCase
 {
     use RefreshDatabase;
 

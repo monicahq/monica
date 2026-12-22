@@ -15,7 +15,7 @@ use App\Enums\InstanceSettingKindEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class InstanceSettingEnumTest extends TestCase
+final class InstanceSettingEnumTest extends TestCase
 {
     #[Test]
     public function it_names_a_configuration_key_that_resolves_for_every_setting(): void

@@ -34,7 +34,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class ContactMarkdownViewModelTest extends TestCase
+final class ContactMarkdownViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

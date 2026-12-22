@@ -23,7 +23,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactRemindersViewModelTest extends TestCase
+final class ContactRemindersViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

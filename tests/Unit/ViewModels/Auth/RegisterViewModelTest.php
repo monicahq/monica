@@ -16,7 +16,7 @@ use App\ViewModels\Auth\RegisterViewModel;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RegisterViewModelTest extends TestCase
+final class RegisterViewModelTest extends TestCase
 {
     #[Test]
     public function it_gives_the_languages_the_interface_speaks(): void

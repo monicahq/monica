@@ -32,7 +32,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StartAccountImportTest extends TestCase
+final class StartAccountImportTest extends TestCase
 {
     use RefreshDatabase;
 

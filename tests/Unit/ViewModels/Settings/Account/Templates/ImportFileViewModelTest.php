@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ImportFileViewModelTest extends TestCase
+final class ImportFileViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

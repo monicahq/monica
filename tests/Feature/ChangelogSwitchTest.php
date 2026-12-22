@@ -22,7 +22,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangelogSwitchTest extends TestCase
+final class ChangelogSwitchTest extends TestCase
 {
     use RefreshDatabase;
 

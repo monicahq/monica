@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureOwnershipTest extends TestCase
+final class StructureOwnershipTest extends TestCase
 {
     use RefreshDatabase;
 

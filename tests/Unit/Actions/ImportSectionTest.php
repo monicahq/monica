@@ -37,7 +37,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ImportSectionTest extends TestCase
+final class ImportSectionTest extends TestCase
 {
     use RefreshDatabase;
 

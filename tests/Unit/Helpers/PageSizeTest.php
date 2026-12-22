@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Cookie;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PageSizeTest extends TestCase
+final class PageSizeTest extends TestCase
 {
     use RefreshDatabase;
 

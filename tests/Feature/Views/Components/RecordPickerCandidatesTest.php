@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RecordPickerCandidatesTest extends TestCase
+final class RecordPickerCandidatesTest extends TestCase
 {
     #[Test]
     public function it_offers_each_record_as_a_button_that_says_whether_it_is_the_one_chosen(): void

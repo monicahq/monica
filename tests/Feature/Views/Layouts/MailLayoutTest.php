@@ -16,7 +16,7 @@ use Illuminate\Mail\Markdown;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MailLayoutTest extends TestCase
+final class MailLayoutTest extends TestCase
 {
     use RefreshDatabase;
 

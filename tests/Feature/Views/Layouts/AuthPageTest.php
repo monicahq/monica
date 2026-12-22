@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Layouts;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AuthPageTest extends TestCase
+final class AuthPageTest extends TestCase
 {
     #[Test]
     public function it_keeps_turbo_from_showing_a_stale_copy_or_fetching_on_hover(): void

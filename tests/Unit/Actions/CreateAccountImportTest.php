@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class CreateAccountImportTest extends TestCase
+final class CreateAccountImportTest extends TestCase
 {
     use RefreshDatabase;
 

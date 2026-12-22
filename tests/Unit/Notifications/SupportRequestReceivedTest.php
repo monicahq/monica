@@ -15,7 +15,7 @@ use App\Notifications\SupportRequestReceived;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportRequestReceivedTest extends TestCase
+final class SupportRequestReceivedTest extends TestCase
 {
     #[Test]
     public function it_sends_the_user_a_copy_of_what_they_asked(): void

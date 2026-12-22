@@ -18,7 +18,7 @@ use Laravel\Passport\Scope;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OAuthAuthorizationViewModelTest extends TestCase
+final class OAuthAuthorizationViewModelTest extends TestCase
 {
     #[Test]
     public function it_names_the_permission_in_the_language_of_the_reader(): void

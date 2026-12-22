@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactProfilesBlockTest extends TestCase
+final class ContactProfilesBlockTest extends TestCase
 {
     use RefreshDatabase;
 

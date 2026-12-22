@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AddScheduledStripePriceToSubscriptionsTableTest extends TestCase
+final class AddScheduledStripePriceToSubscriptionsTableTest extends TestCase
 {
     use RefreshDatabase;
 

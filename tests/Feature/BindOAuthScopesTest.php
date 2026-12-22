@@ -17,7 +17,7 @@ use Laravel\Passport\Client;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BindOAuthScopesTest extends TestCase
+final class BindOAuthScopesTest extends TestCase
 {
     use RefreshDatabase;
 

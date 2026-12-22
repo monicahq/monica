@@ -15,7 +15,7 @@ use App\Notifications\TestimonialSubmitted;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TestimonialSubmittedTest extends TestCase
+final class TestimonialSubmittedTest extends TestCase
 {
     #[Test]
     public function it_tells_an_administrator_a_testimonial_waits_for_review(): void

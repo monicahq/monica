@@ -22,7 +22,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KeepInTouchBoardViewModelTest extends TestCase
+final class KeepInTouchBoardViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

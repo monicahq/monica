@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 #[Group('benchmark')]
-class DashboardTimelineBlockBenchmarkTest extends TestCase
+final class DashboardTimelineBlockBenchmarkTest extends TestCase
 {
     use RefreshDatabase;
 

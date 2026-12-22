@@ -19,7 +19,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiDocsViewModelTest extends TestCase
+final class ApiDocsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DropdownTest extends TestCase
+final class DropdownTest extends TestCase
 {
     /** @return array<int, array{value: string, label: string, hint: string, selected: bool}> */
     private function formats(): array

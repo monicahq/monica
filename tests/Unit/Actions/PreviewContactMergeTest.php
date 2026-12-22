@@ -32,7 +32,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PreviewContactMergeTest extends TestCase
+final class PreviewContactMergeTest extends TestCase
 {
     use RefreshDatabase;
 

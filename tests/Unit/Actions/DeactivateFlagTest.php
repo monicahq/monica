@@ -21,7 +21,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DeactivateFlagTest extends TestCase
+final class DeactivateFlagTest extends TestCase
 {
     use RefreshDatabase;
 

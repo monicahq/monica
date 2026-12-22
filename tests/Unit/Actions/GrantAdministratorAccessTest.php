@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GrantAdministratorAccessTest extends TestCase
+final class GrantAdministratorAccessTest extends TestCase
 {
     use RefreshDatabase;
 

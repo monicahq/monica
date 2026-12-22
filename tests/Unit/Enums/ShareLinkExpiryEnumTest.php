@@ -13,7 +13,7 @@ use App\Enums\ShareLinkExpiryEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ShareLinkExpiryEnumTest extends TestCase
+final class ShareLinkExpiryEnumTest extends TestCase
 {
     #[Test]
     public function it_counts_every_span_from_now(): void

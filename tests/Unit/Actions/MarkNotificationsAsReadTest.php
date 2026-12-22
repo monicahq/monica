@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarkNotificationsAsReadTest extends TestCase
+final class MarkNotificationsAsReadTest extends TestCase
 {
     use RefreshDatabase;
 

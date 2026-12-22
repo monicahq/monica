@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Hash;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateUserTest extends TestCase
+final class CreateUserTest extends TestCase
 {
     use RefreshDatabase;
 

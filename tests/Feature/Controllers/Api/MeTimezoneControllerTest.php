@@ -16,7 +16,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MeTimezoneControllerTest extends TestCase
+final class MeTimezoneControllerTest extends TestCase
 {
     use RefreshDatabase;
 

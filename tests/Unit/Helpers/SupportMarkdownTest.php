@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportMarkdownTest extends TestCase
+final class SupportMarkdownTest extends TestCase
 {
     /** @return array<string, array{string}> */
     public static function hostileMessages(): array

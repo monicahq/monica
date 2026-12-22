@@ -27,7 +27,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateContactNameRepresentationsTest extends TestCase
+final class UpdateContactNameRepresentationsTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MeterTest extends TestCase
+final class MeterTest extends TestCase
 {
     #[Test]
     public function it_gives_its_value_and_its_name_to_assistive_technologies(): void

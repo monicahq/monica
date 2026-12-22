@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Date;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateEmailSentTest extends TestCase
+final class CreateEmailSentTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -14,7 +14,7 @@ use App\ViewModels\Vaults\ReminderWords;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderWordsTest extends TestCase
+final class ReminderWordsTest extends TestCase
 {
     #[Test]
     public function it_says_nothing_for_a_rhythm_of_none(): void

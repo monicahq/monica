@@ -33,7 +33,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventControllerTest extends TestCase
+final class LifeEventControllerTest extends TestCase
 {
     use RefreshDatabase;
 

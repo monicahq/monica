@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Statistics\AnimalsVault;
 use Tests\TestCase;
 
-class TemplateChangeViewModelTest extends TestCase
+final class TemplateChangeViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -26,7 +26,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdatePossessionProvenanceEventTest extends TestCase
+final class UpdatePossessionProvenanceEventTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -63,7 +63,7 @@ use PHPUnit\Framework\Attributes\Test;
 use ReflectionClass;
 use Tests\TestCase;
 
-class McpCompartmentTest extends TestCase
+final class McpCompartmentTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -34,7 +34,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventDetailsViewModelTest extends TestCase
+final class LifeEventDetailsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

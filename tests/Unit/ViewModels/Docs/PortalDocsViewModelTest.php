@@ -15,7 +15,7 @@ use App\ViewModels\Docs\PortalPage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PortalDocsViewModelTest extends TestCase
+final class PortalDocsViewModelTest extends TestCase
 {
     #[Test]
     public function it_leads_the_breadcrumb_through_the_section_a_page_belongs_to(): void

@@ -17,7 +17,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AvailableLocalesTest extends TestCase
+final class AvailableLocalesTest extends TestCase
 {
     private string $langPath;
 

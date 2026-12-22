@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OtherDeviceSignOutTest extends TestCase
+final class OtherDeviceSignOutTest extends TestCase
 {
     use RefreshDatabase;
 

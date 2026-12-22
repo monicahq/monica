@@ -27,7 +27,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TrashItemTest extends TestCase
+final class TrashItemTest extends TestCase
 {
     use RefreshDatabase;
 

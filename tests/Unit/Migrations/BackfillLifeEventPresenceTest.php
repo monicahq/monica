@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BackfillLifeEventPresenceTest extends TestCase
+final class BackfillLifeEventPresenceTest extends TestCase
 {
     use RefreshDatabase;
 

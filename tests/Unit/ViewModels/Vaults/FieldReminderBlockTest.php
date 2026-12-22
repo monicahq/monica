@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldReminderBlockTest extends TestCase
+final class FieldReminderBlockTest extends TestCase
 {
     use RefreshDatabase;
 

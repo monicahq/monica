@@ -17,7 +17,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BarLinksTest extends TestCase
+final class BarLinksTest extends TestCase
 {
     use RefreshDatabase;
 

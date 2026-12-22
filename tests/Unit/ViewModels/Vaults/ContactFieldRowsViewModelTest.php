@@ -30,7 +30,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
-class ContactFieldRowsViewModelTest extends TestCase
+final class ContactFieldRowsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

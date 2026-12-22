@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TextareaTest extends TestCase
+final class TextareaTest extends TestCase
 {
     #[Test]
     public function it_is_described_by_its_help_and_by_what_the_screen_puts_beside_it(): void

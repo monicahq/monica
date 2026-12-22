@@ -14,7 +14,7 @@ use App\Enums\ContactSortEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactListColumnSourceEnumTest extends TestCase
+final class ContactListColumnSourceEnumTest extends TestCase
 {
     #[Test]
     public function it_shows_email_phone_and_last_spoke_until_somebody_chooses(): void

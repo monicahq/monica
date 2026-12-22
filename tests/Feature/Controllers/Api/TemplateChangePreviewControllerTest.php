@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Statistics\AnimalsVault;
 use Tests\TestCase;
 
-class TemplateChangePreviewControllerTest extends TestCase
+final class TemplateChangePreviewControllerTest extends TestCase
 {
     use RefreshDatabase;
 

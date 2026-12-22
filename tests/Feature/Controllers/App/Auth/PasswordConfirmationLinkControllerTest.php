@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasswordConfirmationLinkControllerTest extends TestCase
+final class PasswordConfirmationLinkControllerTest extends TestCase
 {
     use RefreshDatabase;
 

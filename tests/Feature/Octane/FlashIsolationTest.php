@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Concerns\RunsRequestsOnOneWorker;
 use Tests\TestCase;
 
-class FlashIsolationTest extends TestCase
+final class FlashIsolationTest extends TestCase
 {
     use RefreshDatabase;
     use RunsRequestsOnOneWorker;

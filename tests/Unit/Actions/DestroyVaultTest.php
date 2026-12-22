@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyVaultTest extends TestCase
+final class DestroyVaultTest extends TestCase
 {
     use RefreshDatabase;
 

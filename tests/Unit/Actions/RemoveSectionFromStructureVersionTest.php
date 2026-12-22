@@ -29,7 +29,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RemoveSectionFromStructureVersionTest extends TestCase
+final class RemoveSectionFromStructureVersionTest extends TestCase
 {
     use RefreshDatabase;
 

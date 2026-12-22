@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MaterializedDatabaseEngineTest extends TestCase
+final class MaterializedDatabaseEngineTest extends TestCase
 {
     use RefreshDatabase;
 

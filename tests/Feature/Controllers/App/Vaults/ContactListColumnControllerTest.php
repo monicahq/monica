@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactListColumnControllerTest extends TestCase
+final class ContactListColumnControllerTest extends TestCase
 {
     use RefreshDatabase;
 

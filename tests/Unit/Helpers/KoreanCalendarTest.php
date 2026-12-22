@@ -15,7 +15,7 @@ use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KoreanCalendarTest extends TestCase
+final class KoreanCalendarTest extends TestCase
 {
     #[Test]
     public function it_converts_every_month_start_of_the_reference_both_ways(): void

@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplatePagePositionControllerTest extends TestCase
+final class TemplatePagePositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

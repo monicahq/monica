@@ -13,7 +13,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PaywallPromptTest extends TestCase
+final class PaywallPromptTest extends TestCase
 {
     use RefreshDatabase;
 

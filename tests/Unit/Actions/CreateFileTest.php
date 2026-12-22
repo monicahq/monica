@@ -29,7 +29,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class CreateFileTest extends TestCase
+final class CreateFileTest extends TestCase
 {
     use RefreshDatabase;
 

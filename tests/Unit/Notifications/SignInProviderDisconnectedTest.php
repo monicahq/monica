@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SignInProviderDisconnectedTest extends TestCase
+final class SignInProviderDisconnectedTest extends TestCase
 {
     use RefreshDatabase;
 

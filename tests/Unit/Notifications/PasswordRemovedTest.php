@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasswordRemovedTest extends TestCase
+final class PasswordRemovedTest extends TestCase
 {
     use RefreshDatabase;
 

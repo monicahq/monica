@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class JoinPreviewListTest extends TestCase
+final class JoinPreviewListTest extends TestCase
 {
     use RefreshDatabase;
 

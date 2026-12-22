@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyPossessionLoanTest extends TestCase
+final class DestroyPossessionLoanTest extends TestCase
 {
     use RefreshDatabase;
 

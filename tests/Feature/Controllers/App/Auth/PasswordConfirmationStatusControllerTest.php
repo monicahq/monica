@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Hash;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasswordConfirmationStatusControllerTest extends TestCase
+final class PasswordConfirmationStatusControllerTest extends TestCase
 {
     use RefreshDatabase;
 

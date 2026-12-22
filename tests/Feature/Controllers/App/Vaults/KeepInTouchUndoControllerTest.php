@@ -19,7 +19,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KeepInTouchUndoControllerTest extends TestCase
+final class KeepInTouchUndoControllerTest extends TestCase
 {
     use RefreshDatabase;
 

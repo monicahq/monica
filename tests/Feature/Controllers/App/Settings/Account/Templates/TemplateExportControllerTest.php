@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplateExportControllerTest extends TestCase
+final class TemplateExportControllerTest extends TestCase
 {
     use RefreshDatabase;
 

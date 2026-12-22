@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RecordChannelFailureTest extends TestCase
+final class RecordChannelFailureTest extends TestCase
 {
     use RefreshDatabase;
 

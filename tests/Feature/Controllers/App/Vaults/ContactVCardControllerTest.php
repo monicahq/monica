@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactVCardControllerTest extends TestCase
+final class ContactVCardControllerTest extends TestCase
 {
     use RefreshDatabase;
 

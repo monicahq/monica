@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChannelProofCodeTest extends TestCase
+final class ChannelProofCodeTest extends TestCase
 {
     use RefreshDatabase;
 

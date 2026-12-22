@@ -14,7 +14,7 @@ use App\ViewModels\Docs\ApiDocsSection;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiDocsMarkdownTest extends TestCase
+final class ApiDocsMarkdownTest extends TestCase
 {
     #[Test]
     public function it_opens_an_endpoint_with_its_name_and_the_call_a_client_would_send(): void

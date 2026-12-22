@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KeepInTouchRowTest extends TestCase
+final class KeepInTouchRowTest extends TestCase
 {
     use RefreshDatabase;
 

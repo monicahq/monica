@@ -21,7 +21,7 @@ use Webauthn\AuthenticatorSelectionCriteria;
 use Webauthn\PublicKeyCredentialCreationOptions;
 use Webauthn\PublicKeyCredentialDescriptor;
 
-class GenerateSecurityKeyOptionsTest extends TestCase
+final class GenerateSecurityKeyOptionsTest extends TestCase
 {
     use RefreshDatabase;
 

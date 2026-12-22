@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeNoteViewModelTest extends TestCase
+final class KnowledgeNoteViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

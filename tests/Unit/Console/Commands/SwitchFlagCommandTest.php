@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SwitchFlagCommandTest extends TestCase
+final class SwitchFlagCommandTest extends TestCase
 {
     use RefreshDatabase;
 

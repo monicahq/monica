@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class WithdrawChangelogVoteTest extends TestCase
+final class WithdrawChangelogVoteTest extends TestCase
 {
     use RefreshDatabase;
 

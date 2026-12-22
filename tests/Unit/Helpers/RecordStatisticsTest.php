@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Statistics\AnimalsVault;
 use Tests\TestCase;
 
-class RecordStatisticsTest extends TestCase
+final class RecordStatisticsTest extends TestCase
 {
     use RefreshDatabase;
 

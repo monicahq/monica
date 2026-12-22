@@ -27,7 +27,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultControllerTest extends TestCase
+final class VaultControllerTest extends TestCase
 {
     use RefreshDatabase;
 

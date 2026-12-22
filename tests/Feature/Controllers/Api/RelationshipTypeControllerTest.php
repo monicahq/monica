@@ -21,7 +21,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RelationshipTypeControllerTest extends TestCase
+final class RelationshipTypeControllerTest extends TestCase
 {
     use RefreshDatabase;
 

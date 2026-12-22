@@ -14,7 +14,7 @@ use App\Notifications\PreviewListEntryAdmitted;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PreviewListEntryAdmittedTest extends TestCase
+final class PreviewListEntryAdmittedTest extends TestCase
 {
     #[Test]
     public function it_carries_the_link_that_opens_sign_up(): void

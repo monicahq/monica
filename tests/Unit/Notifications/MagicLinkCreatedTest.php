@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MagicLinkCreatedTest extends TestCase
+final class MagicLinkCreatedTest extends TestCase
 {
     use RefreshDatabase;
 

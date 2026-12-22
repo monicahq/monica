@@ -14,7 +14,7 @@ use App\Enums\SupportCategoryEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportCategoryEnumTest extends TestCase
+final class SupportCategoryEnumTest extends TestCase
 {
     #[Test]
     public function it_names_the_five_things_somebody_may_need_help_with(): void

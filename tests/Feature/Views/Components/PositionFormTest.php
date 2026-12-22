@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PositionFormTest extends TestCase
+final class PositionFormTest extends TestCase
 {
     private const string CALL = '<x-position-form action="/types/7/position" target="entity-types" :row-id="7" />';
 

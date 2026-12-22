@@ -23,7 +23,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FamilyTreeBlockTest extends TestCase
+final class FamilyTreeBlockTest extends TestCase
 {
     use RefreshDatabase;
 

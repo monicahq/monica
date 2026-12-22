@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyFileTest extends TestCase
+final class DestroyFileTest extends TestCase
 {
     use RefreshDatabase;
 

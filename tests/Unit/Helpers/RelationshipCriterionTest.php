@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class RelationshipCriterionTest extends TestCase
+final class RelationshipCriterionTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;

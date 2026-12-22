@@ -20,7 +20,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CurrencyCodesTest extends TestCase
+final class CurrencyCodesTest extends TestCase
 {
     use RefreshDatabase;
 

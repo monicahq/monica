@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ResolvesModelInVaultTest extends TestCase
+final class ResolvesModelInVaultTest extends TestCase
 {
     use RefreshDatabase;
 

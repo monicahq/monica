@@ -38,7 +38,7 @@ use Tests\Fixtures\Mcp\Servers\ServerWithFixtureTools;
 use Tests\Fixtures\Mcp\Tools\DeleteLocationAnsweringRaw;
 use Tests\TestCase;
 
-class MirrorsAnApiCapabilityTest extends TestCase
+final class MirrorsAnApiCapabilityTest extends TestCase
 {
     use RefreshDatabase;
 

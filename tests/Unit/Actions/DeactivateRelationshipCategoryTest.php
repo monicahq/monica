@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DeactivateRelationshipCategoryTest extends TestCase
+final class DeactivateRelationshipCategoryTest extends TestCase
 {
     use RefreshDatabase;
 

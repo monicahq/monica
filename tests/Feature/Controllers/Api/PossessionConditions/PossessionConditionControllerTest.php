@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionConditionControllerTest extends TestCase
+final class PossessionConditionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyContactAvatarTest extends TestCase
+final class DestroyContactAvatarTest extends TestCase
 {
     use RefreshDatabase;
 

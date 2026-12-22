@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RestoreTrashItemTest extends TestCase
+final class RestoreTrashItemTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CalendarDateControlViewModelTest extends TestCase
+final class CalendarDateControlViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

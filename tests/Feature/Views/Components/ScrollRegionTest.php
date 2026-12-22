@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ScrollRegionTest extends TestCase
+final class ScrollRegionTest extends TestCase
 {
     #[Test]
     public function it_is_a_region_reachable_by_keyboard_and_named_by_its_heading(): void

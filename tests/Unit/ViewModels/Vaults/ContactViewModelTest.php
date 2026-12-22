@@ -45,7 +45,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactViewModelTest extends TestCase
+final class ContactViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

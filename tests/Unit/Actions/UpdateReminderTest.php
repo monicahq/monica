@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateReminderTest extends TestCase
+final class UpdateReminderTest extends TestCase
 {
     use RefreshDatabase;
 

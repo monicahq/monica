@@ -17,7 +17,7 @@ use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BirthdayTest extends TestCase
+final class BirthdayTest extends TestCase
 {
     protected function setUp(): void
     {

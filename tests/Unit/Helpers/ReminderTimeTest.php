@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderTimeTest extends TestCase
+final class ReminderTimeTest extends TestCase
 {
     /** @return array<string, array{string}> */
     public static function times(): array

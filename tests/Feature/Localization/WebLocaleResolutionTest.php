@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class WebLocaleResolutionTest extends TestCase
+final class WebLocaleResolutionTest extends TestCase
 {
     use RefreshDatabase;
 

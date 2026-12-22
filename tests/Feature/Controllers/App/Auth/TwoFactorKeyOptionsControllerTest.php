@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TwoFactorKeyOptionsControllerTest extends TestCase
+final class TwoFactorKeyOptionsControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreatePossessionFieldTest extends TestCase
+final class CreatePossessionFieldTest extends TestCase
 {
     use RefreshDatabase;
 

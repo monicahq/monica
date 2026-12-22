@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PaymentControllerTest extends TestCase
+final class PaymentControllerTest extends TestCase
 {
     use RefreshDatabase;
 

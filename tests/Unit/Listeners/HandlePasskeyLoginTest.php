@@ -26,7 +26,7 @@ use Laravel\Passkeys\Events\PasskeyVerified;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class HandlePasskeyLoginTest extends TestCase
+final class HandlePasskeyLoginTest extends TestCase
 {
     use RefreshDatabase;
 

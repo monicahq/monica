@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionPhotoContentControllerTest extends TestCase
+final class PossessionPhotoContentControllerTest extends TestCase
 {
     use RefreshDatabase;
 

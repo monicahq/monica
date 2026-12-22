@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TestimonialQueueTest extends TestCase
+final class TestimonialQueueTest extends TestCase
 {
     use RefreshDatabase;
 

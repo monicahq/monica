@@ -13,7 +13,7 @@ use App\ViewModels\Docs\ApiDocsFields;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiDocsFieldsTest extends TestCase
+final class ApiDocsFieldsTest extends TestCase
 {
     /** @var list<array{name: string, type: string, description: string}> */
     private array $attributes = [

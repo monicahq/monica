@@ -15,7 +15,7 @@ use App\Notifications\SupportMessageAdded;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportMessageAddedTest extends TestCase
+final class SupportMessageAddedTest extends TestCase
 {
     #[Test]
     public function it_tells_an_administrator_that_a_user_wrote_again(): void

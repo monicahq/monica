@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReconcileReminderOccurrencesTest extends TestCase
+final class ReconcileReminderOccurrencesTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ExportTemplateTest extends TestCase
+final class ExportTemplateTest extends TestCase
 {
     use RefreshDatabase;
 

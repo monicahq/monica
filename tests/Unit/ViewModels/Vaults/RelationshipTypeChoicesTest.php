@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RelationshipTypeChoicesTest extends TestCase
+final class RelationshipTypeChoicesTest extends TestCase
 {
     use RefreshDatabase;
 

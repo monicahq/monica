@@ -14,7 +14,7 @@ use Carbon\Carbon;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DateFormatEnumTest extends TestCase
+final class DateFormatEnumTest extends TestCase
 {
     #[Test]
     public function it_writes_a_date_in_every_order(): void

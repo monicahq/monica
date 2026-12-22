@@ -18,7 +18,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NotificationChannelTest extends TestCase
+final class NotificationChannelTest extends TestCase
 {
     use RefreshDatabase;
 

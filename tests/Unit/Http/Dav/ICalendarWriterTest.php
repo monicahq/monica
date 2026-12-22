@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class ICalendarWriterTest extends TestCase
+final class ICalendarWriterTest extends TestCase
 {
     use RefreshDatabase;
 

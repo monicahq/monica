@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OccurrenceWindowTest extends TestCase
+final class OccurrenceWindowTest extends TestCase
 {
     use RefreshDatabase;
 

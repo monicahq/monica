@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ScreenshotLinkControllerTest extends TestCase
+final class ScreenshotLinkControllerTest extends TestCase
 {
     use RefreshDatabase;
 

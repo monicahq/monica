@@ -13,7 +13,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TooltipTest extends TestCase
+final class TooltipTest extends TestCase
 {
     #[Test]
     public function the_bubble_waits_for_the_pointer(): void

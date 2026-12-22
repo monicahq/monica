@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Statistics\AnimalsVault;
 use Tests\TestCase;
 
-class FieldCompletionControllerTest extends TestCase
+final class FieldCompletionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

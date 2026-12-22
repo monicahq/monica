@@ -20,7 +20,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionLoanControllerTest extends TestCase
+final class PossessionLoanControllerTest extends TestCase
 {
     use RefreshDatabase;
 

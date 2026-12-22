@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class WriteGroupCardTest extends TestCase
+final class WriteGroupCardTest extends TestCase
 {
     use RefreshDatabase;
 

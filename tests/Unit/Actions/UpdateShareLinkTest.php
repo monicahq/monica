@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateShareLinkTest extends TestCase
+final class UpdateShareLinkTest extends TestCase
 {
     use RefreshDatabase;
 

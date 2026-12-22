@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AvatarInitialsTest extends TestCase
+final class AvatarInitialsTest extends TestCase
 {
     #[Test]
     public function it_takes_the_first_letter_of_the_first_and_last_word(): void

@@ -17,7 +17,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventCategoryPositionControllerTest extends TestCase
+final class LifeEventCategoryPositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

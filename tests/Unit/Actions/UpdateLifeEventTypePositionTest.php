@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateLifeEventTypePositionTest extends TestCase
+final class UpdateLifeEventTypePositionTest extends TestCase
 {
     use RefreshDatabase;
 

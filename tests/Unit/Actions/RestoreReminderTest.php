@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RestoreReminderTest extends TestCase
+final class RestoreReminderTest extends TestCase
 {
     use RefreshDatabase;
 

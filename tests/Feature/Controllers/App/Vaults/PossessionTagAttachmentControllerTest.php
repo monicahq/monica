@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTagAttachmentControllerTest extends TestCase
+final class PossessionTagAttachmentControllerTest extends TestCase
 {
     use RefreshDatabase;
 

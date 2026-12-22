@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NewLoginDetectedTest extends TestCase
+final class NewLoginDetectedTest extends TestCase
 {
     use RefreshDatabase;
 

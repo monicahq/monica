@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountLifetimeAccessControllerTest extends TestCase
+final class AccountLifetimeAccessControllerTest extends TestCase
 {
     use RefreshDatabase;
 

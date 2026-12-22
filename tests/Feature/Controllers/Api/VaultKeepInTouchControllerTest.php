@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultKeepInTouchControllerTest extends TestCase
+final class VaultKeepInTouchControllerTest extends TestCase
 {
     use RefreshDatabase;
 

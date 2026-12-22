@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components\Support;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarkdownHintTest extends TestCase
+final class MarkdownHintTest extends TestCase
 {
     #[Test]
     public function it_says_markdown_is_accepted_and_points_at_where_the_marks_are_explained(): void

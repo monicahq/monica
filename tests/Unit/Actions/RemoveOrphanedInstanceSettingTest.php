@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RemoveOrphanedInstanceSettingTest extends TestCase
+final class RemoveOrphanedInstanceSettingTest extends TestCase
 {
     use RefreshDatabase;
 

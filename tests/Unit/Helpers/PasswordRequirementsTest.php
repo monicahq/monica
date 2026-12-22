@@ -14,7 +14,7 @@ use Illuminate\Validation\Rules\Password;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasswordRequirementsTest extends TestCase
+final class PasswordRequirementsTest extends TestCase
 {
     #[Test]
     public function it_asks_for_eight_characters_when_the_instance_sets_no_rule(): void

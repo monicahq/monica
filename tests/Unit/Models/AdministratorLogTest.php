@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AdministratorLogTest extends TestCase
+final class AdministratorLogTest extends TestCase
 {
     use RefreshDatabase;
 

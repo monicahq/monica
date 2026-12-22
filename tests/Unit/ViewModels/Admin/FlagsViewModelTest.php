@@ -18,7 +18,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FlagsViewModelTest extends TestCase
+final class FlagsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

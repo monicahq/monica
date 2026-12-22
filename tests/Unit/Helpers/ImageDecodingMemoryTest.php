@@ -13,7 +13,7 @@ use App\Helpers\ImageDecodingMemory;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ImageDecodingMemoryTest extends TestCase
+final class ImageDecodingMemoryTest extends TestCase
 {
     #[Test]
     public function it_finds_room_for_an_image_that_fits_in_the_memory_left(): void

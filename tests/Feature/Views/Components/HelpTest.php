@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class HelpTest extends TestCase
+final class HelpTest extends TestCase
 {
     #[Test]
     public function it_names_its_mark_after_what_it_explains_and_reports_whether_it_is_open(): void

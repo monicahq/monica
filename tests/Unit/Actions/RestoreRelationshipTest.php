@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RestoreRelationshipTest extends TestCase
+final class RestoreRelationshipTest extends TestCase
 {
     use RefreshDatabase;
 

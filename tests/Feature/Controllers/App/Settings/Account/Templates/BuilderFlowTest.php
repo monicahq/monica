@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BuilderFlowTest extends TestCase
+final class BuilderFlowTest extends TestCase
 {
     use RefreshDatabase;
 

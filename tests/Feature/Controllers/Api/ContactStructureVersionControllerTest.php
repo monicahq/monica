@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class ContactStructureVersionControllerTest extends TestCase
+final class ContactStructureVersionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

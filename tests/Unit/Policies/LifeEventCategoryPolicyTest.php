@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventCategoryPolicyTest extends TestCase
+final class LifeEventCategoryPolicyTest extends TestCase
 {
     use RefreshDatabase;
 

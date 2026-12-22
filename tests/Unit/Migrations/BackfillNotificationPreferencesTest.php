@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BackfillNotificationPreferencesTest extends TestCase
+final class BackfillNotificationPreferencesTest extends TestCase
 {
     use RefreshDatabase;
 

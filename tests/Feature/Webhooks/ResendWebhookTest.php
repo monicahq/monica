@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Resend\SignedWebhookRequest;
 use Tests\TestCase;
 
-class ResendWebhookTest extends TestCase
+final class ResendWebhookTest extends TestCase
 {
     use RefreshDatabase;
 

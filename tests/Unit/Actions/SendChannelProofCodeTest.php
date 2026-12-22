@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SendChannelProofCodeTest extends TestCase
+final class SendChannelProofCodeTest extends TestCase
 {
     use RefreshDatabase;
 

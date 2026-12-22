@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupNoteControllerTest extends TestCase
+final class GroupNoteControllerTest extends TestCase
 {
     use RefreshDatabase;
 

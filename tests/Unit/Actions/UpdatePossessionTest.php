@@ -30,7 +30,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdatePossessionTest extends TestCase
+final class UpdatePossessionTest extends TestCase
 {
     use RefreshDatabase;
 

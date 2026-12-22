@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DatabaseViewerTest extends TestCase
+final class DatabaseViewerTest extends TestCase
 {
     #[Test]
     public function it_is_off_unless_the_environment_is_local(): void

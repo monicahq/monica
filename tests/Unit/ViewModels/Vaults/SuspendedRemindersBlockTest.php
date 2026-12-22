@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SuspendedRemindersBlockTest extends TestCase
+final class SuspendedRemindersBlockTest extends TestCase
 {
     use RefreshDatabase;
 

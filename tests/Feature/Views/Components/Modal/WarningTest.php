@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components\Modal;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class WarningTest extends TestCase
+final class WarningTest extends TestCase
 {
     #[Test]
     public function it_shows_the_trigger_and_what_the_card_asks(): void

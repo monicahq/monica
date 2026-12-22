@@ -16,7 +16,7 @@ use Laravel\Passport\RefreshToken;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RevokeOAuthAccessTokenTest extends TestCase
+final class RevokeOAuthAccessTokenTest extends TestCase
 {
     use RefreshDatabase;
 

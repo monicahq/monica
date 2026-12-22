@@ -17,7 +17,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class McpAuthenticationTest extends TestCase
+final class McpAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 

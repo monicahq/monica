@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class FilterQueryTest extends TestCase
+final class FilterQueryTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;

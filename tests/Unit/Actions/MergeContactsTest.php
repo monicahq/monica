@@ -59,7 +59,7 @@ use PDOException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MergeContactsTest extends TestCase
+final class MergeContactsTest extends TestCase
 {
     use RefreshDatabase;
 

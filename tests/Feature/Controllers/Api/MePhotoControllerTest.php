@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MePhotoControllerTest extends TestCase
+final class MePhotoControllerTest extends TestCase
 {
     use RefreshDatabase;
 

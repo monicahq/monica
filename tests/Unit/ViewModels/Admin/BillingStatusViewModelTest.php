@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Stripe\FakeStripeClient;
 use Tests\TestCase;
 
-class BillingStatusViewModelTest extends TestCase
+final class BillingStatusViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

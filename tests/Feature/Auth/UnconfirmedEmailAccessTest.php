@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UnconfirmedEmailAccessTest extends TestCase
+final class UnconfirmedEmailAccessTest extends TestCase
 {
     use RefreshDatabase;
 

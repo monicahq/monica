@@ -13,7 +13,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LocaleRenderingTest extends TestCase
+final class LocaleRenderingTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DetachPossessionTransactionDocumentTest extends TestCase
+final class DetachPossessionTransactionDocumentTest extends TestCase
 {
     use RefreshDatabase;
 

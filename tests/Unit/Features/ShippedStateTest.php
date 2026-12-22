@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ShippedStateTest extends TestCase
+final class ShippedStateTest extends TestCase
 {
     use RefreshDatabase;
 

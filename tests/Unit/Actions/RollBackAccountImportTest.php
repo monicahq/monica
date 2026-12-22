@@ -82,7 +82,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RollBackAccountImportTest extends TestCase
+final class RollBackAccountImportTest extends TestCase
 {
     use RefreshDatabase;
 

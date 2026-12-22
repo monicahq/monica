@@ -27,7 +27,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DashboardTimelineBlockTest extends TestCase
+final class DashboardTimelineBlockTest extends TestCase
 {
     use RefreshDatabase;
 

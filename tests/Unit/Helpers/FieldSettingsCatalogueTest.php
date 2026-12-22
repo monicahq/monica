@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldSettingsCatalogueTest extends TestCase
+final class FieldSettingsCatalogueTest extends TestCase
 {
     use RefreshDatabase;
 

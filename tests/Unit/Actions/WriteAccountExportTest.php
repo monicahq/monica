@@ -38,7 +38,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class WriteAccountExportTest extends TestCase
+final class WriteAccountExportTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Log;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StripeCatalogueTest extends TestCase
+final class StripeCatalogueTest extends TestCase
 {
     use RefreshDatabase;
 

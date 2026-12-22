@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ButtonSplitTest extends TestCase
+final class ButtonSplitTest extends TestCase
 {
     #[Test]
     public function the_half_that_carries_the_label_submits_the_form_it_sits_in(): void

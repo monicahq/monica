@@ -18,7 +18,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DocsViewModelTest extends TestCase
+final class DocsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

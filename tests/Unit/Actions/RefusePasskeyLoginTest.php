@@ -18,7 +18,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RefusePasskeyLoginTest extends TestCase
+final class RefusePasskeyLoginTest extends TestCase
 {
     use RefreshDatabase;
 

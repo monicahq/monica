@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Console\Tester\CommandTester;
 use Tests\TestCase;
 
-class ContactResolutionCommandTest extends TestCase
+final class ContactResolutionCommandTest extends TestCase
 {
     #[Test]
     public function it_reads_stdin_and_prints_the_api_result_as_json(): void

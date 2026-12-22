@@ -12,7 +12,7 @@ namespace Tests\Feature\Controllers\App\Docs;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PortalDocsMarkdownControllerTest extends TestCase
+final class PortalDocsMarkdownControllerTest extends TestCase
 {
     #[Test]
     public function it_serves_every_kind_of_page_as_markdown_to_anybody(): void

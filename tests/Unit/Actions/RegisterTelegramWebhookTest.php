@@ -27,7 +27,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RegisterTelegramWebhookTest extends TestCase
+final class RegisterTelegramWebhookTest extends TestCase
 {
     use RefreshDatabase;
 

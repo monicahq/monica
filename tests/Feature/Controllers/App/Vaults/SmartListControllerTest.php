@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SmartListControllerTest extends TestCase
+final class SmartListControllerTest extends TestCase
 {
     use RefreshDatabase;
 

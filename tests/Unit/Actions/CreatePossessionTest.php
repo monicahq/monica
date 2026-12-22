@@ -28,7 +28,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreatePossessionTest extends TestCase
+final class CreatePossessionTest extends TestCase
 {
     use RefreshDatabase;
 

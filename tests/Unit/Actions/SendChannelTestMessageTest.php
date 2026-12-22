@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Notifications\RefusingChannel;
 use Tests\TestCase;
 
-class SendChannelTestMessageTest extends TestCase
+final class SendChannelTestMessageTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -16,7 +16,7 @@ use App\Helpers\PossessionTypeFileReader;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTypeFileReaderTest extends TestCase
+final class PossessionTypeFileReaderTest extends TestCase
 {
     #[Test]
     public function it_reads_a_valid_file(): void

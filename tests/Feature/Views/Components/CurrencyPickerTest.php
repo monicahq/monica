@@ -13,7 +13,7 @@ use Dom\HTMLDocument;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CurrencyPickerTest extends TestCase
+final class CurrencyPickerTest extends TestCase
 {
     private const array OPTIONS = [
         ['value' => 'chf', 'code' => 'CHF', 'name' => 'Swiss franc'],

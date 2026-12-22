@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BackfillShareLinkIncludedSectionIdsTest extends TestCase
+final class BackfillShareLinkIncludedSectionIdsTest extends TestCase
 {
     use RefreshDatabase;
 

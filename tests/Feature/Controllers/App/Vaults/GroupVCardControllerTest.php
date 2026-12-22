@@ -18,7 +18,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupVCardControllerTest extends TestCase
+final class GroupVCardControllerTest extends TestCase
 {
     use RefreshDatabase;
 

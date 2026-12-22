@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ToggleKnowledgeNoteTaskTest extends TestCase
+final class ToggleKnowledgeNoteTaskTest extends TestCase
 {
     use RefreshDatabase;
 

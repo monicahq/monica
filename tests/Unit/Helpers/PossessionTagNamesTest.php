@@ -19,7 +19,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTagNamesTest extends TestCase
+final class PossessionTagNamesTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -21,7 +21,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountImportReportControllerTest extends TestCase
+final class AccountImportReportControllerTest extends TestCase
 {
     use RefreshDatabase;
 

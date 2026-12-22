@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class UpdatePreferencesTest extends TestCase
+final class UpdatePreferencesTest extends TestCase
 {
     use RefreshDatabase;
 

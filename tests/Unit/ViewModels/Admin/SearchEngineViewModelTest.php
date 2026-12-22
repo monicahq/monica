@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SearchEngineViewModelTest extends TestCase
+final class SearchEngineViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

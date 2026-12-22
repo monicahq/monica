@@ -13,7 +13,7 @@ use App\Enums\SortDirectionEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SortDirectionEnumTest extends TestCase
+final class SortDirectionEnumTest extends TestCase
 {
     #[Test]
     public function it_reads_a_direction_somebody_asked_for(): void

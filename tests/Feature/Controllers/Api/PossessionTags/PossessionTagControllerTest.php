@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTagControllerTest extends TestCase
+final class PossessionTagControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupRestorationControllerTest extends TestCase
+final class GroupRestorationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

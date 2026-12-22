@@ -16,7 +16,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LanguageControllerTest extends TestCase
+final class LanguageControllerTest extends TestCase
 {
     use RefreshDatabase;
 

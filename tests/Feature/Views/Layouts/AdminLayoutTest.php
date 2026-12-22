@@ -18,7 +18,7 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AdminLayoutTest extends TestCase
+final class AdminLayoutTest extends TestCase
 {
     use RefreshDatabase;
 

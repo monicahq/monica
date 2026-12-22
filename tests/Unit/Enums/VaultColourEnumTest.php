@@ -13,7 +13,7 @@ use App\Enums\VaultColourEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultColourEnumTest extends TestCase
+final class VaultColourEnumTest extends TestCase
 {
     /** @var array<string, array{ground: string, theme: string}> */
     private const array GROUNDS = [

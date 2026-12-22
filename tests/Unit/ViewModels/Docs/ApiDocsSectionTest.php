@@ -13,7 +13,7 @@ use App\ViewModels\Docs\ApiDocsSection;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiDocsSectionTest extends TestCase
+final class ApiDocsSectionTest extends TestCase
 {
     /** @var array<string, mixed> */
     private array $minimum = [

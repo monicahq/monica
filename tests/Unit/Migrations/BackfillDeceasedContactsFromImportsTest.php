@@ -25,7 +25,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BackfillDeceasedContactsFromImportsTest extends TestCase
+final class BackfillDeceasedContactsFromImportsTest extends TestCase
 {
     use RefreshDatabase;
 

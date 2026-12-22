@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateContactListViewTest extends TestCase
+final class UpdateContactListViewTest extends TestCase
 {
     use RefreshDatabase;
 

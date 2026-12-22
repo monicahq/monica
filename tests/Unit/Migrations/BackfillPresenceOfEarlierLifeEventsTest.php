@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BackfillPresenceOfEarlierLifeEventsTest extends TestCase
+final class BackfillPresenceOfEarlierLifeEventsTest extends TestCase
 {
     use RefreshDatabase;
 

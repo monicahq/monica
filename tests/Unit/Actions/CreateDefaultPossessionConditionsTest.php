@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateDefaultPossessionConditionsTest extends TestCase
+final class CreateDefaultPossessionConditionsTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -21,7 +21,7 @@ use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FamilyTreeTest extends TestCase
+final class FamilyTreeTest extends TestCase
 {
     use RefreshDatabase;
 

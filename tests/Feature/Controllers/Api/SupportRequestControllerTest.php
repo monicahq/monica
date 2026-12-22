@@ -25,7 +25,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportRequestControllerTest extends TestCase
+final class SupportRequestControllerTest extends TestCase
 {
     use RefreshDatabase;
 

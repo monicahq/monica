@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldValueTest extends TestCase
+final class FieldValueTest extends TestCase
 {
     use RefreshDatabase;
 

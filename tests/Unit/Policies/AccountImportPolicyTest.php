@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountImportPolicyTest extends TestCase
+final class AccountImportPolicyTest extends TestCase
 {
     use RefreshDatabase;
 

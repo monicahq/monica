@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ValueListItemPositionControllerTest extends TestCase
+final class ValueListItemPositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -21,7 +21,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateLocationTest extends TestCase
+final class CreateLocationTest extends TestCase
 {
     use RefreshDatabase;
 

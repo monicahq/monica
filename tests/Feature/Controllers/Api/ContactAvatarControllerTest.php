@@ -26,7 +26,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactAvatarControllerTest extends TestCase
+final class ContactAvatarControllerTest extends TestCase
 {
     use RefreshDatabase;
 

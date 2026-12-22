@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class ErrorPageTest extends TestCase
+final class ErrorPageTest extends TestCase
 {
     #[Override]
     protected function setUp(): void

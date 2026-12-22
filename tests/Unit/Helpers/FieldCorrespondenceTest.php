@@ -25,7 +25,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldCorrespondenceTest extends TestCase
+final class FieldCorrespondenceTest extends TestCase
 {
     use RefreshDatabase;
 

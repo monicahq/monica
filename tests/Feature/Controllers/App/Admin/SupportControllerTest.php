@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportControllerTest extends TestCase
+final class SupportControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SmartListControllerTest extends TestCase
+final class SmartListControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -13,7 +13,7 @@ use App\Enums\NotificationChannelEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NotificationChannelEnumTest extends TestCase
+final class NotificationChannelEnumTest extends TestCase
 {
     #[Test]
     public function a_channel_asking_the_instance_for_nothing_is_always_configured(): void

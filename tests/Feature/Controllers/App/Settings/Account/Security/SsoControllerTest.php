@@ -22,7 +22,7 @@ use Mockery;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SsoControllerTest extends TestCase
+final class SsoControllerTest extends TestCase
 {
     use RefreshDatabase;
 

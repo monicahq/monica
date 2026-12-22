@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdatePossessionFieldPositionTest extends TestCase
+final class UpdatePossessionFieldPositionTest extends TestCase
 {
     use RefreshDatabase;
 
