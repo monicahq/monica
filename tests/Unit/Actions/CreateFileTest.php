@@ -482,7 +482,7 @@ class CreateFileTest extends TestCase
         $angela = User::factory()->create();
 
         try {
-            DB::transaction(function () use ($angela): void {
+            DB::transaction(function () use ($angela): never {
                 new CreateFile(user: $angela, upload: UploadedFile::fake()->create('party-planning.pdf', 4, 'application/pdf'))->execute();
 
                 throw new RuntimeException('The party planning committee was dissolved.');
