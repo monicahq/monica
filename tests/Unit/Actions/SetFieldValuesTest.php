@@ -2720,9 +2720,9 @@ class SetFieldValuesTest extends TestCase
         $version->status = VersionStatusEnum::Draft;
         $version->save();
 
-        $sectionVersion = ! $beside instanceof SectionVersion
-            ? SectionVersion::factory()->create(['account_id' => $version->account_id])
-            : $beside->refresh();
+        $sectionVersion = $beside instanceof SectionVersion
+            ? $beside->refresh()
+            : SectionVersion::factory()->create(['account_id' => $version->account_id]);
 
         $sectionVersion->status = VersionStatusEnum::Draft;
         $sectionVersion->save();
