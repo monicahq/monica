@@ -150,7 +150,7 @@ RUN set -eux; \
 
 FROM runtime AS assets
 
-COPY --from=oven/bun:1.4.5-debian /usr/local/bin/bun /usr/local/bin/bun
+COPY --from=oven/bun:1.5.0-debian /usr/local/bin/bun /usr/local/bin/bun
 RUN set -eux; \
     \
     bun install --ignore-scripts --frozen-lockfile --silent; \
