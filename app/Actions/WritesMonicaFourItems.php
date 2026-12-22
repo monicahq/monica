@@ -51,6 +51,8 @@ use Throwable;
  */
 trait WritesMonicaFourItems
 {
+    private const int NARRATIVE_LIMIT = 65535;
+
     private function writeAMonicaFourItem(): void
     {
         match ($this->item->kind) {
@@ -331,6 +333,7 @@ trait WritesMonicaFourItems
                     'received' => __('Received'),
                     default => null,
                 },
+                $this->labelled(__('Date'), $this->dateOf($gift['date'] ?? null)?->format('Y-m-d')),
             ])]), $gift['created_at'] ?? null, $gift['updated_at'] ?? null);
 
             if ($isWritten) {
@@ -352,10 +355,13 @@ trait WritesMonicaFourItems
         }
 
         foreach ((array) $this->payload('tasks', []) as $task) {
+            $completed = (bool) ($task['completed'] ?? false);
+
             $isWritten = $this->addANote($contact, $fields, __(':label: :value', ['label' => __('Task'), 'value' => $this->sentence([
                 $task['title'] ?? null,
                 $task['description'] ?? null,
-                ($task['completed'] ?? false) ? __('Done') : null,
+                $completed ? __('Done') : null,
+                $completed ? $this->labelled(__('Completed'), $this->dateOf($task['completed_at'] ?? null)?->format('Y-m-d')) : null,
             ])]), $task['created_at'] ?? null, $task['updated_at'] ?? null);
 
             if ($isWritten) {
@@ -553,7 +559,7 @@ trait WritesMonicaFourItems
             lifeEventType: $nature,
             happenedOn: $happenedOn,
             title: $this->shortText($this->payload('name')),
-            narrative: $this->text($this->payload('note')),
+            narrative: $this->withinTheNarrativeLimit($this->text($this->payload('note'))),
             participants: ! $contact->is_me && $participant instanceof Contact && $participant->isNot($contact) ? [$participant] : [],
             createdFrom: LifeEventSourceEnum::Import,
             // A life event, a death or a first meeting is news or a milestone, not a moment you shared that day.
@@ -572,21 +578,57 @@ trait WritesMonicaFourItems
 
     private function writeACall(): void
     {
-        $this->writeOneOf('call', $this->payload('called_at'), null, $this->text($this->payload('content')));
+        $called = $this->payload('contact_called');
+        $emotions = implode(', ', array_filter(array_map($this->text(...), (array) $this->payload('emotions', []))));
+
+        $this->writeOneOf('call', $this->payload('called_at'), null, $this->lines([
+            $this->text($this->payload('content')),
+            is_bool($called) ? $this->labelled(__('Direction'), $called ? __('Incoming') : __('Outgoing')) : null,
+            $emotions === '' ? null : $this->labelled(__('Emotions'), $emotions),
+        ]));
     }
 
     private function writeAConversation(): void
     {
         $contact = $this->contactOf($this->payload('contact'));
+        $conversationDate = $this->dateOf($this->payload('happened_at'));
         $lines = array_map(
-            fn (array $message): string => __(':label: :value', [
-                'label' => ($message['written_by_me'] ?? false) ? $this->user->name : $contact?->name,
-                'value' => $message['content'] ?? '',
-            ]),
-            (array) $this->payload('messages', []),
+            function (array $message) use ($contact, $conversationDate): string {
+                $writtenAt = $this->dateOf($message['written_at'] ?? null);
+                $line = __(':label: :value', [
+                    'label' => ($message['written_by_me'] ?? false) ? $this->user->name : $contact?->name,
+                    'value' => $message['content'] ?? '',
+                ]);
+
+                if (! $writtenAt instanceof CarbonImmutable) {
+                    return $line;
+                }
+
+                $sameDay = $conversationDate instanceof CarbonImmutable && $writtenAt->isSameDay($conversationDate);
+
+                if ($sameDay && $writtenAt->isStartOfDay()) {
+                    return $line;
+                }
+
+                $stamp = match (true) {
+                    $sameDay => $writtenAt->format('H:i'),
+                    $writtenAt->isStartOfDay() => $writtenAt->format('Y-m-d'),
+                    default => $writtenAt->format('Y-m-d H:i'),
+                };
+
+                return "{$line} ({$stamp})";
+            },
+            array_filter((array) $this->payload('messages', []), is_array(...)),
         );
 
-        $this->writeOneOf('message', $this->payload('happened_at'), null, implode("\n", $lines));
+        $channelType = $this->payload('channel');
+        $kind = is_string($channelType) ? ($this->reference('contact_field_types')[$channelType] ?? null) : null;
+        $channel = $this->text(is_array($kind) ? ($kind['name'] ?? null) : null);
+
+        $this->writeOneOf('message', $this->payload('happened_at'), null, $this->lines([
+            $this->labelled(__('Channel'), $channel),
+            implode("\n", $lines),
+        ]));
     }
 
     private function writeAnActivity(): void
@@ -610,6 +652,11 @@ trait WritesMonicaFourItems
             return;
         }
 
+        $typeUuid = $this->payload('type');
+        $type = is_string($typeUuid) ? ($this->reference('activity_types')[$typeUuid] ?? null) : null;
+        $categoryUuid = is_array($type) ? ($type['category'] ?? null) : null;
+        $category = is_string($categoryUuid) ? ($this->reference('activity_type_categories')[$categoryUuid] ?? null) : null;
+
         $this->record = new CreateLifeEvent(
             user: $this->user,
             vault: $this->vault(),
@@ -617,7 +664,11 @@ trait WritesMonicaFourItems
             lifeEventType: $this->natureKeyed('time_together'),
             happenedOn: $happenedOn,
             title: $this->shortText($this->payload('summary')),
-            narrative: $this->text($this->payload('description')),
+            narrative: $this->withinTheNarrativeLimit($this->lines([
+                $this->text($this->payload('description')),
+                $this->labelled(__('Type'), $this->text(is_array($type) ? ($type['name'] ?? null) : null)),
+                $this->labelled(__('Category'), $this->text($category)),
+            ])),
             participants: $participants->slice(1)->values()->all(),
             createdFrom: LifeEventSourceEnum::Import,
             userWasThere: true,
@@ -649,7 +700,7 @@ trait WritesMonicaFourItems
             lifeEventType: $this->natureKeyed($nature),
             happenedOn: $happenedOn,
             title: $title,
-            narrative: $narrative,
+            narrative: $this->withinTheNarrativeLimit($narrative),
             createdFrom: LifeEventSourceEnum::Import,
             userWasThere: true,
         )->execute();
@@ -831,7 +882,7 @@ trait WritesMonicaFourItems
             lifeEventType: $this->natureKeyed('reflection'),
             happenedOn: $date,
             title: $this->shortText($this->payload('title')),
-            narrative: $this->text($this->payload('post')),
+            narrative: $this->withinTheNarrativeLimit($this->text($this->payload('post'))),
             createdFrom: LifeEventSourceEnum::Import,
         )->execute();
     }
@@ -1097,6 +1148,30 @@ trait WritesMonicaFourItems
     private function sentence(array $parts): string
     {
         return implode('. ', array_filter(array_map($this->text(...), $parts)));
+    }
+
+    private function withinTheNarrativeLimit(?string $narrative): ?string
+    {
+        if ($narrative === null || strlen($narrative) <= self::NARRATIVE_LIMIT) {
+            return $narrative;
+        }
+
+        $this->reason = AccountImportReasonEnum::PartlyWritten;
+
+        return mb_strcut($narrative, 0, self::NARRATIVE_LIMIT, 'UTF-8');
+    }
+
+    /** @param list<?string> $lines */
+    private function lines(array $lines): ?string
+    {
+        $kept = array_filter($lines, fn (?string $line): bool => $line !== null && $line !== '');
+
+        return $kept === [] ? null : implode("\n", $kept);
+    }
+
+    private function labelled(string $label, ?string $value): ?string
+    {
+        return $value === null || $value === '' ? null : __(':label: :value', ['label' => $label, 'value' => $value]);
     }
 
     private function leaveOutTheFile(string $sourceUuid, AccountImportReasonEnum $reason): void

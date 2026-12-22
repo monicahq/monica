@@ -294,6 +294,36 @@ class ReadMonicaFourFileTest extends TestCase
     }
 
     #[Test]
+    public function it_skips_non_array_messages_in_a_conversation(): void
+    {
+        $import = $this->importHolding([
+            'version' => ReadMonicaFourFile::VERSION,
+            'account' => ['data' => [['type' => 'contact', 'values' => [[
+                'uuid' => '10000000-0000-4000-8000-000000000009',
+                'properties' => ['first_name' => 'Creed'],
+                'data' => [['type' => 'conversation', 'values' => [[
+                    'uuid' => '60000000-0000-4000-8000-000000000009',
+                    'properties' => [
+                        'happened_at' => '2019-06-01T00:00:00Z',
+                        'messages' => [
+                            null,
+                            'bad',
+                            ['properties' => ['content' => 'Hello', 'written_by_me' => false]],
+                        ],
+                    ],
+                ]]]],
+            ]]]]],
+        ]);
+
+        new ReadMonicaFourFile(import: $import)->execute();
+
+        $conversation = $import->items()->where('kind', 'conversation')->sole();
+
+        $this->assertCount(1, $conversation->payload['messages']);
+        $this->assertSame('Hello', $conversation->payload['messages'][0]['content']);
+    }
+
+    #[Test]
     public function it_never_keeps_a_credential_the_file_carries(): void
     {
         $import = $this->importOf('monica-4-small.json');
