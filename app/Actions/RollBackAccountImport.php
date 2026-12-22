@@ -135,6 +135,45 @@ class RollBackAccountImport
             ->update(['subject_label' => null]);
     }
 
+    /**
+     * The rows an item wrote beside its own record, such as a note for a reminder's description,
+     * kept in its payload so they go with it. Only items that were written are read: a payload left
+     * as it was read from the file can carry anything, so its rows are not trusted, and only the
+     * import's own account is looked in.
+     *
+     * @return list<int>
+     */
+    private function rowsWrittenBesideARecord(): array
+    {
+        $ids = AccountImportItem::query()
+            ->where('account_import_id', $this->import->id)
+            ->whereIn('outcome', [AccountImportOutcomeEnum::Imported->value, AccountImportOutcomeEnum::MergedIntoMe->value])
+            ->whereNotNull('payload->rows')
+            ->pluck('id');
+        $rows = [];
+
+        foreach ($ids->chunk(500) as $chunk) {
+            foreach (AccountImportItem::query()->whereIn('id', $chunk)->select(['id', 'payload'])->get() as $item) {
+                array_push($rows, ...array_map(intval(...), (array) ($item->payload['rows'] ?? [])));
+            }
+        }
+
+        $found = [];
+
+        foreach (array_chunk(array_values(array_unique($rows)), 500) as $chunk) {
+            array_push(
+                $found,
+                ...FieldValueRow::query()
+                    ->where('account_id', $this->import->account_id)
+                    ->whereIn('id', $chunk)
+                    ->pluck('id')
+                    ->all(),
+            );
+        }
+
+        return $found;
+    }
+
     private function removeWhatWentIntoMe(): void
     {
         $written = AccountImportItem::query()
@@ -162,10 +201,26 @@ class RollBackAccountImport
         Reminder::withTrashed()->where('remindable_type', new Group()->getMorphClass())->whereIn('remindable_id', $this->recordsOf(Group::class))->forceDelete();
         Group::withTrashed()->whereIn('id', $this->recordsOf(Group::class))->forceDelete();
 
-        $rows = $this->recordsOf(FieldValueRow::class);
-        $this->releaseTheChoicesOf(FieldValue::query()->whereIn('field_value_row_id', $rows));
-        FieldValue::query()->whereIn('field_value_row_id', $rows)->delete();
-        FieldValueRow::query()->whereIn('id', $rows)->delete();
+        $rowIds = array_values(array_unique([
+            ...$this->rowsWrittenBesideARecord(),
+            ...$this->recordsOf(FieldValueRow::class)->pluck('record_id')->map(intval(...))->all(),
+        ]));
+
+        foreach (array_chunk($rowIds, 500) as $chunk) {
+            $rows = FieldValueRow::query()
+                ->where('account_id', $this->import->account_id)
+                ->whereIn('id', $chunk)
+                ->pluck('id')
+                ->all();
+
+            if ($rows === []) {
+                continue;
+            }
+
+            $this->releaseTheChoicesOf(FieldValue::query()->whereIn('field_value_row_id', $rows));
+            FieldValue::query()->whereIn('field_value_row_id', $rows)->delete();
+            FieldValueRow::query()->where('account_id', $this->import->account_id)->whereIn('id', $rows)->delete();
+        }
 
         $lifeEvents = $this->recordsOf(LifeEvent::class);
         $participants = LifeEventParticipant::query()

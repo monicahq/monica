@@ -4,7 +4,7 @@ title: Move from Monica Classic
 description: Export your data from Monica Classic as a JSON file, read it in Monica, choose the vault it goes into, and check what came over.
 slug: move-from-monica-classic
 section: start-here
-last_updated: 2026-12-11
+last_updated: 2026-12-20
 ---
 
 # Move from Monica Classic
@@ -112,7 +112,7 @@ When the import is finished, the screen says **The import is finished** and show
 
 ::screenshot{label="The finished Import from Monica 4 screen, with the What came over table listing for each kind how many came over and how many were left out" src="5-settings.accountImports.show--finished.webp"}
 
-Under **Left out, and why**, Monica lists the things that did not come over, each with its reason. For example, a reminder for a single date that has already passed is left out, and so are photos and documents when this Monica does not keep files.
+Under **Left out, and why**, Monica lists the things that did not come over, each with its reason. For example, photos and documents are left out when this Monica does not keep files. A reminder for a single date that has already passed is not left out: it becomes a note on the contact, dated the day it was due, and so does the description of a reminder, which Monica keeps as a note beside it.
 
 Choose **Open the vault** to see your people. You can find the import again at any time under **Earlier imports**, on the **Import** screen.
 

@@ -291,9 +291,22 @@ class ReadMonicaFourFile
             $reminders[] = $properties['deceased_reminder'];
         }
 
+        $seen = [];
+
         foreach ($reminders as $reminder) {
+            $uuid = $reminder['uuid'] ?? null;
+
+            // Monica 4 lists the remembrance reminder both among the contact's reminders and as deceased_reminder.
+            if (is_string($uuid) && $uuid !== '') {
+                if (isset($seen[$uuid])) {
+                    continue;
+                }
+
+                $seen[$uuid] = true;
+            }
+
             $this->count('reminders');
-            $this->add('reminder', $reminder['uuid'] ?? null, [
+            $this->add('reminder', $uuid, [
                 'contact' => $contact,
                 'reminder' => $reminder['properties'] ?? [],
                 'birthdate' => $birthdate,

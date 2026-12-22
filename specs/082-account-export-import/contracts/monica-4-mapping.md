@@ -28,7 +28,7 @@ Accepted when `version` is `1.0-preview.1`. Each row says where a value lands; a
 | `address` | `addresses.address` row: street, city, province, postal code, country; `name` becomes the label wording |
 | `note` | `notes.note` row (keeps leading indentation and trailing blank lines; CRLF becomes LF, HTML tags are still removed) |
 | `photo` / `document` uuids | `photos.image` / `documents.file` rows, the file decoded at read time |
-| `reminder` | `CreateContactReminder`: `one_time` Once, `week` Weekly, `month` Monthly, `year` Yearly, interval `frequency_number`; starts at the next occurrence from today. A past `one_time` is left out. `inactive` is deactivated after creation |
+| `reminder` | `CreateContactReminder`: `one_time` Once, `week` Weekly, `month` Monthly, `year` Yearly, interval `frequency_number`; starts at the next occurrence from today. A past `one_time` becomes a note on the contact, dated its day. `description` becomes a note, since a Monica reminder holds only a name. `inactive` is deactivated after creation. The remembrance reminder, listed both among the reminders and as `deceased_reminder`, is written once |
 | `life_event` | Life event of the nature in the table below, `name` as title, `note` as narrative (does not count as an interaction; on Me, adds no other participant) |
 | `call` | `call` life event, `content` as narrative, you were there (counts for Last in touch, not Last seen) |
 | `conversation` | `message` life event, its messages as the narrative, one line each, you were there (counts for Last in touch, not Last seen) |

@@ -33,7 +33,7 @@
 
 - **Decision**: `CreateContact` with the vault's default version (caps, slug, duplicate detection on `low`), values through `SetFieldValue` on the field found by `DefaultFieldEnum` key in that version, as `OwnedFields` does by type. `created_at` is set with `forceFill` after creation (FR-010). Me is `MergeContacts` with every conflict decided `kept` (answer 4).
 - **Mapping**: [contracts/monica-4-mapping.md](contracts/monica-4-mapping.md). Relationships arrive twice in Monica 4, once per direction; the reverse row is skipped.
-- **Reminders**: `CreateContactReminder` refuses a past start (`:97`), so a recurring reminder starts at its next occurrence and a past one time reminder is left out and reported.
+- **Reminders**: `CreateContactReminder` refuses a past start (`:97`), so a recurring reminder starts at its next occurrence and a past one time reminder becomes a note on the contact, dated its day. The description of a reminder is kept as a note, since a reminder holds only a name.
 
 ## R7. Caps are counted from the items before confirmation
 

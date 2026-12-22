@@ -30,6 +30,7 @@ use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\LifeEvent;
+use App\Models\Reminder;
 use App\Models\User;
 use App\Models\ValueListItem;
 use App\Models\Vault;
@@ -412,10 +413,12 @@ class WriteAccountImportItem implements SourceFormatVisitor
             return null;
         }
 
+        // A reminder kept as a note has a row as its record, which is not a reminder.
         $id = AccountImportItem::query()
             ->where('account_import_id', $this->import->id)
             ->where('kind', $kind)
             ->where('source_uuid', $sourceUuid)
+            ->when($kind === 'reminder', fn ($query) => $query->where('record_type', new Reminder()->getMorphClass()))
             ->value('record_id');
 
         return $id === null ? null : (int) $id;
@@ -427,8 +430,8 @@ class WriteAccountImportItem implements SourceFormatVisitor
             return;
         }
 
-        // A day rating already uses the day rated for both the note and its row.
-        if ($this->item->kind === 'journal_entry' && $record instanceof FieldValueRow) {
+        // A day rating and a reminder kept as a note already date the note and its row by the day they are about.
+        if ($record instanceof FieldValueRow && in_array($this->item->kind, ['journal_entry', 'reminder'], true)) {
             return;
         }
 
