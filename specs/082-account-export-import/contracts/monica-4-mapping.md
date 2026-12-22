@@ -16,7 +16,7 @@ Accepted when `version` is `1.0-preview.1`. Each row says where a value lands; a
 | `avatar.avatar_photo` | `UpdateContactAvatar` with that photo. Other avatar sources are dropped |
 | `is_dead` with `deceased_date` | Life event of the account's own "Death" nature (does not count as an interaction; on Me, adds no other participant) |
 | `first_met_date`, `first_met_through` | Life event of the account's own "First meeting" nature, the introducer as participant except on Me (does not count as an interaction) |
-| `stay_in_touch_frequency` (days) | Weekly reminder, interval `round(days / 7)` within 1 to 99 |
+| `stay_in_touch_frequency` (days) | Keep in touch rhythm of that many days, at most 3650; `stay_in_touch_trigger_date` is the next date, its UTC day as Monica 4 read it, kept by starting the rhythm before it or snoozing to it when Last in touch would suggest an earlier day than a future trigger date, a day already past staying overdue. A contact it cannot be on for (Me, partial, in the trash) is left out with `keep_in_touch_not_possible`; an archived or deceased one keeps a hidden rhythm |
 | `vcard`, `distant_etag`, view and consultation counters | Not imported |
 
 ## What a contact holds

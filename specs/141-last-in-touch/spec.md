@@ -112,5 +112,5 @@ does not move; turn it on and confirm the date is recomputed.
   themselves to a life event, so most dates would stay "never".
 - The separate "last life event" date, counting every life event, stays as it is in the API.
 - The list and the API keep their names for the date (**Last spoke**, `last_interaction_at`).
-- Out of scope for a later feature: a stay in touch rhythm and its reminder, turning the Monica 4
-  stay in touch frequency into that rhythm, and suggesting whom to contact.
+- The stay in touch rhythm exists (Keep in touch), and the import turns the Monica 4 stay in touch
+  frequency into it.

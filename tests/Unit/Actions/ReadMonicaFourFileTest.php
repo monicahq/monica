@@ -154,6 +154,46 @@ class ReadMonicaFourFileTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_day_a_stay_in_touch_would_have_reminded(): void
+    {
+        $import = $this->importHolding([
+            'version' => ReadMonicaFourFile::VERSION,
+            'account' => ['data' => [['type' => 'contact', 'values' => [[
+                'uuid' => '10000000-0000-4000-8000-000000000009',
+                'properties' => [
+                    'first_name' => 'Creed',
+                    'stay_in_touch_frequency' => 45,
+                    'stay_in_touch_trigger_date' => '2027-02-15T00:00:00.000000Z',
+                ],
+            ]]]]],
+        ]);
+
+        new ReadMonicaFourFile(import: $import)->execute();
+
+        $item = $import->items()->where('kind', 'reminder')->sole();
+
+        $this->assertSame(45, $item->payload['stay_in_touch_days']);
+        $this->assertSame('2027-02-15T00:00:00.000000Z', $item->payload['stay_in_touch_trigger_date']);
+    }
+
+    #[Test]
+    public function it_leaves_out_a_stay_in_touch_frequency_that_is_not_positive(): void
+    {
+        $import = $this->importHolding([
+            'version' => ReadMonicaFourFile::VERSION,
+            'account' => ['data' => [['type' => 'contact', 'values' => [
+                ['uuid' => '10000000-0000-4000-8000-000000000010', 'properties' => ['first_name' => 'Oscar', 'stay_in_touch_frequency' => 0]],
+                ['uuid' => '10000000-0000-4000-8000-000000000011', 'properties' => ['first_name' => 'Kevin', 'stay_in_touch_frequency' => null]],
+                ['uuid' => '10000000-0000-4000-8000-000000000012', 'properties' => ['first_name' => 'Angela', 'stay_in_touch_frequency' => -5]],
+            ]]]],
+        ]);
+
+        new ReadMonicaFourFile(import: $import)->execute();
+
+        $this->assertSame(0, $import->items()->where('kind', 'reminder')->count());
+    }
+
+    #[Test]
     public function it_keeps_a_death_or_a_first_meeting_as_vague_as_the_file_has_it(): void
     {
         $import = $this->importHolding([

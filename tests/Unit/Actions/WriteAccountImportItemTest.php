@@ -31,12 +31,16 @@ use App\Enums\AccountImportStatusEnum;
 use App\Enums\DatePrecisionEnum;
 use App\Enums\DefaultTemplateEnum;
 use App\Enums\FieldTypeEnum;
+use App\Enums\KeepInTouchStatusEnum;
+use App\Enums\KeepInTouchViewEnum;
 use App\Enums\LogSourceEnum;
 use App\Enums\RelationshipTypeEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderSourceEnum;
 use App\Enums\ValueListEnum;
 use App\Enums\VersionStatusEnum;
+use App\Helpers\KeepInTouchList;
+use App\Helpers\KeepInTouchSchedule;
 use App\Http\Dav\CollectionChanges;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
@@ -47,6 +51,7 @@ use App\Models\AccountExport;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
 use App\Models\Contact;
+use App\Models\ContactRhythm;
 use App\Models\Entity;
 use App\Models\Field;
 use App\Models\FieldValue;
@@ -70,6 +75,7 @@ use Carbon\CarbonInterface;
 use Illuminate\Database\Connection;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Exceptions;
 use Illuminate\Support\Facades\Log as LogFacade;
@@ -152,7 +158,7 @@ class WriteAccountImportItemTest extends TestCase
 
         $this->assertDatabaseHas('reminders', ['name' => 'Wish happy birthday to Michael', 'cadence' => ReminderCadenceEnum::Yearly->value]);
         $this->assertNotNull(Reminder::query()->where('name', 'Wish happy birthday to Michael')->value('field_value_id'));
-        $this->assertDatabaseHas('reminders', ['remindable_id' => $dwight->id, 'cadence' => ReminderCadenceEnum::Weekly->value, 'frequency_interval' => 4]);
+        $this->assertDatabaseHas('contact_rhythms', ['contact_id' => $dwight->id, 'interval_count' => 30, 'interval_unit' => 'day']);
         $this->assertSame(AccountImportOutcomeEnum::Imported, $import->items()->where('kind', 'reminder')->where('source_uuid', '60000000-0000-4000-8000-000000000007')->sole()->outcome);
         $this->assertContains('Reminder: Book the Dundies venue. Due 2020-01-10', $this->notesOf($me));
 
@@ -200,6 +206,267 @@ class WriteAccountImportItemTest extends TestCase
         $this->assertSame(1, FieldValue::query()->where('valuable_id', $me->id)->where('valuable_type', $me->getMorphClass())->where('value_string', 'michael@dundermifflin.test')->count());
         $this->assertContains('Job: Regional Manager', $this->notesOf($me));
         $this->assertFalse(Contact::withTrashed()->where('vault_id', $scranton->id)->where('first_name', 'Michael')->where('is_me', false)->exists());
+    }
+
+    #[Test]
+    public function it_keeps_the_day_a_stay_in_touch_would_have_reminded(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 10:00'));
+        $import = $this->startedWithNoInteractions();
+        $item = $this->stayInTouchItemOf($import, '2027-02-15T00:00:00.000000Z');
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertSame('2027-01-16', $rhythm->started_on->toDateString());
+        $this->assertNull($rhythm->snoozed_until);
+        $this->assertSame('2027-02-15', KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->michael)->nextOn()->toDateString());
+    }
+
+    #[Test]
+    public function it_keeps_a_past_stay_in_touch_as_overdue(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 10:00'));
+        $import = $this->startedWithNoInteractions();
+        $item = $this->stayInTouchItemOf($import, '2026-11-01T00:00:00.000000Z');
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+        $schedule = KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->michael);
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertNull($rhythm->snoozed_until);
+        $this->assertSame('2026-11-01', $schedule->effectiveOn()->toDateString());
+        $this->assertSame(KeepInTouchStatusEnum::Overdue, $schedule->status());
+        $this->assertSame(50, $schedule->overdueDays());
+    }
+
+    #[Test]
+    public function it_keeps_the_utc_day_monica_four_reminded_on(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 10:00'));
+        $this->michael->update(['timezone' => 'Pacific/Auckland']);
+        $import = $this->startedWithNoInteractions();
+        $this->stayInTouchItemOf($import, '2027-02-14T23:00:00.000000Z');
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+
+        $this->assertSame('2027-01-15', $rhythm->started_on->toDateString());
+        $this->assertSame('2027-02-14', KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->michael)->nextOn()->toDateString());
+    }
+
+    #[Test]
+    public function it_snoozes_to_the_day_of_monica_four_when_last_in_touch_would_suggest_an_earlier_day(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 10:00'));
+        $import = $this->started();
+        $this->stayInTouchItemOf($import, '2027-02-15T00:00:00.000000Z');
+        $this->writtenContactOfDwight($import)->update(['last_interaction_at' => CarbonImmutable::parse('2026-12-01')]);
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+
+        $this->assertSame('2027-01-16', $rhythm->started_on->toDateString());
+        $this->assertSame('2027-02-15', $rhythm->snoozed_until?->toDateString());
+        $this->assertSame('2027-02-15', KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->michael)->effectiveOn()->toDateString());
+    }
+
+    #[Test]
+    public function it_does_not_snooze_to_a_day_that_is_already_the_next_one(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 10:00'));
+        $this->michael->update(['timezone' => 'America/Los_Angeles']);
+        $import = $this->startedWithNoInteractions();
+        $this->stayInTouchItemOf($import, '2027-02-15T00:00:00.000000Z');
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+
+        $this->assertNull($rhythm->snoozed_until);
+        $this->assertSame('2027-02-15', KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->michael)->nextOn()->toDateString());
+    }
+
+    #[Test]
+    public function it_does_not_snooze_to_today_in_a_timezone_ahead_of_utc(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2027-02-15 10:00'));
+        $this->michael->update(['timezone' => 'Pacific/Auckland']);
+        $import = $this->startedWithNoInteractions();
+        $item = $this->stayInTouchItemOf($import, '2027-02-15T00:00:00.000000Z');
+        $this->writtenContactOfDwight($import)->update(['last_interaction_at' => CarbonImmutable::parse('2027-01-01')]);
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertNull($rhythm->snoozed_until);
+    }
+
+    #[Test]
+    public function it_keeps_a_past_stay_in_touch_overdue_when_the_call_was_old(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 10:00'));
+        $import = $this->started();
+        $item = $this->stayInTouchItemOf($import, '2026-11-01T00:00:00.000000Z');
+        $this->writtenContactOfDwight($import)->update(['last_interaction_at' => CarbonImmutable::parse('2026-09-01')]);
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+        $schedule = KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->michael);
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertNull($rhythm->snoozed_until);
+        $this->assertSame('2026-10-01', $schedule->nextOn()->toDateString());
+        $this->assertSame(KeepInTouchStatusEnum::Overdue, $schedule->status());
+    }
+
+    #[Test]
+    public function it_leaves_a_day_monica_four_would_have_reminded_later_than_last_in_touch_alone(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 10:00'));
+        $import = $this->started();
+        $this->stayInTouchItemOf($import, '2027-02-15T00:00:00.000000Z');
+        $this->writtenContactOfDwight($import)->update(['last_interaction_at' => CarbonImmutable::parse('2027-02-01')]);
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+
+        $this->assertNull($rhythm->snoozed_until);
+        $this->assertSame('2027-03-03', KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->michael)->nextOn()->toDateString());
+    }
+
+    #[Test]
+    public function it_keeps_at_most_ten_years_of_a_stay_in_touch(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn (AccountImportItem $item): bool => isset($item->payload['stay_in_touch_days']));
+        $item->update(['payload' => [...$item->payload, 'stay_in_touch_days' => 4000]]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertDatabaseHas('contact_rhythms', ['contact_id' => $this->contactCalled($import, 'Dwight')->id, 'interval_count' => 3650, 'interval_unit' => 'day']);
+    }
+
+    #[Test]
+    public function it_leaves_out_a_stay_in_touch_of_a_contact_keep_in_touch_cannot_be_on_for(): void
+    {
+        $import = $this->started();
+        $this->itemOfDwight($import)->update(['payload' => [...$this->itemOfDwight($import)->payload, 'properties' => [...$this->itemOfDwight($import)->payload['properties'], 'is_partial' => true]]]);
+        $item = $this->stayInTouchItemOf($import);
+
+        $this->writeEveryItem($import);
+
+        $this->assertSame(AccountImportOutcomeEnum::LeftOut, $item->refresh()->outcome);
+        $this->assertSame(AccountImportReasonEnum::KeepInTouchNotPossible->value, $item->reason);
+    }
+
+    #[Test]
+    public function it_leaves_out_a_stay_in_touch_on_me(): void
+    {
+        $import = $this->started();
+        $item = $this->stayInTouchItemOf($import);
+
+        $item->update(['payload' => [...$item->payload, 'contact' => '10000000-0000-4000-8000-000000000001']]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertSame(AccountImportOutcomeEnum::LeftOut, $item->refresh()->outcome);
+        $this->assertSame(AccountImportReasonEnum::KeepInTouchNotPossible->value, $item->reason);
+    }
+
+    #[Test]
+    public function it_keeps_the_stay_in_touch_of_an_archived_contact_out_of_sight(): void
+    {
+        $import = $this->started();
+        $item = $this->stayInTouchItemOf($import);
+        $item->update(['payload' => [...$item->payload, 'contact' => '10000000-0000-4000-8000-000000000004']]);
+
+        $this->writeEveryItem($import);
+
+        $vault = Vault::query()->findOrFail($import->vault_id);
+        $pam = Contact::query()->where('vault_id', $vault->id)->where('first_name', 'Pam')->firstOrFail();
+
+        $this->assertTrue($pam->is_archived);
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertDatabaseHas('contact_rhythms', ['contact_id' => $pam->id, 'interval_count' => 30]);
+        $this->assertFalse($this->keptInTouchIds($vault)->contains($pam->id));
+    }
+
+    #[Test]
+    public function it_falls_back_to_today_when_a_stay_in_touch_trigger_date_is_malformed(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 10:00'));
+        $import = $this->startedWithNoInteractions();
+        $item = $this->stayInTouchItemOf($import, 'not-a-date');
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertSame('2026-12-21', $rhythm->started_on->toDateString());
+        $this->assertNull($rhythm->snoozed_until);
+    }
+
+    #[Test]
+    public function it_falls_back_to_today_when_a_stay_in_touch_trigger_date_is_empty(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 10:00'));
+        $import = $this->startedWithNoInteractions();
+        $item = $this->stayInTouchItemOf($import, '');
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertSame('2026-12-21', $rhythm->started_on->toDateString());
+        $this->assertNull($rhythm->snoozed_until);
+    }
+
+    #[Test]
+    public function it_keeps_the_stay_in_touch_of_a_deceased_contact_out_of_sight(): void
+    {
+        Queue::fake();
+        $file = json_decode((string) file_get_contents(base_path('tests/Fixtures/Imports/monica-4-small.json')), true, flags: JSON_THROW_ON_ERROR);
+
+        foreach ($file['account']['data'][1]['values'] as &$contact) {
+            if (($contact['properties']['first_name'] ?? null) === 'Dwight') {
+                $contact['properties']['is_dead'] = true;
+            }
+        }
+
+        unset($contact);
+
+        $import = AccountImport::factory()->create(['user_id' => $this->michael->id]);
+        Storage::disk('local')->put($import->path, json_encode($file, JSON_THROW_ON_ERROR));
+        new ReadMonicaFourFile(import: $import)->execute();
+        $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
+        new StartAccountImport(
+            user: $this->michael,
+            import: $import,
+            vaultName: 'Dunder Mifflin',
+            meSourceUuid: '10000000-0000-4000-8000-000000000001',
+        )->execute();
+
+        $this->writeEveryItem($import);
+
+        $vault = Vault::query()->findOrFail($import->vault_id);
+        $dwight = Contact::query()->where('vault_id', $vault->id)->where('first_name', 'Dwight')->firstOrFail();
+
+        $this->assertTrue($dwight->is_deceased);
+        $this->assertDatabaseHas('contact_rhythms', ['contact_id' => $dwight->id, 'interval_count' => 30]);
+        $this->assertFalse($this->keptInTouchIds($vault)->contains($dwight->id));
     }
 
     #[Test]
@@ -1577,6 +1844,16 @@ class WriteAccountImportItemTest extends TestCase
         return $import;
     }
 
+    /** An import whose contacts have no calls, conversations or activities, so none has a Last in touch. */
+    private function startedWithNoInteractions(): AccountImport
+    {
+        $import = $this->started();
+
+        $import->items()->whereIn('kind', ['call', 'conversation', 'activity'])->delete();
+
+        return $import;
+    }
+
     private function writeEveryItem(AccountImport $import): void
     {
         $import->refresh();
@@ -1628,6 +1905,39 @@ class WriteAccountImportItemTest extends TestCase
         )->execute();
 
         return $import->refresh();
+    }
+
+    private function stayInTouchItemOf(AccountImport $import, ?string $triggerDate = null): AccountImportItem
+    {
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn (AccountImportItem $item): bool => isset($item->payload['stay_in_touch_days']));
+
+        if ($triggerDate !== null) {
+            $item->update(['payload' => [...$item->payload, 'stay_in_touch_trigger_date' => $triggerDate]]);
+        }
+
+        return $item;
+    }
+
+    private function writtenContactOfDwight(AccountImport $import): Contact
+    {
+        $item = $import->items()->where('kind', 'contact')->get()->firstOrFail(fn (AccountImportItem $item): bool => ($item->payload['properties']['first_name'] ?? null) === 'Dwight');
+
+        new WriteAccountImportItem(user: $this->michael, import: $import, item: $item)->execute();
+
+        return $this->contactCalled($import, 'Dwight');
+    }
+
+    private function rhythmOfDwight(AccountImport $import): ContactRhythm
+    {
+        return ContactRhythm::query()->where('contact_id', $this->contactCalled($import, 'Dwight')->id)->sole();
+    }
+
+    /** @return Collection<int, int> */
+    private function keptInTouchIds(Vault $vault): Collection
+    {
+        return KeepInTouchList::view(new KeepInTouchList(user: $this->michael)->schedules($vault), KeepInTouchViewEnum::All)
+            ->map(fn (KeepInTouchSchedule $schedule): int => $schedule->rhythm()->contact_id)
+            ->values();
     }
 
     private function itemOfDwight(AccountImport $import): AccountImportItem

@@ -318,7 +318,11 @@ class ReadMonicaFourFile
 
         if ($days > 0) {
             $this->count('reminders');
-            $this->add('reminder', null, ['contact' => $contact, 'stay_in_touch_days' => $days]);
+            $this->add('reminder', null, [
+                'contact' => $contact,
+                'stay_in_touch_days' => $days,
+                'stay_in_touch_trigger_date' => $properties['stay_in_touch_trigger_date'] ?? null,
+            ]);
         }
     }
 
