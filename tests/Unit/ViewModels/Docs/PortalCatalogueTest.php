@@ -129,8 +129,8 @@ class PortalCatalogueTest extends TestCase
     {
         foreach (PortalCatalogue::locales() as $locale) {
             $pages = new PortalCatalogue(locale: $locale)->pages();
-            $ids = array_map(fn ($page): string => $page->id, $pages);
-            $addresses = array_map(fn ($page): string => $page->url(), $pages);
+            $ids = array_map(fn (PortalPage $page): string => $page->id, $pages);
+            $addresses = array_map(fn (PortalPage $page): string => $page->url(), $pages);
 
             $this->assertSame($ids, array_values(array_unique($ids)), "Two pages share an id in {$locale}.");
             $this->assertSame($addresses, array_values(array_unique($addresses)), "Two pages share an address in {$locale}.");
