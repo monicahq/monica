@@ -320,7 +320,11 @@ class CreateFileTest extends TestCase
     /** @return array<string, array{mixed}> */
     public static function unsetLimits(): array
     {
-        return ['zero' => [0], 'empty' => [''], 'unset' => [null]];
+        return [
+            'zero' => [0],
+            'empty' => [''],
+            'unset' => [null],
+        ];
     }
 
     #[Test]

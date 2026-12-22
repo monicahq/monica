@@ -34,7 +34,12 @@ class OverviewAcquisitionTest extends TestCase
     /** @return array<string, array{string, int}> */
     public static function periods(): array
     {
-        return ['a week' => ['7', 7], 'a month' => ['30', 30], 'a quarter' => ['90', 90], 'a year' => ['12m', 12]];
+        return [
+            'a week' => ['7', 7],
+            'a month' => ['30', 30],
+            'a quarter' => ['90', 90],
+            'a year' => ['12m', 12],
+        ];
     }
 
     #[Test]
@@ -102,7 +107,12 @@ class OverviewAcquisitionTest extends TestCase
     /** @return array<string, array{int, int}> */
     public static function busiestDays(): array
     {
-        return ['a few' => [3, 4], 'thirty one' => [31, 40], 'four hundred' => [400, 400], 'five' => [5, 6]];
+        return [
+            'a few' => [3, 4],
+            'thirty one' => [31, 40],
+            'four hundred' => [400, 400],
+            'five' => [5, 6],
+        ];
     }
 
     #[Test]
