@@ -76,6 +76,21 @@ class UpdateContactGroupsTest extends TestCase
     }
 
     #[Test]
+    public function it_never_takes_somebody_out_of_a_group_before_the_day_they_joined_it(): void
+    {
+        Queue::fake();
+        CarbonImmutable::setTestNow('2026-12-22 05:00:00');
+        [$user, $vault, $jim] = $this->jim();
+        $user->update(['timezone' => 'America/Los_Angeles']);
+        $salesTeam = Group::factory()->create(['vault_id' => $vault->id, 'name' => 'Sales team']);
+        GroupMember::factory()->create(['group_id' => $salesTeam->id, 'contact_id' => $jim->id, 'joined_on' => '2026-12-22']);
+
+        new UpdateContactGroups(user: $user, vault: $vault, contact: $jim, groups: new Collection)->execute();
+
+        $this->assertSame('2026-12-22', GroupMember::query()->where('group_id', $salesTeam->id)->sole()->left_on->format('Y-m-d'));
+    }
+
+    #[Test]
     public function it_leaves_a_membership_that_already_ended_as_it_is(): void
     {
         Queue::fake();

@@ -134,6 +134,7 @@ class WriteGroupCard
             )->execute();
         }
 
+        // The stored join date can be after today (old UTC dates, or a join by a user whose day is ahead), and nobody leaves before joining.
         foreach ($current->whereNotIn('contact_id', $named->pluck('id')) as $membership) {
             new UpdateGroupMembership(
                 user: $this->user,
@@ -142,7 +143,7 @@ class WriteGroupCard
                 role: $membership->role,
                 joinedOn: $membership->joined_on,
                 joinedPrecision: $membership->joined_precision,
-                leftOn: $today,
+                leftOn: $membership->joined_on?->gt($today) ? $membership->joined_on : $today,
                 leftPrecision: DatePrecisionEnum::Day,
             )->execute();
         }

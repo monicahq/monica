@@ -196,6 +196,25 @@ class WriteGroupCardTest extends TestCase
     }
 
     #[Test]
+    public function it_never_has_a_member_leave_before_the_day_they_joined(): void
+    {
+        $this->travelTo('2026-12-22 05:00:00');
+        $this->user->update(['timezone' => 'America/Los_Angeles']);
+        $group = Group::factory()->create(['vault_id' => $this->vault->id, 'name' => 'Halpert household']);
+        $leaving = GroupMember::factory()->create(['group_id' => $group->id, 'contact_id' => $this->contact('Pam')->id, 'joined_on' => '2026-12-22']);
+
+        new WriteGroupCard(
+            user: $this->user,
+            vault: $this->vault,
+            group: $group,
+            davUri: "{$group->uuid}.vcf",
+            card: $this->card('Halpert household', []),
+        )->execute();
+
+        $this->assertSame('2026-12-22', $leaving->refresh()->left_on?->format('Y-m-d'));
+    }
+
+    #[Test]
     public function it_leaves_alone_what_a_card_cannot_carry(): void
     {
         $group = Group::factory()->create([
