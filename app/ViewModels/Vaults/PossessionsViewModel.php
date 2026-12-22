@@ -336,7 +336,7 @@ class PossessionsViewModel
             'icon' => $type->icon ?? Section::DEFAULT_ICON,
             'tint' => VaultColourEnum::tintFor($type->colour),
             'place' => $this->place($possession),
-            'value' => $this->valueFormatter()->format($possession->declared_value, $possession->declared_value_currency),
+            'value' => $this->valueFormatter()->formatExact($possession->declared_value, $possession->declared_value_currency),
             'description' => $possession->description,
             'isLent' => $possession->activeLoan?->direction === PossessionLoanDirectionEnum::Lent,
             'photoUrl' => $mainPhoto instanceof File
