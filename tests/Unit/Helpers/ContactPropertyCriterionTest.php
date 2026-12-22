@@ -47,6 +47,20 @@ class ContactPropertyCriterionTest extends TestCase
     }
 
     #[Test]
+    public function it_reads_a_name_of_several_words_in_the_order_it_is_displayed(): void
+    {
+        $this->build();
+        $this->contactOn($this->vault, $this->version, 'Michael', ['last_name' => 'Scott', 'middle_name' => 'Gary']);
+        $this->contactOn($this->vault, $this->version, 'Dwight', ['last_name' => 'Schrute']);
+
+        $this->assertSame(['Michael'], $this->matching('name', 'is', 'Michael Gary Scott'));
+        $this->assertSame(['Michael'], $this->matching('name', 'contains', 'chael scot'));
+        $this->assertSame(['Michael'], $this->matching('name', 'starts_with', 'Mich Sc'));
+        $this->assertSame(['Michael'], $this->matching('name', 'ends_with', 'el ott'));
+        $this->assertSame(['Dwight'], $this->matching('name', 'is_not', 'Michael Scott'));
+    }
+
+    #[Test]
     public function it_reads_the_template_through_every_version_of_it(): void
     {
         $this->build();
