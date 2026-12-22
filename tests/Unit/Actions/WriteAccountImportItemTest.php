@@ -1821,7 +1821,7 @@ class WriteAccountImportItemTest extends TestCase
         $this->assertNull($pam->dav_uri);
         $this->assertNotNull($pam->avatar);
         $this->assertNull($dwight->avatar);
-        $this->assertSame(1, (int) $this->writtenKept($import, $dwight));
+        $this->assertSame(1, $this->writtenKept($import, $dwight));
     }
 
     #[Test]
