@@ -51,12 +51,13 @@ class VaultReminderDates
      *
      * @return Collection<int, ReminderOccurrence>
      */
-    public static function until(Vault $vault, CarbonImmutable $today, CarbonImmutable $lastDay): Collection
+    public static function until(Vault $vault, CarbonImmutable $today, CarbonImmutable $lastDay, bool $reachesSensitiveFields = true): Collection
     {
         $window = (int) config('monica.reminder_generation_window_in_days');
 
         $waiting = ReminderOccurrence::query()
             ->awaitingAnswerInVault(vault: $vault, untilDay: $today)
+            ->unless($reachesSensitiveFields, fn (Builder $dates): Builder => $dates->withoutSensitiveValues())
             ->with(['vault', 'reminder.remindable' => fn (MorphTo $record): MorphTo => $record->morphWith([Contact::class => ['avatar'], Entity::class => ['avatar']]), 'reminder.field', 'reminder.fieldValue'])
             ->get();
 
@@ -64,6 +65,7 @@ class VaultReminderDates
             ->where('vault_id', $vault->id)
             ->where('account_id', $vault->account_id)
             ->active()
+            ->unless($reachesSensitiveFields, fn (Builder $dates): Builder => $dates->withoutSensitiveValues())
             ->where('local_date', '>=', $today->addDay()->toDateString())
             ->where('local_date', '<', $lastDay->addDay()->toDateString())
             ->whereHas('reminder', function (Builder $rule): void {
@@ -82,6 +84,7 @@ class VaultReminderDates
             ->where('vault_id', $vault->id)
             ->where('account_id', $vault->account_id)
             ->active()
+            ->unless($reachesSensitiveFields, fn (Builder $rules): Builder => $rules->withoutSensitiveValues())
             ->where('generate_from', '<=', $lastDay->addDays(2)->subDays($window))
             ->whereNotIn('id', $generated->pluck('reminder_id')->all())
             ->with(['vault', 'remindable' => fn (MorphTo $record): MorphTo => $record->morphWith([Contact::class => ['avatar'], Entity::class => ['avatar']]), 'field', 'fieldValue'])
@@ -106,9 +109,9 @@ class VaultReminderDates
 
         $lastDay = $today->addDays($days);
 
-        $dates = self::until($vault, $today, $lastDay)
+        $dates = self::until($vault, $today, $lastDay, $reachesSensitiveFields)
             ->filter(fn (ReminderOccurrence $occurrence): bool => $kind === self::ALL || (self::readsABirthday($occurrence->reminder) && ! $occurrence->reminder->remindable->is_deceased))
-            ->map(fn (ReminderOccurrence $occurrence): VaultReminderDate => self::fromOccurrence($occurrence, $reachesSensitiveFields));
+            ->map(fn (ReminderOccurrence $occurrence): VaultReminderDate => self::fromOccurrence($occurrence));
 
         if ($kind === self::BIRTHDAYS) {
             $dates = $dates
@@ -145,6 +148,7 @@ class VaultReminderDates
     {
         $query = ReminderOccurrence::query()
             ->answeredInVault($vault)
+            ->unless($reachesSensitiveFields, fn (Builder $dates): Builder => $dates->withoutSensitiveValues())
             ->with(['vault', 'reminder' => fn (BelongsTo $rule): BelongsTo => $rule->withTrashed()->with(['remindable', 'field', 'fieldValue.field'])])
             ->orderBy('id');
 
@@ -159,14 +163,14 @@ class VaultReminderDates
         $paginated = $query->paginate($perPage, ['*'], 'page', $page);
 
         return new LengthAwarePaginator(
-            collect($paginated->items())->map(fn (ReminderOccurrence $occurrence): VaultReminderDate => self::fromOccurrence($occurrence, $reachesSensitiveFields))->all(),
+            collect($paginated->items())->map(fn (ReminderOccurrence $occurrence): VaultReminderDate => self::fromOccurrence($occurrence))->all(),
             $paginated->total(),
             $perPage,
             $page,
         );
     }
 
-    private static function fromOccurrence(ReminderOccurrence $occurrence, bool $reachesSensitiveFields): VaultReminderDate
+    private static function fromOccurrence(ReminderOccurrence $occurrence): VaultReminderDate
     {
         $rule = $occurrence->reminder;
 
@@ -175,7 +179,7 @@ class VaultReminderDates
             subject: $rule?->remindable,
             date: $occurrence->local_date,
             age: $rule instanceof Reminder && self::readsABirthday($rule) && ! $rule->remindable->is_deceased
-                ? self::ageOn($rule->fieldValue, $occurrence->local_date, $reachesSensitiveFields)
+                ? self::ageOn($rule->fieldValue, $occurrence->local_date)
                 : null,
         );
     }
@@ -186,13 +190,9 @@ class VaultReminderDates
             && $rule->fieldValue?->field_key === DefaultFieldEnum::Birthday->value;
     }
 
-    private static function ageOn(?FieldValue $birthday, CarbonImmutable $date, bool $reachesSensitiveFields): ?int
+    private static function ageOn(?FieldValue $birthday, CarbonImmutable $date): ?int
     {
         if ($birthday?->value_date === null || $birthday->year_is_unknown) {
-            return null;
-        }
-
-        if ($birthday->field?->is_sensitive && ! $reachesSensitiveFields) {
             return null;
         }
 
@@ -220,7 +220,7 @@ class VaultReminderDates
             ->with(['valuable', 'field'])
             ->get()
             ->reject(fn (FieldValue $birthday): bool => (bool) $birthday->field?->is_sensitive && ! $reachesSensitiveFields)
-            ->map(function (FieldValue $birthday) use ($today, $lastDay, $reachesSensitiveFields): ?VaultReminderDate {
+            ->map(function (FieldValue $birthday) use ($today, $lastDay): ?VaultReminderDate {
                 $date = new Birthday(value: $birthday, today: $today)->next();
 
                 if ($date === null || $date->toDateString() > $lastDay->toDateString()) {
@@ -231,7 +231,7 @@ class VaultReminderDates
                     occurrence: null,
                     subject: $birthday->valuable instanceof Contact ? $birthday->valuable : null,
                     date: $date,
-                    age: self::ageOn($birthday, $date, $reachesSensitiveFields),
+                    age: self::ageOn($birthday, $date),
                 );
             })
             ->filter()

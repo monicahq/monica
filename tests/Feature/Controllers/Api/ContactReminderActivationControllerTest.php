@@ -11,6 +11,8 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Models\Contact;
+use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\User;
 use App\Models\Vault;
@@ -77,6 +79,19 @@ class ContactReminderActivationControllerTest extends TestCase
         Sanctum::actingAs($this->user);
 
         $this->json('PUT', $this->url($reminder))->assertNotFound();
+    }
+
+    #[Test]
+    public function it_does_not_find_a_reminder_reading_a_sensitive_field(): void
+    {
+        $field = Field::factory()->recurringDate()->sensitive()->create(['account_id' => $this->user->account_id]);
+        $value = FieldValue::factory()->recurringDate('2010-04-17')->create(['valuable_id' => $this->david->id, 'field_id' => $field->id]);
+        $reminder = Reminder::factory()->inactive(ReminderInactiveReasonEnum::ContactDeceased)->create(['field_value_id' => $value->id]);
+
+        Sanctum::actingAs($this->user);
+
+        $this->json('PUT', $this->url($reminder))->assertNotFound();
+        $this->assertFalse($reminder->refresh()->is_active);
     }
 
     private function url(Reminder $reminder): string

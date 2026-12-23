@@ -11,7 +11,11 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\NotificationChannelEnum;
 use App\Models\Account;
+use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\Notification;
+use App\Models\Reminder;
+use App\Models\ReminderOccurrence;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
@@ -115,6 +119,57 @@ class NotificationControllerTest extends TestCase
         $this->json('GET', route('api.v1.notifications'))->assertJsonCount(0, 'data');
     }
 
+    #[Test]
+    public function it_leaves_out_what_repeats_a_sensitive_field(): void
+    {
+        $user = $this->signedIn();
+        $shown = $this->notification($user, 'Birthday, Michael Scott');
+        $shownSummary = Notification::factory()->digest()->create(['account_id' => $user->account_id, 'user_id' => $user->id]);
+        $shown->update(['digest_id' => $shownSummary->id]);
+        [$about, $summary] = $this->aboutASensitiveField($user);
+
+        $response = $this->json('GET', route('api.v1.notifications'));
+
+        $response->assertOk();
+        $this->assertEqualsCanonicalizing([$shown->uuid, $shownSummary->uuid], $response->json('data.*.id'));
+
+        foreach ([$about, $summary] as $hidden) {
+            $this->json('GET', route('api.v1.notifications.show', $hidden->uuid))->assertNotFound();
+            $this->json('PUT', route('api.v1.notifications.read.update', $hidden->uuid))->assertNotFound();
+            $this->assertNull($hidden->refresh()->read_at);
+        }
+    }
+
+    #[Test]
+    public function it_marks_every_one_read_except_what_repeats_a_sensitive_field(): void
+    {
+        $user = User::factory()->create();
+        $shown = $this->notification($user, 'Birthday, Michael Scott');
+        [$about, $summary] = $this->aboutASensitiveField($user);
+
+        $this->withToken($user->createToken('Dwight’s phone')->plainTextToken);
+        $this->json('PUT', route('api.v1.notifications.readAll.update'))->assertOk()->assertJsonPath('data.marked', 1);
+        $this->assertNotNull($shown->refresh()->read_at);
+        $this->assertNull($about->refresh()->read_at);
+        $this->assertNull($summary->refresh()->read_at);
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($user->createToken('Dwight’s script', ['sensitive-fields'])->plainTextToken);
+        $this->json('PUT', route('api.v1.notifications.readAll.update'))->assertOk()->assertJsonPath('data.marked', 2);
+    }
+
+    #[Test]
+    public function it_lists_what_repeats_a_sensitive_field_for_a_key_with_the_scope(): void
+    {
+        $user = User::factory()->create();
+        [$about] = $this->aboutASensitiveField($user);
+
+        $this->withToken($user->createToken('Dwight’s script', ['sensitive-fields'])->plainTextToken);
+
+        $this->json('GET', route('api.v1.notifications'))->assertOk()->assertJsonCount(2, 'data');
+        $this->json('GET', route('api.v1.notifications.show', $about->uuid))->assertOk()->assertJsonPath('data.attributes.title', 'Sober since — Meredith Palmer');
+    }
+
     private function signedIn(): User
     {
         $account = Account::factory()->create();
@@ -134,5 +189,18 @@ class NotificationControllerTest extends TestCase
             'title' => $title,
             'sent_at' => now(),
         ]);
+    }
+
+    /** @return array{0: Notification, 1: Notification} */
+    private function aboutASensitiveField(User $user): array
+    {
+        $field = Field::factory()->recurringDate()->sensitive()->create(['account_id' => $user->account_id]);
+        $value = FieldValue::factory()->recurringDate('2010-04-17')->create(['field_id' => $field->id]);
+        $occurrence = ReminderOccurrence::factory()->create(['reminder_id' => Reminder::factory()->create(['field_value_id' => $value->id])->id]);
+        $summary = Notification::factory()->digest()->create(['account_id' => $user->account_id, 'user_id' => $user->id, 'body' => 'Sober since — Meredith Palmer']);
+        $about = $this->notification($user, 'Sober since — Meredith Palmer');
+        $about->update(['notifiable_id' => $occurrence->id, 'digest_id' => $summary->id]);
+
+        return [$about, $summary];
     }
 }

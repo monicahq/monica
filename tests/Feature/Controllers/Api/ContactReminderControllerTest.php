@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Api;
 
 use App\Models\Contact;
+use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\User;
 use App\Models\Vault;
@@ -209,6 +211,35 @@ class ContactReminderControllerTest extends TestCase
         $this->assertSoftDeleted($reminder);
     }
 
+    #[Test]
+    public function it_does_not_find_a_reminder_reading_a_sensitive_field(): void
+    {
+        [$user, $vault, $contact] = $this->michaelAndPam();
+        $reminder = $this->soberSince($contact);
+        $url = "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/reminders";
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', $url)->assertOk()->assertJsonCount(0, 'data')->assertJsonPath('meta.total', 0);
+        $this->json('GET', "{$url}/{$reminder->uuid}")->assertNotFound();
+        $this->json('PUT', "{$url}/{$reminder->uuid}", ['time' => '10:00'])->assertNotFound();
+        $this->json('DELETE', "{$url}/{$reminder->uuid}")->assertNotFound();
+        $this->assertNotSoftDeleted($reminder);
+    }
+
+    #[Test]
+    public function it_shows_a_reminder_reading_a_sensitive_field_to_a_key_with_the_scope(): void
+    {
+        [$user, $vault, $contact] = $this->michaelAndPam();
+        $reminder = $this->soberSince($contact);
+        $url = "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/reminders";
+
+        $this->withToken($user->createToken('Dwight’s script', ['sensitive-fields'])->plainTextToken);
+
+        $this->json('GET', $url)->assertOk()->assertJsonPath('data.0.attributes.field.label', 'Sober since');
+        $this->json('GET', "{$url}/{$reminder->uuid}")->assertOk()->assertJsonPath('data.id', $reminder->uuid);
+    }
+
     /** @return array{0: User, 1: Vault, 2: Contact} */
     private function michaelAndPam(): array
     {
@@ -217,5 +248,13 @@ class ContactReminderControllerTest extends TestCase
         $contact = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'first_name' => 'Pam']);
 
         return [$user, $vault, $contact];
+    }
+
+    private function soberSince(Contact $contact): Reminder
+    {
+        $field = Field::factory()->recurringDate()->sensitive()->create(['account_id' => $contact->account_id, 'label' => 'Sober since']);
+        $value = FieldValue::factory()->recurringDate('2010-04-17')->create(['valuable_id' => $contact->id, 'field_id' => $field->id]);
+
+        return Reminder::factory()->create(['field_value_id' => $value->id, 'name' => 'Sober since — Meredith Palmer', 'timezone' => 'UTC']);
     }
 }

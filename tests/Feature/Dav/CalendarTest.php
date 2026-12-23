@@ -11,6 +11,7 @@ namespace Tests\Feature\Dav;
 
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
@@ -89,6 +90,21 @@ class CalendarTest extends TestCase
         $this->assertStringContainsString('RRULE:FREQ=YEARLY', $body);
         $this->assertStringContainsString('DTSTART;VALUE=DATE:19840120', $body);
         $this->assertStringContainsString('Dwight Schrute', $body);
+    }
+
+    #[Test]
+    public function it_leaves_out_a_recurring_date_held_in_a_sensitive_repeater(): void
+    {
+        $vault = $this->vault();
+        $version = Structure::withFields($this->user, [['type' => FieldTypeEnum::RecurringDate, 'key' => 'sobriety', 'label' => 'Sober since']]);
+        $contact = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id, 'structure_version_id' => $version->id]);
+        $value = $this->value($contact, $version, 0, ['value_string' => null, 'value_date' => '2010-01-20']);
+        $repeater = Field::factory()->repeater()->sensitive()->create(['account_id' => $vault->account_id]);
+        Field::query()->whereKey($value->field_id)->update(['parent_field_id' => $repeater->id]);
+
+        $this->dav('PROPFIND', $this->dates($vault), depth: '1')
+            ->assertStatus(207)
+            ->assertDontSee($contact->uuid.'-'.$value->id.'.ics', escape: false);
     }
 
     #[Test]
@@ -225,6 +241,22 @@ class CalendarTest extends TestCase
 
         $this->dav('PROPFIND', 'dav/calendars/'.$this->user->email.'/'.$theirs->uuid.'-dates/', depth: '1')
             ->assertStatus(404);
+    }
+
+    #[Test]
+    public function it_holds_the_deadline_of_a_sensitive_field_only_for_a_key_with_the_scope(): void
+    {
+        $vault = $this->vault();
+        $occurrence = $this->occurrence($vault, CarbonImmutable::now()->addDays(3), 'Sober since — Meredith Palmer');
+        $occurrence->reminder->field->update(['is_sensitive' => true]);
+
+        $this->dav('PROPFIND', $this->reminders($vault), depth: '1')->assertStatus(207)->assertDontSee($occurrence->uuid);
+        $this->dav('GET', $this->reminders($vault).$occurrence->uuid.'.ics')->assertNotFound();
+
+        $this->app['auth']->forgetGuards();
+        $this->key = $this->user->createToken('Dwight’s laptop', ['sensitive-fields'])->plainTextToken;
+
+        $this->dav('PROPFIND', $this->reminders($vault), depth: '1')->assertStatus(207)->assertSee($occurrence->uuid);
     }
 
     private function vault(string $name = 'Scranton'): Vault

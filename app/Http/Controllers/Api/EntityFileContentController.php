@@ -40,7 +40,7 @@ class EntityFileContentController extends Controller
             ->firstOrFail();
 
         abort_unless($value->field->type->holdsAFile(), 404);
-        abort_if($value->field->is_sensitive && ! $this->reachesSensitiveFields($request->user()), 404);
+        abort_if($value->field->holdsSensitiveValues() && ! $this->reachesSensitiveFields($request->user()), 404);
 
         $stored = $value->file;
         $disk = $stored->disk();

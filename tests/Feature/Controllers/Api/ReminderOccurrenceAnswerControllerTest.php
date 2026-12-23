@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Api;
 
 use App\Models\Contact;
+use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\User;
@@ -67,6 +69,21 @@ class ReminderOccurrenceAnswerControllerTest extends TestCase
 
         $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/reminder-occurrences/{$occurrence->uuid}/answer", ['answer' => 'remembered'])
             ->assertNotFound();
+    }
+
+    #[Test]
+    public function it_does_not_find_a_date_of_a_reminder_reading_a_sensitive_field(): void
+    {
+        [$user, $vault, $contact] = $this->pamWithAReminder();
+        $field = Field::factory()->recurringDate()->sensitive()->create(['account_id' => $user->account_id]);
+        $value = FieldValue::factory()->recurringDate('2010-04-17')->create(['valuable_id' => $contact->id, 'field_id' => $field->id]);
+        $occurrence = ReminderOccurrence::factory()->past()->create(['reminder_id' => Reminder::factory()->create(['field_value_id' => $value->id])->id]);
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/reminder-occurrences/{$occurrence->uuid}/answer", ['answer' => 'remembered'])
+            ->assertNotFound();
+        $this->assertNull($occurrence->refresh()->answer);
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact, 3: Reminder} */

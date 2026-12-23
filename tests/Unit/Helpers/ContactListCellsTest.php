@@ -95,6 +95,21 @@ class ContactListCellsTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_out_a_value_held_in_a_sensitive_repeater(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->templateVersion($user, 'Basic contact');
+        $emails = $this->field($user, $version, 'Contact details', 'email', FieldTypeEnum::Email);
+        $repeater = Field::factory()->repeater()->sensitive()->create(['section_version_id' => $emails->section_version_id]);
+        $emails->update(['parent_field_id' => $repeater->id]);
+        $angela = $this->contact($vault, $version, 'Angela');
+        $this->value($angela, $emails, 'angela@private.com');
+
+        $this->assertSame([[]], $this->cells($user, $vault, [ContactListColumnSourceEnum::Email], [$angela])->for($angela));
+    }
+
+    #[Test]
     public function it_leaves_out_a_value_the_template_set_aside(): void
     {
         $user = User::factory()->create();

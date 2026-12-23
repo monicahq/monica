@@ -10,6 +10,8 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\Api;
 
 use App\Models\Contact;
+use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\User;
@@ -61,6 +63,37 @@ class ContactReminderOccurrenceControllerTest extends TestCase
         $response->assertJsonValidationErrors(['category']);
     }
 
+    #[Test]
+    public function it_leaves_out_the_dates_of_a_reminder_reading_a_sensitive_field(): void
+    {
+        [$user, $vault, $contact, $manual] = $this->pamWithAReminder();
+        $shown = ReminderOccurrence::factory()->past()->create(['reminder_id' => $manual->id]);
+        $hidden = $this->soberSince($contact);
+        ReminderOccurrence::factory()->past()->create(['reminder_id' => $hidden->id]);
+        ReminderOccurrence::factory()->daysFromNow(-40)->remembered()->create(['reminder_id' => $hidden->id]);
+        $url = "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/reminder-occurrences";
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', $url)->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $shown->uuid);
+        $this->json('GET', "{$url}?category=overdue")->assertJsonCount(1, 'data');
+        $this->json('GET', "{$url}?category=upcoming")->assertJsonCount(1, 'data')->assertJsonPath('data.0.attributes.reminder', $manual->uuid);
+        $this->json('GET', "{$url}?category=history")->assertJsonCount(0, 'data');
+    }
+
+    #[Test]
+    public function it_lists_the_dates_of_a_sensitive_field_for_a_key_with_the_scope(): void
+    {
+        [$user, $vault, $contact] = $this->pamWithAReminder();
+        $date = ReminderOccurrence::factory()->past()->create(['reminder_id' => $this->soberSince($contact)->id]);
+
+        $this->withToken($user->createToken('Dwight’s script', ['sensitive-fields'])->plainTextToken);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/contacts/{$contact->uuid}/reminder-occurrences")
+            ->assertOk()
+            ->assertJsonPath('data.0.id', $date->uuid);
+    }
+
     /** @return array{0: User, 1: Vault, 2: Contact, 3: Reminder} */
     private function pamWithAReminder(): array
     {
@@ -70,5 +103,13 @@ class ContactReminderOccurrenceControllerTest extends TestCase
         $reminder = Reminder::factory()->manual($contact, now()->addWeek()->toDateString())->create(['timezone' => 'UTC']);
 
         return [$user, $vault, $contact, $reminder];
+    }
+
+    private function soberSince(Contact $contact): Reminder
+    {
+        $field = Field::factory()->recurringDate()->sensitive()->create(['account_id' => $contact->account_id, 'label' => 'Sober since']);
+        $value = FieldValue::factory()->recurringDate('2010-04-17')->create(['valuable_id' => $contact->id, 'field_id' => $field->id]);
+
+        return Reminder::factory()->create(['field_value_id' => $value->id, 'name' => 'Sober since — Meredith Palmer', 'timezone' => 'UTC']);
     }
 }
