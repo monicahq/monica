@@ -18,8 +18,9 @@ use Laravel\Passkeys\Actions\DeletePasskey;
 use Laravel\Passport\AuthCode;
 
 /**
- * Revoke everything that signs in or acts as a user, except the password. It runs when somebody
- * proves an unconfirmed address is theirs: whoever set these up before may be somebody else.
+ * Revoke everything that signs in or acts as a user, except the password, and remove where their
+ * notifications are sent. It runs when somebody proves an unconfirmed address is theirs: whoever
+ * set these up before may be somebody else.
  */
 class RevokeUserCredentials
 {
@@ -35,6 +36,7 @@ class RevokeUserCredentials
             $this->destroyPasskeys();
             $this->disconnectProviders();
             $this->destroySessions();
+            $this->removeChannelSetups();
         });
     }
 
@@ -84,5 +86,16 @@ class RevokeUserCredentials
         }
 
         DB::table((string) config('session.table'))->where('user_id', $this->user->id)->delete();
+    }
+
+    private function removeChannelSetups(): void
+    {
+        foreach ($this->user->account->notificationChannels()->get() as $channel) {
+            if (! $channel->channel->needsDestination()) {
+                continue;
+            }
+
+            new RemoveChannelSetup(user: $this->user, channel: $channel)->execute();
+        }
     }
 }
