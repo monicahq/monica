@@ -48,8 +48,7 @@
         "moneyphp/money": "^4.10",
         "monicahq/laravel-cloudflare": "^4.1",
         "monicahq/laravel-sabre": "^2.0",
-        "php-http/discovery": "^1.20",
-        "pragmarx/google2fa-laravel": "^3.0",
+        "pragmarx/google2fa": "^8.0",
         "resend/resend-laravel": "^1.4",
         "sentry/sentry-laravel": "^4.27",
         "socialiteproviders/openidconnect": "^1.0",
@@ -60,7 +59,6 @@
         "barryvdh/laravel-debugbar": "^4.4",
         "brianium/paratest": "^7.26",
         "fakerphp/faker": "^1.23",
-        "http-interop/http-factory-guzzle": "^1.2",
         "larastan/larastan": "^3.9.2",
         "laravel-lang/common": "^20.5",
         "laravel-notification-channels/telegram": "^8.0",
@@ -83,7 +81,7 @@
         "laravel-notification-channels/telegram": "Required to send notifications over Telegram. Without it the channel is listed and reports itself unavailable.",
         "algolia/algoliasearch-client-php": "Required to search with Algolia. Search needs one typo tolerant engine: Algolia, Meilisearch or Typesense.",
         "laravel/vonage-notification-channel": "Required to send notifications by text message. Without it the channel is listed and reports itself unavailable.",
-        "meilisearch/meilisearch-php": "Required to search with Meilisearch, together with http-interop/http-factory-guzzle. Search needs one typo tolerant engine: Algolia, Meilisearch or Typesense.",
+        "meilisearch/meilisearch-php": "Required to search with Meilisearch. Search needs one typo tolerant engine: Algolia, Meilisearch or Typesense.",
         "typesense/typesense-php": "Required to search with Typesense. Search needs one typo tolerant engine: Algolia, Meilisearch or Typesense."
     },
     "autoload": {
@@ -174,7 +172,6 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "allow-plugins": {
-            "pestphp/pest-plugin": true,
             "php-http/discovery": true
         }
     },

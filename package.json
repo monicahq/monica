@@ -29,9 +29,6 @@
         "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
     },
     "optionalDependencies": {
-        "@laravel/multiplex": "^0.4.5",
-        "@rollup/rollup-linux-x64-gnu": "^4.71.1",
-        "@tailwindcss/oxide-linux-x64-gnu": "^4.3.5",
-        "lightningcss-linux-x64-gnu": "^1.33.0"
+        "@laravel/multiplex": "^0.4.5"
     }
 }
