@@ -97,6 +97,54 @@ class RecountsLifeEventsTest extends TestCase
     }
 
     #[Test]
+    public function it_counts_the_users_today_before_utc_reaches_it(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-05-09 20:00'));
+        $this->user->update(['timezone' => 'Asia/Kolkata']);
+
+        $call = $this->record('2026-05-10', inPerson: null);
+
+        $this->assertEquals('2026-05-10', $this->jim->refresh()->last_interaction_at?->toDateString());
+
+        $older = $this->record('2026-05-01', inPerson: null);
+        new DestroyLifeEvent(user: $this->user, vault: $this->vault, contact: $this->jim, lifeEvent: $older)->execute();
+
+        $this->assertEquals('2026-05-10', $this->jim->refresh()->last_interaction_at?->toDateString());
+
+        new DestroyLifeEvent(user: $this->user, vault: $this->vault, contact: $this->jim, lifeEvent: $call)->execute();
+        new RestoreLifeEvent(user: $this->user, vault: $this->vault, contact: $this->jim, lifeEvent: $call->refresh())->execute();
+
+        $this->assertEquals('2026-05-10', $this->jim->refresh()->last_interaction_at?->toDateString());
+    }
+
+    #[Test]
+    public function it_shows_a_meeting_of_the_users_today_before_utc_reaches_it(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-05-09 20:00'));
+        $this->user->update(['timezone' => 'Asia/Kolkata']);
+
+        $meal = $this->record('2026-05-10', inPerson: true);
+
+        $jim = $this->jim->refresh();
+        $this->assertEquals('2026-05-10', $jim->last_seen_to?->toDateString());
+        $this->assertSame($meal->id, $jim->last_seen_life_event_id);
+    }
+
+    #[Test]
+    public function it_does_not_take_the_today_of_another_account(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-05-09 20:00'));
+        $this->user->update(['timezone' => 'America/New_York']);
+        User::factory()->create(['timezone' => 'Asia/Kolkata']);
+
+        $this->record('2026-05-10', inPerson: null);
+        $older = $this->record('2026-05-01', inPerson: null);
+        new DestroyLifeEvent(user: $this->user, vault: $this->vault, contact: $this->jim, lifeEvent: $older)->execute();
+
+        $this->assertNull($this->jim->refresh()->last_interaction_at);
+    }
+
+    #[Test]
     public function it_never_shows_a_meeting_that_has_not_started(): void
     {
         $this->record('2026-05-10', inPerson: true);

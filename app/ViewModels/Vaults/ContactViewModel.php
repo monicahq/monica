@@ -862,7 +862,7 @@ class ContactViewModel
         $from = $lifeEvent === null ? null : $contact->last_seen_from;
 
         $value = match ($lifeEvent === null ? null : $contact->lastSeenPrecision()) {
-            DatePrecisionEnum::Day => $from?->isToday() ? __('today') : $from?->diffForHumans(),
+            DatePrecisionEnum::Day => $from?->isToday() || $from?->isFuture() ? __('today') : $from?->diffForHumans(),
             DatePrecisionEnum::Month => $from?->translatedFormat('F Y'),
             DatePrecisionEnum::Year => (string) $from?->year,
             DatePrecisionEnum::Decade => (intdiv((int) $from?->year, 10) * 10).'–'.(intdiv((int) $from?->year, 10) * 10 + 9),
@@ -920,7 +920,7 @@ class ContactViewModel
         $facts[] = [
             'icon' => 'timeline',
             'label' => __('Last in touch'),
-            'value' => $this->contact->last_interaction_at?->diffForHumans() ?? __('never'),
+            'value' => $this->contact->last_interaction_at?->isFuture() ? __('today') : ($this->contact->last_interaction_at?->diffForHumans() ?? __('never')),
             'reminder' => null,
         ];
 
