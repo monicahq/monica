@@ -166,6 +166,7 @@ return [
             'description' => 'Record that you have read everything waiting for you.',
             'body' => [
                 'Everything unread that belongs to you is marked at once. Nothing belonging to anybody else is touched, and nothing already read has its moment changed.',
+                'A notification the list leaves out because of a sensitive field stays unread and is not counted.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'returns' => 'How many notifications this marked. Nothing waiting answers with zero rather than an error.',

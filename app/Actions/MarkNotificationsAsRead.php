@@ -19,13 +19,15 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
  * Reading is a fact about the person rather than about the account, so the
  * query is scoped to the user and to the account behind them. A notification
  * already read keeps the instant it was first read, because that is when it was
- * read.
+ * read. A reader that does not reach sensitive fields leaves unread, and uncounted,
+ * the ones it is not shown.
  */
 class MarkNotificationsAsRead
 {
     public function __construct(
         private readonly User $user,
         private readonly ?Notification $notification = null,
+        private readonly bool $reachesSensitiveFields = true,
     ) {}
 
     public function execute(): int
@@ -55,10 +57,16 @@ class MarkNotificationsAsRead
 
     private function all(): int
     {
-        return Notification::query()
+        $unread = Notification::query()
             ->where('account_id', $this->user->account_id)
             ->where('user_id', $this->user->id)
-            ->whereNull('read_at')
-            ->update(['read_at' => now(), 'updated_at' => now()]);
+            ->whereNull('read_at');
+
+        if (! $this->reachesSensitiveFields) {
+            // MySQL refuses an update whose condition reads the table it updates.
+            $unread->whereKey($unread->clone()->withoutSensitiveValues()->pluck('id')->all());
+        }
+
+        return $unread->update(['read_at' => now(), 'updated_at' => now()]);
     }
 }

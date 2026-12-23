@@ -190,12 +190,11 @@ class ContactDuplicateControllerTest extends TestCase
 
         Sanctum::actingAs($user);
 
-        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/duplicates")
-            ->assertOk()
-            ->assertJsonPath('data.0.attributes.reasons', $reasons);
-        $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/duplicates/{$candidate->id}/dismissal")
-            ->assertOk()
-            ->assertJsonPath('data.attributes.reasons', $reasons);
+        $listed = $this->json('GET', "/api/v1/vaults/{$vault->uuid}/duplicates")->assertOk();
+        $dismissed = $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/duplicates/{$candidate->id}/dismissal")->assertOk();
+
+        $this->assertEquals($reasons, $listed->json('data.0.attributes.reasons'));
+        $this->assertEquals($reasons, $dismissed->json('data.attributes.reasons'));
     }
 
     #[Test]

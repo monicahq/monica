@@ -141,6 +141,24 @@ class NotificationControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_marks_every_one_read_except_what_repeats_a_sensitive_field(): void
+    {
+        $user = User::factory()->create();
+        $shown = $this->notification($user, 'Birthday, Michael Scott');
+        [$about, $summary] = $this->aboutASensitiveField($user);
+
+        $this->withToken($user->createToken('Dwight’s phone')->plainTextToken);
+        $this->json('PUT', route('api.v1.notifications.readAll.update'))->assertOk()->assertJsonPath('data.marked', 1);
+        $this->assertNotNull($shown->refresh()->read_at);
+        $this->assertNull($about->refresh()->read_at);
+        $this->assertNull($summary->refresh()->read_at);
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($user->createToken('Dwight’s script', ['sensitive-fields'])->plainTextToken);
+        $this->json('PUT', route('api.v1.notifications.readAll.update'))->assertOk()->assertJsonPath('data.marked', 2);
+    }
+
+    #[Test]
     public function it_lists_what_repeats_a_sensitive_field_for_a_key_with_the_scope(): void
     {
         $user = User::factory()->create();
