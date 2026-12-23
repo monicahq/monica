@@ -394,6 +394,13 @@ return [
             'number_format' => 'comma_dot',
             'flag' => 'radial-gradient(circle at 20% 32%, #ffde00 0 22%, transparent 22%), radial-gradient(circle at 40% 15%, #ffde00 0 7%, transparent 7%), radial-gradient(circle at 49% 30%, #ffde00 0 7%, transparent 7%), radial-gradient(circle at 46% 49%, #ffde00 0 7%, transparent 7%), radial-gradient(circle at 35% 61%, #ffde00 0 7%, transparent 7%), #de2910',
         ],
+        'zh_TW' => [
+            'label' => '繁體中文',
+            'region' => '台灣',
+            'date_format' => 'Y/m/d',
+            'number_format' => 'comma_dot',
+            'flag' => 'radial-gradient(circle at 20% 30%, #fff 0 10%, transparent 11%), linear-gradient(to right, #000095 0 50%, transparent 50%) top / 100% 50% no-repeat, #fe0000',
+        ],
     ],
 
 ];
