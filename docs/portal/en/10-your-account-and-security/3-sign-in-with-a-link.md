@@ -35,7 +35,7 @@ You are signed in. If you turned on two factor authentication, Monica asks for a
 - **It lasts a few minutes.** Five by default. The email says how long yours lasts.
 - **It works on any device.** You can ask for it on your computer and open it on your phone.
 - **The confirmation is the same for everybody.** **Check your inbox** appears even when the address has no account, so nobody can use this screen to find out who is registered.
-- **An address you never confirmed starts afresh.** If the email address of the account was not confirmed yet, the link also replaces its password and removes its API keys, connected apps, passkeys and outside sign in services, in case somebody else created the account with your address. To have a password again, see @doc(signin.forgot-password).
+- **An address you never confirmed starts afresh.** If the email address of the account was not confirmed yet, the link also replaces its password and removes its API keys, connected apps, passkeys, outside sign in services, and the phone number and Telegram conversation that receive its notifications, in case somebody else created the account with your address. To have a password again, see @doc(signin.forgot-password).
 
 If the link has expired or was already used, Monica says **That link no longer works. Ask for another one.**
 

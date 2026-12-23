@@ -10,8 +10,10 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\RevokeUserCredentials;
+use App\Enums\NotificationChannelEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
+use App\Models\NotificationChannel;
 use App\Models\OAuthConnection;
 use App\Models\Passkey;
 use App\Models\ProviderConnection;
@@ -57,6 +59,36 @@ class RevokeUserCredentialsTest extends TestCase
                 callback: fn (LogUserAction $job): bool => $job->action === $action && $job->user->id === $pam->id,
             );
         }
+    }
+
+    #[Test]
+    public function it_removes_where_the_channels_of_the_account_send_and_of_no_other_account(): void
+    {
+        Queue::fake();
+
+        $pam = User::factory()->unverified()->create();
+        $jim = User::factory()->unverified()->create();
+        NotificationChannel::query()
+            ->whereIn('channel', [NotificationChannelEnum::Sms, NotificationChannelEnum::Telegram])
+            ->update(['is_enabled' => true, 'destination' => '+15705550172']);
+
+        new RevokeUserCredentials(user: $pam)->execute();
+
+        $this->assertSame(0, $pam->account->notificationChannels()->whereNotNull('destination')->count());
+        $this->assertSame(['in_app', 'email'], $this->enabledChannels($pam));
+        $this->assertSame(2, $jim->account->notificationChannels()->whereNotNull('destination')->count());
+        $this->assertSame(['in_app', 'email', 'telegram', 'sms'], $this->enabledChannels($jim));
+    }
+
+    /** @return list<string> */
+    private function enabledChannels(User $user): array
+    {
+        return $user->account->notificationChannels()
+            ->where('is_enabled', true)
+            ->orderBy('id')
+            ->toBase()
+            ->pluck('channel')
+            ->all();
     }
 
     private function userWithEveryCredential(string $name): User
