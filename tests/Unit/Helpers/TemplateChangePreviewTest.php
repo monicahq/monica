@@ -106,6 +106,24 @@ class TemplateChangePreviewTest extends TestCase
     }
 
     #[Test]
+    public function it_counts_an_answer_held_in_a_sensitive_repeater_without_naming_it(): void
+    {
+        $user = User::factory()->create();
+        $basic = $this->templateOf($user, 'Basic contact');
+        $coworker = $this->templateOf($user, 'Coworker');
+        $condition = $this->fieldOn($basic, 'allergy', FieldTypeEnum::Text, 'Allergy');
+        $repeater = Field::factory()->repeater()->sensitive()->create(['account_id' => $user->account_id]);
+        Field::query()->whereKey($condition->id)->update(['parent_field_id' => $repeater->id]);
+        $dwight = $this->contactOn($user, $basic);
+        $this->valueOf($dwight, $condition, ['value_string' => 'Bees']);
+
+        $hidden = new TemplateChangePreview(contact: $dwight, target: $coworker->structure->publishedVersion, namesSensitiveFields: false)->toArray();
+
+        $this->assertSame([], $hidden['setAside']);
+        $this->assertSame(1, $hidden['hiddenCount']);
+    }
+
+    #[Test]
     public function it_lists_exactly_what_the_change_then_sets_aside(): void
     {
         Queue::fake();

@@ -20,6 +20,8 @@ class NotificationReadController extends Controller
 {
     public function update(Request $request, Notification $notification): JsonResponse
     {
+        abort_unless($request->user()->reachesSensitiveFields() || Notification::query()->whereKey($notification->id)->withoutSensitiveValues()->exists(), 404);
+
         new MarkNotificationsAsRead(
             user: $request->user(),
             notification: $notification,

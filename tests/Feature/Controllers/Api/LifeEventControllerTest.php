@@ -244,6 +244,22 @@ class LifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_hides_a_value_held_in_a_sensitive_repeater_from_a_key_without_the_scope(): void
+    {
+        [$user, $vault, $jim] = $this->office();
+        $lifeEvent = $this->lifeEventOn($vault, '2026-03-01', [$jim], 'Doctor visit');
+        $this->valueOn($lifeEvent, 'Diagnosis', 'Vasectomy', sensitive: false);
+        $repeater = Field::factory()->repeater()->sensitive()->create(['account_id' => $user->account_id]);
+        Field::query()->where('label', 'Diagnosis')->update(['parent_field_id' => $repeater->id]);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->json('GET', "/api/v1/vaults/{$vault->uuid}/life-events/{$lifeEvent->uuid}")
+            ->assertOk()
+            ->assertJsonPath('data.attributes.fields.0.value', null)
+            ->assertJsonPath('data.attributes.fields.0.is_hidden', true);
+    }
+
+    #[Test]
     public function it_shows_a_sensitive_value_to_a_key_holding_the_scope(): void
     {
         [$user, $vault, $jim] = $this->office();

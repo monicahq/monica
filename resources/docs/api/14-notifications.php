@@ -66,6 +66,7 @@ return [
             'body' => [
                 'These are yours rather than the account\'s: the list is scoped to whoever the token belongs to. One record is written per channel, so a reminder that went out both in the application and by email appears twice, once for each.',
                 'Notifications are removed automatically once they pass the retention period this instance is set to. That is a stated policy rather than a silent loss, and what a reminder itself records outlives it: the deadline still says somebody was told.',
+                'A notification about a reminder reading a sensitive field is left out, and so is a summary carrying one, unless the key holds the sensitive-fields scope.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'queryParams' => [
@@ -125,7 +126,7 @@ return [
                     'description' => 'The address of the notification.',
                 ],
             ],
-            'returns' => 'One notification. A notification belonging to another account answers 404, and so does an address that matches nothing, deliberately: the two cannot be told apart.',
+            'returns' => 'One notification. A notification belonging to another account answers 404, and so does an address that matches nothing, deliberately: the two cannot be told apart. A notification the list leaves out because of a sensitive field answers 404 as well.',
             'response' => ['data' => $unread],
         ],
         [

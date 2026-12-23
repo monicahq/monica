@@ -936,7 +936,7 @@ class Contact extends Model
             ->where('is_detached', false)
             ->whereIn('field_id', Field::query()
                 ->whereIn('value_list_id', $categories)
-                ->when(! $reachesSensitiveFields, fn (Builder $fields): Builder => $fields->where('is_sensitive', false))
+                ->when(! $reachesSensitiveFields, fn (Builder $fields): Builder => $fields->withoutSensitiveValues())
                 ->select('id'))
             ->get(['valuable_id', 'value_list_item_ids'])
             ->groupBy('valuable_id')
@@ -981,7 +981,7 @@ class Contact extends Model
             ->where('field_values.valuable_type', $this->getMorphClass())
             ->where('field_values.is_detached', false)
             ->when(! $reachesSensitiveFields, fn (QueryBuilder $chosen): QueryBuilder => $chosen
-                ->whereNotIn('field_values.field_id', Field::query()->where('is_sensitive', true)->select('id')))
+                ->whereIn('field_values.field_id', Field::query()->withoutSensitiveValues()->select('id')))
             ->where(function (QueryBuilder $chosen) use ($itemIds): void {
                 foreach ($itemIds as $itemId) {
                     $chosen->orWhereJsonContains('field_values.value_list_item_ids', $itemId);
