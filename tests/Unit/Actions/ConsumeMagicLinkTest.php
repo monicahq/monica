@@ -216,4 +216,49 @@ class ConsumeMagicLinkTest extends TestCase
         $this->assertNull($user->refresh()->last_login_at);
         Queue::assertNotPushed(CheckLastLogin::class);
     }
+
+    #[Test]
+    public function it_keeps_the_credentials_of_somebody_who_confirmed_their_address(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $user->createToken('Dundie awards bot', ['*']);
+        $hash = $user->password;
+        $this->linkFor($user);
+
+        new ConsumeMagicLink(token: self::TOKEN)->execute();
+
+        $this->assertSame(1, $user->tokens()->count());
+        $this->assertSame($hash, $user->refresh()->password);
+    }
+
+    #[Test]
+    public function it_keeps_the_credentials_of_an_unconfirmed_address_while_a_second_factor_is_due(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->unverified()->twoFactor()->create();
+        $user->createToken('Dundie awards bot', ['*']);
+        $hash = $user->password;
+        $this->linkFor($user);
+
+        new ConsumeMagicLink(token: self::TOKEN)->execute();
+
+        $this->assertSame(1, $user->tokens()->count());
+        $this->assertSame($hash, $user->refresh()->password);
+    }
+
+    #[Test]
+    public function it_gives_no_password_to_an_unconfirmed_account_without_one(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->unverified()->create(['password' => null]);
+        $this->linkFor($user);
+
+        new ConsumeMagicLink(token: self::TOKEN)->execute();
+
+        $this->assertNull($user->refresh()->password);
+    }
 }
