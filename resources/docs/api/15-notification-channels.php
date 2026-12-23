@@ -239,7 +239,7 @@ return [
                 'Call it again for another code to the same destination. The new code replaces the previous one, which stops being accepted, and starts with its full lifetime and its full set of tries.',
                 'Two sends are at least the wait set by this instance apart (one minute unless it says otherwise), and only so many codes may be sent before the destination has to be removed and typed again. A request inside the wait, including one racing another, or past the limit, answers 422 on channel with the reason that proof_code_refusal gives.',
             ],
-            'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
+            'rateLimit' => 'Three requests per minute and ten per day, per user, whatever the destination, within the sixty requests per minute shared by every key and device. A request past either limit answers 429.',
             'pathParams' => $channelPathParam,
             'bodyParams' => [
                 [

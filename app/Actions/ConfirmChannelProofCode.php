@@ -59,15 +59,30 @@ class ConfirmChannelProofCode
             throw new ProofCodeIsNotValid('That is not the code we sent.');
         }
 
-        $this->channel->proven_at = now();
-        $this->channel->proof_code_hash = null;
-        $this->channel->proof_expires_at = null;
-        $this->channel->proof_attempts = 0;
-        $this->channel->save();
-
+        $this->prove();
         $this->log();
 
         return $this->channel;
+    }
+
+    private function prove(): void
+    {
+        // The number may have changed since the channel was read, and this code says nothing about the new one.
+        $proven = NotificationChannel::query()
+            ->whereKey($this->channel->id)
+            ->where('proof_code_hash', $this->channel->proof_code_hash)
+            ->update([
+                'proven_at' => now(),
+                'proof_code_hash' => null,
+                'proof_expires_at' => null,
+                'proof_attempts' => 0,
+            ]);
+
+        $this->channel->refresh();
+
+        if ($proven === 0) {
+            throw new ProofCodeIsNotValid('That is not the code we sent.');
+        }
     }
 
     private function log(): void
