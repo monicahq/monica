@@ -15,6 +15,7 @@ use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\StructureVersion;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\Collection;
 
@@ -141,6 +142,43 @@ class FieldCorrespondence
         }
 
         return $followed;
+    }
+
+    /**
+     * Whether a value would leave a sensitive field for one that is not.
+     *
+     * @param  array<int, Field>  $counterparts
+     */
+    public function revealsSensitiveValues(array $counterparts): bool
+    {
+        $sensitiveIds = Field::query()
+            ->whereKey(array_keys($counterparts))
+            ->withSensitiveValues()
+            ->pluck('id')
+            ->all();
+
+        $followedIds = array_map(fn (int $id): int => $counterparts[$id]->id, $sensitiveIds);
+
+        return Field::query()->whereKey($followedIds)->withoutSensitiveValues()->exists();
+    }
+
+    /**
+     * Whether one of these fields, held on its own, would have its values followed to a field that is
+     * not sensitive. Each is asked alone because two records rarely hold the same ones, and a field
+     * another one competes with on this record is free on the next.
+     *
+     * @param  Builder<Field>  $heldFields
+     */
+    public function mayRevealSensitiveValues(Builder $heldFields): bool
+    {
+        return $heldFields
+            ->whereKeyNot($this->carriedFieldIds())
+            ->withSensitiveValues()
+            ->with(['sectionVersion', 'parent.sectionVersion'])
+            ->get()
+            ->contains(fn (Field $held): bool => $this->revealsSensitiveValues(
+                $this->counterparts(collect([$held->parent, $held])->filter()->values(), []),
+            ));
     }
 
     private function sameSectionKey(Field $field): string

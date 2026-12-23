@@ -468,6 +468,24 @@ class EntityControllerTest extends TestCase
             ->assertJsonValidationErrors('name');
     }
 
+    #[Test]
+    public function it_refuses_to_write_a_sensitive_field_without_the_scope(): void
+    {
+        [$user, $vault, $type, $version, $goat] = $this->goat();
+        $species = $version->inputFields()->firstOrFail();
+        $species->update(['is_sensitive' => true]);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken);
+        $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/entities/{$goat->uuid}", ['fields' => [$species->id => null]])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors("fields.{$species->id}");
+        $this->json('POST', "/api/v1/vaults/{$vault->uuid}/entity-types/{$type->uuid}/entities", ['name' => 'Another goat', 'fields' => [$species->id => 'Goat']])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors("fields.{$species->id}");
+
+        $this->assertDatabaseHas('field_values', ['valuable_id' => $goat->id, 'field_id' => $species->id, 'value_string' => 'Goat']);
+    }
+
     /** @return array{0: User, 1: Vault, 2: EntityType, 3: StructureVersion, 4: Entity} */
     private function goat(): array
     {

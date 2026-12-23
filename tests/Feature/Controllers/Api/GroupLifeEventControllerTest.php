@@ -11,6 +11,7 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\LifeEvent;
@@ -233,6 +234,26 @@ class GroupLifeEventControllerTest extends TestCase
 
         $this->json('GET', "/api/v1/vaults/{$vault->uuid}/groups/{$group->uuid}/life-events")
             ->assertNotFound();
+    }
+
+    #[Test]
+    public function it_refuses_to_write_a_sensitive_field_without_the_scope(): void
+    {
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $meeting = $this->lifeEventTypeAsking($user, 'Meeting', ['Budget' => FieldTypeEnum::Text]);
+        $budget = $meeting->structure->publishedVersion->inputFields()->sole();
+        Field::query()->whereKey($budget->id)->update(['is_sensitive' => true]);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->json('POST', "/api/v1/vaults/{$vault->uuid}/groups/{$group->uuid}/life-events", [
+                'life_event_type' => $meeting->uuid,
+                'happened_on' => '2026-10-09',
+                'participants' => [$angela->uuid],
+                'fields' => [$budget->id => '200 dollars'],
+            ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors("fields.{$budget->id}");
     }
 
     /** @return array{0: User, 1: Vault, 2: Group} */

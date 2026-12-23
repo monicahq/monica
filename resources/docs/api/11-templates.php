@@ -619,7 +619,7 @@ return [
             'bodyParams' => [
                 ['name' => 'change_note', 'type' => 'string', 'required' => false, 'description' => 'What changed since the version before. Up to 65535 characters. Required from the second version of a template onwards.', 'example' => 'Added the medical page.'],
             ],
-            'returns' => 'The version, now published. A version that is not a draft answers 422, and so does one with an empty page or no page at all. A template belonging to somebody else answers 404.',
+            'returns' => 'The version, now published. A version that is not a draft answers 422, and so does one with an empty page or no page at all. A draft that would show the values of a field sensitive in the version before it answers 422 on version to a key without the sensitive-fields scope. A template belonging to somebody else answers 404.',
             'response' => ['data' => $publishedVersion],
         ],
         [
@@ -899,7 +899,7 @@ return [
                 ['name' => 'help_text', 'type' => 'string', 'required' => false, 'description' => 'A sentence shown under the field, or null to remove it.', 'example' => 'Including the number.'],
                 ['name' => 'placeholder', 'type' => 'string', 'required' => false, 'description' => 'What the empty box shows as an example, or null to remove it.', 'example' => '221B Baker Street'],
                 ['name' => 'is_required', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the record refuses to save without it.'],
-                ['name' => 'is_sensitive', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the value is hidden until somebody asks to see it.'],
+                ['name' => 'is_sensitive', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the value is hidden until somebody asks to see it. Turning it off answers 422 to a key without the sensitive-fields scope.'],
                 ['name' => 'is_highlighted', 'type' => 'boolean', 'required' => false, 'description' => 'Whether the value is repeated at the top of the record.'],
                 ['name' => 'is_unique', 'type' => 'boolean', 'required' => false, 'description' => 'Whether two records may hold the same value.'],
                 ['name' => 'is_identifying', 'type' => 'boolean', 'required' => false, 'description' => 'Whether two records sharing this value are likely the same record, so the pair is proposed as a duplicate.'],

@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\CreateLifeEventType;
 use App\Actions\CreateStructureVersionDraft;
 use App\Actions\PublishStructureVersion;
+use App\Enums\FieldTypeEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
 use App\Exceptions\CannotPublishAnEmptyPage;
@@ -24,11 +25,13 @@ use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
 class PublishStructureVersionTest extends TestCase
@@ -255,6 +258,32 @@ class PublishStructureVersionTest extends TestCase
             return $job->action === UserActionEnum::LifeEventTypeFieldsPublished
                 && $job->parameters === ['name' => 'Restaurant', 'version' => 2];
         });
+    }
+
+    #[Test]
+    public function it_refuses_a_draft_that_puts_a_sensitive_field_back_as_an_ordinary_one_without_the_scope(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+        $published = Structure::withFields($user, [['type' => FieldTypeEnum::Text, 'key' => 'badge', 'is_sensitive' => true]]);
+        $draft = Structure::withFields($user, [['type' => FieldTypeEnum::Text, 'key' => 'badge']]);
+        StructureVersion::query()->whereKey($draft->id)->update([
+            'structure_id' => $published->structure_id,
+            'version_number' => 9,
+            'previous_version_id' => $published->id,
+            'status' => VersionStatusEnum::Draft,
+        ]);
+
+        try {
+            new PublishStructureVersion(user: $user, structureVersion: $draft->refresh(), changeNote: 'Badge again', reachesSensitiveFields: false)->execute();
+            $this->fail('The draft was published.');
+        } catch (AuthorizationException) {
+            $this->assertSame(VersionStatusEnum::Draft, $draft->refresh()->status);
+        }
+
+        new PublishStructureVersion(user: $user, structureVersion: $draft, changeNote: 'Badge again')->execute();
+
+        $this->assertSame(VersionStatusEnum::Published, $draft->refresh()->status);
     }
 
     private function lifeEventTypeDraft(User $user): StructureVersion

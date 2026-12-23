@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api;
 
+use App\Enums\FieldTypeEnum;
 use App\Enums\VersionStatusEnum;
 use App\Models\Contact;
+use App\Models\FieldValue;
 use App\Models\StructureVersion;
 use App\Models\Template;
 use App\Models\User;
@@ -18,6 +20,7 @@ use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
 class ContactStructureVersionControllerTest extends TestCase
@@ -148,5 +151,32 @@ class ContactStructureVersionControllerTest extends TestCase
         Sanctum::actingAs($user);
 
         $this->json('PUT', "/api/v1/vaults/{$other->uuid}/contacts/{$contact->uuid}/template-version", [])->assertNotFound();
+    }
+
+    #[Test]
+    public function it_refuses_to_move_a_sensitive_value_to_a_version_that_shows_it_without_the_scope(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $current = Structure::withFields($user, [['type' => FieldTypeEnum::Text, 'key' => 'badge', 'is_sensitive' => true]]);
+        $older = Structure::withFields($user, [['type' => FieldTypeEnum::Text, 'key' => 'badge']]);
+        StructureVersion::query()->whereKey($older->id)->update(['structure_id' => $current->structure_id, 'version_number' => 9]);
+        $dwight = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'structure_version_id' => $current->id]);
+        $badge = $current->inputFields()->sole();
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $badge->id, 'value_string' => 'Beet-1']);
+        $url = "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/template-version";
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->json('PUT', $url, ['structure_version_id' => $older->id])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('structure_version_id');
+
+        $this->assertSame($current->id, $dwight->refresh()->structure_version_id);
+        $this->assertDatabaseHas('field_values', ['valuable_id' => $dwight->id, 'field_id' => $badge->id]);
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($user->createToken('Dwight’s trusted script', ['sensitive-fields'])->plainTextToken)
+            ->json('PUT', $url, ['structure_version_id' => $older->id])
+            ->assertOk();
     }
 }
