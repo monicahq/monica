@@ -116,6 +116,25 @@ class NotificationChannelControllerTest extends TestCase
     }
 
     #[Test]
+    public function asking_for_a_code_for_another_number_withdraws_the_proof(): void
+    {
+        NotificationFacade::fake();
+        $user = $this->signedIn();
+        $this->channel($user, NotificationChannelEnum::Sms)->fill([
+            'is_enabled' => true,
+            'destination' => '+15705550172',
+            'proven_at' => now(),
+        ])->save();
+
+        $response = $this->json('POST', route('api.v1.notificationChannels.proof.store', 'sms'), ['destination' => '+15705550199']);
+
+        $response->assertCreated();
+        $response->assertJsonPath('data.attributes.destination', '+15705550199');
+        $response->assertJsonPath('data.attributes.is_proven', false);
+        $response->assertJsonPath('data.attributes.is_enabled', false);
+    }
+
+    #[Test]
     public function it_sends_a_code_and_takes_it_back(): void
     {
         NotificationFacade::fake();
