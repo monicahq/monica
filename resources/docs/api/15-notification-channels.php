@@ -246,7 +246,7 @@ return [
                     'name' => 'destination',
                     'type' => 'string',
                     'required' => false,
-                    'description' => 'Where to send the code, up to 255 characters. Sent, it is saved as the destination of the channel before the code goes out. Left out or null, the code goes to the destination already saved.',
+                    'description' => 'Where to send the code, up to 255 characters. It is saved only when the code is sent: a refused request leaves the channel as it was. A destination other than the one saved throws away the proof and switches the channel off. Left out or null, the code goes to the destination already saved.',
                 ],
             ],
             'returns' => 'The channel, still unproven. The code itself is never returned: it goes to the destination and nowhere else.',

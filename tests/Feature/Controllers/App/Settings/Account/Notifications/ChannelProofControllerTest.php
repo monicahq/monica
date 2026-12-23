@@ -51,6 +51,24 @@ class ChannelProofControllerTest extends TestCase
     }
 
     #[Test]
+    public function a_refused_request_leaves_the_proven_number_in_place(): void
+    {
+        NotificationFacade::fake();
+        $user = $this->readyTextMessage();
+        $this->channel($user)->update([
+            'is_enabled' => true,
+            'proven_at' => now(),
+            'proof_sent_count' => (int) config('monica.notification_proof_maximum_sends'),
+        ]);
+
+        $response = $this->post(route('settings.notifications.proof.store', 'sms'), ['destination' => '+15705550199']);
+
+        $response->assertSessionHasErrors(['proof']);
+        $this->assertSame('+15705550172', $this->channel($user)->destination);
+        NotificationFacade::assertNothingSent();
+    }
+
+    #[Test]
     public function typing_the_code_back_proves_the_number(): void
     {
         $user = $this->readyTextMessage();
