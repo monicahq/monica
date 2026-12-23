@@ -71,6 +71,7 @@ class ConfirmChannelProofCode
         $proven = NotificationChannel::query()
             ->whereKey($this->channel->id)
             ->where('proof_code_hash', $this->channel->proof_code_hash)
+            ->where('destination', $this->channel->destination)
             ->update([
                 'proven_at' => now(),
                 'proof_code_hash' => null,
@@ -78,11 +79,11 @@ class ConfirmChannelProofCode
                 'proof_attempts' => 0,
             ]);
 
-        $this->channel->refresh();
-
         if ($proven === 0) {
             throw new ProofCodeIsNotValid('That is not the code we sent.');
         }
+
+        $this->channel->refresh();
     }
 
     private function log(): void
