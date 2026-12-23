@@ -813,6 +813,43 @@ class MergeContactsTest extends TestCase
     }
 
     #[Test]
+    public function it_moves_a_current_relationship_when_the_survivor_only_has_an_ended_one_of_the_same_type(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $pam = Contact::factory()->create(['account_id' => $jim->account_id, 'vault_id' => $jim->vault_id, 'first_name' => 'Pam']);
+        $colleague = RelationshipType::factory()->create(['account_id' => $user->account_id, 'is_symmetric' => true]);
+        $ended = Relationship::factory()->ended()->create(['vault_id' => $jim->vault_id, 'relationship_type_id' => $colleague->id, 'contact_a_id' => $jim->id, 'contact_b_id' => $pam->id]);
+        $current = Relationship::factory()->create(['vault_id' => $jim->vault_id, 'relationship_type_id' => $colleague->id, 'contact_a_id' => $pam->id, 'contact_b_id' => $james->id]);
+
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertNotSoftDeleted($ended);
+        $this->assertDatabaseHas('relationships', ['id' => $current->id, 'contact_a_id' => $pam->id, 'contact_b_id' => $jim->id, 'deleted_at' => null]);
+        $this->assertContains(['kind' => 'relationship_moved', 'id' => $current->id, 'contact_a_id' => $pam->id, 'contact_b_id' => $james->id], $merge->ledger);
+    }
+
+    #[Test]
+    public function it_moves_an_ended_relationship_when_the_survivor_has_a_current_one_of_the_same_type(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $pam = Contact::factory()->create(['account_id' => $jim->account_id, 'vault_id' => $jim->vault_id, 'first_name' => 'Pam']);
+        $colleague = RelationshipType::factory()->create(['account_id' => $user->account_id, 'is_symmetric' => true]);
+        $current = Relationship::factory()->create(['vault_id' => $jim->vault_id, 'relationship_type_id' => $colleague->id, 'contact_a_id' => $jim->id, 'contact_b_id' => $pam->id]);
+        $ended = Relationship::factory()->ended()->create(['vault_id' => $jim->vault_id, 'relationship_type_id' => $colleague->id, 'contact_a_id' => $pam->id, 'contact_b_id' => $james->id]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertNotSoftDeleted($current);
+        $this->assertDatabaseHas('relationships', ['id' => $ended->id, 'contact_a_id' => $pam->id, 'contact_b_id' => $jim->id, 'deleted_at' => null]);
+    }
+
+    #[Test]
     public function it_moves_the_life_event_participations_of_the_absorbed_contact_to_the_survivor(): void
     {
         Queue::fake();

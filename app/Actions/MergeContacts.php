@@ -401,6 +401,7 @@ class MergeContacts
 
             $twin = Relationship::query()
                 ->where('relationship_type_id', $relationship->relationship_type_id)
+                ->where('status', $relationship->status)
                 ->where(function ($query) use ($relationship, $sideA, $sideB): void {
                     $query->where(fn ($query) => $query->where('contact_a_id', $sideA)->where('contact_b_id', $sideB));
 
