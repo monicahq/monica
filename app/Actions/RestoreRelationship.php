@@ -13,6 +13,7 @@ use App\Enums\RelationshipStatusEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\CannotRestoreFromTheTrash;
 use App\Exceptions\RelationshipIsAlreadyRecorded;
+use App\Exceptions\RelationshipWouldLoopParentage;
 use App\Jobs\LogUserAction;
 use App\Models\Relationship;
 use App\Models\User;
@@ -26,6 +27,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 class RestoreRelationship
 {
     use RefusesADuplicateRelationship;
+    use RefusesALoopInParentage;
 
     public function __construct(
         private readonly User $user,
@@ -60,15 +62,26 @@ class RestoreRelationship
             return;
         }
 
+        $relationshipType = $this->relationship->relationshipType()->withTrashed()->firstOrFail();
+
         try {
             $this->refuseADuplicateRelationship(
-                relationshipType: $this->relationship->relationshipType()->withTrashed()->firstOrFail(),
+                relationshipType: $relationshipType,
                 sideA: $this->relationship->contactA,
                 sideB: $this->relationship->contactB,
                 vaultId: $this->relationship->vault_id,
                 ignoring: $this->relationship->id,
             );
-        } catch (RelationshipIsAlreadyRecorded $e) {
+
+            $this->refuseALoopInParentage(
+                relationshipType: $relationshipType,
+                sideA: $this->relationship->contactA,
+                sideB: $this->relationship->contactB,
+                accountId: $this->user->account_id,
+                vaultId: $this->relationship->vault_id,
+                ignoring: $this->relationship->id,
+            );
+        } catch (RelationshipIsAlreadyRecorded|RelationshipWouldLoopParentage $e) {
             throw new CannotRestoreFromTheTrash($e->getMessage());
         }
     }

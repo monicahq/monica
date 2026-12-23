@@ -11,6 +11,7 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\RestoreRelationship;
 use App\Enums\RelationshipStatusEnum;
+use App\Enums\RelationshipTypeEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\CannotRestoreFromTheTrash;
 use App\Jobs\LogUserAction;
@@ -84,6 +85,34 @@ class RestoreRelationshipTest extends TestCase
             $this->fail('The duplicate link was restored.');
         } catch (CannotRestoreFromTheTrash $e) {
             $this->assertSame('These two people are already linked this way.', $e->getMessage());
+        }
+
+        $this->assertSoftDeleted($trashed);
+    }
+
+    #[Test]
+    public function it_refuses_a_parentage_link_that_would_close_a_loop(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $alice = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Alice', 'last_name' => 'North']);
+        $bob = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Bob', 'last_name' => 'South']);
+        $type = RelationshipType::factory()->system(RelationshipTypeEnum::ParentChild)->create(['account_id' => $user->account_id]);
+        $attributes = [
+            'account_id' => $user->account_id,
+            'vault_id' => $vault->id,
+            'relationship_type_id' => $type->id,
+            'status' => RelationshipStatusEnum::Current,
+        ];
+        // Bob is Alice's parent now; the trashed link made Alice Bob's parent.
+        Relationship::factory()->create([...$attributes, 'contact_a_id' => $bob->id, 'contact_b_id' => $alice->id]);
+        $trashed = Relationship::factory()->create([...$attributes, 'contact_a_id' => $alice->id, 'contact_b_id' => $bob->id, 'deleted_at' => now()]);
+
+        try {
+            new RestoreRelationship(user: $user, vault: $vault, relationship: $trashed)->execute();
+            $this->fail('The parentage loop was restored.');
+        } catch (CannotRestoreFromTheTrash $e) {
+            $this->assertSame('That would make somebody their own ancestor.', $e->getMessage());
         }
 
         $this->assertSoftDeleted($trashed);
