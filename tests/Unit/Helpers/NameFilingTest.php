@@ -55,6 +55,7 @@ class NameFilingTest extends TestCase
             'uz_UZ' => ['uz_UZ', [['Aliyev', 'Zarina', null], ['Karimov', 'Rustam', null], ['Nazarov', 'Malika', null], ['Rahimov', 'Dilshod', null], ['Yusupov', 'Bekzod', null]], ['Zarina', 'Rustam', 'Malika', 'Dilshod', 'Bekzod']],
             'vi_VN' => ['vi_VN', [['Trần', 'Bình', 'Thị'], ['Nguyễn', 'An', 'Văn'], ['Nguyễn', 'Chi', 'Thị'], ['Lê', 'Dũng', 'Văn'], ['Phạm', 'Hoa', 'Thị']], ['An', 'Bình', 'Chi', 'Dũng', 'Hoa']],
             'zh_CN' => ['zh_CN', [['白', '伟', null], ['陈', '涛', null], ['李', '娜', null], ['王', '芳', null], ['张', '安', null]], ['伟', '涛', '娜', '芳', '安']],
+            'zh_TW' => ['zh_TW', [['白', '偉', null], ['陳', '濤', null], ['李', '娜', null], ['王', '芳', null], ['張', '安', null]], ['偉', '濤', '娜', '芳', '安']],
         ];
     }
 
