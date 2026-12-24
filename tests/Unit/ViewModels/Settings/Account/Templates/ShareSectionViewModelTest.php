@@ -33,7 +33,7 @@ class ShareSectionViewModelTest extends TestCase
         $user = User::factory()->create();
         $viewModel = $this->viewModel($user);
 
-        $this->assertEquals('personal-details.json', $viewModel->fileName());
+        $this->assertSame('personal-details.json', $viewModel->fileName());
     }
 
     #[Test]
@@ -47,7 +47,7 @@ class ShareSectionViewModelTest extends TestCase
 
         $viewModel = new ShareSectionViewModel(user: $user, template: $row->structureVersion->structure->owner, row: $row->fresh());
 
-        $this->assertEquals('About Dwight', $viewModel->name());
+        $this->assertSame('About Dwight', $viewModel->name());
     }
 
     #[Test]
@@ -65,7 +65,7 @@ class ShareSectionViewModelTest extends TestCase
         $user = User::factory()->create();
         $viewModel = $this->viewModel($user);
 
-        $this->assertEquals(2, $viewModel->fieldCount());
+        $this->assertSame(2, $viewModel->fieldCount());
     }
 
     #[Test]
@@ -74,7 +74,7 @@ class ShareSectionViewModelTest extends TestCase
         $user = User::factory()->create();
         $viewModel = $this->viewModel($user);
 
-        $this->assertEquals('Dunder Mifflin contact, v1', $viewModel->fromLabel());
+        $this->assertSame('Dunder Mifflin contact, v1', $viewModel->fromLabel());
     }
 
     #[Test]

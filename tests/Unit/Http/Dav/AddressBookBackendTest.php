@@ -123,7 +123,7 @@ class AddressBookBackendTest extends TestCase
 
         $backend = new AddressBookBackend($user);
 
-        $this->assertEquals('dwight-schrute.vcf', $backend->uriOf($contact));
+        $this->assertSame('dwight-schrute.vcf', $backend->uriOf($contact));
         $this->assertIsArray($backend->getCard($vault->id, 'dwight-schrute.vcf'));
         $this->assertFalse($backend->getCard($vault->id, $contact->uuid.'.vcf'));
     }

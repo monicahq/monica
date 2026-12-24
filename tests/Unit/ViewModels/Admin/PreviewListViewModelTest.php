@@ -58,7 +58,7 @@ class PreviewListViewModelTest extends TestCase
         PreviewListEntry::factory()->count(2)->create();
         PreviewListEntry::factory()->admitted('a-token')->create();
 
-        $this->assertEquals(2, new PreviewListViewModel()->waitingCount());
+        $this->assertSame(2, new PreviewListViewModel()->waitingCount());
     }
 
     #[Test]

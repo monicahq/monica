@@ -116,7 +116,7 @@ class SupportRequestViewModelTest extends TestCase
         $viewModel = new SupportRequestViewModel(user: $user, supportRequest: $tracked);
 
         $this->assertEquals(['In progress', 'accent', 'activity'], [$viewModel->statusLabel(), $viewModel->statusTone(), $viewModel->statusIcon()]);
-        $this->assertEquals('Solved', new SupportRequestViewModel(user: $user, supportRequest: $trackedAndSolved)->statusLabel());
+        $this->assertSame('Solved', new SupportRequestViewModel(user: $user, supportRequest: $trackedAndSolved)->statusLabel());
     }
 
     #[Test]

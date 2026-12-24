@@ -35,7 +35,7 @@ class AdmitOldestPreviewListEntriesTest extends TestCase
 
         $admitted = new AdmitOldestPreviewListEntries(administrator: User::factory()->create(), count: 2)->execute();
 
-        $this->assertEquals(2, $admitted);
+        $this->assertSame(2, $admitted);
         $this->assertNotNull($oldest->refresh()->admitted_at);
         $this->assertNotNull($middle->refresh()->admitted_at);
         $this->assertNull($newest->refresh()->admitted_at);
@@ -52,7 +52,7 @@ class AdmitOldestPreviewListEntriesTest extends TestCase
 
         $admitted = new AdmitOldestPreviewListEntries(administrator: User::factory()->create(), count: 10)->execute();
 
-        $this->assertEquals(2, $admitted);
+        $this->assertSame(2, $admitted);
     }
 
     #[Test]
@@ -67,7 +67,7 @@ class AdmitOldestPreviewListEntriesTest extends TestCase
 
         $admitted = new AdmitOldestPreviewListEntries(administrator: User::factory()->create(), count: 2)->execute();
 
-        $this->assertEquals(1, $admitted);
+        $this->assertSame(1, $admitted);
         $this->assertNull($taken->refresh()->admitted_at);
         $this->assertNotNull($free->refresh()->admitted_at);
     }

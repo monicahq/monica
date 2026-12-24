@@ -59,6 +59,6 @@ class KnowledgeViewModelTest extends TestCase
             ['text' => 'Best dressed', 'url' => route('knowledge.notes.show', [$vault, $note]).'#section-best-dressed'],
             ['text' => 'Hottest in the office', 'url' => route('knowledge.notes.show', [$vault, $note]).'#section-hottest-in-the-office'],
         ], $contents[0]['documents'][1]['headings']);
-        $this->assertEquals('2 folders, 1 note, 1 list', $viewModel->summary());
+        $this->assertSame('2 folders, 1 note, 1 list', $viewModel->summary());
     }
 }

@@ -52,12 +52,12 @@ class ModerationQueueViewModelTest extends TestCase
         MarketplaceListingVersion::factory()->count(3)->create();
         MarketplaceListingVersion::factory()->approved()->create();
 
-        $this->assertEquals(3, new ModerationQueueViewModel()->waitingCount());
+        $this->assertSame(3, new ModerationQueueViewModel()->waitingCount());
     }
 
     #[Test]
     public function it_counts_nothing_on_an_instance_where_nothing_is_waiting(): void
     {
-        $this->assertEquals(0, new ModerationQueueViewModel()->waitingCount());
+        $this->assertSame(0, new ModerationQueueViewModel()->waitingCount());
     }
 }

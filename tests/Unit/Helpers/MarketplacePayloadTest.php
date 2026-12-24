@@ -251,7 +251,7 @@ class MarketplacePayloadTest extends TestCase
         $before = ['type' => 'section', 'section' => ['slug' => 'medical']];
         $after = ['type' => 'section', 'section' => ['slug' => 'dental']];
 
-        $this->assertNotEquals(MarketplacePayload::checksum($before), MarketplacePayload::checksum($after));
+        $this->assertNotSame(MarketplacePayload::checksum($before), MarketplacePayload::checksum($after));
     }
 
     #[Test]

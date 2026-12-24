@@ -21,7 +21,7 @@ class PossessionTransactionTest extends TestCase
         $transaction = new PossessionTransaction(['amount' => '40.00', 'tax' => '3.20', 'shipping' => '6.00']);
 
         $this->assertEquals('49.20', $transaction->total());
-        $this->assertEquals('sum', $transaction->totalSource());
+        $this->assertSame('sum', $transaction->totalSource());
     }
 
     #[Test]
@@ -30,7 +30,7 @@ class PossessionTransactionTest extends TestCase
         $transaction = new PossessionTransaction(['amount' => '40.00', 'tax' => '3.20', 'entered_total' => '45.00']);
 
         $this->assertEquals('45.00', $transaction->total());
-        $this->assertEquals('entered', $transaction->totalSource());
+        $this->assertSame('entered', $transaction->totalSource());
     }
 
     #[Test]
@@ -39,6 +39,6 @@ class PossessionTransactionTest extends TestCase
         $transaction = new PossessionTransaction;
 
         $this->assertNull($transaction->total());
-        $this->assertEquals('unknown', $transaction->totalSource());
+        $this->assertSame('unknown', $transaction->totalSource());
     }
 }
