@@ -55,6 +55,26 @@ class RelationshipCriterionTest extends TestCase
         $this->assertSame(['Cece'], $this->matching($user, $vault, 'has', ['type' => $parent->uuid, 'role' => 'b']));
     }
 
+    #[Test]
+    public function it_leaves_out_a_relationship_whose_other_side_is_in_the_trash(): void
+    {
+        [$user, $vault] = $this->vaultOfSomebody();
+        $colleague = RelationshipType::factory()->create(['account_id' => $user->account_id, 'name' => 'Colleague']);
+        $jim = $this->contact($vault, 'Jim');
+        $pam = $this->contact($vault, 'Pam');
+        $karen = $this->contact($vault, 'Karen');
+        $this->relate($colleague, $jim, $karen, RelationshipStatusEnum::Current);
+        $this->relate($colleague, $karen, $pam, RelationshipStatusEnum::Current);
+        $karen->delete();
+
+        $this->assertSame([], $this->matching($user, $vault, 'has', []));
+        $this->assertSame(['Jim', 'Pam'], $this->matching($user, $vault, 'does_not_have', []));
+
+        $karen->restore();
+
+        $this->assertSame(['Jim', 'Karen', 'Pam'], $this->matching($user, $vault, 'has', []));
+    }
+
     private function relate(RelationshipType $type, Contact $a, Contact $b, RelationshipStatusEnum $status): Relationship
     {
         return Relationship::factory()->create([
