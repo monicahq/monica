@@ -370,19 +370,27 @@ class WriteAccountImportItemTest extends TestCase
     {
         $import = $this->started();
         $items = $import->items()->where('kind', 'relationship');
-        $parent = (clone $items)->where('source_uuid', 'a0000000-0000-4000-8000-000000000001')->firstOrFail();
-        $godfather = (clone $items)->where('source_uuid', 'a0000000-0000-4000-8000-000000000003')->firstOrFail();
-        $parent->update(['payload' => [...$parent->payload, 'type' => 'child']]);
-        $godfather->update(['payload' => [...$godfather->payload, 'type' => 'godson']]);
+        // Classic writes each relationship once from either side: keep one side, so that nothing hides a wrong direction.
+        (clone $items)->whereIn('source_uuid', ['a0000000-0000-4000-8000-000000000002', 'a0000000-0000-4000-8000-000000000004'])->delete();
+        $child = (clone $items)->where('source_uuid', 'a0000000-0000-4000-8000-000000000001')->firstOrFail();
+        $godson = (clone $items)->where('source_uuid', 'a0000000-0000-4000-8000-000000000003')->firstOrFail();
+        $child->update(['payload' => [...$child->payload, 'type' => 'child']]);
+        $godson->update(['payload' => [...$godson->payload, 'type' => 'godson']]);
 
         $this->writeEveryItem($import);
 
         $michael = $this->contactCalled($import, 'Michael');
         $jim = $this->contactCalled($import, 'Jim');
         $cece = $this->contactCalled($import, 'Cece');
+        $types = RelationshipType::query()->where('account_id', $this->michael->account_id);
+        $parentChild = (clone $types)->where('key', RelationshipTypeEnum::ParentChild->value)->firstOrFail();
+        $godparent = (clone $types)->where('name', 'Godparent')->firstOrFail();
 
-        $this->assertDatabaseHas('relationships', ['contact_a_id' => $cece->id, 'contact_b_id' => $jim->id]);
-        $this->assertDatabaseHas('relationships', ['contact_a_id' => $cece->id, 'contact_b_id' => $michael->id]);
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $child->refresh()->outcome);
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $godson->refresh()->outcome);
+        $this->assertSame(2, Relationship::query()->where('vault_id', $import->vault_id)->count());
+        $this->assertDatabaseHas('relationships', ['relationship_type_id' => $parentChild->id, 'contact_a_id' => $cece->id, 'contact_b_id' => $jim->id]);
+        $this->assertDatabaseHas('relationships', ['relationship_type_id' => $godparent->id, 'contact_a_id' => $cece->id, 'contact_b_id' => $michael->id]);
     }
 
     #[Test]
