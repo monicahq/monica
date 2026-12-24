@@ -193,6 +193,7 @@ class ReadMonicaFourFileTest extends TestCase
                         'deceased_date' => ['is_age_based' => false, 'is_year_unknown' => true, 'date' => '1900-11-01T00:00:00Z'],
                         'deceased_reminder' => ['uuid' => '50000000-0000-4000-8000-000000000001', 'properties' => []],
                     ],
+                    'data' => [['type' => 'reminder', 'values' => [['uuid' => '50000000-0000-4000-8000-000000000001', 'properties' => ['frequency_type' => 'year']]]]],
                 ],
                 [
                     'uuid' => '10000000-0000-4000-8000-000000000010',
@@ -216,6 +217,7 @@ class ReadMonicaFourFileTest extends TestCase
         $this->assertCount(3, $deaths);
         $this->assertSame(['day' => 1, 'month' => 11, 'year' => null], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000009']->payload, ['day', 'month', 'year'])));
         $this->assertSame('50000000-0000-4000-8000-000000000001', $deaths['10000000-0000-4000-8000-000000000009']->payload['remembrance_reminder']);
+        $this->assertSame(1, $import->items()->where('kind', 'reminder')->where('source_uuid', '50000000-0000-4000-8000-000000000001')->count());
         $this->assertSame(['day' => null, 'month' => null, 'year' => 2003], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000010']->payload, ['day', 'month', 'year'])));
         $this->assertSame(['day' => null, 'month' => null, 'year' => null], Arr::sortRecursive(Arr::only($deaths['10000000-0000-4000-8000-000000000011']->payload, ['day', 'month', 'year'])));
     }

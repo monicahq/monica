@@ -28,6 +28,9 @@ use App\Actions\SetFieldValue;
 use App\Actions\SetVaultDefaultTemplate;
 use App\Actions\StartAccountImport;
 use App\Actions\WriteAccountExport;
+use App\Actions\WriteAccountImportItem;
+use App\Enums\AccountImportOutcomeEnum;
+use App\Enums\AccountImportReasonEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Enums\DefaultTemplateEnum;
 use App\Enums\FieldTypeEnum;
@@ -46,6 +49,7 @@ use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\Group;
 use App\Models\GroupMember;
@@ -69,7 +73,9 @@ use App\Models\Vault;
 use App\Notifications\AccountImportEnded;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
@@ -247,6 +253,155 @@ class RollBackAccountImportTest extends TestCase
         new RollBackAccountImport(import: $import)->execute();
 
         $this->assertDatabaseHas('integration_calls', ['id' => $call->id, 'subject_label' => null]);
+    }
+
+    #[Test]
+    public function it_removes_the_note_a_reminder_description_left_on_me(): void
+    {
+        Queue::fake();
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $me = Contact::query()->where('vault_id', $scranton->id)->where('is_me', true)->firstOrFail();
+        $notesBefore = FieldValue::query()->where('valuable_id', $me->id)->where('valuable_type', $me->getMorphClass())->where('field_key', 'note')->count();
+        $import = $this->imported(vault: $scranton, description: 'Call him, he likes that');
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Wish happy birthday to Michael');
+
+        while (($todo = $import->items()->whereNull('outcome')->first()) !== null) {
+            new WriteAccountImportItem(user: $this->michael, import: $import, item: $todo)->execute();
+        }
+
+        $me->refresh();
+        $note = FieldValue::query()->where('valuable_id', $me->id)->where('valuable_type', $me->getMorphClass())->where('value_text', 'like', 'Reminder: Wish happy birthday to Michael. Call him%')->sole();
+        $this->assertContains($note->field_value_row_id, $item->refresh()->payload['rows']);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertSame($notesBefore, FieldValue::query()->where('valuable_id', $me->id)->where('valuable_type', $me->getMorphClass())->where('field_key', 'note')->count());
+        $this->assertDatabaseMissing('field_value_rows', ['id' => $note->field_value_row_id]);
+    }
+
+    #[Test]
+    public function it_never_removes_a_row_named_by_the_payload_of_an_item_that_was_left_out(): void
+    {
+        Queue::fake();
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $existing = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Karen', lastName: 'Filippelli')->execute();
+        $field = Field::query()->where('account_id', $this->michael->account_id)->where('key', 'note')->firstOrFail();
+        $row = new FieldValueRow;
+        $row->account_id = $this->michael->account_id;
+        $row->valuable_type = $existing->getMorphClass();
+        $row->valuable_id = $existing->id;
+        $row->field_id = $field->id;
+        $row->position = 0;
+        $row->save();
+
+        $import = $this->imported(vault: $scranton);
+        $item = $import->items()->where('kind', 'reminder')->firstOrFail();
+        $item->update([
+            'outcome' => AccountImportOutcomeEnum::LeftOut->value,
+            'reason' => AccountImportReasonEnum::DateNotValid->value,
+            'payload' => [...$item->payload, 'rows' => [$row->id]],
+        ]);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelExists($row);
+    }
+
+    #[Test]
+    public function it_chunks_the_field_value_row_lookups_when_rolling_back(): void
+    {
+        Queue::fake();
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $existing = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $field = Field::query()->where('account_id', $this->michael->account_id)->where('key', 'note')->firstOrFail();
+        $rowIds = [];
+
+        for ($i = 0; $i < 600; $i++) {
+            $row = new FieldValueRow;
+            $row->account_id = $this->michael->account_id;
+            $row->valuable_type = $existing->getMorphClass();
+            $row->valuable_id = $existing->id;
+            $row->field_id = $field->id;
+            $row->position = $i;
+            $row->save();
+            $rowIds[] = $row->id;
+        }
+
+        $import = $this->imported(vault: $scranton);
+        $item = $import->items()->where('kind', 'reminder')->firstOrFail();
+        $item->update([
+            'outcome' => AccountImportOutcomeEnum::Imported->value,
+            'payload' => [...$item->payload, 'rows' => $rowIds],
+        ]);
+
+        $maxBindings = 0;
+
+        DB::listen(function (QueryExecuted $query) use (&$maxBindings): void {
+            if (str_contains($query->sql, 'field_value_rows') && str_starts_with(strtolower($query->sql), 'select')) {
+                $maxBindings = max($maxBindings, count($query->bindings));
+            }
+        });
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertLessThanOrEqual(501, $maxBindings);
+        $this->assertSame(0, FieldValueRow::query()->whereIn('id', $rowIds)->count());
+    }
+
+    #[Test]
+    public function it_never_removes_a_row_of_another_account_named_by_an_imported_item(): void
+    {
+        Queue::fake();
+        $pam = $this->accountHolder('Pam', 'Beesly');
+        $stamford = new CreateVault(user: $pam, name: 'Stamford')->execute();
+        $stranger = new CreateContact(user: $pam, vault: $stamford, firstName: 'Karen', lastName: 'Filippelli')->execute();
+        $field = Field::query()->where('account_id', $pam->account_id)->where('key', 'note')->firstOrFail();
+        $row = new FieldValueRow;
+        $row->account_id = $pam->account_id;
+        $row->valuable_type = $stranger->getMorphClass();
+        $row->valuable_id = $stranger->id;
+        $row->field_id = $field->id;
+        $row->position = 0;
+        $row->save();
+
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $import = $this->imported(vault: $scranton);
+        $item = $import->items()->where('kind', 'reminder')->firstOrFail();
+        $item->update([
+            'outcome' => AccountImportOutcomeEnum::Imported->value,
+            'payload' => [...$item->payload, 'rows' => [$row->id]],
+        ]);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelExists($row);
+    }
+
+    #[Test]
+    public function it_keeps_a_row_whose_id_is_the_id_of_a_value_a_reminder_description_wrote(): void
+    {
+        Queue::fake();
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $import = $this->imported(vault: $scranton, description: 'Call him, he likes that');
+
+        while (($todo = $import->items()->whereNull('outcome')->first()) !== null) {
+            new WriteAccountImportItem(user: $this->michael, import: $import, item: $todo)->execute();
+        }
+
+        $note = FieldValue::query()->where('value_text', 'like', 'Reminder: Wish happy birthday to Michael. Call him%')->sole();
+        $field = Field::query()->where('account_id', $this->michael->account_id)->where('key', 'note')->firstOrFail();
+        $unrelated = new FieldValueRow;
+        $unrelated->id = $note->id;
+        $unrelated->account_id = $this->michael->account_id;
+        $unrelated->valuable_type = Contact::query()->where('vault_id', $scranton->id)->where('is_me', true)->sole()->getMorphClass();
+        $unrelated->valuable_id = Contact::query()->where('vault_id', $scranton->id)->where('is_me', true)->sole()->id;
+        $unrelated->field_id = $field->id;
+        $unrelated->position = 0;
+        $unrelated->save();
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelExists($unrelated);
     }
 
     #[Test]
@@ -648,10 +803,16 @@ class RollBackAccountImportTest extends TestCase
         return (string) Storage::disk('local')->get($export->path);
     }
 
-    private function imported(?Vault $vault): AccountImport
+    private function imported(?Vault $vault, ?string $description = null): AccountImport
     {
         $import = AccountImport::factory()->create(['user_id' => $this->michael->id]);
-        Storage::disk('local')->put($import->path, (string) file_get_contents(base_path('tests/Fixtures/Imports/monica-4-small.json')));
+        $file = (string) file_get_contents(base_path('tests/Fixtures/Imports/monica-4-small.json'));
+
+        if ($description !== null) {
+            $file = str_replace('"title": "Wish happy birthday to Michael",', '"title": "Wish happy birthday to Michael", "description": "'.$description.'",', $file);
+        }
+
+        Storage::disk('local')->put($import->path, $file);
 
         new ReadMonicaFourFile(import: $import)->execute();
         $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);

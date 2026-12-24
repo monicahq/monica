@@ -420,8 +420,8 @@ trait WritesMonicaFourItems
             default => ReminderCadenceEnum::Once,
         };
 
-        if ($cadence === ReminderCadenceEnum::Once && $initial->isBefore(today())) {
-            $this->leaveOut(AccountImportReasonEnum::OneTimeReminderInThePast);
+        if ($cadence === ReminderCadenceEnum::Once && $this->theReminderIsPast($initial)) {
+            $this->keepThePastReminderAsANote($contact, $reminder, $initial);
 
             return;
         }
@@ -434,15 +434,16 @@ trait WritesMonicaFourItems
             return;
         }
 
-        $rule = $birthday instanceof FieldValue
-            ? new CreateReminder(
+        if ($birthday instanceof FieldValue) {
+            $rule = new CreateReminder(
                 user: $this->user,
                 fieldValue: $birthday,
                 cadence: ReminderCadenceEnum::Yearly,
                 timeOfDay: Reminder::DEFAULT_TIME,
                 name: $this->shortText($reminder['title'] ?? null),
-            )->execute()
-            : new CreateManualReminder(
+            )->execute();
+        } else {
+            $rule = new CreateManualReminder(
                 user: $this->user,
                 record: $contact,
                 name: $this->shortText($reminder['title'] ?? null) ?? __('Reminder'),
@@ -452,8 +453,10 @@ trait WritesMonicaFourItems
                 frequencyInterval: $interval,
                 allowPastStart: $cadence->recurs(),
             )->execute();
+        }
 
         $this->record = $rule;
+        $this->keepTheDescriptionAsANote($contact, $reminder, $initial);
 
         if (! (bool) ($reminder['inactive'] ?? false)) {
             return;
@@ -677,6 +680,76 @@ trait WritesMonicaFourItems
         } catch (RelationshipWouldLoopParentage) {
             $this->leaveOut(AccountImportReasonEnum::ParentageLoop);
         }
+    }
+
+    /**
+     * A reminder for a single date already past is history: it is kept as a note on the contact,
+     * dated the day it was due, rather than left out.
+     *
+     * @param  array<string, mixed>  $reminder
+     */
+    private function keepThePastReminderAsANote(Contact $contact, array $reminder, CarbonImmutable $initial): void
+    {
+        $written = $this->addANote($contact, $this->fieldsOf($contact), __(':label: :value', ['label' => __('Reminder'), 'value' => $this->sentence([
+            $reminder['title'] ?? null,
+            __('Due :date', ['date' => $initial->format('Y-m-d')]),
+            $reminder['description'] ?? null,
+        ])]), $initial);
+
+        if (! $written) {
+            $this->leaveOut(AccountImportReasonEnum::RefusedWhileWriting);
+
+            return;
+        }
+
+        $this->record = $this->lastRow;
+    }
+
+    /**
+     * A reminder in Monica only holds a name, so the description of its Monica 4 counterpart is
+     * kept as a note beside it, kept in the payload for a rollback to remove.
+     *
+     * @param  array<string, mixed>  $reminder
+     */
+    private function keepTheDescriptionAsANote(Contact $contact, array $reminder, CarbonImmutable $initial): void
+    {
+        $description = $this->text($reminder['description'] ?? null);
+
+        if ($description === null) {
+            return;
+        }
+
+        $written = $this->addANote($contact, $this->fieldsOf($contact), __(':label: :value', ['label' => __('Reminder'), 'value' => $this->sentence([
+            $reminder['title'] ?? null,
+            $description,
+        ])]), $this->dateOf($this->payload('created_at')) ?? $initial);
+
+        if (! $written) {
+            $this->reason = AccountImportReasonEnum::PartlyWritten;
+
+            return;
+        }
+
+        // Only the row id: the rollback removes the row's values through field_value_row_id.
+        if ($this->lastRow instanceof FieldValueRow) {
+            $this->keptPayload = [
+                ...($this->keptPayload ?? []),
+                'rows' => [...($this->keptPayload['rows'] ?? []), $this->lastRow->id],
+            ];
+        }
+    }
+
+    /** A one-time reminder is past when its send time on its day has gone, as the reminder itself judges it. */
+    private function theReminderIsPast(CarbonImmutable $initial): bool
+    {
+        $day = $initial->format('Y-m-d');
+        $today = CarbonImmutable::now($this->user->timezone)->format('Y-m-d');
+
+        if ($day !== $today) {
+            return $day < $today;
+        }
+
+        return CarbonImmutable::parse($day.' '.Reminder::DEFAULT_TIME, $this->user->timezone)->utc()->lessThanOrEqualTo(now());
     }
 
     private function writeAJournalEntry(): void

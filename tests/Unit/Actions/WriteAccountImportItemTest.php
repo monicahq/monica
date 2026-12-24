@@ -34,6 +34,7 @@ use App\Enums\FieldTypeEnum;
 use App\Enums\LogSourceEnum;
 use App\Enums\RelationshipTypeEnum;
 use App\Enums\ReminderCadenceEnum;
+use App\Enums\ReminderSourceEnum;
 use App\Enums\ValueListEnum;
 use App\Enums\VersionStatusEnum;
 use App\Http\Dav\CollectionChanges;
@@ -152,7 +153,8 @@ class WriteAccountImportItemTest extends TestCase
         $this->assertDatabaseHas('reminders', ['name' => 'Wish happy birthday to Michael', 'cadence' => ReminderCadenceEnum::Yearly->value]);
         $this->assertNotNull(Reminder::query()->where('name', 'Wish happy birthday to Michael')->value('field_value_id'));
         $this->assertDatabaseHas('reminders', ['remindable_id' => $dwight->id, 'cadence' => ReminderCadenceEnum::Weekly->value, 'frequency_interval' => 4]);
-        $this->assertSame(AccountImportReasonEnum::OneTimeReminderInThePast->value, $import->items()->where('kind', 'reminder')->where('outcome', AccountImportOutcomeEnum::LeftOut)->first()->reason);
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $import->items()->where('kind', 'reminder')->where('source_uuid', '60000000-0000-4000-8000-000000000007')->sole()->outcome);
+        $this->assertContains('Reminder: Book the Dundies venue. Due 2020-01-10', $this->notesOf($me));
 
         $natures = LifeEvent::query()->where('vault_id', $import->vault_id)->with('lifeEventType')->get()->map(fn (LifeEvent $lifeEvent): string => $lifeEvent->lifeEventType->key ?? $lifeEvent->lifeEventType->name)->sort()->values()->all();
 
@@ -248,6 +250,204 @@ class WriteAccountImportItemTest extends TestCase
 
         $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
         $this->assertSame(['2026-12-31', '2027-01-31', '2027-02-28'], $reminder->occurrences()->orderBy('local_date')->get()->map(fn ($occurrence): string => $occurrence->local_date->format('Y-m-d'))->all());
+    }
+
+    #[Test]
+    public function it_keeps_a_past_one_time_reminder_as_a_dated_note_instead_of_leaving_it_out(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Book the Dundies venue');
+        $item->update(['payload' => [...$item->payload, 'reminder' => [...$item->payload['reminder'], 'initial_date' => '2020-01-10T00:00:00.000000Z', 'description' => 'Ask for the big room']]]);
+
+        $this->writeEveryItem($import);
+
+        $me = $this->me($import);
+        $note = FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Reminder: Book the Dundies venue%')->sole();
+
+        $this->assertSame('Reminder: Book the Dundies venue. Due 2020-01-10. Ask for the big room', $note->value_text);
+        $this->assertSame('2020-01-10', $note->created_at->format('Y-m-d'));
+        $this->assertSame('2020-01-10', FieldValueRow::query()->findOrFail($note->field_value_row_id)->created_at->format('Y-m-d'));
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertSame($note->field_value_row_id, $item->record_id);
+        $this->assertSame(0, Reminder::query()->where('name', 'Book the Dundies venue')->count());
+        $this->assertContains($note->value_text, $this->notesOf($me));
+    }
+
+    #[Test]
+    public function it_keeps_the_description_of_a_reminder_as_a_note_beside_it(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Wish happy birthday to Michael');
+        $item->update(['payload' => [...$item->payload, 'reminder' => [...$item->payload['reminder'], 'description' => 'Call him, he likes that']]]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertDatabaseHas('reminders', ['name' => 'Wish happy birthday to Michael']);
+        $this->assertContains('Reminder: Wish happy birthday to Michael. Call him, he likes that', $this->notesOf($this->me($import)));
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+    }
+
+    #[Test]
+    public function it_judges_a_past_one_time_reminder_in_the_timezone_of_its_user(): void
+    {
+        $this->michael->update(['timezone' => 'Pacific/Auckland']);
+        $this->travelTo(CarbonImmutable::parse('2026-12-17 21:00'));
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Book the Dundies venue');
+        $item->update(['payload' => [...$item->payload, 'reminder' => [...$item->payload['reminder'], 'initial_date' => '2026-12-18T00:00:00.000000Z']]]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertSame(0, Reminder::query()->where('name', 'Book the Dundies venue')->count());
+        $this->assertContains('Reminder: Book the Dundies venue. Due 2026-12-18', $this->notesOf($this->me($import)));
+    }
+
+    #[Test]
+    public function it_marks_a_reminder_written_without_its_description_as_partly_written(): void
+    {
+        Field::query()->where('account_id', $this->michael->account_id)->where('key', 'note')->update(['key' => 'note_elsewhere']);
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Wish happy birthday to Michael');
+        $item->update(['payload' => [...$item->payload, 'reminder' => [...$item->payload['reminder'], 'description' => 'Call him, he likes that']]]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertDatabaseHas('reminders', ['name' => 'Wish happy birthday to Michael']);
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $item->reason);
+    }
+
+    #[Test]
+    public function it_leaves_out_a_past_one_time_reminder_when_its_note_cannot_be_written(): void
+    {
+        Field::query()->where('account_id', $this->michael->account_id)->where('key', 'note')->update(['key' => 'note_elsewhere']);
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Book the Dundies venue');
+
+        $this->writeEveryItem($import);
+
+        $this->assertSame(AccountImportOutcomeEnum::LeftOut, $item->refresh()->outcome);
+        $this->assertSame(AccountImportReasonEnum::RefusedWhileWriting->value, $item->reason);
+    }
+
+    #[Test]
+    public function it_keeps_a_one_time_reminder_due_today_before_its_send_time(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 08:00'));
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Book the Dundies venue');
+        $item->update(['payload' => [...$item->payload, 'reminder' => [...$item->payload['reminder'], 'initial_date' => '2026-12-18T00:00:00.000000Z']]]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertDatabaseHas('reminders', ['name' => 'Book the Dundies venue']);
+        $this->assertSame(0, FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Reminder: Book the Dundies venue%')->count());
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+    }
+
+    #[Test]
+    public function it_keeps_a_one_time_reminder_due_today_as_a_note_once_its_send_time_has_passed(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 09:01'));
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Book the Dundies venue');
+        $item->update(['payload' => [...$item->payload, 'reminder' => [...$item->payload['reminder'], 'initial_date' => '2026-12-18T00:00:00.000000Z']]]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertSame(0, Reminder::query()->where('name', 'Book the Dundies venue')->count());
+        $this->assertContains('Reminder: Book the Dundies venue. Due 2026-12-18', $this->notesOf($this->me($import)));
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+    }
+
+    #[Test]
+    public function it_keeps_an_inactive_one_time_reminder_due_today_as_a_note_once_its_send_time_has_passed(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 09:01'));
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Book the Dundies venue');
+        $item->update(['payload' => [...$item->payload, 'reminder' => [...$item->payload['reminder'], 'initial_date' => '2026-12-18T00:00:00.000000Z', 'inactive' => true]]]);
+
+        $this->writeEveryItem($import);
+
+        $this->assertSame(0, Reminder::query()->where('name', 'Book the Dundies venue')->count());
+        $this->assertContains('Reminder: Book the Dundies venue. Due 2026-12-18', $this->notesOf($this->me($import)));
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+    }
+
+    #[Test]
+    public function it_leaves_no_dangling_label_in_the_note_of_a_reminder_description_without_a_title(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Wish happy birthday to Michael');
+        $item->update(['payload' => [...$item->payload, 'reminder' => [...$item->payload['reminder'], 'title' => '', 'description' => 'Call him, he likes that']]]);
+
+        $this->writeEveryItem($import);
+
+        $notes = $this->notesOf($this->me($import));
+
+        $this->assertContains('Reminder: Call him, he likes that', $notes);
+        $this->assertNotContains('Reminder: . Call him, he likes that', $notes);
+    }
+
+    #[Test]
+    public function it_keeps_no_description_of_a_second_reminder_on_a_birthday_already_covered(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Wish happy birthday to Michael');
+        $duplicate = $item->replicate();
+        $duplicate->position = $import->items()->max('position') + 1;
+        $duplicate->payload = [...$duplicate->payload, 'reminder' => [...$duplicate->payload['reminder'], 'description' => 'Call him, he likes that']];
+        $duplicate->save();
+
+        $this->writeEveryItem($import);
+
+        $this->assertSame(AccountImportReasonEnum::BirthdayAlreadyHasAReminder->value, $duplicate->refresh()->reason);
+        $this->assertSame(0, FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', '%Call him, he likes that%')->count());
+    }
+
+    #[Test]
+    public function it_does_not_link_a_past_one_time_reminder_note_as_a_remembrance_reminder(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-19 10:00'));
+        $import = $this->started();
+        $reminderItem = $import->items()->where('kind', 'reminder')->get()->firstOrFail(fn ($item): bool => ($item->payload['reminder']['title'] ?? null) === 'Book the Dundies venue');
+        $dwightSourceUuid = $this->itemOfDwight($import)->source_uuid;
+
+        $this->writeEveryItem($import);
+
+        $reminderItem->refresh();
+        $this->assertSame(new FieldValueRow()->getMorphClass(), $reminderItem->record_type);
+
+        $dwight = $this->contactCalled($import, 'Dwight');
+        $unrelated = Reminder::factory()->create([
+            'id' => $reminderItem->record_id,
+            'vault_id' => $import->vault_id,
+            'account_id' => $this->michael->account_id,
+            'remindable_type' => $dwight->getMorphClass(),
+            'remindable_id' => $dwight->id,
+            'source' => ReminderSourceEnum::Manual,
+            'name' => 'Unrelated reminder',
+        ]);
+        $dwight->update(['is_deceased' => false, 'remembrance_reminder_id' => null]);
+
+        $deceasedItem = AccountImportItem::factory()->create([
+            'account_import_id' => $import->id,
+            'kind' => 'deceased',
+            'source_uuid' => 'deceased-dwight-past-reminder',
+            'position' => $import->items()->max('position') + 1,
+            'outcome' => null,
+            'payload' => [
+                'contact' => $dwightSourceUuid,
+                'is_deceased' => true,
+                'remembrance_reminder' => $reminderItem->source_uuid,
+            ],
+        ]);
+
+        new WriteAccountImportItem(user: $this->michael, import: $import, item: $deceasedItem)->execute();
+
+        $this->assertNull($dwight->refresh()->remembrance_reminder_id);
+        $this->assertNotSame($unrelated->id, $dwight->remembrance_reminder_id);
     }
 
     #[Test]
