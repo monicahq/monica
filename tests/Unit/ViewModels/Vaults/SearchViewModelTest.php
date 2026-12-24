@@ -155,7 +155,7 @@ final class SearchViewModelTest extends TestCase
 
         $queriesFor = function (int $entities) use ($user, $type): int {
             $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-            Entity::factory()->count($entities)->create(['vault_id' => $vault->id, 'entity_type_id' => $type->id, 'name' => 'Schrute Farms']);
+            $farms = Entity::factory()->count($entities)->create(['vault_id' => $vault->id, 'entity_type_id' => $type->id, 'name' => 'Schrute Farms']);
 
             DB::flushQueryLog();
             DB::enableQueryLog();
@@ -164,7 +164,10 @@ final class SearchViewModelTest extends TestCase
             DB::disableQueryLog();
 
             $this->assertCount($entities, $rows);
-            $this->assertSame(route('entities.index', ['vault' => $vault, 'entityType' => $type]), $rows[0]['url']);
+            $this->assertEqualsCanonicalizing(
+                $farms->map(fn (Entity $farm): string => route('entities.show', ['vault' => $vault, 'entityType' => $type, 'entity' => $farm]))->all(),
+                array_column($rows, 'url'),
+            );
 
             return $count;
         };
@@ -172,5 +175,21 @@ final class SearchViewModelTest extends TestCase
         $queriesFor(1);
 
         $this->assertSame($queriesFor(1), $queriesFor(20));
+    }
+
+    #[Test]
+    public function it_links_an_entity_to_its_own_page(): void
+    {
+        $this->useSearchEngine();
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $companies = EntityType::factory()->create(['account_id' => $user->account_id]);
+        $farm = Entity::factory()->create(['vault_id' => $vault->id, 'entity_type_id' => $companies->id, 'name' => 'Schrute Farms']);
+        $this->waitForSearchEngine();
+
+        $row = new SearchViewModel(user: $user, vault: $vault, query: 'schrute')->groups()[0]['rows'][0];
+
+        $this->assertSame('Schrute Farms', $row['name']);
+        $this->assertSame(route('entities.show', ['vault' => $vault, 'entityType' => $companies, 'entity' => $farm]), $row['url']);
     }
 }
