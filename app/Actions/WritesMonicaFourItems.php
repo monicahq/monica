@@ -37,6 +37,7 @@ use App\Models\LifeEventType;
 use App\Models\RelationshipCategory;
 use App\Models\RelationshipType;
 use App\Models\Reminder;
+use App\Models\SectionVersion;
 use App\Models\ValueListItem;
 use Carbon\CarbonImmutable;
 use Carbon\Exceptions\InvalidFormatException;
@@ -361,7 +362,7 @@ trait WritesMonicaFourItems
                 $task['title'] ?? null,
                 $task['description'] ?? null,
                 $completed ? __('Done') : null,
-                $completed ? $this->labelled(__('Completed'), $this->dateOf($task['completed_at'] ?? null)?->format('Y-m-d')) : null,
+                $completed ? $this->labelled(__('Completed'), $this->dateOf($task['completed_at'] ?? null)?->setTimezone($this->user->timezone)->format('Y-m-d')) : null,
             ])]), $task['created_at'] ?? null, $task['updated_at'] ?? null);
 
             if ($isWritten) {
@@ -586,13 +587,36 @@ trait WritesMonicaFourItems
     private function writeACall(): void
     {
         $called = $this->payload('contact_called');
+        $direction = is_bool($called) ? ($called ? 'Incoming' : 'Outgoing') : null;
+        $values = $direction === null ? [] : $this->choiceInANature('call', 'direction', $direction);
         $emotions = implode(', ', array_filter(array_map($this->text(...), (array) $this->payload('emotions', []))));
 
         $this->writeOneOf('call', $this->payload('called_at'), null, $this->lines([
             $this->text($this->payload('content')),
-            is_bool($called) ? $this->labelled(__('Direction'), $called ? __('Incoming') : __('Outgoing')) : null,
+            $direction !== null && $values === [] ? $this->labelled(__('Direction'), __($direction)) : null,
             $emotions === '' ? null : $this->labelled(__('Emotions'), $emotions),
-        ]));
+        ]), $values);
+    }
+
+    /** @return array<int, int> */
+    private function choiceInANature(string $nature, string $fieldKey, string $choice): array
+    {
+        $field = LifeEventType::query()
+            ->where('account_id', $this->user->account_id)
+            ->where('key', $nature)
+            ->first()
+            ?->structure?->publishedVersion
+            ?->sectionVersions()
+            ->with('fields.valueList.items')
+            ->get()
+            ->flatMap(fn (SectionVersion $section) => $section->fields)
+            ->first(fn (Field $field): bool => $field->key === $fieldKey && in_array($field->type, [FieldTypeEnum::Select, FieldTypeEnum::Radio], true));
+
+        // Editing the choices of a field renames them in place and leaves their keys, so only the label can be trusted.
+        $item = $field?->valueList?->items
+            ->first(fn (ValueListItem $item): bool => $item->is_active && in_array($item->label, [$choice, __($choice)], true));
+
+        return $item instanceof ValueListItem ? [$field->id => $item->id] : [];
     }
 
     private function writeAConversation(): void
@@ -682,7 +706,8 @@ trait WritesMonicaFourItems
         )->execute();
     }
 
-    private function writeOneOf(string $nature, mixed $happenedAt, ?string $title, ?string $narrative): void
+    /** @param  array<int, int>  $values */
+    private function writeOneOf(string $nature, mixed $happenedAt, ?string $title, ?string $narrative, array $values = []): void
     {
         $contact = $this->contactOf($this->payload('contact'));
 
@@ -708,6 +733,7 @@ trait WritesMonicaFourItems
             happenedOn: $happenedOn,
             title: $title,
             narrative: $this->withinTheNarrativeLimit($narrative),
+            values: $values,
             createdFrom: LifeEventSourceEnum::Import,
             userWasThere: true,
         )->execute();
