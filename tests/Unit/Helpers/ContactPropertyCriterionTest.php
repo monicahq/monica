@@ -101,6 +101,21 @@ class ContactPropertyCriterionTest extends TestCase
     }
 
     #[Test]
+    public function it_reads_last_in_touch_and_the_last_life_event_as_days_west_of_utc(): void
+    {
+        $this->build('America/New_York');
+        $this->contactOn($this->vault, $this->version, 'Maya', [
+            'last_interaction_at' => CarbonImmutable::parse('2026-12-09', 'UTC'),
+            'last_life_event_at' => CarbonImmutable::parse('2026-12-09', 'UTC'),
+        ]);
+
+        $this->assertSame(['Maya'], $this->matching('last_in_touch', 'is_on', '2026-12-09'));
+        $this->assertSame([], $this->matching('last_in_touch', 'is_on', '2026-12-08'));
+        $this->assertSame(['Maya'], $this->matching('last_life_event', 'is_on', '2026-12-09'));
+        $this->assertSame([], $this->matching('last_life_event', 'is_on', '2026-12-08'));
+    }
+
+    #[Test]
     public function it_reads_when_a_contact_was_added_in_the_reader_timezone(): void
     {
         $this->build('Asia/Tokyo');
