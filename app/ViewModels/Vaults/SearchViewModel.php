@@ -177,7 +177,7 @@ class SearchViewModel
         }
 
         if ($record instanceof Entity) {
-            return route('entities.index', ['vault' => $record->vault, 'entityType' => $record->entityType]);
+            return route('entities.show', ['vault' => $record->vault, 'entityType' => $record->entityType, 'entity' => $record]);
         }
 
         foreach ($record->participants as $participation) {
