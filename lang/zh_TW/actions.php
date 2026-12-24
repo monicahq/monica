@@ -58,9 +58,9 @@ return [
     'named' => [
         'add' => '新增 :name',
         'choose' => '選擇:name',
-        'create' => '建立 :name 個',
-        'delete' => '刪除 :name 個',
-        'duplicate' => '重複：名稱',
+        'create' => '建立 :name',
+        'delete' => '刪除 :name',
+        'duplicate' => '複製 :name',
         'edit' => '編輯:name',
         'export' => '匯出 :name',
         'hide' => '隱藏 :name',
