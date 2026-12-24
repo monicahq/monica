@@ -182,6 +182,27 @@ class ContactMarkdownViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_the_next_date_of_a_reminder_whether_or_not_its_deadline_is_generated(): void
+    {
+        $dwight = $this->contact(['first_name' => 'Dwight', 'last_name' => 'Schrute']);
+        $attributes = ['timezone' => 'UTC'];
+        $today = Reminder::factory()->manual($dwight, '2025-11-13')->create([...$attributes, 'name' => 'Feed the horses']);
+        ReminderOccurrence::factory()->for($today)->create(['local_date' => '2026-11-13']);
+        ReminderOccurrence::factory()->for($today)->create(['local_date' => '2027-11-13']);
+        $generated = Reminder::factory()->manual($dwight, '2025-12-01')->create([...$attributes, 'name' => 'Harvest the beets']);
+        ReminderOccurrence::factory()->for($generated)->create(['local_date' => '2026-12-01']);
+        Reminder::factory()->manual($dwight, '2026-05-12')->create([...$attributes, 'name' => 'Plant the beets']);
+        Reminder::factory()->manual($dwight, '2026-02-01')->once()->create([...$attributes, 'name' => 'Repair the barn']);
+
+        $document = $this->document($dwight);
+
+        $this->assertMatchesRegularExpression('/- \*\*Feed the horses\*\*: .+, Next on 13\/11\/2026\n/', $document);
+        $this->assertMatchesRegularExpression('/- \*\*Harvest the beets\*\*: .+, Next on 01\/12\/2026\n/', $document);
+        $this->assertMatchesRegularExpression('/- \*\*Plant the beets\*\*: .+, Next on 12\/05\/2027\n/', $document);
+        $this->assertStringContainsString("- **Repair the barn**: once and no more\n", $document);
+    }
+
+    #[Test]
     public function it_leaves_out_every_part_that_holds_nothing(): void
     {
         $toby = $this->contact(['first_name' => 'Toby', 'last_name' => 'Flenderson', 'nickname' => null]);

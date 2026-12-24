@@ -14,6 +14,7 @@ use App\Helpers\AvailableLocales;
 use App\Helpers\Duration;
 use App\Helpers\FieldValueFormatter;
 use App\Helpers\FlagState;
+use App\Helpers\NextReminderDeadlines;
 use App\Models\Contact;
 use App\Models\ContactNameRepresentation;
 use App\Models\Field;
@@ -280,21 +281,28 @@ class ContactMarkdownViewModel
 
     private function reminders(): string
     {
-        $today = CarbonImmutable::now($this->user->timezone)->toDateString();
+        $today = CarbonImmutable::now($this->user->timezone)->startOfDay();
 
-        $items = $this->contact->reminders()
+        $reminders = $this->contact->reminders()
             ->active()
-            ->with(['field'])
+            ->with(['field', 'fieldValue', 'vault'])
             ->orderBy('id')
             ->get()
-            ->filter(fn (Reminder $reminder): bool => $reminder->field === null || $this->reaches($reminder->field))
-            ->map(function (Reminder $reminder) use ($today): string {
-                $next = ReminderOccurrence::query()
-                    ->where('reminder_id', $reminder->id)
-                    ->active()
-                    ->where('local_date', '>=', $today)
-                    ->orderBy('local_date')
-                    ->first();
+            ->filter(fn (Reminder $reminder): bool => $reminder->field === null || $this->reaches($reminder->field));
+
+        $dueToday = ReminderOccurrence::query()
+            ->whereIn('reminder_id', $reminders->modelKeys())
+            ->active()
+            ->where('local_date', '>=', $today->toDateString())
+            ->where('local_date', '<', $today->addDay()->toDateString())
+            ->get()
+            ->keyBy('reminder_id');
+
+        $upcoming = NextReminderDeadlines::for($reminders, $today)->keyBy('reminder_id');
+
+        $items = $reminders
+            ->map(function (Reminder $reminder) use ($dueToday, $upcoming): string {
+                $next = $dueToday->get($reminder->id) ?? $upcoming->get($reminder->id);
 
                 $facts = array_filter([
                     ReminderWords::cadence($reminder->cadence, $reminder->frequency_interval),
