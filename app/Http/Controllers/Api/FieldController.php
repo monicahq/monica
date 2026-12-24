@@ -116,7 +116,7 @@ class FieldController extends TemplateScopedController
 
         if (! $request->boolean('is_sensitive', true)
             && ! $request->user()->reachesSensitiveFields()
-            && $row->sectionVersion->fields()->whereKey($field)->where('is_sensitive', true)->exists()) {
+            && $row->sectionVersion->fields()->where('key', $key)->where('is_sensitive', true)->exists()) {
             throw ValidationException::withMessages(['is_sensitive' => __('This field is sensitive, so changing it needs an API key with the sensitive fields scope.')]);
         }
 
