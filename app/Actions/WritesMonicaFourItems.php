@@ -634,10 +634,14 @@ trait WritesMonicaFourItems
         $this->setValue($animal, $fields, 'caregivers/caregiver_person', relatedContact: $contact);
     }
 
+    /**
+     * Monica 4 shows a row on the page of `contact_is`, and its type says what `of_contact` is to
+     * that person: a `parent` row means that `of_contact` is the parent.
+     */
     private function writeARelationship(): void
     {
-        $one = $this->contactOf($this->payload('contact_is'));
-        $other = $this->contactOf($this->payload('of_contact'));
+        $one = $this->contactOf($this->payload('of_contact'));
+        $other = $this->contactOf($this->payload('contact_is'));
 
         if (! $one instanceof Contact || ! $other instanceof Contact) {
             $this->leaveOut(AccountImportReasonEnum::ContactNotInTheFile);

@@ -49,6 +49,8 @@ Accepted when `version` is `1.0-preview.1`. Each row says where a value lands; a
 | `partner`, `date`, `lover` / `spouse` / `friend`, `bestfriend` / `colleague` | `partner` / `spouse` / `friend` / `colleague` |
 | Any other type (`godfather`, `ex`, `mentor`) | The account's own type, named from the Monica 4 pair, created once; the reverse row is skipped (R6) |
 
+The type of a relationship says what `of_contact` is to `contact_is`: in a `parent` row, `of_contact` is the parent.
+
 ## The account
 
 | Monica 4 | Monica |

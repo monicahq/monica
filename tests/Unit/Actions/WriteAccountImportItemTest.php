@@ -366,6 +366,26 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_reads_the_type_of_a_monica_4_relationship_as_what_the_other_person_is(): void
+    {
+        $import = $this->started();
+        $items = $import->items()->where('kind', 'relationship');
+        $parent = (clone $items)->where('source_uuid', 'a0000000-0000-4000-8000-000000000001')->firstOrFail();
+        $godfather = (clone $items)->where('source_uuid', 'a0000000-0000-4000-8000-000000000003')->firstOrFail();
+        $parent->update(['payload' => [...$parent->payload, 'type' => 'child']]);
+        $godfather->update(['payload' => [...$godfather->payload, 'type' => 'godson']]);
+
+        $this->writeEveryItem($import);
+
+        $michael = $this->contactCalled($import, 'Michael');
+        $jim = $this->contactCalled($import, 'Jim');
+        $cece = $this->contactCalled($import, 'Cece');
+
+        $this->assertDatabaseHas('relationships', ['contact_a_id' => $cece->id, 'contact_b_id' => $jim->id]);
+        $this->assertDatabaseHas('relationships', ['contact_a_id' => $cece->id, 'contact_b_id' => $michael->id]);
+    }
+
+    #[Test]
     public function it_leaves_out_a_monica_4_relationship_that_would_make_somebody_their_own_ancestor(): void
     {
         Exceptions::fake();
@@ -374,8 +394,8 @@ class WriteAccountImportItemTest extends TestCase
         $godfather->update(['payload' => [
             ...$godfather->payload,
             'type' => 'child',
-            'contact_is' => '10000000-0000-4000-8000-000000000003',
-            'of_contact' => '10000000-0000-4000-8000-000000000005',
+            'contact_is' => '10000000-0000-4000-8000-000000000005',
+            'of_contact' => '10000000-0000-4000-8000-000000000003',
         ]]);
 
         $this->writeEveryItem($import);
