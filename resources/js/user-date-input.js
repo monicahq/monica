@@ -106,7 +106,7 @@ export const separatorFillerFor = (format) => {
     }
 
     return (text) => {
-        const parts = text.split(/\D+/);
+        const parts = text.trimStart().split(/\D+/);
         const isLast = parts.length >= order.length;
 
         return ! isLast && parts.at(-1).length === digitsIn[order[parts.length - 1]] + 1

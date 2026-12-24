@@ -56,3 +56,11 @@ test.each([
 ])('a %s date typed with its own separators is left alone', (format, keys) => {
     expect(type(format, keys)).toBe(keys);
 });
+
+test.each([
+    ['d/m/Y', ' 25122026', ' 25/12/2026'],
+    ['Y-m-d', ' 20261225', ' 2026-12-25'],
+])('a space before a %s date does not move the separators', (format, keys, expected) => {
+    expect(type(format, keys)).toBe(expected);
+    expect(readerFor(format, 'en')(expected)).toBe('2026-12-25');
+});
