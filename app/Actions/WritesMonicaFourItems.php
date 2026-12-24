@@ -16,11 +16,13 @@ use App\Enums\FieldTypeEnum;
 use App\Enums\LifeEventSourceEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderOccurrenceCancelledReasonEnum;
+use App\Enums\RhythmFrequencyEnum;
 use App\Enums\ValueListEnum;
 use App\Exceptions\NotEnoughStorageLeft;
 use App\Exceptions\RelationshipIsAlreadyRecorded;
 use App\Exceptions\RelationshipWouldLoopParentage;
 use App\Exceptions\ValueListItemIsStopped;
+use App\Helpers\KeepInTouchSchedule;
 use App\Helpers\MonicaFourVocabulary;
 use App\Models\AccountImportItem;
 use App\Models\Contact;
@@ -394,17 +396,7 @@ trait WritesMonicaFourItems
         $days = (int) $this->payload('stay_in_touch_days', 0);
 
         if ($days > 0) {
-            $weeks = max(1, min(Reminder::MAXIMUM_INTERVAL, (int) round($days / 7)));
-
-            $this->record = new CreateManualReminder(
-                user: $this->user,
-                record: $contact,
-                name: __('Stay in touch with :name', ['name' => $contact->name]),
-                startsOn: now()->addWeeks($weeks)->format('Y-m-d'),
-                cadence: ReminderCadenceEnum::Weekly,
-                timeOfDay: Reminder::DEFAULT_TIME,
-                frequencyInterval: $weeks,
-            )->execute();
+            $this->writeTheStayInTouchRhythm($contact, $days);
 
             return;
         }
@@ -473,6 +465,69 @@ trait WritesMonicaFourItems
             reason: ReminderOccurrenceCancelledReasonEnum::RuleChanged,
             includePast: true,
         )->execute();
+    }
+
+    /**
+     * Stay in touch is Keep in touch now: the same number of days, due when Monica 4 would have
+     * reminded. Keep in touch counts from Last in touch, or from the day it started when there is
+     * none, so the rhythm starts one rhythm before the trigger date, and a date both would miss is
+     * snoozed to.
+     */
+    private function writeTheStayInTouchRhythm(Contact $contact, int $days): void
+    {
+        if ($this->user->inspect('keepInTouch', $contact)->denied()) {
+            $this->leaveOut(AccountImportReasonEnum::KeepInTouchNotPossible);
+
+            return;
+        }
+
+        // Monica keeps at most ten years between two suggestions; a longer stay in touch is that.
+        $days = min($days, RhythmFrequencyEnum::MAXIMUM_DAYS);
+
+        // The same interval as Every week and Every two weeks, so the contact lands in their column on the board.
+        $frequency = match ($days) {
+            7 => RhythmFrequencyEnum::Weekly,
+            14 => RhythmFrequencyEnum::Fortnightly,
+            default => RhythmFrequencyEnum::Days,
+        };
+
+        $triggerDate = $this->stayInTouchTriggerDate();
+        $rhythm = new CreateContactRhythm(user: $this->user, contact: $contact, frequency: $frequency, days: $days)->execute();
+
+        if ($triggerDate instanceof CarbonImmutable) {
+            $rhythm->started_on = $triggerDate->subDays($days);
+            $rhythm->save();
+        }
+
+        $this->record = $rhythm;
+
+        if (! $triggerDate instanceof CarbonImmutable) {
+            return;
+        }
+
+        // Last in touch, set by an imported call or activity, moves the next date on its own, and a
+        // snooze puts the date Monica 4 would have reminded back. Only it can be shown: a snooze is
+        // read once it is past today and past what Keep in touch would have said anyway, and one to
+        // a day already gone is refused. Without it the date reads as overdue unless Last in touch
+        // has already moved the next date past today.
+        $triggerDay = $triggerDate->toDateString();
+        $next = KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->user)->nextOn();
+
+        if ($triggerDay > $next->toDateString() && $triggerDay > CarbonImmutable::now($this->user->timezone)->toDateString()) {
+            new SnoozeContactRhythm(user: $this->user, contact: $contact, until: $triggerDay)->execute();
+        }
+    }
+
+    /**
+     * The day Monica 4 would have reminded. It compared the trigger date with the user's today on
+     * the trigger's own calendar day, as Carbon's isSameDay reads both without converting, so that
+     * is its UTC date. Days here are UTC midnight, as KeepInTouchSchedule reads them.
+     */
+    private function stayInTouchTriggerDate(): ?CarbonImmutable
+    {
+        $triggerDate = $this->dateOf($this->payload('stay_in_touch_trigger_date'));
+
+        return $triggerDate === null ? null : CarbonImmutable::parse($triggerDate->utc()->toDateString(), 'UTC');
     }
 
     private function writeALifeEvent(): void
