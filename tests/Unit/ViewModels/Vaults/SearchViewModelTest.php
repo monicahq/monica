@@ -20,6 +20,7 @@ use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Vaults\SearchViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -67,6 +68,26 @@ class SearchViewModelTest extends TestCase
         $this->assertNull($row['vault']);
         $this->assertSame('Employer', $row['matchedLabel']);
         $this->assertSame('Schrute <mark>Farms</mark> &amp; Bed', (string) $row['matchedExcerpt']);
+    }
+
+    #[Test]
+    public function it_shows_a_contact_found_by_their_nickname_under_their_name(): void
+    {
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            $this->markTestSkipped('A full-text index sees only committed rows, and RefreshDatabase never commits.');
+        }
+
+        config(['scout.driver' => 'database']);
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Jim', 'last_name' => 'Halpert', 'nickname' => 'Big Tuna']);
+
+        $viewModel = new SearchViewModel(user: $user, vault: $vault, query: 'tuna');
+        $row = $viewModel->groups()[0]['rows'][0];
+
+        $this->assertSame('Jim Halpert', $row['name']);
+        $this->assertSame("Jim Halpert\nBig <mark>Tuna</mark>", (string) $row['markedName']);
+        $this->assertNull($row['matchedLabel']);
     }
 
     #[Test]

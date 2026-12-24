@@ -1208,6 +1208,28 @@ class ContactTest extends TestCase
     }
 
     #[Test]
+    public function it_sends_the_records_naming_it_to_search_again_when_its_nickname_or_maiden_name_changes(): void
+    {
+        $engine = $this->useRecordingSearchEngine();
+        $vault = Vault::factory()->create();
+        $jim = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => 'Jim', 'last_name' => 'Halpert']);
+        $pam = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => 'Pam', 'last_name' => 'Halpert']);
+        $dwight = Contact::factory()->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight']);
+        Relationship::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id, 'contact_a_id' => $pam->id, 'contact_b_id' => $jim->id]);
+        $engine->forget();
+
+        $jim->update(['nickname' => 'Big Tuna']);
+
+        $this->assertTrue($engine->wasSent($pam));
+        $this->assertFalse($engine->wasSent($dwight));
+
+        $engine->forget();
+        $pam->update(['maiden_name' => 'Beesly']);
+
+        $this->assertTrue($engine->wasSent($jim));
+    }
+
+    #[Test]
     public function it_sends_the_search_engine_the_names_of_the_people_it_is_related_to(): void
     {
         $vault = Vault::factory()->create();

@@ -312,7 +312,7 @@ class Contact extends Model
                 'contact_id' => $contact->id,
             ]);
 
-            if ($contact->wasChanged('search_key')) {
+            if ($contact->wasChanged(['search_key', 'nickname', 'maiden_name'])) {
                 $contact->resendTheRecordsNamingIt();
             }
         });
@@ -767,7 +767,7 @@ class Contact extends Model
 
     /**
      * Every name the contact is found under, the one it is shown under first, one to a line: 김민지,
-     * Kim Min-ji and 金敏智 all find the same person.
+     * Kim Min-ji and 金敏智 all find the same person, and so do a nickname and a maiden name.
      */
     #[Override]
     public function searchableName(): string
@@ -776,6 +776,7 @@ class Contact extends Model
             ->toBase()
             ->map(fn (ContactNameRepresentation $representation): string => $representation->displayText())
             ->prepend($this->name)
+            ->push($this->nickname, $this->maiden_name)
             ->filter()
             ->unique()
             ->implode("\n");
