@@ -862,6 +862,34 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_reads_the_type_of_a_monica_4_relationship_as_what_the_other_person_is(): void
+    {
+        $import = $this->started();
+        $items = $import->items()->where('kind', 'relationship');
+        // Classic writes each relationship once from either side: keep one side, so that nothing hides a wrong direction.
+        (clone $items)->whereIn('source_uuid', ['a0000000-0000-4000-8000-000000000002', 'a0000000-0000-4000-8000-000000000004'])->delete();
+        $child = (clone $items)->where('source_uuid', 'a0000000-0000-4000-8000-000000000001')->firstOrFail();
+        $godson = (clone $items)->where('source_uuid', 'a0000000-0000-4000-8000-000000000003')->firstOrFail();
+        $child->update(['payload' => [...$child->payload, 'type' => 'child']]);
+        $godson->update(['payload' => [...$godson->payload, 'type' => 'godson']]);
+
+        $this->writeEveryItem($import);
+
+        $michael = $this->contactCalled($import, 'Michael');
+        $jim = $this->contactCalled($import, 'Jim');
+        $cece = $this->contactCalled($import, 'Cece');
+        $types = RelationshipType::query()->where('account_id', $this->michael->account_id);
+        $parentChild = (clone $types)->where('key', RelationshipTypeEnum::ParentChild->value)->firstOrFail();
+        $godparent = (clone $types)->where('name', 'Godparent')->firstOrFail();
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $child->refresh()->outcome);
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $godson->refresh()->outcome);
+        $this->assertSame(2, Relationship::query()->where('vault_id', $import->vault_id)->count());
+        $this->assertDatabaseHas('relationships', ['relationship_type_id' => $parentChild->id, 'contact_a_id' => $cece->id, 'contact_b_id' => $jim->id]);
+        $this->assertDatabaseHas('relationships', ['relationship_type_id' => $godparent->id, 'contact_a_id' => $cece->id, 'contact_b_id' => $michael->id]);
+    }
+
+    #[Test]
     public function it_leaves_out_a_monica_4_relationship_that_would_make_somebody_their_own_ancestor(): void
     {
         Exceptions::fake();
@@ -870,8 +898,8 @@ class WriteAccountImportItemTest extends TestCase
         $godfather->update(['payload' => [
             ...$godfather->payload,
             'type' => 'child',
-            'contact_is' => '10000000-0000-4000-8000-000000000003',
-            'of_contact' => '10000000-0000-4000-8000-000000000005',
+            'contact_is' => '10000000-0000-4000-8000-000000000005',
+            'of_contact' => '10000000-0000-4000-8000-000000000003',
         ]]);
 
         $this->writeEveryItem($import);
