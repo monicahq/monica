@@ -11,6 +11,8 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Models\Contact;
 use App\Models\Entity;
+use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\Reminder;
 use App\Models\User;
@@ -145,6 +147,24 @@ class VaultReminderControllerTest extends TestCase
         Sanctum::actingAs($user);
 
         $this->json('GET', "/api/v1/vaults/{$vault->uuid}/reminders")->assertNotFound();
+    }
+
+    #[Test]
+    public function it_names_a_reminder_reading_a_sensitive_field_only_to_a_key_with_the_scope(): void
+    {
+        [$user, $vault] = $this->dunderMifflin();
+        $field = Field::factory()->recurringDate()->sensitive()->create(['account_id' => $user->account_id]);
+        $meredith = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id]);
+        $value = FieldValue::factory()->recurringDate('2010-04-17')->create(['valuable_id' => $meredith->id, 'field_id' => $field->id]);
+        Reminder::factory()->create(['field_value_id' => $value->id, 'name' => 'Sober since — Meredith Palmer']);
+        $url = "/api/v1/vaults/{$vault->uuid}/reminders";
+
+        $this->withToken($user->createToken('Dwight’s phone')->plainTextToken);
+        $this->json('GET', $url)->assertOk()->assertJsonPath('meta.total', 2)->assertDontSee('Sober since');
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($user->createToken('Dwight’s script', ['sensitive-fields'])->plainTextToken);
+        $this->json('GET', $url)->assertOk()->assertJsonPath('meta.total', 3)->assertSee('Sober since');
     }
 
     /** @return array{0: User, 1: Vault} */

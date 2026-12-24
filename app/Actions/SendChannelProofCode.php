@@ -31,12 +31,17 @@ use Illuminate\Support\Facades\Hash;
  * The code is stored hashed, because it is only ever compared. How long it
  * lasts and how many may be asked for are instance settings, so a mistyped
  * number cannot be used to send messages at somebody for ever.
+ *
+ * A new destination is written only along with the code sent to it, and it
+ * takes the old proof away and switches the channel off, because the proof was
+ * about the destination before.
  */
 class SendChannelProofCode
 {
     public function __construct(
         private readonly User $user,
         private readonly NotificationChannel $channel,
+        private readonly ?string $destination = null,
     ) {}
 
     public function execute(): NotificationChannel
@@ -76,7 +81,7 @@ class SendChannelProofCode
 
         $this->user->authorize('sendProofCode', $this->channel);
 
-        if (! $this->channel->isSetUp()) {
+        if ($this->destination === null && ! $this->channel->isSetUp()) {
             throw new ChannelIsNotValid('Type a number before asking for a code.');
         }
     }
@@ -97,6 +102,7 @@ class SendChannelProofCode
                 'proof_sent_count' => $this->channel->proof_sent_count + 1,
                 'proof_last_sent_at' => now(),
                 'updated_at' => now(),
+                ...$this->newDestination(),
             ]);
 
         $this->channel->refresh();
@@ -106,6 +112,20 @@ class SendChannelProofCode
 
             throw new AuthorizationException;
         }
+    }
+
+    /** @return array<string, mixed> */
+    private function newDestination(): array
+    {
+        if ($this->destination === null || $this->destination === $this->channel->destination) {
+            return [];
+        }
+
+        return [
+            'destination' => $this->destination,
+            'proven_at' => null,
+            'is_enabled' => false,
+        ];
     }
 
     private function code(): string

@@ -120,6 +120,28 @@ class FilterDefinitionTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_field_held_in_a_sensitive_repeater_to_a_caller_who_may_not_reach_it(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $sectionVersion = $this->sectionVersionOf($this->sectionFor($user, 'Medical'), [
+            ['key' => 'visits', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true, 'is_sensitive' => true],
+            ['key' => 'diagnosis', 'type' => FieldTypeEnum::Text, 'parent' => 'visits'],
+        ]);
+        $tree = ['match' => 'all', 'conditions' => [$this->fieldCondition($sectionVersion->fields->firstWhere('key', 'diagnosis'), 'contains', 'flu')]];
+        $scope = new FilterScope(user: $user, vault: $vault, reachesSensitiveFields: false);
+        $refusal = 'This condition reads a sensitive field, which this connection may not reach.';
+
+        $this->assertContains($refusal, array_column(new FilterDefinition(tree: $tree, scope: $scope)->issues(), 'reason'));
+
+        $this->versionOf($this->templateFor($user, 'Friend'), [$sectionVersion]);
+        $scope = new FilterScope(user: $user, vault: $vault, reachesSensitiveFields: false);
+
+        $this->assertContains($refusal, array_column(new FilterDefinition(tree: $tree, scope: $scope)->issues(), 'reason'));
+        $this->assertSame([], new FilterDefinition(tree: $tree, scope: new FilterScope(user: $user, vault: $vault))->issues());
+    }
+
+    #[Test]
     public function it_refuses_one_comparison_over_fields_holding_different_kinds_of_value(): void
     {
         $user = User::factory()->create();

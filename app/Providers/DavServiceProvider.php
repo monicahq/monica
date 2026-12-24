@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
-use App\Enums\ApiKeyScopeEnum;
 use App\Http\Dav\AddressBookBackend;
 use App\Http\Dav\CalendarBackend;
 use App\Http\Dav\CardDavPlugin;
@@ -21,7 +20,6 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\ServiceProvider;
-use Laravel\Sanctum\PersonalAccessToken;
 use Laravel\Sanctum\Sanctum;
 use LaravelSabre\Http\Auth\AuthBackend;
 use LaravelSabre\LaravelSabre;
@@ -83,7 +81,7 @@ class DavServiceProvider extends ServiceProvider
     /** @return array<int, ReadOnlyCalendar> */
     private function calendars(User $user, string $principalUri): array
     {
-        $backend = new CalendarBackend($user);
+        $backend = new CalendarBackend($user, $user->reachesSensitiveFields());
 
         return array_map(
             fn (array $calendar): ReadOnlyCalendar => new ReadOnlyCalendar($backend, $calendar),
@@ -93,18 +91,7 @@ class DavServiceProvider extends ServiceProvider
 
     private function addressBooks(User $user): AddressBookBackend
     {
-        return once(fn (): AddressBookBackend => new AddressBookBackend($user, $this->reachesSensitiveFields($user)));
-    }
-
-    private function reachesSensitiveFields(User $user): bool
-    {
-        $token = $user->currentAccessToken();
-
-        if (! $token instanceof PersonalAccessToken) {
-            return false;
-        }
-
-        return in_array(ApiKeyScopeEnum::SensitiveFields->value, $token->abilities ?? [], true);
+        return once(fn (): AddressBookBackend => new AddressBookBackend($user, $user->reachesSensitiveFields()));
     }
 
     /** @return array<int, mixed> */

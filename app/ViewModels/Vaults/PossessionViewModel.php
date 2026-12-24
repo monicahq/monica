@@ -192,7 +192,7 @@ class PossessionViewModel
             return null;
         }
 
-        return new PossessionValueFormatter($this->user)->format($value['amount'], $value['currency']);
+        return new PossessionValueFormatter($this->user)->formatExact($value['amount'], $value['currency']);
     }
 
     /**

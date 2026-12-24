@@ -20,7 +20,7 @@ It has three parts:
 | --- | --- | --- |
 | PHP | 8.4 or later. The continuous integration runs 8.5 | Runs the application |
 | Composer | 2 | Installs the PHP packages and runs the project scripts |
-| Bun | 1.4.5, the version `package.json` names | Installs the JavaScript packages and builds the assets |
+| Bun | 1.5.0, the version `package.json` names | Installs the JavaScript packages and builds the assets |
 | Git | Any recent version | Fetches the code |
 
 You do not need a database server. A fresh copy of Monica keeps its data in an SQLite file.

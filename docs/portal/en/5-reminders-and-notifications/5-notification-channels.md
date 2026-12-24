@@ -72,7 +72,7 @@ Choose **Send me a code**. Monica texts a six digit code to the number.
 :::
 
 :::step title="Type the code back"
-In **The code**, type the code, then choose **Confirm**. By default, the code works for 10 minutes, and you have five tries. If it expired or you used your tries, choose **Send another code**: the new code replaces the old one. You can ask once a minute, and three codes in all for one number.
+In **The code**, type the code, then choose **Confirm**. By default, the code works for 10 minutes, and you have five tries. If it expired or you used your tries, choose **Send another code**: the new code replaces the old one. You can ask once a minute, and three codes in all for one number. You can ask for ten codes a day, whichever number you type.
 :::
 
 :::step title="Switch it on"

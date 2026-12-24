@@ -275,6 +275,46 @@ class PossessionsViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_cents_of_declared_values_so_they_add_up_to_the_total(): void
+    {
+        app()->setLocale('en');
+        [$user, $vault] = $this->scranton();
+        Possession::factory()
+            ->count(3)
+            ->sequence(['name' => 'Dundie award'], ['name' => 'Paper shredder'], ['name' => 'Teapot'])
+            ->create(['vault_id' => $vault->id, 'declared_value' => '2.50', 'declared_value_currency' => 'gbp']);
+        $viewModel = new PossessionsViewModel(user: $user, vault: $vault);
+
+        $this->assertSame(['£2.50', '£2.50', '£2.50'], array_column($viewModel->others(), 'value'));
+        $this->assertSame('3 possessions, £7.50 declared.', $viewModel->summary());
+        $this->assertSame('£7.50', $viewModel->selection()['value']);
+    }
+
+    #[Test]
+    public function it_writes_declared_values_and_their_total_with_the_minor_units_of_the_currency(): void
+    {
+        app()->setLocale('en');
+        [$user, $vault] = $this->scranton();
+        Possession::factory()
+            ->count(3)
+            ->sequence(['name' => 'Dundie award'], ['name' => 'Paper shredder'], ['name' => 'Teapot'])
+            ->create(['vault_id' => $vault->id, 'declared_value' => '2.50', 'declared_value_currency' => 'kwd']);
+        Possession::factory()
+            ->count(2)
+            ->sequence(['name' => 'Coffee mug', 'declared_value' => '50'], ['name' => 'Beet cart', 'declared_value' => '50.00'])
+            ->create(['vault_id' => $vault->id, 'declared_value_currency' => 'gbp']);
+        Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Bonsai tree', 'declared_value' => '1500', 'declared_value_currency' => 'jpy']);
+        $viewModel = new PossessionsViewModel(user: $user, vault: $vault);
+        $values = array_column($viewModel->others(), 'value', 'name');
+
+        $this->assertSame("KWD\u{00A0}2.500", $values['Teapot']);
+        $this->assertSame('£50', $values['Coffee mug']);
+        $this->assertSame('£50', $values['Beet cart']);
+        $this->assertSame('¥1,500', $values['Bonsai tree']);
+        $this->assertSame("¥1,500, £100, KWD\u{00A0}7.500", $viewModel->selection()['value']);
+    }
+
+    #[Test]
     public function it_splits_only_held_possessions_between_locations(): void
     {
         app()->setLocale('en');

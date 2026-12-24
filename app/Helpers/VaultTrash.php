@@ -14,6 +14,7 @@ use App\Models\Contact;
 use App\Models\ContactMerge;
 use App\Models\Entity;
 use App\Models\Group;
+use App\Models\Reminder;
 use App\Models\Vault;
 use DateTimeInterface;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -27,12 +28,14 @@ use stdClass;
 
 /**
  * What waits in the trash of a vault. The nine kinds live in nine tables, so they are read as one
- * union, sorted and paged by the database, and only the records of the page are then loaded.
+ * union, sorted and paged by the database, and only the records of the page are then loaded. A reader
+ * that does not reach sensitive fields is not shown the reminders reading one.
  */
 class VaultTrash
 {
     public function __construct(
         private readonly Vault $vault,
+        private readonly bool $reachesSensitiveFields = true,
     ) {}
 
     /**
@@ -231,6 +234,10 @@ class VaultTrash
         $query
             ->when($throughTheGroup, fn (Builder $query): Builder => $query->join('groups', 'groups.id', '=', "{$table}.group_id")->where('groups.vault_id', $this->vault->id))
             ->unless($throughTheGroup, fn (Builder $query): Builder => $query->where("{$table}.vault_id", $this->vault->id));
+
+        if ($kind === TrashItemKindEnum::Reminder && ! $this->reachesSensitiveFields) {
+            $query->whereIn('reminders.id', Reminder::withTrashed()->withoutSensitiveValues()->select('id'));
+        }
 
         return match ($kind) {
             TrashItemKindEnum::Contact => $query

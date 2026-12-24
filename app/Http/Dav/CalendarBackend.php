@@ -18,6 +18,7 @@ use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Closure;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Override;
 use Sabre\CalDAV\Backend\BackendInterface;
@@ -36,6 +37,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
 
     public function __construct(
         private readonly User $user,
+        private readonly bool $reachesSensitiveFields = false,
     ) {}
 
     /** @return array<int, array<string, mixed>> */
@@ -266,7 +268,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
 
     private function isARecurringDateADeviceCanShow(FieldValue $value): bool
     {
-        if ($value->field->type !== FieldTypeEnum::RecurringDate || $value->month_is_unknown || $value->field->is_sensitive) {
+        if ($value->field->type !== FieldTypeEnum::RecurringDate || $value->month_is_unknown || $value->field->holdsSensitiveValues()) {
             return false;
         }
 
@@ -285,6 +287,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
 
         $occurrences = ReminderOccurrence::query()
             ->awaitingAnswerInVault($vault, $this->horizon())
+            ->unless($this->reachesSensitiveFields, fn (Builder $dates): Builder => $dates->withoutSensitiveValues())
             ->with(['reminder.remindable'])
             ->get();
 
@@ -413,7 +416,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
         return Contact::query()
             ->where('vault_id', $vault->id)
             ->inGrouping(ContactGroupingEnum::Everyone)
-            ->with(['fieldValues.field'])
+            ->with(['fieldValues.field.parent'])
             ->get();
     }
 

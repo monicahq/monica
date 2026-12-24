@@ -11,6 +11,9 @@ namespace Tests\Unit\Helpers;
 
 use App\Enums\FieldTypeEnum;
 use App\Enums\ValueListEnum;
+use App\Helpers\FilterDefinition;
+use App\Helpers\FilterQuery;
+use App\Helpers\FilterScope;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValue;
@@ -47,6 +50,26 @@ class ContactCategoryCriterionTest extends TestCase
         $this->assertSame(['Oscar'], $this->matching($user, $vault, 'has_all_of', [$sales->id, $accounting->id]));
         $this->assertSame(['Jim', 'Toby'], $this->matching($user, $vault, 'has_none_of', [$accounting->id]));
         $this->assertSame(['Toby'], $this->matching($user, $vault, 'has_none', null));
+    }
+
+    #[Test]
+    public function it_ignores_a_category_held_in_a_sensitive_repeater_for_a_caller_who_may_not_reach_it(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $categories = ValueList::factory()->supplied(ValueListEnum::ContactCategories)->create(['account_id' => $user->account_id]);
+        $therapy = ValueListItem::factory()->create(['value_list_id' => $categories->id, 'label' => 'In therapy']);
+        $section = $this->sectionVersionOf($this->sectionFor($user, 'Medical'), [
+            ['key' => 'sessions', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true, 'is_sensitive' => true],
+            ['key' => 'category', 'type' => FieldTypeEnum::Multiselect, 'value_list_id' => $categories->id, 'parent' => 'sessions'],
+        ]);
+        $version = $this->versionOf($this->templateFor($user, 'Friend'), [$section]);
+        $this->held($this->contactOn($vault, $version, 'Michael'), $section->fields->firstWhere('key', 'category'), [$therapy->id]);
+        $tree = ['match' => 'all', 'conditions' => [['criterion' => 'category', 'operator' => 'has_any_of', 'value' => [$therapy->id]]]];
+        $withheld = new FilterDefinition(tree: $tree, scope: new FilterScope(user: $user, vault: $vault, reachesSensitiveFields: false));
+
+        $this->assertSame(['Michael'], $this->namesMatching($user, $vault, $tree));
+        $this->assertSame(0, new FilterQuery(definition: $withheld)->contacts()->count());
     }
 
     /** @param  list<int>  $items */

@@ -82,6 +82,23 @@ class FilterCatalogueTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_out_a_field_held_in_a_sensitive_repeater_the_caller_may_not_reach(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $this->versionOf($this->templateFor($user, 'Friend'), [$this->sectionVersionOf($this->sectionFor($user, 'Medical'), [
+            ['key' => 'visits', 'label' => 'Visits', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true, 'is_sensitive' => true],
+            ['key' => 'diagnosis', 'label' => 'Diagnosis', 'type' => FieldTypeEnum::Text, 'parent' => 'visits'],
+        ])]);
+
+        $reached = new FilterCatalogue(scope: new FilterScope(user: $user, vault: $vault))->fields();
+        $withheld = new FilterCatalogue(scope: new FilterScope(user: $user, vault: $vault, reachesSensitiveFields: false))->fields();
+
+        $this->assertSame(['Diagnosis'], $reached->pluck('label')->all());
+        $this->assertCount(0, $withheld);
+    }
+
+    #[Test]
     public function it_lists_the_comparisons_of_each_criterion_with_the_value_each_takes(): void
     {
         $user = User::factory()->create();

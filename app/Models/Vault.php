@@ -434,7 +434,7 @@ class Vault extends Model
             ->whereIn('valuable_id', $this->contacts()->inGrouping($grouping)->select('id'))
             ->whereIn('field_id', Field::query()
                 ->where('value_list_id', $list->id)
-                ->when(! $reachesSensitiveFields, fn (Builder $fields): Builder => $fields->where('is_sensitive', false))
+                ->when(! $reachesSensitiveFields, fn (Builder $fields): Builder => $fields->withoutSensitiveValues())
                 ->select('id'))
             ->where('is_detached', false)
             ->whereNotNull('value_list_item_ids')

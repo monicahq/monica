@@ -35,7 +35,7 @@ class TrashController extends Controller
             (int) config('monica.api_maximum_items_per_page'),
         ));
 
-        $items = new VaultTrash(vault: $vault)->paginate(
+        $items = new VaultTrash(vault: $vault, reachesSensitiveFields: $request->user()->reachesSensitiveFields())->paginate(
             kind: isset($validated['kind']) ? TrashItemKindEnum::from($validated['kind']) : null,
             perPage: $perPage,
             page: max(1, $request->integer('page', 1)),

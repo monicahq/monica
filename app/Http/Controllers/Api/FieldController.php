@@ -114,6 +114,12 @@ class FieldController extends TemplateScopedController
             'repetition_order' => ['sometimes', 'nullable', Rule::enum(RepetitionOrderEnum::class)],
         ]);
 
+        if (! $request->boolean('is_sensitive', true)
+            && ! $request->user()->reachesSensitiveFields()
+            && $row->sectionVersion->fields()->where('key', $key)->where('is_sensitive', true)->exists()) {
+            throw ValidationException::withMessages(['is_sensitive' => __('This field is sensitive, so changing it needs an API key with the sensitive fields scope.')]);
+        }
+
         try {
             $sectionVersion = new MakeSectionVersionEditable(user: $request->user(), row: $row)->execute();
             $field = $this->fieldIn($sectionVersion, $key);

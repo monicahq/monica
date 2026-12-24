@@ -98,7 +98,7 @@ class FieldIdentity
 
         $fields = Field::query()
             ->whereIn('id', $placements->pluck('field_id')->unique()->all())
-            ->with('sectionVersion')
+            ->with(['sectionVersion', 'parent'])
             ->get();
 
         return [
@@ -110,7 +110,9 @@ class FieldIdentity
     /** A saved comparison may still contain private text after its last placement disappears. */
     public function wasSensitive(FilterScope $scope): bool
     {
-        return $this->matchingFields($scope)->where('fields.is_sensitive', true)->exists();
+        return $this->matchingFields($scope)
+            ->where(fn (Builder $field): Builder => $field->where('fields.is_sensitive', true)->orWhere('parents.is_sensitive', true))
+            ->exists();
     }
 
     private function matchingFields(FilterScope $scope): Builder

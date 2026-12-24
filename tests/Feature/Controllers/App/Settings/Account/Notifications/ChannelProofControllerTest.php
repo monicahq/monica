@@ -51,6 +51,42 @@ class ChannelProofControllerTest extends TestCase
     }
 
     #[Test]
+    public function a_refused_request_leaves_the_proven_number_in_place(): void
+    {
+        NotificationFacade::fake();
+        $user = $this->readyTextMessage();
+        $this->channel($user)->update([
+            'is_enabled' => true,
+            'proven_at' => now(),
+            'proof_sent_count' => (int) config('monica.notification_proof_maximum_sends'),
+        ]);
+
+        $response = $this->post(route('settings.notifications.proof.store', 'sms'), ['destination' => '+15705550199']);
+
+        $response->assertSessionHasErrors(['proof']);
+        $this->assertSame('+15705550172', $this->channel($user)->destination);
+        NotificationFacade::assertNothingSent();
+    }
+
+    #[Test]
+    public function it_refuses_an_eleventh_code_within_a_day_even_when_the_number_changes(): void
+    {
+        NotificationFacade::fake();
+        $user = $this->readyTextMessage();
+
+        foreach (range(10, 19) as $lastDigits) {
+            $this->put(route('settings.notifications.update', 'sms'), ['is_enabled' => false, 'destination' => "+157055501{$lastDigits}"]);
+            $this->post(route('settings.notifications.proof.store', 'sms'))->assertRedirect(route('settings.notifications.index'));
+            $this->travel(61)->seconds();
+        }
+
+        $this->put(route('settings.notifications.update', 'sms'), ['is_enabled' => false, 'destination' => '+15705550199']);
+
+        $this->post(route('settings.notifications.proof.store', 'sms'))->assertTooManyRequests();
+        NotificationFacade::assertSentToTimes($user, ChannelProofCode::class, 10);
+    }
+
+    #[Test]
     public function typing_the_code_back_proves_the_number(): void
     {
         $user = $this->readyTextMessage();
