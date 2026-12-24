@@ -18,7 +18,7 @@ use Illuminate\Support\Collection;
 
 /**
  * The locations of the account beside All possessions, each counting the possessions of this vault
- * kept there or inside it. A top level location gives its colour to every location inside it.
+ * still held and kept there or inside it. A top level location gives its colour to every location inside it.
  */
 class PossessionLocationTreeBlock
 {

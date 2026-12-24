@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Enums\PossessionStatusEnum;
 use App\Enums\VaultColourEnum;
 use App\Models\Location;
 use App\Models\Possession;
@@ -56,6 +57,30 @@ class PossessionLocationTreeBlockTest extends TestCase
         $nodes = new PossessionsViewModel(user: $user, vault: $vault)->tree()->nodes();
 
         $this->assertSame([3, 0, 2, 1], array_column($nodes, 'count'));
+    }
+
+    #[Test]
+    public function it_leaves_possessions_no_longer_held_out_of_the_counts(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $office = Location::factory()->create(['account_id' => $user->account_id, 'name' => 'Office']);
+        $annex = Location::factory()->inside($office)->create(['name' => 'Annex']);
+        Possession::factory()
+            ->count(5)
+            ->sequence(
+                ['current_location_id' => $office->id],
+                ['current_location_id' => $annex->id, 'status' => PossessionStatusEnum::Ordered],
+                ['current_location_id' => $annex->id, 'status' => PossessionStatusEnum::Sold],
+                ['current_location_id' => $office->id, 'status' => PossessionStatusEnum::Lost],
+                ['status' => PossessionStatusEnum::GivenAway],
+            )
+            ->create(['vault_id' => $vault->id]);
+        $viewModel = new PossessionsViewModel(user: $user, vault: $vault);
+
+        $counts = array_column($viewModel->tree()->nodes(), 'count');
+
+        $this->assertSame([2, 2, 1], $counts);
+        $this->assertSame($viewModel->selection()['count'], $counts[0]);
     }
 
     #[Test]
