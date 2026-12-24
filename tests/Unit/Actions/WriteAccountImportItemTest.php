@@ -163,7 +163,7 @@ class WriteAccountImportItemTest extends TestCase
 
         $cruise = LifeEvent::query()->where('vault_id', $import->vault_id)->where('title', 'Booze cruise')->firstOrFail();
 
-        $this->assertSame(['Jim', 'Pam'], $cruise->participants()->with('participant')->get()->map(fn ($participant): string => $participant->participant->first_name)->sort()->values()->all());
+        $this->assertSame(['Jim', 'Michael', 'Pam'], $cruise->participants()->with('participant')->get()->map(fn ($participant): string => $participant->participant->first_name)->sort()->values()->all());
 
         $goat = Entity::query()->where('vault_id', $import->vault_id)->where('name', "Mose's goat")->firstOrFail();
 
@@ -468,6 +468,153 @@ class WriteAccountImportItemTest extends TestCase
         $this->assertSame(AccountImportReasonEnum::ParentageLoop->value, $reversed->reason);
         $this->assertSame(1, Relationship::query()->where('vault_id', $import->refresh()->vault_id)->count());
         Exceptions::assertNothingReported();
+    }
+
+    #[Test]
+    public function it_keeps_when_you_last_talked_to_a_contact_from_what_monica_4_recorded(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+
+        $this->writeEveryItem($import);
+
+        $events = LifeEvent::query()
+            ->where('vault_id', $import->vault_id)
+            ->with('lifeEventType')
+            ->get()
+            ->keyBy(fn (LifeEvent $lifeEvent): string => $lifeEvent->lifeEventType->key ?? $lifeEvent->lifeEventType->name);
+
+        foreach (['call', 'message', 'time_together'] as $nature) {
+            $this->assertTrue($events[$nature]->user_was_there, $nature);
+            $this->assertNull($events[$nature]->is_in_person, $nature);
+        }
+
+        $dwight = $this->contactCalled($import, 'Dwight');
+
+        $this->assertSame('2019-06-01', $dwight->last_interaction_at?->toDateString());
+        $this->assertNull($dwight->last_seen_from);
+        $this->assertNull($dwight->last_seen_to);
+        $this->assertNull($dwight->last_seen_life_event_id);
+        $this->assertSame('2018-07-25', $this->contactCalled($import, 'Jim')->last_interaction_at?->toDateString());
+        $this->assertSame('2018-07-25', $this->contactCalled($import, 'Pam')->last_interaction_at?->toDateString());
+    }
+
+    #[Test]
+    public function it_does_not_take_a_life_event_a_death_or_a_first_meeting_as_an_interaction(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started([
+            'version' => ReadMonicaFourFile::VERSION,
+            'account' => [
+                'data' => [['type' => 'contact', 'values' => [[
+                    'uuid' => '10000000-0000-4000-8000-000000000009',
+                    'created_at' => '2005-03-24T09:00:00Z',
+                    'properties' => [
+                        'first_name' => 'Creed',
+                        'is_dead' => true,
+                        'deceased_date' => ['is_age_based' => false, 'is_year_unknown' => false, 'date' => '2022-01-01T00:00:00Z'],
+                        'first_met_date' => ['is_age_based' => false, 'is_year_unknown' => false, 'date' => '2022-06-01T00:00:00Z'],
+                    ],
+                    'data' => [
+                        ['type' => 'call', 'values' => [['uuid' => '60000000-0000-4000-8000-000000000015', 'properties' => ['called_at' => '2020-05-01T10:00:00Z', 'content' => 'Still here.']]]],
+                        ['type' => 'life_event', 'values' => [['uuid' => '60000000-0000-4000-8000-000000000014', 'properties' => ['name' => 'New job', 'happened_at' => '2021-05-01T00:00:00Z', 'type' => '80000000-0000-4000-8000-000000000001']]]],
+                    ],
+                ]]]],
+                'instance' => ['life_event_types' => [['uuid' => '80000000-0000-4000-8000-000000000001', 'properties' => ['translation_key' => 'new_job']]]],
+            ],
+        ]);
+
+        $this->writeEveryItem($import);
+
+        $creed = $this->contactCalled($import, 'Creed');
+        $lifeEvents = LifeEvent::query()->where('vault_id', $import->vault_id)->orderBy('happened_on')->get();
+
+        $this->assertSame(['2020-05-01', '2021-05-01', '2022-01-01', '2022-06-01'], $lifeEvents->map(fn (LifeEvent $lifeEvent): string => $lifeEvent->happened_on->toDateString())->all());
+
+        foreach ($lifeEvents->skip(1) as $lifeEvent) {
+            $this->assertFalse($lifeEvent->user_was_there, $lifeEvent->happened_on->toDateString());
+        }
+
+        $this->assertSame('2020-05-01', $creed->last_interaction_at?->toDateString());
+    }
+
+    #[Test]
+    public function it_does_not_count_a_first_meeting_with_your_own_contact_as_an_interaction(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+
+        $file = json_decode((string) file_get_contents(base_path('tests/Fixtures/Imports/monica-4-small.json')), true, flags: JSON_THROW_ON_ERROR);
+        $contacts = &$file['account']['data'][1]['values'];
+
+        foreach ($contacts as &$contact) {
+            if (($contact['uuid'] ?? null) === '10000000-0000-4000-8000-000000000005') {
+                $contact['properties']['first_met_date'] = ['is_age_based' => false, 'is_year_unknown' => false, 'date' => '2022-01-01T00:00:00Z'];
+                $contact['properties']['first_met_through'] = '10000000-0000-4000-8000-000000000001';
+            }
+        }
+
+        unset($contact, $contacts);
+
+        $import = $this->started($file);
+        $me = $this->me($import);
+
+        $this->writeEveryItem($import);
+
+        $firstMeeting = LifeEvent::query()->where('vault_id', $import->vault_id)->whereDate('happened_on', '2022-01-01')->sole();
+
+        $this->assertFalse($firstMeeting->user_was_there);
+        $this->assertNotContains($me->id, $firstMeeting->participants()->pluck('participant_id')->all());
+        $this->assertSame('2021-05-01', $me->refresh()->last_interaction_at?->toDateString());
+        $this->assertNull($this->contactCalled($import, 'Cece')->last_interaction_at);
+    }
+
+    #[Test]
+    public function it_writes_a_life_event_a_death_and_a_first_meeting_of_the_contact_that_is_you(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+
+        $file = json_decode((string) file_get_contents(base_path('tests/Fixtures/Imports/monica-4-small.json')), true, flags: JSON_THROW_ON_ERROR);
+        $contacts = &$file['account']['data'][1]['values'];
+
+        foreach ($contacts as &$contact) {
+            if (($contact['uuid'] ?? null) === '10000000-0000-4000-8000-000000000001') {
+                $contact['properties']['is_dead'] = true;
+                $contact['properties']['deceased_date'] = ['is_age_based' => false, 'is_year_unknown' => false, 'date' => '2022-01-01T00:00:00Z'];
+                $contact['properties']['first_met_date'] = ['is_age_based' => false, 'is_year_unknown' => false, 'date' => '2022-06-01T00:00:00Z'];
+                $contact['properties']['first_met_through'] = '10000000-0000-4000-8000-000000000005';
+                $contact['data'][] = ['count' => 1, 'type' => 'life_event', 'values' => [[
+                    'uuid' => '60000000-0000-4000-8000-000000000099',
+                    'properties' => ['name' => 'A kiss', 'happened_at' => '2021-05-01T00:00:00Z', 'type' => '80000000-0000-4000-8000-000000000002'],
+                ]]];
+            }
+        }
+
+        unset($contact, $contacts);
+
+        $import = $this->started($file);
+
+        $this->writeEveryItem($import);
+
+        $me = $this->me($import);
+
+        $this->assertSame(0, $import->items()->where('reason', AccountImportReasonEnum::RefusedWhileWriting->value)->count());
+        $written = LifeEvent::query()
+            ->where('vault_id', $import->vault_id)
+            ->get()
+            ->map(fn (LifeEvent $lifeEvent): string => $lifeEvent->happened_on->toDateString())
+            ->sort()
+            ->values()
+            ->all();
+
+        $this->assertContains('2021-05-01', $written);
+        $this->assertContains('2022-01-01', $written);
+        $this->assertContains('2022-06-01', $written);
+        $this->assertTrue($me->refresh()->is_me);
+
+        $cece = $this->contactCalled($import, 'Cece');
+        $firstMeeting = LifeEvent::query()->where('vault_id', $import->vault_id)->whereDate('happened_on', '2022-06-01')->sole();
+        $this->assertNotContains($cece->id, $firstMeeting->participants()->pluck('participant_id')->all());
+        $this->assertNull($cece->refresh()->last_interaction_at);
     }
 
     #[Test]
@@ -1258,12 +1405,15 @@ class WriteAccountImportItemTest extends TestCase
         return $import->refresh();
     }
 
-    private function started(): AccountImport
+    /** @param array<string, mixed>|null $file the contents to read instead of the small fixture */
+    private function started(?array $file = null): AccountImport
     {
         Queue::fake();
 
         $import = AccountImport::factory()->create(['user_id' => $this->michael->id]);
-        Storage::disk('local')->put($import->path, (string) file_get_contents(base_path('tests/Fixtures/Imports/monica-4-small.json')));
+        Storage::disk('local')->put($import->path, $file === null
+            ? (string) file_get_contents(base_path('tests/Fixtures/Imports/monica-4-small.json'))
+            : json_encode($file, JSON_THROW_ON_ERROR));
 
         new ReadMonicaFourFile(import: $import)->execute();
         $import->refresh()->update(['status' => AccountImportStatusEnum::Read]);
@@ -1272,7 +1422,9 @@ class WriteAccountImportItemTest extends TestCase
             user: $this->michael,
             import: $import,
             vaultName: 'Dunder Mifflin',
-            meSourceUuid: '10000000-0000-4000-8000-000000000001',
+            meSourceUuid: $import->items()->where('kind', 'contact')->where('source_uuid', '10000000-0000-4000-8000-000000000001')->exists()
+                ? '10000000-0000-4000-8000-000000000001'
+                : null,
         )->execute();
 
         return $import->refresh();

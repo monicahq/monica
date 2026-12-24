@@ -503,8 +503,11 @@ trait WritesMonicaFourItems
             happenedOn: $happenedOn,
             title: $this->shortText($this->payload('name')),
             narrative: $this->text($this->payload('note')),
-            participants: $participant instanceof Contact && $participant->isNot($contact) ? [$participant] : [],
+            participants: ! $contact->is_me && $participant instanceof Contact && $participant->isNot($contact) ? [$participant] : [],
             createdFrom: LifeEventSourceEnum::Import,
+            // A life event, a death or a first meeting is news or a milestone, not a moment you shared that day.
+            // On Me it stays unsaid: being you there is always true, and saying otherwise is refused.
+            userWasThere: $contact->is_me ? null : false,
         )->execute();
 
         $precision = DatePrecisionEnum::tryFrom((string) $this->payload('date_precision'));
@@ -566,6 +569,7 @@ trait WritesMonicaFourItems
             narrative: $this->text($this->payload('description')),
             participants: $participants->slice(1)->values()->all(),
             createdFrom: LifeEventSourceEnum::Import,
+            userWasThere: true,
         )->execute();
     }
 
@@ -596,6 +600,7 @@ trait WritesMonicaFourItems
             title: $title,
             narrative: $narrative,
             createdFrom: LifeEventSourceEnum::Import,
+            userWasThere: true,
         )->execute();
     }
 

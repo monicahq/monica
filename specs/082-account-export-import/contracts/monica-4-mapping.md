@@ -14,8 +14,8 @@ Accepted when `version` is `1.0-preview.1`. Each row says where a value lands; a
 | `description` | `description` |
 | `job`, `company`, `food_preferences`, `tags` | One note each: "Job: …", "Company: …", "Food preferences: …", "Tags: a, b" |
 | `avatar.avatar_photo` | `UpdateContactAvatar` with that photo. Other avatar sources are dropped |
-| `is_dead` with `deceased_date` | Life event of the account's own "Death" nature |
-| `first_met_date`, `first_met_through` | Life event of the account's own "First meeting" nature, the introducer as participant |
+| `is_dead` with `deceased_date` | Life event of the account's own "Death" nature (does not count as an interaction; on Me, adds no other participant) |
+| `first_met_date`, `first_met_through` | Life event of the account's own "First meeting" nature, the introducer as participant except on Me (does not count as an interaction) |
 | `stay_in_touch_frequency` (days) | Weekly reminder, interval `round(days / 7)` within 1 to 99 |
 | `vcard`, `distant_etag`, view and consultation counters | Not imported |
 
@@ -29,10 +29,10 @@ Accepted when `version` is `1.0-preview.1`. Each row says where a value lands; a
 | `note` | `notes.note` row (keeps leading indentation and trailing blank lines; CRLF becomes LF, HTML tags are still removed) |
 | `photo` / `document` uuids | `photos.image` / `documents.file` rows, the file decoded at read time |
 | `reminder` | `CreateContactReminder`: `one_time` Once, `week` Weekly, `month` Monthly, `year` Yearly, interval `frequency_number`; starts at the next occurrence from today. A past `one_time` is left out. `inactive` is deactivated after creation |
-| `life_event` | Life event of the nature in the table below, `name` as title, `note` as narrative |
-| `call` | `call` life event, `content` as narrative |
-| `conversation` | `message` life event, its messages as the narrative, one line each |
-| `activity` uuid | One `time_together` life event per activity, every contact referring to it as participant, `summary` as title |
+| `life_event` | Life event of the nature in the table below, `name` as title, `note` as narrative (does not count as an interaction; on Me, adds no other participant) |
+| `call` | `call` life event, `content` as narrative, you were there (counts for Last in touch, not Last seen) |
+| `conversation` | `message` life event, its messages as the narrative, one line each, you were there (counts for Last in touch, not Last seen) |
+| `activity` uuid | One `time_together` life event per activity, every contact referring to it as participant, `summary` as title, you were there (counts for Last in touch, not Last seen) |
 | `pet` | Entity of the Basic animal template: name, Species from `category`, the contact as caregiver |
 | `gift`, `debt`, `task` | One note each, starting "Gift", "Debt" or "Task" and listing its properties |
 
