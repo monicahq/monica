@@ -415,6 +415,55 @@ class ContactSectionControllerTest extends TestCase
             ->assertJsonValidationErrors('fields');
     }
 
+    #[Test]
+    public function it_refuses_to_write_a_sensitive_field_without_the_scope_and_never_says_whether_the_value_exists(): void
+    {
+        [$user, $url, $nickname, $motto] = $this->dwightWithTwoTextFields();
+        $motto->update(['is_sensitive' => true, 'is_unique' => true]);
+        $dwight = Contact::query()->sole();
+        $angela = Contact::factory()->create(['vault_id' => $dwight->vault_id, 'account_id' => $user->account_id, 'structure_version_id' => $dwight->structure_version_id]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $motto->id, 'value_string' => 'Beets']);
+        FieldValue::factory()->create(['valuable_id' => $angela->id, 'field_id' => $motto->id, 'value_string' => 'Cats']);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken);
+        $held = $this->json('PUT', $url, ['fields' => [$motto->id => 'Cats']])->assertUnprocessable();
+        $free = $this->json('PUT', $url, ['fields' => [$motto->id => 'Bears']])->assertUnprocessable();
+        $this->json('PUT', $url, ['fields' => [$motto->id => null]])->assertUnprocessable();
+        $this->json('PUT', $url, ['fields' => [$nickname->id => 'D-Money']])->assertOk();
+
+        $this->assertSame($held->json(), $free->json());
+        $this->assertDatabaseHas('field_values', ['valuable_id' => $dwight->id, 'field_id' => $motto->id, 'value_string' => 'Beets']);
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($user->createToken('Dwight’s trusted script', ['sensitive-fields'])->plainTextToken);
+        $this->json('PUT', $url, ['fields' => [$motto->id => 'Bears']])->assertOk();
+    }
+
+    #[Test]
+    public function it_refuses_to_take_the_reminder_off_a_sensitive_date_without_the_scope(): void
+    {
+        [$user, $url, $birthday] = $this->dwightWithABirthday();
+        $birthday->update(['is_sensitive' => true]);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->json('PUT', $url, ['reminders' => [$birthday->id => null]])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors("reminders.{$birthday->id}");
+    }
+
+    #[Test]
+    public function it_refuses_to_replace_a_list_holding_a_sensitive_field_without_the_scope(): void
+    {
+        [$user, $url, $nickname] = $this->dwightWithTwoTextFields();
+        $list = Field::factory()->repeater()->create(['account_id' => $user->account_id, 'section_version_id' => $nickname->section_version_id, 'position' => 3]);
+        Field::factory()->sensitive()->create(['account_id' => $user->account_id, 'section_version_id' => $nickname->section_version_id, 'parent_field_id' => $list->id, 'position' => 1]);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->json('PUT', $url, ['fields' => [$list->id => []]])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors("fields.{$list->id}");
+    }
+
     /** @return array{0: User, 1: string, 2: Field, 3: Field} */
     private function dwightWithNumbers(): array
     {

@@ -41,6 +41,8 @@ use Laravel\Sanctum\PersonalAccessToken;
 
 class GroupLifeEventController extends Controller
 {
+    use RefusesSensitiveFields;
+
     public function index(Request $request, string $vault, string $group): JsonResponse
     {
         $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
@@ -112,6 +114,8 @@ class GroupLifeEventController extends Controller
 
         if ($request->input('fields') !== null || $request->file('fields') !== null) {
             $fields = $lifeEventType->structure?->publishedVersion?->inputFields() ?? new Collection;
+
+            $this->refuseSensitiveFields($request, $fields);
 
             $fieldInput = $request->validate(
                 [...FieldValueRules::for($fields, $vault), 'year_is_unknown' => ['array'], 'month_is_unknown' => ['array']],

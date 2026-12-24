@@ -14,6 +14,7 @@ use App\Helpers\RecordKind;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\TemplateChangeResource;
 use App\Models\TemplateChange;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -39,8 +40,9 @@ class TemplateChangeController extends Controller
                 source: $kind->template($validated['from']),
                 versionNumbers: isset($validated['version']) ? [(int) $validated['version']] : [],
                 target: $kind->template($validated['to']),
+                reachesSensitiveFields: $request->user()->reachesSensitiveFields(),
             )->execute();
-        } catch (InvalidArgumentException $e) {
+        } catch (AuthorizationException|InvalidArgumentException $e) {
             throw ValidationException::withMessages(['to' => $e->getMessage()]);
         }
 
