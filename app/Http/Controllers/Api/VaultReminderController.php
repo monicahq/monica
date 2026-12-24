@@ -16,6 +16,7 @@ use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\Group;
 use App\Models\Reminder;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -51,6 +52,7 @@ class VaultReminderController extends Controller
         $reminders = Reminder::query()
             ->where('vault_id', $vault->id)
             ->whereIn('remindable_type', $about)
+            ->unless($request->user()->reachesSensitiveFields(), fn (Builder $query): Builder => $query->withoutSensitiveValues())
             ->with(['vault', 'field', 'fieldValue', 'remindable'])
             ->orderBy('id')
             ->paginate($perPage);

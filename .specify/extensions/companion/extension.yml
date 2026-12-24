@@ -3,7 +3,7 @@ schema_version: "1.0"
 extension:
   id: companion
   name: "SpecKit Companion"
-  version: "0.30.0"
+  version: "0.31.0"
   description: "Records your spec-kit runs live: status, resume, and a health check for what actually happened."
   author: alfredoperez
   repository: https://github.com/alfredoperez/speckit-companion
@@ -61,6 +61,9 @@ provides:
     - name: speckit.companion.amend
       file: commands/speckit.companion.amend.md
       description: "Edit the active spec in place when you change your mind after plan or implement, record the change, and re-plan only when a requirement was added or removed"
+    - name: speckit.companion.project
+      file: commands/speckit.companion.project.md
+      description: "Draft .specify/memory/project.md from the code and README: mission, audience, non-goals, stack and current focus, without overwriting an existing file"
     - name: speckit.companion.specify
       file: commands/speckit.companion.specify.md
       description: "Companion specify — a feature spec with prioritized user stories"

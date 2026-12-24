@@ -135,6 +135,21 @@ class ContactFileContentControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_withholds_a_file_held_in_a_sensitive_repeater_from_a_key_without_the_scope(): void
+    {
+        Storage::fake('local');
+        [$user, $vault, $dwight, $fields] = $this->dwight();
+        Field::query()->whereKey($fields['receipts']->id)->update(['is_sensitive' => true]);
+        $receipt = $this->fileIn($fields['receipt'], $dwight);
+        Storage::disk('local')->put($receipt->path, 'png');
+        $url = "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/files/{$receipt->uuid}/content";
+
+        $this->withToken($user->createToken('Plain')->plainTextToken)->get($url)->assertNotFound();
+        $this->app['auth']->forgetGuards();
+        $this->withToken($user->createToken('Trusted', ['sensitive-fields'])->plainTextToken)->get($url)->assertOk();
+    }
+
+    #[Test]
     public function it_hands_the_file_of_a_sensitive_field_to_a_key_holding_the_scope(): void
     {
         Storage::fake('local');

@@ -16,7 +16,7 @@ Accepted when `version` is `1.0-preview.1`. Each row says where a value lands; a
 | `avatar.avatar_photo` | `UpdateContactAvatar` with that photo. Other avatar sources are dropped |
 | `is_dead` with `deceased_date` | Life event of the account's own "Death" nature (does not count as an interaction; on Me, adds no other participant) |
 | `first_met_date`, `first_met_through` | Life event of the account's own "First meeting" nature, the introducer as participant except on Me (does not count as an interaction) |
-| `stay_in_touch_frequency` (days) | Keep in touch rhythm of that many days, at most 3650; `stay_in_touch_trigger_date` is the next date, its UTC day as Monica 4 read it, kept by starting the rhythm before it or snoozing to it when Last in touch would suggest an earlier day than a future trigger date, a day already past staying overdue. A contact it cannot be on for (Me, partial, in the trash) is left out with `keep_in_touch_not_possible`; an archived or deceased one keeps a hidden rhythm |
+| `stay_in_touch_frequency` (days) | Keep in touch rhythm of that many days, at most 3650, 7 and 14 being Every week and Every two weeks; `stay_in_touch_trigger_date` is the next date, its UTC day as Monica 4 read it, kept by starting the rhythm before it or snoozing to it when Last in touch would suggest an earlier day than a future trigger date, a day already past staying overdue. A contact it cannot be on for (Me, partial, in the trash) is left out with `keep_in_touch_not_possible`; an archived or deceased one keeps a hidden rhythm |
 | `vcard`, `distant_etag`, view and consultation counters | Not imported |
 
 ## What a contact holds
@@ -48,6 +48,8 @@ Accepted when `version` is `1.0-preview.1`. Each row says where a value lands; a
 | `parent`/`child`, `sibling`, `grandparent`/`grandchild`, `uncle`/`nephew`, `cousin` | `parent_child`, `sibling`, `grandparent_grandchild`, `aunt_uncle_niece_nephew`, `cousin` |
 | `partner`, `date`, `lover` / `spouse` / `friend`, `bestfriend` / `colleague` | `partner` / `spouse` / `friend` / `colleague` |
 | Any other type (`godfather`, `ex`, `mentor`) | The account's own type, named from the Monica 4 pair, created once; the reverse row is skipped (R6) |
+
+The type of a relationship says what `of_contact` is to `contact_is`: in a `parent` row, `of_contact` is the parent.
 
 ## The account
 

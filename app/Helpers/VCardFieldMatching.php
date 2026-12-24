@@ -221,7 +221,7 @@ class VCardFieldMatching
 
     private function withholds(Field $field): bool
     {
-        return $field->is_sensitive && ! $this->reachesSensitiveFields;
+        return $field->holdsSensitiveValues() && ! $this->reachesSensitiveFields;
     }
 
     /**

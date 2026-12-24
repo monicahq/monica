@@ -30,6 +30,6 @@ class ContactDuplicateDismissalController extends Controller
                 ->firstOrFail(),
         )->execute();
 
-        return new ContactDuplicateCandidateResource($dismissed)->response();
+        return new ContactDuplicateCandidateResource($dismissed, ContactDuplicateCandidateResource::fieldKeysHiddenFrom($request->user()))->response();
     }
 }

@@ -26,7 +26,7 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertEquals('wine-bottle', $slug);
+        $this->assertSame('wine-bottle', $slug);
     }
 
     #[Test]
@@ -40,7 +40,7 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertEquals('la-cave', $slug);
+        $this->assertSame('la-cave', $slug);
     }
 
     #[Test]
@@ -56,7 +56,7 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => in_array($slug, $taken, true),
         );
 
-        $this->assertEquals('animal-3', $slug);
+        $this->assertSame('animal-3', $slug);
     }
 
     #[Test]
@@ -70,7 +70,7 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertEquals('type', $slug);
+        $this->assertSame('type', $slug);
     }
 
     #[Test]
@@ -96,7 +96,7 @@ class SlugBuilderTest extends TestCase
 
         $this->assertLessThanOrEqual(64, mb_strlen($first));
         $this->assertLessThanOrEqual(64, mb_strlen($second));
-        $this->assertNotEquals($first, $second);
+        $this->assertNotSame($first, $second);
     }
 
     #[Test]
@@ -111,7 +111,7 @@ class SlugBuilderTest extends TestCase
             separator: '_',
         );
 
-        $this->assertEquals('street_2', $slug);
+        $this->assertSame('street_2', $slug);
     }
 
     #[Test]
@@ -124,7 +124,7 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertEquals('田中太郎', $slug);
+        $this->assertSame('田中太郎', $slug);
     }
 
     #[Test]
@@ -137,7 +137,7 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertEquals('γιώργος-παπαδόπουλος', $slug);
+        $this->assertSame('γιώργος-παπαδόπουλος', $slug);
     }
 
     #[Test]
@@ -150,7 +150,7 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertEquals('dr-jim-halpert-jr', $slug);
+        $this->assertSame('dr-jim-halpert-jr', $slug);
     }
 
     #[Test]
@@ -163,7 +163,7 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertEquals('contact', $slug);
+        $this->assertSame('contact', $slug);
     }
 
     #[Test]
@@ -176,7 +176,7 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertEquals('jimhalpert', $slug);
+        $this->assertSame('jimhalpert', $slug);
     }
 
     #[Test]
@@ -196,8 +196,8 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertEquals($composed, $decomposed);
-        $this->assertEquals('benoît', $composed);
+        $this->assertSame($composed, $decomposed);
+        $this->assertSame('benoît', $composed);
     }
 
     #[Test]
@@ -217,7 +217,7 @@ class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertNotEquals($latin, $cyrillic);
+        $this->assertNotSame($latin, $cyrillic);
     }
 
     #[Test]

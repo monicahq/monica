@@ -36,8 +36,8 @@ class PreferencesViewModelTest extends TestCase
         $locales = $viewModel->locales();
 
         $this->assertCount(count(AvailableLocales::codes()), $locales);
-        $this->assertEquals('fr_FR', $viewModel->locale());
-        $this->assertEquals('Français', $viewModel->localeLabel());
+        $this->assertSame('fr_FR', $viewModel->locale());
+        $this->assertSame('Français', $viewModel->localeLabel());
         $this->assertTrue(collect($locales)->firstWhere('value', 'fr_FR')['selected']);
         $this->assertFalse(collect($locales)->firstWhere('value', 'en')['selected']);
     }
@@ -78,7 +78,7 @@ class PreferencesViewModelTest extends TestCase
 
         $viewModel = new PreferencesViewModel(user: $user);
 
-        $this->assertEquals('5:45 PM', $viewModel->timePreview());
+        $this->assertSame('5:45 PM', $viewModel->timePreview());
     }
 
     #[Test]
@@ -93,7 +93,7 @@ class PreferencesViewModelTest extends TestCase
 
         $viewModel = new PreferencesViewModel(user: $user);
 
-        $this->assertEquals('02:45', $viewModel->timePreview());
+        $this->assertSame('02:45', $viewModel->timePreview());
     }
 
     #[Test]
@@ -108,7 +108,7 @@ class PreferencesViewModelTest extends TestCase
 
         $viewModel = new PreferencesViewModel(user: $user);
 
-        $this->assertEquals('2026-08-01', $viewModel->datePreview());
+        $this->assertSame('2026-08-01', $viewModel->datePreview());
     }
 
     #[Test]
@@ -153,7 +153,7 @@ class PreferencesViewModelTest extends TestCase
         $this->assertNull($viewModel->dateFormat());
         $this->assertTrue($followTheLanguage['selected']);
         $this->assertEquals('21.07.2026', $followTheLanguage['hint']);
-        $this->assertEquals('21.07.2026', $viewModel->dateFormatLabel());
+        $this->assertSame('21.07.2026', $viewModel->dateFormatLabel());
     }
 
     #[Test]
@@ -165,8 +165,8 @@ class PreferencesViewModelTest extends TestCase
 
         $viewModel = new PreferencesViewModel(user: $user);
 
-        $this->assertEquals('2026-07-31', $viewModel->datePreview());
-        $this->assertEquals('2026-07-21', $viewModel->dateFormatLabel());
+        $this->assertSame('2026-07-31', $viewModel->datePreview());
+        $this->assertSame('2026-07-21', $viewModel->dateFormatLabel());
     }
 
     #[Test]
@@ -179,7 +179,7 @@ class PreferencesViewModelTest extends TestCase
 
         $viewModel = new PreferencesViewModel(user: $user);
 
-        $this->assertEquals('31-07-2026', $viewModel->datePreview());
+        $this->assertSame('31-07-2026', $viewModel->datePreview());
     }
 
     #[Test]
@@ -193,7 +193,7 @@ class PreferencesViewModelTest extends TestCase
 
         $this->assertCount(count(NumberFormatEnum::cases()) + 1, $formats);
         $this->assertSame(NumberFormatEnum::DotAndComma, $viewModel->numberFormat());
-        $this->assertEquals('1.234,56', $viewModel->numberFormatLabel());
+        $this->assertSame('1.234,56', $viewModel->numberFormatLabel());
         $this->assertTrue(collect($formats)->firstWhere('value', 'dot_comma')['selected']);
         $this->assertFalse(collect($formats)->firstWhere('value', '')['selected']);
     }
@@ -212,6 +212,6 @@ class PreferencesViewModelTest extends TestCase
         $this->assertNull($viewModel->numberFormat());
         $this->assertTrue($followTheLanguage['selected']);
         $this->assertEquals("1\u{00A0}234,56", $followTheLanguage['hint']);
-        $this->assertEquals("1\u{00A0}234,56", $viewModel->numberFormatLabel());
+        $this->assertSame("1\u{00A0}234,56", $viewModel->numberFormatLabel());
     }
 }

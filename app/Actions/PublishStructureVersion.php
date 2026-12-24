@@ -13,12 +13,15 @@ use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
 use App\Exceptions\CannotPublishAnEmptyPage;
 use App\Exceptions\PublishedVersionIsFrozen;
+use App\Helpers\FieldCorrespondence;
 use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
+use App\Models\Field;
 use App\Models\LifeEventType;
 use App\Models\StructureVersion;
 use App\Models\StructureVersionPage;
 use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -40,6 +43,7 @@ class PublishStructureVersion
         private readonly User $user,
         private readonly StructureVersion $structureVersion,
         private ?string $changeNote = null,
+        private readonly bool $reachesSensitiveFields = true,
     ) {}
 
     public function execute(): StructureVersion
@@ -47,6 +51,7 @@ class PublishStructureVersion
         $this->sanitize();
         $this->validateTheVersion();
         $this->validateThePages();
+        $this->refuseToRevealSensitiveValues();
 
         DB::transaction(function (): void {
             $this->publishTheSectionsItCarries();
@@ -128,6 +133,21 @@ class PublishStructureVersion
 
         if ($empty->isNotEmpty()) {
             throw new CannotPublishAnEmptyPage(__('The page :label has nothing on it.', ['label' => $empty->first()->label]));
+        }
+    }
+
+    private function refuseToRevealSensitiveValues(): void
+    {
+        $previous = $this->structureVersion->previousVersion;
+
+        if ($this->reachesSensitiveFields || $previous === null) {
+            return;
+        }
+
+        $previousFields = Field::query()->whereIn('section_version_id', $previous->assembly->pluck('section_version_id'));
+
+        if (new FieldCorrespondence($this->structureVersion)->mayRevealSensitiveValues($previousFields)) {
+            throw new AuthorizationException(__('This would show the values of a sensitive field, so it needs an API key with the sensitive fields scope.'));
         }
     }
 

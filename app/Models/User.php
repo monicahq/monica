@@ -11,6 +11,7 @@ namespace App\Models;
 
 use App\Actions\SendEmailVerification;
 use App\Contracts\CarriesOnAccountChannel;
+use App\Enums\ApiKeyScopeEnum;
 use App\Enums\DashboardSectionEnum;
 use App\Enums\DateFormatEnum;
 use App\Enums\NameOrderEnum;
@@ -39,6 +40,7 @@ use Laravel\Passkeys\Contracts\PasskeyUser;
 use Laravel\Passkeys\PasskeyAuthenticatable;
 use Laravel\Passport\Token;
 use Laravel\Sanctum\HasApiTokens;
+use Laravel\Sanctum\PersonalAccessToken;
 use Override;
 
 /**
@@ -377,6 +379,22 @@ class User extends Authenticatable implements HasLocalePreference, MustVerifyEma
             DashboardSectionEnum::cases(),
             fn (DashboardSectionEnum $section): bool => in_array($section->value, $stored, true),
         ));
+    }
+
+    /**
+     * Whether the API key presented with the request reads the values of sensitive fields. A key minted
+     * for everything does not: the scope has to be asked for by name. A connected assistant never
+     * does, and neither does a session, whose screens do not ask this.
+     */
+    public function reachesSensitiveFields(): bool
+    {
+        $token = $this->currentAccessToken();
+
+        if (! $token instanceof PersonalAccessToken) {
+            return false;
+        }
+
+        return in_array(ApiKeyScopeEnum::SensitiveFields->value, $token->abilities ?? [], true);
     }
 
     /**

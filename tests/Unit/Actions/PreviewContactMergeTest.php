@@ -363,6 +363,20 @@ class PreviewContactMergeTest extends TestCase
         $this->assertEquals($me->uuid, $preview['kept']['uuid']);
     }
 
+    #[Test]
+    public function it_keys_its_fingerprint_so_a_value_cannot_be_guessed_from_it(): void
+    {
+        $user = User::factory()->create();
+        $jim = Contact::factory()->create(['account_id' => $user->account_id]);
+        $james = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $jim->vault_id]);
+
+        $before = new PreviewContactMerge(user: $user, kept: $jim, absorbed: $james)->execute()['fingerprint'];
+        config(['app.key' => 'base64:another-key']);
+        $after = new PreviewContactMerge(user: $user, kept: $jim, absorbed: $james)->execute()['fingerprint'];
+
+        $this->assertNotSame($before, $after);
+    }
+
     private function contactIn(Vault $vault, StructureVersion $version, string $first, string $last): Contact
     {
         return Contact::factory()->create([

@@ -48,7 +48,7 @@ class ProfileViewModelTest extends TestCase
 
         $viewModel = new ProfileViewModel(user: $user);
 
-        $this->assertEquals('Jim Halpert', $viewModel->name());
+        $this->assertSame('Jim Halpert', $viewModel->name());
         $this->assertTrue($user->is($viewModel->user()));
     }
 
@@ -71,7 +71,7 @@ class ProfileViewModelTest extends TestCase
 
         $viewModel = new ProfileViewModel(user: $user);
 
-        $this->assertEquals('2 days ago', $viewModel->lastSavedAt());
+        $this->assertSame('2 days ago', $viewModel->lastSavedAt());
     }
 
     #[Test]
@@ -91,6 +91,6 @@ class ProfileViewModelTest extends TestCase
 
         $viewModel = new ProfileViewModel(user: $user);
 
-        $this->assertEquals('dwight.schrute@dundermifflin.com', $viewModel->email());
+        $this->assertSame('dwight.schrute@dundermifflin.com', $viewModel->email());
     }
 }

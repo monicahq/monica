@@ -35,8 +35,13 @@ class ContactDuplicateController extends Controller
             ->orderBy('id')
             ->paginate($perPage);
 
+        $hiddenFieldKeys = ContactDuplicateCandidateResource::fieldKeysHiddenFrom($request->user());
+
         return response()->json([
-            'data' => ContactDuplicateCandidateResource::collection($candidates->items())->resolve(),
+            'data' => array_map(
+                fn (ContactDuplicateCandidate $candidate): array => new ContactDuplicateCandidateResource($candidate, $hiddenFieldKeys)->resolve($request),
+                $candidates->items(),
+            ),
             'meta' => [
                 'page' => $candidates->currentPage(),
                 'per_page' => $candidates->perPage(),

@@ -174,12 +174,12 @@ class LifeEventFormBlockTest extends TestCase
         $this->assertTrue($projection['userWasThere']);
         $this->assertEquals(['unit' => 'minutes', 'amount' => '90'], $projection['duration']);
 
-        $this->assertEquals('put', $block->method());
+        $this->assertSame('put', $block->method());
         $this->assertEquals('details', $projection['step']);
         $this->assertEquals('2026-08-30', $projection['date']);
         $this->assertEquals([['id' => $pam->id, 'name' => 'Pam Beesly']], $projection['people']);
         $this->assertEquals(['title', 'duration_in_minutes', "field-{$channel->id}"], $projection['openPieces']);
-        $this->assertEquals('Call about the move', $block->pieceValue('title'));
+        $this->assertSame('Call about the move', $block->pieceValue('title'));
         $this->assertEquals('Mobile', $block->fieldsOf($call)[0]['rawValue']?->value_string);
     }
 

@@ -110,7 +110,7 @@ class KnowledgeMarkdownTest extends TestCase
     {
         $markdown = "```\n- [ ] not a task\n```\n\n- [ ] Call Jan";
 
-        $this->assertEquals(5, KnowledgeMarkdown::taskLine($markdown, 1));
+        $this->assertSame(5, KnowledgeMarkdown::taskLine($markdown, 1));
     }
 
     #[Test]
@@ -118,14 +118,14 @@ class KnowledgeMarkdownTest extends TestCase
     {
         $html = KnowledgeMarkdown::inline('**Cooper\'s** <b>Seafood</b>');
 
-        $this->assertEquals('<strong>Cooper\'s</strong> &lt;b&gt;Seafood&lt;/b&gt;', $html);
+        $this->assertSame('<strong>Cooper\'s</strong> &lt;b&gt;Seafood&lt;/b&gt;', $html);
     }
 
     #[Test]
     public function nothing_written_draws_nothing(): void
     {
-        $this->assertEquals('', KnowledgeMarkdown::toHtml(null));
-        $this->assertEquals('', KnowledgeMarkdown::inline(''));
+        $this->assertSame('', KnowledgeMarkdown::toHtml(null));
+        $this->assertSame('', KnowledgeMarkdown::inline(''));
         $this->assertEquals([], KnowledgeMarkdown::headings(null));
     }
 }

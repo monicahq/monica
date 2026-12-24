@@ -298,6 +298,23 @@ class FieldControllerTest extends TestCase
         $this->assertModelExists($field);
     }
 
+    #[Test]
+    public function it_refuses_to_stop_hiding_a_sensitive_field_without_the_scope(): void
+    {
+        Queue::fake();
+        [$user, $template, $row] = $this->placement();
+        $field = Field::factory()->sensitive()->create(['section_version_id' => $row->section_version_id, 'position' => 1]);
+        $url = $this->url($template, $row)."/fields/{$field->id}";
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken);
+        $this->json('PUT', $url, ['is_sensitive' => false])->assertUnprocessable()->assertJsonValidationErrors('is_sensitive');
+        $this->json('PUT', $url, ['label' => 'Badge number'])->assertOk()->assertJsonPath('data.attributes.is_sensitive', true);
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($user->createToken('Dwight’s trusted script', ['sensitive-fields'])->plainTextToken);
+        $this->json('PUT', $url, ['is_sensitive' => false])->assertOk()->assertJsonPath('data.attributes.is_sensitive', false);
+    }
+
     private function url(Template $template, StructureVersionSection $row): string
     {
         return "/api/v1/templates/{$template->uuid}/versions/1/sections/{$row->id}";

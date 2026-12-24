@@ -81,7 +81,7 @@ class CarddavDocsViewModel
     /** @var list<array{title: string, text: string}> */
     public const array CALENDARS = [
         ['title' => 'Dates calendar', 'text' => 'Each vault offers a calendar named “Vault name · dates”. Recurring dates appear as yearly, all-day events named after the contact and the field. When the year is unknown, the recurrence starts in the current year. Dates with an unknown month and fields marked sensitive are excluded, even when the key allows sensitive contact fields.'],
-        ['title' => 'Reminders task list', 'text' => '“Vault name · reminders” contains the deadlines awaiting an answer within Monica’s reminder window. The due time is displayed in your device’s time zone. Answered or cancelled deadlines leave the list. These are tasks, not calendar events: your app must support CalDAV tasks (VTODO) to show them.'],
+        ['title' => 'Reminders task list', 'text' => '“Vault name · reminders” contains the deadlines awaiting an answer within Monica’s reminder window. The due time is displayed in your device’s time zone. Answered or cancelled deadlines leave the list. A reminder reading a field marked sensitive is excluded unless the key allows sensitive fields. These are tasks, not calendar events: your app must support CalDAV tasks (VTODO) to show them.'],
         ['title' => 'Make changes in Monica', 'text' => 'Both subscriptions are read-only. Change a recurring date on the contact in Monica. Answer or manage a reminder in Monica; you cannot complete, reschedule or delete it from the synced task list.'],
     ];
 

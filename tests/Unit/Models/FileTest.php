@@ -21,8 +21,8 @@ class FileTest extends TestCase
     #[Test]
     public function it_is_written_under_the_account_and_then_the_vault(): void
     {
-        $this->assertEquals('accounts/12', File::directoryFor(12, null));
-        $this->assertEquals('accounts/12/vaults/7', File::directoryFor(12, 7));
+        $this->assertSame('accounts/12', File::directoryFor(12, null));
+        $this->assertSame('accounts/12/vaults/7', File::directoryFor(12, 7));
     }
 
     #[Test]

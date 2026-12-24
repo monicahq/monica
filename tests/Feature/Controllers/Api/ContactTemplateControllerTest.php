@@ -9,7 +9,9 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\Api;
 
+use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\FieldValue;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\Vault;
@@ -17,6 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
+use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
 class ContactTemplateControllerTest extends TestCase
@@ -91,6 +94,25 @@ class ContactTemplateControllerTest extends TestCase
         $this->json('PUT', "/api/v1/vaults/{$strangerVault->uuid}/contacts/{$strangerContact->uuid}/template", [
             'template' => $this->template($user, 'Coworker')->uuid,
         ])->assertNotFound();
+    }
+
+    #[Test]
+    public function it_refuses_a_template_that_shows_a_sensitive_value_to_a_key_without_the_scope(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $hidden = Structure::withFields($user, [['type' => FieldTypeEnum::Text, 'key' => 'badge', 'is_sensitive' => true]]);
+        $shown = Structure::withFields($user, [['type' => FieldTypeEnum::Text, 'key' => 'badge']]);
+        $shown->structure->update(['published_version_id' => $shown->id]);
+        $dwight = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $user->account_id, 'structure_version_id' => $hidden->id]);
+        FieldValue::factory()->create(['valuable_id' => $dwight->id, 'field_id' => $hidden->inputFields()->sole()->id, 'value_string' => 'Beet-1']);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->json('PUT', "/api/v1/vaults/{$vault->uuid}/contacts/{$dwight->uuid}/template", ['template' => $shown->structure->owner->uuid])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('template');
+
+        $this->assertSame($hidden->id, $dwight->refresh()->structure_version_id);
     }
 
     private function template(User $user, string $name): Template

@@ -48,7 +48,7 @@ class CountryCodesTest extends TestCase
         $account = Account::factory()->create();
         $this->country(account: $account, attributes: ['label' => 'Japan', 'country_code' => 'JP']);
 
-        $this->assertEquals('JP', new CountryCodes()->codeFor(accountId: $account->id, country: ' japan '));
+        $this->assertSame('JP', new CountryCodes()->codeFor(accountId: $account->id, country: ' japan '));
     }
 
     #[Test]
@@ -68,7 +68,7 @@ class CountryCodesTest extends TestCase
     {
         $account = Account::factory()->create();
 
-        $this->assertEquals('FR', new CountryCodes()->codeFor(accountId: $account->id, country: 'fr'));
+        $this->assertSame('FR', new CountryCodes()->codeFor(accountId: $account->id, country: 'fr'));
     }
 
     #[Test]

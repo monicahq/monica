@@ -30,8 +30,8 @@ class SupportRequestFormViewModelTest extends TestCase
 
         $viewModel = new SupportRequestFormViewModel(user: User::factory()->create());
 
-        $this->assertEquals('David and Jan', $viewModel->administratorNames());
-        $this->assertEquals('All 2 of them run this instance, and reply in person as soon as possible.', $viewModel->administratorLine());
+        $this->assertSame('David and Jan', $viewModel->administratorNames());
+        $this->assertSame('All 2 of them run this instance, and reply in person as soon as possible.', $viewModel->administratorLine());
     }
 
     #[Test]
@@ -48,8 +48,8 @@ class SupportRequestFormViewModelTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->assertEquals('billing', new SupportRequestFormViewModel(user: $user, selectedCategory: 'billing')->selectedCategory());
-        $this->assertEquals('feature', new SupportRequestFormViewModel(user: $user, selectedCategory: 'scranton')->selectedCategory());
+        $this->assertSame('billing', new SupportRequestFormViewModel(user: $user, selectedCategory: 'billing')->selectedCategory());
+        $this->assertSame('feature', new SupportRequestFormViewModel(user: $user, selectedCategory: 'scranton')->selectedCategory());
     }
 
     #[Test]

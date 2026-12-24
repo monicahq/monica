@@ -122,8 +122,8 @@ class AccountViewModelTest extends TestCase
 
         $viewModel = new AccountViewModel(account: $account);
 
-        $this->assertEquals(1, $viewModel->vaultCount());
-        $this->assertEquals(3, $viewModel->contactCount());
+        $this->assertSame(1, $viewModel->vaultCount());
+        $this->assertSame(3, $viewModel->contactCount());
     }
 
     #[Test]
@@ -136,8 +136,8 @@ class AccountViewModelTest extends TestCase
 
         $viewModel = new AccountViewModel(account: $account);
 
-        $this->assertEquals('5 MB', $viewModel->storageUsed());
-        $this->assertEquals('1 GB', $viewModel->storageLimit());
+        $this->assertSame('5 MB', $viewModel->storageUsed());
+        $this->assertSame('1 GB', $viewModel->storageLimit());
         $this->assertTrue($viewModel->hasStorageLimit());
     }
 

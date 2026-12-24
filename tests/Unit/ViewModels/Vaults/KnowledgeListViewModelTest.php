@@ -41,7 +41,7 @@ class KnowledgeListViewModelTest extends TestCase
         $this->assertEquals(['Name', 'City'], array_column($viewModel->columns(), 'name'));
         $this->assertEquals('<strong>Cooper\'s</strong>', $cells[0]['html']);
         $this->assertTrue($cells[1]['isBlank']);
-        $this->assertEquals('1 item', $viewModel->itemCount());
+        $this->assertSame('1 item', $viewModel->itemCount());
         $this->assertFalse($viewModel->startsAdding());
     }
 

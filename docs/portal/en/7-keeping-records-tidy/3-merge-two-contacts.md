@@ -4,7 +4,7 @@ title: Merge two contacts
 description: Merge two records of one person into one, choose what to keep where they disagree, and undo the merge if needed.
 slug: merge-two-contacts
 section: keeping-records-tidy
-last_updated: 2026-12-20
+last_updated: 2026-12-21
 ---
 
 # Merge two contacts
@@ -21,7 +21,7 @@ The contact that stands for you can stay, but it can never be absorbed into anot
 
 ## Relationships and life events
 
-A merge also moves the relationships of the other record and the life events it takes part in to the record that stays. A relationship the record that stays already has, with the same person and of the same type, is kept once. A life event both records took part in lists the person once.
+A merge also moves the relationships of the other record and the life events it takes part in to the record that stays. A relationship the record that stays already has, with the same person and of the same type, is kept once when both are current or both have ended. When one is current and the other has ended, both are kept. A life event both records took part in lists the person once.
 
 ## Merge them
 

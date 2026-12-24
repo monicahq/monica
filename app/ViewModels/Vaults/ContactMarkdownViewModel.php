@@ -346,7 +346,7 @@ class ContactMarkdownViewModel
 
     private function reaches(Field $field): bool
     {
-        return $this->reachesSensitiveFields || ! $field->is_sensitive;
+        return $this->reachesSensitiveFields || ! $field->holdsSensitiveValues();
     }
 
     /**

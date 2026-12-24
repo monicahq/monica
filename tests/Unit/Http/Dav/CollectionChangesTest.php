@@ -37,7 +37,7 @@ class CollectionChangesTest extends TestCase
         $vault = $this->vault();
         $contact = Contact::factory()->create($this->inVault($vault));
 
-        $this->assertEquals(
+        $this->assertSame(
             (string) $contact->updated_at->getTimestamp(),
             $this->changesIn($vault)->token(),
         );
@@ -53,7 +53,7 @@ class CollectionChangesTest extends TestCase
 
         $contact->delete();
 
-        $this->assertEquals(
+        $this->assertSame(
             (string) $contact->refresh()->deleted_at->getTimestamp(),
             $this->changesIn($vault)->token(),
         );
@@ -180,13 +180,13 @@ class CollectionChangesTest extends TestCase
         $this->travel(5)->seconds();
         $group = Group::factory()->create(['vault_id' => $vault->id]);
 
-        $this->assertEquals((string) $group->updated_at->getTimestamp(), $this->changesWithGroupsIn($vault)->token());
+        $this->assertSame((string) $group->updated_at->getTimestamp(), $this->changesWithGroupsIn($vault)->token());
 
         $this->travel(5)->seconds();
         $group->delete();
 
-        $this->assertEquals((string) $group->refresh()->deleted_at->getTimestamp(), $this->changesWithGroupsIn($vault)->token());
-        $this->assertNotEquals($this->changesWithGroupsIn($vault)->token(), $this->changesIn($vault)->token());
+        $this->assertSame((string) $group->refresh()->deleted_at->getTimestamp(), $this->changesWithGroupsIn($vault)->token());
+        $this->assertNotSame($this->changesWithGroupsIn($vault)->token(), $this->changesIn($vault)->token());
     }
 
     #[Test]

@@ -33,14 +33,14 @@ class KnowledgeNoteViewModelTest extends TestCase
 
         $viewModel = new KnowledgeNoteViewModel(user: $user, note: $note);
 
-        $this->assertEquals('Office', $viewModel->folderName());
+        $this->assertSame('Office', $viewModel->folderName());
         $this->assertFalse($viewModel->isEmpty());
-        $this->assertEquals("<p><strong>Best</strong> dressed</p>\n", $viewModel->html());
+        $this->assertSame("<p><strong>Best</strong> dressed</p>\n", $viewModel->html());
         $this->assertEquals([
             ['id' => $office->uuid, 'name' => 'Office', 'isSelected' => true],
             ['id' => $home->uuid, 'name' => 'Home', 'isSelected' => false],
         ], $viewModel->folders());
-        $this->assertEquals('Delete the note “Dundies”?', $viewModel->deleteTitle());
+        $this->assertSame('Delete the note “Dundies”?', $viewModel->deleteTitle());
         $this->assertStringStartsWith('Edited ', $viewModel->edited());
     }
 

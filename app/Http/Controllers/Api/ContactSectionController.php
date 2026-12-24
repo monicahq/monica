@@ -36,6 +36,8 @@ use Illuminate\Validation\ValidationException;
 
 class ContactSectionController extends Controller
 {
+    use RefusesSensitiveFields;
+
     public function update(Request $request, string $vault, string $contact, string $section): JsonResponse
     {
         $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
@@ -49,6 +51,8 @@ class ContactSectionController extends Controller
             ->whereNull('parent_field_id')
             ->filter(fn (Field $field): bool => $field->type->hasAnInput())
             ->values();
+
+        $this->refuseSensitiveFields($request, $fields);
 
         $fieldRules = FieldValueRules::for($fields, $vault);
 

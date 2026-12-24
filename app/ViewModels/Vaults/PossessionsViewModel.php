@@ -132,7 +132,7 @@ class PossessionsViewModel
 
     public function summary(): string
     {
-        $held = $this->possessions()->reject(fn (Possession $possession): bool => $possession->status->isNoLongerHeld());
+        $held = $this->heldPossessions();
         $count = $held->count();
         $locationCount = $this->locationTree()->ordered()->count();
         $locations = trans_choice(':count location|:count locations', $locationCount);
@@ -151,7 +151,7 @@ class PossessionsViewModel
         return once(fn (): PossessionLocationTreeBlock => new PossessionLocationTreeBlock(
             vault: $this->vault,
             tree: $this->locationTree(),
-            possessions: $this->possessions(),
+            possessions: $this->heldPossessions(),
             current: $this->location,
         ));
     }
@@ -263,6 +263,13 @@ class PossessionsViewModel
     }
 
     /** @return Collection<int, Possession> */
+    private function heldPossessions(): Collection
+    {
+        return once(fn (): Collection => $this->possessions()
+            ->reject(fn (Possession $possession): bool => $possession->status->isNoLongerHeld()));
+    }
+
+    /** @return Collection<int, Possession> */
     private function selected(): Collection
     {
         return once(function (): Collection {
@@ -336,7 +343,7 @@ class PossessionsViewModel
             'icon' => $type->icon ?? Section::DEFAULT_ICON,
             'tint' => VaultColourEnum::tintFor($type->colour),
             'place' => $this->place($possession),
-            'value' => $this->valueFormatter()->format($possession->declared_value, $possession->declared_value_currency),
+            'value' => $this->valueFormatter()->formatExact($possession->declared_value, $possession->declared_value_currency),
             'description' => $possession->description,
             'isLent' => $possession->activeLoan?->direction === PossessionLoanDirectionEnum::Lent,
             'photoUrl' => $mainPhoto instanceof File

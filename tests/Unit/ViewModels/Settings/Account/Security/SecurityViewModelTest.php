@@ -48,7 +48,7 @@ class SecurityViewModelTest extends TestCase
 
         $viewModel = new SecurityViewModel(user: $user);
 
-        $this->assertEquals('2 days ago', $viewModel->passwordChangedAt());
+        $this->assertSame('2 days ago', $viewModel->passwordChangedAt());
     }
 
     #[Test]

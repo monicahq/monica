@@ -47,8 +47,8 @@ class VaultSettingsViewModelTest extends TestCase
 
         $viewModel = new VaultSettingsViewModel(user: $user, vault: $vault);
 
-        $this->assertEquals('Work contact', $viewModel->currentTemplateName());
-        $this->assertEquals((string) $template->structure->published_version_id, $viewModel->currentStructureVersionId());
+        $this->assertSame('Work contact', $viewModel->currentTemplateName());
+        $this->assertSame((string) $template->structure->published_version_id, $viewModel->currentStructureVersionId());
     }
 
     #[Test]
@@ -60,7 +60,7 @@ class VaultSettingsViewModelTest extends TestCase
         $viewModel = new VaultSettingsViewModel(user: $user, vault: $vault);
 
         $this->assertNull($viewModel->currentTemplateName());
-        $this->assertEquals('', $viewModel->currentStructureVersionId());
+        $this->assertSame('', $viewModel->currentStructureVersionId());
     }
 
     #[Test]

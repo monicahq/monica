@@ -490,8 +490,15 @@ trait WritesMonicaFourItems
         // Monica keeps at most ten years between two suggestions; a longer stay in touch is that.
         $days = min($days, RhythmFrequencyEnum::MAXIMUM_DAYS);
 
+        // The same interval as Every week and Every two weeks, so the contact lands in their column on the board.
+        $frequency = match ($days) {
+            7 => RhythmFrequencyEnum::Weekly,
+            14 => RhythmFrequencyEnum::Fortnightly,
+            default => RhythmFrequencyEnum::Days,
+        };
+
         $triggerDate = $this->stayInTouchTriggerDate();
-        $rhythm = new CreateContactRhythm(user: $this->user, contact: $contact, frequency: RhythmFrequencyEnum::Days, days: $days)->execute();
+        $rhythm = new CreateContactRhythm(user: $this->user, contact: $contact, frequency: $frequency, days: $days)->execute();
 
         if ($triggerDate instanceof CarbonImmutable) {
             $rhythm->started_on = $triggerDate->subDays($days);
@@ -741,10 +748,14 @@ trait WritesMonicaFourItems
         $this->setValue($animal, $fields, 'caregivers/caregiver_person', relatedContact: $contact);
     }
 
+    /**
+     * Monica 4 shows a row on the page of `contact_is`, and its type says what `of_contact` is to
+     * that person: a `parent` row means that `of_contact` is the parent.
+     */
     private function writeARelationship(): void
     {
-        $one = $this->contactOf($this->payload('contact_is'));
-        $other = $this->contactOf($this->payload('of_contact'));
+        $one = $this->contactOf($this->payload('of_contact'));
+        $other = $this->contactOf($this->payload('contact_is'));
 
         if (! $one instanceof Contact || ! $other instanceof Contact) {
             $this->leaveOut(AccountImportReasonEnum::ContactNotInTheFile);

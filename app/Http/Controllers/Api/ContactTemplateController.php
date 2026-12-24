@@ -14,6 +14,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ContactResource;
 use App\Models\Contact;
 use App\Models\StructureVersion;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -43,8 +44,9 @@ class ContactTemplateController extends Controller
                 contact: $contact,
                 template: $template,
                 structureVersion: $version,
+                reachesSensitiveFields: $request->user()->reachesSensitiveFields(),
             )->execute();
-        } catch (InvalidArgumentException $e) {
+        } catch (AuthorizationException|InvalidArgumentException $e) {
             throw ValidationException::withMessages(['template' => $e->getMessage()]);
         }
 

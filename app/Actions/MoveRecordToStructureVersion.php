@@ -25,6 +25,7 @@ use App\Models\File;
 use App\Models\Reminder;
 use App\Models\StructureVersion;
 use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -55,6 +56,7 @@ class MoveRecordToStructureVersion
         private readonly bool $writesToLog = true,
         private ?FieldCorrespondence $correspondence = null,
         private readonly bool $reindexes = true,
+        private readonly bool $reachesSensitiveFields = true,
     ) {}
 
     public function execute(): Contact|Entity
@@ -165,6 +167,10 @@ class MoveRecordToStructureVersion
 
         if ($counterparts === []) {
             return;
+        }
+
+        if (! $this->reachesSensitiveFields && $this->correspondence()->revealsSensitiveValues($counterparts)) {
+            throw new AuthorizationException(__('This would show the values of a sensitive field, so it needs an API key with the sensitive fields scope.'));
         }
 
         $heldIds = array_keys($counterparts);

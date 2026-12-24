@@ -56,7 +56,7 @@ class VaultFormViewModelTest extends TestCase
 
         $this->assertFalse($viewModel->isFirstVault());
         $this->assertFalse($viewModel->values()['isDefault']);
-        $this->assertEquals('Personal', $viewModel->currentDefaultName());
+        $this->assertSame('Personal', $viewModel->currentDefaultName());
     }
 
     #[Test]

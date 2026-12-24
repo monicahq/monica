@@ -397,17 +397,17 @@ class DetectDuplicateContactsTest extends TestCase
         $vault = Vault::factory()->create();
         $contact = Contact::factory()->create(['vault_id' => $vault->id]);
 
-        $this->assertEquals(
+        $this->assertSame(
             new DetectDuplicateContacts($vault)->uniqueId(),
             new DetectDuplicateContacts($vault)->uniqueId(),
         );
 
-        $this->assertNotEquals(
+        $this->assertNotSame(
             new DetectDuplicateContacts($vault)->uniqueId(),
             new DetectDuplicateContacts($contact)->uniqueId(),
         );
 
-        $this->assertNotEquals(
+        $this->assertNotSame(
             new DetectDuplicateContacts($vault)->uniqueId(),
             new DetectDuplicateContacts()->uniqueId(),
         );

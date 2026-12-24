@@ -33,8 +33,8 @@ class SupportRequestContextTest extends TestCase
 
         $context = new SupportRequestContext($supportRequest);
 
-        $this->assertEquals('Michael Scott', $context->name());
-        $this->assertEquals('michael@scottpaper.com', $context->email());
+        $this->assertSame('Michael Scott', $context->name());
+        $this->assertSame('michael@scottpaper.com', $context->email());
         $this->assertEquals(
             ['Account', 'Access', 'Language', 'Version', 'Content', 'Signed up'],
             array_column($context->facts(), 'label'),
@@ -47,6 +47,6 @@ class SupportRequestContextTest extends TestCase
     {
         $supportRequest = SupportRequest::factory()->create(['user_id' => null]);
 
-        $this->assertEquals('Deleted user', new SupportRequestContext($supportRequest)->name());
+        $this->assertSame('Deleted user', new SupportRequestContext($supportRequest)->name());
     }
 }

@@ -34,7 +34,7 @@ class ResizeImageTest extends TestCase
             disk: 'local',
         )->execute();
 
-        $this->assertEquals('photos/1/beets.webp', $path);
+        $this->assertSame('photos/1/beets.webp', $path);
 
         Storage::disk('local')->assertExists($path);
 

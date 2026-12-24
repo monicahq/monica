@@ -273,4 +273,19 @@ class Reminder extends Model
     {
         $query->where('is_active', true);
     }
+
+    /**
+     * Scope the query to the rules that read no sensitive value. A rule is named after its field and
+     * its next date is the value itself, so a rule reading a sensitive value says as much as the value.
+     *
+     * The field of the value is asked as well as the field of the rule, because a rule in the trash is
+     * left on the old field when its record moves to another version of the template.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeWithoutSensitiveValues(Builder $query): void
+    {
+        $query->whereDoesntHave('field', fn (Builder $field): Builder => $field->withSensitiveValues())
+            ->whereDoesntHave('fieldValue.field', fn (Builder $field): Builder => $field->withSensitiveValues());
+    }
 }
