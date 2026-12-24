@@ -2,7 +2,7 @@
     "$schema": "https://www.schemastore.org/package.json",
     "private": true,
     "type": "module",
-    "packageManager": "bun@1.4.5",
+    "packageManager": "bun@1.5.0",
     "scripts": {
         "build": "vp build",
         "dev": "vp dev"
@@ -13,7 +13,7 @@
         "@alpinejs/morph": "^3.17.6",
         "@hotwired/turbo": "^8.0.23",
         "@imacrayon/alpine-ajax": "^0.12.7",
-        "@laravel/passkeys": "^0.4.1",
+        "@laravel/passkeys": "^0.4.2",
         "alpinejs": "^3.17.6",
         "instant.page": "^5.2.0",
         "tailwindcss": "^4.3.5"
@@ -21,16 +21,16 @@
     "devDependencies": {
         "@tailwindcss/vite": "^4.3.5",
         "concurrently": "^10.1.0",
-        "laravel-vite-plugin": "^3.2.1",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000",
-        "vite-plus": "^1.11.0"
+        "laravel-vite-plugin": "^3.2.2",
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001",
+        "vite-plus": "^1.11.1"
     },
     "overrides": {
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4000"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
     },
     "optionalDependencies": {
-        "@laravel/multiplex": "^0.4.5",
-        "@rollup/rollup-linux-x64-gnu": "^4.71.1",
+        "@laravel/multiplex": "^0.4.6",
+        "@rollup/rollup-linux-x64-gnu": "^5.2.1",
         "@tailwindcss/oxide-linux-x64-gnu": "^4.3.5",
         "lightningcss-linux-x64-gnu": "^1.33.0"
     }
