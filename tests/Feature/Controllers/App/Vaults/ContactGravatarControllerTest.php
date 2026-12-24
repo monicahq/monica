@@ -105,6 +105,23 @@ class ContactGravatarControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_never_sends_an_address_held_in_a_sensitive_repeater(): void
+    {
+        $this->fakeGravatar(['angela@private.com' => 'angela-face']);
+
+        [$user, $vault, $angela] = $this->contactOf(usesGravatar: true);
+        $this->address($angela, 'angela@private.com');
+        $repeater = Field::factory()->repeater()->sensitive()->create(['account_id' => $angela->account_id]);
+        Field::query()->whereKeyNot($repeater->id)->update(['parent_field_id' => $repeater->id]);
+
+        $this->actingAs($user)
+            ->get(route('contacts.gravatar.show', ['vault' => $vault, 'contact' => $angela]))
+            ->assertNotFound();
+
+        Http::assertNothingSent();
+    }
+
+    #[Test]
     public function it_answers_not_found_for_a_contact_reached_through_the_wrong_vault(): void
     {
         $this->fakeGravatar(['jim@dundermifflin.com' => 'jim-face']);

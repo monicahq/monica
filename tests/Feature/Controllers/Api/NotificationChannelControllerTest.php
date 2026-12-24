@@ -13,6 +13,7 @@ use App\Enums\NotificationChannelEnum;
 use App\Models\Account;
 use App\Models\NotificationChannel;
 use App\Models\User;
+use App\Notifications\ChannelProofCode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
@@ -113,6 +114,40 @@ class NotificationChannelControllerTest extends TestCase
         $response->assertJsonValidationErrors('destination');
         $this->assertSame('+15705550172', $this->channel($user, NotificationChannelEnum::Sms)->destination);
         NotificationFacade::assertNothingSent();
+    }
+
+    #[Test]
+    public function asking_for_a_code_for_another_number_withdraws_the_proof(): void
+    {
+        NotificationFacade::fake();
+        $user = $this->signedIn();
+        $this->channel($user, NotificationChannelEnum::Sms)->fill([
+            'is_enabled' => true,
+            'destination' => '+15705550172',
+            'proven_at' => now(),
+        ])->save();
+
+        $response = $this->json('POST', route('api.v1.notificationChannels.proof.store', 'sms'), ['destination' => '+15705550199']);
+
+        $response->assertCreated();
+        $response->assertJsonPath('data.attributes.destination', '+15705550199');
+        $response->assertJsonPath('data.attributes.is_proven', false);
+        $response->assertJsonPath('data.attributes.is_enabled', false);
+    }
+
+    #[Test]
+    public function it_refuses_a_fourth_code_within_a_minute_even_after_the_number_is_removed(): void
+    {
+        NotificationFacade::fake();
+        $user = $this->signedIn();
+
+        foreach (range(1, 3) as $attempt) {
+            $this->json('POST', route('api.v1.notificationChannels.proof.store', 'sms'), ['destination' => '+15705550199'])->assertCreated();
+            $this->json('DELETE', route('api.v1.notificationChannels.setup.destroy', 'sms'))->assertSuccessful();
+        }
+
+        $this->json('POST', route('api.v1.notificationChannels.proof.store', 'sms'), ['destination' => '+15705550199'])->assertTooManyRequests();
+        NotificationFacade::assertSentToTimes($user, ChannelProofCode::class, 3);
     }
 
     #[Test]

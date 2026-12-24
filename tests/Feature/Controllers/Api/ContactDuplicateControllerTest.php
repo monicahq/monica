@@ -11,6 +11,7 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Models\Contact;
 use App\Models\ContactDuplicateCandidate;
+use App\Models\Field;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -163,6 +164,52 @@ class ContactDuplicateControllerTest extends TestCase
         Sanctum::actingAs($user);
 
         $this->json('GET', "/api/v1/vaults/{$stranger->uuid}/duplicates")->assertNotFound();
+    }
+
+    #[Test]
+    public function it_holds_back_a_shared_value_of_a_sensitive_field(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $candidate = $this->candidateIn($vault);
+        $candidate->update(['reasons' => [
+            ['kind' => 'field', 'field_key' => 'private_email', 'value' => 'bigtuna@dundermifflin.com'],
+            ['kind' => 'field', 'field_key' => 'email', 'value' => 'jim@dundermifflin.com'],
+            ['kind' => 'name'],
+        ]]);
+        Field::factory()->sensitive()->create(['account_id' => $user->account_id, 'key' => 'private_email']);
+        Field::factory()->create(['account_id' => $user->account_id, 'key' => 'email']);
+        Field::factory()->sensitive()->create(['key' => 'email']);
+        $reasons = [
+            ['kind' => 'field', 'field_key' => 'private_email', 'value' => null],
+            ['kind' => 'field', 'field_key' => 'email', 'value' => 'jim@dundermifflin.com'],
+            ['kind' => 'name'],
+        ];
+
+        Sanctum::actingAs($user);
+
+        $listed = $this->json('GET', "/api/v1/vaults/{$vault->uuid}/duplicates")->assertOk();
+        $dismissed = $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/duplicates/{$candidate->id}/dismissal")->assertOk();
+
+        $this->assertEquals($reasons, $listed->json('data.0.attributes.reasons'));
+        $this->assertEquals($reasons, $dismissed->json('data.attributes.reasons'));
+    }
+
+    #[Test]
+    public function it_gives_a_shared_sensitive_value_to_a_key_with_the_scope(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $this->candidateIn($vault)->update(['reasons' => [['kind' => 'field', 'field_key' => 'private_email', 'value' => 'bigtuna@dundermifflin.com']]]);
+        Field::factory()->sensitive()->create(['account_id' => $user->account_id, 'key' => 'private_email']);
+
+        $this->withToken($user->createToken('Dwight’s script', ['sensitive-fields'])->plainTextToken);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/duplicates")
+            ->assertOk()
+            ->assertJsonPath('data.0.attributes.reasons.0.value', 'bigtuna@dundermifflin.com');
     }
 
     private function candidateIn(Vault $vault, int $score = 70): ContactDuplicateCandidate

@@ -153,7 +153,7 @@ class ContactListCatalogue
 
     public function isSensitive(int $sectionId, string $fieldKey): bool
     {
-        return $this->carriedField($sectionId, $fieldKey)?->is_sensitive === true;
+        return $this->carriedField($sectionId, $fieldKey)?->holdsSensitiveValues() === true;
     }
 
     /** @param  array{templateIds: list<int>}  $field */
@@ -239,7 +239,7 @@ class ContactListCatalogue
     private function isShown(Field $field): bool
     {
         return in_array($field->type, self::SHOWN_TYPES, true)
-            && ! $field->is_sensitive
+            && ! $field->holdsSensitiveValues()
             && $field->key !== self::BIRTHDAY_KEY;
     }
 
@@ -253,7 +253,7 @@ class ContactListCatalogue
                 $query->where('applies_to', StructureAppliesToEnum::Contact)
                     ->whereNotNull('published_version_id');
             })
-            ->with('structure.publishedVersion.sectionVersions.fields', 'structure.publishedVersion.sectionVersions.section')
+            ->with('structure.publishedVersion.sectionVersions.fields.parent', 'structure.publishedVersion.sectionVersions.section')
             ->orderBy('position')
             ->get();
     }

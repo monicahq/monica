@@ -172,7 +172,7 @@ class ContactListCells
 
         return Field::query()
             ->where('account_id', $this->vault->account_id)
-            ->where('is_sensitive', false)
+            ->withoutSensitiveValues()
             ->where(function (Builder $query) use ($types, $wantsBirthday, $fieldColumns): void {
                 if ($types !== []) {
                     $query->orWhereIn('type', $types);

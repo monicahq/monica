@@ -18,7 +18,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ReminderResource;
 use App\Models\Contact;
 use App\Models\Reminder;
+use App\Models\User;
 use App\Models\Vault;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -39,6 +41,7 @@ class ContactReminderController extends Controller
         ));
 
         $reminders = $contact->reminders()
+            ->unless($request->user()->reachesSensitiveFields(), fn (Builder $query): Builder => $query->withoutSensitiveValues())
             ->with(['vault', 'field', 'fieldValue', 'remindable'])
             ->orderBy('id')
             ->paginate($perPage);
@@ -92,7 +95,7 @@ class ContactReminderController extends Controller
 
         $contact = $this->contact($vault, $contact);
 
-        return new ReminderResource($this->reminder($contact, $reminder))->response()->setStatusCode(200);
+        return new ReminderResource($this->reminder($request->user(), $contact, $reminder))->response()->setStatusCode(200);
     }
 
     public function update(Request $request, string $vault, string $contact, string $reminder): JsonResponse
@@ -100,7 +103,7 @@ class ContactReminderController extends Controller
         $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
 
         $contact = $this->contact($vault, $contact);
-        $reminder = $this->reminder($contact, $reminder);
+        $reminder = $this->reminder($request->user(), $contact, $reminder);
 
         $validated = $request->validate([
             'name' => ['sometimes', 'required', 'string', 'max:255'],
@@ -126,7 +129,7 @@ class ContactReminderController extends Controller
             throw ValidationException::withMessages([$e->field ?? 'starts_on' => $e->getMessage()]);
         }
 
-        return new ReminderResource($this->reminder($contact, $reminder->uuid))->response()->setStatusCode(200);
+        return new ReminderResource($this->reminder($request->user(), $contact, $reminder->uuid))->response()->setStatusCode(200);
     }
 
     public function destroy(Request $request, string $vault, string $contact, string $reminder): Response
@@ -135,7 +138,7 @@ class ContactReminderController extends Controller
 
         $contact = $this->contact($vault, $contact);
 
-        new DestroyReminder(user: $request->user(), reminder: $this->reminder($contact, $reminder))->execute();
+        new DestroyReminder(user: $request->user(), reminder: $this->reminder($request->user(), $contact, $reminder))->execute();
 
         return response()->noContent(204);
     }
@@ -148,9 +151,10 @@ class ContactReminderController extends Controller
             ->firstOrFail();
     }
 
-    private function reminder(Contact $contact, string $uuid): Reminder
+    private function reminder(User $user, Contact $contact, string $uuid): Reminder
     {
         return $contact->reminders()
+            ->unless($user->reachesSensitiveFields(), fn (Builder $query): Builder => $query->withoutSensitiveValues())
             ->where('uuid', $uuid)
             ->with(['vault', 'field', 'fieldValue', 'remindable'])
             ->firstOrFail();

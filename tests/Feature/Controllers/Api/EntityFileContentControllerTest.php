@@ -81,6 +81,18 @@ class EntityFileContentControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_withholds_a_file_held_in_a_sensitive_repeater_from_a_key_without_the_scope(): void
+    {
+        [$user, $vault, $goat] = $this->goat();
+        $repeater = Field::factory()->repeater()->sensitive()->create(['account_id' => $user->account_id]);
+        Field::query()->whereKeyNot($repeater->id)->update(['parent_field_id' => $repeater->id]);
+        $file = File::query()->sole();
+        $url = "/api/v1/vaults/{$vault->uuid}/entities/{$goat->uuid}/files/{$file->uuid}/content";
+
+        $this->withToken($user->createToken('Plain')->plainTextToken)->get($url)->assertNotFound();
+    }
+
+    #[Test]
     public function it_returns_not_found_for_an_entity_reached_through_another_vault(): void
     {
         [$user, , $goat] = $this->goat();

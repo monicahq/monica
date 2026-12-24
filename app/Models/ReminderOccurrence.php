@@ -331,4 +331,15 @@ class ReminderOccurrence extends Model
 
         return $record->is_archived !== true;
     }
+
+    /**
+     * Scope the query to the deadlines of the rules that read no sensitive value, the deleted rules
+     * among them, since their answered deadlines stay readable.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeWithoutSensitiveValues(Builder $query): void
+    {
+        $query->whereIn('reminder_id', Reminder::withTrashed()->withoutSensitiveValues()->select('id'));
+    }
 }

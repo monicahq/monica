@@ -127,7 +127,7 @@ RUN php artisan view:cache
 
 FROM runtime AS assets
 
-COPY --from=oven/bun:1.4.5-alpine /usr/local/bin/bun /usr/local/bin/bun
+COPY --from=oven/bun:1.5.0-alpine /usr/local/bin/bun /usr/local/bin/bun
 RUN set -eux; \
     \
     bun install --ignore-scripts --frozen-lockfile --silent; \

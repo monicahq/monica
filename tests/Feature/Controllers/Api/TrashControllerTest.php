@@ -11,8 +11,11 @@ namespace Tests\Feature\Controllers\Api;
 
 use App\Actions\DestroyContact;
 use App\Models\Contact;
+use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\LifeEvent;
 use App\Models\LifeEventParticipant;
+use App\Models\Reminder;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -149,6 +152,35 @@ class TrashControllerTest extends TestCase
         $this->assertModelMissing($jan);
     }
 
+    #[Test]
+    public function it_does_not_find_a_deleted_reminder_reading_a_sensitive_field(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $reminder] = $this->deletedReminderReadingASensitiveField();
+
+        Sanctum::actingAs($user);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/trash")->assertOk()->assertJsonCount(0, 'data')->assertJsonPath('meta.total', 0);
+        $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/trash/reminder/{$reminder->uuid}/restoration")->assertNotFound();
+        $this->json('DELETE', "/api/v1/vaults/{$vault->uuid}/trash/reminder/{$reminder->uuid}")->assertNotFound();
+        $this->assertSoftDeleted($reminder);
+    }
+
+    #[Test]
+    public function it_restores_a_reminder_reading_a_sensitive_field_for_a_key_with_the_scope(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $reminder] = $this->deletedReminderReadingASensitiveField();
+
+        $this->withToken($user->createToken('Dwight’s script', ['sensitive-fields'])->plainTextToken);
+
+        $this->json('GET', "/api/v1/vaults/{$vault->uuid}/trash")->assertOk()->assertJsonPath('data.0.id', $reminder->uuid);
+        $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/trash/reminder/{$reminder->uuid}/restoration")->assertOk();
+        $this->assertNotSoftDeleted($reminder);
+    }
+
     /** @return array{0: User, 1: Vault, 2: Contact, 3: LifeEvent} */
     private function janDeletedWithALifeEvent(): array
     {
@@ -161,5 +193,18 @@ class TrashControllerTest extends TestCase
         new DestroyContact(user: $user, contact: $jan)->execute();
 
         return [$user, $vault, $jan, $lifeEvent];
+    }
+
+    /** @return array{0: User, 1: Vault, 2: Reminder} */
+    private function deletedReminderReadingASensitiveField(): array
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $meredith = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $field = Field::factory()->recurringDate()->sensitive()->create(['account_id' => $user->account_id]);
+        $value = FieldValue::factory()->recurringDate('2010-04-17')->create(['valuable_id' => $meredith->id, 'field_id' => $field->id]);
+        $reminder = Reminder::factory()->create(['field_value_id' => $value->id, 'deleted_at' => now()]);
+
+        return [$user, $vault, $reminder];
     }
 }

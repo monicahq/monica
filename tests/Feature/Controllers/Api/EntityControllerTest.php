@@ -286,6 +286,22 @@ class EntityControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_hides_a_value_held_in_a_sensitive_repeater_from_a_key_without_the_scope(): void
+    {
+        [$user, $vault, , $version, $entity] = $this->goat();
+        $species = $version->inputFields()->firstOrFail();
+        $repeater = Field::factory()->repeater()->sensitive()->create(['account_id' => $user->account_id]);
+        Field::query()->whereKey($species->id)->update(['parent_field_id' => $repeater->id]);
+
+        $this->withToken($user->createToken('Dwight’s script')->plainTextToken)
+            ->json('GET', "/api/v1/vaults/{$vault->uuid}/entities/{$entity->uuid}")
+            ->assertOk()
+            ->assertJsonPath('data.attributes.fields.0.value', null)
+            ->assertJsonPath('data.attributes.fields.0.input', null)
+            ->assertJsonPath('data.attributes.fields.0.is_hidden', true);
+    }
+
+    #[Test]
     public function it_shows_an_entity_with_its_values(): void
     {
         [$user, $vault, , $version, $entity] = $this->goat();

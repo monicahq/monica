@@ -225,4 +225,25 @@ class Notification extends Model
             ->whereNull('digest_id')
             ->where('held_until', '<=', now());
     }
+
+    /**
+     * Scope the query to the notifications that repeat no sensitive value. The title of one about a
+     * deadline is the name of its reminder, and a summary lists the titles of what it carried, so a
+     * summary carrying one such deadline is left out whole.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeWithoutSensitiveValues(Builder $query): void
+    {
+        $readable = ReminderOccurrence::query()->withoutSensitiveValues()->select('id');
+
+        $query
+            ->where(fn (Builder $about): Builder => $about
+                ->whereNull('notifiable_id')
+                ->orWhere('notifiable_type', '!=', ReminderOccurrence::class)
+                ->orWhereIn('notifiable_id', $readable))
+            ->whereDoesntHave('folded', fn (Builder $carried): Builder => $carried
+                ->where('notifiable_type', ReminderOccurrence::class)
+                ->whereNotIn('notifiable_id', $readable));
+    }
 }

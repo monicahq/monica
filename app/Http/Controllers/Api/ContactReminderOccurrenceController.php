@@ -41,6 +41,7 @@ class ContactReminderOccurrenceController extends Controller
             category: $validated['category'] ?? null,
             perPage: $perPage,
             page: max(1, (int) $request->query('page', '1')),
+            reachesSensitiveFields: $request->user()->reachesSensitiveFields(),
         );
 
         return response()->json([

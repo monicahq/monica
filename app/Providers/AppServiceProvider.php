@@ -386,6 +386,10 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(3)->by("testimonials-minute:{$request->user()?->id}"),
             Limit::perHour(10)->by("testimonials-hour:{$request->user()?->id}"),
         ]);
+        RateLimiter::for('channel-proof', fn (Request $request): array => [
+            Limit::perMinute(3)->by("channel-proof-minute:{$request->user()?->id}"),
+            Limit::perDay(10)->by("channel-proof-day:{$request->user()?->id}"),
+        ]);
         RateLimiter::for('passkey', fn (Request $request): Limit => Limit::perMinute(self::MAX_LOGIN_ATTEMPTS)
             ->by($request->string('credential.id')->lower()->toString().'|'.$request->ip()));
         RateLimiter::for('confirm-password', fn (Request $request): Limit => Limit::perMinute(self::MAX_LOGIN_ATTEMPTS)

@@ -56,6 +56,7 @@ class VCardMerger
             'avatar',
             'nameRepresentations',
             'fieldValues' => fn (MorphMany $query): MorphMany => self::values($query, includeDetached: true),
+            'structureVersion.sectionVersions.fields.parent',
             'structureVersion.sectionVersions.fields.valueList.items',
         ];
     }
@@ -302,7 +303,7 @@ class VCardMerger
                 continue;
             }
 
-            if ($value->field->is_sensitive && ! $this->reachesSensitiveFields) {
+            if ($value->field->holdsSensitiveValues() && ! $this->reachesSensitiveFields) {
                 continue;
             }
 
@@ -322,7 +323,7 @@ class VCardMerger
     private function writeCategories(VCard $card, Contact $contact): void
     {
         $fields = collect(new OwnedFields($contact, preloaded: $this->preloaded)->categoryFields())
-            ->reject(fn (Field $field): bool => $field->is_sensitive && ! $this->reachesSensitiveFields);
+            ->reject(fn (Field $field): bool => $field->holdsSensitiveValues() && ! $this->reachesSensitiveFields);
 
         if ($fields->isEmpty()) {
             return;
@@ -565,7 +566,7 @@ class VCardMerger
         }
 
         return $query
-            ->with(['field', 'valueListItem'])
+            ->with(['field.parent', 'valueListItem'])
             ->orderBy('field_id')
             ->orderByRaw('field_value_row_id is null desc')
             ->orderBy('field_value_row_id');

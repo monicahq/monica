@@ -439,6 +439,20 @@ class VCardMergerTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_a_value_held_in_a_sensitive_repeater_out_of_the_card_of_a_key_that_cannot_reach_it(): void
+    {
+        $user = User::factory()->create();
+        $version = Structure::withFields($user, [['type' => FieldTypeEnum::Phone, 'label' => 'Private line']]);
+        $repeater = Field::factory()->repeater()->sensitive()->create(['account_id' => $user->account_id]);
+        Field::query()->whereKey($this->fieldsOf($version)[0]->id)->update(['parent_field_id' => $repeater->id]);
+        $contact = $this->contact(['structure_version_id' => $version->id]);
+        $this->value($contact, $version, 0, ['value_string' => '+15705559999']);
+
+        $this->assertStringNotContainsString('+15705559999', new VCardMerger()->merge($contact));
+        $this->assertStringContainsString('+15705559999', new VCardMerger(reachesSensitiveFields: true)->merge($contact));
+    }
+
+    #[Test]
     public function it_writes_a_lunar_date_without_a_year_only_in_monica_s_own_property(): void
     {
         $user = User::factory()->create();

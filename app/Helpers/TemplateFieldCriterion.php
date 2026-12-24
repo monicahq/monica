@@ -139,7 +139,7 @@ class TemplateFieldCriterion implements FilterCriterion
         foreach ($condition->fields as $identity) {
             $fields = $this->resolve($identity, $scope)['fields'];
 
-            if ($fields->contains(fn (Field $field): bool => $field->is_sensitive)
+            if ($fields->contains(fn (Field $field): bool => $field->holdsSensitiveValues())
                 || ($fields->isEmpty() && $identity->wasSensitive($scope))) {
                 return true;
             }

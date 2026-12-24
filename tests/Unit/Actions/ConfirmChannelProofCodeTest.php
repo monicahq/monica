@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\ConfirmChannelProofCode;
+use App\Actions\UpdateNotificationChannel;
 use App\Enums\NotificationChannelEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\ProofCodeIsNotValid;
@@ -117,6 +118,35 @@ class ConfirmChannelProofCodeTest extends TestCase
         $this->expectExceptionMessage('No code has been sent to this destination.');
 
         new ConfirmChannelProofCode(user: $user, channel: $channel, code: '123456')->execute();
+    }
+
+    #[Test]
+    public function a_number_changed_during_the_confirmation_stays_unproven(): void
+    {
+        Queue::fake();
+        [$user, $channel] = $this->awaitingCode();
+        new UpdateNotificationChannel(
+            user: $user,
+            channel: $channel->fresh(),
+            isEnabled: false,
+            destination: '+15705550199',
+        )->execute();
+
+        try {
+            new ConfirmChannelProofCode(user: $user, channel: $channel, code: '123456')->execute();
+            $this->fail('A code sent to the number before proved the new one.');
+        } catch (ProofCodeIsNotValid $e) {
+            $this->assertSame('That is not the code we sent.', $e->getMessage());
+        }
+
+        $channel->refresh();
+
+        $this->assertSame('+15705550199', $channel->destination);
+        $this->assertNull($channel->proven_at);
+        Queue::assertNotPushed(
+            LogUserAction::class,
+            fn (LogUserAction $job): bool => $job->action === UserActionEnum::NotificationChannelProven,
+        );
     }
 
     #[Test]

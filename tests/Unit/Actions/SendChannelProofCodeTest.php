@@ -184,6 +184,77 @@ class SendChannelProofCodeTest extends TestCase
     }
 
     #[Test]
+    public function a_new_number_takes_the_old_proof_away_and_switches_the_channel_off(): void
+    {
+        NotificationFacade::fake();
+        [$user, $channel] = $this->readyTextMessage();
+        $channel->update(['is_enabled' => true, 'proven_at' => now()]);
+
+        new SendChannelProofCode(user: $user, channel: $channel, destination: '+15705550199')->execute();
+
+        $channel->refresh();
+
+        $this->assertSame('+15705550199', $channel->destination);
+        $this->assertNull($channel->proven_at);
+        $this->assertFalse($channel->is_enabled);
+        NotificationFacade::assertSentTo(
+            $user,
+            ChannelProofCode::class,
+            fn (ChannelProofCode $sent): bool => $sent->channel->destination === '+15705550199',
+        );
+    }
+
+    #[Test]
+    public function the_same_number_typed_again_stays_proven(): void
+    {
+        NotificationFacade::fake();
+        [$user, $channel] = $this->readyTextMessage();
+        $channel->update(['is_enabled' => true, 'proven_at' => now()]);
+
+        new SendChannelProofCode(user: $user, channel: $channel, destination: '+15705550172')->execute();
+
+        $channel->refresh();
+
+        $this->assertNotNull($channel->proven_at);
+        $this->assertTrue($channel->is_enabled);
+    }
+
+    #[Test]
+    public function a_new_number_refused_inside_the_wait_is_not_kept(): void
+    {
+        NotificationFacade::fake();
+        $this->freezeTime();
+        [$user, $channel] = $this->readyTextMessage();
+        $channel->update(['proof_sent_count' => 1, 'proof_last_sent_at' => now()->subSeconds(20)]);
+
+        try {
+            new SendChannelProofCode(user: $user, channel: $channel, destination: '+15705550199')->execute();
+            $this->fail('A code was sent inside the wait.');
+        } catch (AuthorizationException) {
+            NotificationFacade::assertNothingSent();
+        }
+
+        $this->assertSame('+15705550172', $channel->refresh()->destination);
+    }
+
+    #[Test]
+    public function it_cannot_change_where_telegram_sends(): void
+    {
+        NotificationFacade::fake();
+        [$user, $channel] = $this->readyTextMessage(NotificationChannelEnum::Telegram);
+        $channel->update(['is_enabled' => true, 'destination' => '918273645']);
+
+        try {
+            new SendChannelProofCode(user: $user, channel: $channel, destination: '555000111')->execute();
+            $this->fail('Telegram was told where to send.');
+        } catch (AuthorizationException) {
+            NotificationFacade::assertNothingSent();
+        }
+
+        $this->assertSame('918273645', $channel->refresh()->destination);
+    }
+
+    #[Test]
     public function a_channel_in_another_account_is_not_found(): void
     {
         NotificationFacade::fake();
