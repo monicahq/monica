@@ -37,6 +37,7 @@ use App\Enums\LogSourceEnum;
 use App\Enums\RelationshipTypeEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderSourceEnum;
+use App\Enums\RhythmFrequencyEnum;
 use App\Enums\ValueListEnum;
 use App\Enums\VersionStatusEnum;
 use App\Helpers\KeepInTouchList;
@@ -85,6 +86,7 @@ use Illuminate\Support\Facades\Storage;
 use Laravel\Pennant\Feature;
 use Mockery;
 use PDOException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
@@ -343,6 +345,33 @@ class WriteAccountImportItemTest extends TestCase
 
         $this->assertNull($rhythm->snoozed_until);
         $this->assertSame('2027-03-03', KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->michael)->nextOn()->toDateString());
+    }
+
+    #[Test]
+    #[DataProvider('frequenciesTheBoardHasAColumnFor')]
+    public function it_turns_a_stay_in_touch_of_whole_weeks_into_the_rhythm_of_the_board(int $days, RhythmFrequencyEnum $frequency): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-21 10:00'));
+        $import = $this->startedWithNoInteractions();
+        $item = $this->stayInTouchItemOf($import, '2027-01-08T00:00:00.000000Z');
+        $item->update(['payload' => [...$item->payload, 'stay_in_touch_days' => $days]]);
+
+        $this->writeEveryItem($import);
+
+        $rhythm = $this->rhythmOfDwight($import);
+
+        $this->assertSame($frequency, $rhythm->frequency);
+        $this->assertSame('2027-01-08', KeepInTouchSchedule::for(rhythm: $rhythm, user: $this->michael)->nextOn()->toDateString());
+    }
+
+    /** @return array<string, array{int, RhythmFrequencyEnum}> */
+    public static function frequenciesTheBoardHasAColumnFor(): array
+    {
+        return [
+            'a week' => [7, RhythmFrequencyEnum::Weekly],
+            'two weeks' => [14, RhythmFrequencyEnum::Fortnightly],
+            'another number of days' => [21, RhythmFrequencyEnum::Days],
+        ];
     }
 
     #[Test]
