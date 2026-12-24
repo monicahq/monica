@@ -859,7 +859,7 @@ Route::middleware(['auth', 'active', 'verified:auth.verification.notice'])->grou
 
     Route::get('settings/account/notifications', [NotificationChannelController::class, 'index'])->name('settings.notifications.index');
     Route::put('settings/account/notifications/{channel}', [NotificationChannelController::class, 'update'])->name('settings.notifications.update');
-    Route::post('settings/account/notifications/{channel}/proof', [ChannelProofController::class, 'create'])->name('settings.notifications.proof.store');
+    Route::post('settings/account/notifications/{channel}/proof', [ChannelProofController::class, 'create'])->middleware('throttle:channel-proof')->name('settings.notifications.proof.store');
     Route::put('settings/account/notifications/{channel}/proof', [ChannelProofController::class, 'update'])->name('settings.notifications.proof.update');
     Route::post('settings/account/notifications/{channel}/test', [ChannelTestController::class, 'create'])->name('settings.notifications.test.store');
     Route::post('settings/account/notifications/{channel}/connection', [ChannelConnectionController::class, 'create'])->name('settings.notifications.connection.store');
