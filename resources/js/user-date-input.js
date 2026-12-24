@@ -10,6 +10,10 @@
  */
 const numericOrders = { 'd/m/Y': ['d', 'm', 'y'], 'm/d/Y': ['m', 'd', 'y'], 'Y-m-d': ['y', 'm', 'd'] };
 
+const digitsIn = { d: 2, m: 2, y: 4 };
+
+const separatorFor = (format) => (format === 'Y-m-d' ? '-' : '/');
+
 const pad = (number) => String(number).padStart(2, '0');
 
 const isRealDate = (year, month, day) => {
@@ -28,7 +32,7 @@ const monthNames = (language, withDay) => {
     });
 };
 
-const readerFor = (format, language) => {
+export const readerFor = (format, language) => {
     if (format === 'j F Y') {
         const normalize = (name) => name.toLocaleLowerCase(language).replace(/\s+/gu, ' ');
         // Russian, Polish and Greek bend the month after a day number, so both forms are read.
@@ -57,9 +61,12 @@ const readerFor = (format, language) => {
     }
 
     const order = numericOrders[format] ?? numericOrders['Y-m-d'];
+    // Eight digits in a row can only be split one way, and a phone's number pad offers nothing else.
+    const digitsOnly = new RegExp(`^${order.map((key) => `(\\d{${digitsIn[key]}})`).join('')}$`);
 
     return (text) => {
-        const match = text.trim().match(/^(\d{1,4})\D+(\d{1,2})\D+(\d{1,4})$/);
+        const typed = text.trim();
+        const match = typed.match(/^(\d{1,4})\D+(\d{1,2})\D+(\d{1,4})$/) ?? typed.match(digitsOnly);
 
         if (! match) {
             return null;
@@ -83,7 +90,28 @@ const writerFor = (format, language) => {
 
         const parts = { d: day, m: month, y: year };
 
-        return (numericOrders[format] ?? numericOrders['Y-m-d']).map((key) => parts[key]).join(format === 'Y-m-d' ? '-' : '/');
+        return (numericOrders[format] ?? numericOrders['Y-m-d']).map((key) => parts[key]).join(separatorFor(format));
+    };
+};
+
+/**
+ * The number pad of a phone has no separator key. When the digit just typed no longer fits in the
+ * day, month or year before it, the separator goes in front of that digit.
+ */
+export const separatorFillerFor = (format) => {
+    const order = numericOrders[format];
+
+    if (! order) {
+        return (text) => text;
+    }
+
+    return (text) => {
+        const parts = text.split(/\D+/);
+        const isLast = parts.length >= order.length;
+
+        return ! isLast && parts.at(-1).length === digitsIn[order[parts.length - 1]] + 1
+            ? `${text.slice(0, -1)}${separatorFor(format)}${text.slice(-1)}`
+            : text;
     };
 };
 
@@ -115,7 +143,7 @@ const release = (element) => {
 };
 
 const enhance = (native, settings) => {
-    const { read, write, invalidMessage, example, inputMode } = settings;
+    const { read, write, fillSeparator, invalidMessage, example, inputMode } = settings;
     const text = document.createElement('input');
     const pickerButton = native.parentElement.querySelector('[data-user-date-picker]');
     const canOpenPicker = typeof native.showPicker === 'function';
@@ -212,8 +240,17 @@ const enhance = (native, settings) => {
         native.dispatchEvent(new Event('change', { bubbles: true }));
     };
 
-    text.addEventListener('input', () => {
+    text.addEventListener('input', (event) => {
         typing = true;
+
+        // Only while typing at the end: deleting, pasting or correcting the middle is left alone.
+        if (event.inputType === 'insertText' && ! event.isComposing && text.selectionStart === text.value.length) {
+            const filled = fillSeparator(text.value);
+
+            if (filled !== text.value) {
+                text.value = filled;
+            }
+        }
 
         const iso = text.value.trim() === '' ? '' : read(text.value);
 
@@ -292,6 +329,7 @@ export default () => {
         const settings = {
             read: readerFor(dateFormat, language),
             write: writerFor(dateFormat, language),
+            fillSeparator: separatorFillerFor(dateFormat),
             invalidMessage: dateInvalid ?? '',
             example: dateExample ?? '',
             inputMode: dateFormat === 'j F Y' ? 'text' : 'numeric',
