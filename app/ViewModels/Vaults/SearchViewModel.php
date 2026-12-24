@@ -22,6 +22,7 @@ use App\Models\Vault;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 
 class SearchViewModel
 {
@@ -151,7 +152,7 @@ class SearchViewModel
         $matched = $record->matchedField($words, withSensitive: true);
 
         return [
-            'name' => $record->searchableName(),
+            'name' => Str::before($record->searchableName(), "\n"),
             'markedName' => $this->marked($record->searchableName(), $words),
             'url' => $this->url($record),
             'avatarUrl' => match (true) {

@@ -166,6 +166,24 @@ class SearchRecordsTest extends TestCase
     }
 
     #[Test]
+    public function it_finds_a_contact_by_their_nickname_and_their_maiden_name(): void
+    {
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            $this->markTestSkipped('A full-text index sees only committed rows, and RefreshDatabase never commits.');
+        }
+
+        config(['scout.driver' => 'database']);
+        [$user, $vault] = $this->dunderMifflin();
+        $jim = $this->contact($vault, 'Jim', 'Halpert');
+        $jim->update(['nickname' => 'Big Tuna']);
+        $phyllis = $this->contact($vault, 'Phyllis', 'Vance');
+        $phyllis->update(['maiden_name' => 'Lapin']);
+
+        $this->assertSame([$jim->id], $this->found($user, $vault, 'tuna'));
+        $this->assertSame([$phyllis->id], $this->found($user, $vault, 'lapin'));
+    }
+
+    #[Test]
     public function it_groups_entities_under_their_type(): void
     {
         $this->useSearchEngine();
