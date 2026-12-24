@@ -78,7 +78,7 @@
                     @endif
 
                     @if ($entry['narrative'])
-                      <p class="text-sm text-pretty text-muted">{{ $entry['narrative'] }}</p>
+                      <p class="text-sm text-pretty whitespace-pre-line text-muted">{{ $entry['narrative'] }}</p>
                     @endif
 
                     @if ($entry['with'] !== [] || $entry['userWasThere'])

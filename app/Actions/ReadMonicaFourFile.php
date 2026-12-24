@@ -75,13 +75,14 @@ class ReadMonicaFourFile
     /** @var array<string, true> */
     private array $ownNaturesUsed = [];
 
-    /** @var array{genders: array<string, string|null>, contact_field_types: array<string, array<string, mixed>>, life_event_types: array<string, array<string, mixed>>, life_event_categories: array<string, string|null>, activity_types: array<string, array<string, mixed>>} */
+    /** @var array{genders: array<string, string|null>, contact_field_types: array<string, array<string, mixed>>, life_event_types: array<string, array<string, mixed>>, life_event_categories: array<string, string|null>, activity_types: array<string, array<string, mixed>>, activity_type_categories: array<string, string|null>} */
     private array $references = [
         'genders' => [],
         'contact_field_types' => [],
         'life_event_types' => [],
         'life_event_categories' => [],
         'activity_types' => [],
+        'activity_type_categories' => [],
     ];
 
     public function __construct(
@@ -382,7 +383,7 @@ class ReadMonicaFourFile
         foreach ($calls as $call) {
             $this->count('calls');
             $this->add('call', $call['uuid'] ?? null, [
-                ...Arr::only($call['properties'] ?? [], ['called_at', 'content']),
+                ...Arr::only($call['properties'] ?? [], ['called_at', 'content', 'contact_called', 'emotions']),
                 'contact' => $contact,
                 'created_at' => $call['created_at'] ?? null,
             ]);
@@ -395,10 +396,12 @@ class ReadMonicaFourFile
             $this->add('conversation', $conversation['uuid'] ?? null, [
                 'contact' => $contact,
                 'happened_at' => Arr::get($conversation, 'properties.happened_at'),
+                'channel' => Arr::get($conversation, 'properties.contact_field_type'),
                 'messages' => array_map(fn (array $message): array => [
                     'content' => (string) Arr::get($message, 'properties.content', ''),
                     'written_by_me' => (bool) Arr::get($message, 'properties.written_by_me', false),
-                ], is_array($messages) ? $messages : []),
+                    'written_at' => Arr::get($message, 'properties.written_at'),
+                ], is_array($messages) ? array_values(array_filter($messages, is_array(...))) : []),
                 'created_at' => $conversation['created_at'] ?? null,
             ]);
         }
@@ -498,7 +501,8 @@ class ReadMonicaFourFile
                 'contact_field_types' => $this->references['contact_field_types'][$uuid] = Arr::only($properties, ['name', 'type', 'protocol']),
                 'life_event_types' => $this->references['life_event_types'][$uuid] = ['key' => $properties['translation_key'] ?? null, 'category' => $properties['category'] ?? null],
                 'life_event_categories' => $this->references['life_event_categories'][$uuid] = $properties['translation_key'] ?? null,
-                'activity_types' => $this->references['activity_types'][$uuid] = Arr::only($properties, ['translation_key', 'name']),
+                'activity_types' => $this->references['activity_types'][$uuid] = Arr::only($properties, ['translation_key', 'name', 'category']),
+                'activity_type_categories' => $this->references['activity_type_categories'][$uuid] = $properties['name'] ?? null,
                 default => null,
             };
         }

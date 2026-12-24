@@ -29,12 +29,12 @@ Accepted when `version` is `1.0-preview.1`. Each row says where a value lands; a
 | `note` | `notes.note` row (keeps leading indentation and trailing blank lines; CRLF becomes LF, HTML tags are still removed) |
 | `photo` / `document` uuids | `photos.image` / `documents.file` rows, the file decoded at read time |
 | `reminder` | `CreateContactReminder`: `one_time` Once, `week` Weekly, `month` Monthly, `year` Yearly, interval `frequency_number`; starts at the next occurrence from today. A past `one_time` becomes a note on the contact, dated its day. `description` becomes a note, since a Monica reminder holds only a name. `inactive` is deactivated after creation. The remembrance reminder, listed both among the reminders and as `deceased_reminder`, is written once |
-| `life_event` | Life event of the nature in the table below, `name` as title, `note` as narrative (does not count as an interaction; on Me, adds no other participant) |
-| `call` | `call` life event, `content` as narrative, you were there (counts for Last in touch, not Last seen) |
-| `conversation` | `message` life event, its messages as the narrative, one line each, you were there (counts for Last in touch, not Last seen) |
-| `activity` uuid | One `time_together` life event per activity, every contact referring to it as participant, `summary` as title, you were there (counts for Last in touch, not Last seen) |
+| `life_event` | Life event of the nature in the table below, `name` as title, `note` as narrative (does not count as an interaction; on Me, adds no other participant; narratives longer than 65,535 bytes are cut between characters and marked as partly written) |
+| `call` | `call` life event, `content` as narrative, then "Emotions: a, b"; `contact_called` picks Incoming or Outgoing in the Direction field, or becomes a "Direction: Incoming/Outgoing" line when the account's Call type no longer offers that choice, you were there (counts for Last in touch, not Last seen; cut at 65,535 bytes and marked as partly written) |
+| `conversation` | `message` life event, "Channel: name" from `contact_field_type`, then its messages one line each with their `written_at` time (and date only when it differs from `happened_at`), you were there (counts for Last in touch, not Last seen; cut at 65,535 bytes and marked as partly written) |
+| `activity` uuid | One `time_together` life event per activity, every contact referring to it as participant, `summary` as title, `description` as narrative, then "Type: name" and "Category: name", you were there (counts for Last in touch, not Last seen; cut at 65,535 bytes and marked as partly written) |
 | `pet` | Entity of the Basic animal template: name, Species from `category`, the contact as caregiver |
-| `gift`, `debt`, `task` | One note each, starting "Gift", "Debt" or "Task" and listing its properties |
+| `gift`, `debt`, `task` | One note each, starting "Gift", "Debt" or "Task" and listing its properties, with "Date: day" for a gift and "Completed: day", in the user's timezone, for a completed task. Gift `recipient` and `photos` are not imported |
 
 ## Natures and relationship types
 

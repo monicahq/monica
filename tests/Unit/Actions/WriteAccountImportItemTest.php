@@ -1407,6 +1407,372 @@ class WriteAccountImportItemTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_who_called_and_how_it_felt(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $this->writeEveryItem($import);
+
+        $call = LifeEvent::query()->whereHas('lifeEventType', fn ($query) => $query->where('key', 'call'))->sole();
+
+        $this->assertSame("Beet harvest is early this year.\nEmotions: happy", $call->narrative);
+        $this->assertSame(['direction' => 'Incoming'], $this->choicesOf($call));
+    }
+
+    #[Test]
+    public function it_keeps_when_each_message_was_written_and_what_it_was_written_on(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $this->writeEveryItem($import);
+
+        $narrative = (string) LifeEvent::query()->whereHas('lifeEventType', fn ($query) => $query->where('key', 'message'))->value('narrative');
+
+        $this->assertStringContainsString('Channel: Phone', $narrative);
+        $this->assertStringContainsString(': Identity theft is not a joke. (10:00)', $narrative);
+        $this->assertStringContainsString('Michael Scott: Bears, beets, Battlestar Galactica. (10:01)', $narrative);
+    }
+
+    #[Test]
+    public function it_omits_direction_and_emotions_when_a_call_has_none(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'call')->firstOrFail();
+        $payload = $item->payload;
+        unset($payload['contact_called']);
+        $payload['emotions'] = [];
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $call = LifeEvent::query()->whereHas('lifeEventType', fn ($query) => $query->where('key', 'call'))->sole();
+
+        $this->assertSame('Beet harvest is early this year.', $call->narrative);
+        $this->assertSame([], $this->choicesOf($call));
+    }
+
+    #[Test]
+    public function it_writes_a_call_the_user_made_as_outgoing(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'call')->firstOrFail();
+        $item->update(['payload' => [...$item->payload, 'contact_called' => false]]);
+
+        $this->writeEveryItem($import);
+
+        $call = LifeEvent::query()->whereHas('lifeEventType', fn ($query) => $query->where('key', 'call'))->sole();
+
+        $this->assertStringNotContainsString('Direction:', (string) $call->narrative);
+        $this->assertSame(['direction' => 'Outgoing'], $this->choicesOf($call));
+    }
+
+    #[Test]
+    public function it_reads_the_direction_of_a_call_by_what_the_choice_is_called_today(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $this->directionChoice('incoming')->update(['label' => 'Outgoing']);
+        $this->directionChoice('outgoing')->update(['label' => 'Incoming']);
+        $import = $this->started();
+
+        $this->writeEveryItem($import);
+
+        $call = LifeEvent::query()->whereHas('lifeEventType', fn ($query) => $query->where('key', 'call'))->sole();
+
+        $this->assertSame(['direction' => 'Incoming'], $this->choicesOf($call));
+    }
+
+    #[Test]
+    public function it_writes_the_direction_of_a_call_in_its_text_when_the_choice_is_gone(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $this->directionChoice('incoming')->update(['label' => 'Missed']);
+        $import = $this->started();
+
+        $this->writeEveryItem($import);
+
+        $call = LifeEvent::query()->whereHas('lifeEventType', fn ($query) => $query->where('key', 'call'))->sole();
+
+        $this->assertStringContainsString('Direction: Incoming', (string) $call->narrative);
+        $this->assertSame([], $this->choicesOf($call));
+    }
+
+    #[Test]
+    public function it_omits_the_channel_when_a_conversation_has_none_or_an_unknown_uuid(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'conversation')->firstOrFail();
+        $item->update(['payload' => [...$item->payload, 'channel' => '70000000-0000-4000-8000-999999999999', 'messages' => [[
+            'content' => 'Unknown channel here.',
+            'written_by_me' => false,
+            'written_at' => null,
+        ]]]]);
+        $without = $item->replicate();
+        $without->source_uuid = null;
+        $without->payload = [...$without->payload, 'channel' => null, 'messages' => [[
+            'content' => 'No channel here.',
+            'written_by_me' => false,
+            'written_at' => null,
+        ]]];
+        $without->save();
+
+        $this->writeEveryItem($import);
+
+        $narrativeOf = fn (string $content): string => (string) LifeEvent::query()
+            ->where('vault_id', $import->vault_id)
+            ->whereHas('lifeEventType', fn ($query) => $query->where('key', 'message'))
+            ->get()
+            ->firstOrFail(fn (LifeEvent $lifeEvent): bool => str_contains((string) $lifeEvent->narrative, $content))
+            ->narrative;
+
+        $this->assertStringNotContainsString('Channel:', $narrativeOf('No channel here.'));
+        $this->assertStringNotContainsString('Channel:', $narrativeOf('Unknown channel here.'));
+    }
+
+    #[Test]
+    public function it_omits_a_same_day_midnight_date_and_prints_a_different_day_without_midnight_time(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'conversation')->firstOrFail();
+        $messages = $item->payload['messages'];
+        $messages[0]['written_at'] = '2019-06-01T00:00:00Z';
+        $messages[1]['written_at'] = '2019-06-02T00:00:00Z';
+        $item->update(['payload' => [...$item->payload, 'messages' => $messages]]);
+
+        $this->writeEveryItem($import);
+
+        $narrative = (string) LifeEvent::query()->whereHas('lifeEventType', fn ($query) => $query->where('key', 'message'))->value('narrative');
+
+        $this->assertStringContainsString('Identity theft is not a joke.', $narrative);
+        $this->assertStringNotContainsString('Identity theft is not a joke. (2019-06-01', $narrative);
+        $this->assertStringContainsString('Bears, beets, Battlestar Galactica. (2019-06-02)', $narrative);
+        $this->assertStringNotContainsString('Bears, beets, Battlestar Galactica. (2019-06-02 00:00)', $narrative);
+    }
+
+    #[Test]
+    public function it_ignores_non_array_entries_in_a_conversation(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'conversation')->firstOrFail();
+        $item->update(['payload' => [...$item->payload, 'messages' => [
+            'not-an-array',
+            null,
+            [
+                'content' => 'Identity theft is not a joke, Jim.',
+                'written_by_me' => false,
+                'written_at' => null,
+            ],
+        ]]]);
+
+        $this->writeEveryItem($import);
+
+        $lifeEvent = LifeEvent::query()->whereHas('lifeEventType', fn ($query) => $query->where('key', 'message'))->firstOrFail();
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertStringContainsString('Identity theft is not a joke, Jim.', (string) $lifeEvent->narrative);
+    }
+
+    #[Test]
+    public function it_cuts_a_narrative_too_long_for_the_column_between_characters(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'conversation')->firstOrFail();
+        $item->update(['payload' => [...$item->payload, 'messages' => [[
+            'content' => str_repeat('é', 70000),
+            'written_by_me' => false,
+            'written_at' => null,
+        ]]]]);
+
+        $this->writeEveryItem($import);
+
+        $lifeEvent = LifeEvent::query()->whereHas('lifeEventType', fn ($query) => $query->where('key', 'message'))->firstOrFail();
+        $narrative = (string) $lifeEvent->narrative;
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $item->reason);
+        $this->assertLessThanOrEqual(65535, strlen($narrative));
+        $this->assertGreaterThanOrEqual(65533, strlen($narrative));
+        $this->assertTrue(mb_check_encoding($narrative, 'UTF-8'));
+        $this->assertStringEndsWith('é', $narrative);
+    }
+
+    #[Test]
+    public function it_cuts_the_narrative_of_an_activity_too_long_for_the_column(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'activity')->firstOrFail();
+        $item->update(['payload' => [...$item->payload, 'description' => str_repeat('ü', 40000)]]);
+
+        $this->writeEveryItem($import);
+
+        $narrative = (string) LifeEvent::query()->where('title', 'Booze cruise')->value('narrative');
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $item->reason);
+        $this->assertLessThanOrEqual(65535, strlen($narrative));
+        $this->assertTrue(mb_check_encoding($narrative, 'UTF-8'));
+        $this->assertStringStartsWith(str_repeat('ü', 10), $narrative);
+    }
+
+    #[Test]
+    public function it_cuts_the_narrative_of_a_life_event_too_long_for_the_column(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'life_event')->firstOrFail();
+        $item->update(['payload' => [...$item->payload, 'note' => str_repeat('é', 40000)]]);
+
+        $this->writeEveryItem($import);
+
+        $lifeEvent = $item->refresh()->record;
+
+        $this->assertInstanceOf(LifeEvent::class, $lifeEvent);
+        $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $item->reason);
+        $this->assertLessThanOrEqual(65535, strlen((string) $lifeEvent->narrative));
+        $this->assertTrue(mb_check_encoding((string) $lifeEvent->narrative, 'UTF-8'));
+    }
+
+    #[Test]
+    public function it_cuts_the_narrative_of_a_journal_entry_too_long_for_the_column(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'journal_entry')->get()->firstOrFail(fn (AccountImportItem $candidate): bool => ($candidate->payload['type'] ?? null) === 'entry');
+        $item->update(['payload' => [...$item->payload, 'post' => str_repeat('ü', 40000)]]);
+
+        $this->writeEveryItem($import);
+
+        $lifeEvent = $item->refresh()->record;
+
+        $this->assertInstanceOf(LifeEvent::class, $lifeEvent);
+        $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $item->reason);
+        $this->assertLessThanOrEqual(65535, strlen((string) $lifeEvent->narrative));
+        $this->assertTrue(mb_check_encoding((string) $lifeEvent->narrative, 'UTF-8'));
+    }
+
+    #[Test]
+    public function it_keeps_the_type_and_category_of_an_activity(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $this->writeEveryItem($import);
+
+        $narrative = (string) LifeEvent::query()->where('title', 'Booze cruise')->value('narrative');
+
+        $this->assertStringContainsString('On Lake Wallenpaupack.', $narrative);
+        $this->assertStringContainsString('Type: just hung out', $narrative);
+        $this->assertStringContainsString('Category: Simple activities', $narrative);
+    }
+
+    #[Test]
+    public function it_omits_the_category_when_an_activity_type_has_none(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $references = $import->source_references;
+
+        foreach ($references['activity_types'] as &$type) {
+            $type['category'] = null;
+        }
+
+        unset($type);
+        $import->update(['source_references' => $references]);
+
+        $this->writeEveryItem($import);
+
+        $narrative = (string) LifeEvent::query()->where('title', 'Booze cruise')->value('narrative');
+
+        $this->assertStringContainsString('Type: just hung out', $narrative);
+        $this->assertStringNotContainsString('Category:', $narrative);
+    }
+
+    #[Test]
+    public function it_writes_an_activity_whose_type_is_not_a_uuid(): void
+    {
+        new CreateDefaultLifeEventTypes(user: $this->michael)->handle();
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'activity')->firstOrFail();
+        $item->update(['payload' => [...$item->payload, 'type' => ['not', 'a', 'uuid']]]);
+
+        $this->writeEveryItem($import);
+
+        $narrative = (string) LifeEvent::query()->where('title', 'Booze cruise')->value('narrative');
+
+        $this->assertSame(AccountImportOutcomeEnum::Imported, $item->refresh()->outcome);
+        $this->assertStringContainsString('On Lake Wallenpaupack.', $narrative);
+        $this->assertStringNotContainsString('Type:', $narrative);
+    }
+
+    #[Test]
+    public function it_keeps_the_date_of_a_gift_and_omits_a_malformed_one(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['gifts'] ?? []));
+        $payload = $item->payload;
+        $payload['gifts'][0]['date'] = '2019-11-30T00:00:00Z';
+        $payload['gifts'][] = ['comment' => 'Teapot', 'amount' => 20, 'status' => 'offered', 'date' => 'not-a-date'];
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $gift = (string) FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Gift: Oven mitt%')->value('value_text');
+        $malformed = (string) FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Gift: Teapot%')->value('value_text');
+
+        $this->assertStringContainsString('Date: 2019-11-30', $gift);
+        $this->assertStringNotContainsString('Date:', $malformed);
+    }
+
+    #[Test]
+    public function it_keeps_the_day_a_completed_task_was_done_and_omits_it_otherwise(): void
+    {
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['tasks'] ?? []));
+        $payload = $item->payload;
+        $payload['tasks'][] = ['title' => 'Order paper', 'completed' => false, 'completed_at' => '2019-09-07T00:00:00Z'];
+        $payload['tasks'][] = ['title' => 'Shred memo', 'completed' => true, 'completed_at' => 'not-a-date'];
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $done = (string) FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Task: Plan the fun run%')->value('value_text');
+        $incomplete = (string) FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Task: Order paper%')->value('value_text');
+        $malformed = (string) FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Task: Shred memo%')->value('value_text');
+
+        $this->assertStringContainsString('Completed: 2019-09-06', $done);
+        $this->assertStringNotContainsString('Completed:', $incomplete);
+        $this->assertStringNotContainsString('Completed:', $malformed);
+    }
+
+    #[Test]
+    public function it_dates_a_completed_task_on_the_day_it_was_for_its_user(): void
+    {
+        $this->michael->update(['timezone' => 'Europe/Paris']);
+        $import = $this->started();
+        $item = $import->items()->where('kind', 'contact')
+            ->get()
+            ->firstOrFail(fn (AccountImportItem $candidate): bool => ! empty($candidate->payload['tasks'] ?? []));
+        $payload = $item->payload;
+        $payload['tasks'][0]['completed_at'] = '2019-09-06T23:30:00Z';
+        $item->update(['payload' => $payload]);
+
+        $this->writeEveryItem($import);
+
+        $note = (string) FieldValue::query()->where('field_key', 'note')->where('value_text', 'like', 'Task: Plan the fun run%')->value('value_text');
+
+        $this->assertStringContainsString('Completed: 2019-09-07', $note);
+    }
+
+    #[Test]
     public function it_keeps_when_a_contact_was_created_in_a_monica_4_file(): void
     {
         $this->travelTo(CarbonImmutable::parse('2026-12-21 12:00:00', 'UTC'));
@@ -1962,6 +2328,24 @@ class WriteAccountImportItemTest extends TestCase
         )->execute();
 
         return $import->refresh();
+    }
+
+    private function directionChoice(string $key): ValueListItem
+    {
+        $call = LifeEventType::query()->where('account_id', $this->michael->account_id)->where('key', 'call')->sole();
+        $direction = $call->structure->publishedVersion->sectionVersions->flatMap->fields->firstWhere('key', 'direction');
+
+        return ValueListItem::query()->where('value_list_id', $direction->value_list_id)->where('key', $key)->sole();
+    }
+
+    /** @return array<string, string> */
+    private function choicesOf(LifeEvent $lifeEvent): array
+    {
+        return $lifeEvent->fieldValues()
+            ->with('valueListItem')
+            ->get()
+            ->mapWithKeys(fn (FieldValue $value): array => [$value->field_key => (string) $value->valueListItem?->label])
+            ->all();
     }
 
     private function stayInTouchItemOf(AccountImport $import, ?string $triggerDate = null): AccountImportItem
