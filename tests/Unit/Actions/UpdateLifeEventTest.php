@@ -365,6 +365,23 @@ class UpdateLifeEventTest extends TestCase
     }
 
     #[Test]
+    public function it_records_the_absence_when_the_first_participant_is_in_the_trash(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim, $pam] = $this->office();
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $lifeEvent = $this->record($user, $vault, $pam, $lunch, participants: [$jim]);
+
+        $pam->delete();
+
+        $this->update($user, $vault, $jim, $lifeEvent, $lunch, '2026-06-01', userWasThere: false);
+
+        $this->assertFalse($lifeEvent->refresh()->user_was_there);
+        $this->assertDatabaseHas('life_event_participants', ['life_event_id' => $lifeEvent->id, 'participant_id' => $pam->id, 'position' => 0]);
+    }
+
+    #[Test]
     public function it_refuses_to_say_the_user_missed_a_life_event_about_their_own_contact(): void
     {
         Queue::fake();
