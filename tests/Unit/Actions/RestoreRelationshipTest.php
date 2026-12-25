@@ -119,6 +119,32 @@ class RestoreRelationshipTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_an_ended_parentage_link_that_would_close_a_loop(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $michael = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael', 'last_name' => 'Scott']);
+        $dwight = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight', 'last_name' => 'Schrute']);
+        $type = RelationshipType::factory()->system(RelationshipTypeEnum::ParentChild)->create(['account_id' => $user->account_id]);
+        $attributes = [
+            'account_id' => $user->account_id,
+            'vault_id' => $vault->id,
+            'relationship_type_id' => $type->id,
+        ];
+        Relationship::factory()->create([...$attributes, 'contact_a_id' => $dwight->id, 'contact_b_id' => $michael->id, 'status' => RelationshipStatusEnum::Current]);
+        $ended = Relationship::factory()->create([...$attributes, 'contact_a_id' => $michael->id, 'contact_b_id' => $dwight->id, 'status' => RelationshipStatusEnum::Ended, 'deleted_at' => now()]);
+
+        try {
+            new RestoreRelationship(user: $user, vault: $vault, relationship: $ended)->execute();
+            $this->fail('The parentage loop was restored.');
+        } catch (CannotRestoreFromTheTrash $e) {
+            $this->assertSame('That would make somebody their own ancestor.', $e->getMessage());
+        }
+
+        $this->assertSoftDeleted($ended);
+    }
+
+    #[Test]
     public function it_restores_an_ended_link_beside_a_current_one(): void
     {
         $user = User::factory()->create();

@@ -58,20 +58,18 @@ class RestoreRelationship
             throw new ModelNotFoundException('This record is not deleted.');
         }
 
-        if ($this->relationship->status !== RelationshipStatusEnum::Current) {
-            return;
-        }
-
         $relationshipType = $this->relationship->relationshipType()->withTrashed()->firstOrFail();
 
         try {
-            $this->refuseADuplicateRelationship(
-                relationshipType: $relationshipType,
-                sideA: $this->relationship->contactA,
-                sideB: $this->relationship->contactB,
-                vaultId: $this->relationship->vault_id,
-                ignoring: $this->relationship->id,
-            );
+            if ($this->relationship->status === RelationshipStatusEnum::Current) {
+                $this->refuseADuplicateRelationship(
+                    relationshipType: $relationshipType,
+                    sideA: $this->relationship->contactA,
+                    sideB: $this->relationship->contactB,
+                    vaultId: $this->relationship->vault_id,
+                    ignoring: $this->relationship->id,
+                );
+            }
 
             $this->refuseALoopInParentage(
                 relationshipType: $relationshipType,
