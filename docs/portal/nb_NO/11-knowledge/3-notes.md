@@ -4,7 +4,7 @@ title: Skriv notater
 description: Skriv fri tekst i en mappe, med overskrifter, punkter og oppgaver du kan krysse av mens du leser.
 slug: notater
 section: kunnskap
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Skriv notater
@@ -58,6 +58,14 @@ Menyen **Markdown** ved siden av **Endre** arbeider med teksten i notatet slik d
 - **Last ned som MD** lagrer den som en `.md`-fil oppkalt etter notatet.
 
 Menyen vises når et notat har noe tekst.
+
+## Eksporter et notat som PDF
+
+Bruk en PDF for å gi et notat til noen som ikke bruker Monica, eller for å skrive det ut. Klikk **Eksporter som PDF** ved siden av menyen **Markdown**. Nettleseren åpner utskriftsvinduet sitt: velg å lagre som PDF der, eller velg en skriver.
+
+PDF-en inneholder tittelen og den formaterte teksten, uten mappene og knappene rundt. Sidestørrelsen, og eventuell dato eller adresse som nettleseren legger til i kantene, stilles inn i det samme vinduet.
+
+Knappen vises når et notat har noe tekst.
 
 ## Endre eller slett et notat
 

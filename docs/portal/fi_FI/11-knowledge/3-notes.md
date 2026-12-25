@@ -4,7 +4,7 @@ title: Kirjoita muistiinpanoja
 description: Kirjoita vapaata tekstiä kansioon otsikoin, luetelmin ja tehtävin, jotka voit rastittaa lukiessasi.
 slug: muistiinpanot
 section: tietopankki
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Kirjoita muistiinpanoja
@@ -58,6 +58,14 @@ Kun luet muistiinpanoa, rastita tehtävän ruutu merkitäksesi sen tehdyksi ja p
 - **Lataa MD-muodossa** tallentaa sen `.md`-tiedostona, joka on nimetty muistiinpanon mukaan.
 
 Valikko ilmestyy, kun muistiinpanossa on tekstiä.
+
+## Vie muistiinpano PDF-muodossa
+
+Käytä PDF:ää, kun haluat antaa muistiinpanon jollekulle, joka ei käytä Monicaa, tai tulostaa sen. Napsauta **Markdown**-valikon vieressä olevaa **Vie PDF-muodossa** -painiketta. Selain avaa tulostusikkunansa: valitse siinä tallennus PDF-muotoon tai valitse tulostin.
+
+PDF sisältää otsikon ja muotoillun tekstin ilman niitä ympäröiviä kansioita ja painikkeita. Sivun koko sekä mahdollinen päivämäärä tai osoite, jonka selain lisää sivun reunoihin, asetetaan samassa ikkunassa.
+
+Painike ilmestyy, kun muistiinpanossa on tekstiä.
 
 ## Muokkaa tai poista muistiinpano
 

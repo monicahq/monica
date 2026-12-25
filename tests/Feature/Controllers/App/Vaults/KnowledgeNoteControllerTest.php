@@ -39,7 +39,8 @@ class KnowledgeNoteControllerTest extends TestCase
             ->assertOk()
             ->assertSee('Add a link')
             ->assertSee('name="body"', escape: false)
-            ->assertSee('x-data="knowledgeNoteEditor()"', escape: false);
+            ->assertSee('x-data="knowledgeNoteEditor()"', escape: false)
+            ->assertDontSee('Export as PDF');
     }
 
     #[Test]
@@ -61,7 +62,24 @@ class KnowledgeNoteControllerTest extends TestCase
             ->assertSee('&lt;script&gt;', escape: false)
             ->assertDontSee('<script>alert(1)</script>', escape: false)
             ->assertSee(route('knowledge.noteTasks.update', [$vault, $note]), escape: false)
-            ->assertSee(route('knowledge.noteMarkdown.show', [$vault, $note]), escape: false);
+            ->assertSee(route('knowledge.noteMarkdown.show', [$vault, $note]), escape: false)
+            ->assertSee('Export as PDF');
+    }
+
+    #[Test]
+    public function it_offers_no_export_of_an_empty_note(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $note = KnowledgeNote::factory()->create([
+            'knowledge_folder_id' => KnowledgeFolder::factory()->create(['vault_id' => $vault->id])->id,
+            'body' => null,
+        ]);
+
+        $this->actingAs($user)->get(route('knowledge.notes.show', [$vault, $note]))
+            ->assertOk()
+            ->assertSee('This note is empty. Use Edit to write in it.')
+            ->assertDontSee('Export as PDF');
     }
 
     #[Test]

@@ -4,7 +4,7 @@ title: Écrire des notes
 description: Écrivez du texte libre dans un dossier, avec des titres, des puces et des tâches que vous cochez en lisant.
 slug: ecrire-des-notes
 section: connaissances
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Écrire des notes
@@ -58,6 +58,14 @@ Le menu **Markdown** à côté de **Éditer** travaille avec le texte de la note
 - **Télécharger en MD** l’enregistre sous forme de fichier `.md` qui porte le nom de la note.
 
 Le menu apparaît dès qu’une note contient du texte.
+
+## Exporter une note en PDF
+
+Utilisez un PDF pour donner une note à quelqu’un qui n’utilise pas Monica, ou pour l’imprimer. Cliquez sur **Exporter en PDF** à côté du menu **Markdown**. Votre navigateur ouvre sa fenêtre d’impression : choisissez-y d’enregistrer en PDF, ou sélectionnez une imprimante.
+
+Le PDF contient le titre et le texte mis en forme, sans les dossiers ni les boutons qui les entourent. Le format de la page, ainsi que la date ou l’adresse que votre navigateur ajoute éventuellement sur les bords, se règlent dans cette même fenêtre.
+
+Le bouton apparaît dès qu’une note contient du texte.
 
 ## Modifier ou supprimer une note
 
