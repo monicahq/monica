@@ -12,6 +12,7 @@ namespace Tests\Unit\Actions;
 use App\Actions\UpdateTimezone;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
+use App\Models\NotificationPreference;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -49,5 +50,31 @@ class UpdateTimezoneTest extends TestCase
                 && $job->user->id === $user->id
                 && $job->parameters === ['name' => 'Europe/Lisbon'],
         );
+    }
+
+    #[Test]
+    public function it_moves_the_notification_time_zone_with_the_user(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create(['timezone' => 'UTC']);
+        $preference = NotificationPreference::factory()->create(['account_id' => $user->account_id, 'timezone' => 'UTC']);
+
+        new UpdateTimezone(user: $user, timezone: 'Europe/Paris')->execute();
+
+        $this->assertSame('Europe/Paris', $preference->refresh()->timezone);
+    }
+
+    #[Test]
+    public function it_keeps_a_notification_time_zone_chosen_apart_from_the_user(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create(['timezone' => 'UTC']);
+        $preference = NotificationPreference::factory()->create(['account_id' => $user->account_id, 'timezone' => 'Asia/Tokyo']);
+
+        new UpdateTimezone(user: $user, timezone: 'Europe/Paris')->execute();
+
+        $this->assertSame('Asia/Tokyo', $preference->refresh()->timezone);
     }
 }
