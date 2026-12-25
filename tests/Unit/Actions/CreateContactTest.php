@@ -29,7 +29,9 @@ use App\Models\Vault;
 use App\Models\VaultDefaultTemplate;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
@@ -411,6 +413,35 @@ class CreateContactTest extends TestCase
 
         $this->assertInstanceOf(Contact::class, $pam);
         $this->assertInstanceOf(Contact::class, $partial);
+    }
+
+    #[Test]
+    public function it_locks_the_account_before_writing_a_partial_contact(): void
+    {
+        if (DB::connection()->getDriverName() === 'sqlite') {
+            $this->markTestSkipped('SQLite has no row locks.');
+        }
+
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $version = $this->publishedContactVersion($user->account);
+
+        $steps = [];
+        DB::listen(function (QueryExecuted $query) use (&$steps): void {
+            if (preg_match('/^select \* from [`"]accounts[`"] .* for update$/', $query->sql) === 1) {
+                $steps[] = 'lock the account';
+            }
+
+            if (preg_match('/^insert into [`"]contacts[`"]/', $query->sql) === 1) {
+                $steps[] = 'write the contact';
+            }
+        });
+
+        new CreateContact(user: $user, vault: $vault, structureVersion: $version, firstName: 'Bob', lastName: 'Vance', isPartial: true)->execute();
+
+        $this->assertSame(['lock the account', 'write the contact'], $steps);
     }
 
     #[Test]
