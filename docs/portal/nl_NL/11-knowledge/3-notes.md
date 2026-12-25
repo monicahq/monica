@@ -4,7 +4,7 @@ title: Notities schrijven
 description: Schrijf vrije tekst in een map, met kopjes, opsommingen en taken die je kunt afvinken terwijl je leest.
 slug: notities-schrijven
 section: kennis
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Notities schrijven
@@ -58,6 +58,14 @@ Het menu **Markdown** naast **Bewerken** werkt met de tekst van de notitie zoals
 - **Downloaden als MD** slaat hem op als `.md`-bestand met de naam van de notitie.
 
 Het menu verschijnt zodra een notitie wat tekst heeft.
+
+## Een notitie als PDF exporteren
+
+Gebruik een PDF om een notitie te geven aan iemand die Monica niet gebruikt, of om hem af te drukken. Klik op **Exporteren als PDF** naast het menu **Markdown**. Je browser opent zijn afdrukvenster: kies daar om als PDF op te slaan, of kies een printer.
+
+De PDF bevat de titel en de opgemaakte tekst, zonder de mappen en knoppen eromheen. Het paginaformaat, en een datum of adres dat je browser aan de randen toevoegt, stel je in datzelfde venster in.
+
+De knop verschijnt zodra een notitie wat tekst heeft.
 
 ## Een notitie bewerken of verwijderen
 

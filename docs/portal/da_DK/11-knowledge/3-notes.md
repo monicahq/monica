@@ -4,7 +4,7 @@ title: Skriv noter
 description: Skriv fri tekst i en mappe med overskrifter, punkter og opgaver, du kan sætte flueben ved, mens du læser.
 slug: skriv-noter
 section: viden
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Skriv noter
@@ -58,6 +58,14 @@ Menuen **Markdown** ved siden af **Redigér** arbejder med notens tekst, som du 
 - **Hent som MD** gemmer den som en `.md`-fil opkaldt efter noten.
 
 Menuen vises, når en note har noget tekst.
+
+## Eksportér en note som PDF
+
+Brug en PDF til at give en note til en, der ikke bruger Monica, eller til at udskrive den. Klik på **Eksportér som PDF** ved siden af menuen **Markdown**. Din browser åbner sit udskriftsvindue: vælg at gemme som PDF dér, eller vælg en printer.
+
+PDF-filen indeholder titlen og den formaterede tekst, uden mapperne og knapperne omkring dem. Sidens størrelse og en eventuel dato eller adresse, som din browser tilføjer i kanterne, indstilles i det samme vindue.
+
+Knappen vises, når en note har noget tekst.
 
 ## Redigér eller slet en note
 

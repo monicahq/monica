@@ -4,7 +4,7 @@ title: Jegyzetek írása
 description: Írj szabad szöveget egy mappába, címsorokkal, felsorolásokkal és olvasás közben kipipálható feladatokkal.
 slug: jegyzetek-irasa
 section: tudastar
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Jegyzetek írása
@@ -58,6 +58,14 @@ A **Markdown** menü a **Szerkesztés** mellett a jegyzet szövegével dolgozik,
 - A **Letöltés MD-ként** `.md` fájlként menti, a jegyzetről elnevezve.
 
 A menü akkor jelenik meg, ha a jegyzetben van valamennyi szöveg.
+
+## Jegyzet exportálása PDF-ként
+
+PDF-et akkor használj, ha olyasvalakinek adnál át egy jegyzetet, aki nem használja a Monicát, vagy ha ki szeretnéd nyomtatni. Kattints a **Markdown** menü melletti **Exportálás PDF-ként** gombra. A böngésző megnyitja a nyomtatási ablakát: ott válaszd a mentést PDF-ként, vagy válassz egy nyomtatót.
+
+A PDF a címet és a formázott szöveget tartalmazza, a körülöttük lévő mappák és gombok nélkül. Az oldal mérete, valamint a böngésző által a szélekre írt dátum vagy webcím ugyanebben az ablakban állítható be.
+
+A gomb akkor jelenik meg, ha a jegyzetben van valamennyi szöveg.
 
 ## Jegyzet szerkesztése vagy törlése
 
