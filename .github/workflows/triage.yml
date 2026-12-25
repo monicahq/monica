@@ -1,0 +1,112 @@
+name: Triage pull requests
+
+# Gives every open pull request the one label saying what it waits for, so a
+# reviewer only opens the ones labelled ready-for-review.
+#
+# It runs on a schedule and never checks out or runs the code of a pull request:
+# its token can write, and no fork must be able to reach it.
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  checks: read
+  contents: read
+  issues: write
+  pull-requests: write
+  statuses: read
+
+concurrency:
+  group: triage-pull-requests
+
+jobs:
+  triage:
+    name: Label pull requests
+    if: github.repository == 'monicahq/monica'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+
+    steps:
+      - name: Create the labels
+        run: |
+          gh label create waiting-cla --force --color d8ffaf --description 'The author has not signed the contributor license agreement'
+          gh label create waiting-ci-approval --force --color fbca04 --description 'A maintainer has to allow the workflows to run'
+          gh label create waiting-author --force --color d8ffaf --description 'A check fails, a conflict or a review comment needs the author'
+          gh label create ready-for-review --force --color 0e8a16 --description 'Checks pass and nothing is left for the author to do'
+
+      - name: Label the pull requests
+        run: |
+          # The first rule that matches wins. "none" removes the label, "unknown"
+          # keeps it until GitHub has computed whether the branch conflicts.
+          # A review thread waits for the author unless they wrote last in it.
+          gh api graphql --paginate \
+            -F owner='{owner}' -F name='{repo}' \
+            -f query='
+              query($owner: String!, $name: String!, $endCursor: String) {
+                repository(owner: $owner, name: $name) {
+                  pullRequests(states: OPEN, first: 25, after: $endCursor) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes {
+                      number
+                      isDraft
+                      mergeable
+                      headRefOid
+                      author { login }
+                      labels(first: 50) { nodes { name } }
+                      latestOpinionatedReviews(first: 20) { nodes { state commit { oid } } }
+                      reviewThreads(first: 100) {
+                        nodes { isResolved comments(last: 1) { nodes { author { login } } } }
+                      }
+                      commits(last: 1) {
+                        nodes {
+                          commit {
+                            status { context(name: "license/cla") { state } }
+                            statusCheckRollup { state }
+                            checkSuites(first: 50) { nodes { conclusion } }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }' \
+            --jq '
+              ["waiting-cla", "waiting-ci-approval", "waiting-author", "ready-for-review"] as $states
+              | .data.repository.pullRequests.nodes[]
+              | . as $pr
+              | .commits.nodes[0].commit as $commit
+              | (
+                  if .isDraft then "none"
+                  elif ($commit.status.context.state // "SUCCESS") != "SUCCESS" then "waiting-cla"
+                  elif any($commit.checkSuites.nodes[]; .conclusion == "ACTION_REQUIRED") then "waiting-ci-approval"
+                  elif .mergeable == "CONFLICTING" then "waiting-author"
+                  elif any("FAILURE", "ERROR"; . == $commit.statusCheckRollup.state) then "waiting-author"
+                  elif any(.latestOpinionatedReviews.nodes[]; .state == "CHANGES_REQUESTED" and .commit.oid == $pr.headRefOid) then "waiting-author"
+                  elif any(.reviewThreads.nodes[]; (.isResolved | not) and .comments.nodes[0].author.login != $pr.author.login) then "waiting-author"
+                  elif $commit.statusCheckRollup.state != "SUCCESS" then "none"
+                  elif .mergeable == "UNKNOWN" then "unknown"
+                  else "ready-for-review"
+                  end
+                ) as $wanted
+              | select($wanted != "unknown")
+              | [.labels.nodes[].name | select(IN($states[]))] as $current
+              | ($current - [$wanted] | map("\($pr.number) DELETE \(.)")[]),
+                (if $wanted != "none" and ($current | index($wanted) | not) then "\($pr.number) POST \($wanted)" else empty end)
+            ' > changes.txt
+
+          while read -r number method label; do
+            echo "Pull request $number: $method $label"
+
+            if [ "$method" = 'POST' ]; then
+              gh api --silent "repos/$GH_REPO/issues/$number/labels" -f "labels[]=$label"
+            else
+              gh api --silent --method DELETE "repos/$GH_REPO/issues/$number/labels/$label"
+            fi
+          done < changes.txt
+
+          echo "$(wc -l < changes.txt) label changes made."
