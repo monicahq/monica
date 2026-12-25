@@ -24,6 +24,7 @@ use App\Enums\VersionStatusEnum;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\ReminderNeedsADate;
+use App\Exceptions\SectionValuesChanged;
 use App\Exceptions\TooManyRepetitions;
 use App\Exceptions\ValueListItemIsStopped;
 use App\Jobs\LogUserAction;
@@ -164,6 +165,87 @@ class SetFieldValuesTest extends TestCase
                 ['values' => [$number->id => '570-555-0102']],
             ]],
         )->execute();
+    }
+
+    #[Test]
+    public function it_refuses_a_section_where_a_repetition_changed_since_the_fingerprint(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $phones = $this->fieldOn($contact, ['key' => 'phones', 'type' => FieldTypeEnum::Repeater, 'is_repeatable' => true]);
+        $number = $this->childOf($phones, ['key' => 'number', 'type' => FieldTypeEnum::Text]);
+        $section = $this->sectionOf($phones);
+        $fingerprint = SetFieldValues::fingerprint($contact, $section);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$phones->id => [['values' => [$number->id => '570-555-0100']]]],
+            fingerprint: $fingerprint,
+        )->execute();
+
+        $this->assertThrows(fn (): int => new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$phones->id => []],
+            fingerprint: $fingerprint,
+        )->execute(), SectionValuesChanged::class);
+
+        $this->assertSame('570-555-0100', FieldValue::query()->where('field_id', $number->id)->sole()->value_string);
+    }
+
+    #[Test]
+    public function it_refuses_a_section_where_a_reminder_changed_since_the_fingerprint(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $birthday = $this->fieldOn($contact, ['key' => 'birthday', 'type' => FieldTypeEnum::RecurringDate]);
+        $section = $this->sectionOf($birthday);
+
+        new SetFieldValues(user: $user, record: $contact, section: $section, values: [$birthday->id => '1979-03-25'])->execute();
+        $fingerprint = SetFieldValues::fingerprint($contact, $section);
+
+        new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$birthday->id => '1979-03-25'],
+            reminders: [$birthday->id => $this->asked()],
+            fingerprint: $fingerprint,
+        )->execute();
+
+        $this->assertThrows(fn (): int => new SetFieldValues(
+            user: $user,
+            record: $contact,
+            section: $section,
+            values: [$birthday->id => '1979-03-25'],
+            fingerprint: $fingerprint,
+        )->execute(), SectionValuesChanged::class);
+
+        $this->assertSame(1, Reminder::query()->count());
+    }
+
+    #[Test]
+    public function it_saves_a_section_when_only_another_one_changed_since_the_fingerprint(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $city = $this->fieldOn($contact, ['key' => 'city']);
+        $nickname = $this->fieldOn($contact, ['key' => 'nickname']);
+        $fingerprint = SetFieldValues::fingerprint($contact, $this->sectionOf($city));
+
+        new SetFieldValues(user: $user, record: $contact, section: $this->sectionOf($nickname), values: [$nickname->id => 'Pamcake'])->execute();
+        new SetFieldValues(user: $user, record: $contact, section: $this->sectionOf($city), values: [$city->id => 'Scranton'], fingerprint: $fingerprint)->execute();
+
+        $this->assertSame('Scranton', FieldValue::query()->where('field_id', $city->id)->sole()->value_string);
     }
 
     #[Test]

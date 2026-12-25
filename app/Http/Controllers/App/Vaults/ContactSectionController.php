@@ -17,6 +17,7 @@ use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
 use App\Exceptions\ReminderIsNotValid;
 use App\Exceptions\ReminderNeedsADate;
+use App\Exceptions\SectionValuesChanged;
 use App\Exceptions\TooManyRepetitions;
 use App\Exceptions\ValueAlreadyHasAReminder;
 use App\Exceptions\ValueListItemIsStopped;
@@ -71,8 +72,9 @@ class ContactSectionController extends Controller
                 calendars: $request->validated('calendars', []),
                 reminders: $request->validated('reminders', []),
                 newChoices: $request->validated('new_choices', []),
+                fingerprint: $request->validated('fingerprint'),
             )->execute();
-        } catch (DateFallsOutsideItsCalendar|AuthorizationException|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|TooManyRepetitions|ValueAlreadyHasAReminder|ValueListItemIsStopped $e) {
+        } catch (DateFallsOutsideItsCalendar|AuthorizationException|FieldIsRequired|FieldValueIsNotUnique|NotEnoughRepetitions|NotEnoughStorageLeft|ReminderIsNotValid|ReminderNeedsADate|SectionValuesChanged|TooManyRepetitions|ValueAlreadyHasAReminder|ValueListItemIsStopped $e) {
             return redirect()
                 ->route('contacts.sections.edit', ['vault' => $vault, 'contact' => $contact, 'structureVersionSection' => $structureVersionSection])
                 ->withInput()
