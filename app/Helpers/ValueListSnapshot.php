@@ -12,6 +12,7 @@ namespace App\Helpers;
 use App\Models\SectionVersion;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
+use Illuminate\Database\Eloquent\Collection;
 
 class ValueListSnapshot
 {
@@ -20,7 +21,16 @@ class ValueListSnapshot
     {
         $ids = $sectionVersion->fields()->whereNotNull('value_list_id')->pluck('value_list_id')->unique();
 
-        $lists = ValueList::query()->whereIn('id', $ids)->get();
+        return self::ofLists(ValueList::query()->whereIn('id', $ids)->get());
+    }
+
+    /**
+     * @param  Collection<array-key, ValueList>  $lists
+     * @return array<int, array<string, mixed>>
+     */
+    public static function ofLists(Collection $lists): array
+    {
+        $lists->loadMissing('items');
 
         $snapshot = [];
 
@@ -30,7 +40,7 @@ class ValueListSnapshot
                 'key' => $list->key,
                 'name' => $list->getRawOriginal('name'),
                 'name_translation_key' => $list->name_translation_key,
-                'items' => $list->items()->orderBy('position')->get()->map(fn (ValueListItem $item): array => [
+                'items' => $list->items->sortBy('position')->values()->map(fn (ValueListItem $item): array => [
                     'id' => $item->id,
                     'key' => $item->key,
                     'label' => $item->getRawOriginal('label'),

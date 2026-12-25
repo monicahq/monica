@@ -14,6 +14,7 @@ use App\Enums\ValueListEnum;
 use App\Jobs\LogUserAction;
 use App\Models\User;
 use App\Models\ValueList;
+use App\Models\ValueListItem;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -51,6 +52,7 @@ class CreateDefaultValueLists
     private function create(): array
     {
         $lists = [];
+        $items = [];
         $held = $this->user->account->valueLists()->withTrashed()->whereNotNull('key')->pluck('key')->all();
         $position = ($this->user->account->valueLists()->max('position') ?? 0) + 1;
 
@@ -70,23 +72,28 @@ class CreateDefaultValueLists
                 'position' => $position,
             ]);
 
-            $this->createItems($list, $case);
+            $items = [...$items, ...$this->itemsOf($list, $case)];
 
             $lists[] = $list;
             $position++;
         }
 
+        ValueListItem::query()->insert($items);
+
         return $lists;
     }
 
-    private function createItems(ValueList $list, ValueListEnum $case): void
+    /** @return list<array<string, mixed>> */
+    private function itemsOf(ValueList $list, ValueListEnum $case): array
     {
+        $now = now();
         $position = 1;
         $rows = [];
 
         foreach ($case->items() as $item) {
             $rows[] = [
                 'account_id' => $this->user->account_id,
+                'value_list_id' => $list->id,
                 'key' => (string) $item->value,
                 'label' => null,
                 'label_translation_key' => $item->label(),
@@ -94,12 +101,14 @@ class CreateDefaultValueLists
                 'is_system' => true,
                 'is_active' => true,
                 'usage_count' => 0,
+                'created_at' => $now,
+                'updated_at' => $now,
             ];
 
             $position++;
         }
 
-        $list->items()->createMany($rows);
+        return $rows;
     }
 
     private function log(): void
