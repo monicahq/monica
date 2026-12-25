@@ -7,7 +7,7 @@
 @php
   $vault = $viewModel->vault();
   $inline = '[&_strong]:font-semibold [&_strong]:text-ink [&_code]:rounded-xs [&_code]:border [&_code]:border-hairline [&_code]:bg-card [&_code]:px-1.25 [&_code]:py-px [&_code]:font-mono [&_code]:text-xs [&_code]:text-ink [&_a]:rounded-xs [&_a]:text-ink [&_a]:underline [&_a]:decoration-hairline-strong [&_a]:underline-offset-3 [&_a:hover]:decoration-ink';
-  $prose = "max-w-[68ch] text-base leading-[1.65] text-pretty text-body {$inline} [&>*+*]:mt-3 [&_:is(h1,h2,h3)]:mt-7 [&_:is(h1,h2,h3)]:scroll-mt-20 [&_:is(h1,h2,h3)]:text-section-title [&_:is(h1,h2,h3)]:text-ink [&_:is(h4,h5,h6)]:font-semibold [&_:is(h4,h5,h6)]:text-ink [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_li+li]:mt-1 [&_li:has(>input)]:list-none [&_li:has(>input)]:-ms-5 [&_li>input]:me-2 [&_li>input]:size-3.75 [&_li>input]:accent-ink [&_li>input]:align-[-2px] [&_blockquote]:border-s-2 [&_blockquote]:border-hairline-strong [&_blockquote]:ps-4 [&_blockquote]:text-muted [&_hr]:border-hairline [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-hairline [&_pre]:bg-sunken [&_pre]:px-4 [&_pre]:py-3 [&_pre_code]:border-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_table]:w-full [&_table]:text-sm [&_th]:border-b [&_th]:border-hairline [&_th]:py-2 [&_th]:pe-4 [&_th]:text-start [&_td]:border-b [&_td]:border-hairline-soft [&_td]:py-2 [&_td]:pe-4";
+  $prose = "max-w-[68ch] text-base leading-[1.65] text-pretty text-body {$inline} [&>*+*]:mt-3 [&_:is(h1,h2,h3)]:mt-7 [&_:is(h1,h2,h3)]:scroll-mt-20 [&_:is(h1,h2,h3)]:text-section-title [&_:is(h1,h2,h3)]:text-ink [&_:is(h4,h5,h6)]:font-semibold [&_:is(h4,h5,h6)]:text-ink [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_li+li]:mt-1 [&_li:has(>input)]:list-none [&_li:has(>input)]:-ms-5 [&_li>input]:me-2 [&_li>input]:size-3.75 [&_li>input]:accent-ink [&_li>input]:align-[-2px] [&_blockquote]:border-s-2 [&_blockquote]:border-hairline-strong [&_blockquote]:ps-4 [&_blockquote]:text-muted [&_hr]:border-hairline [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-hairline [&_pre]:bg-sunken [&_pre]:px-4 [&_pre]:py-3 [&_pre_code]:border-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_table]:w-full [&_table]:text-sm [&_th]:border-b [&_th]:border-hairline [&_th]:py-2 [&_th]:pe-4 [&_th]:text-start [&_td]:border-b [&_td]:border-hairline-soft [&_td]:py-2 [&_td]:pe-4 print:max-w-none print:[&_pre]:overflow-visible! print:[&_pre]:whitespace-pre-wrap!";
 @endphp
 
 <x-shell :title="$viewModel->title()" wide>
@@ -23,10 +23,10 @@
     <x-vault.sidebar :user="$viewModel->user()" :vault="$vault" current="knowledge" />
   </x-slot:sidebar>
 
-  <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)]">
+  <div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[17rem_minmax(0,1fr)] print:block">
     @include('app.vaults.knowledge._folders', ['tree' => $viewModel->tree()])
 
-    <section aria-labelledby="note-title" class="mx-auto flex w-full max-w-190 min-w-0 flex-col gap-5">
+    <section aria-labelledby="note-title" class="mx-auto flex w-full max-w-190 min-w-0 flex-col gap-5 print:max-w-none print:wrap-anywhere">
       @if ($viewModel->isEditing())
         <h1 id="note-title" class="sr-only">{{ __('Edit the note “:title”', ['title' => $viewModel->title()]) }}</h1>
 
@@ -37,6 +37,7 @@
           x-data="{
             source: false,
             copyState: 'idle',
+            printUnavailable: false,
             markdown: @js($viewModel->markdown()),
             copy() {
               this.copyState = 'idle'
@@ -49,18 +50,23 @@
                 }
               })
             },
+            exportPdf() {
+              this.printUnavailable = typeof window.print !== 'function'
+
+              if (! this.printUnavailable) window.print()
+            },
           }"
         >
           <header x-data="{ renaming: false }" class="flex flex-wrap items-start gap-x-4 gap-y-3">
             <div class="flex min-w-60 flex-1 flex-col gap-2">
-              <p class="flex items-center gap-1.5 text-sm text-muted">
+              <p class="flex items-center gap-1.5 text-sm text-muted print:hidden">
                 <x-icon name="folder" :size="14" />
                 <span>{{ $viewModel->folderName() }}</span>
                 <span class="text-muted-soft" aria-hidden="true">·</span>
                 <span>{{ __('Note') }}</span>
               </p>
 
-              <x-form x-cloak x-show="renaming" method="put" :action="$viewModel->updateUrl()">
+              <x-form x-cloak x-show="renaming" method="put" :action="$viewModel->updateUrl()" class="print:hidden!">
                 <input
                   x-ref="title"
                   name="title"
@@ -73,7 +79,7 @@
                 />
               </x-form>
 
-              <h1 id="note-title" x-show="! renaming" class="text-page-title text-ink">
+              <h1 id="note-title" x-show="! renaming" class="text-page-title text-ink print:block!">
                 <button
                   type="button"
                   title="{{ __('Rename') }}"
@@ -82,10 +88,10 @@
                 >{{ $viewModel->title() }}</button>
               </h1>
 
-              <p class="text-xs text-muted"><x-timestamp :at="$viewModel->editedAt()">{{ $viewModel->edited() }}</x-timestamp></p>
+              <p class="text-xs text-muted print:hidden"><x-timestamp :at="$viewModel->editedAt()">{{ $viewModel->edited() }}</x-timestamp></p>
             </div>
 
-            <div class="ms-auto flex items-center gap-2">
+            <div class="ms-auto flex flex-wrap items-center gap-2 print:hidden">
               @unless ($viewModel->isEmpty())
                 <x-actions-menu :label="__('Markdown')" align="left">
                   <x-slot:glyph>
@@ -115,6 +121,8 @@
                     {{ __('Download as MD') }}
                   </x-actions-menu.item>
                 </x-actions-menu>
+
+                <x-button.secondary type="button" size="small" @click="exportPdf()">{{ __('Export as PDF') }}</x-button.secondary>
               @endunless
 
               <x-button.secondary size="small" :href="$viewModel->editUrl()">{{ __('Edit') }}</x-button.secondary>
@@ -134,15 +142,23 @@
 
           <output
             x-cloak
+            class="print:hidden"
             :class="copyState === 'failed' ? 'block text-sm text-error' : 'sr-only'"
             x-text="{ copied: @js(__('Copied')), failed: @js(__('Could not copy. Download the file instead.')) }[copyState] ?? ''"
+          ></output>
+
+          <output
+            x-cloak
+            class="print:hidden"
+            :class="printUnavailable ? 'block text-sm text-error' : 'sr-only'"
+            x-text="printUnavailable ? @js(__('This browser cannot print. Download the note as MD instead.')) : ''"
           ></output>
 
           @if ($viewModel->isEmpty())
             <p class="text-base text-muted">{{ __('This note is empty. Use Edit to write in it.') }}</p>
           @else
-            <div x-data x-show="! source">
-              <x-error id="knowledge-task-error" :messages="$errors->get('task')" />
+            <div x-data x-show="! source" class="print:block!">
+              <x-error id="knowledge-task-error" class="print:hidden" :messages="$errors->get('task')" />
 
               <x-form method="put" :action="$viewModel->taskUrl()" x-ref="taskForm" class="hidden">
                 <input type="hidden" name="task" x-ref="task" />
@@ -155,7 +171,7 @@
               >{!! $viewModel->html() !!}</article>
             </div>
 
-            <pre x-cloak x-show="source" class="max-w-[68ch] rounded-lg border border-hairline bg-card p-4 font-mono text-xs leading-[1.65] whitespace-pre-wrap wrap-anywhere text-body">{{ $viewModel->markdown() }}</pre>
+            <pre x-cloak x-show="source" class="print:hidden! max-w-[68ch] rounded-lg border border-hairline bg-card p-4 font-mono text-xs leading-[1.65] whitespace-pre-wrap wrap-anywhere text-body">{{ $viewModel->markdown() }}</pre>
           @endif
         </div>
       @endif

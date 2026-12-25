@@ -4,7 +4,7 @@ title: Skrifaðu minnispunkta
 description: Skrifaðu frjálsan texta í möppu, með fyrirsögnum, punktum og verkefnum sem þú getur hakað við við lestur.
 slug: skrifadu-minnispunkta
 section: thekking
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Skrifaðu minnispunkta
@@ -58,6 +58,14 @@ Valmyndin **Markdown** við hliðina á **Breyta** vinnur með texta minnispunkt
 - **Sækja sem MD** vistar hann sem `.md`-skrá sem heitir eftir minnispunktinum.
 
 Valmyndin birtist þegar minnispunktur hefur einhvern texta.
+
+## Flyttu minnispunkt út sem PDF
+
+Notaðu PDF til að gefa einhverjum sem notar ekki Monica minnispunkt, eða til að prenta hann. Smelltu á **Flytja út sem PDF** við hliðina á valmyndinni **Markdown**. Vafrinn opnar prentgluggann sinn: veldu þar að vista sem PDF, eða veldu prentara.
+
+PDF-skjalið inniheldur titilinn og sniðgerða textann, án mappanna og hnappanna í kring. Stærð síðunnar, og dagsetning eða vefslóð sem vafrinn bætir við á jaðrana, eru stilltar í sama glugga.
+
+Hnappurinn birtist þegar minnispunktur hefur einhvern texta.
 
 ## Breyttu eða eyddu minnispunkti
 

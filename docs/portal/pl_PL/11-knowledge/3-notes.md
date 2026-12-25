@@ -4,7 +4,7 @@ title: Pisz notatki
 description: Pisz swobodny tekst w folderze, z nagłówkami, punktami i zadaniami, które możesz odhaczać podczas czytania.
 slug: notatki
 section: wiedza
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Pisz notatki
@@ -58,6 +58,14 @@ Menu **Markdown** obok **Edytuj** działa na tekście notatki takim, jaki napisa
 - **Pobierz jako MD** zapisuje go jako plik `.md` nazwany od notatki.
 
 Menu pojawia się, gdy notatka ma jakiś tekst.
+
+## Eksportuj notatkę jako PDF
+
+Użyj PDF, aby przekazać notatkę komuś, kto nie korzysta z Monica, albo aby ją wydrukować. Kliknij **Eksportuj jako PDF** obok menu **Markdown**. Przeglądarka otworzy swoje okno drukowania: wybierz w nim zapis jako PDF albo wskaż drukarkę.
+
+PDF zawiera tytuł i sformatowany tekst, bez otaczających je folderów i przycisków. Rozmiar strony oraz datę lub adres, które przeglądarka dodaje na marginesach, ustawia się w tym samym oknie.
+
+Przycisk pojawia się, gdy notatka ma jakiś tekst.
 
 ## Edytuj lub usuń notatkę
 

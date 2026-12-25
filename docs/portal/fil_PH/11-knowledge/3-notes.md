@@ -4,7 +4,7 @@ title: Magsulat ng mga tala
 description: Magsulat ng malayang teksto sa isang folder, na may mga heading, bullet at gawaing matsetsekan habang nagbabasa.
 slug: magsulat-ng-mga-tala
 section: kaalaman
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Magsulat ng mga tala
@@ -58,6 +58,14 @@ Gumagana ang menu na **Markdown** sa tabi ng **I-edit** sa teksto ng tala ayon s
 - Sine-save ito ng **I-download bilang MD** bilang `.md` file na ipinangalan sa tala.
 
 Lumalabas ang menu kapag may teksto na ang tala.
+
+## I-export ang tala bilang PDF
+
+Gumamit ng PDF para ibigay ang tala sa taong hindi gumagamit ng Monica, o para i-print ito. I-click ang **I-export bilang PDF** sa tabi ng menu na **Markdown**. Bubuksan ng browser mo ang print window nito: piliin doon ang pag-save bilang PDF, o pumili ng printer.
+
+Nasa PDF ang pamagat at ang formatted na teksto, nang wala ang mga folder at button sa paligid nito. Ang laki ng pahina, at anumang petsa o address na idinadagdag ng browser mo sa mga gilid nito, ay itinatakda sa parehong window.
+
+Lumalabas ang button kapag may teksto na ang tala.
 
 ## I-edit o burahin ang tala
 

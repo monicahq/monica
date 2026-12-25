@@ -4,7 +4,7 @@ title: Scrivi note
 description: Scrivi testo libero in una cartella, con titoli, elenchi puntati e attività che puoi spuntare mentre leggi.
 slug: scrivi-note
 section: conoscenze
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Scrivi note
@@ -58,6 +58,14 @@ Il menu **Markdown** accanto a **Modifica** lavora con il testo della nota così
 - **Scarica come MD** lo salva come file `.md` che prende il nome dalla nota.
 
 Il menu compare quando una nota ha del testo.
+
+## Esporta una nota come PDF
+
+Usa un PDF per dare una nota a qualcuno che non usa Monica, o per stamparla. Fai clic su **Esporta come PDF** accanto al menu **Markdown**. Il browser apre la sua finestra di stampa: lì scegli di salvare come PDF, oppure seleziona una stampante.
+
+Il PDF contiene il titolo e il testo formattato, senza le cartelle e i pulsanti che li circondano. Il formato della pagina, e l’eventuale data o indirizzo che il browser aggiunge ai bordi, si impostano nella stessa finestra.
+
+Il pulsante compare quando una nota ha del testo.
 
 ## Modifica o elimina una nota
 
