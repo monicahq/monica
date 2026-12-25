@@ -22,12 +22,14 @@ use App\Models\Section;
 use App\Models\SectionVersion;
 use App\Models\Structure;
 use App\Models\StructureVersion;
+use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\Vault;
 use App\Models\VaultDefaultTemplate;
 use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\DB;
 
@@ -49,8 +51,8 @@ class CreateDefaultTemplate implements ShouldQueue
 
     private ?EntityType $entityType = null;
 
-    /** @var array<string, int> */
-    private array $valueLists;
+    /** @var Collection<string, ValueList> */
+    private Collection $valueLists;
 
     public function __construct(
         public User $user,
@@ -126,8 +128,11 @@ class CreateDefaultTemplate implements ShouldQueue
     {
         $this->valueLists = ValueList::query()
             ->where('account_id', $this->user->account_id)
-            ->pluck('id', 'key')
-            ->all();
+            ->whereNotNull('key')
+            ->with('items')
+            ->orderBy('id')
+            ->get()
+            ->keyBy('key');
     }
 
     private function createTemplate(): void
@@ -171,7 +176,10 @@ class CreateDefaultTemplate implements ShouldQueue
 
     private function createPages(): void
     {
+        $now = now();
         $pagePosition = 1;
+        $assembly = [];
+        $sections = [];
 
         foreach ($this->supplied->pages() as $pageCase) {
             $page = $this->version->pages()->create([
@@ -186,22 +194,29 @@ class CreateDefaultTemplate implements ShouldQueue
 
             foreach ($pageCase->sections() as $case) {
                 $sectionVersion = $this->createSection($case);
+                $sections[$sectionVersion->id] = $case;
 
-                $this->version->assembly()->create([
+                $assembly[] = [
                     'account_id' => $this->user->account_id,
+                    'structure_version_id' => $this->version->id,
                     'structure_version_page_id' => $page->id,
                     'section_version_id' => $sectionVersion->id,
                     'position' => $sectionPosition,
                     'title_override' => null,
                     'is_collapsed_by_default' => false,
-                ]);
+                    'created_at' => $now,
+                    'updated_at' => $now,
+                ];
 
-                $sectionVersion->increment('usage_count');
                 $sectionPosition++;
             }
 
             $pagePosition++;
         }
+
+        $this->createFields($sections);
+
+        StructureVersionSection::query()->insert($assembly);
     }
 
     private function createSection(DefaultSectionEnum $case): SectionVersion
@@ -224,21 +239,14 @@ class CreateDefaultTemplate implements ShouldQueue
             'account_id' => $this->user->account_id,
             'section_id' => $section->id,
             'version_number' => 1,
-            'status' => VersionStatusEnum::Draft,
+            'status' => VersionStatusEnum::Published,
             'change_note' => null,
-            'resolved_value_lists' => null,
-            'published_at' => null,
+            'resolved_value_lists' => ValueListSnapshot::ofLists($this->valueListsOf($case)),
+            'published_at' => now(),
             'retired_at' => null,
             'previous_version_id' => null,
-            'usage_count' => 0,
+            'usage_count' => 1,
         ]);
-
-        $this->createFields($version, $case->fields(), $case);
-
-        $version->status = VersionStatusEnum::Published;
-        $version->resolved_value_lists = ValueListSnapshot::of($version);
-        $version->published_at = now();
-        $version->save();
 
         $section->published_version_id = $version->id;
         $section->save();
@@ -246,43 +254,83 @@ class CreateDefaultTemplate implements ShouldQueue
         return $version;
     }
 
-    /** @param  list<DefaultFieldEnum>  $fields */
-    private function createFields(SectionVersion $version, array $fields, ?DefaultSectionEnum $section = null, ?Field $parent = null): void
+    /** @return Collection<string, ValueList> */
+    private function valueListsOf(DefaultSectionEnum $case): Collection
     {
-        $position = 1;
+        $keys = [];
 
-        foreach ($fields as $field) {
-            $row = $version->fields()->create([
-                'account_id' => $this->user->account_id,
-                'type' => $field->type(),
-                'key' => $field->value,
-                'label' => null,
-                'label_translation_key' => $section?->fieldLabel($field) ?? $field->label(),
-                'help_text' => null,
-                'placeholder' => null,
-                'position' => $position,
-                'is_required' => $field->isRequired(),
-                'is_sensitive' => false,
-                'is_highlighted' => $section?->isHighlighted($field) ?? $field->isHighlighted(),
-                'is_unique' => false,
-                'is_identifying' => $field->isIdentifying(),
-                'value_list_id' => $this->valueListId($field),
-                'default_value' => null,
-                'options' => $field->options(),
-                'validation' => null,
-                'is_repeatable' => $field->type()->isRepeater(),
-                'repetition_order' => $field->repetitionOrder(),
-                'repeat_min' => null,
-                'repeat_max' => null,
-                'parent_field_id' => $parent?->id,
-                'relation_target' => $field->relationTarget(),
-                'relation_entity_type_id' => null,
-            ]);
-
-            $this->createFields($version, $field->children(), parent: $row);
-
-            $position++;
+        foreach ($case->fields() as $field) {
+            foreach ([$field, ...$field->children()] as $read) {
+                $keys[] = $read->valueList()?->value;
+            }
         }
+
+        return $this->valueLists->whereIn('key', array_filter($keys));
+    }
+
+    /** @param  array<int, DefaultSectionEnum>  $sections */
+    private function createFields(array $sections): void
+    {
+        // A published section refuses a field saved through the model, so the rows are inserted.
+        $rows = [];
+
+        foreach ($sections as $sectionVersionId => $case) {
+            foreach ($case->fields() as $index => $field) {
+                $rows[] = $this->fieldRow($sectionVersionId, $field, $index + 1, section: $case);
+            }
+        }
+
+        Field::query()->insert($rows);
+
+        $parents = Field::query()
+            ->whereIn('section_version_id', array_keys($sections))
+            ->get(['id', 'section_version_id', 'key']);
+
+        $rows = [];
+
+        foreach ($parents as $parent) {
+            foreach (DefaultFieldEnum::from($parent->key)->children() as $index => $field) {
+                $rows[] = $this->fieldRow($parent->section_version_id, $field, $index + 1, parentId: $parent->id);
+            }
+        }
+
+        Field::query()->insert($rows);
+    }
+
+    /** @return array<string, mixed> */
+    private function fieldRow(int $sectionVersionId, DefaultFieldEnum $field, int $position, ?DefaultSectionEnum $section = null, ?int $parentId = null): array
+    {
+        $now = now();
+
+        $row = new Field([
+            'account_id' => $this->user->account_id,
+            'section_version_id' => $sectionVersionId,
+            'type' => $field->type(),
+            'key' => $field->value,
+            'label' => null,
+            'label_translation_key' => $section?->fieldLabel($field) ?? $field->label(),
+            'help_text' => null,
+            'placeholder' => null,
+            'position' => $position,
+            'is_required' => $field->isRequired(),
+            'is_sensitive' => false,
+            'is_highlighted' => $section?->isHighlighted($field) ?? $field->isHighlighted(),
+            'is_unique' => false,
+            'is_identifying' => $field->isIdentifying(),
+            'value_list_id' => $this->valueListId($field),
+            'default_value' => null,
+            'options' => $field->options(),
+            'validation' => null,
+            'is_repeatable' => $field->type()->isRepeater(),
+            'repetition_order' => $field->repetitionOrder(),
+            'repeat_min' => null,
+            'repeat_max' => null,
+            'parent_field_id' => $parentId,
+            'relation_target' => $field->relationTarget(),
+            'relation_entity_type_id' => null,
+        ]);
+
+        return [...$row->getAttributes(), 'created_at' => $now, 'updated_at' => $now];
     }
 
     private function valueListId(DefaultFieldEnum $field): ?int
@@ -293,7 +341,7 @@ class CreateDefaultTemplate implements ShouldQueue
             return null;
         }
 
-        return $this->valueLists[$list->value] ?? null;
+        return $this->valueLists->get($list->value)?->id;
     }
 
     private function publish(): void
