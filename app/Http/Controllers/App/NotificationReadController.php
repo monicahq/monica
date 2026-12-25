@@ -37,14 +37,15 @@ class NotificationReadController extends Controller
 
     /**
      * A notification takes you to the thing it is about. A summary is about
-     * several things at once, and a pruned deadline or a deleted reminder is
-     * about nothing that is still there, so those land back where you were.
+     * several things at once, and a pruned deadline, a deleted reminder or a
+     * reminder in a deleted vault is about nothing that is still there, so
+     * those land back where you were.
      */
     private function whereItLeadsTo(Notification $notification): string
     {
         $occurrence = $notification->notifiable;
 
-        if (! $occurrence instanceof ReminderOccurrence || $occurrence->reminder === null) {
+        if (! $occurrence instanceof ReminderOccurrence || $occurrence->reminder === null || $occurrence->vault === null) {
             return url()->previous();
         }
 

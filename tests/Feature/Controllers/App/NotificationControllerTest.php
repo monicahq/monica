@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App;
 
+use App\Actions\DestroyVault;
 use App\Enums\NotificationChannelEnum;
 use App\Models\Account;
 use App\Models\Contact;
@@ -70,6 +71,21 @@ class NotificationControllerTest extends TestCase
         $user = $this->signedIn();
         $notification = $this->notification($user, 'Birthday, Michael Scott');
         $this->reminderFor($user, $notification)->delete();
+
+        $response = $this->from(route('notifications.index'))->put(route('notifications.read.update', $notification->uuid));
+
+        $response->assertRedirect(route('notifications.index'));
+        $this->assertNotNull($notification->refresh()->read_at);
+    }
+
+    #[Test]
+    public function opening_one_whose_vault_is_deleted_goes_back(): void
+    {
+        $user = $this->signedIn();
+        $notification = $this->notification($user, 'Birthday, Michael Scott');
+        $reminder = $this->reminderFor($user, $notification);
+
+        new DestroyVault(user: $user, vault: $reminder->vault)->execute();
 
         $response = $this->from(route('notifications.index'))->put(route('notifications.read.update', $notification->uuid));
 
