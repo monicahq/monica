@@ -137,7 +137,7 @@ class LifeEventDetailsViewModelTest extends TestCase
         $this->assertSame('Lost his tie', $people[0]['notes']);
         $this->assertSame(route('contacts.show', ['vault' => $this->vault, 'contact' => $jim]), $people[0]['url']);
         $this->assertNull($people[2]['url']);
-        $this->assertSame(route('entities.index', ['vault' => $this->vault, 'entityType' => $farm]), $people[3]['url']);
+        $this->assertSame(route('entities.show', ['vault' => $this->vault, 'entityType' => $farm, 'entity' => $schruteFarms]), $people[3]['url']);
     }
 
     #[Test]
