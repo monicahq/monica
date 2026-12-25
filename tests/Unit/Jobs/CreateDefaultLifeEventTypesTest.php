@@ -19,9 +19,12 @@ use App\Enums\VersionStatusEnum;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\LogUserAction;
 use App\Models\Field;
+use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
 use App\Models\User;
+use App\Models\ValueList;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -213,6 +216,104 @@ class CreateDefaultLifeEventTypesTest extends TestCase
             job: LogUserAction::class,
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::LifeEventTypesSeeded,
         );
+    }
+
+    #[Test]
+    public function it_gives_each_field_that_offers_choices_a_list_of_its_own(): void
+    {
+        Queue::fake();
+
+        $user = $this->userWithLifeEventCategories();
+
+        new CreateDefaultLifeEventTypes(user: $user)->handle();
+
+        $listIds = [];
+
+        foreach (LifeEventTypeEnum::cases() as $case) {
+            foreach (array_merge(...array_column($case->blocks(), 'fields')) as $supplied) {
+                $list = $this->fieldOf($case->value, $supplied['key'])->valueList;
+
+                if ($supplied['choices'] === []) {
+                    $this->assertNull($list);
+
+                    continue;
+                }
+
+                $this->assertFalse($list->is_shared);
+                $this->assertSame(
+                    $supplied['choices'],
+                    $list->items()->orderBy('position')->pluck('label_translation_key')->all(),
+                );
+
+                $listIds[] = $list->id;
+            }
+        }
+
+        $this->assertNotEmpty($listIds);
+        $this->assertSame($listIds, array_unique($listIds));
+        $this->assertSame(count($listIds), ValueList::query()->where('account_id', $user->account_id)->count());
+    }
+
+    #[Test]
+    public function it_freezes_the_lists_the_fields_read_their_choices_from(): void
+    {
+        Queue::fake();
+
+        $user = $this->userWithLifeEventCategories();
+
+        new CreateDefaultLifeEventTypes(user: $user)->handle();
+
+        $channel = $this->fieldOf('call', 'channel');
+        $direction = $this->fieldOf('call', 'direction');
+        $frozen = $channel->sectionVersion->resolved_value_lists;
+
+        $this->assertEqualsCanonicalizing([$channel->value_list_id, $direction->value_list_id], array_keys($frozen));
+        $this->assertSame(
+            ['Phone', 'Video', 'Voice call in an app'],
+            array_column($frozen[$channel->value_list_id]['items'], 'label_translation_key'),
+        );
+        $this->assertSame([], $this->fieldOf('visit', 'reason')->sectionVersion->resolved_value_lists);
+    }
+
+    #[Test]
+    public function it_leaves_out_only_the_types_whose_category_is_missing(): void
+    {
+        Queue::fake();
+
+        $user = $this->userWithLifeEventCategories();
+        $missing = LifeEventTypeEnum::Restaurant->category();
+
+        LifeEventCategory::query()
+            ->where('account_id', $user->account_id)
+            ->where('key', $missing->value)
+            ->forceDelete();
+
+        new CreateDefaultLifeEventTypes(user: $user)->handle();
+
+        $expected = array_filter(
+            LifeEventTypeEnum::cases(),
+            fn (LifeEventTypeEnum $case): bool => $case->category() !== $missing,
+        );
+
+        $this->assertEqualsCanonicalizing(
+            array_column($expected, 'value'),
+            LifeEventType::query()->where('account_id', $user->account_id)->pluck('key')->all(),
+        );
+    }
+
+    #[Test]
+    public function it_writes_all_the_types_in_a_few_queries(): void
+    {
+        Queue::fake();
+
+        $user = $this->userWithLifeEventCategories();
+
+        DB::enableQueryLog();
+        new CreateDefaultLifeEventTypes(user: $user)->handle();
+        $queries = count(DB::getQueryLog());
+        DB::disableQueryLog();
+
+        $this->assertLessThanOrEqual(30, $queries);
     }
 
     private function fieldOf(string $type, string $key): Field
