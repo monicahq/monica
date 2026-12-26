@@ -32,7 +32,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderViewModelTest extends TestCase
+final class ReminderViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

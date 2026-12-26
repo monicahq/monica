@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FileControllerTest extends TestCase
+final class FileControllerTest extends TestCase
 {
     use RefreshDatabase;
 

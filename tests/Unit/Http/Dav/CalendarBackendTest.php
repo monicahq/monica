@@ -26,7 +26,7 @@ use Sabre\DAV\Exception\NotFound;
 use Sabre\DAV\PropPatch;
 use Tests\TestCase;
 
-class CalendarBackendTest extends TestCase
+final class CalendarBackendTest extends TestCase
 {
     use RefreshDatabase;
 

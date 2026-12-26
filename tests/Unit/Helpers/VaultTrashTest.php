@@ -27,7 +27,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultTrashTest extends TestCase
+final class VaultTrashTest extends TestCase
 {
     use RefreshDatabase;
 

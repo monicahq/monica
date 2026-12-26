@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactNameEditorTest extends TestCase
+final class ContactNameEditorTest extends TestCase
 {
     use RefreshDatabase;
 

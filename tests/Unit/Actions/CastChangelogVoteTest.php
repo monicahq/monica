@@ -21,7 +21,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CastChangelogVoteTest extends TestCase
+final class CastChangelogVoteTest extends TestCase
 {
     use RefreshDatabase;
 

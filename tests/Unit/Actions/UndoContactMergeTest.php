@@ -47,7 +47,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UndoContactMergeTest extends TestCase
+final class UndoContactMergeTest extends TestCase
 {
     use RefreshDatabase;
 

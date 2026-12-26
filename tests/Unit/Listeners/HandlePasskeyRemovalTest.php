@@ -22,7 +22,7 @@ use Laravel\Passkeys\Events\PasskeyDeleted;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class HandlePasskeyRemovalTest extends TestCase
+final class HandlePasskeyRemovalTest extends TestCase
 {
     use RefreshDatabase;
 

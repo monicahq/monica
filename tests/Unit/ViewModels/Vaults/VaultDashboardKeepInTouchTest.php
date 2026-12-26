@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultDashboardKeepInTouchTest extends TestCase
+final class VaultDashboardKeepInTouchTest extends TestCase
 {
     use RefreshDatabase;
 

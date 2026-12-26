@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReservedAddressWordsTest extends TestCase
+final class ReservedAddressWordsTest extends TestCase
 {
     #[Test]
     public function it_reserves_every_fixed_word_a_vault_address_could_be_taken_for(): void

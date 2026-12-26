@@ -21,7 +21,7 @@ use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactDeceasedTest extends TestCase
+final class ContactDeceasedTest extends TestCase
 {
     use RefreshDatabase;
 

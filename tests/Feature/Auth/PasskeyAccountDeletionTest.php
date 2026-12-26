@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasskeyAccountDeletionTest extends TestCase
+final class PasskeyAccountDeletionTest extends TestCase
 {
     use RefreshDatabase;
 

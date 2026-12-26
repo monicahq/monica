@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiQueryMethodTest extends TestCase
+final class ApiQueryMethodTest extends TestCase
 {
     use RefreshDatabase;
 

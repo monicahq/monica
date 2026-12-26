@@ -32,7 +32,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldValueFormatterTest extends TestCase
+final class FieldValueFormatterTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -59,7 +59,7 @@ use RuntimeException;
 use Tests\Fixtures\Features\ExampleCapability;
 use Tests\TestCase;
 
-class DestroyAccountTest extends TestCase
+final class DestroyAccountTest extends TestCase
 {
     use RefreshDatabase;
 

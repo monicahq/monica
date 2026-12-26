@@ -23,7 +23,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyUserPasswordTest extends TestCase
+final class DestroyUserPasswordTest extends TestCase
 {
     use RefreshDatabase;
 

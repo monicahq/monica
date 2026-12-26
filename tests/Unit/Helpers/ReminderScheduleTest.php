@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderScheduleTest extends TestCase
+final class ReminderScheduleTest extends TestCase
 {
     use RefreshDatabase;
 

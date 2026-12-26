@@ -20,7 +20,7 @@ use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class McpChangelogTest extends TestCase
+final class McpChangelogTest extends TestCase
 {
     use RefreshDatabase;
 

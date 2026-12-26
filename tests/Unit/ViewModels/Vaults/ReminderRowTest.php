@@ -29,7 +29,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderRowTest extends TestCase
+final class ReminderRowTest extends TestCase
 {
     use RefreshDatabase;
 

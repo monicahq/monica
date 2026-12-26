@@ -30,7 +30,7 @@ use Laravel\Sanctum\PersonalAccessToken;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class McpTestimonialTest extends TestCase
+final class McpTestimonialTest extends TestCase
 {
     use RefreshDatabase;
 

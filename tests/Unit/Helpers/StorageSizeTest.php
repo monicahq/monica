@@ -13,7 +13,7 @@ use App\Helpers\StorageSize;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StorageSizeTest extends TestCase
+final class StorageSizeTest extends TestCase
 {
     #[Test]
     public function it_leaves_bytes_as_bytes(): void

@@ -20,7 +20,7 @@ use RuntimeException;
 use Tests\Fixtures\Concerns\RunsRequestsOnOneWorker;
 use Tests\TestCase;
 
-class FailedRequestIsolationTest extends TestCase
+final class FailedRequestIsolationTest extends TestCase
 {
     use RefreshDatabase;
     use RunsRequestsOnOneWorker;

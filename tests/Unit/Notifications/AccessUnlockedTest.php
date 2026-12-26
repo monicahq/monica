@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccessUnlockedTest extends TestCase
+final class AccessUnlockedTest extends TestCase
 {
     use RefreshDatabase;
 

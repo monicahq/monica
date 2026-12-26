@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RemoveChannelSetupTest extends TestCase
+final class RemoveChannelSetupTest extends TestCase
 {
     use RefreshDatabase;
 

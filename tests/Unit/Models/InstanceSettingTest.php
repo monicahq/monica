@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class InstanceSettingTest extends TestCase
+final class InstanceSettingTest extends TestCase
 {
     use RefreshDatabase;
 

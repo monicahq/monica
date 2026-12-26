@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RegistrationPasskeyControllerTest extends TestCase
+final class RegistrationPasskeyControllerTest extends TestCase
 {
     use RefreshDatabase;
 

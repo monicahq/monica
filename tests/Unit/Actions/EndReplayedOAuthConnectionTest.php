@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EndReplayedOAuthConnectionTest extends TestCase
+final class EndReplayedOAuthConnectionTest extends TestCase
 {
     use RefreshDatabase;
 

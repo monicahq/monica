@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\Test;
 use ReflectionEnum;
 use Tests\TestCase;
 
-class TranslatableEnumsTest extends TestCase
+final class TranslatableEnumsTest extends TestCase
 {
     #[Test]
     public function every_enum_that_carries_words_for_a_screen_says_so(): void

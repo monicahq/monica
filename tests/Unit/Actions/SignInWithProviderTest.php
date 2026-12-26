@@ -28,7 +28,7 @@ use Laravel\Socialite\Two\User as ProviderUser;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SignInWithProviderTest extends TestCase
+final class SignInWithProviderTest extends TestCase
 {
     use RefreshDatabase;
 

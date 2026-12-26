@@ -23,7 +23,7 @@ use Sabre\VObject\Property;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class VCardFieldMatchingTest extends TestCase
+final class VCardFieldMatchingTest extends TestCase
 {
     use RefreshDatabase;
 

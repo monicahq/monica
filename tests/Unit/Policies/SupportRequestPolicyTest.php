@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportRequestPolicyTest extends TestCase
+final class SupportRequestPolicyTest extends TestCase
 {
     use RefreshDatabase;
 

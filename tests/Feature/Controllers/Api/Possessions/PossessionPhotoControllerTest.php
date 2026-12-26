@@ -22,7 +22,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionPhotoControllerTest extends TestCase
+final class PossessionPhotoControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SelectTest extends TestCase
+final class SelectTest extends TestCase
 {
     #[Test]
     public function its_name_follows_its_id_unless_it_is_given_one(): void

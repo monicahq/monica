@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ButtonTest extends TestCase
+final class ButtonTest extends TestCase
 {
     #[Test]
     public function it_becomes_an_anchor_when_it_is_given_somewhere_to_go(): void

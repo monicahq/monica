@@ -14,7 +14,7 @@ use App\Helpers\StructureFileValues;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureFileValuesTest extends TestCase
+final class StructureFileValuesTest extends TestCase
 {
     #[Test]
     public function it_refuses_a_block_that_is_not_a_block(): void

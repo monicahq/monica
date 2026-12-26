@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Http;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactGravatarControllerTest extends TestCase
+final class ContactGravatarControllerTest extends TestCase
 {
     use RefreshDatabase;
 

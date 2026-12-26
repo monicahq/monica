@@ -13,7 +13,7 @@ use App\Enums\OfferKindEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OfferKindEnumTest extends TestCase
+final class OfferKindEnumTest extends TestCase
 {
     #[Test]
     public function it_orders_the_kinds_from_the_shortest_commitment_to_the_longest(): void

@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AgentFeedbackReportViewModelTest extends TestCase
+final class AgentFeedbackReportViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

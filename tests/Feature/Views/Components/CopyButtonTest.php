@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CopyButtonTest extends TestCase
+final class CopyButtonTest extends TestCase
 {
     private const string CALL = '<x-copy-button text="dunder-mifflin" :label="__(\'Copy to the clipboard\')" failure="No luck." />';
 

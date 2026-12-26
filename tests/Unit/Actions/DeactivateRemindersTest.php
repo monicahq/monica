@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DeactivateRemindersTest extends TestCase
+final class DeactivateRemindersTest extends TestCase
 {
     use RefreshDatabase;
 

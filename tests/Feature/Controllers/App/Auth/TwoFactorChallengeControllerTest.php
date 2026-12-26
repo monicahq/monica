@@ -26,7 +26,7 @@ use PragmaRX\Google2FA\Google2FA;
 use Tests\Fixtures\WebAuthn\SoftwareAuthenticator;
 use Tests\TestCase;
 
-class TwoFactorChallengeControllerTest extends TestCase
+final class TwoFactorChallengeControllerTest extends TestCase
 {
     use RefreshDatabase;
 

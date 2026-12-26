@@ -26,7 +26,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateContactListColumnsTest extends TestCase
+final class UpdateContactListColumnsTest extends TestCase
 {
     use RefreshDatabase;
 

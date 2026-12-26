@@ -21,7 +21,7 @@ use Tests\TestCase;
 use Webauthn\PublicKeyCredential;
 use Webauthn\PublicKeyCredentialRequestOptions;
 
-class VerifyPasskeyTest extends TestCase
+final class VerifyPasskeyTest extends TestCase
 {
     use RefreshDatabase;
 

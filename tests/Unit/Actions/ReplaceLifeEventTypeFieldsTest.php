@@ -30,7 +30,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReplaceLifeEventTypeFieldsTest extends TestCase
+final class ReplaceLifeEventTypeFieldsTest extends TestCase
 {
     use RefreshDatabase;
 

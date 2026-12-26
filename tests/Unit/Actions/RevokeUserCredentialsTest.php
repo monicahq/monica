@@ -26,7 +26,7 @@ use Laravel\Passport\AuthCode;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RevokeUserCredentialsTest extends TestCase
+final class RevokeUserCredentialsTest extends TestCase
 {
     use RefreshDatabase;
 

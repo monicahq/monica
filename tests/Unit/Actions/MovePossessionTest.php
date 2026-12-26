@@ -26,7 +26,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MovePossessionTest extends TestCase
+final class MovePossessionTest extends TestCase
 {
     use RefreshDatabase;
 

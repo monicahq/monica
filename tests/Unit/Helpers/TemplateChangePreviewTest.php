@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplateChangePreviewTest extends TestCase
+final class TemplateChangePreviewTest extends TestCase
 {
     use RefreshDatabase;
 

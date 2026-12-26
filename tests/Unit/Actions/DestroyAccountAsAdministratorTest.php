@@ -28,7 +28,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class DestroyAccountAsAdministratorTest extends TestCase
+final class DestroyAccountAsAdministratorTest extends TestCase
 {
     use RefreshDatabase;
 

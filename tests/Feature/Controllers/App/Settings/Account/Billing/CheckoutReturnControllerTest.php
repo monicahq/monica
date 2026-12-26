@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Stripe\FakeStripeClient;
 use Tests\TestCase;
 
-class CheckoutReturnControllerTest extends TestCase
+final class CheckoutReturnControllerTest extends TestCase
 {
     use RefreshDatabase;
 

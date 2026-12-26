@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BillingFiguresTest extends TestCase
+final class BillingFiguresTest extends TestCase
 {
     use RefreshDatabase;
 

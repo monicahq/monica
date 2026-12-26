@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RenewOAuthConnectionTest extends TestCase
+final class RenewOAuthConnectionTest extends TestCase
 {
     use RefreshDatabase;
 

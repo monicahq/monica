@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DurationTest extends TestCase
+final class DurationTest extends TestCase
 {
     /** @return array<string, array{int, string}> */
     public static function durations(): array

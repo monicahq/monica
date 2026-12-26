@@ -21,7 +21,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateUserPhotoTest extends TestCase
+final class UpdateUserPhotoTest extends TestCase
 {
     use RefreshDatabase;
 

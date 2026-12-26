@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldTypeEnumTest extends TestCase
+final class FieldTypeEnumTest extends TestCase
 {
     use RefreshDatabase;
 

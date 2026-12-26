@@ -26,7 +26,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateContactAvatarTest extends TestCase
+final class UpdateContactAvatarTest extends TestCase
 {
     use RefreshDatabase;
 

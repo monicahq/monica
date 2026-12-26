@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RemoveGroupFileTest extends TestCase
+final class RemoveGroupFileTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -43,7 +43,7 @@ use Symfony\Component\HttpFoundation\HeaderBag;
 use Symfony\Component\HttpFoundation\InputBag;
 use Tests\TestCase;
 
-class AppServiceProviderTest extends TestCase
+final class AppServiceProviderTest extends TestCase
 {
     use RefreshDatabase;
 

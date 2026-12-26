@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AlpineAjaxTargetsTest extends TestCase
+final class AlpineAjaxTargetsTest extends TestCase
 {
     #[Test]
     public function it_reads_every_target_an_alpine_request_names(): void

@@ -16,7 +16,7 @@ use Illuminate\Mail\Markdown;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportReplySentTest extends TestCase
+final class SupportReplySentTest extends TestCase
 {
     #[Test]
     public function it_brings_the_reply_of_the_support_team_to_the_user(): void

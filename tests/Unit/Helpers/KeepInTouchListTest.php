@@ -27,7 +27,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KeepInTouchListTest extends TestCase
+final class KeepInTouchListTest extends TestCase
 {
     use RefreshDatabase;
 

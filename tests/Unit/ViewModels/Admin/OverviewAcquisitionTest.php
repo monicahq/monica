@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OverviewAcquisitionTest extends TestCase
+final class OverviewAcquisitionTest extends TestCase
 {
     use RefreshDatabase;
 

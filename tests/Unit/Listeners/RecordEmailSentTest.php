@@ -28,7 +28,7 @@ use Symfony\Component\Mime\Email;
 use Tests\Fixtures\Notifications\UnrecordedEmail;
 use Tests\TestCase;
 
-class RecordEmailSentTest extends TestCase
+final class RecordEmailSentTest extends TestCase
 {
     use RefreshDatabase;
 

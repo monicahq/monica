@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MeContactListViewControllerTest extends TestCase
+final class MeContactListViewControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class McpInPersonTest extends TestCase
+final class McpInPersonTest extends TestCase
 {
     use RefreshDatabase;
 

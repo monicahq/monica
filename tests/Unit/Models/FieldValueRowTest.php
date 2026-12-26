@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldValueRowTest extends TestCase
+final class FieldValueRowTest extends TestCase
 {
     use RefreshDatabase;
 

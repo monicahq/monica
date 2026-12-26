@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ModerationSubmissionViewModelTest extends TestCase
+final class ModerationSubmissionViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

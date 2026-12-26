@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Notification as NotificationFacade;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChannelProofControllerTest extends TestCase
+final class ChannelProofControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SetupApplicationCommandTest extends TestCase
+final class SetupApplicationCommandTest extends TestCase
 {
     use RefreshDatabase;
 

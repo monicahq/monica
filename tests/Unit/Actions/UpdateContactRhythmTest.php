@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateContactRhythmTest extends TestCase
+final class UpdateContactRhythmTest extends TestCase
 {
     use RefreshDatabase;
 

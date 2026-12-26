@@ -22,7 +22,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DeactivateFlagForEveryAccountTest extends TestCase
+final class DeactivateFlagForEveryAccountTest extends TestCase
 {
     use RefreshDatabase;
 

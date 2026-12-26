@@ -13,7 +13,7 @@ use App\Models\PossessionTransaction;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTransactionTest extends TestCase
+final class PossessionTransactionTest extends TestCase
 {
     #[Test]
     public function its_total_is_the_sum_of_the_figures_set(): void

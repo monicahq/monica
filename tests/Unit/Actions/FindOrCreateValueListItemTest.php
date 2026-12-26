@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FindOrCreateValueListItemTest extends TestCase
+final class FindOrCreateValueListItemTest extends TestCase
 {
     use RefreshDatabase;
 

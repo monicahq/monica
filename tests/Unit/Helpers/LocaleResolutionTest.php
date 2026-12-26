@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LocaleResolutionTest extends TestCase
+final class LocaleResolutionTest extends TestCase
 {
     use RefreshDatabase;
 

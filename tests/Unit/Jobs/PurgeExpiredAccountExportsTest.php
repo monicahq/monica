@@ -22,7 +22,7 @@ use Mockery;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PurgeExpiredAccountExportsTest extends TestCase
+final class PurgeExpiredAccountExportsTest extends TestCase
 {
     use RefreshDatabase;
 

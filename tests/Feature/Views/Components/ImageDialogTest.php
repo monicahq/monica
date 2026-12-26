@@ -13,7 +13,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ImageDialogTest extends TestCase
+final class ImageDialogTest extends TestCase
 {
     #[Test]
     public function it_opens_a_modal_dialog_named_after_its_title_and_the_position(): void

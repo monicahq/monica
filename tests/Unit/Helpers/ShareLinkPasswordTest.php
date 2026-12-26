@@ -16,7 +16,7 @@ use Illuminate\Session\Store;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ShareLinkPasswordTest extends TestCase
+final class ShareLinkPasswordTest extends TestCase
 {
     #[Test]
     public function it_hands_back_what_the_browser_gave_for_that_link(): void

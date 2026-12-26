@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactDeadlinesBlockTest extends TestCase
+final class ContactDeadlinesBlockTest extends TestCase
 {
     use RefreshDatabase;
 

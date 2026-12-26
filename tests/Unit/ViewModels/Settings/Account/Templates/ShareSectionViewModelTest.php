@@ -23,7 +23,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ShareSectionViewModelTest extends TestCase
+final class ShareSectionViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

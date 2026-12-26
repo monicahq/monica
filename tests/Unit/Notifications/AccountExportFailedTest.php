@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountExportFailedTest extends TestCase
+final class AccountExportFailedTest extends TestCase
 {
     use RefreshDatabase;
 

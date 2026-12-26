@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StartSearchIndexRebuildTest extends TestCase
+final class StartSearchIndexRebuildTest extends TestCase
 {
     use RefreshDatabase;
 

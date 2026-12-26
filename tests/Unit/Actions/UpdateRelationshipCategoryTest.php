@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateRelationshipCategoryTest extends TestCase
+final class UpdateRelationshipCategoryTest extends TestCase
 {
     use RefreshDatabase;
 

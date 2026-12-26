@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SetAsideValueControllerTest extends TestCase
+final class SetAsideValueControllerTest extends TestCase
 {
     use RefreshDatabase;
 

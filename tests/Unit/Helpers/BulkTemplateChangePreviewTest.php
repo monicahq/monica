@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Statistics\AnimalsVault;
 use Tests\TestCase;
 
-class BulkTemplateChangePreviewTest extends TestCase
+final class BulkTemplateChangePreviewTest extends TestCase
 {
     use RefreshDatabase;
 

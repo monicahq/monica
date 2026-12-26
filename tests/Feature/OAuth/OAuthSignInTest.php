@@ -19,7 +19,7 @@ use Laravel\Passport\Passport;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OAuthSignInTest extends TestCase
+final class OAuthSignInTest extends TestCase
 {
     use RefreshDatabase;
 

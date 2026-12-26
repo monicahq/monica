@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DismissDuplicateCandidateTest extends TestCase
+final class DismissDuplicateCandidateTest extends TestCase
 {
     use RefreshDatabase;
 

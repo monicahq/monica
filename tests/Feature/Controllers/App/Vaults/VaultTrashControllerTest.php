@@ -18,7 +18,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultTrashControllerTest extends TestCase
+final class VaultTrashControllerTest extends TestCase
 {
     use RefreshDatabase;
 

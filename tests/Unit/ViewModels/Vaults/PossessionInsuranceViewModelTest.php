@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionInsuranceViewModelTest extends TestCase
+final class PossessionInsuranceViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

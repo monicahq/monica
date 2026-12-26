@@ -14,7 +14,7 @@ use App\ViewModels\Docs\PortalMarkdown;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PortalMarkdownTest extends TestCase
+final class PortalMarkdownTest extends TestCase
 {
     #[Test]
     public function it_takes_the_first_paragraph_after_the_title_as_the_lead(): void

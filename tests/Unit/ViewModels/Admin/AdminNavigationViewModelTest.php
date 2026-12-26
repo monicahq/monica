@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AdminNavigationViewModelTest extends TestCase
+final class AdminNavigationViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

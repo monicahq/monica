@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class McpRefusalLanguageTest extends TestCase
+final class McpRefusalLanguageTest extends TestCase
 {
     use RefreshDatabase;
 

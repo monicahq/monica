@@ -25,7 +25,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RelationshipsBlockTest extends TestCase
+final class RelationshipsBlockTest extends TestCase
 {
     use RefreshDatabase;
 

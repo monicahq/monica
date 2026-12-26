@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DeviceDescriptionTest extends TestCase
+final class DeviceDescriptionTest extends TestCase
 {
     /**
      * @return array<string, array{0: string|null, 1: string}>

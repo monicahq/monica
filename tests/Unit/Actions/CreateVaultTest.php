@@ -35,7 +35,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class CreateVaultTest extends TestCase
+final class CreateVaultTest extends TestCase
 {
     use RefreshDatabase;
 

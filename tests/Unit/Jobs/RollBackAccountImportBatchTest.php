@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class RollBackAccountImportBatchTest extends TestCase
+final class RollBackAccountImportBatchTest extends TestCase
 {
     use RefreshDatabase;
 

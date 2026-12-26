@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SendKeepInTouchDigestTest extends TestCase
+final class SendKeepInTouchDigestTest extends TestCase
 {
     use RefreshDatabase;
 

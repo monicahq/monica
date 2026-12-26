@@ -17,7 +17,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FlagsTest extends TestCase
+final class FlagsTest extends TestCase
 {
     use RefreshDatabase;
 

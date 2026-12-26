@@ -18,7 +18,7 @@ use Tests\Fixtures\Concerns\RunsRequestsOnOneWorker;
 use Tests\Fixtures\Features\ExampleCapability;
 use Tests\TestCase;
 
-class FlagIsolationTest extends TestCase
+final class FlagIsolationTest extends TestCase
 {
     use RefreshDatabase;
     use RunsRequestsOnOneWorker;

@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UnlinkSupportIssueTest extends TestCase
+final class UnlinkSupportIssueTest extends TestCase
 {
     use RefreshDatabase;
 

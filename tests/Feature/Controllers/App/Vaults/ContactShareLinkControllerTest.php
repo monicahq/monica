@@ -29,7 +29,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactShareLinkControllerTest extends TestCase
+final class ContactShareLinkControllerTest extends TestCase
 {
     use RefreshDatabase;
 

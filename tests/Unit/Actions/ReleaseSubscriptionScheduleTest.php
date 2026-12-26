@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Stripe\FakeStripeClient;
 use Tests\TestCase;
 
-class ReleaseSubscriptionScheduleTest extends TestCase
+final class ReleaseSubscriptionScheduleTest extends TestCase
 {
     use RefreshDatabase;
 

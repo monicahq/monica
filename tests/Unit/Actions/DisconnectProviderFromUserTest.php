@@ -24,7 +24,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DisconnectProviderFromUserTest extends TestCase
+final class DisconnectProviderFromUserTest extends TestCase
 {
     use RefreshDatabase;
 

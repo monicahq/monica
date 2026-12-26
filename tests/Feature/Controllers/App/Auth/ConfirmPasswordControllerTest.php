@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ConfirmPasswordControllerTest extends TestCase
+final class ConfirmPasswordControllerTest extends TestCase
 {
     use RefreshDatabase;
 

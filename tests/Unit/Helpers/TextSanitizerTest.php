@@ -13,7 +13,7 @@ use App\Helpers\TextSanitizer;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TextSanitizerTest extends TestCase
+final class TextSanitizerTest extends TestCase
 {
     #[Test]
     public function it_keeps_an_ampersand_as_typed(): void

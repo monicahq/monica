@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Statistics\AnimalsVault;
 use Tests\TestCase;
 
-class ChangeTemplateOfRecordsTest extends TestCase
+final class ChangeTemplateOfRecordsTest extends TestCase
 {
     use RefreshDatabase;
 

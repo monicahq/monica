@@ -17,7 +17,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ListGroupFilesTest extends TestCase
+final class ListGroupFilesTest extends TestCase
 {
     use RefreshDatabase;
 

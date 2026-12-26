@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class CheckDatabaseIsReadyTest extends TestCase
+final class CheckDatabaseIsReadyTest extends TestCase
 {
     #[Test]
     public function the_health_route_answers_while_the_database_does(): void

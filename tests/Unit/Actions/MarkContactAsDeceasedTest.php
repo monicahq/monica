@@ -36,7 +36,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarkContactAsDeceasedTest extends TestCase
+final class MarkContactAsDeceasedTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -23,7 +23,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SecurityViewModelTest extends TestCase
+final class SecurityViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

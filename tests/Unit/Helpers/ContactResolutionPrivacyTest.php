@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Sentry\Event;
 use Tests\TestCase;
 
-class ContactResolutionPrivacyTest extends TestCase
+final class ContactResolutionPrivacyTest extends TestCase
 {
     #[Test]
     public function it_protects_rest_aliases_and_nested_mcp_resolution_calls(): void

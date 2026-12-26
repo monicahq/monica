@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountImportControllerTest extends TestCase
+final class AccountImportControllerTest extends TestCase
 {
     use RefreshDatabase;
 

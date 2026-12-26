@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureVersionHistoryControllerTest extends TestCase
+final class StructureVersionHistoryControllerTest extends TestCase
 {
     use RefreshDatabase;
 

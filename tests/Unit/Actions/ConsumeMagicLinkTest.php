@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ConsumeMagicLinkTest extends TestCase
+final class ConsumeMagicLinkTest extends TestCase
 {
     use RefreshDatabase;
 

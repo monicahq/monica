@@ -35,7 +35,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureFileReaderTest extends TestCase
+final class StructureFileReaderTest extends TestCase
 {
     use RefreshDatabase;
 

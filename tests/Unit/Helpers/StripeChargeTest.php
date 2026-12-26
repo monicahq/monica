@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Stripe\Exception\ApiErrorException;
 use Tests\TestCase;
 
-class StripeChargeTest extends TestCase
+final class StripeChargeTest extends TestCase
 {
     use RefreshDatabase;
 

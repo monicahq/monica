@@ -13,7 +13,7 @@ use App\Helpers\SlugBuilder;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SlugBuilderTest extends TestCase
+final class SlugBuilderTest extends TestCase
 {
     #[Test]
     public function it_builds_a_slug_from_a_name(): void

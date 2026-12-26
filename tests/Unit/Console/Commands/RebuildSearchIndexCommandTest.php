@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Scout\RecordingEngine;
 use Tests\TestCase;
 
-class RebuildSearchIndexCommandTest extends TestCase
+final class RebuildSearchIndexCommandTest extends TestCase
 {
     use RefreshDatabase;
 

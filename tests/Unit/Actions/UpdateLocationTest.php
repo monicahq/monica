@@ -22,7 +22,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateLocationTest extends TestCase
+final class UpdateLocationTest extends TestCase
 {
     use RefreshDatabase;
 

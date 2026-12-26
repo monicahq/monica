@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldValueInputTest extends TestCase
+final class FieldValueInputTest extends TestCase
 {
     use RefreshDatabase;
 

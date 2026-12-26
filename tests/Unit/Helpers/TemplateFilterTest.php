@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Statistics\AnimalsVault;
 use Tests\TestCase;
 
-class TemplateFilterTest extends TestCase
+final class TemplateFilterTest extends TestCase
 {
     use RefreshDatabase;
 

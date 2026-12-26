@@ -18,7 +18,7 @@ use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KeepInTouchBoardTest extends TestCase
+final class KeepInTouchBoardTest extends TestCase
 {
     use RefreshDatabase;
 

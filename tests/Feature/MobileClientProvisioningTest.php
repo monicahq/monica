@@ -16,7 +16,7 @@ use Laravel\Passport\Client;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MobileClientProvisioningTest extends TestCase
+final class MobileClientProvisioningTest extends TestCase
 {
     use RefreshDatabase;
 

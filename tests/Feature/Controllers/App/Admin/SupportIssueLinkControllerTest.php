@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportIssueLinkControllerTest extends TestCase
+final class SupportIssueLinkControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -17,7 +17,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiLocaleResolutionTest extends TestCase
+final class ApiLocaleResolutionTest extends TestCase
 {
     use RefreshDatabase;
 

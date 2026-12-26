@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultSwitcherTest extends TestCase
+final class VaultSwitcherTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactDeletionViewModelTest extends TestCase
+final class ContactDeletionViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

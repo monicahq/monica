@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldCalendarDateTest extends TestCase
+final class FieldCalendarDateTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -17,7 +17,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MultiSelectTest extends TestCase
+final class MultiSelectTest extends TestCase
 {
     use RefreshDatabase;
 

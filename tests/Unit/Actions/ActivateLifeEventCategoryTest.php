@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ActivateLifeEventCategoryTest extends TestCase
+final class ActivateLifeEventCategoryTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -16,7 +16,7 @@ use App\Models\User;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionValueFormatterTest extends TestCase
+final class PossessionValueFormatterTest extends TestCase
 {
     #[Test]
     public function it_places_the_symbol_the_english_way_with_the_separators_of_the_person(): void

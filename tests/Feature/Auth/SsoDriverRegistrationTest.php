@@ -28,7 +28,7 @@ use SocialiteProviders\OpenIDConnect\Providers\KeycloakProvider;
 use SocialiteProviders\OpenIDConnect\Providers\OktaProvider;
 use Tests\TestCase;
 
-class SsoDriverRegistrationTest extends TestCase
+final class SsoDriverRegistrationTest extends TestCase
 {
     use RefreshDatabase;
 

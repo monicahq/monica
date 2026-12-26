@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SecurityKeyRemovedTest extends TestCase
+final class SecurityKeyRemovedTest extends TestCase
 {
     use RefreshDatabase;
 

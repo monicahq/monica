@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportSwitchTest extends TestCase
+final class SupportSwitchTest extends TestCase
 {
     use RefreshDatabase;
 

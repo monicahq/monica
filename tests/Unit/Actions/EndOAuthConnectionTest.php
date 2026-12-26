@@ -23,7 +23,7 @@ use Laravel\Passport\Token;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EndOAuthConnectionTest extends TestCase
+final class EndOAuthConnectionTest extends TestCase
 {
     use RefreshDatabase;
 

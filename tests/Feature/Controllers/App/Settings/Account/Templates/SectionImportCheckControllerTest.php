@@ -24,7 +24,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SectionImportCheckControllerTest extends TestCase
+final class SectionImportCheckControllerTest extends TestCase
 {
     use RefreshDatabase;
 

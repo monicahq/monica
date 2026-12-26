@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountImportTest extends TestCase
+final class AccountImportTest extends TestCase
 {
     use RefreshDatabase;
 

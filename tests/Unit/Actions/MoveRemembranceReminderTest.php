@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MoveRemembranceReminderTest extends TestCase
+final class MoveRemembranceReminderTest extends TestCase
 {
     use RefreshDatabase;
 

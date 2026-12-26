@@ -20,7 +20,7 @@ use Sentry\SentrySdk;
 use Sentry\State\HubInterface;
 use Tests\TestCase;
 
-class MeasurementTest extends TestCase
+final class MeasurementTest extends TestCase
 {
     use RefreshDatabase;
 

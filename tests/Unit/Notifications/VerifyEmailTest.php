@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Mail;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VerifyEmailTest extends TestCase
+final class VerifyEmailTest extends TestCase
 {
     use RefreshDatabase;
 

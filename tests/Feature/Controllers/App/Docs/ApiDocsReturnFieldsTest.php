@@ -134,7 +134,7 @@ use Tests\Fixtures\Dav\Structure;
 use Tests\Fixtures\Statistics\AnimalsVault;
 use Tests\TestCase;
 
-class ApiDocsReturnFieldsTest extends TestCase
+final class ApiDocsReturnFieldsTest extends TestCase
 {
     use RefreshDatabase;
 

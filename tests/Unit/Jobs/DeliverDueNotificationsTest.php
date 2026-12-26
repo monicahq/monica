@@ -29,7 +29,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class DeliverDueNotificationsTest extends TestCase
+final class DeliverDueNotificationsTest extends TestCase
 {
     use RefreshDatabase;
 

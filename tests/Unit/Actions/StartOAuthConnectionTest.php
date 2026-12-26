@@ -21,7 +21,7 @@ use Laravel\Passport\Client;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StartOAuthConnectionTest extends TestCase
+final class StartOAuthConnectionTest extends TestCase
 {
     use RefreshDatabase;
 

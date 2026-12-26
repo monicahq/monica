@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RemovePreviewListEntryTest extends TestCase
+final class RemovePreviewListEntryTest extends TestCase
 {
     use RefreshDatabase;
 

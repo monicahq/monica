@@ -21,7 +21,7 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UnverifiedAccountRecoveryTest extends TestCase
+final class UnverifiedAccountRecoveryTest extends TestCase
 {
     use RefreshDatabase;
 

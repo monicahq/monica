@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AttachPossessionTransactionDocumentTest extends TestCase
+final class AttachPossessionTransactionDocumentTest extends TestCase
 {
     use RefreshDatabase;
 

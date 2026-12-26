@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class IconButtonTest extends TestCase
+final class IconButtonTest extends TestCase
 {
     #[Test]
     public function it_draws_a_button_when_it_is_given_nowhere_to_go(): void

@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SortableRowTest extends TestCase
+final class SortableRowTest extends TestCase
 {
     private const string CALL = '<x-sortable-row :row-id="7" action="/types/7/position" target="entity-types">The row</x-sortable-row>';
 

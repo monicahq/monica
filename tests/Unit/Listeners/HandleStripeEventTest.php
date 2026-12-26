@@ -35,7 +35,7 @@ use Stripe\Exception\ApiErrorException;
 use Tests\Fixtures\Stripe\FakeStripeClient;
 use Tests\TestCase;
 
-class HandleStripeEventTest extends TestCase
+final class HandleStripeEventTest extends TestCase
 {
     use RefreshDatabase;
 

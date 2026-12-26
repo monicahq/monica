@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarketingSiteTest extends TestCase
+final class MarketingSiteTest extends TestCase
 {
     /** @return array<string, array{string, string}> */
     public static function locales(): array

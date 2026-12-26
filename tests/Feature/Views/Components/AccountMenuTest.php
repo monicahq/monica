@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountMenuTest extends TestCase
+final class AccountMenuTest extends TestCase
 {
     use RefreshDatabase;
 

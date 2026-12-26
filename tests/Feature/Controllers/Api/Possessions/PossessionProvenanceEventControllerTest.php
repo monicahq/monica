@@ -21,7 +21,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionProvenanceEventControllerTest extends TestCase
+final class PossessionProvenanceEventControllerTest extends TestCase
 {
     use RefreshDatabase;
 

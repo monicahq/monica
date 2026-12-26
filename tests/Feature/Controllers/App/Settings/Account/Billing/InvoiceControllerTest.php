@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class InvoiceControllerTest extends TestCase
+final class InvoiceControllerTest extends TestCase
 {
     use RefreshDatabase;
 

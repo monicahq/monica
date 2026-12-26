@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ArchiveContactTest extends TestCase
+final class ArchiveContactTest extends TestCase
 {
     use RefreshDatabase;
 

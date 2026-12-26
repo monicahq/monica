@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\WebAuthn\SoftwareAuthenticator;
 use Tests\TestCase;
 
-class VerifySecondFactorKeyTest extends TestCase
+final class VerifySecondFactorKeyTest extends TestCase
 {
     use RefreshDatabase;
 

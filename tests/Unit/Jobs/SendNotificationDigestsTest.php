@@ -26,7 +26,7 @@ use RuntimeException;
 use Tests\Fixtures\Notifications\BusyChannel;
 use Tests\TestCase;
 
-class SendNotificationDigestsTest extends TestCase
+final class SendNotificationDigestsTest extends TestCase
 {
     use RefreshDatabase;
 

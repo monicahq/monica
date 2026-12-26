@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
-class ShareLinkVisitTest extends TestCase
+final class ShareLinkVisitTest extends TestCase
 {
     use RefreshDatabase;
 

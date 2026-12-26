@@ -20,7 +20,7 @@ use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactRemindersPanelTest extends TestCase
+final class ContactRemindersPanelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -23,7 +23,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateKnowledgeListTest extends TestCase
+final class CreateKnowledgeListTest extends TestCase
 {
     use RefreshDatabase;
 

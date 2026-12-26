@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MagicLinkControllerTest extends TestCase
+final class MagicLinkControllerTest extends TestCase
 {
     use RefreshDatabase;
 

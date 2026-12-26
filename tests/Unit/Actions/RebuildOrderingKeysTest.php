@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RebuildOrderingKeysTest extends TestCase
+final class RebuildOrderingKeysTest extends TestCase
 {
     use RefreshDatabase;
 

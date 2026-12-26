@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BackfillPossessionTypesTest extends TestCase
+final class BackfillPossessionTypesTest extends TestCase
 {
     use RefreshDatabase;
 

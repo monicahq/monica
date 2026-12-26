@@ -21,7 +21,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MePreferencesControllerTest extends TestCase
+final class MePreferencesControllerTest extends TestCase
 {
     use RefreshDatabase;
 

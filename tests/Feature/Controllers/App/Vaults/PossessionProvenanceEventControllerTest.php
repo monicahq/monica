@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionProvenanceEventControllerTest extends TestCase
+final class PossessionProvenanceEventControllerTest extends TestCase
 {
     use RefreshDatabase;
 

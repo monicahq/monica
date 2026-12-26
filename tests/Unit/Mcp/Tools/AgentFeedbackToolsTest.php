@@ -23,7 +23,7 @@ use Laravel\Sanctum\PersonalAccessToken;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AgentFeedbackToolsTest extends TestCase
+final class AgentFeedbackToolsTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Http\Middleware\PreventRequestForgeryDuringTests;
 use Tests\TestCase;
 
-class DAVRedirectTest extends TestCase
+final class DAVRedirectTest extends TestCase
 {
     use RefreshDatabase;
 

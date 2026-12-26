@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyRelationshipTypeTest extends TestCase
+final class DestroyRelationshipTypeTest extends TestCase
 {
     use RefreshDatabase;
 

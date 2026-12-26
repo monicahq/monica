@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldControllerTest extends TestCase
+final class FieldControllerTest extends TestCase
 {
     use RefreshDatabase;
 

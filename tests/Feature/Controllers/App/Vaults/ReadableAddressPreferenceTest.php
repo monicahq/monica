@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReadableAddressPreferenceTest extends TestCase
+final class ReadableAddressPreferenceTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -22,7 +22,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplateShareControllerTest extends TestCase
+final class TemplateShareControllerTest extends TestCase
 {
     use RefreshDatabase;
 

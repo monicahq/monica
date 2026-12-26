@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactReminderFormControllerTest extends TestCase
+final class ContactReminderFormControllerTest extends TestCase
 {
     use RefreshDatabase;
 

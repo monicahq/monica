@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateKnowledgeFolderTest extends TestCase
+final class UpdateKnowledgeFolderTest extends TestCase
 {
     use RefreshDatabase;
 

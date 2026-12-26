@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MakeSectionVersionEditableTest extends TestCase
+final class MakeSectionVersionEditableTest extends TestCase
 {
     use RefreshDatabase;
 

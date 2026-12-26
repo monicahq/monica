@@ -13,7 +13,7 @@ use App\Helpers\MessageShortener;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MessageShortenerTest extends TestCase
+final class MessageShortenerTest extends TestCase
 {
     #[Test]
     public function a_message_that_fits_is_left_alone(): void

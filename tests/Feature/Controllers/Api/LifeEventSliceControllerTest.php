@@ -20,7 +20,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventSliceControllerTest extends TestCase
+final class LifeEventSliceControllerTest extends TestCase
 {
     use RefreshDatabase;
 

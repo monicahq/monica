@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Validator;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DefaultLocationEnumTest extends TestCase
+final class DefaultLocationEnumTest extends TestCase
 {
     #[Test]
     public function it_gives_every_location_an_emoji_the_location_form_accepts(): void

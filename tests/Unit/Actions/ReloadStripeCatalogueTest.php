@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReloadStripeCatalogueTest extends TestCase
+final class ReloadStripeCatalogueTest extends TestCase
 {
     use RefreshDatabase;
 

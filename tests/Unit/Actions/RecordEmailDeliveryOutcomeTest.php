@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RecordEmailDeliveryOutcomeTest extends TestCase
+final class RecordEmailDeliveryOutcomeTest extends TestCase
 {
     use RefreshDatabase;
 

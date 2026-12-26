@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SeedPossessionConditionsTest extends TestCase
+final class SeedPossessionConditionsTest extends TestCase
 {
     use RefreshDatabase;
 

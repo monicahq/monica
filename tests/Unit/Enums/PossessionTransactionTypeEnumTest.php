@@ -13,7 +13,7 @@ use App\Enums\PossessionTransactionTypeEnum;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-class PossessionTransactionTypeEnumTest extends TestCase
+final class PossessionTransactionTypeEnumTest extends TestCase
 {
     #[Test]
     public function only_four_types_bring_the_possession_in(): void

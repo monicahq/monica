@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountTest extends TestCase
+final class AccountTest extends TestCase
 {
     use RefreshDatabase;
 

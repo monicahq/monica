@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LocationPolicyTest extends TestCase
+final class LocationPolicyTest extends TestCase
 {
     use RefreshDatabase;
 

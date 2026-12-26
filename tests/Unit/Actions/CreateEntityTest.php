@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateEntityTest extends TestCase
+final class CreateEntityTest extends TestCase
 {
     use RefreshDatabase;
 

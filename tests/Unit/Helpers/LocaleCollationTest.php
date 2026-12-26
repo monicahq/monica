@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProviderExternal;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LocaleCollationTest extends TestCase
+final class LocaleCollationTest extends TestCase
 {
     #[Test]
     public function it_builds_a_sort_key_that_compares_the_way_the_collator_compares(): void

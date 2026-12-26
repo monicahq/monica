@@ -14,7 +14,7 @@ use App\Models\GroupNote;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TrashItemKindEnumTest extends TestCase
+final class TrashItemKindEnumTest extends TestCase
 {
     #[Test]
     public function it_finds_the_kind_of_a_record(): void

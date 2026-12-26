@@ -14,7 +14,7 @@ use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class IslamicCivilCalendarTest extends TestCase
+final class IslamicCivilCalendarTest extends TestCase
 {
     #[Test]
     public function it_converts_every_reference_date_both_ways(): void

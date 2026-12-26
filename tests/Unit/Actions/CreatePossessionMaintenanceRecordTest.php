@@ -27,7 +27,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreatePossessionMaintenanceRecordTest extends TestCase
+final class CreatePossessionMaintenanceRecordTest extends TestCase
 {
     use RefreshDatabase;
 

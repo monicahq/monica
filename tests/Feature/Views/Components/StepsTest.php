@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StepsTest extends TestCase
+final class StepsTest extends TestCase
 {
     #[Test]
     public function it_marks_the_current_step_and_says_which_ones_are_done(): void

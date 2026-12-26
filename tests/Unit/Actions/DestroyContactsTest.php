@@ -22,7 +22,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyContactsTest extends TestCase
+final class DestroyContactsTest extends TestCase
 {
     use RefreshDatabase;
 

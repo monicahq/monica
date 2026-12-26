@@ -14,7 +14,7 @@ use App\Enums\ReminderOccurrenceCancelledReasonEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderOccurrenceCancelledReasonEnumTest extends TestCase
+final class ReminderOccurrenceCancelledReasonEnumTest extends TestCase
 {
     #[Test]
     public function it_knows_which_cancellations_come_back(): void

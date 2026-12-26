@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TelegramWebhookControllerTest extends TestCase
+final class TelegramWebhookControllerTest extends TestCase
 {
     use RefreshDatabase;
 

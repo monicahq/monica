@@ -25,7 +25,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactEditViewModelTest extends TestCase
+final class ContactEditViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

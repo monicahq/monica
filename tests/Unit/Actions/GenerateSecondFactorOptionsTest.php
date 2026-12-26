@@ -20,7 +20,7 @@ use Tests\TestCase;
 use Webauthn\AuthenticatorSelectionCriteria;
 use Webauthn\PublicKeyCredentialDescriptor;
 
-class GenerateSecondFactorOptionsTest extends TestCase
+final class GenerateSecondFactorOptionsTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Finder\Finder;
 use Tests\TestCase;
 
-class PortalCatalogueTest extends TestCase
+final class PortalCatalogueTest extends TestCase
 {
     #[Test]
     public function it_reads_the_frontmatter_of_a_page(): void

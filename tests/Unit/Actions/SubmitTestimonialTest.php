@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SubmitTestimonialTest extends TestCase
+final class SubmitTestimonialTest extends TestCase
 {
     use RefreshDatabase;
 

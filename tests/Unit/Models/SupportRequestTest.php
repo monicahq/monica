@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportRequestTest extends TestCase
+final class SupportRequestTest extends TestCase
 {
     use RefreshDatabase;
 

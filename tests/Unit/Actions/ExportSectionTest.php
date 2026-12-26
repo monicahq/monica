@@ -32,7 +32,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ExportSectionTest extends TestCase
+final class ExportSectionTest extends TestCase
 {
     use RefreshDatabase;
 

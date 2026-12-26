@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RelationshipTypePositionControllerTest extends TestCase
+final class RelationshipTypePositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

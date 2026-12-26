@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Symfony\Component\Finder\Finder;
 use Tests\TestCase;
 
-class HelpGuideCoverageTest extends TestCase
+final class HelpGuideCoverageTest extends TestCase
 {
     #[Test]
     public function every_help_bubble_points_at_a_guide_that_exists(): void

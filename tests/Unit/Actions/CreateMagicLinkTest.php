@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateMagicLinkTest extends TestCase
+final class CreateMagicLinkTest extends TestCase
 {
     use RefreshDatabase;
 

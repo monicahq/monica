@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateStructureVersionPagePositionTest extends TestCase
+final class UpdateStructureVersionPagePositionTest extends TestCase
 {
     use RefreshDatabase;
 

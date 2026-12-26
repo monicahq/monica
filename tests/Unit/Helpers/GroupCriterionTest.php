@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class GroupCriterionTest extends TestCase
+final class GroupCriterionTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;

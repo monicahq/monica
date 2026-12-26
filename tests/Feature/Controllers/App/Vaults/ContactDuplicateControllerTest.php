@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactDuplicateControllerTest extends TestCase
+final class ContactDuplicateControllerTest extends TestCase
 {
     use RefreshDatabase;
 

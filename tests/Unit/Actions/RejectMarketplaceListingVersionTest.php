@@ -26,7 +26,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RejectMarketplaceListingVersionTest extends TestCase
+final class RejectMarketplaceListingVersionTest extends TestCase
 {
     use RefreshDatabase;
 

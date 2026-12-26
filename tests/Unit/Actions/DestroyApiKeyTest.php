@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyApiKeyTest extends TestCase
+final class DestroyApiKeyTest extends TestCase
 {
     use RefreshDatabase;
 

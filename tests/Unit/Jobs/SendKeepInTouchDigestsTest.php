@@ -26,7 +26,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SendKeepInTouchDigestsTest extends TestCase
+final class SendKeepInTouchDigestsTest extends TestCase
 {
     use RefreshDatabase;
 

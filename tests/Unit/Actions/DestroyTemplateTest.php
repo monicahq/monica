@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyTemplateTest extends TestCase
+final class DestroyTemplateTest extends TestCase
 {
     use RefreshDatabase;
 

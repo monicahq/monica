@@ -31,7 +31,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangeContactCategoriesTest extends TestCase
+final class ChangeContactCategoriesTest extends TestCase
 {
     use RefreshDatabase;
 

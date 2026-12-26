@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EmailSentControllerTest extends TestCase
+final class EmailSentControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class ContactMarkdownControllerTest extends TestCase
+final class ContactMarkdownControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EmailSentTest extends TestCase
+final class EmailSentTest extends TestCase
 {
     use RefreshDatabase;
 

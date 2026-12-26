@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GravatarTest extends TestCase
+final class GravatarTest extends TestCase
 {
     #[Test]
     public function it_asks_for_the_hash_of_the_trimmed_lowercased_address_and_never_for_a_placeholder(): void

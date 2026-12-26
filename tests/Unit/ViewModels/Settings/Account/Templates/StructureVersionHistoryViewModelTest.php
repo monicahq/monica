@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureVersionHistoryViewModelTest extends TestCase
+final class StructureVersionHistoryViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

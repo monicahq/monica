@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DeactivateTemplateTest extends TestCase
+final class DeactivateTemplateTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LocationsViewModelTest extends TestCase
+final class LocationsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

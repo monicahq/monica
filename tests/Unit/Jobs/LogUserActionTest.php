@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LogUserActionTest extends TestCase
+final class LogUserActionTest extends TestCase
 {
     use RefreshDatabase;
 

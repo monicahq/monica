@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
 
-class ConfirmTwoFactorAuthenticationTest extends TestCase
+final class ConfirmTwoFactorAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class HasUuidsTest extends TestCase
+final class HasUuidsTest extends TestCase
 {
     use RefreshDatabase;
 

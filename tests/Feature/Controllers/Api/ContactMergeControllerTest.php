@@ -28,7 +28,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactMergeControllerTest extends TestCase
+final class ContactMergeControllerTest extends TestCase
 {
     use RefreshDatabase;
 

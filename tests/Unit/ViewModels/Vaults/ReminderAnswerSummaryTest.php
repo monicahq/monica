@@ -21,7 +21,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderAnswerSummaryTest extends TestCase
+final class ReminderAnswerSummaryTest extends TestCase
 {
     use RefreshDatabase;
 

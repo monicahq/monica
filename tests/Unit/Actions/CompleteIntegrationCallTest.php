@@ -19,7 +19,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CompleteIntegrationCallTest extends TestCase
+final class CompleteIntegrationCallTest extends TestCase
 {
     use RefreshDatabase;
 

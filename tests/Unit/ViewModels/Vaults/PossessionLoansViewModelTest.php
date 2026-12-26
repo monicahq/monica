@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionLoansViewModelTest extends TestCase
+final class PossessionLoansViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

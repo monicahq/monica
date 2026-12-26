@@ -24,7 +24,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupViewModelTest extends TestCase
+final class GroupViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

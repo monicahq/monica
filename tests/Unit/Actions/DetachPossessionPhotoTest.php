@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DetachPossessionPhotoTest extends TestCase
+final class DetachPossessionPhotoTest extends TestCase
 {
     use RefreshDatabase;
 

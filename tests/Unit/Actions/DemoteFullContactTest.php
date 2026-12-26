@@ -23,7 +23,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DemoteFullContactTest extends TestCase
+final class DemoteFullContactTest extends TestCase
 {
     use RefreshDatabase;
 

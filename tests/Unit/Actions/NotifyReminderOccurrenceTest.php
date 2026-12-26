@@ -28,7 +28,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NotifyReminderOccurrenceTest extends TestCase
+final class NotifyReminderOccurrenceTest extends TestCase
 {
     use RefreshDatabase;
 

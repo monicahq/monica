@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OpenApiDocumentControllerTest extends TestCase
+final class OpenApiDocumentControllerTest extends TestCase
 {
     use RefreshDatabase;
 

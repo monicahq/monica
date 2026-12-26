@@ -25,7 +25,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateSmartListViewTest extends TestCase
+final class UpdateSmartListViewTest extends TestCase
 {
     use RefreshDatabase;
 

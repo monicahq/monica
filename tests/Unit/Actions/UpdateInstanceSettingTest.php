@@ -21,7 +21,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateInstanceSettingTest extends TestCase
+final class UpdateInstanceSettingTest extends TestCase
 {
     use RefreshDatabase;
 

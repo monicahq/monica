@@ -43,7 +43,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SetFieldValueTest extends TestCase
+final class SetFieldValueTest extends TestCase
 {
     use RefreshDatabase;
 

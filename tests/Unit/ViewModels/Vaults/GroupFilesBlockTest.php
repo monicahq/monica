@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupFilesBlockTest extends TestCase
+final class GroupFilesBlockTest extends TestCase
 {
     use RefreshDatabase;
 

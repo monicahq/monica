@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PreferencesViewModelTest extends TestCase
+final class PreferencesViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -17,7 +17,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RelationshipCategoryTypeControllerTest extends TestCase
+final class RelationshipCategoryTypeControllerTest extends TestCase
 {
     use RefreshDatabase;
 

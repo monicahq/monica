@@ -24,7 +24,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateTemplateTest extends TestCase
+final class CreateTemplateTest extends TestCase
 {
     use RefreshDatabase;
 

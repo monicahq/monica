@@ -13,7 +13,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RobotsTextControllerTest extends TestCase
+final class RobotsTextControllerTest extends TestCase
 {
     use RefreshDatabase;
 

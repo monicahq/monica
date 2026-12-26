@@ -14,7 +14,7 @@ use Illuminate\Translation\MessageSelector;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CountedPhraseTest extends TestCase
+final class CountedPhraseTest extends TestCase
 {
     /** @var array<string, int> */
     private const array WORDINGS_PER_LOCALE = [

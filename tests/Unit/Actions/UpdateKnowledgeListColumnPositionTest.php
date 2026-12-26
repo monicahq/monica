@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateKnowledgeListColumnPositionTest extends TestCase
+final class UpdateKnowledgeListColumnPositionTest extends TestCase
 {
     use RefreshDatabase;
 

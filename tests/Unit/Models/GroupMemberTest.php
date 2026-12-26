@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupMemberTest extends TestCase
+final class GroupMemberTest extends TestCase
 {
     use RefreshDatabase;
 

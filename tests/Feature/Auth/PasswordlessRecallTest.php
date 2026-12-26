@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasswordlessRecallTest extends TestCase
+final class PasswordlessRecallTest extends TestCase
 {
     use RefreshDatabase;
 

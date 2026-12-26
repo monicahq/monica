@@ -13,7 +13,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarkPickerTest extends TestCase
+final class MarkPickerTest extends TestCase
 {
     #[Test]
     public function the_combined_picker_discloses_its_panel_and_gives_focus_back_on_escape(): void

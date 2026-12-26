@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SmartListViewControllerTest extends TestCase
+final class SmartListViewControllerTest extends TestCase
 {
     use RefreshDatabase;
 

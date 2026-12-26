@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactSelectionTest extends TestCase
+final class ContactSelectionTest extends TestCase
 {
     use RefreshDatabase;
 

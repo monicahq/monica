@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupHistoryBlockTest extends TestCase
+final class GroupHistoryBlockTest extends TestCase
 {
     use RefreshDatabase;
 

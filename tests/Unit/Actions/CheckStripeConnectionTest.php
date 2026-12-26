@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Http;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CheckStripeConnectionTest extends TestCase
+final class CheckStripeConnectionTest extends TestCase
 {
     #[Test]
     public function it_reports_not_configured_and_sends_nothing_without_a_secret_key(): void

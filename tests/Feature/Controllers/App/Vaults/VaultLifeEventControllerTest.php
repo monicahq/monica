@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultLifeEventControllerTest extends TestCase
+final class VaultLifeEventControllerTest extends TestCase
 {
     use RefreshDatabase;
 

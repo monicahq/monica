@@ -33,6 +33,21 @@ jobs:
       - name: Run phpstan
         run: vendor/bin/phpstan analyse
 
+  rector:
+    name: Rector
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup PHP
+        uses: ./.github/actions/php
+
+      - name: Run rector
+        run: vendor/bin/rector process --dry-run
+
   code-style:
     name: Code style (Pint)
     runs-on: ubuntu-latest
