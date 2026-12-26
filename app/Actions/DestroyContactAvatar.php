@@ -15,6 +15,7 @@ use App\Models\Contact;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Take the picture off a contact, falling them back to their initials.
@@ -37,10 +38,12 @@ class DestroyContactAvatar
             return $this->contact;
         }
 
-        $this->contact->avatar_file_id = null;
-        $this->contact->save();
+        DB::transaction(function () use ($file): void {
+            $this->contact->avatar_file_id = null;
+            $this->contact->save();
 
-        new DetachFile(user: $this->user, file: $file)->execute();
+            new DetachFile(user: $this->user, file: $file)->execute();
+        });
 
         $this->log();
 

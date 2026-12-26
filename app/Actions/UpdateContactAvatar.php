@@ -17,6 +17,7 @@ use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -51,8 +52,13 @@ class UpdateContactAvatar
     {
         $this->validate();
         $this->store();
-        $this->save();
-        $this->releasePrevious();
+
+        DB::transaction(function (): void {
+            new AttachFile(user: $this->user, file: $this->file)->execute();
+            $this->save();
+            $this->releasePrevious();
+        });
+
         $this->log();
 
         return $this->contact;
@@ -100,8 +106,6 @@ class UpdateContactAvatar
         Storage::disk('local')->delete($scratch);
 
         $this->storeThumbnail();
-
-        new AttachFile(user: $this->user, file: $this->file)->execute();
     }
 
     private function storeThumbnail(): void
