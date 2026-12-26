@@ -23,6 +23,7 @@ use App\Enums\ValueListEnum;
 use App\Helpers\LocaleCollation;
 use App\Helpers\NameFiling;
 use App\Helpers\ReservedAddressWords;
+use App\Helpers\SearchWords;
 use App\Helpers\SlugBuilder;
 use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInVault;
@@ -1037,14 +1038,23 @@ class Contact extends Model
         $folded = LocaleCollation::foldForSearch($term, $locale);
         $lowered = mb_strtolower($term);
 
-        $query->where(function (Builder $query) use ($lowered, $folded): void {
-            $query->whereLike('search_key', "%{$folded}%", caseSensitive: true)
+        // Each word is looked for apart, so "jean pierre" finds Jean-Pierre and a curly apostrophe finds O'Brien.
+        $words = SearchWords::split($folded) ?: [$folded];
+
+        $holdsEveryWord = function (QueryBuilder|Builder $query, string $column) use ($words): void {
+            foreach ($words as $word) {
+                $query->whereLike($column, "%{$word}%", caseSensitive: true);
+            }
+        };
+
+        $query->where(function (Builder $query) use ($lowered, $holdsEveryWord): void {
+            $query->where(fn (Builder $key) => $holdsEveryWord($key, 'search_key'))
                 ->orWhereLike('nickname', "%{$lowered}%", caseSensitive: false)
-                ->orWhereExists(function (QueryBuilder $names) use ($folded): void {
+                ->orWhereExists(function (QueryBuilder $names) use ($holdsEveryWord): void {
                     $names->selectRaw('1')
                         ->from('contact_name_representations')
                         ->whereColumn('contact_name_representations.contact_id', 'contacts.id')
-                        ->whereLike('contact_name_representations.search_key', "%{$folded}%", caseSensitive: true);
+                        ->where(fn (QueryBuilder $key) => $holdsEveryWord($key, 'contact_name_representations.search_key'));
                 });
         });
     }
