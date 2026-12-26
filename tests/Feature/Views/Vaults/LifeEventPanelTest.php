@@ -95,6 +95,28 @@ class LifeEventPanelTest extends TestCase
         $response->assertSee('aria-live="polite"', escape: false);
     }
 
+    #[Test]
+    public function it_leaves_the_page_through_links_rather_than_closing_inline_when_it_stands_alone(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael', 'is_me' => true]);
+
+        $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->assertSee('x-target="contact-timeline"', escape: false)
+            ->assertSee('x-on:keydown.escape="cancel($el)"', escape: false)
+            ->assertSee('x-on:click="cancel($el)"', escape: false);
+
+        $this->actingAs($user)
+            ->get(route('vaults.lifeEvents.new', $vault))
+            ->assertOk()
+            ->assertSee('x-data="lifeEventPanel(', escape: false)
+            ->assertSee('action="'.route('vaults.lifeEvents.create', $vault).'"', escape: false)
+            ->assertDontSee('x-target="contact-timeline"', escape: false)
+            ->assertDontSee('cancel($el)', escape: false);
+    }
+
     /** @return array{0: User, 1: Vault, 2: Contact} */
     private function jim(): array
     {

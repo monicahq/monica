@@ -122,25 +122,24 @@ class VaultDashboardViewModelTest extends TestCase
     }
 
     #[Test]
-    public function it_offers_to_write_down_a_life_event_without_choosing_the_person(): void
+    public function it_links_to_the_page_writing_down_a_life_event(): void
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Michael', 'is_me' => true]);
 
-        $form = new VaultDashboardViewModel(user: $user, vault: $vault)->lifeEventForm();
-
-        $this->assertNotNull($form);
-        $this->assertTrue($form->choosesSubject());
-        $this->assertNull($form->projection()['subject']);
+        $this->assertSame(
+            route('vaults.lifeEvents.new', $vault),
+            new VaultDashboardViewModel(user: $user, vault: $vault)->newLifeEventUrl(),
+        );
     }
 
     #[Test]
-    public function it_offers_no_life_event_form_in_a_vault_without_the_signed_in_person(): void
+    public function it_offers_no_life_event_in_a_vault_without_the_signed_in_person(): void
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
-        $this->assertNull(new VaultDashboardViewModel(user: $user, vault: $vault)->lifeEventForm());
+        $this->assertNull(new VaultDashboardViewModel(user: $user, vault: $vault)->newLifeEventUrl());
     }
 }
