@@ -115,6 +115,20 @@ final class MergeContactsTest extends TestCase
     }
 
     #[Test]
+    public function it_takes_the_absorbed_contact_out_of_the_vault_count(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $jim->vault->update(['contact_count' => 2]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertSame(1, $jim->vault->fresh()->contact_count);
+    }
+
+    #[Test]
     public function it_brings_over_a_value_the_survivor_does_not_hold(): void
     {
         Queue::fake();
