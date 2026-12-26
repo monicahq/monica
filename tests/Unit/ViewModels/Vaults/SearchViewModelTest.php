@@ -12,6 +12,8 @@ namespace Tests\Unit\ViewModels\Vaults;
 use App\Actions\SearchRecords;
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
+use App\Models\Entity;
+use App\Models\EntityType;
 use App\Models\Field;
 use App\Models\FieldValue;
 use App\Models\LifeEvent;
@@ -138,5 +140,37 @@ class SearchViewModelTest extends TestCase
         $this->assertSame('14/03/2026', $row['date']);
         $this->assertStringContainsString('Jan Levinson', $row['matchedLabel']);
         $this->assertSame(route('contacts.show', ['vault' => $vault, 'contact' => $jan]), $row['url']);
+    }
+
+    #[Test]
+    public function it_shows_the_entities_found_without_a_query_per_entity(): void
+    {
+        if (DB::connection()->getDriverName() !== 'sqlite') {
+            $this->markTestSkipped('A full-text index sees only committed rows, and RefreshDatabase never commits.');
+        }
+
+        config(['scout.driver' => 'database']);
+        $user = User::factory()->create();
+        $type = EntityType::factory()->create(['account_id' => $user->account_id]);
+
+        $queriesFor = function (int $entities) use ($user, $type): int {
+            $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+            Entity::factory()->count($entities)->create(['vault_id' => $vault->id, 'entity_type_id' => $type->id, 'name' => 'Schrute Farms']);
+
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $rows = new SearchViewModel(user: $user, vault: $vault, query: 'farms')->groups()[0]['rows'];
+            $count = count(DB::getQueryLog());
+            DB::disableQueryLog();
+
+            $this->assertCount($entities, $rows);
+            $this->assertSame(route('entities.index', ['vault' => $vault, 'entityType' => $type]), $rows[0]['url']);
+
+            return $count;
+        };
+
+        $queriesFor(1);
+
+        $this->assertSame($queriesFor(1), $queriesFor(20));
     }
 }
