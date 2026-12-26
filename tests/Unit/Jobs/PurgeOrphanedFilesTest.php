@@ -142,7 +142,7 @@ class PurgeOrphanedFilesTest extends TestCase
             queue: 'low',
             job: LogUserAction::class,
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::OrphanedFilesSwept
-                && $job->user === null
+                && ! $job->user instanceof User
                 && $job->parameters === ['count' => 3],
         );
     }

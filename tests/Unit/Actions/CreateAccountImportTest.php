@@ -77,7 +77,7 @@ class CreateAccountImportTest extends TestCase
         $michael = User::factory()->create();
 
         try {
-            DB::transaction(function () use ($michael): void {
+            DB::transaction(function () use ($michael): never {
                 new CreateAccountImport(
                     user: $michael,
                     file: UploadedFile::fake()->createWithContent('monica.json', '{"version": "1.0-preview.1"}'),

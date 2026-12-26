@@ -174,7 +174,7 @@ class DestroyFileTest extends TestCase
             queue: 'low',
             job: LogUserAction::class,
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::FileDeletion
-                && $job->user === null,
+                && ! $job->user instanceof User,
         );
     }
 

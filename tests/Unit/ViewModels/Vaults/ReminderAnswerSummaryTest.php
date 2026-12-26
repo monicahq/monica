@@ -114,7 +114,7 @@ class ReminderAnswerSummaryTest extends TestCase
             'scheduled_for' => CarbonImmutable::parse("{$day} 09:00:00", 'UTC'),
             'local_date' => $day,
             'answer' => $answer,
-            'answered_at' => $answer === null ? null : now(),
+            'answered_at' => $answer instanceof ReminderAnswerEnum ? now() : null,
         ]);
     }
 }

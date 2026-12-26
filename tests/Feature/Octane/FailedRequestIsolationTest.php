@@ -32,7 +32,7 @@ class FailedRequestIsolationTest extends TestCase
         $levelBefore = DB::transactionLevel();
         Route::middleware(['web', 'auth'])->get('jello', function () use ($jim): void {
             App::setLocale('fr_FR');
-            DB::transaction(function () use ($jim): void {
+            DB::transaction(function () use ($jim): never {
                 Vault::factory()->create(['account_id' => $jim->account_id, 'name' => 'Stapler in jello']);
 
                 throw new RuntimeException('The stapler is in the jello.');

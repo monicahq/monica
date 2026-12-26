@@ -51,7 +51,7 @@ class DestroyAccountAsAdministratorTest extends TestCase
 
         Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::AccountDestroyed
             && $job->administrator->is($michael)
-            && $job->account === null
+            && ! $job->account instanceof Account
             && $job->parameters === ['account' => $accountId]);
     }
 

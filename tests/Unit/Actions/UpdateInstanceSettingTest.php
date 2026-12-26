@@ -248,7 +248,7 @@ class UpdateInstanceSettingTest extends TestCase
 
         Queue::assertPushed(
             LogAdministratorAction::class,
-            fn (LogAdministratorAction $job): bool => $job->administrator === null
+            fn (LogAdministratorAction $job): bool => ! $job->administrator instanceof User
                 && $job->action === AdministratorActionEnum::InstanceSettingUpdated,
         );
     }

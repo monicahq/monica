@@ -220,7 +220,7 @@ class ApiDocsReturnFieldsTest extends TestCase
 
             $response = $this->answer($section->id);
 
-            if ($response === null || $response->status() !== $section->responseStatus) {
+            if (! $response instanceof TestResponse || $response->status() !== $section->responseStatus) {
                 continue;
             }
 
@@ -308,7 +308,7 @@ class ApiDocsReturnFieldsTest extends TestCase
 
         $response = $this->answer($section->id);
 
-        if ($response === null) {
+        if (! $response instanceof TestResponse) {
             return ["{$section->id}: nothing in this test knows how to call it. Add an arm to answer()."];
         }
 

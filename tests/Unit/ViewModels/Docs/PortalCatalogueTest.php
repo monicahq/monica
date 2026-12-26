@@ -11,6 +11,7 @@ namespace Tests\Unit\ViewModels\Docs;
 
 use App\ViewModels\Docs\PortalCatalogue;
 use App\ViewModels\Docs\PortalMarkdown;
+use App\ViewModels\Docs\PortalPage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use PHPUnit\Framework\Attributes\Test;
@@ -128,8 +129,8 @@ class PortalCatalogueTest extends TestCase
     {
         foreach (PortalCatalogue::locales() as $locale) {
             $pages = new PortalCatalogue(locale: $locale)->pages();
-            $ids = array_map(fn ($page): string => $page->id, $pages);
-            $addresses = array_map(fn ($page): string => $page->url(), $pages);
+            $ids = array_map(fn (PortalPage $page): string => $page->id, $pages);
+            $addresses = array_map(fn (PortalPage $page): string => $page->url(), $pages);
 
             $this->assertSame($ids, array_values(array_unique($ids)), "Two pages share an id in {$locale}.");
             $this->assertSame($addresses, array_values(array_unique($addresses)), "Two pages share an address in {$locale}.");
@@ -170,7 +171,7 @@ class PortalCatalogueTest extends TestCase
 
             foreach ($catalogue->pages() as $page) {
                 foreach (PortalMarkdown::references(PortalMarkdown::body($page->contents())) as $id) {
-                    if ($catalogue->page($id) === null) {
+                    if (! $catalogue->page($id) instanceof PortalPage) {
                         $broken[] = "{$locale}/{$page->relativePath} -> @doc({$id})";
                     }
                 }

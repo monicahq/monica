@@ -163,7 +163,7 @@ class LifeEventFileContentControllerTest extends TestCase
             lifeEventType: $type,
             happenedOn: CarbonImmutable::parse('2026-10-09'),
             values: [$invitation->id => UploadedFile::fake()->createWithContent('invitation.txt', 'Casino night at Dunder Mifflin')],
-            createdFrom: $group === null ? LifeEventSourceEnum::Contact : LifeEventSourceEnum::Group,
+            createdFrom: $group instanceof Group ? LifeEventSourceEnum::Group : LifeEventSourceEnum::Contact,
             group: $group,
         )->execute();
     }

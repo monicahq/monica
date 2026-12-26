@@ -1485,7 +1485,7 @@ class ContactViewModelTest extends TestCase
             'position' => FieldValueRow::query()->where('field_id', $repeater->id)->count() + 1,
         ]);
 
-        if ($at !== null) {
+        if ($at instanceof CarbonImmutable) {
             $row->forceFill(['created_at' => $at])->save();
         }
 

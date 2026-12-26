@@ -53,8 +53,6 @@ class CountedPhraseTest extends TestCase
         'zh_CN' => 1,
     ];
 
-    private const string PEOPLE = ':count person|:count people';
-
     #[Test]
     public function it_asks_each_shipped_language_for_the_number_of_wordings_that_language_needs(): void
     {

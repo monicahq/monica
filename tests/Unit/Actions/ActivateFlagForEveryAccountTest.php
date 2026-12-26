@@ -13,6 +13,7 @@ use App\Actions\ActivateFlagForEveryAccount;
 use App\Actions\DeactivateFlag;
 use App\Enums\AdministratorActionEnum;
 use App\Jobs\LogAdministratorAction;
+use App\Models\Account;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -53,7 +54,7 @@ class ActivateFlagForEveryAccountTest extends TestCase
         $this->assertTrue($pam->account->features()->active('example-capability'));
         Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::FlagActivatedForEveryAccount
             && $job->administrator?->is($michael) === true
-            && $job->account === null
+            && ! $job->account instanceof Account
             && $job->parameters === ['flag' => 'example-capability']);
     }
 
