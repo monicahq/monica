@@ -20,6 +20,7 @@ use App\Models\ReminderOccurrence;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -104,6 +105,38 @@ class VaultReminderOccurrenceControllerTest extends TestCase
         $response->assertJsonPath('data.0.attributes.age', 30);
         $response->assertJsonPath('data.0.attributes.category', 'upcoming');
         $response->assertJsonPath('data.0.attributes.subject.id', $pam->uuid);
+    }
+
+    #[Test]
+    public function it_lists_birthdays_without_a_query_per_contact(): void
+    {
+        [$user] = $this->pamWithAVault();
+        $field = Field::factory()->recurringDate()->create(['key' => DefaultFieldEnum::Birthday->value]);
+
+        Sanctum::actingAs($user);
+
+        $queriesFor = function (int $birthdays) use ($user, $field): int {
+            $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+
+            for ($index = 0; $index < $birthdays; $index++) {
+                FieldValue::factory()->recurringDate(now()->addDays(2)->subYears(30)->toDateString())->create([
+                    'valuable_id' => Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id])->id,
+                    'field_id' => $field->id,
+                ]);
+            }
+
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            $this->json('GET', "/api/v1/vaults/{$vault->uuid}/reminder-occurrences?kind=birthdays")->assertJsonCount($birthdays, 'data');
+            $count = count(DB::getQueryLog());
+            DB::disableQueryLog();
+
+            return $count;
+        };
+
+        $queriesFor(1);
+
+        $this->assertSame($queriesFor(1), $queriesFor(25));
     }
 
     #[Test]
