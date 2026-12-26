@@ -453,6 +453,8 @@ class RollBackAccountImportTest extends TestCase
         $scan = new CreateFile(user: $this->michael, upload: UploadedFile::fake()->create('badge.pdf', 20), vault: $scranton)->execute();
         FieldValue::factory()->create(['vault_id' => $scranton->id, 'valuable_id' => $imported->id, 'field_id' => $badge->id, 'value_string' => null, 'value_file_id' => $scan->id]);
         new AttachFile(user: $this->michael, file: $scan)->execute();
+        GroupFile::factory()->create(['account_id' => $this->michael->account_id, 'group_id' => $group->id, 'file_id' => $scan->id]);
+        new AttachFile(user: $this->michael, file: $scan)->execute();
         $logo = new CreateFile(user: $this->michael, upload: UploadedFile::fake()->create('logo.pdf', 20), vault: $scranton)->execute();
         GroupFile::factory()->create(['account_id' => $this->michael->account_id, 'group_id' => $group->id, 'file_id' => $logo->id]);
         $logo->update(['reference_count' => 2]);
