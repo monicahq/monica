@@ -21,6 +21,7 @@ use App\Models\PossessionValuation;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
@@ -78,6 +79,28 @@ class PossessionControllerTest extends TestCase
         $response->assertJsonCount(2, 'data');
         $response->assertJsonPath('data.0.attributes.name', 'Chrysler Sebring');
         $response->assertJsonPath('data.1.attributes.name', 'World’s Best Boss mug');
+    }
+
+    #[Test]
+    public function it_lists_the_possessions_and_their_photos_in_as_many_queries_for_many_as_for_one(): void
+    {
+        [$user, $vault] = $this->scranton();
+        $user->load('account');
+        $this->possessionWithAPhoto($vault);
+
+        Sanctum::actingAs($user);
+
+        $forOne = $this->queriesOf(fn () => $this->json('GET', "/api/v1/vaults/{$vault->slug}/possessions"));
+
+        for ($added = 1; $added < 25; $added++) {
+            $this->possessionWithAPhoto($vault);
+        }
+
+        $forTwentyFive = $this->queriesOf(fn () => $this->json('GET', "/api/v1/vaults/{$vault->slug}/possessions")
+            ->assertJsonCount(25, 'data')
+            ->assertJsonCount(1, 'data.24.attributes.photos'));
+
+        $this->assertSame($forOne, $forTwentyFive);
     }
 
     #[Test]
@@ -458,6 +481,23 @@ class PossessionControllerTest extends TestCase
         $this->json('DELETE', "/api/v1/vaults/{$vault->slug}/possessions/{$possession->uuid}")->assertNoContent();
 
         $this->assertModelMissing($possession);
+    }
+
+    private function possessionWithAPhoto(Vault $vault): void
+    {
+        $photo = File::factory()->image()->used(1)->create(['account_id' => $vault->account_id, 'vault_id' => $vault->id]);
+
+        Possession::factory()->create(['vault_id' => $vault->id])->photos()->attach($photo, ['is_main' => true]);
+    }
+
+    private function queriesOf(callable $request): int
+    {
+        DB::flushQueryLog();
+        DB::enableQueryLog();
+
+        $request();
+
+        return count(DB::getQueryLog());
     }
 
     /** @return array{0: User, 1: Vault} */
