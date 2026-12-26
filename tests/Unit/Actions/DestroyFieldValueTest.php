@@ -103,6 +103,59 @@ class DestroyFieldValueTest extends TestCase
     }
 
     #[Test]
+    public function it_gives_the_count_back_once_when_two_requests_clear_the_same_value(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $item = ValueListItem::factory()->create([
+            'account_id' => $user->account_id,
+            'value_list_id' => $list->id,
+            'usage_count' => 2,
+        ]);
+        $value = $this->valueOn($user, $contact, [
+            'field_id' => Field::factory()->choice($list)->create(['account_id' => $user->account_id])->id,
+            'value_string' => null,
+            'value_list_item_id' => $item->id,
+        ]);
+        $loadedBefore = FieldValue::query()->findOrFail($value->id);
+
+        new DestroyFieldValue(user: $user, fieldValue: $value)->execute();
+        new DestroyFieldValue(user: $user, fieldValue: $loadedBefore)->execute();
+
+        $this->assertSame(1, $item->fresh()->usage_count);
+    }
+
+    #[Test]
+    public function it_gives_back_the_count_of_the_choice_another_request_has_just_written(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+        [$sales, $accounting] = ValueListItem::factory()->count(2)->create([
+            'account_id' => $user->account_id,
+            'value_list_id' => $list->id,
+            'usage_count' => 1,
+        ]);
+        $loadedBefore = $this->valueOn($user, $contact, [
+            'field_id' => Field::factory()->choice($list)->create(['account_id' => $user->account_id])->id,
+            'value_string' => null,
+            'value_list_item_id' => $sales->id,
+        ]);
+        FieldValue::query()->whereKey($loadedBefore->id)->update(['value_list_item_id' => $accounting->id]);
+
+        new DestroyFieldValue(user: $user, fieldValue: $loadedBefore)->execute();
+
+        $this->assertModelMissing($loadedBefore);
+        $this->assertSame(1, $sales->fresh()->usage_count);
+        $this->assertSame(0, $accounting->fresh()->usage_count);
+    }
+
+    #[Test]
     public function it_refuses_a_value_in_another_account(): void
     {
         Queue::fake();
