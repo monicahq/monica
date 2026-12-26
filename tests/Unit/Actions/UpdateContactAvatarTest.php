@@ -24,6 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\TestCase;
 
 class UpdateContactAvatarTest extends TestCase
@@ -245,5 +246,60 @@ class UpdateContactAvatarTest extends TestCase
             contact: $contact,
             upload: UploadedFile::fake()->image('kevin.jpg')->size(6 * 1024),
         )->execute();
+    }
+
+    #[Test]
+    public function it_leaves_the_new_picture_to_the_sweep_when_the_contact_cannot_be_saved(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $contact = Contact::factory()->create(['vault_id' => $vault->id]);
+        Contact::updating(fn () => throw new RuntimeException('The contact could not be written.'));
+
+        try {
+            new UpdateContactAvatar(user: $user, vault: $vault, contact: $contact, upload: UploadedFile::fake()->image('michael.jpg', 400, 400))->execute();
+            $this->fail('The contact was expected to refuse the change.');
+        } catch (RuntimeException) {
+        }
+
+        $file = File::query()->sole();
+        $this->assertSame(0, $file->reference_count);
+        $this->assertNotNull($file->orphaned_at);
+        $this->assertNull($contact->fresh()->avatar_file_id);
+    }
+
+    #[Test]
+    public function it_keeps_the_earlier_picture_when_it_cannot_be_let_go_of(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $contact = new UpdateContactAvatar(
+            user: $user,
+            vault: $vault,
+            contact: Contact::factory()->create(['vault_id' => $vault->id]),
+            upload: UploadedFile::fake()->image('michael.jpg', 400, 400),
+        )->execute();
+        $earlier = $contact->avatar;
+        File::updating(function (File $file) use ($earlier): void {
+            if ($file->id === $earlier->id) {
+                throw new RuntimeException('The earlier file could not be written.');
+            }
+        });
+
+        try {
+            new UpdateContactAvatar(user: $user, vault: $vault, contact: $contact->refresh(), upload: UploadedFile::fake()->image('prison-mike.jpg', 400, 400))->execute();
+            $this->fail('The earlier file was expected to refuse the change.');
+        } catch (RuntimeException) {
+        }
+
+        $this->assertSame($earlier->id, $contact->fresh()->avatar_file_id);
+        $this->assertSame(1, $earlier->fresh()->reference_count);
+        $this->assertSame(0, File::query()->whereKeyNot($earlier->id)->sole()->reference_count);
     }
 }

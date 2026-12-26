@@ -14,6 +14,7 @@ use App\Actions\UpdateContactAvatar;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
+use App\Models\File;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -22,6 +23,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\TestCase;
 
 class DestroyContactAvatarTest extends TestCase
@@ -118,5 +120,34 @@ class DestroyContactAvatarTest extends TestCase
             vault: $vault,
             contact: $contact,
         )->execute();
+    }
+
+    #[Test]
+    public function it_keeps_the_picture_when_its_file_cannot_be_let_go_of(): void
+    {
+        Queue::fake();
+        Storage::fake('local');
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $contact = new UpdateContactAvatar(
+            user: $user,
+            vault: $vault,
+            contact: Contact::factory()->create(['vault_id' => $vault->id]),
+            upload: UploadedFile::fake()->image('dwight.jpg', 400, 400),
+        )->execute();
+        $file = $contact->avatar;
+        Queue::fake();
+        File::updating(fn () => throw new RuntimeException('The file could not be written.'));
+
+        try {
+            new DestroyContactAvatar(user: $user, vault: $vault, contact: $contact->refresh())->execute();
+            $this->fail('The file was expected to refuse the change.');
+        } catch (RuntimeException) {
+        }
+
+        $this->assertSame($file->id, $contact->fresh()->avatar_file_id);
+        $this->assertSame(1, $file->fresh()->reference_count);
+        Queue::assertNotPushed(LogUserAction::class);
     }
 }
