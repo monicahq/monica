@@ -18,6 +18,7 @@ use App\Models\Location;
 use App\Models\Possession;
 use App\Models\PossessionField;
 use App\Models\PossessionFieldValue;
+use App\Models\PossessionLoan;
 use App\Models\PossessionLocationStay;
 use App\Models\PossessionTag;
 use App\Models\User;
@@ -28,6 +29,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class UpdatePossessionTest extends TestCase
@@ -70,6 +72,80 @@ class UpdatePossessionTest extends TestCase
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::PossessionUpdate
                 && $job->parameters === ['name' => 'Chrysler Sebring'],
         );
+    }
+
+    #[Test]
+    #[TestWith([PossessionStatusEnum::Sold])]
+    #[TestWith([PossessionStatusEnum::Lost])]
+    #[TestWith([PossessionStatusEnum::GivenAway])]
+    #[TestWith([PossessionStatusEnum::Stolen])]
+    #[TestWith([PossessionStatusEnum::ThrownAway])]
+    public function it_refuses_to_mark_a_possession_as_no_longer_held_while_on_loan(PossessionStatusEnum $status): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $possession = Possession::factory()->create(['vault_id' => $vault->id, 'name' => 'Sebring']);
+        $possession->load('activeLoan');
+        $loan = PossessionLoan::factory()->active()->create(['possession_id' => $possession->id]);
+
+        try {
+            new UpdatePossession(user: $user, possession: $possession, name: 'Chrysler Sebring', status: $status)->execute();
+            $this->fail('The status changed while the possession was on loan.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('status', $exception->errors());
+        }
+
+        $this->assertDatabaseHas('possessions', ['id' => $possession->id, 'name' => 'Sebring', 'status' => 'owned']);
+        $this->assertDatabaseHas('possession_loans', ['id' => $loan->id, 'status' => 'active', 'returned_on' => null]);
+        Queue::assertNotPushed(LogUserAction::class);
+    }
+
+    #[Test]
+    public function it_allows_renaming_an_already_sold_possession_on_loan_but_not_marking_it_lost(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $possession = Possession::factory()->create(['vault_id' => $vault->id, 'status' => PossessionStatusEnum::Sold]);
+        $loan = PossessionLoan::factory()->active()->create(['possession_id' => $possession->id]);
+
+        new UpdatePossession(user: $user, possession: $possession, name: 'Sebring', status: PossessionStatusEnum::Sold)->execute();
+
+        $this->assertDatabaseHas('possessions', ['id' => $possession->id, 'name' => 'Sebring', 'status' => 'sold']);
+
+        try {
+            new UpdatePossession(user: $user, possession: $possession, name: 'Chrysler Sebring', status: PossessionStatusEnum::Lost)->execute();
+            $this->fail('The status changed while the possession was on loan.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('status', $exception->errors());
+        }
+
+        $this->assertDatabaseHas('possessions', ['id' => $possession->id, 'name' => 'Sebring', 'status' => 'sold']);
+        $this->assertDatabaseHas('possession_loans', ['id' => $loan->id, 'status' => 'active', 'returned_on' => null]);
+    }
+
+    #[Test]
+    public function it_allows_editing_a_possession_on_loan_and_selling_it_after_its_return(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $possession = Possession::factory()->create(['vault_id' => $vault->id]);
+        $loan = PossessionLoan::factory()->active()->create(['possession_id' => $possession->id]);
+
+        new UpdatePossession(user: $user, possession: $possession, name: 'Sebring')->execute();
+
+        $this->assertDatabaseHas('possessions', ['id' => $possession->id, 'name' => 'Sebring', 'status' => 'owned']);
+        $this->assertDatabaseHas('possession_loans', ['id' => $loan->id, 'status' => 'active']);
+
+        $loan->update(['status' => 'returned', 'returned_on' => '2024-06-15']);
+        new UpdatePossession(user: $user, possession: $possession, name: 'Sebring', status: PossessionStatusEnum::Sold)->execute();
+
+        $this->assertDatabaseHas('possessions', ['id' => $possession->id, 'status' => 'sold']);
     }
 
     #[Test]
