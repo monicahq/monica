@@ -15,10 +15,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-/**
- * The Claude directory refuses a listing whose tool list and text pass 250 KB together.
- * These caps keep the list well under it. See specs/200-mcp-tool-list-size.
- */
 class McpToolListSizeTest extends TestCase
 {
     use RefreshDatabase;
@@ -118,11 +114,7 @@ class McpToolListSizeTest extends TestCase
         return strlen((string) json_encode($value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
     }
 
-    /**
-     * Counts the object and array schemas on the deepest path, the root object being one.
-     *
-     * @param  array<string, mixed>  $schema
-     */
+    /** @param  array<string, mixed>  $schema */
     private function depth(array $schema): int
     {
         $children = [];

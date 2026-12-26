@@ -228,7 +228,7 @@ class WriteAccountImportBatch implements ShouldQueue
         ));
 
         foreach (Vault::query()->whereKey($this->import->vaultIds())->get() as $vault) {
-            DetectDuplicateContacts::dispatch($vault)->onQueue('low');
+            DetectDuplicateContacts::dispatch($vault);
         }
     }
 }

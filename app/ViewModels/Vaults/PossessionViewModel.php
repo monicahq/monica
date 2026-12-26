@@ -299,7 +299,7 @@ class PossessionViewModel
         $sections = [
             ['key' => 'overview', 'label' => __('Overview'), 'icon' => 'info', 'colour' => null, 'url' => $this->url(), 'count' => null],
             ['key' => 'timeline', 'label' => __('Timeline'), 'icon' => 'timeline', 'colour' => null, 'url' => $this->timelineUrl(), 'count' => array_sum(new PossessionTimeline($this->possession)->counts())],
-            ['key' => 'transactions', 'label' => __('Transactions'), 'icon' => 'coin', 'colour' => VaultColourEnum::Green, 'url' => $this->transactionsUrl(), 'count' => $this->transactionCount()],
+            ['key' => 'transactions', 'label' => __('Transactions'), 'icon' => 'coin', 'colour' => VaultColourEnum::Green, 'url' => $this->transactionsUrl(), 'count' => $this->possession->transactions->count()],
             ['key' => 'insurance', 'label' => __('Insurance'), 'icon' => 'lock', 'colour' => VaultColourEnum::Rust, 'url' => $this->insuranceUrl(), 'count' => $this->possession->insuranceRecords->count()],
             ['key' => 'valuations', 'label' => __('Valuations'), 'icon' => 'activity', 'colour' => VaultColourEnum::Blue, 'url' => $this->valuationsUrl(), 'count' => $this->possession->valuations->count()],
             ['key' => 'provenance', 'label' => __('Provenance'), 'icon' => 'family', 'colour' => VaultColourEnum::Violet, 'url' => $this->provenanceUrl(), 'count' => $this->possession->provenanceEvents->count()],
@@ -583,11 +583,6 @@ class PossessionViewModel
             ?? (string) AvailableLocales::details(app()->getLocale())['date_format'];
 
         return DateFormatEnum::write($date->locale(app()->getLocale()), $format);
-    }
-
-    private function transactionCount(): int
-    {
-        return $this->possession->transactions->count();
     }
 
     private function locationTree(): LocationTree

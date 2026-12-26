@@ -64,7 +64,7 @@ class ImportSectionTest extends TestCase
     }
 
     #[Test]
-    public function it_lands_frozen(): void
+    public function it_imports_the_section_as_its_published_first_version(): void
     {
         Queue::fake();
 

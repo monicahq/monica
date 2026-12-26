@@ -34,7 +34,7 @@ class UpdateContactSection extends Tool
         $validated = $request->validate([
             'vault' => ['required', 'string'],
             'contact' => ['required', 'string'],
-            'section' => ['required'],
+            'section' => ['required', 'integer'],
         ]);
 
         $vault = $this->vault($request, $validated['vault']);

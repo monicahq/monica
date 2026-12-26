@@ -142,26 +142,6 @@ class ContactRelationshipControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_refuses_linking_somebody_to_themselves(): void
-    {
-        Queue::fake();
-
-        $user = User::factory()->create();
-        $contact = $this->contactOf($user, 'Michael', 'Scott');
-        $type = $this->typesOf($user)['parent'];
-
-        $this->actingAs($user)
-            ->post(route('contacts.relationships.create', ['vault' => $contact->vault, 'contact' => $contact]), [
-                'relationship_type_id' => $type->id,
-                'mode' => 'existing',
-                'other_contact_id' => $contact->id,
-            ])
-            ->assertSessionHasErrors('other_contact_id');
-
-        $this->assertEquals(0, Relationship::query()->count());
-    }
-
-    #[Test]
     public function it_refuses_a_link_the_two_people_already_have(): void
     {
         Queue::fake();

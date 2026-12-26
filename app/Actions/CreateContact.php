@@ -252,7 +252,7 @@ class CreateContact
             return;
         }
 
-        DetectDuplicateContacts::dispatch($this->contact)->onQueue('low')->afterCommit();
+        DetectDuplicateContacts::dispatch($this->contact)->afterCommit();
     }
 
     private function log(): void

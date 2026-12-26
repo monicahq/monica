@@ -15,12 +15,11 @@ use App\Models\SmartList;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
 use Laravel\Sanctum\PersonalAccessToken;
 
 /**
- * Finds the vault and the smart list an API request addresses inside the key's account, and says
- * whether the key may read sensitive fields and why a list on hold is refused.
+ * Finds the smart list an API request addresses in a vault, and says whether the key may read
+ * sensitive fields and why a list on hold is refused.
  */
 trait AddressesASmartList
 {

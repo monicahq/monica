@@ -171,7 +171,7 @@ class UpdateContactName
             return;
         }
 
-        DetectDuplicateContacts::dispatch($this->contact)->onQueue('low');
+        DetectDuplicateContacts::dispatch($this->contact)->afterCommit();
     }
 
     private function log(): void

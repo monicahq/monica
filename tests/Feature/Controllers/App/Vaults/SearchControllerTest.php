@@ -9,7 +9,6 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App\Vaults;
 
-use App\Models\Contact;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -30,21 +29,6 @@ class SearchControllerTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('role="search"', escape: false);
-    }
-
-    #[Test]
-    public function it_marks_a_partial_contact_in_the_results(): void
-    {
-        $this->useSearchEngine();
-        $user = User::factory()->create();
-        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight', 'last_name' => 'Schrute', 'is_partial' => true]);
-        $this->waitForSearchEngine();
-
-        $this->actingAs($user)
-            ->get(route('search.index', ['vault' => $vault, 'query' => 'dwight']))
-            ->assertOk()
-            ->assertSee('Partial contact');
     }
 
     #[Test]

@@ -49,7 +49,10 @@ class DetectDuplicateContacts implements ShouldBeUnique, ShouldQueue
     /** A value held by more contacts than this, such as a switchboard number, says nothing about who is a duplicate. */
     private const int MOST_CONTACTS_SHARING_A_VALUE = 20;
 
-    public function __construct(private readonly Contact|Vault|null $subject = null) {}
+    public function __construct(private readonly Contact|Vault|null $subject = null)
+    {
+        $this->onQueue('low');
+    }
 
     public function uniqueId(): string
     {
@@ -88,7 +91,7 @@ class DetectDuplicateContacts implements ShouldBeUnique, ShouldQueue
         Vault::query()->select('id')->chunkById(500, function ($chunk) use (&$vaults): void {
             foreach ($chunk as $vault) {
                 $vaults++;
-                self::dispatch($vault)->onQueue('low');
+                self::dispatch($vault);
             }
         });
 

@@ -52,7 +52,7 @@ class NotificationPreferenceControllerTest extends TestCase
     }
 
     #[Test]
-    public function it_changes_them(): void
+    public function it_changes_the_notification_preferences(): void
     {
         $this->signedIn();
 
