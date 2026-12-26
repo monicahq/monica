@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Actions\DestroyContact;
+use App\Enums\DateFormatEnum;
 use App\Enums\TrashItemKindEnum;
 use App\Helpers\PageSize;
 use App\Models\Contact;
@@ -45,6 +46,35 @@ class VaultTrashViewModelTest extends TestCase
         $this->assertSame(['Today', '3 days ago', '2 weeks ago', '4 weeks ago'], array_column($rows, 'deletedAgo'));
         $this->assertSame([false, false, false, true], array_column($rows, 'isUrgent'));
         $this->assertStringStartsWith('2 days left. Deleted for good on ', $rows[3]['tooltip']);
+    }
+
+    #[Test]
+    public function it_counts_the_days_in_the_time_zone_of_the_reader(): void
+    {
+        $user = User::factory()->create(['timezone' => 'America/New_York']);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'deleted_at' => '2026-12-18 22:00:00']);
+
+        $this->travelTo('2026-12-19 01:00:00');
+        $this->assertSame('Today', new VaultTrashViewModel(user: $user, vault: $vault, kind: null)->rows()[0]['deletedAgo']);
+
+        $this->travelTo('2026-12-19 06:00:00');
+        $this->assertSame('Yesterday', new VaultTrashViewModel(user: $user, vault: $vault, kind: null)->rows()[0]['deletedAgo']);
+    }
+
+    #[Test]
+    public function it_names_the_day_an_item_is_deleted_for_good_in_the_time_zone_of_the_reader(): void
+    {
+        $user = User::factory()->create(['timezone' => 'America/New_York', 'date_format' => DateFormatEnum::YearFirst]);
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'deleted_at' => '2026-12-19 01:00:00']);
+
+        $this->travelTo('2027-01-17 01:00:00');
+
+        $this->assertSame(
+            '1 day left. Deleted for good tomorrow, on 2027-01-17.',
+            new VaultTrashViewModel(user: $user, vault: $vault, kind: null)->rows()[0]['tooltip'],
+        );
     }
 
     #[Test]
