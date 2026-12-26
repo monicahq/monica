@@ -525,6 +525,31 @@ class RollBackAccountImportTest extends TestCase
     }
 
     #[Test]
+    public function it_removes_a_hand_made_reminder_of_an_imported_contact_and_of_an_imported_entity(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        $importedPet = Entity::query()->whereKey($this->createdBy($import, Entity::class))->firstOrFail();
+        $date = now()->addDays(10)->format('Y-m-d');
+        $ofTheContact = Reminder::factory()->manual($imported, $date)->create(['name' => 'Call back']);
+        $ofThePet = Reminder::factory()->manual($imported, $date)->create([
+            'name' => 'Visit the vet',
+            'remindable_type' => $importedPet->getMorphClass(),
+            'remindable_id' => $importedPet->id,
+        ]);
+        $ofJim = Reminder::factory()->manual($jim, $date)->create(['name' => 'Prank Dwight']);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelMissing($imported);
+        $this->assertModelMissing($ofTheContact);
+        $this->assertModelMissing($ofThePet);
+        $this->assertModelExists($ofJim);
+    }
+
+    #[Test]
     public function it_keeps_a_vault_it_created_that_somebody_has_added_to_by_hand(): void
     {
         $import = $this->imported(vault: null);
