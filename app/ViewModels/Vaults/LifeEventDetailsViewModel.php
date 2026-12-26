@@ -214,7 +214,7 @@ class LifeEventDetailsViewModel
     private function urlOf(Contact|Entity $person): ?string
     {
         if ($person instanceof Entity) {
-            return route('entities.index', ['vault' => $this->vault, 'entityType' => $person->entityType]);
+            return route('entities.show', ['vault' => $this->vault, 'entityType' => $person->entityType, 'entity' => $person]);
         }
 
         return $person->is_partial ? null : route('contacts.show', ['vault' => $this->vault, 'contact' => $person]);
