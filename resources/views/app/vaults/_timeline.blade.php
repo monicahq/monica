@@ -110,12 +110,12 @@
           :next-page-url="$timeline->nextPageUrl()"
           :shows-end="$timeline->page() > 1"
           :count="collect($timeline->months())->sum(fn (array $month): int => count($month['entries']))"
-          rows-class="flex flex-col gap-2"
+          rows-class="grid grid-cols-[fit-content(5.5rem)_2rem_minmax(0,1fr)] gap-x-2.5 gap-y-2 sm:gap-x-3.5"
         >
           @foreach ($timeline->months() as $month)
-            <div id="dashboard-timeline-group-{{ $month['key'] }}-{{ $timeline->page() }}" x-data="{ open: true }" class="flex flex-col gap-0.5">
+            <div id="dashboard-timeline-group-{{ $month['key'] }}-{{ $timeline->page() }}" x-data="{ open: true }" class="col-span-full grid grid-cols-subgrid gap-y-0.5">
               @if ($month['showsHeading'])
-                <h3>
+                <h3 class="col-span-full">
                   <button
                     type="button"
                     x-on:click="open = ! open"
@@ -137,7 +137,7 @@
               <ol
                 id="dashboard-timeline-month-{{ $month['key'] }}-{{ $timeline->page() }}"
                 x-show="open"
-                class="flex list-none flex-col"
+                class="col-span-full grid list-none grid-cols-subgrid"
               >
                 @foreach ($month['entries'] as $entry)
                   <li
@@ -163,7 +163,7 @@
                     }"
                     x-on:ajax:error.stop="fail($event.detail.status)"
                     x-on:ajax:missing.stop.prevent
-                    class="relative grid grid-cols-[5.5rem_2rem_minmax(0,1fr)] gap-x-2.5 rounded-xs focus-ring border-b border-hairline-soft py-3 last:border-b-0 sm:gap-x-3.5"
+                    class="relative col-span-full grid grid-cols-subgrid rounded-xs focus-ring border-b border-hairline-soft py-3 last:border-b-0"
                   >
                     <p class="flex min-w-0 flex-col gap-0.5 pt-1">
                       <span class="text-sm font-semibold text-ink tabular-nums">{{ $entry['date'] }}</span>
