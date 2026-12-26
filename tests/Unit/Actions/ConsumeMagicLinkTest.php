@@ -126,8 +126,6 @@ class ConsumeMagicLinkTest extends TestCase
     {
         Queue::fake();
 
-        $link = $this->linkFor(User::factory()->create(), ['expires_at' => now()->subMinute()]);
-
         $this->expectException(ModelNotFoundException::class);
 
         new ConsumeMagicLink(token: self::TOKEN)->execute();
@@ -161,8 +159,6 @@ class ConsumeMagicLinkTest extends TestCase
     {
         Queue::fake();
 
-        $link = $this->linkFor(User::factory()->inactive()->create());
-
         $this->expectException(ModelNotFoundException::class);
 
         new ConsumeMagicLink(token: self::TOKEN)->execute();
@@ -172,8 +168,6 @@ class ConsumeMagicLinkTest extends TestCase
     public function it_refuses_a_token_that_does_not_match_the_link_it_names(): void
     {
         Queue::fake();
-
-        $link = $this->linkFor(User::factory()->create());
 
         $this->expectException(ModelNotFoundException::class);
 
@@ -201,7 +195,6 @@ class ConsumeMagicLinkTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
-        $link = $this->linkFor($user);
 
         MagicLink::retrieved(function (MagicLink $retrieved): void {
             MagicLink::query()->whereKey($retrieved->id)->update(['used_at' => now()]);
