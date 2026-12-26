@@ -217,7 +217,7 @@ class VaultReminderDates
             ->where(fn (Builder $birthday): Builder => $birthday->whereNotNull('value_date')->orWhereNotNull('calendar_month'))
             ->where('month_is_unknown', false)
             ->whereDoesntHave('reminder', fn (Builder $rule): Builder => $rule->where('is_active', true))
-            ->with(['valuable', 'field'])
+            ->with(['valuable.vault', 'field'])
             ->get()
             ->reject(fn (FieldValue $birthday): bool => (bool) $birthday->field?->is_sensitive && ! $reachesSensitiveFields)
             ->map(function (FieldValue $birthday) use ($today, $lastDay): ?VaultReminderDate {
