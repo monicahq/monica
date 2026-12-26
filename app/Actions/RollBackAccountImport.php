@@ -245,6 +245,8 @@ class RollBackAccountImport
         $this->giveTheCountsBack(LifeEvent::query()->whereIn('id', $lifeEvents), 'structure_version_id', StructureVersion::class, 'record_count');
         LifeEvent::withdrawFromSearch(LifeEvent::withTrashed()->whereIn('id', $lifeEvents));
         LifeEvent::withTrashed()->whereIn('id', $lifeEvents)->forceDelete();
+        $this->takeOutOfLifeEvents(new Contact()->getMorphClass(), $contacts);
+        $this->takeOutOfLifeEvents(new Entity()->getMorphClass(), $entities);
 
         $this->giveTheCountsBack(Entity::query()->whereIn('id', $entities), 'structure_version_id', StructureVersion::class, 'record_count');
         $this->giveTheCountsBack(Entity::query()->whereIn('id', $entities), 'entity_type_id', EntityType::class, 'entity_count');
@@ -263,6 +265,23 @@ class RollBackAccountImport
         $this->recountLifeEventsOf($participants);
 
         $this->removeFromStorage($files);
+    }
+
+    /** @param Builder<AccountImportItem> $ids */
+    private function takeOutOfLifeEvents(string $morphClass, Builder $ids): void
+    {
+        $participations = LifeEventParticipant::query()
+            ->where('participant_type', $morphClass)
+            ->whereIn('participant_id', $ids);
+
+        $lifeEventIds = $participations->clone()->distinct()->pluck('life_event_id')->all();
+        $participations->delete();
+
+        foreach ($lifeEventIds as $lifeEventId) {
+            LifeEvent::withTrashed()->whereKey($lifeEventId)->update([
+                'participant_count' => LifeEventParticipant::query()->where('life_event_id', $lifeEventId)->count(),
+            ]);
+        }
     }
 
     private function holdsSomethingMadeByHand(Vault $vault): bool

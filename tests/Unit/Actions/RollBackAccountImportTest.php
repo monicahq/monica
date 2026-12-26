@@ -35,7 +35,9 @@ use App\Enums\AccountImportStatusEnum;
 use App\Enums\DefaultTemplateEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\RelationTargetEnum;
+use App\Enums\TrashItemKindEnum;
 use App\Enums\ValueListEnum;
+use App\Helpers\VaultTrash;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\DetectDuplicateContacts;
@@ -55,6 +57,7 @@ use App\Models\Group;
 use App\Models\GroupMember;
 use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
+use App\Models\LifeEventParticipant;
 use App\Models\LifeEventType;
 use App\Models\Log;
 use App\Models\Relationship;
@@ -522,6 +525,26 @@ class RollBackAccountImportTest extends TestCase
         $this->assertModelExists($jim);
         $this->assertDatabaseMissing('field_values', ['related_contact_id' => $imported->id]);
         $this->assertDatabaseMissing('field_values', ['related_entity_id' => $importedPet->id]);
+    }
+
+    #[Test]
+    public function it_takes_an_imported_contact_out_of_a_hand_made_life_event(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $scranton->id, 'participant_count' => 2]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $jim->id]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $imported->id]);
+
+        new RollBackAccountImport(import: $import)->execute();
+        $lifeEvent->refresh()->delete();
+
+        $this->assertModelMissing($imported);
+        $this->assertStringContainsString('Jim Halpert', (string) new VaultTrash(vault: $scranton)->find(TrashItemKindEnum::LifeEvent, $lifeEvent->uuid)->context());
+        $this->assertSame([$jim->id], $lifeEvent->participants()->pluck('participant_id')->all());
+        $this->assertSame(1, $lifeEvent->participant_count);
     }
 
     #[Test]
