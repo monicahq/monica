@@ -40,7 +40,7 @@ class UpdateContactGroups
         $this->validate();
 
         DB::transaction(function (): void {
-            $today = CarbonImmutable::today();
+            $today = CarbonImmutable::parse(CarbonImmutable::now($this->user->timezone)->toDateString());
 
             $current = GroupMember::query()
                 ->where('contact_id', $this->contact->id)
@@ -59,6 +59,7 @@ class UpdateContactGroups
                 )->execute();
             }
 
+            // The stored join date can be after today (old UTC dates, or a join by a user whose day is ahead), and nobody leaves before joining.
             foreach ($current->whereNotIn('group_id', $this->groups->pluck('id')) as $membership) {
                 new UpdateGroupMembership(
                     user: $this->user,
@@ -67,7 +68,7 @@ class UpdateContactGroups
                     role: $membership->role,
                     joinedOn: $membership->joined_on,
                     joinedPrecision: $membership->joined_precision,
-                    leftOn: $today,
+                    leftOn: $membership->joined_on?->gt($today) ? $membership->joined_on : $today,
                     leftPrecision: DatePrecisionEnum::Day,
                 )->execute();
             }

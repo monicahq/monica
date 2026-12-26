@@ -22,6 +22,7 @@ use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -160,6 +161,57 @@ class WriteGroupCardTest extends TestCase
         $this->assertSame(DatePrecisionEnum::Month, $leaving->joined_precision);
         $this->assertSame([$jim->id], $group->currentMembers()->pluck('contact_id')->all());
         $this->assertNull($group->fresh()->dav_uri);
+    }
+
+    /** @return array<string, array{string, string, string}> */
+    public static function daysOfTheUser(): array
+    {
+        return [
+            'east of UTC, already tomorrow' => ['2026-12-21 20:00:00', 'Asia/Tokyo', '2026-12-22'],
+            'west of UTC, still yesterday' => ['2026-12-22 05:00:00', 'America/Los_Angeles', '2026-12-21'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('daysOfTheUser')]
+    public function it_uses_the_day_of_the_user_for_the_members_who_join_and_leave(string $now, string $timezone, string $today): void
+    {
+        $this->travelTo($now);
+        $this->user->update(['timezone' => $timezone]);
+        $group = Group::factory()->create(['vault_id' => $this->vault->id, 'name' => 'Halpert household']);
+        $jim = $this->contact('Jim');
+        $pam = $this->contact('Pam');
+        $leaving = GroupMember::factory()->create(['group_id' => $group->id, 'contact_id' => $pam->id, 'joined_on' => $today]);
+
+        new WriteGroupCard(
+            user: $this->user,
+            vault: $this->vault,
+            group: $group,
+            davUri: "{$group->uuid}.vcf",
+            card: $this->card('Halpert household', ["MEMBER:urn:uuid:{$jim->uuid}"]),
+        )->execute();
+
+        $this->assertSame($today, GroupMember::query()->where('contact_id', $jim->id)->sole()->joined_on?->format('Y-m-d'));
+        $this->assertSame($today, $leaving->refresh()->left_on?->format('Y-m-d'));
+    }
+
+    #[Test]
+    public function it_never_has_a_member_leave_before_the_day_they_joined(): void
+    {
+        $this->travelTo('2026-12-22 05:00:00');
+        $this->user->update(['timezone' => 'America/Los_Angeles']);
+        $group = Group::factory()->create(['vault_id' => $this->vault->id, 'name' => 'Halpert household']);
+        $leaving = GroupMember::factory()->create(['group_id' => $group->id, 'contact_id' => $this->contact('Pam')->id, 'joined_on' => '2026-12-22']);
+
+        new WriteGroupCard(
+            user: $this->user,
+            vault: $this->vault,
+            group: $group,
+            davUri: "{$group->uuid}.vcf",
+            card: $this->card('Halpert household', []),
+        )->execute();
+
+        $this->assertSame('2026-12-22', $leaving->refresh()->left_on?->format('Y-m-d'));
     }
 
     #[Test]

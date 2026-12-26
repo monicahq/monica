@@ -16,6 +16,7 @@ use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -69,6 +70,29 @@ class ContactGroupControllerTest extends TestCase
         $response->assertRedirect(route('groups.show', ['vault' => $vault, 'group' => $group]));
         $this->assertSame('Athlead', $group->name);
         $this->assertDatabaseHas('group_members', ['group_id' => $group->id, 'contact_id' => $jim->id, 'left_on' => null]);
+    }
+
+    /** @return array<string, array{string, string, string}> */
+    public static function daysOfTheUser(): array
+    {
+        return [
+            'east of UTC, already tomorrow' => ['2026-12-21 20:00:00', 'Asia/Tokyo', '2026-12-22'],
+            'west of UTC, still yesterday' => ['2026-12-22 05:00:00', 'America/Los_Angeles', '2026-12-21'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('daysOfTheUser')]
+    public function it_puts_the_contact_in_the_new_group_on_the_day_of_the_user(string $now, string $timezone, string $today): void
+    {
+        Queue::fake();
+        $this->travelTo($now);
+        [$user, $vault, $jim] = $this->jim();
+        $user->update(['timezone' => $timezone]);
+
+        $this->actingAs($user)->post(route('contacts.groups.create', ['vault' => $vault, 'contact' => $jim]), ['name' => 'Athlead']);
+
+        $this->assertSame($today, GroupMember::query()->where('contact_id', $jim->id)->sole()->joined_on?->format('Y-m-d'));
     }
 
     #[Test]
