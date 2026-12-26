@@ -13,6 +13,7 @@ use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
 use App\Models\Field;
 use App\Models\FieldValue;
+use App\Models\File;
 use App\Models\Group;
 use App\Models\GroupMember;
 use App\Models\Section;
@@ -65,6 +66,32 @@ class SharedContactViewModelTest extends TestCase
             'value_string' => null,
             'related_contact_id' => $david->id,
         ]);
+
+        $sections = $this->viewModel($this->linkOnto($contact), $contact)->sections();
+
+        $this->assertSame([['label' => 'Lives', 'value' => 'Scranton', 'lines' => [], 'kind' => null]], $sections[0]['fields']);
+    }
+
+    #[Test]
+    public function it_never_names_the_files_attached_to_a_field(): void
+    {
+        $contact = $this->sharedContact();
+        $lives = Field::query()->where('label', 'Lives')->firstOrFail();
+
+        foreach ([FieldTypeEnum::File, FieldTypeEnum::Image] as $type) {
+            $field = Field::factory()->create(['section_version_id' => $lives->section_version_id, 'label' => 'Burn from the grill', 'type' => $type]);
+            $file = File::factory()->used(1)->create(['account_id' => $contact->account_id, 'vault_id' => $contact->vault_id, 'original_name' => 'burned-foot']);
+            FieldValue::factory()->create([
+                'account_id' => $contact->account_id,
+                'vault_id' => $contact->vault_id,
+                'valuable_type' => Contact::class,
+                'valuable_id' => $contact->id,
+                'field_id' => $field->id,
+                'field_key' => $field->key,
+                'value_string' => null,
+                'value_file_id' => $file->id,
+            ]);
+        }
 
         $sections = $this->viewModel($this->linkOnto($contact), $contact)->sections();
 
