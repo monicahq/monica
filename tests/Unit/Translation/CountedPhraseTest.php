@@ -51,6 +51,7 @@ class CountedPhraseTest extends TestCase
         'uz_UZ' => 1,
         'vi_VN' => 1,
         'zh_CN' => 1,
+        'zh_TW' => 1,
     ];
 
     private const string PEOPLE = ':count person|:count people';
