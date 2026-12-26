@@ -103,6 +103,32 @@ class DestroyFieldValueTest extends TestCase
     }
 
     #[Test]
+    public function it_gives_the_count_back_once_when_two_requests_clear_the_same_value(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $item = ValueListItem::factory()->create([
+            'account_id' => $user->account_id,
+            'value_list_id' => $list->id,
+            'usage_count' => 2,
+        ]);
+        $value = $this->valueOn($user, $contact, [
+            'field_id' => Field::factory()->choice($list)->create(['account_id' => $user->account_id])->id,
+            'value_string' => null,
+            'value_list_item_id' => $item->id,
+        ]);
+        $loadedBefore = FieldValue::query()->findOrFail($value->id);
+
+        new DestroyFieldValue(user: $user, fieldValue: $value)->execute();
+        new DestroyFieldValue(user: $user, fieldValue: $loadedBefore)->execute();
+
+        $this->assertSame(1, $item->fresh()->usage_count);
+    }
+
+    #[Test]
     public function it_refuses_a_value_in_another_account(): void
     {
         Queue::fake();

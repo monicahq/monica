@@ -51,6 +51,15 @@ class DestroyFieldValue
         $this->label = $this->fieldValue->field->label;
 
         DB::transaction(function (): void {
+            $isStillThere = FieldValue::query()
+                ->whereKey($this->fieldValue->id)
+                ->lockForUpdate()
+                ->value('id') !== null;
+
+            if (! $isStillThere) {
+                return;
+            }
+
             if ($this->fieldValue->file !== null) {
                 new DetachFile(user: $this->user, file: $this->fieldValue->file)->execute();
             }
