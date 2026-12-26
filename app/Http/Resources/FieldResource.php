@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Models\Field;
+use App\Models\ValueListItem;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Override;
@@ -41,6 +42,13 @@ class FieldResource extends JsonResource
                 'repeat_max' => $this->repeat_max,
                 'repetition_order' => $this->repetition_order?->value,
                 'options' => $this->options,
+                'choices' => $this->relationLoaded('valueList') && $this->valueList?->relationLoaded('items')
+                    ? $this->valueList->items
+                        ->sortBy('position')
+                        ->map(fn (ValueListItem $item): array => ['id' => $item->id, 'label' => $item->label])
+                        ->values()
+                        ->all()
+                    : [],
                 'validation' => $this->validation,
                 'default_value' => $this->default_value,
                 'relation_target' => $this->relation_target?->value,

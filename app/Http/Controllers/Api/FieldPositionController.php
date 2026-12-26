@@ -41,6 +41,6 @@ class FieldPositionController extends TemplateScopedController
             throw ValidationException::withMessages(['version' => $e->getMessage()]);
         }
 
-        return new FieldResource($field->refresh())->response()->setStatusCode(200);
+        return new FieldResource($field->refresh()->loadMissing('valueList.items'))->response()->setStatusCode(200);
     }
 }
