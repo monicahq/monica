@@ -1201,6 +1201,66 @@ class ContactViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_counts_a_relatives_age_on_the_day_it_already_is_for_a_reader_east_of_utc(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-18 21:30:00');
+        $user = User::factory()->create(['timezone' => 'Asia/Kolkata']);
+        $contact = $this->contact($user, $this->version($user, []));
+        $partner = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $contact->vault_id]);
+        Relationship::factory()->romantic()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $contact->vault_id,
+            'contact_a_id' => $contact->id,
+            'contact_b_id' => $partner->id,
+        ]);
+        FieldValue::factory()->recurringDate('1990-12-19')->create([
+            'valuable_type' => Contact::class,
+            'valuable_id' => $partner->id,
+            'field_key' => DefaultFieldEnum::Birthday->value,
+        ]);
+
+        $view = new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact);
+
+        $this->assertSame(
+            ['relationships' => 36, 'immediateFamily' => 36],
+            [
+                'relationships' => $view->relationships()->groups()[0]['rows'][0]['age'],
+                'immediateFamily' => $view->immediateFamily()->currentPartners()[0]['age'],
+            ],
+        );
+    }
+
+    #[Test]
+    public function it_counts_a_relatives_age_on_the_day_it_still_is_for_a_reader_west_of_utc(): void
+    {
+        CarbonImmutable::setTestNow('2026-12-19 02:00:00');
+        $user = User::factory()->create(['timezone' => 'America/New_York']);
+        $contact = $this->contact($user, $this->version($user, []));
+        $partner = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $contact->vault_id]);
+        Relationship::factory()->romantic()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $contact->vault_id,
+            'contact_a_id' => $contact->id,
+            'contact_b_id' => $partner->id,
+        ]);
+        FieldValue::factory()->recurringDate('1990-12-19')->create([
+            'valuable_type' => Contact::class,
+            'valuable_id' => $partner->id,
+            'field_key' => DefaultFieldEnum::Birthday->value,
+        ]);
+
+        $view = new ContactViewModel(user: $user, vault: $contact->vault, contact: $contact);
+
+        $this->assertSame(
+            ['relationships' => 35, 'immediateFamily' => 35],
+            [
+                'relationships' => $view->relationships()->groups()[0]['rows'][0]['age'],
+                'immediateFamily' => $view->immediateFamily()->currentPartners()[0]['age'],
+            ],
+        );
+    }
+
+    #[Test]
     public function it_hands_the_family_tree_block_the_contact_of_the_page(): void
     {
         $user = User::factory()->create();

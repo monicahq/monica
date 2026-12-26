@@ -18,6 +18,7 @@ use App\Models\Relationship;
 use App\Models\RelationshipType;
 use App\Models\Vault;
 use App\ViewModels\Vaults\ImmediateFamilyBlock;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
@@ -36,7 +37,7 @@ class ImmediateFamilyBlockTest extends TestCase
 
         $this->parentage($vault, $michael, $child);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertSame(1, $block->childCount());
         $this->assertSame('Pam Beesly', $block->children()[0]['name']);
@@ -57,7 +58,7 @@ class ImmediateFamilyBlockTest extends TestCase
         $this->romance($vault, $michael, $holly);
         $this->romance($vault, $jan, $michael);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertSame(2, $block->currentPartnerCount());
         $this->assertSame(
@@ -76,7 +77,7 @@ class ImmediateFamilyBlockTest extends TestCase
         $this->birthday($david, '1958-06-12');
         $this->romance($vault, $jan, $david);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $jan);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $jan, today: CarbonImmutable::now());
         $row = $block->currentPartners()[0];
 
         $this->assertSame('Partner', $block->partnerHeading());
@@ -92,7 +93,7 @@ class ImmediateFamilyBlockTest extends TestCase
         $michael = $this->personIn($vault, 'Michael', 'Scott');
         $this->romance($vault, $jan, $michael);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $jan);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $jan, today: CarbonImmutable::now());
 
         $this->assertSame('Current partner', $block->partnerHeading());
         $this->assertNull($block->currentPartners()[0]['deceased']);
@@ -110,7 +111,7 @@ class ImmediateFamilyBlockTest extends TestCase
 
         $this->assertSame(
             ['Pam Beesly', 'Jim Halpert', 'Dwight Schrute'],
-            array_column((new ImmediateFamilyBlock(vault: $vault, contact: $michael))->children(), 'name'),
+            array_column((new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now()))->children(), 'name'),
         );
     }
 
@@ -128,7 +129,7 @@ class ImmediateFamilyBlockTest extends TestCase
 
         $this->parentage($vault, $michael, $child);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertSame($child->name, $block->children()[0]['name']);
     }
@@ -148,7 +149,7 @@ class ImmediateFamilyBlockTest extends TestCase
 
         $this->parentage($vault, $michael, $child);
 
-        $row = (new ImmediateFamilyBlock(vault: $vault, contact: $michael))->children()[0];
+        $row = (new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now()))->children()[0];
 
         $this->assertSame('Jack', $row['name']);
         $this->assertNull($row['url']);
@@ -164,7 +165,7 @@ class ImmediateFamilyBlockTest extends TestCase
         $this->parentage($vault, $michael, $child);
         $this->birthday($child, now()->subYears(22)->subMonth()->format('Y-m-d'));
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertSame(22, $block->children()[0]['age']);
     }
@@ -179,7 +180,7 @@ class ImmediateFamilyBlockTest extends TestCase
         $this->parentage($vault, $michael, $child);
         $this->birthday($child, '1900-03-15', yearIsUnknown: true);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertNull($block->children()[0]['age']);
     }
@@ -192,7 +193,7 @@ class ImmediateFamilyBlockTest extends TestCase
 
         $this->parentage($vault, $michael, $this->personIn($vault, 'Pam', 'Beesly'));
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertNull($block->children()[0]['age']);
     }
@@ -203,7 +204,7 @@ class ImmediateFamilyBlockTest extends TestCase
         $vault = Vault::factory()->create();
         $michael = $this->personIn($vault, 'Michael', 'Scott');
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertTrue($block->holdsNothing());
         $this->assertSame(0, $block->childCount());
@@ -219,7 +220,7 @@ class ImmediateFamilyBlockTest extends TestCase
         RelationshipType::factory()->system(RelationshipTypeEnum::Spouse)->create(['account_id' => $vault->account_id, 'position' => 2]);
         $parentage = RelationshipType::factory()->system(RelationshipTypeEnum::ParentChild)->create(['account_id' => $vault->account_id]);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertSame(route('contacts.relationships.new', ['vault' => $vault, 'contact' => $michael, 'type' => $partner->id]), $block->addPartnerUrl());
         $this->assertSame(route('contacts.relationships.new', ['vault' => $vault, 'contact' => $michael, 'type' => $parentage->id]), $block->addChildUrl());
@@ -233,7 +234,7 @@ class ImmediateFamilyBlockTest extends TestCase
         $michael = $this->personIn($vault, 'Michael', 'Scott');
         RelationshipType::factory()->system(RelationshipTypeEnum::Partner)->inactive()->create(['account_id' => $vault->account_id]);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertSame(route('contacts.relationships.new', ['vault' => $vault, 'contact' => $michael]), $block->addPartnerUrl());
         $this->assertSame(route('contacts.relationships.new', ['vault' => $vault, 'contact' => $michael]), $block->addChildUrl());
@@ -246,7 +247,7 @@ class ImmediateFamilyBlockTest extends TestCase
         $vault = Vault::factory()->create();
         $michael = $this->personIn($vault, 'Michael', 'Scott');
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertSame('Michael', $block->contactName());
         $this->assertSame($michael->name, $block->contactFullName());
@@ -264,7 +265,7 @@ class ImmediateFamilyBlockTest extends TestCase
         $this->parentage($vault, $robert, $michael);
         $this->parentage($vault, $holly, $michael);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertSame(2, $block->parentCount());
         $this->assertSame(['Robert California', 'Holly Flax'], array_column($block->parents(), 'name'));
@@ -289,7 +290,7 @@ class ImmediateFamilyBlockTest extends TestCase
 
         $this->parentage($vault, $father, $michael);
 
-        $row = (new ImmediateFamilyBlock(vault: $vault, contact: $michael))->parents()[0];
+        $row = (new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now()))->parents()[0];
 
         $this->assertSame('Father1', $row['name']);
         $this->assertNull($row['url']);
@@ -303,7 +304,7 @@ class ImmediateFamilyBlockTest extends TestCase
 
         $this->parentage($vault, $this->personIn($vault, 'Robert', 'California'), $michael);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertFalse($block->holdsNothing());
         $this->assertSame(0, $block->childCount());
@@ -328,7 +329,7 @@ class ImmediateFamilyBlockTest extends TestCase
         $this->parentage($vault, $grandparent, $robert);
         $this->parentage($vault, $robert, $sibling);
 
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now());
 
         $this->assertSame(['Robert California'], array_column($block->parents(), 'name'));
         $this->assertSame([], $block->children());
@@ -368,12 +369,12 @@ class ImmediateFamilyBlockTest extends TestCase
      */
     private function warmTheAccountPreferences(Vault $vault, Contact $contact): void
     {
-        new ImmediateFamilyBlock(vault: $vault, contact: $contact)->children();
+        new ImmediateFamilyBlock(vault: $vault, contact: $contact, today: CarbonImmutable::now())->children();
     }
 
     private function queriesDrawing(Vault $vault, Contact $contact): int
     {
-        $block = new ImmediateFamilyBlock(vault: $vault, contact: $contact);
+        $block = new ImmediateFamilyBlock(vault: $vault, contact: $contact, today: CarbonImmutable::now());
 
         DB::flushQueryLog();
         DB::enableQueryLog();

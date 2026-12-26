@@ -36,7 +36,7 @@ class RelationshipsBlockTest extends TestCase
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $judy = $this->contactOn($vault, 'Judy', 'Geller');
 
-        $block = new RelationshipsBlock(vault: $vault, contact: $judy);
+        $block = new RelationshipsBlock(vault: $vault, contact: $judy, today: CarbonImmutable::now());
 
         $this->assertTrue($block->holdsNothing());
         $this->assertSame(0, $block->total());
@@ -56,7 +56,7 @@ class RelationshipsBlockTest extends TestCase
         $this->link($vault, $judy, $this->contactOn($vault, 'Leonard', 'Hayes'), $this->typeOf($user, RelationshipTypeEnum::Colleague, $work));
         $this->link($vault, $judy, $this->contactOn($vault, 'Ross', 'Geller'), $this->typeOf($user, RelationshipTypeEnum::ParentChild, $family));
 
-        $groups = new RelationshipsBlock(vault: $vault, contact: $judy)->groups();
+        $groups = new RelationshipsBlock(vault: $vault, contact: $judy, today: CarbonImmutable::now())->groups();
 
         $this->assertCount(2, $groups);
         $this->assertSame('Family', $groups[0]['label']);
@@ -75,7 +75,7 @@ class RelationshipsBlockTest extends TestCase
         $this->link($vault, $judy, $this->contactOn($vault, 'Ross', 'Geller'), $type);
         $this->link($vault, $judy, $this->contactOn($vault, 'Monica', 'Geller'), $type);
 
-        $block = new RelationshipsBlock(vault: $vault, contact: $judy);
+        $block = new RelationshipsBlock(vault: $vault, contact: $judy, today: CarbonImmutable::now());
 
         $this->assertSame(2, $block->groups()[0]['count']);
         $this->assertSame(2, $block->total());
@@ -92,8 +92,8 @@ class RelationshipsBlockTest extends TestCase
 
         $this->link($vault, $judy, $ross, $type);
 
-        $fromJudy = new RelationshipsBlock(vault: $vault, contact: $judy)->groups()[0]['rows'][0];
-        $fromRoss = new RelationshipsBlock(vault: $vault, contact: $ross)->groups()[0]['rows'][0];
+        $fromJudy = new RelationshipsBlock(vault: $vault, contact: $judy, today: CarbonImmutable::now())->groups()[0]['rows'][0];
+        $fromRoss = new RelationshipsBlock(vault: $vault, contact: $ross, today: CarbonImmutable::now())->groups()[0]['rows'][0];
 
         $this->assertSame('Ross Geller', $fromJudy['name']);
         $this->assertSame($type->role_b, $fromJudy['role']);
@@ -111,7 +111,7 @@ class RelationshipsBlockTest extends TestCase
 
         $this->link($vault, $judy, $ruth, $this->typeOf($user, RelationshipTypeEnum::ParentChild, $this->categoryOf($user, 'Family', 1)));
 
-        $row = new RelationshipsBlock(vault: $vault, contact: $judy)->groups()[0]['rows'][0];
+        $row = new RelationshipsBlock(vault: $vault, contact: $judy, today: CarbonImmutable::now())->groups()[0]['rows'][0];
 
         $this->assertNull($row['url']);
         $this->assertNull($row['age']);
@@ -132,7 +132,7 @@ class RelationshipsBlockTest extends TestCase
         $this->link($vault, $judy, $ross, $type);
         $this->link($vault, $judy, $monica, $type);
 
-        $rows = collect(new RelationshipsBlock(vault: $vault, contact: $judy)->groups()[0]['rows'])
+        $rows = collect(new RelationshipsBlock(vault: $vault, contact: $judy, today: CarbonImmutable::now())->groups()[0]['rows'])
             ->keyBy('name');
 
         $this->assertSame(59, $rows['Ross Geller']['age']);
@@ -152,7 +152,7 @@ class RelationshipsBlockTest extends TestCase
         $this->birthday($lily, CarbonImmutable::parse('1945-05-01'));
         $this->link($vault, $lily, $phoebe, $type);
 
-        $row = new RelationshipsBlock(vault: $vault, contact: $phoebe)->groups()[0]['rows'][0];
+        $row = new RelationshipsBlock(vault: $vault, contact: $phoebe, today: CarbonImmutable::now())->groups()[0]['rows'][0];
 
         $this->assertSame('Deceased', $row['deceased']);
         $this->assertNull($row['age']);
@@ -177,7 +177,7 @@ class RelationshipsBlockTest extends TestCase
             'ended_on' => '2001-06-30',
         ]);
 
-        $row = new RelationshipsBlock(vault: $vault, contact: $judy)->groups()[0]['rows'][0];
+        $row = new RelationshipsBlock(vault: $vault, contact: $judy, today: CarbonImmutable::now())->groups()[0]['rows'][0];
 
         $this->assertTrue($row['hasEnded']);
         $this->assertNotNull($row['whenLine']);
@@ -199,7 +199,7 @@ class RelationshipsBlockTest extends TestCase
             'contact_b_id' => $jack->id,
         ]);
 
-        $row = new RelationshipsBlock(vault: $vault, contact: $judy)->groups()[0]['rows'][0];
+        $row = new RelationshipsBlock(vault: $vault, contact: $judy, today: CarbonImmutable::now())->groups()[0]['rows'][0];
 
         $this->assertTrue($row['hasEnded']);
         $this->assertNull($row['whenLine']);
@@ -217,7 +217,7 @@ class RelationshipsBlockTest extends TestCase
         $this->link($vault, $judy, $ross, $this->typeOf($user, RelationshipTypeEnum::ParentChild, $family));
         $this->link($vault, $judy, $ross, $this->typeOf($user, RelationshipTypeEnum::Sibling, $family));
 
-        $this->assertSame(2, new RelationshipsBlock(vault: $vault, contact: $judy)->total());
+        $this->assertSame(2, new RelationshipsBlock(vault: $vault, contact: $judy, today: CarbonImmutable::now())->total());
     }
 
     #[Test]
@@ -235,7 +235,7 @@ class RelationshipsBlockTest extends TestCase
         $this->typeOf($user, RelationshipTypeEnum::Sibling, $family);
         $this->typeOf($user, RelationshipTypeEnum::Friend, $paper);
 
-        $categories = new RelationshipsBlock(vault: $vault, contact: $michael)->emptyCategories();
+        $categories = new RelationshipsBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now())->emptyCategories();
 
         $this->assertSame(['Professional', 'Family', 'Dunder Mifflin'], array_column($categories, 'label'));
     }
@@ -256,7 +256,7 @@ class RelationshipsBlockTest extends TestCase
         $this->typeOf($user, RelationshipTypeEnum::Friend, $friends);
         $friends->update(['is_active' => false]);
 
-        $categories = new RelationshipsBlock(vault: $vault, contact: $michael)->emptyCategories();
+        $categories = new RelationshipsBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now())->emptyCategories();
 
         $this->assertSame(['Family'], array_column($categories, 'label'));
     }
@@ -272,7 +272,7 @@ class RelationshipsBlockTest extends TestCase
         $this->typeOf($user, RelationshipTypeEnum::Sibling, $family)->update(['position' => 2]);
         $parent = $this->typeOf($user, RelationshipTypeEnum::ParentChild, $family);
 
-        $categories = new RelationshipsBlock(vault: $vault, contact: $michael)->emptyCategories();
+        $categories = new RelationshipsBlock(vault: $vault, contact: $michael, today: CarbonImmutable::now())->emptyCategories();
 
         $this->assertSame(
             route('contacts.relationships.new', ['vault' => $vault, 'contact' => $michael, 'type' => $parent->id]),
@@ -291,7 +291,7 @@ class RelationshipsBlockTest extends TestCase
 
         new DestroyContact(user: $user, contact: $jan)->execute();
 
-        $block = new RelationshipsBlock(vault: $vault, contact: $michael->fresh());
+        $block = new RelationshipsBlock(vault: $vault, contact: $michael->fresh(), today: CarbonImmutable::now());
 
         $this->assertSame([], $block->groups());
         $this->assertSame(0, $block->total());
