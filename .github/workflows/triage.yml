@@ -22,7 +22,9 @@ permissions:
   statuses: read
 
 concurrency:
-  group: triage-pull-requests-${{ github.event.pull_request.number }}
+  group: triage-pull-requests
+  # Every run waits its turn. By default a new run cancels the one waiting.
+  queue: max
 
 jobs:
   triage:
