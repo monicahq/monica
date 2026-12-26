@@ -51,21 +51,20 @@ class DestroyFieldValue
         $this->label = $this->fieldValue->field->label;
 
         DB::transaction(function (): void {
-            $isStillThere = FieldValue::query()
-                ->whereKey($this->fieldValue->id)
+            $current = FieldValue::query()
                 ->lockForUpdate()
-                ->value('id') !== null;
+                ->find($this->fieldValue->id, ['id', 'value_file_id', 'value_list_item_id', 'value_list_item_ids']);
 
-            if (! $isStillThere) {
+            if ($current === null) {
                 return;
             }
 
-            if ($this->fieldValue->file !== null) {
-                new DetachFile(user: $this->user, file: $this->fieldValue->file)->execute();
+            if ($current->file !== null) {
+                new DetachFile(user: $this->user, file: $current->file)->execute();
             }
 
-            $chosen = collect([$this->fieldValue->value_list_item_id])
-                ->merge($this->fieldValue->value_list_item_ids ?? [])
+            $chosen = collect([$current->value_list_item_id])
+                ->merge($current->value_list_item_ids ?? [])
                 ->filter();
 
             if ($chosen->isNotEmpty()) {
