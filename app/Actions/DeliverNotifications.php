@@ -275,13 +275,7 @@ class DeliverNotifications
 
         $message = mb_strtolower($message);
 
-        foreach ($refusals as $refusal) {
-            if (str_contains($message, $refusal)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($refusals, fn (string $refusal): bool => str_contains($message, $refusal));
     }
 
     private function abandon(Notification $notification, string $reason): void
