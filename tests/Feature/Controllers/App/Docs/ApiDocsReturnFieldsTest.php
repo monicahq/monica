@@ -164,19 +164,27 @@ class ApiDocsReturnFieldsTest extends TestCase
     }
 
     #[Test]
-    public function it_documents_every_field_every_endpoint_returns(): void
+    public function it_documents_every_field_and_shows_an_example_of_what_every_endpoint_returns(): void
     {
-        $problems = [];
+        $fieldProblems = [];
+        $exampleProblems = [];
 
         foreach ($this->endpoints() as $section) {
-            if (! $section->answersWithFields()) {
+            if (! $section->answersWithFields() && $section->response === null) {
                 continue;
             }
 
-            $problems = [...$problems, ...$this->check($section)];
+            $response = $this->answer($section->id);
+
+            if ($section->answersWithFields()) {
+                $fieldProblems = [...$fieldProblems, ...$this->checkFields($section, $response)];
+            }
+
+            $exampleProblems = [...$exampleProblems, ...$this->checkExample($section, $response)];
         }
 
-        $this->assertSame([], $problems, "The reference and the endpoints disagree:\n\n".implode("\n", $problems));
+        $this->assertSame([], $fieldProblems, "The reference and the endpoints disagree:\n\n".implode("\n", $fieldProblems));
+        $this->assertSame([], $exampleProblems, "The examples and the endpoints disagree:\n\n".implode("\n", $exampleProblems));
     }
 
     #[Test]
@@ -206,39 +214,6 @@ class ApiDocsReturnFieldsTest extends TestCase
         }
 
         $this->assertSame([], $unexpected, 'These endpoints answer with no body and document fields anyway: '.implode(', ', $unexpected));
-    }
-
-    #[Test]
-    public function every_documented_example_has_the_shape_the_endpoint_answers_with(): void
-    {
-        $problems = [];
-
-        foreach ($this->endpoints() as $section) {
-            if ($section->response === null) {
-                continue;
-            }
-
-            $response = $this->answer($section->id);
-
-            if ($response === null || $response->status() !== $section->responseStatus) {
-                continue;
-            }
-
-            $body = $response->content() === '' ? [] : ($response->json() ?? []);
-
-            $answered = $this->paths($body, $section);
-            $shown = $this->paths($section->response, $section);
-
-            foreach (array_diff($shown, $answered) as $path) {
-                $problems[] = "{$section->id}: the example shows `{$path}` and the answer does not carry it.";
-            }
-
-            foreach (array_diff($answered, $shown) as $path) {
-                $problems[] = "{$section->id}: the answer carries `{$path}` and the example does not show it.";
-            }
-        }
-
-        $this->assertSame([], $problems, "The examples and the endpoints disagree:\n\n".implode("\n", $problems));
     }
 
     /**
@@ -302,11 +277,9 @@ class ApiDocsReturnFieldsTest extends TestCase
     }
 
     /** @return list<string> */
-    private function check(ApiDocsSection $section): array
+    private function checkFields(ApiDocsSection $section, ?TestResponse $response): array
     {
         $documented = array_column($section->returnFields, 'name');
-
-        $response = $this->answer($section->id);
 
         if ($response === null) {
             return ["{$section->id}: nothing in this test knows how to call it. Add an arm to answer()."];
@@ -334,6 +307,31 @@ class ApiDocsReturnFieldsTest extends TestCase
 
         foreach (array_diff($documented, $actual) as $field) {
             $problems[] = "{$section->id}: the reference documents `{$field}` and the answer does not carry it.";
+        }
+
+        return $problems;
+    }
+
+    /** @return list<string> */
+    private function checkExample(ApiDocsSection $section, ?TestResponse $response): array
+    {
+        if ($section->response === null || $response === null || $response->status() !== $section->responseStatus) {
+            return [];
+        }
+
+        $body = $response->content() === '' ? [] : ($response->json() ?? []);
+
+        $answered = $this->paths($body, $section);
+        $shown = $this->paths($section->response, $section);
+
+        $problems = [];
+
+        foreach (array_diff($shown, $answered) as $path) {
+            $problems[] = "{$section->id}: the example shows `{$path}` and the answer does not carry it.";
+        }
+
+        foreach (array_diff($answered, $shown) as $path) {
+            $problems[] = "{$section->id}: the answer carries `{$path}` and the example does not show it.";
         }
 
         return $problems;
