@@ -269,7 +269,6 @@ class LifeEventTypeFieldControllerTest extends TestCase
         $this->assertSame([['Notes']], $this->labelsBySection($type));
     }
 
-
     #[Test]
     public function it_lists_the_choices_of_a_select_field_with_their_ids(): void
     {
