@@ -44,6 +44,8 @@ jobs:
           # The first rule that matches wins. "none" removes the label, "unknown"
           # keeps it until GitHub has computed whether the branch conflicts.
           # A review thread waits for the author unless they wrote last in it.
+          # The license check stays pending until the author signs. A pull request
+          # with more reviews, threads or checks than one page is never called ready.
           gh api graphql --paginate \
             -F owner='{owner}' -F name='{repo}' \
             -f query='
@@ -58,8 +60,9 @@ jobs:
                       headRefOid
                       author { login }
                       labels(first: 50) { nodes { name } }
-                      latestOpinionatedReviews(first: 20) { nodes { state commit { oid } } }
+                      latestOpinionatedReviews(first: 20) { pageInfo { hasNextPage } nodes { state commit { oid } } }
                       reviewThreads(first: 100) {
+                        pageInfo { hasNextPage }
                         nodes { isResolved comments(last: 1) { nodes { author { login } } } }
                       }
                       commits(last: 1) {
@@ -67,7 +70,7 @@ jobs:
                           commit {
                             status { context(name: "license/cla") { state } }
                             statusCheckRollup { state }
-                            checkSuites(first: 50) { nodes { conclusion } }
+                            checkSuites(first: 50) { pageInfo { hasNextPage } nodes { conclusion } }
                           }
                         }
                       }
@@ -89,6 +92,7 @@ jobs:
                   elif any(.latestOpinionatedReviews.nodes[]; .state == "CHANGES_REQUESTED" and .commit.oid == $pr.headRefOid) then "waiting-author"
                   elif any(.reviewThreads.nodes[]; (.isResolved | not) and .comments.nodes[0].author.login != $pr.author.login) then "waiting-author"
                   elif $commit.statusCheckRollup.state != "SUCCESS" then "none"
+                  elif any(.latestOpinionatedReviews, .reviewThreads, $commit.checkSuites; .pageInfo.hasNextPage) then "none"
                   elif .mergeable == "UNKNOWN" then "unknown"
                   else "ready-for-review"
                   end
@@ -99,14 +103,17 @@ jobs:
                 (if $wanted != "none" and ($current | index($wanted) | not) then "\($pr.number) POST \($wanted)" else empty end)
             ' > changes.txt
 
+          failures=0
+
           while read -r number method label; do
             echo "Pull request $number: $method $label"
 
             if [ "$method" = 'POST' ]; then
-              gh api --silent "repos/$GH_REPO/issues/$number/labels" -f "labels[]=$label"
+              gh api --silent "repos/$GH_REPO/issues/$number/labels" -f "labels[]=$label" || failures=$((failures + 1))
             else
-              gh api --silent --method DELETE "repos/$GH_REPO/issues/$number/labels/$label"
+              gh api --silent --method DELETE "repos/$GH_REPO/issues/$number/labels/$label" || failures=$((failures + 1))
             fi
           done < changes.txt
 
-          echo "$(wc -l < changes.txt) label changes made."
+          echo "$(wc -l < changes.txt) label changes attempted, $failures failed."
+          [ "$failures" -eq 0 ]
