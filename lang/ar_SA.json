@@ -7651,6 +7651,7 @@
     "[0,*]Full refunds that ended access: :count": "[0,*]استردادات كاملة أنهت الوصول: :count",
     "[0,*]Select :count people or fewer.": "[0,*]اختر :count أشخاص أو أقل.",
     "[0,*]Show :count more": "[0,*]عرض :count إضافية",
+    "[0,*]View all :count upcoming": "[0,*]View all :count upcoming",
     "[0,*]Waiting on a failed payment Stripe is retrying: :count": "[0,*]بانتظار دفعة فاشلة تعيد Stripe محاولتها: :count",
     "[0,*]Writing :count of :total.": "[0,*]كتابة :count من :total.",
     "[0,*]and :count more": "[0,*]و:count أخرى",

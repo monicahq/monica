@@ -76,7 +76,7 @@ class DashboardTimelineBlockTest extends TestCase
     }
 
     #[Test]
-    public function it_opens_on_the_past_newest_first_by_month_and_year_and_ignores_an_unknown_slice(): void
+    public function it_opens_on_the_overview_and_ignores_an_unknown_slice(): void
     {
         $this->lifeEvent('2026-12-18', 'Christmas party', [$this->jim]);
         $this->lifeEvent('2025-05-01', 'Dundies', [$this->jim]);
@@ -84,12 +84,15 @@ class DashboardTimelineBlockTest extends TestCase
 
         $block = $this->block();
 
-        $this->assertSame('past', $block->selectedSlice());
+        $this->assertSame('overview', $block->selectedSlice());
+        $this->assertTrue($block->isOverview());
         $this->assertSame('Past', $block->title());
         $this->assertSame('2 entries', $block->countLabel());
         $this->assertSame(['May 2025', 'February 2023'], array_column($block->months(), 'label'));
-        $this->assertSame('past', $this->block(slice: '1990')->selectedSlice());
+        $this->assertSame('overview', $this->block(slice: '1990')->selectedSlice());
+        $this->assertSame('overview', $this->block(slice: 'overview')->selectedSlice());
         $this->assertSame('2023', $this->block(slice: '2023')->selectedSlice());
+        $this->assertFalse($this->block(slice: '2023')->isOverview());
     }
 
     #[Test]
@@ -112,10 +115,11 @@ class DashboardTimelineBlockTest extends TestCase
 
         $index = $this->block(slice: '2025')->index();
 
-        $this->assertSame(['Upcoming', 'Past', '2025', '2023'], array_column($index, 'label'));
-        $this->assertSame([false, false, true, false], array_column($index, 'isCurrent'));
-        $this->assertSame(['upcoming', 'past', '2025', '2023'], array_column($index, 'slice'));
-        $this->assertSame([false, false, true, true], array_column($index, 'isYear'));
+        $this->assertSame(['Overview', 'Upcoming', 'Past', '2025', '2023'], array_column($index, 'label'));
+        $this->assertSame([3, 1, 2, 1, 1], array_column($index, 'count'));
+        $this->assertSame([false, false, false, true, false], array_column($index, 'isCurrent'));
+        $this->assertSame(['overview', 'upcoming', 'past', '2025', '2023'], array_column($index, 'slice'));
+        $this->assertSame([false, false, false, true, true], array_column($index, 'isYear'));
 
         $this->assertSame('Newer: Upcoming', $this->block(slice: '2025')->newer()['label']);
         $this->assertSame('Older: 2023', $this->block(slice: '2025')->older()['label']);
@@ -124,6 +128,147 @@ class DashboardTimelineBlockTest extends TestCase
         $this->assertNull($this->block(slice: '2023')->older());
         $this->assertSame('Newer: Upcoming', $this->block(slice: 'past')->newer()['label']);
         $this->assertNull($this->block(slice: 'past')->older());
+        $this->assertNull($this->block()->newer());
+        $this->assertNull($this->block()->older());
+    }
+
+    #[Test]
+    public function it_draws_the_overview_with_the_upcoming_section_over_the_past_one(): void
+    {
+        $this->lifeEvent('2026-11-25', 'Soon', [$this->jim]);
+        $this->lifeEvent('2027-01-15', 'Later', [$this->jim]);
+        $this->lifeEvent('2026-11-21', 'Yesterday', [$this->jim]);
+        $this->lifeEvent('2025-05-01', 'Dundies', [$this->jim]);
+
+        $block = $this->block();
+        $upcoming = $block->overviewUpcoming();
+
+        $this->assertTrue($block->isOverview());
+        $this->assertTrue($block->overviewShowsPast());
+        $this->assertSame('2 entries', $upcoming['countLabel']);
+        $this->assertSame(['November 2026', 'January 2027'], array_column($upcoming['months'], 'label'));
+        $this->assertSame([true, false], array_column($upcoming['months'], 'startsOpen'));
+        $this->assertSame('Soon', $upcoming['months'][0]['entries'][0]['title']);
+        $this->assertNull($upcoming['viewAllUrl']);
+        $this->assertNull($upcoming['viewAllLabel']);
+        $this->assertSame(['November 2026', 'May 2025'], array_column($block->months(), 'label'));
+        $this->assertSame('Upcoming, 2 entries. Past, 2 entries', $block->announcement());
+    }
+
+    #[Test]
+    public function it_collapses_every_upcoming_month_but_the_one_holding_today_or_the_event_just_added(): void
+    {
+        $this->lifeEvent('2026-11-25', 'Soon', [$this->jim]);
+        $this->lifeEvent('2027-01-15', 'Later', [$this->jim]);
+        $justAdded = $this->lifeEvent('2027-03-01', 'Wedding', [$this->jim]);
+
+        $block = new DashboardTimelineBlock(user: $this->user, vault: $this->vault, justAddedId: $justAdded->id);
+        $months = $block->overviewUpcoming()['months'];
+
+        $this->assertSame(['November 2026', 'January 2027', 'March 2027'], array_column($months, 'label'));
+        $this->assertSame([true, false, true], array_column($months, 'startsOpen'));
+        $this->assertTrue($months[2]['entries'][0]['isJustAdded']);
+    }
+
+    #[Test]
+    public function it_bounds_the_upcoming_section_and_points_to_the_full_slice(): void
+    {
+        $rows = [];
+
+        for ($index = 0; $index < 101; $index++) {
+            $rows[] = ['title' => "Plan {$index}", 'happened_on' => '2027-05-01'];
+        }
+
+        LifeEvent::factory()->createMany(array_map(fn (array $row): array => [...$row, 'vault_id' => $this->vault->id, 'life_event_type_id' => $this->prank->id], $rows));
+
+        $upcoming = $this->block()->overviewUpcoming();
+
+        $this->assertSame('101 entries', $upcoming['countLabel']);
+        $this->assertCount(100, $upcoming['months'][0]['entries']);
+        $this->assertSame(route('vaults.show', ['vault' => $this->vault, 'slice' => 'upcoming']), $upcoming['viewAllUrl']);
+        $this->assertSame('View all 101 upcoming', $upcoming['viewAllLabel']);
+    }
+
+    #[Test]
+    public function it_pages_the_past_section_of_the_overview(): void
+    {
+        $rows = [];
+
+        for ($index = 0; $index < 101; $index++) {
+            $rows[] = ['title' => "Sale {$index}", 'happened_on' => '2025-05-01'];
+        }
+
+        LifeEvent::factory()->createMany(array_map(fn (array $row): array => [...$row, 'vault_id' => $this->vault->id, 'life_event_type_id' => $this->prank->id], $rows));
+
+        $this->lifeEvent('2027-01-01', 'Future', [$this->jim]);
+
+        $first = $this->block();
+        $second = $this->block(page: 2);
+
+        $this->assertSame(route('vaults.show', ['vault' => $this->vault, 'slice' => 'overview', 'page' => 2]), $first->nextPageUrl());
+        $this->assertCount(100, $first->months()[0]['entries']);
+        $this->assertCount(1, $second->months()[0]['entries']);
+        $this->assertFalse($second->months()[0]['showsHeading']);
+        $this->assertNull($second->nextPageUrl());
+        $this->assertSame('Future', $second->overviewUpcoming()['months'][0]['entries'][0]['title']);
+    }
+
+    #[Test]
+    public function it_hides_the_sections_the_filters_empty_in_the_overview(): void
+    {
+        $this->lifeEvent('2027-01-01', 'Future', [$this->jim]);
+        $this->lifeEvent('2025-05-01', 'Dundies', [$this->jim]);
+
+        $block = $this->block(contact: $this->dwight->uuid);
+
+        $this->assertNull($block->overviewUpcoming());
+        $this->assertFalse($block->overviewShowsPast());
+        $this->assertSame('Nothing matches here', $block->announcement());
+        $this->assertSame(0, collect($block->index())->firstWhere('slice', 'overview')['count']);
+
+        $block = $this->block(contact: $this->jim->uuid);
+
+        $this->assertNotNull($block->overviewUpcoming());
+        $this->assertTrue($block->overviewShowsPast());
+        $this->assertSame('Upcoming, 1 entry. Past, 1 entry', $block->announcement());
+    }
+
+    #[Test]
+    public function it_draws_no_past_section_when_nothing_is_past(): void
+    {
+        $this->lifeEvent('2027-01-01', 'Future', [$this->jim]);
+
+        $block = $this->block();
+
+        $this->assertNotNull($block->overviewUpcoming());
+        $this->assertFalse($block->overviewShowsPast());
+        $this->assertSame([], $block->months());
+        $this->assertSame('Upcoming, 1 entry', $block->announcement());
+    }
+
+    #[Test]
+    public function it_draws_no_upcoming_section_when_nothing_is_upcoming(): void
+    {
+        $this->lifeEvent('2025-05-01', 'Dundies', [$this->jim]);
+
+        $block = $this->block();
+
+        $this->assertNull($block->overviewUpcoming());
+        $this->assertTrue($block->overviewShowsPast());
+        $this->assertSame('Past, 1 entry', $block->announcement());
+    }
+
+    #[Test]
+    public function it_keeps_the_overview_sections_out_of_a_single_slice(): void
+    {
+        $this->lifeEvent('2027-01-01', 'Future', [$this->jim]);
+
+        $block = $this->block(slice: 'upcoming');
+
+        $this->assertFalse($block->isOverview());
+        $this->assertNull($block->overviewUpcoming());
+        $this->assertFalse($block->overviewShowsPast());
+        $this->assertSame('Upcoming, 1 entry', $block->announcement());
     }
 
     #[Test]
@@ -157,7 +302,7 @@ class DashboardTimelineBlockTest extends TestCase
         $this->lifeEvent('2019-01-01', 'Moved to Scranton', [$this->jim], DatePrecisionEnum::Year);
         $this->lifeEvent('2019-06-01', 'Started at Dunder Mifflin', [$this->jim]);
 
-        $this->assertSame(['June 2019', 'Sometime in 2019', 'February 2018'], array_column($this->block()->months(), 'label'));
+        $this->assertSame(['June 2019', 'Sometime in 2019', 'February 2018'], array_column($this->block(slice: 'past')->months(), 'label'));
     }
 
     #[Test]
@@ -368,7 +513,8 @@ class DashboardTimelineBlockTest extends TestCase
 
         $this->assertFalse($block->holdsNothing());
         $this->assertTrue($block->isEmptySlice());
-        $this->assertSame(0, $block->index()[2]['count']);
+        $this->assertSame(0, collect($block->index())->firstWhere('slice', '2025')['count']);
+        $this->assertSame(0, collect($block->index())->firstWhere('slice', 'overview')['count']);
     }
 
     #[Test]
@@ -408,25 +554,36 @@ class DashboardTimelineBlockTest extends TestCase
     public function it_reads_the_database_as_often_however_much_the_vault_holds(): void
     {
         $this->lifeEvent('2025-05-01', 'Dundies', [$this->dwight], type: $this->promotion);
-        $this->readsToDraw();
-        $small = $this->readsToDraw();
+        $this->lifeEvent('2027-01-01', 'Ski trip', [$this->dwight], type: $this->promotion);
 
-        for ($year = 2006; $year <= 2026; $year++) {
+        $slice = fn (): DashboardTimelineBlock => $this->block(slice: '2025', contact: $this->dwight->uuid, type: $this->promotion->uuid);
+        $overview = fn (): DashboardTimelineBlock => $this->block(contact: $this->dwight->uuid, type: $this->promotion->uuid);
+
+        // The first draw of each kind warms the caches the address helpers keep between draws,
+        // so the measures that follow compare like with like.
+        $this->readsToDraw($slice());
+        $this->readsToDraw($overview());
+
+        $smallSlice = $this->readsToDraw($slice());
+        $smallOverview = $this->readsToDraw($overview());
+
+        for ($year = 2006; $year <= 2031; $year++) {
             foreach (['Prank', 'Sale', 'Party'] as $title) {
                 $this->lifeEvent("{$year}-05-01", "{$title} {$year}", [$this->dwight, $this->jim, $this->contactNamed($title, (string) $year)], type: $this->promotion);
             }
         }
 
-        $large = $this->readsToDraw();
+        $largeSlice = $this->readsToDraw($slice());
+        $largeOverview = $this->readsToDraw($overview());
 
-        $this->assertSame($small, $large);
-        $this->assertLessThanOrEqual(6, $large);
+        $this->assertSame($smallSlice, $largeSlice);
+        $this->assertSame($smallOverview, $largeOverview);
+        $this->assertLessThanOrEqual(6, $largeSlice);
+        $this->assertLessThanOrEqual(8, $largeOverview);
     }
 
-    private function readsToDraw(): int
+    private function readsToDraw(DashboardTimelineBlock $block): int
     {
-        $block = $this->block(slice: '2025', contact: $this->dwight->uuid, type: $this->promotion->uuid);
-
         DB::flushQueryLog();
         DB::enableQueryLog();
 
@@ -434,11 +591,14 @@ class DashboardTimelineBlockTest extends TestCase
         $block->index();
         $block->title();
         $block->countLabel();
+        $block->announcement();
         $block->typeOptions();
         $block->contactChoice();
         $block->isFiltered();
         $block->isEmptySlice();
         $block->months();
+        $block->overviewUpcoming();
+        $block->overviewShowsPast();
         $block->nextPageUrl();
         $block->newer();
         $block->older();
