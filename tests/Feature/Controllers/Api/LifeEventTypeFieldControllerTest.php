@@ -269,6 +269,35 @@ class LifeEventTypeFieldControllerTest extends TestCase
         $this->assertSame([['Notes']], $this->labelsBySection($type));
     }
 
+
+    #[Test]
+    public function it_lists_the_choices_of_a_select_field_with_their_ids(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $type = $this->lifeEventType($user);
+
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', "/api/v1/life-event-types/{$type->uuid}/fields", [
+            'fields' => [
+                ['label' => 'Channel', 'type' => 'select', 'choices' => ['Phone', 'In person']],
+                ['label' => 'Notes', 'type' => 'textarea'],
+            ],
+        ])->assertOk();
+
+        $fields = collect($this->json('GET', "/api/v1/life-event-types/{$type->uuid}/fields")
+            ->json('data.0.attributes.fields'))
+            ->mapWithKeys(fn (array $field): array => [$field['attributes']['label'] => $field['attributes']]);
+
+        $choices = $fields['Channel']['choices'];
+
+        $this->assertSame(['Phone', 'In person'], array_column($choices, 'label'));
+        $this->assertCount(2, array_filter(array_column($choices, 'id'), fn (mixed $id): bool => is_int($id)));
+        $this->assertSame([], $fields['Notes']['choices']);
+    }
+
     private function lifeEventType(User $user): LifeEventType
     {
         $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
