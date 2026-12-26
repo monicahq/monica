@@ -25,9 +25,9 @@ final class MagicLinkControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
+    private const string TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
 
-    private const SESSION_TOKEN = 'a-token-a-browser-would-have-sent';
+    private const string SESSION_TOKEN = 'a-token-a-browser-would-have-sent';
 
     #[Test]
     public function it_shows_the_page_that_asks_for_a_link(): void

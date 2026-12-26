@@ -25,7 +25,7 @@ final class VerifyPasskeyTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const MESSAGE = 'These credentials do not match our records.';
+    private const string MESSAGE = 'These credentials do not match our records.';
 
     #[Test]
     public function it_finds_a_passkey_that_is_registered_here(): void

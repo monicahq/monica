@@ -28,7 +28,7 @@ final class ConsumeMagicLinkTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
+    private const string TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
 
     private function linkFor(User $user, array $overrides = []): MagicLink
     {
