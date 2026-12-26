@@ -78,7 +78,7 @@ class ContactListCells
             $cells[] = match ($column->source) {
                 ContactListColumnSourceEnum::Nickname => $contact->nickname === null || $contact->nickname === '' ? [] : [$contact->nickname],
                 ContactListColumnSourceEnum::Template => [$contact->structureVersion->structure->owner->name],
-                ContactListColumnSourceEnum::LastSpoke => $contact->last_interaction_at === null ? [] : [$contact->last_interaction_at->diffForHumans()],
+                ContactListColumnSourceEnum::LastSpoke => $contact->last_interaction_at === null ? [] : [$contact->last_interaction_at->isFuture() ? __('today') : $contact->last_interaction_at->diffForHumans()],
                 ContactListColumnSourceEnum::Added => [$contact->created_at->isoFormat('ll')],
                 default => $this->values()[$contact->id][$index] ?? [],
             };
