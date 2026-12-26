@@ -9,10 +9,15 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Controllers\App;
 
+use App\Actions\DestroyVault;
 use App\Enums\NotificationChannelEnum;
 use App\Models\Account;
+use App\Models\Contact;
 use App\Models\Notification;
+use App\Models\Reminder;
+use App\Models\ReminderOccurrence;
 use App\Models\User;
+use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -43,6 +48,48 @@ class NotificationControllerTest extends TestCase
         $response = $this->put(route('notifications.read.update', $notification->uuid));
 
         $response->assertRedirect();
+        $this->assertNotNull($notification->refresh()->read_at);
+    }
+
+    #[Test]
+    public function opening_a_reminder_one_lands_on_the_reminder(): void
+    {
+        $this->withoutVite();
+        $user = $this->signedIn();
+        $notification = $this->notification($user, 'Birthday, Michael Scott');
+        $reminder = $this->reminderFor($user, $notification);
+
+        $response = $this->put(route('notifications.read.update', $notification->uuid));
+
+        $response->assertRedirect(route('reminders.show', [$reminder->vault, $reminder]));
+        $this->get($response->headers->get('Location'))->assertStatus(200);
+    }
+
+    #[Test]
+    public function opening_one_whose_reminder_is_deleted_goes_back(): void
+    {
+        $user = $this->signedIn();
+        $notification = $this->notification($user, 'Birthday, Michael Scott');
+        $this->reminderFor($user, $notification)->delete();
+
+        $response = $this->from(route('notifications.index'))->put(route('notifications.read.update', $notification->uuid));
+
+        $response->assertRedirect(route('notifications.index'));
+        $this->assertNotNull($notification->refresh()->read_at);
+    }
+
+    #[Test]
+    public function opening_one_whose_vault_is_deleted_goes_back(): void
+    {
+        $user = $this->signedIn();
+        $notification = $this->notification($user, 'Birthday, Michael Scott');
+        $reminder = $this->reminderFor($user, $notification);
+
+        new DestroyVault(user: $user, vault: $reminder->vault)->execute();
+
+        $response = $this->from(route('notifications.index'))->put(route('notifications.read.update', $notification->uuid));
+
+        $response->assertRedirect(route('notifications.index'));
         $this->assertNotNull($notification->refresh()->read_at);
     }
 
@@ -96,6 +143,18 @@ class NotificationControllerTest extends TestCase
         $this->actingAs($user);
 
         return $user;
+    }
+
+    private function reminderFor(User $user, Notification $notification): Reminder
+    {
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $contact = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $reminder = Reminder::factory()->manual($contact, now()->addDays(20)->toDateString())->create();
+        $occurrence = ReminderOccurrence::factory()->for($reminder)->create();
+
+        $notification->update(['notifiable_id' => $occurrence->id]);
+
+        return $reminder;
     }
 
     private function notification(User $user, string $title, mixed $when = null): Notification
