@@ -15,18 +15,21 @@ use App\Jobs\LogUserAction;
 use App\Models\KnowledgeNote;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 /**
  * Tick or clear one task of a note while reading it. The task is named by its number in reading
  * order and the hash of the text it was read in, so a note changed since it was opened is refused
- * rather than having another task ticked. Only the line the task was written on changes.
+ * rather than having another task ticked. The note is read again under a lock before that check, so
+ * a change saved at the same moment is never written over. Only the line the task was written on
+ * changes.
  */
 class ToggleKnowledgeNoteTask
 {
     public function __construct(
         private readonly User $user,
-        private readonly KnowledgeNote $note,
+        private KnowledgeNote $note,
         private readonly int $task,
         private readonly string $bodyHash,
     ) {}
@@ -34,7 +37,14 @@ class ToggleKnowledgeNoteTask
     public function execute(): KnowledgeNote
     {
         $this->validate();
-        $this->toggle();
+
+        DB::transaction(function (): void {
+            $this->note = KnowledgeNote::query()->lockForUpdate()->findOrFail($this->note->id);
+
+            $this->refuseAChangedNote();
+            $this->toggle();
+        });
+
         $this->log();
 
         return $this->note;
@@ -45,7 +55,10 @@ class ToggleKnowledgeNoteTask
         if ($this->note->account_id !== $this->user->account_id) {
             throw new ModelNotFoundException('This note is in another account.');
         }
+    }
 
+    private function refuseAChangedNote(): void
+    {
         if (! hash_equals(self::hash($this->note->body), $this->bodyHash)) {
             throw ValidationException::withMessages(['task' => __('This note changed since you opened it. Tick the task again.')]);
         }
