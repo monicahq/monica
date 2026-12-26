@@ -11,10 +11,12 @@ namespace App\Actions;
 
 use App\Enums\DashboardSectionEnum;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Open or close one section of the vault dashboard side column, leaving the
- * others as the user left them.
+ * others as the user left them. The user is read again under a lock, so two
+ * sections opened at the same moment both stay open.
  */
 class UpdateDashboardSection
 {
@@ -26,14 +28,18 @@ class UpdateDashboardSection
 
     public function execute(): User
     {
-        $others = array_values(array_filter(
-            $this->user->expandedDashboardSections(),
-            fn (DashboardSectionEnum $expanded): bool => $expanded !== $this->section,
-        ));
+        return DB::transaction(function (): User {
+            $user = User::query()->lockForUpdate()->findOrFail($this->user->id);
 
-        return new UpdateDashboardSections(
-            user: $this->user,
-            expanded: $this->isExpanded ? [...$others, $this->section] : $others,
-        )->execute();
+            $others = array_values(array_filter(
+                $user->expandedDashboardSections(),
+                fn (DashboardSectionEnum $expanded): bool => $expanded !== $this->section,
+            ));
+
+            return new UpdateDashboardSections(
+                user: $user,
+                expanded: $this->isExpanded ? [...$others, $this->section] : $others,
+            )->execute();
+        });
     }
 }
