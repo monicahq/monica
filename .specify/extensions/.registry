@@ -19,23 +19,7 @@
         "speckit-bug-fix",
         "speckit-bug-test"
       ],
-      "installed_at": "2026-11-21T10:43:28.086460+00:00"
-    },
-    "archive": {
-      "version": "1.4.0",
-      "source": "local",
-      "manifest_hash": "sha256:cdfc1d14c91467b155327e79008c84df19ecbaeb8d2dcc8cf4f489b7e716e3bf",
-      "enabled": true,
-      "priority": 10,
-      "registered_commands": {
-        "claude": [
-          "speckit.archive.run"
-        ]
-      },
-      "registered_skills": [
-        "speckit-archive-run"
-      ],
-      "installed_at": "2026-11-21T10:43:31.403529+00:00"
+      "installed_at": "2026-12-26T09:39:02.060884+00:00"
     },
     "assess": {
       "version": "1.0.3",
@@ -59,7 +43,7 @@
         "speckit-assess-shape",
         "speckit-assess-decide"
       ],
-      "installed_at": "2026-12-09T16:36:48.936510+00:00"
+      "installed_at": "2026-12-26T09:39:02.580107+00:00"
     },
     "companion": {
       "version": "0.31.0",
@@ -119,7 +103,23 @@
         "speckit-companion-on-prompt",
         "speckit-companion-on-stop"
       ],
-      "installed_at": "2026-12-22T20:05:02.750909+00:00"
+      "installed_at": "2026-12-26T09:39:04.474393+00:00"
+    },
+    "archive": {
+      "version": "1.4.0",
+      "source": "local",
+      "manifest_hash": "sha256:cdfc1d14c91467b155327e79008c84df19ecbaeb8d2dcc8cf4f489b7e716e3bf",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "claude": [
+          "speckit.archive.run"
+        ]
+      },
+      "registered_skills": [
+        "speckit-archive-run"
+      ],
+      "installed_at": "2026-12-26T09:39:06.441027+00:00"
     }
   }
 }
