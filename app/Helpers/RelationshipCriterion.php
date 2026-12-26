@@ -104,9 +104,11 @@ class RelationshipCriterion implements FilterCriterion
         $side = fn (string $held, string $other): \Closure => function (QueryBuilder $relationship) use ($held, $other, $type, $contactId, $status): void {
             $relationship->selectRaw('1')
                 ->from('relationships')
+                ->join('contacts as other_contacts', 'other_contacts.id', '=', "relationships.{$other}")
                 ->whereColumn('relationships.vault_id', 'contacts.vault_id')
                 ->whereColumn("relationships.{$held}", 'contacts.id')
                 ->whereNull('relationships.deleted_at')
+                ->whereNull('other_contacts.deleted_at')
                 ->when($type !== null, fn (QueryBuilder $relationship) => $relationship->where('relationships.relationship_type_id', $type->id))
                 ->when($status !== null, fn (QueryBuilder $relationship) => $relationship->where('relationships.status', $status))
                 ->when($contactId !== null, fn (QueryBuilder $relationship) => $relationship->where("relationships.{$other}", $contactId));
