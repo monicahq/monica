@@ -103,6 +103,31 @@ class UpdatePossessionTest extends TestCase
     }
 
     #[Test]
+    public function it_allows_renaming_an_already_sold_possession_on_loan_but_not_marking_it_lost(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $possession = Possession::factory()->create(['vault_id' => $vault->id, 'status' => PossessionStatusEnum::Sold]);
+        $loan = PossessionLoan::factory()->active()->create(['possession_id' => $possession->id]);
+
+        new UpdatePossession(user: $user, possession: $possession, name: 'Sebring', status: PossessionStatusEnum::Sold)->execute();
+
+        $this->assertDatabaseHas('possessions', ['id' => $possession->id, 'name' => 'Sebring', 'status' => 'sold']);
+
+        try {
+            new UpdatePossession(user: $user, possession: $possession, name: 'Chrysler Sebring', status: PossessionStatusEnum::Lost)->execute();
+            $this->fail('The status changed while the possession was on loan.');
+        } catch (ValidationException $exception) {
+            $this->assertArrayHasKey('status', $exception->errors());
+        }
+
+        $this->assertDatabaseHas('possessions', ['id' => $possession->id, 'name' => 'Sebring', 'status' => 'sold']);
+        $this->assertDatabaseHas('possession_loans', ['id' => $loan->id, 'status' => 'active', 'returned_on' => null]);
+    }
+
+    #[Test]
     public function it_allows_editing_a_possession_on_loan_and_selling_it_after_its_return(): void
     {
         Queue::fake();

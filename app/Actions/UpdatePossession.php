@@ -140,9 +140,9 @@ class UpdatePossession
             return;
         }
 
-        Possession::query()->whereKey($this->possession->id)->lockForUpdate()->firstOrFail();
+        $locked = Possession::query()->whereKey($this->possession->id)->lockForUpdate()->firstOrFail();
 
-        if ($this->possession->activeLoan()->exists()) {
+        if ($locked->status !== $this->status && $locked->activeLoan()->exists()) {
             throw ValidationException::withMessages([
                 'status' => __('Another loan of this possession is active. Mark it as returned first.'),
             ]);
