@@ -68,6 +68,7 @@ class SaveFieldValuesRequest extends FormRequest
     public function rules(): array
     {
         return array_merge([
+            'fingerprint' => ['nullable', 'string'],
             'fields' => ['array'],
             'labels' => ['array'],
             'label_wordings' => ['array'],
