@@ -4,7 +4,7 @@ title: Limits and defaults
 description: Look up every number Monica works with, such as password length, link lifetimes and storage, and who can change each one.
 slug: limits
 section: reference
-last_updated: 2026-12-20
+last_updated: 2026-12-26
 ---
 
 # Limits and defaults
@@ -68,7 +68,8 @@ An instance somebody runs on their own server has none of these limits.
 
 | What | Default | Who can change it |
 | --- | --- | --- |
-| API and phone sync requests | 60 a minute per person, shared | Fixed |
+| API requests | 60 a minute per person | Fixed |
+| Phone sync requests | 60 a minute per person on monicahq.com, none on an instance run by somebody else | Fixed |
 | AI assistant requests | 60 a minute for each API key or connected assistant on monicahq.com, none on an instance run by somebody else | Instance configuration |
 | Items per page in the API | 25, and at most 100 | Administrator |
 | API keys | Never expire | Fixed |

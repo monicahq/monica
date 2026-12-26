@@ -4,7 +4,7 @@ title: I hit a limit
 description: Find the limit Monica names when it refuses to add a vault, a contact or a file, and see what you can do about it.
 slug: limit-reached
 section: troubleshooting
-last_updated: 2026-09-29
+last_updated: 2026-12-26
 ---
 
 # I hit a limit
@@ -35,7 +35,7 @@ A single file can be up to 10 MB by default, and a photo of a person up to 5 MB.
 
 ## Too Many Requests
 
-A script, a phone or an assistant sent more than 60 requests in a minute on your behalf. The API and phone sync share this allowance. Wait a minute, then slow the script down. The [API reference](/docs/api) explains how to pace requests.
+A script, a phone or an assistant sent more than 60 requests in a minute on your behalf. The API, phone sync and assistants each have their own allowance. An instance somebody runs on their own server sets none for phone sync or assistants. Wait a minute, then slow the script down. The [API reference](/docs/api) explains how to pace requests.
 
 ## When the numbers are different
 
