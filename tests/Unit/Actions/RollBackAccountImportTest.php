@@ -528,26 +528,6 @@ class RollBackAccountImportTest extends TestCase
     }
 
     #[Test]
-    public function it_takes_an_imported_contact_out_of_a_hand_made_life_event(): void
-    {
-        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
-        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
-        $import = $this->imported(vault: $scranton);
-        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
-        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $scranton->id, 'participant_count' => 2]);
-        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $jim->id]);
-        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $imported->id]);
-
-        new RollBackAccountImport(import: $import)->execute();
-        $lifeEvent->refresh()->delete();
-
-        $this->assertModelMissing($imported);
-        $this->assertStringContainsString('Jim Halpert', (string) new VaultTrash(vault: $scranton)->find(TrashItemKindEnum::LifeEvent, $lifeEvent->uuid)->context());
-        $this->assertSame([$jim->id], $lifeEvent->participants()->pluck('participant_id')->all());
-        $this->assertSame(1, $lifeEvent->participant_count);
-    }
-
-    #[Test]
     public function it_keeps_a_vault_it_created_that_somebody_has_added_to_by_hand(): void
     {
         $import = $this->imported(vault: null);
@@ -666,6 +646,26 @@ class RollBackAccountImportTest extends TestCase
         $this->assertModelExists($godparent);
         $this->assertSame(1, Relationship::query()->where('relationship_type_id', $godparent->id)->count());
         $this->assertSame(AccountImportStatusEnum::RolledBack, $import->refresh()->status);
+    }
+
+    #[Test]
+    public function it_takes_an_imported_contact_out_of_a_hand_made_life_event(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $scranton->id, 'participant_count' => 2]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $jim->id]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $imported->id]);
+
+        new RollBackAccountImport(import: $import)->execute();
+        $lifeEvent->refresh()->delete();
+
+        $this->assertModelMissing($imported);
+        $this->assertStringContainsString('Jim Halpert', (string) new VaultTrash(vault: $scranton)->find(TrashItemKindEnum::LifeEvent, $lifeEvent->uuid)->context());
+        $this->assertSame([$jim->id], $lifeEvent->participants()->pluck('participant_id')->all());
+        $this->assertSame(1, $lifeEvent->participant_count);
     }
 
     #[Test]
