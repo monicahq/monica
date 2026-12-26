@@ -13,6 +13,7 @@ use App\Enums\UserActionEnum;
 use App\Helpers\FeaturedPossessionOrder;
 use App\Jobs\LogUserAction;
 use App\Models\File;
+use App\Models\Possession;
 use App\Models\PossessionTransaction;
 use App\Models\PossessionType;
 use App\Models\PossessionValuation;
@@ -23,10 +24,10 @@ use Illuminate\Support\Facades\DB;
 
 /**
  * Delete a possession type with its groups, its fields, and every possession of that type with the
- * values it held, their transactions and their valuations, whose documents are detached so they
- * wait out the grace period. How many possessions went is written to the log and returned, so that
- * the deletion is never silent, and the featured order of every vault that held one closes behind
- * them.
+ * values it held, their transactions and their valuations. Their photos and documents are detached
+ * so they wait out the grace period. How many possessions went is written to the log and returned,
+ * so that the deletion is never silent, and the featured order of every vault that held one closes
+ * behind them.
  */
 class DestroyPossessionType
 {
@@ -81,6 +82,12 @@ class DestroyPossessionType
                 ->with('documents')
                 ->get()
                 ->flatMap(fn (PossessionValuation $valuation): Collection => $valuation->documents)
+                ->each(fn (File $file): File => new DetachFile(user: $this->user, file: $file)->execute());
+
+            $this->possessionType->possessions()
+                ->with('photos')
+                ->get()
+                ->flatMap(fn (Possession $possession): Collection => $possession->photos)
                 ->each(fn (File $file): File => new DetachFile(user: $this->user, file: $file)->execute());
 
             $this->possessionType->delete();
