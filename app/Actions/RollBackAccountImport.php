@@ -23,6 +23,7 @@ use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\Group;
+use App\Models\GroupFile;
 use App\Models\IntegrationCall;
 use App\Models\KnowledgeFolder;
 use App\Models\KnowledgeList;
@@ -78,6 +79,7 @@ class RollBackAccountImport
 
             $this->eraseTheLabelsOfTheRecords();
             $this->removeWhatWentIntoMe();
+            $this->removeTheFilesAddedByHand();
             $this->removeTheRecords();
             $this->removeTheOwnTypes();
             $this->removeTheCopiesOfStructures();
@@ -192,6 +194,33 @@ class RollBackAccountImport
 
         Contact::query()->whereIn('avatar_file_id', $avatars)->update(['avatar_file_id' => null]);
         $this->removeFromStorage(File::withTrashed()->whereIn('id', $avatars)->get());
+    }
+
+    private function removeTheFilesAddedByHand(): void
+    {
+        $held = GroupFile::withTrashed()
+            ->whereIn('group_id', $this->recordsOf(Group::class))
+            ->whereNotIn('file_id', $this->recordsOf(File::class))
+            ->pluck('file_id');
+
+        foreach ([Contact::class, Entity::class, LifeEvent::class] as $class) {
+            $held->push(...FieldValue::query()
+                ->where('valuable_type', new $class()->getMorphClass())
+                ->whereIn('valuable_id', $this->recordsOf($class))
+                ->whereNotNull('value_file_id')
+                ->whereNotIn('value_file_id', $this->recordsOf(File::class))
+                ->pluck('value_file_id'));
+        }
+
+        foreach ($held as $fileId) {
+            $file = File::withTrashed()->find($fileId);
+
+            if ($file !== null) {
+                new DetachFile(user: $this->import->user, file: $file)->execute();
+            }
+        }
+
+        $this->removeFromStorage(File::withTrashed()->whereIn('id', $held)->where('reference_count', 0)->get());
     }
 
     private function removeTheRecords(): void

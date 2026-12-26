@@ -9,10 +9,13 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Actions;
 
+use App\Actions\AddGroupFile;
 use App\Actions\AddSectionToStructureVersion;
+use App\Actions\AttachFile;
 use App\Actions\CreateContact;
 use App\Actions\CreateDefaultValueLists;
 use App\Actions\CreateEntity;
+use App\Actions\CreateFile;
 use App\Actions\CreateLifeEvent;
 use App\Actions\CreateRecordSnapshot;
 use App\Actions\CreateRelationship;
@@ -44,6 +47,7 @@ use App\Jobs\SeedRelationshipTypes;
 use App\Models\Account;
 use App\Models\AccountExport;
 use App\Models\AccountImport;
+use App\Models\AccountImportItem;
 use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\EntityType;
@@ -52,6 +56,7 @@ use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\Group;
+use App\Models\GroupFile;
 use App\Models\GroupMember;
 use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
@@ -75,6 +80,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -431,6 +437,35 @@ class RollBackAccountImportTest extends TestCase
         $this->assertSame(0, Group::withTrashed()->where('vault_id', $stamford->id)->count());
         $this->assertSame(0, Reminder::withTrashed()->where('vault_id', $stamford->id)->count());
         $this->assertSame(0, ReminderOccurrence::query()->where('vault_id', $stamford->id)->count());
+    }
+
+    #[Test]
+    public function it_gives_back_the_storage_of_files_added_by_hand_to_what_it_removes(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        $group = Group::factory()->create(['vault_id' => $scranton->id]);
+        AccountImportItem::factory()->create(['account_import_id' => $import->id, 'record_type' => $group->getMorphClass(), 'record_id' => $group->id]);
+        $badge = Field::factory()->create(['account_id' => $this->michael->account_id, 'type' => FieldTypeEnum::File]);
+
+        $schedule = new AddGroupFile(user: $this->michael, vault: $scranton, group: $group, upload: UploadedFile::fake()->create('schedule.pdf', 20))->execute()->file;
+        $scan = new CreateFile(user: $this->michael, upload: UploadedFile::fake()->create('badge.pdf', 20), vault: $scranton)->execute();
+        FieldValue::factory()->create(['vault_id' => $scranton->id, 'valuable_id' => $imported->id, 'field_id' => $badge->id, 'value_string' => null, 'value_file_id' => $scan->id]);
+        new AttachFile(user: $this->michael, file: $scan)->execute();
+        GroupFile::factory()->create(['account_id' => $this->michael->account_id, 'group_id' => $group->id, 'file_id' => $scan->id]);
+        new AttachFile(user: $this->michael, file: $scan)->execute();
+        $logo = new CreateFile(user: $this->michael, upload: UploadedFile::fake()->create('logo.pdf', 20), vault: $scranton)->execute();
+        GroupFile::factory()->create(['account_id' => $this->michael->account_id, 'group_id' => $group->id, 'file_id' => $logo->id]);
+        $logo->update(['reference_count' => 2]);
+
+        new RollBackAccountImport(import: $import->refresh())->execute();
+
+        $this->assertModelMissing($schedule);
+        $this->assertModelMissing($scan);
+        $schedule->disk()->assertMissing($schedule->path);
+        $this->assertSame(1, $logo->refresh()->reference_count);
+        $this->assertSame($logo->size_in_bytes, Account::query()->findOrFail($this->michael->account_id)->storage_used_in_bytes);
     }
 
     #[Test]
