@@ -50,6 +50,36 @@ class LifeEventFormBlockTest extends TestCase
     }
 
     #[Test]
+    public function it_suggests_the_first_types_in_the_order_of_the_settings(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $home = LifeEventCategory::factory()->create(['account_id' => $user->account_id, 'position' => 2]);
+        $friends = LifeEventCategory::factory()->create(['account_id' => $user->account_id, 'position' => 1]);
+
+        foreach (['Move', 'Wedding'] as $position => $name) {
+            LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $home->id, 'name' => $name, 'position' => $position + 1]);
+        }
+
+        foreach (['Call', 'Meal', 'Visit', 'Message', 'Party'] as $position => $name) {
+            LifeEventType::factory()->create(['account_id' => $user->account_id, 'life_event_category_id' => $friends->id, 'name' => $name, 'position' => $position + 1]);
+        }
+
+        $suggested = $this->block($user, $vault, $jim)->suggestedTypes();
+
+        $this->assertEquals(['Call', 'Meal', 'Visit', 'Message', 'Party', 'Move'], array_column($suggested, 'name'));
+    }
+
+    #[Test]
+    public function it_suggests_nothing_when_every_type_already_fits(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $category = LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+        LifeEventType::factory()->count(LifeEventFormBlock::SUGGESTED_TYPE_LIMIT)->create(['account_id' => $user->account_id, 'life_event_category_id' => $category->id]);
+
+        $this->assertSame([], $this->block($user, $vault, $jim)->suggestedTypes());
+    }
+
+    #[Test]
     public function it_leaves_the_catalogue_of_types_to_the_page_that_asks_for_the_panel(): void
     {
         [$user, $vault, $jim] = $this->jim();

@@ -24,6 +24,8 @@ use Illuminate\Database\Eloquent\Collection;
 
 class LifeEventFormBlock
 {
+    public const int SUGGESTED_TYPE_LIMIT = 6;
+
     public function __construct(
         private readonly User $user,
         private readonly Vault $vault,
@@ -113,7 +115,7 @@ class LifeEventFormBlock
         return $value === null ? null : (string) $value;
     }
 
-    /** @return array<int, array{id: int, name: string, typeCount: int, types: array<int, array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, fieldCountLabel: string, fieldsUrl: string}>}> */
+    /** @return array<int, array{id: int, name: string, typeCount: int, types: array<int, array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, inPerson: string, fieldsUrl: string}>}> */
     public function categories(): array
     {
         return once(fn (): array => LifeEventCategory::query()
@@ -121,8 +123,7 @@ class LifeEventFormBlock
             ->where('is_active', true)
             ->with(['lifeEventTypes' => fn ($query) => $query
                 ->where('is_active', true)
-                ->orderBy('position')
-                ->with('structure.publishedVersion.assembly')])
+                ->orderBy('position')])
             ->orderBy('position')
             ->get()
             ->map(fn (LifeEventCategory $category): array => [
@@ -139,6 +140,26 @@ class LifeEventFormBlock
     public function typeCount(): int
     {
         return array_sum(array_column($this->categories(), 'typeCount'));
+    }
+
+    /**
+     * The types offered first: the first ones in the order chosen in the
+     * settings, so reordering the types there changes them. Nothing is
+     * suggested when every type already fits in the suggestion.
+     *
+     * @return list<array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, inPerson: string, fieldsUrl: string}>
+     */
+    public function suggestedTypes(): array
+    {
+        if ($this->typeCount() <= self::SUGGESTED_TYPE_LIMIT) {
+            return [];
+        }
+
+        return collect($this->categories())
+            ->flatMap(fn (array $category): array => $category['types'])
+            ->take(self::SUGGESTED_TYPE_LIMIT)
+            ->values()
+            ->all();
     }
 
     /**
@@ -461,11 +482,9 @@ class LifeEventFormBlock
         return ['unit' => 'minutes', 'amount' => (string) (int) $minutes];
     }
 
-    /** @return array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, fieldCountLabel: string, fieldsUrl: string} */
+    /** @return array{id: int, name: string, categoryName: string, icon: string, colour: ?string, wasThere: bool, inPerson: string, fieldsUrl: string} */
     private function typeRow(LifeEventType $type, LifeEventCategory $category): array
     {
-        $fieldCount = $this->countFieldsOf($type);
-
         return [
             'id' => $type->id,
             'name' => $type->name,
@@ -474,7 +493,6 @@ class LifeEventFormBlock
             'colour' => $type->colour,
             'wasThere' => $type->updates_last_in_touch,
             'inPerson' => MeetingMode::key($type->is_in_person),
-            'fieldCountLabel' => $fieldCount === 0 ? __('No extra fields') : trans_choice(':count field|:count fields', $fieldCount),
             'fieldsUrl' => route('contacts.lifeEventFields.index', [
                 'vault' => $this->vault,
                 'contact' => $this->contact,
@@ -482,11 +500,6 @@ class LifeEventFormBlock
                 'lifeEvent' => $this->lifeEvent?->uuid,
             ]),
         ];
-    }
-
-    private function countFieldsOf(LifeEventType $type): int
-    {
-        return $type->structure?->publishedVersion?->inputFields()->count() ?? 0;
     }
 
     /** @return Collection<int, FieldValue> */
