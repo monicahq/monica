@@ -1210,6 +1210,7 @@ class ContactViewModel
         return once(fn (): ImmediateFamilyBlock => new ImmediateFamilyBlock(
             vault: $this->vault,
             contact: $this->contact,
+            today: CarbonImmutable::now($this->user->timezone)->startOfDay(),
         ));
     }
 
@@ -1323,6 +1324,7 @@ class ContactViewModel
         return once(fn (): RelationshipsBlock => new RelationshipsBlock(
             vault: $this->vault,
             contact: $this->contact,
+            today: CarbonImmutable::now($this->user->timezone)->startOfDay(),
         ));
     }
 

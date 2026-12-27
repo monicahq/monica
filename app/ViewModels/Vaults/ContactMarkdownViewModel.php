@@ -172,7 +172,7 @@ class ContactMarkdownViewModel
     {
         $parts = [];
 
-        foreach (new RelationshipsBlock(vault: $this->vault, contact: $this->contact)->groups() as $group) {
+        foreach (new RelationshipsBlock(vault: $this->vault, contact: $this->contact, today: CarbonImmutable::now($this->user->timezone)->startOfDay())->groups() as $group) {
             $items = array_map(function (array $row): string {
                 $facts = array_filter([
                     $row['name'],
