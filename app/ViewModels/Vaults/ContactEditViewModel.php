@@ -389,6 +389,6 @@ class ContactEditViewModel
 
     public function value(string $field): ?string
     {
-        return old($field, $this->contact->$field);
+        return old($field, $this->contact->{$field});
     }
 }

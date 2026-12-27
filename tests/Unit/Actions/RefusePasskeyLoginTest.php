@@ -22,7 +22,7 @@ final class RefusePasskeyLoginTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const MESSAGE = 'These credentials do not match our records.';
+    private const string MESSAGE = 'These credentials do not match our records.';
 
     #[Test]
     public function it_lets_an_active_user_through(): void

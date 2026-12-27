@@ -277,13 +277,7 @@ class VCardFieldMatching
     {
         $comparable = self::comparable($property, self::formOfLine($line));
 
-        foreach (self::snapshotKeys() as $key) {
-            if (in_array(self::snapshotOf($property, $comparable, $key), $snapshots, true)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(self::snapshotKeys(), fn (string $key): bool => in_array(self::snapshotOf($property, $comparable, $key), $snapshots, true));
     }
 
     private static function snapshotOf(string $property, string $comparable, ?string $key = null): string
