@@ -22,7 +22,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 /**
  * Bring a relationship back from the vault's trash, unless the same two people have been linked the
- * same way again in the meantime.
+ * same way again in the meantime, or the link would make somebody their own ancestor.
  */
 class RestoreRelationship
 {

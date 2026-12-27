@@ -18,8 +18,8 @@ use App\Models\RelationshipType;
 /**
  * The check that stops somebody becoming their own ancestor.
  *
- * Shared by the two actions that write parentage, because the walk is the same
- * whether the link is being created or corrected, and a rule with two copies is
+ * Shared by the actions that write parentage, because the walk is the same whether
+ * the link is being created, corrected or restored, and a rule with two copies is
  * a rule with two behaviours.
  */
 trait RefusesALoopInParentage
