@@ -4,7 +4,7 @@ title: Asenna Monica
 description: Asenna Monican instanssi Docker Composella julkaistusta kuvasta tai lähdekoodista palvelimella, jota hallitset, ja luo sitten ensimmäinen tili.
 slug: asenna-monica
 section: yllapida-omaa-instanssia
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Asenna Monica
@@ -195,6 +195,20 @@ Jos haluat ajaa Monican komennon, kuten sen, joka nimeää ylläpitäjän, aja s
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Jos Monica ei voi kirjoittaa tallennustilaansa
+
+Monica toimii kontissa käyttäjänä `www-data`. Ennen 16. joulukuuta 2026 julkaistut kuvat käyttivät toista käyttäjää, ja `storage`-taltion tiedostot kuuluvat yhä sille. Kun päivität tällaisesta kuvasta, `app`-kontti käynnistyy uudelleen yhä uudestaan, ja sen loki kertoo, ettei Monica voi kirjoittaa tallennustilaansa.
+
+Anna tiedostot uudelle käyttäjälle ja käynnistä Monica sitten uudelleen:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Tämä muuttaa tiedostojen omistajan, ei niiden sisältöä. Tee samoin, kun olet palauttanut taltion varmuuskopion, joka on tehty vanhemmalla kuvalla.
 
 ### Pidä Monica ladattuna FrankenPHP:llä
 

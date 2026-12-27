@@ -29,8 +29,21 @@ done
 
 if [[ "$1" == apache* || "$1" == php-fpm || "$*" == *octane:frankenphp* ]]; then
 
-    # Ensure storage directories are present
-    mkdir -p storage/{logs,app/public,framework/views,framework/cache,framework/sessions}
+    # Ensure storage directories are present and writable. A volume keeps the owner of its files, so one
+    # filled by an image that ran as another user is not.
+    for directory in storage storage/{logs,app/public,framework/views,framework/cache,framework/sessions}; do
+        if ! mkdir -p "$directory" || [[ ! -w "$directory" ]]; then
+            {
+                echo "Monica cannot write to $(pwd)/${directory}: it runs as user $(id -u), group $(id -g)."
+                echo "The files of this volume probably belong to the user of an earlier image."
+                echo "With Docker Compose, change their owner, then start Monica again:"
+                echo "  docker compose stop app"
+                echo "  docker compose run --rm --no-deps --user root --entrypoint chown app -R $(id -u):$(id -g) storage"
+                echo "  docker compose up -d"
+            } >&2
+            exit 1
+        fi
+    done
 
     if [[ -z "${APP_KEY:-}" ]]; then
         php artisan key:generate --no-interaction

@@ -4,7 +4,7 @@ title: Monica’ni oʻrnatish
 description: Monica nusxasini nashr etilgan tasvirdan Docker Compose bilan yoki oʻzingiz boshqaradigan serverda manba kodidan oʻrnating, soʻng birinchi hisobni yarating.
 slug: monicani-ornatish
 section: oz-monica-nusxangizni-ishga-tushiring
-last_updated: 2026-12-15
+last_updated: 2026-12-27
 ---
 
 # Monica’ni oʻrnatish
@@ -195,6 +195,20 @@ Monica’ning buyrugʻini, masalan administrator tayinlaydigan buyruqni ishga tu
 ```
 docker compose exec app php artisan monica:list-flags
 ```
+
+### Agar Monica oʻz xotirasiga yoza olmasa
+
+Monica konteyner ichida `www-data` foydalanuvchisi sifatida ishlaydi. 2026-yil 16-dekabrdan oldin chiqarilgan tasvirlar boshqa foydalanuvchidan foydalangan va `storage` volyumidagi fayllar hali ham oʻshanga tegishli. Bunday tasvirdan yangilangandan keyin `app` konteyneri qayta-qayta ishga tushadi va uning jurnalida Monica oʻz xotirasiga yoza olmasligi aytiladi.
+
+Fayllarni yangi foydalanuvchiga oʻtkazing, soʻng Monica’ni yana ishga tushiring:
+
+```
+docker compose stop app
+docker compose run --rm --no-deps --user root --entrypoint chown app -R www-data:www-data storage
+docker compose up -d
+```
+
+Bu fayllarning egasini oʻzgartiradi, ichidagi maʼlumotni emas. Eskiroq tasvir bilan olingan volyum zaxira nusxasini tiklaganingizdan keyin ham shunday qiling.
 
 ### Monica’ni FrankenPHP bilan yuklangan holda saqlang
 
