@@ -190,7 +190,6 @@ class McpCompartmentTest extends TestCase
     /**
      * @param  class-string  $tool
      * @param  array<string, string>  $arguments
-     * @param  string  $refusal
      */
     #[Test]
     #[DataProvider('addressesOfTheWrongShape')]
