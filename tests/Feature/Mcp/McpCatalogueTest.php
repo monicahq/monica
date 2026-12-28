@@ -191,7 +191,6 @@ final class McpCatalogueTest extends TestCase
     #[Test]
     public function annotations_describe_mutations_and_external_effects_not_just_tool_names(): void
     {
-        // Columns: read-only, destructive, open-world. A recorded transaction never sends money.
         $expected = [
             'list-vaults' => [true, false, false],
             'search-records' => [true, false, false],

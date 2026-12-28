@@ -76,7 +76,6 @@ final class PasskeySignInTest extends TestCase
         $cookie = $this->signInWithPasskey($user, remember: true)->getCookie($name);
         $this->assertNotNull($cookie);
 
-        // A second browser signs in with a password and a code.
         $this->flushSession();
         Auth::forgetGuards();
         Cookie::flushQueuedCookies();
@@ -93,7 +92,6 @@ final class PasskeySignInTest extends TestCase
         ])->assertRedirect(route('home.index'))->assertCookie($name);
         $this->assertAuthenticatedAs($user);
 
-        // The first browser returns with only its original remember cookie.
         $this->flushSession();
         Auth::forgetGuards();
         Cookie::flushQueuedCookies();

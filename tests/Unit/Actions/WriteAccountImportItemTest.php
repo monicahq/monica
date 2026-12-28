@@ -866,7 +866,6 @@ final class WriteAccountImportItemTest extends TestCase
     {
         $import = $this->started();
         $items = $import->items()->where('kind', 'relationship');
-        // Classic writes each relationship once from either side: keep one side, so that nothing hides a wrong direction.
         (clone $items)->whereIn('source_uuid', ['a0000000-0000-4000-8000-000000000002', 'a0000000-0000-4000-8000-000000000004'])->delete();
         $child = (clone $items)->where('source_uuid', 'a0000000-0000-4000-8000-000000000001')->firstOrFail();
         $godson = (clone $items)->where('source_uuid', 'a0000000-0000-4000-8000-000000000003')->firstOrFail();

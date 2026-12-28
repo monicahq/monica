@@ -132,7 +132,6 @@ final class ContactRelationshipControllerTest extends TestCase
 
         Sanctum::actingAs($user);
         $relate(1);
-        // The first call of a test also loads the account: it is not counted.
         $countQueries();
         $withOne = $countQueries();
         $relate(4);

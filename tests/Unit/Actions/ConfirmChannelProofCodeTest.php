@@ -102,6 +102,7 @@ final class ConfirmChannelProofCodeTest extends TestCase
 
         try {
             new ConfirmChannelProofCode(user: $user, channel: $channel, code: '123456')->execute();
+            $this->fail('A spent code was accepted.');
         } catch (ProofCodeIsNotValid) {
             //
         }

@@ -95,8 +95,8 @@ final class RestoreRelationshipTest extends TestCase
     {
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
-        $alice = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Alice', 'last_name' => 'North']);
-        $bob = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Bob', 'last_name' => 'South']);
+        $jim = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Jim', 'last_name' => 'Halpert']);
+        $dwight = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Dwight', 'last_name' => 'Schrute']);
         $type = RelationshipType::factory()->system(RelationshipTypeEnum::ParentChild)->create(['account_id' => $user->account_id]);
         $attributes = [
             'account_id' => $user->account_id,
@@ -104,9 +104,8 @@ final class RestoreRelationshipTest extends TestCase
             'relationship_type_id' => $type->id,
             'status' => RelationshipStatusEnum::Current,
         ];
-        // Bob is Alice's parent now; the trashed link made Alice Bob's parent.
-        Relationship::factory()->create([...$attributes, 'contact_a_id' => $bob->id, 'contact_b_id' => $alice->id]);
-        $trashed = Relationship::factory()->create([...$attributes, 'contact_a_id' => $alice->id, 'contact_b_id' => $bob->id, 'deleted_at' => now()]);
+        Relationship::factory()->create([...$attributes, 'contact_a_id' => $dwight->id, 'contact_b_id' => $jim->id]);
+        $trashed = Relationship::factory()->create([...$attributes, 'contact_a_id' => $jim->id, 'contact_b_id' => $dwight->id, 'deleted_at' => now()]);
 
         try {
             new RestoreRelationship(user: $user, vault: $vault, relationship: $trashed)->execute();
