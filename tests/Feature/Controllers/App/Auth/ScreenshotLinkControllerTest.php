@@ -99,6 +99,7 @@ final class ScreenshotLinkControllerTest extends TestCase
     public function it_is_refused_without_a_signature(): void
     {
         config()->set('monica.screenshot_link.enabled', true);
+        User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
 
         $this->get('/screenshot-link/michael.scott@dundermifflin.com?to=/settings')
             ->assertStatus(403);
