@@ -51,7 +51,7 @@ class ContactRhythmController extends Controller
                 days: isset($validated['days']) ? (int) $validated['days'] : null,
             )->execute();
         } catch (RhythmIsNotValid $e) {
-            throw ValidationException::withMessages([$e->field ?? 'frequency' => $e->getMessage()]);
+            throw ValidationException::withMessages([$e->field => $e->getMessage()]);
         } catch (AuthorizationException $e) {
             throw ValidationException::withMessages(['frequency' => $e->getMessage()]);
         }
@@ -74,7 +74,7 @@ class ContactRhythmController extends Controller
                 days: isset($validated['days']) ? (int) $validated['days'] : null,
             )->execute();
         } catch (RhythmIsNotValid $e) {
-            throw ValidationException::withMessages([$e->field ?? 'frequency' => $e->getMessage()]);
+            throw ValidationException::withMessages([$e->field => $e->getMessage()]);
         } catch (AuthorizationException $e) {
             throw ValidationException::withMessages(['frequency' => $e->getMessage()]);
         }

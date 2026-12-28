@@ -32,7 +32,7 @@ class ContactRhythmSnoozeController extends Controller
         try {
             $rhythm = new SnoozeContactRhythm(user: $request->user(), contact: $contact, until: $validated['until'])->execute();
         } catch (RhythmIsNotValid $e) {
-            return back()->withErrors([$e->field ?? 'until' => $e->getMessage()])->withInput();
+            return back()->withErrors([$e->field => $e->getMessage()])->withInput();
         } catch (AuthorizationException $e) {
             return back()->withErrors(['until' => $e->getMessage()]);
         }

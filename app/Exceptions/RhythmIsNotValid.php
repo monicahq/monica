@@ -14,8 +14,8 @@ use RuntimeException;
 class RhythmIsNotValid extends RuntimeException
 {
     public function __construct(
-        string $message = '',
-        public readonly ?string $field = null,
+        string $message,
+        public readonly string $field,
     ) {
         parent::__construct($message);
     }
