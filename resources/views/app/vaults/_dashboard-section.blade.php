@@ -5,7 +5,6 @@
 --}}
 {{-- @var array{key: string, label: string, people: list<array{name: string, avatarUrl: string|null, url: string|null, line: string|null, isUrgent: bool}>, emptyLine: string, viewAllUrl: string|null, isExpanded: bool, toggleUrl: string, isWarning: bool}|null $section --}}
 @if ($section === null)
-  {{-- The last rhythm may have disappeared since this dashboard was opened. --}}
   <section id="dashboard-section-{{ $sectionKey }}" hidden></section>
 @else
   @php

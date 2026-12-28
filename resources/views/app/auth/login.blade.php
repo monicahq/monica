@@ -59,7 +59,6 @@
 
     <div class="flex flex-col gap-2">
       @foreach ($viewModel->providersToOffer() as $provider)
-        {{-- The box is in the password form above; the provider's screen cannot see it, so the address carries it. --}}
         <x-button.secondary
           :href="$provider['url']"
           data-turbo="false"

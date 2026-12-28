@@ -102,7 +102,6 @@
   </div>
 
   <div class="flex flex-col gap-2.5 ps-11">
-    {{-- Several kinds of field name the same setting, so only the settings of the kind that is picked are left switched on to be sent. --}}
     <div data-field-settings class="contents">
       @if (($settingsByType[$field['type']] ?? []) !== [])
         @include('app.settings.account.life-event-types._settings', [

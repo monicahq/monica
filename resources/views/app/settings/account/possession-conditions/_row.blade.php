@@ -30,7 +30,6 @@
   @keydown.escape="if (editing) { close() }"
   class="border-b border-hairline last:border-b-0"
 >
-  {{-- Before the row in the markup, so the row is always the last child and its own edge never shows. --}}
   <x-form
     x-show="editing"
     x-cloak

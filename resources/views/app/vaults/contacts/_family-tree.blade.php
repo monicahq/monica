@@ -12,8 +12,6 @@
     'nameOnlyLine' => $tree->nameOnlyLine(),
   ];
 @endphp
-{{-- The heading row is as tall as a group's, whose Manage chip sets the height, so the first group
-  and the tree start on the same line. --}}
 <div class="mb-3 flex h-8 items-center">
   <h2 id="family-tree" class="text-section-title text-ink">{{ __('Family tree') }}</h2>
 </div>
@@ -30,8 +28,6 @@
       </div>
     </div>
   @else
-    {{-- A tier gathers onto one line: a stub under each node and a bar that stops halfway under the
-      outermost two, so any number of people needs no arithmetic. A tier of one drops the bar. --}}
     <x-scroll-region labelledby="family-tree" role="group" class="h-72 overflow-y-auto bg-card px-4 py-5">
       <div class="mx-auto flex w-max min-w-full flex-col items-center">
         @if ($tree->parents() !== [])
@@ -59,8 +55,6 @@
             <div class="ps-6">
               <h4 class="sr-only">{{ __('Current partners') }}</h4>
 
-              {{-- A partner line spans the 24px gap plus the empty margin of each node (22px beside a 36px
-                avatar, 18px beside the subject's ring), so it runs from avatar edge to avatar edge. --}}
               <ul class="flex list-none justify-start gap-6">
                 @foreach ($tree->currentPartners() as $partner)
                   <li class="relative before:absolute before:top-4.5 before:-start-11.5 before:h-px before:w-17 before:bg-hairline-strong first:before:-start-10.5 first:before:w-16">

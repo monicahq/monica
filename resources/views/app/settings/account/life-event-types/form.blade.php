@@ -36,7 +36,6 @@
         <x-badge tone="info">{{ __('Supplied') }}</x-badge>
       @endif
 
-      {{-- Outside the form, so it names the form it belongs to, the way the footer's submit button does. --}}
       <div
         x-data="{ active: @js($viewModel->isActive()) }"
         class="flex shrink-0 items-center gap-2.5 sm:ms-auto"
@@ -74,7 +73,6 @@
     :action="$viewModel->action()"
     class="flex flex-col gap-8"
   >
-    {{-- No panel here, as the design has none: x-panel is overflow-hidden and would clip the two pickers. --}}
     <x-page-section :title="__('Name and category')">
         <div class="flex flex-wrap items-start gap-x-6 gap-y-4">
           <x-mark-picker
@@ -164,7 +162,6 @@
       </div>
     </x-page-section>
 
-    {{-- The component sits on the section so that "Add a group", which the heading row holds, is inside the editor. --}}
     <x-page-section :title="__('Fields')" x-data="lifeEventTypeFields" data-field-editor>
       <x-slot:actions>
         <x-button.secondary type="button" size="small" @click="addBlock($el)">
@@ -199,7 +196,6 @@
           @include('app.settings.account.life-event-types._choice', ['reference' => '__ref__', 'choice' => ''])
         </template>
 
-        {{-- A row is drawn with the icon and the settings of its own kind only. Those of another kind are copied from here the first time it is picked. --}}
         @foreach ($marks as $kind => $mark)
           <template data-mark-template="{{ $kind }}">
             <span data-kind="{{ $kind }}" x-show="type === @js($kind)" class="flex">
@@ -246,7 +242,6 @@
           </x-slot:trigger>
         </x-delete-section>
       @else
-        {{-- The control stays and says why it refuses. --}}
         <x-delete-section :title="__('Delete this type')">
           <p id="life-event-type-delete-reason">{{ $viewModel->deleteRefusal() }}</p>
 

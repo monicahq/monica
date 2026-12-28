@@ -148,8 +148,6 @@
           :class="openColour ? 'border-ink' : 'border-hairline-strong'"
           class="{{ $trigger }} focus-ring"
         >
-          {{-- Alpine owns the border colour and the ground, as it does on the combined trigger: naming
-               either in the static class as well would leave two utilities fighting over one property. --}}
           <span
             x-data="{ swatches: @js($swatches) }"
             :style="swatches[colour ?? ''] ? 'background: ' + swatches[colour ?? ''] : ''"
@@ -197,7 +195,6 @@
 
               <span class="min-w-0 flex-1 truncate">{{ $option['label'] }}</span>
 
-              {{-- The guard sits on a plain element: @js() is not compiled inside a component tag. --}}
               <span x-cloak x-show="colour === @js($option['value'] ?? '')" class="flex shrink-0 text-ink">
                 <x-icon name="check" :size="14" :stroke-width="1.8" />
               </span>
