@@ -17,6 +17,7 @@ use App\Http\Resources\KnowledgeListResource;
 use App\Models\KnowledgeFolder;
 use App\Models\KnowledgeList;
 use App\Models\Vault;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -33,7 +34,7 @@ class KnowledgeListController extends Controller
 
         $lists = KnowledgeList::query()
             ->where('vault_id', $record->id)
-            ->when($request->filled('folder'), fn ($query) => $query->where('knowledge_folder_id', $this->folder($record, $request->string('folder')->toString())->id))
+            ->when($request->filled('folder'), fn (Builder $query): Builder => $query->where('knowledge_folder_id', $this->folder($record, $request->string('folder')->toString())->id))
             ->with('folder.vault')
             ->orderBy('title')
             ->get();

@@ -12,6 +12,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AccountImportContactResource;
 use App\Models\AccountImport;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -33,7 +34,7 @@ class AccountImportContactController extends Controller
         $contacts = $import->items()
             ->reorder()
             ->where('kind', 'contact')
-            ->when($search !== '', fn ($query) => $query->whereLike('name', "%{$search}%"))
+            ->when($search !== '', fn (Builder $query): Builder => $query->whereLike('name', "%{$search}%"))
             ->orderBy('name')
             ->orderBy('id')
             ->select(['id', 'source_uuid', 'name'])

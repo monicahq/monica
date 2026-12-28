@@ -428,9 +428,9 @@ class SmartListBuilderViewModel
 
         $lastInTouch = $contact->last_interaction_at;
 
-        if ($lastInTouch === null) {
-            $since = __('Never in touch');
-        } else {
+        $since = __('Never in touch');
+
+        if ($lastInTouch !== null) {
             $today = CarbonImmutable::parse(CarbonImmutable::now($this->user->timezone)->toDateString(), 'UTC');
             $days = max(0, (int) CarbonImmutable::parse($lastInTouch->toDateString(), 'UTC')->diffInDays($today));
 

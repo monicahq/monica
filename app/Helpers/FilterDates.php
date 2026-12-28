@@ -95,11 +95,11 @@ class FilterDates
         $query->whereNotNull($column);
 
         if ($from instanceof CarbonImmutable) {
-            $query->where($column, '>=', $from->toDateString().' 00:00:00');
+            $query->where($column, '>=', "{$from->toDateString()} 00:00:00");
         }
 
         if ($until instanceof CarbonImmutable) {
-            $query->where($column, '<', $until->toDateString().' 00:00:00');
+            $query->where($column, '<', "{$until->toDateString()} 00:00:00");
         }
     }
 

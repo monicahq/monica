@@ -13,6 +13,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\GroupMembershipResource;
 use App\Models\Contact;
 use App\Models\GroupMember;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -25,7 +26,7 @@ class ContactGroupController extends Controller
 
         $memberships = GroupMember::query()
             ->where('contact_id', $contact->id)
-            ->whereHas('group', fn ($query) => $query->where('vault_id', $vault->id))
+            ->whereHas('group', fn (Builder $query): Builder => $query->where('vault_id', $vault->id))
             ->with(GroupMembershipResource::RELATIONS)
             ->orderByRaw('case when left_on is null then 0 else 1 end')
             ->orderByDesc('left_on')

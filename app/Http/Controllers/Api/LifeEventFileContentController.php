@@ -14,6 +14,7 @@ use App\Http\Controllers\Controller;
 use App\Models\FieldValue;
 use App\Models\LifeEvent;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Laravel\Sanctum\PersonalAccessToken;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -39,7 +40,7 @@ class LifeEventFileContentController extends Controller
             ->where('valuable_type', $lifeEvent->getMorphClass())
             ->where('valuable_id', $lifeEvent->id)
             ->attached()
-            ->whereHas('file', fn ($query) => $query->where('uuid', $file))
+            ->whereHas('file', fn (Builder $query): Builder => $query->where('uuid', $file))
             ->with(['field', 'file'])
             ->firstOrFail();
 
