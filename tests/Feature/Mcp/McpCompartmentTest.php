@@ -187,6 +187,11 @@ class McpCompartmentTest extends TestCase
     }
 
     /** @param  class-string<Tool>  $tool */
+    /**
+     * @param  class-string  $tool
+     * @param  array<string, string>  $arguments
+     * @param  string  $refusal
+     */
     #[Test]
     #[DataProvider('addressesOfTheWrongShape')]
     public function it_reports_an_address_of_the_wrong_shape_as_not_existing(string $tool, array $arguments, string $refusal): void
