@@ -707,10 +707,6 @@ trait WritesMonicaItems
             $interval = max(1, min(Reminder::MAXIMUM_INTERVAL, (int) ($reminder['frequency_interval'] ?? 1)));
             $startsOn = CarbonImmutable::parse((string) ($reminder['starts_on'] ?? 'now'))->startOfDay();
 
-            if ($cadence === ReminderCadenceEnum::Once && $startsOn->isBefore(today())) {
-                continue;
-            }
-
             try {
                 new CreateManualReminder(
                     user: $this->user,
