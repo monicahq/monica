@@ -15,10 +15,25 @@ use App\Mcp\Tools\ApproveTestimonial;
 use App\Mcp\Tools\ChangeSupportRequestStatus;
 use App\Mcp\Tools\ConfirmTestimonialRemoval;
 use App\Mcp\Tools\CreateContact;
+use App\Mcp\Tools\DeleteKnowledgeFolder;
+use App\Mcp\Tools\DeleteKnowledgeListColumn;
+use App\Mcp\Tools\DeleteKnowledgeListItem;
+use App\Mcp\Tools\DeletePossessionField;
+use App\Mcp\Tools\DeletePossessionFieldGroup;
+use App\Mcp\Tools\DeletePossessionInsuranceRecord;
+use App\Mcp\Tools\DeletePossessionLocationStay;
+use App\Mcp\Tools\DeletePossessionProvenanceEvent;
+use App\Mcp\Tools\DeletePossessionTag;
+use App\Mcp\Tools\DeletePossessionTransaction;
+use App\Mcp\Tools\DeletePossessionValuation;
+use App\Mcp\Tools\DeleteTemplateField;
 use App\Mcp\Tools\DiscardSupportReplyDraft;
 use App\Mcp\Tools\GetContact;
 use App\Mcp\Tools\GetKnowledgeNote;
 use App\Mcp\Tools\GetLocation;
+use App\Mcp\Tools\GetPossessionCondition;
+use App\Mcp\Tools\GetPossessionLoan;
+use App\Mcp\Tools\GetPossessionMaintenanceRecord;
 use App\Mcp\Tools\GetSupportQueueRequest;
 use App\Mcp\Tools\GetTestimonialForReview;
 use App\Mcp\Tools\LinkSupportIssue;
@@ -35,14 +50,16 @@ use App\Mcp\Tools\SendSupportReply;
 use App\Mcp\Tools\SendSupportReplyDraft;
 use App\Mcp\Tools\SetContactFavourite;
 use App\Mcp\Tools\UnlinkSupportIssue;
-use App\Mcp\Tools\UpdateTemplateSection;
 use App\Models\Contact;
 use App\Models\EmailSent;
 use App\Models\EntityType;
+use App\Models\KnowledgeFolder;
+use App\Models\KnowledgeList;
 use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
 use App\Models\Location;
 use App\Models\Log;
+use App\Models\Possession;
 use App\Models\PossessionCondition;
 use App\Models\PossessionTag;
 use App\Models\PossessionType;
@@ -171,19 +188,68 @@ class McpCompartmentTest extends TestCase
 
     /** @param  class-string<Tool>  $tool */
     #[Test]
-    public function it_reports_an_address_of_the_wrong_shape_as_not_existing(): void
+    #[DataProvider('addressesOfTheWrongShape')]
+    public function it_reports_an_address_of_the_wrong_shape_as_not_existing(string $tool, array $arguments, string $refusal): void
     {
+        Queue::fake();
+
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
         $template = Template::factory()->create(['account_id' => $user->account_id]);
-        StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+        $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+        $records = [
+            'vault' => $vault->uuid,
+            'template' => $template->uuid,
+            'possession' => Possession::factory()->create(['vault_id' => $vault->id])->uuid,
+            'possession_type' => PossessionType::factory()->create(['account_id' => $user->account_id])->uuid,
+            'list' => KnowledgeList::factory()->create(['knowledge_folder_id' => KnowledgeFolder::factory()->create(['vault_id' => $vault->id])->id])->uuid,
+            'section' => (string) StructureVersionSection::factory()->create([
+                'structure_version_id' => $version->id,
+                'section_version_id' => SectionVersion::factory()->create(['account_id' => $user->account_id])->id,
+            ])->id,
+        ];
+        $schema = app($tool)->toArray()['inputSchema'];
+        foreach ($arguments as $name => $value) {
+            if ($value === 'record') {
+                $arguments[$name] = $records[$name];
+            }
+        }
 
-        MonicaServer::actingAs($user)->tool(GetLocation::class, ['location' => 'scranton'])
-            ->assertHasErrors(['That location does not exist.']);
-        MonicaServer::actingAs($user)->tool(GetKnowledgeNote::class, ['vault' => $vault->uuid, 'note' => 'scranton'])
-            ->assertHasErrors(['That note does not exist.']);
-        MonicaServer::actingAs($user)->tool(UpdateTemplateSection::class, ['template' => $template->uuid, 'version' => 1, 'section' => 'scranton'])
-            ->assertHasErrors(['That section does not exist.']);
+        foreach ($schema['required'] ?? [] as $name) {
+            if (! array_key_exists($name, $arguments)) {
+                $arguments[$name] = $name === 'version' ? 1 : self::placeholder($name, $schema['properties'][$name] ?? []);
+            }
+        }
+
+        MonicaServer::actingAs($user)->tool($tool, $arguments)->assertHasErrors([$refusal]);
+    }
+
+    /** @return array<string, array{class-string, array<string, string>, string}> */
+    public static function addressesOfTheWrongShape(): array
+    {
+        return [
+            'location' => [GetLocation::class, ['location' => 'scranton'], 'That location does not exist.'],
+            'possession type' => [DeletePossessionField::class, ['possession_type' => 'scranton', 'field' => 'scranton'], 'That possession type does not exist.'],
+            'possession tag' => [DeletePossessionTag::class, ['possession_tag' => 'scranton'], 'That possession tag does not exist.'],
+            'possession condition' => [GetPossessionCondition::class, ['possession_condition' => 'scranton'], 'That possession condition does not exist.'],
+            'possession field group' => [DeletePossessionFieldGroup::class, ['possession_type' => 'record', 'group' => 'scranton'], 'That group does not exist.'],
+            'possession field' => [DeletePossessionField::class, ['possession_type' => 'record', 'field' => 'scranton'], 'That field does not exist.'],
+            'possession' => [DeletePossessionTransaction::class, ['vault' => 'record', 'possession' => 'scranton', 'transaction' => 'scranton'], 'That possession does not exist.'],
+            'transaction' => [DeletePossessionTransaction::class, ['vault' => 'record', 'possession' => 'record', 'transaction' => 'scranton'], 'That transaction does not exist.'],
+            'valuation' => [DeletePossessionValuation::class, ['vault' => 'record', 'possession' => 'record', 'valuation' => 'scranton'], 'That valuation does not exist.'],
+            'provenance event' => [DeletePossessionProvenanceEvent::class, ['vault' => 'record', 'possession' => 'record', 'event' => 'scranton'], 'That provenance event does not exist.'],
+            'loan' => [GetPossessionLoan::class, ['vault' => 'record', 'possession' => 'record', 'loan' => 'scranton'], 'That loan does not exist.'],
+            'location stay' => [DeletePossessionLocationStay::class, ['vault' => 'record', 'possession' => 'record', 'stay' => 'scranton'], 'That stay does not exist.'],
+            'insurance record' => [DeletePossessionInsuranceRecord::class, ['vault' => 'record', 'possession' => 'record', 'insurance_record' => 'scranton'], 'That insurance record does not exist.'],
+            'maintenance record' => [GetPossessionMaintenanceRecord::class, ['vault' => 'record', 'possession' => 'record', 'maintenance_record' => 'scranton'], 'That maintenance record does not exist.'],
+            'knowledge folder' => [DeleteKnowledgeFolder::class, ['vault' => 'record', 'folder' => 'scranton'], 'That folder does not exist.'],
+            'knowledge note' => [GetKnowledgeNote::class, ['vault' => 'record', 'note' => 'scranton'], 'That note does not exist.'],
+            'knowledge list' => [DeleteKnowledgeListColumn::class, ['vault' => 'record', 'list' => 'scranton', 'column' => 'scranton'], 'That list does not exist.'],
+            'knowledge list column' => [DeleteKnowledgeListColumn::class, ['vault' => 'record', 'list' => 'record', 'column' => 'scranton'], 'That column does not exist.'],
+            'knowledge list item' => [DeleteKnowledgeListItem::class, ['vault' => 'record', 'list' => 'record', 'item' => 'scranton'], 'That item does not exist.'],
+            'template section' => [DeleteTemplateField::class, ['template' => 'record', 'section' => 'scranton', 'field' => '1'], 'That section does not exist.'],
+            'template field' => [DeleteTemplateField::class, ['template' => 'record', 'section' => 'record', 'field' => 'scranton'], 'That field does not exist.'],
+        ];
     }
 
     #[Test]
