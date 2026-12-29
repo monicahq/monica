@@ -11,6 +11,7 @@ namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Actions\CreateLifeEvent;
 use App\Actions\ReplaceLifeEventTypeFields;
+use App\Enums\DatePrecisionEnum;
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
 use App\Models\LifeEvent;
@@ -348,6 +349,64 @@ final class LifeEventFormBlockTest extends TestCase
 
         $this->assertNotNull($block->presenceRefusal());
         $this->assertSame([], $block->oldParticipants());
+    }
+
+    #[Test]
+    public function it_opens_on_the_end_date_saved_or_just_sent(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $trip = $this->lifeEventFor($jim, ['happened_on' => '2026-12-19', 'ended_on' => '2026-12-22']);
+        $editing = fn (LifeEvent $lifeEvent): array => new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent)->projection()['period'];
+
+        $this->assertSame('', $this->block($user, $vault, $jim)->projection()['period']['endDate']);
+        $this->assertTrue($this->block($user, $vault, $jim)->projection()['period']['isOffered']);
+        $this->assertSame('2026-12-22', $editing($trip)['endDate']);
+
+        $this->withOldInput(['life_event_type_id' => (string) $trip->life_event_type_id, 'ended_on' => '2026-12-18']);
+        $this->assertSame('2026-12-18', $editing($trip)['endDate']);
+
+        $this->withOldInput(['life_event_type_id' => (string) $trip->life_event_type_id, 'ended_on' => null]);
+        $this->assertSame('', $editing($trip)['endDate']);
+    }
+
+    #[Test]
+    public function it_offers_no_end_date_on_a_less_precise_date_unless_it_holds_one(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $isOffered = fn (?string $endedOn): bool => new LifeEventFormBlock(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEvent: $this->lifeEventFor($jim, ['happened_on' => '2026-03-01', 'ended_on' => $endedOn, 'date_precision' => DatePrecisionEnum::Month]),
+        )->projection()['period']['isOffered'];
+
+        $this->assertFalse($isOffered(null));
+        $this->assertTrue($isOffered('2026-05-01'));
+    }
+
+    #[Test]
+    public function it_opens_a_duration_in_the_largest_unit_that_holds_it_whole(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $duration = fn (int $minutes): array => new LifeEventFormBlock(
+            user: $user,
+            vault: $vault,
+            contact: $jim,
+            lifeEvent: $this->lifeEventFor($jim, ['duration_in_minutes' => $minutes]),
+        )->projection()['duration'];
+
+        $this->assertSame(['unit' => 'days', 'amount' => '3'], $duration(4320));
+        $this->assertSame(['unit' => 'hours', 'amount' => '25'], $duration(1500));
+        $this->assertSame(['unit' => 'minutes', 'amount' => '90'], $duration(90));
+    }
+
+    /** @param  array<string, mixed>  $attributes */
+    private function lifeEventFor(Contact $contact, array $attributes): LifeEvent
+    {
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $contact->vault_id, ...$attributes]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $contact->id]);
+
+        return $lifeEvent;
     }
 
     /** @param  array<string, mixed>  $input */

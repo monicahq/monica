@@ -77,6 +77,10 @@ deleted_at                  datetime
 - A life event copies the version its type's structure publishes at the moment it is created, and never follows a newer one automatically. Its existing custom fields therefore keep the structure they were entered against.
 - The column is required. A type always has a structure with a published version, even when nobody has given it fields, so there is no case where a life event has no structure to name.
 - Dates may be imprecise (9.4). Rebuilding years of past is a supported use, and the product never forces a precision the user does not have. Group memberships use the same precision vocabulary. Relationship dates stay simpler in the first version and may adopt it later.
+- A life event spanning several days is one record, whatever its length, and its participants are there for the whole period. `ended_on` is never before `happened_on`, and an end on the first day is stored as null. An import drops an end that breaks the rule and keeps the life event.
+- An end date can only be added when `date_precision` is `day`. A less precise life event that already has one keeps it.
+- Every timeline lists a period once, under its first day, with both dates and the number of days. `duration_in_minutes` stays independent of the period.
+- `last_interaction_at` follows the days of a period: it takes the last day already reached, never one in the future. `last_life_event_at` keeps the first day.
 - Every contact added as a participant receives the life event in their history. The latest dated life event in which the contact participates becomes `last_life_event_at`, regardless of its type (9.3, 10.2). Recording an older life event never replaces a newer value. A life event with no contact participant changes no contact.
 - Private by default (9.6). A share link includes a life event only when it is explicitly allowed, and the free narrative only when that is allowed separately. Both default to false, and a field marked sensitive stays excluded even when the life event is shared.
 - Files attach through the type's file fields (9.2). Photos land where they belong: the day they were taken, with the people who were there (9.5).
@@ -85,5 +89,5 @@ deleted_at                  datetime
 
 ## Open questions
 
-- Whether a life event spanning several days appears on every day of the journal or only its first. A trip should probably appear across the whole stretch. Not specified.
+- Whether a life event spanning several days appears on every day of the journal or only its first (timelines are settled, see the rules above). A trip should probably appear across the whole stretch. Not specified.
 - Whether participants who are not contacts can be named. The relationship system refuses free text humans (8.2) and the same principle should hold here, which means naming someone in a life event creates a partial contact.

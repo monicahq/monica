@@ -2,10 +2,14 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import lifeEventPeriodState from './life-event-period';
 import meetingModeState from './meeting-mode';
+
+const minutesPerUnit = { minutes: 1, hours: 60, days: 1440 };
 
 const lifeEventPanel = (projection) => ({
     ...meetingModeState(projection.meeting),
+    ...lifeEventPeriodState(projection.period),
     subjectIsMe: projection.subjectIsMe,
     open: projection.open,
     step: projection.step,
@@ -73,7 +77,7 @@ const lifeEventPanel = (projection) => ({
             return '';
         }
 
-        return String(this.durationUnit === 'hours' ? amount * 60 : amount);
+        return String(amount * minutesPerUnit[this.durationUnit]);
     },
 
     get searching() {
@@ -264,6 +268,7 @@ const lifeEventPanel = (projection) => ({
         this.people = [];
         this.openPieces = [];
         this.date = projection.today;
+        this.resetEndDate();
         this.query = '';
         this.personQuery = '';
         this.adding = false;

@@ -423,6 +423,33 @@ final class DashboardTimelineBlockTest extends TestCase
         $this->assertLessThanOrEqual(6, $large);
     }
 
+    #[Test]
+    public function it_lists_a_period_once_and_says_where_today_stands(): void
+    {
+        $this->user->update(['timezone' => 'UTC', 'date_format' => 'j F Y']);
+        $this->lifeEvent('2026-12-30', 'Paris', [$this->jim])->update(['ended_on' => '2027-01-02']);
+        $relative = [
+            '2026-12-29' => 'Tomorrow',
+            '2026-12-30' => 'Happening now',
+            '2027-01-01' => 'Happening now',
+            '2027-01-02' => 'Happening now',
+            '2027-01-03' => 'Yesterday',
+            '2027-01-05' => '3 days ago',
+        ];
+
+        foreach ($relative as $today => $line) {
+            $this->travelTo("{$today} 10:00:00");
+
+            $months = $this->block(slice: $today <= '2026-12-30' ? 'upcoming' : '2026')->months();
+
+            $this->assertCount(1, $months, $today);
+            $this->assertCount(1, $months[0]['entries'], $today);
+            $this->assertSame('30 December 2026 to 2 January 2027', $months[0]['entries'][0]['date']);
+            $this->assertSame('4 days', $months[0]['entries'][0]['dayCount']);
+            $this->assertSame($line, $months[0]['entries'][0]['relative'], $today);
+        }
+    }
+
     private function readsToDraw(): int
     {
         $block = $this->block(slice: '2025', contact: $this->dwight->uuid, type: $this->promotion->uuid);

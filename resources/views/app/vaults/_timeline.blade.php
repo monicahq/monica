@@ -168,6 +168,10 @@
                     <p class="flex min-w-0 flex-col gap-0.5 pt-1">
                       <span class="text-sm font-semibold text-ink tabular-nums">{{ $entry['date'] }}</span>
 
+                      @if ($entry['dayCount'] !== null)
+                        <span class="text-xs text-body">{{ $entry['dayCount'] }}</span>
+                      @endif
+
                       @if ($entry['relative'] !== null)
                         <span class="text-xs text-muted">{{ $entry['relative'] }}</span>
                       @endif

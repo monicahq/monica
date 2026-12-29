@@ -20,6 +20,11 @@
   'rowsClass' => null,
 ])
 
+@php
+  // A form elsewhere on the screen draws this again too, and the focus is then its own to place.
+  $wasAskedForMore = in_array($footerId, \App\Helpers\AlpineAjaxTargets::from(request()), true);
+@endphp
+
 <div x-data x-on:ajax:merged="$refs.announcement.textContent = $root.querySelector('[data-added]')?.dataset.added ?? ''" {{ $attributes }}>
   <p x-ref="announcement" aria-live="polite" class="sr-only"></p>
 
@@ -27,9 +32,9 @@
 
   <div id="{{ $footerId }}" data-added="{{ trans_choice(':count row added|:count rows added', $count) }}" @class(['pt-3' => $nextPageUrl || $showsEnd])>
     @if ($nextPageUrl)
-      <x-link x-target="{{ $rowsId }} {{ $footerId }}" :href="$nextPageUrl" x-autofocus class="text-sm">{{ __('Load more') }}</x-link>
+      <x-link x-target="{{ $rowsId }} {{ $footerId }}" :href="$nextPageUrl" :x-autofocus="$wasAskedForMore" class="text-sm">{{ __('Load more') }}</x-link>
     @elseif ($showsEnd)
-      <p tabindex="-1" x-autofocus class="text-sm text-muted focus-ring">{{ __('End of list') }}</p>
+      <p tabindex="-1" @if ($wasAskedForMore) x-autofocus @endif class="text-sm text-muted focus-ring">{{ __('End of list') }}</p>
     @endif
   </div>
 </div>

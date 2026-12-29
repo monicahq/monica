@@ -122,6 +122,8 @@ class GroupOverviewViewModel
             'noteUrl' => $this->noteUrl(),
             'lifeEventUrl' => $this->lifeEventUrl(),
             'typeId' => (string) $this->chosenTypeId(),
+            'date' => (string) old('happened_on', $this->today()),
+            'period' => LifeEventPeriod::projection(endDate: old('ended_on'), isOffered: true),
             'ticked' => array_map(strval(...), array_column(array_filter($participants, fn (array $participant): bool => $participant['isTicked']), 'id')),
             'meId' => (string) (collect($participants)->firstWhere('isMe', true)['id'] ?? ''),
             'meeting' => MeetingMode::projection(

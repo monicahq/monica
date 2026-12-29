@@ -59,6 +59,27 @@ final class VaultLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_records_a_period_and_refuses_one_that_ends_before_it_starts(): void
+    {
+        Queue::fake();
+
+        [$user, $vault] = $this->michael();
+        $payload = ['life_event_type_id' => $this->lifeEventTypeAsking($user, 'Trip')->id, 'happened_on' => '2026-10-11', 'user_was_there' => '1', 'title' => 'Booze cruise'];
+
+        $this->actingAs($user)
+            ->post(route('vaults.lifeEvents.create', $vault), [...$payload, 'ended_on' => '2026-10-10'])
+            ->assertSessionHasErrors('ended_on')
+            ->assertSessionHasInput('ended_on', '2026-10-10')
+            ->assertSessionHasInput('title', 'Booze cruise');
+
+        $this->actingAs($user)
+            ->post(route('vaults.lifeEvents.create', $vault), [...$payload, 'ended_on' => '2026-10-13'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertEquals('2026-10-13', LifeEvent::query()->sole()->ended_on?->toDateString());
+    }
+
+    #[Test]
     public function it_does_not_find_somebody_of_another_vault(): void
     {
         [$user, $vault] = $this->michael();

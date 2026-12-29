@@ -216,7 +216,9 @@ class ContactMarkdownViewModel
             }
 
             if ($lifeEvent->duration_in_minutes !== null) {
-                $details[] = Duration::wording($lifeEvent->duration_in_minutes);
+                $duration = Duration::wording($lifeEvent->duration_in_minutes);
+
+                $details[] = $lifeEvent->ended_on === null ? $duration : __(':label: :value', ['label' => __('Duration'), 'value' => $duration]);
             }
 
             if (filled($lifeEvent->location)) {
@@ -235,7 +237,11 @@ class ContactMarkdownViewModel
                 $details[] = $lifeEvent->narrative;
             }
 
-            $items[] = $this->item((string) $period->date($lifeEvent->happened_on, $lifeEvent->date_precision), $title)
+            $date = $lifeEvent->ended_on === null
+                ? (string) $period->date($lifeEvent->happened_on, $lifeEvent->date_precision)
+                : new LifeEventPeriod($this->user, $lifeEvent->happened_on, $lifeEvent->ended_on, $lifeEvent->date_precision)->label();
+
+            $items[] = $this->item($date, $title)
                 .implode('', array_map(fn (string $detail): string => "\n  - ".$this->indented($detail, 4, startsALine: true), $details));
         }
 

@@ -47,6 +47,27 @@ final class GroupLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_records_a_period_and_refuses_one_that_ends_before_it_starts(): void
+    {
+        Queue::fake();
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $url = route('groups.lifeEvents.create', ['vault' => $vault, 'group' => $group]);
+        $payload = [
+            'life_event_type_id' => $this->lifeEventTypeAsking($user, 'Retreat')->id,
+            'happened_on' => '2026-10-29',
+            'participants' => [$this->memberNamed($group, 'Angela')->id],
+        ];
+
+        $this->actingAs($user)->post($url, [...$payload, 'ended_on' => '2026-10-28'])
+            ->assertSessionHasErrors('ended_on')
+            ->assertSessionHasInput('ended_on', '2026-10-28');
+
+        $this->actingAs($user)->post($url, [...$payload, 'ended_on' => '2026-10-31'])->assertSessionHasNoErrors();
+
+        $this->assertEquals('2026-10-31', LifeEvent::query()->sole()->ended_on?->toDateString());
+    }
+
+    #[Test]
     public function it_refuses_an_activity_nobody_was_at(): void
     {
         [$user, $vault, $group] = $this->partyPlanningCommittee();

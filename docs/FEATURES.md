@@ -323,3 +323,8 @@ A chronological list of every feature and improvement shipped during development
 * Self hosting: The setup command waits up to a minute for the database and creates a missing SQLite file.
 * Vaults/knowledge: Added the export of a note as a PDF, through the print window of the browser.
 * Accounts: New accounts receive their default life event types with far fewer database queries.
+* Vaults/life events: Added an optional end date to life events, from the dashboard, the page of a contact and the page of a group.
+* Vaults/life events: Timelines show both dates and the number of days of a life event that lasts several days.
+* Vaults/life events: Last in touch moves forward each day of a life event that lasts several days, and stops on its last day.
+* Vaults/life events: Added days to the units of the duration of a life event.
+* API and MCP: Added the end date to the creation and the update of a life event.

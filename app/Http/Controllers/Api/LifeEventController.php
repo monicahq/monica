@@ -19,6 +19,7 @@ use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\LifeEventCannotBeInPerson;
+use App\Exceptions\LifeEventPeriodIsInvalid;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -132,6 +133,7 @@ class LifeEventController extends Controller
                 contact: $people[0],
                 lifeEventType: $lifeEventType,
                 happenedOn: CarbonImmutable::parse($validated['happened_on']),
+                endedOn: isset($validated['ended_on']) ? CarbonImmutable::parse($validated['ended_on']) : null,
                 title: $validated['title'] ?? null,
                 narrative: $validated['narrative'] ?? null,
                 location: $validated['location'] ?? null,
@@ -148,6 +150,8 @@ class LifeEventController extends Controller
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
+        } catch (LifeEventPeriodIsInvalid $e) {
+            throw ValidationException::withMessages(['ended_on' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
         } catch (AuthorizationException $e) {
@@ -201,6 +205,8 @@ class LifeEventController extends Controller
                 lifeEvent: $lifeEvent,
                 lifeEventType: $lifeEventType,
                 happenedOn: isset($validated['happened_on']) ? CarbonImmutable::parse($validated['happened_on']) : $lifeEvent->happened_on,
+                changesEndedOn: array_key_exists('ended_on', $validated),
+                endedOn: isset($validated['ended_on']) ? CarbonImmutable::parse($validated['ended_on']) : null,
                 userWasThere: array_key_exists('user_was_there', $validated) ? (bool) $validated['user_was_there'] : $lifeEvent->user_was_there,
                 title: array_key_exists('title', $validated) ? $validated['title'] : $lifeEvent->title,
                 narrative: array_key_exists('narrative', $validated) ? $validated['narrative'] : $lifeEvent->narrative,
@@ -218,6 +224,8 @@ class LifeEventController extends Controller
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
+        } catch (LifeEventPeriodIsInvalid $e) {
+            throw ValidationException::withMessages(['ended_on' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             throw ValidationException::withMessages(['life_event_type' => $e->getMessage()]);
         } catch (AuthorizationException $e) {
@@ -269,6 +277,7 @@ class LifeEventController extends Controller
         return [
             'life_event_type' => [...$sometimes, 'required', 'string'],
             'happened_on' => [...$sometimes, 'required', 'date_format:Y-m-d'],
+            'ended_on' => [...$sometimes, 'nullable', 'date_format:Y-m-d'],
             'participants' => [...$sometimes, 'required', 'array', 'min:1'],
             'participants.*' => ['string', 'distinct'],
             'title' => [...$sometimes, 'nullable', 'string', 'max:255'],

@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\ViewModels\Vaults;
 
+use App\Enums\DatePrecisionEnum;
 use App\Enums\VaultColourEnum;
 use App\Helpers\MeetingMode;
 use App\Models\Contact;
@@ -368,6 +369,16 @@ class LifeEventFormBlock
             ->all();
     }
 
+    /** The last day the form opens on: what was sent a moment ago when it came back refused, else what is stored. */
+    public function endDate(): string
+    {
+        if (old('life_event_type_id') !== null) {
+            return (string) old('ended_on');
+        }
+
+        return (string) $this->lifeEvent?->ended_on?->toDateString();
+    }
+
     /** @return array<string, mixed> */
     public function projection(): array
     {
@@ -402,6 +413,10 @@ class LifeEventFormBlock
             'duration' => $this->duration(),
             'people' => $this->oldParticipants(),
             'date' => (string) old('happened_on', $defaultDate),
+            'period' => LifeEventPeriod::projection(
+                endDate: $this->endDate(),
+                isOffered: $this->endDate() !== '' || ($this->lifeEvent->date_precision ?? DatePrecisionEnum::Day) === DatePrecisionEnum::Day,
+            ),
             'today' => $this->today(),
             'types' => collect($categories)->flatMap(fn (array $category): array => $category['types'])
                 ->map(fn (array $type): array => [
@@ -441,8 +456,8 @@ class LifeEventFormBlock
     }
 
     /**
-     * How long it lasted, as the reader sees it: in hours when the minutes
-     * make whole hours, in minutes otherwise, and in hours for nothing yet.
+     * How long it lasted, in the largest unit that holds it whole: days, hours
+     * or minutes, and in hours for nothing yet.
      *
      * @return array{unit: string, amount: string}
      */
@@ -452,6 +467,10 @@ class LifeEventFormBlock
 
         if ($minutes === null || ! is_numeric($minutes)) {
             return ['unit' => 'hours', 'amount' => ''];
+        }
+
+        if ((int) $minutes % 1440 === 0) {
+            return ['unit' => 'days', 'amount' => (string) intdiv((int) $minutes, 1440)];
         }
 
         if ((int) $minutes % 60 === 0) {

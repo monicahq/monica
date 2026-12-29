@@ -12,9 +12,11 @@ namespace Tests\Unit\Actions;
 use App\Actions\CreateLifeEvent;
 use App\Actions\ReplaceLifeEventTypeFields;
 use App\Actions\UpdateLifeEvent;
+use App\Enums\DatePrecisionEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\FieldIsRequired;
+use App\Exceptions\LifeEventPeriodIsInvalid;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -111,6 +113,63 @@ final class UpdateLifeEventTest extends TestCase
         $edit(['changes' => true, 'answer' => true]);
         $this->assertNull($edit(['wasThere' => false])->is_in_person);
         $this->assertNull($edit()->is_in_person);
+    }
+
+    #[Test]
+    public function it_keeps_replaces_or_removes_the_end_date(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->office();
+        $trip = $this->lifeEventTypeAsking($user, 'Trip');
+        $lifeEvent = $this->record($user, $vault, $jim, $trip);
+        $lifeEvent->update(['ended_on' => '2026-06-04']);
+
+        $this->assertEquals('2026-06-04', $this->changePeriod($user, $jim, $lifeEvent, '2026-06-01')->ended_on?->toDateString());
+        $this->assertEquals('2026-06-04', $this->changePeriod($user, $jim, $lifeEvent, '2026-06-01', type: $this->lifeEventTypeAsking($user, 'Visit'))->ended_on?->toDateString());
+        $this->assertEquals('2026-06-03', $this->changePeriod($user, $jim, $lifeEvent, '2026-06-01', true, '2026-06-03')->ended_on?->toDateString());
+        $this->assertNull($this->changePeriod($user, $jim, $lifeEvent, '2026-06-03')->ended_on);
+
+        $lifeEvent->update(['ended_on' => '2026-06-04']);
+
+        $this->assertNull($this->changePeriod($user, $jim, $lifeEvent, '2026-06-01', true)->ended_on);
+    }
+
+    #[Test]
+    public function it_refuses_a_start_after_the_end_it_keeps(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->office();
+        $lifeEvent = $this->record($user, $vault, $jim, $this->lifeEventTypeAsking($user, 'Trip'));
+        $lifeEvent->update(['ended_on' => '2026-06-04']);
+
+        try {
+            $this->changePeriod($user, $jim, $lifeEvent, '2026-06-05');
+            $this->fail('The start was moved after the end.');
+        } catch (LifeEventPeriodIsInvalid) {
+            $this->assertEquals('2026-06-01', $lifeEvent->refresh()->happened_on->toDateString());
+            $this->assertEquals('2026-06-04', $lifeEvent->ended_on?->toDateString());
+        }
+    }
+
+    #[Test]
+    public function it_only_keeps_or_removes_the_end_of_a_date_less_precise_than_the_day(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->office();
+        $lifeEvent = $this->record($user, $vault, $jim, $this->lifeEventTypeAsking($user, 'Trip'));
+        $lifeEvent->update(['date_precision' => DatePrecisionEnum::Month, 'ended_on' => '2026-08-01']);
+
+        $this->assertEquals('2026-08-01', $this->changePeriod($user, $jim, $lifeEvent, '2026-06-01', true, '2026-08-01')->ended_on?->toDateString());
+
+        try {
+            $this->changePeriod($user, $jim, $lifeEvent, '2026-06-01', true, '2026-09-01');
+            $this->fail('A new end was accepted.');
+        } catch (LifeEventPeriodIsInvalid) {
+            $this->assertNull($this->changePeriod($user, $jim, $lifeEvent, '2026-06-01', true)->ended_on);
+        }
     }
 
     #[Test]
@@ -411,6 +470,21 @@ final class UpdateLifeEventTest extends TestCase
     }
 
     /** @param  list<string>  $labels */
+    private function changePeriod(User $user, Contact $contact, LifeEvent $lifeEvent, string $start, bool $changesEndedOn = false, ?string $end = null, ?LifeEventType $type = null): LifeEvent
+    {
+        return new UpdateLifeEvent(
+            user: $user,
+            vault: $contact->vault,
+            contact: $contact,
+            lifeEvent: $lifeEvent,
+            lifeEventType: $type ?? $lifeEvent->lifeEventType,
+            happenedOn: CarbonImmutable::parse($start),
+            userWasThere: true,
+            changesEndedOn: $changesEndedOn,
+            endedOn: $end === null ? null : CarbonImmutable::parse($end),
+        )->execute();
+    }
+
     private function republish(User $user, LifeEventType $type, array $labels): void
     {
         new ReplaceLifeEventTypeFields(

@@ -108,6 +108,21 @@ final class GroupLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_records_a_period_and_refuses_one_that_ends_before_it_starts(): void
+    {
+        Queue::fake();
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $angela = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id]);
+        $url = "/api/v1/vaults/{$vault->uuid}/groups/{$group->uuid}/life-events";
+        $retreat = ['life_event_type' => $this->lifeEventTypeAsking($user, 'Retreat')->uuid, 'happened_on' => '2026-10-09', 'participants' => [$angela->uuid]];
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', $url, [...$retreat, 'ended_on' => '2026-10-08'])->assertUnprocessable()->assertJsonValidationErrors('ended_on');
+        $this->json('POST', $url, [...$retreat, 'ended_on' => '2026-10-11'])->assertCreated()->assertJsonPath('data.attributes.ended_on', '2026-10-11');
+    }
+
+    #[Test]
     public function it_follows_the_write_matrix_and_filters_the_history_by_mode(): void
     {
         Queue::fake();

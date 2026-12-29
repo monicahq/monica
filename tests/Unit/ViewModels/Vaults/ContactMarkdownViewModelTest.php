@@ -146,6 +146,19 @@ final class ContactMarkdownViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_writes_a_period_and_tells_it_apart_from_the_duration(): void
+    {
+        $this->user->update(['date_format' => 'j F Y']);
+        $jim = $this->contact();
+        $this->lifeEvent($jim, '2026-07-03', 'Conference')->update(['ended_on' => '2026-07-07', 'duration_in_minutes' => 4320]);
+
+        $document = $this->document($jim);
+
+        $this->assertStringContainsString('3 July 2026 to 7 July 2026 · 5 days', $document);
+        $this->assertStringContainsString('Duration: 3 days', $document);
+    }
+
+    #[Test]
     public function it_writes_the_life_events_newest_first_with_who_was_there(): void
     {
         $dwight = $this->contact(['first_name' => 'Dwight', 'last_name' => 'Schrute']);

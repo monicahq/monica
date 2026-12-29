@@ -2,10 +2,13 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import lifeEventPeriodState from './life-event-period';
 import meetingModeState from './meeting-mode';
 
 const groupComposer = (projection) => ({
     ...meetingModeState(projection.meeting),
+    ...lifeEventPeriodState(projection.period),
+    date: projection.date,
     kind: projection.kind,
     noteUrl: projection.noteUrl,
     lifeEventUrl: projection.lifeEventUrl,

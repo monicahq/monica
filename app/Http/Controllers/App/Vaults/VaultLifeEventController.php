@@ -15,6 +15,7 @@ use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\FieldValueIsNotUnique;
 use App\Exceptions\LifeEventCannotBeInPerson;
+use App\Exceptions\LifeEventPeriodIsInvalid;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Exceptions\NotEnoughRepetitions;
 use App\Exceptions\NotEnoughStorageLeft;
@@ -91,6 +92,7 @@ class VaultLifeEventController extends Controller
                 contact: $contact,
                 lifeEventType: $lifeEventType,
                 happenedOn: CarbonImmutable::parse($validated['happened_on']),
+                endedOn: isset($validated['ended_on']) ? CarbonImmutable::parse($validated['ended_on']) : null,
                 title: $validated['title'] ?? null,
                 narrative: $validated['narrative'] ?? null,
                 location: $validated['location'] ?? null,
@@ -107,6 +109,8 @@ class VaultLifeEventController extends Controller
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             return back()->withInput()->withErrors(['is_in_person' => $e->getMessage()]);
+        } catch (LifeEventPeriodIsInvalid $e) {
+            return back()->withInput()->withErrors(['ended_on' => $e->getMessage()]);
         } catch (LifeEventTypeIsNotAvailable $e) {
             return back()->withInput()->withErrors(['life_event_type_id' => $e->getMessage()]);
         } catch (AuthorizationException $e) {

@@ -156,6 +156,34 @@ final class ContactLifeEventControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_records_corrects_and_removes_a_period(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $payload = ['life_event_type_id' => $this->lifeEventTypeAsking($user, 'Trip')->id, 'happened_on' => '2026-07-03'];
+
+        $this->actingAs($user)->post($this->url($vault, $jim), [...$payload, 'ended_on' => '2026-07-02'])->assertSessionHasErrors('ended_on');
+        $this->actingAs($user)->post($this->url($vault, $jim), [...$payload, 'ended_on' => '2026-07-06'])->assertSessionHasNoErrors();
+
+        $lifeEvent = LifeEvent::query()->sole();
+        $address = ['vault' => $vault, 'contact' => $jim, 'lifeEvent' => $lifeEvent];
+        $this->assertEquals('2026-07-06', $lifeEvent->ended_on?->toDateString());
+
+        $this->actingAs($user)
+            ->put(route('contacts.lifeEvents.update', $address), [...$payload, 'ended_on' => '2026-07-01'])
+            ->assertRedirect(route('contacts.lifeEvents.edit', $address))
+            ->assertSessionHasErrors('ended_on')
+            ->assertSessionHasInput('ended_on', '2026-07-01');
+
+        $this->actingAs($user)->put(route('contacts.lifeEvents.update', $address), [...$payload, 'ended_on' => '2026-07-05'])->assertSessionHasNoErrors();
+        $this->assertEquals('2026-07-05', $lifeEvent->refresh()->ended_on?->toDateString());
+
+        $this->actingAs($user)->put(route('contacts.lifeEvents.update', $address), [...$payload, 'ended_on' => ''])->assertSessionHasNoErrors();
+        $this->assertNull($lifeEvent->refresh()->ended_on);
+    }
+
+    #[Test]
     public function it_refuses_a_value_its_custom_field_refuses(): void
     {
         Queue::fake();

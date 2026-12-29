@@ -82,6 +82,18 @@ final class GroupHistoryBlockTest extends TestCase
         $this->assertTrue(new GroupHistoryBlock(user: $user, vault: $vault, group: $group)->holdsNothing());
     }
 
+    #[Test]
+    public function it_writes_the_period_of_an_activity_that_lasted_several_days(): void
+    {
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $user->update(['date_format' => 'j F Y']);
+        LifeEvent::factory()->create(['vault_id' => $vault->id, 'group_id' => $group->id, 'happened_on' => '2026-10-29', 'ended_on' => '2026-10-31']);
+
+        $entries = new GroupHistoryBlock(user: $user, vault: $vault, group: $group)->entries();
+
+        $this->assertSame(['29 October 2026 to 31 October 2026 · 3 days'], array_column($entries, 'when'));
+    }
+
     /** @return array{0: User, 1: Vault, 2: Group} */
     private function partyPlanningCommittee(): array
     {

@@ -162,8 +162,8 @@
       @endif
 
       <div class="flex flex-col">
-        <div class="{{ $line }} sm:items-center">
-          <label for="life-event-date" class="{{ $label }}">{{ __('When') }}</label>
+        <div class="{{ $line }}">
+          <label for="life-event-date" class="{{ $label }} sm:pt-2">{{ __('When') }}</label>
 
           <div class="flex flex-col gap-1.5">
             <div class="flex h-9 max-w-60 items-center gap-2 rounded-md border bg-input px-3 text-[13.5px] focus-within:border-focus focus-within:ring-[3px] focus-within:ring-focus-ring/20 {{ $errors->has('happened_on') ? 'border-error' : 'border-hairline-strong' }}">
@@ -180,6 +180,8 @@
             </div>
 
             <x-error id="life-event-date-error" :messages="$errors->get('happened_on')" />
+
+            <x-life-event-end-date id="life-event-end-date" :value="$form->endDate()" :error="$errors->get('ended_on')" />
           </div>
         </div>
 
@@ -306,7 +308,7 @@
                     <fieldset class="flex gap-0.5 rounded-md border border-hairline bg-card p-0.5">
                       <legend class="sr-only">{{ __('Unit of the duration') }}</legend>
 
-                      @foreach (['minutes' => __('minutes'), 'hours' => __('hours')] as $unit => $unitLabel)
+                      @foreach (['minutes' => __('minutes'), 'hours' => __('hours'), 'days' => __('days')] as $unit => $unitLabel)
                         <label class="flex h-7 cursor-pointer items-center rounded-sm border border-transparent px-2.5 text-[13px] font-medium text-muted has-checked:border-primary has-checked:bg-primary has-checked:text-on-primary has-focus-visible:ring-[3px] has-focus-visible:ring-focus-ring/45">
                           <input type="radio" class="sr-only" name="duration_unit" value="{{ $unit }}" x-model="durationUnit" />
                           {{ $unitLabel }}

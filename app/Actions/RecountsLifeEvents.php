@@ -19,6 +19,7 @@ use Illuminate\Support\Collection;
 /**
  * The count of life events a contact took part in, the date of the latest, and the date of the latest
  * already past that the user was there for, Last in touch, worked out again from what is recorded.
+ * A period moves Last in touch to its last day already reached, and the latest life event by its start.
  * Last seen, the bounds of the latest meeting in person, is worked out in the same pass.
  *
  * Shared by the actions that take a life event away from somebody, because a removal cannot be undone
@@ -44,7 +45,7 @@ trait RecountsLifeEvents
         $lastInTouch = $this->participationsOf($contactIds)
             ->where('life_events.user_was_there', true)
             ->whereDate('life_events.happened_on', '<=', CarbonImmutable::today())
-            ->selectRaw('life_event_participants.participant_id, max(life_events.happened_on) as latest')
+            ->selectRaw("life_event_participants.participant_id, max(case when life_events.date_precision = 'day' and life_events.ended_on > life_events.happened_on then life_events.ended_on else life_events.happened_on end) as latest")
             ->toBase()
             ->pluck('latest', 'participant_id');
 
@@ -57,7 +58,7 @@ trait RecountsLifeEvents
         foreach ($contacts as $contact) {
             $count = (int) ($totals->get($contact->id)->life_event_count ?? 0);
             $latest = $this->startOfDay($totals->get($contact->id)?->latest);
-            $latestInTouch = $this->startOfDay($lastInTouch->get($contact->id));
+            $latestInTouch = $this->startOfDay($lastInTouch->get($contact->id))?->min(CarbonImmutable::today());
             $seen = $lastSeen[$contact->id];
 
             if ($contact->life_event_count === $count

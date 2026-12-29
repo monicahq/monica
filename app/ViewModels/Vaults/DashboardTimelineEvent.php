@@ -20,6 +20,7 @@ final readonly class DashboardTimelineEvent
         public int $typeId,
         public ?string $title,
         public CarbonImmutable $happenedOn,
+        public ?CarbonImmutable $endedOn,
         public DatePrecisionEnum $precision,
         public bool $userWasThere,
     ) {}

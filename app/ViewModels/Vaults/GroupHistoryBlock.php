@@ -121,7 +121,9 @@ class GroupHistoryBlock
             'id' => $lifeEvent->id,
             'icon' => in_array($icon, Section::ICONS, true) ? $icon : Section::DEFAULT_ICON,
             'kindLabel' => $lifeEvent->lifeEventType->name,
-            'when' => DateFormatEnum::write($lifeEvent->happened_on, $this->dateFormat()),
+            'when' => $lifeEvent->ended_on === null
+                ? DateFormatEnum::write($lifeEvent->happened_on, $this->dateFormat())
+                : new LifeEventPeriod($this->user, $lifeEvent->happened_on, $lifeEvent->ended_on, $lifeEvent->date_precision)->label(),
             'sortKey' => $lifeEvent->happened_on->toDateString().' 23:59:59 '.mb_str_pad((string) $lifeEvent->id, 12, '0', STR_PAD_LEFT),
             'title' => $lifeEvent->title,
             'body' => $lifeEvent->narrative,

@@ -37,6 +37,7 @@ class SaveLifeEventRequest extends FormRequest
         $rules = [
             'life_event_type_id' => ['required', 'integer'],
             'happened_on' => ['required', 'date'],
+            'ended_on' => ['nullable', 'date'],
             'participants' => ['nullable', 'array'],
             'participants.*' => ['integer', 'distinct'],
             'title' => ['nullable', 'string', 'max:255'],

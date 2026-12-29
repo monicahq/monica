@@ -49,8 +49,10 @@
               @endforeach
             </x-select>
 
-            <x-input type="date" id="group-activity-date" name="happened_on" :label="__('When')" :value="old('happened_on', $viewModel->today())" :error="$errors->get('happened_on')" required />
+            <x-input type="date" id="group-activity-date" name="happened_on" :label="__('When')" :value="old('happened_on', $viewModel->today())" :error="$errors->get('happened_on')" x-model="date" required />
           </div>
+
+          <x-life-event-end-date id="group-activity-end-date" :value="(string) old('ended_on')" :error="$errors->get('ended_on')" />
 
           <x-input id="group-activity-title" name="title" :label="__('Title')" :value="old('title')" :placeholder="__('Thanksgiving dinner')" :error="$errors->get('title')" maxlength="255" optional />
 

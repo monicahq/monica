@@ -9,8 +9,10 @@ declare(strict_types=1);
 
 namespace App\Actions;
 
+use App\Enums\DatePrecisionEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\LifeEventCannotBeInPerson;
+use App\Exceptions\LifeEventPeriodIsInvalid;
 use App\Exceptions\LifeEventTypeIsNotAvailable;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
@@ -36,6 +38,8 @@ class UpdateLifeEvent
 
     private StructureVersion $version;
 
+    private ?CarbonImmutable $lastDay;
+
     /**
      * @param  list<Contact>  $participants  the other people who were there, in the order they were chosen
      * @param  array<int, mixed>|null  $values  the custom field values, keyed by field id, uploads included; null leaves every value as it is
@@ -44,6 +48,8 @@ class UpdateLifeEvent
      * @param  bool  $removesAFileSentEmpty  whether a file field sent empty loses its file and one left out keeps it, as the API asks
      * @param  bool  $changesInPerson  whether the caller sent an answer at all, so that leaving it out keeps what is saved and sending null clears it
      * @param  bool|null  $inPerson  the new answer, which is only kept when the user was there with somebody else
+     * @param  bool  $changesEndedOn  whether the caller sent an end date at all, so that leaving it out keeps what is saved and sending null removes it
+     * @param  CarbonImmutable|null  $endedOn  the new last day, null for a single day; the first day again means a single day too
      * @param  array<int, bool>  $yearIsUnknown  the dates whose year nobody knows, keyed by field id
      * @param  array<int, bool>  $monthIsUnknown  the dates reduced to a year, keyed by field id
      * @param  array<int, string|null>  $calendars  the calendar each recurring date is written in, keyed by field id
@@ -67,6 +73,8 @@ class UpdateLifeEvent
         private readonly bool $removesAFileSentEmpty = false,
         private readonly bool $changesInPerson = false,
         private readonly ?bool $inPerson = null,
+        private readonly bool $changesEndedOn = false,
+        private readonly ?CarbonImmutable $endedOn = null,
         private readonly array $yearIsUnknown = [],
         private readonly array $monthIsUnknown = [],
         private readonly array $calendars = [],
@@ -87,6 +95,7 @@ class UpdateLifeEvent
 
             $this->lifeEvent->update([
                 'happened_on' => $this->happenedOn->toDateString(),
+                'ended_on' => $this->lastDay?->toDateString(),
                 'title' => $this->title,
                 'narrative' => $this->narrative,
                 'location' => $this->location,
@@ -164,6 +173,8 @@ class UpdateLifeEvent
             throw new ModelNotFoundException('This life event type is in another account.');
         }
 
+        $this->lastDay = $this->validLastDay();
+
         if (! $this->userWasThere) {
             $this->user->authorize('recordAbsence', $this->contact);
             $this->user->authorize('recordAbsence', $this->subject());
@@ -186,6 +197,26 @@ class UpdateLifeEvent
         }
 
         $this->version = $version;
+    }
+
+    private function validLastDay(): ?CarbonImmutable
+    {
+        $saved = $this->lifeEvent->ended_on;
+        $lastDay = $this->changesEndedOn ? $this->endedOn : $saved;
+
+        if (! $lastDay instanceof CarbonImmutable) {
+            return null;
+        }
+
+        if ($lastDay->toDateString() < $this->happenedOn->toDateString()) {
+            throw new LifeEventPeriodIsInvalid(__('The end date cannot be before the start date.'));
+        }
+
+        if ($this->lifeEvent->date_precision !== DatePrecisionEnum::Day && $lastDay->toDateString() !== $saved?->toDateString()) {
+            throw new LifeEventPeriodIsInvalid(__('An end date needs a start date known to the day.'));
+        }
+
+        return $lastDay->toDateString() === $this->happenedOn->toDateString() ? null : $lastDay;
     }
 
     /** The saved answer survives a change of type and of people, and is dropped once the user is no longer there with somebody else. */

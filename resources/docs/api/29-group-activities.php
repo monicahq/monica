@@ -74,7 +74,7 @@ $lifeEventAttributes = [
     ['name' => 'group.name', 'type' => 'string', 'description' => 'What the group is called.'],
     ['name' => 'happened_on', 'type' => 'string', 'description' => 'The day it happened, written as a year, a month and a day.'],
     ['name' => 'date_precision', 'type' => 'string', 'description' => 'How precisely the day is known: day, month, year, decade or unknown. Below day, happened_on holds the first day of what is known.'],
-    ['name' => 'ended_on', 'type' => 'string', 'description' => 'The day it ended, written as a year, a month and a day, or null for something that happened on one day.'],
+    ['name' => 'ended_on', 'type' => 'string', 'description' => 'The last day of a life event that lasted several, written as a year, a month and a day, or null for something that happened on one day.'],
     ['name' => 'happened_at_time', 'type' => 'string', 'description' => 'The time of day it happened, written as hours and minutes on a 24 hour clock, or null.'],
     ['name' => 'timezone', 'type' => 'string', 'description' => 'The time zone the time is written in, such as Europe/Paris, or null.'],
     ['name' => 'duration_in_minutes', 'type' => 'integer', 'description' => 'How long it lasted, in minutes, or null.'],
@@ -110,6 +110,7 @@ $lifeEventAttributes = [
 $writeParams = [
     ['name' => 'life_event_type', 'type' => 'uuid', 'required' => true, 'description' => 'The id of its type, as the life event types endpoints give it. A type switched off cannot be chosen and answers 422.', 'example' => 'b2f4d6a8-1c3e-4a5b-8d7f-0e9c2b4a6d81'],
     ['name' => 'happened_on', 'type' => 'string', 'required' => true, 'description' => 'The day it happened, written as a year, a month and a day.', 'example' => '2026-10-09'],
+    ['name' => 'ended_on', 'type' => 'string', 'required' => false, 'description' => 'The last day, for something that lasted several, written as a year, a month and a day. The same day as happened_on is stored as null, and a day before it answers 422. While the period runs, it moves the Last in touch date of its participants each day, up to this one, when the person the key belongs to was there.', 'example' => '2026-10-11'],
     ['name' => 'participants', 'type' => 'array', 'required' => true, 'description' => 'The contacts who were there, in order, each named by its slug or its id, at least one. The first is the person the life event is recorded for. A contact of another vault answers 404.', 'example' => ['angela-martin', 'phyllis-vance']],
     ['name' => 'title', 'type' => 'string', 'required' => false, 'description' => 'A title, up to 255 characters. Without one, the life event is called by the name of its type.', 'example' => 'Budget review'],
     ['name' => 'narrative', 'type' => 'string', 'required' => false, 'description' => 'What happened, up to 65,535 characters.', 'example' => 'Angela went through every receipt twice.'],
@@ -166,7 +167,7 @@ return [
             'body' => [
                 $flagNote,
                 'The ids of the custom fields come from GET /life-event-types/{lifeEventType}/fields.',
-                'A refusal names what it is about: life_event_type, happened_on, participants (missing or empty), a field under fields, or fields as a whole when a required field is left empty.',
+                'A refusal names what it is about: life_event_type, happened_on, ended_on, participants (missing or empty), a field under fields, or fields as a whole when a required field is left empty.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $groupIdentifier,
