@@ -55,6 +55,7 @@ use App\Models\StructureVersionSection;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use Carbon\CarbonImmutable;
+use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
@@ -369,6 +370,15 @@ trait WritesMonicaItems
             return;
         }
 
+        try {
+            $startedOn = $this->exportedDate($keepInTouch['started_on'] ?? null);
+            $snoozedUntil = $this->exportedDate($keepInTouch['snoozed_until'] ?? null);
+        } catch (InvalidFormatException) {
+            $this->valuesNotWritten++;
+
+            return;
+        }
+
         [$count, $unit] = $frequency->interval($days);
 
         // Written without CreateContactRhythm, which refuses a partial contact while Monica keeps the setting of one.
@@ -376,8 +386,8 @@ trait WritesMonicaItems
             'contact_id' => $contact->id,
             'interval_count' => $count,
             'interval_unit' => $unit,
-            'started_on' => $this->exportedDate($keepInTouch['started_on'] ?? null) ?? CarbonImmutable::now($this->user->timezone)->toDateString(),
-            'snoozed_until' => $this->exportedDate($keepInTouch['snoozed_until'] ?? null),
+            'started_on' => $startedOn ?? CarbonImmutable::now($this->user->timezone)->toDateString(),
+            'snoozed_until' => $snoozedUntil,
         ]);
     }
 

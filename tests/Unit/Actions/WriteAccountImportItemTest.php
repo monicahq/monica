@@ -1270,13 +1270,26 @@ final class WriteAccountImportItemTest extends TestCase
         $this->assertFalse(Contact::query()->findOrFail($item->record_id)->rhythm()->exists());
     }
 
+    /** @param array<string, mixed> $invalid */
     #[Test]
-    public function it_marks_a_contact_as_partly_written_when_its_keep_in_touch_is_not_valid(): void
+    #[DataProvider('invalidKeepInTouch')]
+    public function it_marks_a_contact_as_partly_written_when_its_keep_in_touch_is_not_valid(array $invalid): void
     {
-        $item = $this->contactItemWithKeepInTouch(['frequency' => 'days', 'days' => 0, 'started_on' => '2026-03-02', 'snoozed_until' => null]);
+        $item = $this->contactItemWithKeepInTouch(['frequency' => 'days', 'days' => 30, 'started_on' => '2026-03-02', 'snoozed_until' => null, ...$invalid]);
 
         $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $item->reason);
         $this->assertFalse(Contact::query()->findOrFail($item->record_id)->rhythm()->exists());
+    }
+
+    /** @return array<string, array{array<string, mixed>}> */
+    public static function invalidKeepInTouch(): array
+    {
+        return [
+            'an unknown frequency' => [['frequency' => 'hourly']],
+            'no days' => [['days' => 0]],
+            'an unreadable start day' => [['started_on' => 'not-a-date']],
+            'an unreadable snooze day' => [['snoozed_until' => 'not-a-date']],
+        ];
     }
 
     /** @param array<string, mixed>|null $keepInTouch */
