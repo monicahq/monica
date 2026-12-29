@@ -32,6 +32,7 @@ use Override;
  * same exception as the user journal.
  *
  * @property int $id
+ * @property string|null $event_id
  * @property int|null $user_id
  * @property string $user_email
  * @property string $action
@@ -49,6 +50,7 @@ use Override;
  * @property-read string $description
  */
 #[Fillable([
+    'event_id',
     'user_id',
     'user_email',
     'action',

@@ -17,6 +17,7 @@ use App\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Queue\Queueable;
+use Illuminate\Support\Str;
 
 /**
  * Write down that an administrator did something. Every action in the admin space dispatches this,
@@ -27,6 +28,8 @@ class LogAdministratorAction implements ShouldQueue
     use Queueable;
 
     private ?string $ipAddress;
+
+    private ?string $eventId = null;
 
     public ?string $subjectType = null;
 
@@ -42,6 +45,7 @@ class LogAdministratorAction implements ShouldQueue
         ?string $ipAddress = null,
     ) {
         $this->ipAddress = $ipAddress ?? request()->ip();
+        $this->eventId = (string) Str::uuid();
 
         if ($subject instanceof Model) {
             $this->subjectType = $subject->getMorphClass();
@@ -57,15 +61,20 @@ class LogAdministratorAction implements ShouldQueue
 
     public function handle(): void
     {
-        AdministratorLog::query()->create([
-            'user_id' => $this->administrator?->id,
-            'user_email' => $this->administrator->email ?? Log::SYSTEM,
-            'action' => $this->action->value,
-            'parameters' => $this->parameters,
-            'account_id' => $this->account?->id,
-            'subject_type' => $this->subjectType,
-            'subject_id' => $this->subjectId,
-            'ip_address' => $this->ipAddress,
-        ]);
+        $eventId = $this->eventId ??= (string) Str::uuid();
+
+        AdministratorLog::query()->firstOrCreate(
+            ['event_id' => $eventId],
+            [
+                'user_id' => $this->administrator?->id,
+                'user_email' => $this->administrator->email ?? Log::SYSTEM,
+                'action' => $this->action->value,
+                'parameters' => $this->parameters,
+                'account_id' => $this->account?->id,
+                'subject_type' => $this->subjectType,
+                'subject_id' => $this->subjectId,
+                'ip_address' => $this->ipAddress,
+            ],
+        );
     }
 }

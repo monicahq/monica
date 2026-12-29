@@ -12,6 +12,7 @@ namespace Tests\Unit\Jobs;
 use App\Enums\AdministratorActionEnum;
 use App\Jobs\LogAdministratorAction;
 use App\Models\Account;
+use App\Models\AdministratorLog;
 use App\Models\Log;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -78,5 +79,41 @@ final class LogAdministratorActionTest extends TestCase
             'subject_type' => (new User)->getMorphClass(),
             'subject_id' => $subject->id,
         ]);
+    }
+
+    #[Test]
+    public function it_writes_one_entry_when_the_queue_delivers_the_action_twice(): void
+    {
+        $administrator = User::factory()->create();
+        $account = Account::factory()->create();
+        $job = new LogAdministratorAction(
+            administrator: $administrator,
+            action: AdministratorActionEnum::LifetimeAccessGranted,
+            account: $account,
+            parameters: ['name' => 'Dwight Schrute'],
+        );
+
+        $job->handle();
+        unserialize(serialize($job))->handle();
+
+        $this->assertSame(1, AdministratorLog::query()->count());
+    }
+
+    #[Test]
+    public function it_writes_a_new_entry_for_a_later_action_of_the_same_kind(): void
+    {
+        $administrator = User::factory()->create();
+        $account = Account::factory()->create();
+        $log = fn (): LogAdministratorAction => new LogAdministratorAction(
+            administrator: $administrator,
+            action: AdministratorActionEnum::LifetimeAccessGranted,
+            account: $account,
+            parameters: ['name' => 'Dwight Schrute'],
+        );
+
+        $log()->handle();
+        $log()->handle();
+
+        $this->assertSame(2, AdministratorLog::query()->count());
     }
 }
