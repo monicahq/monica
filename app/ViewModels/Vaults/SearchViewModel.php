@@ -105,7 +105,7 @@ class SearchViewModel
             : __('Try another spelling, or search every vault.');
     }
 
-    /** @return list<array{key: string, id: string, label: string, total: int, rows: list<array{name: string, markedName: HtmlString, url: ?string, avatarUrl: ?string, isLifeEvent: bool, vault: ?string, isArchived: bool, isDeceased: bool, isPartial: bool, date: ?string, matchedLabel: ?string, matchedExcerpt: ?HtmlString}>, nextPageUrl: ?string}> */
+    /** @return list<array{key: string, id: string, label: string, total: int, rows: list<array{name: string, markedName: HtmlString, url: ?string, avatarUrl: ?string, isLifeEvent: bool, vault: ?string, isArchived: bool, isDeceased: bool, isPartial: bool, date: ?string, matchedLabel: ?string, matchedExcerpt: ?HtmlString}>, nextPageUrl: ?string, showsEnd: bool}> */
     public function groups(): array
     {
         if ($this->status() !== SearchRecords::SEARCHED) {
@@ -137,6 +137,7 @@ class SearchViewModel
                     'group' => $group['key'],
                     'page' => $results->currentPage() + 1,
                 ])) : null,
+                'showsEnd' => $results->currentPage() > 1,
             ];
         }
 
