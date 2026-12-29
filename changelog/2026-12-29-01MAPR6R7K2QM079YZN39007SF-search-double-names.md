@@ -3,7 +3,7 @@ id: 01MAPR6R7K2QM079YZN39007SF
 title: Contact search now finds names with a hyphen or an apostrophe
 type: fix
 area: Search
-published_at: 2026-12-25T14:03:18Z
+published_at: 2026-12-29T10:27:35Z
 link: /vaults
 ---
 Until now, the contact list and the contact pickers looked for what you typed as one piece of the name. Typing “jean pierre” found nobody named Jean-Pierre, and typing a name with the curly apostrophe your phone adds, like “O’Brien”, found nobody named O'Brien.

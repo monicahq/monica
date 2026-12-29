@@ -23,7 +23,6 @@ use App\Enums\ValueListEnum;
 use App\Helpers\LocaleCollation;
 use App\Helpers\NameFiling;
 use App\Helpers\ReservedAddressWords;
-use App\Helpers\SearchWords;
 use App\Helpers\SlugBuilder;
 use App\Models\Concerns\HasUuids;
 use App\Models\Concerns\ResolvesModelInVault;
@@ -1038,8 +1037,11 @@ class Contact extends Model
         $folded = LocaleCollation::foldForSearch($term, $locale);
         $lowered = mb_strtolower($term);
 
-        // Each word is looked for apart, so "jean pierre" finds Jean-Pierre and a curly apostrophe finds O'Brien.
-        $words = SearchWords::split($folded) ?: [$folded];
+        /*
+         * Each word is looked for apart, so "jean pierre" finds Jean-Pierre and a curly apostrophe finds O'Brien.
+         * A combining mark stays in its word, or the vowel signs of Hindi would cut a name into single letters.
+         */
+        $words = preg_split('/[^\p{L}\p{M}\p{N}]+/u', $folded, -1, PREG_SPLIT_NO_EMPTY) ?: [$folded];
 
         $holdsEveryWord = function (QueryBuilder|Builder $query, string $column) use ($words): void {
             foreach ($words as $word) {
