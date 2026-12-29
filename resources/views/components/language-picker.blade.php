@@ -24,6 +24,7 @@
 >
   <button
     type="button"
+    x-ref="trigger"
     @click="open = ! open"
     @click.outside="open = false"
     @keydown.escape.window="open = false"
@@ -47,7 +48,8 @@
     x-cloak
     x-show="open"
     x-transition.opacity.duration.120ms
-    class="absolute bottom-full mb-1.5 end-0 z-10 w-64 max-w-[calc(100vw-3rem)] overflow-hidden rounded-lg border border-hairline bg-canvas shadow-pop"
+    x-anchor.fixed.top-end.offset.6="$refs.trigger"
+    class="z-70 w-64 max-w-[calc(100vw-3rem)] overflow-hidden rounded-lg border border-hairline bg-canvas shadow-pop"
   >
     <div class="px-3 pt-2.5 pb-1.5 uppercase text-xs tracking-widest text-muted-soft">
       {{ __('Interface language') }}

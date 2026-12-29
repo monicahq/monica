@@ -39,4 +39,20 @@ final class IconButtonTest extends TestCase
         $this->blade('<x-icon-button type="submit" icon="mail" label="Send it to me now" />')
             ->assertSee('type="submit"', escape: false);
     }
+
+    #[Test]
+    public function its_words_sit_above_the_button_where_no_panel_can_hide_them(): void
+    {
+        $rendered = $this->blade('<x-icon-button icon="check" label="I am done with this one" />');
+
+        $rendered->assertSee('x-ref="trigger"', escape: false)
+            ->assertSee('x-anchor.fixed.top.offset.6="$refs.trigger"', escape: false);
+    }
+
+    #[Test]
+    public function its_words_sit_at_the_end_of_the_button_when_it_is_asked_to(): void
+    {
+        $this->blade('<x-icon-button icon="check" label="I am done with this one" align="right" />')
+            ->assertSee('x-anchor.fixed.top-end.offset.6="$refs.trigger"', escape: false);
+    }
 }

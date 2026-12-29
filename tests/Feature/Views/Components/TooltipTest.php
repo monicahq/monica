@@ -66,6 +66,14 @@ final class TooltipTest extends TestCase
             ->assertDontSee('role="tooltip"', escape: false);
     }
 
+    #[Test]
+    public function its_bubble_sits_above_the_mark_where_no_panel_can_hide_it(): void
+    {
+        $this->render()
+            ->assertSee('x-ref="trigger"', escape: false)
+            ->assertSee('x-anchor.fixed.top.offset.6="$refs.trigger"', escape: false);
+    }
+
     private function render(): TestView
     {
         return $this->blade('<x-tooltip text="Every year on 3 February"><x-icon name="alarm" :size="15" /></x-tooltip>');

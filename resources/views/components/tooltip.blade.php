@@ -21,6 +21,7 @@
 
 <span
   x-data="{ shown: false }"
+  x-ref="trigger"
   @mouseenter="shown = true"
   @mouseleave="shown = false"
   @focusin="shown = true"
@@ -46,7 +47,8 @@
     x-show="shown"
     x-cloak
     x-transition.opacity
+    x-anchor.fixed.top.offset.6="$refs.trigger"
     @if ($focusable || $describesControl) id="{{ $bubbleId }}" role="tooltip" @else aria-hidden="true" @endif
-    class="absolute bottom-full left-1/2 z-20 mb-1.5 w-max max-w-3xs -translate-x-1/2 rounded-md bg-primary px-2.5 py-1.5 text-xs text-balance text-on-primary shadow-pop"
+    class="z-70 w-max max-w-3xs rounded-md bg-primary px-2.5 py-1.5 text-xs text-balance text-on-primary shadow-pop"
   >{{ $text }}</span>
 </span>

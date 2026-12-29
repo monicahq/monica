@@ -48,6 +48,13 @@ final class MultiSelectTest extends TestCase
     }
 
     #[Test]
+    public function its_list_is_anchored_to_the_button_where_no_panel_can_hide_it(): void
+    {
+        $this->render($this->offering(['Sales']))
+            ->assertSee('x-anchor.fixed.bottom-start.offset.6="$refs.trigger"', escape: false);
+    }
+
+    #[Test]
     public function it_offers_to_add_a_value_only_when_it_is_given_the_words_for_it(): void
     {
         $items = $this->offering(['Sales']);
