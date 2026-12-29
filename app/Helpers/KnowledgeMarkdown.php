@@ -62,6 +62,7 @@ class KnowledgeMarkdown
             }
 
             $number++;
+            $node->data->set('attributes/id', "task-{$number}");
             $node->data->set('attributes/data-task', (string) $number);
             $node->data->set('attributes/aria-label', mb_trim(StringContainerHelper::getChildText($node->parent() ?? $node)));
         }
