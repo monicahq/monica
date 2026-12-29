@@ -94,6 +94,17 @@ final class ChangelogModerationViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_searches_comments_and_their_authors_whatever_the_letter_case(): void
+    {
+        $angela = User::factory()->create(['first_name' => 'Angela', 'last_name' => 'Martin', 'email' => 'Accounting@dundermifflin.com']);
+        ChangelogComment::factory()->create(['entry_id' => self::FEATURE, 'user_id' => $angela->id, 'body' => 'Sprinkles approves.']);
+
+        foreach (['sprinkles', 'angela', 'martin', 'accounting@'] as $search) {
+            $this->assertSame([self::FEATURE], array_column(new ChangelogModerationViewModel(tab: 'all', search: $search)->rows(), 'id'), $search);
+        }
+    }
+
+    #[Test]
     public function it_says_nothing_is_left_to_review(): void
     {
         $viewModel = new ChangelogModerationViewModel;
