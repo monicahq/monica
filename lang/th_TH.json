@@ -6184,6 +6184,7 @@
     "The timeline on the dashboard of a vault now holds every life event of the vault, not only yours. What is coming up comes first, nearest first, then one year at a time, grouped by month. A list of years beside it says how many life events each one holds.\n\nNarrow it to one person or one kind of life event, and the counts beside the years follow, so you see at once where those life events are. The list of recent life events beside the dashboard is gone, since the timeline now shows the same ones first.": "ไทม์ไลน์บนแดชบอร์ดของห้องนิรภัยตอนนี้แสดงกิจกรรมทั้งหมดของห้องนิรภัย ไม่ใช่เฉพาะของคุณ กิจกรรมที่กำลังจะถึงจะอยู่ก่อน โดยเรียงจากใกล้ที่สุด จากนั้นแสดงทีละปี จัดกลุ่มตามเดือน รายการปีที่อยู่ข้างกันบอกว่าแต่ละปีมีกิจกรรมกี่รายการ\n\nคุณสามารถกรองให้เหลือเพียงคนเดียวหรือกิจกรรมประเภทเดียว และตัวเลขข้างปีจะเปลี่ยนตาม ทำให้เห็นทันทีว่ากิจกรรมเหล่านั้นอยู่ที่ใด รายการกิจกรรมล่าสุดที่อยู่ข้างแดชบอร์ดถูกนำออกแล้ว เพราะตอนนี้ไทม์ไลน์แสดงกิจกรรมชุดเดียวกันไว้ก่อน",
     "The title on the timeline": "ชื่อเรื่องบนไทม์ไลน์",
     "The token the Telegram bot sends with.": "โทเค็นที่บอท Telegram ใช้ส่ง",
+    "The tooltip of the add button of a location, shown in full above the panel": "คำแนะนำของปุ่มเพิ่มสถานที่ แสดงครบถ้วนเหนือแผง",
     "The top bar, the vault dashboard and the list of people fit a phone better": "แถบด้านบน แดชบอร์ดของห้องนิรภัย และรายชื่อคนแสดงบนโทรศัพท์ได้ดีขึ้น",
     "The transaction is changed.": "เปลี่ยนธุรกรรมแล้ว",
     "The transaction is deleted.": "ลบธุรกรรมแล้ว",

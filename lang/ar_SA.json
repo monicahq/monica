@@ -6184,6 +6184,7 @@
     "The timeline on the dashboard of a vault now holds every life event of the vault, not only yours. What is coming up comes first, nearest first, then one year at a time, grouped by month. A list of years beside it says how many life events each one holds.\n\nNarrow it to one person or one kind of life event, and the counts beside the years follow, so you see at once where those life events are. The list of recent life events beside the dashboard is gone, since the timeline now shows the same ones first.": "يضم الخط الزمني في لوحة معلومات الخزنة الآن كل الأحداث الحياتية في الخزنة، لا أحداثك وحدك. يأتي القادم أولًا، الأقرب فالأقرب، ثم سنة بسنة، مجمّعةً بحسب الشهر. وتبيّن قائمة السنوات بجانبه عدد الأحداث الحياتية في كل سنة.\n\nضيّقه إلى شخص واحد أو نوع واحد من الأحداث الحياتية، فتتبع الأعداد بجانب السنوات ذلك، فترى فورًا أين تقع تلك الأحداث. وقد أُزيلت قائمة الأحداث الحياتية الأخيرة بجانب لوحة المعلومات، لأن الخط الزمني يعرض الآن الأحداث نفسها أولًا.",
     "The title on the timeline": "العنوان على الخط الزمني",
     "The token the Telegram bot sends with.": "الرمز الذي يرسل به بوت Telegram.",
+    "The tooltip of the add button of a location, shown in full above the panel": "تلميح زر الإضافة في الموقع، معروضًا كاملًا فوق اللوحة",
     "The top bar, the vault dashboard and the list of people fit a phone better": "الشريط العلوي ولوحة معلومات الخزنة وقائمة الأشخاص تناسب الهاتف بشكل أفضل",
     "The transaction is changed.": "عُدّلت المعاملة.",
     "The transaction is deleted.": "حُذفت المعاملة.",

@@ -6184,6 +6184,7 @@
     "The timeline on the dashboard of a vault now holds every life event of the vault, not only yours. What is coming up comes first, nearest first, then one year at a time, grouped by month. A list of years beside it says how many life events each one holds.\n\nNarrow it to one person or one kind of life event, and the counts beside the years follow, so you see at once where those life events are. The list of recent life events beside the dashboard is gone, since the timeline now shows the same ones first.": "보관함 대시보드의 타임라인에 이제 내 활동만이 아니라 보관함의 모든 활동이 표시됩니다. 예정된 활동이 가까운 순으로 먼저 나오고, 그다음은 한 해씩 월별로 묶여 나옵니다. 옆의 연도 목록에는 각 연도에 활동이 몇 개 있는지 표시됩니다.\n\n한 사람이나 한 종류의 활동으로 좁히면 연도 옆의 숫자도 그에 맞게 바뀌어, 해당 활동이 어디에 있는지 바로 알 수 있습니다. 타임라인이 같은 활동을 먼저 보여 주므로, 대시보드 옆에 있던 최근 활동 목록은 없어졌습니다.",
     "The title on the timeline": "타임라인에 표시되는 제목",
     "The token the Telegram bot sends with.": "텔레그램 봇이 보낼 때 쓰는 토큰.",
+    "The tooltip of the add button of a location, shown in full above the panel": "장소를 추가하는 버튼의 툴팁, 패널 위에 온전히 표시되어 있습니다",
     "The top bar, the vault dashboard and the list of people fit a phone better": "상단 바, 보관함 대시보드, 사람 목록이 휴대폰에 더 잘 맞습니다",
     "The transaction is changed.": "거래를 변경했습니다.",
     "The transaction is deleted.": "거래를 삭제했습니다.",

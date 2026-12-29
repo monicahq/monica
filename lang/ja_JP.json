@@ -6184,6 +6184,7 @@
     "The timeline on the dashboard of a vault now holds every life event of the vault, not only yours. What is coming up comes first, nearest first, then one year at a time, grouped by month. A list of years beside it says how many life events each one holds.\n\nNarrow it to one person or one kind of life event, and the counts beside the years follow, so you see at once where those life events are. The list of recent life events beside the dashboard is gone, since the timeline now shows the same ones first.": "保管庫のダッシュボードにあるタイムラインに、あなたのものだけでなく、その保管庫のすべてのアクティビティが表示されるようになりました。今後のものが近い順に先頭に並び、その後は1年ずつ、月ごとにまとめて表示されます。横の年の一覧には、各年のアクティビティの件数が表示されます。\n\n特定の人や特定の種類のアクティビティに絞り込むと、年の横の件数もそれに合わせて変わるため、該当するアクティビティがどこにあるかがすぐに分かります。ダッシュボードの横にあった最近のアクティビティの一覧は、タイムラインが同じものを先頭に表示するため、なくなりました。",
     "The title on the timeline": "タイムラインに表示されるタイトル",
     "The token the Telegram bot sends with.": "Telegram ボットが送信に使用するトークン。",
+    "The tooltip of the add button of a location, shown in full above the panel": "場所を追加するボタンのツールチップ、パネルの上に丸ごと表示されています",
     "The top bar, the vault dashboard and the list of people fit a phone better": "トップバー、保管庫のダッシュボード、人の一覧がスマートフォンで見やすくなりました",
     "The transaction is changed.": "取引を変更しました。",
     "The transaction is deleted.": "取引を削除しました。",

@@ -6184,6 +6184,7 @@
     "The timeline on the dashboard of a vault now holds every life event of the vault, not only yours. What is coming up comes first, nearest first, then one year at a time, grouped by month. A list of years beside it says how many life events each one holds.\n\nNarrow it to one person or one kind of life event, and the counts beside the years follow, so you see at once where those life events are. The list of recent life events beside the dashboard is gone, since the timeline now shows the same ones first.": "保险库仪表盘上的时间线现在包含该保险库的所有活动，而不只是你的活动。即将到来的活动排在最前，按时间由近到远，之后按年份逐年显示，并按月分组。旁边的年份列表会显示每一年包含多少条活动。\n\n你可以只看某个人或某一类活动，年份旁边的数字也会随之变化，让你立刻看到这些活动在哪里。仪表盘旁边的最近活动列表已移除，因为时间线现在会把相同的活动排在最前。",
     "The title on the timeline": "时间线上的标题",
     "The token the Telegram bot sends with.": "Telegram 机器人发送时所用的令牌。",
+    "The tooltip of the add button of a location, shown in full above the panel": "添加地点按钮的工具提示，在面板上方完整显示",
     "The top bar, the vault dashboard and the list of people fit a phone better": "顶部栏、保险库仪表盘和人员列表更适合在手机上使用",
     "The transaction is changed.": "交易已修改。",
     "The transaction is deleted.": "交易已删除。",
