@@ -4,7 +4,7 @@ title: Aggiungi i tuoi tipi di attività
 description: Aggiungi i tipi di attività che ti servono, come una cena del Ringraziamento, con un’icona, un colore e una categoria.
 slug: tipi-di-attivita
 section: modelli-e-personalizzazione
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Aggiungi i tuoi tipi di attività
@@ -54,7 +54,7 @@ Ogni pagina di contatto mostra **Ultimo contatto**: il giorno dell’ultima atti
 - Una notizia su una sola persona, come un **Trasloco**, un **Nuovo lavoro** o una **Malattia**, no. Registrare che Jim si è trasferito non vuol dire che hai visto Jim.
 - Un tipo che aggiungi lo aggiorna finché non lo disattivi.
 
-Un’attività datata nel futuro conta dal suo giorno. Quando cambi **C’ero** su un’attività che hai registrato, Monica ricalcola la data per tutti quelli che ne fanno parte. Quando cambi l’interruttore su un tipo, Monica ricalcola la data per tutti quelli che hanno partecipato a un’attività di quel tipo, e ci vuole un momento.
+Un’attività datata nel futuro conta dal suo giorno, e una che dura più giorni conta fino all’ultimo dei suoi giorni già arrivato. Quando cambi **C’ero** su un’attività che hai registrato, Monica ricalcola la data per tutti quelli che ne fanno parte. Quando cambi l’interruttore su un tipo, Monica ricalcola la data per tutti quelli che hanno partecipato a un’attività di quel tipo, e ci vuole un momento.
 
 ## Smetti di proporre un tipo, o eliminalo
 

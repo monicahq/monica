@@ -4,7 +4,7 @@ title: Kirjaa jokin tapahtunut
 description: Lisää jokin tiettynä päivänä tapahtunut, kuten häät tai muutto, ja listaa mukana olleet, jotta se näkyy jokaisen sivulla.
 slug: kirjaa-jokin-tapahtunut
 section: suhteet-ja-aktiviteetit
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Kirjaa jokin tapahtunut
@@ -27,7 +27,7 @@ Paneelissa lukee **Vaihe 1/2 · Valitse, mitä tapahtui**. Valitse luokka ja sit
 :::
 
 :::step title="Anna päivämäärä"
-Paneeli siirtyy avioliiton tietoihin tyypin ja luokan alle. Anna kohtaan **Milloin** 17. toukokuuta 2001.
+Paneeli siirtyy avioliiton tietoihin tyypin ja luokan alle. Anna kohtaan **Milloin** 17. toukokuuta 2001. Jos jokin kesti useita päiviä, kuten matka, valitse myös **Lisää päättymispäivä**.
 :::
 
 :::step title="Kerro, olitko paikalla"
@@ -45,7 +45,7 @@ Kohdassa **Keitä muita oli paikalla** Chandler on jo listassa, koska tapahtuma 
 :::
 
 :::step title="Lisää tiedot, jotka haluat säilyttää"
-Valitse kohdassa **Lisää tieto**, mitä haluat säilyttää: **Yhteenveto**, otsikko jonka aikajana näyttää, **Kuvaus**, **Paikka**, **Kesto** ja tyypin kentät, kuten **Seremonian laji** avioliitolle. Jokainen avautuu omalle rivilleen, ja rivin päässä oleva rasti poistaa sen. **Kesto** ottaa luvun minuutteina tai tunteina. Kenttä, joka tarjoaa muutaman vaihtoehdon, näyttää ne vierekkäin: valitse yksi, ja valitse se uudelleen tyhjentääksesi. Kaikki tässä on vapaaehtoista.
+Valitse kohdassa **Lisää tieto**, mitä haluat säilyttää: **Yhteenveto**, otsikko jonka aikajana näyttää, **Kuvaus**, **Paikka**, **Kesto** ja tyypin kentät, kuten **Seremonian laji** avioliitolle. Jokainen avautuu omalle rivilleen, ja rivin päässä oleva rasti poistaa sen. **Kesto** ottaa luvun minuutteina, tunteina tai päivinä. Kenttä, joka tarjoaa muutaman vaihtoehdon, näyttää ne vierekkäin: valitse yksi, ja valitse se uudelleen tyhjentääksesi. Kaikki tässä on vapaaehtoista.
 
 ::screenshot{label="Aktiviteettipaneeli Monican ja Chandlerin häille, Avioliitto-tyyppi, päivämäärä, vieraat kohdassa Keitä oli paikalla sekä tiedot Yhteenveto, Kuvaus ja Paikka" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Valitse **Lisää aikajanalle**.
 ::::
 
 Monica vahvistaa, että avioliitto on jokaisen listaamasi henkilön aikajanalla, ja merkitsee uuden kohdan tekstillä **Juuri lisätty**.
+
+## Kirjaa jotain, mikä kesti useita päiviä
+
+Matka, konferenssi tai vierailu perheen luona kattaa useamman kuin yhden päivän. Kirjaa se kerran, ensimmäisen ja viimeisen päivänsä kanssa.
+
+Sanotaan, että Monica ja Chandler olivat Lontoossa 19. joulukuuta alkaen 22. joulukuuta asti. Anna kohtaan **Milloin** 19. joulukuuta. Valitse **Lisää päättymispäivä** ja anna sitten 22. joulukuuta. Monica laskee päivät viereen: **4 kalenteripäivää**, ensimmäinen ja viimeinen mukaan luettuina.
+
+- **Jokainen listaamasi henkilö oli paikalla koko oleskelun ajan.** Jos Joey tuli mukaan vain yhdeksi illaksi, kirjaa se ilta omana aktiviteettinaan.
+- **Päättymispäivä ei voi olla ennen alkamispäivää.** Päättyminen samana päivänä kuin alkaminen on yksi päivä, ja Monica tallentaa sen yhtenä.
+- **Viimeksi yhteydessä seuraa päiviä.** Jos olit paikalla, se siirtyy eteenpäin matkan jokaisena päivänä ja pysähtyy viimeiseen. Sivu @doc(life-events.keep-in-touch) kertoo, mitä se muuttaa.
+
+Tehdäksesi siitä taas yhden päivän valitse päättymispäivän vierestä **Poista** ja tallenna sitten.
+
+Päättymispäivä ja **Kesto** vastaavat kahteen kysymykseen. Päivämäärät kertovat, mitkä päivät tapahtuma kattaa. Kesto kertoo, kuinka kauan se vei: konferenssi voi kestää maanantaista perjantaihin ja viedä 20 tuntia. Täytä toinen, molemmat tai ei kumpaakaan.
+
+Voit lisätä päättymispäivän henkilön sivulta, yleiskatsauksesta ja ryhmän sivulta.
 
 ## Lisää aktiviteetti yleiskatsauksesta
 

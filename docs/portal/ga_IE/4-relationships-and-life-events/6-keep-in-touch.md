@@ -4,7 +4,7 @@ title: Coinnigh i dteagmháil leis na daoine is tábhachtaí
 description: Roghnaigh cé chomh minic is mian leat dul i dteagmháil arís le duine, sórtáil gach duine de réir rithime ar bhord, féach cé leis a bhféadfadh sé a bheith in am dul i dteagmháil arís, cuir moladh ar athlá, agus faigh ríomhphost faoi.
 slug: coinnigh-i-dteagmhail-leis-na-daoine-is-tabhachtai
 section: gaolta-agus-gniomhaiochtai
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Coinnigh i dteagmháil leis na daoine is tábhachtaí
@@ -58,6 +58,7 @@ Leanann roinnt rudaí as seo:
 - **Ní charnaíonn nóiméid a cailleadh.** Mura bhfaca tú Phoebe le cúig mhí, molfar í uair amháin, ní cúig huaire.
 - **Athchomhairtear ón lá céanna nuair a athraítear an rithim.** Athraigh Phoebe ó gach mí go gach trí mhí, agus bogann an chéad nóiméad eile go trí mhí tar éis duit í a fheiceáil go deireanach.
 - **Comhairtear gníomhaíocht atá le teacht ar a lá.** Bogann dinnéar atá pleanáilte don Aoine seo chugainn I dteagmháil go deireanach nuair a thagann an Aoine sin, ní roimhe.
+- **Comhairtear gníomhaíocht a mhaireann roinnt laethanta suas go dtí a lá deireanach.** Caith an 19 go dtí an 22 Nollaig le Phoebe, agus bogann I dteagmháil go deireanach ar aghaidh gach lá, ansin fanann sé ar an 22 Nollaig.
 
 ## Cuir moladh ar athlá
 

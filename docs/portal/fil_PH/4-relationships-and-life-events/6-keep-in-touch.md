@@ -4,7 +4,7 @@ title: Manatiling magkausap ang mga taong mahalaga
 description: Piliin kung gaano kadalas mo gustong makausap ang isang tao, pagpangkat-pangkatin ang lahat ayon sa ritmo sa isang board, tingnan kung sino ang maaaring oras nang kausapin muli, i-snooze ang mungkahi, at tumanggap ng email tungkol dito.
 slug: manatiling-magkausap-ang-mga-taong-mahalaga
 section: mga-relasyon-at-aktibidad
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Manatiling magkausap ang mga taong mahalaga
@@ -58,6 +58,7 @@ May ilang bagay na kasunod nito:
 - **Hindi nag-iipon ang mga lumipas na sandali.** Kung limang buwan mo nang hindi nakikita si Phoebe, isang beses lang siya imumungkahi, hindi limang beses.
 - **Binibilang ulit mula sa parehong araw kapag binago ang ritmo.** Palitan si Phoebe mula bawat buwan tungo sa bawat tatlong buwan, at lilipat ang susunod na sandali sa tatlong buwan matapos mo siyang huling makita.
 - **Binibilang sa mismong araw ang aktibidad sa hinaharap.** Ang hapunang nakaplano sa susunod na Biyernes ay magpapalipat ng Huling nag-usap pagdating ng Biyernes na iyon, hindi bago iyon.
+- **Binibilang hanggang sa huling araw ang aktibidad na tumatagal nang ilang araw.** Gumugol ng 19 hanggang 22 Disyembre kasama si Phoebe, at lilipat pasulong ang Huling nag-usap sa bawat araw, saka mananatili sa 22 Disyembre.
 
 ## I-snooze ang mungkahi
 

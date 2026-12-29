@@ -4,7 +4,7 @@ title: Pidä yhteyttä sinulle tärkeisiin ihmisiin
 description: Valitse, kuinka usein haluat ottaa yhteyttä johonkuhun, lajittele kaikki rytmin mukaan taululla, katso, kenelle voisi olla aika ottaa yhteyttä, torkuta ehdotus ja saa siitä sähköposti.
 slug: pida-yhteytta
 section: suhteet-ja-aktiviteetit
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Pidä yhteyttä sinulle tärkeisiin ihmisiin
@@ -58,6 +58,7 @@ Tästä seuraa muutama asia:
 - **Ohitetut hetket eivät kasaannu.** Jos et ole nähnyt Phoebea viiteen kuukauteen, hänet ehdotetaan kerran, ei viisi kertaa.
 - **Rytmin muuttaminen laskee uudelleen samasta päivästä.** Muuta Phoebe joka kuukausi -rytmistä kolmen kuukauden välein -rytmiin, ja seuraava hetki siirtyy kolmen kuukauden päähän siitä, kun viimeksi näit hänet.
 - **Tuleva tapahtuma lasketaan omana päivänään.** Ensi perjantaiksi suunniteltu illallinen siirtää Viimeksi yhteydessä -tietoa, kun se perjantai koittaa, ei aiemmin.
+- **Useita päiviä kestävä tapahtuma lasketaan viimeiseen päiväänsä asti.** Vietä Phoeben kanssa aikaa 19. joulukuuta alkaen 22. joulukuuta asti, niin Viimeksi yhteydessä -tieto siirtyy eteenpäin joka päivä ja jää sitten 22. joulukuuta.
 
 ## Torkuta ehdotus
 

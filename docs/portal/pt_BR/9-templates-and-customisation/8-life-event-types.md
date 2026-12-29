@@ -4,7 +4,7 @@ title: Adicione os seus próprios tipos de atividade
 description: Adicione os tipos de atividade de que você precisa, como uma ceia, com um ícone, uma cor e uma categoria.
 slug: adicione-seus-proprios-tipos-de-atividade
 section: modelos-e-personalizacao
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Adicione os seus próprios tipos de atividade
@@ -54,7 +54,7 @@ A página de cada contato mostra **Último contato**: o dia da última atividade
 - Uma notícia sobre uma pessoa, como uma **Mudança**, um **Emprego novo** ou uma **Doença**, não atualiza. Registrar que Jim se mudou não significa que você viu Jim.
 - Um tipo que você adiciona a atualiza até que você o desligue.
 
-Uma atividade datada no futuro conta a partir do dia dela. Quando você muda **Eu estava lá** em uma atividade que registrou, o Monica calcula a data de novo para todos os que participaram dela. Quando você muda o interruptor em um tipo, o Monica calcula a data de novo para todos os que participaram de uma atividade desse tipo, o que leva um instante.
+Uma atividade datada no futuro conta a partir do dia dela, e uma que dura vários dias conta até o último dos dias dela que já chegou. Quando você muda **Eu estava lá** em uma atividade que registrou, o Monica calcula a data de novo para todos os que participaram dela. Quando você muda o interruptor em um tipo, o Monica calcula a data de novo para todos os que participaram de uma atividade desse tipo, o que leva um instante.
 
 ## Deixe de oferecer um tipo, ou excluí-lo
 

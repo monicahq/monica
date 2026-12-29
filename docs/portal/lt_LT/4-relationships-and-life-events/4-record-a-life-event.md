@@ -4,7 +4,7 @@ title: Užrašykite, kas įvyko
 description: Pridėkite tai, kas įvyko tam tikrą dieną, pavyzdžiui, vestuves ar persikraustymą, ir nurodykite dalyvius, kad tai būtų matoma kiekvieno puslapyje.
 slug: uzrasykite-kas-ivyko
 section: rysiai-ir-veiklos
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Užrašykite, kas įvyko
@@ -27,7 +27,7 @@ Skydelyje parašyta **1 žingsnis iš 2 · Pasirinkite, kas įvyko**. Pasirinkit
 :::
 
 :::step title="Įveskite datą"
-Skydelis pereina prie santuokos informacijos, po jos tipu ir kategorija. Lauke **Kada** įveskite 2001 m. gegužės 17 d.
+Skydelis pereina prie santuokos informacijos, po jos tipu ir kategorija. Lauke **Kada** įveskite 2001 m. gegužės 17 d. Jei kažkas truko kelias dienas, pavyzdžiui, kelionė, pasirinkite ir **Pridėti pabaigos datą**.
 :::
 
 :::step title="Nurodykite, ar ten buvote"
@@ -45,7 +45,7 @@ Skiltyje **Kas dar ten buvo** Chandler jau įrašytas, nes įvykis yra jo puslap
 :::
 
 :::step title="Pridėkite norimą išsaugoti informaciją"
-Skiltyje **Pridėti detalę** pasirinkite, ką norite išsaugoti: **Suvestinė**, pavadinimas, kurį rodo laiko juosta, **Aprašymas**, **Vieta**, **Trukmė** ir to tipo laukai, pavyzdžiui, santuokos **Ceremonijos rūšis**. Kiekvienas atsidaro savo eilutėje, o kryžiukas eilutės gale ją pašalina. **Trukmė** priima skaičių minutėmis arba valandomis. Laukas, siūlantis kelis pasirinkimus, rodo juos greta: pasirinkite vieną, o pasirinkę dar kartą atšauksite. Viskas čia neprivaloma.
+Skiltyje **Pridėti detalę** pasirinkite, ką norite išsaugoti: **Suvestinė**, pavadinimas, kurį rodo laiko juosta, **Aprašymas**, **Vieta**, **Trukmė** ir to tipo laukai, pavyzdžiui, santuokos **Ceremonijos rūšis**. Kiekvienas atsidaro savo eilutėje, o kryžiukas eilutės gale ją pašalina. **Trukmė** priima skaičių minutėmis, valandomis arba dienomis. Laukas, siūlantis kelis pasirinkimus, rodo juos greta: pasirinkite vieną, o pasirinkę dar kartą atšauksite. Viskas čia neprivaloma.
 
 ::screenshot{label="Veiklos skydelis Monica ir Chandler vestuvėms: tipas Santuoka, data, svečiai skiltyje Kas ten buvo ir detalės Suvestinė, Aprašymas ir Vieta" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Pasirinkite **Pridėti į laiko juostą**.
 ::::
 
 Monica patvirtina, kad santuoka yra visų išvardytų žmonių laiko juostoje, o naują įrašą pažymi **Ką tik pridėta**.
+
+## Užrašykite tai, kas truko kelias dienas
+
+Kelionė, konferencija ar viešnagė pas šeimą trunka ilgiau nei vieną dieną. Užrašykite ją vieną kartą, nurodydami pirmąją ir paskutinę dieną.
+
+Tarkime, Monica ir Chandler išvyko į Londoną nuo gruodžio 19 d. iki 22 d. Lauke **Kada** įveskite gruodžio 19 d. Pasirinkite **Pridėti pabaigos datą**, tada įveskite gruodžio 22 d. Monica šalia suskaičiuoja dienas: **4 kalendorinės dienos**, įskaitant pirmąją ir paskutinę.
+
+- **Visi jūsų nurodyti žmonės ten buvo visą viešnagę.** Jei Joey prisijungė tik vienam vakarui, užrašykite tą vakarą kaip atskirą veiklą.
+- **Pabaigos data negali būti ankstesnė už pradžios datą.** Pabaiga tą pačią dieną kaip pradžia yra viena diena, ir Monica ją išsaugo kaip vieną.
+- **Paskutinį kartą bendrauta seka dienas.** Jei ten buvote, ji pasislenka kiekvieną kelionės dieną ir sustoja ties paskutine. @doc(life-events.keep-in-touch) paaiškina, ką tai pakeičia.
+
+Norėdami vėl padaryti vieną dieną, pasirinkite **Pašalinti** šalia pabaigos datos ir išsaugokite.
+
+Pabaigos data ir **Trukmė** atsako į du klausimus. Datos nurodo, kurias dienas veikla apima. Trukmė nurodo, kiek laiko užtruko: konferencija gali vykti nuo pirmadienio iki penktadienio ir trukti 20 valandų. Užpildykite vieną, abu arba nė vieno.
+
+Pabaigos datą galite pridėti iš žmogaus puslapio, iš skydelio ir iš grupės puslapio.
 
 ## Pridėkite veiklą iš skydelio
 

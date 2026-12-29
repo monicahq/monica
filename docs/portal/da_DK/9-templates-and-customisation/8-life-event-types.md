@@ -4,7 +4,7 @@ title: Tilføj dine egne aktivitetstyper
 description: Tilføj de aktivitetstyper, du har brug for, såsom en julefrokost, med et ikon, en farve og en kategori.
 slug: tilfoj-dine-egne-aktivitetstyper
 section: skabeloner-og-tilpasning
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Tilføj dine egne aktivitetstyper
@@ -54,7 +54,7 @@ Hver kontakts side viser **Sidste kontakt**: dagen for den seneste aktivitet, du
 - Nyt om én person, såsom en **Flytning**, et **Nyt job** eller en **Sygdom**, gør ikke. At notere, at Jim flyttede, betyder ikke, at du så Jim.
 - En type, du tilføjer, opdaterer den, indtil du slår det fra.
 
-En aktivitet med en dato i fremtiden tæller fra sin dag. Når du ændrer **Jeg var der** på en aktivitet, du har noteret, regner Monica datoen ud igen for alle i den. Når du ændrer indstillingen på en type, regner Monica datoen ud igen for alle, der deltog i en aktivitet af den type, hvilket tager et øjeblik.
+En aktivitet med en dato i fremtiden tæller fra sin dag, og en, der varer flere dage, tæller til og med sin sidste dag, så vidt den er nået. Når du ændrer **Jeg var der** på en aktivitet, du har noteret, regner Monica datoen ud igen for alle i den. Når du ændrer indstillingen på en type, regner Monica datoen ud igen for alle, der deltog i en aktivitet af den type, hvilket tager et øjeblik.
 
 ## Hold op med at tilbyde en type, eller slet den
 

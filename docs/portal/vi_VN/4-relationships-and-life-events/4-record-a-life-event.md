@@ -4,7 +4,7 @@ title: Ghi lại điều đã xảy ra
 description: Thêm một điều đã xảy ra vào một ngày, chẳng hạn đám cưới hay chuyển nhà, và liệt kê những ai tham gia để nó hiển thị trên trang của mỗi người.
 slug: ghi-lai-dieu-da-xay-ra
 section: quan-he-va-hoat-dong
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Ghi lại điều đã xảy ra
@@ -27,7 +27,7 @@ Bảng ghi **Bước 1 trên 2 · Chọn điều đã xảy ra**. Chọn một d
 :::
 
 :::step title="Nhập ngày"
-Bảng chuyển sang chi tiết của việc kết hôn, bên dưới loại và danh mục của nó. Trong **Khi nào**, nhập 17 tháng 5 năm 2001.
+Bảng chuyển sang chi tiết của việc kết hôn, bên dưới loại và danh mục của nó. Trong **Khi nào**, nhập 17 tháng 5 năm 2001. Với điều kéo dài nhiều ngày, chẳng hạn một chuyến đi, hãy chọn cả **Thêm ngày kết thúc**.
 :::
 
 :::step title="Cho biết bạn có mặt hay không"
@@ -45,7 +45,7 @@ Dưới **Còn ai khác có mặt**, Chandler đã có sẵn trong danh sách, v
 :::
 
 :::step title="Thêm những chi tiết bạn muốn giữ"
-Dưới **Thêm chi tiết**, chọn thứ bạn muốn giữ: **Tóm tắt**, tiêu đề mà dòng thời gian hiển thị, **Mô tả**, **Nơi chốn**, **Khoảng thời gian**, và các trường của loại đó, chẳng hạn **Hình thức nghi lễ** cho một đám cưới. Mỗi thứ mở ra trên một dòng riêng, và dấu thập ở cuối dòng sẽ gỡ nó đi. **Khoảng thời gian** nhận một con số tính bằng phút hoặc giờ. Một trường đưa ra vài lựa chọn sẽ hiển thị chúng cạnh nhau: chọn một, và chọn lại để bỏ chọn. Mọi thứ ở đây đều không bắt buộc.
+Dưới **Thêm chi tiết**, chọn thứ bạn muốn giữ: **Tóm tắt**, tiêu đề mà dòng thời gian hiển thị, **Mô tả**, **Nơi chốn**, **Khoảng thời gian**, và các trường của loại đó, chẳng hạn **Hình thức nghi lễ** cho một đám cưới. Mỗi thứ mở ra trên một dòng riêng, và dấu thập ở cuối dòng sẽ gỡ nó đi. **Khoảng thời gian** nhận một con số tính bằng phút, giờ hoặc ngày. Một trường đưa ra vài lựa chọn sẽ hiển thị chúng cạnh nhau: chọn một, và chọn lại để bỏ chọn. Mọi thứ ở đây đều không bắt buộc.
 
 ::screenshot{label="Bảng hoạt động cho đám cưới của Monica và Chandler, với loại Kết hôn, ngày, các vị khách dưới Những ai có mặt, và các chi tiết Tóm tắt, Mô tả và Nơi chốn" src="1-contacts.lifeEvents.edit.webp"}
 :::
@@ -56,6 +56,22 @@ Chọn **Thêm vào dòng thời gian**.
 ::::
 
 Monica xác nhận rằng việc kết hôn đã nằm trên dòng thời gian của tất cả những người bạn đã liệt kê, và đánh dấu mục mới là **Vừa thêm**.
+
+## Ghi lại điều đã kéo dài nhiều ngày
+
+Một chuyến đi, một hội nghị hay một kỳ ở lại với gia đình trải qua hơn một ngày. Hãy ghi nó một lần, với ngày đầu và ngày cuối.
+
+Giả sử Monica và Chandler đi London từ ngày 19 đến ngày 22 tháng 12. Trong **Khi nào**, nhập 19 tháng 12. Chọn **Thêm ngày kết thúc**, rồi nhập 22 tháng 12. Monica đếm số ngày bên cạnh: **4 ngày theo lịch**, tính cả ngày đầu và ngày cuối.
+
+- **Tất cả những người bạn liệt kê đều có mặt suốt chuyến đi.** Nếu Joey chỉ đến một buổi tối, hãy ghi buổi tối đó thành một hoạt động riêng.
+- **Ngày kết thúc không thể trước ngày bắt đầu.** Kết thúc cùng ngày với bắt đầu là một ngày duy nhất, và Monica lưu nó như một ngày.
+- **Liên lạc lần cuối đi theo các ngày.** Nếu bạn có mặt, nó dời tới mỗi ngày của chuyến đi và dừng ở ngày cuối. @doc(life-events.keep-in-touch) giải thích điều đó thay đổi gì.
+
+Để trở lại thành một ngày, chọn **Bỏ** bên cạnh ngày kết thúc, rồi lưu.
+
+Ngày kết thúc và **Khoảng thời gian** trả lời hai câu hỏi. Các ngày cho biết hoạt động bao trùm những ngày nào. Khoảng thời gian cho biết nó mất bao lâu: một hội nghị có thể diễn ra từ thứ Hai đến thứ Sáu và mất 20 giờ. Hãy điền một trong hai, cả hai hoặc không điền gì.
+
+Bạn có thể thêm ngày kết thúc từ trang của một người, từ trang tổng quan và từ trang của một nhóm.
 
 ## Thêm một hoạt động từ trang tổng quan
 

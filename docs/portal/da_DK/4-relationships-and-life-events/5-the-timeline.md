@@ -4,7 +4,7 @@ title: Sådan virker tidslinjen
 description: Lær, hvorfor en aktivitet vises på siden for alle, der deltog, hvordan tidslinjen for en boks er organiseret, og i hvilken rækkefølge posterne vises.
 slug: tidslinjen
 section: relationer-og-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Sådan virker tidslinjen
@@ -54,6 +54,14 @@ Tidslinjen viser en side med poster ad gangen. Nederst vælger du **Vis flere** 
 En post viser typen af aktivitet eller dens sammendrag, dens dato og de oplysninger, du valgte at udfylde, for eksempel stedet, beskrivelsen og typens felter. Hver type har sit eget ikon og sin egen farve i begyndelsen af linjen, så en flytning og et bryllup ser forskellige ud ved første øjekast.
 
 To korte mærker hjælper dig med at finde dine egne ændringer: **Lige tilføjet** markerer en aktivitet, du netop har registreret, og **Redigeret** en, du netop har ændret.
+
+## Aktiviteter, der varer flere dage
+
+En aktivitet med en slutdato er én post, uanset hvor lang den er. Den viser begge datoer og antallet af dage, for eksempel **19. december til 22. december · 4 dage**, og står under den dag, den begyndte. En rejse fra 30. december til 2. januar står i december, med begge år skrevet ud.
+
+På oversigten står der **Foregår nu** ved en aktivitet, der er i gang. Den står under **Kommende** den dag, den begynder, og derefter under **Tidligere** fra den næste dag, selv før den slutter. Når den er forbi, tæller posten fra sin sidste dag.
+
+Hvis du også har udfyldt en varighed, viser en persons side den på sin egen linje, for eksempel **Varighed: 3 dage**.
 
 ## Aktiviteter og relationer
 

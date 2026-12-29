@@ -4,7 +4,7 @@ title: Cuir do chineálacha gníomhaíochta féin leis
 description: Cuir leis na cineálacha gníomhaíochta a theastaíonn uait, mar dhinnéar Lá an Altaithe, le híocón, dath agus catagóir.
 slug: cinealacha-gniomhaiochta
 section: teimpleid-agus-saincheapadh
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Cuir do chineálacha gníomhaíochta féin leis
@@ -54,7 +54,7 @@ Taispeánann gach leathanach teagmhálaí **I dteagmháil go deireanach**: lá n
 - Ní nuashonraíonn nuacht faoi dhuine amháin, mar **Aistriú tí**, **Post nua** nó **Tinneas**, é. Ní chiallaíonn an fhíric gur bhog Jim tí a thaifeadadh gur chonaic tú Jim.
 - Nuashonraíonn cineál a chuireann tú leis é go dtí go múchann tú é.
 
-Comhairítear gníomhaíocht a bhfuil dáta sa todhchaí léi ón lá sin. Nuair a athraíonn tú **Bhí mé ann** ar ghníomhaíocht a thaifead tú, oibríonn Monica an dáta amach arís do gach duine ann. Nuair a athraíonn tú an lasc ar chineál, oibríonn Monica an dáta amach arís do gach duine a ghlac páirt i ngníomhaíocht den chineál sin, rud a thógann nóiméad.
+Comhairítear gníomhaíocht a bhfuil dáta sa todhchaí léi ón lá sin, agus comhairítear ceann a mhaireann roinnt laethanta suas go dtí an lá deireanach de atá tagtha cheana. Nuair a athraíonn tú **Bhí mé ann** ar ghníomhaíocht a thaifead tú, oibríonn Monica an dáta amach arís do gach duine ann. Nuair a athraíonn tú an lasc ar chineál, oibríonn Monica an dáta amach arís do gach duine a ghlac páirt i ngníomhaíocht den chineál sin, rud a thógann nóiméad.
 
 ## Stop ag tabhairt cineáil, nó scrios é
 

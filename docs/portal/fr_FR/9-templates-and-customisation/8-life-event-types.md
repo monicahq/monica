@@ -4,7 +4,7 @@ title: Ajouter vos propres types d’événement de vie
 description: Ajoutez les types d’événement de vie dont vous avez besoin, comme un dîner de Noël, avec une icône, une couleur et une catégorie.
 slug: ajouter-vos-propres-types-d-evenement-de-vie
 section: modeles-et-personnalisation
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Ajouter vos propres types d’événement de vie
@@ -54,7 +54,7 @@ La page de chaque contact affiche **Dernier contact** : le jour du dernier év�
 - Une nouvelle au sujet d’une seule personne, comme un **Déménagement**, un **Nouvel emploi** ou une **Maladie**, ne le met pas à jour. Noter que Jim a déménagé ne veut pas dire que vous avez vu Jim.
 - Un type que vous ajoutez le met à jour jusqu’à ce que vous le désactiviez.
 
-Un événement de vie daté dans le futur compte à partir de son jour. Quand vous modifiez **J’y étais** sur un événement de vie que vous avez enregistré, Monica recalcule la date pour toutes les personnes concernées. Quand vous modifiez l’interrupteur sur un type, Monica recalcule la date pour toutes les personnes qui ont participé à un événement de vie de ce type, ce qui prend un moment.
+Un événement de vie daté dans le futur compte à partir de son jour, et un événement qui dure plusieurs jours compte jusqu’au dernier de ses jours déjà arrivé. Quand vous modifiez **J’y étais** sur un événement de vie que vous avez enregistré, Monica recalcule la date pour toutes les personnes concernées. Quand vous modifiez l’interrupteur sur un type, Monica recalcule la date pour toutes les personnes qui ont participé à un événement de vie de ce type, ce qui prend un moment.
 
 ## Ne plus proposer un type, ou le supprimer
 

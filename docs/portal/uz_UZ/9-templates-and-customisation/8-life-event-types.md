@@ -4,7 +4,7 @@ title: Oʻz faoliyat turlaringizni qoʻshing
 description: Kerakli faoliyat turlarini qoʻshing, masalan Shukrona kuni ziyofati, nishoncha, rang va turkum bilan.
 slug: faoliyat-turlari
 section: shablonlar-va-moslashtirish
-last_updated: 2026-12-20
+last_updated: 2026-12-29
 ---
 
 # Oʻz faoliyat turlaringizni qoʻshing
@@ -54,7 +54,7 @@ Har bir kontakt sahifasi **Oxirgi aloqa** ni koʻrsatadi: shu odam bilan birga b
 - Bir odam haqidagi xabar, masalan **Koʻchish**, **Yangi ish** yoki **Kasallik**, yangilamaydi. Jim koʻchganini yozish Jim’ni koʻrganingizni anglatmaydi.
 - Siz qoʻshgan tur, uni oʻchirmaguningizcha, uni yangilaydi.
 
-Kelajakdagi sanali faoliyat oʻz kunidan hisoblanadi. Yozgan faoliyatingizda **Men ham boʻlganman** ni oʻzgartirsangiz, Monica sanani undagi hamma uchun qayta hisoblaydi. Turda tugmani oʻzgartirsangiz, Monica sanani shu turdagi faoliyatda qatnashgan hamma uchun qayta hisoblaydi, bu bir lahza oladi.
+Kelajakdagi sanali faoliyat oʻz kunidan hisoblanadi, bir necha kun davom etadigani esa hozircha oxirgi kunigacha hisoblanadi. Yozgan faoliyatingizda **Men ham boʻlganman** ni oʻzgartirsangiz, Monica sanani undagi hamma uchun qayta hisoblaydi. Turda tugmani oʻzgartirsangiz, Monica sanani shu turdagi faoliyatda qatnashgan hamma uchun qayta hisoblaydi, bu bir lahza oladi.
 
 ## Turni taklif qilishni toʻxtatish yoki uni oʻchirish
 

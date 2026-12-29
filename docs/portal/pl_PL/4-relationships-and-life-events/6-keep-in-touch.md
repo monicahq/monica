@@ -4,7 +4,7 @@ title: Utrzymuj kontakt z ważnymi osobami
 description: Wybierz, jak często chcesz odnawiać kontakt z daną osobą, posortuj wszystkich według rytmu na tablicy, zobacz, z kim może być czas odnowić kontakt, odłóż propozycję i otrzymuj o tym e-mail.
 slug: utrzymuj-kontakt-z-waznymi-osobami
 section: relacje-i-aktywnosci
-last_updated: 2026-12-12
+last_updated: 2026-12-29
 ---
 
 # Utrzymuj kontakt z ważnymi osobami
@@ -58,6 +58,7 @@ Wynika z tego kilka rzeczy:
 - **Pominięte momenty się nie kumulują.** Jeśli nie było spotkania z Phoebe od pięciu miesięcy, jest proponowana jeden raz, a nie pięć.
 - **Zmiana rytmu liczy od tego samego dnia.** Zmień Phoebe z co miesiąc na co trzy miesiące, a następny moment przesunie się na trzy miesiące po ostatnim spotkaniu z nią.
 - **Przyszłe wydarzenie liczy się w swoim dniu.** Kolacja zaplanowana na przyszły piątek przesuwa Ostatni kontakt, gdy nadejdzie ten piątek, a nie wcześniej.
+- **Aktywność trwająca kilka dni liczy się do swojego ostatniego dnia.** Spędź z Phoebe czas od 19 do 22 grudnia, a Ostatni kontakt przesuwa się każdego dnia, a potem zostaje na 22 grudnia.
 
 ## Odłóż propozycję
 

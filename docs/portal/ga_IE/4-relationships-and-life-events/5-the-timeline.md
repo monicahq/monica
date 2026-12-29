@@ -4,7 +4,7 @@ title: Conas a oibríonn an amlíne
 description: Foghlaim cén fáth a dtaispeántar gníomhaíocht amháin ar leathanach gach duine a ghlac páirt inti, conas a eagraítear amlíne taisceadáin, agus cén t-ord ina dtaispeántar iontrálacha.
 slug: conas-a-oibrionn-an-amlin
 section: gaolta-agus-gniomhaiochtai
-last_updated: 2026-12-07
+last_updated: 2026-12-29
 ---
 
 # Conas a oibríonn an amlíne
@@ -54,6 +54,14 @@ Taispeánann an amlíne leathanach iontrálacha ag an am. Ag an mbun, roghnaigh 
 Taispeánann iontráil cineál na gníomhaíochta nó a hachoimre, a dáta, agus na sonraí a roghnaigh tú a líonadh isteach, mar an áit, an cur síos agus réimsí a cineáil. Tá deilbhín agus dath dá chuid féin ag gach cineál ag tús na líne, mar sin tá cuma dhifriúil ar aistriú agus ar bhainis ar an gcéad amharc.
 
 Cabhraíonn dhá lipéad ghearra leat d’athruithe féin a aimsiú: marcálann **Díreach curtha leis** gníomhaíocht a thaifead tú díreach anois, agus **Curtha in eagar** ceann a d’athraigh tú díreach anois.
+
+## Gníomhaíochtaí a mhaireann roinnt laethanta
+
+Is iontráil amháin gníomhaíocht a bhfuil dáta deiridh aici, pé fad a mhaireann sí. Taispeánann sí an dá dháta agus líon na laethanta, mar **Ó 19 Nollaig go 22 Nollaig · 4 lá**, agus suíonn sí faoin lá a thosaigh sí. Liostaítear turas ón 30 Nollaig go dtí an 2 Eanáir i mí na Nollag, agus an dá bhliain scríofa amach.
+
+Ar an bpainéal, léann gníomhaíocht atá ar siúl faoi láthair **Ar siúl anois**. Tá sí in **Le teacht** an lá a thosaíonn sí, ansin in **Caite** ón lá dár gcionn, fiú sula gcríochnaíonn sí. Nuair atá sí thart, comhairtear an iontráil ón lá deireanach di.
+
+Nuair a líon tú isteach fad freisin, taispeánann leathanach duine é ar líne dá chuid féin, mar **Fad: 3 lá**.
 
 ## Gníomhaíochtaí agus gaolta
 
