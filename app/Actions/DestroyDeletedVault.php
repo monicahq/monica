@@ -41,20 +41,21 @@ class DestroyDeletedVault
 
     public function execute(): void
     {
-        $this->validate();
         $this->destroy();
-    }
-
-    private function validate(): void
-    {
-        if (! $this->vault->trashed()) {
-            throw new InvalidArgumentException('This vault is not deleted.');
-        }
     }
 
     private function destroy(): void
     {
         DB::transaction(function (): void {
+            $isStillDeleted = Vault::onlyTrashed()
+                ->whereKey($this->vault->id)
+                ->lockForUpdate()
+                ->value('id') !== null;
+
+            if (! $isStillDeleted) {
+                throw new InvalidArgumentException('This vault is not deleted.');
+            }
+
             $this->letGoOfTheFiles();
             $this->removeTheValues();
             $this->removeTheNotifications();

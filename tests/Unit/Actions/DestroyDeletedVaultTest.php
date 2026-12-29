@@ -143,6 +143,24 @@ final class DestroyDeletedVaultTest extends TestCase
         new DestroyDeletedVault(vault: $this->stamford)->execute();
     }
 
+    #[Test]
+    public function it_leaves_a_vault_alone_when_it_is_no_longer_deleted_by_the_time_it_runs(): void
+    {
+        $avatar = $this->storedFile($this->stamford, 1000);
+        new DestroyVault(user: $this->michael, vault: $this->stamford)->execute();
+        $loadedBefore = $this->stamford->refresh();
+        Vault::onlyTrashed()->whereKey($this->stamford->id)->update(['deleted_at' => null]);
+
+        try {
+            new DestroyDeletedVault(vault: $loadedBefore)->execute();
+            $this->fail('The vault was removed.');
+        } catch (InvalidArgumentException) {
+            $this->assertNotSoftDeleted($this->stamford);
+            $this->assertSame(1, $avatar->refresh()->reference_count);
+            $this->assertSame($this->stamford->id, $avatar->vault_id);
+        }
+    }
+
     private function destroyForGood(Vault $vault): void
     {
         new DestroyVault(user: $this->michael, vault: $vault)->execute();
