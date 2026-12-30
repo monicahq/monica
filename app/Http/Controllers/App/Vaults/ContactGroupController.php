@@ -105,7 +105,7 @@ class ContactGroupController extends Controller
                 vault: $vault,
                 group: $group,
                 contact: $contact,
-                joinedOn: CarbonImmutable::today(),
+                joinedOn: CarbonImmutable::parse(CarbonImmutable::now($request->user()->timezone)->toDateString()),
                 joinedPrecision: DatePrecisionEnum::Day,
             )->execute();
 

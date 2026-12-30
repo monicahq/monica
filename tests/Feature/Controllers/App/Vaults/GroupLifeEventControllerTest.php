@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupLifeEventControllerTest extends TestCase
+final class GroupLifeEventControllerTest extends TestCase
 {
     use RefreshDatabase;
 

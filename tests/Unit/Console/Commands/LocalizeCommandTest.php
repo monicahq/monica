@@ -17,7 +17,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LocalizeCommandTest extends TestCase
+final class LocalizeCommandTest extends TestCase
 {
     private const string COUNTED = ':count person|:count people';
 

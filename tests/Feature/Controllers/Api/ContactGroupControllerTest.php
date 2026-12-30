@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactGroupControllerTest extends TestCase
+final class ContactGroupControllerTest extends TestCase
 {
     use RefreshDatabase;
 

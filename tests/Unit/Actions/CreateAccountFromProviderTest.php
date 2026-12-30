@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateAccountFromProviderTest extends TestCase
+final class CreateAccountFromProviderTest extends TestCase
 {
     use RefreshDatabase;
 

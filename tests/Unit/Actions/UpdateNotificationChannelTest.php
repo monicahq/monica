@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateNotificationChannelTest extends TestCase
+final class UpdateNotificationChannelTest extends TestCase
 {
     use RefreshDatabase;
 

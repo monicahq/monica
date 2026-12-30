@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTypeControllerTest extends TestCase
+final class PossessionTypeControllerTest extends TestCase
 {
     use RefreshDatabase;
 

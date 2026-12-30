@@ -15,7 +15,7 @@ if (! function_exists('readVersion')) {
     function readVersion(string $file, string $gitArguments, ?string $default = null): ?string
     {
         $content = null;
-        $nullDevice = substr(php_uname(), 0, 7) === 'Windows' ? 'NUL' : '/dev/null';
+        $nullDevice = str_starts_with(php_uname(), 'Windows') ? 'NUL' : '/dev/null';
         $git = 'git -C "'.base_path().'"';
 
         if (is_file($file)) {

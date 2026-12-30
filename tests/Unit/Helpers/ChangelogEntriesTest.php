@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Process;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangelogEntriesTest extends TestCase
+final class ChangelogEntriesTest extends TestCase
 {
     use RefreshDatabase;
 

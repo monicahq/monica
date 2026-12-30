@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components\Modal;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FormTest extends TestCase
+final class FormTest extends TestCase
 {
     #[Test]
     public function it_carries_what_the_card_asks_for_to_the_action_it_names(): void

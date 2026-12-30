@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiDocsControllerTest extends TestCase
+final class ApiDocsControllerTest extends TestCase
 {
     use RefreshDatabase;
 

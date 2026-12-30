@@ -24,7 +24,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdatePossessionFieldTest extends TestCase
+final class UpdatePossessionFieldTest extends TestCase
 {
     use RefreshDatabase;
 

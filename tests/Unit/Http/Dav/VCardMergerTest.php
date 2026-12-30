@@ -31,7 +31,7 @@ use Sabre\VObject\Reader;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class VCardMergerTest extends TestCase
+final class VCardMergerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -13,7 +13,7 @@ use App\Helpers\KnowledgeMarkdown;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeMarkdownTest extends TestCase
+final class KnowledgeMarkdownTest extends TestCase
 {
     #[Test]
     public function a_document_is_the_title_as_a_heading_then_the_text_exactly_as_written(): void

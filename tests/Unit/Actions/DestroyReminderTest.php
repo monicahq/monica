@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyReminderTest extends TestCase
+final class DestroyReminderTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TelescopeServiceProviderTest extends TestCase
+final class TelescopeServiceProviderTest extends TestCase
 {
     use RefreshDatabase;
 

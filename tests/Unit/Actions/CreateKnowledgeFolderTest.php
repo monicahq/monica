@@ -22,7 +22,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateKnowledgeFolderTest extends TestCase
+final class CreateKnowledgeFolderTest extends TestCase
 {
     use RefreshDatabase;
 

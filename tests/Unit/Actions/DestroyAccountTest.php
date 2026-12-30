@@ -59,7 +59,7 @@ use RuntimeException;
 use Tests\Fixtures\Features\ExampleCapability;
 use Tests\TestCase;
 
-class DestroyAccountTest extends TestCase
+final class DestroyAccountTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -90,7 +90,7 @@ class DestroyAccountTest extends TestCase
         Feature::discover('Tests\Fixtures\Features', base_path('tests/Fixtures/Features'));
 
         $account = Account::factory()->create();
-        $user = User::factory()->create(['account_id' => $account->id]);
+        User::factory()->create(['account_id' => $account->id]);
         $neighbour = Account::factory()->create();
         $account->features()->activate(ExampleCapability::class);
         $neighbour->features()->activate(ExampleCapability::class);
@@ -151,7 +151,7 @@ class DestroyAccountTest extends TestCase
         Storage::fake('local');
 
         $account = Account::factory()->create();
-        $user = User::factory()->create(['account_id' => $account->id]);
+        User::factory()->create(['account_id' => $account->id]);
         $message = SupportMessage::factory()->create([
             'support_request_id' => SupportRequest::factory()->create(['account_id' => $account->id])->id,
         ]);

@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateSmartListPositionTest extends TestCase
+final class UpdateSmartListPositionTest extends TestCase
 {
     use RefreshDatabase;
 

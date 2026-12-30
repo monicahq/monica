@@ -148,6 +148,7 @@ While you work, you will more often run one check at a time:
 | `php artisan test --compact tests/Unit/Helpers/DurationTest.php` | Runs one test file |
 | `composer lint` | Corrects the code style |
 | `composer types:check` | Runs the static analysis |
+| `composer rector` | Applies the Rector rules, e.g. makes test classes final |
 | `php artisan monica:localize --check` | Reports the translations that are out of date, and writes nothing |
 
 The rules a change has to follow are in `.claude/CLAUDE.md` and in `.claude/rules`: how to name a

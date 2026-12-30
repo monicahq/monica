@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SearchViewModelTest extends TestCase
+final class SearchViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

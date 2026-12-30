@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AuthPageTest extends TestCase
+final class AuthPageTest extends TestCase
 {
     #[Test]
     public function it_links_a_visitor_to_the_documentation(): void

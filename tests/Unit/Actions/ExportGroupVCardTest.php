@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ExportGroupVCardTest extends TestCase
+final class ExportGroupVCardTest extends TestCase
 {
     use RefreshDatabase;
 

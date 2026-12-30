@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NotificationPreferenceControllerTest extends TestCase
+final class NotificationPreferenceControllerTest extends TestCase
 {
     use RefreshDatabase;
 

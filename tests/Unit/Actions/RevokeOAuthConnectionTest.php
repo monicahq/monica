@@ -18,7 +18,7 @@ use Laravel\Passport\Client;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RevokeOAuthConnectionTest extends TestCase
+final class RevokeOAuthConnectionTest extends TestCase
 {
     use RefreshDatabase;
 

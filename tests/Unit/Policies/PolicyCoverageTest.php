@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\Test;
 use ReflectionClass;
 use Tests\TestCase;
 
-class PolicyCoverageTest extends TestCase
+final class PolicyCoverageTest extends TestCase
 {
     #[Test]
     public function every_ability_is_proven_permitted_and_refused(): void

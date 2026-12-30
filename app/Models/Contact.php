@@ -1037,14 +1037,26 @@ class Contact extends Model
         $folded = LocaleCollation::foldForSearch($term, $locale);
         $lowered = mb_strtolower($term);
 
-        $query->where(function (Builder $query) use ($lowered, $folded): void {
-            $query->whereLike('search_key', "%{$folded}%", caseSensitive: true)
+        /*
+         * Each word is looked for apart, so "jean pierre" finds Jean-Pierre and a curly apostrophe finds O'Brien.
+         * A combining mark stays in its word, or the vowel signs of Hindi would cut a name into single letters.
+         */
+        $words = preg_split('/[^\p{L}\p{M}\p{N}]+/u', $folded, -1, PREG_SPLIT_NO_EMPTY) ?: [$folded];
+
+        $holdsEveryWord = function (QueryBuilder|Builder $query, string $column) use ($words): void {
+            foreach ($words as $word) {
+                $query->whereLike($column, "%{$word}%", caseSensitive: true);
+            }
+        };
+
+        $query->where(function (Builder $query) use ($lowered, $holdsEveryWord): void {
+            $query->where(fn (Builder $key) => $holdsEveryWord($key, 'search_key'))
                 ->orWhereLike('nickname', "%{$lowered}%", caseSensitive: false)
-                ->orWhereExists(function (QueryBuilder $names) use ($folded): void {
+                ->orWhereExists(function (QueryBuilder $names) use ($holdsEveryWord): void {
                     $names->selectRaw('1')
                         ->from('contact_name_representations')
                         ->whereColumn('contact_name_representations.contact_id', 'contacts.id')
-                        ->whereLike('contact_name_representations.search_key', "%{$folded}%", caseSensitive: true);
+                        ->where(fn (QueryBuilder $key) => $holdsEveryWord($key, 'contact_name_representations.search_key'));
                 });
         });
     }

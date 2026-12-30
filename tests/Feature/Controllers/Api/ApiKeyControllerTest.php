@@ -17,7 +17,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiKeyControllerTest extends TestCase
+final class ApiKeyControllerTest extends TestCase
 {
     use RefreshDatabase;
 

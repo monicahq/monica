@@ -13,6 +13,7 @@ use App\Enums\RelationshipStatusEnum;
 use App\Enums\UserActionEnum;
 use App\Exceptions\CannotRestoreFromTheTrash;
 use App\Exceptions\RelationshipIsAlreadyRecorded;
+use App\Exceptions\RelationshipWouldLoopParentage;
 use App\Jobs\LogUserAction;
 use App\Models\Relationship;
 use App\Models\User;
@@ -26,6 +27,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 class RestoreRelationship
 {
     use RefusesADuplicateRelationship;
+    use RefusesALoopInParentage;
 
     public function __construct(
         private readonly User $user,
@@ -56,19 +58,28 @@ class RestoreRelationship
             throw new ModelNotFoundException('This record is not deleted.');
         }
 
-        if ($this->relationship->status !== RelationshipStatusEnum::Current) {
-            return;
-        }
+        $relationshipType = $this->relationship->relationshipType()->withTrashed()->firstOrFail();
 
         try {
-            $this->refuseADuplicateRelationship(
-                relationshipType: $this->relationship->relationshipType()->withTrashed()->firstOrFail(),
+            if ($this->relationship->status === RelationshipStatusEnum::Current) {
+                $this->refuseADuplicateRelationship(
+                    relationshipType: $relationshipType,
+                    sideA: $this->relationship->contactA,
+                    sideB: $this->relationship->contactB,
+                    vaultId: $this->relationship->vault_id,
+                    ignoring: $this->relationship->id,
+                );
+            }
+
+            $this->refuseALoopInParentage(
+                relationshipType: $relationshipType,
                 sideA: $this->relationship->contactA,
                 sideB: $this->relationship->contactB,
+                accountId: $this->user->account_id,
                 vaultId: $this->relationship->vault_id,
                 ignoring: $this->relationship->id,
             );
-        } catch (RelationshipIsAlreadyRecorded $e) {
+        } catch (RelationshipIsAlreadyRecorded|RelationshipWouldLoopParentage $e) {
             throw new CannotRestoreFromTheTrash($e->getMessage());
         }
     }

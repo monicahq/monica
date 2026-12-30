@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionsViewModelTest extends TestCase
+final class PossessionsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

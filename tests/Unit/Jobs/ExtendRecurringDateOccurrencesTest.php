@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ExtendRecurringDateOccurrencesTest extends TestCase
+final class ExtendRecurringDateOccurrencesTest extends TestCase
 {
     use RefreshDatabase;
 

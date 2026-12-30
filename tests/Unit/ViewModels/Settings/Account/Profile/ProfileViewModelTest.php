@@ -16,7 +16,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ProfileViewModelTest extends TestCase
+final class ProfileViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

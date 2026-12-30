@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateGroupNoteTest extends TestCase
+final class CreateGroupNoteTest extends TestCase
 {
     use RefreshDatabase;
 

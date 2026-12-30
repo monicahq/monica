@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateNotificationPreferenceTest extends TestCase
+final class UpdateNotificationPreferenceTest extends TestCase
 {
     use RefreshDatabase;
 

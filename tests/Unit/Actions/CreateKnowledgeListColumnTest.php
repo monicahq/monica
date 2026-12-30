@@ -24,7 +24,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateKnowledgeListColumnTest extends TestCase
+final class CreateKnowledgeListColumnTest extends TestCase
 {
     use RefreshDatabase;
 

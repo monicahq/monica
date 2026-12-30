@@ -15,7 +15,7 @@ use App\Notifications\ChangelogReplySent;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangelogReplySentTest extends TestCase
+final class ChangelogReplySentTest extends TestCase
 {
     #[Test]
     public function it_brings_the_answer_to_a_private_comment_to_its_author(): void

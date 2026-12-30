@@ -22,7 +22,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdatePossessionConditionTest extends TestCase
+final class UpdatePossessionConditionTest extends TestCase
 {
     use RefreshDatabase;
 

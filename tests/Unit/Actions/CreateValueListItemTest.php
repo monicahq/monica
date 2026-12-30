@@ -27,7 +27,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateValueListItemTest extends TestCase
+final class CreateValueListItemTest extends TestCase
 {
     use RefreshDatabase;
 

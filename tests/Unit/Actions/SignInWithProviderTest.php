@@ -28,7 +28,7 @@ use Laravel\Socialite\Two\User as ProviderUser;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SignInWithProviderTest extends TestCase
+final class SignInWithProviderTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -251,7 +251,7 @@ class SignInWithProviderTest extends TestCase
             )->execute();
 
             $this->fail('The sign in was not refused.');
-        } catch (ValidationException $exception) {
+        } catch (ValidationException) {
         }
 
         $this->assertEquals(0, User::query()->count());

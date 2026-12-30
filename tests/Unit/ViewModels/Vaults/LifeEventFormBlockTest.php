@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventFormBlockTest extends TestCase
+final class LifeEventFormBlockTest extends TestCase
 {
     use RefreshDatabase;
 

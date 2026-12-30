@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTimelineControllerTest extends TestCase
+final class PossessionTimelineControllerTest extends TestCase
 {
     use RefreshDatabase;
 

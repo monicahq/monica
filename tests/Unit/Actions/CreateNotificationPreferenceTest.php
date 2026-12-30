@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class CreateNotificationPreferenceTest extends TestCase
+final class CreateNotificationPreferenceTest extends TestCase
 {
     use RefreshDatabase;
 

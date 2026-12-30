@@ -15,6 +15,7 @@ use App\Helpers\DeathDate;
 use App\Models\Contact;
 use App\Models\RelationshipType;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
 
 class ImmediateFamilyBlock
@@ -22,6 +23,7 @@ class ImmediateFamilyBlock
     public function __construct(
         private readonly Vault $vault,
         private readonly Contact $contact,
+        private readonly CarbonImmutable $today,
     ) {}
 
     /** @return array<int, array{name: string, url: string|null, avatarUrl: string|null, age: int|null, note: string|null, deceased: string|null}> */
@@ -201,6 +203,6 @@ class ImmediateFamilyBlock
             ...$this->parentContacts()->modelKeys(),
             ...$this->childContacts()->modelKeys(),
             ...$this->partnerContacts()->modelKeys(),
-        ]));
+        ], $this->today));
     }
 }

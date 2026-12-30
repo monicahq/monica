@@ -25,7 +25,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MoveContactToKeepInTouchLaneTest extends TestCase
+final class MoveContactToKeepInTouchLaneTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -18,7 +18,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangelogControllerTest extends TestCase
+final class ChangelogControllerTest extends TestCase
 {
     use RefreshDatabase;
 

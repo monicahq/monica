@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EntityTypeTest extends TestCase
+final class EntityTypeTest extends TestCase
 {
     use RefreshDatabase;
 

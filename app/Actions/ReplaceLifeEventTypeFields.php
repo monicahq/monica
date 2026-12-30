@@ -205,13 +205,7 @@ class ReplaceLifeEventTypeFields
 
     private function needsALooseBlock(): bool
     {
-        foreach ($this->fields as $field) {
-            if ($field['group'] === '') {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->fields, fn (array $field): bool => $field['group'] === '');
     }
 
     private function placeASection(string $name, bool $showsTitle): StructureVersionSection

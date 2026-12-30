@@ -22,7 +22,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderOccurrenceAnswerControllerTest extends TestCase
+final class ReminderOccurrenceAnswerControllerTest extends TestCase
 {
     use RefreshDatabase;
 

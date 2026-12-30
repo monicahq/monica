@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GenerateDueReminderOccurrencesTest extends TestCase
+final class GenerateDueReminderOccurrencesTest extends TestCase
 {
     use RefreshDatabase;
 

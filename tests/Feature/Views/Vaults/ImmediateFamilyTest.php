@@ -18,7 +18,7 @@ use Illuminate\Testing\TestResponse;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ImmediateFamilyTest extends TestCase
+final class ImmediateFamilyTest extends TestCase
 {
     use RefreshDatabase;
 

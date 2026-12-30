@@ -35,7 +35,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReadMonicaFileTest extends TestCase
+final class ReadMonicaFileTest extends TestCase
 {
     use RefreshDatabase;
 

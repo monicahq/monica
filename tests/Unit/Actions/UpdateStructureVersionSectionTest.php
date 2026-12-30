@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateStructureVersionSectionTest extends TestCase
+final class UpdateStructureVersionSectionTest extends TestCase
 {
     use RefreshDatabase;
 
