@@ -57,4 +57,34 @@ final class RelationshipTypePositionControllerTest extends TestCase
         $this->actingAs($user)->put(route('settings.relationshipTypePosition.update', $type), ['position' => 0])
             ->assertSessionHasErrors(['position']);
     }
+
+    #[Test]
+    public function it_offers_a_button_to_move_a_type_and_keeps_the_focus_on_it(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+        $category = RelationshipCategory::factory()->create(['account_id' => $user->account_id]);
+        foreach (['Sibling', 'Cousin', 'Godparent'] as $index => $name) {
+            $types[] = RelationshipType::factory()->create([
+                'account_id' => $user->account_id,
+                'relationship_category_id' => $category->id,
+                'name' => $name,
+                'position' => $index + 1,
+            ]);
+        }
+
+        $this->actingAs($user)->get(route('settings.relationshipTypes.index'))
+            ->assertOk()
+            ->assertSee('aria-label="Move Sibling below Cousin"', false)
+            ->assertSee('aria-label="Move Cousin above Sibling"', false)
+            ->assertDontSee('x-autofocus', false);
+
+        $this->followingRedirects()
+            ->put(route('settings.relationshipTypePosition.update', $types[0]), ['position' => 2, 'direction' => 'down'])
+            ->assertSeeInOrder(['aria-label="Move Sibling below Godparent"', 'x-autofocus', 'aria-label="Move Godparent above Sibling"'], false);
+
+        $this->followingRedirects()
+            ->put(route('settings.relationshipTypePosition.update', $types[0]), ['position' => 3, 'direction' => 'down'])
+            ->assertSeeInOrder(['aria-label="Move Godparent below Sibling"', 'aria-label="Move Sibling above Godparent"', 'x-autofocus'], false);
+    }
 }
