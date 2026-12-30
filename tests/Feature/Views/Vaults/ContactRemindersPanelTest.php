@@ -123,6 +123,13 @@ final class ContactRemindersPanelTest extends TestCase
     }
 
     #[Test]
+    public function the_notification_time_stays_open_while_the_time_is_not_valid(): void
+    {
+        $this->reminderForm()
+            ->assertSee('x-on:click="timeOpen = ! timeOpen || ! $refs.form.time.reportValidity()"', false);
+    }
+
+    #[Test]
     public function a_refused_reminder_comes_back_with_the_form_open_and_its_error(): void
     {
         $overview = route('contacts.show', ['vault' => $this->vault, 'contact' => $this->michael]);
