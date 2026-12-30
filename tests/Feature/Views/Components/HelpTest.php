@@ -39,7 +39,7 @@ final class HelpTest extends TestCase
     public function it_keeps_the_escape_that_closes_it_from_what_surrounds_it(): void
     {
         $this->blade('<x-help label="Help" title="Who sits at reception?" guide="account.profile">Pam.</x-help>')
-            ->assertSee('@keydown.escape="if (open) { $event.stopPropagation(); dismiss() }"', escape: false);
+            ->assertSee('@keydown.escape.window.capture="if (open) { $event.stopPropagation(); dismiss() }"', escape: false);
     }
 
     #[Test]
