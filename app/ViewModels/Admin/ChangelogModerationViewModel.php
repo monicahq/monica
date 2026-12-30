@@ -332,11 +332,11 @@ class ChangelogModerationViewModel
 
         if ($search !== '') {
             $query->where(function (Builder $query) use ($search, $titleMatches): void {
-                $query->where('body', 'like', "%{$search}%")
+                $query->whereLike('body', "%{$search}%")
                     ->orWhereIn('entry_id', $titleMatches)
-                    ->orWhereHas('user', fn (Builder $query) => $query->where('first_name', 'like', "%{$search}%")
-                        ->orWhere('last_name', 'like', "%{$search}%")
-                        ->orWhere('email', 'like', "%{$search}%"));
+                    ->orWhereHas('user', fn (Builder $query) => $query->whereLike('first_name', "%{$search}%")
+                        ->orWhereLike('last_name', "%{$search}%")
+                        ->orWhereLike('email', "%{$search}%"));
             });
         }
 
