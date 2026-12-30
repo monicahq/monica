@@ -60,6 +60,7 @@ use Illuminate\Support\Facades\Storage;
 class RollBackAccountImport
 {
     use RecountsLifeEvents;
+    use ReleasesValueListItems;
 
     /** @var list<File> */
     private array $removedFiles = [];
@@ -459,23 +460,6 @@ class RollBackAccountImport
         return Contact::withTrashed()->where(fn (Builder $query) => $query
             ->whereNull('deleted_at')
             ->orWhereIn('id', ContactMerge::query()->whereNull('undone_at')->select('merged_contact_id')));
-    }
-
-    /** @param Builder<FieldValue> $values */
-    private function releaseTheChoicesOf(Builder $values): void
-    {
-        $taken = $values
-            ->get(['value_list_item_id', 'value_list_item_ids'])
-            ->flatMap(fn (FieldValue $value): array => [$value->value_list_item_id, ...($value->value_list_item_ids ?? [])])
-            ->filter()
-            ->countBy();
-
-        foreach ($taken as $itemId => $total) {
-            ValueListItem::query()
-                ->whereKey($itemId)
-                ->where('usage_count', '>=', $total)
-                ->decrement('usage_count', $total);
-        }
     }
 
     /**
