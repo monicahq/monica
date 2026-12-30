@@ -76,6 +76,7 @@ use Carbon\CarbonInterface;
 use Illuminate\Database\Connection;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Exceptions;
@@ -1258,6 +1259,57 @@ final class WriteAccountImportItemTest extends TestCase
         $this->writeEveryItem($import);
 
         $this->assertFalse(LifeEvent::query()->where('vault_id', $import->refresh()->vault_id)->sole()->user_was_there);
+    }
+
+    #[Test]
+    public function it_brings_a_contact_of_an_older_export_that_does_not_hold_keep_in_touch(): void
+    {
+        $item = $this->contactItemWithKeepInTouch(null);
+
+        $this->assertNull($item->reason);
+        $this->assertFalse(Contact::query()->findOrFail($item->record_id)->rhythm()->exists());
+    }
+
+    /** @param array<string, mixed> $invalid */
+    #[Test]
+    #[DataProvider('invalidKeepInTouch')]
+    public function it_marks_a_contact_as_partly_written_when_its_keep_in_touch_is_not_valid(array $invalid): void
+    {
+        $item = $this->contactItemWithKeepInTouch(['frequency' => 'days', 'days' => 30, 'started_on' => '2026-03-02', 'snoozed_until' => null, ...$invalid]);
+
+        $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $item->reason);
+        $this->assertFalse(Contact::query()->findOrFail($item->record_id)->rhythm()->exists());
+    }
+
+    /** @return array<string, array{array<string, mixed>}> */
+    public static function invalidKeepInTouch(): array
+    {
+        return [
+            'an unknown frequency' => [['frequency' => 'hourly']],
+            'no days' => [['days' => 0]],
+            'an unreadable start day' => [['started_on' => 'not-a-date']],
+            'an unreadable snooze day' => [['snoozed_until' => 'not-a-date']],
+        ];
+    }
+
+    /** @param array<string, mixed>|null $keepInTouch */
+    private function contactItemWithKeepInTouch(?array $keepInTouch): AccountImportItem
+    {
+        Queue::fake();
+
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+
+        $pam = $this->accountHolder('Pam', 'Beesly');
+        $import = $this->readMonicaImport($pam, $this->exported($scranton));
+        $item = $import->items()->where('kind', 'contact')->where('source_uuid', $jim->uuid)->sole();
+        $payload = Arr::except($item->payload, 'keep_in_touch');
+        $item->update(['payload' => $keepInTouch === null ? $payload : [...$payload, 'keep_in_touch' => $keepInTouch]]);
+        new StartAccountImport(user: $pam, import: $import, vaultName: 'Scranton')->execute();
+
+        $this->writeEveryItem($import);
+
+        return $item->refresh();
     }
 
     #[Test]

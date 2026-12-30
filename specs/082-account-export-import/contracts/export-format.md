@@ -17,6 +17,7 @@ One UTF-8 JSON document, `monica-export-YYYY-MM-DD.json`. The file opens with it
       {
         "uuid": "…", "name": "Family", "description": null, "colour": "blue",
         "contacts": [ { "uuid": "…", "created_at": "…", "is_me": false, "is_partial": false, "is_favourite": true, "is_archived": false,
+          "keep_in_touch": { "frequency": "days", "days": 30, "started_on": "2026-03-02", "snoozed_until": null },
           "nickname": null, "maiden_name": null, "name_representations": [ { "is_display": true, "kind": "written", "given_name": "Pam", "…": "…" } ],
           "structure": { "template": "uuid", "version_number": 3 }, "avatar_file": "uuid", "values": [ "…value…" ] } ],
         "entities": [ { "uuid": "…", "entity_type": "animals", "name": "Sprinkles", "is_archived": false, "structure": { "…": "…" }, "avatar_file": null, "values": [ "…" ] } ],
@@ -47,6 +48,7 @@ One UTF-8 JSON document, `monica-export-YYYY-MM-DD.json`. The file opens with it
 - `life_event_types` holds one document per version a life event is on, built in types included, since a person may add fields to one. A type is named by its `key`, or by its `uuid` when it has none.
 - An import keeps its own type of that key or name when it holds every field of the version, and otherwise writes a copy that gains one version per exported version.
 - A reminder's `record` is a contact, entity or life event of the vault. When `source` is `field_value`, `value` names the date it reads as `{section, field, row}`.
+- A contact's `keep_in_touch` is null when Keep in touch is off, and absent from older files. `days` is only set when `frequency` is `days`.
 - Every record also carries `created_at`; a life event also its `ended_on`, time, duration, timezone, location and sharing flags.
 - The account carries no identifier of its own: it has none outside the instance.
 - Sensitive values are written like any other (FR-014 warns before the export starts).

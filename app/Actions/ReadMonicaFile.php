@@ -42,7 +42,7 @@ class ReadMonicaFile
 
     private const array CONTACT_KEYS = [
         'created_at', 'is_partial', 'is_favourite', 'nickname', 'maiden_name', 'name_representations',
-        'structure', 'avatar_file',
+        'structure', 'avatar_file', 'keep_in_touch',
     ];
 
     private const array ENTITY_KEYS = ['created_at', 'entity_type', 'name', 'structure', 'avatar_file'];
