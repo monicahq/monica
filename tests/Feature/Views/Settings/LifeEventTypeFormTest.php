@@ -59,6 +59,21 @@ final class LifeEventTypeFormTest extends TestCase
     }
 
     #[Test]
+    public function it_announces_the_block_a_field_is_moved_into(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        LifeEventCategory::factory()->create(['account_id' => $user->account_id]);
+
+        $html = $this->actingAs($user)->get(route('settings.lifeEventTypes.new'))->getContent();
+
+        $this->assertStringContainsString('<output x-text="announcement" aria-live="polite"', $html);
+        $this->assertMatchesRegularExpression('/name="groups\[__ref__\]\[name\]"[^>]*data-block-name/', $html);
+        $this->assertMatchesRegularExpression('/data-block-name[^>]*>Not in a block</', $html);
+    }
+
+    #[Test]
     public function it_draws_a_row_with_the_settings_of_its_own_kind_and_keeps_the_others_in_templates(): void
     {
         Queue::fake();
