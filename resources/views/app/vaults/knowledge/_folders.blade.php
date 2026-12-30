@@ -108,7 +108,7 @@
             aria-label="{{ __('Folder name') }}"
             maxlength="255"
             @keydown.escape.prevent="$el.value = @js($folder['name']); renaming = false"
-            @blur="if (renaming) $el.form.requestSubmit()"
+            @blur="if (renaming && $el.value === $el.defaultValue) { renaming = false } else if (renaming) { $el.form.requestSubmit() }"
             class="h-8 w-full rounded-md border border-ink bg-input px-2 text-sm text-ink focus-ring-field"
           />
         </x-form>

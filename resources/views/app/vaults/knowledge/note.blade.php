@@ -74,7 +74,7 @@
                   maxlength="255"
                   aria-label="{{ __('Title') }}"
                   @keydown.escape.prevent="renaming = false; $refs.title.value = @js($viewModel->title())"
-                  @blur="if (renaming) $el.form.requestSubmit()"
+                  @blur="if (renaming && $el.value === $el.defaultValue) { renaming = false } else if (renaming) { $el.form.requestSubmit() }"
                   class="-mx-2 w-[calc(100%+1rem)] rounded-md border border-ink bg-input px-2 py-0.5 text-page-title text-ink focus-ring-field"
                 />
               </x-form>
