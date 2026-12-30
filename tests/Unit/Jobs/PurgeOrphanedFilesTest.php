@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PurgeOrphanedFilesTest extends TestCase
+final class PurgeOrphanedFilesTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -142,7 +142,7 @@ class PurgeOrphanedFilesTest extends TestCase
             queue: 'low',
             job: LogUserAction::class,
             callback: fn (LogUserAction $job): bool => $job->action === UserActionEnum::OrphanedFilesSwept
-                && $job->user === null
+                && ! $job->user instanceof User
                 && $job->parameters === ['count' => 3],
         );
     }

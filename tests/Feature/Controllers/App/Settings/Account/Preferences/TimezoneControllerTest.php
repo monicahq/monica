@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TimezoneControllerTest extends TestCase
+final class TimezoneControllerTest extends TestCase
 {
     use RefreshDatabase;
 

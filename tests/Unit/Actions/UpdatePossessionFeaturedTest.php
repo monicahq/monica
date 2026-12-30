@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdatePossessionFeaturedTest extends TestCase
+final class UpdatePossessionFeaturedTest extends TestCase
 {
     use RefreshDatabase;
 

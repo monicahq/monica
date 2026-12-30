@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SetDefaultVaultTest extends TestCase
+final class SetDefaultVaultTest extends TestCase
 {
     use RefreshDatabase;
 

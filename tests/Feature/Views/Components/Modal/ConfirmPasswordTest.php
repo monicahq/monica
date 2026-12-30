@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components\Modal;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ConfirmPasswordTest extends TestCase
+final class ConfirmPasswordTest extends TestCase
 {
     #[Test]
     public function it_is_a_dialog_that_traps_the_focus(): void

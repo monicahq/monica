@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Auth;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasskeyTest extends TestCase
+final class PasskeyTest extends TestCase
 {
     use RefreshDatabase;
 

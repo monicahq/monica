@@ -26,7 +26,7 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class CalendarTest extends TestCase
+final class CalendarTest extends TestCase
 {
     use RefreshDatabase;
 

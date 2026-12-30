@@ -365,16 +365,14 @@ class DetectDuplicateContacts implements ShouldBeUnique, ShouldQueue
         [$low, $high] = $one->id < $two->id ? [$one, $two] : [$two, $one];
         $key = "{$low->id}:{$high->id}";
 
-        if (! isset($found[$key])) {
-            $found[$key] = [
-                'account_id' => $low->account_id,
-                'vault_id' => $low->vault_id,
-                'contact_id' => $low->id,
-                'other_contact_id' => $high->id,
-                'score' => 0,
-                'reasons' => [],
-            ];
-        }
+        $found[$key] ??= [
+            'account_id' => $low->account_id,
+            'vault_id' => $low->vault_id,
+            'contact_id' => $low->id,
+            'other_contact_id' => $high->id,
+            'score' => 0,
+            'reasons' => [],
+        ];
 
         $found[$key]['score'] = max($found[$key]['score'], $score);
 

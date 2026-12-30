@@ -31,7 +31,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class EveryCalendarSystemTest extends TestCase
+final class EveryCalendarSystemTest extends TestCase
 {
     use RefreshDatabase;
 

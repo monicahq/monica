@@ -21,7 +21,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactLoansBlockTest extends TestCase
+final class ContactLoansBlockTest extends TestCase
 {
     use RefreshDatabase;
 

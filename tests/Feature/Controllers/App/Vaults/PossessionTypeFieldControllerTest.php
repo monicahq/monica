@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTypeFieldControllerTest extends TestCase
+final class PossessionTypeFieldControllerTest extends TestCase
 {
     use RefreshDatabase;
 

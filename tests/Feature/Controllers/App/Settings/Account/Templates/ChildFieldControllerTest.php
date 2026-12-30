@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChildFieldControllerTest extends TestCase
+final class ChildFieldControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -21,7 +21,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultRemindersHistoryViewModelTest extends TestCase
+final class VaultRemindersHistoryViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

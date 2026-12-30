@@ -16,7 +16,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiChangelogViewModelTest extends TestCase
+final class ApiChangelogViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

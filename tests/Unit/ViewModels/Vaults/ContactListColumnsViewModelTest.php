@@ -21,7 +21,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactListColumnsViewModelTest extends TestCase
+final class ContactListColumnsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

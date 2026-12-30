@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateUserPasswordTest extends TestCase
+final class UpdateUserPasswordTest extends TestCase
 {
     use RefreshDatabase;
 

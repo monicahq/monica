@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupReminderOccurrenceControllerTest extends TestCase
+final class GroupReminderOccurrenceControllerTest extends TestCase
 {
     use RefreshDatabase;
 

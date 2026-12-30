@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ExampleAccountSeederTest extends TestCase
+final class ExampleAccountSeederTest extends TestCase
 {
     use RefreshDatabase;
 

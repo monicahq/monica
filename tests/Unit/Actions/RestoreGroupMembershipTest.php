@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RestoreGroupMembershipTest extends TestCase
+final class RestoreGroupMembershipTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Cache;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReapplyInstanceSettingsTest extends TestCase
+final class ReapplyInstanceSettingsTest extends TestCase
 {
     use RefreshDatabase;
 

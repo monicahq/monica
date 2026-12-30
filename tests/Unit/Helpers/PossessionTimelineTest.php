@@ -27,7 +27,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTimelineTest extends TestCase
+final class PossessionTimelineTest extends TestCase
 {
     use RefreshDatabase;
 

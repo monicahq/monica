@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TimelineContactCandidatesViewModelTest extends TestCase
+final class TimelineContactCandidatesViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

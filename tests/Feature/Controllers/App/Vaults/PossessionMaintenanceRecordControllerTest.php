@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionMaintenanceRecordControllerTest extends TestCase
+final class PossessionMaintenanceRecordControllerTest extends TestCase
 {
     use RefreshDatabase;
 

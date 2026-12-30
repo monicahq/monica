@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplateActivationControllerTest extends TestCase
+final class TemplateActivationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

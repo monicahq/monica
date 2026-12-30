@@ -22,7 +22,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarketplaceControllerTest extends TestCase
+final class MarketplaceControllerTest extends TestCase
 {
     use RefreshDatabase;
 

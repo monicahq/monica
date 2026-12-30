@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class InPersonDefaultsTest extends TestCase
+final class InPersonDefaultsTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -47,7 +47,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UndoContactMergeTest extends TestCase
+final class UndoContactMergeTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -70,6 +70,21 @@ class UndoContactMergeTest extends TestCase
         $this->assertNotNull($merge->fresh()->undone_at);
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::ContactMergeUndone);
+    }
+
+    #[Test]
+    public function it_puts_the_absorbed_contact_back_in_the_vault_count(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        $jim->vault->update(['contact_count' => 1]);
+
+        new UndoContactMerge(user: $user, merge: $merge)->execute();
+
+        $this->assertSame(2, $jim->vault->fresh()->contact_count);
     }
 
     #[Test]

@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactAvatarControllerTest extends TestCase
+final class ContactAvatarControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionConditionPositionControllerTest extends TestCase
+final class PossessionConditionPositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

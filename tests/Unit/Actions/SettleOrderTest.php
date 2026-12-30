@@ -26,7 +26,7 @@ use Stripe\Exception\ApiErrorException;
 use Tests\Fixtures\Stripe\FakeStripeClient;
 use Tests\TestCase;
 
-class SettleOrderTest extends TestCase
+final class SettleOrderTest extends TestCase
 {
     use RefreshDatabase;
 

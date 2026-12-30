@@ -20,7 +20,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionFieldControllerTest extends TestCase
+final class PossessionFieldControllerTest extends TestCase
 {
     use RefreshDatabase;
 

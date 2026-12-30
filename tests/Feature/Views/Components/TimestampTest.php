@@ -13,7 +13,7 @@ use Illuminate\Support\Carbon;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TimestampTest extends TestCase
+final class TimestampTest extends TestCase
 {
     #[Test]
     public function it_writes_the_moment_for_a_machine_and_spells_it_out_for_a_reader(): void

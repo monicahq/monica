@@ -209,9 +209,7 @@ class ContactController extends Controller
                 nameRepresentations: array_values($validated['names']),
                 display: (int) $validated['display'],
             )->execute();
-        } catch (AuthorizationException $e) {
-            return back()->withErrors(['names' => $e->getMessage()])->withInput();
-        } catch (InvalidArgumentException $e) {
+        } catch (AuthorizationException|InvalidArgumentException $e) {
             return back()->withErrors(['names' => $e->getMessage()])->withInput();
         } catch (VaultHasNoContactDefault) {
             return back()->withErrors(['names' => __('This vault has no template for new contacts to start from. Choose one in the vault settings.')])->withInput();

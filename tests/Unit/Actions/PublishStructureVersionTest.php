@@ -34,7 +34,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class PublishStructureVersionTest extends TestCase
+final class PublishStructureVersionTest extends TestCase
 {
     use RefreshDatabase;
 

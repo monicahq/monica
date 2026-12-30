@@ -21,7 +21,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ActivateFlagTest extends TestCase
+final class ActivateFlagTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -91,7 +91,7 @@ class ActivateFlagTest extends TestCase
             flag: 'example-capability',
         )->execute();
 
-        Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->administrator === null);
+        Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => ! $job->administrator instanceof User);
     }
 
     #[Test]

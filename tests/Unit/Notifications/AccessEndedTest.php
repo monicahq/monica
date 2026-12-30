@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccessEndedTest extends TestCase
+final class AccessEndedTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionTypeImportControllerTest extends TestCase
+final class PossessionTypeImportControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -13,7 +13,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ApiDocsMarkdownControllerTest extends TestCase
+final class ApiDocsMarkdownControllerTest extends TestCase
 {
     use RefreshDatabase;
 

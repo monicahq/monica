@@ -20,7 +20,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SearchControllerTest extends TestCase
+final class SearchControllerTest extends TestCase
 {
     use RefreshDatabase;
 

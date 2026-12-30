@@ -13,7 +13,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SitemapControllerTest extends TestCase
+final class SitemapControllerTest extends TestCase
 {
     use RefreshDatabase;
 

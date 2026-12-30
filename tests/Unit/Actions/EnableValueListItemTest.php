@@ -24,7 +24,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EnableValueListItemTest extends TestCase
+final class EnableValueListItemTest extends TestCase
 {
     use RefreshDatabase;
 

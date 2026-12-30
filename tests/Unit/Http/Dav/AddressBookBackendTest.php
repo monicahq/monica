@@ -26,7 +26,7 @@ use Sabre\DAV\Exception\NotFound;
 use Sabre\DAV\PropPatch;
 use Tests\TestCase;
 
-class AddressBookBackendTest extends TestCase
+final class AddressBookBackendTest extends TestCase
 {
     use RefreshDatabase;
 

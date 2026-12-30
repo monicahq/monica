@@ -24,7 +24,7 @@ use PragmaRX\Google2FA\Google2FA;
 use Tests\Fixtures\WebAuthn\SoftwareAuthenticator;
 use Tests\TestCase;
 
-class PasskeySignInTest extends TestCase
+final class PasskeySignInTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -24,7 +24,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldInputTest extends TestCase
+final class FieldInputTest extends TestCase
 {
     use RefreshDatabase;
 

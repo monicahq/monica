@@ -34,7 +34,7 @@ use Sabre\VObject\Reader;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class AddressBookTest extends TestCase
+final class AddressBookTest extends TestCase
 {
     use RefreshDatabase;
 

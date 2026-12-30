@@ -19,6 +19,7 @@ use App\Actions\CreateRelationship;
 use App\Actions\CreateStructureVersionDraft;
 use App\Actions\CreateVault;
 use App\Actions\GenerateReminderOccurrences;
+use App\Actions\MergeContacts;
 use App\Actions\PublishStructureVersion;
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
@@ -82,7 +83,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RollBackAccountImportTest extends TestCase
+final class RollBackAccountImportTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -196,6 +197,20 @@ class RollBackAccountImportTest extends TestCase
         $this->assertDatabaseMissing('record_snapshots', ['snapshotable_type' => $imported->getMorphClass(), 'snapshotable_id' => $imported->id]);
         Queue::assertPushed(DetectDuplicateContacts::class, 1);
         Queue::assertPushedOn('low', DetectDuplicateContacts::class, fn (DetectDuplicateContacts $job): bool => $job->uniqueId() === $scranton->getMorphClass().':'.$scranton->id);
+    }
+
+    #[Test]
+    public function it_gives_back_the_count_of_a_vault_that_was_there_once_two_imported_contacts_were_merged(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $import = $this->imported(vault: $scranton);
+        [$kept, $absorbed] = Contact::query()->whereKey($this->createdBy($import, Contact::class))->where('is_partial', false)->take(2)->get()->all();
+        new MergeContacts(user: $this->michael, kept: $kept, absorbed: $absorbed)->execute();
+        Queue::fake();
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertSame(1, $scranton->refresh()->contact_count);
     }
 
     #[Test]
@@ -525,6 +540,31 @@ class RollBackAccountImportTest extends TestCase
     }
 
     #[Test]
+    public function it_removes_a_hand_made_reminder_of_an_imported_contact_and_of_an_imported_entity(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        $importedPet = Entity::query()->whereKey($this->createdBy($import, Entity::class))->firstOrFail();
+        $date = now()->addDays(10)->format('Y-m-d');
+        $ofTheContact = Reminder::factory()->manual($imported, $date)->create(['name' => 'Call back']);
+        $ofThePet = Reminder::factory()->manual($imported, $date)->create([
+            'name' => 'Visit the vet',
+            'remindable_type' => $importedPet->getMorphClass(),
+            'remindable_id' => $importedPet->id,
+        ]);
+        $ofJim = Reminder::factory()->manual($jim, $date)->create(['name' => 'Prank Dwight']);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelMissing($imported);
+        $this->assertModelMissing($ofTheContact);
+        $this->assertModelMissing($ofThePet);
+        $this->assertModelExists($ofJim);
+    }
+
+    #[Test]
     public function it_keeps_a_vault_it_created_that_somebody_has_added_to_by_hand(): void
     {
         $import = $this->imported(vault: null);
@@ -821,7 +861,7 @@ class RollBackAccountImportTest extends TestCase
             user: $this->michael,
             import: $import,
             vault: $vault,
-            vaultName: $vault === null ? 'Dunder Mifflin' : null,
+            vaultName: $vault instanceof Vault ? null : 'Dunder Mifflin',
             meSourceUuid: '10000000-0000-4000-8000-000000000001',
         )->execute();
 

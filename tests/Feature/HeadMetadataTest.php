@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class HeadMetadataTest extends TestCase
+final class HeadMetadataTest extends TestCase
 {
     use RefreshDatabase;
 

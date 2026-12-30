@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SingleEmojiTest extends TestCase
+final class SingleEmojiTest extends TestCase
 {
     /** @return array<string, array{0: string}> */
     public static function emojis(): array

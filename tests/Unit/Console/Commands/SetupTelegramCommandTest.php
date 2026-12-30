@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SetupTelegramCommandTest extends TestCase
+final class SetupTelegramCommandTest extends TestCase
 {
     use RefreshDatabase;
 

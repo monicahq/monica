@@ -15,7 +15,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StripeOrderTest extends TestCase
+final class StripeOrderTest extends TestCase
 {
     use RefreshDatabase;
 

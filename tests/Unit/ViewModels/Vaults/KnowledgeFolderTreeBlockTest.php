@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeFolderTreeBlockTest extends TestCase
+final class KnowledgeFolderTreeBlockTest extends TestCase
 {
     use RefreshDatabase;
 

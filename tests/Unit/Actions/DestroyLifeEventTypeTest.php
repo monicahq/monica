@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyLifeEventTypeTest extends TestCase
+final class DestroyLifeEventTypeTest extends TestCase
 {
     use RefreshDatabase;
 

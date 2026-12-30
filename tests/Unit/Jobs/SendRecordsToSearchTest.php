@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SendRecordsToSearchTest extends TestCase
+final class SendRecordsToSearchTest extends TestCase
 {
     use RefreshDatabase;
 

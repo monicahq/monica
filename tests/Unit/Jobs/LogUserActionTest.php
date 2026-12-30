@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LogUserActionTest extends TestCase
+final class LogUserActionTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -278,7 +278,7 @@ class LogUserActionTest extends TestCase
         $michael = User::factory()->create();
 
         try {
-            DB::transaction(function () use ($michael): void {
+            DB::transaction(function () use ($michael): never {
                 LogUserAction::dispatch(account: $michael->account, user: $michael, action: UserActionEnum::UserProfileUpdate);
 
                 $this->assertDatabaseMissing('logs', ['user_id' => $michael->id, 'action' => UserActionEnum::UserProfileUpdate->value]);

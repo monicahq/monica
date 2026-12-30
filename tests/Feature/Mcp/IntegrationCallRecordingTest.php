@@ -34,7 +34,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Mcp\Servers\ServerWithFixtureTools;
 use Tests\TestCase;
 
-class IntegrationCallRecordingTest extends TestCase
+final class IntegrationCallRecordingTest extends TestCase
 {
     use RefreshDatabase;
 

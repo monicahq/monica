@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DetectDuplicateContactsTest extends TestCase
+final class DetectDuplicateContactsTest extends TestCase
 {
     use RefreshDatabase;
 

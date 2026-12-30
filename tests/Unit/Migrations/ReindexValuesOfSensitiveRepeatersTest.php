@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReindexValuesOfSensitiveRepeatersTest extends TestCase
+final class ReindexValuesOfSensitiveRepeatersTest extends TestCase
 {
     use RefreshDatabase;
 

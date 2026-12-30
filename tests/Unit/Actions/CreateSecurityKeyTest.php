@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\WebAuthn\SoftwareAuthenticator;
 use Tests\TestCase;
 
-class CreateSecurityKeyTest extends TestCase
+final class CreateSecurityKeyTest extends TestCase
 {
     use RefreshDatabase;
 

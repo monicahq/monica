@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateValueListItemPositionTest extends TestCase
+final class UpdateValueListItemPositionTest extends TestCase
 {
     use RefreshDatabase;
 

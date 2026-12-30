@@ -15,7 +15,7 @@ use Carbon\CarbonImmutable;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderOccurrenceCategoryEnumTest extends TestCase
+final class ReminderOccurrenceCategoryEnumTest extends TestCase
 {
     #[Test]
     public function it_places_a_deadline_before_its_day_among_what_is_upcoming(): void

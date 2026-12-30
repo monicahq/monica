@@ -17,11 +17,11 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MagicLinkCreatedTest extends TestCase
+final class MagicLinkCreatedTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
+    private const string TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
 
     #[Test]
     public function it_carries_the_link_and_how_long_it_lasts(): void

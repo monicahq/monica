@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultSettingsViewModelTest extends TestCase
+final class VaultSettingsViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

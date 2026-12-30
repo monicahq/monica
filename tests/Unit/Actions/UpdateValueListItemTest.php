@@ -30,7 +30,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateValueListItemTest extends TestCase
+final class UpdateValueListItemTest extends TestCase
 {
     use RefreshDatabase;
 

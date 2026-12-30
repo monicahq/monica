@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyGroupMembershipTest extends TestCase
+final class DestroyGroupMembershipTest extends TestCase
 {
     use RefreshDatabase;
 

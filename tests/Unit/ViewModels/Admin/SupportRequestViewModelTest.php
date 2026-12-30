@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportRequestViewModelTest extends TestCase
+final class SupportRequestViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

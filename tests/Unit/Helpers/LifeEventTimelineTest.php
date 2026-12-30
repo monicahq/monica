@@ -22,7 +22,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventTimelineTest extends TestCase
+final class LifeEventTimelineTest extends TestCase
 {
     use RefreshDatabase;
 
