@@ -122,6 +122,7 @@ const enhance = (native, settings) => {
     const abort = new AbortController();
     const { signal } = abort;
     let typing = false;
+    let reportedText = null;
 
     text.type = 'text';
     text.className = native.className;
@@ -226,11 +227,16 @@ const enhance = (native, settings) => {
         typing = false;
 
         if (text.value.trim() !== '' && read(text.value) === null) {
-            text.reportValidity();
+            // Reporting puts the focus back in the field, so doing it on every blur would trap the keyboard there.
+            if (text.value !== reportedText) {
+                reportedText = text.value;
+                text.reportValidity();
+            }
 
             return;
         }
 
+        reportedText = null;
         showValue();
     }, { signal });
 
