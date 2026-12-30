@@ -23,6 +23,7 @@ use App\Actions\ReadMonicaFourFile;
 use App\Actions\SetFieldValue;
 use App\Actions\StartAccountImport;
 use App\Actions\WriteAccountExport;
+use App\Enums\AccountImportReasonEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Enums\CalendarSystemEnum;
 use App\Enums\DatePrecisionEnum;
@@ -300,6 +301,48 @@ final class AccountTransferRoundTripTest extends TestCase
         $this->assertSame($this->described($this->dunderMifflin), $this->described(Vault::query()->findOrFail($import->vault_id)));
         $this->assertSame(CalendarSystemEnum::Chinese, Reminder::query()->where('vault_id', $import->vault_id)->where('name', 'Lantern festival')->sole()->fieldValue->calendar_system);
         $this->assertSame([], $import->items()->whereNotNull('reason')->pluck('reason', 'kind')->all());
+    }
+
+    #[Test]
+    public function it_brings_a_group_reminder_still_due_today_in_its_time_zone(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 01:00'));
+        $committee = Group::factory()->create(['vault_id' => $this->dunderMifflin->id, 'name' => 'Party planning committee']);
+        $this->remindOnceInNewYork(group: $committee, startsOn: '2026-12-17');
+
+        $import = $this->importedByPam();
+
+        $copy = Group::query()->where('vault_id', $import->vault_id)->where('name', 'Party planning committee')->firstOrFail();
+        $this->assertSame(['Order the cake'], $copy->reminders()->pluck('name')->all());
+        $this->assertNull($import->items()->where('kind', 'group')->sole()->reason);
+    }
+
+    #[Test]
+    public function it_marks_a_group_as_partly_written_when_one_of_its_reminders_has_passed(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 01:00'));
+        $committee = Group::factory()->create(['vault_id' => $this->dunderMifflin->id, 'name' => 'Party planning committee']);
+        $this->remindOnceInNewYork(group: $committee, startsOn: '2026-12-17');
+        $this->travelTo(CarbonImmutable::parse('2026-12-20 01:00'));
+
+        $import = $this->importedByPam();
+
+        $copy = Group::query()->where('vault_id', $import->vault_id)->where('name', 'Party planning committee')->firstOrFail();
+        $this->assertSame(0, $copy->reminders()->count());
+        $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $import->items()->where('kind', 'group')->sole()->reason);
+    }
+
+    private function remindOnceInNewYork(Group $group, string $startsOn): void
+    {
+        new CreateManualReminder(
+            user: $this->michael,
+            record: $group,
+            name: 'Order the cake',
+            startsOn: $startsOn,
+            cadence: ReminderCadenceEnum::Once,
+            timeOfDay: '23:30',
+            timezone: 'America/New_York',
+        )->execute();
     }
 
     private function importedByPam(): AccountImport
