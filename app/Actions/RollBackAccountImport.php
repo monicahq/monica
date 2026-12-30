@@ -198,7 +198,14 @@ class RollBackAccountImport
     {
         Reminder::withTrashed()->whereIn('id', $this->recordsOf(Reminder::class))->forceDelete();
         Relationship::withTrashed()->whereIn('id', $this->recordsOf(Relationship::class))->forceDelete();
-        Reminder::withTrashed()->where('remindable_type', new Group()->getMorphClass())->whereIn('remindable_id', $this->recordsOf(Group::class))->forceDelete();
+
+        foreach ([Group::class, Contact::class, Entity::class] as $class) {
+            Reminder::withTrashed()
+                ->where('remindable_type', new $class()->getMorphClass())
+                ->whereIn('remindable_id', $this->recordsOf($class))
+                ->forceDelete();
+        }
+
         Group::withTrashed()->whereIn('id', $this->recordsOf(Group::class))->forceDelete();
 
         $rowIds = array_values(array_unique([
