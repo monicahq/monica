@@ -24,6 +24,7 @@
             :label="__('Current password')"
             autocomplete="current-password"
             :error="$errors->get('current_password')"
+            :x-autofocus="$errors->has('current_password')"
             allowPasswordManager
             required
           />
@@ -36,6 +37,7 @@
             :passwordrules="$viewModel->passwordRules()"
             :help="$viewModel->passwordRequirements()"
             :error="$errors->get('new_password')"
+            :x-autofocus="$errors->has('new_password')"
             allowPasswordManager
             required
           />
