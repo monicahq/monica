@@ -149,7 +149,7 @@ class ReadAccountImport implements ShouldQueue, SourceFormatVisitor
         } catch (JsonMachineException $exception) {
             Log::warning('An import file could not be read.', ['import' => $this->import->id, 'exception' => $exception->getMessage()]);
 
-            throw new ImportFileIsNotReadable(__('This file is not an export Monica can read.'));
+            throw new ImportFileIsNotReadable(__('This file is not an export Monica can read.'), previous: $exception);
         } finally {
             fclose($stream);
         }

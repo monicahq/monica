@@ -126,8 +126,8 @@ class StructureFileReader
 
         try {
             $decoded = json_decode($raw, true, self::MAX_DEPTH, JSON_THROW_ON_ERROR);
-        } catch (JsonException) {
-            throw new StructureFileIsNotReadable(__('This is not readable as JSON. Something is missing, repeated or nested deeper than a structure file allows.'));
+        } catch (JsonException $e) {
+            throw new StructureFileIsNotReadable(__('This is not readable as JSON. Something is missing, repeated or nested deeper than a structure file allows.'), previous: $e);
         }
 
         if (! is_array($decoded) || ($decoded !== [] && array_is_list($decoded))) {
