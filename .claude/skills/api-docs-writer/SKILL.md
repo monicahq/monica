@@ -15,7 +15,7 @@ The API reference is a portal served at `/docs/api`. It is built from the PHP de
 
 ## Step 1: Research
 
-For the resource being documented, you MUST read:
+For the resource being documented, read:
 
 - the API controller (`app/Http/Controllers/Api/…`): every public method,
 - `routes/api.php`: exact URL, verb and route name per endpoint,
@@ -25,7 +25,7 @@ For the resource being documented, you MUST read:
 
 ## Step 2: Write the definition file
 
-You MUST create a numbered file in `resources/docs/api`, or add sections to an existing group. `ApiDocsSection` reads these keys and no others:
+Create a numbered file in `resources/docs/api`, or add sections to an existing group. `ApiDocsSection` reads these keys and no others:
 
 ```php
 [
@@ -63,17 +63,17 @@ Helpers:
 
 Conventions:
 
-- You MUST document endpoints in this order: list (`GET`), get one (`GET`), create (`POST`), update (`PUT`), delete (`DELETE`), then extra actions.
-- You MUST match example values to the Resource exactly: `id` is a string, timestamps are Unix integers, and the JSON envelope is `type` / `id` / `attributes` / `links`. When a Resource gains an attribute, add it to every example record and to the attribute list of the group.
-- You MUST say in `returns` or `body` that a record of another account answers 404. An account carries no role, so there are no role rules to state.
-- You MUST name each refusal the endpoint answers with 422, in the words the action or the policy uses.
-- You MUST NOT use em dashes in the copy. You MUST rephrase with periods, commas or parentheses.
+- Document endpoints in this order: list (`GET`), get one (`GET`), create (`POST`), update (`PUT`), delete (`DELETE`), then extra actions.
+- Match example values to the Resource exactly: `id` is a string, timestamps are Unix integers, and the JSON envelope is `type` / `id` / `attributes` / `links`. When a Resource gains an attribute, add it to every example record and to the attribute list of the group.
+- Say in `returns` or `body` that a record of another account answers 404. An account carries no role, so there are no role rules to state.
+- Name each refusal the endpoint answers with 422, in the words the action or the policy uses.
+- Do not use em dashes in the copy. Rephrase with periods, commas or parentheses.
 
-Whenever the reference changes, you MUST move `ApiDocsViewModel::LAST_GENERATED` to the current date.
+Whenever the reference changes, move `ApiDocsViewModel::LAST_GENERATED` to the current date.
 
 ## Step 2b: Record the change in the changelog
 
-A pull request that adds, changes, deprecates or removes an endpoint or a field MUST add an entry to the API changelog, in the same pull request. The changelog is read at `/docs/api/changelog`.
+A pull request that adds, changes, deprecates or removes an endpoint or a field adds an entry to the API changelog, in the same pull request. The changelog is read at `/docs/api/changelog`.
 
 - Write it in `resources/docs/api-changelog/YYYY-MM-DD.php`, the date the change ships. Add to that file when it exists; create it otherwise, returning `['date' => 'YYYY-MM-DD', 'note' => '...', 'entries' => [...]]`. The note is optional.
 - Each entry carries `id` (lower case letters, digits and hyphens, unique across every release), `kind` (`Added`, `Changed`, `Deprecated` or `Removed`), `group` (the `name` of the file in `resources/docs/api` it concerns), `title`, `summary`, `why`, and `changes`: a list of `['field' => ..., 'change' => ..., 'endpoints' => ['GET /vaults/{vault}/contacts']]`, paths written as in `resources/docs/api`. An empty `endpoints` list reads "All endpoints".
@@ -87,10 +87,10 @@ A pull request that adds, changes, deprecates or removes an endpoint or a field 
 Three tests fail on their own when the reference and the API disagree. Each new endpoint asks for two edits to the tests:
 
 - `tests/Unit/ViewModels/Docs/ApiDocsViewModelTest.php` asserts that the documented endpoints match the routes in `routes/api.php` exactly, in both directions. It needs no edit.
-- `tests/Feature/Controllers/App/Docs/ApiDocsControllerTest.php` counts every section in `every_section_of_the_reference_is_reachable()`. You MUST raise the `assertCount()` by the number of sections added. When adding a new group, you MUST also add an `assertSee()` for one of its titles.
-- `tests/Feature/Controllers/App/Docs/ApiDocsReturnFieldsTest.php` calls every documented endpoint and compares what it returns with `returnFields`. You MUST add an arm for each new section id to `answer()`, setting up the record it needs the way the neighbouring arms do.
+- `tests/Feature/Controllers/App/Docs/ApiDocsControllerTest.php` counts every section in `every_section_of_the_reference_is_reachable()`. Raise the `assertCount()` by the number of sections added. When adding a new group, also add an `assertSee()` for one of its titles.
+- `tests/Feature/Controllers/App/Docs/ApiDocsReturnFieldsTest.php` calls every documented endpoint and compares what it returns with `returnFields`. Add an arm for each new section id to `answer()`, setting up the record it needs the way the neighbouring arms do.
 
-You MUST then run:
+Then run:
 
 ```bash
 php artisan test --compact tests/Unit/ViewModels/Docs tests/Feature/Controllers/App/Docs tests/Unit/Actions/BuildOpenApiDocumentTest.php
