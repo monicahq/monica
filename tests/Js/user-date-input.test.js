@@ -6,6 +6,7 @@ import { afterEach, beforeEach, expect, test } from 'bun:test';
 
 const originals = {};
 let text;
+let native;
 
 class FakeElement extends EventTarget {
     dataset = {};
@@ -55,7 +56,8 @@ beforeEach(async () => {
     const body = new FakeElement();
     body.dataset = { dateFormat: 'd/m/Y', dateInvalid: 'Enter a date such as 29/12/2026.', dateExample: '29/12/2026' };
     body.contains = () => true;
-    body.querySelectorAll = () => [new FakeInput()];
+    native = new FakeInput();
+    body.querySelectorAll = () => [native];
     text = new FakeInput();
 
     const globals = {
@@ -102,6 +104,13 @@ test('another unreadable date is reported again', () => {
 test('an unreadable date typed again after a correction is reported again', () => {
     leaveWith('2020');
     leaveWith('05/05/2020');
+    leaveWith('2020');
+    expect(text.reports).toBe(2);
+});
+
+test('an unreadable date typed again after the value was replaced from outside is reported again', () => {
+    leaveWith('2020');
+    native.value = '2020-05-05';
     leaveWith('2020');
     expect(text.reports).toBe(2);
 });
