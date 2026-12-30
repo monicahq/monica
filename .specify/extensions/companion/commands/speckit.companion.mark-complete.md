@@ -9,3 +9,5 @@ Run this from the repository root to mark a spec that finished implement as comp
 ```bash
 python3 .specify/extensions/companion/scripts/write-context.py --mark-complete --by ai
 ```
+
+Then, only when `.specify/extensions.yml` lists a hook under `hooks.after_implement` from an extension other than `companion`, follow "Offers held until the build is finished" in `.specify/extensions/companion/commands/reference/speckit-hooks.md`. Otherwise say nothing more.

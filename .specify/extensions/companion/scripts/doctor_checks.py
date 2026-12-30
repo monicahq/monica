@@ -20,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from companion_config import CONFIG_REL, load_config  # noqa: E402
 from doctor import (  # noqa: E402
     CheckStatus,
     Finding,
@@ -32,19 +33,17 @@ from spec_context import (  # noqa: E402
     BUILT_TEMPLATES_REL,
     STEP_COMPLETED_STATUS,
     STEP_TEMPLATES,
+    SIDE_STEPS,
     STEP_ORDER,
     _entry_kind,
     feature_spec_path,
     _is_per_task,
     _is_step_level,
 )
-from task_sync import parse_task_markers, waves_spanned  # noqa: E402
-
+from task_sync import parse_task_markers, phases_spanned  # noqa: E402
 #: Steps whose boundaries the extension stamps; an `ai` complete there is an
 #: anomaly, because it lands first and permanently blocks the hook's close.
 EXTENSION_STEPS = {"specify", "plan", "tasks", "implement", "converge"}
-#: Steps the AI self-closes. An `extension` complete here is the mirror anomaly.
-AI_STEPS = {"clarify", "analyze"}
 
 #: Task finishes packed tighter than this are journaling recorded in one burst,
 #: not work that genuinely took that long.
@@ -116,7 +115,7 @@ def _thin_boundary_steps(ctx: dict) -> list:
     counts = {}
     for e in log_entries(ctx):
         step, sub = e.get("step"), e.get("substep")
-        if not isinstance(step, str):
+        if not isinstance(step, str) or step in SIDE_STEPS:
             continue
         counts.setdefault(step, set())
         if isinstance(sub, str) and sub:
@@ -155,6 +154,9 @@ def _dangling_steps(ctx: dict, now: datetime | None = None) -> list:
         if not isinstance(step, str) or not _is_step_level(e):
             continue
         if _entry_kind(e) == "start":
+            if step in SIDE_STEPS:  # each run stands alone, so only the latest can be open
+                started[step] = e.get("at")
+                completed.discard(step)
             started.setdefault(step, e.get("at"))
         else:
             completed.add(step)
@@ -162,8 +164,10 @@ def _dangling_steps(ctx: dict, now: datetime | None = None) -> list:
     for step, at in started.items():
         if step in completed:
             continue
-        # Converge runs after implement settled, so only a closed spec ends its grace.
-        settled = status in ("completed", "archived") or (status == "implemented" and step != "converge")
+        if step in SIDE_STEPS and (ts := parse_time(at)) and (now - ts).total_seconds() < IN_FLIGHT_GRACE_SECONDS:
+            continue
+        # A build's checks and converge both run at `implemented`, so only a closed spec ends their grace.
+        settled = status in ("completed", "archived") or (status == "implemented" and step not in ("implement", "converge"))
         if step == current and not settled:
             grace, last = _cadence_grace(log, step)
             ts = last or parse_time(at)
@@ -205,10 +209,6 @@ def _attribution_anomalies(ctx: dict, tasks_done: bool = False) -> list:
             out.append((step, by, e.get("at"),
                         "the extension stamps this step's boundaries; an ai complete lands "
                         "first and permanently blocks the hook's close"))
-        elif step in AI_STEPS and by == "extension":
-            out.append((step, by, e.get("at"),
-                        "this step is self-closed by the ai; an extension complete here means "
-                        "a hook fired for a step it does not own"))
     return out
 
 
@@ -290,22 +290,22 @@ def check_record(feature_dir: Path, ctx: dict, now: datetime | None = None) -> t
              "batches": len(bursts), "largest_batch": len(worst), "span_seconds": span},
         ))
 
-    # The other half of a deferred close: a list that spans several tasks.md waves is recorded as one
-    # unit, so it never reads as a burst above, and only its span says the waves went unclosed.
+    # The other half of a deferred close: a list that spans several tasks.md phases is recorded as one
+    # unit, so it never reads as a burst above, and only its span says the phases went unclosed.
     units: dict = {}
     for tid, s in summaries.items():
         if isinstance(s, dict) and isinstance(s.get("wave"), str):
             units.setdefault(s["wave"], []).append(tid)
     deferred = {label: n for label, tids in units.items()
-                if (n := waves_spanned(feature_dir / "tasks.md", tids)) > 1}
+                if (n := phases_spanned(feature_dir / "tasks.md", tids)) > 1}
     if deferred:
         label, spanned = max(deferred.items(), key=lambda kv: kv[1])
         findings.append(Finding(
             "record", "warning",
-            f"{plural(sum(deferred.values()), 'wave')} closed in "
+            f"{plural(sum(deferred.values()), 'phase')} closed in "
             f"{plural(len(deferred), 'call')} instead of one call each",
-            f"{label} closed {spanned} waves together, so the viewer shows one time for all of "
-            "them; close each wave the moment its last task is done",
+            f"{label} closed {spanned} phases together, so the viewer shows one time for all of "
+            "them; close each phase the moment its last task is done",
             {"units": deferred},
         ))
 
@@ -455,6 +455,18 @@ def check_completion(feature_dir: Path, ctx: dict, report=None) -> tuple:
         verdict.update(outcome="not-attempted")
         if not _tasks_all_checked(feature_dir):
             return settled([])
+        if ran := _converge_since_build(ctx):
+            import importlib
+            waiting, steps = importlib.import_module("write-context").open_hand_checks(Path(feature_dir))
+            return settled([Finding(
+                "completion", "note",
+                "Converge ran and left this spec open",
+                f"converge finished at {ran} and the spec stayed at `{status}`: " + (
+                    f"{waiting} of {steps} steps in verify.md are open. Pass or skip each one, then mark the spec completed"
+                    if waiting else
+                    "something was still open then and every task is checked now. Run converge again, or mark the spec completed"),
+                verdict,
+            )])
         return settled([Finding(
             "completion", "note",
             "Every task is checked but completion was never attempted",
@@ -485,6 +497,18 @@ def check_completion(feature_dir: Path, ctx: dict, report=None) -> tuple:
         "overwritten afterwards",
         verdict,
     )])
+
+
+def _converge_since_build(ctx: dict) -> str | None:
+    """When the last converge finished, or None when none did since implement last closed."""
+    closes = {step: [str(e.get("at") or "") for e in log_entries(ctx)
+                     if e.get("step") == step and _is_step_level(e) and _entry_kind(e) == "complete"]
+              for step in ("implement", "converge")}
+    passes = ctx.get("convergePasses")
+    ran = max([*closes["converge"], *(str(p.get("finishedAt") or "") for p in (passes if isinstance(passes, list) else [])
+                                      if isinstance(p, dict))], default="")
+    built, finished = parse_time(max(closes["implement"], default="")), parse_time(ran)
+    return ran if finished and (built is None or finished >= built) else None
 
 
 def _tasks_all_checked(feature_dir: Path) -> bool:
@@ -758,15 +782,29 @@ def check_built(feature_dir: Path, ctx: dict | None = None, root: Path | None = 
     presets = root / ".specify" / "presets"
     findings = []
     seen = False
-    for name in STEP_TEMPLATES.values():
+    config, unreadable = load_config(str(root / CONFIG_REL))
+    for command, name in STEP_TEMPLATES.items():
         core = templates / name
         core_text = core.read_text(encoding="utf-8") if core.is_file() else None
         sources = [p for p in [templates / "overrides" / name, *presets.glob(f"*/templates/{name}")]
                    if p.is_file() and p.read_text(encoding="utf-8") != core_text]
+        copy = root / BUILT_TEMPLATES_REL / name
         if not sources:
+            # companion.yml and another extension's template are the other two reasons a build writes a copy.
+            asked = ((config.get("templates") or {}).get(command)
+                     or ((config.get("commands") or {}).get(command) or {}).get("template")
+                     # A preset may keep the template under any file name, and says so in its preset.yml.
+                     or any(name[:-3] in p.read_text(encoding="utf-8") for p in presets.glob("*/preset.yml")))
+            if copy.is_file() and not unreadable and not asked and not any(
+                    (root / ".specify" / "extensions").glob(f"*/templates/{name}")):
+                seen = True
+                findings.append(Finding(
+                    "built", "warning", f"Companion still follows a {name} this project removed",
+                    f"No override or preset changes {name} any more, but runs read the old copy at "
+                    f"{BUILT_TEMPLATES_REL}/{name}. Rebuild the pipeline.",
+                    {"template": name}))
             continue
         seen = True
-        copy = root / BUILT_TEMPLATES_REL / name
         if not copy.is_file():
             findings.append(Finding(
                 "built", "warning", f"Companion runs ignore this project's {name}",
@@ -843,6 +881,66 @@ def check_numbering(feature_dir: Path) -> tuple:
     ]
 
 
+#: The program at the start of a hook command, then Spec Kit's dispatcher and one of Companion's events.
+_EVENT_HOOK = re.compile(r"""^\s*(?:&\s*)?('[^']*'|"[^"]*"|\S+)\s+\S*\.specify/events\.py\S*\s+['"]?speckit\.companion\.""")
+#: Where Spec Kit writes each agent's hooks.
+_HOOK_FILES = (".claude/settings.json", ".gemini/settings.json", ".qwen/settings.json", ".cursor/hooks.json",
+               ".github/hooks/*.json", ".devin/hooks.v1.json", ".tabnine/agent/settings.json",
+               ".codex/config.toml", ".vibe/hooks.toml")
+_TOML_COMMAND = re.compile(r'^\s*command\s*=\s*("(?:[^"\\]|\\.)*")\s*$', re.MULTILINE)
+
+
+def _hook_commands(path: Path) -> list:
+    """Every text in an agent's hook file, or every command of a TOML one."""
+    import os
+    #: Copilot's file spells a hook for both shells; only this machine's is run here.
+    other = "bash" if os.name == "nt" else "powershell"
+
+    def strings(node):
+        if isinstance(node, str):
+            yield node
+        elif isinstance(node, dict):
+            both = "bash" in node and "powershell" in node
+            for key, child in node.items():
+                if not (both and key == other):
+                    yield from strings(child)
+        elif isinstance(node, list):
+            for child in node:
+                yield from strings(child)
+
+    if path.suffix != ".toml":
+        return list(strings(_read_json(path)))
+    try:
+        # Python 3.10 has no TOML reader, and Spec Kit writes each command on its own line.
+        return [json.loads(found) for found in _TOML_COMMAND.findall(path.read_text(encoding="utf-8"))]
+    except (OSError, ValueError):
+        return []
+
+
+def _event_findings(root: Path) -> list:
+    """Is the program each of Companion's event hooks starts there, and the dispatcher it runs?"""
+    import shutil
+    programs: dict = {}
+    for pattern in _HOOK_FILES:
+        for path in sorted(root.glob(pattern)):
+            for text in _hook_commands(path):
+                hook = _EVENT_HOOK.match(text)
+                if hook:
+                    programs.setdefault(hook.group(1).strip("'\""), str(path.relative_to(root)))
+    findings = [
+        Finding("agents", "warning", f"Companion's events can't run: {program} is missing",
+                f"{where} starts them with `{program}`, which is not on this machine. Install it, "
+                f"or run `specify integration upgrade` so Spec Kit names one that is.", {"program": program, "file": where})
+        for program, where in programs.items()
+        if shutil.which(program) is None and not (root / program).is_file()
+    ]
+    if programs and not (root / ".specify" / "events.py").is_file():
+        findings.append(Finding(
+            "agents", "warning", "Companion's events can't run: .specify/events.py is missing",
+            "Spec Kit writes that file. Run `specify integration upgrade` to get it back."))
+    return findings
+
+
 def check_agents(root: Path) -> tuple:
     """Is Companion installed for every agent the project set up, and can a headless dispatch find the CLI?"""
     import shutil
@@ -883,6 +981,7 @@ def check_agents(root: Path) -> tuple:
                     f"then add Companion again.", {"agent": agent, "folder": folder}))
     if layouts:
         findings.append(Finding("agents", "note", "Agent layout", "; ".join(layouts), {"layouts": layouts}))
+    findings += _event_findings(root)
     if shutil.which("specify") is None:
         findings.append(Finding(
             "agents", "note", "The specify CLI is not on this shell's PATH",
