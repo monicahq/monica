@@ -15,6 +15,7 @@ use App\Enums\PossessionLoanStatusEnum;
 use App\Helpers\AvailableLocales;
 use App\Helpers\CurrencyCodes;
 use App\Helpers\PossessionValueFormatter;
+use App\Models\Contact;
 use App\Models\Possession;
 use App\Models\PossessionCondition;
 use App\Models\PossessionLoan;
@@ -147,7 +148,7 @@ class PossessionLoansViewModel
                 'cancelUrl' => null,
                 'title' => __('New loan'),
                 'submitLabel' => __('Add loan'),
-                'contactName' => '',
+                'contactName' => $this->chosenContactName(),
                 'currency' => $this->possession->declared_value_currency,
                 'currencies' => CurrencyCodes::pickerOptions($this->user->account_id),
                 'values' => [
@@ -167,7 +168,7 @@ class PossessionLoansViewModel
             'cancelUrl' => route('possessions.loans.index', [$this->possession->vault, $this->possession]),
             'title' => __('Edit loan'),
             'submitLabel' => __('Save changes'),
-            'contactName' => (string) $editing->contactName(),
+            'contactName' => $this->chosenContactName(),
             'currency' => $editing->deposit_currency ?? $this->possession->declared_value_currency,
             'currencies' => CurrencyCodes::pickerOptions($this->user->account_id, $editing->deposit_currency),
             'values' => array_map(fn (?string $value): string => (string) $value, [
@@ -345,6 +346,18 @@ class PossessionLoansViewModel
             'years' => trans_choice(':count year|:count years', $years),
             'months' => trans_choice(':count month|:count months', $months),
         ]);
+    }
+
+    /** The name of the contact chosen before the form came back refused, else of the loan being edited. */
+    private function chosenContactName(): string
+    {
+        $chosen = old('contact_id', $this->editing?->contact?->uuid);
+
+        if ($chosen === null) {
+            return '';
+        }
+
+        return (string) Contact::query()->where('vault_id', $this->possession->vault_id)->addressedBy($chosen)->first()?->name;
     }
 
     private function nameOf(PossessionLoan $loan): string
