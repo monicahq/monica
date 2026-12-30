@@ -11,7 +11,7 @@
       <span class="rounded-xs border border-hairline-soft bg-sunken px-1.5 py-0.5 font-mono text-2xs text-body">v1</span>
     </a>
 
-    <label class="hidden h-9 max-w-105 flex-1 items-center gap-2.25 rounded-md border border-hairline bg-card px-2.75 transition-colors duration-(--duration-fast) ease-out focus-within:border-hairline-strong md:flex">
+    <label class="hidden h-9 max-w-105 flex-1 items-center gap-2.25 rounded-md border border-hairline bg-card px-2.75 transition-colors duration-(--duration-fast) ease-out focus-within:border-hairline-strong focus-within:ring-[3px] focus-within:ring-focus-ring/45 md:flex">
       <span class="sr-only">Search endpoints</span>
       <x-icon name="search" :size="15" class="shrink-0 text-muted" />
       <input
