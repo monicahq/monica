@@ -173,7 +173,8 @@ class ContactShareLinkController extends Controller
 
         return redirect()->route('contacts.shareLinks.index', ['vault' => $vault, 'contact' => $contact])
             ->with('status', __('The link is revoked.'))
-            ->with('status_description', __('The address stopped working. Its row stays on the list with the visits it had.'));
+            ->with('status_description', __('The address stopped working. Its row stays on the list with the visits it had.'))
+            ->with('revokedShareLink', $shareLink->uuid);
     }
 
     /** @return array<string, array<int, string>> */
