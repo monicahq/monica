@@ -68,7 +68,7 @@
 
             @if ($mayRemove)
               <div class="flex">
-                <x-button.ghost type="button" size="small" class="ms-auto" @click="removed = true">
+                <x-button.ghost type="button" size="small" class="ms-auto" x-ref="remove" @click="removed = true; $nextTick(() => $refs.keep.focus())">
                   <x-icon name="close" :size="14" :stroke-width="1.8" />
                   {{ __('Remove') }}
                 </x-button.ghost>
@@ -77,11 +77,13 @@
           </fieldset>
 
           <p x-show="removed" x-cloak class="flex flex-wrap items-center gap-2 rounded-md border border-dashed border-hairline-strong bg-card px-3.5 py-2.5 text-xs text-muted">
-            {{ __('This one goes when you save the section.') }}
+            <span id="field-{{ $field->id }}-{{ $index }}-removed">{{ __('This one goes when you save the section.') }}</span>
 
             <button
               type="button"
-              @click="removed = false"
+              x-ref="keep"
+              aria-describedby="field-{{ $field->id }}-{{ $index }}-removed"
+              @click="removed = false; $nextTick(() => $refs.remove.focus())"
               class="cursor-pointer font-medium text-ink underline underline-offset-2 decoration-hairline-strong hover:decoration-ink"
             >{{ __('Keep it') }}</button>
           </p>
@@ -112,12 +114,12 @@
 
   @if ($blanks > 0)
     <div class="flex flex-wrap items-center gap-2.5">
-      <x-button.secondary type="button" size="small" x-show="shown < {{ $blanks }}" @click="shown++">
+      <x-button.secondary type="button" size="small" x-show="shown < {{ $blanks }}" @click="shown++; if (shown >= {{ $blanks }}) $nextTick(() => $refs.full.focus())">
         <x-icon name="plus" :size="14" :stroke-width="1.8" />
         {{ __('Add another') }}
       </x-button.secondary>
 
-      <p x-show="shown >= {{ $blanks }}" x-cloak class="text-xs text-muted">
+      <p x-show="shown >= {{ $blanks }}" x-cloak x-ref="full" tabindex="-1" class="rounded-md text-xs text-muted focus-ring">
         {{ __('Save the section to add more.') }}
       </p>
     </div>
