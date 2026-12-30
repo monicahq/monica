@@ -20,7 +20,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChangelogViewModelTest extends TestCase
+final class ChangelogViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -26,7 +26,7 @@ use Laravel\Sanctum\NewAccessToken;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateApiKeyTest extends TestCase
+final class CreateApiKeyTest extends TestCase
 {
     use RefreshDatabase;
 

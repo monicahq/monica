@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SendSupportReplyTest extends TestCase
+final class SendSupportReplyTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -25,7 +25,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreatePossessionInsuranceRecordTest extends TestCase
+final class CreatePossessionInsuranceRecordTest extends TestCase
 {
     use RefreshDatabase;
 

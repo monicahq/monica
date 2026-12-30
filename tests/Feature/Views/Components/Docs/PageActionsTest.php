@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components\Docs;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PageActionsTest extends TestCase
+final class PageActionsTest extends TestCase
 {
     #[Test]
     public function it_announces_whether_the_page_was_copied_and_links_to_its_markdown(): void

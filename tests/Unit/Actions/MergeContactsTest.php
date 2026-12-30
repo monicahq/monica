@@ -59,7 +59,7 @@ use PDOException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MergeContactsTest extends TestCase
+final class MergeContactsTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -112,6 +112,20 @@ class MergeContactsTest extends TestCase
         new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
 
         $this->assertSoftDeleted($james);
+    }
+
+    #[Test]
+    public function it_takes_the_absorbed_contact_out_of_the_vault_count(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $jim->vault->update(['contact_count' => 2]);
+
+        new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+
+        $this->assertSame(1, $jim->vault->fresh()->contact_count);
     }
 
     #[Test]

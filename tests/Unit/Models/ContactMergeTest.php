@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactMergeTest extends TestCase
+final class ContactMergeTest extends TestCase
 {
     use RefreshDatabase;
 

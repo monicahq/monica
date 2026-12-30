@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
 
-class VerifyTwoFactorCodeTest extends TestCase
+final class VerifyTwoFactorCodeTest extends TestCase
 {
     use RefreshDatabase;
 

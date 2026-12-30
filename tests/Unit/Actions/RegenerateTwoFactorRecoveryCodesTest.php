@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RegenerateTwoFactorRecoveryCodesTest extends TestCase
+final class RegenerateTwoFactorRecoveryCodesTest extends TestCase
 {
     use RefreshDatabase;
 

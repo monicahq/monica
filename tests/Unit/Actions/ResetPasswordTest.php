@@ -21,7 +21,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ResetPasswordTest extends TestCase
+final class ResetPasswordTest extends TestCase
 {
     use RefreshDatabase;
 

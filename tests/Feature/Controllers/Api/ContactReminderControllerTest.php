@@ -20,7 +20,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactReminderControllerTest extends TestCase
+final class ContactReminderControllerTest extends TestCase
 {
     use RefreshDatabase;
 

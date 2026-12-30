@@ -13,7 +13,7 @@ use App\Enums\PossessionProvenanceEventTypeEnum;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
-class PossessionProvenanceEventTypeEnumTest extends TestCase
+final class PossessionProvenanceEventTypeEnumTest extends TestCase
 {
     #[Test]
     public function the_types_fall_in_three_groups_in_the_order_of_the_form(): void

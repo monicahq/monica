@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateSectionTest extends TestCase
+final class CreateSectionTest extends TestCase
 {
     use RefreshDatabase;
 

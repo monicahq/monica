@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SecurityKeyOptionsControllerTest extends TestCase
+final class SecurityKeyOptionsControllerTest extends TestCase
 {
     use RefreshDatabase;
 

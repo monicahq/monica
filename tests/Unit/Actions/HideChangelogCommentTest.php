@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class HideChangelogCommentTest extends TestCase
+final class HideChangelogCommentTest extends TestCase
 {
     use RefreshDatabase;
 

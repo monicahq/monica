@@ -23,7 +23,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateSmartListTest extends TestCase
+final class CreateSmartListTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -25,7 +25,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultReminderOccurrenceControllerTest extends TestCase
+final class VaultReminderOccurrenceControllerTest extends TestCase
 {
     use RefreshDatabase;
 

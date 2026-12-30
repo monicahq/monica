@@ -18,7 +18,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class AccountControllerTest extends TestCase
+final class AccountControllerTest extends TestCase
 {
     use RefreshDatabase;
 

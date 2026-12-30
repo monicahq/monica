@@ -29,7 +29,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AddSectionToStructureVersionTest extends TestCase
+final class AddSectionToStructureVersionTest extends TestCase
 {
     use RefreshDatabase;
 

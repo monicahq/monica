@@ -21,7 +21,7 @@ use Illuminate\Validation\ValidationException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ConnectProviderToUserTest extends TestCase
+final class ConnectProviderToUserTest extends TestCase
 {
     use RefreshDatabase;
 

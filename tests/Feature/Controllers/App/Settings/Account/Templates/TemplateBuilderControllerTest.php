@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplateBuilderControllerTest extends TestCase
+final class TemplateBuilderControllerTest extends TestCase
 {
     use RefreshDatabase;
 

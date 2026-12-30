@@ -22,7 +22,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountViewModelTest extends TestCase
+final class AccountViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -30,7 +30,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarketplacePayloadTest extends TestCase
+final class MarketplacePayloadTest extends TestCase
 {
     use RefreshDatabase;
 

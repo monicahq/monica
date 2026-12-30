@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldPositionControllerTest extends TestCase
+final class FieldPositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

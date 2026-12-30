@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeListItemTest extends TestCase
+final class KnowledgeListItemTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -43,7 +43,7 @@ use Symfony\Component\HttpFoundation\HeaderBag;
 use Symfony\Component\HttpFoundation\InputBag;
 use Tests\TestCase;
 
-class AppServiceProviderTest extends TestCase
+final class AppServiceProviderTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -356,13 +356,7 @@ class AppServiceProviderTest extends TestCase
     {
         $query = new Query(sql: $sql, file: '', line: 0, duration: 0, connection: 'testing', connectionType: QueryConnectionType::Direct);
 
-        foreach ($this->nightwatchCallbacks('rejectQueryCallbacks') as $callback) {
-            if ($callback($query)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->nightwatchCallbacks('rejectQueryCallbacks'), fn (callable $callback): bool => $callback($query));
     }
 
     private function nightwatchRejectsCacheKey(string $key): bool

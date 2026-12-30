@@ -91,7 +91,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class WriteAccountImportItemTest extends TestCase
+final class WriteAccountImportItemTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -2187,7 +2187,7 @@ class WriteAccountImportItemTest extends TestCase
         $this->assertNull($pam->dav_uri);
         $this->assertNotNull($pam->avatar);
         $this->assertNull($dwight->avatar);
-        $this->assertSame(1, (int) $this->writtenKept($import, $dwight));
+        $this->assertSame(1, $this->writtenKept($import, $dwight));
     }
 
     #[Test]
@@ -2298,7 +2298,7 @@ class WriteAccountImportItemTest extends TestCase
             user: $this->michael,
             import: $import,
             vault: $vault,
-            vaultName: $vault === null ? 'Dunder Mifflin' : null,
+            vaultName: $vault instanceof Vault ? null : 'Dunder Mifflin',
             meSourceUuid: '10000000-0000-4000-8000-000000000001',
         )->execute();
 

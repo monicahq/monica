@@ -25,7 +25,7 @@ use PHPUnit\Framework\Attributes\Test;
 use ReflectionClass;
 use Tests\TestCase;
 
-class McpCatalogueTest extends TestCase
+final class McpCatalogueTest extends TestCase
 {
     use RefreshDatabase;
 

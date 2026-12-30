@@ -15,6 +15,7 @@ use App\Helpers\DeathDate;
 use App\Models\Contact;
 use App\Models\Relationship;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection;
 
 class RelationshipsBlock
@@ -22,6 +23,7 @@ class RelationshipsBlock
     public function __construct(
         private readonly Vault $vault,
         private readonly Contact $contact,
+        private readonly CarbonImmutable $today,
     ) {}
 
     /**
@@ -36,7 +38,7 @@ class RelationshipsBlock
     {
         return once(function (): array {
             $relationships = $this->relationships();
-            $ages = ContactAges::of($relationships->map(fn (Relationship $r): int => $this->other($r)->id)->all());
+            $ages = ContactAges::of($relationships->map(fn (Relationship $r): int => $this->other($r)->id)->all(), $this->today);
 
             $groups = [];
 

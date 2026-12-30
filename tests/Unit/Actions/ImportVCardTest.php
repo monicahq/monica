@@ -48,7 +48,7 @@ use Sabre\VObject\Reader;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class ImportVCardTest extends TestCase
+final class ImportVCardTest extends TestCase
 {
     use RefreshDatabase;
 

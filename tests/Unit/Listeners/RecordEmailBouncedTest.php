@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Resend\Laravel\Events\EmailBounced;
 use Tests\TestCase;
 
-class RecordEmailBouncedTest extends TestCase
+final class RecordEmailBouncedTest extends TestCase
 {
     use RefreshDatabase;
 

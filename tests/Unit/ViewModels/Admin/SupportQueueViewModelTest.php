@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportQueueViewModelTest extends TestCase
+final class SupportQueueViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ValueListControllerTest extends TestCase
+final class ValueListControllerTest extends TestCase
 {
     use RefreshDatabase;
 

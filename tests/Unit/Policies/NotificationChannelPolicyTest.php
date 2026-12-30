@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NotificationChannelPolicyTest extends TestCase
+final class NotificationChannelPolicyTest extends TestCase
 {
     use RefreshDatabase;
 

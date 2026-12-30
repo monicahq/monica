@@ -19,6 +19,7 @@ use App\Enums\ValueListEnum;
 use App\Exceptions\DateFallsOutsideItsCalendar;
 use App\Exceptions\FieldIsRequired;
 use App\Exceptions\ReminderNeedsADate;
+use App\Exceptions\SectionValuesChanged;
 use App\Helpers\CalendarDate;
 use App\Helpers\CountryCodes;
 use App\Helpers\TextSanitizer;
@@ -39,6 +40,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
@@ -64,6 +66,7 @@ class SetFieldValues
      * @param  array<int, int>  $keptReminderFieldIds  the dates whose reminder is left exactly as it is, because the caller said nothing about it
      * @param  bool  $removesAFileSentEmpty  whether a file field sent empty loses its file, as the API asks; a form's empty file input keeps it
      * @param  array<int, string|null>  $calendars  the calendar each recurring date is written in, keyed by field id; a date sent without one keeps the calendar it holds
+     * @param  string|null  $fingerprint  the fingerprint of the section when its form was opened, or null to save whatever the section holds now
      */
     public function __construct(
         private readonly User $user,
@@ -80,6 +83,7 @@ class SetFieldValues
         private readonly array $keptReminderFieldIds = [],
         private readonly bool $removesAFileSentEmpty = false,
         private readonly array $calendars = [],
+        private readonly ?string $fingerprint = null,
     ) {}
 
     /** @var Collection<int, FieldValue> */
@@ -99,6 +103,8 @@ class SetFieldValues
         $this->refuseAReminderWithNoDate();
 
         DB::transaction(function () use ($fields): void {
+            $this->refuseASectionChangedSince();
+
             Model::withoutTouchingOn([$this->record::class], function () use ($fields): void {
                 $this->readWhatTheSectionHolds($fields);
 
@@ -129,6 +135,44 @@ class SetFieldValues
 
         if ($this->section->structure_version_id !== $this->record->structure_version_id) {
             throw new InvalidArgumentException('This section belongs to another structure than the one the record renders from.');
+        }
+    }
+
+    public static function fingerprint(Contact|Entity|LifeEvent $record, StructureVersionSection $section): string
+    {
+        $fieldIds = $section->sectionVersion->fields->pluck('id');
+
+        $values = FieldValue::query()
+            ->where('valuable_type', $record->getMorphClass())
+            ->where('valuable_id', $record->id)
+            ->whereIn('field_id', $fieldIds)
+            ->orderBy('id')
+            ->toBase()
+            ->get()
+            ->map(fn (object $value): array => Arr::except((array) $value, ['created_at', 'updated_at']));
+
+        $reminders = Reminder::query()
+            ->where('remindable_type', $record->getMorphClass())
+            ->where('remindable_id', $record->id)
+            ->whereIn('field_id', $fieldIds)
+            ->orderBy('id')
+            ->toBase()
+            ->get(['id', 'name', 'cadence', 'frequency_interval', 'time_of_day', 'timezone', 'is_active']);
+
+        return hash('sha256', json_encode([$values, $reminders], JSON_THROW_ON_ERROR));
+    }
+
+    private function refuseASectionChangedSince(): void
+    {
+        if ($this->fingerprint === null) {
+            return;
+        }
+
+        // Two saves sent at once wait for each other here, so the second one reads what the first one wrote.
+        $this->record->newQuery()->whereKey($this->record->id)->lockForUpdate()->first();
+
+        if (! hash_equals(self::fingerprint($this->record, $this->section), $this->fingerprint)) {
+            throw new SectionValuesChanged(__('This section changed since you opened it. It now shows the latest values, so make your change again.'));
         }
     }
 

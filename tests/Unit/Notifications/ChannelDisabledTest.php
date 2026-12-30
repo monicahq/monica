@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ChannelDisabledTest extends TestCase
+final class ChannelDisabledTest extends TestCase
 {
     use RefreshDatabase;
 

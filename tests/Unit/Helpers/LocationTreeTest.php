@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LocationTreeTest extends TestCase
+final class LocationTreeTest extends TestCase
 {
     use RefreshDatabase;
 

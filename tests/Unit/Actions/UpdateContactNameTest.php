@@ -26,7 +26,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateContactNameTest extends TestCase
+final class UpdateContactNameTest extends TestCase
 {
     use RefreshDatabase;
 

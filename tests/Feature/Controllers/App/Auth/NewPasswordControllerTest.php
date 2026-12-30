@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NewPasswordControllerTest extends TestCase
+final class NewPasswordControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -23,6 +23,7 @@ use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\Group;
+use App\Models\GroupFile;
 use App\Models\IntegrationCall;
 use App\Models\KnowledgeFolder;
 use App\Models\KnowledgeList;
@@ -78,6 +79,7 @@ class RollBackAccountImport
 
             $this->eraseTheLabelsOfTheRecords();
             $this->removeWhatWentIntoMe();
+            $this->removeTheFilesAddedByHand();
             $this->removeTheRecords();
             $this->removeTheOwnTypes();
             $this->removeTheCopiesOfStructures();
@@ -194,11 +196,45 @@ class RollBackAccountImport
         $this->removeFromStorage(File::withTrashed()->whereIn('id', $avatars)->get());
     }
 
+    private function removeTheFilesAddedByHand(): void
+    {
+        $held = GroupFile::withTrashed()
+            ->whereIn('group_id', $this->recordsOf(Group::class))
+            ->whereNotIn('file_id', $this->recordsOf(File::class))
+            ->pluck('file_id');
+
+        foreach ([Contact::class, Entity::class, LifeEvent::class] as $class) {
+            $held->push(...FieldValue::query()
+                ->where('valuable_type', new $class()->getMorphClass())
+                ->whereIn('valuable_id', $this->recordsOf($class))
+                ->whereNotNull('value_file_id')
+                ->whereNotIn('value_file_id', $this->recordsOf(File::class))
+                ->pluck('value_file_id'));
+        }
+
+        foreach ($held as $fileId) {
+            $file = File::withTrashed()->find($fileId);
+
+            if ($file !== null) {
+                new DetachFile(user: $this->import->user, file: $file)->execute();
+            }
+        }
+
+        $this->removeFromStorage(File::withTrashed()->whereIn('id', $held)->where('reference_count', 0)->get());
+    }
+
     private function removeTheRecords(): void
     {
         Reminder::withTrashed()->whereIn('id', $this->recordsOf(Reminder::class))->forceDelete();
         Relationship::withTrashed()->whereIn('id', $this->recordsOf(Relationship::class))->forceDelete();
-        Reminder::withTrashed()->where('remindable_type', new Group()->getMorphClass())->whereIn('remindable_id', $this->recordsOf(Group::class))->forceDelete();
+
+        foreach ([Group::class, Contact::class, Entity::class] as $class) {
+            Reminder::withTrashed()
+                ->where('remindable_type', new $class()->getMorphClass())
+                ->whereIn('remindable_id', $this->recordsOf($class))
+                ->forceDelete();
+        }
+
         Group::withTrashed()->whereIn('id', $this->recordsOf(Group::class))->forceDelete();
 
         $rowIds = array_values(array_unique([
@@ -245,6 +281,8 @@ class RollBackAccountImport
         $this->giveTheCountsBack(LifeEvent::query()->whereIn('id', $lifeEvents), 'structure_version_id', StructureVersion::class, 'record_count');
         LifeEvent::withdrawFromSearch(LifeEvent::withTrashed()->whereIn('id', $lifeEvents));
         LifeEvent::withTrashed()->whereIn('id', $lifeEvents)->forceDelete();
+        $this->takeOutOfLifeEvents(new Contact()->getMorphClass(), $contacts);
+        $this->takeOutOfLifeEvents(new Entity()->getMorphClass(), $entities);
 
         $this->giveTheCountsBack(Entity::query()->whereIn('id', $entities), 'structure_version_id', StructureVersion::class, 'record_count');
         $this->giveTheCountsBack(Entity::query()->whereIn('id', $entities), 'entity_type_id', EntityType::class, 'entity_count');
@@ -256,13 +294,31 @@ class RollBackAccountImport
             ->orWhereIn('id', Contact::withTrashed()->whereIn('id', $contacts)->whereNotNull('avatar_file_id')->select('avatar_file_id'))
             ->get();
         $this->giveTheCountsBack($this->countedContacts()->whereIn('id', $contacts), 'structure_version_id', StructureVersion::class, 'record_count');
-        $this->giveTheCountsBack($this->countedContacts()->whereIn('id', $contacts), 'vault_id', Vault::class, 'contact_count');
+        // A merge already took the absorbed contact out of its vault's count, not out of its version's.
+        $this->giveTheCountsBack(Contact::query()->whereIn('id', $contacts), 'vault_id', Vault::class, 'contact_count');
         Contact::withdrawFromSearch(Contact::withTrashed()->whereIn('id', $contacts));
         Contact::withTrashed()->whereIn('id', $contacts)->forceDelete();
 
         $this->recountLifeEventsOf($participants);
 
         $this->removeFromStorage($files);
+    }
+
+    /** @param Builder<AccountImportItem> $ids */
+    private function takeOutOfLifeEvents(string $morphClass, Builder $ids): void
+    {
+        $participations = LifeEventParticipant::query()
+            ->where('participant_type', $morphClass)
+            ->whereIn('participant_id', $ids);
+
+        $lifeEventIds = $participations->clone()->distinct()->pluck('life_event_id')->all();
+        $participations->delete();
+
+        foreach ($lifeEventIds as $lifeEventId) {
+            LifeEvent::withTrashed()->whereKey($lifeEventId)->update([
+                'participant_count' => LifeEventParticipant::query()->where('life_event_id', $lifeEventId)->count(),
+            ]);
+        }
     }
 
     private function holdsSomethingMadeByHand(Vault $vault): bool

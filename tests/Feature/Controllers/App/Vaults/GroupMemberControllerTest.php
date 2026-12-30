@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupMemberControllerTest extends TestCase
+final class GroupMemberControllerTest extends TestCase
 {
     use RefreshDatabase;
 

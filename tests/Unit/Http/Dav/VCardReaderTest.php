@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Sabre\DAV\Exception\BadRequest;
 use Tests\TestCase;
 
-class VCardReaderTest extends TestCase
+final class VCardReaderTest extends TestCase
 {
     #[Test]
     public function it_reads_every_part_of_a_name(): void

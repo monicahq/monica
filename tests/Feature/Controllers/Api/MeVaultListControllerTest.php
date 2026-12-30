@@ -16,7 +16,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MeVaultListControllerTest extends TestCase
+final class MeVaultListControllerTest extends TestCase
 {
     use RefreshDatabase;
 

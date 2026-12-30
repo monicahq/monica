@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Mail;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class WelcomeTest extends TestCase
+final class WelcomeTest extends TestCase
 {
     use RefreshDatabase;
 

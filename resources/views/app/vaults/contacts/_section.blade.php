@@ -37,6 +37,8 @@
       :x-target="$section['regionId'].' contact-facts'"
       class="flex flex-col gap-5 rounded-b-lg bg-page p-4.5"
     >
+      <input type="hidden" name="fingerprint" value="{{ $section['fingerprint'] }}" />
+
       @if ($errors->has('fields'))
         <x-notice tone="danger">{{ $errors->first('fields') }}</x-notice>
       @endif

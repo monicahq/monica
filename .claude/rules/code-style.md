@@ -5,7 +5,7 @@ Write things the way Laravel documents them; justify any deviation. The structur
 ## PHP
 
 - One class, interface, trait or enum per file, tests included.
-- PSR-12. No `final`. `?string` over `string|null`. Every property, parameter and return typed, `void` included, rather than a `@var`.
+- PSR-12. No `final`, except test classes. `?string` over `string|null`. Every property, parameter and return typed, `void` included, rather than a `@var`.
 - PascalCase classes and enum cases, camelCase methods, variables and internal string keys.
 - String interpolation over concatenation.
 - Constructor promotion when every property can be promoted, one parameter per line with a trailing comma.

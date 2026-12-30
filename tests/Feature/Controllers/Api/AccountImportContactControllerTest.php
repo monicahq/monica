@@ -19,7 +19,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountImportContactControllerTest extends TestCase
+final class AccountImportContactControllerTest extends TestCase
 {
     use RefreshDatabase;
 

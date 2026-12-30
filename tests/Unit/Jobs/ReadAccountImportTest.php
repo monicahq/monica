@@ -25,7 +25,7 @@ use Mockery;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReadAccountImportTest extends TestCase
+final class ReadAccountImportTest extends TestCase
 {
     use RefreshDatabase;
 

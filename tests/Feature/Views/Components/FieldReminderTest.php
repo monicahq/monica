@@ -21,7 +21,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class FieldReminderTest extends TestCase
+final class FieldReminderTest extends TestCase
 {
     use RefreshDatabase;
 

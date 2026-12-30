@@ -16,7 +16,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SubscriptionCancellationControllerTest extends TestCase
+final class SubscriptionCancellationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

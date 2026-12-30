@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactReminderActivationControllerTest extends TestCase
+final class ContactReminderActivationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

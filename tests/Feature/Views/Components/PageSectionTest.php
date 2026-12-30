@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PageSectionTest extends TestCase
+final class PageSectionTest extends TestCase
 {
     #[Test]
     public function it_may_carry_help_beside_its_heading_without_renaming_the_heading(): void
