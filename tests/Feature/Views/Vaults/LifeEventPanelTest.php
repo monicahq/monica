@@ -95,6 +95,19 @@ final class LifeEventPanelTest extends TestCase
         $response->assertSee('aria-live="polite"', escape: false);
     }
 
+    #[Test]
+    public function it_closes_the_search_for_people_on_escape_and_keeps_the_life_event(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+
+        $this->actingAs($user)
+            ->get(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]))
+            ->assertOk()
+            ->assertSee('x-on:keydown.escape.stop="adding = false; $nextTick(() => $refs.addPersonButton.focus())"', escape: false);
+    }
+
     /** @return array{0: User, 1: Vault, 2: Contact} */
     private function jim(): array
     {
