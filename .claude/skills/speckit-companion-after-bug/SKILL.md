@@ -6,7 +6,7 @@ compatibility: Requires spec-kit project structure with .specify/ directory
 metadata:
   author: alfredoperez
   source: extension:companion
-  version: 0.31.0
+  version: 0.45.0
 user-invocable: true
 disable-model-invocation: false
 ---
