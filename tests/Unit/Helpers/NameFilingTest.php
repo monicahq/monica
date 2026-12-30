@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NameFilingTest extends TestCase
+final class NameFilingTest extends TestCase
 {
     /** @return array<string, array{0: string, 1: list<array{0: string, 1: string, 2: string|null}>, 2: list<string>}> */
     public static function filedNames(): array
