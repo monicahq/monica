@@ -122,6 +122,21 @@ final class SmartListControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_ties_the_refusal_of_a_list_without_conditions_to_the_button_adding_one(): void
+    {
+        [$user, $vault] = $this->vaultOfSomebody();
+
+        $this->actingAs($user)->from(route('smartLists.new', $vault))->followingRedirects()->post(route('smartLists.create', $vault), [
+            'name' => 'Finer things club',
+            'colour' => '#3f5fd0',
+            'template_scope' => 'all',
+            'definition' => '{"match":"all","conditions":[]}',
+        ])
+            ->assertSee('id="definition-error"', false)
+            ->assertSee('aria-describedby="definition-error"', false);
+    }
+
+    #[Test]
     public function it_repairs_a_scope_after_a_selected_template_disappears(): void
     {
         Queue::fake();

@@ -74,6 +74,10 @@ const smartListBuilder = (config) => ({
         this.$watch('templateIds', () => this.schedulePreview());
         this.$watch('name', () => this.publishFooter());
         this.$nextTick(() => this.publishFooter());
+
+        if (config.refused) {
+            this.focusRefusal();
+        }
     },
 
     get footerNote() {
@@ -215,6 +219,13 @@ const smartListBuilder = (config) => ({
         this.$nextTick(() => {
             builder.querySelector(`[data-row="${key}"]`)?.querySelector('select, button:not([disabled])')?.focus();
         });
+    },
+
+    // A refused save reloads the page, so focus goes to the condition or the group to correct.
+    focusRefusal() {
+        const node = this.nodeAt(this.issues[0]?.path ?? []);
+
+        this.focusRow(this.$root, `${this.isGroup(node) ? 'e' : 'c'}${node.rowKey}`);
     },
 
     move(path, offset, el) {
