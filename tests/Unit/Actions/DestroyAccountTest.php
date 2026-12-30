@@ -85,6 +85,20 @@ final class DestroyAccountTest extends TestCase
     }
 
     #[Test]
+    public function it_deletes_the_oauth_refresh_tokens_of_the_user(): void
+    {
+        $dwight = User::factory()->create();
+        $token = $this->oauthTokenFor(user: $dwight);
+        $jim = User::factory()->create();
+        $otherToken = $this->oauthTokenFor(user: $jim);
+
+        new DestroyAccount(account: $dwight->account)->execute();
+
+        $this->assertDatabaseMissing('oauth_refresh_tokens', ['access_token_id' => $token->id]);
+        $this->assertDatabaseHas('oauth_refresh_tokens', ['access_token_id' => $otherToken->id]);
+    }
+
+    #[Test]
     public function it_forgets_the_flags_switched_for_the_account(): void
     {
         Feature::discover('Tests\Fixtures\Features', base_path('tests/Fixtures/Features'));
