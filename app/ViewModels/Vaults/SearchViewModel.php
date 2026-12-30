@@ -121,7 +121,7 @@ class SearchViewModel
             $records = EloquentCollection::make($results->items());
 
             if (! $records->first() instanceof LifeEvent) {
-                $records->load('avatar');
+                $records->load($records->first() instanceof Entity ? ['avatar', 'entityType'] : ['avatar']);
             }
 
             $groups[] = [
