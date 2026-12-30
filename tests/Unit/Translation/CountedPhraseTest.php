@@ -14,7 +14,7 @@ use Illuminate\Translation\MessageSelector;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CountedPhraseTest extends TestCase
+final class CountedPhraseTest extends TestCase
 {
     /** @var array<string, int> */
     private const array WORDINGS_PER_LOCALE = [
@@ -52,8 +52,6 @@ class CountedPhraseTest extends TestCase
         'vi_VN' => 1,
         'zh_CN' => 1,
     ];
-
-    private const string PEOPLE = ':count person|:count people';
 
     #[Test]
     public function it_asks_each_shipped_language_for_the_number_of_wordings_that_language_needs(): void

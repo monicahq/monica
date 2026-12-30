@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderOccurrenceTestNotificationControllerTest extends TestCase
+final class ReminderOccurrenceTestNotificationControllerTest extends TestCase
 {
     use RefreshDatabase;
 

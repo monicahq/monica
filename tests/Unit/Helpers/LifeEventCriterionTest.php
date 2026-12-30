@@ -21,7 +21,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class LifeEventCriterionTest extends TestCase
+final class LifeEventCriterionTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;

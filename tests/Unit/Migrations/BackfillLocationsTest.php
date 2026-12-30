@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BackfillLocationsTest extends TestCase
+final class BackfillLocationsTest extends TestCase
 {
     use RefreshDatabase;
 

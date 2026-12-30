@@ -23,7 +23,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReadVCardFileTest extends TestCase
+final class ReadVCardFileTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -13,7 +13,7 @@ use App\Enums\AccountImportSourceEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AccountImportSourceEnumTest extends TestCase
+final class AccountImportSourceEnumTest extends TestCase
 {
     #[Test]
     public function it_knows_the_format_each_version_of_the_file_belongs_to(): void

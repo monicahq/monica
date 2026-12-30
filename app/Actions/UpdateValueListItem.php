@@ -203,8 +203,8 @@ class UpdateValueListItem
         $this->item->save();
 
         foreach ($before as $field => $value) {
-            if ($value !== $this->item->$field) {
-                $this->changes[$field] = ['before' => $value, 'after' => $this->item->$field];
+            if ($value !== $this->item->{$field}) {
+                $this->changes[$field] = ['before' => $value, 'after' => $this->item->{$field}];
             }
         }
     }

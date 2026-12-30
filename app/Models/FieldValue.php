@@ -465,7 +465,7 @@ class FieldValue extends Model
 
                 $column = $this->field->type->valueColumn();
 
-                return $column === null ? null : $this->$column;
+                return $column === null ? null : $this->{$column};
             },
         );
     }

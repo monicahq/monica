@@ -16,7 +16,7 @@ use Laravel\Pennant\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NameFlagInContextTest extends TestCase
+final class NameFlagInContextTest extends TestCase
 {
     use RefreshDatabase;
 

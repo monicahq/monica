@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TelegramWebhookTest extends TestCase
+final class TelegramWebhookTest extends TestCase
 {
     use RefreshDatabase;
 

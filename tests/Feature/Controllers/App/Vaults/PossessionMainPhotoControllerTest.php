@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionMainPhotoControllerTest extends TestCase
+final class PossessionMainPhotoControllerTest extends TestCase
 {
     use RefreshDatabase;
 

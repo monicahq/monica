@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionFieldPositionControllerTest extends TestCase
+final class PossessionFieldPositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

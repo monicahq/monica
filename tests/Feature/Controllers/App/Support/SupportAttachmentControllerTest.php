@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportAttachmentControllerTest extends TestCase
+final class SupportAttachmentControllerTest extends TestCase
 {
     use RefreshDatabase;
 

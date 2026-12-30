@@ -37,7 +37,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class ContactPagesControllerTest extends TestCase
+final class ContactPagesControllerTest extends TestCase
 {
     use RefreshDatabase;
 

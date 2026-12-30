@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SelectionCheckboxTest extends TestCase
+final class SelectionCheckboxTest extends TestCase
 {
     #[Test]
     public function it_is_a_real_checkbox_named_by_its_label(): void

@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasskeyAccessibilityTest extends TestCase
+final class PasskeyAccessibilityTest extends TestCase
 {
     use RefreshDatabase;
 

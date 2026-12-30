@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ConvertPossessionAcquisitionsTest extends TestCase
+final class ConvertPossessionAcquisitionsTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -16,7 +16,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ScreenshotLinkControllerTest extends TestCase
+final class ScreenshotLinkControllerTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -99,7 +99,7 @@ class ScreenshotLinkControllerTest extends TestCase
     public function it_is_refused_without_a_signature(): void
     {
         config()->set('monica.screenshot_link.enabled', true);
-        $user = User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
+        User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
 
         $this->get('/screenshot-link/michael.scott@dundermifflin.com?to=/settings')
             ->assertStatus(403);

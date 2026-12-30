@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RestoreGroupTest extends TestCase
+final class RestoreGroupTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -13,7 +13,7 @@ use App\Enums\DefaultFieldEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DefaultFieldEnumTest extends TestCase
+final class DefaultFieldEnumTest extends TestCase
 {
     #[Test]
     public function it_names_a_list_for_every_field_whose_type_asks_for_one(): void

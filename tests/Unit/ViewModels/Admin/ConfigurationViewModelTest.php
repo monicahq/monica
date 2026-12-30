@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ConfigurationViewModelTest extends TestCase
+final class ConfigurationViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

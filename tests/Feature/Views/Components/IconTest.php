@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class IconTest extends TestCase
+final class IconTest extends TestCase
 {
     #[Test]
     public function it_draws_the_default_glyph_when_the_name_is_not_one_it_knows(): void

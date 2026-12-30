@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PossessionLocationTreeBlockTest extends TestCase
+final class PossessionLocationTreeBlockTest extends TestCase
 {
     use RefreshDatabase;
 

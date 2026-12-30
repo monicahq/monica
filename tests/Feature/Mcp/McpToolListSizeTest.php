@@ -19,7 +19,7 @@ use Tests\TestCase;
  * The Claude directory refuses a listing whose tool list and text pass 250 KB together.
  * These caps keep the list well under it. See specs/200-mcp-tool-list-size.
  */
-class McpToolListSizeTest extends TestCase
+final class McpToolListSizeTest extends TestCase
 {
     use RefreshDatabase;
 

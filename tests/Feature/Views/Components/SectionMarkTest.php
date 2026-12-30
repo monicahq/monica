@@ -13,7 +13,7 @@ use App\Models\Section;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SectionMarkTest extends TestCase
+final class SectionMarkTest extends TestCase
 {
     #[Test]
     public function it_falls_back_to_the_default_glyph_for_a_name_a_section_may_not_use(): void

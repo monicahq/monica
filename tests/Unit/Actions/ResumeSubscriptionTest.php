@@ -22,7 +22,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Stripe\FakeStripeClient;
 use Tests\TestCase;
 
-class ResumeSubscriptionTest extends TestCase
+final class ResumeSubscriptionTest extends TestCase
 {
     use RefreshDatabase;
 

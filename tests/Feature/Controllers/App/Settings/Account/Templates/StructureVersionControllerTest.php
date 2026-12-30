@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureVersionControllerTest extends TestCase
+final class StructureVersionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

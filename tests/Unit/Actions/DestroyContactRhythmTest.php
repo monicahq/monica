@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyContactRhythmTest extends TestCase
+final class DestroyContactRhythmTest extends TestCase
 {
     use RefreshDatabase;
 

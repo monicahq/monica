@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LifeEventPanelTest extends TestCase
+final class LifeEventPanelTest extends TestCase
 {
     use RefreshDatabase;
 

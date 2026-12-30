@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasswordResetLinkControllerTest extends TestCase
+final class PasswordResetLinkControllerTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
 use Tests\TestCase;
 
-class MeControllerTest extends TestCase
+final class MeControllerTest extends TestCase
 {
     use RefreshDatabase;
 

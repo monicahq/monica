@@ -14,7 +14,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SecurityScreenAccessibilityTest extends TestCase
+final class SecurityScreenAccessibilityTest extends TestCase
 {
     use RefreshDatabase;
 

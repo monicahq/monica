@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupplyContactTemplatesTest extends TestCase
+final class SupplyContactTemplatesTest extends TestCase
 {
     use RefreshDatabase;
 

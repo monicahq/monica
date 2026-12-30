@@ -41,7 +41,7 @@ use Throwable;
 use Vonage\Client\Exception\RequestException as VonageRequestException;
 use Vonage\Client\Exception\ServerException as VonageServerException;
 
-class DeliverNotificationsTest extends TestCase
+final class DeliverNotificationsTest extends TestCase
 {
     use RefreshDatabase;
 

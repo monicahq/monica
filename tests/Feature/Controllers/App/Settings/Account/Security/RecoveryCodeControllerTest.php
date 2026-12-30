@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RecoveryCodeControllerTest extends TestCase
+final class RecoveryCodeControllerTest extends TestCase
 {
     use RefreshDatabase;
 

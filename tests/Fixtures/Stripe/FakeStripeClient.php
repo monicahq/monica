@@ -56,7 +56,7 @@ class FakeStripeClient implements ClientInterface
      * @return array{0: string, 1: int, 2: array<string, string>}
      */
     #[\Override]
-    public function request($method, $absUrl, $headers, $params, $hasFile, $apiMode = 'v1', $maxNetworkRetries = null)
+    public function request($method, $absUrl, $headers, $params, $hasFile, $apiMode = 'v1', $maxNetworkRetries = null): array
     {
         $method = strtoupper((string) $method);
         $path = $this->pathOf((string) $absUrl);

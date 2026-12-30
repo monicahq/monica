@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactImportControllerTest extends TestCase
+final class ContactImportControllerTest extends TestCase
 {
     use RefreshDatabase;
 

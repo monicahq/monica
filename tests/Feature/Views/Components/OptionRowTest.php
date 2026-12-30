@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OptionRowTest extends TestCase
+final class OptionRowTest extends TestCase
 {
     #[Test]
     public function it_makes_the_whole_row_the_target_of_the_option_it_carries(): void

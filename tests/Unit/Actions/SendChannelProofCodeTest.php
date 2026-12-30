@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SendChannelProofCodeTest extends TestCase
+final class SendChannelProofCodeTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -102,7 +102,7 @@ class SendChannelProofCodeTest extends TestCase
         try {
             new SendChannelProofCode(user: $user, channel: $channel)->execute();
             $this->fail('A code was sent past the limit.');
-        } catch (AuthorizationException $e) {
+        } catch (AuthorizationException) {
         }
 
         NotificationFacade::assertNothingSent();
@@ -147,7 +147,7 @@ class SendChannelProofCodeTest extends TestCase
         try {
             new SendChannelProofCode(user: $user, channel: $channel)->execute();
             $this->fail('A code was sent inside the wait.');
-        } catch (AuthorizationException $e) {
+        } catch (AuthorizationException) {
         }
 
         NotificationFacade::assertNothingSent();

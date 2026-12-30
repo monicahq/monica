@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyKnowledgeNoteTest extends TestCase
+final class DestroyKnowledgeNoteTest extends TestCase
 {
     use RefreshDatabase;
 

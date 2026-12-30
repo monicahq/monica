@@ -24,11 +24,11 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ConsumeMagicLinkTest extends TestCase
+final class ConsumeMagicLinkTest extends TestCase
 {
     use RefreshDatabase;
 
-    private const TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
+    private const string TOKEN = 'aaaabbbbccccddddeeeeffffgggghhhhiiiijjjjkkkkllllmmmmnnnnoooopppp';
 
     private function linkFor(User $user, array $overrides = []): MagicLink
     {
@@ -126,7 +126,7 @@ class ConsumeMagicLinkTest extends TestCase
     {
         Queue::fake();
 
-        $link = $this->linkFor(User::factory()->create(), ['expires_at' => now()->subMinute()]);
+        $this->linkFor(User::factory()->create(), ['expires_at' => now()->subMinute()]);
 
         $this->expectException(ModelNotFoundException::class);
 
@@ -161,7 +161,7 @@ class ConsumeMagicLinkTest extends TestCase
     {
         Queue::fake();
 
-        $link = $this->linkFor(User::factory()->inactive()->create());
+        $this->linkFor(User::factory()->inactive()->create());
 
         $this->expectException(ModelNotFoundException::class);
 
@@ -173,7 +173,7 @@ class ConsumeMagicLinkTest extends TestCase
     {
         Queue::fake();
 
-        $link = $this->linkFor(User::factory()->create());
+        $this->linkFor(User::factory()->create());
 
         $this->expectException(ModelNotFoundException::class);
 
@@ -201,7 +201,7 @@ class ConsumeMagicLinkTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
-        $link = $this->linkFor($user);
+        $this->linkFor($user);
 
         MagicLink::retrieved(function (MagicLink $retrieved): void {
             MagicLink::query()->whereKey($retrieved->id)->update(['used_at' => now()]);

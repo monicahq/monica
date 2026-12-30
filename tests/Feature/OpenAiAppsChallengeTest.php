@@ -12,7 +12,7 @@ namespace Tests\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OpenAiAppsChallengeTest extends TestCase
+final class OpenAiAppsChallengeTest extends TestCase
 {
     #[Test]
     public function it_answers_the_challenge_with_the_configured_token(): void

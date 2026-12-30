@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class VaultRemindersSentViewModelTest extends TestCase
+final class VaultRemindersSentViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -133,7 +133,7 @@ class VaultRemindersSentViewModelTest extends TestCase
             'notifications_created_at' => $sent,
             'notified_at' => $sent,
             'answer' => $answer,
-            'answered_at' => $answer === null ? null : $sent->addHour(),
+            'answered_at' => $answer instanceof ReminderAnswerEnum ? $sent->addHour() : null,
         ]);
     }
 

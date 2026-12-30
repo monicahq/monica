@@ -14,7 +14,7 @@ use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TrustedHostsTest extends TestCase
+final class TrustedHostsTest extends TestCase
 {
     #[Override]
     protected function tearDown(): void

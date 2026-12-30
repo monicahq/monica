@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactFormViewModelTest extends TestCase
+final class ContactFormViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateGroupMembershipTest extends TestCase
+final class CreateGroupMembershipTest extends TestCase
 {
     use RefreshDatabase;
 

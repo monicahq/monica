@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AddGroupFileTest extends TestCase
+final class AddGroupFileTest extends TestCase
 {
     use RefreshDatabase;
 

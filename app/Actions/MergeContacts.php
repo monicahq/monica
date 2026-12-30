@@ -30,6 +30,7 @@ use App\Models\Relationship;
 use App\Models\Reminder;
 use App\Models\ShareLink;
 use App\Models\User;
+use App\Models\Vault;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -104,6 +105,11 @@ class MergeContacts
             $this->stopBeingPartial();
 
             $this->absorbed->delete();
+
+            Vault::query()
+                ->whereKey($this->absorbed->vault_id)
+                ->where('contact_count', '>', 0)
+                ->decrement('contact_count');
 
             $this->record();
         }, attempts: 3);

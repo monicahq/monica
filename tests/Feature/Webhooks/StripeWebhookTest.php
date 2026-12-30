@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Stripe\SignedWebhookRequest;
 use Tests\TestCase;
 
-class StripeWebhookTest extends TestCase
+final class StripeWebhookTest extends TestCase
 {
     use RefreshDatabase;
 

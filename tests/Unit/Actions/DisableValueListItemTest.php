@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DisableValueListItemTest extends TestCase
+final class DisableValueListItemTest extends TestCase
 {
     use RefreshDatabase;
 

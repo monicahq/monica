@@ -20,7 +20,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeViewModelTest extends TestCase
+final class KnowledgeViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
