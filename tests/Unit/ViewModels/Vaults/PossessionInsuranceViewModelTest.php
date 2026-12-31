@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Enums\DateFormatEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Models\Possession;
 use App\Models\PossessionInsuranceRecord;
@@ -23,6 +24,18 @@ use Tests\TestCase;
 final class PossessionInsuranceViewModelTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_dates_a_line_in_the_time_zone_of_the_user(): void
+    {
+        [$user, $dundie] = $this->dundie();
+        $user->update(['timezone' => 'America/New_York', 'date_format' => DateFormatEnum::YearFirst]);
+        PossessionInsuranceRecord::factory()->create(['possession_id' => $dundie->id, 'created_at' => '2026-03-06 02:30:00', 'updated_at' => '2026-03-06 02:30:00']);
+
+        $lines = new PossessionInsuranceViewModel(user: $user, possession: $dundie)->records();
+
+        $this->assertSame('Added on 2026-03-05', $lines[0]['stamp']);
+    }
 
     #[Test]
     public function it_says_the_possession_is_not_insured_without_an_active_record(): void

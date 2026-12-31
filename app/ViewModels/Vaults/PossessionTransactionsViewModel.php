@@ -320,7 +320,7 @@ class PossessionTransactionsViewModel
 
     private function stamp(PossessionTransaction $transaction): string
     {
-        $added = __('Added on :date', ['date' => $this->writeDate($transaction->created_at)]);
+        $added = __('Added on :date', ['date' => $this->writeDate($transaction->created_at->setTimezone($this->user->timezone))]);
 
         if ($transaction->updated_at === null || $transaction->updated_at->equalTo($transaction->created_at)) {
             return $added;

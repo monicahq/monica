@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Enums\DateFormatEnum;
 use App\Enums\PossessionInsuranceStatusEnum;
 use App\Enums\PossessionTransactionTypeEnum;
 use App\Enums\PossessionValuationTypeEnum;
@@ -38,6 +39,18 @@ use Tests\TestCase;
 final class PossessionViewModelTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_dates_the_possession_in_the_time_zone_of_the_user(): void
+    {
+        $user = User::factory()->create(['timezone' => 'America/New_York', 'date_format' => DateFormatEnum::YearFirst]);
+        $dundie = Possession::factory()->create([
+            'vault_id' => Vault::factory()->create(['account_id' => $user->account_id])->id,
+            'created_at' => '2026-03-06 02:30:00',
+        ]);
+
+        $this->assertSame('Added on 2026-03-05', new PossessionViewModel(user: $user, possession: $dundie)->addedLine());
+    }
 
     #[Test]
     public function it_places_a_nested_possession_at_its_top_level_location(): void

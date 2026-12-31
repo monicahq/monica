@@ -342,7 +342,7 @@ class PossessionInsuranceViewModel
 
     private function stamp(PossessionInsuranceRecord $record): string
     {
-        $added = __('Added on :date', ['date' => $this->writeDate($record->created_at)]);
+        $added = __('Added on :date', ['date' => $this->writeDate($record->created_at->setTimezone($this->user->timezone))]);
 
         if ($record->updated_at === null || $record->updated_at->equalTo($record->created_at)) {
             return $added;
