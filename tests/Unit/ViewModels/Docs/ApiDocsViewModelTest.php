@@ -69,8 +69,8 @@ final class ApiDocsViewModelTest extends TestCase
         $section = new ApiDocsViewModel()->section('me-show');
 
         $this->assertInstanceOf(ApiDocsSection::class, $section);
-        $this->assertEquals('GET', $section->method);
-        $this->assertEquals('/me', $section->path);
+        $this->assertSame('GET', $section->method);
+        $this->assertSame('/me', $section->path);
     }
 
     #[Test]
@@ -346,7 +346,7 @@ final class ApiDocsViewModelTest extends TestCase
     {
         $date = new ApiDocsViewModel()->lastGenerated();
 
-        $this->assertEquals(ApiDocsViewModel::LAST_GENERATED, $date->toDateString());
+        $this->assertSame(ApiDocsViewModel::LAST_GENERATED, $date->toDateString());
     }
 
     #[Test]
@@ -356,14 +356,14 @@ final class ApiDocsViewModelTest extends TestCase
         $ids = array_map(fn (ApiDocsSection $section): string => $section->id, $viewModel->sections());
         $position = array_search('group-files-index', $ids, true);
 
-        $this->assertEquals('group-files-index', $viewModel->next($viewModel->section($ids[$position - 1]))->id);
+        $this->assertSame('group-files-index', $viewModel->next($viewModel->section($ids[$position - 1]))->id);
 
         Feature::for(null)->deactivate('file-upload');
         Feature::flushCache();
 
         $viewModel = new ApiDocsViewModel;
 
-        $this->assertNotEquals('group-files-index', $viewModel->next($viewModel->section($ids[$position - 1]))->id);
+        $this->assertNotSame('group-files-index', $viewModel->next($viewModel->section($ids[$position - 1]))->id);
     }
 
     #[Test]
@@ -394,8 +394,8 @@ final class ApiDocsViewModelTest extends TestCase
 
         $section = $viewModel->section('rate-limits');
 
-        $this->assertEquals('authentication-guide', $viewModel->previous($section)->id);
-        $this->assertEquals('pagination', $viewModel->next($section)->id);
+        $this->assertSame('authentication-guide', $viewModel->previous($section)->id);
+        $this->assertSame('pagination', $viewModel->next($section)->id);
     }
 
     #[Test]
@@ -405,7 +405,7 @@ final class ApiDocsViewModelTest extends TestCase
         $first = $viewModel->sections()[0];
 
         $this->assertNull($viewModel->previous($first));
-        $this->assertEquals('authentication-guide', $viewModel->next($first)->id);
+        $this->assertSame('authentication-guide', $viewModel->next($first)->id);
     }
 
     /** @return list<array<string, mixed>> */

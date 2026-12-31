@@ -245,7 +245,7 @@ final class LifeEventFormBlockTest extends TestCase
         $projection = $block->projection();
 
         $this->assertFalse($block->choosesSubject());
-        $this->assertEquals(route('contacts.lifeEvents.create', ['vault' => $vault, 'contact' => $jim]), $block->action());
+        $this->assertSame(route('contacts.lifeEvents.create', ['vault' => $vault, 'contact' => $jim]), $block->action());
         $this->assertEquals(route('contacts.lifeEvents.new', ['vault' => $vault, 'contact' => $jim]), $projection['newUrl']);
         $this->assertEquals(['id' => $jim->id, 'name' => 'Jim'], $projection['subject']);
     }
@@ -259,7 +259,7 @@ final class LifeEventFormBlockTest extends TestCase
         $projection = $block->projection();
 
         $this->assertTrue($block->choosesSubject());
-        $this->assertEquals(route('vaults.lifeEvents.create', $vault), $block->action());
+        $this->assertSame(route('vaults.lifeEvents.create', $vault), $block->action());
         $this->assertEquals(route('vaults.lifeEventCandidates.index', $vault), $projection['candidatesUrl']);
         $this->assertNull($projection['subject']);
         $this->assertSame('pick', $projection['step']);

@@ -236,8 +236,8 @@ final class SlugBuilderTest extends TestCase
         $this->app->setLocale('tr_TR');
         $turkish = $slug();
 
-        $this->assertEquals($english, $turkish);
-        $this->assertEquals('istanbul', $english);
+        $this->assertSame($english, $turkish);
+        $this->assertSame('istanbul', $english);
     }
 
     #[Test]
@@ -250,6 +250,6 @@ final class SlugBuilderTest extends TestCase
             isTaken: fn (string $slug): bool => false,
         );
 
-        $this->assertEquals(128, mb_strlen($slug));
+        $this->assertSame(128, mb_strlen($slug));
     }
 }

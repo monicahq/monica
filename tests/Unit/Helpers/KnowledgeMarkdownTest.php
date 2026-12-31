@@ -101,7 +101,7 @@ final class KnowledgeMarkdownTest extends TestCase
     {
         $markdown = "Trip to Nashua\n\n- [x] Flights\n- [ ] Hotel";
 
-        $this->assertEquals(4, KnowledgeMarkdown::taskLine($markdown, 2));
+        $this->assertSame(4, KnowledgeMarkdown::taskLine($markdown, 2));
         $this->assertNull(KnowledgeMarkdown::taskLine($markdown, 3));
     }
 

@@ -158,7 +158,7 @@ final class ReactivateRemindersTest extends TestCase
 
         $this->assertSame(0, $count);
         $this->assertFalse($reminder->fresh()->is_active);
-        $this->assertEquals(ReminderInactiveReasonEnum::CalendarNotSupported, $reminder->fresh()->inactive_reason);
+        $this->assertSame(ReminderInactiveReasonEnum::CalendarNotSupported, $reminder->fresh()->inactive_reason);
     }
 
     #[Test]

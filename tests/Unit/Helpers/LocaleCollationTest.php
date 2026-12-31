@@ -277,6 +277,6 @@ final class LocaleCollationTest extends TestCase
     {
         $key = LocaleCollation::matchKey(str_repeat('a', 200));
 
-        $this->assertEquals(LocaleCollation::MATCH_KEY_LENGTH, mb_strlen($key));
+        $this->assertSame(LocaleCollation::MATCH_KEY_LENGTH, mb_strlen($key));
     }
 }

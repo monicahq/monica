@@ -54,7 +54,7 @@ final class CreateFileTest extends TestCase
         $this->assertEquals('contract.pdf', $file->original_name);
         $this->assertEquals('application/pdf', $file->mime_type);
         $this->assertEquals(4096, $file->size_in_bytes);
-        $this->assertEquals(64, mb_strlen($file->checksum));
+        $this->assertSame(64, mb_strlen($file->checksum));
         $this->assertEquals($user->id, $file->uploaded_by_user_id);
 
         Storage::disk('local')->assertExists($file->path);

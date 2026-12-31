@@ -83,7 +83,7 @@ final class UpdateUserPhotoTest extends TestCase
 
             $this->assertEquals($pixels, $size[0]);
             $this->assertEquals($pixels, $size[1]);
-            $this->assertEquals('image/webp', $size['mime']);
+            $this->assertSame('image/webp', $size['mime']);
         }
 
         $this->assertEquals([96, 192], User::photoPixelSizes());

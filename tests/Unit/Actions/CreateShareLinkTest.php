@@ -98,7 +98,7 @@ final class CreateShareLinkTest extends TestCase
         )->execute();
 
         $this->assertNotNull($shareLink->plainToken);
-        $this->assertEquals(ShareLink::TOKEN_LENGTH, mb_strlen($shareLink->plainToken));
+        $this->assertSame(ShareLink::TOKEN_LENGTH, mb_strlen($shareLink->plainToken));
         $this->assertEquals(hash('sha256', $shareLink->plainToken), $shareLink->token);
         $this->assertDatabaseMissing('share_links', ['token' => $shareLink->plainToken]);
     }

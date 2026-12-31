@@ -51,8 +51,8 @@ final class CurrencyCodesTest extends TestCase
     #[Test]
     public function it_names_one_currency_in_a_language_and_falls_back_to_its_code(): void
     {
-        $this->assertEquals('Indonesian Rupiah', CurrencyCodes::nameOf(code: 'idr', locale: 'en'));
-        $this->assertEquals('XAD', CurrencyCodes::nameOf(code: 'XAD', locale: 'en'));
+        $this->assertSame('Indonesian Rupiah', CurrencyCodes::nameOf(code: 'idr', locale: 'en'));
+        $this->assertSame('XAD', CurrencyCodes::nameOf(code: 'XAD', locale: 'en'));
         $this->assertNull(CurrencyCodes::nameOf(code: 'FRF', locale: 'en'));
     }
 

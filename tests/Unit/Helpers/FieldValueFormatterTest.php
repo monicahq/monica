@@ -53,10 +53,10 @@ final class FieldValueFormatterTest extends TestCase
         $jan = Contact::factory()->create(['account_id' => $user->account_id, 'first_name' => 'Jan', 'last_name' => 'Levinson']);
         $sprinkles = Entity::factory()->create(['name' => 'Sprinkles']);
 
-        $this->assertEquals('Jan Levinson', new FieldValueFormatter($user)->format(
+        $this->assertSame('Jan Levinson', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Relation, ['related_contact_id' => $jan->id]),
         ));
-        $this->assertEquals('Sprinkles', new FieldValueFormatter($user)->format(
+        $this->assertSame('Sprinkles', new FieldValueFormatter($user)->format(
             $this->value($user, FieldTypeEnum::Relation, ['related_entity_id' => $sprinkles->id]),
         ));
     }
@@ -113,8 +113,8 @@ final class FieldValueFormatterTest extends TestCase
         $user = User::factory()->create();
         $formatter = new FieldValueFormatter($user);
 
-        $this->assertEquals('1 minute', $formatter->format($this->value($user, FieldTypeEnum::Duration, ['value_number' => '1.000000'])));
-        $this->assertEquals('1 hour 30 minutes', $formatter->format($this->value($user, FieldTypeEnum::Duration, ['value_number' => '90.000000'])));
+        $this->assertSame('1 minute', $formatter->format($this->value($user, FieldTypeEnum::Duration, ['value_number' => '1.000000'])));
+        $this->assertSame('1 hour 30 minutes', $formatter->format($this->value($user, FieldTypeEnum::Duration, ['value_number' => '90.000000'])));
         $this->assertNull($formatter->format($this->value($user, FieldTypeEnum::Duration, ['value_number' => null])));
     }
 
@@ -479,7 +479,7 @@ final class FieldValueFormatterTest extends TestCase
         $user = User::factory()->create();
         $formatter = new FieldValueFormatter($user);
 
-        $this->assertEquals('Dundie', $formatter->formatPossessionValue($this->possessionValue($user, PossessionFieldKindEnum::Select, 'Dundie')));
+        $this->assertSame('Dundie', $formatter->formatPossessionValue($this->possessionValue($user, PossessionFieldKindEnum::Select, 'Dundie')));
         $this->assertNull($formatter->formatPossessionValue($this->possessionValue($user, PossessionFieldKindEnum::Text, ' ')));
     }
 

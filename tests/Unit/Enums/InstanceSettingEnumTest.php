@@ -116,8 +116,8 @@ final class InstanceSettingEnumTest extends TestCase
     {
         $setting = InstanceSettingEnum::ChangelogEnabled;
 
-        $this->assertEquals('monica.changelog_enabled', $setting->configKey());
-        $this->assertEquals('MONICA_CHANGELOG_ENABLED', $setting->environmentVariable());
+        $this->assertSame('monica.changelog_enabled', $setting->configKey());
+        $this->assertSame('MONICA_CHANGELOG_ENABLED', $setting->environmentVariable());
         $this->assertSame(InstanceSettingKindEnum::Boolean, $setting->kind());
         $this->assertFalse($setting->fixedAtDeployment());
     }
@@ -127,11 +127,11 @@ final class InstanceSettingEnumTest extends TestCase
     {
         $setting = InstanceSettingEnum::TestimonialsEnabled;
 
-        $this->assertEquals('monica.testimonials_enabled', $setting->configKey());
-        $this->assertEquals('TESTIMONIALS_ENABLED', $setting->environmentVariable());
+        $this->assertSame('monica.testimonials_enabled', $setting->configKey());
+        $this->assertSame('TESTIMONIALS_ENABLED', $setting->environmentVariable());
         $this->assertSame(InstanceSettingKindEnum::Boolean, $setting->kind());
         $this->assertSame(InstanceSettingGroupEnum::Testimonials, $setting->group());
-        $this->assertEquals('switchedOff', $setting->warnsWhen());
+        $this->assertSame('switchedOff', $setting->warnsWhen());
         $this->assertFalse($setting->fixedAtDeployment());
     }
 
@@ -168,7 +168,7 @@ final class InstanceSettingEnumTest extends TestCase
             $this->assertStringStartsNotWith('cache.', $setting->configKey());
             $this->assertStringStartsNotWith('session.', $setting->configKey());
             $this->assertStringStartsNotWith('filesystems.', $setting->configKey());
-            $this->assertNotEquals('app.key', $setting->configKey());
+            $this->assertNotSame('app.key', $setting->configKey());
         }
     }
 }

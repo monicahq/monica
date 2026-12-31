@@ -146,7 +146,7 @@ final class TemplatesViewModelTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $this->assertEquals(TemplatesViewModel::FILTER_ALL, (new TemplatesViewModel(user: $user, filter: 'nonsense'))->filter());
+        $this->assertSame(TemplatesViewModel::FILTER_ALL, (new TemplatesViewModel(user: $user, filter: 'nonsense'))->filter());
     }
 
     #[Test]

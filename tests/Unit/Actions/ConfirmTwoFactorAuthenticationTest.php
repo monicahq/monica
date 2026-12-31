@@ -55,7 +55,7 @@ final class ConfirmTwoFactorAuthenticationTest extends TestCase
         $this->assertCount(8, $user->two_factor_recovery_codes);
 
         foreach ($user->two_factor_recovery_codes as $code) {
-            $this->assertEquals(10, mb_strlen($code));
+            $this->assertSame(10, mb_strlen($code));
         }
 
         Queue::assertPushedOn(

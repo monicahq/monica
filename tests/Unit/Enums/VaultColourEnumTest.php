@@ -52,10 +52,10 @@ final class VaultColourEnumTest extends TestCase
     #[Test]
     public function it_falls_back_to_neutral_for_a_colour_it_does_not_offer(): void
     {
-        $this->assertEquals(VaultColourEnum::neutralTint(), VaultColourEnum::tintFor(null));
-        $this->assertEquals(VaultColourEnum::neutralTint(), VaultColourEnum::tintFor(''));
-        $this->assertEquals(VaultColourEnum::neutralTint(), VaultColourEnum::tintFor('#ff0000'));
-        $this->assertEquals(VaultColourEnum::Green->tint(), VaultColourEnum::tintFor('#4f8a49'));
+        $this->assertSame(VaultColourEnum::neutralTint(), VaultColourEnum::tintFor(null));
+        $this->assertSame(VaultColourEnum::neutralTint(), VaultColourEnum::tintFor(''));
+        $this->assertSame(VaultColourEnum::neutralTint(), VaultColourEnum::tintFor('#ff0000'));
+        $this->assertSame(VaultColourEnum::Green->tint(), VaultColourEnum::tintFor('#4f8a49'));
     }
 
     private function composite(string $hue, string $ground, float $alpha): string

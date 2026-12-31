@@ -38,7 +38,7 @@ final class CountryCodesTest extends TestCase
     #[Test]
     public function it_names_one_country_in_a_language(): void
     {
-        $this->assertEquals('Allemagne', CountryCodes::nameOf(code: 'de', locale: 'fr_FR'));
+        $this->assertSame('Allemagne', CountryCodes::nameOf(code: 'de', locale: 'fr_FR'));
         $this->assertNull(CountryCodes::nameOf(code: 'QQ', locale: 'en'));
     }
 
@@ -58,9 +58,9 @@ final class CountryCodesTest extends TestCase
         $this->country(account: $account, attributes: ['key' => 'de', 'label' => 'Deutschland']);
         $codes = new CountryCodes;
 
-        $this->assertEquals('DE', $codes->codeFor(accountId: $account->id, country: 'Deutschland'));
-        $this->assertEquals('DE', $codes->codeFor(accountId: $account->id, country: 'Germany'));
-        $this->assertEquals('DE', $codes->codeFor(accountId: $account->id, country: 'Allemagne'));
+        $this->assertSame('DE', $codes->codeFor(accountId: $account->id, country: 'Deutschland'));
+        $this->assertSame('DE', $codes->codeFor(accountId: $account->id, country: 'Germany'));
+        $this->assertSame('DE', $codes->codeFor(accountId: $account->id, country: 'Allemagne'));
     }
 
     #[Test]

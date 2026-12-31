@@ -69,8 +69,8 @@ final class AttachPossessionPhotosTest extends TestCase
         $stored = getimagesizefromstring((string) Storage::disk('local')->get($photo->path));
         $preview = getimagesizefromstring((string) Storage::disk('local')->get((string) $photo->variantPath(256)));
 
-        $this->assertEquals([2048, 1536, 'image/webp'], [$stored[0], $stored[1], $stored['mime']]);
-        $this->assertEquals([256, 256, 'image/webp'], [$preview[0], $preview[1], $preview['mime']]);
+        $this->assertSame([2048, 1536, 'image/webp'], [$stored[0], $stored[1], $stored['mime']]);
+        $this->assertSame([256, 256, 'image/webp'], [$preview[0], $preview[1], $preview['mime']]);
         $this->assertEquals($photo->size_in_bytes, $dwight->account->fresh()->storage_used_in_bytes);
         $this->assertEquals([], Storage::disk('local')->allFiles('tmp/possession-photos'));
 

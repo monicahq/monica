@@ -49,10 +49,10 @@ final class SupportRequestViewModelTest extends TestCase
 
         $draft = $this->viewModel($supportRequest)->draft();
 
-        $this->assertEquals('Your reminders leave at the right hour now.', $draft['body']);
-        $this->assertEquals('Michael Scott', $draft['author']);
+        $this->assertSame('Your reminders leave at the right hour now.', $draft['body']);
+        $this->assertSame('Michael Scott', $draft['author']);
         $this->assertStringContainsString('2026', $draft['when']);
-        $this->assertEquals(CarbonImmutable::parse('2026-12-05 08:30:00')->toIso8601String(), $draft['savedAt']);
+        $this->assertSame(CarbonImmutable::parse('2026-12-05 08:30:00')->toIso8601String(), $draft['savedAt']);
     }
 
     #[Test]
@@ -105,7 +105,7 @@ final class SupportRequestViewModelTest extends TestCase
         $viewModel = $this->viewModel(SupportRequest::factory()->create(), new SupportQueue(view: 'waiting_on_user', linked: 'yes'));
 
         $this->assertSame('Waiting on the user', $viewModel->viewLabel());
-        $this->assertEquals(route('admin.support.index', ['view' => 'waiting_on_user', 'linked' => 'yes']), $viewModel->backUrl());
+        $this->assertSame(route('admin.support.index', ['view' => 'waiting_on_user', 'linked' => 'yes']), $viewModel->backUrl());
     }
 
     private function viewModel(SupportRequest $supportRequest, SupportQueue $queue = new SupportQueue): SupportRequestViewModel

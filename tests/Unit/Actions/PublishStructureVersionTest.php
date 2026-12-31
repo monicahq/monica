@@ -180,7 +180,7 @@ final class PublishStructureVersionTest extends TestCase
             new PublishStructureVersion(user: $user, structureVersion: $version)->execute();
             $this->fail('A version with an empty page was published.');
         } catch (CannotPublishAnEmptyPage $exception) {
-            $this->assertEquals('The page Sales has nothing on it.', $exception->getMessage());
+            $this->assertSame('The page Sales has nothing on it.', $exception->getMessage());
         }
 
         $this->assertSame(VersionStatusEnum::Draft, $sectionVersion->fresh()->status);
