@@ -12,6 +12,7 @@ namespace App\Actions;
 use App\Models\File;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Say that one fewer thing points at a file.
@@ -40,15 +41,20 @@ class DetachFile
 
     private function detach(): void
     {
-        File::query()
-            ->whereKey($this->file->id)
-            ->where('reference_count', '>', 0)
-            ->decrement('reference_count');
+        DB::transaction(function (): void {
+            $file = File::query()->lockForUpdate()->findOrFail($this->file->id);
 
-        File::query()
-            ->whereKey($this->file->id)
-            ->where('reference_count', 0)
-            ->update(['orphaned_at' => now()]);
+            if ($file->reference_count > 0) {
+                $file->decrement('reference_count');
+            }
+
+            if (! $file->isOrphan()) {
+                return;
+            }
+
+            $file->orphaned_at = now();
+            $file->save();
+        });
 
         $this->file->refresh();
     }
