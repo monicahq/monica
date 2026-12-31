@@ -1293,7 +1293,6 @@ final class WriteAccountImportItemTest extends TestCase
         ];
     }
 
-    /** @param array<string, mixed>|null $keepInTouch */
     #[Test]
     public function it_updates_a_contact_as_often_however_many_notes_the_file_holds(): void
     {
@@ -1322,6 +1321,7 @@ final class WriteAccountImportItemTest extends TestCase
         $this->assertSame($withOneNote, $withFiveNotes);
     }
 
+    /** @param array<string, mixed>|null $keepInTouch */
     private function contactItemWithKeepInTouch(?array $keepInTouch): AccountImportItem
     {
         Queue::fake();
