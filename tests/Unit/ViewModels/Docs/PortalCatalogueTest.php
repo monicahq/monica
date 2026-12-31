@@ -75,6 +75,7 @@ final class PortalCatalogueTest extends TestCase
     {
         $catalogue = new PortalCatalogue(locale: 'en');
         $page = $catalogue->page('start.introduction');
+        $this->assertInstanceOf(PortalPage::class, $page);
 
         $this->assertSame('portal.introduction', $catalogue->previous($page)?->id);
         $this->assertSame('start.create-account', $catalogue->next($page)?->id);

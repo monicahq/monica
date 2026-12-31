@@ -127,6 +127,7 @@ final class CalendarDateTest extends TestCase
     {
         $date = new CalendarDate(calendar: CalendarSystemEnum::IslamicCivil, year: 1414, month: 9, day: 1);
         $occurrence = $date->nextOccurrence(CarbonImmutable::parse('2026-12-17'));
+        $this->assertInstanceOf(CarbonImmutable::class, $occurrence);
 
         $this->assertSame(34, $date->yearsCountedOn($occurrence));
         $this->assertNull(new CalendarDate(calendar: CalendarSystemEnum::IslamicCivil, year: null, month: 9, day: 1)->yearsCountedOn($occurrence));

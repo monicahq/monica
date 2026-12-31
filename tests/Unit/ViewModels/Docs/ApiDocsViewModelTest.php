@@ -393,6 +393,7 @@ final class ApiDocsViewModelTest extends TestCase
         $viewModel = new ApiDocsViewModel;
 
         $section = $viewModel->section('rate-limits');
+        $this->assertInstanceOf(ApiDocsSection::class, $section);
 
         $this->assertSame('authentication-guide', $viewModel->previous($section)->id);
         $this->assertSame('pagination', $viewModel->next($section)->id);
