@@ -82,7 +82,7 @@ class Location extends Model
      */
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(Location::class, 'parent_id');
+        return $this->belongsTo(self::class, 'parent_id');
     }
 
     /**
@@ -92,7 +92,7 @@ class Location extends Model
      */
     public function children(): HasMany
     {
-        return $this->hasMany(Location::class, 'parent_id');
+        return $this->hasMany(self::class, 'parent_id');
     }
 
     /**

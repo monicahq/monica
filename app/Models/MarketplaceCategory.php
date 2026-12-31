@@ -94,7 +94,7 @@ class MarketplaceCategory extends Model
      */
     public function parent(): BelongsTo
     {
-        return $this->belongsTo(MarketplaceCategory::class, 'parent_id');
+        return $this->belongsTo(self::class, 'parent_id');
     }
 
     /**
@@ -106,7 +106,7 @@ class MarketplaceCategory extends Model
      */
     public function children(): HasMany
     {
-        return $this->hasMany(MarketplaceCategory::class, 'parent_id')->orderBy('position');
+        return $this->hasMany(self::class, 'parent_id')->orderBy('position');
     }
 
     /**
