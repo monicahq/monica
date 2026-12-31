@@ -45,13 +45,11 @@ class DetachFile
             ->where('reference_count', '>', 0)
             ->decrement('reference_count');
 
+        File::query()
+            ->whereKey($this->file->id)
+            ->where('reference_count', 0)
+            ->update(['orphaned_at' => now()]);
+
         $this->file->refresh();
-
-        if (! $this->file->isOrphan()) {
-            return;
-        }
-
-        $this->file->orphaned_at = now();
-        $this->file->save();
     }
 }
