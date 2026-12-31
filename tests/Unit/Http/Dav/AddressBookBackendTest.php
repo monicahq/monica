@@ -202,6 +202,31 @@ final class AddressBookBackendTest extends TestCase
     }
 
     #[Test]
+    public function it_lists_the_group_cards_with_as_many_queries_whatever_the_number_of_groups(): void
+    {
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $jim = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+
+        $queriesFor = function (int $groupCount) use ($user, $vault, $jim): int {
+            Group::factory()->count($groupCount)->create(['vault_id' => $vault->id])
+                ->each(fn (Group $group) => GroupMember::factory()->create(['group_id' => $group->id, 'contact_id' => $jim->id]));
+
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            new AddressBookBackend($user)->getCards($vault->id);
+            $count = count(DB::getQueryLog());
+            DB::disableQueryLog();
+
+            return $count;
+        };
+
+        $queriesFor(1);
+
+        $this->assertSame($queriesFor(1), $queriesFor(5));
+    }
+
+    #[Test]
     public function it_finds_a_group_card_under_the_name_a_device_chose_and_not_under_its_uuid(): void
     {
         $user = User::factory()->create();

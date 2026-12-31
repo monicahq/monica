@@ -68,6 +68,18 @@ final class GroupVCardTest extends TestCase
     }
 
     #[Test]
+    public function it_names_a_contact_once_and_never_through_a_deleted_membership(): void
+    {
+        $group = Group::factory()->create();
+        $jim = $this->member($group, ['first_name' => 'Jim']);
+        GroupMember::factory()->create(['group_id' => $group->id, 'contact_id' => $jim->id]);
+        $karen = $this->member($group, ['first_name' => 'Karen']);
+        GroupMember::query()->where('contact_id', $karen->id)->sole()->delete();
+
+        $this->assertSame([$jim->id], new GroupVCard($group)->members()->pluck('id')->all());
+    }
+
+    #[Test]
     public function it_names_a_member_by_the_uid_its_own_card_carries(): void
     {
         $group = Group::factory()->create();

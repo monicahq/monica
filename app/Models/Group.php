@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\ContactGroupingEnum;
 use App\Enums\DatePrecisionEnum;
 use App\Helpers\ReservedAddressWords;
 use App\Helpers\SlugBuilder;
@@ -23,6 +24,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -67,6 +69,7 @@ use Override;
  * @property-read Vault $vault
  * @property-read Collection<int, GroupMember> $members
  * @property-read Collection<int, GroupMember> $currentMembers
+ * @property-read Collection<int, Contact> $addressBookContacts
  * @property-read Collection<int, GroupNote> $notes
  * @property-read Collection<int, GroupFile> $files
  * @property-read Collection<int, LifeEvent> $lifeEvents
@@ -172,6 +175,21 @@ class Group extends Model
         return $this->hasMany(GroupMember::class)
             ->whereNull('left_on')
             ->whereHas('contact');
+    }
+
+    /**
+     * Get the contacts in the group today that an address book holds. A membership written twice gives
+     * its contact twice.
+     *
+     * @return BelongsToMany<Contact, $this>
+     */
+    public function addressBookContacts(): BelongsToMany
+    {
+        return $this->belongsToMany(Contact::class, 'group_members')
+            ->wherePivotNull('left_on')
+            ->wherePivotNull('deleted_at')
+            ->inGrouping(ContactGroupingEnum::Everyone)
+            ->orderBy('contacts.id');
     }
 
     /**

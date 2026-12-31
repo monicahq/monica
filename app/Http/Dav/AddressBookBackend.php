@@ -471,7 +471,7 @@ class AddressBookBackend implements BackendInterface, SyncSupport
      */
     private function groupsAt(Vault $vault, ?array $cardUris = null): Builder
     {
-        $query = Group::query()->where('vault_id', $vault->id);
+        $query = Group::query()->where('vault_id', $vault->id)->with('addressBookContacts');
 
         if (! $this->servesGroups()) {
             return $query->whereRaw('1 = 0');
