@@ -89,6 +89,16 @@ class UndoContactMerge
             throw new ContactMergeCannotBeUndone('This merge has already been undone.');
         }
 
+        $hasALaterMerge = ContactMerge::query()
+            ->where('kept_contact_id', $this->merge->kept_contact_id)
+            ->where('id', '>', $this->merge->id)
+            ->whereNull('undone_at')
+            ->exists();
+
+        if ($hasALaterMerge) {
+            throw new ContactMergeCannotBeUndone('Only the latest merge into a contact can be undone.');
+        }
+
         $absorbed = Contact::withTrashed()->find($this->merge->merged_contact_id);
 
         if ($absorbed === null) {

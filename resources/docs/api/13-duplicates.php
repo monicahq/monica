@@ -287,14 +287,14 @@ return [
             'body' => [
                 'It replays what the merge recorded, backwards, and brings the absorbed contact back. Everything that moved returns to the contact it came from, a value that was set aside is attached again, and a reminder the merge stopped starts again.',
                 'Either the whole thing comes back or nothing does. An undo that cannot be completed is refused before anything is written, so a half-reversed merge is not a state you can reach.',
-                'A merge stays undoable while the absorbed contact is retained, and nothing purges one today. A merge that has already been undone, and one whose absorbed contact is gone for good, are both refused.',
+                'A merge stays undoable while the absorbed contact is retained, and nothing purges one today. Only the latest merge into a contact can be undone. A merge followed by another into the same contact, one that has already been undone, and one whose absorbed contact is gone for good, are all refused.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => [
                 $vaultParam,
                 ['name' => 'merge', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the merge to undo.'],
             ],
-            'returns' => 'Nothing at all. A merge in another vault or another account answers 404. One already undone, or one whose absorbed contact is gone, answers 422 and nothing changes.',
+            'returns' => 'Nothing at all. A merge in another vault or another account answers 404. One already undone, one followed by another merge into the same contact, or one whose absorbed contact is gone, answers 422 and nothing changes.',
             'responseStatus' => 204,
         ],
     ],
