@@ -17,6 +17,7 @@ return new class extends Migration
     {
         Schema::table('field_values', function (Blueprint $table): void {
             $table->index('related_contact_id');
+            $table->index('related_entity_id');
         });
     }
 };
