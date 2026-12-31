@@ -27,19 +27,13 @@ class JoinPreviewList
     {
         $this->email = mb_strtolower(trim($this->email));
 
-        if ($this->isAlreadyKnown()) {
+        if (User::query()->where('email', $this->email)->exists()) {
             return;
         }
 
-        PreviewListEntry::query()->create([
-            'email' => $this->email,
-            'locale' => $this->locale,
-        ]);
-    }
-
-    private function isAlreadyKnown(): bool
-    {
-        return User::query()->where('email', $this->email)->exists()
-            || PreviewListEntry::query()->where('email', $this->email)->exists();
+        PreviewListEntry::query()->firstOrCreate(
+            ['email' => $this->email],
+            ['locale' => $this->locale],
+        );
     }
 }

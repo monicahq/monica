@@ -12,7 +12,9 @@ namespace Tests\Unit\Actions;
 use App\Actions\JoinPreviewList;
 use App\Models\PreviewListEntry;
 use App\Models\User;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -53,6 +55,26 @@ final class JoinPreviewListTest extends TestCase
 
         $this->assertDatabaseCount('preview_list_entries', 1);
         $this->assertEquals('en', $entry->refresh()->locale);
+    }
+
+    #[Test]
+    public function it_adds_nothing_for_an_address_another_request_has_just_added(): void
+    {
+        DB::listen(function (QueryExecuted $query): void {
+            if (str_starts_with($query->sql, 'select') && str_contains($query->sql, 'preview_list_entries')) {
+                DB::table('preview_list_entries')->insertOrIgnore([
+                    'email' => 'pam.beesly@dundermifflin.com',
+                    'locale' => 'en',
+                ]);
+            }
+        });
+
+        new JoinPreviewList(
+            email: 'pam.beesly@dundermifflin.com',
+            locale: 'fr_FR',
+        )->execute();
+
+        $this->assertSame('en', PreviewListEntry::query()->sole()->locale);
     }
 
     #[Test]
