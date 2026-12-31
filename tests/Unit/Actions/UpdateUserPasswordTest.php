@@ -15,6 +15,7 @@ use App\Jobs\LogUserAction;
 use App\Models\User;
 use App\Notifications\PasswordChanged;
 use App\Notifications\PasswordSet;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
@@ -87,7 +88,7 @@ final class UpdateUserPasswordTest extends TestCase
         )->execute();
 
         $this->assertNotNull($user->refresh()->password);
-        $this->assertNotNull($user->password_changed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->password_changed_at);
         $this->assertTrue($user->usesSingleSignOn());
     }
 

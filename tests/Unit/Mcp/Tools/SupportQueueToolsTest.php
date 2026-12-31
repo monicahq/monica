@@ -25,6 +25,7 @@ use App\Models\SupportMessage;
 use App\Models\SupportReplyDraft;
 use App\Models\SupportRequest;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -71,7 +72,7 @@ final class SupportQueueToolsTest extends TestCase
         MonicaServer::actingAs($administrator)->tool(UnlinkSupportIssue::class, ['support_request' => $supportRequest->uuid, 'issue_link' => $issueLink->uuid])
             ->assertHasErrors(['That linked issue does not exist.']);
 
-        $this->assertNotNull($issueLink->refresh()->unlinked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $issueLink->refresh()->unlinked_at);
     }
 
     #[Test]

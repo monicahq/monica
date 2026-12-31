@@ -31,6 +31,7 @@ use App\Models\User;
 use App\Models\ValueList;
 use App\Models\Vault;
 use App\Models\VaultDefaultTemplate;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -79,7 +80,7 @@ final class CreateDefaultTemplateTest extends TestCase
 
         $this->assertSame(1, $version->version_number);
         $this->assertSame(VersionStatusEnum::Published, $version->status);
-        $this->assertNotNull($version->published_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $version->published_at);
         $this->assertNull($version->change_note);
         $this->assertSame(0, $version->record_count);
     }

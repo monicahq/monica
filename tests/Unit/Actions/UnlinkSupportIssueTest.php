@@ -16,6 +16,7 @@ use App\Models\Administrator;
 use App\Models\SupportIssueLink;
 use App\Models\SupportRequest;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -45,7 +46,7 @@ final class UnlinkSupportIssueTest extends TestCase
             'unlinked_by_user_id' => $administrator->id,
             'unlinked_by_name' => 'Pam Beesly',
         ]);
-        $this->assertNotNull($link->refresh()->unlinked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $link->refresh()->unlinked_at);
         $this->assertCount(0, $supportRequest->activeIssueLinks);
         Queue::assertPushedOn('low', LogAdministratorAction::class, fn (LogAdministratorAction $job): bool => $job->action === AdministratorActionEnum::SupportIssueUnlinked
             && $job->parameters['issue'] === 'monicahq/erica#1287');

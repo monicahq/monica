@@ -25,6 +25,7 @@ use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -96,7 +97,7 @@ final class DestroyFieldValueRowTest extends TestCase
         $file->refresh();
 
         $this->assertSame(0, $file->reference_count);
-        $this->assertNotNull($file->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $file->orphaned_at);
         $this->assertDatabaseHas('files', ['id' => $file->id, 'deleted_at' => null]);
     }
 
@@ -171,7 +172,7 @@ final class DestroyFieldValueRowTest extends TestCase
             'is_active' => false,
             'inactive_reason' => ReminderInactiveReasonEnum::ValueCleared->value,
         ]);
-        $this->assertNotNull($ahead->refresh()->cancelled_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $ahead->refresh()->cancelled_at);
     }
 
     #[Test]

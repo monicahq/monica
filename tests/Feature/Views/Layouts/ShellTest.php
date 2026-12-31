@@ -15,6 +15,7 @@ use App\Enums\TimeFormatEnum;
 use App\Models\Notification;
 use App\Models\User;
 use App\Models\Vault;
+use Dom\Element;
 use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -40,7 +41,7 @@ final class ShellTest extends TestCase
         $this->assertSame('Skip to the content', mb_trim($first->textContent));
         $this->assertSame('-1', $content->getAttribute('tabindex'));
         $this->assertNull($content->querySelector('[aria-controls="notification-bar-panel"]'));
-        $this->assertNotNull($content->closest('main'));
+        $this->assertInstanceOf(Element::class, $content->closest('main'));
     }
 
     #[Test]

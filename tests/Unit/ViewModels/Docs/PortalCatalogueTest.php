@@ -173,7 +173,7 @@ final class PortalCatalogueTest extends TestCase
             $catalogue = new PortalCatalogue(locale: $locale);
             $grouped = array_sum(array_map(fn (array $section): int => count($section['pages']) + 1, $catalogue->sections()));
 
-            $this->assertNotNull($catalogue->root(), "{$locale} has no root page.");
+            $this->assertInstanceOf(PortalPage::class, $catalogue->root(), "{$locale} has no root page.");
             $this->assertSame(count($catalogue->pages()) - 1, $grouped, "A page in {$locale} sits in a section with no index page.");
         }
     }
@@ -283,7 +283,7 @@ final class PortalCatalogueTest extends TestCase
     #[Test]
     public function it_leaves_out_a_page_about_support_while_support_is_switched_off(): void
     {
-        $this->assertNotNull(new PortalCatalogue(locale: 'en')->page('account.support'));
+        $this->assertInstanceOf(PortalPage::class, new PortalCatalogue(locale: 'en')->page('account.support'));
 
         config(['monica.support_enabled' => false]);
 

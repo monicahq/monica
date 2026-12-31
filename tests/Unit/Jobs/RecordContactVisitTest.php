@@ -11,6 +11,7 @@ namespace Tests\Unit\Jobs;
 
 use App\Jobs\RecordContactVisit;
 use App\Models\Contact;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -44,7 +45,7 @@ final class RecordContactVisitTest extends TestCase
 
         $contact->refresh();
 
-        $this->assertNotNull($contact->last_consulted_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $contact->last_consulted_at);
         $this->assertEqualsWithDelta($editedAt->timestamp, $contact->updated_at->timestamp, 2);
     }
 }

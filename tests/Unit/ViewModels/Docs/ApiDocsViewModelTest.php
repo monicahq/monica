@@ -76,7 +76,7 @@ final class ApiDocsViewModelTest extends TestCase
     #[Test]
     public function it_leaves_out_an_endpoint_switched_off_for_every_account(): void
     {
-        $this->assertNotNull(new ApiDocsViewModel()->section('contacts-vcard'));
+        $this->assertInstanceOf(ApiDocsSection::class, new ApiDocsViewModel()->section('contacts-vcard'));
 
         Feature::for(null)->deactivate('vcard-export');
         Feature::flushCache();
@@ -98,13 +98,13 @@ final class ApiDocsViewModelTest extends TestCase
     #[Test]
     public function it_leaves_out_a_section_while_any_of_its_flags_is_off(): void
     {
-        $this->assertNotNull(new ApiDocsViewModel()->section('group-files-index'));
+        $this->assertInstanceOf(ApiDocsSection::class, new ApiDocsViewModel()->section('group-files-index'));
 
         Feature::for(null)->deactivate('file-upload');
         Feature::flushCache();
 
         $this->assertNull(new ApiDocsViewModel()->section('group-files-index'));
-        $this->assertNotNull(new ApiDocsViewModel()->section('group-notes-index'));
+        $this->assertInstanceOf(ApiDocsSection::class, new ApiDocsViewModel()->section('group-notes-index'));
     }
 
     #[Test]
@@ -291,7 +291,7 @@ final class ApiDocsViewModelTest extends TestCase
     #[Test]
     public function it_leaves_out_support_while_support_is_switched_off(): void
     {
-        $this->assertNotNull(new ApiDocsViewModel()->section('support-requests-index'));
+        $this->assertInstanceOf(ApiDocsSection::class, new ApiDocsViewModel()->section('support-requests-index'));
 
         config(['monica.support_enabled' => false]);
 

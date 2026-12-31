@@ -17,6 +17,7 @@ use App\Jobs\LogUserAction;
 use App\Models\User;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -144,7 +145,7 @@ final class CreateDefaultValueListsTest extends TestCase
         $this->assertTrue($item->is_active);
         $this->assertSame(0, $item->usage_count);
         $this->assertNotNull($item->created_at);
-        $this->assertNotNull($item->updated_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $item->updated_at);
     }
 
     #[Test]

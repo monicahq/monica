@@ -16,6 +16,7 @@ use App\Models\File;
 use App\Models\Possession;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -43,7 +44,7 @@ final class DetachPossessionPhotoTest extends TestCase
 
         $this->assertEquals([$front->id], $jar->photos()->pluck('files.id')->all());
         $this->assertSame(0, $blurry->refresh()->reference_count);
-        $this->assertNotNull($blurry->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $blurry->orphaned_at);
 
         Queue::assertPushedOn(
             queue: 'low',

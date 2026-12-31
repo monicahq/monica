@@ -16,6 +16,7 @@ use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\LogUserAction;
 use App\Models\User;
 use App\Notifications\VerifyEmail;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -144,7 +145,7 @@ final class UpdateUserProfileTest extends TestCase
             email: 'pam.beesly@dundermifflin.com',
         )->execute();
 
-        $this->assertNotNull($user->refresh()->email_verified_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->refresh()->email_verified_at);
         Notification::assertNothingSent();
     }
 }

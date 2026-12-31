@@ -18,6 +18,7 @@ use App\Models\NotificationChannel;
 use App\Models\NotificationPreference;
 use App\Models\User;
 use App\Notifications\NotificationDigest;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\ChannelManager;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
@@ -150,7 +151,7 @@ final class SendNotificationDigestTest extends TestCase
         $this->assertSame(0, new SendNotificationDigest(account: $account, since: now())->execute());
 
         NotificationFacade::assertNothingSent();
-        $this->assertNotNull($waiting->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $waiting->refresh()->failed_at);
     }
 
     #[Test]
@@ -172,7 +173,7 @@ final class SendNotificationDigestTest extends TestCase
         $this->assertSame(0, new SendNotificationDigest(account: $account, since: now())->execute());
 
         NotificationFacade::assertNothingSent();
-        $this->assertNotNull($waiting->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $waiting->refresh()->failed_at);
         $this->assertSame(1, $row->refresh()->consecutive_failures);
     }
 

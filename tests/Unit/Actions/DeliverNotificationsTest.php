@@ -54,7 +54,7 @@ final class DeliverNotificationsTest extends TestCase
         $this->assertSame(1, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
 
         NotificationFacade::assertSentTo($notification->user, ReminderDue::class);
-        $this->assertNotNull($notification->refresh()->sent_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->sent_at);
         $this->assertSame(1, $notification->attempts);
     }
 
@@ -67,7 +67,7 @@ final class DeliverNotificationsTest extends TestCase
         $this->assertSame(1, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
 
         NotificationFacade::assertNothingSent();
-        $this->assertNotNull($notification->refresh()->sent_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->sent_at);
     }
 
     #[Test]
@@ -78,7 +78,7 @@ final class DeliverNotificationsTest extends TestCase
 
         new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute();
 
-        $this->assertNotNull(ReminderOccurrence::query()->findOrFail($notification->notifiable_id)->notified_at);
+        $this->assertInstanceOf(CarbonImmutable::class, ReminderOccurrence::query()->findOrFail($notification->notifiable_id)->notified_at);
     }
 
     #[Test]
@@ -123,7 +123,7 @@ final class DeliverNotificationsTest extends TestCase
         $this->assertSame(0, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
 
         NotificationFacade::assertNothingSent();
-        $this->assertNotNull($notification->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->failed_at);
         $this->assertNotNull($notification->failure_reason);
     }
 
@@ -139,7 +139,7 @@ final class DeliverNotificationsTest extends TestCase
         ]);
 
         $this->assertSame(0, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
-        $this->assertNotNull($notification->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->failed_at);
     }
 
     #[Test]
@@ -155,7 +155,7 @@ final class DeliverNotificationsTest extends TestCase
         $this->assertSame(0, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
 
         NotificationFacade::assertNothingSent();
-        $this->assertNotNull($notification->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->failed_at);
     }
 
     #[Test]
@@ -171,7 +171,7 @@ final class DeliverNotificationsTest extends TestCase
         $this->assertSame(0, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
 
         NotificationFacade::assertNothingSent();
-        $this->assertNotNull($notification->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->failed_at);
     }
 
     #[Test]
@@ -186,7 +186,7 @@ final class DeliverNotificationsTest extends TestCase
         CarbonImmutable::setTestNow('2027-05-13 07:05:00');
 
         $this->assertSame(1, new DeliverNotifications(notifications: collect([$notification->refresh()]), asDigest: false)->execute());
-        $this->assertNotNull($notification->refresh()->sent_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->sent_at);
     }
 
     #[Test]
@@ -250,7 +250,7 @@ final class DeliverNotificationsTest extends TestCase
 
         $notification->refresh();
 
-        $this->assertNotNull($notification->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->failed_at);
         $this->assertSame(1, $notification->attempts);
         NotificationFacade::assertNothingSent();
     }
@@ -268,7 +268,7 @@ final class DeliverNotificationsTest extends TestCase
 
         $row->refresh();
 
-        $this->assertNotNull($notification->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->failed_at);
         $this->assertSame(0, $row->consecutive_failures);
         $this->assertTrue($row->is_enabled);
         $this->assertNull($row->disabled_reason);
@@ -290,8 +290,8 @@ final class DeliverNotificationsTest extends TestCase
         $this->assertSame(0, new DeliverNotifications(notifications: collect([$refused]), asDigest: false)->execute());
         $this->assertSame(1, new DeliverNotifications(notifications: collect([$fine]), asDigest: false)->execute());
 
-        $this->assertNotNull($refused->refresh()->failed_at);
-        $this->assertNotNull($fine->refresh()->sent_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $refused->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $fine->refresh()->sent_at);
     }
 
     #[Test]
@@ -347,7 +347,7 @@ final class DeliverNotificationsTest extends TestCase
         $notification->refresh();
 
         $this->assertSame(3, $notification->attempts);
-        $this->assertNotNull($notification->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->failed_at);
         $this->assertSame('The service is unavailable.', $notification->failure_reason);
     }
 
@@ -360,7 +360,7 @@ final class DeliverNotificationsTest extends TestCase
 
         $this->assertSame(0, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
 
-        $this->assertNotNull($notification->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->failed_at);
     }
 
     #[Test]
@@ -374,7 +374,7 @@ final class DeliverNotificationsTest extends TestCase
 
         $notification->refresh();
 
-        $this->assertNotNull($notification->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->failed_at);
         $this->assertNull($notification->sent_at);
         $this->assertSame('token_revoked', $notification->failure_reason);
     }
@@ -388,7 +388,7 @@ final class DeliverNotificationsTest extends TestCase
 
         $this->assertSame(0, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
 
-        $this->assertNotNull($notification->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->failed_at);
     }
 
     #[Test]
@@ -430,7 +430,7 @@ final class DeliverNotificationsTest extends TestCase
         $this->assertSame(0, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
 
         NotificationFacade::assertNothingSent();
-        $this->assertNotNull($notification->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->failed_at);
         $this->assertNull($notification->sent_at);
     }
 
@@ -444,7 +444,7 @@ final class DeliverNotificationsTest extends TestCase
         $this->assertSame(0, new DeliverNotifications(notifications: collect([$notification]), asDigest: false)->execute());
 
         NotificationFacade::assertNothingSent();
-        $this->assertNotNull($notification->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->failed_at);
     }
 
     #[Test]
@@ -463,7 +463,7 @@ final class DeliverNotificationsTest extends TestCase
 
         $this->assertNull($whileSending->sent_at);
         $this->assertSame(0, $secondSweep);
-        $this->assertNotNull($notification->refresh()->sent_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $notification->refresh()->sent_at);
     }
 
     #[Test]
@@ -480,8 +480,8 @@ final class DeliverNotificationsTest extends TestCase
         foreach ($waiting as $notification) {
             $notification->refresh();
             $this->assertSame($digest->id, $notification->digest_id);
-            $this->assertNotNull($notification->sent_at);
-            $this->assertNotNull($notification->notifiable->notified_at);
+            $this->assertInstanceOf(CarbonImmutable::class, $notification->sent_at);
+            $this->assertInstanceOf(CarbonImmutable::class, $notification->notifiable->notified_at);
         }
     }
 

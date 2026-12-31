@@ -29,6 +29,7 @@ use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -61,7 +62,7 @@ final class DestroyTrashItemTest extends TestCase
         $this->assertModelMissing($pointing);
         $this->assertDatabaseMissing('field_values', ['valuable_type' => Contact::class, 'valuable_id' => $jan->id]);
         $this->assertSame(0, $photo->fresh()->reference_count);
-        $this->assertNotNull($photo->fresh()->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $photo->fresh()->orphaned_at);
 
         Queue::assertPushedOn(
             queue: 'low',

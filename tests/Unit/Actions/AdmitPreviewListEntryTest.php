@@ -16,6 +16,7 @@ use App\Jobs\LogAdministratorAction;
 use App\Models\PreviewListEntry;
 use App\Models\User;
 use App\Notifications\PreviewListEntryAdmitted;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -40,7 +41,7 @@ final class AdmitPreviewListEntryTest extends TestCase
         $this->assertInstanceOf(PreviewListEntry::class, $result);
 
         $entry->refresh();
-        $this->assertNotNull($entry->admitted_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $entry->admitted_at);
         $this->assertEqualsWithDelta(now()->addDays(14)->timestamp, $entry->token_expires_at->timestamp, 5);
 
         $token = null;

@@ -209,7 +209,7 @@ final class NotifyReminderOccurrenceTest extends TestCase
 
         new NotifyReminderOccurrence(occurrence: $occurrence)->execute();
 
-        $this->assertNotNull($occurrence->refresh()->notifications_created_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $occurrence->refresh()->notifications_created_at);
         $this->assertNull($occurrence->notified_at);
         $this->assertFalse(ReminderOccurrence::query()->dueForNotification()->pluck('id')->contains($occurrence->id));
     }
@@ -317,7 +317,7 @@ final class NotifyReminderOccurrenceTest extends TestCase
 
         $this->assertSame(0, $written);
         $this->assertDatabaseCount('notifications', 0);
-        $this->assertNotNull($occurrence->refresh()->notifications_created_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $occurrence->refresh()->notifications_created_at);
         $this->assertNull($occurrence->notified_at);
     }
 

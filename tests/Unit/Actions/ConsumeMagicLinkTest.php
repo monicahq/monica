@@ -17,6 +17,7 @@ use App\Jobs\CheckLastLogin;
 use App\Models\MagicLink;
 use App\Models\User;
 use App\Notifications\NewLoginDetected;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
@@ -53,7 +54,7 @@ final class ConsumeMagicLinkTest extends TestCase
 
         $this->assertInstanceOf(User::class, $result);
         $this->assertEquals($user->id, $result->id);
-        $this->assertNotNull($user->refresh()->last_login_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->refresh()->last_login_at);
         $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'email_link', 'outcome' => 'accepted']]], Measurement::counted(MeasurementEnum::SignIn));
 
         Queue::assertPushedOn(
@@ -114,7 +115,7 @@ final class ConsumeMagicLinkTest extends TestCase
 
         new ConsumeMagicLink(token: self::TOKEN)->execute();
 
-        $this->assertNotNull($link->refresh()->used_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $link->refresh()->used_at);
 
         $this->expectException(ModelNotFoundException::class);
 

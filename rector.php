@@ -12,6 +12,7 @@ use Rector\CodingStyle\Rector\String_\SimplifyQuoteEscapeRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
 use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
+use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEmptyNullableObjectToAssertInstanceofRector;
 use Rector\PHPUnit\CodeQuality\Rector\MethodCall\AssertEqualsToSameRector;
 use Rector\Privatization\Rector\Class_\FinalizeTestCaseClassRector;
 
@@ -24,6 +25,7 @@ return RectorConfig::configure()
     ])
     ->withRules([
         ArrowFunctionDelegatingCallToFirstClassCallableRector::class,
+        AssertEmptyNullableObjectToAssertInstanceofRector::class,
         AssertEqualsToSameRector::class,
         FinalizeTestCaseClassRector::class,
         RecastingRemovalRector::class,

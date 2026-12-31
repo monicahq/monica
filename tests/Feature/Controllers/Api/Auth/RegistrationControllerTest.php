@@ -12,6 +12,7 @@ namespace Tests\Feature\Controllers\Api\Auth;
 use App\Http\Middleware\EnsureRegistrationIsEnabled;
 use App\Models\PreviewListEntry;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -152,7 +153,7 @@ final class RegistrationControllerTest extends TestCase
         $user = User::query()->sole();
         $this->assertEquals('creed.bratton@dundermifflin.com', $user->email);
         $this->assertTrue($user->hasVerifiedEmail());
-        $this->assertNotNull($entry->refresh()->registered_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $entry->refresh()->registered_at);
     }
 
     #[Test]

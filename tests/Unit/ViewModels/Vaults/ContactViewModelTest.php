@@ -37,6 +37,7 @@ use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Vaults\ContactViewModel;
 use App\ViewModels\Vaults\FamilyTreeBlock;
+use App\ViewModels\Vaults\KeepInTouchRow;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -1679,7 +1680,7 @@ final class ContactViewModelTest extends TestCase
 
         $this->assertSame(['days'], array_column(array_filter($viewModel->rhythmChoices(), fn (array $choice): bool => $choice['checked']), 'value'));
         $this->assertSame(10, $viewModel->rhythmDays());
-        $this->assertNotNull($viewModel->keepInTouch());
+        $this->assertInstanceOf(KeepInTouchRow::class, $viewModel->keepInTouch());
     }
 
     #[Test]

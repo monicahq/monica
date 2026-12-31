@@ -19,6 +19,7 @@ use App\Models\User;
 use App\Models\Vault;
 use App\ViewModels\Vaults\LifeEventFormBlock;
 use Carbon\CarbonImmutable;
+use Dom\Element;
 use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -172,7 +173,7 @@ final class LifeEventPanelTest extends TestCase
             ->assertOk()
             ->getContent();
 
-        $this->assertNotNull(HTMLDocument::createFromString($html, LIBXML_NOERROR)->querySelector('#life-event-panel form #life-event-date'));
+        $this->assertInstanceOf(Element::class, HTMLDocument::createFromString($html, LIBXML_NOERROR)->querySelector('#life-event-panel form #life-event-date'));
     }
 
     /** @return array{0: User, 1: Vault, 2: Contact} */

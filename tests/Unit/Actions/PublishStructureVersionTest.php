@@ -25,6 +25,7 @@ use App\Models\StructureVersionPage;
 use App\Models\StructureVersionSection;
 use App\Models\Template;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -52,7 +53,7 @@ final class PublishStructureVersionTest extends TestCase
         $version->refresh();
 
         $this->assertSame(VersionStatusEnum::Published, $version->status);
-        $this->assertNotNull($version->published_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $version->published_at);
 
         Queue::assertPushedOn('low', LogUserAction::class, function (LogUserAction $job): bool {
             return $job->action === UserActionEnum::TemplateVersionPublished

@@ -11,6 +11,7 @@ namespace Tests\Unit\Models;
 
 use App\Exceptions\SnapshotIsImmutable;
 use App\Models\RecordSnapshot;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -38,7 +39,7 @@ final class RecordSnapshotTest extends TestCase
         $snapshot->restored_at = now();
         $snapshot->save();
 
-        $this->assertNotNull($snapshot->fresh()->restored_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $snapshot->fresh()->restored_at);
     }
 
     #[Test]

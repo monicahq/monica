@@ -14,6 +14,7 @@ use App\Models\Account;
 use App\Models\NotificationChannel;
 use App\Models\User;
 use App\Notifications\ChannelProofCode;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification as NotificationFacade;
@@ -99,7 +100,7 @@ final class ChannelProofControllerTest extends TestCase
         $response = $this->put(route('settings.notifications.proof.update', 'sms'), ['code' => '123456']);
 
         $response->assertRedirect(route('settings.notifications.index'));
-        $this->assertNotNull($this->channel($user)->proven_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $this->channel($user)->proven_at);
     }
 
     #[Test]

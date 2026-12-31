@@ -17,6 +17,7 @@ use App\Models\Contact;
 use App\Models\File;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -66,12 +67,12 @@ final class DestroyContactAvatarTest extends TestCase
             'avatar_file_id' => null,
         ]);
 
-        $this->assertNotNull($file);
+        $this->assertInstanceOf(File::class, $file);
 
         $file->refresh();
 
         $this->assertEquals(0, $file->reference_count);
-        $this->assertNotNull($file->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $file->orphaned_at);
 
         Storage::disk('local')->assertExists($file->path);
 

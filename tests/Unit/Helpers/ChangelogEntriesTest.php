@@ -218,7 +218,7 @@ final class ChangelogEntriesTest extends TestCase
         $entries = new ChangelogEntries(directory: base_path('tests/Fixtures/Changelog/Invalid'));
         $links = array_filter(array_map(fn (ChangelogEntry $entry): ?string => $entry->link, $entries->all()), fn (?string $link): bool => $link !== null);
 
-        $this->assertNotNull($entries->find('01M7NBFWKRMG59R03MGF595BDP'));
+        $this->assertInstanceOf(ChangelogEntry::class, $entries->find('01M7NBFWKRMG59R03MGF595BDP'));
         $this->assertSame([], $links);
     }
 

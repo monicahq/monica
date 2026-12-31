@@ -19,6 +19,7 @@ use App\Jobs\LogUserAction;
 use App\Models\ProviderConnection;
 use App\Models\User;
 use App\Notifications\LoginFailed;
+use Carbon\CarbonImmutable;
 use Illuminate\Auth\Events\Attempting;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Event;
@@ -50,7 +51,7 @@ final class AttemptLoginTest extends TestCase
         $this->assertInstanceOf(User::class, $result);
         $this->assertEquals($user->id, $result->id);
         $this->assertAuthenticatedAs($user);
-        $this->assertNotNull($user->refresh()->last_login_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->refresh()->last_login_at);
         $this->assertSame([['measurement' => MeasurementEnum::SignIn, 'attributes' => ['method' => 'password', 'outcome' => 'accepted']]], Measurement::counted(MeasurementEnum::SignIn));
 
         Queue::assertPushedOn(
@@ -285,7 +286,7 @@ final class AttemptLoginTest extends TestCase
         $this->assertInstanceOf(User::class, $result);
         $this->assertEquals($user->id, $result->id);
         $this->assertGuest();
-        $this->assertNotNull($user->refresh()->last_login_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $user->refresh()->last_login_at);
 
         Queue::assertPushedOn(
             queue: 'low',

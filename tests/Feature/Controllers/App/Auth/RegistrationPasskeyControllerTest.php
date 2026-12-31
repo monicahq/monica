@@ -12,6 +12,7 @@ namespace Tests\Feature\Controllers\App\Auth;
 use App\Http\Middleware\EnsureRegistrationIsEnabled;
 use App\Models\PreviewListEntry;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Queue;
@@ -136,7 +137,7 @@ final class RegistrationPasskeyControllerTest extends TestCase
 
         $user = User::query()->where('email', 'creed.bratton@dundermifflin.com')->firstOrFail();
         $this->assertTrue($user->hasVerifiedEmail());
-        $this->assertNotNull($entry->refresh()->registered_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $entry->refresh()->registered_at);
     }
 
     #[Test]

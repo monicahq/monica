@@ -16,6 +16,7 @@ use App\Models\Contact;
 use App\Models\ContactDuplicateCandidate;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -41,7 +42,7 @@ final class DismissDuplicateCandidateTest extends TestCase
             'id' => $candidate->id,
             'dismissed_by_user_id' => $user->id,
         ]);
-        $this->assertNotNull($dismissed->dismissed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $dismissed->dismissed_at);
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::DuplicateCandidateDismissed);
     }

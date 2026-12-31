@@ -15,6 +15,7 @@ use App\Jobs\RollBackAccountImportBatch;
 use App\Jobs\WriteAccountImportBatch;
 use App\Models\AccountImport;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -77,7 +78,7 @@ final class RollBackAccountImportBatchTest extends TestCase
 
         $import->refresh();
         $this->assertSame(AccountImportStatusEnum::RollbackFailed, $import->status);
-        $this->assertNotNull($import->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $import->ended_at);
     }
 
     #[Test]

@@ -13,6 +13,7 @@ use App\Models\Administrator;
 use App\Models\SupportIssueLink;
 use App\Models\SupportRequest;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -73,7 +74,7 @@ final class SupportIssueLinkControllerTest extends TestCase
 
         $response->assertRedirect(route('admin.support.show', ['supportRequest' => $link->supportRequest->uuid]));
         $response->assertSessionHas('status', 'Issue unlinked.');
-        $this->assertNotNull($link->refresh()->unlinked_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $link->refresh()->unlinked_at);
     }
 
     private function administrator(): User

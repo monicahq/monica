@@ -11,6 +11,7 @@ namespace Tests\Unit\Models;
 
 use App\Models\Passkey;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use PHPUnit\Framework\Attributes\Test;
@@ -35,7 +36,7 @@ final class PasskeyTest extends TestCase
         $passkey = Passkey::factory()->used()->create();
 
         $this->assertTrue($passkey->hasBeenUsed());
-        $this->assertNotNull($passkey->last_used_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $passkey->last_used_at);
     }
 
     #[Test]

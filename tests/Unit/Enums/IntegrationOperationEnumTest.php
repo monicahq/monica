@@ -51,7 +51,7 @@ final class IntegrationOperationEnumTest extends TestCase
     private function route(string $name): RoutingRoute
     {
         $route = Route::getRoutes()->getByName($name);
-        $this->assertNotNull($route, $name);
+        $this->assertInstanceOf(RoutingRoute::class, $route, $name);
 
         return $route;
     }

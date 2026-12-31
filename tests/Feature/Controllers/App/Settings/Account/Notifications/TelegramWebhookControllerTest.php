@@ -16,6 +16,7 @@ use App\Models\Account;
 use App\Models\InstanceSetting;
 use App\Models\NotificationChannel;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -38,7 +39,7 @@ final class TelegramWebhookControllerTest extends TestCase
         $channel->refresh();
 
         $this->assertSame('918273645', $channel->destination);
-        $this->assertNotNull($channel->proven_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $channel->proven_at);
         $this->assertNull($channel->verification_token_hash);
         $this->assertTrue($channel->is_enabled);
     }

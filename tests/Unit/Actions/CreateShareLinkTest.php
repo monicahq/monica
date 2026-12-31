@@ -16,6 +16,7 @@ use App\Models\Contact;
 use App\Models\ShareLink;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -180,7 +181,7 @@ final class CreateShareLinkTest extends TestCase
             expiresAt: now()->addWeek(),
         )->execute();
 
-        $this->assertNotNull($shareLink->expires_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $shareLink->expires_at);
         $this->assertTrue($shareLink->isUsable());
     }
 

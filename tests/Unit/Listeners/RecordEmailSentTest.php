@@ -17,6 +17,7 @@ use App\Models\Account;
 use App\Models\EmailSent;
 use App\Models\User;
 use App\Notifications\LoginFailed;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Mail\SentMessage;
 use Illuminate\Notifications\Events\NotificationSent;
@@ -51,7 +52,7 @@ final class RecordEmailSentTest extends TestCase
             'uuid' => null,
         ]);
 
-        $this->assertNotNull(EmailSent::query()->latest()->firstOrFail()->sent_at);
+        $this->assertInstanceOf(CarbonImmutable::class, EmailSent::query()->latest()->firstOrFail()->sent_at);
         $this->assertSame([['measurement' => MeasurementEnum::EmailSent, 'attributes' => ['type' => EmailType::LoginFailed->value]]], Measurement::counted());
     }
 

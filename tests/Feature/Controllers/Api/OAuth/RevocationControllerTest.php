@@ -11,6 +11,7 @@ namespace Tests\Feature\Controllers\Api\OAuth;
 
 use App\Models\OAuthConnection;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -36,7 +37,7 @@ final class RevocationControllerTest extends TestCase
             'client_id' => OAuthConnection::MOBILE_CLIENT_ID,
         ])->assertOk()->assertContent('');
 
-        $this->assertNotNull($connection->refresh()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $connection->refresh()->ended_at);
     }
 
     #[Test]

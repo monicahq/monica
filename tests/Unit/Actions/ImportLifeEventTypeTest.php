@@ -22,6 +22,7 @@ use App\Models\LifeEventCategory;
 use App\Models\LifeEventType;
 use App\Models\Section;
 use App\Models\SectionVersion;
+use App\Models\StructureVersion;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -87,7 +88,7 @@ final class ImportLifeEventTypeTest extends TestCase
         $version = $lifeEventType->structure->publishedVersion;
 
         $this->assertSame(StructureAppliesToEnum::LifeEvent, $lifeEventType->structure->applies_to);
-        $this->assertNotNull($version);
+        $this->assertInstanceOf(StructureVersion::class, $version);
         $this->assertEquals(
             ['venue'],
             $version->assembly->first()->sectionVersion->fields->pluck('key')->all(),

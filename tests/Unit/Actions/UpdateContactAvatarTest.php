@@ -17,6 +17,7 @@ use App\Models\Contact;
 use App\Models\File;
 use App\Models\User;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -96,7 +97,7 @@ final class UpdateContactAvatarTest extends TestCase
 
         $file = $contact->avatar;
 
-        $this->assertNotNull($file);
+        $this->assertInstanceOf(File::class, $file);
         $this->assertEquals([['suffix' => '_96', 'pixels' => 96]], $file->refresh()->variants);
 
         $thumbnail = $file->variantPath(Contact::AVATAR_THUMBNAIL_PIXELS);
@@ -125,7 +126,7 @@ final class UpdateContactAvatarTest extends TestCase
 
         $file = $contact->avatar;
 
-        $this->assertNotNull($file);
+        $this->assertInstanceOf(File::class, $file);
         $this->assertEquals($file->size_in_bytes, Account::query()->findOrFail($user->account_id)->storage_used_in_bytes);
         $this->assertEmpty(Storage::disk('local')->files('tmp/contact-avatars'));
     }
@@ -156,13 +157,13 @@ final class UpdateContactAvatarTest extends TestCase
             upload: UploadedFile::fake()->image('jim-again.jpg', 400, 400),
         )->execute();
 
-        $this->assertNotNull($first);
+        $this->assertInstanceOf(File::class, $first);
         $this->assertNotEquals($first->id, $contact->avatar_file_id);
 
         $first->refresh();
 
         $this->assertEquals(0, $first->reference_count);
-        $this->assertNotNull($first->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $first->orphaned_at);
 
         Storage::disk('local')->assertExists($first->path);
     }
@@ -267,7 +268,7 @@ final class UpdateContactAvatarTest extends TestCase
 
         $file = File::query()->sole();
         $this->assertSame(0, $file->reference_count);
-        $this->assertNotNull($file->orphaned_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $file->orphaned_at);
         $this->assertNull($contact->fresh()->avatar_file_id);
     }
 

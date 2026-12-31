@@ -219,9 +219,9 @@ final class AnswerReminderOccurrenceTest extends TestCase
             answer: ReminderAnswerEnum::Remembered,
         )->execute();
 
-        $this->assertNotNull($waiting->refresh()->failed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $waiting->refresh()->failed_at);
         $this->assertNull($waiting->sent_at);
-        $this->assertNotNull($sent->refresh()->sent_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $sent->refresh()->sent_at);
         $this->assertNull($sent->failed_at);
     }
 

@@ -24,6 +24,7 @@ use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
@@ -62,7 +63,7 @@ final class ReactivateRemindersTest extends TestCase
             'inactive_reason' => null,
             'deactivated_at' => null,
         ]);
-        $this->assertNotNull($reminder->refresh()->schedule_changed_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $reminder->refresh()->schedule_changed_at);
 
         Queue::assertPushedOn(
             queue: 'low',

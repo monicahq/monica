@@ -13,6 +13,7 @@ use App\Console\Commands\MakeAdministratorCommand;
 use App\Models\User;
 use App\Providers\AppServiceProvider;
 use Carbon\CarbonImmutable;
+use Illuminate\Contracts\Queue\Job;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -204,7 +205,7 @@ final class AppServiceProviderTest extends TestCase
         Queue::connection('database')->pushRaw('{}', 'high');
         Queue::connection('database')->pushRaw('{}', 'low');
 
-        $this->assertNotNull(Queue::connection('database')->pop('default'));
+        $this->assertInstanceOf(Job::class, Queue::connection('database')->pop('default'));
         $this->assertNotNull(Queue::connection('database')->pop('default'));
     }
 

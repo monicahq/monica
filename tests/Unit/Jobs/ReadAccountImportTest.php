@@ -17,6 +17,7 @@ use App\Jobs\ReadAccountImport;
 use App\Models\AccountImport;
 use App\Models\AccountImportItem;
 use App\Models\Vault;
+use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
@@ -66,7 +67,7 @@ final class ReadAccountImportTest extends TestCase
         ReadAccountImport::dispatchSync($import);
 
         Storage::disk('local')->assertMissing($import->directory());
-        $this->assertNotNull($import->refresh()->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $import->refresh()->ended_at);
     }
 
     #[Test]
@@ -112,7 +113,7 @@ final class ReadAccountImportTest extends TestCase
         $import->refresh();
 
         $this->assertSame(AccountImportStatusEnum::Refused, $import->status);
-        $this->assertNotNull($import->ended_at);
+        $this->assertInstanceOf(CarbonImmutable::class, $import->ended_at);
         Storage::disk('local')->assertMissing($import->directory());
     }
 

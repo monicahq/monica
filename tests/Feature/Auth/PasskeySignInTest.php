@@ -74,7 +74,7 @@ final class PasskeySignInTest extends TestCase
         $user = User::factory()->twoFactor($secret)->create();
         $name = Auth::guard('web')->getRecallerName();
         $cookie = $this->signInWithPasskey($user, remember: true)->getCookie($name);
-        $this->assertNotNull($cookie);
+        $this->assertInstanceOf(\Symfony\Component\HttpFoundation\Cookie::class, $cookie);
 
         // A second browser signs in with a password and a code.
         $this->flushSession();
