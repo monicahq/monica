@@ -32,6 +32,7 @@ use App\Http\Resources\EntityResource;
 use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Field;
+use App\Models\FieldValue;
 use App\Models\Reminder;
 use App\Models\StructureVersion;
 use App\Models\User;
@@ -77,6 +78,8 @@ class EntityController extends Controller
             ->with(self::RELATIONS)
             ->orderBy('sort_name')
             ->paginate($perPage);
+
+        FieldValue::loadChosenItems($entities->getCollection()->flatMap(fn (Entity $entity): Collection => $entity->fieldValues));
 
         $withSensitive = $this->reachesSensitiveFields($request->user());
 
