@@ -49,7 +49,7 @@ class GroupFilesBlock
                 'meta' => implode(' · ', [
                     $this->kindOf($attachment),
                     Number::fileSize($attachment->file->size_in_bytes, precision: 1),
-                    __('added :date', ['date' => $period->date($attachment->created_at, DatePrecisionEnum::Day)]),
+                    __('added :date', ['date' => $period->date($attachment->created_at->setTimezone($this->user->timezone ?? 'UTC'), DatePrecisionEnum::Day)]),
                 ]),
                 'icon' => str_starts_with($attachment->file->mime_type, 'image/') ? 'memory' : 'file',
                 'url' => route('files.show', ['vault' => $this->vault, 'file' => $attachment->file]),
