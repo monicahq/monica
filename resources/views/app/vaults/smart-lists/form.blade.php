@@ -606,7 +606,7 @@
                 <p x-show="issueOf([]) !== null" :id="issueId([])" :class="issueOf([])?.kind === 'invalid' ? 'text-error' : 'text-muted'" class="text-xs" x-text="issueOf([])?.reason"></p>
 
                 <span class="flex flex-wrap gap-2">
-                  <x-button type="button" variant="secondary" size="small" :aria-describedby="$errors->has('definition') && ($viewModel->tree()['conditions'] ?? []) === [] ? 'definition-error' : null" @click="addCondition([], $el)">
+                  <x-button type="button" variant="secondary" size="small" x-bind:aria-describedby="refused && tree.conditions.length === 0 ? 'definition-error' : null" @click="addCondition([], $el)">
                     <x-slot:icon><x-icon name="plus" :size="15" /></x-slot:icon>
                     {{ __('Add a condition') }}
                   </x-button>

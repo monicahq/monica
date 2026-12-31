@@ -133,7 +133,7 @@ final class SmartListControllerTest extends TestCase
             'definition' => '{"match":"all","conditions":[]}',
         ])
             ->assertSee('id="definition-error"', false)
-            ->assertSee('aria-describedby="definition-error"', false);
+            ->assertSee('x-bind:aria-describedby="refused && tree.conditions.length === 0 ? \'definition-error\' : null"', false);
     }
 
     #[Test]

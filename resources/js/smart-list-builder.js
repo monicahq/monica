@@ -44,6 +44,7 @@ const smartListBuilder = (config) => ({
     scope: config.scope,
     templateIds: config.templateIds,
     issues: config.issues,
+    refused: config.refused,
     name: config.name,
     icon: config.icon,
     colour: config.colour,
@@ -75,7 +76,7 @@ const smartListBuilder = (config) => ({
         this.$watch('name', () => this.publishFooter());
         this.$nextTick(() => this.publishFooter());
 
-        if (config.refused) {
+        if (this.refused) {
             this.focusRefusal();
         }
     },
