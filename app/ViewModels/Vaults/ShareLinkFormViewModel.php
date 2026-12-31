@@ -184,7 +184,7 @@ class ShareLinkFormViewModel
         if ($keeps) {
             $options[] = [
                 'value' => 'keep',
-                'label' => __('Leave it at :date', ['date' => $this->shareLink->expires_at->isoFormat('LL')]),
+                'label' => __('Leave it at :date', ['date' => $this->shareLink->expires_at->setTimezone($this->user->timezone)->isoFormat('LL')]),
                 'help' => __('After that the address stops working on its own.'),
                 'isSelected' => true,
             ];
