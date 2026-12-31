@@ -24,6 +24,20 @@ final class SmartListViewControllerTest extends TestCase
     use RefreshDatabase;
 
     #[Test]
+    public function it_changes_the_order_of_a_list_hiding_a_column_the_vault_no_longer_has(): void
+    {
+        Queue::fake();
+        [$user, $vault] = $this->vaultOfSomebody();
+        $kept = ContactListColumn::factory()->create(['vault_id' => $vault->id]);
+        $smartList = SmartList::factory()->create(['vault_id' => $vault->id, 'hidden_column_ids' => [$kept->id, $kept->id + 1]]);
+        Sanctum::actingAs($user);
+
+        $this->json('PUT', "/api/v1/vaults/{$vault->uuid}/smart-lists/{$smartList->uuid}/view", ['sort' => 'added'])
+            ->assertOk()
+            ->assertJsonPath('data.attributes.hidden_column_ids', [$kept->id]);
+    }
+
+    #[Test]
     public function it_saves_the_view_of_a_smart_list(): void
     {
         Queue::fake();

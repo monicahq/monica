@@ -79,6 +79,24 @@ final class UpdateContactListColumnsTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_the_columns_a_smart_list_hides(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $email = ['source' => 'email', 'section' => null, 'field_key' => null, 'heading' => null, 'is_visible' => true];
+        $phone = ['source' => 'phone', 'section' => null, 'field_key' => null, 'heading' => null, 'is_visible' => true];
+        new UpdateContactListColumns(user: $user, vault: $vault, columns: [$email, $phone])->execute();
+        $hidden = $vault->contactListColumns()->where('source', ContactListColumnSourceEnum::Phone)->sole();
+
+        new UpdateContactListColumns(user: $user, vault: $vault, columns: [[...$phone, 'heading' => 'Cell'], $email])->execute();
+
+        $this->assertSame(ContactListColumnSourceEnum::Phone, $hidden->fresh()?->source);
+        $this->assertSame(['Cell', null], $vault->contactListColumns()->pluck('heading')->all());
+    }
+
+    #[Test]
     public function it_refuses_to_show_the_same_column_twice(): void
     {
         $user = User::factory()->create();
