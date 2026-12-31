@@ -393,6 +393,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
                 ->flatMap(fn (FieldValue $value): array => array_map(fn (string $uid): string => "{$uid}.ics", $writer->uidsInTheWindow($contact, $value)))
                 ->values()
                 ->all(),
+            relations: ['fieldValues.field.parent'],
         );
     }
 
