@@ -238,11 +238,12 @@ class NotificationChannel extends Model
      */
     public function clearFailures(): void
     {
-        if ($this->consecutive_failures === 0) {
-            return;
-        }
+        self::query()
+            ->whereKey($this->id)
+            ->where('consecutive_failures', '>', 0)
+            ->update(['consecutive_failures' => 0]);
 
         $this->consecutive_failures = 0;
-        $this->save();
+        $this->syncOriginalAttribute('consecutive_failures');
     }
 }

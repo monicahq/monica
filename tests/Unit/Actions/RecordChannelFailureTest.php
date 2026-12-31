@@ -45,6 +45,32 @@ final class RecordChannelFailureTest extends TestCase
     }
 
     #[Test]
+    public function it_counts_every_refusal_of_two_sends_running_at_once(): void
+    {
+        NotificationFacade::fake();
+        $channel = $this->channel();
+        $sameChannel = NotificationChannel::query()->findOrFail($channel->id);
+
+        new RecordChannelFailure(channel: $channel, reason: 'The room does not exist.')->execute();
+        new RecordChannelFailure(channel: $sameChannel, reason: 'The room does not exist.')->execute();
+
+        $this->assertSame(2, $channel->refresh()->consecutive_failures);
+    }
+
+    #[Test]
+    public function it_clears_a_refusal_counted_by_another_send(): void
+    {
+        NotificationFacade::fake();
+        $channel = $this->channel();
+        $sameChannel = NotificationChannel::query()->findOrFail($channel->id);
+        new RecordChannelFailure(channel: $sameChannel, reason: 'The room does not exist.')->execute();
+
+        $channel->clearFailures();
+
+        $this->assertSame(0, $channel->refresh()->consecutive_failures);
+    }
+
+    #[Test]
     public function it_switches_the_channel_off_once_the_refusals_reach_the_threshold(): void
     {
         NotificationFacade::fake();

@@ -30,7 +30,11 @@ class RecordChannelFailure
 
     public function execute(): NotificationChannel
     {
-        $this->channel->consecutive_failures++;
+        NotificationChannel::query()
+            ->whereKey($this->channel->id)
+            ->increment('consecutive_failures');
+
+        $this->channel->refresh();
 
         if ($this->channel->consecutive_failures >= $this->threshold()) {
             $this->giveUp();
