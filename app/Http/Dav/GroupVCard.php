@@ -75,6 +75,9 @@ class GroupVCard
     /** @return Collection<int, Contact> */
     public function members(): Collection
     {
-        return $this->group->addressBookContacts->unique('id')->values();
+        return $this->group->addressBookContacts
+            ->where('vault_id', $this->group->vault_id)
+            ->unique('id')
+            ->values();
     }
 }
