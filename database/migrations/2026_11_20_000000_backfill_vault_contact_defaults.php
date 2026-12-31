@@ -7,6 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+use App\Models\Template;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
@@ -54,7 +55,7 @@ return new class extends Migration
         $templates = DB::table('templates')
             ->join('structures', function ($join): void {
                 $join->on('structures.owner_id', '=', 'templates.id')
-                    ->where('structures.owner_type', 'App\\Models\\Template');
+                    ->where('structures.owner_type', Template::class);
             })
             ->where('templates.account_id', $accountId)
             ->whereNull('templates.deleted_at')

@@ -7,6 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+use App\Models\ContactMerge;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
@@ -23,7 +24,7 @@ return new class extends Migration
         DB::table('contact_merges')->whereNull('undone_at')->orderBy('id')->each(function (object $merge): void {
             $decoded = json_decode((string) $merge->ledger, true);
             $ledger = collect(is_array($decoded) ? $decoded : []);
-            $owner = ['deleted_with_type' => 'App\Models\ContactMerge', 'deleted_with_id' => $merge->id];
+            $owner = ['deleted_with_type' => ContactMerge::class, 'deleted_with_id' => $merge->id];
 
             DB::table('relationships')
                 ->whereNotNull('deleted_at')
