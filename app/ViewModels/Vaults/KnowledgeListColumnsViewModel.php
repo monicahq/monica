@@ -61,7 +61,7 @@ class KnowledgeListColumnsViewModel
 
         return $columns
             ->map(function (KnowledgeListColumn $column, int $index) use ($columns, $lastIndex): array {
-                $refusal = $this->user->inspect('delete', $column);
+                $refusal = $this->user->inspect('delete', [$column, $lastIndex > 0]);
 
                 return [
                     'id' => $column->uuid,
