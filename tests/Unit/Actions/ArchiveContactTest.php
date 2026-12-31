@@ -14,12 +14,15 @@ use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\UserActionEnum;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
+use App\Models\ReminderOccurrence;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
+use RuntimeException;
 use Tests\TestCase;
 
 final class ArchiveContactTest extends TestCase
@@ -99,5 +102,40 @@ final class ArchiveContactTest extends TestCase
             'is_active' => false,
             'inactive_reason' => ReminderInactiveReasonEnum::RecordArchived->value,
         ]);
+    }
+
+    #[Test]
+    public function it_leaves_everything_as_it_was_when_a_reminder_cannot_be_silenced(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $reminder = $this->reminderAbout($user);
+        $occurrence = ReminderOccurrence::factory()->for($reminder)->create([
+            'account_id' => $reminder->account_id,
+            'vault_id' => $reminder->vault_id,
+        ]);
+
+        DB::connection()->beforeExecuting(function (string $query): void {
+            if (str_contains($query, 'reminder_occurrences') && str_starts_with(strtolower($query), 'update')) {
+                throw new RuntimeException('The database went away.');
+            }
+        });
+
+        try {
+            new ArchiveContact(user: $user, contact: $reminder->remindable)->execute();
+            $this->fail('Archiving should have stopped when the reminder could not be silenced.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame('The database went away.', $exception->getMessage());
+        }
+
+        $this->assertDatabaseHas('contacts', ['id' => $reminder->remindable_id, 'is_archived' => false]);
+        $this->assertDatabaseHas('reminders', [
+            'id' => $reminder->id,
+            'is_active' => true,
+            'inactive_reason' => null,
+        ]);
+        $this->assertDatabaseHas('reminder_occurrences', ['id' => $occurrence->id, 'cancelled_at' => null]);
+        Queue::assertNothingPushed();
     }
 }
