@@ -138,6 +138,24 @@ final class ContactMergeControllerTest extends TestCase
         $response->assertSee('James Halpert');
     }
 
+    #[Test]
+    public function it_still_shows_the_survivor_once_the_absorbed_contact_is_gone_for_good(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        $james->forceDelete();
+
+        $response = $this->actingAs($user)->get(
+            route('contacts.show', ['vault' => $jim->vault, 'contact' => $jim])
+        );
+
+        $response->assertStatus(200);
+        $response->assertDontSee(route('vaults.merges.destroy', ['vault' => $jim->vault, 'contactMerge' => $merge]));
+    }
+
     /** @return array{0: Contact, 1: Contact} */
     private function twoContactsOf(User $user, ?StructureVersion $version = null): array
     {

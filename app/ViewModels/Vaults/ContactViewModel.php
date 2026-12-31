@@ -238,6 +238,7 @@ class ContactViewModel
         return once(fn (): ?ContactMerge => ContactMerge::query()
             ->where('kept_contact_id', $this->contact->id)
             ->whereNull('undone_at')
+            ->whereHas('mergedContact')
             ->latest('id')
             ->first());
     }
