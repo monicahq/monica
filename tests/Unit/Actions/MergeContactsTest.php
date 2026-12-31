@@ -115,6 +115,27 @@ final class MergeContactsTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_contact_another_request_absorbed_first(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $jim->vault->update(['contact_count' => 3]);
+
+        new MergeContacts(user: $user, kept: Contact::query()->findOrFail($jim->id), absorbed: Contact::query()->findOrFail($james->id))->execute();
+
+        $this->assertThrows(
+            fn () => new MergeContacts(user: $user, kept: $james, absorbed: $jim)->execute(),
+            ModelNotFoundException::class,
+        );
+
+        $this->assertNotSoftDeleted($jim);
+        $this->assertDatabaseCount('contact_merges', 1);
+        $this->assertSame(2, $jim->vault->fresh()->contact_count);
+    }
+
+    #[Test]
     public function it_takes_the_absorbed_contact_out_of_the_vault_count(): void
     {
         Queue::fake();
