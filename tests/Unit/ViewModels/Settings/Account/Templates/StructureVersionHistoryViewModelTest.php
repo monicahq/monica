@@ -142,4 +142,16 @@ final class StructureVersionHistoryViewModelTest extends TestCase
             'published_at' => now(),
         ]);
     }
+
+    #[Test]
+    public function it_dates_a_version_in_the_time_zone_of_the_user(): void
+    {
+        $user = User::factory()->create(['timezone' => 'Asia/Tokyo']);
+        $template = Template::factory()->create(['account_id' => $user->account_id]);
+        StructureVersion::factory()->published()->create(['structure_id' => $template->structure->id, 'published_at' => '2026-12-30 20:00:00']);
+
+        $entries = new StructureVersionHistoryViewModel(user: $user, template: $template)->entries();
+
+        $this->assertSame('Published December 31, 2026', $entries[0]->dateLine());
+    }
 }

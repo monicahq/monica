@@ -82,7 +82,7 @@ class ShareTemplateViewModel
 
         return __('v:version, published :date', [
             'version' => $version?->version_number,
-            'date' => $version?->published_at?->isoFormat('LL') ?? '',
+            'date' => $version?->published_at?->setTimezone($this->user->timezone)->isoFormat('LL') ?? '',
         ]);
     }
 
