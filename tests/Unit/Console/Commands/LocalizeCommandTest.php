@@ -293,7 +293,7 @@ final class LocalizeCommandTest extends TestCase
     #[Test]
     public function it_fails_when_a_phrase_showing_a_number_is_asked_for_with_a_call_that_cannot_vary_it(): void
     {
-        $this->writeScratch('return __(\':count widgets\', [\'count\' => 1]);');
+        $this->writeScratch("return __(':count widgets', ['count' => 1]);");
 
         $status = Artisan::call('monica:localize', ['--check' => true]);
         $output = Artisan::output();
@@ -306,7 +306,7 @@ final class LocalizeCommandTest extends TestCase
     #[Test]
     public function it_fails_when_a_condition_is_asked_for_with_a_call_that_leaves_it_in_the_sentence(): void
     {
-        $this->writeScratch('return __(\'{1}Just one thing\');');
+        $this->writeScratch("return __('{1}Just one thing');");
 
         $status = Artisan::call('monica:localize', ['--check' => true]);
         $output = Artisan::output();
@@ -318,7 +318,7 @@ final class LocalizeCommandTest extends TestCase
     #[Test]
     public function it_fails_when_several_wordings_are_asked_for_with_a_call_that_picks_none(): void
     {
-        $this->writeScratch('return __(\'Just one thing|Several things\');');
+        $this->writeScratch("return __('Just one thing|Several things');");
 
         $status = Artisan::call('monica:localize', ['--check' => true]);
         $output = Artisan::output();
@@ -332,7 +332,7 @@ final class LocalizeCommandTest extends TestCase
     public function it_leaves_a_sentence_carrying_one_wording_alone(): void
     {
         $this->app->useLangPath($this->langPath);
-        $this->writeScratch('return __(\'Just one thing\');');
+        $this->writeScratch("return __('Just one thing');");
 
         Artisan::call('monica:localize', ['--check' => true]);
 
@@ -343,7 +343,7 @@ final class LocalizeCommandTest extends TestCase
     public function it_leaves_a_sentence_that_merely_opens_with_a_bracket_alone(): void
     {
         $this->app->useLangPath($this->langPath);
-        $this->writeScratch('return __(\'[Draft] something\');');
+        $this->writeScratch("return __('[Draft] something');");
 
         Artisan::call('monica:localize', ['--check' => true]);
 

@@ -54,7 +54,7 @@ class CreateContactReminder extends Tool
             'cadence' => $schema->string()->enum(ReminderCadenceEnum::values())->description('Repetition.')->required(),
             'interval' => $schema->integer()->description('Cadence units apart, 1 to 99 (weekly with 2: fortnightly).'),
             'time' => $schema->string()->description('HH:MM, local.')->required(),
-            'timezone' => $schema->string()->description('Time zone; the user\'s own if left out.'),
+            'timezone' => $schema->string()->description("Time zone; the user's own if left out."),
         ];
     }
 }

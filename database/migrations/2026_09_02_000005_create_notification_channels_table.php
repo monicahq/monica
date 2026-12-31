@@ -23,7 +23,7 @@ return new class extends Migration
             $table->boolean('is_enabled')->default(false)->comment('whether the account wants anything to go out on it');
             $table->string('destination')->nullable()->comment('the room, the conversation or the number things are sent to');
             $table->string('verification_token_hash', 64)->nullable()->unique()->comment('the hash of what a channel that hands us its own destination quotes back, so the token itself is never kept');
-            $table->timestamp('proven_at')->nullable()->comment('when the destination was shown to be the account\'s own');
+            $table->timestamp('proven_at')->nullable()->comment("when the destination was shown to be the account's own");
             $table->string('proof_code_hash')->nullable()->comment('the code that was sent, hashed, since it is only ever compared');
             $table->timestamp('proof_expires_at')->nullable()->comment('after which the code no longer counts');
             $table->unsignedInteger('proof_attempts')->default(0)->comment('wrong guesses since the code was sent');

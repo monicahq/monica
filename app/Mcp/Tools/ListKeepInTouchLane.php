@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List one Keep in touch lane of a vault: undecided is everybody without a rhythm, days those with a custom day count. meta.counts gives each lane\'s size. Move people with create-contact-rhythm, update-contact-rhythm or delete-contact-rhythm.')]
+#[Description("List one Keep in touch lane of a vault: undecided is everybody without a rhythm, days those with a custom day count. meta.counts gives each lane's size. Move people with create-contact-rhythm, update-contact-rhythm or delete-contact-rhythm.")]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]

@@ -26,7 +26,7 @@ return new class extends Migration
             $table->foreignIdFor(Reminder::class)->comment('rule that produced it')->constrained()->cascadeOnDelete();
             $table->date('local_date')->comment('day the deadline falls on, in the zone frozen on the rule');
             $table->string('generation_key', 64)->comment('stable identity of this deadline under the rule: the schedule revision and the local date');
-            $table->timestamp('scheduled_for')->comment('instant it is notified at, in UTC: the local date at the rule\'s time, never moved');
+            $table->timestamp('scheduled_for')->comment("instant it is notified at, in UTC: the local date at the rule's time, never moved");
             $table->timestamp('notifications_created_at')->nullable()->comment('when delivery made its notification rows, null until it has');
             $table->timestamp('notified_at')->nullable()->comment('when the first notification for it actually went out');
             $table->string('answer', 16)->nullable()->comment('what the person said about this date, a ReminderAnswerEnum value (remembered, forgotten), null without an answer; never changed once written');

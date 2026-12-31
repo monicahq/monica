@@ -99,7 +99,7 @@ final class VCardReaderTest extends TestCase
         $rows = $reader->nameRepresentations();
 
         $this->assertCount(2, $rows);
-        $this->assertSame('World\'s Best Boss', $rows[0]['formatted_name']);
+        $this->assertSame("World's Best Boss", $rows[0]['formatted_name']);
         $this->assertSame('Scott', $rows[0]['family_name']);
         $this->assertSame('マイケル・スコット', $rows[1]['formatted_name']);
         $this->assertNull($rows[1]['family_name']);

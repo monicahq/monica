@@ -42,7 +42,7 @@ final class CreateKnowledgeListItemTest extends TestCase
         KnowledgeListItem::factory()->create(['knowledge_list_id' => $list->id, 'position' => 1]);
 
         $item = new CreateKnowledgeListItem(user: $user, list: $list, cells: [
-            $name->uuid => 'Cooper\'s Seafood',
+            $name->uuid => "Cooper's Seafood",
             $city->uuid => 'Scranton',
             $note->uuid => '',
         ])->execute();

@@ -120,7 +120,7 @@ return [
         [
             'id' => 'relationships-index',
             'returnFields' => ApiDocsFields::page('relationship', 'relationship', 'relationships', $relationshipAttributes),
-            'title' => 'List a contact\'s relationships',
+            'title' => "List a contact's relationships",
             'label' => 'List relationships',
             'method' => 'GET',
             'path' => '/vaults/{vault}/contacts/{contact}/relationships',
