@@ -18,4 +18,10 @@ return RectorConfig::configure()
     ->withRules([
         FinalizeTestCaseClassRector::class,
         NoSetupWithParentCallOverrideRector::class,
+    ])
+    ->withSkip([
+        // the base test case keeps the attribute
+        NoSetupWithParentCallOverrideRector::class => [
+            __DIR__.'/tests/TestCase.php',
+        ],
     ]);
