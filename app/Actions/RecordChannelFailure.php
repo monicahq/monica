@@ -40,8 +40,6 @@ class RecordChannelFailure
             $this->giveUp();
         }
 
-        $this->channel->save();
-
         return $this->channel;
     }
 
@@ -52,12 +50,19 @@ class RecordChannelFailure
 
     private function giveUp(): void
     {
-        if (! $this->channel->is_enabled) {
+        $hasSwitchedItOff = NotificationChannel::query()
+            ->whereKey($this->channel->id)
+            ->where('is_enabled', true)
+            ->update([
+                'is_enabled' => false,
+                'disabled_reason' => mb_substr($this->reason, 0, 255),
+            ]) === 1;
+
+        $this->channel->refresh();
+
+        if (! $hasSwitchedItOff) {
             return;
         }
-
-        $this->channel->is_enabled = false;
-        $this->channel->disabled_reason = mb_substr($this->reason, 0, 255);
 
         $user = $this->channel->account->user;
 
