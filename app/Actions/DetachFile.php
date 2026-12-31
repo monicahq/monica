@@ -40,9 +40,10 @@ class DetachFile
 
     private function detach(): void
     {
-        if ($this->file->reference_count > 0) {
-            $this->file->decrement('reference_count');
-        }
+        File::query()
+            ->whereKey($this->file->id)
+            ->where('reference_count', '>', 0)
+            ->decrement('reference_count');
 
         $this->file->refresh();
 
