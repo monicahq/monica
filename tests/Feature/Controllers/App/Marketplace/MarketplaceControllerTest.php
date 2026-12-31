@@ -223,7 +223,7 @@ final class MarketplaceControllerTest extends TestCase
         $response = $this->get(route('marketplace.index'))
             ->assertStatus(200)
             ->assertSee('controlId = document.activeElement.id', false)
-            ->assertSee('document.getElementById(controlId)?.focus()', false)
+            ->assertSee('control?.focus()', false)
             ->assertSee('aria-live="polite"', false);
 
         foreach (['query', 'search', 'type-all', 'type-templates', 'type-sections', 'category-work', 'locale', 'sort', 'apply', 'listings-count'] as $id) {

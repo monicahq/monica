@@ -30,9 +30,11 @@
     @ajax:merge.window="if ($event.target.id === 'listings') controlId = document.activeElement.id"
     @ajax:merged.window="
       if ($event.target.id === 'listings') {
-        document.getElementById(controlId)?.focus()
-        document.getElementById(controlId)?.select?.()
-        $el.textContent = document.getElementById('listings-count').textContent
+        const control = document.getElementById(controlId)
+        control?.focus()
+        control?.setSelectionRange?.(control.value.length, control.value.length)
+        $el.textContent = ''
+        $nextTick(() => $el.textContent = document.getElementById('listings-count').textContent)
       }
     "
     aria-live="polite"
