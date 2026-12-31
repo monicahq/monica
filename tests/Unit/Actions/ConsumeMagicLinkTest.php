@@ -45,7 +45,7 @@ final class ConsumeMagicLinkTest extends TestCase
         Queue::fake();
 
         $user = User::factory()->create();
-        $link = $this->linkFor($user);
+        $this->linkFor($user);
 
         $result = new ConsumeMagicLink(
             token: self::TOKEN,
@@ -71,7 +71,7 @@ final class ConsumeMagicLinkTest extends TestCase
         Notification::fake();
 
         $user = User::factory()->create();
-        $link = $this->linkFor($user);
+        $this->linkFor($user);
 
         new ConsumeMagicLink(
             token: self::TOKEN,
