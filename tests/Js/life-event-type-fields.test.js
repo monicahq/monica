@@ -48,6 +48,7 @@ const block = (name, fields, attributes = []) => new Element(['data-block', ...a
 ], name);
 
 function open() {
+    const ticks = [];
     const dinner = field('Dinner');
     const page = new Element(['data-field-editor'], [new Element(['data-blocks'], [
         block('Morning', [field('Breakfast'), dinner]),
@@ -56,7 +57,8 @@ function open() {
     ])]);
 
     return {
-        editor: lifeEventTypeFields(),
+        editor: Object.assign(lifeEventTypeFields(), { $nextTick: (callback) => ticks.push(callback) }),
+        ticks,
         dinner,
         button: dinner.querySelector('[data-move]'),
         layout: () => page.querySelectorAll('[data-block]').map((one) => one.querySelectorAll('[data-field]').map((row) => row.dataset.reference)),
@@ -64,11 +66,14 @@ function open() {
 }
 
 test('moving the last field of a block down puts it first in the next block', () => {
-    const { editor, dinner, button, layout } = open();
+    const { editor, ticks, dinner, button, layout } = open();
+    editor.announcement = 'Evening';
     editor.moveField(button, 1);
     expect(layout()).toEqual([['Breakfast'], ['Dinner', 'Dessert'], []]);
     expect(dinner.querySelector('[data-field-group]').value).toBe('Evening');
     expect(dinner.querySelector('[data-field-position]').value).toBe(1);
+    expect(editor.announcement).toBe('');
+    ticks.forEach((tick) => tick());
     expect(editor.announcement).toBe('Evening');
     expect(Element.focused).toBe(button);
 });

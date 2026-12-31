@@ -123,13 +123,21 @@ const lifeEventTypeFields = () => ({
             const name = block.querySelector('[data-block-name]');
 
             delta < 0 ? landing.append(field) : landing.prepend(field);
-            this.announcement = name.value ?? name.textContent;
+            this.announce(name.value ?? name.textContent);
         }
 
         this.settle(el);
 
         // Moving a row in the page takes the focus away from the button inside it.
         el.focus();
+    },
+
+    // Emptied first, so the same block is read out again for the next field that lands in it.
+    announce(text) {
+        this.announcement = '';
+        this.$nextTick(() => {
+            this.announcement = text;
+        });
     },
 
     /**
