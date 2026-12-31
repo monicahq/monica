@@ -323,3 +323,4 @@ A chronological list of every feature and improvement shipped during development
 * Self hosting: The setup command waits up to a minute for the database and creates a missing SQLite file.
 * Vaults/knowledge: Added the export of a note as a PDF, through the print window of the browser.
 * Accounts: New accounts receive their default life event types with far fewer database queries.
+* Admin/support: The support queue lists the newest requests first, in the admin space, the API and the MCP server.
