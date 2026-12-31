@@ -53,6 +53,15 @@ class RemoveSectionFromStructureVersion
         $this->sectionName = $this->row->sectionVersion->section->name;
 
         DB::transaction(function (): void {
+            $isStillThere = StructureVersionSection::query()
+                ->whereKey($this->row->id)
+                ->lockForUpdate()
+                ->value('id') !== null;
+
+            if (! $isStillThere) {
+                throw new ModelNotFoundException('This section is already removed.');
+            }
+
             $this->row->delete();
 
             SectionVersion::query()

@@ -82,6 +82,30 @@ final class DestroyStructureVersionTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_draft_another_request_deleted_first(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $template = Template::factory()->create(['account_id' => $user->account_id]);
+        $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+        $sectionVersion = SectionVersion::factory()->published()->used(3)->create(['account_id' => $user->account_id]);
+        StructureVersionSection::factory()->create([
+            'structure_version_id' => $version->id,
+            'section_version_id' => $sectionVersion->id,
+        ]);
+        $version->load('assembly');
+        new DestroyStructureVersion(user: $user, structureVersion: StructureVersion::query()->findOrFail($version->id))->execute();
+
+        try {
+            new DestroyStructureVersion(user: $user, structureVersion: $version)->execute();
+            $this->fail('A draft was deleted twice.');
+        } catch (ModelNotFoundException) {
+            $this->assertEquals(2, $sectionVersion->fresh()->usage_count);
+        }
+    }
+
+    #[Test]
     public function it_never_takes_the_count_below_zero(): void
     {
         Queue::fake();
