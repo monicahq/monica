@@ -15,7 +15,7 @@ class ImageDecodingMemory
 
     public static function isAvailableFor(int $pixels): bool
     {
-        $limit = ini_parse_quantity((string) ini_get('memory_limit'));
+        $limit = ini_parse_quantity(ini_get('memory_limit'));
 
         if ($limit < 1) {
             return true;
