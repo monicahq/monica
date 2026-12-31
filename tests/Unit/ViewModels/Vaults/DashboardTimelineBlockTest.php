@@ -23,7 +23,6 @@ use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -43,7 +42,6 @@ final class DashboardTimelineBlockTest extends TestCase
 
     private LifeEventType $promotion;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

@@ -50,7 +50,6 @@ use Laravel\Pennant\Feature;
 use Laravel\Scout\EngineManager;
 use Laravel\Scout\Engines\MeilisearchEngine;
 use Meilisearch\Contracts\TasksQuery;
-use Override;
 use Stripe\ApiRequestor;
 use Tests\Fixtures\Scout\RecordingEngine;
 use Tests\Fixtures\Stripe\FakeStripeClient;
@@ -60,7 +59,6 @@ abstract class TestCase extends BaseTestCase
     use WithCachedConfig;
     use WithCachedRoutes;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -90,7 +88,6 @@ abstract class TestCase extends BaseTestCase
         config(['sentry.dsn' => 'https://public@sentry.invalid/1']);
     }
 
-    #[Override]
     protected function tearDown(): void
     {
         ApiRequestor::setHttpClient(null);

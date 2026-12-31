@@ -14,7 +14,6 @@ use App\Models\Account;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -22,7 +21,6 @@ final class ChangelogControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

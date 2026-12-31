@@ -14,7 +14,6 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -27,7 +26,6 @@ final class ChangelogVoteControllerTest extends TestCase
     /** @var array<int|string, mixed> */
     private array $jsonStructure = ['data' => ['type', 'id', 'attributes' => ['direction', 'updated_at']]];
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

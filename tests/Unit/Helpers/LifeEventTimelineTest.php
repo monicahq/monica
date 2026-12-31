@@ -18,7 +18,6 @@ use App\Models\LifeEventType;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -36,7 +35,6 @@ final class LifeEventTimelineTest extends TestCase
 
     private LifeEventType $prank;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

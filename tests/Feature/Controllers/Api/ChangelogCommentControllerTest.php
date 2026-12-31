@@ -15,7 +15,6 @@ use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Sanctum\Sanctum;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -32,7 +31,6 @@ final class ChangelogCommentControllerTest extends TestCase
         'attributes' => ['author_name', 'is_mine', 'is_private', 'is_anonymous', 'body', 'replies', 'created_at', 'updated_at'],
     ];
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

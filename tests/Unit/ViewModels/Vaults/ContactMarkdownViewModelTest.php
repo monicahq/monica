@@ -42,7 +42,6 @@ final class ContactMarkdownViewModelTest extends TestCase
 
     private Vault $vault;
 
-    #[\Override]
     protected function setUp(): void
     {
         parent::setUp();

@@ -18,7 +18,6 @@ use App\Models\Section;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Pennant\Feature;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -26,7 +25,6 @@ final class MarketplaceControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

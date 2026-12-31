@@ -12,7 +12,6 @@ namespace Tests\Feature\Controllers\App\Auth;
 use App\Models\PreviewListEntry;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -21,7 +20,6 @@ final class PreviewListEntryControllerTest extends TestCase
 {
     use RefreshDatabase;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

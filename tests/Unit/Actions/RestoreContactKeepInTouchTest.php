@@ -18,7 +18,6 @@ use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -30,7 +29,6 @@ final class RestoreContactKeepInTouchTest extends TestCase
 
     private Contact $pam;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

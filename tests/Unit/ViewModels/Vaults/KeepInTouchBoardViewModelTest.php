@@ -18,7 +18,6 @@ use App\ViewModels\Vaults\KeepInTouchBoardViewModel;
 use App\ViewModels\Vaults\KeepInTouchCard;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -30,7 +29,6 @@ final class KeepInTouchBoardViewModelTest extends TestCase
 
     private Vault $vault;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

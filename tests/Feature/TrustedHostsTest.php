@@ -10,13 +10,11 @@ declare(strict_types=1);
 namespace Tests\Feature;
 
 use Illuminate\Http\Request;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 final class TrustedHostsTest extends TestCase
 {
-    #[Override]
     protected function tearDown(): void
     {
         Request::setTrustedHosts([]);

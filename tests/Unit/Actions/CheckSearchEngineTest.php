@@ -19,7 +19,6 @@ use Illuminate\Support\Facades\Queue;
 use Laravel\Scout\EngineManager;
 use Laravel\Scout\Engines\NullEngine;
 use Mockery\MockInterface;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -29,7 +28,6 @@ final class CheckSearchEngineTest extends TestCase
 
     private const string KEY = 'threat-level-midnight';
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

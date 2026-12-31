@@ -30,7 +30,6 @@ use App\Models\Vault;
 use App\ViewModels\Vaults\LifeEventDetailsViewModel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -46,7 +45,6 @@ final class LifeEventDetailsViewModelTest extends TestCase
 
     private LifeEventType $wedding;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

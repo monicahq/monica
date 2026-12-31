@@ -13,7 +13,6 @@ use App\Enums\DateFormatEnum;
 use App\Enums\NumberFormatEnum;
 use App\Helpers\AvailableLocales;
 use Illuminate\Support\Facades\File;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -21,7 +20,6 @@ final class AvailableLocalesTest extends TestCase
 {
     private string $langPath;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -32,7 +30,6 @@ final class AvailableLocalesTest extends TestCase
         File::cleanDirectory($this->langPath);
     }
 
-    #[Override]
     protected function tearDown(): void
     {
         File::deleteDirectory($this->langPath);

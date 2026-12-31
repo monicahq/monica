@@ -11,13 +11,11 @@ namespace Tests\Feature;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 final class TrustedProxiesTest extends TestCase
 {
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -28,7 +26,6 @@ final class TrustedProxiesTest extends TestCase
         ]);
     }
 
-    #[Override]
     protected function tearDown(): void
     {
         Request::setTrustedProxies([], -1);

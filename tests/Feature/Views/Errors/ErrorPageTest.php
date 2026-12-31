@@ -11,7 +11,6 @@ namespace Tests\Feature\Views\Errors;
 
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
-use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use RuntimeException;
@@ -19,7 +18,6 @@ use Tests\TestCase;
 
 final class ErrorPageTest extends TestCase
 {
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

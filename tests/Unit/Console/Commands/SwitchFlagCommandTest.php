@@ -13,7 +13,6 @@ use App\Models\Log;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Pennant\Feature;
-use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -22,7 +21,6 @@ final class SwitchFlagCommandTest extends TestCase
 {
     use RefreshDatabase;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

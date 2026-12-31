@@ -18,7 +18,6 @@ use Illuminate\Support\Sleep;
 use Laravel\Passport\Passport;
 use Laravel\Scout\EngineManager;
 use Laravel\Scout\Engines\MeilisearchEngine;
-use Override;
 use PHPUnit\Framework\Attributes\RunInSeparateProcess;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -29,7 +28,6 @@ final class SetupApplicationCommandTest extends TestCase
 
     private string $compiledViews;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -42,7 +40,6 @@ final class SetupApplicationCommandTest extends TestCase
         DB::table('seeded_versions')->insert(['version' => 'c0ffee', 'created_at' => now(), 'updated_at' => now()]);
     }
 
-    #[Override]
     protected function tearDown(): void
     {
         rmdir($this->compiledViews);

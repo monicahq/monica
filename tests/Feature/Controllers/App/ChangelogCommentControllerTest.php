@@ -14,7 +14,6 @@ use App\Models\ChangelogComment;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -24,7 +23,6 @@ final class ChangelogCommentControllerTest extends TestCase
 
     private const string ENTRY = '01M7NBFWK5XNH908RFDGEAJXKN';
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

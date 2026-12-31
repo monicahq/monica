@@ -14,7 +14,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
 use Laravel\Pennant\Feature;
 use Laravel\Sanctum\Sanctum;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Features\ExampleCapability;
 use Tests\TestCase;
@@ -23,7 +22,6 @@ final class EnsureFlagIsOnTest extends TestCase
 {
     use RefreshDatabase;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

@@ -13,7 +13,6 @@ use App\Helpers\ChangelogEntries;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -34,7 +33,6 @@ final class LocalizeCommandTest extends TestCase
     /** @var array<string, mixed> */
     private array $applicationSources;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -57,7 +55,6 @@ final class LocalizeCommandTest extends TestCase
         ]);
     }
 
-    #[Override]
     protected function tearDown(): void
     {
         File::deleteDirectory($this->langPath);

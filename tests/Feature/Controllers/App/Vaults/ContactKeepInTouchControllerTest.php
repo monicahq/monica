@@ -15,7 +15,6 @@ use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -27,7 +26,6 @@ final class ContactKeepInTouchControllerTest extends TestCase
 
     private Contact $pam;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

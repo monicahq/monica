@@ -22,7 +22,6 @@ use App\Models\ValueList;
 use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Override;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
@@ -40,7 +39,6 @@ final class FilterLifecycleTest extends TestCase
 
     private Section $section;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();

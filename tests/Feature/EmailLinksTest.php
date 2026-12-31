@@ -14,7 +14,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
-use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -23,7 +22,6 @@ final class EmailLinksTest extends TestCase
 {
     use RefreshDatabase;
 
-    #[Override]
     protected function setUp(): void
     {
         parent::setUp();
@@ -31,7 +29,6 @@ final class EmailLinksTest extends TestCase
         config(['app.url' => 'https://monica.example.com', 'trustedproxy.proxies' => '*']);
     }
 
-    #[Override]
     protected function tearDown(): void
     {
         Request::setTrustedProxies([], -1);
