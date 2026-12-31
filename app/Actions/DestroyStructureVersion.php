@@ -52,9 +52,7 @@ class DestroyStructureVersion
         $this->owner = $this->structureVersion->structure->owner;
         $this->versionNumber = $this->structureVersion->version_number;
 
-        $sectionVersionIds = $this->structureVersion->assembly->pluck('section_version_id');
-
-        DB::transaction(function () use ($sectionVersionIds): void {
+        DB::transaction(function (): void {
             $isStillThere = StructureVersion::query()
                 ->whereKey($this->structureVersion->id)
                 ->lockForUpdate()
@@ -63,6 +61,8 @@ class DestroyStructureVersion
             if (! $isStillThere) {
                 throw new ModelNotFoundException('This version is already deleted.');
             }
+
+            $sectionVersionIds = $this->structureVersion->assembly()->lockForUpdate()->pluck('section_version_id');
 
             $this->structureVersion->delete();
 

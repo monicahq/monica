@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Unit\Actions;
 
 use App\Actions\DestroyStructureVersion;
+use App\Actions\RemoveSectionFromStructureVersion;
 use App\Enums\UserActionEnum;
 use App\Exceptions\PublishedVersionIsFrozen;
 use App\Jobs\LogUserAction;
@@ -94,7 +95,6 @@ final class DestroyStructureVersionTest extends TestCase
             'structure_version_id' => $version->id,
             'section_version_id' => $sectionVersion->id,
         ]);
-        $version->load('assembly');
         new DestroyStructureVersion(user: $user, structureVersion: StructureVersion::query()->findOrFail($version->id))->execute();
 
         try {
@@ -103,6 +103,28 @@ final class DestroyStructureVersionTest extends TestCase
         } catch (ModelNotFoundException) {
             $this->assertEquals(2, $sectionVersion->fresh()->usage_count);
         }
+    }
+
+    #[Test]
+    public function it_leaves_alone_a_section_another_request_has_just_removed(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $template = Template::factory()->create(['account_id' => $user->account_id]);
+        $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+        $sectionVersion = SectionVersion::factory()->published()->used(3)->create(['account_id' => $user->account_id]);
+        $row = StructureVersionSection::factory()->create([
+            'account_id' => $user->account_id,
+            'structure_version_id' => $version->id,
+            'section_version_id' => $sectionVersion->id,
+        ]);
+        $version->load('assembly');
+        new RemoveSectionFromStructureVersion(user: $user, row: $row)->execute();
+
+        new DestroyStructureVersion(user: $user, structureVersion: $version)->execute();
+
+        $this->assertEquals(2, $sectionVersion->fresh()->usage_count);
     }
 
     #[Test]
