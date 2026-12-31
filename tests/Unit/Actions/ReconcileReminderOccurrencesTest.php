@@ -84,17 +84,19 @@ final class ReconcileReminderOccurrencesTest extends TestCase
         Queue::fake();
         [$user, $reminder] = $this->ruleWithDeadlines();
         $before = ReminderOccurrence::query()->where('reminder_id', $reminder->id)->sole();
+        $plannedFrom = $reminder->generate_from;
 
         new UpdateReminder(
             user: $user,
             reminder: $reminder,
             cadence: $reminder->cadence,
             timeOfDay: $reminder->time_of_day,
-            frequencyInterval: 2,
+            frequencyInterval: 3,
         )->execute();
 
         $this->assertSame(ReminderOccurrenceCancelledReasonEnum::RuleChanged, $before->refresh()->cancelled_reason);
         $this->assertSame(2, $reminder->refresh()->schedule_revision);
+        $this->assertTrue($reminder->generate_from->greaterThan($plannedFrom));
     }
 
     #[Test]
