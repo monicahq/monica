@@ -4,7 +4,7 @@ title: Så fungerar tidslinjen
 description: Lär dig varför en aktivitet syns på sidan för alla som deltog, hur ett valvs tidslinje är organiserad och i vilken ordning posterna visas.
 slug: sa-fungerar-tidslinjen
 section: relationer-och-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Så fungerar tidslinjen
@@ -45,13 +45,13 @@ Varje post visar sin rubrik, sitt datum och vilka som var där. För att läsa r
 
 ## I vilken ordning den ligger
 
-På en persons sida kommer den nyaste aktiviteten först. Aktiviteterna är grupperade per år, och varje år anger hur många poster det innehåller. Inom ett år kommer det senaste datumet först.
+På en persons sida kommer den nyaste aktiviteten först. Aktiviteterna är grupperade per år, och varje år anger hur många poster det innehåller. Inom ett år kommer det senaste datumet först, och inom en dag den senaste tiden. En aktivitet utan tid kommer före dagens övriga.
 
 Tidslinjen visar en sida med poster åt gången. Längst ned väljer du **Visa fler** för att gå längre bakåt.
 
 ## Vad varje post visar
 
-En post visar aktivitetens typ eller dess sammanfattning, dess datum och de detaljer du valde att fylla i, till exempel platsen, beskrivningen och fälten av dess typ. Varje typ har sin egen ikon och färg i början av raden, så att en flytt och ett bröllop ser olika ut med en blick.
+En post visar aktivitetens typ eller dess sammanfattning, dess datum, dess tid när du skrev in en, och de detaljer du valde att fylla i, till exempel platsen, beskrivningen och fälten av dess typ. Varje typ har sin egen ikon och färg i början av raden, så att en flytt och ett bröllop ser olika ut med en blick.
 
 Två korta etiketter hjälper dig att hitta dina egna ändringar: **Nyss tillagd** markerar en aktivitet som du just har registrerat, och **Redigerad** en som du just har ändrat.
 

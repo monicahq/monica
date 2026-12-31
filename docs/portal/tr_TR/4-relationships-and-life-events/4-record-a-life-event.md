@@ -4,7 +4,7 @@ title: Olan bir şeyi kaydedin
 description: Bir düğün ya da taşınma gibi bir tarihte olan bir şeyi ekleyin ve katılanları listeleyin, böylece her sayfada görünsün.
 slug: olan-bir-seyi-kaydedin
 section: iliskiler-ve-etkinlikler
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Olan bir şeyi kaydedin
@@ -45,7 +45,7 @@ Kendi sayfanızda **Oradaydım** açıktır ve kapatılamaz, çünkü sizinle il
 :::
 
 :::step title="Saklamak istediğiniz ayrıntıları ekleyin"
-**Ayrıntı ekle** altında saklamak istediklerinizi seçin: zaman çizelgesinin gösterdiği başlık olan **Özet**, **Açıklama**, **Yer**, **Süre** ve türün alanları, örneğin bir evlilik için **Tören türü**. Her biri kendi satırında açılır ve satırın sonundaki çarpı onu kaldırır. **Süre**, dakika ya da saat cinsinden bir sayı alır. Birkaç seçenek sunan bir alan, onları yan yana gösterir: birini seçin, temizlemek için yeniden seçin. Buradaki her şey isteğe bağlıdır.
+**Ayrıntı ekle** altında saklamak istediklerinizi seçin: zaman çizelgesinin gösterdiği başlık olan **Özet**, **Açıklama**, **Yer**, **Saat**, **Süre** ve türün alanları, örneğin bir evlilik için **Tören türü**. Her biri kendi satırında açılır ve satırın sonundaki çarpı onu kaldırır. **Saat**, biliyorsanız olayın günün hangi saatinde olduğunu alır. **Süre**, dakika ya da saat cinsinden bir sayı alır. Birkaç seçenek sunan bir alan, onları yan yana gösterir: birini seçin, temizlemek için yeniden seçin. Buradaki her şey isteğe bağlıdır.
 
 ::screenshot{label="Monica ile Chandler’in düğünü için etkinlik paneli: Evlilik türü, tarih, Kimler oradaydı altındaki konuklar ve Özet, Açıklama ve Yer ayrıntıları" src="1-contacts.lifeEvents.edit.webp"}
 :::

@@ -4,7 +4,7 @@ title: Festhalten, was passiert ist
 description: Fügen Sie hinzu, was an einem Datum passiert ist, etwa eine Hochzeit oder einen Umzug, und nennen Sie, wer dabei war, damit es auf jeder Seite erscheint.
 slug: festhalten-was-passiert-ist
 section: beziehungen-und-aktivitaeten
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Festhalten, was passiert ist
@@ -45,7 +45,7 @@ Unter **Wer war sonst noch dabei** steht Chandler schon in der Liste, weil das E
 :::
 
 :::step title="Die Details hinzufügen, die Sie behalten möchten"
-Wählen Sie unter **Detail hinzufügen**, was Sie behalten möchten: **Zusammenfassung**, den Titel, den die Chronik zeigt, **Beschreibung**, **Ort**, **Dauer** und die Felder des Typs, bei einer Hochzeit etwa **Art der Zeremonie**. Jedes öffnet sich in einer eigenen Zeile, und das Kreuz am Zeilenende nimmt es wieder weg. **Dauer** nimmt eine Zahl in Minuten oder in Stunden. Ein Feld mit wenigen Auswahlmöglichkeiten zeigt sie nebeneinander: Wählen Sie eine aus, und wählen Sie sie erneut, um die Auswahl aufzuheben. Alles hier ist optional.
+Wählen Sie unter **Detail hinzufügen**, was Sie behalten möchten: **Zusammenfassung**, den Titel, den die Chronik zeigt, **Beschreibung**, **Ort**, **Uhrzeit**, **Dauer** und die Felder des Typs, bei einer Hochzeit etwa **Art der Zeremonie**. Jedes öffnet sich in einer eigenen Zeile, und das Kreuz am Zeilenende nimmt es wieder weg. **Uhrzeit** nimmt die Tageszeit auf, zu der es geschah, wenn Sie sie wissen. **Dauer** nimmt eine Zahl in Minuten oder in Stunden. Ein Feld mit wenigen Auswahlmöglichkeiten zeigt sie nebeneinander: Wählen Sie eine aus, und wählen Sie sie erneut, um die Auswahl aufzuheben. Alles hier ist optional.
 
 ::screenshot{label="Das Aktivitätsfenster für die Hochzeit von Monica und Chandler, mit dem Typ Hochzeit, dem Datum, den Gästen unter „Wer war dabei“ und den Details Zusammenfassung, Beschreibung und Ort" src="1-contacts.lifeEvents.edit.webp"}
 :::

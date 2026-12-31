@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Helpers;
 
+use App\Enums\DatePrecisionEnum;
 use App\Helpers\LifeEventTimeline;
 use App\Models\Contact;
 use App\Models\LifeEvent;
@@ -185,6 +186,35 @@ final class LifeEventTimelineTest extends TestCase
         $this->prank->delete();
 
         $this->assertSame(['Prank', 'Promotion'], LifeEventTimeline::typesIn($this->vault)->pluck('name')->all());
+    }
+
+    #[Test]
+    public function it_orders_one_day_by_time_and_leaves_what_has_none_at_its_end(): void
+    {
+        $evening = $this->lifeEvent('2025-06-01', $this->prank, [$this->jim]);
+        $evening->update(['happened_at_time' => '19:00']);
+        $timeless = $this->lifeEvent('2025-06-01', $this->prank, [$this->jim]);
+        $morning = $this->lifeEvent('2025-06-01', $this->prank, [$this->jim]);
+        $morning->update(['happened_at_time' => '08:30']);
+        $dinner = $this->lifeEvent('2026-12-18', $this->prank, [$this->jim]);
+        $dinner->update(['happened_at_time' => '20:00']);
+        $lunch = $this->lifeEvent('2026-12-18', $this->prank, [$this->jim]);
+        $lunch->update(['happened_at_time' => '12:00']);
+
+        $this->assertSame([$timeless->id, $evening->id, $morning->id], $this->timeline()->query('2025')->pluck('id')->all());
+        $this->assertSame([$timeless->id, $evening->id, $morning->id], $this->timeline()->query('past')->pluck('id')->all());
+        $this->assertSame([$lunch->id, $dinner->id], $this->timeline()->query('upcoming')->pluck('id')->all());
+    }
+
+    #[Test]
+    public function it_does_not_order_by_the_time_of_an_event_whose_day_is_unknown(): void
+    {
+        $evening = $this->lifeEvent('2025-06-01', $this->prank, [$this->jim]);
+        $evening->update(['happened_at_time' => '19:00']);
+        $sometimeInJune = $this->lifeEvent('2025-06-01', $this->prank, [$this->jim]);
+        $sometimeInJune->update(['happened_at_time' => '08:30', 'date_precision' => DatePrecisionEnum::Month]);
+
+        $this->assertSame([$sometimeInJune->id, $evening->id], $this->timeline()->query('2025')->pluck('id')->all());
     }
 
     private function timeline(?LifeEventType $type = null, ?Contact $contact = null): LifeEventTimeline

@@ -295,6 +295,10 @@
               <div class="flex min-w-0 flex-1 flex-col gap-1.5">
                 @if ($piece === 'narrative')
                   <x-textarea id="life-event-narrative" name="narrative" :value="$form->pieceValue('narrative')" :placeholder="__('Anything worth remembering')" :error="$errors->get('narrative')" />
+                @elseif ($piece === 'happened_at_time')
+                  <div class="w-36">
+                    <x-input type="time" id="life-event-happened_at_time" name="happened_at_time" :value="$form->pieceValue('happened_at_time')" :error="$errors->get('happened_at_time')" />
+                  </div>
                 @elseif ($piece === 'duration_in_minutes')
                   <div class="flex items-center gap-2">
                     <div class="w-18">

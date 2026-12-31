@@ -104,6 +104,7 @@ class VaultLifeEventController extends Controller
                 userWasThere: $request->boolean('user_was_there'),
                 inPerson: $request->inPerson(),
                 suggestInPerson: ! $request->answersInPerson(),
+                happenedAtTime: $validated['happened_at_time'] ?? null,
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             return back()->withInput()->withErrors(['is_in_person' => $e->getMessage()]);

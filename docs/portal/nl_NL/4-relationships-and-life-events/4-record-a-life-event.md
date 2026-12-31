@@ -4,7 +4,7 @@ title: Vastleggen wat er gebeurd is
 description: Voeg toe wat er op een datum gebeurde, zoals een bruiloft of een verhuizing, en noteer wie eraan meedeed zodat het op elke pagina staat.
 slug: activiteit-vastleggen
 section: relaties-en-activiteiten
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Vastleggen wat er gebeurd is
@@ -45,7 +45,7 @@ Onder **Wie was er nog meer bij** staat Chandler al, omdat de gebeurtenis op zij
 :::
 
 :::step title="De details toevoegen die je wilt bewaren"
-Kies onder **Een detail toevoegen** wat je wilt bewaren: **Samenvatting**, de titel die de tijdlijn toont, **Beschrijving**, **Plaats**, **Duur**, en de velden van het type, zoals **Soort ceremonie** voor een huwelijk. Elk veld opent op een eigen regel, en het kruisje aan het eind van de regel haalt het weg. Bij **Duur** vul je een aantal minuten of uren in. Een veld met een paar keuzes toont ze naast elkaar: kies er één, en kies diezelfde nog eens om te wissen. Alles hier is optioneel.
+Kies onder **Een detail toevoegen** wat je wilt bewaren: **Samenvatting**, de titel die de tijdlijn toont, **Beschrijving**, **Plaats**, **Tijd**, **Duur**, en de velden van het type, zoals **Soort ceremonie** voor een huwelijk. Elk veld opent op een eigen regel, en het kruisje aan het eind van de regel haalt het weg. Bij **Tijd** vul je het tijdstip van de dag in waarop het gebeurde, als je dat weet. Bij **Duur** vul je een aantal minuten of uren in. Een veld met een paar keuzes toont ze naast elkaar: kies er één, en kies diezelfde nog eens om te wissen. Alles hier is optioneel.
 
 ::screenshot{label="Het activiteitenpaneel voor het huwelijk van Monica en Chandler, met het type Huwelijk, de datum, de gasten onder Wie was erbij en de details Samenvatting, Beschrijving en Plaats" src="1-contacts.lifeEvents.edit.webp"}
 :::

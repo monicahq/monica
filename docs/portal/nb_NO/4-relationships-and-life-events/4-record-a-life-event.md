@@ -4,7 +4,7 @@ title: Registrer noe som skjedde
 description: Legg til noe som skjedde på en dato, for eksempel et bryllup eller en flytting, og list opp hvem som var med, slik at det vises på hver side.
 slug: registrer-noe-som-skjedde
 section: relasjoner-og-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Registrer noe som skjedde
@@ -45,7 +45,7 @@ Under **Hvem andre var der** står Chandler allerede oppført, fordi aktiviteten
 :::
 
 :::step title="Legg til detaljene du vil beholde"
-Under **Legg til en detalj** velger du hva du vil beholde: **Sammendrag**, tittelen tidslinjen viser, **Beskrivelse**, **Sted**, **Varighet**, og feltene til typen, for eksempel **Slags seremoni** for et bryllup. Hver av dem åpnes på en egen linje, og krysset i enden av linjen tar den bort. **Varighet** tar et tall i minutter eller timer. Et felt som tilbyr noen få valg, viser dem side om side: velg ett, og velg det igjen for å fjerne valget. Alt her er valgfritt.
+Under **Legg til en detalj** velger du hva du vil beholde: **Sammendrag**, tittelen tidslinjen viser, **Beskrivelse**, **Sted**, **Tid**, **Varighet**, og feltene til typen, for eksempel **Slags seremoni** for et bryllup. Hver av dem åpnes på en egen linje, og krysset i enden av linjen tar den bort. **Tid** tar klokkeslettet det skjedde, når du vet det. **Varighet** tar et tall i minutter eller timer. Et felt som tilbyr noen få valg, viser dem side om side: velg ett, og velg det igjen for å fjerne valget. Alt her er valgfritt.
 
 ::screenshot{label="Aktivitetspanelet for Monica og Chandlers bryllup, med typen Bryllup, datoen, gjestene under Hvem var der, og detaljene Sammendrag, Beskrivelse og Sted" src="1-contacts.lifeEvents.edit.webp"}
 :::

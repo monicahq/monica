@@ -4,7 +4,7 @@ title: Slik fungerer tidslinjen
 description: Lær hvorfor én aktivitet vises på siden til alle som var med, hvordan tidslinjen i et hvelv er organisert, og i hvilken rekkefølge oppføringene vises.
 slug: tidslinjen
 section: relasjoner-og-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Slik fungerer tidslinjen
@@ -45,13 +45,13 @@ Oversikten viser bare aktiviteter. For å endre eller slette en velger du **Endr
 
 ## Hvilken rekkefølge den har
 
-På en persons side kommer den nyeste aktiviteten først. Aktivitetene er gruppert etter år, og hvert år sier hvor mange oppføringer det rommer. Innenfor et år kommer den nyeste datoen først.
+På en persons side kommer den nyeste aktiviteten først. Aktivitetene er gruppert etter år, og hvert år sier hvor mange oppføringer det rommer. Innenfor et år kommer den nyeste datoen først, og innenfor en dag det seneste klokkeslettet. En aktivitet uten tid kommer før de andre den dagen.
 
 Tidslinjen viser en side med oppføringer om gangen. Nederst velger du **Vis flere** for å gå lenger tilbake.
 
 ## Hva hver oppføring viser
 
-En oppføring viser typen aktivitet eller sammendraget, datoen og detaljene du valgte å fylle ut, for eksempel stedet, beskrivelsen og feltene til typen. Hver type har sitt eget ikon og sin egen farge først på linjen, så en flytting og et bryllup ser ulike ut med et øyekast.
+En oppføring viser typen aktivitet eller sammendraget, datoen, tiden når du skrev inn en, og detaljene du valgte å fylle ut, for eksempel stedet, beskrivelsen og feltene til typen. Hver type har sitt eget ikon og sin egen farge først på linjen, så en flytting og et bryllup ser ulike ut med et øyekast.
 
 To korte etiketter hjelper deg å finne dine egne endringer: **Nettopp lagt til** markerer en aktivitet du nettopp har registrert, og **Endret** en du nettopp har endret.
 

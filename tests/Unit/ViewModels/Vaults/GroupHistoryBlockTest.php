@@ -9,6 +9,8 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Enums\DatePrecisionEnum;
+use App\Enums\TimeFormatEnum;
 use App\Models\Contact;
 use App\Models\Group;
 use App\Models\GroupMember;
@@ -80,6 +82,32 @@ final class GroupHistoryBlockTest extends TestCase
         [$user, $vault, $group] = $this->partyPlanningCommittee();
 
         $this->assertTrue(new GroupHistoryBlock(user: $user, vault: $vault, group: $group)->holdsNothing());
+    }
+
+    #[Test]
+    public function it_places_an_activity_by_its_time_among_the_notes_of_the_day(): void
+    {
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        $user->update(['timezone' => 'UTC', 'time_format' => TimeFormatEnum::TwentyFourHour]);
+        LifeEvent::factory()->create(['vault_id' => $vault->id, 'group_id' => $group->id, 'happened_on' => '2026-11-02', 'happened_at_time' => '08:00', 'title' => 'Breakfast']);
+        GroupNote::factory()->create(['group_id' => $group->id, 'created_at' => '2026-11-02 10:00:00']);
+        LifeEvent::factory()->create(['vault_id' => $vault->id, 'group_id' => $group->id, 'happened_on' => '2026-11-02', 'happened_at_time' => '12:15', 'title' => 'Lunch']);
+
+        $entries = new GroupHistoryBlock(user: $user, vault: $vault, group: $group)->entries();
+
+        $this->assertSame(['Lunch', null, 'Breakfast'], array_column($entries, 'title'));
+        $this->assertSame(['12:15', null, '08:00'], array_column($entries, 'time'));
+    }
+
+    #[Test]
+    public function it_leaves_out_the_time_of_an_activity_whose_day_is_unknown(): void
+    {
+        [$user, $vault, $group] = $this->partyPlanningCommittee();
+        LifeEvent::factory()->create(['vault_id' => $vault->id, 'group_id' => $group->id, 'happened_on' => '2026-11-01', 'happened_at_time' => '08:00', 'date_precision' => DatePrecisionEnum::Month]);
+
+        $entries = new GroupHistoryBlock(user: $user, vault: $vault, group: $group)->entries();
+
+        $this->assertSame([null], array_column($entries, 'time'));
     }
 
     /** @return array{0: User, 1: Vault, 2: Group} */

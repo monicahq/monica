@@ -13,6 +13,7 @@ use App\Actions\CreateLifeEvent;
 use App\Enums\DateFormatEnum;
 use App\Enums\DatePrecisionEnum;
 use App\Enums\FieldTypeEnum;
+use App\Enums\TimeFormatEnum;
 use App\Models\Contact;
 use App\Models\Group;
 use App\Models\GroupMember;
@@ -438,6 +439,21 @@ final class ContactTimelineBlockTest extends TestCase
 
         $this->assertFalse($block->holdsNothing());
         $this->assertEquals('2001', $block->years()[0]['entries'][0]['date']);
+    }
+
+    #[Test]
+    public function it_orders_one_day_by_time_and_writes_it_on_the_clock_of_the_reader(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $user->update(['time_format' => TimeFormatEnum::TwelveHour]);
+        $this->lifeEventWith($jim, '2026-07-03', 'Dinner with Pam')->update(['happened_at_time' => '19:30']);
+        $this->lifeEventWith($jim, '2026-07-03', 'Prank on Dwight')->update(['happened_at_time' => '09:05']);
+        $this->lifeEventWith($jim, '2026-07-02', 'Fun run');
+
+        $entries = $this->block($user, $vault, $jim)->years()[0]['entries'];
+
+        $this->assertSame(['Dinner with Pam', 'Prank on Dwight', 'Fun run'], array_column($entries, 'title'));
+        $this->assertSame(['7:30 PM', '9:05 AM', null], array_column($entries, 'time'));
     }
 
     private function jim(): array

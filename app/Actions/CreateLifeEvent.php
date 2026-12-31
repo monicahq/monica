@@ -53,6 +53,7 @@ class CreateLifeEvent
      * @param  array<int, bool>  $yearIsUnknown  the dates whose year nobody knows, keyed by field id
      * @param  array<int, bool>  $monthIsUnknown  the dates reduced to a year, keyed by field id
      * @param  array<int, string|null>  $calendars  the calendar each recurring date is written in, keyed by field id
+     * @param  string|null  $happenedAtTime  the time of day, as hours and minutes on a 24 hour clock, null when nobody said
      */
     public function __construct(
         private readonly User $user,
@@ -76,6 +77,7 @@ class CreateLifeEvent
         private readonly array $yearIsUnknown = [],
         private readonly array $monthIsUnknown = [],
         private readonly array $calendars = [],
+        private readonly ?string $happenedAtTime = null,
     ) {}
 
     public function execute(): LifeEvent
@@ -190,6 +192,7 @@ class CreateLifeEvent
             'structure_version_id' => $this->version->id,
             'group_id' => $this->group?->id,
             'happened_on' => $this->happenedOn->toDateString(),
+            'happened_at_time' => $this->happenedAtTime,
             'date_precision' => $this->datePrecision,
             'title' => $this->title,
             'narrative' => $this->narrative,

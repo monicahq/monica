@@ -110,6 +110,7 @@ $lifeEventAttributes = [
 $writeParams = [
     ['name' => 'life_event_type', 'type' => 'uuid', 'required' => true, 'description' => 'The id of its type, as the life event types endpoints give it. A type switched off cannot be chosen and answers 422.', 'example' => 'b2f4d6a8-1c3e-4a5b-8d7f-0e9c2b4a6d81'],
     ['name' => 'happened_on', 'type' => 'string', 'required' => true, 'description' => 'The day it happened, written as a year, a month and a day.', 'example' => '2026-10-09'],
+    ['name' => 'happened_at_time', 'type' => 'string', 'required' => false, 'description' => 'The time of day it happened, written as hours and minutes on a 24 hour clock, such as 12:30.', 'example' => '12:30'],
     ['name' => 'participants', 'type' => 'array', 'required' => true, 'description' => 'The contacts who were there, in order, each named by its slug or its id, at least one. The first is the person the life event is recorded for. A contact of another vault answers 404.', 'example' => ['angela-martin', 'phyllis-vance']],
     ['name' => 'title', 'type' => 'string', 'required' => false, 'description' => 'A title, up to 255 characters. Without one, the life event is called by the name of its type.', 'example' => 'Budget review'],
     ['name' => 'narrative', 'type' => 'string', 'required' => false, 'description' => 'What happened, up to 65,535 characters.', 'example' => 'Angela went through every receipt twice.'],

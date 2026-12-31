@@ -4,7 +4,7 @@ title: Registra alguna cosa que ha passat
 description: Afegeix alguna cosa que ha passat en una data, com ara un casament o una mudança, i llista qui hi va participar perquè surti a cada pàgina.
 slug: registra-alguna-cosa-que-ha-passat
 section: relacions-i-activitats
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Registra alguna cosa que ha passat
@@ -45,7 +45,7 @@ A **Qui més hi era**, Chandler ja hi surt, perquè l’activitat és a la seva 
 :::
 
 :::step title="Afegeix els detalls que vulguis conservar"
-A **Afegeix un detall**, tria què vols conservar: **Resum**, el títol que mostra la cronologia, **Descripció**, **Lloc**, **Durada** i els camps del tipus, com ara **Tipus de cerimònia** per a un casament. Cadascun s’obre en una línia pròpia, i la creu al final de la línia el treu. **Durada** admet un nombre en minuts o en hores. Un camp que ofereix unes quantes opcions les mostra una al costat de l’altra: tria’n una i torna-la a triar per esborrar-la. Tot això és opcional.
+A **Afegeix un detall**, tria què vols conservar: **Resum**, el títol que mostra la cronologia, **Descripció**, **Lloc**, **Hora**, **Durada** i els camps del tipus, com ara **Tipus de cerimònia** per a un casament. Cadascun s’obre en una línia pròpia, i la creu al final de la línia el treu. **Hora** admet l’hora del dia en què va passar, si la saps. **Durada** admet un nombre en minuts o en hores. Un camp que ofereix unes quantes opcions les mostra una al costat de l’altra: tria’n una i torna-la a triar per esborrar-la. Tot això és opcional.
 
 ::screenshot{label="El plafó d’activitat del casament de Monica i Chandler, amb el tipus Casament, la data, els convidats sota Qui hi era i els detalls Resum, Descripció i Lloc" src="1-contacts.lifeEvents.edit.webp"}
 :::

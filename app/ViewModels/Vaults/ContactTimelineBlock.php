@@ -48,7 +48,7 @@ class ContactTimelineBlock
         private readonly ?ContactGroupsBlock $groups = null,
     ) {}
 
-    /** @return array<int, array{year: int, countLabel: string, showsHeading: bool, entries: array<int, array{kind: string, id: int|string, icon: string, tint: string, title: string, date: string, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, userWasThere: bool, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string|null, deleteLine: string|null}>}> */
+    /** @return array<int, array{year: int, countLabel: string, showsHeading: bool, entries: array<int, array{kind: string, id: int|string, icon: string, tint: string, title: string, date: string, time: string|null, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, userWasThere: bool, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string|null, deleteLine: string|null}>}> */
     public function years(): array
     {
         return once(function (): array {
@@ -120,11 +120,10 @@ class ContactTimelineBlock
             $page = $this->query()
                 ->join('life_event_types as types', 'types.id', '=', 'life_events.life_event_type_id')
                 ->leftJoin('groups as event_groups', 'event_groups.id', '=', 'life_events.group_id')
-                ->orderByDesc('life_events.happened_on')
-                ->orderByDesc('life_events.id')
+                ->newestFirst()
                 ->toBase()
                 ->simplePaginate($this->perPage, [
-                    'life_events.id', 'life_events.uuid', 'life_events.happened_on', 'life_events.title', 'life_events.user_was_there',
+                    'life_events.id', 'life_events.uuid', 'life_events.happened_on', 'life_events.happened_at_time', 'life_events.date_precision', 'life_events.title', 'life_events.user_was_there',
                     'life_events.duration_in_minutes', 'life_events.location', 'life_events.narrative',
                     'types.icon', 'types.colour', 'types.name as type_name', 'types.name_translation_key',
                     'event_groups.name as group_name', 'event_groups.deleted_at as group_deleted_at',
@@ -213,7 +212,7 @@ class ContactTimelineBlock
         });
     }
 
-    /** @return array{kind: string, id: int, icon: string, tint: string, title: string, date: string, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, userWasThere: bool, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string, deleteLine: string} */
+    /** @return array{kind: string, id: int, icon: string, tint: string, title: string, date: string, time: string|null, details: array<int, string>, narrative: string|null, with: array<int, array{name: string, url: string|null}>, userWasThere: bool, group: array{name: string, url: string}|null, isJustAdded: bool, isEditing: bool, isEdited: bool, editUrl: string, destroyUrl: string, deleteLine: string} */
     private function entry(stdClass $lifeEvent): array
     {
         $icon = $lifeEvent->icon;
@@ -245,6 +244,9 @@ class ContactTimelineBlock
             'tint' => VaultColourEnum::tintFor($lifeEvent->colour),
             'title' => $lifeEvent->title ?? $lifeEvent->type_name ?? __((string) $lifeEvent->name_translation_key),
             'date' => $this->write($lifeEvent->happened_on, $this->withoutTheYear($this->dateFormat())),
+            'time' => $lifeEvent->happened_at_time === null || $lifeEvent->date_precision !== DatePrecisionEnum::Day->value
+                ? null
+                : $this->user->time_format->format(CarbonImmutable::parse($lifeEvent->happened_at_time)),
             'details' => $this->detailsOf($lifeEvent),
             'narrative' => $lifeEvent->narrative,
             'with' => $others,
@@ -395,6 +397,7 @@ class ContactTimelineBlock
                         'date' => $precision === DatePrecisionEnum::Day
                             ? $this->write($date, $this->withoutTheYear($this->dateFormat()))
                             : (string) $period->date($date, $precision),
+                        'time' => null,
                         'details' => $membership->role === null ? [] : [$membership->role],
                         'narrative' => null,
                         'with' => [],

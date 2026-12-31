@@ -102,6 +102,14 @@ final class LifeEventDetailsViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_out_the_time_when_the_day_is_unknown(): void
+    {
+        $lifeEvent = $this->lifeEvent(['happened_at_time' => '09:00:00', 'date_precision' => DatePrecisionEnum::Month]);
+
+        $this->assertNotContains('Time', array_column($this->details($lifeEvent)->facts(), 'label'));
+    }
+
+    #[Test]
     public function it_writes_the_date_as_precisely_as_it_is_known(): void
     {
         $year = $this->lifeEvent(['happened_on' => '2007-05-01', 'date_precision' => DatePrecisionEnum::Year]);

@@ -4,7 +4,7 @@ title: Sodir boʻlgan voqeani yozib qoʻyish
 description: Sanaga ega voqeani, masalan toʻy yoki koʻchishni qoʻshing va unda kimlar ishtirok etganini yozing, shunda u har bir sahifada koʻrinadi.
 slug: sodir-bolgan-voqeani-yozib-qoyish
 section: munosabatlar-va-faoliyatlar
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Sodir boʻlgan voqeani yozib qoʻyish
@@ -45,7 +45,7 @@ Oʻz sahifangizda **Men ham boʻlganman** yoqilgan va uni oʻchirib boʻlmaydi, 
 :::
 
 :::step title="Saqlamoqchi boʻlgan tafsilotlarni qoʻshing"
-**Tafsilot qoʻshish** ostida nimani saqlamoqchi ekaningizni tanlang: xronologiya koʻrsatadigan sarlavha **Xulosa**, **Tavsif**, **Joy**, **Davomiylik** va turning maydonlari, masalan nikoh uchun **Marosim turi**. Har biri oʻz qatorida ochiladi, qator oxiridagi xoch esa uni olib tashlaydi. **Davomiylik** daqiqalarda yoki soatlarda raqam qabul qiladi. Bir necha variant taklif qiladigan maydon ularni yonma-yon koʻrsatadi: bittasini tanlang, tozalash uchun yana bosing. Bu yerdagi hamma narsa ixtiyoriy.
+**Tafsilot qoʻshish** ostida nimani saqlamoqchi ekaningizni tanlang: xronologiya koʻrsatadigan sarlavha **Xulosa**, **Tavsif**, **Joy**, **Vaqt**, **Davomiylik** va turning maydonlari, masalan nikoh uchun **Marosim turi**. Har biri oʻz qatorida ochiladi, qator oxiridagi xoch esa uni olib tashlaydi. **Vaqt** voqea kunning qaysi vaqtida yuz berganini qabul qiladi, agar bilsangiz. **Davomiylik** daqiqalarda yoki soatlarda raqam qabul qiladi. Bir necha variant taklif qiladigan maydon ularni yonma-yon koʻrsatadi: bittasini tanlang, tozalash uchun yana bosing. Bu yerdagi hamma narsa ixtiyoriy.
 
 ::screenshot{label="Monica va Chandler’ning toʻyi uchun faoliyat paneli: Nikoh turi, sana, Kimlar bor edi ostidagi mehmonlar hamda Xulosa, Tavsif va Joy tafsilotlari" src="1-contacts.lifeEvents.edit.webp"}
 :::

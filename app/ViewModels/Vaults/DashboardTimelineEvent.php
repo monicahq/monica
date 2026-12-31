@@ -22,5 +22,6 @@ final readonly class DashboardTimelineEvent
         public CarbonImmutable $happenedOn,
         public DatePrecisionEnum $precision,
         public bool $userWasThere,
+        public ?string $happenedAtTime,
     ) {}
 }

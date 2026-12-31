@@ -80,8 +80,7 @@ class GroupHistoryBlock
         $activities = LifeEvent::query()
             ->where('group_id', $this->group->id)
             ->with(['lifeEventType', 'participants.participant'])
-            ->orderByDesc('happened_on')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->limit($limit)
             ->get()
             ->map(fn (LifeEvent $lifeEvent): array => $this->activity($lifeEvent, $headcount));
@@ -115,6 +114,7 @@ class GroupHistoryBlock
 
         $editor = $people->first(fn (Contact $contact): bool => ! $contact->is_partial);
         $icon = $lifeEvent->lifeEventType->icon;
+        $time = $lifeEvent->timeOfDay();
 
         return [
             'kind' => 'activity',
@@ -122,7 +122,8 @@ class GroupHistoryBlock
             'icon' => in_array($icon, Section::ICONS, true) ? $icon : Section::DEFAULT_ICON,
             'kindLabel' => $lifeEvent->lifeEventType->name,
             'when' => DateFormatEnum::write($lifeEvent->happened_on, $this->dateFormat()),
-            'sortKey' => $lifeEvent->happened_on->toDateString().' 23:59:59 '.mb_str_pad((string) $lifeEvent->id, 12, '0', STR_PAD_LEFT),
+            'time' => $time === null ? null : $this->user->time_format->format($time),
+            'sortKey' => $lifeEvent->happened_on->toDateString().' '.($time?->format('H:i:s') ?? '23:59:59').' '.mb_str_pad((string) $lifeEvent->id, 12, '0', STR_PAD_LEFT),
             'title' => $lifeEvent->title,
             'body' => $lifeEvent->narrative,
             'participants' => $people->map(fn (Contact $contact): string => $contact->name)->all(),
@@ -150,6 +151,7 @@ class GroupHistoryBlock
             'icon' => 'note',
             'kindLabel' => __('Note'),
             'when' => DateFormatEnum::write($written, $this->dateFormat()),
+            'time' => null,
             'sortKey' => $written->toDateString().' '.$written->format('H:i:s').' '.mb_str_pad((string) $note->id, 12, '0', STR_PAD_LEFT),
             'title' => null,
             'body' => $note->body,

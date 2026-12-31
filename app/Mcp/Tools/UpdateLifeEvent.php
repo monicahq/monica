@@ -50,6 +50,7 @@ class UpdateLifeEvent extends Tool
             'life_event' => $schema->string()->description('The id from list-life-events.')->required(),
             'life_event_type' => $schema->string()->description('The id of another type, from list-life-event-types. Old custom values are dropped.'),
             'happened_on' => $schema->string()->description('YYYY-MM-DD.'),
+            'happened_at_time' => $schema->string()->nullable()->description('HH:MM, 24h.'),
             'participants' => $schema->array()->items($schema->string())->description('The ids of the contacts who were there, from list-contacts; replaces the list. The first must stay the same.'),
             'title' => $schema->string()->nullable()->description('A title.'),
             'narrative' => $schema->string()->nullable()->description('What happened.'),

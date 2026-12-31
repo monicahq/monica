@@ -4,7 +4,7 @@ title: Kaip veikia laiko juosta
 description: Sužinokite, kodėl viena veikla rodoma kiekvieno dalyvavusiojo puslapyje, kaip sutvarkyta seifo laiko juosta ir kokia tvarka rodomi įrašai.
 slug: kaip-veikia-laiko-juosta
 section: rysiai-ir-veiklos
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Kaip veikia laiko juosta
@@ -45,13 +45,13 @@ Skydelis rodo tik veiklas. Norėdami jas pakeisti ar ištrinti, prie įrašo pas
 
 ## Kokia tvarka jos rodomos
 
-Žmogaus puslapyje pirmiausia rodomas naujausias įvykis. Įvykiai sugrupuoti pagal metus, ir kiekvieni metai nurodo, kiek įrašų turi. Metų viduje pirmiausia rodoma naujausia data.
+Žmogaus puslapyje pirmiausia rodomas naujausias įvykis. Įvykiai sugrupuoti pagal metus, ir kiekvieni metai nurodo, kiek įrašų turi. Metų viduje pirmiausia rodoma naujausia data, o dienos viduje vėliausias laikas. Įvykis be laiko rodomas prieš kitus tos dienos įvykius.
 
 Laiko juostoje vienu metu rodomas vienas įrašų puslapis. Apačioje pasirinkite **Įkelti daugiau**, kad eitumėte toliau į praeitį.
 
 ## Ką rodo kiekvienas įrašas
 
-Įrašas rodo įvykio tipą arba jo suvestinę, datą ir informaciją, kurią nusprendėte užpildyti, pavyzdžiui, vietą, aprašymą ir to tipo laukus. Kiekvienas tipas eilutės pradžioje turi savo piktogramą ir spalvą, todėl persikraustymas ir vestuvės iš pirmo žvilgsnio atrodo skirtingai.
+Įrašas rodo įvykio tipą arba jo suvestinę, datą, laiką, jei jį įrašėte, ir informaciją, kurią nusprendėte užpildyti, pavyzdžiui, vietą, aprašymą ir to tipo laukus. Kiekvienas tipas eilutės pradžioje turi savo piktogramą ir spalvą, todėl persikraustymas ir vestuvės iš pirmo žvilgsnio atrodo skirtingai.
 
 Dvi trumpos žymos padeda rasti savo pakeitimus: **Ką tik pridėta** pažymi ką tik užrašytą įvykį, o **Redaguota** ką tik pakeistą.
 

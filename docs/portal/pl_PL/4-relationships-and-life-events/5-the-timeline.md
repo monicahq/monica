@@ -4,7 +4,7 @@ title: Jak działa oś czasu
 description: Dowiedz się, dlaczego jedna aktywność pojawia się na stronie każdego, kto brał w niej udział, jak zorganizowana jest oś czasu sejfu i w jakiej kolejności pokazywane są wpisy.
 slug: jak-dziala-os-czasu
 section: relacje-i-aktywnosci
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Jak działa oś czasu
@@ -45,13 +45,13 @@ Pulpit pokazuje tylko aktywności. Aby jedną zmienić lub usunąć, wybierz **E
 
 ## W jakiej jest kolejności
 
-Na stronie osoby najnowsze wydarzenie jest pierwsze. Wydarzenia są pogrupowane według roku, a każdy rok podaje, ile wpisów zawiera. W obrębie roku najnowsza data jest pierwsza.
+Na stronie osoby najnowsze wydarzenie jest pierwsze. Wydarzenia są pogrupowane według roku, a każdy rok podaje, ile wpisów zawiera. W obrębie roku najnowsza data jest pierwsza, a w obrębie dnia najpóźniejsza godzina. Wydarzenie bez godziny jest przed pozostałymi z tego dnia.
 
 Oś czasu pokazuje wpisy po jednej stronie naraz. Na dole wybierz **Wczytaj więcej**, aby sięgnąć dalej wstecz.
 
 ## Co pokazuje każdy wpis
 
-Wpis pokazuje typ wydarzenia lub jego podsumowanie, datę oraz szczegóły, które zostały wypełnione, takie jak miejsce, opis i pola jego typu. Każdy typ ma własną ikonę i kolor na początku wiersza, więc przeprowadzka i ślub wyglądają inaczej na pierwszy rzut oka.
+Wpis pokazuje typ wydarzenia lub jego podsumowanie, datę, godzinę, jeśli została wpisana, oraz szczegóły, które zostały wypełnione, takie jak miejsce, opis i pola jego typu. Każdy typ ma własną ikonę i kolor na początku wiersza, więc przeprowadzka i ślub wyglądają inaczej na pierwszy rzut oka.
 
 Dwie krótkie etykiety pomagają znaleźć własne zmiany: **Właśnie dodano** oznacza aktywność dopiero co zapisaną, a **Edytowano** tę, którą dopiero co zmieniono.
 
