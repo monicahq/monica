@@ -7,6 +7,7 @@ declare(strict_types=1);
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
+use Rector\CodingStyle\Rector\ArrowFunction\ArrowFunctionDelegatingCallToFirstClassCallableRector;
 use Rector\CodingStyle\Rector\String_\SimplifyQuoteEscapeRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\Cast\RecastingRemovalRector;
@@ -21,6 +22,7 @@ return RectorConfig::configure()
         __DIR__.'/tests',
     ])
     ->withRules([
+        ArrowFunctionDelegatingCallToFirstClassCallableRector::class,
         FinalizeTestCaseClassRector::class,
         RecastingRemovalRector::class,
         SimplifyQuoteEscapeRector::class,

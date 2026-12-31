@@ -506,7 +506,7 @@ class BuildOpenApiDocument
 
         if (isset($node['properties'])) {
             $schema['properties'] = array_map(
-                fn (array $child): array => $this->render($child),
+                $this->render(...),
                 $node['properties'],
             );
 

@@ -312,7 +312,7 @@ final class LifeEventTypeFieldControllerTest extends TestCase
         $choices = $fields['Channel']['choices'];
 
         $this->assertSame(['Phone', 'In person'], array_column($choices, 'label'));
-        $this->assertCount(2, array_filter(array_column($choices, 'id'), fn (mixed $id): bool => is_int($id)));
+        $this->assertCount(2, array_filter(array_column($choices, 'id'), is_int(...)));
         $this->assertSame([], $fields['Notes']['choices']);
     }
 
