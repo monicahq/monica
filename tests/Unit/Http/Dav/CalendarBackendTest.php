@@ -132,6 +132,29 @@ final class CalendarBackendTest extends TestCase
     }
 
     #[Test]
+    public function it_reads_only_the_recurring_dates_of_the_vault(): void
+    {
+        [$user, $vault, $contact, $value] = $this->lunarBirthday();
+        FieldValue::factory()->count(3)->create(['valuable_id' => $contact->id]);
+        $pam = Contact::factory()->create(['vault_id' => $vault->id, 'account_id' => $vault->account_id]);
+        FieldValue::factory()->create(['valuable_id' => $pam->id]);
+        $contacts = [];
+        $values = [];
+        Contact::retrieved(function (Contact $read) use (&$contacts): void {
+            $contacts[] = $read->id;
+        });
+        FieldValue::retrieved(function (FieldValue $read) use (&$values): void {
+            $values[] = $read->id;
+        });
+
+        $entries = new CalendarBackend($user)->getCalendarObjects($vault->id.':dates');
+
+        $this->assertNotEmpty($entries);
+        $this->assertSame([$contact->id], $contacts);
+        $this->assertSame([$value->id], $values);
+    }
+
+    #[Test]
     public function it_reports_the_events_of_a_date_moved_to_another_calendar_as_gone(): void
     {
         CarbonImmutable::setTestNow('2026-06-17 10:00:00');
