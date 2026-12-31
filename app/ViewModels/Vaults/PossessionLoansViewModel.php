@@ -351,10 +351,10 @@ class PossessionLoansViewModel
     /** The name of the contact chosen before the form came back refused, else of the loan being edited. */
     private function chosenContactName(): string
     {
-        $chosen = old('contact_id', $this->editing?->contact?->uuid);
+        $chosen = old('contact_id');
 
         if ($chosen === null) {
-            return '';
+            return (string) $this->editing?->contactName();
         }
 
         return (string) Contact::query()->where('vault_id', $this->possession->vault_id)->addressedBy($chosen)->first()?->name;
