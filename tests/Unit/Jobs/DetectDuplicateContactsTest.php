@@ -322,7 +322,7 @@ final class DetectDuplicateContactsTest extends TestCase
         $jimmy->displayNameRepresentation->update(['given_name' => 'Dwight', 'family_name' => 'Schrute']);
         new DetectDuplicateContacts(subject: $vault)->handle();
 
-        $this->assertModelExists($candidate);
+        $this->assertNotNull($candidate->fresh()?->dismissed_at);
     }
 
     #[Test]
