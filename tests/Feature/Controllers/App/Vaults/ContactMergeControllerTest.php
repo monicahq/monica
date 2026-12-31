@@ -156,6 +156,26 @@ final class ContactMergeControllerTest extends TestCase
         $response->assertDontSee(route('vaults.merges.destroy', ['vault' => $jim->vault, 'contactMerge' => $merge]));
     }
 
+    #[Test]
+    public function it_offers_no_earlier_merge_once_the_contact_absorbed_last_is_gone_for_good(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $jimmy = $this->contactIn($jim->vault, $jim->structureVersion, 'Jimmy', 'Halpert');
+        $earlier = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        new MergeContacts(user: $user, kept: $jim, absorbed: $jimmy)->execute();
+        $jimmy->forceDelete();
+
+        $response = $this->actingAs($user)->get(
+            route('contacts.show', ['vault' => $jim->vault, 'contact' => $jim])
+        );
+
+        $response->assertStatus(200);
+        $response->assertDontSee(route('vaults.merges.destroy', ['vault' => $jim->vault, 'contactMerge' => $earlier]));
+    }
+
     /** @return array{0: Contact, 1: Contact} */
     private function twoContactsOf(User $user, ?StructureVersion $version = null): array
     {
