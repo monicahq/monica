@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Tests\Feature\Controllers\App\Settings\Account\Preferences;
 
 use App\Models\User;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
@@ -18,6 +19,19 @@ use Tests\TestCase;
 final class TimezoneControllerTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_keeps_the_time_zone_when_enter_is_pressed_on_a_search_that_finds_no_city(): void
+    {
+        $html = $this->actingAs(User::factory()->create())
+            ->get(route('settings.preferences.index'))
+            ->assertOk()
+            ->getContent();
+
+        $search = HTMLDocument::createFromString($html, LIBXML_NOERROR)->querySelector('#timezone-panel input[type="search"]');
+
+        $this->assertSame('if (results.length === 0) $event.preventDefault()', $search?->getAttribute('@keydown.enter'));
+    }
 
     #[Test]
     public function it_sets_the_time_zone_somebody_named(): void

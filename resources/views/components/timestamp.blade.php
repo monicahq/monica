@@ -8,4 +8,4 @@
   'at',
 ])
 
-<time datetime="{{ $at->toIso8601String() }}" title="{{ $at->toDayDateTimeString() }}" {{ $attributes }}>{{ $slot }}</time>
+<time datetime="{{ $at->toIso8601String() }}" title="{{ $at->copy()->setTimezone(auth()->user()->timezone ?? config('app.timezone'))->toDayDateTimeString() }}" {{ $attributes }}>{{ $slot }}</time>

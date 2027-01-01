@@ -341,6 +341,26 @@ final class UndoContactMergeTest extends TestCase
     }
 
     #[Test]
+    public function it_refuses_a_merge_another_request_undid_first(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        [$jim, $james] = $this->twoContactsOf($user);
+        $merge = new MergeContacts(user: $user, kept: $jim, absorbed: $james)->execute();
+        $jim->vault->update(['contact_count' => 1]);
+
+        new UndoContactMerge(user: $user, merge: ContactMerge::query()->findOrFail($merge->id))->execute();
+
+        $this->assertThrows(
+            fn () => new UndoContactMerge(user: $user, merge: $merge)->execute(),
+            ContactMergeCannotBeUndone::class,
+        );
+
+        $this->assertSame(2, $jim->vault->fresh()->contact_count);
+    }
+
+    #[Test]
     public function it_refuses_when_the_absorbed_contact_is_gone_for_good(): void
     {
         Queue::fake();

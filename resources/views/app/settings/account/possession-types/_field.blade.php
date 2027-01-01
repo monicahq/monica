@@ -11,7 +11,7 @@
   $fieldErrors = $errors->getBag('field'.$field['uuid']);
   $moved = session('moved') === 'field-'.$field['uuid'];
 @endphp
-<div id="field-{{ $field['uuid'] }}" key="field-{{ $field['uuid'] }}" class="rounded-md border border-hairline bg-canvas p-3">
+<div id="field-{{ $field['uuid'] }}" key="field-{{ $field['uuid'] }}" x-data @ajax:merged.self="$nextTick(() => document.activeElement === document.body && $refs.choice?.focus())" class="rounded-md border border-hairline bg-canvas p-3">
   <x-form method="put" :action="$field['updateAction']" x-target="field-{{ $field['uuid'] }} possession-type-saved" class="flex flex-col gap-3">
     <div class="flex flex-wrap items-end gap-2.5">
       <div class="min-w-48 flex-1">
@@ -47,7 +47,7 @@
         <legend class="mb-2 text-label text-ink">{{ __('Choices') }}</legend>
 
         @foreach ($field['options'] as $option)
-          <div class="flex items-center gap-2" data-choice>
+          <div key="choice-{{ $option }}" class="flex items-center gap-2" data-choice>
             <input type="hidden" name="options[]" value="{{ $option }}" />
             <span class="flex-1 rounded-md bg-card px-3 py-1.5 text-sm text-ink">{{ $option }}</span>
             <x-modal.warning
@@ -91,6 +91,7 @@
               :placeholder="__('Add a choice')"
               :error="$fieldErrors->get('options')"
               maxlength="255"
+              x-ref="choice"
             />
           </div>
           <x-button.secondary type="submit" size="small">{{ __('Add') }}</x-button.secondary>

@@ -4,7 +4,7 @@ title: Com s’organitza Monica
 description: Entén com encaixen els comptes, les caixes fortes, els contactes, els perfils i les plantilles, i què pertany a què a Monica.
 slug: com-sorganitza-monica
 section: comenca-aqui
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Com s’organitza Monica
@@ -21,9 +21,12 @@ Tot el que registres es troba dins d’un compte, així:
   - **Caixes fortes**, una o més. Monica te’n dona una per començar, **Personal**.
     - **Contactes**: les persones que registres, com Rachel Green i Ross Geller.
     - **Perfils**: registres de coses que no són persones, com un animal de companyia.
-- **Plantilles**, que donen a cada contacte i a cada perfil les seves pestanyes, seccions i camps.
+    - **Béns**: coses que tens, com una bicicleta, amb el seu historial de reparacions.
+    - **Coneixement**: carpetes de notes i llistes. Consulta @doc(knowledge.introduction).
+  - **Ubicacions**: llocs que pots fer servir en diverses caixes fortes, com el teu garatge.
+  - **Plantilles**, que donen a cada contacte i a cada perfil les seves pestanyes, seccions i camps.
 
-Les seccions següents expliquen cadascun d’aquests elements per ordre.
+Per exemple, dues bicicletes de caixes fortes diferents poden compartir el mateix garatge. L’historial de cada bicicleta es queda a la seva pròpia caixa forta.
 
 ## El teu compte és només teu
 
@@ -49,7 +52,7 @@ Un **perfil** és un registre d’alguna cosa que no és una persona, com un ani
 
 La diferència importa per a les relacions. Ross pot ser **amic** de Rachel, perquè tots dos són persones. Les relacions només connecten contactes, així que un perfil no apareix mai a la pestanya **Relacions** d’un contacte.
 
-## Les plantilles donen forma a cada pàgina
+## Les plantilles donen forma a les pàgines de contactes i perfils
 
 Una plantilla decideix què conté una pàgina: quines pestanyes té, quines seccions mostra cada pestanya i quins camps ofereix cada secció. Cada caixa forta nova fa servir **Contacte bàsic** per a persones i **Animal bàsic** per a animals de companyia. Monica també t’ofereix **Essencial**, **Amics i família**, **Xarxa professional** i **Retrat complet** per a persones, i **Animal** per a animals de companyia, perquè en triïs una altra.
 
@@ -61,7 +64,7 @@ Pots canviar una plantilla, o crear-ne una de pròpia, perquè contingui el que 
 
 Algunes idees de Monica són fixes, perquè la resta del producte s’hi recolza: el compte, la caixa forta, el contacte, la relació, l’activitat i el recordatori. Un contacte, per exemple, sempre té un nom format per les seves parts habituals.
 
-Tota la resta la pots modelar tu mitjançant plantilles. Un aniversari o un gènere no vénen integrats: són camps ordinaris que **Contacte bàsic** ofereix, i els pots treure o afegir-ne de propis.
+En un contacte o un perfil, tries els camps mitjançant plantilles. Per exemple, **Contacte bàsic** ofereix els camps d’aniversari i de gènere. Els pots treure o afegir-ne de propis. En un bé, els camps depenen del seu tipus. En una llista de Coneixement, tries les columnes.
 
 ## El contacte que et representa
 

@@ -130,6 +130,7 @@
               :target="$group['id'].' '.$group['id'].'-more'"
               :footer-id="$group['id'].'-more'"
               :next-page-url="$group['nextPageUrl']"
+              :shows-end="$group['showsEnd']"
             >
               <x-slot:empty></x-slot:empty>
 

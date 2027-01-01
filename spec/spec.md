@@ -1,12 +1,12 @@
 # Monica: product specification
 
-> This document describes what the product does and why, without going into the technical side. It reads from the most general to the most detailed: the first sections are enough to understand the intent, the ones that follow specify each feature.
+> The [product strategy](../docs/STRATEGY.md) defines why Monica exists. This specification describes the intended behaviour of the product. See the [user guide](https://my.monicahq.com/docs) for what is available today.
 
 ---
 
 ## 1. In one sentence
 
-Monica is an open source tool for **documenting your life and the lives of the people around you**, and one where **anybody can redefine the structure** so that it matches their own way of keeping track of people.
+Monica is an open source personal database where you can connect people, experiences, possessions, places and knowledge, and choose what to remember about each.
 
 ---
 
@@ -14,29 +14,19 @@ Monica is an open source tool for **documenting your life and the lives of the p
 
 ### 2.1. A tool that presumes nothing
 
-The first two versions of Monica started from an assumption: that you can guess in advance what people want to record about the people close to them (birthday, partner, children, last call, and so on). That assumption is false. Everybody keeps track of different things, and nobody uses more than a third of what is offered to them.
+Somebody recording a birthday can start with the fields Monica provides. Somebody who also wants to remember a friend's favourite recipes can add a field. Nobody has to design a structure before making their first entry. People can share the structures they design without sharing their personal records.
 
-Monica changes stance. Rather than aiming for simplicity through constraint, it aims for **total personalisation**:
+### 2.2. Record once, find it in context
 
-- a minimal skeleton is supplied by default, so the tool is usable from the first minute;
-- on top of that skeleton, everybody builds their own data structures;
-- those structures can be **shared with other users**, which saves everybody from reinventing the same blocks on their own.
+The directory (sections 4 to 8) and journal (section 9) offer two views of the same experience. Record a lunch with a friend once and it appears both on that day and in the friend's history.
 
-The consequence: Monica does not try to be right about what should be recorded. It tries never to be an obstacle to what somebody wants to record.
+Other records stand on their own. A bicycle can have a location, a repair history and a loan to a contact. A recipe can live in a Knowledge note without a contact or date. Section 3.2 defines the stable concepts behind these records.
 
-### 2.2. Two faces of the same product
-
-Monica has two ways in, and they are not separable.
-
-**The first is the directory.** Records about people (and about whatever you want to track around them), with their relations, their important dates, everything you do not want to forget. That is the subject of sections 4 to 8.
-
-**The second is the journal.** What I do, day after day. That is the subject of section 9.
-
-The link between the two is the heart of the product: **documenting your day documents the people who appear in it.** Noting a lunch with somebody fills in both my journal for the day and that person's history. Neither face asks you to enter the same thing twice, and that is precisely what makes the daily effort sustainable.
+People can use Monica directly or grant access to tools they choose (section 3.6). Disconnecting an assistant leaves their records in Monica.
 
 ---
 
-## 3. The principles that guide every decision
+## 3. Rules that apply across the product
 
 ### 3.1. Nothing changes under anybody's feet
 
@@ -54,7 +44,7 @@ Seven objects are never personalisable in their nature: the **Account**, the **V
 
 Note the nuance: **it is the concept that is fixed, not its content.** A life event will always be something that happened on a date with people, but the list of life event natures and the fields they carry are entirely configurable (see 9.3). The same logic applies to the contact: its name has a stable product-owned structure, but every part of it may be unknown.
 
-Monica is a **mono-user** product. An account corresponds to a single person who signs in. There are therefore no invitations, no roles, no permissions between users, and no shared vault. This simplicity is deliberate: multi-user was little used and added disproportionate complexity to access, reminders, the journal and files.
+Each person signs in to their own [personal account](#41-one-account-one-person). Sharing a record by link never gives the recipient access to the account.
 
 Everything else is open.
 
@@ -149,9 +139,9 @@ Ten words to know before reading on.
 
 ### 4.1. One account, one person
 
-Monica is deliberately **mono-user**. An account belongs to a single person and contains only one sign in identity.
+An account belongs to one person and has one sign-in identity. There are no account invitations, member roles or jointly editable vaults. A group organizes contacts and grants no access. A [private link](#44-read-only-sharing-by-link) allows reading only.
 
-There are no account roles, invitations, members, permissions between users or real time collaboration. This decision removes a layer of complexity that was little used in previous versions and makes the rules for privacy, notification, history and storage far more predictable.
+The [primary audiences](../docs/STRATEGY.md#primary-audiences) include people who want to keep records together. Before introducing shared editing, maintainers must approve a separate specification under the [constitution](../.specify/memory/constitution.md#product-invariants). It must explain who controls shared records, how access ends and how the group keeps its history when someone leaves. Until then, the access rules above apply.
 
 ### 4.2. Vaults as personal compartments
 
@@ -175,11 +165,11 @@ Me does, however, have invariants:
 
 When importing old data, Monica has to allow identifying which existing contact represents Me, or creating one.
 
-### 4.4. Sharing without reintroducing multi-user
+### 4.4. Read-only sharing by link
 
 Monica allows sharing a **contact record** or a **vault** by means of a private link, the way you share a document.
 
-That share gives read access, not collaborative access to the application. The recipient does not need an Monica account and never becomes a user of the source account.
+The recipient needs no Monica account. A link never grants membership or editing rights.
 
 Every share link is:
 
@@ -625,7 +615,7 @@ This is the part that decides whether the feature is usable or not.
 
 **In v1**
 
-- The complete core: mono-user account, personal vaults, the Me contact, contacts, groups and read only private share links.
+- The complete core: a personal account, personal vaults, the Me contact, contacts, groups and read-only private share links.
 - The complete personalisation engine: templates, pages, sections, fields, versions, shared value lists.
 - Custom entities.
 - **The journal and life events** (see 9), with configurable natures, their own fields, the day view, the timeline on a contact's record and quick capture. This is half the product, not a side feature: without it, inactivity reminders and statistics have nothing to measure.

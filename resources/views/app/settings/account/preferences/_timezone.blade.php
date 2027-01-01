@@ -36,6 +36,7 @@
               x-model="query"
               @input="filter()"
               @keydown.arrow-down.prevent="step(null, 0)"
+              @keydown.enter="if (results.length === 0) $event.preventDefault()"
               @keydown.escape.prevent="clear()"
               placeholder="{{ __('Search a city or a country') }}"
               autocomplete="off"

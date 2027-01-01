@@ -30,6 +30,10 @@ return [
     | The numbers name the digits money is written with, for a language whose
     | own default differs from the Western digits used everywhere else.
     |
+    | Where a language ships in several variants, answers_languages lists the
+    | scripts and regions a browser may announce that this variant also serves,
+    | and answers_bare_language marks the one serving all the others.
+    |
     | The typography is how that language punctuates, read by monica:localize to
     | refuse a translation written any other way. It is optional: a locale that
     | declares none is not checked, which is where most of them stand. The rules
@@ -392,7 +396,16 @@ return [
             'region' => '中国',
             'date_format' => 'Y-m-d',
             'number_format' => 'comma_dot',
+            'answers_bare_language' => true,
             'flag' => 'radial-gradient(circle at 20% 32%, #ffde00 0 22%, transparent 22%), radial-gradient(circle at 40% 15%, #ffde00 0 7%, transparent 7%), radial-gradient(circle at 49% 30%, #ffde00 0 7%, transparent 7%), radial-gradient(circle at 46% 49%, #ffde00 0 7%, transparent 7%), radial-gradient(circle at 35% 61%, #ffde00 0 7%, transparent 7%), #de2910',
+        ],
+        'zh_TW' => [
+            'label' => '繁體中文',
+            'region' => '台灣',
+            'date_format' => 'Y/m/d',
+            'number_format' => 'comma_dot',
+            'answers_languages' => ['zh_Hant', 'zh_HK', 'zh_MO'],
+            'flag' => 'radial-gradient(circle at 20% 30%, #fff 0 10%, transparent 11%), linear-gradient(to right, #000095 0 50%, transparent 50%) top / 100% 50% no-repeat, #fe0000',
         ],
     ],
 

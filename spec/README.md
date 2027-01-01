@@ -1,10 +1,13 @@
-# Spec
+# Product specification
 
-This folder holds the written specification of Monica (the code name of Monica v3), turned into something the application can be built from.
+The [strategy](../docs/STRATEGY.md) defines why Monica exists and what belongs in it. This folder defines what the product should do. For instructions on using the current release, see the [user guide](https://my.monicahq.com/docs).
+
+For proposals about [shared memory](../docs/STRATEGY.md#5-shared-memory-and-continuity), start with the [current account and sharing rules](spec.md#41-one-account-one-person). The strategy does not grant access to anyone's records.
 
 | File or folder | What it holds |
 |---|---|
-| `spec.md` | The product specification itself, translated from the original French. It is the source every other file in this folder refers to by section number. |
-| `models/` | One file per model, numbered in the order they must be implemented. |
+| [Product specification](spec.md) | Product behaviour, referenced by section number throughout this folder. |
+| [Models](models/) | The fields and rules of each object. |
+| [Feature specifications](../specs/) | The problem, choices and acceptance criteria for each individual change. |
 
-Nothing in this folder is code. It describes what each object is, why it exists, the columns it carries and the rules it must obey. The implementation follows the conventions in `.claude/rules/` and `.claude/skills/`.
+The [constitution](../.specify/memory/constitution.md) governs how we build Monica. Keep the current product rules here when a feature changes them. Earlier feature specifications record the decision at the time.

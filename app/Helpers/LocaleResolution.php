@@ -105,6 +105,14 @@ class LocaleResolution
         }
 
         foreach ($candidates as $key => $locale) {
+            foreach ($locale['answers_languages'] ?? [] as $served) {
+                if (str_starts_with("{$announced}_", "{$served}_")) {
+                    return $key;
+                }
+            }
+        }
+
+        foreach ($candidates as $key => $locale) {
             if ($locale['answers_bare_language'] ?? false) {
                 return $key;
             }

@@ -12,6 +12,10 @@
   @var array<int, string> $glyphs
   @var array<int, array{value: string|null, label: string, tint: string}> $colours
 --}}
+@php
+  $movedUp = session('moved') === ['section', $section['id'], 'up'];
+  $movedDown = session('moved') === ['section', $section['id'], 'down'];
+@endphp
 <div data-row-id="{{ $section['id'] }}" class="relative">
   <div
     x-cloak
@@ -67,7 +71,27 @@
         @endif
 
         @if ($isEditable)
-          <div class="flex shrink-0 items-center gap-0.5">
+          <div class="flex flex-wrap items-center gap-0.5">
+            @unless ($loop->first)
+              <x-form method="put" :action="route('settings.templateSectionPosition.update', [$template, $section['id']])" x-target="builder">
+                <input type="hidden" name="position" value="{{ $loop->iteration - 1 }}" />
+                <input type="hidden" name="direction" value="up" />
+                <x-button.ghost size="small" :aria-label="__('Move :name up', ['name' => $section['name']])" :x-autofocus="$movedUp || ($movedDown && $loop->last)">
+                  <x-icon name="chevron-up" :size="15" :stroke-width="1.6" />
+                </x-button.ghost>
+              </x-form>
+            @endunless
+
+            @unless ($loop->last)
+              <x-form method="put" :action="route('settings.templateSectionPosition.update', [$template, $section['id']])" x-target="builder">
+                <input type="hidden" name="position" value="{{ $loop->iteration + 1 }}" />
+                <input type="hidden" name="direction" value="down" />
+                <x-button.ghost size="small" :aria-label="__('Move :name down', ['name' => $section['name']])" :x-autofocus="$movedDown || ($movedUp && $loop->first)">
+                  <x-icon name="chevron-down" :size="15" :stroke-width="1.6" />
+                </x-button.ghost>
+              </x-form>
+            @endunless
+
             <x-button.ghost
               size="small"
               type="button"
