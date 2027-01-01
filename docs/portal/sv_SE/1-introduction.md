@@ -13,7 +13,7 @@ Monica är en personlig databas med öppen källkod för ditt liv. Håll reda p�
 
 ## Vad Monica är
 
-Tänk på Monica som ett privat anteckningsblock där du kan koppla ihop olika poster. Registrera en middag med Rachel Green en gång och hitta den både i din dagbok och på Rachels sida. Rachel får inget meddelande när du lägger till henne som kontakt.
+Tänk på Monica som ett privat anteckningsblock där du kan koppla ihop olika poster. Registrera en middag med Rachel Green en gång och hitta den både på tidslinjen i ditt valv och på Rachels sida. Rachel får inget meddelande när du lägger till henne som kontakt.
 
 Du kan använda Monica helt för sig. Om du väljer att ansluta en AI-assistent kan du återkalla dess åtkomst senare.
 

@@ -13,7 +13,7 @@ Monica to otwartoźródłowa osobista baza danych o twoim życiu. Zapisuj inform
 
 ## Czym jest Monica
 
-Pomyśl o Monice jak o prywatnym notesie, w którym możesz łączyć wpisy. Zapisz raz kolację z Rachel Green, a znajdziesz ją zarówno w swoim dzienniku, jak i na stronie Rachel. Dodanie Rachel jako kontaktu nie powiadamia jej o tym.
+Pomyśl o Monice jak o prywatnym notesie, w którym możesz łączyć wpisy. Zapisz raz kolację z Rachel Green, a znajdziesz ją zarówno na osi czasu swojego sejfu, jak i na stronie Rachel. Dodanie Rachel jako kontaktu nie powiadamia jej o tym.
 
 Z Monici możesz korzystać samodzielnie. Jeśli zdecydujesz się połączyć asystenta AI, możesz później unieważnić jego dostęp.
 

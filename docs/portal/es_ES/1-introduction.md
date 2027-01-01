@@ -13,7 +13,7 @@ Monica es una base de datos personal de código abierto para su vida. Lleve el c
 
 ## Qué es Monica
 
-Piense en Monica como en una libreta privada en la que puede conectar entradas. Registre una cena con Rachel Green una sola vez y encuéntrela tanto en su diario como en la página de Rachel. Añadir a Rachel como contacto no le envía ningún aviso.
+Piense en Monica como en una libreta privada en la que puede conectar entradas. Registre una cena con Rachel Green una sola vez y encuéntrela tanto en la cronología de su bóveda como en la página de Rachel. Añadir a Rachel como contacto no le envía ningún aviso.
 
 Puede usar Monica sin nada más. Si decide conectar un asistente de IA, más adelante puede revocar su acceso.
 

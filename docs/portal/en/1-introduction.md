@@ -13,7 +13,7 @@ Monica is an open source personal database for your life. Keep track of the peop
 
 ## What Monica is
 
-Think of Monica as a private notebook where you can connect entries. Record a dinner with Rachel Green once and find it both in your journal and on Rachel’s page. Adding Rachel as a contact does not notify her.
+Think of Monica as a private notebook where you can connect entries. Record a dinner with Rachel Green once and find it on the timeline of your vault and on Rachel’s page. Adding Rachel as a contact does not notify her.
 
 You can use Monica on its own. If you choose to connect an AI assistant, you can revoke its access later.
 

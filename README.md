@@ -23,18 +23,11 @@
   <img src="https://img.shields.io/badge/LICENSE-AGPL-blue" alt="AGPL license">
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/697?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-697" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/697/daily?language=PHP" alt="monicahq%2Fmonica | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/697?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-697" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/697/weekly?language=PHP" alt="monicahq%2Fmonica | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/697?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-697" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/697/monthly?language=PHP" alt="monicahq%2Fmonica | Trendshift" width="250" height="55"/></a>
-  <a href="https://trendshift.io/repositories/697?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-697" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/697/yearly?language=PHP" alt="monicahq%2Fmonica | Trendshift" width="250" height="55"/></a>
-</p>
-
 ## Introduction
 
 Monica is an open-source personal database for documenting your life. It helps you remember the people you care about, the things you own, the experiences you live, and the knowledge you accumulate, while keeping you in control of your information.
 
-Monica started as a personal CRM. Remembering the people you care about is still at its heart. Write down a dinner with a friend once and you can find it in your journal and on their page. Keep the recipe in a note, too, so you can make it again next year.
+Monica started as a personal CRM. Remembering the people you care about is still at its heart. Write down a dinner with a friend once and you can find it on your vault's timeline and on their page. Keep the recipe in a note, too, so you can make it again next year.
 
 ### Is Monica for you?
 
@@ -50,8 +43,7 @@ Use [the hosted service](https://my.monicahq.com) or run Monica on your own serv
 
 - **Vaults** keep separate parts of your life apart, such as family, friends and work.
 - **Contacts** hold what you know about each person, laid out by templates you design.
-- **Life events** are written once and appear both in the journal and in the history of every person
-  involved.
+- **Life events** appear on the vault's timeline and on the timeline of each participant.
 - **Relationships and groups** describe how the people you know are connected.
 - **Reminders** bring back the dates that matter, by email or through another notification channel.
 - **Possessions and locations** track the things you own and the places in your life.
@@ -90,28 +82,15 @@ Here are some of the things you can do to help.
 
 We want what you record today to remain useful decades from now, even if you change tools. Before proposing a feature, read [Monica's strategy](docs/STRATEGY.md) for the problems we want to solve and [where we draw the line](docs/STRATEGY.md#where-we-draw-the-line).
 
-### Why Open Source?
+### Why open source?
 
-Why is Monica open source? Is it risky? Could someone steal my code and use it to start a for-profit business that could hurt my own? Why reveal our strategy to the world? We’ve already received these kinds of questions in our emails.
+You should be able to check how Monica handles your information. You can inspect the code yourself or ask someone you trust to review it. You can also run your own copy, independently of our hosted service.
 
-The answer is simple: yes, you can fork Monica and create a competing project, make money from it (even if the license is not ideal for that) and we won’t be aware. But that’s okay, we don’t mind.
-
-We wanted to open source Monica for several reasons:
-
-- **We believe that this tool can really change people’s lives.**
-  We aim to make money from this project, but also want everyone to benefit. Open sourcing it will help Monica become much bigger than we imagine. We believe the software should follow our vision, but we must be humble enough to recognize that ideas come from everywhere and people may have better ideas than us.
-- **You can’t make something great alone.**
-  While Monica could become a company and hire a bunch of super smart people to work on it, you can’t beat the manpower of an entire community. Open sourcing the product means bugs will be fixed faster, features will be developed faster, and more importantly, developers will be able to contribute to a tool that positively changes their own lives and the lives of other people.
-- **Doing things in a transparent way leads to formidable things.**
-  People respect the project more when they can see how it’s being worked on. You can’t hide nasty things in the code. You can’t do things behind the backs of your users. Doing everything in the open is a major driving force that motivates you to keep doing what’s right.
-- **Once you’ve created a community of passionate developers around your project, you’ve won.**
-  Developers are powerful influencers: they create apps, discuss your product on forums, and share it with their networks. Nurture your relationship with developers – users will follow.
+The memories you keep may outlast the people who built the software. An open licence lets others maintain Monica over time. Our community already shapes it by translating the guide, fixing bugs and contributing ideas from lives different from our own.
 
 ### Patreon
 
 You can support the development of Monica [on Patreon](https://www.patreon.com/monicahq). Thanks for your help.
-
-## Contact
 
 ## Team
 

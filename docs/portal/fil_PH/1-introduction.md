@@ -13,7 +13,7 @@ Ang Monica ay open source na personal na database para sa buhay mo. Subaybayan a
 
 ## Ano ang Monica
 
-Isipin ang Monica bilang pribadong kuwaderno kung saan mapag-uugnay mo ang mga entry. Itala nang isang beses ang isang hapunan kasama si Rachel Green at makikita mo ito sa iyong journal at sa pahina ni Rachel. Hindi aabisuhan si Rachel kapag idinagdag mo siya bilang contact.
+Isipin ang Monica bilang pribadong kuwaderno kung saan mapag-uugnay mo ang mga entry. Itala nang isang beses ang isang hapunan kasama si Rachel Green at makikita mo ito sa timeline ng iyong kaban at sa pahina ni Rachel. Hindi aabisuhan si Rachel kapag idinagdag mo siya bilang contact.
 
 Magagamit mo ang Monica kahit wala nang iba pa. Kung pipiliin mong magkonekta ng AI assistant, mababawi mo ang akses nito sa ibang pagkakataon.
 

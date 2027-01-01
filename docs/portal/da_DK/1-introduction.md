@@ -13,7 +13,7 @@ Monica er en open source personlig database for dit liv. Hold styr på de mennes
 
 ## Hvad Monica er
 
-Tænk på Monica som en privat notesbog, hvor du kan forbinde indlæg. Registrer en middag med Rachel Green én gang, og find den både i din dagbog og på Rachels side. At tilføje Rachel som kontakt giver hende ikke besked.
+Tænk på Monica som en privat notesbog, hvor du kan forbinde indlæg. Registrer en middag med Rachel Green én gang, og find den både på tidslinjen i din boks og på Rachels side. At tilføje Rachel som kontakt giver hende ikke besked.
 
 Du kan bruge Monica for sig selv. Hvis du vælger at forbinde en AI-assistent, kan du tilbagekalde dens adgang senere.
 

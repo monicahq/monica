@@ -13,7 +13,7 @@ Monica, hayatınız için açık kaynaklı bir kişisel veritabanıdır. Değer 
 
 ## Monica nedir
 
-Monica’yı, kayıtları birbirine bağlayabildiğiniz özel bir defter gibi düşünün. Rachel Green ile yediğiniz bir akşam yemeğini bir kez kaydedin; onu hem günlüğünüzde hem de Rachel’in sayfasında bulun. Rachel’i kişi olarak eklemek ona bildirim göndermez.
+Monica’yı, kayıtları birbirine bağlayabildiğiniz özel bir defter gibi düşünün. Rachel Green ile yediğiniz bir akşam yemeğini bir kez kaydedin; onu hem kasanızın zaman çizelgesinde hem de Rachel’in sayfasında bulun. Rachel’i kişi olarak eklemek ona bildirim göndermez.
 
 Monica’yı tek başına kullanabilirsiniz. Bir yapay zekâ asistanı bağlamayı seçerseniz, erişimini sonradan iptal edebilirsiniz.
 

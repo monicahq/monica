@@ -13,7 +13,7 @@ Is bunachar sonraí pearsanta foinse oscailte do do shaol é Monica. Coinnigh s�
 
 ## Cad is Monica ann
 
-Smaoinigh ar Monica mar leabhar nótaí príobháideach inar féidir leat iontrálacha a nascadh le chéile. Taifead dinnéar le Rachel Green uair amháin agus gheobhaidh tú é i do dhialann agus ar leathanach Rachel araon. Má chuireann tú Rachel leis mar theagmhálaí, ní chuirtear é sin in iúl di.
+Smaoinigh ar Monica mar leabhar nótaí príobháideach inar féidir leat iontrálacha a nascadh le chéile. Taifead dinnéar le Rachel Green uair amháin agus gheobhaidh tú é ar amlíne do thaisceadáin agus ar leathanach Rachel araon. Má chuireann tú Rachel leis mar theagmhálaí, ní chuirtear é sin in iúl di.
 
 Is féidir leat Monica a úsáid as féin. Má roghnaíonn tú cúntóir AI a nascadh, is féidir leat a rochtain a chúlghairm níos déanaí.
 

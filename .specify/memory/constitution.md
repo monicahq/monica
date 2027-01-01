@@ -8,8 +8,8 @@ Modified: Governance (the strategy comes before spec/ and this file).
 Added: XII. Personal Data Is Portable.
 Removed: none.
 
-Follow-up owed: the account export leaves out possessions, knowledge and the account's locations, and
-specs/104-knowledge FR-012 keeps knowledge outside exports. Principle XII requires all three.
+Follow-up owed: close the adoption gaps listed in XII. This supersedes the temporary export
+exclusion in specs/104-knowledge FR-012 without changing its restriction on sharing.
 -->
 # Monica Constitution
 
@@ -240,14 +240,20 @@ the ones that go stale first, so length costs accuracy as well as attention.
 
 ### XII. Personal Data Is Portable
 
-Everything a person documents in Monica MUST be in the account export, in a documented and versioned
-format, and importing that file into another instance MUST restore it. A change that adds a kind of
-content MUST add it to the export and to the import in the same pull request. An export MUST NOT
-depend on a payment, and an account above a cap keeps the right to it.
+The account export MUST carry the current personal content of the selected vaults, including archived
+records, their files and the account data needed to interpret them, in a documented, versioned format.
+Export MUST remain free even above a cap. A destination that cannot fit the import MUST explain the
+limit before writing anything. Otherwise importing into an empty vault MUST restore the content and
+its relationships. Destination limits never restrict export from the source.
 
-The export leaves out what is not documentation of a life: credentials, keys, connected services,
-share links, notification channels, billing, the changelog and record snapshots. Leaving out anything
-else is an amendment.
+Deleted records and detached values are outside the current content. To protect access and privacy,
+exclude credentials, keys, connected services, share links, notification channels, billing, the
+changelog and record snapshots. Any further permanent exclusion requires an amendment.
+
+At adoption, account transfers omit possessions, Knowledge and account locations. These are gaps to
+close, not permanent exclusions. Remove each entry here when a round trip test proves it restored.
+From adoption, every new kind of personal content or field MUST ship with export, import and a round
+trip test in the same pull request, even in an area with an existing gap.
 
 Rationale: people stay because they love Monica, not because leaving is difficult. An export that
 misses one kind of content fails without warning, on the day somebody needs it.
@@ -415,7 +421,9 @@ The strategy itself changes only by a deliberate decision of the maintainers.
 This constitution supersedes every other convention and habit. Where it conflicts with a comment, a
 past pull request or an older document other than the strategy, this file wins. Where it conflicts
 with what the codebase demonstrably does, that is a defect in one of the two, and the pull request
-that discovers it MUST say which and fix it rather than leave both standing.
+that discovers it MUST say which and fix it rather than leave both standing. The only exception is
+an adoption gap explicitly listed in the relevant principle. Unrelated changes need not close it
+and no change may widen it.
 
 Within the strategy, `spec/` is the source of truth for what the product does: `spec/spec.md` for the
 product itself, and the numbered files in `spec/models/` for each object's rules. This file governs

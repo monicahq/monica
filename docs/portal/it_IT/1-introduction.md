@@ -13,7 +13,7 @@ Monica è un database personale open source per la tua vita. Tieni traccia delle
 
 ## Cos’è Monica
 
-Pensa a Monica come a un taccuino privato in cui puoi collegare le voci tra loro. Registra una volta sola una cena con Rachel Green e la ritrovi sia nel tuo diario sia nella pagina di Rachel. Se aggiungi Rachel come contatto, lei non riceve alcun avviso.
+Pensa a Monica come a un taccuino privato in cui puoi collegare le voci tra loro. Registra una volta sola una cena con Rachel Green e la ritrovi sia nella cronologia della tua cassaforte sia nella pagina di Rachel. Se aggiungi Rachel come contatto, lei non riceve alcun avviso.
 
 Puoi usare Monica senza nient’altro. Se scegli di collegare un assistente IA, in seguito potrai revocarne l’accesso.
 

@@ -13,7 +13,7 @@ Monica yra atvirojo kodo asmeninė jūsų gyvenimo duomenų bazė. Sekite žmone
 
 ## Kas yra Monica
 
-Įsivaizduokite Monica kaip privatų užrašų sąsiuvinį, kuriame galite susieti įrašus. Vieną kartą užrašykite vakarienę su Rachel Green ir rasite ją tiek savo dienoraštyje, tiek Rachel puslapyje. Pridėjus Rachel kaip kontaktą, jai apie tai nepranešama.
+Įsivaizduokite Monica kaip privatų užrašų sąsiuvinį, kuriame galite susieti įrašus. Vieną kartą užrašykite vakarienę su Rachel Green ir rasite ją tiek savo seifo laiko juostoje, tiek Rachel puslapyje. Pridėjus Rachel kaip kontaktą, jai apie tai nepranešama.
 
 Monica galite naudotis ir be kitų priemonių. Jei nuspręsite prijungti DI asistentą, vėliau galėsite atšaukti jo prieigą.
 

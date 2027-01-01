@@ -75,7 +75,7 @@ When step 8 added an endpoint: its tool under `app/Mcp/Tools`, per `.claude/rule
 
 ## 11. Account export and import
 
-Constitution principle XII: a new kind of content, or a new field on one, is written by `app/Actions/WriteAccountExport.php`, read back by `app/Actions/ReadMonicaFile.php` and `app/Actions/WritesMonicaItems.php`, and proven by a round trip in `tests/Unit/Actions/AccountTransferRoundTripTest.php`. Skip when what an account holds did not change, or when the principle leaves it out of the export.
+Under [principle XII](../../../.specify/memory/constitution.md#xii-personal-data-is-portable), check every new kind of personal content or field, even in an area with a documented gap. Verify that `app/Actions/WriteAccountExport.php` writes it and `app/Actions/ReadMonicaFile.php` and `app/Actions/WritesMonicaItems.php` restore it. Prove the round trip in `tests/Unit/Actions/AccountTransferRoundTripTest.php`. Skip when the change affects no personal content or only a permanent exclusion. Unrelated changes need not close existing gaps.
 
 ## 12. Product docs and help bubble
 

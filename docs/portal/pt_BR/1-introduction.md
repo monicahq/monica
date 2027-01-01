@@ -13,7 +13,7 @@ O Monica é um banco de dados pessoal de código aberto para a sua vida. Acompan
 
 ## O que é o Monica
 
-Pense no Monica como um caderno privado em que você pode conectar registros. Anote um jantar com Rachel Green uma única vez e encontre-o tanto no seu diário quanto na página da Rachel. Adicionar a Rachel como contato não a notifica.
+Pense no Monica como um caderno privado em que você pode conectar registros. Anote um jantar com Rachel Green uma única vez e encontre-o tanto na linha do tempo do seu cofre quanto na página da Rachel. Adicionar a Rachel como contato não a notifica.
 
 Você pode usar o Monica sozinho. Se decidir conectar um assistente de IA, poderá revogar o acesso dele depois.
 

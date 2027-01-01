@@ -10,7 +10,7 @@
 
 ## Strategic alignment
 
-<!-- For product decisions only. Omit this section for fixes that restore existing behaviour and routine maintenance. Read docs/STRATEGY.md before filling it in. -->
+<!-- For product decisions only. Omit this section for fixes that restore existing behaviour and routine maintenance. Read docs/STRATEGY.md first. On a conflict, follow its Governance section before drafting the specification. -->
 
 - **Problem**: [What real problem does this solve?]
 - **Strategic pillar**: [Link to the relevant pillar in ../../docs/STRATEGY.md.]

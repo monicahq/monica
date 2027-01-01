@@ -5,6 +5,8 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 # Monica strategy
 
+**Version:** 1.0 · **Last reviewed:** 2027-01-01 · **Maintained by:** Monica project maintainers
+
 **Monica is your open-source personal database for life.**
 
 This strategy guides product decisions across the application, marketing website, mobile applications, CLI, integrations, and documentation. It describes what we want Monica to become. For what you can do today, see the [user guide](https://my.monicahq.com/docs).
@@ -23,9 +25,7 @@ We want information documented today to remain useful and accessible decades fro
 
 ## Positioning
 
-Use the opening sentence as our tagline. When a longer introduction is needed, use this description:
-
-> Monica is an open-source personal database for documenting your life. It helps you remember the people you care about, the things you own, the experiences you live, and the knowledge you accumulate, while keeping you in control of your information.
+Monica is an open-source personal database for documenting your life. It helps you remember the people you care about, the things you own, the experiences you live, and the knowledge you accumulate, while keeping you in control of your information.
 
 Unlike traditional note-taking applications, Monica organizes personal information into structured, interconnected records that become more valuable over time.
 
@@ -61,11 +61,9 @@ People should be able to change assistants without losing years of accumulated k
 
 Monica should be as useful to external agents and applications as it is to humans using its interface.
 
-AI is a means of making personal information more useful, not the reason Monica exists.
+Monica must remain fully useful without AI. Personal knowledge must outlive the tools used to access it.
 
-Monica must remain fully useful without AI. People choose whether to connect an assistant, what it can access, and when to revoke that access. Before granting access, they should understand what the assistant can read or change. No particular provider should be required.
-
-We build the memory. People choose the intelligence that uses it.
+People choose whether to connect an assistant, what it can access, and when to revoke that access. Before granting access, they should understand what the assistant can read or change. No particular provider should be required.
 
 ### 4. Data ownership
 
@@ -80,7 +78,7 @@ People should stay because they love Monica, not because leaving is difficult.
 ## Product principles
 
 - **Simplicity.** Powerful features should be easy to understand and use.
-- **Privacy.** Monica will never track people or rely on advertising. Personal information should never become an advertising asset.
+- **Privacy.** Monica will never sell personal information, use it for advertising, or track people for commercial profiling. We must explain what operational data we collect and limit it to what we need to run and protect the service.
 - **Independence.** Users should not depend on a particular company, platform, or AI provider to access their personal knowledge.
 - **Longevity.** Build for decades, not technology cycles.
 - **Interoperability.** Personal information should be accessible through documented APIs and open protocols.
@@ -150,17 +148,22 @@ When two desirable outcomes conflict, we generally favour:
 - Explicit user intent over automatic decisions.
 - Meaningful human relationships over automated interactions.
 
-When we make an exception, record what we chose and why in the feature specification.
+When we depart from a preference, record what we chose and why in the feature specification. A preference cannot override a product boundary.
 
 ### Where we draw the line
 
-These examples illustrate decisions, not a roadmap.
+**Monica documents life. It does not need to manage every activity in it.** Ask what someone will want to remember later and where our responsibility should end. These examples illustrate decisions, not a roadmap.
 
 | We would consider | We would decline | Why |
 | --- | --- | --- |
 | Remind me of a friend's birthday | Send birthday wishes on my behalf automatically | I decide how to reach out. |
 | Show when I last saw a friend | Score the quality of our friendship | Memories help me reflect without ranking people. |
-| Keep a bicycle's repair history and receipts | Store arbitrary files as a cloud drive | The files give context to something I own. |
+| Record repairs and what I spent on my bicycle | Run my household accounts | Costs tell the history of a possession. |
+| Keep health information I choose to record | Diagnose a medical condition | I can recall what happened without relying on Monica for medical advice. |
+| Remember a trip, the places I visited and the people I met | Book flights | I want to revisit the experience. |
+| Save a recipe and a friend's food preferences | Manage weekly meals and grocery orders | I want to remember what my guests enjoy. |
+| Keep my employment history and remember former colleagues | Assign tasks to my team | My work history belongs to me. |
+| Attach a receipt to a bicycle | Store arbitrary files as a cloud drive | The file gives context to something I own. |
 | Let an assistant I choose retrieve a memory | Require one AI provider to read my notes | I keep access when I change tools. |
 | Export my records in an open format | Make me renew my subscription to get them back | My data stays mine when I leave. |
 | Remind me about a date I chose | Reward me for opening Monica every day | My time matters more than daily engagement. |
@@ -192,10 +195,17 @@ Ultimately, Monica should help people be more present in their lives, not spend 
 
 ## Governance
 
-This document is the authoritative reference for Monica's product strategy.
+This document is the authoritative reference for Monica's product strategy. Other Monica projects should link to the [canonical strategy](https://github.com/monicahq/monica/blob/main/docs/STRATEGY.md) rather than keep their own copies.
 
-The [product specification](../spec/spec.md) defines what Monica does. The [constitution](../.specify/memory/constitution.md) defines how we build it. [Feature specifications](../specs/) record individual decisions. This document defines why.
+| Question | Authoritative source |
+| --- | --- |
+| Should we build this? | [Product strategy](#how-we-make-product-decisions) |
+| What should it do? | [Product specification](../spec/spec.md) and [model rules](../spec/models/) |
+| How should we build it? | [Constitution](../.specify/memory/constitution.md) |
+| What did we decide for a particular feature? | [Feature specifications](../specs/) at the time of the decision |
+| What can people do today? | Behaviour verified in the version they use |
+| How should an agent work in this repository? | [Agent instructions](../AGENTS.md) |
 
-If a proposal conflicts with this strategy, name the conflict before proceeding. Correct conflicting specifications, marketing content, documentation, or [agent instructions](../AGENTS.md). When the product falls short, describe the current limitation honestly rather than presenting the goal as a feature. See [how to contribute](../README.md#contribute).
+If a proposal crosses a boundary, cite it, recommend declining the proposal as written and pause for a maintainer's decision. If current guidance conflicts with the strategy, correct the guidance. Preserve the history of earlier decisions. When the product falls short, describe the limitation in the guide rather than presenting the goal as a feature. See [how to contribute](../README.md#contribute).
 
 Only the project maintainers can approve a change in strategy. Propose it explicitly in a pull request, explain the decision and its consequences, and identify the documents that need to change. A feature implementation or a change in marketing copy cannot silently change the strategy.

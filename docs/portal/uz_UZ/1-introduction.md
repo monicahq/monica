@@ -13,7 +13,7 @@ Monica hayotingiz uchun ochiq manbali shaxsiy maʼlumotlar bazasidir. Qadrlaydig
 
 ## Monica nima
 
-Monica’ni yozuvlarni bir-biriga bogʻlashingiz mumkin boʻlgan shaxsiy daftar deb tasavvur qiling. Rachel Green bilan boʻlgan kechki ovqatni bir marta yozing va uni ham kundaligingizda, ham Rachel sahifasida toping. Rachel’ni kontakt sifatida qoʻshish unga xabar bermaydi.
+Monica’ni yozuvlarni bir-biriga bogʻlashingiz mumkin boʻlgan shaxsiy daftar deb tasavvur qiling. Rachel Green bilan boʻlgan kechki ovqatni bir marta yozing va uni ham seyfingiz xronologiyasida, ham Rachel sahifasida toping. Rachel’ni kontakt sifatida qoʻshish unga xabar bermaydi.
 
 Monica’dan boshqa hech narsa ulamasdan foydalanishingiz mumkin. Agar AI yordamchini ulashni tanlasangiz, keyinroq uning kirish huquqini bekor qilishingiz mumkin.
 

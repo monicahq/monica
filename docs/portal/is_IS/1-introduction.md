@@ -13,7 +13,7 @@ Monica er persónulegur gagnagrunnur með opnum frumkóða fyrir lífið þitt. 
 
 ## Hvað Monica er
 
-Hugsaðu um Monicu sem einkaminnisbók þar sem þú getur tengt færslur saman. Skráðu kvöldverð með Rachel Green einu sinni og þú finnur hann bæði í dagbókinni þinni og á síðu Rachel. Þótt þú bætir Rachel við sem tengilið fær hún enga tilkynningu.
+Hugsaðu um Monicu sem einkaminnisbók þar sem þú getur tengt færslur saman. Skráðu kvöldverð með Rachel Green einu sinni og þú finnur hann bæði á tímalínu hvelfingarinnar þinnar og á síðu Rachel. Þótt þú bætir Rachel við sem tengilið fær hún enga tilkynningu.
 
 Þú getur notað Monicu eina og sér. Ef þú velur að tengja gervigreindaraðstoðarmann geturðu afturkallað aðgang hans síðar.
 

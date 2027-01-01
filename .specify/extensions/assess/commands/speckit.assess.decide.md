@@ -32,7 +32,7 @@ $ARGUMENTS
    - **Evidence strength** — how well-supported, vs. assumption-driven? (from `research.md`)
    - **Value vs. cost of inaction** — does solving it beat doing nothing? (from `problem.md`)
    - **Feasibility / appetite fit** — is there a credible option within a sane appetite? (from `concept.md`)
-   - **Strategic fit**: For product proposals, read [Monica's strategy](../../../../docs/STRATEGY.md). Name the pillar served and check the product boundaries. If the proposal crosses one, choose `kill` and cite the conflict. If the fit is unclear, choose `needs-clarification`. Skip this check for maintenance and fixes that restore existing behaviour.
+   - **Strategic fit**: For product proposals, read [Monica's strategy](../../../../docs/STRATEGY.md). Name the pillar served. If the fit is unclear or a boundary is crossed, record `needs-clarification` and pause the handoff. For a conflict, cite the boundary, recommend declining the proposal as written and ask a maintainer to decide. Skip this check for maintenance and fixes that restore existing behaviour.
    - **Risk posture** — are the major risks understood and acceptably mitigated? Rate with the same positive polarity as the other criteria: `strong` = key risks identified and credibly mitigated; `weak` = serious, unmitigated risk. (from all artifacts)
 2. **Reach a verdict**:
    - **go** — the idea is worth specifying. Requires problem validity `adequate`+, **evidence strength `adequate`+ (never `weak` or `unknown`)**, and a recommended concept option. If evidence is `weak`/`unknown`, the verdict is `needs-clarification`, not `go`.
@@ -85,7 +85,7 @@ Write `ASSESS_DIR/decision.md`:
 - The path `.specify/assessments/<ASSESS_SLUG>/decision.md`.
 - The next step, by verdict:
   - **go** → `__SPECKIT_COMMAND_SPECIFY__` using the handoff summary as its input.
-  - **needs-clarification** → re-run the named stage (e.g. `__SPECKIT_COMMAND_ASSESS_RESEARCH__ slug=<ASSESS_SLUG>`).
+  - **needs-clarification** → wait for a maintainer's decision on a strategy conflict. Otherwise revisit the named stage (e.g. `__SPECKIT_COMMAND_ASSESS_RESEARCH__ slug=<ASSESS_SLUG>`).
   - **kill** → none; the assessment is closed. The record remains for future reference.
 
 ## Guardrails

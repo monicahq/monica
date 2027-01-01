@@ -13,7 +13,7 @@ Monica ist eine quelloffene persönliche Datenbank für Ihr Leben. Behalten Sie 
 
 ## Was Monica ist
 
-Stellen Sie sich Monica als privates Notizbuch vor, in dem Sie Einträge miteinander verknüpfen können. Halten Sie ein Abendessen mit Rachel Green einmal fest und finden Sie es sowohl in Ihrem Tagebuch als auch auf Rachels Seite. Wenn Sie Rachel als Kontakt hinzufügen, wird sie nicht benachrichtigt.
+Stellen Sie sich Monica als privates Notizbuch vor, in dem Sie Einträge miteinander verknüpfen können. Halten Sie ein Abendessen mit Rachel Green einmal fest und finden Sie es sowohl in der Chronik Ihres Tresors als auch auf Rachels Seite. Wenn Sie Rachel als Kontakt hinzufügen, wird sie nicht benachrichtigt.
 
 Sie können Monica für sich allein nutzen. Wenn Sie sich entscheiden, einen KI-Assistenten zu verbinden, können Sie ihm den Zugriff später wieder entziehen.
 

@@ -13,7 +13,7 @@ Monica là một cơ sở dữ liệu cá nhân mã nguồn mở cho cuộc số
 
 ## Monica là gì
 
-Hãy hình dung Monica như một cuốn sổ riêng nơi bạn có thể kết nối các mục với nhau. Ghi lại một bữa tối với Rachel Green một lần và tìm thấy nó cả trong nhật ký của bạn lẫn trên trang của Rachel. Việc thêm Rachel làm liên hệ không gửi thông báo cho cô ấy.
+Hãy hình dung Monica như một cuốn sổ riêng nơi bạn có thể kết nối các mục với nhau. Ghi lại một bữa tối với Rachel Green một lần và tìm thấy nó cả trên dòng thời gian của kho lẫn trên trang của Rachel. Việc thêm Rachel làm liên hệ không gửi thông báo cho cô ấy.
 
 Bạn có thể chỉ dùng riêng Monica. Nếu bạn chọn kết nối một trợ lý AI, sau này bạn có thể thu hồi quyền truy cập của nó.
 
