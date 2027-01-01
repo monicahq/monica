@@ -471,7 +471,7 @@ return [
             'label' => 'Slovenščina',
             'region' => 'Slovenija',
             'currency' => 'eur',
-            'date_format' => 'd. m. Y',
+            'date_format' => 'j. n. Y',
             'number_format' => 'dot_comma',
             'flag' => 'radial-gradient(circle at 50% 65%, #fff 0 25%, #005da4 30%) 22% 30% / 24% 38% no-repeat, linear-gradient(to bottom, #fff 0 33%, #005da4 33% 66%, #ed1c24 66%)',
             'typography' => [
