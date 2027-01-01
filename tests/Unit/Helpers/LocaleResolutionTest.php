@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -125,6 +125,8 @@ final class LocaleResolutionTest extends TestCase
     {
         return [
             'a language and a region both shipped' => ['fr-FR', 'fr_FR'],
+            'canadian french, named' => ['fr-CA', 'fr_CA'],
+            'belgian french, which france answers for' => ['fr-BE', 'fr_FR'],
             'a language shipped, with no region named' => ['fr', 'fr_FR'],
             'a region not shipped, for a language that is' => ['fr-CH', 'fr_FR'],
             'brazilian portuguese, named' => ['pt-BR', 'pt_BR'],
@@ -140,6 +142,23 @@ final class LocaleResolutionTest extends TestCase
             'the traditional script, with a region' => ['zh-Hant-TW', 'zh_TW'],
             'hong kong, which reads traditional chinese' => ['zh-HK', 'zh_TW'],
             'macau, which reads traditional chinese' => ['zh-MO', 'zh_TW'],
+            'romanian, named' => ['ro-RO', 'ro_RO'],
+            'romanian with no region' => ['ro', 'ro_RO'],
+            'moldova, which reads romanian' => ['ro-MD', 'ro_RO'],
+            'spanish with no region, which one locale answers for' => ['es', 'es_ES'],
+            'the spanish of spain, named' => ['es-ES', 'es_ES'],
+            'equatorial guinea, which reads the spanish of spain' => ['es-GQ', 'es_ES'],
+            'the spanish of latin america, named by its numeric region' => ['es-419', 'es_419'],
+            'latin american spanish ahead of plain spanish' => ['es-419,es;q=0.9', 'es_419'],
+            'mexico, which reads latin american spanish' => ['es-MX', 'es_419'],
+            'argentina, which reads latin american spanish' => ['es-AR', 'es_419'],
+            'colombia, which reads latin american spanish' => ['es-CO', 'es_419'],
+            'chile, which reads latin american spanish' => ['es-CL', 'es_419'],
+            'peru, which reads latin american spanish' => ['es-PE', 'es_419'],
+            'spanish speakers in the united states' => ['es-US', 'es_419'],
+            'a refused language is not announced' => ['es-MX;q=0,fr', 'fr_FR'],
+            'indonesian, named' => ['id-ID', 'id_ID'],
+            'indonesian with no region' => ['id', 'id_ID'],
             'american english, reaching the one english shipped' => ['en-US', 'en'],
             'a language not shipped' => ['kl-GL', null],
             'a bare language not shipped' => ['kl', null],

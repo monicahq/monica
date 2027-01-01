@@ -10,13 +10,45 @@ declare(strict_types=1);
 namespace Tests\Feature\Views\Components\Docs;
 
 use App\Models\User;
+use Dom\HTMLDocument;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
 final class HeaderTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    #[DataProvider('documentationPages')]
+    public function it_starts_every_documentation_page_with_a_link_that_skips_to_the_content(string $url): void
+    {
+        $html = $this->get($url)->assertOk()->getContent();
+        $document = HTMLDocument::createFromString($html, LIBXML_NOERROR);
+        $first = $document->body->querySelector('a[href], button, input, select, textarea, summary, [tabindex]');
+        $content = $document->getElementById('main-content');
+
+        $this->assertSame('#main-content', $first->getAttribute('href'));
+        $this->assertSame('Skip to the content', mb_trim($first->textContent));
+        $this->assertSame('MAIN', $content->tagName);
+        $this->assertSame('-1', $content->getAttribute('tabindex'));
+    }
+
+    /**
+     * @return array<string, array{string}>
+     */
+    public static function documentationPages(): array
+    {
+        return [
+            'the way in' => ['/docs'],
+            'the product guide' => ['/docs/en'],
+            'the API reference' => ['/docs/api/introduction'],
+            'the API changelog' => ['/docs/api/changelog'],
+            'the MCP guide' => ['/docs/mcp'],
+            'the CardDAV guide' => ['/docs/carddav'],
+        ];
+    }
 
     #[Test]
     public function it_draws_the_navigation_of_the_marketing_site(): void

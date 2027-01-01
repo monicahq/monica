@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -29,14 +29,17 @@ final class NameFilingTest extends TestCase
             'da_DK' => ['da_DK', [['Andersen', 'Søren', null], ['Christensen', 'Mette', null], ['Hansen', 'Lars', null], ['Jensen', 'Freja', null], ['Nielsen', 'Anders', null]], ['Søren', 'Mette', 'Lars', 'Freja', 'Anders']],
             'de_DE' => ['de_DE', [['Becker', 'Ursula', null], ['Fischer', 'Stefan', null], ['Müller', 'Klaus', null], ['Schmidt', 'Heike', null], ['Weber', 'Anke', null]], ['Ursula', 'Stefan', 'Klaus', 'Heike', 'Anke']],
             'el_GR' => ['el_GR', [['Αλεξίου', 'Σοφία', null], ['Βλάχος', 'Νίκος', null], ['Γεωργίου', 'Μαρία', null], ['Δημητρίου', 'Ελένη', null], ['Παπαδόπουλος', 'Γιώργος', null]], ['Σοφία', 'Νίκος', 'Μαρία', 'Ελένη', 'Γιώργος']],
+            'es_419' => ['es_419', [['Álvarez', 'Ximena', null], ['de la Cruz', 'Mateo', null], ['Gutiérrez', 'Valentina', null], ['Nuñez', 'Santiago', null], ['Ñáñez', 'Camila', null]], ['Ximena', 'Mateo', 'Valentina', 'Santiago', 'Camila']],
             'es_ES' => ['es_ES', [['García', 'Sofía', null], ['López', 'Pablo', null], ['Martínez', 'Lucía', null], ['Rodríguez', 'Javier', null], ['Sánchez', 'Carmen', null]], ['Sofía', 'Pablo', 'Lucía', 'Javier', 'Carmen']],
             'fi_FI' => ['fi_FI', [['Heikkinen', 'Ville', null], ['Korhonen', 'Sanna', null], ['Mäkinen', 'Pekka', null], ['Nieminen', 'Liisa', null], ['Virtanen', 'Aino', null]], ['Ville', 'Sanna', 'Pekka', 'Liisa', 'Aino']],
             'fil_PH' => ['fil_PH', [['Bautista', 'Rosa', null], ['Cruz', 'Miguel', null], ['Mendoza', 'Jose', null], ['Reyes', 'Carlo', null], ['Santos', 'Andrea', null]], ['Rosa', 'Miguel', 'Jose', 'Carlo', 'Andrea']],
+            'fr_CA' => ['fr_CA', [['Tremblay', 'Émile', null], ['Gagnon', 'Chantal', null], ['Bouchard', 'Mathieu', null], ['Roy', 'Geneviève', null], ['Côté', 'Olivier', null]], ['Mathieu', 'Olivier', 'Chantal', 'Geneviève', 'Émile']],
             'fr_FR' => ['fr_FR', [['Bernard', 'Théo', null], ['Dubois', 'Sophie', null], ['Lefèvre', 'Nicolas', null], ['Martin', 'Élodie', null], ['Petit', 'Camille', null]], ['Théo', 'Sophie', 'Nicolas', 'Élodie', 'Camille']],
             'ga_IE' => ['ga_IE', [['Breathnach', 'Siobhán', null], ['Céitinn', 'Pádraig', null], ['Daltún', 'Niamh', null], ['Nuinseann', 'Ciarán', null], ['Seoighe', 'Aoife', null]], ['Siobhán', 'Pádraig', 'Niamh', 'Ciarán', 'Aoife']],
             'hi_IN' => ['hi_IN', [['गुप्ता', 'राहुल', null], ['जोशी', 'अनीता', null], ['पटेल', 'विकास', null], ['मेहता', 'कविता', null], ['शर्मा', 'दीपक', null]], ['राहुल', 'अनीता', 'विकास', 'कविता', 'दीपक']],
             'hu_HU' => ['hu_HU', [['Balogh', 'Zoltán', null], ['Horváth', 'Péter', null], ['Kovács', 'László', null], ['Nagy', 'Erzsébet', null], ['Tóth', 'Anna', null]], ['Zoltán', 'Péter', 'László', 'Erzsébet', 'Anna']],
             'is_IS' => ['is_IS', [['Stefánsson', 'Jón', null], ['Guðmundsdóttir', 'Björk', null], ['Jónsdóttir', 'Anna', null], ['Árnadóttir', 'Sigríður', null], ['Þórsson', 'Kristján', null]], ['Anna', 'Björk', 'Jón', 'Kristján', 'Sigríður']],
+            'id_ID' => ['id_ID', [['Hidayat', 'Rina', null], ['Nugroho', 'Siti', null], ['Pratama', 'Budi', null], ['Santoso', 'Dewi', null], ['Wibowo', 'Agus', null]], ['Agus', 'Budi', 'Dewi', 'Rina', 'Siti']],
             'it_IT' => ['it_IT', [['Bianchi', 'Sofia', null], ['Colombo', 'Marco', null], ['Esposito', 'Luca', null], ['Rossi', 'Giulia', null], ['Russo', 'Alessandro', null]], ['Sofia', 'Marco', 'Luca', 'Giulia', 'Alessandro']],
             'ja_JP' => ['ja_JP', [['あおき', 'はると', null], ['いとう', 'なおき', null], ['かとう', 'たろう', null], ['さとう', 'けんじ', null], ['たなか', 'あい', null]], ['はると', 'なおき', 'たろう', 'けんじ', 'あい']],
             'ko_KR' => ['ko_KR', [['강', '하늘', null], ['김', '유진', null], ['박', '서연', null], ['이', '민준', null], ['최', '가은', null]], ['하늘', '유진', '서연', '민준', '가은']],
@@ -46,6 +49,7 @@ final class NameFilingTest extends TestCase
             'pl_PL' => ['pl_PL', [['Kowalski', 'Zofia', null], ['Lewandowski', 'Tomasz', null], ['Nowak', 'Piotr', null], ['Wiśniewski', 'Katarzyna', null], ['Zieliński', 'Anna', null]], ['Zofia', 'Tomasz', 'Piotr', 'Katarzyna', 'Anna']],
             'pt_BR' => ['pt_BR', [['Alves', 'Vitória', null], ['Barbosa', 'Rafael', null], ['Lima', 'Lucas', null], ['Oliveira', 'Gabriel', null], ['Souza', 'Beatriz', null]], ['Vitória', 'Rafael', 'Lucas', 'Gabriel', 'Beatriz']],
             'pt_PT' => ['pt_PT', [['Almeida', 'Tiago', null], ['Costa', 'Rita', null], ['Ferreira', 'João', null], ['Rodrigues', 'Inês', null], ['Silva', 'Ana', null]], ['Tiago', 'Rita', 'João', 'Inês', 'Ana']],
+            'ro_RO' => ['ro_RO', [['Stanciu', 'Andrei', null], ['Șerban', 'Ioana', null], ['Tănase', 'Mihai', null], ['Toma', 'Elena', null], ['Țurcanu', 'Radu', null]], ['Andrei', 'Ioana', 'Mihai', 'Elena', 'Radu']],
             'ru_RU' => ['ru_RU', [['Андреев', 'Юлия', null], ['Белов', 'Сергей', null], ['Волков', 'Ольга', null], ['Иванов', 'Дмитрий', null], ['Смирнов', 'Анна', null]], ['Юлия', 'Сергей', 'Ольга', 'Дмитрий', 'Анна']],
             'si_LK' => ['si_LK', [['විජේසිංහ', 'අනුර', null], ['බණ්ඩාර', 'ගයාන්', null], ['ජයසූරිය', 'චමරි', null], ['ගුණවර්ධන', 'නිමල්', null], ['කුමාර', 'සුනිල්', null]], ['අනුර', 'ගයාන්', 'චමරි', 'නිමල්', 'සුනිල්']],
             'sv_SE' => ['sv_SE', [['Andersson', 'Ulf', null], ['Berg', 'Sara', null], ['Johansson', 'Lars', null], ['Lindqvist', 'Karin', null], ['Svensson', 'Anna', null]], ['Ulf', 'Sara', 'Lars', 'Karin', 'Anna']],

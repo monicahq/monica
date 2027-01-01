@@ -112,6 +112,8 @@
   ];
 @endphp
 
+<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:start-3 focus:top-3 focus:z-60 focus:rounded-md focus:bg-canvas focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-ink focus-ring">{{ __('Skip to the content') }}</a>
+
 <header class="relative z-40 border-b border-hairline bg-canvas print:hidden">
   <div class="relative mx-auto flex min-h-15 w-full max-w-390 flex-wrap items-center gap-x-8 gap-y-2 px-4 max-lg:py-3 sm:px-7">
     <a href="{{ MarketingSite::url('home') }}" class="flex items-center gap-2 rounded-md text-ink no-underline focus-ring">
