@@ -94,14 +94,14 @@ class PageSize
      * @param  Builder<TModel>|Relation<TModel, TDeclaringModel, mixed>  $query
      * @return LengthAwarePaginator<int, TModel>
      */
-    public static function paginate(Builder|Relation $query, int|string $size): LengthAwarePaginator
+    public static function paginate(Builder|Relation $query, int|string $size, ?int $total = null): LengthAwarePaginator
     {
-        $perPage = $size === self::ALL ? max($query->count(), 1) : (int) $size;
+        $perPage = $size === self::ALL ? max($total ?? $query->count(), 1) : (int) $size;
 
-        $paginator = $query->paginate($perPage);
+        $paginator = $query->paginate($perPage, total: $total);
 
         if ($paginator->currentPage() > $paginator->lastPage()) {
-            $paginator = $query->paginate($perPage, ['*'], 'page', $paginator->lastPage());
+            $paginator = $query->paginate($perPage, ['*'], 'page', $paginator->lastPage(), $total);
         }
 
         return $paginator->withQueryString();
