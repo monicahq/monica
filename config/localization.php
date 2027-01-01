@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -89,6 +89,21 @@ return [
             'date_format' => 'd/m/Y',
             'number_format' => 'dot_comma',
             'flag' => 'linear-gradient(to bottom, #fcdd09 0 11.11%, #da121a 11.11% 22.22%, #fcdd09 22.22% 33.33%, #da121a 33.33% 44.44%, #fcdd09 44.44% 55.55%, #da121a 55.55% 66.66%, #fcdd09 66.66% 77.77%, #da121a 77.77% 88.88%, #fcdd09 88.88%)',
+        ],
+        'cs_CZ' => [
+            'label' => 'Čeština',
+            'region' => 'Česko',
+            'currency' => 'czk',
+            'date_format' => 'j. n. Y',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to bottom right, #11457e 0 50%, transparent 50%) 0 0 / 50% 50% no-repeat, linear-gradient(to top right, #11457e 0 50%, transparent 50%) 0 100% / 50% 50% no-repeat, linear-gradient(to bottom, #fff 0 50%, #d7141a 50%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '“',
+                ],
+            ],
         ],
         'da_DK' => [
             'label' => 'Dansk',

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -127,6 +127,8 @@ final class LocaleResolutionTest extends TestCase
             'a language and a region both shipped' => ['fr-FR', 'fr_FR'],
             'a language shipped, with no region named' => ['fr', 'fr_FR'],
             'a region not shipped, for a language that is' => ['fr-CH', 'fr_FR'],
+            'czech, named' => ['cs-CZ', 'cs_CZ'],
+            'czech with no region named' => ['cs', 'cs_CZ'],
             'brazilian portuguese, named' => ['pt-BR', 'pt_BR'],
             'european portuguese, named' => ['pt-PT', 'pt_PT'],
             'portuguese with no region, which one locale answers for' => ['pt', 'pt_BR'],
