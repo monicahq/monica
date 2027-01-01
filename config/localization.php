@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -248,6 +248,19 @@ return [
             'date_format' => 'Y-m-d',
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, #fdb913 0 33%, #006a44 33% 66%, #c1272d 66%)',
+        ],
+        'ms_MY' => [
+            'label' => 'Bahasa Melayu',
+            'region' => 'Malaysia',
+            'currency' => 'myr',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            /* The crescent is a yellow disc with a blue one laid over it, and the star is a dot, as on the Turkish flag. */
+            'flag' => 'radial-gradient(circle at 68% 50%, #fc0 0 17%, transparent 17%) 0 0 / 50% 57.14% no-repeat, radial-gradient(circle at 46% 50%, #010066 0 23%, transparent 23%) 0 0 / 50% 57.14% no-repeat, radial-gradient(circle at 38% 50%, #fc0 0 30%, transparent 30%) 0 0 / 50% 57.14% no-repeat, linear-gradient(#010066, #010066) 0 0 / 50% 57.14% no-repeat, repeating-linear-gradient(to bottom, #c00 0 7.14%, #fff 7.14% 14.28%)',
+            'name_filing' => [
+                'files_under' => 'given',
+                'skipped_particles' => ['a/k', 'a/l', 'a/p', 'anak', 'b.', 'bin', 'binte', 'binti', 'bt', 'bt.', 'bte', 'bte.', 'd/o', 's/o'],
+            ],
         ],
         'nb_NO' => [
             'label' => 'Norsk bokmål',

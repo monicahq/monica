@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -41,6 +41,7 @@ final class NameFilingTest extends TestCase
             'ja_JP' => ['ja_JP', [['あおき', 'はると', null], ['いとう', 'なおき', null], ['かとう', 'たろう', null], ['さとう', 'けんじ', null], ['たなか', 'あい', null]], ['はると', 'なおき', 'たろう', 'けんじ', 'あい']],
             'ko_KR' => ['ko_KR', [['강', '하늘', null], ['김', '유진', null], ['박', '서연', null], ['이', '민준', null], ['최', '가은', null]], ['하늘', '유진', '서연', '민준', '가은']],
             'lt_LT' => ['lt_LT', [['Butkus', 'Tomas', null], ['Jankauskas', 'Rūta', null], ['Kazlauskas', 'Marius', null], ['Petrauskas', 'Jonas', null], ['Žukauskas', 'Aistė', null]], ['Tomas', 'Rūta', 'Marius', 'Jonas', 'Aistė']],
+            'ms_MY' => ['ms_MY', [['bin Abdullah', 'Ramli', null], ['binti Nawawi', 'Zaharah', null], ['bin Sidek', 'Shahnon', null], ['a/p Manoharan', 'Malathi', null], ['binti Mohd. Arshad', 'Siti Aishah', null]], ['Malathi', 'Ramli', 'Shahnon', 'Siti Aishah', 'Zaharah']],
             'nb_NO' => ['nb_NO', [['Berg', 'Sigrid', null], ['Dahl', 'Olav', null], ['Hansen', 'Kari', null], ['Johansen', 'Ingrid', null], ['Larsen', 'Erik', null]], ['Sigrid', 'Olav', 'Kari', 'Ingrid', 'Erik']],
             'nl_NL' => ['nl_NL', [['Bakker', 'Willem', null], ['Jansen', 'Sanne', null], ['Mulder', 'Pieter', null], ['Smit', 'Lotte', null], ['Visser', 'Daan', null]], ['Willem', 'Sanne', 'Pieter', 'Lotte', 'Daan']],
             'pl_PL' => ['pl_PL', [['Kowalski', 'Zofia', null], ['Lewandowski', 'Tomasz', null], ['Nowak', 'Piotr', null], ['Wiśniewski', 'Katarzyna', null], ['Zieliński', 'Anna', null]], ['Zofia', 'Tomasz', 'Piotr', 'Katarzyna', 'Anna']],
@@ -129,6 +130,20 @@ final class NameFilingTest extends TestCase
     {
         $this->assertStringStartsWith('leyen', NameFiling::sortName(locale: 'de_DE', family: 'von der Leyen', given: 'Ursula', additional: null));
         $this->assertStringStartsWith('zur linde', NameFiling::sortName(locale: 'de_DE', family: 'Zur Linde', given: 'Otto', additional: null));
+    }
+
+    #[Test]
+    public function it_files_a_malaysian_name_under_the_given_name_and_ignores_the_filial_particle(): void
+    {
+        $this->assertSame('zaharah nawawi binti', NameFiling::sortName(locale: 'ms_MY', family: 'binti Nawawi', given: 'Zaharah', additional: null));
+        $this->assertSame('shahnon sidek bin', NameFiling::sortName(locale: 'ms_MY', family: 'Bin Sidek', given: 'Shahnon', additional: null));
+        $this->assertSame('ramli abdullah b.', NameFiling::sortName(locale: 'ms_MY', family: 'b. Abdullah', given: 'Ramli', additional: null));
+        $this->assertSame('siti aishah mohd. arshad bt.', NameFiling::sortName(locale: 'ms_MY', family: 'bt. Mohd. Arshad', given: 'Siti Aishah', additional: null));
+        $this->assertSame('malathi manoharan d/o', NameFiling::sortName(locale: 'ms_MY', family: 'd/o Manoharan', given: 'Malathi', additional: null));
+        $this->assertSame('kanang langkau anak', NameFiling::sortName(locale: 'ms_MY', family: 'anak Langkau', given: 'Kanang', additional: null));
+        $this->assertSame('ahmad shah ibni sultan abu bakar', NameFiling::sortName(locale: 'ms_MY', family: 'ibni Sultan Abu Bakar', given: 'Ahmad Shah', additional: null));
+        $this->assertSame('zainal binjai', NameFiling::sortName(locale: 'ms_MY', family: 'Binjai', given: 'Zainal', additional: null));
+        $this->assertSame('ahmad bin abdullah', NameFiling::sortName(locale: 'ms_MY', family: 'Abdullah', given: 'Ahmad', additional: 'bin'));
     }
 
     #[Test]
