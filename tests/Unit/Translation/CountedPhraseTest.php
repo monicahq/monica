@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,6 +19,7 @@ final class CountedPhraseTest extends TestCase
     /** @var array<string, int> */
     private const array WORDINGS_PER_LOCALE = [
         'ar_SA' => 6,
+        'fa_IR' => 2,
         'bn_BD' => 2,
         'ca_ES' => 2,
         'da_DK' => 2,

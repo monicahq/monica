@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -30,6 +30,7 @@ return [
         'de' => 'de_DE',
         'el' => 'el_GR',
         'es' => 'es_ES',
+        'fa' => 'fa_IR',
         'fi' => 'fi_FI',
         'fil' => 'fil_PH',
         'ga' => 'ga_IE',

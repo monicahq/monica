@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -12,6 +12,7 @@ namespace Tests\Unit\Providers;
 use App\Console\Commands\MakeAdministratorCommand;
 use App\Models\User;
 use App\Providers\AppServiceProvider;
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Collection as EloquentCollection;
 use Illuminate\Foundation\Events\DiagnosingHealth;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -46,6 +47,19 @@ use Tests\TestCase;
 final class AppServiceProviderTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[Test]
+    public function it_writes_persian_dates_in_western_digits_after_the_locale_has_changed_back_and_forth(): void
+    {
+        app()->setLocale('fa_IR');
+        app()->setLocale('fr_FR');
+        app()->setLocale('fa_IR');
+
+        $date = CarbonImmutable::create(2027, 3, 21);
+
+        $this->assertSame('21 مارس 2027', $date->isoFormat('LL'));
+        $this->assertSame('21 مارس 2027', $date->locale('fa_IR')->isoFormat('LL'));
+    }
 
     #[Test]
     public function it_purges_a_flag_no_longer_declared_and_keeps_the_declared_ones(): void

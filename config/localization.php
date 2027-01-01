@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -138,6 +138,16 @@ return [
             'name_filing' => [
                 'skipped_particles' => ['de la', 'de las', 'de los', 'del', 'de'],
             ],
+        ],
+        'fa_IR' => [
+            'label' => 'فارسی',
+            'region' => 'ایران',
+            'date_format' => 'Y-m-d',
+            'number_format' => 'comma_dot',
+            'direction' => 'rtl',
+            'numbers' => 'latn',
+            /* The emblem is a red dot: at 20 by 14 pixels its shape and the lettering on the bands would read as a smudge. */
+            'flag' => 'radial-gradient(circle at 50% 50%, #da0000 0 15%, transparent 15%), linear-gradient(to bottom, #239f40 0 33%, #fff 33% 66%, #da0000 66%)',
         ],
         'fi_FI' => [
             'label' => 'Suomi',
