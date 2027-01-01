@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -38,6 +38,17 @@ final class PossessionValueFormatterTest extends TestCase
         $formatter = new PossessionValueFormatter(user: $user);
 
         $this->assertSame("18.400\u{00A0}€", $formatter->formatExact('18400.00', 'eur'));
+    }
+
+    #[Test]
+    public function it_writes_persian_amounts_in_western_digits(): void
+    {
+        app()->setLocale('fa_IR');
+        $user = new User(['number_format' => NumberFormatEnum::CommaAndDot]);
+
+        $formatter = new PossessionValueFormatter(user: $user);
+
+        $this->assertStringContainsString('18,400', $formatter->formatExact('18400.00', 'eur'));
     }
 
     #[Test]

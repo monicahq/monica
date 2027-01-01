@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -95,12 +95,7 @@ class PossessionValueFormatter
             ?? NumberFormatEnum::tryFrom((string) AvailableLocales::details(app()->getLocale())['number_format'])
             ?? NumberFormatEnum::CommaAndDot;
 
-        // A locale whose digits differ from the ones written everywhere else in
-        // Monica names the numbering system to use, such as `latn` for Arabic.
-        $numbers = AvailableLocales::details(app()->getLocale())['numbers'] ?? null;
-        $locale = app()->getLocale().(is_string($numbers) ? '@numbers='.$numbers : '');
-
-        $formatter = new NumberFormatter($locale, NumberFormatter::CURRENCY);
+        $formatter = new NumberFormatter(AvailableLocales::numberLocale(app()->getLocale()), NumberFormatter::CURRENCY);
         $formatter->setAttribute(NumberFormatter::MIN_FRACTION_DIGITS, $digits);
         $formatter->setAttribute(NumberFormatter::MAX_FRACTION_DIGITS, $digits);
         $formatter->setSymbol(NumberFormatter::MONETARY_GROUPING_SEPARATOR_SYMBOL, $numberFormat->thousandsSeparator());
