@@ -1,16 +1,15 @@
 <!--
 Sync Impact Report
-Version change: 3.0.0 -> 3.1.0
-Rationale: the `spec/` folder is removed. The account and sharing rules it held move here,
-and what a feature does is written in its own folder under `specs/`. No principle changes, but the
-guidance on where product rules live does: MINOR.
+Version change: 3.1.0 -> 3.2.0
+Rationale: version 1.1 of the strategy admits tasks. Task joins the fixed concepts, and an
+assignment is stated to grant no access. No principle is removed or redefined: MINOR.
 
-Modified: Product Invariants (link to the account rules), repository layout, Governance.
-Added: Current account and sharing rules.
-Removed: the `spec/` entry of the repository layout.
+Modified: VII (Task, the twenty seventh fixed concept), XII (links from a task to a kind of record
+the account transfer omits belong to that existing gap), Product Invariants (collaboration).
+Added: none.
+Removed: none.
 
-Follow-up owed: close the adoption gaps listed in XII. Version 3.0.0 superseded the temporary export
-exclusion in specs/104-knowledge FR-012 without changing its restriction on sharing.
+Follow-up owed: build tasks as decided in specs/208-tasks; close the adoption gaps listed in XII.
 -->
 # Monica Constitution
 
@@ -107,11 +106,11 @@ else editing your data.
 
 ### VII. A Stable Core, Unlimited Personalisation
 
-Twenty six concepts are fixed and MUST NOT be made personalisable in their nature: Account, Vault,
+Twenty seven concepts are fixed and MUST NOT be made personalisable in their nature: Account, Vault,
 Contact, Life event, Relationship, Group, the Me identity, Reminders, the Changelog, Location,
 Possession type, Possession, Possession transaction, Possession insurance record, Possession maintenance
 record, Possession valuation, Possession provenance event, Possession location stay, Possession loan, Possession tag, Possession condition, Knowledge folder, Knowledge note, Knowledge list,
-Knowledge list column and Knowledge list item.
+Knowledge list column, Knowledge list item and Task.
 A Location belongs to the account, not to a vault, and carries a name, an optional parent location,
 an emoji and an address, because the path of a place and the refusal of a cycle are computed from its
 parent. A Possession type belongs to the account and carries a name, a vault colour, an optional
@@ -150,7 +149,13 @@ Knowledge note belongs to one folder and carries a title and Markdown text. A Kn
 to one folder and carries a title, a Markdown description, its ordered Knowledge list columns, each a
 name, and its ordered Knowledge list items, each holding one text per column. List columns are the
 second place user defined fields live outside the Template, Page, Section, Field mechanism: they are
-text only, stored as rows, never as schema. Fixed means
+text only, stored as rows, never as schema. A Task belongs to a vault and records one action
+somebody intends to do: a title, an optional Markdown description, an optional due day and a status
+from a fixed list, pending, completed or cancelled. It may have several assignees, point at any
+number of records of its vault, and be related to other tasks of its vault, either informally or as
+one coming before the other; that order is advisory and changes nothing by itself. A reminder says
+when to remember and a task says what to do: a reminder may generate tasks, and neither stands for
+the other. Fixed means
 the concept and not its content. A Life event is always something that happened on a date, possibly
 with people, while the list of natures and the fields each one carries is entirely configurable. A
 Contact always carries a structured name, in all its components, while gender, date of birth and
@@ -252,7 +257,9 @@ exclude credentials, keys, connected services, share links, notification channel
 changelog and record snapshots. Any further permanent exclusion requires an amendment.
 
 At adoption, account transfers omit possessions, Knowledge and account locations. These are gaps to
-close, not permanent exclusions. Remove each entry here when a round trip test proves it restored.
+close, not permanent exclusions. A link from a task to one of these records belongs to the same gap,
+and the import MUST report each link it leaves out. Remove each entry here when a round trip test
+proves it restored.
 From adoption, every new kind of personal content or field MUST ship with export, import and a round
 trip test in the same pull request, even in an area with an existing gap.
 
@@ -274,6 +281,7 @@ an amendment.
   Joining a space MUST NOT expose private records. Access MUST be explicit, limited and revocable.
   Tools and assistants MUST stay within both the person's rights and the access delegated to them.
   Shared knowledge MUST survive the departure of any one participant, including the creator.
+  Being assigned a task MUST NOT grant access to its vault or to the records it points at.
 - A vault is a compartment, not a permission boundary. A contact, entity or life event belongs to
   exactly one vault, and moving data between vaults is an explicit, recorded action.
 - Every vault holds exactly one Me contact, created with the vault, and each of them stands for the
@@ -470,4 +478,4 @@ test and the translations for the change under review, and to say which of the t
 change had to satisfy. Complexity that steps outside these principles MUST be justified in the pull
 request or removed.
 
-**Version**: 3.1.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01
+**Version**: 3.2.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01
