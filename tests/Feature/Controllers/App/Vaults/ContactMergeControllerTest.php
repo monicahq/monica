@@ -46,6 +46,30 @@ final class ContactMergeControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_names_each_question_after_the_field_it_decides(): void
+    {
+        $user = User::factory()->create();
+        $version = $this->publishedContactVersion($user);
+        $field = $this->fieldCarriedBy($version);
+        [$jim, $james] = $this->twoContactsOf($user, $version);
+        $this->valueFor($jim, $field, 'jim@dundermifflin.com');
+        $this->valueFor($james, $field, 'james@dundermifflin.com');
+
+        $response = $this->actingAs($user)->get(
+            route('contacts.merge.show', ['vault' => $jim->vault, 'contact' => $jim, 'other' => $james])
+        );
+
+        $response->assertStatus(200);
+        $response->assertSeeInOrder([
+            'id="conflict-1-title"',
+            e($field->label),
+            'aria-labelledby="conflict-1-title conflict-1-question"',
+            'id="conflict-1-question"',
+            'These two records disagree here. Which one is right?',
+        ], escape: false);
+    }
+
+    #[Test]
     public function it_merges_two_contacts(): void
     {
         Queue::fake();
