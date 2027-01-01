@@ -99,7 +99,7 @@
     ":count hour|:count hours": ":count sat|:count sata|:count sati",
     ":count in another currency left out|:count in other currencies left out": "Izostavljen je :count iznos u drugoj valuti|Izostavljena su :count iznosa u drugim valutama|Izostavljeno je :count iznosa u drugim valutama",
     ":count installation|:count installations": ":count instalacija|:count instalacije|:count instalacija",
-    ":count issue|:count issues": ":count broj|:count broja|:count brojeva",
+    ":count issue|:count issues": ":count problem|:count problema|:count problema",
     ":count item came over.|:count items came over.": "Preneta je :count stavka.|Prenete su :count stavke.|Preneto je :count stavki.",
     ":count item did not come over, and the report says why.|:count items did not come over, and the report says why.": ":count stavka nije preneta, a izveštaj navodi razlog.|:count stavke nisu prenete, a izveštaj navodi razlog.|:count stavki nije preneto, a izveštaj navodi razlog.",
     ":count item in the trash|:count items in the trash": ":count stavka u korpi|:count stavke u korpi|:count stavki u korpi",
