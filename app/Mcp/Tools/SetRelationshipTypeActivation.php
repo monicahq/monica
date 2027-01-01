@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -44,8 +44,8 @@ class SetRelationshipTypeActivation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'relationship_type' => $schema->string()->description('The id from list-relationship-types.')->required(),
-            'is_active' => $schema->boolean()->description('True to offer it.')->required(),
+            'relationship_type' => $schema->string()->description('From list-relationship-types.')->required(),
+            'is_active' => $schema->boolean()->required(),
         ];
     }
 }

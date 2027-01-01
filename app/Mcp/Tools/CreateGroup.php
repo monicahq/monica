@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -53,13 +53,13 @@ class CreateGroup extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'name' => $schema->string()->description('Group name.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'name' => $schema->string()->required(),
             'description' => $schema->string()->nullable()->description('Free text.'),
             'started_on' => $schema->string()->nullable()->description('YYYY-MM-DD.'),
-            'started_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('Precision of started_on.'),
+            'started_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown']),
             'ended_on' => $schema->string()->nullable()->description('YYYY-MM-DD.'),
-            'ended_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('Precision of ended_on.'),
+            'ended_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown']),
         ];
     }
 }

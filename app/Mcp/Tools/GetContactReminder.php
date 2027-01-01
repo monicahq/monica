@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Read one reminder about a contact.')]
+#[Description('Read a contact reminder.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,9 +48,9 @@ class GetContactReminder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'reminder' => $schema->string()->description('The id from list-contact-reminders.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contact' => $schema->string()->description('From list-contacts.')->required(),
+            'reminder' => $schema->string()->description('From list-contact-reminders.')->required(),
         ];
     }
 }

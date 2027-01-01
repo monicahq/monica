@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Move a possession to another location on a day: its current stay closes and a new one opens that day. Refused for its current location and for a day before its current stay began.')]
+#[Description('Move a possession to another location on a day: its current stay closes and a new one opens. Refused for its current location or a day before its current stay began.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -46,9 +46,9 @@ class MovePossession extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'location_id' => $schema->string()->description('The id from list-locations.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'possession' => $schema->string()->description('From list-possessions.')->required(),
+            'location_id' => $schema->string()->description('From list-locations.')->required(),
             'moved_on' => $schema->string()->description('YYYY-MM-DD.')->required(),
             'reason' => $schema->string()->description('Up to 255 characters.'),
             'note' => $schema->string()->description('Up to 5,000 characters.'),

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('List the possession types of the account by name, a page at a time, with their groups and fields.')]
+#[Description('List possession types by name, with their groups and fields.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -37,11 +37,9 @@ class ListPossessionTypes extends Tool
     /** @return array<string, Type> */
     public function schema(JsonSchema $schema): array
     {
-        $maximum = (int) config('monica.api_maximum_items_per_page');
-
         return [
-            'page' => $schema->integer()->description('Page, from 1.'),
-            'per_page' => $schema->integer()->description("{$maximum} at most."),
+            'page' => $schema->integer(),
+            'per_page' => $schema->integer(),
         ];
     }
 }

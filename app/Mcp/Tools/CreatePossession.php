@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -45,18 +45,18 @@ class CreatePossession extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'type_id' => $schema->string()->description('The id from list-possession-types. Cannot change later.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'type_id' => $schema->string()->description('From list-possession-types. Cannot change later.')->required(),
             'name' => $schema->string()->description('Like “Michael’s Chrysler Sebring”.')->required(),
             'description' => $schema->string()->description('Up to 2,000 characters.'),
-            'location_id' => $schema->string()->description('The id from list-locations.'),
+            'location_id' => $schema->string()->description('From list-locations.'),
             'identifier' => $schema->string()->description('Serial, VIN or frame number.'),
             'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value'))->description('Owned by default.'),
             'quantity' => $schema->integer()->description('1 to 1,000,000. 1 by default.'),
             'is_featured' => $schema->boolean()->description('Placed last among featured ones.'),
             'declared_value' => $schema->number()->description('Replacement cost, 0 or more.'),
-            'declared_value_currency' => $schema->string()->description('Account currency from list-currencies. Required with declared_value.'),
-            'tags' => $schema->array()->items($schema->string())->description('Tag names; an existing name (any case) is reused, others are created.'),
+            'declared_value_currency' => $schema->string()->description('From list-currencies. Required with declared_value.'),
+            'tags' => $schema->array()->items($schema->string())->description('Names; existing ones (any case) are reused, others created.'),
         ];
     }
 }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a provenance event of a possession.')]
+#[Description('Change a possession provenance event.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -50,20 +50,20 @@ class UpdatePossessionProvenanceEvent extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'event' => $schema->string()->description('The id from list-possession-provenance-events.')->required(),
-            'type' => $schema->string()->enum(array_column(PossessionProvenanceEventTypeEnum::cases(), 'value'))->description('What happened.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'possession' => $schema->string()->description('From list-possessions.')->required(),
+            'event' => $schema->string()->description('From list-possession-provenance-events.')->required(),
+            'type' => $schema->string()->enum(array_column(PossessionProvenanceEventTypeEnum::cases(), 'value')),
             'date_precision' => $schema->string()->enum(array_column(PossessionProvenanceDatePrecisionEnum::cases(), 'value')),
             'occurred_on' => $schema->string()->description('YYYY-MM-DD, YYYY-MM or YYYY per date_precision.'),
-            'title' => $schema->string()->description('A few words.'),
+            'title' => $schema->string(),
             'from' => $schema->string()->description('Who it came from.'),
             'to' => $schema->string()->description('Who held it afterwards.'),
-            'location' => $schema->string()->description('Where it happened.'),
+            'location' => $schema->string()->description('Free text.'),
             'description' => $schema->string()->description('How it is known.'),
             'reference_number' => $schema->string()->description('Lot, deed or certificate.'),
             'source_url' => $schema->string()->description('Full URL.'),
-            'transaction_id' => $schema->string()->description('The id from list-possession-transactions.'),
+            'transaction_id' => $schema->string()->description('From list-possession-transactions.'),
             'is_verified' => $schema->boolean()->description('Confirmed by a document or expert.'),
         ];
     }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Create a template for contacts, an entity type or life events. It starts with a draft.')]
+#[Description('Create a template for contacts, an entity type or life events, starting with a draft.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -42,7 +42,7 @@ class CreateTemplate extends Tool
             'name' => $schema->string()->required(),
             'applies_to' => $schema->string()->enum(array_column(StructureAppliesToEnum::cases(), 'value'))->description('What it describes.')->required(),
             'description' => $schema->string()->nullable()->description('What it is for.'),
-            'entity_type_id' => $schema->string()->nullable()->description('The id from list-entity-types. Required when applies_to is entity.'),
+            'entity_type_id' => $schema->string()->nullable()->description('From list-entity-types. Required when applies_to is entity.'),
         ];
     }
 }

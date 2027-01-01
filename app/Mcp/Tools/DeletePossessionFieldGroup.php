@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Remove a group from a possession type. Its fields are kept as standalone fields.')]
+#[Description('Remove a field group from a possession type. Its fields stay, standalone.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -52,8 +52,8 @@ class DeletePossessionFieldGroup extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
-            'group' => $schema->string()->description('The id from get-possession-type.')->required(),
+            'possession_type' => $schema->string()->description('From list-possession-types.')->required(),
+            'group' => $schema->string()->description('From get-possession-type.')->required(),
         ];
     }
 }

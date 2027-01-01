@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Preview what change-template-of-records would do, changing nothing: records moving, values set aside or restored, fields and reminders touched. from equal to to moves older versions to the published one. Tell the person the result.')]
+#[Description('Preview change-template-of-records, changing nothing: records moving, values set aside or restored, fields and reminders touched. from equal to to moves older versions to the published one. Tell the person the result.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -50,11 +50,11 @@ class PreviewTemplateChange extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
             'record_kind' => $schema->string()->description('`contacts` or an id from list-entity-types.')->required(),
-            'from' => $schema->string()->description('The id from get-record-statistics.')->required(),
+            'from' => $schema->string()->description('From get-record-statistics.')->required(),
             'version' => $schema->integer()->nullable()->description('Only records on this source version.'),
-            'to' => $schema->string()->description('The id from get-record-statistics.')->required(),
+            'to' => $schema->string()->description('From get-record-statistics.')->required(),
         ];
     }
 }

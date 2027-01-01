@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -374,6 +374,10 @@ class McpDocsViewModel
     public static function catalogue(): array
     {
         $catalogue = [];
+        $paging = [
+            'page' => 'From 1.',
+            'per_page' => 'Default '.config('monica.api_default_items_per_page').', at most '.config('monica.api_maximum_items_per_page').'.',
+        ];
 
         foreach (new ReflectionClass(MonicaServer::class)->getDefaultProperties()['tools'] as $class) {
             $tool = app($class)->toArray();
@@ -387,7 +391,7 @@ class McpDocsViewModel
                     'name' => (string) $name,
                     'type' => $type[0] ?? 'string',
                     'required' => in_array($name, $required, true),
-                    'description' => (string) ($property['description'] ?? ''),
+                    'description' => (string) ($property['description'] ?? $paging[$name] ?? ''),
                     'values' => array_values(array_filter((array) ($property['enum'] ?? []), fn (mixed $value): bool => $value !== null)),
                 ];
             }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -48,14 +48,14 @@ class AddTemplateSection extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('Draft from create-template-draft.')->required(),
+            'template' => $schema->string()->description('From list-templates.')->required(),
+            'version' => $schema->integer()->description('From create-template-draft.')->required(),
             'name' => $schema->string()->nullable()->description('Not with section_id.'),
             'icon' => $schema->string()->nullable()->enum(Section::ICONS)->description('Only with name.'),
             'colour' => $schema->string()->nullable()->enum(VaultColourEnum::values())->description('Only with name.'),
-            'section_id' => $schema->string()->nullable()->description('The id of an existing section, from get-template-version. Not with name.'),
+            'section_id' => $schema->string()->nullable()->description('An existing one, from get-template-version. Not with name.'),
             'section_version_number' => $schema->integer()->nullable()->description('Only with section_id.'),
-            'page_id' => $schema->string()->nullable()->description('The id from get-template-version. First page by default.'),
+            'page_id' => $schema->string()->nullable()->description('From get-template-version. First page by default.'),
             'title_override' => $schema->string()->nullable()->description('Heading in this template.'),
             'is_collapsed_by_default' => $schema->boolean()->nullable()->description('Starts folded.'),
         ];

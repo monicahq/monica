@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Start a Knowledge list with columns "Name" and "Note". Without a folder it goes to the first one.')]
+#[Description('Start a Knowledge list with columns "Name" and "Note", in the first folder unless given.')]
 #[IsReadOnly(false)]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -49,10 +49,10 @@ class CreateKnowledgeList extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
             'title' => $schema->string()->description('"Untitled list" when left out.'),
             'description' => $schema->string()->description('Markdown.'),
-            'folder_id' => $schema->string()->description('The id from list-knowledge.'),
+            'folder_id' => $schema->string()->description('From list-knowledge.'),
         ];
     }
 }

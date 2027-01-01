@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -46,9 +46,6 @@ class ListSupportQueue extends Tool
     /** @return array<string, Type> */
     public function schema(JsonSchema $schema): array
     {
-        $default = (int) config('monica.api_default_items_per_page');
-        $maximum = (int) config('monica.api_maximum_items_per_page');
-
         return [
             'view' => $schema->string()->enum(['to_handle', 'waiting_on_user', 'solved', 'all'])->description('to_handle if left out.'),
             'q' => $schema->string()->description('Subject, message, user name or email, or request number.'),
@@ -56,8 +53,8 @@ class ListSupportQueue extends Tool
             'user' => $schema->integer()->description('Filter by user id.'),
             'age' => $schema->string()->enum(['day', 'week', 'old'])->description('Opened within a day, 1 to 7 days ago, or earlier.'),
             'linked' => $schema->string()->enum(['yes', 'no'])->description('Linked to a GitHub issue or not.'),
-            'page' => $schema->integer()->description('From 1.'),
-            'per_page' => $schema->integer()->description("Default {$default}, max {$maximum}."),
+            'page' => $schema->integer(),
+            'per_page' => $schema->integer(),
         ];
     }
 }

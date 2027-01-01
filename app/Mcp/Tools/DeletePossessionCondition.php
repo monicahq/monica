@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Delete a possession condition. Cannot be undone.')]
+#[Description('Delete a possession condition for good.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -50,7 +50,7 @@ class DeletePossessionCondition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_condition' => $schema->string()->description('The id from list-possession-conditions.')->required(),
+            'possession_condition' => $schema->string()->description('From list-possession-conditions.')->required(),
         ];
     }
 }

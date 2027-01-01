@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Publish a draft of a template. Every record on the template starts using it.')]
+#[Description("Publish a template's draft. Every record on the template starts using it.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -46,7 +46,7 @@ class PublishTemplateVersion extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id from list-templates.')->required(),
+            'template' => $schema->string()->description('From list-templates.')->required(),
             'version' => $schema->integer()->description('Draft number, from list-template-versions.')->required(),
             'change_note' => $schema->string()->nullable()->description('What changed. Required after the first publish.'),
         ];

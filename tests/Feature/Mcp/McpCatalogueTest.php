@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -256,7 +256,7 @@ final class McpCatalogueTest extends TestCase
 
         foreach ($catalogue as $tool) {
             foreach ($tool['params'] as $param) {
-                if (! str_starts_with($param['description'], 'The id')) {
+                if (preg_match('/^(The id|From [a-z]+-)/', $param['description']) !== 1) {
                     continue;
                 }
 

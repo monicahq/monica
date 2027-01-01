@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -57,14 +57,14 @@ class UpdateGroupMember extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'group' => $schema->string()->description('The id from list-groups.')->required(),
-            'membership' => $schema->string()->description('The id from list-group-members.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'group' => $schema->string()->description('From list-groups.')->required(),
+            'membership' => $schema->string()->description('From list-group-members.')->required(),
             'role' => $schema->string()->nullable()->description('Free text, such as Father or Temp.'),
             'joined_on' => $schema->string()->nullable()->description('YYYY-MM-DD.'),
-            'joined_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('Precision of joined_on.'),
+            'joined_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown']),
             'left_on' => $schema->string()->nullable()->description('YYYY-MM-DD; how somebody leaves.'),
-            'left_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown'])->description('Precision of left_on.'),
+            'left_precision' => $schema->string()->enum(['day', 'month', 'year', 'decade', 'unknown']),
         ];
     }
 }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -46,9 +46,9 @@ class UpdateKnowledgeFolder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'folder' => $schema->string()->description('The id from list-knowledge.')->required(),
-            'name' => $schema->string()->description('New name.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'folder' => $schema->string()->description('From list-knowledge.')->required(),
+            'name' => $schema->string(),
             'position' => $schema->integer()->description('From 1; past the end puts it last.'),
         ];
     }

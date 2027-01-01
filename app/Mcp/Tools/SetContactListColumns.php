@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Set the columns the people screen of a vault shows beside the name.')]
+#[Description("Set the columns a vault's people screen shows beside the name.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class SetContactListColumns extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
             'columns' => $schema->array()->items($schema->object())->description('Columns after the name, in order, replacing the current set; [] restores defaults. Each: source (one of: '.implode(', ', array_column(ContactListColumnSourceEnum::cases(), 'value')).'), section (uuid) and field_key for source field, heading (null for default), is_visible. Email, phone and birthday use their own source.')->required(),
         ];
     }

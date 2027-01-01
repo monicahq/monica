@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Correct the name of a contact.')]
+#[Description("Correct a contact's name.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -47,16 +47,16 @@ class UpdateContactName extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contact' => $schema->string()->description('From list-contacts.')->required(),
             'prefix' => $schema->string()->nullable()->description('Such as Dr.'),
-            'first_name' => $schema->string()->nullable()->description('Given name.'),
+            'first_name' => $schema->string()->nullable(),
             'middle_name' => $schema->string()->nullable(),
-            'last_name' => $schema->string()->nullable()->description('Family name.'),
+            'last_name' => $schema->string()->nullable(),
             'suffix' => $schema->string()->nullable()->description('Such as Jr.'),
-            'maiden_name' => $schema->string()->nullable()->description('Name before marriage.'),
+            'maiden_name' => $schema->string()->nullable(),
             'nickname' => $schema->string()->nullable(),
-            'name_order' => $schema->string()->nullable()->enum(array_column(NameOrderEnum::cases(), 'value'))->description('Which part reads first.'),
+            'name_order' => $schema->string()->nullable()->enum(array_column(NameOrderEnum::cases(), 'value')),
         ];
     }
 }

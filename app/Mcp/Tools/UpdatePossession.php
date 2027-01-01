@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a possession. Its type never changes; acquisition changes with update-possession-transaction.')]
+#[Description('Change a possession. Its type never changes; its acquisition does with update-possession-transaction.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -47,18 +47,18 @@ class UpdatePossession extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'name' => $schema->string()->description('New name.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'possession' => $schema->string()->description('From list-possessions.')->required(),
+            'name' => $schema->string(),
             'description' => $schema->string()->nullable()->description('Up to 2,000 characters.'),
-            'location_id' => $schema->string()->nullable()->description('The id from list-locations.'),
+            'location_id' => $schema->string()->nullable()->description('From list-locations.'),
             'identifier' => $schema->string()->nullable()->description('Serial number or other identifier.'),
-            'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value'))->description('The new status.'),
+            'status' => $schema->string()->enum(array_column(PossessionStatusEnum::cases(), 'value')),
             'quantity' => $schema->integer()->description('1 to 1,000,000.'),
             'is_featured' => $schema->boolean()->description('Becoming featured places it last.'),
             'declared_value' => $schema->number()->nullable()->description('Replacement cost, 0 or more.'),
-            'declared_value_currency' => $schema->string()->nullable()->description('Account currency from list-currencies. Required with declared_value.'),
-            'tags' => $schema->array()->items($schema->string())->nullable()->description('All its tag names, replacing the current ones; an existing name (any case) is reused, others are created.'),
+            'declared_value_currency' => $schema->string()->nullable()->description('From list-currencies. Required with declared_value.'),
+            'tags' => $schema->array()->items($schema->string())->nullable()->description('All its tag names, replacing the current ones; existing names (any case) are reused, others created.'),
         ];
     }
 }

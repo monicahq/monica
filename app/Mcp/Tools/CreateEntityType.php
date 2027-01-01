@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -42,8 +42,8 @@ class CreateEntityType extends Tool
             'name_singular' => $schema->string()->description('Such as Wine bottle.')->required(),
             'name_plural' => $schema->string()->description('Such as Wine bottles.')->required(),
             'description' => $schema->string()->description('What these records are for.'),
-            'icon' => $schema->string()->enum(EntityType::ICONS)->description('Icon of these records.'),
-            'colour' => $schema->string()->enum(EntityType::COLOURS)->description('Colour of these records.'),
+            'icon' => $schema->string()->enum(EntityType::ICONS),
+            'colour' => $schema->string()->enum(EntityType::COLOURS),
             'is_active' => $schema->boolean()->description('Whether records can be added. Default true.'),
             'slug' => $schema->string()->description('URL part: lowercase letters, numbers, dashes. Fixed once created.'),
         ];

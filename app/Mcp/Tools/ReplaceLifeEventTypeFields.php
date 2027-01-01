@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -47,7 +47,7 @@ class ReplaceLifeEventTypeFields extends Tool
         $field = 'Each field: key (from get-life-event-type-fields; omit if new), label, type (one of: '.implode(', ', array_column(FieldTypeEnum::cases(), 'value')).'), is_required, help_text, settings (object of strings; max_length, min, max, decimals, max_choices, repeat_min, repeat_max are whole numbers; relation_target is contact or entity:{entity type id}), choices (strings).';
 
         return [
-            'life_event_type' => $schema->string()->description('The id from list-life-event-types.')->required(),
+            'life_event_type' => $schema->string()->description('From list-life-event-types.')->required(),
             'groups' => $schema->array()->items($schema->object())->nullable()->description("Each group: placement_id (from get-life-event-type-fields; omit if new), name, fields. {$field}"),
             'fields' => $schema->array()->items($schema->object())->nullable()->description('Ungrouped fields, shown first, each shaped as in groups.'),
         ];

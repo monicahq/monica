@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a loan of a possession. A loan not returned loses its return day and return condition. Only one loan can be active at a time.')]
+#[Description('Change a possession loan. Not returned, it loses its return day and condition. Only one loan can be active at a time.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -50,19 +50,19 @@ class UpdatePossessionLoan extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'loan' => $schema->string()->description('The id from list-possession-loans.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'possession' => $schema->string()->description('From list-possessions.')->required(),
+            'loan' => $schema->string()->description('From list-possession-loans.')->required(),
             'direction' => $schema->string()->enum(array_column(PossessionLoanDirectionEnum::cases(), 'value'))->description('Lent out or borrowed in.'),
-            'status' => $schema->string()->enum(array_column(PossessionLoanStatusEnum::cases(), 'value'))->description('Loan status.'),
-            'contact_id' => $schema->string()->description('The id from list-contacts.'),
+            'status' => $schema->string()->enum(array_column(PossessionLoanStatusEnum::cases(), 'value')),
+            'contact_id' => $schema->string()->description('From list-contacts.'),
             'started_on' => $schema->string()->description('YYYY-MM-DD.'),
             'due_on' => $schema->string()->description('Due back, YYYY-MM-DD.'),
             'returned_on' => $schema->string()->description('YYYY-MM-DD. Required when returned.'),
-            'condition_out_id' => $schema->string()->description('The id from list-possession-conditions.'),
-            'condition_back_id' => $schema->string()->description('The id from list-possession-conditions.'),
+            'condition_out_id' => $schema->string()->description('From list-possession-conditions.'),
+            'condition_back_id' => $schema->string()->description('From list-possession-conditions.'),
             'deposit_amount' => $schema->number()->description('0 or more.'),
-            'deposit_currency' => $schema->string()->description('Account currency from list-currencies.'),
+            'deposit_currency' => $schema->string()->description('From list-currencies.'),
             'purpose' => $schema->string()->description('Why it was lent or borrowed.'),
             'is_in_provenance' => $schema->boolean()->description('True to record custody changes in the provenance.'),
         ];

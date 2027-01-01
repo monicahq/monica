@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -44,9 +44,9 @@ class UpdateTemplate extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'name' => $schema->string()->description('New name.'),
-            'description' => $schema->string()->nullable()->description('New description.'),
+            'template' => $schema->string()->description('From list-templates.')->required(),
+            'name' => $schema->string(),
+            'description' => $schema->string()->nullable(),
         ];
     }
 }

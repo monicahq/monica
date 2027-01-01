@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Write field values of a possession. Only the fields named change; null or an empty string removes a value. Text up to 2,000 characters, date YYYY-MM-DD, yes or no as true or false, choice one of the field’s choices, rating 1 to 5. Nothing is written unless every value fits.')]
+#[Description('Write a possession\'s field values. Only fields named change; null or "" removes a value. Text up to 2,000 characters, date YYYY-MM-DD, yes or no as true or false, choice one of the field’s choices, rating 1 to 5. Nothing is written unless every value fits.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -46,8 +46,8 @@ class SetPossessionValues extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'possession' => $schema->string()->description('From list-possessions.')->required(),
             'values' => $schema->object()->description('Keyed by field id from get-possession-type.')->required(),
         ];
     }

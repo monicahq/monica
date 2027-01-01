@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -49,13 +49,13 @@ class UpdateContactReminder extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-            'reminder' => $schema->string()->description('The id from list-contact-reminders.')->required(),
-            'name' => $schema->string()->description('Reminder text.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contact' => $schema->string()->description('From list-contacts.')->required(),
+            'reminder' => $schema->string()->description('From list-contact-reminders.')->required(),
+            'name' => $schema->string(),
             'starts_on' => $schema->string()->description('YYYY-MM-DD; hand-written reminders only.'),
-            'cadence' => $schema->string()->enum(ReminderCadenceEnum::values())->description('Repetition.'),
-            'interval' => $schema->integer()->description('Cadence units apart, 1 to 99 (weekly with 2: fortnightly).'),
+            'cadence' => $schema->string()->enum(ReminderCadenceEnum::values()),
+            'interval' => $schema->integer()->description('1 to 99 (weekly with 2: fortnightly).'),
             'time' => $schema->string()->description('HH:MM, local.'),
             'timezone' => $schema->string()->description('Time zone.'),
         ];

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a relationship: type, status, dates, roles, or the name of somebody who exists only through it.')]
+#[Description('Change a relationship: type, status, dates, roles, or the name of somebody existing only through it.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -49,10 +49,10 @@ class UpdateContactRelationship extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'contact' => $schema->string()->description('The id of either person, from list-contacts; holds_role_a is read from this side.')->required(),
-            'relationship' => $schema->string()->description('The id from list-contact-relationships.')->required(),
-            'relationship_type' => $schema->string()->description('The id of the new type, from list-relationship-types.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'contact' => $schema->string()->description('Either person, from list-contacts; holds_role_a is read from this side.')->required(),
+            'relationship' => $schema->string()->description('From list-contact-relationships.')->required(),
+            'relationship_type' => $schema->string()->description('The new one, from list-relationship-types.'),
             'status' => $schema->string()->enum(RelationshipStatusEnum::values())->description('Setting it back to current clears the end date.'),
             'started_on' => $schema->string()->nullable()->description('YYYY-MM-DD.'),
             'ended_on' => $schema->string()->nullable()->description('YYYY-MM-DD, for an ended relationship; not before started_on.'),

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change a transaction of a possession. Figures are 0 or more and need a currency.')]
+#[Description('Change a possession transaction. Figures are 0 or more and need a currency.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -49,21 +49,21 @@ class UpdatePossessionTransaction extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'possession' => $schema->string()->description('The id from list-possessions.')->required(),
-            'transaction' => $schema->string()->description('The id from list-possession-transactions.')->required(),
-            'type' => $schema->string()->enum(array_column(PossessionTransactionTypeEnum::cases(), 'value'))->description('What happened.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'possession' => $schema->string()->description('From list-possessions.')->required(),
+            'transaction' => $schema->string()->description('From list-possession-transactions.')->required(),
+            'type' => $schema->string()->enum(array_column(PossessionTransactionTypeEnum::cases(), 'value')),
             'occurred_on' => $schema->string()->description('YYYY-MM-DD.'),
             'counterparty' => $schema->string()->description('A shop, a person, an estate.'),
             'amount' => $schema->number()->description('Two decimals.'),
-            'tax' => $schema->number()->description('Tax paid.'),
-            'fees' => $schema->number()->description('Fees paid.'),
-            'shipping' => $schema->number()->description('Shipping paid.'),
+            'tax' => $schema->number(),
+            'fees' => $schema->number(),
+            'shipping' => $schema->number(),
             'entered_total' => $schema->number()->description('Only when not the sum of the figures.'),
-            'currency' => $schema->string()->description('Account currency from list-currencies. Required with any figure.'),
+            'currency' => $schema->string()->description('From list-currencies. Required with any figure.'),
             'reference' => $schema->string()->description('Invoice, receipt or deed.'),
             'source_url' => $schema->string()->description('Full URL.'),
-            'note' => $schema->string()->description('Free note.'),
+            'note' => $schema->string(),
         ];
     }
 }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -50,16 +50,16 @@ class CreateTemplateField extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'template' => $schema->string()->description('The id from list-templates.')->required(),
-            'version' => $schema->integer()->description('Draft from create-template-draft.')->required(),
-            'section' => $schema->string()->description('The id from get-template-version.')->required(),
-            'type' => $schema->string()->enum(array_column(FieldTypeEnum::cases(), 'value'))->description('Field kind.')->required(),
+            'template' => $schema->string()->description('From list-templates.')->required(),
+            'version' => $schema->integer()->description('From create-template-draft.')->required(),
+            'section' => $schema->string()->description('From get-template-version.')->required(),
+            'type' => $schema->string()->enum(array_column(FieldTypeEnum::cases(), 'value'))->required(),
             'label' => $schema->string()->description('Label on screen.')->required(),
             'key' => $schema->string()->nullable()->description('Machine name.'),
-            'value_list_id' => $schema->integer()->nullable()->description('The id from list-value-lists, for choices.'),
+            'value_list_id' => $schema->integer()->nullable()->description('From list-value-lists, for choices.'),
             'relation_target' => $schema->string()->nullable()->enum(array_column(RelationTargetEnum::cases(), 'value'))->description('What a relation field points at.'),
-            'relation_entity_type_id' => $schema->string()->nullable()->description('The id from list-entity-types, for relations.'),
-            'parent_id' => $schema->integer()->nullable()->description('The id of a parent repeater, from get-template-version.'),
+            'relation_entity_type_id' => $schema->string()->nullable()->description('From list-entity-types, for relations.'),
+            'parent_id' => $schema->integer()->nullable()->description('A parent repeater, from get-template-version.'),
         ];
     }
 }

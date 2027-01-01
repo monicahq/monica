@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -45,10 +45,10 @@ class CreatePossessionField extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'possession_type' => $schema->string()->description('The id from list-possession-types.')->required(),
-            'group_id' => $schema->string()->description('The id from get-possession-type. Left out, the field stands alone.'),
+            'possession_type' => $schema->string()->description('From list-possession-types.')->required(),
+            'group_id' => $schema->string()->description('From get-possession-type. Left out, the field stands alone.'),
             'name' => $schema->string()->description('Field name, such as Serial number.')->required(),
-            'kind' => $schema->string()->enum(array_column(PossessionFieldKindEnum::cases(), 'value'))->description('Field kind.')->required(),
+            'kind' => $schema->string()->enum(array_column(PossessionFieldKindEnum::cases(), 'value'))->required(),
             'options' => $schema->array()->items($schema->string())->description('Choices of a choice field, in order.'),
         ];
     }

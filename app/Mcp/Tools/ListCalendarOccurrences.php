@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description("The next Gregorian days a date in a calendar comes round on, by that calendar's customs, and its Gregorian equivalent when the year is given.")]
+#[Description('The next Gregorian days a date in a calendar comes round on, by its customs, and its Gregorian equivalent when the year is given.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -45,7 +45,7 @@ class ListCalendarOccurrences extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'calendar' => $schema->string()->description('The id from list-calendars.')->required(),
+            'calendar' => $schema->string()->description('From list-calendars.')->required(),
             'month' => $schema->integer()->description('1 to 12.')->required(),
             'day' => $schema->integer()->description('1 to 31.')->required(),
             'is_leap_month' => $schema->boolean()->description('The leap month; default false.'),

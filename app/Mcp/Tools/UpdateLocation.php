@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -44,9 +44,9 @@ class UpdateLocation extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'location' => $schema->string()->description('The id from list-locations.')->required(),
+            'location' => $schema->string()->description('From list-locations.')->required(),
             'name' => $schema->string()->description('Such as Garage.'),
-            'parent_id' => $schema->string()->nullable()->description('The id from list-locations of the new parent. Null: top level.'),
+            'parent_id' => $schema->string()->nullable()->description('From list-locations of the new parent. Null: top level.'),
             'emoji' => $schema->string()->nullable()->description('One emoji. Null restores the default icon.'),
             'address' => $schema->string()->nullable()->description('Free text. Null uses the nearest enclosing address.'),
         ];

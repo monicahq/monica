@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change the title, description or folder of a Knowledge list.')]
+#[Description("Change a Knowledge list's title, description or folder.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -51,11 +51,11 @@ class UpdateKnowledgeList extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'list' => $schema->string()->description('The id from list-knowledge.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'list' => $schema->string()->description('From list-knowledge.')->required(),
             'title' => $schema->string()->description('New title; blank keeps it.'),
             'description' => $schema->string()->description('Markdown; empty clears it.'),
-            'folder_id' => $schema->string()->description('The id from list-knowledge.'),
+            'folder_id' => $schema->string()->description('From list-knowledge.'),
         ];
     }
 }

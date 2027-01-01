@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -21,7 +21,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Change the name, description, icon, templates or conditions of a smart list.')]
+#[Description("Change a smart list's name, description, icon, templates or conditions.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -48,14 +48,14 @@ class UpdateSmartList extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'smart_list' => $schema->string()->description('The id from list-smart-lists.')->required(),
-            'name' => $schema->string()->description('List name.'),
-            'description' => $schema->string()->nullable()->description('Purpose.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'smart_list' => $schema->string()->description('From list-smart-lists.')->required(),
+            'name' => $schema->string(),
+            'description' => $schema->string()->nullable(),
             'icon' => $schema->string()->nullable()->enum(SmartList::ICONS),
             'colour' => $schema->string()->enum(VaultColourEnum::values())->description('Vault colour.'),
-            'template_ids' => $schema->array()->items($schema->string())->nullable()->description('The ids from list-templates to read. Null: all, future ones too.'),
-            'definition' => $schema->object()->description('{match: all or any, conditions: [{criterion, operator, value, fields, parameters}]} as list-smart-list-criteria says; nests five levels deep.'),
+            'template_ids' => $schema->array()->items($schema->string())->nullable()->description('From list-templates to read. Null: all, future ones too.'),
+            'definition' => $schema->object()->description('{match: all or any, conditions: [{criterion, operator, value, fields, parameters}]} as list-smart-list-criteria says, five levels deep at most.'),
         ];
     }
 }

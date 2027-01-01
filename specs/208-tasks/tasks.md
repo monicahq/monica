@@ -13,11 +13,11 @@ description: "Task list for tasks"
 
 ## Phase 1: Setup, room in the tool list
 
-- [ ] T001 Lower `ORDINARY_LIST_CAP` to 187,000 and see it fail, in tests/Feature/Mcp/McpToolListSizeTest.php
-- [ ] T002 Write "From list-x." for "The id from list-x." in every parameter (research R10) in app/Mcp/Tools/*.php
-- [ ] T003 Say once how `page` and `per_page` work in app/Mcp/Servers/MonicaServer.php, and drop their descriptions in app/Mcp/Tools/*.php
-- [ ] T004 Shorten the longest tool and parameter descriptions until T001 passes, keeping every name, type, accepted value, refusal and side effect, in app/Mcp/Tools/*.php; if it cannot pass, stop and ask the maintainer
-- [ ] T005 Compare the tool list before and after: only `description` values differ, and each rule removed from one is still stated somewhere, in app/Mcp/Tools/*.php
+- [X] T001 Lower `ORDINARY_LIST_CAP` to 187,000 and see it fail, in tests/Feature/Mcp/McpToolListSizeTest.php
+- [X] T002 Write "From list-x." for "The id from list-x." in every parameter (research R10) in app/Mcp/Tools/*.php
+- [X] T003 Say once how `page` and `per_page` work in app/Mcp/Servers/MonicaServer.php, and drop their descriptions in app/Mcp/Tools/*.php
+- [X] T004 Shorten the longest tool and parameter descriptions until T001 passes, keeping every name, type, accepted value, refusal and side effect, in app/Mcp/Tools/*.php; if it cannot pass, stop and ask the maintainer
+- [X] T005 Compare the tool list before and after: only `description` values differ, and each rule removed from one is still stated somewhere, in app/Mcp/Tools/*.php
 
 **Checkpoint**: the ordinary list is at most 187,000 bytes. T001 stays at that cap until T012 raises it back.
 

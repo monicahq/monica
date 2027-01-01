@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('For one template in a vault, how many records fill each field out of those offered it. Partial contacts do not count.')]
+#[Description('For one template in a vault, how many of the records offered each field fill it. Partial contacts do not count.')]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -48,9 +48,9 @@ class GetFieldCompletion extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
             'record_kind' => $schema->string()->description('`contacts`, or an entity type id from list-entity-types.')->required(),
-            'template' => $schema->string()->description('The id from get-record-statistics.')->required(),
+            'template' => $schema->string()->description('From get-record-statistics.')->required(),
             'version' => $schema->integer()->nullable()->description('One version number. Default every version.'),
             'order' => $schema->string()->enum(['lowest', 'form'])->nullable()->description('`lowest` puts least filled first, `form` keeps form order. Default `lowest`.'),
         ];

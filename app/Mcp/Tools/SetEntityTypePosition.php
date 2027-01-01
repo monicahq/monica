@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -44,8 +44,8 @@ class SetEntityTypePosition extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'entity_type' => $schema->string()->description('The id from list-entity-types.')->required(),
-            'position' => $schema->integer()->description('Position, from 1.')->required(),
+            'entity_type' => $schema->string()->description('From list-entity-types.')->required(),
+            'position' => $schema->integer()->description('From 1.')->required(),
         ];
     }
 }

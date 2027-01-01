@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -45,8 +45,8 @@ class UpdateVault extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'name' => $schema->string()->description('Vault name.'),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'name' => $schema->string(),
             'description' => $schema->string()->nullable()->description('What the vault is for.'),
             'colour' => $schema->string()->enum(VaultColourEnum::values()),
             'is_default' => $schema->boolean()->description('True makes it the default vault.'),

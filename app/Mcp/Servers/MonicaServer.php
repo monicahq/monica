@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -356,7 +356,12 @@ assistant.
 An update keeps every field it is not given and clears a field sent as null. A field that cannot be
 empty, such as a name, refuses null. So send only what changes.
 
-A sensitive field you are not allowed to read cannot be written either. Leave it out and it keeps its value.
+A list answers a page at a time: page counts from 1, per_page is the size asked for, and meta gives the page, the
+size used and the total. Unless the tool or this instance says otherwise, the size is 25 when left out and 100 at most,
+a larger one being brought down to it.
+
+Sensitive values, and smart lists using a sensitive field, are left out unless the key presented may read
+sensitive fields. A sensitive field you are not allowed to read cannot be written either. Leave it out and it keeps its value.
 
 A template's sections and fields change only on a draft version. Open one with create-template-draft,
 read the section and field ids from get-template-version, and use the ids a changing tool returns,

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Set the categories of up to 500 contacts of a vault, exactly as listed. A contact that cannot take the change is skipped with the reason.')]
+#[Description('Set the categories of up to 500 contacts of a vault, exactly as listed. A contact that cannot take them is skipped with the reason.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -44,10 +44,10 @@ class SetContactCategories extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
             'contacts' => $schema->array()->items($schema->object([
-                'contact' => $schema->string()->description('The id from list-contacts.')->required(),
-                'categories' => $schema->array()->items($schema->integer())->description('The ids from list-contact-categories. Empty removes all.')->required(),
+                'contact' => $schema->string()->description('From list-contacts.')->required(),
+                'categories' => $schema->array()->items($schema->integer())->description('From list-contact-categories. Empty removes all.')->required(),
             ]))->description('Contacts and their categories. At most 500.')->required(),
         ];
     }

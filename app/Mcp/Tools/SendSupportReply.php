@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -54,7 +54,7 @@ class SendSupportReply extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'support_request' => $schema->string()->description('The id from list-support-queue.')->required(),
+            'support_request' => $schema->string()->description('From list-support-queue.')->required(),
             'body' => $schema->string()->description('Markdown.')->required(),
             'status' => $schema->string()->enum(SupportRequestStatusEnum::values())->description('Status after the reply.'),
         ];

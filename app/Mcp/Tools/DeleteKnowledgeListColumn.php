@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Remove a column and its cells from a Knowledge list, for good. The last column cannot be removed.')]
+#[Description('Remove a column and its cells from a Knowledge list, for good. Not the last column.')]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]
@@ -54,9 +54,9 @@ class DeleteKnowledgeListColumn extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'vault' => $schema->string()->description('The id from list-vaults.')->required(),
-            'list' => $schema->string()->description('The id from list-knowledge.')->required(),
-            'column' => $schema->string()->description('The id from get-knowledge-list.')->required(),
+            'vault' => $schema->string()->description('From list-vaults.')->required(),
+            'list' => $schema->string()->description('From list-knowledge.')->required(),
+            'column' => $schema->string()->description('From get-knowledge-list.')->required(),
         ];
     }
 }
