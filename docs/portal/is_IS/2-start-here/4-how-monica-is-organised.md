@@ -4,7 +4,7 @@ title: Hvernig Monica er skipulögð
 description: Skildu hvernig aðgangar, hvelfingar, tengiliðir, prófílar og sniðmát passa saman og hvað tilheyrir hverju í Monicu.
 slug: hvernig-monica-er-skipulogd
 section: byrjadu-her
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Hvernig Monica er skipulögð
@@ -21,9 +21,12 @@ Allt sem þú skráir er innan eins aðgangs, svona:
   - **Hvelfingar**, ein eða fleiri. Monica byrjar þig með **Einkamál**.
     - **Tengiliðir**: fólkið sem þú skráir, eins og Rachel Green og Ross Geller.
     - **Prófílar**: færslur um hluti sem eru ekki fólk, eins og gæludýr.
-- **Sniðmát**, sem gefa hverjum tengilið og hverjum prófíl flipana sína, hlutana og reitina.
+    - **Eigur**: hlutir sem þú átt, eins og reiðhjól, ásamt viðgerðasögu þeirra.
+    - **Þekking**: möppur með minnispunktum og listum. Sjá @doc(knowledge.introduction).
+  - **Staðsetningar**: staðir sem þú getur notað í fleiri en einni hvelfingu, eins og bílskúrinn þinn.
+  - **Sniðmát**, sem gefa hverjum tengilið og hverjum prófíl flipana sína, hlutana og reitina.
 
-Kaflarnir hér á eftir fjalla um hvert þeirra fyrir sig.
+Til dæmis geta tvö reiðhjól í ólíkum hvelfingum deilt sama bílskúr. Saga hvors hjóls um sig helst í hvelfingu þess.
 
 ## Aðgangurinn þinn er aðeins þinn
 
@@ -49,7 +52,7 @@ Einn **tengiliður** er manneskja. Hver tengiliður hefur sína eigin síðu og 
 
 Munurinn skiptir máli fyrir tengsl. Ross getur verið **vinur** Rachel, því bæði eru fólk. Tengsl tengja aðeins tengiliði, svo prófíll birtist aldrei á flipanum **Tengsl** hjá tengilið.
 
-## Sniðmát móta hverja síðu
+## Sniðmát móta síður tengiliða og prófíla
 
 Sniðmát ákveður hvað síða geymir: hvaða flipa hún hefur, hvaða hluta hver flipi sýnir og hvaða reiti hver hluti býður. Hver ný hvelfing notar **Einfaldur tengiliður** fyrir fólk og **Einfalt dýr** fyrir gæludýr. Monica gefur þér líka **Grunnatriði**, **Vinir og fjölskylda**, **Tengslanet í starfi** og **Heildarmynd** fyrir fólk, og **Dýr** fyrir gæludýr, til að velja í staðinn.
 
@@ -61,7 +64,7 @@ Sniðmát ákveður hvað síða geymir: hvaða flipa hún hefur, hvaða hluta h
 
 Sumar hugmyndir í Monicu eru fastar, því restin af vörunni reiðir sig á þær: aðgangurinn, hvelfingin, tengiliðurinn, tengslin, athöfnin og áminningin. Tengiliður hefur til dæmis alltaf nafn sem er gert úr venjulegum hlutum þess.
 
-Allt annað mótar þú með sniðmátum. Afmælisdagur eða kyn er ekki innbyggt: þetta eru venjulegir reitir sem **Einfaldur tengiliður** býður, og þú getur fjarlægt þá eða bætt við þínum eigin reitum.
+Hjá tengilið eða prófíl velur þú reitina með sniðmátum. Til dæmis býður **Einfaldur tengiliður** reiti fyrir afmælisdag og kyn. Þú getur fjarlægt þá eða bætt við þínum eigin reitum. Hjá eign ræður tegund hennar reitunum. Í lista í Þekkingu velur þú dálkana.
 
 ## Tengiliðurinn sem stendur fyrir þig
 

@@ -97,6 +97,24 @@ final class PossessionFieldControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_identifies_each_choice_so_that_removing_one_never_asks_to_remove_the_next(): void
+    {
+        $user = User::factory()->create();
+        $possessionType = PossessionType::factory()->create(['account_id' => $user->account_id]);
+        PossessionField::factory()->create([
+            'possession_type_id' => $possessionType->id,
+            'kind' => PossessionFieldKindEnum::Select,
+            'options' => ['New', 'Used'],
+        ]);
+
+        $this->actingAs($user)->get(route('settings.possessionTypes.edit', $possessionType))
+            ->assertSee('key="choice-New"', false)
+            ->assertSee('key="choice-Used"', false)
+            ->assertSee('@ajax:merged.self="$nextTick(() => document.activeElement === document.body && $refs.choice?.focus())"', false)
+            ->assertSee('x-ref="choice"', false);
+    }
+
+    #[Test]
     public function it_refuses_an_empty_name_or_an_unknown_kind(): void
     {
         $user = User::factory()->create();

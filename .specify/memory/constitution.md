@@ -1,15 +1,16 @@
 <!--
 Sync Impact Report
-Version change: 2.21.0 -> 2.22.0
-Rationale: the `spec/` folder is removed, so the governance section no longer names it as the source
-of truth for the product. What a feature does is written in its own folder under `specs/`. No
-principle changes, but the guidance on where product decisions live does, so MINOR.
+Version change: 3.0.0 -> 3.1.0
+Rationale: the `spec/` folder is removed. The account and sharing rules it held move here,
+and what a feature does is written in its own folder under `specs/`. No principle changes, but the
+guidance on where product rules live does: MINOR.
 
-Modified: the repository layout and Governance.
-Added: none.
+Modified: Product Invariants (link to the account rules), repository layout, Governance.
+Added: Current account and sharing rules.
 Removed: the `spec/` entry of the repository layout.
 
-Follow-up: none.
+Follow-up owed: close the adoption gaps listed in XII. Version 3.0.0 superseded the temporary export
+exclusion in specs/104-knowledge FR-012 without changing its restriction on sharing.
 -->
 # Monica Constitution
 
@@ -238,23 +239,49 @@ A cap MAY be exceeded, and the pull request MUST then say which one and why.
 Rationale: a specification nobody finishes reading governs nothing, and the duplicated passages are
 the ones that go stale first, so length costs accuracy as well as attention.
 
+### XII. Personal Data Is Portable
+
+The account export MUST carry the current personal content of the selected vaults, including archived
+records, their files and the account data needed to interpret them, in a documented, versioned format.
+Export MUST remain free even above a cap. A destination that cannot fit the import MUST explain the
+limit before writing anything. Otherwise importing into an empty vault MUST restore the content and
+its relationships. Destination limits never restrict export from the source.
+
+Deleted records and detached values are outside the current content. To protect access and privacy,
+exclude credentials, keys, connected services, share links, notification channels, billing, the
+changelog and record snapshots. Any further permanent exclusion requires an amendment.
+
+At adoption, account transfers omit possessions, Knowledge and account locations. These are gaps to
+close, not permanent exclusions. Remove each entry here when a round trip test proves it restored.
+From adoption, every new kind of personal content or field MUST ship with export, import and a round
+trip test in the same pull request, even in an area with an existing gap.
+
+Rationale: people stay because they love Monica, not because leaving is difficult. An export that
+misses one kind of content fails without warning, on the day somebody needs it.
+
 ## Product Invariants
 
 These are facts about the shape of the product. A change MUST NOT bend them, and reversing one is
 an amendment.
 
-- Monica is mono-user. An account is one person and one sign in identity. There are no account roles,
-  invitations, members, permissions between users, shared vaults or real time collaboration, and no
-  change may reintroduce them. The instance administrator capacity is not a counterexample: it
-  governs the instance, meaning moderation, accounts and storage, and never the contents of somebody
-  else's vaults.
+- Each person signs in with their own identity. A personal account MUST remain fully usable alone.
+  Instance administration covers moderation, accounts and storage. It grants no access to personal
+  or shared content.
+- [Collaboration](../../docs/STRATEGY.md#the-role-of-collaboration) is optional. Before anyone can
+  jointly maintain records, maintainers MUST approve a dedicated specification covering ownership,
+  access grants and revocation, departure, continuity, deletion and portable exports. Until then,
+  [the current account and sharing rules](#current-account-and-sharing-rules) remain binding.
+  Joining a space MUST NOT expose private records. Access MUST be explicit, limited and revocable.
+  Tools and assistants MUST stay within both the person's rights and the access delegated to them.
+  Shared knowledge MUST survive the departure of any one participant, including the creator.
 - A vault is a compartment, not a permission boundary. A contact, entity or life event belongs to
   exactly one vault, and moving data between vaults is an explicit, recorded action.
 - Every vault holds exactly one Me contact, created with the vault, and each of them stands for the
   same person. It is a real contact, carrying a template, fields, life events and relationships, but
   it MUST NOT be deleted on its own, merged into another contact or moved out of its vault, and it
   MUST stay stably identifiable by the API, MCP, imports and modules.
-- Sharing is a revocable read only link, never collaboration. A share is scoped to one record or one
+- A private link is revocable and read only. It MUST NOT confer membership or editing rights.
+  A link is scoped to one record or one
   vault, protected by an unguessable token, optionally given an expiry and a password, and
   journalled. Sensitive fields, journal narratives, the modification history and technical data are
   excluded by default, and the default is closed: a new kind of content is outside shares until
@@ -277,6 +304,20 @@ an amendment.
   does. Whether an instance meters its accounts at all is a setting of the instance, never a fact
   stamped on an account, and a self hosted instance meters nobody. A feature MUST NOT exist on one
   deployment only.
+
+### Current account and sharing rules
+
+These rules apply until maintainers approve a specification for shared editing.
+
+- An account belongs to one person and has one sign-in identity. There are no account invitations,
+  member roles or jointly editable vaults.
+- A group organizes contacts and grants no access.
+- A private link gives read access to one contact record or one vault. The recipient needs no Monica
+  account and never becomes a user of the account that shared it. Sharing a vault creates no shared
+  notifications and no collective ownership.
+- The person sharing chooses whether a link includes files, life events, relationships, sensitive
+  fields and other sections. The journal of a link records its creation, its last consultation and
+  its revocation.
 
 ## Technology and Architecture Constraints
 
@@ -391,15 +432,25 @@ an amendment.
 
 ## Governance
 
-This constitution supersedes other conventions and habits. Where it conflicts with a comment, a
-past pull request or an older document, this file wins. Where it conflicts with what the codebase
-demonstrably does, that is a defect in one of the two, and the pull request that discovers it MUST
-say which and fix it rather than leave both standing.
+[Monica's strategy](../../docs/STRATEGY.md) defines why Monica exists and what belongs in it.
+This file defines the rules the product obeys and how it is built. Where a spec or this file conflicts
+with the strategy, the strategy wins, and the pull request that discovers the conflict MUST correct
+the other document.
+The strategy itself changes only by a deliberate decision of the maintainers.
 
-This file governs how the product is built. What a feature does is written in its spec, in its own
-folder under `specs/`, and neither may contradict the other silently. The open questions a spec lists
-MUST be answered in that spec before code depends on them: an implementation choice buried in a pull
-request is not an answer to a question the product has not settled.
+This constitution supersedes every other convention and habit. Where it conflicts with a comment, a
+past pull request or an older document other than the strategy, this file wins. Where it conflicts
+with what the codebase demonstrably does, that is a defect in one of the two, and the pull request
+that discovers it MUST say which and fix it rather than leave both standing. The only exception is
+an adoption gap explicitly listed in the relevant principle. Unrelated changes need not close it
+and no change may widen it.
+
+This file holds the product rules every feature obeys: the Product Invariants and the current account
+and sharing rules. What a feature does is written in its spec, in its own folder under `specs/`, and
+neither may contradict the other silently. An earlier spec records the decision at the time; where
+two specs disagree, the later one wins. The open questions a spec lists MUST be answered in that spec
+before code depends on them: an implementation choice buried in a pull request is not an answer to a
+question the product has not settled.
 
 Amendments are proposed as a pull request that changes this file, states what changed and why, and
 lists any code or documentation that must follow. An amendment is adopted when that pull request
@@ -415,8 +466,8 @@ invalidates existing practice, MINOR for a new principle or materially expanded 
 clarifications and wording that change no obligation.
 
 Compliance is reviewed at pull request time. A reviewer MUST be able to point at the action, the
-test and the translations for the change under review, and to say which of the eleven principles the
+test and the translations for the change under review, and to say which of the twelve principles the
 change had to satisfy. Complexity that steps outside these principles MUST be justified in the pull
 request or removed.
 
-**Version**: 2.22.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01
+**Version**: 3.1.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01
