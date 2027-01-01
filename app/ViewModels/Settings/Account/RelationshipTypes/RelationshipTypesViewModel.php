@@ -25,7 +25,7 @@ class RelationshipTypesViewModel
     ) {}
 
     /**
-     * @return array<int, array{id: int, name: string, position: int, isSystem: bool, isEmpty: bool, isFirst: bool, isLast: bool, previous: ?string, next: ?string, types: array<int, array{id: int, name: string, roleA: string, roleB: string, isSymmetric: bool, directionLabel: string, note: ?string, isSystem: bool, isActive: bool}>}>
+     * @return array<int, array{id: int, name: string, position: int, isSystem: bool, isEmpty: bool, isFirst: bool, isLast: bool, previous: ?string, next: ?string, types: array<int, array{id: int, name: string, roleA: string, roleB: string, isSymmetric: bool, directionLabel: string, note: ?string, isSystem: bool, isActive: bool, position: int, isFirst: bool, isLast: bool, previous: ?string, next: ?string}>}>
      */
     public function categories(): array
     {
@@ -55,12 +55,15 @@ class RelationshipTypesViewModel
     }
 
     /**
-     * @return array<int, array{id: int, name: string, roleA: string, roleB: string, isSymmetric: bool, directionLabel: string, note: ?string, isSystem: bool, isActive: bool}>
+     * @return array<int, array{id: int, name: string, roleA: string, roleB: string, isSymmetric: bool, directionLabel: string, note: ?string, isSystem: bool, isActive: bool, position: int, isFirst: bool, isLast: bool, previous: ?string, next: ?string}>
      */
     private function types(RelationshipCategory $category): array
     {
-        return $category->types
-            ->map(fn (RelationshipType $type): array => [
+        $types = $category->types;
+        $last = $types->count() - 1;
+
+        return $types
+            ->map(fn (RelationshipType $type, int $index): array => [
                 'id' => $type->id,
                 'name' => $type->name,
                 'roleA' => $type->role_a,
@@ -70,6 +73,11 @@ class RelationshipTypesViewModel
                 'note' => $this->note($type),
                 'isSystem' => $type->is_system,
                 'isActive' => $type->is_active,
+                'position' => $index + 1,
+                'isFirst' => $index === 0,
+                'isLast' => $index === $last,
+                'previous' => $index === 0 ? null : $types[$index - 1]->name,
+                'next' => $index === $last ? null : $types[$index + 1]->name,
             ])
             ->values()
             ->all();
