@@ -48,6 +48,7 @@ final class NameFilingTest extends TestCase
             'ja_JP' => ['ja_JP', [['あおき', 'はると', null], ['いとう', 'なおき', null], ['かとう', 'たろう', null], ['さとう', 'けんじ', null], ['たなか', 'あい', null]], ['はると', 'なおき', 'たろう', 'けんじ', 'あい']],
             'ko_KR' => ['ko_KR', [['강', '하늘', null], ['김', '유진', null], ['박', '서연', null], ['이', '민준', null], ['최', '가은', null]], ['하늘', '유진', '서연', '민준', '가은']],
             'lt_LT' => ['lt_LT', [['Butkus', 'Tomas', null], ['Jankauskas', 'Rūta', null], ['Kazlauskas', 'Marius', null], ['Petrauskas', 'Jonas', null], ['Žukauskas', 'Aistė', null]], ['Tomas', 'Rūta', 'Marius', 'Jonas', 'Aistė']],
+            'mr_IN' => ['mr_IN', [['कुलकर्णी', 'स्नेहा', null], ['गायकवाड', 'रोहन', null], ['जोशी', 'मंदार', null], ['देशपांडे', 'प्राची', null], ['पाटील', 'अमोल', null]], ['स्नेहा', 'रोहन', 'मंदार', 'प्राची', 'अमोल']],
             'ms_MY' => ['ms_MY', [['bin Abdullah', 'Ramli', null], ['binti Nawawi', 'Zaharah', null], ['bin Sidek', 'Shahnon', null], ['a/p Manoharan', 'Malathi', null], ['binti Mohd. Arshad', 'Siti Aishah', null]], ['Malathi', 'Ramli', 'Shahnon', 'Siti Aishah', 'Zaharah']],
             'nb_NO' => ['nb_NO', [['Berg', 'Sigrid', null], ['Dahl', 'Olav', null], ['Hansen', 'Kari', null], ['Johansen', 'Ingrid', null], ['Larsen', 'Erik', null]], ['Sigrid', 'Olav', 'Kari', 'Ingrid', 'Erik']],
             'nl_NL' => ['nl_NL', [['Bakker', 'Willem', null], ['Jansen', 'Sanne', null], ['Mulder', 'Pieter', null], ['Smit', 'Lotte', null], ['Visser', 'Daan', null]], ['Willem', 'Sanne', 'Pieter', 'Lotte', 'Daan']],
