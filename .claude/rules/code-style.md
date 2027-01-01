@@ -13,6 +13,16 @@ Write things the way Laravel documents them; justify any deviation. The structur
 - `#[Override]` on every overriding method, `#[Fillable]` for mass assignable fields, `#[RouteKey]` for the route key.
 - Curly braces always. Unhappy path first with early returns, no `else`, separate `if`s over compound conditions. A long ternary puts each part on its own line.
 - Blank lines between statements; short equivalent statements may be grouped. No empty line just inside braces.
+- An exception thrown from a `catch` carries the one it replaces: `throw new CannotRestoreFromTheTrash($e->getMessage(), previous: $e);`.
+
+## Dates and time zones
+
+The database stores instants in UTC. A person reads them, and lives their day, in `$user->timezone`.
+
+- An instant shown to somebody (`created_at`, `published_at`, `expires_at`, `deleted_at`) is moved first: `$version->published_at?->setTimezone($this->user->timezone)->isoFormat('LL')`. In UTC the day printed is wrong for part of every day.
+- Today is `CarbonImmutable::now($user->timezone)`, then `->toDateString()` or `->startOfDay()`. Never `today()`, `CarbonImmutable::today()` or `now()->startOfDay()` where the answer depends on who asks. A job or a command with no reader takes the time zone of the record's owner.
+- A calendar date (a column cast to `date`: a birthday, `joined_on`, `starts_on`) has no time zone and is never moved. Two of them, or one and today, are compared as strings: `$startsOn->toDateString() < CarbonImmutable::now($timezone)->toDateString()`. `isBefore()` compares instants and gets the boundary day wrong.
+- "Days ago" and "days left" are counted between two `startOfDay()` taken in the reader's time zone (`VaultTrashViewModel::ago()`).
 
 ## Docblocks
 
