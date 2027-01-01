@@ -467,6 +467,22 @@ return [
                 'files_under' => 'given',
             ],
         ],
+        'sk_SK' => [
+            'label' => 'Slovenčina',
+            'region' => 'Slovensko',
+            'currency' => 'eur',
+            'date_format' => 'j. n. Y',
+            'number_format' => 'space_comma',
+            /* A white double cross on a blue hill in a red shield tells it apart from the other white, blue and red flags. */
+            'flag' => 'linear-gradient(#fff, #fff) 29.2% 40.9% / 4% 34% no-repeat, linear-gradient(#fff, #fff) 27.3% 33.7% / 12% 5% no-repeat, linear-gradient(#fff, #fff) 25.6% 45.3% / 18% 5% no-repeat, radial-gradient(ellipse 50% 100% at 50% 100%, #0b4ea2 0 99%, transparent 100%) 22.2% 72.5% / 28% 20% no-repeat, linear-gradient(#ee1c25, #ee1c25) 22.2% 50% / 28% 56% no-repeat, linear-gradient(#fff, #fff) 20.6% 50% / 32% 62% no-repeat, linear-gradient(to bottom, #fff 0 33.33%, #0b4ea2 33.33% 66.66%, #ee1c25 66.66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '“',
+                ],
+            ],
+        ],
         'sv_SE' => [
             'label' => 'Svenska',
             'region' => 'Sverige',
