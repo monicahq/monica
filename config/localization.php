@@ -220,6 +220,16 @@ return [
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, #ce2939 0 33%, #fff 33% 66%, #477050 66%)',
         ],
+        'id_ID' => [
+            'label' => 'Bahasa Indonesia',
+            'region' => 'Indonesia',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'dot_comma',
+            'flag' => 'linear-gradient(to bottom, #ce1126 0 50%, #fff 50%)',
+            'name_filing' => [
+                'files_under' => 'given',
+            ],
+        ],
         'is_IS' => [
             'label' => 'Íslenska',
             'region' => 'Ísland',
