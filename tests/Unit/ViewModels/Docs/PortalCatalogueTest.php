@@ -92,6 +92,15 @@ final class PortalCatalogueTest extends TestCase
     }
 
     #[Test]
+    public function it_gives_a_canadian_french_reader_the_french_guide(): void
+    {
+        app()->setLocale('fr_CA');
+
+        $this->assertSame('fr_FR', PortalCatalogue::localeForReader());
+        $this->assertSame('fr_FR', PortalCatalogue::pageForReader('account.profile')?->locale);
+    }
+
+    #[Test]
     public function it_gives_a_latin_american_reader_the_spanish_guide(): void
     {
         app()->setLocale('es_419');

@@ -19,6 +19,7 @@ class MarketingSite
 {
     /** @var array<string, string> */
     private const array LOCALES = [
+        'fr_CA' => 'fr',
         'fr_FR' => 'fr',
         'de_DE' => 'de',
         'es_419' => 'es',

@@ -20,7 +20,10 @@ class PortalCatalogue
      *
      * @var array<string, string>
      */
-    private const array GUIDE_LOCALES = ['es_419' => 'es_ES'];
+    private const array GUIDE_LOCALES = [
+        'es_419' => 'es_ES',
+        'fr_CA' => 'fr_FR',
+    ];
 
     /** @var list<PortalPage>|null */
     private ?array $pages = null;
@@ -42,7 +45,7 @@ class PortalCatalogue
         return array_map(basename(...), $directories);
     }
 
-    /** The language of the user's guide: the one the reader uses when the guide is written in it, English otherwise. */
+    /** The language of the user's guide: the one the reader uses, or the edition standing in for it, English otherwise. */
     public static function localeForReader(): string
     {
         $locale = self::GUIDE_LOCALES[app()->getLocale()] ?? app()->getLocale();
@@ -175,7 +178,7 @@ class PortalCatalogue
 
     public static function pageForReader(string $id): ?PortalPage
     {
-        return new self(locale: app()->getLocale())->page($id)
+        return new self(locale: self::localeForReader())->page($id)
             ?? new self(locale: 'en')->page($id);
     }
 

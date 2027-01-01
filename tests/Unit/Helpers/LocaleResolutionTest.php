@@ -125,6 +125,8 @@ final class LocaleResolutionTest extends TestCase
     {
         return [
             'a language and a region both shipped' => ['fr-FR', 'fr_FR'],
+            'canadian french, named' => ['fr-CA', 'fr_CA'],
+            'belgian french, which france answers for' => ['fr-BE', 'fr_FR'],
             'a language shipped, with no region named' => ['fr', 'fr_FR'],
             'a region not shipped, for a language that is' => ['fr-CH', 'fr_FR'],
             'brazilian portuguese, named' => ['pt-BR', 'pt_BR'],

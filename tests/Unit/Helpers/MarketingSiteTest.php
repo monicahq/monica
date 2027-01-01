@@ -22,6 +22,7 @@ final class MarketingSiteTest extends TestCase
     {
         return [
             'french' => ['fr_FR', 'fr'],
+            'canadian french' => ['fr_CA', 'fr'],
             'latin american spanish' => ['es_419', 'es'],
             'brazilian portuguese' => ['pt_BR', 'pt'],
             'european portuguese' => ['pt_PT', 'pt'],
