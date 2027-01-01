@@ -137,12 +137,32 @@ return [
             'number_format' => 'dot_comma',
             'flag' => 'linear-gradient(to bottom, #0d5eaf 0 11.11%, #fff 11.11% 22.22%, #0d5eaf 22.22% 33.33%, #fff 33.33% 44.44%, #0d5eaf 44.44% 55.55%, #fff 55.55% 66.66%, #0d5eaf 66.66% 77.77%, #fff 77.77% 88.88%, #0d5eaf 88.88%), linear-gradient(to right, #0d5eaf 0 40%, transparent 40%) 0 0 / 100% 55.55% no-repeat, linear-gradient(to bottom, transparent 11.11%, #fff 11.11% 22.22%, transparent 22.22% 33.33%, #fff 33.33% 44.44%, transparent 44.44%) 0 0 / 40% 55.55% no-repeat, linear-gradient(to right, transparent 16%, #fff 16% 24%, transparent 24%) 0 0 / 40% 55.55% no-repeat',
         ],
+        'es_419' => [
+            'label' => 'Español',
+            'region' => 'Latinoamérica',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            /* The countries CLDR files under Latin America (419), whose browsers announce their own. */
+            'answers_languages' => ['es_AR', 'es_BO', 'es_BR', 'es_BZ', 'es_CL', 'es_CO', 'es_CR', 'es_CU', 'es_DO', 'es_EC', 'es_GT', 'es_HN', 'es_JP', 'es_MX', 'es_NI', 'es_PA', 'es_PE', 'es_PR', 'es_PY', 'es_SV', 'es_US', 'es_UY', 'es_VE'],
+            /* A region has no flag of its own: a plain globe, so that no one country stands for the others. */
+            'flag' => 'linear-gradient(#fff, #fff) 50% 50% / 34% 8% no-repeat, radial-gradient(circle at 50% 50%, transparent 0 26%, #fff 26% 36%, transparent 36%), #0f766e',
+            'typography' => [
+                'quotes' => [
+                    'open' => '“',
+                    'close' => '”',
+                ],
+            ],
+            'name_filing' => [
+                'skipped_particles' => ['de la', 'de las', 'de los', 'del', 'de'],
+            ],
+        ],
         'es_ES' => [
             'label' => 'Español',
             'region' => 'España',
             'currency' => 'eur',
             'date_format' => 'd/m/Y',
             'number_format' => 'dot_comma',
+            'answers_bare_language' => true,
             'flag' => 'linear-gradient(to bottom, #aa151b 0 25%, #f1bf00 25% 75%, #aa151b 75%)',
             'typography' => [
                 'quotes' => [
@@ -168,12 +188,36 @@ return [
             'number_format' => 'comma_dot',
             'flag' => 'radial-gradient(circle at 13% 50%, #fcd116 0 9%, transparent 9%), linear-gradient(to bottom right, #fff 0 40%, transparent 40%) 0 0 / 100% 50% no-repeat, linear-gradient(to top right, #fff 0 40%, transparent 40%) 0 100% / 100% 50% no-repeat, linear-gradient(to bottom, #0038a8 0 50%, #ce1126 50%)',
         ],
+        'fr_CA' => [
+            'label' => 'Français',
+            'region' => 'Canada',
+            'currency' => 'cad',
+            'date_format' => 'Y-m-d',
+            'number_format' => 'space_comma',
+            'flag' => 'linear-gradient(to right, #d80621 0 25%, transparent 25% 75%, #d80621 75%), radial-gradient(circle at 50% 50%, #d80621 0 17%, transparent 17%), #fff',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'space_before' => [
+                    ':' => "\u{00A0}",
+                ],
+                'quotes' => [
+                    'open' => '«',
+                    'close' => '»',
+                    'inner_space' => "\u{00A0}",
+                ],
+                'forbidden_words' => ['tu', 'toi', 'tes'],
+            ],
+            'name_filing' => [
+                'skipped_particles' => ['de', "d'", "d\u{2019}"],
+            ],
+        ],
         'fr_FR' => [
             'label' => 'Français',
             'region' => 'France',
             'currency' => 'eur',
             'date_format' => 'd/m/Y',
             'number_format' => 'space_comma',
+            'answers_bare_language' => true,
             'flag' => 'linear-gradient(to right, #002395 0 33%, #fff 33% 66%, #ed2939 66%)',
             'typography' => [
                 'apostrophe' => "\u{2019}",
@@ -214,6 +258,16 @@ return [
             'date_format' => 'Y. m. d.',
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, #ce2939 0 33%, #fff 33% 66%, #477050 66%)',
+        ],
+        'id_ID' => [
+            'label' => 'Bahasa Indonesia',
+            'region' => 'Indonesia',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'dot_comma',
+            'flag' => 'linear-gradient(to bottom, #ce1126 0 50%, #fff 50%)',
+            'name_filing' => [
+                'files_under' => 'given',
+            ],
         ],
         'is_IS' => [
             'label' => 'Íslenska',
@@ -263,6 +317,19 @@ return [
             'date_format' => 'Y-m-d',
             'number_format' => 'space_comma',
             'flag' => 'linear-gradient(to bottom, #fdb913 0 33%, #006a44 33% 66%, #c1272d 66%)',
+        ],
+        'ms_MY' => [
+            'label' => 'Bahasa Melayu',
+            'region' => 'Malaysia',
+            'currency' => 'myr',
+            'date_format' => 'd/m/Y',
+            'number_format' => 'comma_dot',
+            /* The crescent is a yellow disc with a blue one laid over it, and the star is a dot, as on the Turkish flag. */
+            'flag' => 'radial-gradient(circle at 68% 50%, #fc0 0 17%, transparent 17%) 0 0 / 50% 57.14% no-repeat, radial-gradient(circle at 46% 50%, #010066 0 23%, transparent 23%) 0 0 / 50% 57.14% no-repeat, radial-gradient(circle at 38% 50%, #fc0 0 30%, transparent 30%) 0 0 / 50% 57.14% no-repeat, linear-gradient(#010066, #010066) 0 0 / 50% 57.14% no-repeat, repeating-linear-gradient(to bottom, #c00 0 7.14%, #fff 7.14% 14.28%)',
+            'name_filing' => [
+                'files_under' => 'given',
+                'skipped_particles' => ['a/k', 'a/l', 'a/p', 'anak', 'b.', 'bin', 'binte', 'binti', 'bt', 'bt.', 'bte', 'bte.', 'd/o', 's/o'],
+            ],
         ],
         'nb_NO' => [
             'label' => 'Norsk bokmål',
@@ -330,6 +397,21 @@ return [
             ],
             'name_filing' => [
                 'skipped_particles' => ['da', 'das', 'de', 'do', 'dos', "d'", "d\u{2019}"],
+            ],
+        ],
+        'ro_RO' => [
+            'label' => 'Română',
+            'region' => 'România',
+            'currency' => 'ron',
+            'date_format' => 'd.m.Y',
+            'number_format' => 'dot_comma',
+            'flag' => 'linear-gradient(to right, #002b7f 0 33%, #fcd116 33% 66%, #ce1126 66%)',
+            'typography' => [
+                'apostrophe' => "\u{2019}",
+                'quotes' => [
+                    'open' => '„',
+                    'close' => '”',
+                ],
             ],
         ],
         'ru_RU' => [
