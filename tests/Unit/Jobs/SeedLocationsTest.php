@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SeedLocationsTest extends TestCase
+final class SeedLocationsTest extends TestCase
 {
     use RefreshDatabase;
 

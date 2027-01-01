@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\URL;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TelegramRegistrationPanelTest extends TestCase
+final class TelegramRegistrationPanelTest extends TestCase
 {
     use RefreshDatabase;
 

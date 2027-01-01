@@ -113,7 +113,7 @@ $occurrenceAttributes = [
     ['name' => 'name', 'type' => 'string', 'description' => 'What the reminder says.'],
     ...$groupAttributes,
     ['name' => 'entity', 'type' => 'object', 'description' => 'The record a reminder is about. Always null for a group.'],
-    ['name' => 'date', 'type' => 'string', 'description' => 'The day it falls on, written as a year, a month and a day, in the reminder\'s time zone.'],
+    ['name' => 'date', 'type' => 'string', 'description' => "The day it falls on, written as a year, a month and a day, in the reminder's time zone."],
     ['name' => 'scheduled_for', 'type' => 'timestamp', 'description' => 'The instant it is told at, as a count of seconds since 1970.'],
     ['name' => 'category', 'type' => 'string', 'description' => 'Where it stands while it waits for an answer, read against today in your time zone: upcoming before its day, today on its day, overdue from the day after. Null once it is answered or cancelled.'],
     ['name' => 'answer', 'type' => 'string', 'description' => 'What you said about this date: remembered or forgotten. Null while nobody answered. No answer is ever filled in for you, and a notification sent or read never counts as one.'],
@@ -209,7 +209,7 @@ return [
             'description' => 'Change what a reminder about a group says and when it comes back. The change is written to the account log.',
             'body' => [
                 $flagNote,
-                'Changing the schedule replaces the dates after today that nobody answered. Today\'s date and the overdue ones stay as they are, and no answer already given is ever changed.',
+                "Changing the schedule replaces the dates after today that nobody answered. Today's date and the overdue ones stay as they are, and no answer already given is ever changed.",
                 'A new starts_on before today answers 422 on starts_on, saying a reminder cannot start in the past. A reminder sent once whose date has already passed answers 422 on starts_on, saying the date has already passed, so a reminder sent once would never arrive. A time zone the application does not know answers 422 on timezone. An interval above the most a reminder may skip answers 422 on interval.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
@@ -291,7 +291,7 @@ return [
             'description' => 'Say whether you remembered a date or forgot it. The answer is final, and the change is written to the account log.',
             'body' => [
                 $flagNote,
-                'remembered is accepted from the date\'s own day, and earlier answers 422 on answer, saying the reminder is not due yet. forgotten is accepted from the day after, and earlier answers 422 on answer, saying you can say you forgot from the day after. Both are read against today in your time zone.',
+                "remembered is accepted from the date's own day, and earlier answers 422 on answer, saying the reminder is not due yet. forgotten is accepted from the day after, and earlier answers 422 on answer, saying you can say you forgot from the day after. Both are read against today in your time zone.",
                 'An answer cannot be changed or taken back. A second answer for the same date answers 422 on answer, saying the reminder has already been answered, whatever it says. A cancelled date answers 422 on answer, saying it was cancelled and cannot be answered.',
                 'Answering drops the notifications for that date not sent yet, and touches no other date.',
             ],

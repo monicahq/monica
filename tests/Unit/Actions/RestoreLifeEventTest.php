@@ -25,7 +25,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class RestoreLifeEventTest extends TestCase
+final class RestoreLifeEventTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -1,8 +1,8 @@
 # Data model
 
-The columns are already written down, in [041](../../spec/models/041-reminder-occurrence-done.md),
-[042](../../spec/models/042-notification-done.md) and
-[043](../../spec/models/043-notification-preference-done.md), and are not repeated here. This
+The columns are already written down, in spec/models/041,
+spec/models/042 and
+spec/models/043, and are not repeated here. This
 carries only what those files do not say or say wrongly, and it is the list of corrections
 FR-045 has to make to them.
 

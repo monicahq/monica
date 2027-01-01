@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -28,10 +28,11 @@ use Override;
 /**
  * One concrete deadline: "12 May 2027".
  *
- * It is the third of the four things section 10.1 separates, and the one
- * somebody answers. Every date a rule produces is one of these and nothing
- * else: there are no moments ahead of the day, so a yearly birthday produces one
- * row a year, and answering this year's leaves next year's exactly as it was.
+ * It is the third of the four things a reminder is made of (see Reminder), and
+ * the one somebody answers. Every date a rule produces is one of these and
+ * nothing else: there are no moments ahead of the day, so a yearly birthday
+ * produces one row a year, and answering this year's leaves next year's exactly
+ * as it was.
  *
  * The answer lives here, never on the rule or the contact, because it is a fact
  * about one date. `answer` is null until somebody says they remembered or forgot,
@@ -330,5 +331,16 @@ class ReminderOccurrence extends Model
         }
 
         return $record->is_archived !== true;
+    }
+
+    /**
+     * Scope the query to the deadlines of the rules that read no sensitive value, the deleted rules
+     * among them, since their answered deadlines stay readable.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeWithoutSensitiveValues(Builder $query): void
+    {
+        $query->whereIn('reminder_id', Reminder::withTrashed()->withoutSensitiveValues()->select('id'));
     }
 }

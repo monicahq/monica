@@ -47,8 +47,8 @@ class MonicaFourVocabulary
     ];
 
     /**
-     * Monica 4 relationship names Monica ships a type for, and whether the Monica 4 side is the
-     * second role of that type.
+     * Monica 4 relationship names Monica ships a type for, and whether the person the name
+     * describes holds the second role of that type.
      *
      * @var array<string, array{0: RelationshipTypeEnum, 1: bool}>
      */
@@ -113,8 +113,8 @@ class MonicaFourVocabulary
     }
 
     /**
-     * The Monica type a Monica 4 relationship name is, and whether its Monica 4 side is the second
-     * role of it. Null when Monica ships no such type and the account gets its own.
+     * The Monica type a Monica 4 relationship name is, and whether the person it describes holds
+     * the second role of it. Null when Monica ships no such type and the account gets its own.
      *
      * @return array{0: RelationshipTypeEnum, 1: bool}|null
      */

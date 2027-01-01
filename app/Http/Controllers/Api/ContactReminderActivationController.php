@@ -14,6 +14,7 @@ use App\Enums\ReminderInactiveReasonEnum;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ReminderResource;
 use App\Models\Contact;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -24,7 +25,10 @@ class ContactReminderActivationController extends Controller
     {
         $vault = $request->user()->vaults()->addressedBy($vault)->firstOrFail();
         $contact = Contact::query()->where('vault_id', $vault->id)->addressedBy($contact)->firstOrFail();
-        $reminder = $contact->reminders()->where('uuid', $reminder)->firstOrFail();
+        $reminder = $contact->reminders()
+            ->unless($request->user()->reachesSensitiveFields(), fn (Builder $query): Builder => $query->withoutSensitiveValues())
+            ->where('uuid', $reminder)
+            ->firstOrFail();
 
         if ($reminder->inactive_reason !== ReminderInactiveReasonEnum::ContactDeceased) {
             throw ValidationException::withMessages([

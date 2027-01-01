@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LinkTest extends TestCase
+final class LinkTest extends TestCase
 {
     #[Test]
     public function it_goes_through_turbo_by_default(): void

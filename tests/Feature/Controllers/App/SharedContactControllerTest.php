@@ -30,7 +30,7 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SharedContactControllerTest extends TestCase
+final class SharedContactControllerTest extends TestCase
 {
     use RefreshDatabase;
 

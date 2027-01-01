@@ -23,7 +23,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactTemplatePreviewControllerTest extends TestCase
+final class ContactTemplatePreviewControllerTest extends TestCase
 {
     use RefreshDatabase;
 

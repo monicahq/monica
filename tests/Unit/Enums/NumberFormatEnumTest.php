@@ -13,7 +13,7 @@ use App\Enums\NumberFormatEnum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NumberFormatEnumTest extends TestCase
+final class NumberFormatEnumTest extends TestCase
 {
     #[Test]
     public function it_writes_a_number_with_every_set_of_separators(): void

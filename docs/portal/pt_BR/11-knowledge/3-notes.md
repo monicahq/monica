@@ -4,7 +4,7 @@ title: Escrever notas
 description: Escreva texto livre em uma pasta, com títulos, marcadores e tarefas que você pode marcar enquanto lê.
 slug: notas
 section: conhecimento
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Escrever notas
@@ -58,6 +58,14 @@ O menu **Markdown** ao lado de **Editar** trabalha com o texto da nota como voc�
 - **Baixar como MD** o salva como um arquivo `.md` com o nome da nota.
 
 O menu aparece quando a nota tem algum texto.
+
+## Exporte uma nota como PDF
+
+Use um PDF para entregar uma nota a alguém que não usa o Monica, ou para imprimi-la. Clique em **Exportar como PDF** ao lado do menu **Markdown**. O navegador abre a janela de impressão: escolha ali salvar como PDF, ou selecione uma impressora.
+
+O PDF traz o título e o texto formatado, sem as pastas e os botões ao redor. O tamanho da página, e qualquer data ou endereço que o navegador adicione nas bordas, são definidos nessa mesma janela.
+
+O botão aparece quando a nota tem algum texto.
 
 ## Edite ou excluir uma nota
 

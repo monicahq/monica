@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarketplaceListingVersionTest extends TestCase
+final class MarketplaceListingVersionTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EntityTypePolicyTest extends TestCase
+final class EntityTypePolicyTest extends TestCase
 {
     use RefreshDatabase;
 

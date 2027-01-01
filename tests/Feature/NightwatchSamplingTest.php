@@ -14,7 +14,7 @@ use Laravel\Nightwatch\Http\Middleware\Sample;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class NightwatchSamplingTest extends TestCase
+final class NightwatchSamplingTest extends TestCase
 {
     #[Test]
     public function it_always_keeps_the_admin_space(): void

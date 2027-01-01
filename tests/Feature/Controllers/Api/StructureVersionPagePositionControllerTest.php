@@ -20,7 +20,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class StructureVersionPagePositionControllerTest extends TestCase
+final class StructureVersionPagePositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

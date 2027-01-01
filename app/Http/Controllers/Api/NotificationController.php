@@ -42,6 +42,8 @@ class NotificationController extends Controller
 
     public function show(Request $request, Notification $notification): JsonResponse
     {
+        abort_unless($request->user()->reachesSensitiveFields() || Notification::query()->whereKey($notification->id)->withoutSensitiveValues()->exists(), 404);
+
         return new NotificationResource($notification)->response()->setStatusCode(200);
     }
 
@@ -50,7 +52,8 @@ class NotificationController extends Controller
     {
         $query = Notification::query()
             ->where('account_id', $request->user()->account_id)
-            ->where('user_id', $request->user()->id);
+            ->where('user_id', $request->user()->id)
+            ->unless($request->user()->reachesSensitiveFields(), fn (Builder $query): Builder => $query->withoutSensitiveValues());
 
         $read = $request->query('read');
 

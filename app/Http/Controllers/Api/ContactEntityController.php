@@ -14,10 +14,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\EntityResource;
 use App\Models\Contact;
 use App\Models\Entity;
+use App\Models\FieldValue;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 use Laravel\Sanctum\PersonalAccessToken;
 
 class ContactEntityController extends Controller
@@ -40,7 +42,7 @@ class ContactEntityController extends Controller
                 'entityType',
                 'structureVersion.structure.owner',
                 'avatar',
-                'fieldValues.field',
+                'fieldValues.field.parent',
                 'fieldValues.valueListItem',
                 'fieldValues.file.vault',
                 'fieldValues.relatedContact',
@@ -48,6 +50,8 @@ class ContactEntityController extends Controller
             ])
             ->orderBy('sort_name')
             ->paginate($perPage);
+
+        FieldValue::loadChosenItems($entities->getCollection()->flatMap(fn (Entity $entity): Collection => $entity->fieldValues));
 
         $withSensitive = $this->reachesSensitiveFields($request->user());
 

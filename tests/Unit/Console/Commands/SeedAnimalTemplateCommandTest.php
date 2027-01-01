@@ -24,7 +24,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SeedAnimalTemplateCommandTest extends TestCase
+final class SeedAnimalTemplateCommandTest extends TestCase
 {
     use RefreshDatabase;
 

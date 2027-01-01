@@ -15,8 +15,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ContactResource;
 use App\Models\Contact;
 use App\Models\StructureVersion;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class ContactStructureVersionController extends Controller
 {
@@ -33,11 +35,16 @@ class ContactStructureVersionController extends Controller
 
         abort_if($version === null, 404);
 
-        new MoveRecordToStructureVersion(
-            user: $request->user(),
-            record: $contact,
-            structureVersion: $version,
-        )->execute();
+        try {
+            new MoveRecordToStructureVersion(
+                user: $request->user(),
+                record: $contact,
+                structureVersion: $version,
+                reachesSensitiveFields: $request->user()->reachesSensitiveFields(),
+            )->execute();
+        } catch (AuthorizationException $e) {
+            throw ValidationException::withMessages(['structure_version_id' => $e->getMessage()]);
+        }
 
         return new ContactResource(
             $contact->refresh()->load(['vault', 'structureVersion.structure.owner', 'avatar']),

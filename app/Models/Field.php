@@ -18,6 +18,7 @@ use App\Models\Concerns\ResolvesModelInAccount;
 use Carbon\CarbonImmutable;
 use Database\Factories\FieldFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -261,6 +262,39 @@ class Field extends Model
     public function parent(): BelongsTo
     {
         return $this->belongsTo(Field::class, 'parent_field_id');
+    }
+
+    /**
+     * Whether what is entered for the field is sensitive: the field is marked so, or the repeater
+     * holding it is. A sensitive repeater hides everything it holds, whatever each field in it says,
+     * so whoever serves a value asks this rather than reading `is_sensitive`.
+     */
+    public function holdsSensitiveValues(): bool
+    {
+        return $this->is_sensitive || $this->parent?->is_sensitive === true;
+    }
+
+    /**
+     * Scope the query to the fields whose values are not sensitive, as {@see holdsSensitiveValues()}
+     * says.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeWithoutSensitiveValues(Builder $query): void
+    {
+        $query->where($this->qualifyColumn('is_sensitive'), false)
+            ->whereDoesntHave('parent', fn (Builder $repeater): Builder => $repeater->where('is_sensitive', true));
+    }
+
+    /**
+     * Scope the query to the fields whose values are sensitive, the opposite of
+     * {@see scopeWithoutSensitiveValues()}.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeWithSensitiveValues(Builder $query): void
+    {
+        $query->whereNot(fn (Builder $field): Builder => $field->withoutSensitiveValues());
     }
 
     /**

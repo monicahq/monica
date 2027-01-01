@@ -8,7 +8,7 @@
 
 The form that records a relationship between the contact on screen and somebody else. It reveals itself progressively: choose a type, and only then is the other side asked for. Three ways to answer, a contact written down when the person is new, and the sentence read back before saving.
 
-Scope is the form and the record it writes. The relationship list, the Immediate family block, the family tree, romantic history, editing, ending, deleting, the API surface and where the user lands after saving are all out of scope. Rules come from [spec/models/026](../../spec/models/026-relationship-not-yet.md) and [spec.md §8](../../spec/spec.md).
+Scope is the form and the record it writes. The relationship list, the Immediate family block, the family tree, romantic history, editing, ending, deleting, the API surface and where the user lands after saving are all out of scope. Rules come from spec/models/026 and spec/spec.md §8.
 
 ## User Scenarios & Testing *(mandatory)*
 

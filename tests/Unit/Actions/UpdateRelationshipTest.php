@@ -37,7 +37,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class UpdateRelationshipTest extends TestCase
+final class UpdateRelationshipTest extends TestCase
 {
     use RefreshDatabase;
 

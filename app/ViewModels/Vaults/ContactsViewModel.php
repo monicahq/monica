@@ -561,6 +561,7 @@ class ContactsViewModel
         return $this->contacts ??= PageSize::paginate(
             $this->ordered()->with(['structureVersion.structure.owner', 'avatar']),
             $this->size,
+            $this->matchingCount(),
         );
     }
 

@@ -27,7 +27,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Helpers\BuildsVersionedTemplates;
 use Tests\TestCase;
 
-class FilterLifecycleTest extends TestCase
+final class FilterLifecycleTest extends TestCase
 {
     use BuildsVersionedTemplates;
     use RefreshDatabase;

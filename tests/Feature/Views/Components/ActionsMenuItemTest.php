@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ActionsMenuItemTest extends TestCase
+final class ActionsMenuItemTest extends TestCase
 {
     #[Test]
     public function it_announces_itself_as_a_line_of_the_menu(): void

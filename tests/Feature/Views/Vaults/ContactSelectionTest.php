@@ -22,7 +22,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactSelectionTest extends TestCase
+final class ContactSelectionTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -113,6 +113,23 @@ class ContactSelectionTest extends TestCase
             ->assertSee('Undo')
             ->assertSee('name="restores"', false)
             ->assertSee('name="contacts[0][contact]" value="'.$jim->uuid.'"', false);
+    }
+
+    #[Test]
+    public function it_keeps_the_focus_when_the_list_is_replaced(): void
+    {
+        $user = User::factory()->create();
+        $vault = $this->vaultReadyForContacts($user);
+
+        $this->contact($vault, 'Pam', 'Beesly');
+
+        $this->actingAs($user)->get(route('contacts.index', ['vault' => $vault, 'filter' => 'all']))
+            ->assertOk()
+            ->assertSee('@ajax:before="leaveMenu($event)"', false)
+            ->assertSee('@ajax:merge.self="keepFocus($event)"', false)
+            ->assertSee('id="contact-filter-trigger-status"', false)
+            ->assertSee('id="contact-sort-0"', false)
+            ->assertSee('id="query"', false);
     }
 
     private function contact(Vault $vault, string $firstName, string $lastName): Contact

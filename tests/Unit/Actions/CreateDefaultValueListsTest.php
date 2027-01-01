@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class CreateDefaultValueListsTest extends TestCase
+final class CreateDefaultValueListsTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -143,6 +143,8 @@ class CreateDefaultValueListsTest extends TestCase
         $this->assertTrue($item->is_system);
         $this->assertTrue($item->is_active);
         $this->assertSame(0, $item->usage_count);
+        $this->assertNotNull($item->created_at);
+        $this->assertNotNull($item->updated_at);
     }
 
     #[Test]

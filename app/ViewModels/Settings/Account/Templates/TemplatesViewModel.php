@@ -112,7 +112,7 @@ class TemplatesViewModel
             'appliesTo' => $template->structure->applies_to,
             'entityTypeName' => $template->structure->entityType?->name_plural,
             'sectionLabel' => self::sectionLabel((int) ($shown->assembly_count ?? 0)),
-            'updatedLabel' => __('Updated :date', ['date' => $template->updated_at?->isoFormat('LL') ?? '']),
+            'updatedLabel' => __('Updated :date', ['date' => $template->updated_at?->setTimezone($this->user->timezone)->isoFormat('LL') ?? '']),
             'versionLabel' => $shown === null ? '—' : 'v'.$shown->version_number,
             'versionSubLabel' => self::versionSubLabel($template, $shown),
             'openLabel' => $draft !== null ? __('Continue the draft') : __('Open'),

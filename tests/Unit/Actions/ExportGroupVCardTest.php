@@ -15,17 +15,20 @@ use App\Enums\UserActionEnum;
 use App\Helpers\Measurement;
 use App\Jobs\LogUserAction;
 use App\Models\Contact;
+use App\Models\FieldValue;
 use App\Models\Group;
 use App\Models\GroupMember;
+use App\Models\StructureVersion;
 use App\Models\User;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ExportGroupVCardTest extends TestCase
+final class ExportGroupVCardTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -52,6 +55,38 @@ class ExportGroupVCardTest extends TestCase
         $this->assertSame(array_fill(0, 2, ['measurement' => MeasurementEnum::DataTransferred, 'attributes' => ['kind' => 'vcard_export', 'outcome' => 'succeeded']]), Measurement::counted(MeasurementEnum::DataTransferred));
 
         Queue::assertPushedOn('low', LogUserAction::class, fn (LogUserAction $job): bool => $job->action === UserActionEnum::GroupExported);
+    }
+
+    #[Test]
+    public function it_asks_nothing_more_of_the_database_for_each_member(): void
+    {
+        Queue::fake();
+        $user = User::factory()->create();
+        $vault = Vault::factory()->create(['account_id' => $user->account_id]);
+        $group = Group::factory()->create(['vault_id' => $vault->id]);
+        $version = StructureVersion::factory()->published()->create();
+        $join = function (int $count) use ($user, $vault, $group, $version): void {
+            foreach (range(1, $count) as $ignored) {
+                $contact = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'structure_version_id' => $version->id]);
+                FieldValue::factory()->create(['valuable_id' => $contact->id]);
+                GroupMember::factory()->create(['group_id' => $group->id, 'contact_id' => $contact->id]);
+            }
+        };
+        $countQueries = function () use ($user, $vault, $group): int {
+            DB::flushQueryLog();
+            DB::enableQueryLog();
+            new ExportGroupVCard(user: $user, vault: $vault, group: $group->fresh())->execute();
+
+            return count(DB::getQueryLog());
+        };
+
+        $join(1);
+        $countQueries();
+        $withOne = $countQueries();
+        $join(4);
+        $withFive = $countQueries();
+
+        $this->assertSame($withOne, $withFive);
     }
 
     #[Test]

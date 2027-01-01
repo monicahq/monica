@@ -17,7 +17,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Stripe\FakeStripeClient;
 use Tests\TestCase;
 
-class SubscriptionPortalControllerTest extends TestCase
+final class SubscriptionPortalControllerTest extends TestCase
 {
     use RefreshDatabase;
 

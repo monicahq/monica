@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class QuietHoursTest extends TestCase
+final class QuietHoursTest extends TestCase
 {
     use RefreshDatabase;
 

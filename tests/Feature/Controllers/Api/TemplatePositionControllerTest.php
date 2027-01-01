@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplatePositionControllerTest extends TestCase
+final class TemplatePositionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

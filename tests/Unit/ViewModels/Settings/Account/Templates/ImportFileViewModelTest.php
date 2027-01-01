@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ImportFileViewModelTest extends TestCase
+final class ImportFileViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -55,7 +55,7 @@ class ImportFileViewModelTest extends TestCase
         $viewModel = new ImportFileViewModel(user: User::factory()->create(), raw: 'nope', refusal: 'This is not readable as JSON.');
 
         $this->assertTrue($viewModel->isRefused());
-        $this->assertEquals('This is not readable as JSON.', $viewModel->refusal());
+        $this->assertSame('This is not readable as JSON.', $viewModel->refusal());
         $this->assertEquals([], $viewModel->found());
     }
 }

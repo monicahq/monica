@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasskeyListViewModelTest extends TestCase
+final class PasskeyListViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

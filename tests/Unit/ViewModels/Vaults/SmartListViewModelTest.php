@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SmartListViewModelTest extends TestCase
+final class SmartListViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

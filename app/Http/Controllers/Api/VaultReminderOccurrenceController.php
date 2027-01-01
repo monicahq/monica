@@ -9,16 +9,13 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers\Api;
 
-use App\Enums\ApiKeyScopeEnum;
 use App\Helpers\ReminderDates;
 use App\Helpers\VaultReminderDates;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\VaultReminderDateResource;
-use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use Laravel\Sanctum\PersonalAccessToken;
 
 class VaultReminderOccurrenceController extends Controller
 {
@@ -45,7 +42,7 @@ class VaultReminderOccurrenceController extends Controller
             category: $validated['category'] ?? null,
             kind: $validated['kind'] ?? VaultReminderDates::ALL,
             days: (int) ($validated['days'] ?? VaultReminderDates::DEFAULT_DAYS),
-            reachesSensitiveFields: $this->reachesSensitiveFields($request->user()),
+            reachesSensitiveFields: $request->user()->reachesSensitiveFields(),
             perPage: $perPage,
             page: max(1, (int) $request->query('page', '1')),
         );
@@ -58,16 +55,5 @@ class VaultReminderOccurrenceController extends Controller
                 'total' => $paginated->total(),
             ],
         ]);
-    }
-
-    private function reachesSensitiveFields(User $user): bool
-    {
-        $token = $user->currentAccessToken();
-
-        if (! $token instanceof PersonalAccessToken) {
-            return false;
-        }
-
-        return in_array(ApiKeyScopeEnum::SensitiveFields->value, $token->abilities ?? [], true);
     }
 }

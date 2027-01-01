@@ -27,7 +27,7 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PublishSectionVersionTest extends TestCase
+final class PublishSectionVersionTest extends TestCase
 {
     use RefreshDatabase;
 

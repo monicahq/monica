@@ -28,6 +28,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
+use Laravel\Passport\RefreshToken;
 use Laravel\Pennant\Feature;
 use RuntimeException;
 use Stripe\Subscription as StripeSubscription;
@@ -164,7 +165,14 @@ class DestroyAccount
                     DB::table($table)->where('account_id', $this->account->id)->delete();
                 }
 
-                $this->user?->tokens()->delete();
+                if ($this->user !== null) {
+                    RefreshToken::query()
+                        ->whereIn('access_token_id', $this->user->oauthAccessTokens()->select('id'))
+                        ->delete();
+
+                    $this->user->tokens()->delete();
+                }
+
                 $this->destroySessions();
                 Feature::for($this->account)->forget(Feature::stored());
 

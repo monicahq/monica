@@ -4,7 +4,7 @@ title: Skriv anteckningar
 description: Skriv fri text i en mapp, med rubriker, punkter och uppgifter du kan bocka av medan du läser.
 slug: anteckningar
 section: kunskap
-last_updated: 2026-11-25
+last_updated: 2026-12-25
 ---
 
 # Skriv anteckningar
@@ -58,6 +58,14 @@ Menyn **Markdown** bredvid **Redigera** arbetar med anteckningens text så som d
 - **Ladda ner som MD** sparar den som en `.md`-fil uppkallad efter anteckningen.
 
 Menyn visas när en anteckning har någon text.
+
+## Exportera en anteckning som PDF
+
+Använd en PDF för att ge en anteckning till någon som inte använder Monica, eller för att skriva ut den. Klicka på **Exportera som PDF** bredvid menyn **Markdown**. Webbläsaren öppnar sitt utskriftsfönster: välj att spara som PDF där, eller välj en skrivare.
+
+PDF-filen innehåller titeln och den formaterade texten, utan mapparna och knapparna runt omkring. Sidans storlek, och eventuellt datum eller adress som webbläsaren lägger till i kanterna, ställs in i samma fönster.
+
+Knappen visas när en anteckning har någon text.
 
 ## Redigera eller radera en anteckning
 

@@ -21,6 +21,7 @@ from spec_context import (
     _git_branch,
     _has_complete,
     _journaled_tasks,
+    _latest_run_ended,
     _now_iso,
     _open_ctx_or_none,
     _repo_root_for,
@@ -210,14 +211,11 @@ def _fold_task_finish(
     _upsert_task_summary(ctx, task_id, did, files, wave=wave)
 
 
-def _maybe_close_implement(
-    ctx: dict, log: list, feature_dir: Path, by: str,
-    markers: tuple[list[str], list[str]],
-) -> None:
-    """Close the implement step once tasks.md is 100% AND every task has a journaled
-    finish — never on one signal alone, so a journaled-but-unchecked task can't close
-    the step while status is still implementing. `markers` is the caller's single
-    tasks.md parse (empty when the file is absent), threaded through to avoid a re-read."""
+def _settle_at_implemented(ctx: dict, log: list, markers: tuple[list[str], list[str]]) -> None:
+    """Land the status at `implemented` once tasks.md is 100% AND every task has a journaled
+    finish — never on one signal alone. The run itself stays open: the requirements check and
+    the reviews still follow, and `--advance`, the after-implement sync or completing the spec
+    ends it. `markers` is the caller's single tasks.md parse (empty when the file is absent)."""
     all_ids = markers[0]
     distinct = list(dict.fromkeys(all_ids))
     all_done = (
@@ -226,13 +224,9 @@ def _maybe_close_implement(
         and _tasks_at_100(markers)
         and set(distinct) <= _journaled_tasks(log)
     )
-    if all_done and not _has_complete(log, "implement", None):
-        append_complete(log, "implement", by=by, at=_now_iso())
-        # Keep status consistent with the closed step. The fold that ran before
-        # the script checked the boxes may have left status at `implementing`
-        # (tasks.md wasn't 100% yet); now that the step is closing, it's implemented.
-        if ctx.get("status") not in ("completed", "archived"):
-            ctx["status"] = "implemented"
+    # The fold that ran before the script checked the boxes may have left status at `implementing`.
+    if all_done and ctx.get("status") not in ("completed", "archived"):
+        ctx["status"] = "implemented"
 
 
 def journal_task_finish(
@@ -266,7 +260,7 @@ def journal_task_finish(
     # One parse after the checkbox flip, shared by the fold's status verdict and the close check.
     markers = parse_task_markers(tasks_md)
     _fold_task_finish(ctx, log, feature_dir, task_id, by, did, files, _now_iso(), markers=markers)
-    _maybe_close_implement(ctx, log, feature_dir, by, markers=markers)
+    _settle_at_implemented(ctx, log, markers)
     commit_log(ctx, log)
     atomic_write(target, ctx)
     return target
@@ -357,7 +351,7 @@ def materialize_log(feature_dir: Path, by: str, quiet: bool = False) -> Path | N
     # journaled task (single writer, so parallel subagents that only append are
     # race-free). Must run BEFORE the step-close check, which reads tasks.md.
     _mark_tasks_done(tasks_md, _journaled_tasks(log))
-    _maybe_close_implement(ctx, log, feature_dir, by, markers=parse_task_markers(tasks_md))
+    _settle_at_implemented(ctx, log, parse_task_markers(tasks_md))
     commit_log(ctx, log)
     atomic_write(target, ctx)
     if not quiet:
@@ -437,7 +431,7 @@ def sync_tasks(feature_dir: Path, tasks_md: Path, final_status: str, by: str) ->
 
     fill_required(ctx, feature_dir, branch)
     ctx["currentStep"] = "implement"
-    # Per-occurrence verdict (same single source as _maybe_close_implement): a
+    # Per-occurrence verdict (same single source as _settle_at_implemented): a
     # duplicate id with one marker still unchecked must not read as 100%.
     all_done = _tasks_at_100((all_ids, done_ids))
     ctx["status"] = final_status if all_done else "implementing"
@@ -461,8 +455,8 @@ def sync_tasks(feature_dir: Path, tasks_md: Path, final_status: str, by: str) ->
     # Close the implement step itself once every marker is checked off — the hook
     # owns the implement self-close (the AI is told not to write it), so its end is
     # a real script timestamp, not the next step's start.
-    if all_done:
-        append_complete(log, "implement", by=by, at=_now_iso())
+    if all_done and not _latest_run_ended(log, "implement"):
+        log.append({"step": "implement", "substep": None, "kind": "complete", "by": by, "at": _now_iso()})
     commit_log(ctx, log)
 
     atomic_write(target, ctx)
@@ -474,19 +468,19 @@ def sync_tasks(feature_dir: Path, tasks_md: Path, final_status: str, by: str) ->
     return target
 
 
-_WAVE_BREAK = re.compile(r"^\s*(#{2,}\s|\*\*Wave\b|\*\*⟶|⟶)")
+_PHASE_BREAK = re.compile(r"^\s*(##\s|#{2,}\s+Phase\b)")
 _TASK_ID = re.compile(r"\*\*(T\d+)\*\*|\b(T\d{3,})\b")
 
 
-def wave_blocks(tasks_md: Path) -> list[list[tuple[str, bool]]]:
-    """The waves of tasks.md in order, each a list of (task id, checked): a heading or a join line starts a new one."""
+def phase_blocks(tasks_md: Path) -> list[list[tuple[str, bool]]]:
+    """The phases of tasks.md in order, each a list of (task id, checked): a phase heading starts a new one."""
     try:
         lines = tasks_md.read_text(encoding="utf-8").splitlines()
     except OSError:
         return []
     blocks: list[list[tuple[str, bool]]] = [[]]
     for line in lines:
-        if _WAVE_BREAK.match(line):
+        if _PHASE_BREAK.match(line):
             if blocks[-1]:
                 blocks.append([])
             continue
@@ -496,15 +490,15 @@ def wave_blocks(tasks_md: Path) -> list[list[tuple[str, bool]]]:
     return [b for b in blocks if b]
 
 
-def waves_spanned(tasks_md: Path, ids: list[str]) -> int:
-    """How many tasks.md waves hold these task ids; 0 when none of them is found."""
+def phases_spanned(tasks_md: Path, ids: list[str]) -> int:
+    """How many tasks.md phases hold these task ids; 0 when none of them is found."""
     wanted = set(ids)
-    return sum(1 for block in wave_blocks(tasks_md) if wanted & {tid for tid, _ in block})
+    return sum(1 for block in phase_blocks(tasks_md) if wanted & {tid for tid, _ in block})
 
 
-def next_open_wave(tasks_md: Path) -> list[str]:
-    """The unchecked tasks of the first wave that still has any, the one to close next."""
-    for block in wave_blocks(tasks_md):
+def next_open_phase(tasks_md: Path) -> list[str]:
+    """The unchecked tasks of the first phase that still has any, the one to close next."""
+    for block in phase_blocks(tasks_md):
         open_ids = [tid for tid, done in block if not done]
         if open_ids:
             return open_ids

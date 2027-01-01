@@ -14,7 +14,7 @@ use Carbon\Carbon;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TimeFormatEnumTest extends TestCase
+final class TimeFormatEnumTest extends TestCase
 {
     #[Test]
     public function it_writes_a_time_on_a_twenty_four_hour_clock(): void

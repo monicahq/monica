@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LanguagePickerTest extends TestCase
+final class LanguagePickerTest extends TestCase
 {
     #[Test]
     public function it_names_every_language_it_is_given_and_marks_the_one_in_use(): void
@@ -38,6 +38,17 @@ class LanguagePickerTest extends TestCase
         $rendered->assertDontSee('aria-current="true"', escape: false);
     }
 
+    #[Test]
+    public function its_list_is_anchored_to_the_button_where_no_panel_can_hide_it(): void
+    {
+        $rendered = $this->blade(
+            '<x-language-picker :locales="$locales" :current="$current" />',
+            ['locales' => $this->locales(), 'current' => 'fr_FR'],
+        );
+
+        $rendered->assertSee('x-anchor.fixed.top-end.offset.6="$refs.trigger"', escape: false);
+    }
+
     /** @return array<int, array{code: string, label: string, region: string, flag: string}> */
     private function locales(): array
     {
@@ -45,22 +56,5 @@ class LanguagePickerTest extends TestCase
             ['code' => 'en', 'label' => 'English', 'region' => 'United Kingdom', 'flag' => 'linear-gradient(to bottom, #fff 0 50%, #012169 50%)'],
             ['code' => 'fr_FR', 'label' => 'Français', 'region' => 'France', 'flag' => 'linear-gradient(to right, #002395 0 33%, #fff 33% 66%, #ed2939 66%)'],
         ];
-    }
-
-    /** @return array<int, array{code: string, label: string, region: string, flag: string}> */
-    private function manyLocales(): array
-    {
-        $locales = [];
-
-        foreach (range(1, 31) as $index) {
-            $locales[] = [
-                'code' => $index === 1 ? 'en' : "l{$index}",
-                'label' => "Language {$index}",
-                'region' => "Region {$index}",
-                'flag' => '#000',
-            ];
-        }
-
-        return $locales;
     }
 }

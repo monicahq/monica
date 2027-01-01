@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -18,6 +18,8 @@ use App\Models\User;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
 use Closure;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Support\Collection;
 use Override;
 use Sabre\CalDAV\Backend\BackendInterface;
@@ -36,6 +38,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
 
     public function __construct(
         private readonly User $user,
+        private readonly bool $reachesSensitiveFields = false,
     ) {}
 
     /** @return array<int, array<string, mixed>> */
@@ -266,7 +269,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
 
     private function isARecurringDateADeviceCanShow(FieldValue $value): bool
     {
-        if ($value->field->type !== FieldTypeEnum::RecurringDate || $value->month_is_unknown || $value->field->is_sensitive) {
+        if ($value->field->type !== FieldTypeEnum::RecurringDate || $value->month_is_unknown || $value->field->holdsSensitiveValues()) {
             return false;
         }
 
@@ -285,6 +288,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
 
         $occurrences = ReminderOccurrence::query()
             ->awaitingAnswerInVault($vault, $this->horizon())
+            ->unless($this->reachesSensitiveFields, fn (Builder $dates): Builder => $dates->withoutSensitiveValues())
             ->with(['reminder.remindable'])
             ->get();
 
@@ -390,6 +394,7 @@ class CalendarBackend implements BackendInterface, SyncSupport
                 ->flatMap(fn (FieldValue $value): array => array_map(fn (string $uid): string => "{$uid}.ics", $writer->uidsInTheWindow($contact, $value)))
                 ->values()
                 ->all(),
+            relations: ['fieldValues.field.parent'],
         );
     }
 
@@ -410,10 +415,14 @@ class CalendarBackend implements BackendInterface, SyncSupport
     /** @return Collection<int, Contact> */
     private function members(Vault $vault): Collection
     {
+        $recurringDates = fn (Builder|MorphMany $values): Builder|MorphMany => $values
+            ->whereHas('field', fn (Builder $field): Builder => $field->where('type', FieldTypeEnum::RecurringDate));
+
         return Contact::query()
             ->where('vault_id', $vault->id)
             ->inGrouping(ContactGroupingEnum::Everyone)
-            ->with(['fieldValues.field'])
+            ->whereHas('fieldValues', $recurringDates)
+            ->with(['fieldValues' => $recurringDates, 'fieldValues.field.parent'])
             ->get();
     }
 

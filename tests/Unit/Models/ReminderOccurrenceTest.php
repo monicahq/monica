@@ -20,7 +20,7 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ReminderOccurrenceTest extends TestCase
+final class ReminderOccurrenceTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DuplicateTemplateTest extends TestCase
+final class DuplicateTemplateTest extends TestCase
 {
     use RefreshDatabase;
 

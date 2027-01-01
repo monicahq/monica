@@ -59,7 +59,7 @@ use RuntimeException;
 use Tests\Fixtures\Features\ExampleCapability;
 use Tests\TestCase;
 
-class DestroyAccountTest extends TestCase
+final class DestroyAccountTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -85,12 +85,26 @@ class DestroyAccountTest extends TestCase
     }
 
     #[Test]
+    public function it_deletes_the_oauth_refresh_tokens_of_the_user(): void
+    {
+        $dwight = User::factory()->create();
+        $token = $this->oauthTokenFor(user: $dwight);
+        $jim = User::factory()->create();
+        $otherToken = $this->oauthTokenFor(user: $jim);
+
+        new DestroyAccount(account: $dwight->account)->execute();
+
+        $this->assertDatabaseMissing('oauth_refresh_tokens', ['access_token_id' => $token->id]);
+        $this->assertDatabaseHas('oauth_refresh_tokens', ['access_token_id' => $otherToken->id]);
+    }
+
+    #[Test]
     public function it_forgets_the_flags_switched_for_the_account(): void
     {
         Feature::discover('Tests\Fixtures\Features', base_path('tests/Fixtures/Features'));
 
         $account = Account::factory()->create();
-        $user = User::factory()->create(['account_id' => $account->id]);
+        User::factory()->create(['account_id' => $account->id]);
         $neighbour = Account::factory()->create();
         $account->features()->activate(ExampleCapability::class);
         $neighbour->features()->activate(ExampleCapability::class);
@@ -151,7 +165,7 @@ class DestroyAccountTest extends TestCase
         Storage::fake('local');
 
         $account = Account::factory()->create();
-        $user = User::factory()->create(['account_id' => $account->id]);
+        User::factory()->create(['account_id' => $account->id]);
         $message = SupportMessage::factory()->create([
             'support_request_id' => SupportRequest::factory()->create(['account_id' => $account->id])->id,
         ]);

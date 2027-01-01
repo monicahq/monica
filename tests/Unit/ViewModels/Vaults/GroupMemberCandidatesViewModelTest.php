@@ -18,7 +18,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GroupMemberCandidatesViewModelTest extends TestCase
+final class GroupMemberCandidatesViewModelTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ContactNameControllerTest extends TestCase
+final class ContactNameControllerTest extends TestCase
 {
     use RefreshDatabase;
 

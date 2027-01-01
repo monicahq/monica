@@ -4,18 +4,20 @@ title: Velkommen til Monica-guiden
 description: Lær hva Monica er, hva den rommer og hvor du bør starte, enten du bruker monicahq.com eller en egen instans.
 slug: velkommen
 section: portal
-last_updated: 2026-12-04
+last_updated: 2027-01-01
 ---
 
 # Velkommen til Monica-guiden
 
-Monica hjelper deg å huske menneskene i livet ditt: hvem de er, hvordan de henger sammen, hva som har skjedd med dem, og når du bør ta kontakt.
+Monica er en personlig database med åpen kildekode for livet ditt. Hold oversikt over menneskene du bryr deg om, tingene du eier, stedene du kjenner til, og det du lærer underveis.
 
 ## Hva Monica er
 
-Monica er et personlig relasjonsverktøy med åpen kildekode. Tenk på det som en privat notatbok om menneskene rundt deg. Det er ikke et sosialt nettverk: menneskene du skriver om får aldri beskjed, og ingen andre kan åpne kontoen din.
+Tenk på Monica som en privat notatbok der du kan koble oppføringer sammen. Registrer en middag med Rachel Green én gang, og finn den både på tidslinjen i hvelvet ditt og på Rachels side. Rachel får ikke beskjed når du legger henne til som kontakt.
 
-Si at du vil huske at Rachel Greens bursdag er 5. mai, og at hun er venn av Ross Geller. Du registrerer begge deler én gang. Monica beholder dem på Rachels side og minner deg om bursdagen hennes hvert år.
+Kontoen din er personlig. Du kan @doc(sharing.create-link, "dele en kontakt med en lenke"). Alle som har tilgang til lenken, kan lese det du velger å vise, men kan ikke redigere det. Monica tilbyr foreløpig ikke områder der flere personer kan redigere oppføringer sammen.
+
+Du kan bruke Monica alene. Hvis du velger å koble til en KI-assistent, kan du trekke tilbake tilgangen senere.
 
 ## Hva Monica rommer
 
@@ -24,8 +26,10 @@ Si at du vil huske at Rachel Greens bursdag er 5. mai, og at hun er venn av Ross
 - **Aktiviteter.** Ting som har skjedd med noen, for eksempel en flytting, en ny jobb eller et bryllup, i den rekkefølgen de skjedde.
 - **Påminnelser.** Datoer Monica varsler deg om, én gang eller hvert år.
 - **Maler.** Formen på hver side: hvilke seksjoner en kontakt har, og hvilke felt hver seksjon rommer. Du kan endre dem etter det du vil ta vare på.
+- **Eiendeler og plasseringer.** Registrer en sykkel, hvor du oppbevarer den og når du sist reparerte den.
+- **Kunnskap.** Ta vare på notater og lister, for eksempel oppskrifter eller bøker du har lest. Se @doc(knowledge.introduction).
 
-Alt du registrerer ligger i et hvelv, et avgrenset rom du kan bruke til én del av livet ditt. @doc(concepts.model) forklarer hvordan disse delene henger sammen.
+Et hvelv holder én del av livet ditt atskilt fra en annen. Kontaktene, eiendelene og notatene dine hører til et hvelv. Du kan bruke de samme plasseringene på tvers av hvelv. @doc(concepts.model) forklarer hvordan disse delene henger sammen.
 
 ## Hvor Monica kjører
 

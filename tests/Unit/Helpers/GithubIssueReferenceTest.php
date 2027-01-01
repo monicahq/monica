@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class GithubIssueReferenceTest extends TestCase
+final class GithubIssueReferenceTest extends TestCase
 {
     /** @return array<string, array{string, array{owner: string, repository: string, number: int}}> */
     public static function acceptedReferences(): array

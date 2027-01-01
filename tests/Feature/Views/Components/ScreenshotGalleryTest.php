@@ -13,7 +13,7 @@ use Illuminate\Testing\TestView;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ScreenshotGalleryTest extends TestCase
+final class ScreenshotGalleryTest extends TestCase
 {
     #[Test]
     public function it_offers_one_screenshot_full_screen_without_a_way_to_another(): void

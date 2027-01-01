@@ -28,7 +28,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplateChangePreviewTest extends TestCase
+final class TemplateChangePreviewTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -103,6 +103,24 @@ class TemplateChangePreviewTest extends TestCase
         $this->assertSame(1, $hidden['hiddenCount']);
         $this->assertSame('Allergy', $named['setAside'][0]['label']);
         $this->assertSame(0, $named['hiddenCount']);
+    }
+
+    #[Test]
+    public function it_counts_an_answer_held_in_a_sensitive_repeater_without_naming_it(): void
+    {
+        $user = User::factory()->create();
+        $basic = $this->templateOf($user, 'Basic contact');
+        $coworker = $this->templateOf($user, 'Coworker');
+        $condition = $this->fieldOn($basic, 'allergy', FieldTypeEnum::Text, 'Allergy');
+        $repeater = Field::factory()->repeater()->sensitive()->create(['account_id' => $user->account_id]);
+        Field::query()->whereKey($condition->id)->update(['parent_field_id' => $repeater->id]);
+        $dwight = $this->contactOn($user, $basic);
+        $this->valueOf($dwight, $condition, ['value_string' => 'Bees']);
+
+        $hidden = new TemplateChangePreview(contact: $dwight, target: $coworker->structure->publishedVersion, namesSensitiveFields: false)->toArray();
+
+        $this->assertSame([], $hidden['setAside']);
+        $this->assertSame(1, $hidden['hiddenCount']);
     }
 
     #[Test]

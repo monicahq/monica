@@ -18,7 +18,7 @@ use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OtherSessionControllerTest extends TestCase
+final class OtherSessionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

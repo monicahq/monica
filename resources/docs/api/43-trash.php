@@ -57,7 +57,7 @@ $vaultIdentifier = [
 $itemIdentifier = [
     ...$vaultIdentifier,
     ['name' => 'kind', 'type' => 'string', 'required' => true, 'description' => "The kind of the item, as the list gives it: {$kinds}."],
-    ['name' => 'item', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the item, as the list gives it. One not in the trash of this vault, or belonging to another account, answers 404.'],
+    ['name' => 'item', 'type' => 'uuid', 'required' => true, 'description' => 'The id of the item, as the list gives it. One not in the trash of this vault, or belonging to another account, answers 404, and so does a reminder reading a sensitive field when the key does not hold the sensitive-fields scope.'],
 ];
 
 return [
@@ -76,6 +76,7 @@ return [
             'body' => [
                 'Without a kind, an item deleted with a person or a group still in the trash is left out, since it comes back with them. With a kind, every item of that kind is listed.',
                 'A kind that is not available to the account, such as groups while they are not, lists nothing.',
+                'A reminder reading a date held in a sensitive field is left out, unless the key holds the sensitive-fields scope.',
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'pathParams' => $vaultIdentifier,

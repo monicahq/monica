@@ -16,7 +16,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class EmailsSentViewModelTest extends TestCase
+final class EmailsSentViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -41,6 +41,26 @@ class EmailsSentViewModelTest extends TestCase
 
         $this->assertCount(2, $viewModel->emailsSent());
         $this->assertEquals('A sign-in from a new place', $viewModel->emailsSent()->first()->subject);
+    }
+
+    #[Test]
+    public function it_leaves_out_no_email_sent_in_the_same_second(): void
+    {
+        $user = User::factory()->create();
+        $emails = EmailSent::factory()->count(12)->create([
+            'account_id' => $user->account_id,
+            'user_id' => $user->id,
+            'sent_at' => '2026-12-31 09:00:00',
+        ]);
+
+        $first = new EmailsSentViewModel(user: $user)->emailsSent();
+        $this->app['request']->merge(['cursor' => $first->nextCursor()?->encode()]);
+        $second = new EmailsSentViewModel(user: $user)->emailsSent();
+
+        $this->assertSame(
+            $emails->pluck('id')->reverse()->values()->all(),
+            array_column([...$first->items(), ...$second->items()], 'id'),
+        );
     }
 
     #[Test]

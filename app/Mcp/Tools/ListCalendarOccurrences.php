@@ -20,7 +20,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('The next Gregorian days a date in a calendar comes round on, by that calendar\'s customs, and its Gregorian equivalent when the year is given.')]
+#[Description("The next Gregorian days a date in a calendar comes round on, by that calendar's customs, and its Gregorian equivalent when the year is given.")]
 #[IsReadOnly]
 #[IsDestructive(false)]
 #[IsOpenWorld(false)]
@@ -49,8 +49,8 @@ class ListCalendarOccurrences extends Tool
             'month' => $schema->integer()->description('1 to 12.')->required(),
             'day' => $schema->integer()->description('1 to 31.')->required(),
             'is_leap_month' => $schema->boolean()->description('The leap month; default false.'),
-            'year' => $schema->integer()->description('Year in the calendar\'s own numbering, for the Gregorian equivalent of the date itself.'),
-            'from' => $schema->string()->description('YYYY-MM-DD to look from; default today in the user\'s time zone.'),
+            'year' => $schema->integer()->description("Year in the calendar's own numbering, for the Gregorian equivalent of the date itself."),
+            'from' => $schema->string()->description("YYYY-MM-DD to look from; default today in the user's time zone."),
             'count' => $schema->integer()->description('1 to 10; default 1.'),
         ];
     }

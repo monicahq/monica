@@ -19,7 +19,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ModerationRejectionControllerTest extends TestCase
+final class ModerationRejectionControllerTest extends TestCase
 {
     use RefreshDatabase;
 

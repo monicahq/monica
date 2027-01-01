@@ -18,7 +18,7 @@ use Laravel\Sanctum\Sanctum;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class IntegrationCallControllerTest extends TestCase
+final class IntegrationCallControllerTest extends TestCase
 {
     use RefreshDatabase;
 

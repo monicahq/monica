@@ -13,7 +13,7 @@ use App\Helpers\SupportMarkdown;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MessageBodyTest extends TestCase
+final class MessageBodyTest extends TestCase
 {
     #[Test]
     public function it_draws_the_message_through_the_support_renderer(): void

@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class McpRateLimitTest extends TestCase
+final class McpRateLimitTest extends TestCase
 {
     use RefreshDatabase;
 

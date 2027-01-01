@@ -27,7 +27,7 @@ use PHPUnit\Framework\Attributes\Test;
 use Tests\Fixtures\Dav\Structure;
 use Tests\TestCase;
 
-class ContactVCardControllerTest extends TestCase
+final class ContactVCardControllerTest extends TestCase
 {
     use RefreshDatabase;
 

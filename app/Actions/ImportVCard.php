@@ -482,7 +482,7 @@ class ImportVCard
     {
         $owned = new OwnedFields($contact);
         $fields = collect([...$owned->for('BDAY'), ...$owned->for('X-ABDATE')])
-            ->filter(fn (Field $field): bool => ! $field->is_sensitive || $this->reachesSensitiveFields)
+            ->filter(fn (Field $field): bool => ! $field->holdsSensitiveValues() || $this->reachesSensitiveFields)
             ->keyBy('key');
 
         foreach ($this->calendarDatesOnTheCard as $key => $dates) {
@@ -575,7 +575,7 @@ class ImportVCard
     {
         $field = new OwnedFields($contact)->categoryFields()[0] ?? null;
 
-        if ($field === null || ($field->is_sensitive && ! $this->reachesSensitiveFields)) {
+        if ($field === null || ($field->holdsSensitiveValues() && ! $this->reachesSensitiveFields)) {
             return;
         }
 

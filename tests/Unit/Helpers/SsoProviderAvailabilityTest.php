@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SsoProviderAvailabilityTest extends TestCase
+final class SsoProviderAvailabilityTest extends TestCase
 {
     #[Test]
     public function it_offers_a_provider_that_is_installed_and_configured(): void

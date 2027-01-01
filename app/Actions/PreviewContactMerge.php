@@ -265,7 +265,7 @@ class PreviewContactMerge
             }
         }
 
-        return hash('sha256', implode('|', $parts));
+        return hash_hmac('sha256', implode('|', $parts), (string) config('app.key'));
     }
 
     /** @return list<int> */

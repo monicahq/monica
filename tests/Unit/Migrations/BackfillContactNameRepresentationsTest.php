@@ -19,7 +19,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class BackfillContactNameRepresentationsTest extends TestCase
+final class BackfillContactNameRepresentationsTest extends TestCase
 {
     use RefreshDatabase;
 

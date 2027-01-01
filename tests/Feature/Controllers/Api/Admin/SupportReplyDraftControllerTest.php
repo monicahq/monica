@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class SupportReplyDraftControllerTest extends TestCase
+final class SupportReplyDraftControllerTest extends TestCase
 {
     use RefreshDatabase;
 

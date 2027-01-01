@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class AbsorbedContactControllerTest extends TestCase
+final class AbsorbedContactControllerTest extends TestCase
 {
     use RefreshDatabase;
 

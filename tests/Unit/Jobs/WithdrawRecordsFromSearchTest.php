@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class WithdrawRecordsFromSearchTest extends TestCase
+final class WithdrawRecordsFromSearchTest extends TestCase
 {
     use RefreshDatabase;
 

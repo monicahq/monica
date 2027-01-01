@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Gate;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class ValueListPolicyTest extends TestCase
+final class ValueListPolicyTest extends TestCase
 {
     use RefreshDatabase;
 

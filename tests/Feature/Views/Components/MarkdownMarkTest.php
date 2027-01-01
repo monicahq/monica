@@ -12,7 +12,7 @@ namespace Tests\Feature\Views\Components;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class MarkdownMarkTest extends TestCase
+final class MarkdownMarkTest extends TestCase
 {
     #[Test]
     public function it_hides_itself_from_screen_readers_unless_it_is_given_a_name(): void

@@ -57,10 +57,10 @@ class EntityResource extends JsonResource
                         'label' => $value->field->label,
                         'type' => $value->field->type->value,
                         'row' => $value->field_value_row_id,
-                        'value' => $value->field->is_sensitive && ! $this->withSensitive ? null : $formatter->format($value),
-                        'input' => $value->field->is_sensitive && ! $this->withSensitive ? null : FieldValueInput::of($value, $reader->timezone),
-                        'is_hidden' => $value->field->is_sensitive && ! $this->withSensitive,
-                        'file' => $value->field->is_sensitive && ! $this->withSensitive ? null : $this->file($value),
+                        'value' => $value->field->holdsSensitiveValues() && ! $this->withSensitive ? null : $formatter->format($value),
+                        'input' => $value->field->holdsSensitiveValues() && ! $this->withSensitive ? null : FieldValueInput::of($value, $reader->timezone),
+                        'is_hidden' => $value->field->holdsSensitiveValues() && ! $this->withSensitive,
+                        'file' => $value->field->holdsSensitiveValues() && ! $this->withSensitive ? null : $this->file($value),
                     ])
                     ->values()
                     ->all(),

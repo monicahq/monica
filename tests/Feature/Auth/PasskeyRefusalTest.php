@@ -23,7 +23,7 @@ use ParagonIE\ConstantTime\Base64UrlSafe;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class PasskeyRefusalTest extends TestCase
+final class PasskeyRefusalTest extends TestCase
 {
     use RefreshDatabase;
 

@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class LocaleResolutionTest extends TestCase
+final class LocaleResolutionTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -130,6 +130,16 @@ class LocaleResolutionTest extends TestCase
             'brazilian portuguese, named' => ['pt-BR', 'pt_BR'],
             'european portuguese, named' => ['pt-PT', 'pt_PT'],
             'portuguese with no region, which one locale answers for' => ['pt', 'pt_BR'],
+            'simplified chinese, named' => ['zh-CN', 'zh_CN'],
+            'traditional chinese, named' => ['zh-TW', 'zh_TW'],
+            'chinese with no region, which one locale answers for' => ['zh', 'zh_CN'],
+            'the simplified script' => ['zh-Hans-CN', 'zh_CN'],
+            'the simplified script, in a region reading the traditional one' => ['zh-Hans-HK', 'zh_CN'],
+            'singapore, which reads simplified chinese' => ['zh-SG', 'zh_CN'],
+            'the traditional script' => ['zh-Hant', 'zh_TW'],
+            'the traditional script, with a region' => ['zh-Hant-TW', 'zh_TW'],
+            'hong kong, which reads traditional chinese' => ['zh-HK', 'zh_TW'],
+            'macau, which reads traditional chinese' => ['zh-MO', 'zh_TW'],
             'american english, reaching the one english shipped' => ['en-US', 'en'],
             'a language not shipped' => ['kl-GL', null],
             'a bare language not shipped' => ['kl', null],

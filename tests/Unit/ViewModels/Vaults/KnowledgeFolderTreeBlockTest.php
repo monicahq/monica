@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\DB;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class KnowledgeFolderTreeBlockTest extends TestCase
+final class KnowledgeFolderTreeBlockTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -115,12 +115,12 @@ class KnowledgeFolderTreeBlockTest extends TestCase
         $user = User::factory()->create();
         $vault = Vault::factory()->create(['account_id' => $user->account_id]);
 
-        $this->assertEquals('A first folder is created with it.', new KnowledgeFolderTreeBlock(user: $user, vault: $vault)->targetLine());
+        $this->assertSame('A first folder is created with it.', new KnowledgeFolderTreeBlock(user: $user, vault: $vault)->targetLine());
 
         KnowledgeFolder::factory()->create(['vault_id' => $vault->id, 'name' => 'Home', 'position' => 1]);
         $travel = KnowledgeFolder::factory()->create(['vault_id' => $vault->id, 'name' => 'Travel', 'position' => 2]);
 
-        $this->assertEquals('Added to Home', new KnowledgeFolderTreeBlock(user: $user, vault: $vault)->targetLine());
-        $this->assertEquals('Added to Travel', new KnowledgeFolderTreeBlock(user: $user, vault: $vault, currentFolder: $travel)->targetLine());
+        $this->assertSame('Added to Home', new KnowledgeFolderTreeBlock(user: $user, vault: $vault)->targetLine());
+        $this->assertSame('Added to Travel', new KnowledgeFolderTreeBlock(user: $user, vault: $vault, currentFolder: $travel)->targetLine());
     }
 }

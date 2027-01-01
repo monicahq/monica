@@ -22,6 +22,8 @@ use App\Models\File;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\User;
+use App\Models\ValueList;
+use App\Models\ValueListItem;
 use App\Models\Vault;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -29,7 +31,7 @@ use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class DestroyFieldValueRowTest extends TestCase
+final class DestroyFieldValueRowTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -96,6 +98,50 @@ class DestroyFieldValueRowTest extends TestCase
         $this->assertSame(0, $file->reference_count);
         $this->assertNotNull($file->orphaned_at);
         $this->assertDatabaseHas('files', ['id' => $file->id, 'deleted_at' => null]);
+    }
+
+    #[Test]
+    public function it_gives_back_the_count_the_repetition_was_holding_on_chosen_items(): void
+    {
+        Queue::fake();
+
+        $user = User::factory()->create();
+        $contact = $this->contactOf($user);
+        $list = ValueList::factory()->create(['account_id' => $user->account_id]);
+        $single = ValueListItem::factory()->create([
+            'account_id' => $user->account_id,
+            'value_list_id' => $list->id,
+            'usage_count' => 1,
+        ]);
+        $multiple = ValueListItem::factory()->create([
+            'account_id' => $user->account_id,
+            'value_list_id' => $list->id,
+            'usage_count' => 1,
+        ]);
+        $row = $this->rowOn($user, $contact);
+        FieldValue::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $contact->vault_id,
+            'valuable_type' => Contact::class,
+            'valuable_id' => $contact->id,
+            'field_value_row_id' => $row->id,
+            'value_string' => null,
+            'value_list_item_id' => $single->id,
+        ]);
+        FieldValue::factory()->create([
+            'account_id' => $user->account_id,
+            'vault_id' => $contact->vault_id,
+            'valuable_type' => Contact::class,
+            'valuable_id' => $contact->id,
+            'field_value_row_id' => $row->id,
+            'value_string' => null,
+            'value_list_item_ids' => [$multiple->id],
+        ]);
+
+        new DestroyFieldValueRow(user: $user, row: $row)->execute();
+
+        $this->assertSame(0, $single->fresh()->usage_count);
+        $this->assertSame(0, $multiple->fresh()->usage_count);
     }
 
     #[Test]

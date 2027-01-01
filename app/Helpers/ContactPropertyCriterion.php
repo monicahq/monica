@@ -121,7 +121,13 @@ class ContactPropertyCriterion implements FilterCriterion
             return;
         }
 
-        FilterDates::applyToMoment($query->getQuery(), $column, $condition->operator, $condition->value, $scope);
+        // Added and changed are moments, read in the reader's timezone. Last in touch and the
+        // last life event are days, stored at midnight, and keep their date in every timezone.
+        if (in_array($condition->criterion, [FilterCriterionEnum::LastInTouch, FilterCriterionEnum::LastLifeEvent], true)) {
+            FilterDates::applyToDay($query->getQuery(), $column, $condition->operator, $condition->value, $scope);
+        } else {
+            FilterDates::applyToMoment($query->getQuery(), $column, $condition->operator, $condition->value, $scope);
+        }
     }
 
     private function namePhrase(string $value, FilterScope $scope): string

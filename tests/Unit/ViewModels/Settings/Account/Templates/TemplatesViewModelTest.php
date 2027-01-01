@@ -17,7 +17,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class TemplatesViewModelTest extends TestCase
+final class TemplatesViewModelTest extends TestCase
 {
     use RefreshDatabase;
 
@@ -167,5 +167,14 @@ class TemplatesViewModelTest extends TestCase
         $names = array_column(new TemplatesViewModel(user: $user)->ownTemplates(), 'name');
 
         $this->assertSame(['Zoe', 'Élodie', 'Erin'], $names);
+    }
+
+    #[Test]
+    public function it_dates_a_template_in_the_time_zone_of_the_user(): void
+    {
+        $user = User::factory()->create(['timezone' => 'Asia/Tokyo']);
+        Template::factory()->create(['account_id' => $user->account_id, 'updated_at' => '2026-12-30 20:00:00']);
+
+        $this->assertSame('Updated December 31, 2026', new TemplatesViewModel(user: $user)->ownTemplates()[0]['updatedLabel']);
     }
 }

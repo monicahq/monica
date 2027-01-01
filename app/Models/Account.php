@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -429,8 +429,8 @@ class Account extends Model
      * Get how the account wants to be told things.
      *
      * Exactly one row, made with the account, so that delivery never has to
-     * handle a missing one. Section 10.4 puts the choice at the account level
-     * because every send reads all of it at once.
+     * handle a missing one. The choice sits at the account level because every
+     * send reads all of it at once.
      *
      * @return HasOne<NotificationPreference, $this>
      */

@@ -67,6 +67,8 @@
     x-merge="replace"
     x-data="contactSelection(@js(['locale' => str_replace('_', '-', app()->getLocale()), 'wordings' => $viewModel->selectionWordings(), 'nothingSelected' => __('Nothing selected'), 'limit' => $viewModel->selectionLimit(), 'limitLine' => $viewModel->selectionLimitLine()]))"
     @keydown.escape="escape()"
+    @ajax:before="leaveMenu($event)"
+    @ajax:merge.self="keepFocus($event)"
     class="flex flex-col gap-3.5"
   >
     <p class="sr-only" aria-live="polite" x-text="announcement"></p>
@@ -81,7 +83,7 @@
       <div x-show="count === 0" class="flex flex-col gap-3.5">
         <div class="flex flex-wrap items-center gap-2">
           @foreach ($filterMenus as $filterMenu)
-            <x-actions-menu :label="$filterMenu['title']" :text="$filterMenu['menu']['label']" width="filter" align="left">
+            <x-actions-menu :label="$filterMenu['title']" :text="$filterMenu['menu']['label']" width="filter" align="left" trigger-id="contact-filter-trigger-{{ $filterMenu['key'] }}">
               <x-slot:glyph>
                 <x-icon :name="$filterMenu['icon']" :size="15" :stroke-width="1.5" class="shrink-0 text-muted max-sm:hidden" />
               </x-slot:glyph>

@@ -138,7 +138,7 @@ return [
             'path' => '/api-keys',
             'description' => 'List the keys you have minted, newest first, including the one you are calling with.',
             'body' => [
-                'A key acts as one person, so what comes back is yours and nobody else\'s. The key itself is not in here, in any form: it is readable once, in the response that created it, and only a hash of it is kept.',
+                "A key acts as one person, so what comes back is yours and nobody else's. The key itself is not in here, in any form: it is readable once, in the response that created it, and only a hash of it is kept.",
             ],
             'rateLimit' => 'Sixty requests per minute, per user, shared by every key and device.',
             'queryParams' => $pageParams,

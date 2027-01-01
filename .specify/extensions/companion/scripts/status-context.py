@@ -36,6 +36,7 @@ NEXT_STEP = {
     "plan": "tasks",
     "tasks": "implement",
     "analyze": "implement",
+    "checklist": "implement",
     "implement": None,
 }
 
@@ -78,10 +79,10 @@ NEXT_LABEL = {
 
 # Pipeline ordering + the artifact each step requires on disk. Used to reconcile
 # recorded state against on-disk evidence (FR-011).
-PIPELINE_ORDER = {"specify": 0, "clarify": 0, "plan": 1, "tasks": 2, "analyze": 2, "implement": 3, "converge": 3}
+PIPELINE_ORDER = {"specify": 0, "clarify": 0, "plan": 1, "tasks": 2, "analyze": 2, "checklist": 2, "implement": 3, "converge": 3}
 REQUIRED_FILE = {
     "specify": "spec.md", "clarify": "spec.md", "plan": "plan.md",
-    "tasks": "tasks.md", "analyze": "tasks.md", "implement": "tasks.md",
+    "tasks": "tasks.md", "analyze": "tasks.md", "checklist": "tasks.md", "implement": "tasks.md",
     "converge": "tasks.md",
 }
 
@@ -144,11 +145,42 @@ def _next_unchecked_task(feature_dir: Path) -> str | None:
     return None
 
 
+def _was_split(ctx: dict) -> bool:
+    """Whether a person split this change; "Keep one spec" has the same id. Mirrors isRoadmapParent in packages/viewer/src/core/specLineage.ts."""
+    return any(d.get("id") == "roadmap" and str(d.get("why") or "").startswith("Split into: ") for d in decision_entries(ctx))
+
+
+def _open_slice(parent: Path) -> str | None:
+    """The first slice of a split change that is not done, in build order."""
+    for folder in sorted(p for p in parent.parent.iterdir() if p.is_dir()):
+        ctx = wc.read_ctx(folder / ".spec-context.json")
+        if ctx and ctx.get("parent") == parent.name and ctx.get("status") not in CROSS_STEP_TERMINAL:
+            return f"{parent.parent.name}/{folder.name}"
+    return None
+
+
 def resolve(feature_dir: Path) -> dict:
     """Build the ResumeResolution for a feature directory."""
     target = feature_dir / ".spec-context.json"
     ctx = wc.read_ctx(target)
     source = "state"
+
+    # A change split into slices is never planned or built itself.
+    if _was_split(ctx):
+        one = _open_slice(feature_dir)
+        return {
+            "source": source,
+            "empty": False,
+            "specName": ctx.get("specName") or wc._spec_name(feature_dir),
+            "currentStep": ctx.get("currentStep"),
+            "status": ctx.get("status"),
+            "decisions": _decisions(ctx),
+            "nextStep": None,
+            "nextCommand": None,
+            "nextActionLabel": f"Split into slices. Open {one}" if one else "Pipeline complete",
+            "nextTask": None,
+            "complete": one is None,
+        }
 
     if not ctx or not ctx.get("currentStep"):
         # Missing or malformed/empty state — reconstruct from files (research R4).
@@ -242,7 +274,7 @@ def resolve(feature_dir: Path) -> dict:
         # In-progress (specifying/planning/tasking/draft) — finish current step.
         # clarify/analyze (optional, no dedicated done-status) fall through here
         # and re-dispatch toward their next canonical step.
-        if current_step in ("clarify", "analyze"):
+        if current_step in ("clarify", "analyze", "checklist"):
             next_step = NEXT_STEP.get(current_step)
             resolution["nextStep"] = next_step
             resolution["nextCommand"] = _step_command(next_step, companion) if next_step else None
@@ -253,27 +285,6 @@ def resolve(feature_dir: Path) -> dict:
             resolution["nextActionLabel"] = f"Finish {current_step}"
 
     return resolution
-
-
-#: Stand-ins for a console that cannot print the summary's arrow and dash (a legacy Windows code page).
-_ASCII_FALLBACK = str.maketrans({"→": "->", "—": "-"})
-
-
-def _console_safe() -> None:
-    """Never fail on a console that cannot encode a character: swap the arrow and dash, replace the rest."""
-    global print
-    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
-    try:
-        "→—".encode(encoding)
-        return
-    except (UnicodeEncodeError, LookupError):
-        pass
-    try:
-        sys.stdout.reconfigure(errors="replace")
-    except (AttributeError, ValueError):
-        pass
-    plain_print = print
-    print = lambda *args, **kwargs: plain_print(*(str(a).translate(_ASCII_FALLBACK) for a in args), **kwargs)  # noqa: E731
 
 
 def _print_summary(res: dict, plain: bool = False) -> None:
@@ -306,15 +317,14 @@ def _print_summary(res: dict, plain: bool = False) -> None:
         print(f"RESOLUTION: {json.dumps(res, ensure_ascii=True)}")
 
 
-def _print_size(feature_dir) -> int:
-    """Print the recorded size and nothing else; any gap prints nothing, so the engine takes its default route."""
-    try:
-        size = json.loads((feature_dir / ".spec-context.json").read_text(encoding="utf-8")).get("size")
-    except (OSError, ValueError, TypeError, AttributeError):
+def _check_plan_answer(feature_dir) -> int:
+    """Fail while the plan's `Decide:` line still waits for a person; anything unreadable passes."""
+    waiting = wc.open_plan_question(feature_dir)
+    if waiting is None:
         return 0
-    if size in ("simple", "normal", "oversized"):
-        print(size)
-    return 0
+    print(f"[companion] The plan still waits for your answer: {waiting}", file=sys.stderr)
+    print("Approving the gate does not answer it. Run the plan command with your answer, then resume this run.", file=sys.stderr)
+    return 1
 
 
 def main() -> int:
@@ -324,15 +334,14 @@ def main() -> int:
     parser.add_argument("--feature-dir", default=None)
     parser.add_argument("--plain", action="store_true",
                         help="only the lines a person reads: no RESOLUTION line, and a missing spec said on stdout")
-    parser.add_argument("--size", action="store_true",
-                        help="print only the recorded size (simple|normal|oversized), or nothing; for the workflow engine's route step")
+    parser.add_argument("--plan-answered", action="store_true",
+                        help="exit 1 while the plan's Decide line waits for a person's answer; for the workflow engine")
     args = parser.parse_args()
-    _console_safe()
 
     root = wc._repo_root()
     feature_dir = wc.resolve_feature_dir(root, args.feature_dir)
-    if args.size:
-        return _print_size(feature_dir)
+    if args.plan_answered:
+        return _check_plan_answer(feature_dir)
     if feature_dir is None or not feature_dir.is_dir():
         print(
             "[companion] Could not resolve the active feature directory "
@@ -357,4 +366,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    from spec_context import utf8_streams
+
+    utf8_streams()
     sys.exit(main())

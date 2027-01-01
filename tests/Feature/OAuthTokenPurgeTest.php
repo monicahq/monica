@@ -15,7 +15,7 @@ use Laravel\Passport\RefreshToken;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-class OAuthTokenPurgeTest extends TestCase
+final class OAuthTokenPurgeTest extends TestCase
 {
     use RefreshDatabase;
 

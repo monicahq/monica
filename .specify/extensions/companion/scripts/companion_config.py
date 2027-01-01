@@ -331,28 +331,11 @@ def load_config(path: str):
             raise ValueError("top level must be a mapping")
         return cfg, []
     except Exception as exc:  # noqa: BLE001 — any parse failure degrades to defaults
-        return {}, [f"malformed companion.yml ({exc}); using shipped defaults"]
+        return {}, [f"malformed companion.yml ({exc}); using the defaults"]
 
 
-DEBUG_KEY = "debug"
 #: The node-hook / recipe config, relative to a project root.
 CONFIG_REL = os.path.join(".specify", "companion.yml")
-
-
-def debug_enabled(config: dict) -> bool:
-    """True only for a literal `debug: true` at the top level of companion.yml.
-
-    Anything else — absent, unreadable, a string, a nested value — is off. There
-    is no verbose tier: the flag decides which version of the command bodies gets
-    rendered, and a half-on state would be a third shape nobody asked for.
-    """
-    return config.get(DEBUG_KEY) is True
-
-
-def debug_from_root(root: str) -> bool:
-    """Read the flag from a project root, inheriting the loader's failure table."""
-    cfg, _warnings = load_config(os.path.join(root, CONFIG_REL))
-    return debug_enabled(cfg)
 
 
 def resolve_order(config: dict, command: str, default_order: list) -> list:
@@ -360,6 +343,17 @@ def resolve_order(config: dict, command: str, default_order: list) -> list:
     cmd = (config.get("commands") or {}).get(command) or {}
     nodes = cmd.get("nodes")
     return list(nodes) if isinstance(nodes, list) and nodes else list(default_order)
+
+
+def resolve_opening(config: dict, command: str) -> str:
+    """A workflow's own `opening:` line for a command, or `""` for the shipped one."""
+    cmd = (config.get("commands") or {}).get(command) or {}
+    opening = cmd.get("opening")
+    if opening is None:
+        return ""
+    if not isinstance(opening, str) or not opening.strip():
+        raise ConfigError(f"{command}: opening is not a line of text")
+    return opening.strip()
 
 
 def node_hook_dirs(nodes_dir) -> list:
@@ -490,7 +484,7 @@ def validate_reads(active_meta: dict, stands_in: dict = None):
         for dep in reads or []:
             if dep not in active:
                 raise ConfigError(
-                    f"node '{node_id}' reads dropped node '{dep}' — recipe broke the pipeline"
+                    f"node '{node_id}' reads dropped node '{dep}', which has to stay in the step"
                 )
 
 
@@ -538,7 +532,9 @@ def atomic_write_text(path: str, text: str) -> None:
             mode = 0o666 & ~umask
         # A fresh temp file is 0600 regardless, so carry the intended mode across.
         os.chmod(tmp, mode)
-        os.replace(tmp, path)
+        from spec_context import until_closed
+
+        until_closed(os.replace, tmp, path)
     except BaseException:
         # BaseException, not OSError: a Ctrl-C during the write would otherwise
         # leave the temp file beside the real one, which is the litter this

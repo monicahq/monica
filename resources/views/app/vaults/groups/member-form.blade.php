@@ -29,6 +29,7 @@
             :url="$viewModel->candidatesUrl()"
             :label="__('Person')"
             :chosen="old('contact')"
+            :chosen-name="$viewModel->chosenName()"
             :error="$errors->get('contact')"
           />
         @endunless
