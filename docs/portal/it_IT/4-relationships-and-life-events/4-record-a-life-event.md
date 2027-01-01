@@ -4,7 +4,7 @@ title: Registra qualcosa che è successo
 description: Aggiungi qualcosa che è successo in una data, come un matrimonio o un trasloco, ed elenca chi ha partecipato così che compaia su ogni pagina.
 slug: registra-qualcosa-che-e-successo
 section: relazioni-e-attivita
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Registra qualcosa che è successo
@@ -45,7 +45,7 @@ Sotto **Chi altro c’era**, Chandler è già nell’elenco, perché l’evento 
 :::
 
 :::step title="Aggiungi i dettagli da conservare"
-Sotto **Aggiungi un dettaglio**, scegli cosa vuoi conservare: **Riassunto**, il titolo che mostra la cronologia, **Descrizione**, **Luogo**, **Durata** e i campi del tipo, come **Tipo di cerimonia** per un matrimonio. Ognuno si apre su una riga tutta sua, e la croce a fine riga lo toglie. **Durata** accetta un numero di minuti o di ore. Un campo che offre qualche scelta le mostra affiancate: scegline una, e sceglila di nuovo per cancellarla. Tutto qui è facoltativo.
+Sotto **Aggiungi un dettaglio**, scegli cosa vuoi conservare: **Riassunto**, il titolo che mostra la cronologia, **Descrizione**, **Luogo**, **Ora**, **Durata** e i campi del tipo, come **Tipo di cerimonia** per un matrimonio. Ognuno si apre su una riga tutta sua, e la croce a fine riga lo toglie. **Ora** accetta l’ora del giorno in cui è successo, se la conosci. **Durata** accetta un numero di minuti o di ore. Un campo che offre qualche scelta le mostra affiancate: scegline una, e sceglila di nuovo per cancellarla. Tutto qui è facoltativo.
 
 ::screenshot{label="Il riquadro dell’attività per il matrimonio di Monica e Chandler, con il tipo Matrimonio, la data, gli invitati sotto Chi c’era e i dettagli Riassunto, Descrizione e Luogo" src="1-contacts.lifeEvents.edit.webp"}
 :::

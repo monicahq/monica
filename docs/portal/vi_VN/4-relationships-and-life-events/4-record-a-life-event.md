@@ -4,7 +4,7 @@ title: Ghi lại điều đã xảy ra
 description: Thêm một điều đã xảy ra vào một ngày, chẳng hạn đám cưới hay chuyển nhà, và liệt kê những ai tham gia để nó hiển thị trên trang của mỗi người.
 slug: ghi-lai-dieu-da-xay-ra
 section: quan-he-va-hoat-dong
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Ghi lại điều đã xảy ra
@@ -45,7 +45,7 @@ Dưới **Còn ai khác có mặt**, Chandler đã có sẵn trong danh sách, v
 :::
 
 :::step title="Thêm những chi tiết bạn muốn giữ"
-Dưới **Thêm chi tiết**, chọn thứ bạn muốn giữ: **Tóm tắt**, tiêu đề mà dòng thời gian hiển thị, **Mô tả**, **Nơi chốn**, **Khoảng thời gian**, và các trường của loại đó, chẳng hạn **Hình thức nghi lễ** cho một đám cưới. Mỗi thứ mở ra trên một dòng riêng, và dấu thập ở cuối dòng sẽ gỡ nó đi. **Khoảng thời gian** nhận một con số tính bằng phút hoặc giờ. Một trường đưa ra vài lựa chọn sẽ hiển thị chúng cạnh nhau: chọn một, và chọn lại để bỏ chọn. Mọi thứ ở đây đều không bắt buộc.
+Dưới **Thêm chi tiết**, chọn thứ bạn muốn giữ: **Tóm tắt**, tiêu đề mà dòng thời gian hiển thị, **Mô tả**, **Nơi chốn**, **Giờ**, **Khoảng thời gian**, và các trường của loại đó, chẳng hạn **Hình thức nghi lễ** cho một đám cưới. Mỗi thứ mở ra trên một dòng riêng, và dấu thập ở cuối dòng sẽ gỡ nó đi. **Giờ** nhận giờ trong ngày mà việc đó xảy ra, khi bạn biết. **Khoảng thời gian** nhận một con số tính bằng phút hoặc giờ. Một trường đưa ra vài lựa chọn sẽ hiển thị chúng cạnh nhau: chọn một, và chọn lại để bỏ chọn. Mọi thứ ở đây đều không bắt buộc.
 
 ::screenshot{label="Bảng hoạt động cho đám cưới của Monica và Chandler, với loại Kết hôn, ngày, các vị khách dưới Những ai có mặt, và các chi tiết Tóm tắt, Mô tả và Nơi chốn" src="1-contacts.lifeEvents.edit.webp"}
 :::

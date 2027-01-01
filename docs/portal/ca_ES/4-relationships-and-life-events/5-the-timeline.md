@@ -4,7 +4,7 @@ title: Com funciona la cronologia
 description: Descobreix per què una activitat apareix a la pàgina de tothom qui hi va participar, com s’organitza la cronologia d’una caixa forta i en quin ordre es mostren les entrades.
 slug: la-cronologia
 section: relacions-i-activitats
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Com funciona la cronologia
@@ -45,13 +45,13 @@ El tauler només mostra activitats. Per canviar-ne o esborrar-ne una, tria **Edi
 
 ## En quin ordre és
 
-A la pàgina d’una persona, l’activitat més recent va primer. Les activitats estan agrupades per any, i cada any diu quantes entrades conté. Dins d’un any, la data més recent va primer.
+A la pàgina d’una persona, l’activitat més recent va primer. Les activitats estan agrupades per any, i cada any diu quantes entrades conté. Dins d’un any, la data més recent va primer, i dins d’un dia, l’hora més tardana. Una activitat sense hora va abans que les altres del seu dia.
 
 La cronologia mostra una pàgina d’entrades cada vegada. A baix, tria **Carrega’n més** per anar més enrere.
 
 ## Què mostra cada entrada
 
-Una entrada mostra el tipus d’activitat o el seu resum, la data i els detalls que has triat omplir, com ara el lloc, la descripció i els camps del seu tipus. Cada tipus té la seva icona i el seu color a l’inici de la línia, de manera que una mudança i un casament es distingeixen d’un cop d’ull.
+Una entrada mostra el tipus d’activitat o el seu resum, la data, l’hora si n’has escrit una, i els detalls que has triat omplir, com ara el lloc, la descripció i els camps del seu tipus. Cada tipus té la seva icona i el seu color a l’inici de la línia, de manera que una mudança i un casament es distingeixen d’un cop d’ull.
 
 Dues etiquetes curtes t’ajuden a trobar els teus canvis: **Acabada d’afegir** marca una activitat que acabes de registrar, i **Editada** una que acabes de canviar.
 

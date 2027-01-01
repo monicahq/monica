@@ -4,7 +4,7 @@ title: Come funziona la cronologia
 description: Scopri perché un’attività compare sulla pagina di tutti quelli che hanno partecipato, come è organizzata la cronologia di una cassaforte e in che ordine sono mostrate le voci.
 slug: come-funziona-la-cronologia
 section: relazioni-e-attivita
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Come funziona la cronologia
@@ -45,13 +45,13 @@ Il pannello mostra solo le attività. Per modificarne o eliminarne una, scegli *
 
 ## In che ordine è
 
-Sulla pagina di una persona, l’evento più recente viene per primo. Gli eventi sono raggruppati per anno, e ogni anno dice quante voci contiene. All’interno di un anno, la data più recente viene per prima.
+Sulla pagina di una persona, l’evento più recente viene per primo. Gli eventi sono raggruppati per anno, e ogni anno dice quante voci contiene. All’interno di un anno, la data più recente viene per prima, e all’interno di un giorno l’ora più tarda. Un evento senza ora viene prima degli altri del suo giorno.
 
 La cronologia mostra una pagina di voci alla volta. In fondo, scegli **Carica altro** per andare più indietro.
 
 ## Cosa mostra ogni voce
 
-Una voce mostra il tipo di evento o il suo riassunto, la data e i dettagli che hai scelto di compilare, come il luogo, la descrizione e i campi del suo tipo. Ogni tipo ha la sua icona e il suo colore all’inizio della riga, così un trasloco e un matrimonio si distinguono a colpo d’occhio.
+Una voce mostra il tipo di evento o il suo riassunto, la data, l’ora se ne hai scritta una, e i dettagli che hai scelto di compilare, come il luogo, la descrizione e i campi del suo tipo. Ogni tipo ha la sua icona e il suo colore all’inizio della riga, così un trasloco e un matrimonio si distinguono a colpo d’occhio.
 
 Due brevi etichette aiutano a trovare le tue modifiche: **Appena aggiunta** segna un evento che hai appena registrato, e **Modificata** uno che hai appena cambiato.
 

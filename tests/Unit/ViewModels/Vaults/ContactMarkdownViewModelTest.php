@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit\ViewModels\Vaults;
 
+use App\Enums\DatePrecisionEnum;
 use App\Enums\FieldTypeEnum;
 use App\Models\Contact;
 use App\Models\Field;
@@ -159,6 +160,19 @@ final class ContactMarkdownViewModelTest extends TestCase
         $this->assertStringContainsString('## Life events', $document);
         $this->assertMatchesRegularExpression('/- \*\*16\/05\/2013\*\*: Wedding \(.+\)\n  - With Angela Martin\n  - On the beet farm\./', $document);
         $this->assertLessThan(strpos($document, 'Bought Schrute Farms'), strpos($document, 'Wedding'));
+    }
+
+    #[Test]
+    public function it_writes_the_time_of_a_life_event_only_when_its_day_is_known(): void
+    {
+        $dwight = $this->contact(['first_name' => 'Dwight', 'last_name' => 'Schrute']);
+        $this->lifeEvent($dwight, '2013-05-16', 'Wedding')->update(['happened_at_time' => '15:30']);
+        $this->lifeEvent($dwight, '2010-05-01', 'Bought Schrute Farms')->update(['happened_at_time' => '08:15', 'date_precision' => DatePrecisionEnum::Month]);
+
+        $document = $this->document($dwight);
+
+        $this->assertMatchesRegularExpression('/15:30|3:30/', $document);
+        $this->assertDoesNotMatchRegularExpression('/8:15/', $document);
     }
 
     #[Test]

@@ -62,8 +62,7 @@ class GroupLifeEventController extends Controller
             ->where('group_id', $group->id)
             ->when(isset($validated['in_person']), fn (Builder $query) => $query->metInPerson($validated['in_person']))
             ->with(LifeEventResource::RELATIONS)
-            ->orderByDesc('happened_on')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->paginate($perPage);
 
         $withSensitive = $this->reachesSensitiveFields($request->user());
@@ -91,6 +90,7 @@ class GroupLifeEventController extends Controller
         $validated = $request->validate([
             'life_event_type' => ['required', 'string'],
             'happened_on' => ['required', 'date_format:Y-m-d'],
+            'happened_at_time' => ['nullable', 'date_format:H:i'],
             'participants' => ['required', 'array', 'min:1'],
             'participants.*' => ['string', 'distinct'],
             'title' => ['nullable', 'string', 'max:255'],
@@ -144,6 +144,7 @@ class GroupLifeEventController extends Controller
                 group: $group,
                 inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
                 suggestInPerson: ! array_key_exists('is_in_person', $validated),
+                happenedAtTime: $validated['happened_at_time'] ?? null,
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);

@@ -4,7 +4,7 @@ title: Registar algo que aconteceu
 description: Adicione algo que aconteceu numa data, como um casamento ou uma mudança, e indique quem participou para que apareça na página de cada um.
 slug: registar-algo-que-aconteceu
 section: relacoes-e-atividades
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Registar algo que aconteceu
@@ -45,7 +45,7 @@ Em **Quem mais estava lá**, Chandler já está na lista, porque a atividade est
 :::
 
 :::step title="Adicionar os detalhes que quer guardar"
-Em **Adicionar um detalhe**, escolha o que quer guardar: **Resumo**, o título que a cronologia mostra, **Descrição**, **Local**, **Duração**, e os campos do tipo, como **Tipo de cerimónia** num casamento. Cada um abre numa linha própria, e a cruz no fim da linha retira-o. **Duração** aceita um número de minutos ou de horas. Um campo que oferece algumas escolhas mostra-as lado a lado: escolha uma e escolha-a de novo para a limpar. Tudo aqui é opcional.
+Em **Adicionar um detalhe**, escolha o que quer guardar: **Resumo**, o título que a cronologia mostra, **Descrição**, **Local**, **Hora**, **Duração**, e os campos do tipo, como **Tipo de cerimónia** num casamento. Cada um abre numa linha própria, e a cruz no fim da linha retira-o. **Hora** aceita a hora do dia em que aconteceu, quando a sabe. **Duração** aceita um número de minutos ou de horas. Um campo que oferece algumas escolhas mostra-as lado a lado: escolha uma e escolha-a de novo para a limpar. Tudo aqui é opcional.
 
 ::screenshot{label="O painel de atividade do casamento de Monica e Chandler, com o tipo Casamento, a data, os convidados em Quem estava lá, e os detalhes Resumo, Descrição e Local" src="1-contacts.lifeEvents.edit.webp"}
 :::

@@ -4,7 +4,7 @@ title: Anotar algo que ocurrió
 description: Añada algo que ocurrió en una fecha, como una boda o una mudanza, e indique quién participó para que aparezca en la página de cada uno.
 slug: anotar-algo-que-ocurrio
 section: relaciones-y-actividades
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Anotar algo que ocurrió
@@ -45,7 +45,7 @@ Bajo **Quién más estuvo allí**, Chandler ya figura en la lista, porque la act
 :::
 
 :::step title="Añada los detalles que quiera conservar"
-Bajo **Añadir un detalle**, elija lo que quiere conservar: **Resumen**, el título que muestra la cronología, **Descripción**, **Lugar**, **Duración** y los campos del tipo, como **Tipo de ceremonia** en una boda. Cada uno se abre en una línea propia, y la cruz al final de la línea lo quita. **Duración** admite un número de minutos o de horas. Un campo que ofrece unas pocas opciones las muestra una al lado de otra: elija una y vuelva a elegirla para borrarla. Todo esto es opcional.
+Bajo **Añadir un detalle**, elija lo que quiere conservar: **Resumen**, el título que muestra la cronología, **Descripción**, **Lugar**, **Hora**, **Duración** y los campos del tipo, como **Tipo de ceremonia** en una boda. Cada uno se abre en una línea propia, y la cruz al final de la línea lo quita. **Hora** admite la hora del día en que ocurrió, cuando la sabe. **Duración** admite un número de minutos o de horas. Un campo que ofrece unas pocas opciones las muestra una al lado de otra: elija una y vuelva a elegirla para borrarla. Todo esto es opcional.
 
 ::screenshot{label="El panel de actividad de la boda de Monica y Chandler, con el tipo Boda, la fecha, los invitados bajo Quién estaba y los detalles Resumen, Descripción y Lugar" src="1-contacts.lifeEvents.edit.webp"}
 :::

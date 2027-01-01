@@ -146,6 +146,9 @@ class LifeEvent extends Model
     use SearchesRecords;
     use SoftDeletes;
 
+    /** Where it comes in its day, for the order: the end of the day when the time or the day itself is not known. */
+    private const string TIME_IN_ITS_DAY = "coalesce(case when life_events.date_precision = 'day' then life_events.happened_at_time end, '23:59:59')";
+
     /**
      * Get the attributes that should be cast.
      *
@@ -239,6 +242,44 @@ class LifeEvent extends Model
             'false' => $query->where('is_in_person', false),
             default => $query->whereNull('is_in_person'),
         };
+    }
+
+    /**
+     * Get the time of day it happened. Null as well when a time is stored but the day is not known, as
+     * an import can leave it: 19:00 some day in June says nothing.
+     */
+    public function timeOfDay(): ?CarbonImmutable
+    {
+        return $this->happened_at_time === null || $this->date_precision !== DatePrecisionEnum::Day
+            ? null
+            : CarbonImmutable::parse($this->happened_at_time);
+    }
+
+    /**
+     * Order the query from the most recent to the oldest. One without a time of day closes its day, on every
+     * database: they do not agree on where a null comes.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeNewestFirst(Builder $query): void
+    {
+        $query
+            ->orderByDesc('life_events.happened_on')
+            ->orderByRaw(self::TIME_IN_ITS_DAY.' desc')
+            ->orderByDesc('life_events.id');
+    }
+
+    /**
+     * Order the query from the nearest to the furthest, the exact reverse of newest first.
+     *
+     * @param  Builder<$this>  $query
+     */
+    public function scopeOldestFirst(Builder $query): void
+    {
+        $query
+            ->orderBy('life_events.happened_on')
+            ->orderByRaw(self::TIME_IN_ITS_DAY)
+            ->orderBy('life_events.id');
     }
 
     /**

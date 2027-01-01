@@ -4,7 +4,7 @@ title: Registrera något som hände
 description: Lägg till något som hände ett visst datum, till exempel ett bröllop eller en flytt, och ange vilka som deltog så att det syns på var och ens sida.
 slug: registrera-nagot-som-hande
 section: relationer-och-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Registrera något som hände
@@ -45,7 +45,7 @@ Under **Vilka andra var där** är Chandler redan listad, eftersom aktiviteten l
 :::
 
 :::step title="Lägg till detaljerna du vill behålla"
-Under **Lägg till en detalj** väljer du vad du vill behålla: **Sammanfattning**, rubriken som tidslinjen visar, **Beskrivning**, **Plats**, **Längd** och typens egna fält, till exempel **Slags ceremoni** för ett bröllop. Var och en öppnas på en egen rad, och krysset i slutet av raden tar bort den. **Längd** tar ett tal i minuter eller timmar. Ett fält som erbjuder några val visar dem sida vid sida: välj ett, och välj det igen för att rensa det. Allt här är valfritt.
+Under **Lägg till en detalj** väljer du vad du vill behålla: **Sammanfattning**, rubriken som tidslinjen visar, **Beskrivning**, **Plats**, **Tid**, **Längd** och typens egna fält, till exempel **Slags ceremoni** för ett bröllop. Var och en öppnas på en egen rad, och krysset i slutet av raden tar bort den. **Tid** tar tiden på dagen då det hände, när du vet den. **Längd** tar ett tal i minuter eller timmar. Ett fält som erbjuder några val visar dem sida vid sida: välj ett, och välj det igen för att rensa det. Allt här är valfritt.
 
 ::screenshot{label="Aktivitetspanelen för Monicas och Chandlers bröllop, med typen Bröllop, datumet, gästerna under Vilka som var där och detaljerna Sammanfattning, Beskrivning och Plats" src="1-contacts.lifeEvents.edit.webp"}
 :::

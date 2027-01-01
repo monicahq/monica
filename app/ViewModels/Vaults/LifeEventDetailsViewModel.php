@@ -27,7 +27,6 @@ use App\Models\Relationship;
 use App\Models\Section;
 use App\Models\User;
 use App\Models\Vault;
-use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Number;
@@ -84,9 +83,10 @@ class LifeEventDetailsViewModel
     {
         $lifeEvent = $this->loaded();
         $facts = [['label' => __('Date'), 'value' => $this->date(), 'url' => null]];
+        $timeOfDay = $lifeEvent->timeOfDay();
 
-        if ($lifeEvent->happened_at_time !== null) {
-            $time = $this->user->time_format->format(CarbonImmutable::parse($lifeEvent->happened_at_time));
+        if ($timeOfDay !== null) {
+            $time = $this->user->time_format->format($timeOfDay);
             $differs = $lifeEvent->timezone !== null && $lifeEvent->timezone !== $this->user->timezone;
 
             $facts[] = [

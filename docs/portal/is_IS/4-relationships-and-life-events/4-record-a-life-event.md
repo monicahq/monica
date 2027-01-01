@@ -4,7 +4,7 @@ title: Skráðu það sem gerðist
 description: Bættu við einhverju sem gerðist á tiltekinni dagsetningu, til dæmis brúðkaupi eða flutningum, og tilgreindu hverjir tóku þátt svo að það birtist á hverri síðu.
 slug: skradu-thad-sem-gerdist
 section: tengsl-og-athafnir
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Skráðu það sem gerðist
@@ -45,7 +45,7 @@ Undir **Hverjir aðrir voru þar** er Chandler þegar skráður, því atburður
 :::
 
 :::step title="Bættu við upplýsingunum sem þú vilt geyma"
-Undir **Bæta við atriði** velurðu hvað þú vilt geyma: **Samantekt**, titilinn sem tímalínan sýnir, **Lýsing**, **Staður**, **Lengd**, og reiti tegundarinnar, til dæmis **Tegund athafnar** fyrir brúðkaup. Hvert og eitt opnast á sinni eigin línu og krossinn aftast á línunni fjarlægir það. **Lengd** tekur tölu í mínútum eða klukkustundum. Reitur sem býður nokkra valkosti sýnir þá hlið við hlið: veldu einn, og veldu hann aftur til að hreinsa. Allt hér er valfrjálst.
+Undir **Bæta við atriði** velurðu hvað þú vilt geyma: **Samantekt**, titilinn sem tímalínan sýnir, **Lýsing**, **Staður**, **Tími**, **Lengd**, og reiti tegundarinnar, til dæmis **Tegund athafnar** fyrir brúðkaup. Hvert og eitt opnast á sinni eigin línu og krossinn aftast á línunni fjarlægir það. **Tími** tekur tíma dagsins þegar það gerðist, ef þú veist hann. **Lengd** tekur tölu í mínútum eða klukkustundum. Reitur sem býður nokkra valkosti sýnir þá hlið við hlið: veldu einn, og veldu hann aftur til að hreinsa. Allt hér er valfrjálst.
 
 ::screenshot{label="Athafnaspjaldið fyrir brúðkaup Monicu og Chandlers, með tegundinni Brúðkaup, dagsetningunni, gestunum undir Hverjir voru þar og atriðunum Samantekt, Lýsing og Staður" src="1-contacts.lifeEvents.edit.webp"}
 :::

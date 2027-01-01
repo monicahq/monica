@@ -64,6 +64,10 @@
                       <span class="font-medium text-ink">{{ $entry['title'] }}</span>
                       <span class="text-sm text-muted">· {{ $entry['date'] }}</span>
 
+                      @if ($entry['time'] !== null)
+                        <span class="text-sm text-muted">· {{ $entry['time'] }}</span>
+                      @endif
+
                       @if ($entry['isJustAdded'])
                         <x-badge>{{ __('Just added') }}</x-badge>
                       @endif

@@ -48,6 +48,7 @@ final class VaultLifeEventControllerTest extends TestCase
             ->post(route('vaults.lifeEvents.create', $vault), [
                 'life_event_type_id' => $promotion->id,
                 'happened_on' => '2026-10-11',
+                'happened_at_time' => '14:00',
                 'user_was_there' => '1',
             ])
             ->assertRedirect(route('vaults.show', ['vault' => $vault, 'slice' => '2026']))
@@ -55,6 +56,7 @@ final class VaultLifeEventControllerTest extends TestCase
             ->assertSessionHas('lifeEventJustAdded', LifeEvent::query()->sole()->id);
 
         $this->assertDatabaseHas('life_events', ['life_event_type_id' => $promotion->id, 'created_from' => 'dashboard', 'user_was_there' => true]);
+        $this->assertStringStartsWith('14:00', (string) LifeEvent::query()->sole()->happened_at_time);
         $this->assertDatabaseHas('life_event_participants', ['participant_id' => $michael->id, 'position' => 0]);
     }
 

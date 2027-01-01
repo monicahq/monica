@@ -4,7 +4,7 @@ title: Xronologiya qanday ishlaydi
 description: Nega bitta faoliyat unda ishtirok etgan har bir kishining sahifasida koʻrinishini, seyf xronologiyasi qanday tashkil etilganini va yozuvlar qaysi tartibda koʻrsatilishini bilib oling.
 slug: xronologiya
 section: munosabatlar-va-faoliyatlar
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Xronologiya qanday ishlaydi
@@ -45,13 +45,13 @@ Boshqaruv paneli faqat faoliyatlarni koʻrsatadi. Birini oʻzgartirish yoki oʻc
 
 ## Qanday tartibda
 
-Odamning sahifasida eng yangi voqea birinchi turadi. Voqealar yil boʻyicha guruhlangan va har bir yil nechta yozuvi borligini aytadi. Yil ichida eng yangi sana birinchi turadi.
+Odamning sahifasida eng yangi voqea birinchi turadi. Voqealar yil boʻyicha guruhlangan va har bir yil nechta yozuvi borligini aytadi. Yil ichida eng yangi sana, kun ichida esa eng kech vaqt birinchi turadi. Vaqti yoʻq voqea oʻsha kunning boshqalaridan oldin turadi.
 
 Xronologiya yozuvlarni sahifa-sahifa koʻrsatadi. Pastda orqaga koʻproq borish uchun **Koʻproq yuklash** ni tanlang.
 
 ## Har bir yozuv nimani koʻrsatadi
 
-Yozuv voqea turini yoki uning xulosasini, sanasini va toʻldirishni tanlagan tafsilotlaringizni, masalan joy, tavsif va turning maydonlarini koʻrsatadi. Har bir turning qator boshida oʻz belgisi va rangi bor, shuning uchun koʻchish va toʻy bir qarashda farq qiladi.
+Yozuv voqea turini yoki uning xulosasini, sanasini, vaqt yozgan boʻlsangiz vaqtini va toʻldirishni tanlagan tafsilotlaringizni, masalan joy, tavsif va turning maydonlarini koʻrsatadi. Har bir turning qator boshida oʻz belgisi va rangi bor, shuning uchun koʻchish va toʻy bir qarashda farq qiladi.
 
 Ikki qisqa yorliq oʻz oʻzgarishlaringizni topishga yordam beradi: **Hozirgina qoʻshildi** hozirgina yozgan voqeani, **Tahrirlangan** esa hozirgina oʻzgartirganingizni belgilaydi.
 

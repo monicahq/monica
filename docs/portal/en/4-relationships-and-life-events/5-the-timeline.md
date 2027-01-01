@@ -4,7 +4,7 @@ title: How the timeline works
 description: Learn why one life event appears on the page of everybody who took part, how the timeline of a vault is organised, and in what order entries are shown.
 slug: the-timeline
 section: relationships-and-life-events
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # How the timeline works
@@ -45,13 +45,13 @@ The dashboard only shows life events. To change or delete one, choose **Edit** o
 
 ## What order it is in
 
-On a person’s page, the newest event comes first. Events are grouped by year, and each year says how many entries it holds. Within a year, the most recent date comes first.
+On a person’s page, the newest event comes first. Events are grouped by year, and each year says how many entries it holds. Within a year, the most recent date comes first, and within a day, the latest time. An event with no time comes before the others of its day.
 
 The timeline shows a page of entries at a time. At the bottom, choose **Load more** to go further back.
 
 ## What each entry shows
 
-An entry shows the type of event or its summary, its date, and the details you chose to fill in, such as the place, the description and the fields of its type. Each type has its own icon and colour at the start of the line, so a move and a wedding look different at a glance.
+An entry shows the type of event or its summary, its date, its time when you wrote one, and the details you chose to fill in, such as the place, the description and the fields of its type. Each type has its own icon and colour at the start of the line, so a move and a wedding look different at a glance.
 
 Two short labels help you find your own changes: **Just added** marks an event you have just recorded, and **Edited** one you have just changed.
 

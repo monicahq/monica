@@ -4,7 +4,7 @@ title: Sådan virker tidslinjen
 description: Lær, hvorfor en aktivitet vises på siden for alle, der deltog, hvordan tidslinjen for en boks er organiseret, og i hvilken rækkefølge posterne vises.
 slug: tidslinjen
 section: relationer-og-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Sådan virker tidslinjen
@@ -45,13 +45,13 @@ Oversigten viser kun aktiviteter. For at ændre eller slette en vælger du **Red
 
 ## Hvilken rækkefølge den står i
 
-På en persons side kommer den nyeste aktivitet først. Aktiviteterne er grupperet efter år, og hvert år siger, hvor mange poster det rummer. Inden for et år kommer den seneste dato først.
+På en persons side kommer den nyeste aktivitet først. Aktiviteterne er grupperet efter år, og hvert år siger, hvor mange poster det rummer. Inden for et år kommer den seneste dato først, og inden for en dag det seneste tidspunkt. En aktivitet uden tidspunkt kommer før de andre på sin dag.
 
 Tidslinjen viser en side med poster ad gangen. Nederst vælger du **Vis flere** for at gå længere tilbage.
 
 ## Hvad hver post viser
 
-En post viser typen af aktivitet eller dens sammendrag, dens dato og de oplysninger, du valgte at udfylde, for eksempel stedet, beskrivelsen og typens felter. Hver type har sit eget ikon og sin egen farve i begyndelsen af linjen, så en flytning og et bryllup ser forskellige ud ved første øjekast.
+En post viser typen af aktivitet eller dens sammendrag, dens dato, dens tidspunkt, når du har skrevet et, og de oplysninger, du valgte at udfylde, for eksempel stedet, beskrivelsen og typens felter. Hver type har sit eget ikon og sin egen farve i begyndelsen af linjen, så en flytning og et bryllup ser forskellige ud ved første øjekast.
 
 To korte mærker hjælper dig med at finde dine egne ændringer: **Lige tilføjet** markerer en aktivitet, du netop har registreret, og **Redigeret** en, du netop har ændret.
 

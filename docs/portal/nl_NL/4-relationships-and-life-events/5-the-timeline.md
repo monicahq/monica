@@ -4,7 +4,7 @@ title: Hoe de tijdlijn werkt
 description: Leer waarom één activiteit op de pagina staat van iedereen die eraan meedeed, hoe de tijdlijn van een kluis is opgebouwd en in welke volgorde vermeldingen staan.
 slug: hoe-de-tijdlijn-werkt
 section: relaties-en-activiteiten
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Hoe de tijdlijn werkt
@@ -45,13 +45,13 @@ Het overzicht toont alleen activiteiten. Om er een te wijzigen of te verwijderen
 
 ## In welke volgorde
 
-Op de pagina van een persoon staat de nieuwste gebeurtenis bovenaan. Gebeurtenissen zijn gegroepeerd per jaar, en elk jaar zegt hoeveel vermeldingen het bevat. Binnen een jaar staat de meest recente datum eerst.
+Op de pagina van een persoon staat de nieuwste gebeurtenis bovenaan. Gebeurtenissen zijn gegroepeerd per jaar, en elk jaar zegt hoeveel vermeldingen het bevat. Binnen een jaar staat de meest recente datum eerst, en binnen een dag het laatste tijdstip. Een gebeurtenis zonder tijd staat vóór de andere van die dag.
 
 De tijdlijn toont een pagina vermeldingen tegelijk. Kies onderaan **Meer laden** om verder terug te gaan.
 
 ## Wat elke vermelding toont
 
-Een vermelding toont het type gebeurtenis of de samenvatting, de datum en de details die je koos in te vullen, zoals de plaats, de beschrijving en de velden van het type. Elk type heeft aan het begin van de regel een eigen pictogram en kleur, zodat een verhuizing en een huwelijk er in één oogopslag anders uitzien.
+Een vermelding toont het type gebeurtenis of de samenvatting, de datum, de tijd als je die invulde, en de details die je koos in te vullen, zoals de plaats, de beschrijving en de velden van het type. Elk type heeft aan het begin van de regel een eigen pictogram en kleur, zodat een verhuizing en een huwelijk er in één oogopslag anders uitzien.
 
 Twee korte labels helpen je je eigen wijzigingen te vinden: **Net toegevoegd** markeert een gebeurtenis die je net vastlegde, en **Bewerkt** een die je net wijzigde.
 

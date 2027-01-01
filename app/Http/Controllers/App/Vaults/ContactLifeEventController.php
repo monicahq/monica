@@ -86,6 +86,7 @@ class ContactLifeEventController extends Controller
                 userWasThere: $request->boolean('user_was_there'),
                 inPerson: $request->inPerson(),
                 suggestInPerson: ! $request->answersInPerson(),
+                happenedAtTime: $validated['happened_at_time'] ?? null,
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             return back()->withInput()->withErrors(['is_in_person' => $e->getMessage()]);
@@ -167,6 +168,7 @@ class ContactLifeEventController extends Controller
                 removedFieldIds: $removedFieldIds,
                 changesInPerson: $request->answersInPerson(),
                 inPerson: $request->inPerson(),
+                happenedAtTime: $validated['happened_at_time'] ?? null,
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             return redirect()->to($editUrl)->withInput()->withErrors(['is_in_person' => $e->getMessage()]);

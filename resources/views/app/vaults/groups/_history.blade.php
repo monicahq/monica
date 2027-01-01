@@ -27,7 +27,7 @@
             <x-icon :name="$entry['icon']" :size="14" />
           </span>
 
-          <p class="pt-1 text-xs text-muted">{{ $entry['kindLabel'] }} · {{ $entry['when'] }}</p>
+          <p class="pt-1 text-xs text-muted">{{ $entry['kindLabel'] }} · {{ $entry['when'] }}@if ($entry['time'] !== null) · {{ $entry['time'] }}@endif</p>
 
           @if ($entry['kind'] === 'note' && $entry['isEditing'])
             <x-form method="put" :action="$entry['updateUrl']" class="flex flex-col gap-3">

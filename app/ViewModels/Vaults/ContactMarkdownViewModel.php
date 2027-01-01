@@ -215,6 +215,12 @@ class ContactMarkdownViewModel
                 $details[] = __('With :names', ['names' => $others->implode(__(', '))]);
             }
 
+            $time = $lifeEvent->timeOfDay();
+
+            if ($time !== null) {
+                $details[] = $this->user->time_format->format($time);
+            }
+
             if ($lifeEvent->duration_in_minutes !== null) {
                 $details[] = Duration::wording($lifeEvent->duration_in_minutes);
             }
@@ -260,8 +266,7 @@ class ContactMarkdownViewModel
                     ->whereNull('field_value_row_id')
                     ->with(['field', 'valueListItem', 'file', 'relatedContact', 'relatedEntity']),
             ])
-            ->orderByDesc('happened_on')
-            ->orderByDesc('id')
+            ->newestFirst()
             ->get();
     }
 

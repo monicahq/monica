@@ -4,7 +4,7 @@ title: Record something that happened
 description: Add something that happened on a date, such as a wedding or a move, and list who took part so it shows on each page.
 slug: record-a-life-event
 section: relationships-and-life-events
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Record something that happened
@@ -47,7 +47,7 @@ Under **Who else was there**, Chandler is already listed, because the event is o
 :::
 
 :::step title="Add the details you want to keep"
-Under **Add a detail**, choose what you want to keep: **Summary**, the title the timeline shows, **Description**, **Place**, **Duration**, and the fields of the type, such as **Kind of ceremony** for a marriage. Each one opens on a line of its own, and the cross at the end of the line takes it away. **Duration** takes a number in minutes or in hours. A field that offers a few choices shows them side by side: pick one, and pick it again to clear it. Everything here is optional.
+Under **Add a detail**, choose what you want to keep: **Summary**, the title the timeline shows, **Description**, **Place**, **Time**, **Duration**, and the fields of the type, such as **Kind of ceremony** for a marriage. Each one opens on a line of its own, and the cross at the end of the line takes it away. **Time** takes the time of day it happened, when you know it. **Duration** takes a number in minutes or in hours. A field that offers a few choices shows them side by side: pick one, and pick it again to clear it. Everything here is optional.
 
 ::screenshot{label="The life event panel for Monica and Chandler’s wedding, with the Marriage type, the date, the guests under Who was there, and the Summary, Description and Place details" src="1-contacts.lifeEvents.edit.webp"}
 :::

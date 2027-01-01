@@ -4,7 +4,7 @@ title: Paano gumagana ang timeline
 description: Alamin kung bakit lumalabas ang isang aktibidad sa pahina ng lahat ng kasali, kung paano inaayos ang timeline ng kaban, at sa anong pagkakasunod-sunod ipinapakita ang mga entry.
 slug: paano-gumagana-ang-timeline
 section: mga-relasyon-at-aktibidad
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Paano gumagana ang timeline
@@ -45,13 +45,13 @@ Mga aktibidad lang ang ipinapakita ng dashboard. Para baguhin o burahin ang isa,
 
 ## Ano ang pagkakasunod-sunod
 
-Sa pahina ng isang tao, pinakabagong pangyayari ang una. Nakapangkat ayon sa taon ang mga pangyayari, at sinasabi ng bawat taon kung ilang entry ang laman nito. Sa loob ng isang taon, pinakabagong petsa ang una.
+Sa pahina ng isang tao, pinakabagong pangyayari ang una. Nakapangkat ayon sa taon ang mga pangyayari, at sinasabi ng bawat taon kung ilang entry ang laman nito. Sa loob ng isang taon, pinakabagong petsa ang una, at sa loob ng isang araw, ang pinakahuling oras. Ang pangyayaring walang oras ay nauuna sa iba pang pangyayari sa araw nito.
 
 Isang pahina ng mga entry bawat pagkakataon ang ipinapakita ng timeline. Sa ibaba, piliin ang **Magpakita pa** para lumayo pa sa nakaraan.
 
 ## Ano ang ipinapakita ng bawat entry
 
-Ipinapakita ng entry ang uri ng pangyayari o ang buod nito, ang petsa, at ang mga detalyeng pinili mong punan, tulad ng lugar, paglalarawan at mga field ng uri nito. May sariling icon at kulay ang bawat uri sa simula ng linya, kaya magkaiba sa unang tingin ang paglipat at ang kasal.
+Ipinapakita ng entry ang uri ng pangyayari o ang buod nito, ang petsa, ang oras kung naglagay ka nito, at ang mga detalyeng pinili mong punan, tulad ng lugar, paglalarawan at mga field ng uri nito. May sariling icon at kulay ang bawat uri sa simula ng linya, kaya magkaiba sa unang tingin ang paglipat at ang kasal.
 
 Dalawang maikling label ang tumutulong humanap ng sarili mong mga pagbabago: ang **Kadaragdag lang** ay nagmamarka ng pangyayaring kakatala mo lang, at ang **Na-edit** ng pangyayaring kakabago mo lang.
 

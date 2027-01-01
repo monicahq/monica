@@ -4,7 +4,7 @@ title: Noter ce qui s’est passé
 description: Ajoutez ce qui s’est passé à une date donnée, comme un mariage ou un déménagement, et listez qui y a pris part pour que cela apparaisse sur chaque page.
 slug: noter-ce-qui-s-est-passe
 section: relations-et-evenements-de-vie
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Noter ce qui s’est passé
@@ -45,7 +45,7 @@ Sous **Qui d’autre était là**, Chandler figure déjà, puisque l’événeme
 :::
 
 :::step title="Ajouter les détails à garder"
-Sous **Ajouter un détail**, choisissez ce que vous voulez garder : **Résumé**, le titre qu’affiche la chronologie, **Description**, **Lieu**, **Durée**, et les champs du type, comme **Forme de cérémonie** pour un mariage. Chacun s’ouvre sur sa propre ligne, et la croix au bout de la ligne le retire. **Durée** accepte un nombre de minutes ou d’heures. Un champ qui propose quelques choix les affiche côte à côte : choisissez-en un, et choisissez-le de nouveau pour l’effacer. Tout ce qui se trouve ici est facultatif.
+Sous **Ajouter un détail**, choisissez ce que vous voulez garder : **Résumé**, le titre qu’affiche la chronologie, **Description**, **Lieu**, **Heure**, **Durée**, et les champs du type, comme **Forme de cérémonie** pour un mariage. Chacun s’ouvre sur sa propre ligne, et la croix au bout de la ligne le retire. **Heure** accepte l’heure à laquelle c’est arrivé, si vous la connaissez. **Durée** accepte un nombre de minutes ou d’heures. Un champ qui propose quelques choix les affiche côte à côte : choisissez-en un, et choisissez-le de nouveau pour l’effacer. Tout ce qui se trouve ici est facultatif.
 
 ::screenshot{label="Le panneau d’événement de vie pour le mariage de Monica et Chandler, avec le type Mariage, la date, les invités sous Qui était là, et les détails Résumé, Description et Lieu" src="1-contacts.lifeEvents.edit.webp"}
 :::

@@ -4,7 +4,7 @@ title: Užrašykite, kas įvyko
 description: Pridėkite tai, kas įvyko tam tikrą dieną, pavyzdžiui, vestuves ar persikraustymą, ir nurodykite dalyvius, kad tai būtų matoma kiekvieno puslapyje.
 slug: uzrasykite-kas-ivyko
 section: rysiai-ir-veiklos
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Užrašykite, kas įvyko
@@ -45,7 +45,7 @@ Skiltyje **Kas dar ten buvo** Chandler jau įrašytas, nes įvykis yra jo puslap
 :::
 
 :::step title="Pridėkite norimą išsaugoti informaciją"
-Skiltyje **Pridėti detalę** pasirinkite, ką norite išsaugoti: **Suvestinė**, pavadinimas, kurį rodo laiko juosta, **Aprašymas**, **Vieta**, **Trukmė** ir to tipo laukai, pavyzdžiui, santuokos **Ceremonijos rūšis**. Kiekvienas atsidaro savo eilutėje, o kryžiukas eilutės gale ją pašalina. **Trukmė** priima skaičių minutėmis arba valandomis. Laukas, siūlantis kelis pasirinkimus, rodo juos greta: pasirinkite vieną, o pasirinkę dar kartą atšauksite. Viskas čia neprivaloma.
+Skiltyje **Pridėti detalę** pasirinkite, ką norite išsaugoti: **Suvestinė**, pavadinimas, kurį rodo laiko juosta, **Aprašymas**, **Vieta**, **Laikas**, **Trukmė** ir to tipo laukai, pavyzdžiui, santuokos **Ceremonijos rūšis**. Kiekvienas atsidaro savo eilutėje, o kryžiukas eilutės gale ją pašalina. **Laikas** priima paros laiką, kada tai nutiko, jei jį žinote. **Trukmė** priima skaičių minutėmis arba valandomis. Laukas, siūlantis kelis pasirinkimus, rodo juos greta: pasirinkite vieną, o pasirinkę dar kartą atšauksite. Viskas čia neprivaloma.
 
 ::screenshot{label="Veiklos skydelis Monica ir Chandler vestuvėms: tipas Santuoka, data, svečiai skiltyje Kas ten buvo ir detalės Suvestinė, Aprašymas ir Vieta" src="1-contacts.lifeEvents.edit.webp"}
 :::

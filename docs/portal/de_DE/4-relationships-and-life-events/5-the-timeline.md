@@ -4,7 +4,7 @@ title: So funktioniert die Chronik
 description: Erfahren Sie, warum eine Aktivität auf der Seite aller Beteiligten erscheint, wie die Chronik eines Tresors aufgebaut ist und in welcher Reihenfolge die Einträge stehen.
 slug: die-chronik
 section: beziehungen-und-aktivitaeten
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # So funktioniert die Chronik
@@ -45,13 +45,13 @@ Die Übersicht zeigt nur Aktivitäten. Um eine zu ändern oder zu löschen, wäh
 
 ## In welcher Reihenfolge sie steht
 
-Auf der Seite einer Person steht das neueste Ereignis zuerst. Die Ereignisse sind nach Jahr gruppiert, und jedes Jahr nennt, wie viele Einträge es enthält. Innerhalb eines Jahres steht das jüngste Datum zuerst.
+Auf der Seite einer Person steht das neueste Ereignis zuerst. Die Ereignisse sind nach Jahr gruppiert, und jedes Jahr nennt, wie viele Einträge es enthält. Innerhalb eines Jahres steht das jüngste Datum zuerst, und innerhalb eines Tages die späteste Uhrzeit. Ein Ereignis ohne Uhrzeit steht vor den anderen seines Tages.
 
 Die Chronik zeigt jeweils eine Seite von Einträgen. Wählen Sie unten **Mehr laden**, um weiter zurückzugehen.
 
 ## Was jeder Eintrag zeigt
 
-Ein Eintrag zeigt den Typ des Ereignisses oder seine Zusammenfassung, sein Datum und die Details, die Sie ausgefüllt haben, etwa den Ort, die Beschreibung und die Felder seines Typs. Jeder Typ hat am Zeilenanfang sein eigenes Symbol und seine eigene Farbe, sodass ein Umzug und eine Hochzeit auf einen Blick verschieden aussehen.
+Ein Eintrag zeigt den Typ des Ereignisses oder seine Zusammenfassung, sein Datum, seine Uhrzeit, wenn Sie eine eingetragen haben, und die Details, die Sie ausgefüllt haben, etwa den Ort, die Beschreibung und die Felder seines Typs. Jeder Typ hat am Zeilenanfang sein eigenes Symbol und seine eigene Farbe, sodass ein Umzug und eine Hochzeit auf einen Blick verschieden aussehen.
 
 Zwei kurze Beschriftungen helfen Ihnen, Ihre eigenen Änderungen zu finden: **Gerade hinzugefügt** kennzeichnet ein Ereignis, das Sie eben festgehalten haben, und **Bearbeitet** eines, das Sie eben geändert haben.
 

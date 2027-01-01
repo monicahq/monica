@@ -121,22 +121,19 @@ class LifeEventTimeline
 
         if ($slice === self::EVERYTHING) {
             return $query
-                ->orderByDesc('happened_on')
-                ->orderByDesc('id');
+                ->newestFirst();
         }
 
         if ($slice === self::UPCOMING) {
             return $query
                 ->where('happened_on', '>=', $this->today->toDateString())
-                ->orderBy('happened_on')
-                ->orderBy('id');
+                ->oldestFirst();
         }
 
         if ($slice === self::PAST) {
             return $query
                 ->where('happened_on', '<', $this->today->toDateString())
-                ->orderByDesc('happened_on')
-                ->orderByDesc('id');
+                ->newestFirst();
         }
 
         $start = CarbonImmutable::create((int) $slice);
@@ -145,8 +142,7 @@ class LifeEventTimeline
         return $query
             ->where('happened_on', '>=', $start->toDateString())
             ->where('happened_on', '<', $end->toDateString())
-            ->orderByDesc('happened_on')
-            ->orderByDesc('id');
+            ->newestFirst();
     }
 
     /**

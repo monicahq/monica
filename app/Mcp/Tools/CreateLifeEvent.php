@@ -47,6 +47,7 @@ class CreateLifeEvent extends Tool
             'vault' => $schema->string()->description('The id from list-vaults.')->required(),
             'life_event_type' => $schema->string()->description('The id from list-life-event-types. Not a type switched off.')->required(),
             'happened_on' => $schema->string()->description('YYYY-MM-DD.')->required(),
+            'happened_at_time' => $schema->string()->description('HH:MM, 24h.'),
             'participants' => $schema->array()->items($schema->string())->description('The ids of the contacts who were there, from list-contacts. The first is the person it is recorded for.')->required(),
             'title' => $schema->string()->description('Title; defaults to the type name.'),
             'narrative' => $schema->string()->description('What happened.'),

@@ -4,7 +4,7 @@ title: Itala ang nangyari
 description: Magdagdag ng nangyari sa isang petsa, tulad ng kasal o paglipat, at ilista kung sino ang kasali para lumabas ito sa bawat pahina.
 slug: itala-ang-nangyari
 section: mga-relasyon-at-aktibidad
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Itala ang nangyari
@@ -45,7 +45,7 @@ Sa ilalim ng **Sino pa ang naroon**, nakalista na si Chandler, dahil nasa pahina
 :::
 
 :::step title="Idagdag ang mga detalyeng gusto mong itago"
-Sa ilalim ng **Magdagdag ng detalye**, piliin kung ano ang gusto mong itago: **Buod**, ang pamagat na ipinapakita ng timeline, **Paglalarawan**, **Lugar**, **Tagal**, at ang mga field ng uri, tulad ng **Uri ng seremonya** para sa kasal. Bubukas ang bawat isa sa sarili nitong linya, at inaalis ito ng krus sa dulo ng linya. Tumatanggap ang **Tagal** ng bilang sa minuto o sa oras. Ang field na may ilang pagpipilian ay ipinapakita ang mga ito nang magkakatabi: pumili ng isa, at piliin ulit ito para i-clear. Opsyonal ang lahat ng narito.
+Sa ilalim ng **Magdagdag ng detalye**, piliin kung ano ang gusto mong itago: **Buod**, ang pamagat na ipinapakita ng timeline, **Paglalarawan**, **Lugar**, **Oras**, **Tagal**, at ang mga field ng uri, tulad ng **Uri ng seremonya** para sa kasal. Bubukas ang bawat isa sa sarili nitong linya, at inaalis ito ng krus sa dulo ng linya. Inilalagay sa **Oras** kung anong oras ito nangyari, kung alam mo. Tumatanggap ang **Tagal** ng bilang sa minuto o sa oras. Ang field na may ilang pagpipilian ay ipinapakita ang mga ito nang magkakatabi: pumili ng isa, at piliin ulit ito para i-clear. Opsyonal ang lahat ng narito.
 
 ::screenshot{label="Ang panel ng aktibidad para sa kasal nina Monica at Chandler, na may uring Kasal, ang petsa, ang mga bisita sa ilalim ng Sino ang naroon, at ang mga detalyeng Buod, Paglalarawan at Lugar" src="1-contacts.lifeEvents.edit.webp"}
 :::

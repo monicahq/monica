@@ -4,7 +4,7 @@ title: Taifead rud a tharla
 description: Cuir leis rud a tharla ar dháta, mar bhainis nó aistriú, agus liostaigh cé a ghlac páirt ann ionas go dtaispeántar é ar gach leathanach.
 slug: taifead-rud-a-tharla
 section: gaolta-agus-gniomhaiochtai
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Taifead rud a tharla
@@ -45,7 +45,7 @@ Faoi **Cé eile a bhí ann**, tá Chandler liostaithe cheana, mar tá an ghníom
 :::
 
 :::step title="Cuir leis na sonraí atá uait"
-Faoi **Cuir mionsonraí leis**, roghnaigh an méid atá uait a choinneáil: **Achoimre**, an teideal a thaispeánann an amlíne, **Cur síos**, **Áit**, **Fad**, agus réimsí an chineáil, mar **Cineál searmanais** do phósadh. Osclaíonn gach ceann ar líne dá chuid féin, agus baineann an chrois ag deireadh na líne as é. Glacann **Fad** le líon nóiméad nó uaireanta. Taispeánann réimse a thairgeann cúpla rogha iad taobh le taobh: roghnaigh ceann amháin, agus roghnaigh arís é chun é a ghlanadh. Tá gach rud anseo roghnach.
+Faoi **Cuir mionsonraí leis**, roghnaigh an méid atá uait a choinneáil: **Achoimre**, an teideal a thaispeánann an amlíne, **Cur síos**, **Áit**, **Am**, **Fad**, agus réimsí an chineáil, mar **Cineál searmanais** do phósadh. Osclaíonn gach ceann ar líne dá chuid féin, agus baineann an chrois ag deireadh na líne as é. Glacann **Am** leis an am den lá a tharla sé, nuair is eol duit é. Glacann **Fad** le líon nóiméad nó uaireanta. Taispeánann réimse a thairgeann cúpla rogha iad taobh le taobh: roghnaigh ceann amháin, agus roghnaigh arís é chun é a ghlanadh. Tá gach rud anseo roghnach.
 
 ::screenshot{label="Painéal na gníomhaíochta do bhainis Monica agus Chandler, leis an gcineál Pósadh, an dáta, na haíonna faoi Cé a bhí ann, agus na sonraí Achoimre, Cur síos agus Áit" src="1-contacts.lifeEvents.edit.webp"}
 :::

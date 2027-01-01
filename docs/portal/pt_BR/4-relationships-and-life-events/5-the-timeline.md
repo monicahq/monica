@@ -4,7 +4,7 @@ title: Como funciona a linha do tempo
 description: Entenda por que uma atividade aparece na página de todos que participaram, como a linha do tempo de um cofre é organizada e em que ordem as entradas são mostradas.
 slug: como-funciona-a-linha-do-tempo
 section: relacoes-e-atividades
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Como funciona a linha do tempo
@@ -45,13 +45,13 @@ O painel mostra apenas atividades. Para alterar ou excluir uma, escolha **Editar
 
 ## Em que ordem fica
 
-Na página de uma pessoa, o evento mais recente vem primeiro. Os eventos são agrupados por ano, e cada ano diz quantas entradas tem. Dentro de um ano, a data mais recente vem primeiro.
+Na página de uma pessoa, o evento mais recente vem primeiro. Os eventos são agrupados por ano, e cada ano diz quantas entradas tem. Dentro de um ano, a data mais recente vem primeiro e, dentro de um dia, a hora mais tardia. Um evento sem hora vem antes dos outros do mesmo dia.
 
 A linha do tempo mostra uma página de entradas por vez. Na parte de baixo, escolha **Carregar mais** para ir mais atrás.
 
 ## O que cada entrada mostra
 
-Uma entrada mostra o tipo de evento ou o resumo dele, a data e os detalhes que você escolheu preencher, como o local, a descrição e os campos do tipo. Cada tipo tem um ícone e uma cor próprios no início da linha, então uma mudança e um casamento são diferentes à primeira vista.
+Uma entrada mostra o tipo de evento ou o resumo dele, a data, a hora quando você a informou e os detalhes que você escolheu preencher, como o local, a descrição e os campos do tipo. Cada tipo tem um ícone e uma cor próprios no início da linha, então uma mudança e um casamento são diferentes à primeira vista.
 
 Dois rótulos curtos ajudam a encontrar suas próprias alterações: **Acabou de ser adicionada** marca uma atividade que você acabou de registrar, e **Editada** uma que você acabou de alterar.
 

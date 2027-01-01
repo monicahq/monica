@@ -4,7 +4,7 @@ title: Hogyan működik az idővonal
 description: Tudd meg, miért jelenik meg egy tevékenység mindenkinek az oldalán, aki részt vett benne, hogyan épül fel egy széf idővonala, és milyen sorrendben jelennek meg a bejegyzések.
 slug: hogyan-mukodik-az-idovonal
 section: kapcsolatok-es-tevekenysegek
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Hogyan működik az idővonal
@@ -45,13 +45,13 @@ Az irányítópult csak tevékenységeket mutat. Ha módosítani vagy törölni 
 
 ## Milyen sorrendben van
 
-Egy személy oldalán a legújabb esemény van elöl. Az események évek szerint vannak csoportosítva, és minden év megmondja, hány bejegyzést tartalmaz. Egy éven belül a legfrissebb dátum van elöl.
+Egy személy oldalán a legújabb esemény van elöl. Az események évek szerint vannak csoportosítva, és minden év megmondja, hány bejegyzést tartalmaz. Egy éven belül a legfrissebb dátum van elöl, egy napon belül pedig a legkésőbbi időpont. Az idő nélküli esemény a napja többi eseménye előtt áll.
 
 Az idővonal egyszerre egy oldalnyi bejegyzést mutat. Alul válaszd a **Továbbiak betöltése** gombot, hogy messzebb menj vissza.
 
 ## Mit mutat egy bejegyzés
 
-Egy bejegyzés mutatja az esemény típusát vagy az összefoglalóját, a dátumát, és a részleteket, amelyeket kitöltöttél, például a helyszínt, a leírást és a típusa mezőit. Minden típusnak saját ikonja és színe van a sor elején, így egy költözés és egy esküvő első pillantásra különbözik.
+Egy bejegyzés mutatja az esemény típusát vagy az összefoglalóját, a dátumát, az időpontját, ha megadtál egyet, és a részleteket, amelyeket kitöltöttél, például a helyszínt, a leírást és a típusa mezőit. Minden típusnak saját ikonja és színe van a sor elején, így egy költözés és egy esküvő első pillantásra különbözik.
 
 Két rövid jelölés segít megtalálni a saját módosításaidat: az **Épp most hozzáadva** az éppen rögzített eseményt jelöli, a **Szerkesztve** pedig az éppen módosítottat.
 

@@ -4,7 +4,7 @@ title: Registrér noget, der skete
 description: Tilføj noget, der skete på en dato, for eksempel et bryllup eller en flytning, og angiv, hvem der deltog, så det vises på hver side.
 slug: registrer-en-aktivitet
 section: relationer-og-aktiviteter
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Registrér noget, der skete
@@ -45,7 +45,7 @@ Under **Hvem andre var der** er Chandler allerede på listen, fordi aktiviteten 
 :::
 
 :::step title="Tilføj de oplysninger, du vil gemme"
-Under **Tilføj en detalje** vælger du, hvad du vil gemme: **Sammendrag**, den titel tidslinjen viser, **Beskrivelse**, **Sted**, **Varighed** og typens egne felter, for eksempel **Slags ceremoni** for et bryllup. Hver af dem åbner på sin egen linje, og krydset for enden af linjen fjerner den. **Varighed** tager et tal i minutter eller timer. Et felt med nogle få valg viser dem side om side: vælg et, og vælg det igen for at rydde det. Alt her er valgfrit.
+Under **Tilføj en detalje** vælger du, hvad du vil gemme: **Sammendrag**, den titel tidslinjen viser, **Beskrivelse**, **Sted**, **Tid**, **Varighed** og typens egne felter, for eksempel **Slags ceremoni** for et bryllup. Hver af dem åbner på sin egen linje, og krydset for enden af linjen fjerner den. **Tid** tager tidspunktet på dagen, hvor det skete, når du kender det. **Varighed** tager et tal i minutter eller timer. Et felt med nogle få valg viser dem side om side: vælg et, og vælg det igen for at rydde det. Alt her er valgfrit.
 
 ::screenshot{label="Aktivitetspanelet for Monica og Chandlers bryllup, med typen Bryllup, datoen, gæsterne under Hvem var der og detaljerne Sammendrag, Beskrivelse og Sted" src="1-contacts.lifeEvents.edit.webp"}
 :::

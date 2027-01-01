@@ -350,6 +350,18 @@ final class LifeEventFormBlockTest extends TestCase
         $this->assertSame([], $block->oldParticipants());
     }
 
+    #[Test]
+    public function it_opens_the_time_as_the_field_writes_it(): void
+    {
+        [$user, $vault, $jim] = $this->jim();
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $vault->id, 'happened_at_time' => '15:30:00']);
+
+        $form = new LifeEventFormBlock(user: $user, vault: $vault, contact: $jim, lifeEvent: $lifeEvent);
+
+        $this->assertSame('15:30', $form->pieceValue('happened_at_time'));
+        $this->assertContains('happened_at_time', $form->projection()['openPieces']);
+    }
+
     /** @param  array<string, mixed>  $input */
     private function withOldInput(array $input): void
     {

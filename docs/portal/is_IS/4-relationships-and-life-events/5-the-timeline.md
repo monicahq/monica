@@ -4,7 +4,7 @@ title: Hvernig tímalínan virkar
 description: Lærðu hvers vegna ein athöfn birtist á síðu allra sem tóku þátt, hvernig tímalína hvelfingar er skipulögð og í hvaða röð færslur eru sýndar.
 slug: hvernig-timalinan-virkar
 section: tengsl-og-athafnir
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Hvernig tímalínan virkar
@@ -45,13 +45,13 @@ Yfirlitið sýnir aðeins athafnir. Til að breyta einni eða eyða velurðu **B
 
 ## Í hvaða röð hún er
 
-Á síðu manneskju kemur nýjasti atburðurinn fyrst. Atburðum er skipt eftir árum og hvert ár segir hversu margar færslur það geymir. Innan árs kemur nýjasta dagsetningin fyrst.
+Á síðu manneskju kemur nýjasti atburðurinn fyrst. Atburðum er skipt eftir árum og hvert ár segir hversu margar færslur það geymir. Innan árs kemur nýjasta dagsetningin fyrst, og innan dags sá tími sem er seinastur. Atburður án tíma kemur á undan hinum atburðum dagsins.
 
 Tímalínan sýnir eina blaðsíðu af færslum í einu. Neðst velurðu **Sýna fleiri** til að fara lengra aftur.
 
 ## Það sem hver færsla sýnir
 
-Færsla sýnir tegund atburðarins eða samantekt hans, dagsetningu og upplýsingarnar sem þú valdir að fylla út, til dæmis staðinn, lýsinguna og reiti tegundarinnar. Hver tegund hefur sína eigin táknmynd og lit í upphafi línunnar, svo flutningar og brúðkaup líta ólíkt út í fljótu bragði.
+Færsla sýnir tegund atburðarins eða samantekt hans, dagsetningu, tímann ef þú skráðir hann, og upplýsingarnar sem þú valdir að fylla út, til dæmis staðinn, lýsinguna og reiti tegundarinnar. Hver tegund hefur sína eigin táknmynd og lit í upphafi línunnar, svo flutningar og brúðkaup líta ólíkt út í fljótu bragði.
 
 Tvær stuttar merkingar hjálpa þér að finna eigin breytingar: **Nýbætt við** merkir atburð sem þú varst að skrá og **Breytt** atburð sem þú varst að breyta.
 

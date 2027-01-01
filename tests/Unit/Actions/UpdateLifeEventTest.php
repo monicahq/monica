@@ -400,6 +400,27 @@ final class UpdateLifeEventTest extends TestCase
         }
     }
 
+    #[Test]
+    public function it_drops_the_time_zone_with_the_time(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->office();
+        $call = $this->lifeEventTypeAsking($user, 'Call');
+        $lifeEvent = $this->record($user, $vault, $jim, $call);
+        $lifeEvent->update(['happened_at_time' => '09:00', 'timezone' => 'America/New_York']);
+
+        $this->update($user, $vault, $jim, $lifeEvent, $call, '2026-08-30', time: '10:15');
+
+        $this->assertStringStartsWith('10:15', (string) $lifeEvent->refresh()->happened_at_time);
+        $this->assertSame('America/New_York', $lifeEvent->timezone);
+
+        $this->update($user, $vault, $jim, $lifeEvent, $call, '2026-08-30');
+
+        $this->assertNull($lifeEvent->refresh()->happened_at_time);
+        $this->assertNull($lifeEvent->timezone);
+    }
+
     /** @return array{0: User, 1: Vault, 2: Contact, 3: Contact, 4: Contact} */
     private function office(): array
     {
@@ -453,7 +474,7 @@ final class UpdateLifeEventTest extends TestCase
      * @param  array<int, int>  $removedFieldIds
      * @param  array<int, int>  $keptFieldIds
      */
-    private function update(User $user, Vault $vault, Contact $contact, LifeEvent $lifeEvent, LifeEventType $type, string $on, ?string $title = null, array $participants = [], ?array $values = [], array $removedFieldIds = [], array $keptFieldIds = [], bool $userWasThere = true, bool $removesAFileSentEmpty = false): LifeEvent
+    private function update(User $user, Vault $vault, Contact $contact, LifeEvent $lifeEvent, LifeEventType $type, string $on, ?string $title = null, array $participants = [], ?array $values = [], array $removedFieldIds = [], array $keptFieldIds = [], bool $userWasThere = true, bool $removesAFileSentEmpty = false, ?string $time = null): LifeEvent
     {
         return new UpdateLifeEvent(
             user: $user,
@@ -463,6 +484,7 @@ final class UpdateLifeEventTest extends TestCase
             lifeEventType: $type,
             happenedOn: CarbonImmutable::parse($on),
             userWasThere: $userWasThere,
+            happenedAtTime: $time,
             title: $title,
             participants: $participants,
             values: $values,

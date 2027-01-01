@@ -4,7 +4,7 @@ title: Rögzítsd, ami történt
 description: Adj hozzá valamit, ami egy napon történt, például egy esküvőt vagy költözést, és sorold fel, kik vettek részt benne, hogy minden oldalon megjelenjen.
 slug: rogzitsd-ami-tortent
 section: kapcsolatok-es-tevekenysegek
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Rögzítsd, ami történt
@@ -45,7 +45,7 @@ A **Kik voltak még ott** alatt Chandler már fel van sorolva, mert az esemény 
 :::
 
 :::step title="Add hozzá a megőrizni kívánt részleteket"
-A **Részlet hozzáadása** alatt válaszd ki, mit szeretnél megőrizni: az **Összefoglaló** mezőt (az idővonal által mutatott címet), a **Leírás**, a **Helyszín** és az **Időtartam** mezőt, valamint a típus mezőit, például a **Szertartás fajtája** mezőt egy házasságnál. Mindegyik saját sorban nyílik meg, és a sor végén lévő kereszt eltávolítja. Az **Időtartam** percben vagy órában megadott számot fogad el. A néhány választási lehetőséget kínáló mező egymás mellett mutatja őket: válassz egyet, és válaszd újra a törléséhez. Itt minden nem kötelező.
+A **Részlet hozzáadása** alatt válaszd ki, mit szeretnél megőrizni: az **Összefoglaló** mezőt (az idővonal által mutatott címet), a **Leírás**, a **Helyszín**, az **Idő** és az **Időtartam** mezőt, valamint a típus mezőit, például a **Szertartás fajtája** mezőt egy házasságnál. Mindegyik saját sorban nyílik meg, és a sor végén lévő kereszt eltávolítja. Az **Idő** mezőbe beírhatod, hogy a nap melyik időpontjában történt, ha tudod. Az **Időtartam** percben vagy órában megadott számot fogad el. A néhány választási lehetőséget kínáló mező egymás mellett mutatja őket: válassz egyet, és válaszd újra a törléséhez. Itt minden nem kötelező.
 
 ::screenshot{label="A tevékenység panelje Monica és Chandler esküvőjéhez: a Házasság típus, a dátum, a vendégek a Kik voltak ott alatt, valamint az Összefoglaló, a Leírás és a Helyszín részlet" src="1-contacts.lifeEvents.edit.webp"}
 :::

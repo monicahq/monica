@@ -4,7 +4,7 @@ title: Dòng thời gian hoạt động thế nào
 description: Tìm hiểu vì sao một hoạt động xuất hiện trên trang của tất cả những người tham gia, dòng thời gian của một kho được tổ chức ra sao, và các mục được hiển thị theo thứ tự nào.
 slug: dong-thoi-gian-hoat-dong-the-nao
 section: quan-he-va-hoat-dong
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Dòng thời gian hoạt động thế nào
@@ -45,13 +45,13 @@ Trang tổng quan chỉ hiển thị các hoạt động. Để thay đổi ho�
 
 ## Thứ tự sắp xếp
 
-Trên trang của một người, hoạt động mới nhất đứng đầu. Các hoạt động được nhóm theo năm, và mỗi năm cho biết nó có bao nhiêu mục. Trong một năm, ngày gần nhất đứng đầu.
+Trên trang của một người, hoạt động mới nhất đứng đầu. Các hoạt động được nhóm theo năm, và mỗi năm cho biết nó có bao nhiêu mục. Trong một năm, ngày gần nhất đứng đầu, và trong một ngày, giờ muộn nhất đứng đầu. Hoạt động không có giờ đứng trước các hoạt động khác trong ngày đó.
 
 Dòng thời gian hiển thị một trang các mục mỗi lần. Ở cuối, chọn **Tải thêm** để đi xa hơn về quá khứ.
 
 ## Mỗi mục hiển thị gì
 
-Một mục hiển thị loại hoạt động hoặc tóm tắt của nó, ngày của nó, và các chi tiết bạn đã chọn điền, chẳng hạn nơi chốn, mô tả và các trường của loại đó. Mỗi loại có biểu tượng và màu riêng ở đầu dòng, nên một lần chuyển nhà và một đám cưới trông khác nhau ngay từ cái nhìn đầu.
+Một mục hiển thị loại hoạt động hoặc tóm tắt của nó, ngày của nó, giờ của nó khi bạn có ghi, và các chi tiết bạn đã chọn điền, chẳng hạn nơi chốn, mô tả và các trường của loại đó. Mỗi loại có biểu tượng và màu riêng ở đầu dòng, nên một lần chuyển nhà và một đám cưới trông khác nhau ngay từ cái nhìn đầu.
 
 Hai nhãn ngắn giúp bạn tìm các thay đổi của chính mình: **Vừa thêm** đánh dấu một hoạt động bạn vừa ghi, và **Đã sửa** đánh dấu một hoạt động bạn vừa thay đổi.
 

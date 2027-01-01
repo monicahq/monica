@@ -96,12 +96,14 @@ final class GroupLifeEventControllerTest extends TestCase
             'happened_on' => '2026-10-09',
             'participants' => [$angela->uuid, $phyllis->uuid],
             'title' => 'Budget review',
+            'happened_at_time' => '09:30',
         ]);
 
         $response->assertCreated();
         $response->assertJsonStructure(['data' => $this->jsonStructure]);
         $response->assertJsonPath('data.attributes.group.id', $group->uuid);
         $response->assertJsonPath('data.attributes.created_from', 'group');
+        $response->assertJsonPath('data.attributes.happened_at_time', '09:30');
         $response->assertJsonPath('data.attributes.participants.0.name', $angela->name);
         $response->assertJsonPath('data.attributes.participants.1.name', $phyllis->name);
         $this->assertDatabaseHas('life_events', ['vault_id' => $vault->id, 'group_id' => $group->id, 'title' => 'Budget review', 'created_from' => 'group', 'participant_count' => 2]);

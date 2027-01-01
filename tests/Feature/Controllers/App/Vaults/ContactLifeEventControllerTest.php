@@ -372,6 +372,34 @@ final class ContactLifeEventControllerTest extends TestCase
             ->assertSee(route('contacts.lifeEventRestoration.update', ['vault' => $vault, 'contact' => $jim, 'lifeEventUuid' => $lifeEvent->uuid]), escape: false);
     }
 
+    #[Test]
+    public function it_keeps_the_time_somebody_wrote_and_refuses_what_is_not_one(): void
+    {
+        Queue::fake();
+
+        [$user, $vault, $jim] = $this->jim();
+        $lunch = $this->lifeEventTypeAsking($user, 'Lunch');
+        $input = ['life_event_type_id' => $lunch->id, 'happened_on' => '2026-07-03'];
+
+        $this->actingAs($user)
+            ->post($this->url($vault, $jim), [...$input, 'happened_at_time' => 'noon'])
+            ->assertSessionHasErrors('happened_at_time');
+
+        $this->actingAs($user)
+            ->post($this->url($vault, $jim), [...$input, 'happened_at_time' => '12:15'])
+            ->assertSessionHasNoErrors();
+
+        $lifeEvent = LifeEvent::query()->sole();
+
+        $this->assertStringStartsWith('12:15', (string) $lifeEvent->happened_at_time);
+
+        $this->actingAs($user)
+            ->put(route('contacts.lifeEvents.update', ['vault' => $vault, 'contact' => $jim, 'lifeEvent' => $lifeEvent]), [...$input, 'happened_at_time' => '13:00'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertStringStartsWith('13:00', (string) $lifeEvent->refresh()->happened_at_time);
+    }
+
     private function recorded(User $user, Vault $vault, Contact $contact, string $typeName): LifeEvent
     {
         return new CreateLifeEvent(

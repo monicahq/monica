@@ -145,6 +145,7 @@ class LifeEventController extends Controller
                 userWasThere: isset($validated['user_was_there']) ? (bool) $validated['user_was_there'] : null,
                 inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
                 suggestInPerson: ! array_key_exists('is_in_person', $validated),
+                happenedAtTime: $validated['happened_at_time'] ?? null,
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
@@ -215,6 +216,7 @@ class LifeEventController extends Controller
                 removesAFileSentEmpty: true,
                 changesInPerson: array_key_exists('is_in_person', $validated),
                 inPerson: isset($validated['is_in_person']) ? (bool) $validated['is_in_person'] : null,
+                happenedAtTime: array_key_exists('happened_at_time', $validated) ? $validated['happened_at_time'] : $lifeEvent->happened_at_time,
             )->execute();
         } catch (LifeEventCannotBeInPerson $e) {
             throw ValidationException::withMessages(['is_in_person' => $e->getMessage()]);
@@ -269,6 +271,7 @@ class LifeEventController extends Controller
         return [
             'life_event_type' => [...$sometimes, 'required', 'string'],
             'happened_on' => [...$sometimes, 'required', 'date_format:Y-m-d'],
+            'happened_at_time' => [...$sometimes, 'nullable', 'date_format:H:i'],
             'participants' => [...$sometimes, 'required', 'array', 'min:1'],
             'participants.*' => ['string', 'distinct'],
             'title' => [...$sometimes, 'nullable', 'string', 'max:255'],

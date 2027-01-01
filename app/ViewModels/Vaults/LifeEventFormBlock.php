@@ -108,6 +108,10 @@ class LifeEventFormBlock
     {
         $stored = $this->lifeEvent?->getAttribute($piece);
 
+        if ($piece === 'happened_at_time' && $stored !== null) {
+            $stored = mb_substr((string) $stored, 0, 5);
+        }
+
         $value = old($piece, $stored === null ? null : (string) $stored);
 
         return $value === null ? null : (string) $value;
@@ -289,6 +293,7 @@ class LifeEventFormBlock
             'title' => ['label' => __('Summary'), 'hint' => __('The title on the timeline')],
             'narrative' => ['label' => __('Description'), 'hint' => null],
             'location' => ['label' => __('Place'), 'hint' => null],
+            'happened_at_time' => ['label' => __('Time'), 'hint' => null],
             'duration_in_minutes' => ['label' => __('Duration'), 'hint' => null],
         ];
     }
@@ -416,7 +421,7 @@ class LifeEventFormBlock
                 ->all(),
             'openPieces' => [
                 ...array_values(array_filter(
-                    ['title', 'narrative', 'location', 'duration_in_minutes'],
+                    ['title', 'narrative', 'location', 'happened_at_time', 'duration_in_minutes'],
                     fn (string $piece): bool => $this->pieceValue($piece) !== null,
                 )),
                 ...collect($oldType instanceof LifeEventType ? $this->fieldsOf($oldType) : [])

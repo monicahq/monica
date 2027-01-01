@@ -4,7 +4,7 @@ title: Conas a oibríonn an amlíne
 description: Foghlaim cén fáth a dtaispeántar gníomhaíocht amháin ar leathanach gach duine a ghlac páirt inti, conas a eagraítear amlíne taisceadáin, agus cén t-ord ina dtaispeántar iontrálacha.
 slug: conas-a-oibrionn-an-amlin
 section: gaolta-agus-gniomhaiochtai
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Conas a oibríonn an amlíne
@@ -45,13 +45,13 @@ Ní thaispeánann an painéal ach gníomhaíochtaí. Chun ceann a athrú nó a s
 
 ## Cén t-ord ina bhfuil sé
 
-Ar leathanach duine, tagann an ghníomhaíocht is nuaí ar dtús. Tá gníomhaíochtaí grúpáilte de réir bliana, agus deir gach bliain cé mhéad iontráil atá inti. Laistigh de bhliain, tagann an dáta is déanaí ar dtús.
+Ar leathanach duine, tagann an ghníomhaíocht is nuaí ar dtús. Tá gníomhaíochtaí grúpáilte de réir bliana, agus deir gach bliain cé mhéad iontráil atá inti. Laistigh de bhliain, tagann an dáta is déanaí ar dtús, agus laistigh de lá, an t-am is déanaí. Tagann gníomhaíocht gan am roimh na cinn eile ar an lá sin.
 
 Taispeánann an amlíne leathanach iontrálacha ag an am. Ag an mbun, roghnaigh **Lódáil tuilleadh** chun dul níos faide siar.
 
 ## Cad a thaispeánann gach iontráil
 
-Taispeánann iontráil cineál na gníomhaíochta nó a hachoimre, a dáta, agus na sonraí a roghnaigh tú a líonadh isteach, mar an áit, an cur síos agus réimsí a cineáil. Tá deilbhín agus dath dá chuid féin ag gach cineál ag tús na líne, mar sin tá cuma dhifriúil ar aistriú agus ar bhainis ar an gcéad amharc.
+Taispeánann iontráil cineál na gníomhaíochta nó a hachoimre, a dáta, a ham nuair a scríobh tú ceann, agus na sonraí a roghnaigh tú a líonadh isteach, mar an áit, an cur síos agus réimsí a cineáil. Tá deilbhín agus dath dá chuid féin ag gach cineál ag tús na líne, mar sin tá cuma dhifriúil ar aistriú agus ar bhainis ar an gcéad amharc.
 
 Cabhraíonn dhá lipéad ghearra leat d’athruithe féin a aimsiú: marcálann **Díreach curtha leis** gníomhaíocht a thaifead tú díreach anois, agus **Curtha in eagar** ceann a d’athraigh tú díreach anois.
 

@@ -4,7 +4,7 @@ title: Näin aikajana toimii
 description: Opi, miksi yksi aktiviteetti näkyy jokaisen siihen osallistuneen sivulla, miten holvin aikajana on järjestetty ja missä järjestyksessä kohdat näytetään.
 slug: nain-aikajana-toimii
 section: suhteet-ja-aktiviteetit
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Näin aikajana toimii
@@ -45,13 +45,13 @@ Yleiskatsaus näyttää vain aktiviteetit. Muuttaaksesi tai poistaaksesi yhden v
 
 ## Missä järjestyksessä se on
 
-Henkilön sivulla uusin tapahtuma on ensin. Tapahtumat on ryhmitelty vuosittain, ja jokainen vuosi kertoo, montako kohtaa siinä on. Vuoden sisällä uusin päivämäärä on ensin.
+Henkilön sivulla uusin tapahtuma on ensin. Tapahtumat on ryhmitelty vuosittain, ja jokainen vuosi kertoo, montako kohtaa siinä on. Vuoden sisällä uusin päivämäärä on ensin, ja päivän sisällä myöhäisin kellonaika. Tapahtuma ilman kellonaikaa on ennen päivänsä muita.
 
 Aikajana näyttää kohtia sivu kerrallaan. Alareunassa valitse **Näytä lisää** mennäksesi kauemmas taaksepäin.
 
 ## Mitä kukin kohta näyttää
 
-Kohta näyttää tapahtuman tyypin tai yhteenvedon, päivämäärän ja ne tiedot, jotka valitsit täyttää, kuten paikan, kuvauksen ja tyypin kentät. Jokaisella tyypillä on oma kuvakkeensa ja värinsä rivin alussa, joten muutto ja häät erottuvat toisistaan yhdellä silmäyksellä.
+Kohta näyttää tapahtuman tyypin tai yhteenvedon, päivämäärän, kellonajan, jos kirjoitit sellaisen, ja ne tiedot, jotka valitsit täyttää, kuten paikan, kuvauksen ja tyypin kentät. Jokaisella tyypillä on oma kuvakkeensa ja värinsä rivin alussa, joten muutto ja häät erottuvat toisistaan yhdellä silmäyksellä.
 
 Kaksi lyhyttä merkintää auttaa löytämään omat muutoksesi: **Juuri lisätty** merkitsee juuri kirjaamaasi tapahtumaa ja **Muokattu** juuri muuttamaasi.
 

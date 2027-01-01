@@ -11,6 +11,7 @@ namespace Tests\Unit\ViewModels\Vaults;
 
 use App\Actions\CreateLifeEvent;
 use App\Enums\DatePrecisionEnum;
+use App\Enums\TimeFormatEnum;
 use App\Models\Contact;
 use App\Models\LifeEvent;
 use App\Models\LifeEventCategory;
@@ -421,6 +422,19 @@ final class DashboardTimelineBlockTest extends TestCase
 
         $this->assertSame($small, $large);
         $this->assertLessThanOrEqual(6, $large);
+    }
+
+    #[Test]
+    public function it_writes_the_time_only_when_the_day_is_known(): void
+    {
+        $this->user->update(['time_format' => TimeFormatEnum::TwentyFourHour]);
+        $this->lifeEvent('2025-05-03', 'Dundies', [$this->jim])->update(['happened_at_time' => '19:30']);
+        $this->lifeEvent('2025-05-02', 'Fun run', [$this->jim]);
+        $this->lifeEvent('2025-05-01', 'Beach games', [$this->jim], DatePrecisionEnum::Month)->update(['happened_at_time' => '10:00']);
+
+        $entries = $this->block(slice: '2025')->months()[0]['entries'];
+
+        $this->assertSame(['19:30', null, null], array_column($entries, 'time'));
     }
 
     private function readsToDraw(): int

@@ -799,6 +799,27 @@ final class LifeEventControllerTest extends TestCase
         $this->assertDatabaseHas('field_values', ['valuable_id' => $lifeEvent->id, 'value_string' => 'Vasectomy']);
     }
 
+    #[Test]
+    public function it_writes_keeps_clears_and_refuses_a_time(): void
+    {
+        Queue::fake();
+        [$user, $vault, $jim] = $this->office();
+        $meal = $this->lifeEventTypeAsking($user, 'Meal');
+        $url = "/api/v1/vaults/{$vault->uuid}/life-events";
+        $body = ['life_event_type' => $meal->uuid, 'happened_on' => '2026-10-09', 'participants' => [$jim->uuid]];
+
+        Sanctum::actingAs($user);
+
+        $this->json('POST', $url, [...$body, 'happened_at_time' => '7pm'])->assertUnprocessable()->assertJsonValidationErrors(['happened_at_time']);
+
+        $response = $this->json('POST', $url, [...$body, 'happened_at_time' => '19:30'])->assertCreated();
+        $response->assertJsonPath('data.attributes.happened_at_time', '19:30');
+        $uuid = $response->json('data.id');
+
+        $this->json('PUT', "{$url}/{$uuid}", ['title' => 'Dundies'])->assertOk()->assertJsonPath('data.attributes.happened_at_time', '19:30');
+        $this->json('PUT', "{$url}/{$uuid}", ['happened_at_time' => null])->assertOk()->assertJsonPath('data.attributes.happened_at_time', null);
+    }
+
     /** @return array{0: User, 1: Vault, 2: Contact, 3: Contact} */
     private function office(): array
     {

@@ -4,7 +4,7 @@ title: Kirjaa jokin tapahtunut
 description: Lisää jokin tiettynä päivänä tapahtunut, kuten häät tai muutto, ja listaa mukana olleet, jotta se näkyy jokaisen sivulla.
 slug: kirjaa-jokin-tapahtunut
 section: suhteet-ja-aktiviteetit
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Kirjaa jokin tapahtunut
@@ -45,7 +45,7 @@ Kohdassa **Keitä muita oli paikalla** Chandler on jo listassa, koska tapahtuma 
 :::
 
 :::step title="Lisää tiedot, jotka haluat säilyttää"
-Valitse kohdassa **Lisää tieto**, mitä haluat säilyttää: **Yhteenveto**, otsikko jonka aikajana näyttää, **Kuvaus**, **Paikka**, **Kesto** ja tyypin kentät, kuten **Seremonian laji** avioliitolle. Jokainen avautuu omalle rivilleen, ja rivin päässä oleva rasti poistaa sen. **Kesto** ottaa luvun minuutteina tai tunteina. Kenttä, joka tarjoaa muutaman vaihtoehdon, näyttää ne vierekkäin: valitse yksi, ja valitse se uudelleen tyhjentääksesi. Kaikki tässä on vapaaehtoista.
+Valitse kohdassa **Lisää tieto**, mitä haluat säilyttää: **Yhteenveto**, otsikko jonka aikajana näyttää, **Kuvaus**, **Paikka**, **Aika**, **Kesto** ja tyypin kentät, kuten **Seremonian laji** avioliitolle. Jokainen avautuu omalle rivilleen, ja rivin päässä oleva rasti poistaa sen. **Aika** ottaa kellonajan, jolloin se tapahtui, jos tiedät sen. **Kesto** ottaa luvun minuutteina tai tunteina. Kenttä, joka tarjoaa muutaman vaihtoehdon, näyttää ne vierekkäin: valitse yksi, ja valitse se uudelleen tyhjentääksesi. Kaikki tässä on vapaaehtoista.
 
 ::screenshot{label="Aktiviteettipaneeli Monican ja Chandlerin häille, Avioliitto-tyyppi, päivämäärä, vieraat kohdassa Keitä oli paikalla sekä tiedot Yhteenveto, Kuvaus ja Paikka" src="1-contacts.lifeEvents.edit.webp"}
 :::

@@ -4,7 +4,7 @@ title: Comment fonctionne la chronologie
 description: Découvrez pourquoi un événement de vie apparaît sur la page de toutes les personnes qui y ont pris part, comment la chronologie d’un coffre est organisée, et dans quel ordre les entrées sont affichées.
 slug: comment-fonctionne-la-chronologie
 section: relations-et-evenements-de-vie
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Comment fonctionne la chronologie
@@ -45,13 +45,13 @@ Le tableau de bord ne montre que les événements de vie. Pour en modifier ou en
 
 ## Dans quel ordre
 
-Sur la page d’une personne, l’événement le plus récent vient en premier. Les événements sont regroupés par année, et chaque année indique combien d’entrées elle contient. Au sein d’une année, la date la plus récente vient en premier.
+Sur la page d’une personne, l’événement le plus récent vient en premier. Les événements sont regroupés par année, et chaque année indique combien d’entrées elle contient. Au sein d’une année, la date la plus récente vient en premier, et au sein d’une journée, l’heure la plus tardive. Un événement sans heure vient avant les autres de sa journée.
 
 La chronologie affiche une page d’entrées à la fois. En bas, choisissez **Charger plus** pour remonter plus loin dans le temps.
 
 ## Ce que montre chaque entrée
 
-Une entrée montre le type d’événement ou son résumé, sa date, et les détails que vous avez choisi de remplir, comme le lieu, la description et les champs de son type. Chaque type a sa propre icône et sa propre couleur au début de la ligne, si bien qu’un déménagement et un mariage se distinguent au premier regard.
+Une entrée montre le type d’événement ou son résumé, sa date, son heure si vous en avez indiqué une, et les détails que vous avez choisi de remplir, comme le lieu, la description et les champs de son type. Chaque type a sa propre icône et sa propre couleur au début de la ligne, si bien qu’un déménagement et un mariage se distinguent au premier regard.
 
 Deux courtes étiquettes vous aident à retrouver vos propres modifications : **Tout juste ajouté** marque un événement que vous venez de noter, et **Modifié** un événement que vous venez de changer.
 

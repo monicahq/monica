@@ -4,7 +4,7 @@ title: Cómo funciona la cronología
 description: Descubra por qué una actividad aparece en la página de todos los que participaron, cómo se organiza la cronología de una bóveda y en qué orden se muestran las entradas.
 slug: la-cronologia
 section: relaciones-y-actividades
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Cómo funciona la cronología
@@ -45,13 +45,13 @@ El panel solo muestra actividades. Para cambiar o eliminar una, elija **Editar**
 
 ## En qué orden está
 
-En la página de una persona, lo más reciente va primero. Las actividades se agrupan por año, y cada año indica cuántas entradas contiene. Dentro de un año, la fecha más reciente va primero.
+En la página de una persona, lo más reciente va primero. Las actividades se agrupan por año, y cada año indica cuántas entradas contiene. Dentro de un año, la fecha más reciente va primero y, dentro de un día, la hora más tardía. Una actividad sin hora va antes que las demás de su día.
 
 La cronología muestra una página de entradas cada vez. Abajo, elija **Cargar más** para ir más atrás.
 
 ## Qué muestra cada entrada
 
-Una entrada muestra el tipo de actividad o su resumen, su fecha y los detalles que eligió rellenar, como el lugar, la descripción y los campos de su tipo. Cada tipo tiene su propio icono y color al principio de la línea, así que una mudanza y una boda se distinguen de un vistazo.
+Una entrada muestra el tipo de actividad o su resumen, su fecha, su hora si escribió una, y los detalles que eligió rellenar, como el lugar, la descripción y los campos de su tipo. Cada tipo tiene su propio icono y color al principio de la línea, así que una mudanza y una boda se distinguen de un vistazo.
 
 Dos etiquetas cortas le ayudan a encontrar sus propios cambios: **Recién añadida** marca una actividad que acaba de anotar, y **Editada** una que acaba de cambiar.
 

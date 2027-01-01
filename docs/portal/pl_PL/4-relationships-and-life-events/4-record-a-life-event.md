@@ -4,7 +4,7 @@ title: Zapisz, co się wydarzyło
 description: Dodaj coś, co wydarzyło się w danym dniu, na przykład ślub lub przeprowadzkę, i wskaż, kto brał w tym udział, aby było widać to na stronie każdej z tych osób.
 slug: zapisz-co-sie-wydarzylo
 section: relacje-i-aktywnosci
-last_updated: 2026-12-07
+last_updated: 2026-12-31
 ---
 
 # Zapisz, co się wydarzyło
@@ -45,7 +45,7 @@ Pod **Kto jeszcze tam był** Chandler jest już na liście, bo aktywność jest 
 :::
 
 :::step title="Dodaj szczegóły, które chcesz zachować"
-Pod **Dodaj szczegół** wybierz, co chcesz zachować: **Podsumowanie**, czyli tytuł widoczny na osi czasu, **Opis**, **Miejsce**, **Czas trwania** oraz pola typu, takie jak **Rodzaj ceremonii** dla ślubu. Każde z nich otwiera się w osobnym wierszu, a krzyżyk na końcu wiersza je usuwa. **Czas trwania** przyjmuje liczbę minut lub godzin. Pole, które oferuje kilka możliwości, pokazuje je obok siebie: wybierz jedną, a aby ją wyczyścić, wybierz ją ponownie. Wszystko tutaj jest opcjonalne.
+Pod **Dodaj szczegół** wybierz, co chcesz zachować: **Podsumowanie**, czyli tytuł widoczny na osi czasu, **Opis**, **Miejsce**, **Godzina**, **Czas trwania** oraz pola typu, takie jak **Rodzaj ceremonii** dla ślubu. Każde z nich otwiera się w osobnym wierszu, a krzyżyk na końcu wiersza je usuwa. **Godzina** przyjmuje porę dnia, o której to się wydarzyło, jeśli ją znasz. **Czas trwania** przyjmuje liczbę minut lub godzin. Pole, które oferuje kilka możliwości, pokazuje je obok siebie: wybierz jedną, a aby ją wyczyścić, wybierz ją ponownie. Wszystko tutaj jest opcjonalne.
 
 ::screenshot{label="Panel aktywności dla ślubu Moniki i Chandlera, z typem Ślub, datą, gośćmi pod Kto tam był oraz szczegółami Podsumowanie, Opis i Miejsce" src="1-contacts.lifeEvents.edit.webp"}
 :::
