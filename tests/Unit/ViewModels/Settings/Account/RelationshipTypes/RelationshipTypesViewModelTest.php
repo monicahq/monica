@@ -68,6 +68,11 @@ final class RelationshipTypesViewModelTest extends TestCase
         $types = new RelationshipTypesViewModel(user: $user)->categories()[0]['types'];
 
         $this->assertEquals(['Sibling', 'Cousin'], array_column($types, 'name'));
+        $this->assertEquals([1, 2], array_column($types, 'position'));
+        $this->assertEquals([true, false], array_column($types, 'isFirst'));
+        $this->assertEquals([false, true], array_column($types, 'isLast'));
+        $this->assertEquals([null, 'Sibling'], array_column($types, 'previous'));
+        $this->assertEquals(['Cousin', null], array_column($types, 'next'));
     }
 
     #[Test]
