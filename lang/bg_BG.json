@@ -2,7 +2,7 @@
     " or ": " или ",
     "(:count answer)|(:count answers)": "(:count отговор)|(:count отговора)",
     "(:count will not come over)|(:count will not come over)": "(:count няма да се прехвърли)|(:count няма да се прехвърлят)",
-    "(and :count more error)": "(и още :count грешки)",
+    "(and :count more error)": "(и още :count грешка)",
     "(and :count more errors)": "(и още :count грешки)",
     "(done)": "(готово)",
     "(older versions only)": "(само по-стари версии)",
