@@ -179,6 +179,8 @@
         <x-error :messages="$errors->get('fields.*.label')" />
         <x-error :messages="$errors->get('fields.*.type')" />
 
+        <output x-text="announcement" aria-live="polite" class="sr-only"></output>
+
         <div data-blocks class="flex flex-col gap-3">
           @foreach ($blocks as $block)
             @include('app.settings.account.life-event-types._block', array_merge($editor, ['block' => $block]))

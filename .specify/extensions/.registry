@@ -19,7 +19,7 @@
         "speckit-bug-fix",
         "speckit-bug-test"
       ],
-      "installed_at": "2026-12-26T09:39:02.060884+00:00"
+      "installed_at": "2026-12-30T20:36:17.850860+00:00"
     },
     "assess": {
       "version": "1.0.3",
@@ -43,17 +43,18 @@
         "speckit-assess-shape",
         "speckit-assess-decide"
       ],
-      "installed_at": "2026-12-26T09:39:02.580107+00:00"
+      "installed_at": "2026-12-30T20:36:18.550531+00:00"
     },
     "companion": {
-      "version": "0.31.0",
+      "version": "0.45.0",
       "source": "local",
-      "manifest_hash": "sha256:a9925c9a5c8a4a3c4088855a2df6e452ad3a31c29d15f365ad16ed5ffa744ca2",
+      "manifest_hash": "sha256:b479062fd8ddd776209adf3254666b7c6642e52db2c181fee30316cfc743b8d3",
       "enabled": true,
       "priority": 10,
       "registered_commands": {
         "claude": [
           "speckit.companion.before-step",
+          "speckit.companion.after-step",
           "speckit.companion.after-specify",
           "speckit.companion.after-plan",
           "speckit.companion.after-tasks",
@@ -80,6 +81,7 @@
       },
       "registered_skills": [
         "speckit-companion-before-step",
+        "speckit-companion-after-step",
         "speckit-companion-after-specify",
         "speckit-companion-after-plan",
         "speckit-companion-after-tasks",
@@ -103,7 +105,7 @@
         "speckit-companion-on-prompt",
         "speckit-companion-on-stop"
       ],
-      "installed_at": "2026-12-26T09:39:04.474393+00:00"
+      "installed_at": "2026-12-30T20:36:22.520659+00:00"
     },
     "archive": {
       "version": "1.4.0",
@@ -119,7 +121,7 @@
       "registered_skills": [
         "speckit-archive-run"
       ],
-      "installed_at": "2026-12-26T09:39:06.441027+00:00"
+      "installed_at": "2026-12-30T20:36:25.485648+00:00"
     }
   }
 }

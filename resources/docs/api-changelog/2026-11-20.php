@@ -15,7 +15,7 @@ return [
             'kind' => 'Changed',
             'group' => 'Contacts',
             'title' => 'Last in touch is recorded',
-            'summary' => 'A contact\'s last_interaction_at now holds the day of the latest life event they took part in that has already happened and whose nature has the new updates_last_in_touch. Natures carry that setting, readable and changeable, and the supplied ones answer false for news about one person such as a move.',
+            'summary' => "A contact's last_interaction_at now holds the day of the latest life event they took part in that has already happened and whose nature has the new updates_last_in_touch. Natures carry that setting, readable and changeable, and the supplied ones answer false for news about one person such as a move.",
             'why' => 'Nothing recorded the date, so it was null for every contact whatever life events they had.',
             'breaking' => false,
             'changes' => [
@@ -28,7 +28,7 @@ return [
             'kind' => 'Added',
             'group' => 'Contacts',
             'title' => 'A contact carries its age and next birthday',
-            'summary' => 'A contact now holds age, in whole years on the key owner\'s current day, and next_birthday_on, the next birthday written Y-m-d. Both are null when the birthday is not recorded, and age is also null when its year or month is unknown. Both are null for a sensitive birthday read without the sensitive-fields ability.',
+            'summary' => "A contact now holds age, in whole years on the key owner's current day, and next_birthday_on, the next birthday written Y-m-d. Both are null when the birthday is not recorded, and age is also null when its year or month is unknown. Both are null for a sensitive birthday read without the sensitive-fields ability.",
             'why' => 'A client had to work the age and the coming birthday out from the birthday field, and could not agree with the contact page on the day.',
             'breaking' => false,
             'changes' => [

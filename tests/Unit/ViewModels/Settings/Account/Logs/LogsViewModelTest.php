@@ -49,6 +49,26 @@ final class LogsViewModelTest extends TestCase
     }
 
     #[Test]
+    public function it_leaves_out_no_entry_written_in_the_same_second(): void
+    {
+        $user = User::factory()->create();
+        $logs = Log::factory()->count(7)->create([
+            'account_id' => $user->account_id,
+            'user_id' => $user->id,
+            'created_at' => '2026-12-31 09:00:00',
+        ]);
+
+        $first = new LogsViewModel(user: $user)->logs();
+        $this->app['request']->merge(['cursor' => $first->nextCursor()?->encode()]);
+        $second = new LogsViewModel(user: $user)->logs();
+
+        $this->assertSame(
+            $logs->pluck('id')->reverse()->values()->all(),
+            array_column([...$first->items(), ...$second->items()], 'id'),
+        );
+    }
+
+    #[Test]
     public function it_leaves_out_the_logs_of_somebody_else(): void
     {
         $user = User::factory()->create();

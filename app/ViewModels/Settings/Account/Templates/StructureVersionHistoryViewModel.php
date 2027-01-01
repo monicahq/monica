@@ -68,6 +68,7 @@ class StructureVersionHistoryViewModel
                     previous: $version->previous_version_id === null
                         ? null
                         : $versions->firstWhere('id', $version->previous_version_id),
+                    timezone: $this->user->timezone,
                 ))
                 ->all();
         });

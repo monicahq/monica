@@ -33,13 +33,13 @@ final class KnowledgeListViewModelTest extends TestCase
         $name = KnowledgeListColumn::factory()->create(['knowledge_list_id' => $list->id, 'name' => 'Name', 'position' => 1]);
         KnowledgeListColumn::factory()->create(['knowledge_list_id' => $list->id, 'name' => 'City', 'position' => 2]);
         $item = KnowledgeListItem::factory()->create(['knowledge_list_id' => $list->id]);
-        KnowledgeListCell::factory()->create(['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $name->id, 'value' => '**Cooper\'s**']);
+        KnowledgeListCell::factory()->create(['knowledge_list_item_id' => $item->id, 'knowledge_list_column_id' => $name->id, 'value' => "**Cooper's**"]);
 
         $viewModel = new KnowledgeListViewModel(user: $user, list: $list->refresh());
         $cells = $viewModel->items()[0]['cells'];
 
         $this->assertEquals(['Name', 'City'], array_column($viewModel->columns(), 'name'));
-        $this->assertEquals('<strong>Cooper\'s</strong>', $cells[0]['html']);
+        $this->assertEquals("<strong>Cooper's</strong>", $cells[0]['html']);
         $this->assertTrue($cells[1]['isBlank']);
         $this->assertSame('1 item', $viewModel->itemCount());
         $this->assertFalse($viewModel->startsAdding());

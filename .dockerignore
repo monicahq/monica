@@ -29,6 +29,7 @@
 /.specify
 /.vscode
 /.devcontainer
+/scripts
 /tests
 .gitattributes
 .gitignore

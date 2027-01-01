@@ -42,6 +42,7 @@
           :value="$block['name']"
           :aria-label="__('Name of the block')"
           :placeholder="__('Name of the block')"
+          data-block-name
           size="small"
           maxlength="255"
           required
@@ -60,7 +61,7 @@
         <x-icon-button type="button" icon="close" :label="__('Remove this block')" @click="removeBlock($el)" />
       </span>
     @else
-      <span class="min-w-0 flex-1 text-card-title text-ink">{{ __('Not in a block') }}</span>
+      <span data-block-name class="min-w-0 flex-1 text-card-title text-ink">{{ __('Not in a block') }}</span>
 
       <span class="shrink-0 text-xs text-muted">
         <span class="sr-only">{{ __('Fields in no block') }}</span>

@@ -83,6 +83,39 @@ final class TemplateBuilderControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_moves_focus_to_the_field_that_is_opened(): void
+    {
+        $user = User::factory()->create();
+        $template = Template::factory()->create(['account_id' => $user->account_id]);
+        $version = StructureVersion::factory()->create(['structure_id' => $template->structure->id]);
+        $sectionVersion = SectionVersion::factory()->create(['account_id' => $user->account_id]);
+        $field = Field::factory()->create(['section_version_id' => $sectionVersion->id, 'label' => 'Weight']);
+        StructureVersionSection::factory()->create([
+            'structure_version_id' => $version->id,
+            'section_version_id' => $sectionVersion->id,
+        ]);
+
+        $this->actingAs($user)->get(route('settings.templateBuilder.index', $template))
+            ->assertDontSee('x-autofocus', false);
+
+        $url = route('settings.templateBuilder.field', [
+            'template' => $template, 'page' => $version->pages->first()->key, 'field' => $field->id,
+        ]);
+
+        $draft = $this->actingAs($user)->get($url)->getContent();
+
+        $this->assertMatchesRegularExpression('/<input[^>]*id="label"[^>]*x-autofocus/', $draft);
+        $this->assertDoesNotMatchRegularExpression('/<section[^>]*x-autofocus/', $draft);
+
+        $version->update(['status' => VersionStatusEnum::Published, 'published_at' => now()]);
+
+        $published = $this->actingAs($user)->get($url)->getContent();
+
+        $this->assertMatchesRegularExpression('/<section[^>]*tabindex="-1"[^>]*x-autofocus[^>]*aria-label="Weight"/', $published);
+        $this->assertDoesNotMatchRegularExpression('/<input[^>]*x-autofocus/', $published);
+    }
+
+    #[Test]
     public function it_names_the_way_out_after_the_export_while_the_marketplace_is_switched_off(): void
     {
         $user = User::factory()->create();

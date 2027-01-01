@@ -185,7 +185,7 @@ final class PhotoControllerTest extends TestCase
         Storage::fake('local');
 
         $user = User::factory()->create();
-        $limit = (string) ini_get('memory_limit');
+        $limit = ini_get('memory_limit');
 
         ini_set('memory_limit', (string) (memory_get_usage(true) + 64 * 1024 * 1024));
 

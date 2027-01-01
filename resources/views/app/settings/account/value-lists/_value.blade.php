@@ -11,6 +11,7 @@
   $valueErrors = $errors->getBag('value'.$value['id']);
   $isEditing = $value['isEditing'] || $valueErrors->has('label') || $valueErrors->has('country_code') || $valueErrors->has('currency_code');
   $rowId = 'value-'.$value['id'];
+  $moved = session('moved') === $value['id'];
 @endphp
 
 <x-sortable-row
@@ -92,6 +93,20 @@
       @endif
 
       <div class="flex shrink-0 items-center gap-0.5">
+        @unless ($value['isFirst'])
+          <x-form method="put" :action="route('settings.valueListItemPosition.update', $value['id'])" :x-target="$target">
+            <input type="hidden" name="position" value="{{ $value['position'] - 1 }}" />
+            <x-icon-button type="submit" icon="chevron-up" :label="__('Move :name up', ['name' => $value['label']])" :x-autofocus="$moved && (session('direction') === 'up' || $value['isLast'])" />
+          </x-form>
+        @endunless
+
+        @unless ($value['isLast'])
+          <x-form method="put" :action="route('settings.valueListItemPosition.update', $value['id'])" :x-target="$target">
+            <input type="hidden" name="position" value="{{ $value['position'] + 1 }}" />
+            <x-icon-button type="submit" icon="chevron-down" :label="__('Move :name down', ['name' => $value['label']])" :x-autofocus="$moved && (session('direction') === 'down' || $value['isFirst'])" />
+          </x-form>
+        @endunless
+
         <x-button.ghost size="small" :href="$value['editUrl']" :x-target="$rowId">{{ __('Edit') }}</x-button.ghost>
 
         @if ($value['isActive'] && $value['canBeDeleted'])

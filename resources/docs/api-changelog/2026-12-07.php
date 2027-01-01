@@ -50,7 +50,7 @@ return [
             'kind' => 'Added',
             'group' => 'Life events',
             'title' => 'Read and download the files of life events and records',
-            'summary' => 'Every value of a life event and of a record now carries file, the same object a contact\'s pages give: the id, the name, the type, the size and content, the address the file is downloaded from. value still holds the name of the file. Two endpoints send the content of those files.',
+            'summary' => "Every value of a life event and of a record now carries file, the same object a contact's pages give: the id, the name, the type, the size and content, the address the file is downloaded from. value still holds the name of the file. Two endpoints send the content of those files.",
             'why' => 'A life event or a record gave the name of a file and nothing else, so the file itself could not be read back.',
             'breaking' => false,
             'changes' => [

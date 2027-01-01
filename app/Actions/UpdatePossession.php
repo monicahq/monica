@@ -120,6 +120,7 @@ class UpdatePossession
     private function update(): void
     {
         DB::transaction(function (): void {
+            $this->refuseAnActiveLoanWhenNoLongerHeld();
             $this->updatePossession();
             $this->moveIfRelocated();
 
@@ -131,6 +132,21 @@ class UpdatePossession
                 PossessionFieldValues::write(possession: $this->possession, fields: $this->fields, values: $this->values);
             }
         });
+    }
+
+    private function refuseAnActiveLoanWhenNoLongerHeld(): void
+    {
+        if (! $this->status->isNoLongerHeld()) {
+            return;
+        }
+
+        $locked = Possession::query()->whereKey($this->possession->id)->lockForUpdate()->firstOrFail();
+
+        if ($locked->status !== $this->status && $locked->activeLoan()->exists()) {
+            throw ValidationException::withMessages([
+                'status' => __('Another loan of this possession is active. Mark it as returned first.'),
+            ]);
+        }
     }
 
     private function moveIfRelocated(): void

@@ -4,7 +4,7 @@ Field names and shapes are in [data-model.md](data-model.md) and [contracts/](co
 
 ## Prerequisites
 
-[`docs/STRIPE.md`](../../docs/STRIPE.md) is this same setup written for an operator rather than for this walk.
+[`docs/operations/stripe.md`](../../docs/operations/stripe.md) is this same setup written for an operator rather than for this walk.
 
 ```bash
 composer require laravel/cashier "^16.8" && php artisan vendor:publish --tag="cashier-config" && php artisan migrate

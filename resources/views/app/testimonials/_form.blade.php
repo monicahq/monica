@@ -12,6 +12,7 @@
 --}}
 @php
   $destination = \App\Models\Testimonial::DESTINATION;
+  $firstRefused = array_find(['display_name', 'body', 'website', 'photo', 'consent'], fn (string $field): bool => $errors->has($field));
 @endphp
 
 <x-form
@@ -29,6 +30,7 @@
         :value="$viewModel->form()['display_name']"
         :help="__('Shown next to your testimonial. It can be different from your account name.')"
         :error="$errors->get('display_name')"
+        :autofocus="$firstRefused === 'display_name'"
         maxlength="100"
         required
       />
@@ -41,6 +43,7 @@
           :help="__('Plain text, up to :maximum characters.', ['maximum' => number_format(\App\Models\Testimonial::MAXIMUM_BODY_LENGTH)])"
           :error="$errors->get('body')"
           :rows="7"
+          :autofocus="$firstRefused === 'body'"
           maxlength="1000"
           required
           x-on:input="count = $event.target.value.length"
@@ -58,6 +61,7 @@
         placeholder="https://example.com"
         :help="__('Must start with https:// or http://.')"
         :error="$errors->get('website')"
+        :autofocus="$firstRefused === 'website'"
       />
 
       <x-file-input
@@ -66,6 +70,7 @@
         accept="image/jpeg,image/png,image/webp"
         :help="__('JPG, PNG or WebP, up to 2 MB. This photo is separate from your account photo.')"
         :error="$errors->get('photo')"
+        :autofocus="$firstRefused === 'photo'"
       />
 
       @if ($editing && $viewModel->hasPhoto())
@@ -74,7 +79,7 @@
 
       <div class="flex items-start gap-2 border-t border-hairline pt-5">
         <div class="min-w-0 flex-1">
-          <x-checkbox id="consent" :checked="old('consent') === '1'" :error="$errors->get('consent')" required>
+          <x-checkbox id="consent" :checked="old('consent') === '1'" :error="$errors->get('consent')" :autofocus="$firstRefused === 'consent'" required>
             {{ __('I agree that my testimonial, display name, and any photo or website I provide may be published on :destination. I can withdraw my testimonial at any time.', ['destination' => $destination]) }}
           </x-checkbox>
         </div>

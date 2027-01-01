@@ -30,7 +30,7 @@ gh pr diff <number> --name-only
 ## 2. The problem before the solution
 
 - Read every linked issue with comments (`gh issue view <n> --json title,body,comments,labels`); none linked: `gh issue list --search`.
-- Read the touched code on `main` and around it before the diff, plus the matching spec in `specs/` and `.specify/memory/` (glossary, constitution).
+- Read the touched code on `main` and around it before the diff, plus the matching spec in `specs/`, the glossary in `.claude/rules/translations.md` and `.specify/memory/constitution.md`.
 - Is the problem real and still on `main`? Does it belong in Monica per the constitution (no per plan feature, no single deployment feature, no needless abstraction)?
 - Note files unrelated to the stated purpose. Would a smaller change do?
 

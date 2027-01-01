@@ -56,6 +56,16 @@ class UndoContactMerge
         $this->validate();
 
         DB::transaction(function (): void {
+            $stillStands = ContactMerge::query()
+                ->whereKey($this->merge->id)
+                ->whereNull('undone_at')
+                ->lockForUpdate()
+                ->value('id') !== null;
+
+            if (! $stillStands) {
+                throw new ContactMergeCannotBeUndone('This merge has already been undone.');
+            }
+
             $this->absorbed->restore();
 
             Vault::query()->whereKey($this->absorbed->vault_id)->increment('contact_count');

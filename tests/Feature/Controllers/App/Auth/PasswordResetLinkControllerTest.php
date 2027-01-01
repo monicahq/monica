@@ -12,6 +12,7 @@ namespace Tests\Feature\Controllers\App\Auth;
 use App\Models\User;
 use App\Notifications\PasswordResetRequested;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -62,6 +63,18 @@ final class PasswordResetLinkControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_stops_taking_requests_after_six_in_a_minute(): void
+    {
+        Notification::fake();
+
+        for ($i = 0; $i < 6; $i++) {
+            $this->post(route('auth.password.create'), ['email' => 'michael.scott@dundermifflin.com']);
+        }
+
+        $this->post(route('auth.password.create'), ['email' => 'michael.scott@dundermifflin.com'])->assertTooManyRequests();
+    }
+
+    #[Test]
     public function it_says_the_same_thing_when_a_link_was_just_sent(): void
     {
         Notification::fake();
@@ -107,5 +120,49 @@ final class PasswordResetLinkControllerTest extends TestCase
         $response = $this->post(route('auth.password.create'), ['email' => 'that is not an email']);
 
         $response->assertSessionHasErrors('email');
+    }
+
+    #[Test]
+    public function it_shows_the_human_check_when_it_is_turned_on(): void
+    {
+        config(['turnstile.enabled' => true]);
+        config(['turnstile.site_key' => 'the-key-of-the-one-with-the-widget']);
+
+        $this->get(route('auth.password.new'))
+            ->assertOk()
+            ->assertSee('the-key-of-the-one-with-the-widget');
+    }
+
+    #[Test]
+    public function it_sends_no_reset_link_without_a_human_check(): void
+    {
+        Notification::fake();
+        Http::fake();
+        config(['turnstile.enabled' => true]);
+
+        User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
+
+        $response = $this->post(route('auth.password.create'), ['email' => 'michael.scott@dundermifflin.com']);
+
+        $response->assertSessionHasErrors('cf-turnstile-response');
+        Notification::assertNothingSent();
+    }
+
+    #[Test]
+    public function it_sends_a_reset_link_when_cloudflare_accepts_the_human_check(): void
+    {
+        Notification::fake();
+        Http::fake(['challenges.cloudflare.com/*' => Http::response(['success' => true])]);
+        config(['turnstile.enabled' => true]);
+
+        $user = User::factory()->create(['email' => 'michael.scott@dundermifflin.com']);
+
+        $response = $this->post(route('auth.password.create'), [
+            'email' => 'michael.scott@dundermifflin.com',
+            'cf-turnstile-response' => 'a-token-cloudflare-likes',
+        ]);
+
+        $response->assertSessionHasNoErrors();
+        Notification::assertSentTo($user, PasswordResetRequested::class);
     }
 }

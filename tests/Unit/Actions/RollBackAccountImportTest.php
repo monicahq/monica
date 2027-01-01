@@ -9,10 +9,13 @@ declare(strict_types=1);
 
 namespace Tests\Unit\Actions;
 
+use App\Actions\AddGroupFile;
 use App\Actions\AddSectionToStructureVersion;
+use App\Actions\AttachFile;
 use App\Actions\CreateContact;
 use App\Actions\CreateDefaultValueLists;
 use App\Actions\CreateEntity;
+use App\Actions\CreateFile;
 use App\Actions\CreateLifeEvent;
 use App\Actions\CreateRecordSnapshot;
 use App\Actions\CreateRelationship;
@@ -36,7 +39,9 @@ use App\Enums\AccountImportStatusEnum;
 use App\Enums\DefaultTemplateEnum;
 use App\Enums\FieldTypeEnum;
 use App\Enums\RelationTargetEnum;
+use App\Enums\TrashItemKindEnum;
 use App\Enums\ValueListEnum;
+use App\Helpers\VaultTrash;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\DetectDuplicateContacts;
@@ -45,6 +50,7 @@ use App\Jobs\SeedRelationshipTypes;
 use App\Models\Account;
 use App\Models\AccountExport;
 use App\Models\AccountImport;
+use App\Models\AccountImportItem;
 use App\Models\Contact;
 use App\Models\Entity;
 use App\Models\EntityType;
@@ -53,17 +59,21 @@ use App\Models\FieldValue;
 use App\Models\FieldValueRow;
 use App\Models\File;
 use App\Models\Group;
+use App\Models\GroupFile;
 use App\Models\GroupMember;
 use App\Models\IntegrationCall;
 use App\Models\LifeEvent;
+use App\Models\LifeEventParticipant;
 use App\Models\LifeEventType;
 use App\Models\Log;
+use App\Models\Notification as ReminderNotification;
 use App\Models\Relationship;
 use App\Models\RelationshipType;
 use App\Models\Reminder;
 use App\Models\ReminderOccurrence;
 use App\Models\Section;
 use App\Models\SectionVersion;
+use App\Models\ShareLink;
 use App\Models\Structure;
 use App\Models\StructureVersion;
 use App\Models\Template;
@@ -76,6 +86,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Queue;
@@ -449,6 +460,35 @@ final class RollBackAccountImportTest extends TestCase
     }
 
     #[Test]
+    public function it_gives_back_the_storage_of_files_added_by_hand_to_what_it_removes(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        $group = Group::factory()->create(['vault_id' => $scranton->id]);
+        AccountImportItem::factory()->create(['account_import_id' => $import->id, 'record_type' => $group->getMorphClass(), 'record_id' => $group->id]);
+        $badge = Field::factory()->create(['account_id' => $this->michael->account_id, 'type' => FieldTypeEnum::File]);
+
+        $schedule = new AddGroupFile(user: $this->michael, vault: $scranton, group: $group, upload: UploadedFile::fake()->create('schedule.pdf', 20))->execute()->file;
+        $scan = new CreateFile(user: $this->michael, upload: UploadedFile::fake()->create('badge.pdf', 20), vault: $scranton)->execute();
+        FieldValue::factory()->create(['vault_id' => $scranton->id, 'valuable_id' => $imported->id, 'field_id' => $badge->id, 'value_string' => null, 'value_file_id' => $scan->id]);
+        new AttachFile(user: $this->michael, file: $scan)->execute();
+        GroupFile::factory()->create(['account_id' => $this->michael->account_id, 'group_id' => $group->id, 'file_id' => $scan->id]);
+        new AttachFile(user: $this->michael, file: $scan)->execute();
+        $logo = new CreateFile(user: $this->michael, upload: UploadedFile::fake()->create('logo.pdf', 20), vault: $scranton)->execute();
+        GroupFile::factory()->create(['account_id' => $this->michael->account_id, 'group_id' => $group->id, 'file_id' => $logo->id]);
+        $logo->update(['reference_count' => 2]);
+
+        new RollBackAccountImport(import: $import->refresh())->execute();
+
+        $this->assertModelMissing($schedule);
+        $this->assertModelMissing($scan);
+        $schedule->disk()->assertMissing($schedule->path);
+        $this->assertSame(1, $logo->refresh()->reference_count);
+        $this->assertSame($logo->size_in_bytes, Account::query()->findOrFail($this->michael->account_id)->storage_used_in_bytes);
+    }
+
+    #[Test]
     public function it_removes_imported_contacts_whose_values_point_at_another_imported_contact_and_at_an_imported_entity(): void
     {
         $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
@@ -537,6 +577,71 @@ final class RollBackAccountImportTest extends TestCase
         $this->assertModelExists($jim);
         $this->assertDatabaseMissing('field_values', ['related_contact_id' => $imported->id]);
         $this->assertDatabaseMissing('field_values', ['related_entity_id' => $importedPet->id]);
+    }
+
+    #[Test]
+    public function it_removes_a_hand_made_reminder_of_an_imported_contact_and_of_an_imported_entity(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        $importedPet = Entity::query()->whereKey($this->createdBy($import, Entity::class))->firstOrFail();
+        $date = now()->addDays(10)->format('Y-m-d');
+        $ofTheContact = Reminder::factory()->manual($imported, $date)->create(['name' => 'Call back']);
+        $ofThePet = Reminder::factory()->manual($imported, $date)->create([
+            'name' => 'Visit the vet',
+            'remindable_type' => $importedPet->getMorphClass(),
+            'remindable_id' => $importedPet->id,
+        ]);
+        $ofJim = Reminder::factory()->manual($jim, $date)->create(['name' => 'Prank Dwight']);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelMissing($imported);
+        $this->assertModelMissing($ofTheContact);
+        $this->assertModelMissing($ofThePet);
+        $this->assertModelExists($ofJim);
+    }
+
+    #[Test]
+    public function it_removes_the_sharing_links_of_an_imported_contact(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        [$ofTheImported, $ofJim] = array_map(fn (Contact $contact): ShareLink => ShareLink::factory()->create([
+            'account_id' => $contact->account_id,
+            'vault_id' => $contact->vault_id,
+            'shareable_id' => $contact->id,
+        ]), [$imported, $jim]);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelMissing($ofTheImported);
+        $this->assertModelExists($ofJim);
+    }
+
+    #[Test]
+    public function it_removes_the_notifications_of_the_reminders_of_an_imported_contact(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        [$ofTheImported, $ofJim] = array_map(fn (Contact $contact): ReminderNotification => ReminderNotification::factory()->sent()->create([
+            'account_id' => $contact->account_id,
+            'user_id' => $this->michael->id,
+            'notifiable_id' => ReminderOccurrence::factory()->notified()->create([
+                'reminder_id' => Reminder::factory()->manual($contact, '2027-03-15')->create()->id,
+            ])->id,
+        ]), [$imported, $jim]);
+
+        new RollBackAccountImport(import: $import)->execute();
+
+        $this->assertModelMissing($ofTheImported);
+        $this->assertModelExists($ofJim);
     }
 
     #[Test]
@@ -658,6 +763,26 @@ final class RollBackAccountImportTest extends TestCase
         $this->assertModelExists($godparent);
         $this->assertSame(1, Relationship::query()->where('relationship_type_id', $godparent->id)->count());
         $this->assertSame(AccountImportStatusEnum::RolledBack, $import->refresh()->status);
+    }
+
+    #[Test]
+    public function it_takes_an_imported_contact_out_of_a_hand_made_life_event(): void
+    {
+        $scranton = new CreateVault(user: $this->michael, name: 'Scranton')->execute();
+        $jim = new CreateContact(user: $this->michael, vault: $scranton, firstName: 'Jim', lastName: 'Halpert')->execute();
+        $import = $this->imported(vault: $scranton);
+        $imported = Contact::query()->whereKey($this->createdBy($import, Contact::class))->firstOrFail();
+        $lifeEvent = LifeEvent::factory()->create(['vault_id' => $scranton->id, 'participant_count' => 2]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $jim->id]);
+        LifeEventParticipant::factory()->create(['life_event_id' => $lifeEvent->id, 'participant_id' => $imported->id]);
+
+        new RollBackAccountImport(import: $import)->execute();
+        $lifeEvent->refresh()->delete();
+
+        $this->assertModelMissing($imported);
+        $this->assertStringContainsString('Jim Halpert', (string) new VaultTrash(vault: $scranton)->find(TrashItemKindEnum::LifeEvent, $lifeEvent->uuid)->context());
+        $this->assertSame([$jim->id], $lifeEvent->participants()->pluck('participant_id')->all());
+        $this->assertSame(1, $lifeEvent->participant_count);
     }
 
     #[Test]

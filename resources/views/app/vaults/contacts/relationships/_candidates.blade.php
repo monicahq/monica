@@ -17,7 +17,7 @@
   autocomplete="off"
 />
 
-<div id="relationship-candidates" x-merge="replace" class="dim-when-busy max-h-70 overflow-y-auto overscroll-contain rounded-md border border-hairline">
+<div id="relationship-candidates" x-merge="update" aria-live="polite" class="dim-when-busy max-h-70 overflow-y-auto overscroll-contain rounded-md border border-hairline">
   @forelse ($viewModel->candidates() as $candidate)
     <button
       type="button"

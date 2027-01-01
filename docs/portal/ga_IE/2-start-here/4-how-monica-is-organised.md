@@ -4,7 +4,7 @@ title: Conas a eagraítear Monica
 description: Tuig conas a oireann cuntais, taisceadáin, teagmhálaithe, próifílí agus teimpléid dá chéile agus cad a bhaineann le cad i Monica.
 slug: conas-a-eagraitear-monica
 section: tosaigh-anseo
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Conas a eagraítear Monica
@@ -21,9 +21,12 @@ Tá gach a dtaifeadann tú istigh i gcuntas amháin, mar seo:
   - **Taisceadáin**, ceann amháin nó níos mó. Tosaíonn Monica thú le **Pearsanta**.
     - **Teagmhálaithe**: na daoine a thaifeadann tú, mar Rachel Green agus Ross Geller.
     - **Próifílí**: taifid ar rudaí nach daoine iad, mar pheata.
-- **Teimpléid**, a thugann a gcluaisíní, a rannáin agus a réimsí do gach teagmhálaí agus do gach próifíl.
+    - **Sealúchais**: na rudaí is leatsa, mar rothar, mar aon lena stair dheisiúcháin.
+    - **Eolas**: fillteáin nótaí agus liostaí. Féach @doc(knowledge.introduction).
+  - **Suíomhanna**: áiteanna is féidir leat a úsáid i dtaisceadáin éagsúla, mar do gharáiste.
+  - **Teimpléid**, a thugann a gcluaisíní, a rannáin agus a réimsí do gach teagmhálaí agus do gach próifíl.
 
-Pléann na rannáin thíos le gach ceann acu, ceann i ndiaidh a chéile.
+Mar shampla, is féidir le dhá rothar i dtaisceadáin éagsúla an garáiste céanna a roinnt. Fanann stair gach rothair ina thaisceadán féin.
 
 ## Is leatsa amháin do chuntas
 
@@ -49,7 +52,7 @@ Is taifead é **próifíl** ar rud nach duine é, mar pheata. Ullmhaíonn Monica
 
 Tá tábhacht leis an difríocht do ghaolta. Is féidir le Ross a bheith ina **chara** do Rachel, toisc gur daoine iad beirt. Ní nascann gaolta ach teagmhálaithe, mar sin ní fheictear próifíl riamh ar chluaisín **Gaolta** teagmhálaí.
 
-## Múnlaíonn teimpléid gach leathanach
+## Múnlaíonn teimpléid leathanaigh na dteagmhálaithe agus na bpróifílí
 
 Socraíonn teimpléad cad a choinníonn leathanach: cé na cluaisíní atá air, cé na rannáin a thaispeánann gach cluaisín, agus cé na réimsí a thairgeann gach rannán. Úsáideann gach taisceadán nua **Teagmhálaí bunúsach** do dhaoine agus **Ainmhí bunúsach** do pheataí. Tugann Monica **Na bunghnéithe**, **Cairde agus teaghlach**, **Líonra gairmiúil** agus **An pictiúr iomlán** duit freisin do dhaoine, agus **Ainmhí** do pheataí, le roghnú ina n-ionad.
 
@@ -61,7 +64,7 @@ Is féidir leat teimpléad a athrú, nó ceann dá chuid féin a thógáil, chun
 
 Tá roinnt smaointe i Monica seasta, toisc go mbraitheann an chuid eile den táirge orthu: an cuntas, an taisceadán, an teagmhálaí, an gaol, an ghníomhaíocht agus an meabhrúchán. Tá ainm ag teagmhálaí i gcónaí, mar shampla, déanta as a ghnáthchodanna.
 
-Is leatsa an chuid eile ar fad le múnlú trí theimpléid. Níl lá breithe ná inscne ionsuite: is gnáthréimsí iad a sholáthraíonn **Teagmhálaí bunúsach**, agus is féidir leat iad a bhaint nó réimsí dá gcuid féin a chur leis.
+Ar theagmhálaí nó ar phróifíl, roghnaíonn tú na réimsí trí theimpléid. Mar shampla, soláthraíonn **Teagmhálaí bunúsach** réimsí don lá breithe agus don inscne. Is féidir leat iad a bhaint nó réimsí de do chuid féin a chur leis. I gcás sealúchais, is é a chineál a chinneann na réimsí. I liosta faoi Eolas, roghnaíonn tú féin na colúin.
 
 ## An teagmhálaí a sheasann duit féin
 

@@ -18,6 +18,7 @@ use App\Enums\RelationshipStatusEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Enums\ReminderSourceEnum;
+use App\Enums\RhythmFrequencyEnum;
 use App\Enums\UserActionEnum;
 use App\Enums\VersionStatusEnum;
 use App\Exceptions\ContactIsAlreadyInTheGroup;
@@ -34,6 +35,7 @@ use App\Helpers\TextSanitizer;
 use App\Jobs\LogUserAction;
 use App\Models\AccountImportItem;
 use App\Models\Contact;
+use App\Models\ContactRhythm;
 use App\Models\Entity;
 use App\Models\EntityType;
 use App\Models\Field;
@@ -53,6 +55,7 @@ use App\Models\StructureVersionSection;
 use App\Models\ValueList;
 use App\Models\ValueListItem;
 use Carbon\CarbonImmutable;
+use Carbon\Exceptions\InvalidFormatException;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Log;
@@ -345,12 +348,52 @@ trait WritesMonicaItems
 
         $this->record = $contact;
         $this->removeTheDefaultValues($contact);
+        $this->writeKeepInTouch($contact);
         $this->writeTheValuesAndAvatarOf($contact);
+    }
+
+    private function writeKeepInTouch(Contact $contact): void
+    {
+        $keepInTouch = $this->payload('keep_in_touch');
+
+        if (! is_array($keepInTouch)) {
+            return;
+        }
+
+        $frequency = $keepInTouch['frequency'] ?? null;
+        $frequency = is_string($frequency) ? RhythmFrequencyEnum::tryFrom($frequency) : null;
+        $days = $frequency === RhythmFrequencyEnum::Days ? ($keepInTouch['days'] ?? null) : 1;
+
+        if ($frequency === null || ! is_int($days) || $days < 1 || $days > RhythmFrequencyEnum::MAXIMUM_DAYS) {
+            $this->valuesNotWritten++;
+
+            return;
+        }
+
+        try {
+            $startedOn = $this->exportedDate($keepInTouch['started_on'] ?? null);
+            $snoozedUntil = $this->exportedDate($keepInTouch['snoozed_until'] ?? null);
+        } catch (InvalidFormatException) {
+            $this->valuesNotWritten++;
+
+            return;
+        }
+
+        [$count, $unit] = $frequency->interval($days);
+
+        // Written without CreateContactRhythm, which refuses a partial contact while Monica keeps the setting of one.
+        ContactRhythm::query()->create([
+            'contact_id' => $contact->id,
+            'interval_count' => $count,
+            'interval_unit' => $unit,
+            'started_on' => $startedOn ?? CarbonImmutable::now($this->user->timezone)->toDateString(),
+            'snoozed_until' => $snoozedUntil,
+        ]);
     }
 
     private function writeTheValuesAndAvatarOf(Contact $contact): void
     {
-        $this->writeTheValues($contact, (array) $this->payload('values', []));
+        $this->updatingTheContactOnce($contact, fn () => $this->writeTheValues($contact, (array) $this->payload('values', [])));
         $this->putTheAvatar($contact, $this->fileOf($this->payload('avatar_file')));
 
         if ($this->valuesNotWritten > 0) {
@@ -535,7 +578,7 @@ trait WritesMonicaItems
             return;
         }
 
-        if ($inactiveReason === null && $cadence === ReminderCadenceEnum::Once && $startsOn->isBefore(CarbonImmutable::today($timezone ?? $this->user->timezone))) {
+        if ($inactiveReason === null && $cadence === ReminderCadenceEnum::Once && $startsOn->toDateString() < CarbonImmutable::today($timezone ?? $this->user->timezone)->toDateString()) {
             $this->leaveOut(AccountImportReasonEnum::OneTimeReminderInThePast);
 
             return;
@@ -706,10 +749,6 @@ trait WritesMonicaItems
             $cadence = ReminderCadenceEnum::tryFrom((string) ($reminder['cadence'] ?? '')) ?? ReminderCadenceEnum::Once;
             $interval = max(1, min(Reminder::MAXIMUM_INTERVAL, (int) ($reminder['frequency_interval'] ?? 1)));
             $startsOn = CarbonImmutable::parse((string) ($reminder['starts_on'] ?? 'now'))->startOfDay();
-
-            if ($cadence === ReminderCadenceEnum::Once && $startsOn->isBefore(today())) {
-                continue;
-            }
 
             try {
                 new CreateManualReminder(

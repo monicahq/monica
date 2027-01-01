@@ -30,6 +30,7 @@
         <th scope="col" @if ($heading['ariaSort'] !== null) aria-sort="{{ $heading['ariaSort'] }}" @endif class="px-4 py-3 text-xs font-medium whitespace-nowrap first:ps-4">
           @if ($heading['url'] !== null)
             <a
+              id="contact-sort-{{ $loop->index }}"
               href="{{ $heading['url'] }}"
               x-target.push="contacts"
               @class([

@@ -20,6 +20,7 @@ import shlex
 import shutil
 import sys
 import time
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
@@ -33,8 +34,14 @@ SEQUENTIAL = re.compile(r"^(\d{3,})-")
 TIMESTAMP = re.compile(r"^\d{8}-\d{6}-")
 
 
+_ASCII_LOWER = str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+
+
 def _slug(text: str) -> str:
-    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    """Letters and digits of any script, the rule spec-kit's create-new-feature script uses; only A to Z is lowercased."""
+    # A decomposed accent is its own character, not a letter, and would become a dash.
+    name = unicodedata.normalize("NFC", text).translate(_ASCII_LOWER)
+    slug = re.sub("-+", "-", "".join(c if c.isalpha() or c.isdecimal() else "-" for c in name)).strip("-")
     return slug or "feature"
 
 
@@ -50,7 +57,7 @@ def _branch_names(root: Path) -> list:
     """Local and remote branch names, so a teammate's `014-` branch claims its number before its folder lands here."""
     try:
         out = subprocess.run(["git", "branch", "-a", "--format=%(refname:short)"], cwd=root,
-                             capture_output=True, text=True, check=True).stdout
+                             capture_output=True, encoding="utf-8", errors="replace", check=True).stdout
     except (OSError, subprocess.CalledProcessError):
         return []
     return [line.strip().rsplit("/", 1)[-1] for line in out.splitlines() if line.strip()]
@@ -105,7 +112,7 @@ def _claim(specs: Path, number: int, name: str) -> Path:
 
 def _git(root: Path, *args: str) -> subprocess.CompletedProcess:
     try:
-        return subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+        return subprocess.run(["git", *args], cwd=root, capture_output=True, encoding="utf-8", errors="replace")
     except OSError as exc:
         return subprocess.CompletedProcess(args, 1, "", str(exc))
 
@@ -125,11 +132,28 @@ def _no_worktree_reason(root: Path) -> str | None:
 
 def _copy_missing(src: Path, dest: Path) -> None:
     """Copy files `dest` lacks, so untracked Companion scripts reach the worktree; never overwrite one it has."""
-    for file in src.rglob("*"):
+    for file in [src] if src.is_file() else src.rglob("*"):
         target = dest / file.relative_to(src)
         if file.is_file() and not target.exists():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(file, target)
+
+
+def _command_files(root: Path) -> list:
+    """The Spec Kit commands each assistant has here. Git may ignore them, and then a new worktree starts without them."""
+    folders = set()
+    for path in (root / ".specify" / "integrations").glob("*.manifest.json"):
+        try:
+            files = json.loads(path.read_text(encoding="utf-8"))["files"]
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        for rel in files if isinstance(files, (dict, list)) else []:
+            parts = Path(str(rel).replace("\\", "/")).parts
+            at = next((i for i, part in enumerate(parts) if part.startswith("speckit")), 0)
+            if at:
+                folders.add("/".join(parts[:at]))
+    return [entry for folder in sorted(folders) if ".." not in Path(folder).parts
+            for entry in (root / folder).glob("speckit*")]
 
 
 def _mint_in_worktree(root: Path, folder_name: str) -> Path:
@@ -146,7 +170,8 @@ def _mint_in_worktree(root: Path, folder_name: str) -> Path:
     if added.returncode != 0:
         raise SystemExit(f"[companion] git worktree add failed; no folder made.\n{added.stderr.strip()}")
     try:
-        _copy_missing(root / ".specify", project / ".specify")
+        for src in [root / ".specify", *_command_files(root)]:
+            _copy_missing(src, project / src.relative_to(root))
         folder = project / "specs" / folder_name
         folder.mkdir(parents=True)
         atomic_write(project / ".specify" / "feature.json", {"feature_directory": f"specs/{folder_name}"})
@@ -227,4 +252,7 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    from spec_context import utf8_streams
+
+    utf8_streams()
     raise SystemExit(main())

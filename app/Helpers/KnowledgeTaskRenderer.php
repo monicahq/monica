@@ -32,7 +32,7 @@ class KnowledgeTaskRenderer implements NodeRendererInterface
 
         $checkbox = new HtmlElement('input', [], '', true);
 
-        foreach (['data-task', 'aria-label'] as $attribute) {
+        foreach (['id', 'data-task', 'aria-label'] as $attribute) {
             $value = $node->data->get("attributes/{$attribute}", null);
 
             if (is_string($value)) {

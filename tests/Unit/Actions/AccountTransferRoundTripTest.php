@@ -11,18 +11,23 @@ namespace Tests\Unit\Actions;
 
 use App\Actions\AddGroupFile;
 use App\Actions\AddSectionToStructureVersion;
+use App\Actions\ArchiveContact;
+use App\Actions\CreateContact;
 use App\Actions\CreateDefaultValueLists;
 use App\Actions\CreateFieldValueRow;
 use App\Actions\CreateLifeEvent;
 use App\Actions\CreateManualReminder;
 use App\Actions\CreateStructureVersionDraft;
 use App\Actions\DeactivateReminders;
+use App\Actions\DemoteFullContact;
+use App\Actions\MarkContactAsDeceased;
 use App\Actions\PublishStructureVersion;
 use App\Actions\ReadMonicaFile;
 use App\Actions\ReadMonicaFourFile;
 use App\Actions\SetFieldValue;
 use App\Actions\StartAccountImport;
 use App\Actions\WriteAccountExport;
+use App\Enums\AccountImportReasonEnum;
 use App\Enums\AccountImportStatusEnum;
 use App\Enums\CalendarSystemEnum;
 use App\Enums\DatePrecisionEnum;
@@ -31,6 +36,7 @@ use App\Enums\FieldTypeEnum;
 use App\Enums\ReminderCadenceEnum;
 use App\Enums\ReminderInactiveReasonEnum;
 use App\Helpers\CalendarDate;
+use App\Helpers\DeathDate;
 use App\Jobs\CreateDefaultLifeEventTypes;
 use App\Jobs\CreateDefaultTemplate;
 use App\Jobs\SeedLifeEventCategories;
@@ -39,6 +45,7 @@ use App\Models\AccountExport;
 use App\Models\AccountImport;
 use App\Models\Contact;
 use App\Models\ContactNameRepresentation;
+use App\Models\ContactRhythm;
 use App\Models\Entity;
 use App\Models\Field;
 use App\Models\FieldValue;
@@ -57,6 +64,7 @@ use App\Models\User;
 use App\Models\ValueListItem;
 use App\Models\Vault;
 use Carbon\CarbonImmutable;
+use Database\Factories\ContactRhythmFactory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Notification;
@@ -94,6 +102,32 @@ final class AccountTransferRoundTripTest extends TestCase
         $this->assertNotEmpty(Entity::query()->where('vault_id', $this->dunderMifflin->id)->get());
         $this->assertNotEmpty(Reminder::query()->where('vault_id', $this->dunderMifflin->id)->get());
         $this->assertSame($this->described($this->dunderMifflin), $this->described(Vault::query()->findOrFail($import->vault_id)));
+    }
+
+    #[Test]
+    public function it_brings_keep_in_touch_even_when_it_is_paused_for_the_contact(): void
+    {
+        $zeke = $this->contactKeptInTouchWith('Zeke', ContactRhythm::factory()->everyDays(30));
+        $jeb = $this->contactKeptInTouchWith('Jeb', ContactRhythm::factory());
+        $mose = $this->contactKeptInTouchWith('Mose', ContactRhythm::factory());
+        $fannie = $this->contactKeptInTouchWith('Fannie', ContactRhythm::factory()->snoozedUntil('2030-05-16'));
+
+        new ArchiveContact(user: $this->michael, contact: $jeb)->execute();
+        new DemoteFullContact(user: $this->michael, contact: $mose)->execute();
+        new MarkContactAsDeceased(user: $this->michael, contact: $fannie, date: new DeathDate(day: 4, month: 3, year: 2024))->execute();
+
+        $import = $this->importedByPam();
+
+        $this->assertSame([], $import->items()->whereNotNull('reason')->pluck('reason', 'kind')->all());
+
+        foreach ([$zeke, $jeb, $mose, $fannie] as $contact) {
+            $copy = Contact::query()->where('vault_id', $import->vault_id)->where('first_name', $contact->first_name)->where('last_name', 'Schrute')->sole();
+
+            $this->assertEquals(
+                $contact->rhythm()->sole()->only(['interval_count', 'interval_unit', 'started_on', 'snoozed_until']),
+                $copy->rhythm()->sole()->only(['interval_count', 'interval_unit', 'started_on', 'snoozed_until']),
+            );
+        }
     }
 
     #[Test]
@@ -302,6 +336,60 @@ final class AccountTransferRoundTripTest extends TestCase
         $this->assertSame([], $import->items()->whereNotNull('reason')->pluck('reason', 'kind')->all());
     }
 
+    #[Test]
+    public function it_brings_a_group_reminder_still_due_today_in_its_time_zone(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 01:00'));
+        $committee = Group::factory()->create(['vault_id' => $this->dunderMifflin->id, 'name' => 'Party planning committee']);
+        $this->remindOnceInNewYork(record: $committee, startsOn: '2026-12-17');
+
+        $import = $this->importedByPam();
+
+        $copy = Group::query()->where('vault_id', $import->vault_id)->where('name', 'Party planning committee')->firstOrFail();
+        $this->assertSame(['Order the cake'], $copy->reminders()->pluck('name')->all());
+        $this->assertNull($import->items()->where('kind', 'group')->sole()->reason);
+    }
+
+    #[Test]
+    public function it_brings_a_contact_reminder_still_due_today_in_its_time_zone(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 01:00'));
+        $kevin = Contact::factory()->create(['vault_id' => $this->dunderMifflin->id]);
+        $this->remindOnceInNewYork(record: $kevin, startsOn: '2026-12-17');
+
+        $import = $this->importedByPam();
+
+        $this->assertSame(1, Reminder::query()->where('vault_id', $import->vault_id)->where('name', 'Order the cake')->count());
+    }
+
+    #[Test]
+    public function it_marks_a_group_as_partly_written_when_one_of_its_reminders_has_passed(): void
+    {
+        $this->travelTo(CarbonImmutable::parse('2026-12-18 01:00'));
+        $committee = Group::factory()->create(['vault_id' => $this->dunderMifflin->id, 'name' => 'Party planning committee']);
+        $this->remindOnceInNewYork(record: $committee, startsOn: '2026-12-17');
+        $this->travelTo(CarbonImmutable::parse('2026-12-20 01:00'));
+
+        $import = $this->importedByPam();
+
+        $copy = Group::query()->where('vault_id', $import->vault_id)->where('name', 'Party planning committee')->firstOrFail();
+        $this->assertSame(0, $copy->reminders()->count());
+        $this->assertSame(AccountImportReasonEnum::PartlyWritten->value, $import->items()->where('kind', 'group')->sole()->reason);
+    }
+
+    private function remindOnceInNewYork(Contact|Group $record, string $startsOn): void
+    {
+        new CreateManualReminder(
+            user: $this->michael,
+            record: $record,
+            name: 'Order the cake',
+            startsOn: $startsOn,
+            cadence: ReminderCadenceEnum::Once,
+            timeOfDay: '23:30',
+            timezone: 'America/New_York',
+        )->execute();
+    }
+
     private function importedByPam(): AccountImport
     {
         $pam = $this->accountHolder('Pam', 'Beesly');
@@ -315,6 +403,14 @@ final class AccountTransferRoundTripTest extends TestCase
         new StartAccountImport(user: $pam, import: $import, vaultName: 'Dunder Mifflin', meSourceUuid: $import->me_source_uuid)->execute();
 
         return $import->refresh();
+    }
+
+    private function contactKeptInTouchWith(string $firstName, ContactRhythmFactory $rhythm): Contact
+    {
+        $contact = new CreateContact(user: $this->michael, vault: $this->dunderMifflin, firstName: $firstName, lastName: 'Schrute')->execute();
+        $rhythm->create(['contact_id' => $contact->id, 'started_on' => '2026-03-02']);
+
+        return $contact;
     }
 
     private function fieldAddedTo(LifeEventType $lifeEventType, string $label): Field
@@ -357,7 +453,7 @@ final class AccountTransferRoundTripTest extends TestCase
         return [
             'contacts' => Contact::query()
                 ->where('vault_id', $vault->id)
-                ->with('nameRepresentations')
+                ->with(['nameRepresentations', 'rhythm'])
                 ->get()
                 ->mapWithKeys(fn (Contact $contact): array => [$this->nameOf($contact) => [
                     'names' => $contact->is_me ? [] : $contact->nameRepresentations
@@ -367,6 +463,12 @@ final class AccountTransferRoundTripTest extends TestCase
                     'flags' => [$contact->is_favourite, $contact->is_partial, $contact->is_archived],
                     'created_at' => $contact->is_me ? null : $contact->created_at->format('Y-m-d H:i:s'),
                     'avatar' => $contact->avatar_file_id !== null,
+                    'keep_in_touch' => [
+                        $contact->rhythm?->interval_count,
+                        $contact->rhythm?->interval_unit->value,
+                        $contact->rhythm?->started_on->format('Y-m-d'),
+                        $contact->rhythm?->snoozed_until?->format('Y-m-d'),
+                    ],
                     'values' => $this->valuesOf($contact),
                 ]])
                 ->sortKeys()
