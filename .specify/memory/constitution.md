@@ -1,15 +1,15 @@
 <!--
 Sync Impact Report
-Version change: 2.20.0 -> 2.21.0
-Rationale: a possession now holds up to ten photos, one of them main (specs/201-possession-photos).
-Photos are files attached to the possession, not a new fixed concept, but the Possession sentence of
-principle VII lists what a possession holds: materially expanded guidance, so MINOR.
+Version change: 2.21.0 -> 2.22.0
+Rationale: the `spec/` folder is removed, so the governance section no longer names it as the source
+of truth for the product. What a feature does is written in its own folder under `specs/`. No
+principle changes, but the guidance on where product decisions live does, so MINOR.
 
-Modified: VII. A Stable Core, Unlimited Personalisation (the Possession sentence).
+Modified: the repository layout and Governance.
 Added: none.
-Removed: none.
+Removed: the `spec/` entry of the repository layout.
 
-Follow-up owed by the pull request that adopts this: spec/models/062 describes the photos.
+Follow-up: none.
 -->
 # Monica Constitution
 
@@ -305,7 +305,6 @@ an amendment.
   - `tests/`: `Unit` mirroring the application namespace, `Feature` for controllers and views, and
     `Fixtures` for any class a test needs. The suite runs on PHPUnit. Pest is not installed, and
     adding it is an amendment.
-  - `spec/`: the written product specification. It holds no code.
 - `app/Http/Controllers` holds two namespaces: `App` for the signed in application, on
   `routes/web.php`, and `Api` for the JSON API, on `routes/api.php`, with its resource classes in
   `app/Http/Resources`. A public marketing site would get a third, `Marketing`, which does not exist
@@ -397,13 +396,10 @@ past pull request or an older document, this file wins. Where it conflicts with 
 demonstrably does, that is a defect in one of the two, and the pull request that discovers it MUST
 say which and fix it rather than leave both standing.
 
-`spec/` is the product's source of truth for what Monica is and what it does: `spec/spec.md` for the
-product itself, and the numbered files in `spec/models/` for each object's rules. This file governs
-how the product is built and which of the spec's rules are non-negotiable. Where the two touch the
-same subject, the spec decides what the product does and this file decides how it is built, and
-neither may be contradicted silently. The open questions the spec lists MUST be answered in the
-spec before code depends on them: an implementation choice buried in a pull request is not an answer
-to a question the product has not settled.
+This file governs how the product is built. What a feature does is written in its spec, in its own
+folder under `specs/`, and neither may contradict the other silently. The open questions a spec lists
+MUST be answered in that spec before code depends on them: an implementation choice buried in a pull
+request is not an answer to a question the product has not settled.
 
 Amendments are proposed as a pull request that changes this file, states what changed and why, and
 lists any code or documentation that must follow. An amendment is adopted when that pull request
@@ -423,4 +419,4 @@ test and the translations for the change under review, and to say which of the e
 change had to satisfy. Complexity that steps outside these principles MUST be justified in the pull
 request or removed.
 
-**Version**: 2.21.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2026-12-17
+**Version**: 2.22.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01

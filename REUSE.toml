@@ -19,7 +19,6 @@ path = [
     ".specify/**",
     "changelog/**",
     "docs/portal/**",
-    "spec/**",
     "specs/**",
     "tests/Fixtures/**",
 ]
