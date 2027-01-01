@@ -163,6 +163,7 @@ class AppServiceProvider extends ServiceProvider
         $this->configureAssets();
         $this->configureHead();
         $this->configurePersianDates();
+        $this->configureGeorgianMonthNames();
         $this->configureNightwatch();
         $this->configureSignInWithApple();
         $this->configureInstanceAdministrators();
@@ -198,6 +199,28 @@ class AppServiceProvider extends ServiceProvider
         $useWesternDigits();
 
         Event::listen(LocaleUpdated::class, $useWesternDigits);
+    }
+
+    /**
+     * Carbon holds the dative of the Georgian month names as their standalone form, so a month and a
+     * year without a day would read as "in March 2027". Carbon discards a translator when the
+     * locale changes, so the names are set again each time.
+     */
+    private function configureGeorgianMonthNames(): void
+    {
+        $useNominativeMonthNames = function (): void {
+            foreach ([CarbonTranslator::get('ka_GE'), CarbonImmutable::getTranslator()] as $translator) {
+                if (! $translator instanceof CarbonTranslator) {
+                    continue;
+                }
+
+                $translator->setMessages('ka_GE', ['months_standalone' => ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი']]);
+            }
+        };
+
+        $useNominativeMonthNames();
+
+        Event::listen(LocaleUpdated::class, $useNominativeMonthNames);
     }
 
     /**
