@@ -18,6 +18,7 @@ use App\Helpers\InstanceAdministrators;
 use App\Helpers\InstanceSettings;
 use App\Helpers\LocaleCollation;
 use App\Helpers\MaterializedDatabaseEngine;
+use App\Helpers\RegionalMessageSelector;
 use App\Http\Responses\PasskeyConfirmationResponse;
 use App\Http\Responses\PasskeyDeletedResponse;
 use App\Http\Responses\PasskeyLoginResponse;
@@ -33,7 +34,7 @@ use App\Notifications\Channels\ApplicationUrlMailChannel;
 use App\ViewModels\Auth\OAuthAuthorizationViewModel;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterval;
-use Carbon\Translator;
+use Carbon\Translator as CarbonTranslator;
 use Illuminate\Auth\EloquentUserProvider;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Contracts\Auth\Authenticatable;
@@ -59,6 +60,7 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Translation\Translator;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Cashier\Cashier;
 use Laravel\Head\Enums\OgType;
@@ -104,11 +106,21 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->configurePasskeys();
+        $this->configurePluralRules();
 
         $this->app->scoped(CountryCodes::class);
         $this->app->scoped(InstanceAdministrators::class);
 
         Passport::$deviceCodeGrantEnabled = false;
+    }
+
+    private function configurePluralRules(): void
+    {
+        $this->app->extend('translator', function (Translator $translator): Translator {
+            $translator->setSelector(new RegionalMessageSelector);
+
+            return $translator;
+        });
     }
 
     /**
@@ -167,8 +179,8 @@ class AppServiceProvider extends ServiceProvider
     private function configurePersianDates(): void
     {
         $useWesternDigits = function (): void {
-            foreach ([Translator::get('fa_IR'), CarbonImmutable::getTranslator()] as $translator) {
-                if (! $translator instanceof Translator) {
+            foreach ([CarbonTranslator::get('fa_IR'), CarbonImmutable::getTranslator()] as $translator) {
+                if (! $translator instanceof CarbonTranslator) {
                     continue;
                 }
 
