@@ -102,6 +102,10 @@
     <div
       x-cloak
       x-show="open"
+      x-transition:enter="transition ease-out duration-(--duration-standard)"
+      x-transition:enter-start="opacity-0"
+      x-transition:leave="transition ease-out duration-(--duration-fast)"
+      x-transition:leave-end="opacity-0"
       id="{{ $id }}-list"
       role="group"
       aria-label="{{ $label }}"

@@ -1,6 +1,6 @@
 {{-- The button that unfolds the rest of what may be done here, and the menu it unfolds. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -92,6 +92,10 @@
   <div
     x-cloak
     x-show="menuOpen"
+    x-transition:enter="transition ease-out duration-(--duration-standard)"
+    x-transition:enter-start="opacity-0"
+    x-transition:leave="transition ease-out duration-(--duration-fast)"
+    x-transition:leave-end="opacity-0"
     @if ($width === 'filter') x-anchor.fixed.bottom-start.offset.6="$refs.menuTrigger" @endif
     role="menu"
     @class([

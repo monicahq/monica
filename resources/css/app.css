@@ -400,6 +400,13 @@
     }
 }
 
+.changing-theme,
+.changing-theme *,
+.changing-theme ::before,
+.changing-theme ::after {
+    transition: none !important;
+}
+
 @keyframes working {
     to {
         transform: rotate(1turn);
@@ -456,7 +463,7 @@
     @apply transition-opacity;
 
     &[aria-busy] {
-        @apply opacity-60;
+        @apply opacity-60 delay-150;
     }
 }
 

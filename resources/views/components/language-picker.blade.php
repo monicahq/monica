@@ -47,7 +47,10 @@
     id="language-picker-panel"
     x-cloak
     x-show="open"
-    x-transition.opacity.duration.120ms
+    x-transition:enter="transition ease-out duration-(--duration-standard)"
+    x-transition:enter-start="opacity-0"
+    x-transition:leave="transition ease-out duration-(--duration-fast)"
+    x-transition:leave-end="opacity-0"
     x-anchor.fixed.top-end.offset.6="$refs.trigger"
     class="z-70 w-64 max-w-[calc(100vw-3rem)] overflow-hidden rounded-lg border border-hairline bg-canvas shadow-pop"
   >

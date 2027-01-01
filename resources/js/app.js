@@ -288,7 +288,12 @@ Alpine.store('theme', {
 
     set(dark) {
         this.dark = dark;
-        document.documentElement.classList.toggle('dark', dark);
+
+        // Every colour changes in the same frame. Otherwise the controls fade while the page behind them has already changed.
+        const root = document.documentElement;
+        root.classList.add('changing-theme');
+        root.classList.toggle('dark', dark);
+        requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('changing-theme')));
 
         try {
             localStorage.setItem('theme', dark ? 'dark' : 'light');
