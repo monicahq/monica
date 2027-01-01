@@ -22,7 +22,7 @@ return [
         'array' => 'Polje :attribute mora imati između :min i :max stavki.',
         'file' => 'Polje :attribute mora imati između :min i :max kilobajta.',
         'numeric' => 'Polje :attribute mora biti između :min i :max.',
-        'string' => 'Polje :attribute mora biti tekst.',
+        'string' => 'Polje :attribute mora imati između :min i :max znakova.',
     ],
     'boolean' => 'Polje :attribute mora biti true ili false.',
     'can' => 'Polje :attribute sadrži neovlaštenu vrijednost.',
