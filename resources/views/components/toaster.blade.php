@@ -88,7 +88,7 @@
           type="button"
           x-on:click="dismiss()"
           aria-label="{{ __('Dismiss') }}"
-          class="flex size-6 shrink-0 items-center justify-center rounded-md text-placeholder transition-colors hover:bg-hover hover:text-ink focus-ring"
+          class="flex size-6 shrink-0 items-center justify-center rounded-md text-placeholder transition-colors hover:bg-hover hover:text-ink active:text-ink active:pressed-overlay focus-ring"
         >
           <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
             <line x1="3.6" y1="3.6" x2="12.4" y2="12.4"></line>

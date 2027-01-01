@@ -21,7 +21,7 @@
 @php
   $classes = [
     'relative flex size-7.5 flex-none cursor-pointer items-center justify-center rounded-md border border-hairline bg-canvas text-muted no-underline',
-    'transition-colors duration-(--duration-fast) ease-out hover:border-hairline-strong hover:text-ink',
+    'transition-colors duration-(--duration-fast) ease-out hover:border-hairline-strong hover:text-ink active:text-ink active:pressed-overlay',
     'focus-ring',
   ];
 

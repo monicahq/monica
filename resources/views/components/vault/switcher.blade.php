@@ -1,6 +1,6 @@
 {{-- The name of the vault at the head of its column, opening the list of vaults to switch to. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -34,7 +34,7 @@
     @click.outside="open = false"
     :aria-expanded="open ? 'true' : 'false'"
     aria-controls="{{ $panelId }}"
-    class="flex h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 text-start text-sm text-ink transition-colors duration-(--duration-fast) ease-out hover:bg-hover focus-ring"
+    class="flex h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-md px-2 text-start text-sm text-ink transition-colors duration-(--duration-fast) ease-out hover:bg-hover active:pressed-overlay focus-ring"
   >
     <span style="background: {{ $vault->colour }}" class="{{ $tile }} size-5.5 text-2xs" aria-hidden="true">{{ $initial }}</span>
 
@@ -75,7 +75,7 @@
             href="{{ route('vaults.show', $option) }}"
             data-turbo="true"
             @if ($option->is($vault)) aria-current="true" @endif
-            class="flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2 no-underline transition-colors duration-(--duration-fast) ease-out hover:bg-hover focus-ring-inset aria-[current=true]:bg-hover"
+            class="flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2 no-underline transition-colors duration-(--duration-fast) ease-out hover:bg-hover active:pressed-overlay focus-ring-inset aria-[current=true]:bg-hover"
           >
             <span style="background: {{ $option->colour }}" class="{{ $tile }} size-6 text-2xs" aria-hidden="true">{{ mb_strtoupper((string) grapheme_substr($option->name, 0, 1)) }}</span>
 
@@ -94,7 +94,7 @@
     <a
       href="{{ route('vaults.new') }}"
       data-turbo="true"
-      class="mt-1.5 flex items-center gap-2 rounded-sm px-2.5 py-2 text-sm text-body no-underline transition-colors duration-(--duration-fast) ease-out hover:bg-hover hover:text-ink focus-ring-inset"
+      class="mt-1.5 flex items-center gap-2 rounded-sm px-2.5 py-2 text-sm text-body no-underline transition-colors duration-(--duration-fast) ease-out hover:bg-hover active:pressed-overlay hover:text-ink focus-ring-inset"
     >
       <x-icon name="plus" :size="15" :stroke-width="1.6" />
 

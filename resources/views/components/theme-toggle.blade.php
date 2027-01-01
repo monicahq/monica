@@ -1,6 +1,6 @@
 {{-- The light and dark switch. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var string $tone --}}
@@ -11,7 +11,7 @@
 @php
   $colours = $tone === 'inverted'
     ? 'text-on-admin-bar-muted hover:bg-on-admin-bar/10 hover:text-on-admin-bar focus-ring-on-admin-bar'
-    : 'text-muted hover:bg-hover hover:text-ink focus-ring';
+    : 'text-muted hover:bg-hover hover:text-ink active:text-ink focus-ring';
 @endphp
 
 <button
@@ -25,7 +25,7 @@
       'relative inline-flex size-8 cursor-pointer items-center justify-center rounded-md',
       $colours,
       "after:absolute after:-inset-1.5",
-      'transition duration-(--duration-fast) ease-out',
+      'transition duration-(--duration-fast) ease-out active:pressed-overlay',
     ])
   }}
 >

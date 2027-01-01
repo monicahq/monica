@@ -1,6 +1,6 @@
 {{-- A menu that picks one value out of a few and saves it there and then. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -62,7 +62,7 @@
         name="{{ $name }}"
         value="{{ $option['value'] }}"
         aria-checked="{{ $option['selected'] ? 'true' : 'false' }}"
-        class="flex w-full cursor-pointer items-center gap-2.5 rounded-sm px-2.5 py-2.25 text-start text-base text-ink transition-colors duration-(--duration-fast) ease-out hover:bg-hover focus-ring-inset aria-checked:bg-hover aria-checked:font-medium"
+        class="flex w-full cursor-pointer items-center gap-2.5 rounded-sm px-2.5 py-2.25 text-start text-base text-ink transition-colors duration-(--duration-fast) ease-out hover:bg-hover active:pressed-overlay focus-ring-inset aria-checked:bg-hover aria-checked:font-medium"
       >
         <span class="min-w-0 flex-1 truncate">{{ $option['label'] }}</span>
 

@@ -1,6 +1,6 @@
 {{-- The column of links beside a group of screens, which slides in as a drawer on a narrow window. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -22,7 +22,7 @@
 ])
 
 @php
-  $item = 'flex min-h-8 items-center gap-2.5 rounded-md px-2 py-1.5 text-nav transition duration-(--duration-fast) ease-out max-lg:min-h-10';
+  $item = 'flex min-h-8 items-center gap-2.5 rounded-md px-2 py-1.5 text-nav transition duration-(--duration-fast) ease-out active:pressed-overlay max-lg:min-h-10';
 @endphp
 
 <x-nav-drawer.container :product-link="$leaveUrl !== null" :shows-full-access-offer="$showsFullAccessOffer">
