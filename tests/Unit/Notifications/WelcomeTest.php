@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -59,6 +59,18 @@ final class WelcomeTest extends TestCase
 
         $this->assertStringContainsString(route('docs.portal.index', ['locale' => 'fr_FR']), $rendered);
         $this->assertStringNotContainsString(route('docs.portal.index', ['locale' => 'en']), $rendered);
+        $this->assertStringNotContainsString('en anglais', $rendered);
+    }
+
+    #[Test]
+    public function it_links_a_canadian_french_reader_to_the_french_guide_without_calling_it_english(): void
+    {
+        app()->setLocale('fr_CA');
+        $michael = User::factory()->create();
+
+        $rendered = (string) new Welcome()->toMail($michael)->render();
+
+        $this->assertStringContainsString(route('docs.portal.index', ['locale' => 'fr_FR']), $rendered);
         $this->assertStringNotContainsString('en anglais', $rendered);
     }
 

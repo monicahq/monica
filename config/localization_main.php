@@ -35,6 +35,7 @@ return [
         'ga' => 'ga_IE',
         'hi' => 'hi_IN',
         'hu' => 'hu_HU',
+        'id' => 'id_ID',
         'is' => 'is_IS',
         'it' => 'it_IT',
         'ja' => 'ja_JP',
