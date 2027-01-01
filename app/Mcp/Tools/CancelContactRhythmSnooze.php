@@ -19,7 +19,7 @@ use Laravel\Mcp\Server\Tools\Annotations\IsDestructive;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
-#[Description('Cancel a contact\'s rhythm snooze.')]
+#[Description("Cancel a contact's rhythm snooze.")]
 #[IsReadOnly(false)]
 #[IsDestructive]
 #[IsOpenWorld(false)]

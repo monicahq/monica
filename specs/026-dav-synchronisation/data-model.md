@@ -10,7 +10,7 @@ Schema changes are two columns and one behaviour. Everything else here is derive
 | `contacts.vcard` | `longText` nullable | The card as a device last sent it, vCard 4.0, without `PHOTO`. Null until a device writes the contact. Never read by anything but the merge. |
 | `FieldValue::$touches`, `FieldValueRow::$touches` | `['valuable']` | A value saved, moved or deleted moves the record's `updated_at`, which the sync token and ETag are built from. |
 | `personal_access_tokens.abilities` | Written as the chosen scopes, `[]` or `['sensitive-fields']` | First enforced scope. Existing `['*']` keys do not reach sensitive fields, checked by membership. |
-| `field_values.value_json` for `address` | `{po_box, extended, street, city, region, postal_code, country}`, all optional strings | The stored shape of an address, settled by its first writer, since no screen writes one. `FieldValueFormatter` joins the non empty ones with a comma, and the input control is still owed by [022](../../spec/models/022-field-value-done.md). |
+| `field_values.value_json` for `address` | `{po_box, extended, street, city, region, postal_code, country}`, all optional strings | The stored shape of an address, settled by its first writer, since no screen writes one. `FieldValueFormatter` joins the non empty ones with a comma, and the input control is still owed by spec/models/022. |
 | `logs.source` | New enum case `dav` | A write from a device is told apart from the browser and the API. `source_detail` carries the key's name. |
 
 ## New enum

@@ -43,7 +43,7 @@ final class RelationshipFormTest extends TestCase
         $closes = strpos($html, '</form>', (int) $opens);
 
         $this->assertIsInt($opens);
-        $this->assertStringNotContainsString('<form', substr($html, (int) $opens, (int) $closes - (int) $opens));
+        $this->assertStringNotContainsString('<form', substr($html, $opens, (int) $closes - $opens));
     }
 
     #[Test]

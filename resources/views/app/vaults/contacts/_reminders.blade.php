@@ -228,7 +228,7 @@
                 size="small"
                 aria-controls="contact-reminder-time"
                 x-bind:aria-expanded="timeOpen ? 'true' : 'false'"
-                x-on:click="timeOpen = ! timeOpen"
+                x-on:click="timeOpen = ! timeOpen || ! $refs.form.time.reportValidity()"
               >
                 <span x-show="! timeOpen">{{ __('Change') }}</span>
                 <span x-show="timeOpen" x-cloak>{{ __('Done') }}</span>

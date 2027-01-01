@@ -63,6 +63,18 @@ final class PasswordResetLinkControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_stops_taking_requests_after_six_in_a_minute(): void
+    {
+        Notification::fake();
+
+        for ($i = 0; $i < 6; $i++) {
+            $this->post(route('auth.password.create'), ['email' => 'michael.scott@dundermifflin.com']);
+        }
+
+        $this->post(route('auth.password.create'), ['email' => 'michael.scott@dundermifflin.com'])->assertTooManyRequests();
+    }
+
+    #[Test]
     public function it_says_the_same_thing_when_a_link_was_just_sent(): void
     {
         Notification::fake();

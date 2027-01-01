@@ -58,6 +58,18 @@ final class ShareTemplateViewModelTest extends TestCase
         $this->assertEquals('Dunder Mifflin contact', $decoded['template']['name']);
     }
 
+    #[Test]
+    public function it_dates_the_version_in_the_time_zone_of_the_user(): void
+    {
+        $user = User::factory()->create(['timezone' => 'Asia/Tokyo']);
+        $template = $this->publishedTemplate($user);
+        StructureVersion::query()->whereKey($template->structure->published_version_id)->update(['published_at' => '2026-12-30 20:00:00']);
+
+        $viewModel = new ShareTemplateViewModel(user: $user, template: $template->fresh());
+
+        $this->assertSame('v1, published December 31, 2026', $viewModel->versionLabel());
+    }
+
     private function publishedTemplate(User $user): Template
     {
         $template = Template::factory()->create([

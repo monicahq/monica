@@ -7,7 +7,7 @@
 @php
   $vault = $viewModel->vault();
   $inline = '[&_strong]:font-semibold [&_strong]:text-ink [&_code]:rounded-xs [&_code]:border [&_code]:border-hairline [&_code]:bg-card [&_code]:px-1.25 [&_code]:py-px [&_code]:font-mono [&_code]:text-xs [&_code]:text-ink [&_a]:rounded-xs [&_a]:text-ink [&_a]:underline [&_a]:decoration-hairline-strong [&_a]:underline-offset-3 [&_a:hover]:decoration-ink';
-  $prose = "max-w-[68ch] text-base leading-[1.65] text-pretty text-body {$inline} [&>*+*]:mt-3 [&_:is(h1,h2,h3)]:mt-7 [&_:is(h1,h2,h3)]:scroll-mt-20 [&_:is(h1,h2,h3)]:text-section-title [&_:is(h1,h2,h3)]:text-ink [&_:is(h4,h5,h6)]:font-semibold [&_:is(h4,h5,h6)]:text-ink [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_li+li]:mt-1 [&_li:has(>input)]:list-none [&_li:has(>input)]:-ms-5 [&_li>input]:me-2 [&_li>input]:size-3.75 [&_li>input]:accent-ink [&_li>input]:align-[-2px] [&_blockquote]:border-s-2 [&_blockquote]:border-hairline-strong [&_blockquote]:ps-4 [&_blockquote]:text-muted [&_hr]:border-hairline [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-hairline [&_pre]:bg-sunken [&_pre]:px-4 [&_pre]:py-3 [&_pre_code]:border-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_table]:w-full [&_table]:text-sm [&_th]:border-b [&_th]:border-hairline [&_th]:py-2 [&_th]:pe-4 [&_th]:text-start [&_td]:border-b [&_td]:border-hairline-soft [&_td]:py-2 [&_td]:pe-4 print:max-w-none print:[&_pre]:overflow-visible! print:[&_pre]:whitespace-pre-wrap!";
+  $prose = "max-w-[68ch] text-base leading-[1.65] text-pretty text-body {$inline} [&>*+*]:mt-3 [&_:is(h1,h2,h3)]:mt-7 [&_:is(h1,h2,h3)]:scroll-mt-20 [&_:is(h1,h2,h3)]:text-section-title [&_:is(h1,h2,h3)]:text-ink [&_:is(h4,h5,h6)]:font-semibold [&_:is(h4,h5,h6)]:text-ink [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_li+li]:mt-1 [&_li:has(>input)]:list-none [&_li:has(>input)]:-ms-5 [&_li>input]:me-2 [&_li>input]:scroll-mt-20 [&_li>input]:size-3.75 [&_li>input]:accent-ink [&_li>input]:align-[-2px] [&_blockquote]:border-s-2 [&_blockquote]:border-hairline-strong [&_blockquote]:ps-4 [&_blockquote]:text-muted [&_hr]:border-hairline [&_pre]:overflow-x-auto [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-hairline [&_pre]:bg-sunken [&_pre]:px-4 [&_pre]:py-3 [&_pre_code]:border-0 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_table]:w-full [&_table]:text-sm [&_th]:border-b [&_th]:border-hairline [&_th]:py-2 [&_th]:pe-4 [&_th]:text-start [&_td]:border-b [&_td]:border-hairline-soft [&_td]:py-2 [&_td]:pe-4 print:max-w-none print:[&_pre]:overflow-visible! print:[&_pre]:whitespace-pre-wrap!";
 @endphp
 
 <x-shell :title="$viewModel->title()" wide>
@@ -74,7 +74,7 @@
                   maxlength="255"
                   aria-label="{{ __('Title') }}"
                   @keydown.escape.prevent="renaming = false; $refs.title.value = @js($viewModel->title())"
-                  @blur="if (renaming) $el.form.requestSubmit()"
+                  @blur="if (renaming && $el.value === $el.defaultValue) { renaming = false } else if (renaming) { $el.form.requestSubmit() }"
                   class="-mx-2 w-[calc(100%+1rem)] rounded-md border border-ink bg-input px-2 py-0.5 text-page-title text-ink focus-ring-field"
                 />
               </x-form>

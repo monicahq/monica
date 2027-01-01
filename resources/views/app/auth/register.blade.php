@@ -9,6 +9,7 @@
   $terms = '<a href="'.e($viewModel->termsUrl()).'" target="_blank" rel="noopener" class="'.$linkClasses.'">'.e(__('terms of use')).'</a>';
   $privacy = '<a href="'.e($viewModel->privacyUrl()).'" target="_blank" rel="noopener" class="'.$linkClasses.'">'.e(__('privacy policy')).'</a>';
   $method = $viewModel->registrationMethod();
+  $focused = collect(['first_name', 'last_name', 'email', 'password', 'terms'])->first(fn (string $field): bool => $errors->has($field), 'first_name');
 @endphp
 
 <x-auth-page
@@ -38,7 +39,7 @@
             :error="$errors->get('first_name')"
             allowPasswordManager
             required
-            autofocus
+            :autofocus="$focused === 'first_name'"
           />
 
           <x-input
@@ -50,6 +51,7 @@
             :error="$errors->get('last_name')"
             allowPasswordManager
             required
+            :autofocus="$focused === 'last_name'"
           />
         </div>
 
@@ -64,6 +66,7 @@
             :error="$errors->get('email')"
             allowPasswordManager
             readonly
+            :autofocus="$focused === 'email'"
           />
 
           <input type="hidden" name="admission" value="{{ $viewModel->admission() }}">
@@ -79,6 +82,7 @@
             :error="$errors->get('email')"
             allowPasswordManager
             required
+            :autofocus="$focused === 'email'"
           />
         @endif
 
@@ -97,6 +101,7 @@
               :error="$errors->get('password')"
               allowPasswordManager
               required
+              :autofocus="$focused === 'password'"
               x-bind:required="mode === 'password'"
             />
 
@@ -120,7 +125,7 @@
 
         <input type="hidden" name="timezone" x-data x-init="$el.value = Intl.DateTimeFormat().resolvedOptions().timeZone ?? ''">
 
-        <x-checkbox id="terms" x-model="terms" :checked="(bool) old('terms')" :error="$errors->get('terms')" required>
+        <x-checkbox id="terms" x-model="terms" :checked="(bool) old('terms')" :error="$errors->get('terms')" required :autofocus="$focused === 'terms'">
           {!! __('I agree with the :terms and the :privacy.', ['terms' => $terms, 'privacy' => $privacy]) !!}
         </x-checkbox>
 

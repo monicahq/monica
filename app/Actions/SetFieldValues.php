@@ -416,7 +416,7 @@ class SetFieldValues
 
     private function timeFor(Field $field): string
     {
-        return (string) ($this->asked($field, 'time') ?? Reminder::DEFAULT_TIME);
+        return $this->asked($field, 'time') ?? Reminder::DEFAULT_TIME;
     }
 
     private function asked(Field $field, string $key): ?string

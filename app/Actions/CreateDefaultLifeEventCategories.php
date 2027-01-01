@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /*
- * SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+ * SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
  * SPDX-License-Identifier: AGPL-3.0-or-later
  */
 
@@ -20,8 +20,8 @@ use Illuminate\Support\Facades\DB;
  * Give a fresh account the groups it files its life event vocabulary under, so the first life event
  * somebody records has somewhere to be filed.
  *
- * The eight come in the order the product specification gives them, and Other is supplied last as
- * the place for whatever belongs nowhere else.
+ * The eight come in a fixed order, and Other is supplied last as the place for whatever belongs
+ * nowhere else.
  */
 class CreateDefaultLifeEventCategories
 {

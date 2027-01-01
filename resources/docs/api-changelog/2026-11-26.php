@@ -61,7 +61,7 @@ return [
             'kind' => 'Added',
             'group' => 'API keys',
             'title' => 'The Monica mobile apps sign in through OAuth and reach the API',
-            'summary' => 'The API accepts an OAuth access token carrying the new api scope, which only the mobile apps can obtain, next to API keys. GET /status describes how the apps sign in to the instance in a new mobile object. Three endpoints list a person\'s phones signed in through the app, show one, and sign one out. DELETE /logout called with the token of a phone signs that phone out.',
+            'summary' => "The API accepts an OAuth access token carrying the new api scope, which only the mobile apps can obtain, next to API keys. GET /status describes how the apps sign in to the instance in a new mobile object. Three endpoints list a person's phones signed in through the app, show one, and sign one out. DELETE /logout called with the token of a phone signs that phone out.",
             'why' => 'The Android app signs people in on any instance, official or self hosted, without asking them to make a key by hand.',
             'breaking' => false,
             'changes' => [

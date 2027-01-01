@@ -47,7 +47,7 @@
 
       <x-modal.form :title="__('New folder')" :confirm="__('Add the folder')" method="post" :action="$tree->newFolderUrl()">
         <x-slot:trigger>
-          <button type="button" role="menuitem" @click="open = true; menuOpen = false" class="{{ $item }} text-ink">
+          <button type="button" role="menuitem" @click="menuOpen = false; $refs.menuTrigger.focus(); open = true" class="{{ $item }} text-ink">
             <x-icon name="folder" :size="15" />
             {{ __('New folder') }}
           </button>
@@ -108,7 +108,7 @@
             aria-label="{{ __('Folder name') }}"
             maxlength="255"
             @keydown.escape.prevent="$el.value = @js($folder['name']); renaming = false"
-            @blur="if (renaming) $el.form.requestSubmit()"
+            @blur="if (renaming && $el.value === $el.defaultValue) { renaming = false } else if (renaming) { $el.form.requestSubmit() }"
             class="h-8 w-full rounded-md border border-ink bg-input px-2 text-sm text-ink focus-ring-field"
           />
         </x-form>
@@ -151,7 +151,7 @@
             @if ($folder['canDelete'])
               <x-modal.form :title="$folder['deleteTitle']" :confirm="__('Delete the folder')" method="delete" :action="$folder['destroyUrl']">
                 <x-slot:trigger>
-                  <button type="button" role="menuitem" @click="open = true; menuOpen = false" class="{{ $item }} text-error">
+                  <button type="button" role="menuitem" @click="menuOpen = false; $refs.menuTrigger.focus(); open = true" class="{{ $item }} text-error">
                     {{ __('Delete folder') }}
                   </button>
                 </x-slot:trigger>

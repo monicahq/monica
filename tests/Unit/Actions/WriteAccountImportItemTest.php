@@ -74,6 +74,7 @@ use App\Notifications\AccountImportEnded;
 use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Illuminate\Database\Connection;
+use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Arr;
@@ -1290,6 +1291,34 @@ final class WriteAccountImportItemTest extends TestCase
             'an unreadable start day' => [['started_on' => 'not-a-date']],
             'an unreadable snooze day' => [['snoozed_until' => 'not-a-date']],
         ];
+    }
+
+    #[Test]
+    public function it_updates_a_contact_as_often_however_many_notes_the_file_holds(): void
+    {
+        $updates = 0;
+        DB::listen(function (QueryExecuted $query) use (&$updates): void {
+            if (str_starts_with(str_replace(['"', '`'], '', $query->sql), 'update contacts')) {
+                $updates++;
+            }
+        });
+        $import = $this->started();
+        $item = $this->itemOfDwight($import);
+        $payload = $item->payload;
+        $updatesWith = function (int $notes) use ($import, $item, $payload, &$updates): int {
+            $item->update(['payload' => [...$payload, 'notes' => array_fill(0, $notes, ['body' => 'Bears. Beets.'])], 'outcome' => null]);
+            $updates = 0;
+
+            new WriteAccountImportItem(user: $import->user, import: $import, item: $item->refresh())->execute();
+
+            return $updates;
+        };
+
+        $withOneNote = $updatesWith(1);
+        $withFiveNotes = $updatesWith(5);
+
+        $this->assertGreaterThan(0, $withOneNote);
+        $this->assertSame($withOneNote, $withFiveNotes);
     }
 
     /** @param array<string, mixed>|null $keepInTouch */

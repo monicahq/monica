@@ -38,6 +38,18 @@ final class MagicLinkControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_stops_taking_requests_after_six_in_a_minute(): void
+    {
+        Notification::fake();
+
+        for ($i = 0; $i < 6; $i++) {
+            $this->post(route('auth.magicLink.create'), ['email' => 'michael.scott@dundermifflin.com']);
+        }
+
+        $this->post(route('auth.magicLink.create'), ['email' => 'michael.scott@dundermifflin.com'])->assertTooManyRequests();
+    }
+
+    #[Test]
     public function it_emails_a_link(): void
     {
         Notification::fake();

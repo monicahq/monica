@@ -4,7 +4,7 @@ title: Miten Monica on jäsennelty
 description: Ymmärrä, miten tilit, holvit, yhteystiedot, profiilit ja mallit liittyvät toisiinsa ja mikä kuuluu mihinkin Monicassa.
 slug: miten-monica-on-jasennelty
 section: aloita-tasta
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Miten Monica on jäsennelty
@@ -21,9 +21,12 @@ Kaikki kirjaamasi on yhden tilin sisällä, näin:
   - **Holvit**, yksi tai useampi. Monica aloittaa sinulle holvilla **Henkilökohtainen**.
     - **Yhteystiedot**: kirjaamasi ihmiset, kuten Rachel Green ja Ross Geller.
     - **Profiilit**: tietueet asioista, jotka eivät ole ihmisiä, esimerkiksi lemmikistä.
-- **Mallit**, jotka antavat jokaiselle yhteystiedolle ja profiilille sen välilehdet, osiot ja kentät.
+    - **Omaisuus**: omistamasi tavarat, kuten polkupyörä, korjaushistorioineen.
+    - **Tietopankki**: muistiinpanojen ja listojen kansiot. Katso @doc(knowledge.introduction).
+  - **Sijainnit**: paikat, joita voit käyttää eri holveissa, kuten autotallisi.
+  - **Mallit**, jotka antavat jokaiselle yhteystiedolle ja profiilille sen välilehdet, osiot ja kentät.
 
-Alla olevat osiot käsittelevät kutakin vuorollaan.
+Esimerkiksi kahdella eri holveissa olevalla polkupyörällä voi olla sama autotalli. Kummankin polkupyörän historia pysyy sen omassa holvissa.
 
 ## Tilisi on vain sinun
 
@@ -49,7 +52,7 @@ Jokainen yhteystieto on täsmälleen yhdessä holvissa. Monica ei vielä osaa si
 
 Ero on tärkeä suhteiden kannalta. Ross voi olla Rachelin **ystävä**, koska molemmat ovat ihmisiä. Suhteet yhdistävät vain yhteystietoja, joten profiili ei koskaan näy yhteystiedon **Suhteet**-välilehdellä.
 
-## Mallit muotoilevat jokaisen sivun
+## Mallit muotoilevat yhteystietojen ja profiilien sivut
 
 Malli päättää, mitä sivulla on: mitä välilehtiä sillä on, mitä osioita kukin välilehti näyttää ja mitä kenttiä kukin osio tarjoaa. Jokainen uusi holvi käyttää mallia **Perusyhteystieto** ihmisille ja mallia **Peruseläin** lemmikeille. Monica antaa sinulle myös mallit **Perusasiat**, **Ystävät ja perhe**, **Ammatillinen verkosto** ja **Täysi muotokuva** ihmisille ja **Eläin** lemmikeille, joista voit valita niiden sijaan.
 
@@ -61,7 +64,7 @@ Voit muuttaa mallia tai rakentaa oman, jotta se sisältää sen, mikä sinulle o
 
 Jotkin Monican ajatukset ovat kiinteitä, koska muu tuote nojaa niihin: tili, holvi, yhteystieto, suhde, aktiviteetti ja muistutus. Yhteystiedolla on esimerkiksi aina nimi, joka koostuu tavallisista osistaan.
 
-Kaiken muun voit muotoilla malleilla. Syntymäpäivä tai sukupuoli ei ole sisäänrakennettu: ne ovat tavallisia kenttiä, jotka **Perusyhteystieto** sattuu tarjoamaan, ja voit poistaa ne tai lisätä omia kenttiä.
+Yhteystiedossa tai profiilissa valitset kentät mallien avulla. Esimerkiksi **Perusyhteystieto** tarjoaa syntymäpäivän ja sukupuolen kentät. Voit poistaa ne tai lisätä omia kenttiä. Omaisuudessa kentät määräytyvät sen tyypin mukaan. Tietopankin listassa valitset sarakkeet itse.
 
 ## Yhteystieto, joka edustaa sinua
 

@@ -18,7 +18,7 @@ final class ImageDecodingMemoryTest extends TestCase
     #[Test]
     public function it_finds_room_for_an_image_that_fits_in_the_memory_left(): void
     {
-        $limit = (string) ini_get('memory_limit');
+        $limit = ini_get('memory_limit');
 
         ini_set('memory_limit', (string) (memory_get_usage(true) + 64 * 1024 * 1024));
 
@@ -33,7 +33,7 @@ final class ImageDecodingMemoryTest extends TestCase
     #[Test]
     public function it_finds_room_for_any_image_when_memory_has_no_limit(): void
     {
-        $limit = (string) ini_get('memory_limit');
+        $limit = ini_get('memory_limit');
 
         ini_set('memory_limit', '-1');
 

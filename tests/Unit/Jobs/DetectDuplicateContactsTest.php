@@ -246,6 +246,22 @@ final class DetectDuplicateContactsTest extends TestCase
     }
 
     #[Test]
+    public function it_never_proposes_the_user_over_a_shared_value(): void
+    {
+        $vault = Vault::factory()->create();
+        $field = $this->identifyingField($vault);
+        $michael = Contact::factory()->create(['vault_id' => $vault->id, 'first_name' => 'Michael', 'last_name' => 'Scott', 'is_me' => true]);
+        $holly = $this->contactIn($vault, 'Holly', 'Flax');
+
+        $this->valueFor($michael, $field, 'home@dundermifflin.com');
+        $this->valueFor($holly, $field, 'home@dundermifflin.com');
+
+        new DetectDuplicateContacts(subject: $vault)->handle();
+
+        $this->assertDatabaseCount('contact_duplicate_candidates', 0);
+    }
+
+    #[Test]
     public function it_never_pairs_contacts_of_two_vaults(): void
     {
         $vault = Vault::factory()->create();
@@ -291,6 +307,22 @@ final class DetectDuplicateContactsTest extends TestCase
 
         $this->assertDatabaseCount('contact_duplicate_candidates', 1);
         $this->assertNotNull(ContactDuplicateCandidate::query()->firstOrFail()->dismissed_at);
+    }
+
+    #[Test]
+    public function it_remembers_a_dismissed_pair_that_stopped_looking_alike(): void
+    {
+        $vault = Vault::factory()->create();
+        $this->contactIn($vault, 'Jim', 'Halpert');
+        $jimmy = $this->contactIn($vault, 'Jimmy', 'Halpert');
+        new DetectDuplicateContacts(subject: $vault)->handle();
+        $candidate = ContactDuplicateCandidate::query()->sole();
+        $candidate->update(['dismissed_at' => now()]);
+
+        $jimmy->displayNameRepresentation->update(['given_name' => 'Dwight', 'family_name' => 'Schrute']);
+        new DetectDuplicateContacts(subject: $vault)->handle();
+
+        $this->assertNotNull($candidate->fresh()?->dismissed_at);
     }
 
     #[Test]

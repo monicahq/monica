@@ -8,7 +8,7 @@
 
 **Input**: User description: "Add a full text search engine"
 
-Product rules: `spec/spec.md` section 13. [SearchIndexEntry](../../spec/models/054-search-index-entry-not-yet.md) is not built: each record is a document in the search engine (research.md). This feature is the free text half of section 13; structured filtering on field values is a later feature.
+Product rules: `spec/spec.md` section 13. SearchIndexEntry is not built: each record is a document in the search engine (research.md). This feature is the free text half of section 13; structured filtering on field values is a later feature.
 
 ## Clarifications
 

@@ -104,7 +104,7 @@ $folderParam = ['name' => 'folder', 'type' => 'uuid', 'required' => true, 'descr
 
 return [
     'name' => 'Knowledge folders',
-    'description' => 'The folders of a vault\'s Knowledge, which group its notes and lists by theme: Home, Travel, Health. Folders are flat, never nested, and a vault that holds Knowledge keeps at least one.',
+    'description' => "The folders of a vault's Knowledge, which group its notes and lists by theme: Home, Travel, Health. Folders are flat, never nested, and a vault that holds Knowledge keeps at least one.",
     'sections' => [
         [
             'id' => 'knowledge-folders-index',
@@ -118,8 +118,8 @@ return [
             'method' => 'GET',
             'path' => '/vaults/{vault}/knowledge/folders',
             'examplePath' => "/vaults/{$vaultSlug}/knowledge/folders",
-            'description' => 'List every folder of a vault\'s Knowledge in its order, each with the ids and titles of its notes and lists.',
-            'body' => ['It is the table of contents of the vault\'s Knowledge. Read a note or a list through its own endpoint.'],
+            'description' => "List every folder of a vault's Knowledge in its order, each with the ids and titles of its notes and lists.",
+            'body' => ["It is the table of contents of the vault's Knowledge. Read a note or a list through its own endpoint."],
             'rateLimit' => $rateLimit,
             'pathParams' => [$vaultParam],
             'returns' => 'Every knowledge folder object of the vault, or an empty list. A vault of another account answers 404.',
@@ -132,7 +132,7 @@ return [
             'method' => 'POST',
             'path' => '/vaults/{vault}/knowledge/folders',
             'examplePath' => "/vaults/{$vaultSlug}/knowledge/folders",
-            'description' => 'Add a folder to a vault\'s Knowledge, after the folders already there.',
+            'description' => "Add a folder to a vault's Knowledge, after the folders already there.",
             'body' => ['The change is written to the account log.'],
             'rateLimit' => $rateLimit,
             'pathParams' => [$vaultParam],
@@ -171,7 +171,7 @@ return [
             'method' => 'DELETE',
             'path' => '/vaults/{vault}/knowledge/folders/{folder}',
             'examplePath' => "/vaults/{$vaultSlug}/knowledge/folders/{$warehouseId}",
-            'description' => 'Delete a folder of a vault\'s Knowledge, moving its notes and lists to another folder or deleting them with it.',
+            'description' => "Delete a folder of a vault's Knowledge, moving its notes and lists to another folder or deleting them with it.",
             'body' => [
                 'Name another folder of the same vault as move_to to keep the notes and lists. Without it they are deleted for good with the folder.',
                 'The last folder of a vault cannot be deleted, and is refused with 422 and “The last folder cannot be deleted. Knowledge needs at least one.”',

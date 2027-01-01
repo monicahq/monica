@@ -28,6 +28,7 @@ class FieldPositionController extends Controller
 
         $validated = $request->validate([
             'position' => ['required', 'integer', 'min:1'],
+            'direction' => ['nullable', 'in:up,down'],
         ]);
 
         if ($field->section_version_id !== $structureVersionSection->section_version_id) {
@@ -57,6 +58,8 @@ class FieldPositionController extends Controller
         return redirect()->route('settings.templateBuilder.index', [
             'template' => $template,
             'page' => $structureVersionSection->structureVersionPage->key,
-        ]);
+        ])
+            ->with('status', __('“:name” is moved to position :position.', ['name' => $target->label, 'position' => $validated['position']]))
+            ->with('moved', ['field', $target->id, $validated['direction'] ?? null]);
     }
 }

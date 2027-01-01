@@ -4,7 +4,7 @@ title: Wie Monica aufgebaut ist
 description: Verstehen Sie, wie Konten, Tresore, Kontakte, Profile und Vorlagen in Monica zusammenpassen und was wozu gehört.
 slug: wie-monica-aufgebaut-ist
 section: hier-beginnen
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Wie Monica aufgebaut ist
@@ -21,9 +21,12 @@ Alles, was Sie festhalten, liegt in einem Konto, so:
   - **Tresore**, einer oder mehrere. Monica beginnt für Sie mit **Persönlich**.
     - **Kontakte**: die Personen, die Sie festhalten, etwa Rachel Green und Ross Geller.
     - **Profile**: Einträge zu Dingen, die keine Personen sind, etwa ein Haustier.
-- **Vorlagen**, die jedem Kontakt und jedem Profil seine Tabs, Abschnitte und Felder geben.
+    - **Besitz**: Dinge, die Ihnen gehören, etwa ein Fahrrad, mit ihrem Reparaturverlauf.
+    - **Wissen**: Ordner mit Notizen und Listen. Siehe @doc(knowledge.introduction).
+  - **Standorte**: Orte, die Sie in mehreren Tresoren verwenden können, etwa Ihre Garage.
+  - **Vorlagen**, die jedem Kontakt und jedem Profil seine Tabs, Abschnitte und Felder geben.
 
-Die folgenden Abschnitte gehen diese Punkte der Reihe nach durch.
+Zum Beispiel können zwei Fahrräder in verschiedenen Tresoren dieselbe Garage nutzen. Der Verlauf jedes Fahrrads bleibt in seinem eigenen Tresor.
 
 ## Ihr Konto gehört Ihnen allein
 
@@ -49,7 +52,7 @@ Ein **Profil** ist ein Eintrag zu etwas, das keine Person ist, etwa einem Hausti
 
 Der Unterschied spielt bei Beziehungen eine Rolle. Ross kann Rachels **befreundete Person** sein, weil beide Menschen sind. Beziehungen verbinden nur Kontakte, deshalb erscheint ein Profil nie auf dem Tab **Beziehungen** eines Kontakts.
 
-## Vorlagen formen jede Seite
+## Vorlagen formen die Seiten von Kontakten und Profilen
 
 Eine Vorlage bestimmt, was eine Seite enthält: welche Tabs sie hat, welche Abschnitte jeder Tab zeigt und welche Felder jeder Abschnitt anbietet. Jeder neue Tresor verwendet **Einfacher Kontakt** für Personen und **Einfaches Tier** für Haustiere. Monica gibt Ihnen außerdem **Das Wesentliche**, **Freunde und Familie**, **Berufliches Netzwerk** und **Vollständiges Porträt** für Personen und **Tier** für Haustiere zur Auswahl.
 
@@ -61,7 +64,7 @@ Sie können eine Vorlage ändern oder eine eigene erstellen, damit sie enthält,
 
 Manche Konzepte in Monica stehen fest, weil sich der Rest des Produkts auf sie stützt: das Konto, der Tresor, der Kontakt, die Beziehung, die Aktivität und die Erinnerung. Ein Kontakt hat zum Beispiel immer einen Namen, der aus den üblichen Teilen besteht.
 
-Alles andere formen Sie selbst mit Vorlagen. Ein Geburtstag oder ein Geschlecht ist nicht fest eingebaut: Das sind gewöhnliche Felder, die **Einfacher Kontakt** zufällig mitbringt, und Sie können sie entfernen oder eigene Felder hinzufügen.
+Bei einem Kontakt oder Profil wählen Sie die Felder über Vorlagen. Zum Beispiel bringt **Einfacher Kontakt** Felder für Geburtstag und Geschlecht mit. Sie können sie entfernen oder eigene Felder hinzufügen. Bei einem Besitztum bestimmt sein Typ die Felder. In einer Liste unter Wissen wählen Sie die Spalten.
 
 ## Der Kontakt, der Sie selbst darstellt
 

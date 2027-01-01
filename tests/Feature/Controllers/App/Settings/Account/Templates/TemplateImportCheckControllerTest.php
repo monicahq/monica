@@ -63,6 +63,21 @@ final class TemplateImportCheckControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_moves_focus_to_the_result_of_the_check(): void
+    {
+        $user = User::factory()->create();
+        $file = StructureFile::encode(StructureFile::ofTemplate($this->publishedTemplate($user)));
+
+        $this->actingAs($user)->post(route('settings.templateImportCheck.create'), ['file' => $file])
+            ->assertStatus(200)
+            ->assertSeeInOrder(['tabindex="-1" x-autofocus', 'This file can be imported'], false);
+
+        $this->actingAs($user)->post(route('settings.templateImportCheck.create'), ['file' => '{"monica": {"format": "csv", "format_version": 1}}'])
+            ->assertStatus(200)
+            ->assertSeeInOrder(['tabindex="-1" x-autofocus', 'This file cannot be imported'], false);
+    }
+
+    #[Test]
     public function it_never_renders_what_was_pasted_as_markup(): void
     {
         $user = User::factory()->create();
