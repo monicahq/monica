@@ -63,7 +63,7 @@ resources/docs/api, resources/docs/api-changelog, docs/portal, changelog, lang
 
 ## Order of work
 
-Each step is a pull request that leaves the product whole, with its own API pages, guide page, What's new entry, translations and `definition-of-done`.
+Everything ships in one pull request, #8652. Each step leaves the branch green. API pages come with their routes. The guide, What's new entry, translations and `definition-of-done` come once, at the end.
 
 1. **Room in the tool list** (R10). Shorten descriptions until the ordinary list is at most 187,000 bytes, with no name, parameter or rule changed. If that fails, stop and ask the maintainer.
 2. **Tasks, assignees, links and relationships** (US1, US2, US5, US7). Schema, models, `VaultPeople`, actions, API, 16 tools, contact merge, link purge, open task count, export and import. `RemovePersonFromVaultTasks` covers assignments.
