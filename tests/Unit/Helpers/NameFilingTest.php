@@ -43,6 +43,7 @@ final class NameFilingTest extends TestCase
             'he_IL' => ['he_IL', [['אברהם', 'תמר', null], ['ביטון', 'יוסף', null], ['כהן', 'נועה', null], ['לוי', 'איתי', null], ['מזרחי', 'מיכל', null]], ['תמר', 'יוסף', 'נועה', 'איתי', 'מיכל']],
             'hu_HU' => ['hu_HU', [['Balogh', 'Zoltán', null], ['Horváth', 'Péter', null], ['Kovács', 'László', null], ['Nagy', 'Erzsébet', null], ['Tóth', 'Anna', null]], ['Zoltán', 'Péter', 'László', 'Erzsébet', 'Anna']],
             'is_IS' => ['is_IS', [['Stefánsson', 'Jón', null], ['Guðmundsdóttir', 'Björk', null], ['Jónsdóttir', 'Anna', null], ['Árnadóttir', 'Sigríður', null], ['Þórsson', 'Kristján', null]], ['Anna', 'Björk', 'Jón', 'Kristján', 'Sigríður']],
+            'hy_AM' => ['hy_AM', [['Աբրահամյան', 'Լիլիթ', null], ['Գրիգորյան', 'Արամ', null], ['Խաչատրյան', 'Նարե', null], ['Հարությունյան', 'Դավիթ', null], ['Մկրտչյան', 'Անի', null]], ['Լիլիթ', 'Արամ', 'Նարե', 'Դավիթ', 'Անի']],
             'id_ID' => ['id_ID', [['Hidayat', 'Rina', null], ['Nugroho', 'Siti', null], ['Pratama', 'Budi', null], ['Santoso', 'Dewi', null], ['Wibowo', 'Agus', null]], ['Agus', 'Budi', 'Dewi', 'Rina', 'Siti']],
             'it_IT' => ['it_IT', [['Bianchi', 'Sofia', null], ['Colombo', 'Marco', null], ['Esposito', 'Luca', null], ['Rossi', 'Giulia', null], ['Russo', 'Alessandro', null]], ['Sofia', 'Marco', 'Luca', 'Giulia', 'Alessandro']],
             'ja_JP' => ['ja_JP', [['あおき', 'はると', null], ['いとう', 'なおき', null], ['かとう', 'たろう', null], ['さとう', 'けんじ', null], ['たなか', 'あい', null]], ['はると', 'なおき', 'たろう', 'けんじ', 'あい']],

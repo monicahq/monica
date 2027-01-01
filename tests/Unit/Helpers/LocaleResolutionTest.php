@@ -146,6 +146,8 @@ final class LocaleResolutionTest extends TestCase
             'macau, which reads traditional chinese' => ['zh-MO', 'zh_TW'],
             'ukrainian, named' => ['uk-UA', 'uk_UA'],
             'ukrainian with no region' => ['uk', 'uk_UA'],
+            'armenian, named' => ['hy-AM', 'hy_AM'],
+            'armenian with no region' => ['hy', 'hy_AM'],
             'hebrew, named' => ['he-IL', 'he_IL'],
             'hebrew with no region' => ['he', 'he_IL'],
             'american english, named' => ['en-US', 'en_US'],

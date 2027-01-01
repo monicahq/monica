@@ -38,6 +38,7 @@ return [
         'he' => 'he_IL',
         'hi' => 'hi_IN',
         'hu' => 'hu_HU',
+        'hy' => 'hy_AM',
         'id' => 'id_ID',
         'is' => 'is_IS',
         'it' => 'it_IT',
