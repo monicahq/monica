@@ -62,7 +62,7 @@ A running instance serves its own documentation:
 | `/docs/api` | The reference of the JSON API |
 | `/docs/mcp` | The tools the MCP server offers to AI assistants |
 
-The [documentation index](docs/README.md) connects the user guide, product specification and engineering rules.
+The [documentation index](docs/README.md) connects the user guide, product strategy and engineering rules.
 
 ## Contribute
 

@@ -13,7 +13,7 @@ To use Monica today, start with the [user guide](https://my.monicahq.com/docs). 
 | Contribute to Monica | [Contributing guide](../CONTRIBUTING.md) |
 | Run Monica locally | [Developer setup](contributing/developer-setup.md) |
 | Set up payments on the hosted service | [Stripe configuration](operations/stripe.md) |
-| Understand how the product works | [Product specification](../spec/spec.md) and [model rules](../spec/models/) |
+| Understand how the product works | [Product invariants](../.specify/memory/constitution.md#product-invariants) and [feature specifications](../specs/) |
 | Understand who Monica serves | [Primary audiences](STRATEGY.md#primary-audiences) and [the role of collaboration](STRATEGY.md#the-role-of-collaboration) |
 | Propose a feature | [Product decision questions](STRATEGY.md#how-we-make-product-decisions) and [previous feature decisions](../specs/) |
 | Check an engineering constraint | [Constitution](../.specify/memory/constitution.md) |

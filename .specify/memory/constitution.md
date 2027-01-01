@@ -1,14 +1,15 @@
 <!--
 Sync Impact Report
-Version change: 2.21.0 -> 3.0.0
-Rationale: replacing the blanket ban on collaboration with conditions for shared spaces changes a
-product invariant: MAJOR. Personal accounts and private links keep their existing access rules.
+Version change: 3.0.0 -> 3.1.0
+Rationale: the `spec/` folder is removed. The account and sharing rules it held move here,
+and what a feature does is written in its own folder under `specs/`. No principle changes, but the
+guidance on where product rules live does: MINOR.
 
-Modified: Product Invariants (optional collaboration), Governance (strategy takes precedence).
-Added: XII. Personal Data Is Portable.
-Removed: the permanent prohibition on collaboration.
+Modified: Product Invariants (link to the account rules), repository layout, Governance.
+Added: Current account and sharing rules.
+Removed: the `spec/` entry of the repository layout.
 
-Follow-up owed: close the adoption gaps listed in XII. This supersedes the temporary export
+Follow-up owed: close the adoption gaps listed in XII. Version 3.0.0 superseded the temporary export
 exclusion in specs/104-knowledge FR-012 without changing its restriction on sharing.
 -->
 # Monica Constitution
@@ -269,7 +270,7 @@ an amendment.
 - [Collaboration](../../docs/STRATEGY.md#the-role-of-collaboration) is optional. Before anyone can
   jointly maintain records, maintainers MUST approve a dedicated specification covering ownership,
   access grants and revocation, departure, continuity, deletion and portable exports. Until then,
-  [the current account rules](../../spec/spec.md#41-one-account-one-person) remain binding.
+  [the current account and sharing rules](#current-account-and-sharing-rules) remain binding.
   Joining a space MUST NOT expose private records. Access MUST be explicit, limited and revocable.
   Tools and assistants MUST stay within both the person's rights and the access delegated to them.
   Shared knowledge MUST survive the departure of any one participant, including the creator.
@@ -304,6 +305,20 @@ an amendment.
   stamped on an account, and a self hosted instance meters nobody. A feature MUST NOT exist on one
   deployment only.
 
+### Current account and sharing rules
+
+These rules apply until maintainers approve a specification for shared editing.
+
+- An account belongs to one person and has one sign-in identity. There are no account invitations,
+  member roles or jointly editable vaults.
+- A group organizes contacts and grants no access.
+- A private link gives read access to one contact record or one vault. The recipient needs no Monica
+  account and never becomes a user of the account that shared it. Sharing a vault creates no shared
+  notifications and no collective ownership.
+- The person sharing chooses whether a link includes files, life events, relationships, sensitive
+  fields and other sections. The journal of a link records its creation, its last consultation and
+  its revocation.
+
 ## Technology and Architecture Constraints
 
 - Backend: PHP 8.4 or later on the current major version of Laravel. Frontend: Blade, Tailwind
@@ -331,7 +346,6 @@ an amendment.
   - `tests/`: `Unit` mirroring the application namespace, `Feature` for controllers and views, and
     `Fixtures` for any class a test needs. The suite runs on PHPUnit. Pest is not installed, and
     adding it is an amendment.
-  - `spec/`: the written product specification. It holds no code.
 - `app/Http/Controllers` holds two namespaces: `App` for the signed in application, on
   `routes/web.php`, and `Api` for the JSON API, on `routes/api.php`, with its resource classes in
   `app/Http/Resources`. A public marketing site would get a third, `Marketing`, which does not exist
@@ -419,9 +433,9 @@ an amendment.
 ## Governance
 
 [Monica's strategy](../../docs/STRATEGY.md) defines why Monica exists and what belongs in it.
-The [product specification](../../spec/spec.md) defines what the product does. This file defines
-how it is built. Where `spec/` or this file conflicts with the strategy,
-the strategy wins, and the pull request that discovers the conflict MUST correct the other document.
+This file defines the rules the product obeys and how it is built. Where a spec or this file conflicts
+with the strategy, the strategy wins, and the pull request that discovers the conflict MUST correct
+the other document.
 The strategy itself changes only by a deliberate decision of the maintainers.
 
 This constitution supersedes every other convention and habit. Where it conflicts with a comment, a
@@ -431,13 +445,12 @@ that discovers it MUST say which and fix it rather than leave both standing. The
 an adoption gap explicitly listed in the relevant principle. Unrelated changes need not close it
 and no change may widen it.
 
-Within the strategy, `spec/` is the source of truth for what the product does: `spec/spec.md` for the
-product itself, and the numbered files in `spec/models/` for each object's rules. This file governs
-how the product is built and which of the spec's rules are non-negotiable. Where the two touch the
-same subject, the spec decides what the product does and this file decides how it is built, and
-neither may be contradicted silently. The open questions the spec lists MUST be answered in the
-spec before code depends on them: an implementation choice buried in a pull request is not an answer
-to a question the product has not settled.
+This file holds the product rules every feature obeys: the Product Invariants and the current account
+and sharing rules. What a feature does is written in its spec, in its own folder under `specs/`, and
+neither may contradict the other silently. An earlier spec records the decision at the time; where
+two specs disagree, the later one wins. The open questions a spec lists MUST be answered in that spec
+before code depends on them: an implementation choice buried in a pull request is not an answer to a
+question the product has not settled.
 
 Amendments are proposed as a pull request that changes this file, states what changed and why, and
 lists any code or documentation that must follow. An amendment is adopted when that pull request
@@ -457,4 +470,4 @@ test and the translations for the change under review, and to say which of the t
 change had to satisfy. Complexity that steps outside these principles MUST be justified in the pull
 request or removed.
 
-**Version**: 3.0.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01
+**Version**: 3.1.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01

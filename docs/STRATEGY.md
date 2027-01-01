@@ -137,7 +137,7 @@ The problem matters more than the organization's label. A charity's need to reme
 
 Collaboration should help people maintain one reliable record together without duplicating information or giving up privacy. Monica should be as natural to use alone as it is to use together.
 
-Shared editing is a direction for the product. [Today's personal accounts and read-only links](../spec/spec.md#41-one-account-one-person) do not provide it.
+Shared editing is a direction for the product. [Today's personal accounts and read-only links](../.specify/memory/constitution.md#current-account-and-sharing-rules) do not provide it.
 
 ## What Monica is not
 
@@ -241,7 +241,7 @@ This document is the authoritative reference for Monica's product strategy. Othe
 | Question | Authoritative source |
 | --- | --- |
 | Should we build this? | [Product strategy](#how-we-make-product-decisions) |
-| What should it do? | [Product specification](../spec/spec.md) and [model rules](../spec/models/) |
+| What should it do? | [Product invariants](../.specify/memory/constitution.md#product-invariants) and the latest [feature specification](../specs/) of the area |
 | How should we build it? | [Constitution](../.specify/memory/constitution.md) |
 | What did we decide for a particular feature? | [Feature specifications](../specs/) at the time of the decision |
 | What can people do today? | Behaviour verified in the version they use |
