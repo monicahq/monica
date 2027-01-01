@@ -1,0 +1,10 @@
+/node_modules/
+/dist/
+/coverage/
+.DS_Store
+.env
+.env.*
+__pycache__/
+.claude/settings.local.json
+.specify/extensions/.cache/
+.specify/extensions/*/.specify-dev/

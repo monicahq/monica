@@ -1,0 +1,31 @@
+name: Pull request title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  title:
+    name: Validate PR title
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - name: Check the title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types='feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert'
+          scopes='core|api|adapters|i18n|docs|tests|deps|build|ci'
+          pattern="^($types)\(($scopes)\)!?: [a-z0-9].*[^. ]$"
+          if [[ ! "$TITLE" =~ $pattern ]]; then
+            echo "The title must read type(scope): sentence, with a scope from README.md, no final period." >&2
+            echo "Title received: $TITLE" >&2
+            exit 1
+          fi

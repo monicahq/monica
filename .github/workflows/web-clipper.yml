@@ -1,0 +1,159 @@
+name: Web clipper
+
+on:
+  pull_request:
+    paths: [web-clipper/**, .github/workflows/web-clipper.yml]
+  push:
+    branches: [main]
+    paths: [web-clipper/**, .github/workflows/web-clipper.yml]
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    working-directory: web-clipper
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  detect:
+    name: Detect the extension
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # to check out the code
+    outputs:
+      extension: ${{ steps.package.outputs.extension }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Source code without a package.json is an error, so the extension jobs cannot be skipped by accident.
+      - id: package
+        run: |
+          if [ -f package.json ]; then
+            echo "extension=true" >> "$GITHUB_OUTPUT"
+          elif [ -d src ]; then
+            echo "::error::src/ exists without a package.json, so the extension cannot be checked."
+            exit 1
+          else
+            echo "extension=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  quality:
+    name: Format, lint and types
+    needs: detect
+    if: needs.detect.outputs.extension == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # to check out the code
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: web-clipper/package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run format:check
+      - run: bun run lint
+      - run: bun run typecheck
+
+  test:
+    name: Test
+    needs: detect
+    if: needs.detect.outputs.extension == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read # to check out the code
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: web-clipper/package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run test:coverage
+
+  build:
+    name: Build (${{ matrix.browser }})
+    needs: detect
+    if: needs.detect.outputs.extension == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read # to check out the code
+    env:
+      BROWSER: ${{ matrix.browser }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: web-clipper/package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run "build:$BROWSER"
+      - name: Check the permissions of the built package
+        run: scripts/check-manifest.sh "dist/$BROWSER/manifest.json"
+      - name: Validate the package with Mozilla's linter
+        if: matrix.browser == 'firefox'
+        run: bun run lint:firefox
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extension-${{ matrix.browser }}
+          path: web-clipper/dist/${{ matrix.browser }}
+          if-no-files-found: error
+          retention-days: 7
+
+  dependencies:
+    name: Dependencies
+    needs: detect
+    if: needs.detect.outputs.extension == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # to check out the code
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: web-clipper/package.json
+      - run: bun install --frozen-lockfile
+      - run: bun audit
+
+  scripts:
+    name: Scripts
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # to check out the code
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck scripts/*.sh
+
+  required:
+    name: Required checks
+    if: always()
+    needs: [detect, quality, test, build, dependencies, scripts]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        working-directory: .
+        run: exit 1

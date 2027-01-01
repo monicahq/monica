@@ -31,6 +31,7 @@
 /.devcontainer
 /scripts
 /tests
+/web-clipper
 .gitattributes
 .gitignore
 .mcp.json

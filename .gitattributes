@@ -15,6 +15,7 @@
 /.vscode export-ignore
 /scripts export-ignore
 /tests export-ignore
+/web-clipper export-ignore
 .gitattributes export-ignore
 .gitignore export-ignore
 .mcp.json export-ignore

@@ -1,16 +1,14 @@
 <!--
 Sync Impact Report
-Version change: 3.0.0 -> 3.1.0
-Rationale: the `spec/` folder is removed. The account and sharing rules it held move here,
-and what a feature does is written in its own folder under `specs/`. No principle changes, but the
-guidance on where product rules live does: MINOR.
+Version change: 3.1.0 -> 3.2.0
+Rationale: the browser extension starts in this repository until it has its own, so the layout gains
+one temporary top-level folder: MINOR.
 
-Modified: Product Invariants (link to the account rules), repository layout, Governance.
-Added: Current account and sharing rules.
-Removed: the `spec/` entry of the repository layout.
+Added: the `web-clipper/` entry of the repository layout.
 
-Follow-up owed: close the adoption gaps listed in XII. Version 3.0.0 superseded the temporary export
-exclusion in specs/104-knowledge FR-012 without changing its restriction on sharing.
+Follow-up owed: remove that entry when the extension moves out (web-clipper/EXTRACTION.md). Close the
+adoption gaps listed in XII. Version 3.0.0 superseded the temporary export exclusion in
+specs/104-knowledge FR-012 without changing its restriction on sharing.
 -->
 # Monica Constitution
 
@@ -346,6 +344,9 @@ These rules apply until maintainers approve a specification for shared editing.
   - `tests/`: `Unit` mirroring the application namespace, `Feature` for controllers and views, and
     `Fixtures` for any class a test needs. The suite runs on PHPUnit. Pest is not installed, and
     adding it is an amendment.
+  - `web-clipper/`: the browser extension, its specification and its tests, temporary until it moves
+    to its own repository. Nothing in Monica depends on it, and the PHP rules of this file do not
+    apply to it.
 - `app/Http/Controllers` holds two namespaces: `App` for the signed in application, on
   `routes/web.php`, and `Api` for the JSON API, on `routes/api.php`, with its resource classes in
   `app/Http/Resources`. A public marketing site would get a third, `Marketing`, which does not exist
@@ -470,4 +471,4 @@ test and the translations for the change under review, and to say which of the t
 change had to satisfy. Complexity that steps outside these principles MUST be justified in the pull
 request or removed.
 
-**Version**: 3.1.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01
+**Version**: 3.2.0 | **Ratified**: 2026-08-20 | **Last Amended**: 2027-01-01

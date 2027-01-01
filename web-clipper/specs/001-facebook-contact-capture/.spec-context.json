@@ -1,0 +1,52 @@
+{
+  "workflow": "speckit",
+  "specName": "Monica Web Clipper V1, Facebook Contact Capture",
+  "branch": "main",
+  "currentStep": "tasks",
+  "status": "ready-to-implement",
+  "history": [
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2027-01-01T19:42:53.417Z"
+    },
+    {
+      "step": "specify",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2027-01-01T19:44:42.485Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2027-01-01T19:58:06.486Z"
+    },
+    {
+      "step": "plan",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2027-01-01T19:58:06.656Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "start",
+      "by": "extension",
+      "at": "2027-01-01T19:58:48.594Z"
+    },
+    {
+      "step": "tasks",
+      "substep": null,
+      "kind": "complete",
+      "by": "extension",
+      "at": "2027-01-01T19:58:48.707Z"
+    }
+  ],
+  "workingBranch": "2027-01-01-web-clipper-folder"
+}
