@@ -1,11 +1,10 @@
 {{-- The lines of the actions menu that mark a contact as deceased, change the date and remove the status. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{-- @var \App\ViewModels\Vaults\ContactDeceasedBlock $deceased --}}
 @php
-  $item = 'flex w-full cursor-pointer items-center gap-2.5 min-h-8 rounded-md px-2.5 text-start font-sans text-base text-ink transition-colors hover:bg-hover focus-ring-inset';
   $dialog = old('deceased_dialog');
   $reminders = ! $deceased->isDeceased() && $deceased->refusal() === null ? $deceased->reminders() : [];
   $base = $deceased->state();
@@ -48,9 +47,9 @@
   @if ($deceased->refusal() !== null)
     <p id="contact-deceased-refusal" class="px-2.5 py-1.5 text-xs text-pretty text-muted">{{ $deceased->refusal() }}</p>
 
-    <button type="button" role="menuitem" aria-disabled="true" aria-describedby="contact-deceased-refusal" class="{{ $item }} cursor-default text-muted hover:bg-transparent">
+    <x-actions-menu.item aria-disabled="true" aria-describedby="contact-deceased-refusal">
       {{ __('Mark as deceased') }}
-    </button>
+    </x-actions-menu.item>
   @else
     <x-modal.form
       :title="__('Mark :name as deceased', ['name' => $deceased->name()])"
@@ -62,9 +61,9 @@
       return-focus-to-menu
     >
       <x-slot:trigger>
-        <button type="button" role="menuitem" aria-haspopup="dialog" @click="open = true; menuOpen = false" class="{{ $item }}">
+        <x-actions-menu.item aria-haspopup="dialog" @click="open = true; menuOpen = false">
           {{ __('Mark as deceased') }}
-        </button>
+        </x-actions-menu.item>
       </x-slot:trigger>
 
       <div x-data="deceasedDialog(@js($state))" class="flex flex-col gap-6">
@@ -218,9 +217,9 @@
     return-focus-to-menu
   >
     <x-slot:trigger>
-      <button type="button" role="menuitem" aria-haspopup="dialog" @click="open = true; menuOpen = false" class="{{ $item }}">
+      <x-actions-menu.item aria-haspopup="dialog" @click="open = true; menuOpen = false">
         {{ __('Edit death information') }}
-      </button>
+      </x-actions-menu.item>
     </x-slot:trigger>
 
     <div x-data="deceasedDialog(@js($editState))" class="flex flex-col gap-4">
@@ -249,9 +248,9 @@
     return-focus-to-menu
   >
     <x-slot:trigger>
-      <button type="button" role="menuitem" aria-haspopup="dialog" @click="open = true; menuOpen = false" class="{{ $item }}">
+      <x-actions-menu.item aria-haspopup="dialog" @click="open = true; menuOpen = false">
         {{ __('Remove deceased status') }}
-      </button>
+      </x-actions-menu.item>
     </x-slot:trigger>
 
     <input type="hidden" name="deceased_dialog" value="remove" />

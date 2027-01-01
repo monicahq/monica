@@ -1,6 +1,6 @@
 {{-- Who is signed in, and the menu their picture opens: their settings and the way out. --}}
 {{--
-  SPDX-FileCopyrightText: 2016-2026 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
+  SPDX-FileCopyrightText: 2016-2027 Monica Team and contributors <https://github.com/monicahq/monica/graphs/contributors>
   SPDX-License-Identifier: AGPL-3.0-or-later
 --}}
 {{--
@@ -40,14 +40,10 @@
   <form action="{{ route('auth.login.destroy') }}" method="post">
     @csrf
 
-    <button
-      type="submit"
-      role="menuitem"
-      class="flex w-full cursor-pointer items-center gap-2.5 min-h-8 rounded-md px-2.5 text-start font-sans text-base text-ink transition-colors hover:bg-hover focus-ring-inset"
-    >
+    <x-actions-menu.item type="submit">
       <x-icon name="key" :size="16" :stroke-width="1.5" class="shrink-0" />
 
       {{ __('Sign out') }}
-    </button>
+    </x-actions-menu.item>
   </form>
 </x-actions-menu>
