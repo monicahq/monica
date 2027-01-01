@@ -76,6 +76,24 @@ final class GroupMemberControllerTest extends TestCase
     }
 
     #[Test]
+    public function it_still_names_the_person_chosen_when_a_date_is_refused(): void
+    {
+        Queue::fake();
+        [$user, $vault, $group] = $this->scrantonBranch();
+        $pam = Contact::factory()->create(['account_id' => $user->account_id, 'vault_id' => $vault->id, 'first_name' => 'Pam', 'last_name' => 'Beesly']);
+        $form = route('groups.members.new', ['vault' => $vault, 'group' => $group]);
+
+        $this->actingAs($user)->from($form)->followingRedirects()->post(route('groups.members.create', ['vault' => $vault, 'group' => $group]), [
+            'contact' => $pam->uuid,
+            'joined_on' => '2010-05-10',
+            'left_on' => '2005-05-10',
+        ])
+            ->assertOk()
+            ->assertSee('Somebody cannot leave a group before they joined it.')
+            ->assertSee('Pam Beesly');
+    }
+
+    #[Test]
     public function it_records_that_somebody_left(): void
     {
         Queue::fake();

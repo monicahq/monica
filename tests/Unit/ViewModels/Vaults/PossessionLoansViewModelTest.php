@@ -128,6 +128,34 @@ final class PossessionLoansViewModelTest extends TestCase
         $this->assertSame([], $viewModel->rows());
     }
 
+    #[Test]
+    public function a_new_loan_sent_back_refused_still_names_the_contact_chosen(): void
+    {
+        [$user, $mug] = $this->mug();
+        $this->withOldInput(['contact_id' => $this->contact($mug, 'Andy', 'Bernard')->uuid]);
+
+        $this->assertSame('Andy Bernard', new PossessionLoansViewModel(user: $user, possession: $mug)->form()['contactName']);
+    }
+
+    #[Test]
+    public function a_loan_edited_and_sent_back_refused_names_the_contact_chosen_instead(): void
+    {
+        [$user, $mug] = $this->mug();
+        $loan = PossessionLoan::factory()->active()->create(['possession_id' => $mug->id, 'contact_id' => $this->contact($mug, 'Andy', 'Bernard')->id]);
+        $this->withOldInput(['contact_id' => $this->contact($mug, 'Erin', 'Hannon')->uuid]);
+
+        $this->assertSame('Erin Hannon', new PossessionLoansViewModel(user: $user, possession: $mug, editing: $loan)->form()['contactName']);
+    }
+
+    /** @param  array<string, mixed>  $input */
+    private function withOldInput(array $input): void
+    {
+        $session = $this->app['session.store'];
+        $session->flashInput($input);
+
+        request()->setLaravelSession($session);
+    }
+
     /** @return array{User, Possession} */
     private function mug(): array
     {
