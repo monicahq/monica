@@ -4,7 +4,7 @@ title: Emlékeztető beállítása
 description: Kérd meg a Monicát, hogy szóljon egy személyről egy általad választott napon és időpontban, egyszer vagy ismétlődő ütemezéssel.
 slug: emlekezteto-beallitasa
 section: emlekeztetok-es-ertesitesek
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Emlékeztető beállítása
@@ -13,7 +13,7 @@ Kérd meg a Monicát, hogy szóljon valamiről, ami egy személyhez kapcsolódik
 
 Tegyük fel, hogy Joey-nak a jövő héten meghallgatása van, és szeretnél emlékezni arra, hogy megkérdezd, hogyan ment. Hozzáadsz egy emlékeztetőt Joey oldalán, és a Monica szól a napon.
 
-Az itt hozzáadott emlékeztető egy névjegyhez tartozik. A Monica magán a napon szól, a választott időpontban, egyszer minden bekapcsolt csatornán. Soha nem küld semmit a nap előtt.
+Az itt hozzáadott emlékeztető egy névjegyhez tartozik. A feladatra vonatkozó emlékeztetőt egy asszisztens vagy egy szkript adja hozzá, ahogy a @doc(tasks.overview) oldal elmagyarázza. A Monica magán a napon szól, a választott időpontban, egyszer minden bekapcsolt csatornán. Soha nem küld semmit a nap előtt.
 
 ## Születésnapok és más dátumok
 

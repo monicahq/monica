@@ -4,7 +4,7 @@ title: Svaraðu áminningu
 description: Segðu Monica hvort þú mundir eða gleymdir þegar dagur áminningar kemur, og finndu hvað er á eftir áætlun eða framundan.
 slug: svardu-aminningu
 section: aminningar-og-tilkynningar
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Svaraðu áminningu
@@ -44,6 +44,8 @@ Svar er endanlegt. Þegar þú hefur svarað dagsetningu geturðu ekki breytt sv
 
 Dagsetning sem þú skilur eftir ósvaraða helst undir **Á eftir áætlun**. Hún kemur ekki í veg fyrir að næstu dagsetningar komi.
 
+Áminning getur líka búið til verkefni í hvert sinn sem hún kemur, eins og @doc(tasks.overview) útskýrir. Dagsetningunni og verkefninu er lokað hvoru í sínu lagi: að svara dagsetningunni lýkur ekki verkefninu og að ljúka verkefninu svarar ekki dagsetningunni.
+
 ## Þegar áminning stöðvast
 
 Áminning getur stöðvast sjálfkrafa og síða hennar segir þá hvers vegna:
@@ -51,6 +53,7 @@ Dagsetning sem þú skilur eftir ósvaraða helst undir **Á eftir áætlun**. H
 - **Ekkert er sent á meðan færslan er eydd.** Tengiliðnum sem hún snerist um var eytt.
 - **Þessi áminning hefur enga dagsetningu til að fylgja.** Hún las dagsetningu úr reit og dagsetningin var hreinsuð. Skrifaðu dagsetninguna aftur á tengiliðinn, með **Minntu mig á þessa dagsetningu** hakað, til að búa til nýja áminningu.
 - **Þessi áminning hefur engan reit til að lesa.** Reitur sem hún las var tekinn af sniðmáti tengiliðarins. Settu reitinn aftur og áminningin byrjar sjálfkrafa aftur.
+- **Ekkert er sent á meðan verkefnið er lokað.** Opnaðu verkefnið aftur og dagsetningarnar sem eru enn framundan koma aftur.
 
 ## Næstu skref
 

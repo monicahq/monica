@@ -4,7 +4,7 @@ title: Széfek
 description: Ismerd meg, mit tartalmaz egy széf, mikor segít egy második, és miért kell széfet választanod, mielőtt valakit hozzáadsz.
 slug: szefek
 section: szefek
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Széfek
@@ -23,5 +23,6 @@ Válaszd ki a széfet, mielőtt valakit hozzáadsz, mert a Monica nem tud névje
 2. @doc(vaults.settings). Nevezz át egy széfet, változtasd meg a színét, és válaszd ki a sablont, amelyből az új névjegyek indulnak.
 3. @doc(vaults.delete). Távolíts el egy széfet és mindent, ami benne van.
 4. @doc(vaults.trash). Állítsd vissza, amit töröltél, vagy töröld végleg.
+5. @doc(tasks.overview). Tartsd az elintéznivalóidat azok mellett, akikről szólnak.
 
 A monicahq.com-on az ingyenes csomag egy széfet tartalmaz, így a másodikhoz teljes hozzáférés kell.

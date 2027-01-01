@@ -4,7 +4,7 @@ title: Ord som Monica använder
 description: Slå upp vad varje ord som Monica använder betyder, från konto och administratör till mall och valv.
 slug: ord-som-monica-anvander
 section: referens
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Ord som Monica använder
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Avsnitt** | En grupp av fält på en sida, till exempel **Kontaktuppgifter**. |
 | **Känsligt fält** | Ett fält som är dolt på skärmen tills du visar det, och som lämnas utanför delningslänkar om du inte tar med det. Se @doc(concepts.privacy). |
 | **Delningslänk** | En privat, skrivskyddad adress till en kontakts sida. Se @doc(sharing.create-link). |
+| **Uppgift** | En sak du tänker göra, sparad i ett valv intill det den gäller. Uppgifter har ingen egen skärm än. Se @doc(tasks.overview). |
 | **Mall** | Formen på en kontakts sida: dess sidor, avsnitt och fält, publicerade i versioner. Se @doc(templates.versions). |
 | **Värdelista** | Valen som ett fält erbjuder, till exempel kontaktkategorierna. Se @doc(customise.value-lists). |
 | **Valv** | Ett fack för en del av ditt liv, med egna kontakter och påminnelser. Ett valv är varken en grupp människor eller ett delat utrymme. Se @doc(vaults.introduction). |

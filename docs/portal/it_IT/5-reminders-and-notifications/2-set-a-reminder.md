@@ -4,7 +4,7 @@ title: Imposta un promemoria
 description: Chiedi a Monica di avvisarti riguardo a una persona nel giorno e all’ora che scegli, una volta o con una ripetizione.
 slug: imposta-un-promemoria
 section: promemoria-e-notifiche
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Imposta un promemoria
@@ -13,7 +13,7 @@ Chiedi a Monica di avvisarti di qualcosa che riguarda una persona, nel giorno ch
 
 Supponiamo che Joey abbia un provino la settimana prossima e tu voglia ricordarti di chiedergli com’è andata. Aggiungi un promemoria sulla pagina di Joey, e Monica ti avvisa quel giorno.
 
-Un promemoria che aggiungi qui appartiene a un contatto. Monica ti avvisa nel giorno stesso, all’ora che scegli, una volta su ogni canale che hai attivato. Non invia mai nulla in anticipo.
+Un promemoria che aggiungi qui appartiene a un contatto. Un promemoria su un compito viene aggiunto da un assistente o da uno script, come spiega @doc(tasks.overview). Monica ti avvisa nel giorno stesso, all’ora che scegli, una volta su ogni canale che hai attivato. Non invia mai nulla in anticipo.
 
 ## Compleanni e altre date
 

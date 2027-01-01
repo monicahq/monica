@@ -137,9 +137,9 @@ description: "Task list for tasks"
 - [X] T077 [P] Write the What's new entry with the changelog skill in changelog/
 - [X] T078 [P] Assert the same number of queries for 1 and 50 tasks in tests/Feature/Controllers/Api/Tasks/TaskControllerTest.php, and time a filtered page of 10,000 tasks once (SC-002)
 - [X] T079 Run the generation 100 times in parallel on MySQL and PostgreSQL from a throwaway script (SC-003) and report the result in the pull request
-- [ ] T080 Inspect the vault's reminder screens holding a task's reminder (upcoming, sent, history, detail, trash) with the take-screenshot skill, and attach them to the pull request
-- [ ] T081 Translate every new string and page with the translations skill in lang/*.json and docs/portal/
-- [ ] T082 Run the definition-of-done skill over the branch, then rewrite the title and description of the pull request for the whole feature
+- [X] T080 Inspect the vault's reminder screens holding a task's reminder (upcoming, sent, history, detail, trash) with the take-screenshot skill, and attach them to the pull request
+- [X] T081 Translate every new string and page with the translations skill in lang/*.json and docs/portal/
+- [X] T082 Run the definition-of-done skill over the branch, then rewrite the title and description of the pull request for the whole feature
 
 ## Dependencies
 

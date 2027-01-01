@@ -4,7 +4,7 @@ title: Hatırlatıcı ayarlayın
 description: Monica’dan bir kişi hakkında, seçtiğiniz bir gün ve saatte, bir kez ya da yinelenen bir takvimle size haber vermesini isteyin.
 slug: hatirlatici-ayarlayin
 section: hatirlaticilar-ve-bildirimler
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Hatırlatıcı ayarlayın
@@ -13,7 +13,7 @@ Monica’dan bir kişiyle ilgili bir şey hakkında, seçtiğiniz bir günde, bi
 
 Diyelim ki Joey’nin gelecek hafta bir seçmesi var ve ona nasıl geçtiğini sormayı hatırlamak istiyorsunuz. Joey’nin sayfasına bir hatırlatıcı eklersiniz, Monica da size o gün haber verir.
 
-Burada eklediğiniz bir hatırlatıcı bir kişiye aittir. Monica size günün kendisinde, seçtiğiniz saatte, açtığınız her kanalda bir kez haber verir. Günden önce hiçbir şey göndermez.
+Burada eklediğiniz bir hatırlatıcı bir kişiye aittir. Bir görevle ilgili hatırlatıcı ise @doc(tasks.overview) sayfasında anlatıldığı gibi bir asistan ya da bir betik tarafından eklenir. Monica size günün kendisinde, seçtiğiniz saatte, açtığınız her kanalda bir kez haber verir. Günden önce hiçbir şey göndermez.
 
 ## Doğum günleri ve diğer tarihler
 

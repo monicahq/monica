@@ -4,7 +4,7 @@ title: Monica가 쓰는 용어
 description: 계정과 관리자부터 템플릿과 보관함까지, Monica가 쓰는 각 용어가 무슨 뜻인지 찾아보세요.
 slug: monicaga-sseuneun-yongeo
 section: chamgo-jaryo
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Monica가 쓰는 용어
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **섹션** | **연락처 정보**처럼 페이지에서 필드를 묶은 것. |
 | **민감한 필드** | 내가 보이게 할 때까지 화면에서 가려지고, 포함하기로 하지 않으면 공유 링크에서 빠지는 필드. @doc(concepts.privacy)를 참고하세요. |
 | **공유 링크** | 연락처 한 명의 페이지로 가는, 읽기만 가능한 비공개 주소. @doc(sharing.create-link)를 참고하세요. |
+| **작업** | 하려고 마음먹은 일 하나로, 관련된 것 곁에 보관함에 보관됩니다. 작업에는 아직 화면이 없습니다. @doc(tasks.overview)를 참고하세요. |
 | **템플릿** | 연락처 페이지의 모양. 페이지, 섹션, 필드로 이루어지며 버전으로 게시됩니다. @doc(templates.versions)를 참고하세요. |
 | **값 목록** | 연락처의 분류처럼 필드가 제공하는 선택지. @doc(customise.value-lists)를 참고하세요. |
 | **보관함** | 내 삶의 한 부분을 담는 칸으로, 자기만의 연락처와 리마인더가 있습니다. 보관함은 사람들의 그룹도, 공유 공간도 아닙니다. @doc(vaults.introduction)을 참고하세요. |

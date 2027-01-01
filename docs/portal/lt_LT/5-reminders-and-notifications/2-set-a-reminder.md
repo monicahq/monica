@@ -4,7 +4,7 @@ title: Nustatykite priminimą
 description: Paprašykite Monica pranešti apie žmogų jūsų pasirinktą dieną ir laiką, vieną kartą arba pagal pasikartojantį grafiką.
 slug: nustatykite-priminima
 section: priminimai-ir-pranesimai
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Nustatykite priminimą
@@ -13,7 +13,7 @@ Paprašykite Monica pranešti apie tai, kas susiję su žmogumi, jūsų pasirink
 
 Tarkime, kitą savaitę Joey turi perklausą ir norite nepamiršti paklausti, kaip sekėsi. Pridedate priminimą Joey puslapyje, o Monica jums praneša tą dieną.
 
-Čia pridėtas priminimas priklauso kontaktui. Monica praneša pačią dieną, jūsų pasirinktu laiku, vieną kartą kiekvienu jūsų įjungtu kanalu. Ji niekada nesiunčia nieko prieš tą dieną.
+Čia pridėtas priminimas priklauso kontaktui. Priminimą apie užduotį prideda asistentas arba scenarijus, kaip paaiškina @doc(tasks.overview). Monica praneša pačią dieną, jūsų pasirinktu laiku, vieną kartą kiekvienu jūsų įjungtu kanalu. Ji niekada nesiunčia nieko prieš tą dieną.
 
 ## Gimtadieniai ir kitos datos
 

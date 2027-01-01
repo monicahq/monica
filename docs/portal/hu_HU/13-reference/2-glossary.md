@@ -4,7 +4,7 @@ title: A Monica szavai
 description: Nézd meg, mit jelent a Monica minden szava, a fióktól és a rendszergazdától a sablonig és a széfig.
 slug: a-monica-szavai
 section: referencia
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # A Monica szavai
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Szakasz** | Mezők csoportja egy oldalon, például az **Elérhetőségek**. |
 | **Bizalmas mező** | Mező, amely rejtve van a képernyőn, amíg meg nem jeleníted, és kimarad a megosztási hivatkozásokból, hacsak nem veszed bele. Lásd a @doc(concepts.privacy) oldalt. |
 | **Megosztási hivatkozás** | Privát, csak olvasható cím egy névjegy oldalához. Lásd a @doc(sharing.create-link) oldalt. |
+| **Feladat** | Egyetlen dolog, amit meg akarsz tenni, egy széfben tartva amellett, amiről szól. A feladatoknak még nincs saját képernyőjük. Lásd a @doc(tasks.overview) oldalt. |
 | **Sablon** | A névjegy oldalának alakja: az oldalai, szakaszai és mezői, verziókban közzétéve. Lásd a @doc(templates.versions) oldalt. |
 | **Értéklista** | A választási lehetőségek, amelyeket egy mező kínál, például a névjegyek kategóriái. Lásd a @doc(customise.value-lists) oldalt. |
 | **Széf** | Rekesz az életed egy részének, saját névjegyekkel és emlékeztetőkkel. A széf nem emberek csoportja és nem megosztott tér. Lásd a @doc(vaults.introduction) oldalt. |

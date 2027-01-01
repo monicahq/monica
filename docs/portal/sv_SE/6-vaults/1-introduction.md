@@ -4,7 +4,7 @@ title: Valv
 description: Lär dig vad ett valv innehåller, när ett andra valv hjälper och varför du bör välja valv innan du lägger till någon.
 slug: valv
 section: valv
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Valv
@@ -23,5 +23,6 @@ Välj valv innan du lägger till någon, eftersom Monica inte kan flytta en kont
 2. @doc(vaults.settings). Byt namn på ett valv, ändra dess färg och välj mallen som nya kontakter utgår från.
 3. @doc(vaults.delete). Radera ett valv och allt i det.
 4. @doc(vaults.trash). Återställ något du har raderat eller radera det för gott.
+5. @doc(tasks.overview). Ha det du behöver göra intill de människor det gäller.
 
 På monicahq.com rymmer den gratisplanen ett valv, så för ett andra krävs full åtkomst.

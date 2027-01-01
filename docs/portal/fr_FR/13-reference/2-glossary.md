@@ -4,7 +4,7 @@ title: Les mots que Monica emploie
 description: Retrouvez ce que signifie chaque mot que Monica emploie, de compte et administrateur à modèle et coffre.
 slug: les-mots-que-monica-emploie
 section: reference
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Les mots que Monica emploie
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Section** | Un groupe de champs sur une page, comme **Coordonnées**. |
 | **Champ sensible** | Un champ masqué à l’écran jusqu’à ce que vous le révéliez, et laissé de côté dans les liens de partage sauf si vous l’y incluez. Voyez @doc(concepts.privacy). |
 | **Lien de partage** | Une adresse privée, en lecture seule, vers la page d’un contact. Voyez @doc(sharing.create-link). |
+| **Tâche** | Une chose que vous comptez faire, gardée dans un coffre près de ce qu’elle concerne. Les tâches n’ont pas encore d’écran. Voyez @doc(tasks.overview). |
 | **Modèle** | La forme de la page d’un contact : ses pages, ses sections et ses champs, publiés par versions. Voyez @doc(templates.versions). |
 | **Liste de valeurs** | Les choix qu’un champ propose, comme les catégories de contacts. Voyez @doc(customise.value-lists). |
 | **Coffre** | Un compartiment pour une partie de votre vie, qui contient ses propres contacts et ses propres rappels. Un coffre n’est pas un groupe de personnes ni un espace partagé. Voyez @doc(vaults.introduction). |

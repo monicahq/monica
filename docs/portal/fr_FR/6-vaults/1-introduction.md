@@ -4,7 +4,7 @@ title: Coffres
 description: Découvrez ce que contient un coffre, quand un deuxième coffre est utile, et pourquoi il faut choisir le coffre avant d’ajouter quelqu’un.
 slug: coffres
 section: coffres
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Coffres
@@ -23,5 +23,6 @@ Choisissez le coffre avant d’ajouter quelqu’un, car Monica ne peut pas dépl
 2. @doc(vaults.settings). Renommez un coffre, changez sa couleur et choisissez le modèle dont partent les nouveaux contacts.
 3. @doc(vaults.delete). Supprimez un coffre et tout ce qu’il contient.
 4. @doc(vaults.trash). Récupérez ce que vous avez supprimé, ou supprimez-le définitivement.
+5. @doc(tasks.overview). Gardez ce que vous avez à faire près des personnes concernées.
 
 Sur monicahq.com, la formule gratuite comprend un seul coffre : un deuxième coffre demande donc l’accès complet.

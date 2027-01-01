@@ -4,7 +4,7 @@ title: Cofres
 description: Saiba o que um cofre guarda, quando um segundo ajuda e porque deve escolher o cofre antes de adicionar alguém.
 slug: cofres
 section: cofres
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Cofres
@@ -23,5 +23,6 @@ Escolha o cofre antes de adicionar alguém, porque o Monica não consegue mover 
 2. @doc(vaults.settings). Mude o nome de um cofre, altere a sua cor e escolha o modelo de que os novos contactos partem.
 3. @doc(vaults.delete). Remova um cofre e tudo o que tem dentro.
 4. @doc(vaults.trash). Recupere algo que eliminou ou elimine-o definitivamente.
+5. @doc(tasks.overview). Guarde o que tem de fazer junto das pessoas a que diz respeito.
 
 No monicahq.com, o plano gratuito inclui um cofre, pelo que um segundo requer acesso completo.

@@ -4,7 +4,7 @@ title: Słowa używane w Monici
 description: Sprawdź, co znaczy każde słowo używane w Monici, od konta i administratora po szablon i sejf.
 slug: slowa-uzywane-w-monici
 section: informacje-referencyjne
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Słowa używane w Monici
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Sekcja** | Grupa pól na stronie, na przykład **Dane kontaktowe**. |
 | **Pole wrażliwe** | Pole ukryte na ekranie, dopóki go nie odkryjesz, i pomijane w linkach do udostępniania, chyba że je uwzględnisz. Zobacz @doc(concepts.privacy). |
 | **Link do udostępniania** | Prywatny adres tylko do odczytu do strony jednego kontaktu. Zobacz @doc(sharing.create-link). |
+| **Zadanie** | Jedna rzecz, którą zamierzasz zrobić, przechowywana w sejfie przy tym, czego dotyczy. Zadania nie mają jeszcze własnego ekranu. Zobacz @doc(tasks.overview). |
 | **Szablon** | Kształt strony kontaktu: jej strony, sekcje i pola, publikowane w wersjach. Zobacz @doc(templates.versions). |
 | **Lista wartości** | Wybory, które oferuje pole, na przykład kategorie kontaktów. Zobacz @doc(customise.value-lists). |
 | **Sejf** | Przegródka na jedną część twojego życia, z własnymi kontaktami i przypomnieniami. Sejf nie jest grupą osób ani wspólną przestrzenią. Zobacz @doc(vaults.introduction). |

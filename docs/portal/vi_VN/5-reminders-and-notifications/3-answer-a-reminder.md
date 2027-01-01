@@ -4,7 +4,7 @@ title: Trả lời lời nhắc
 description: Cho Monica biết bạn đã nhớ hay đã quên khi đến ngày của một lời nhắc, và tìm những gì đã quá hạn hoặc sắp tới.
 slug: tra-loi-loi-nhac
 section: loi-nhac-va-thong-bao
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Trả lời lời nhắc
@@ -44,6 +44,8 @@ Câu trả lời là cuối cùng. Một khi bạn trả lời một ngày, bạ
 
 Một ngày bạn để chưa trả lời vẫn nằm dưới **Quá hạn**. Nó không ngăn các ngày tiếp theo đến.
 
+Một lời nhắc cũng có thể tạo một việc mỗi lần đến hạn, như @doc(tasks.overview) giải thích. Ngày và việc được khép lại riêng: trả lời ngày đó không hoàn thành việc, và hoàn thành việc không trả lời ngày đó.
+
 ## Khi một lời nhắc dừng lại
 
 Một lời nhắc có thể tự dừng, và trang của nó sẽ cho biết lý do:
@@ -51,6 +53,7 @@ Một lời nhắc có thể tự dừng, và trang của nó sẽ cho biết l�
 - **Không có gì được gửi khi bản ghi đã bị xóa.** Liên hệ mà nó nói về đã bị xóa.
 - **Lời nhắc này không có ngày để theo.** Nó đọc một ngày từ một trường, và ngày đó đã bị xóa. Hãy ghi lại ngày trên liên hệ, với **Nhắc tôi về ngày này** được đánh dấu, để tạo một lời nhắc mới.
 - **Lời nhắc này không có trường để đọc.** Trường mà nó đọc đã bị gỡ khỏi mẫu của liên hệ. Hãy đặt trường trở lại, và lời nhắc tự bắt đầu lại.
+- **Không có gì được gửi khi việc đã đóng.** Mở lại việc đó thì những ngày còn sắp tới sẽ trở lại.
 
 ## Các bước tiếp theo
 

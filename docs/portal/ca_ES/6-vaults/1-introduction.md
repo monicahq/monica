@@ -4,7 +4,7 @@ title: Caixes fortes
 description: Descobreix què conté una caixa forta, quan n’ajuda una segona i per què has de triar la caixa forta abans d’afegir algú.
 slug: caixes-fortes
 section: caixes-fortes
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Caixes fortes
@@ -23,5 +23,6 @@ Tria la caixa forta abans d’afegir algú, perquè Monica no pot moure un conta
 2. @doc(vaults.settings). Canvia el nom d’una caixa forta, canvia’n el color i tria la plantilla de la qual parteixen els contactes nous.
 3. @doc(vaults.delete). Elimina una caixa forta i tot el que conté.
 4. @doc(vaults.trash). Recupera alguna cosa que has eliminat, o elimina-la definitivament.
+5. @doc(tasks.overview). Guarda el que has de fer al costat de les persones de qui tracta.
 
 A monicahq.com, el pla gratuït conté una sola caixa forta, de manera que una segona requereix accés complet.

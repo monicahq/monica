@@ -4,7 +4,7 @@ title: Monica’nın kullandığı sözcükler
 description: Monica’nın kullandığı her sözcüğün, hesaptan ve yöneticiden şablona ve kasaya kadar ne anlama geldiğini arayın.
 slug: monicanin-kullandigi-sozcukler
 section: basvuru-kaynagi
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Monica’nın kullandığı sözcükler
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Bölüm** | Bir sayfadaki alanların bir grubu, örneğin **İletişim bilgileri**. |
 | **Hassas alan** | Siz gösterene kadar ekranda gizli olan ve dahil etmediğiniz sürece paylaşım bağlantılarının dışında bırakılan bir alan. Bkz. @doc(concepts.privacy). |
 | **Paylaşım bağlantısı** | Bir kişinin sayfasına giden, özel, salt okunur bir adres. Bkz. @doc(sharing.create-link). |
+| **Görev** | Yapmayı düşündüğünüz, ilgili olduğu şeyin yanında bir kasada tutulan tek bir şey. Görevlerin henüz bir ekranı yok. Bkz. @doc(tasks.overview). |
 | **Şablon** | Bir kişinin sayfasının biçimi: sürümler hâlinde yayımlanan sayfaları, bölümleri ve alanları. Bkz. @doc(templates.versions). |
 | **Değer listesi** | Bir alanın sunduğu seçenekler, örneğin kişi kategorileri. Bkz. @doc(customise.value-lists). |
 | **Kasa** | Hayatınızın bir bölümü için, kendi kişilerini ve hatırlatıcılarını tutan bir bölme. Kasa bir kişi grubu değildir ve paylaşılan bir alan değildir. Bkz. @doc(vaults.introduction). |

@@ -4,7 +4,7 @@ title: Monican käyttämät sanat
 description: Katso, mitä kukin Monican käyttämä sana tarkoittaa, tilistä ja ylläpitäjästä malliin ja holviin.
 slug: sanasto
 section: viite
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Monican käyttämät sanat
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Osio** | Kenttien ryhmä sivulla, esimerkiksi **Yhteystiedot**. |
 | **Arkaluonteinen kenttä** | Kenttä, joka on piilotettu näytöllä, kunnes paljastat sen, ja jätetty pois jakolinkeistä, ellet sisällytä sitä. Katso @doc(concepts.privacy). |
 | **Jakolinkki** | Yksityinen, vain luettava osoite yhden yhteystiedon sivulle. Katso @doc(sharing.create-link). |
+| **Tehtävä** | Yksi asia, jonka aiot tehdä, säilytettynä holvissa sen vieressä, mitä se koskee. Tehtävillä ei ole vielä omaa näkymää. Katso @doc(tasks.overview). |
 | **Malli** | Yhteystiedon sivun muoto: sen sivut, osiot ja kentät, julkaistuina versioina. Katso @doc(templates.versions). |
 | **Arvolista** | Valinnat, joita kenttä tarjoaa, esimerkiksi yhteystietojen luokat. Katso @doc(customise.value-lists). |
 | **Holvi** | Osasto elämäsi yhdelle osalle, jolla on omat yhteystietonsa ja muistutuksensa. Holvi ei ole ihmisryhmä eikä jaettu tila. Katso @doc(vaults.introduction). |

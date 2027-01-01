@@ -4,7 +4,7 @@ title: Eine Erinnerung einrichten
 description: Bitten Sie Monica, Sie an einem Tag und zu einer Uhrzeit Ihrer Wahl auf eine Person hinzuweisen, einmalig oder nach einem Wiederholungsplan.
 slug: erinnerung-einrichten
 section: erinnerungen-und-benachrichtigungen
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Eine Erinnerung einrichten
@@ -13,7 +13,7 @@ Bitten Sie Monica, Sie an einem Tag Ihrer Wahl auf etwas hinzuweisen, das mit ei
 
 Sagen wir, Joey hat nächste Woche ein Vorsprechen, und Sie möchten ihn danach fragen, wie es lief. Sie fügen auf Joeys Seite eine Erinnerung hinzu, und Monica sagt es Ihnen an dem Tag.
 
-Eine Erinnerung, die Sie hier hinzufügen, gehört zu einem Kontakt. Monica sagt Ihnen am Tag selbst Bescheid, zu der Uhrzeit, die Sie wählen, einmal auf jedem Kanal, den Sie eingeschaltet haben. Sie sendet nie etwas vorab.
+Eine Erinnerung, die Sie hier hinzufügen, gehört zu einem Kontakt. Eine Erinnerung zu einer Aufgabe fügt ein Assistent oder ein Skript hinzu, wie @doc(tasks.overview) erklärt. Monica sagt Ihnen am Tag selbst Bescheid, zu der Uhrzeit, die Sie wählen, einmal auf jedem Kanal, den Sie eingeschaltet haben. Sie sendet nie etwas vorab.
 
 ## Geburtstage und andere Daten
 

@@ -4,7 +4,7 @@ title: Ustaw przypomnienie
 description: Poproś Monicę, aby powiedziała ci o osobie w wybranym dniu i o wybranej godzinie, jednorazowo lub według powtarzającego się harmonogramu.
 slug: ustaw-przypomnienie
 section: przypomnienia-i-powiadomienia
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Ustaw przypomnienie
@@ -13,7 +13,7 @@ Poproś Monicę, aby powiedziała ci o czymś, co dotyczy osoby, w wybranym dniu
 
 Powiedzmy, że Joey ma w przyszłym tygodniu przesłuchanie i chcesz pamiętać, żeby zapytać go, jak poszło. Dodajesz przypomnienie na stronie Joeya, a Monica powie ci o tym w tym dniu.
 
-Przypomnienie dodane tutaj należy do kontaktu. Monica mówi ci o nim w samym dniu, o wybranej godzinie, raz na każdym włączonym kanale. Nigdy nie wysyła niczego przed tym dniem.
+Przypomnienie dodane tutaj należy do kontaktu. Przypomnienie o zadaniu dodaje asystent lub skrypt, tak jak wyjaśnia @doc(tasks.overview). Monica mówi ci o nim w samym dniu, o wybranej godzinie, raz na każdym włączonym kanale. Nigdy nie wysyła niczego przed tym dniem.
 
 ## Urodziny i inne daty
 

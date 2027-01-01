@@ -4,7 +4,7 @@ title: Las palabras que usa Monica
 description: Consulte qué significa cada palabra que usa Monica, desde administrador y bóveda hasta cuenta y plantilla.
 slug: glosario
 section: referencia
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Las palabras que usa Monica
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Sección** | Un grupo de campos de una página, como **Datos de contacto**. |
 | **Campo sensible** | Un campo oculto en pantalla hasta que lo revela, y que se deja fuera de los enlaces para compartir salvo que lo incluya. Consulte @doc(concepts.privacy). |
 | **Enlace para compartir** | Una dirección privada, de solo lectura, a la página de un contacto. Consulte @doc(sharing.create-link). |
+| **Tarea** | Una cosa que tiene intención de hacer, guardada en una bóveda junto a aquello de lo que trata. Las tareas todavía no tienen pantalla. Consulte @doc(tasks.overview). |
 | **Plantilla** | La forma de la página de un contacto: sus páginas, secciones y campos, publicada en versiones. Consulte @doc(templates.versions). |
 | **Lista de valores** | Las opciones que ofrece un campo, como las categorías de contactos. Consulte @doc(customise.value-lists). |
 | **Bóveda** | Un compartimento para una parte de su vida, con sus propios contactos y recordatorios. Una bóveda no es un grupo de personas ni un espacio compartido. Consulte @doc(vaults.introduction). |

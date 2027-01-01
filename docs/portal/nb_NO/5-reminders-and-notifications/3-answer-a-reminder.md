@@ -4,7 +4,7 @@ title: Svar på en påminnelse
 description: Si til Monica om du husket eller glemte det når dagen for en påminnelse kommer, og finn det som er forfalt eller kommer.
 slug: svar-pa-en-paminnelse
 section: paminnelser-og-varsler
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Svar på en påminnelse
@@ -44,6 +44,8 @@ Et svar er endelig. Når du har svart på en dato, kan du ikke endre svaret, og 
 
 En dato du lar stå ubesvart, blir stående under **Forfalt**. Den hindrer ikke de neste datoene i å komme.
 
+En påminnelse kan også opprette en oppgave hver gang den kommer, slik @doc(tasks.overview) forklarer. Datoen og oppgaven lukkes hver for seg: å svare på datoen fullfører ikke oppgaven, og å fullføre oppgaven svarer ikke på datoen.
+
 ## Når en påminnelse stopper
 
 En påminnelse kan stoppe av seg selv, og siden den forklarer da hvorfor:
@@ -51,6 +53,7 @@ En påminnelse kan stoppe av seg selv, og siden den forklarer da hvorfor:
 - **Ingenting sendes mens posten er slettet.** Kontakten den handler om, ble slettet.
 - **Denne påminnelsen har ingen dato å følge.** Den leste en dato fra et felt, og datoen ble tømt. Skriv datoen på nytt på kontakten, med **Minn meg på denne datoen** avkrysset, for å bygge en ny påminnelse.
 - **Denne påminnelsen har ikke noe felt å lese.** Feltet den leste, ble tatt bort fra kontaktens mal. Sett feltet tilbake, så starter påminnelsen igjen av seg selv.
+- **Ingenting sendes mens oppgaven er lukket.** Åpne oppgaven på nytt, så kommer datoene som ennå ikke har kommet, tilbake.
 
 ## Neste steg
 

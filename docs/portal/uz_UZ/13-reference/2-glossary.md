@@ -4,7 +4,7 @@ title: Monica ishlatadigan soʻzlar
 description: Monica ishlatadigan har bir soʻz nimani anglatishini, hisobdan administratorgacha va shablondan seyfgacha, koʻring.
 slug: monica-ishlatadigan-sozlar
 section: malumotnoma
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # Monica ishlatadigan soʻzlar
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Boʻlim** | Sahifadagi maydonlar guruhi, masalan, **Kontakt maʻlumotlari**. |
 | **Maxfiy maydon** | Siz koʻrsatmaguningizcha ekranda yashirin turadigan va qoʻshmasangiz ulashish havolalaridan chiqarib qoldiriladigan maydon. @doc(concepts.privacy) sahifasiga qarang. |
 | **Ulashish havolasi** | Bitta kontakt sahifasiga xos, shaxsiy, faqat oʻqish uchun manzil. @doc(sharing.create-link) sahifasiga qarang. |
+| **Vazifa** | Siz qilmoqchi boʻlgan bitta ish, u haqida boʻlgan narsa yonida seyfda saqlanadi. Vazifalarning hali ekrani yoʻq. @doc(tasks.overview) sahifasiga qarang. |
 | **Shablon** | Kontakt sahifasining shakli: uning sahifalari, boʻlimlari va maydonlari, versiyalar bilan eʻlon qilinadi. @doc(templates.versions) sahifasiga qarang. |
 | **Qiymatlar roʻyxati** | Maydon taklif qiladigan tanlovlar, masalan, kontaktlar turkumlari. @doc(customise.value-lists) sahifasiga qarang. |
 | **Seyf** | Hayotingizning bir qismi uchun boʻlma, oʻz kontaktlari va eslatmalarini saqlaydi. Seyf odamlar guruhi ham, umumiy joy ham emas. @doc(vaults.introduction) sahifasiga qarang. |

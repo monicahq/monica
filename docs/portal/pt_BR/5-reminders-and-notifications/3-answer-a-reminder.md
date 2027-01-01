@@ -4,7 +4,7 @@ title: Responder a um lembrete
 description: Diga ao Monica se você se lembrou ou esqueceu quando chega o dia de um lembrete, e encontre o que está atrasado ou por vir.
 slug: responder-a-um-lembrete
 section: lembretes-e-notificacoes
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Responder a um lembrete
@@ -44,6 +44,8 @@ Uma resposta é definitiva. Depois que você responde a uma data, não pode muda
 
 Uma data que você deixa sem resposta fica em **Atrasado**. Isso não impede que as próximas datas cheguem.
 
+Um lembrete também pode criar uma tarefa a cada vez que chega, como @doc(tasks.overview) explica. A data e a tarefa são encerradas separadamente: responder à data não conclui a tarefa, e concluir a tarefa não responde à data.
+
 ## Quando um lembrete é interrompido
 
 Um lembrete pode ser interrompido sozinho, e a página dele então diz por quê:
@@ -51,6 +53,7 @@ Um lembrete pode ser interrompido sozinho, e a página dele então diz por quê:
 - **Nada é enviado enquanto o registro estiver excluído.** O contato de que ele trata foi excluído.
 - **Este lembrete não tem data para seguir.** Ele lia uma data de um campo, e a data foi apagada. Escreva a data de novo no contato, com **Lembrar-me desta data** marcado, para criar um novo lembrete.
 - **Este lembrete não tem campo para ler.** O campo que ele lia foi retirado do modelo do contato. Coloque o campo de volta, e o lembrete recomeça sozinho.
+- **Nada é enviado enquanto a tarefa estiver encerrada.** Reabra a tarefa, e as datas que ainda estão por vir voltam.
 
 ## Próximos passos
 

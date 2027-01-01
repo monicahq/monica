@@ -4,7 +4,7 @@ title: Bir hatırlatıcıyı yanıtlayın
 description: Bir hatırlatıcının günü geldiğinde Monica’ya hatırlayıp hatırlamadığınızı söyleyin ve neyin geciktiğini ya da yaklaştığını bulun.
 slug: bir-hatirlaticiyi-yanitlayin
 section: hatirlaticilar-ve-bildirimler
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Bir hatırlatıcıyı yanıtlayın
@@ -44,6 +44,8 @@ Yanıt kesindir. Bir tarihi yanıtladıktan sonra yanıtı değiştiremezsiniz v
 
 Yanıtsız bıraktığınız bir tarih **Gecikmiş** altında kalır. Sonraki tarihlerin gelmesini engellemez.
 
+@doc(tasks.overview) sayfasında anlatıldığı gibi, bir hatırlatıcı her geldiğinde bir görev de oluşturabilir. Tarih ile görev ayrı ayrı kapatılır: tarihi yanıtlamak görevi tamamlamaz, görevi tamamlamak da tarihi yanıtlamaz.
+
 ## Bir hatırlatıcı ne zaman durur
 
 Bir hatırlatıcı kendiliğinden durabilir ve sayfası bunun nedenini söyler:
@@ -51,6 +53,7 @@ Bir hatırlatıcı kendiliğinden durabilir ve sayfası bunun nedenini söyler:
 - **Kayıt silinmişken hiçbir şey gönderilmez.** Hakkında olduğu kişi silindi.
 - **Bu hatırlatıcının izleyeceği bir tarih yok.** Bir alandan bir tarih okuyordu ve tarih temizlendi. Yeni bir hatırlatıcı kurmak için tarihi, **Bu tarihi bana hatırlat** işaretliyken kişi üzerinde yeniden yazın.
 - **Bu hatırlatıcının okuyacağı bir alan yok.** Okuduğu alan, kişinin şablonundan çıkarıldı. Alanı geri koyun, hatırlatıcı kendiliğinden yeniden başlar.
+- **Görev kapalıyken hiçbir şey gönderilmez.** İlgili olduğu görev tamamlandı ya da iptal edildi. Görevi yeniden açın, henüz gelmemiş tarihler geri gelsin.
 
 ## Sonraki adımlar
 

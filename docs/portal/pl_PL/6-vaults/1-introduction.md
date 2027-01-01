@@ -4,7 +4,7 @@ title: Sejfy
 description: Dowiedz się, co zawiera sejf, kiedy przydaje się drugi i dlaczego sejf trzeba wybrać, zanim dodasz kogoś.
 slug: sejfy
 section: sejfy
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Sejfy
@@ -23,5 +23,6 @@ Wybierz sejf, zanim dodasz kogoś, ponieważ Monica nie może przenieść kontak
 2. @doc(vaults.settings). Zmień nazwę sejfu, jego kolor i wybierz szablon, od którego zaczynają nowe kontakty.
 3. @doc(vaults.delete). Usuń sejf i wszystko, co w nim jest.
 4. @doc(vaults.trash). Przywróć to, co zostało usunięte, albo usuń to na stałe.
+5. @doc(tasks.overview). Trzymaj to, co masz do zrobienia, przy osobach, których dotyczy.
 
 Na monicahq.com plan darmowy obejmuje jeden sejf, więc drugi wymaga pełnego dostępu.

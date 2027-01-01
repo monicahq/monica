@@ -4,7 +4,7 @@ title: Een herinnering beantwoorden
 description: Zeg tegen Monica of je eraan dacht of het vergat wanneer de dag van een herinnering komt, en vind wat te laat is of eraan komt.
 slug: herinnering-beantwoorden
 section: herinneringen-en-meldingen
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Een herinnering beantwoorden
@@ -44,6 +44,8 @@ Een antwoord is definitief. Zodra je een datum beantwoordt, kun je het antwoord 
 
 Een datum die je onbeantwoord laat, blijft onder **Te laat** staan. Dat houdt de volgende data niet tegen.
 
+Een herinnering kan ook elke keer dat ze komt een taak aanmaken, zoals @doc(tasks.overview) uitlegt. De datum en de taak worden apart afgesloten: de datum beantwoorden voltooit de taak niet, en de taak voltooien beantwoordt de datum niet.
+
 ## Als een herinnering stopt
 
 Een herinnering kan vanzelf stoppen, en haar pagina zegt dan waarom:
@@ -51,6 +53,7 @@ Een herinnering kan vanzelf stoppen, en haar pagina zegt dan waarom:
 - **Er wordt niets verzonden zolang het record verwijderd is.** Het contact waar ze over gaat is verwijderd.
 - **Deze herinnering heeft geen datum om te volgen.** Ze las een datum uit een veld, en de datum is gewist. Vul de datum opnieuw in bij het contact, met **Herinner mij aan deze datum** aangevinkt, om een nieuwe herinnering te bouwen.
 - **Deze herinnering heeft geen veld om te lezen.** Het veld dat ze las is van het sjabloon van het contact gehaald. Zet het veld terug, en de herinnering begint vanzelf opnieuw.
+- **Er wordt niets verzonden zolang de taak afgesloten is.** De taak waar ze over gaat is voltooid of geannuleerd. Heropen de taak, en de data die nog komen zijn terug.
 
 ## Volgende stappen
 

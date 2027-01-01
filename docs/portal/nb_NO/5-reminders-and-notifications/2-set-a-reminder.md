@@ -4,7 +4,7 @@ title: Opprett en påminnelse
 description: Be Monica fortelle deg om en person på en dag og et klokkeslett du velger, én gang eller etter en gjentakende plan.
 slug: opprett-en-paminnelse
 section: paminnelser-og-varsler
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Opprett en påminnelse
@@ -13,7 +13,7 @@ Be Monica fortelle deg om noe som har med en person å gjøre, på en dag du vel
 
 Si at Joey har en audition neste uke, og du vil huske å spørre ham hvordan det gikk. Du legger til en påminnelse på Joeys side, og Monica sier fra på dagen.
 
-En påminnelse du legger til her, tilhører en kontakt. Monica sier fra på selve dagen, på klokkeslettet du velger, én gang på hver kanal du har slått på. Den sender aldri noe i forkant av dagen.
+En påminnelse du legger til her, tilhører en kontakt. En påminnelse om en oppgave legges til av en assistent eller et skript, slik @doc(tasks.overview) forklarer. Monica sier fra på selve dagen, på klokkeslettet du velger, én gang på hver kanal du har slått på. Den sender aldri noe i forkant av dagen.
 
 ## Fødselsdager og andre datoer
 

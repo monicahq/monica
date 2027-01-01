@@ -4,7 +4,7 @@ title: De ord, Monica bruger
 description: Slå op, hvad hvert ord Monica bruger betyder, fra administrator og boks til konto og skabelon.
 slug: ordliste
 section: reference
-last_updated: 2026-11-23
+last_updated: 2027-01-01
 ---
 
 # De ord, Monica bruger
@@ -33,6 +33,7 @@ last_updated: 2026-11-23
 | **Afsnit** | En gruppe felter på en side, for eksempel **Kontaktoplysninger**. |
 | **Følsomt felt** | Et felt, der er skjult på skærmen, indtil du viser det, og som udelades fra delingslinks, medmindre du tager det med. Se @doc(concepts.privacy). |
 | **Delingslink** | En privat adresse, kun til læsning, til én kontakts side. Se @doc(sharing.create-link). |
+| **Opgave** | Én ting, du har tænkt dig at gøre, gemt i en boks ved siden af det, den handler om. Opgaver har ikke en skærm endnu. Se @doc(tasks.overview). |
 | **Skabelon** | Formen på en kontakts side: dens sider, afsnit og felter, udgivet i versioner. Se @doc(templates.versions). |
 | **Værdiliste** | De valg, et felt tilbyder, for eksempel kontakternes kategorier. Se @doc(customise.value-lists). |
 | **Boks** | Et rum til én del af dit liv, med sine egne kontakter og påmindelser. En boks er ikke en gruppe mennesker og ikke et delt rum. Se @doc(vaults.introduction). |

@@ -4,7 +4,7 @@ title: Responder a un recordatorio
 description: Diga a Monica si se acordó o lo olvidó cuando llega el día de un recordatorio, y encuentre lo que está atrasado o próximo.
 slug: responder-a-un-recordatorio
 section: recordatorios-y-notificaciones
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Responder a un recordatorio
@@ -44,6 +44,8 @@ Una respuesta es definitiva. Una vez que responde a una fecha, no puede cambiar 
 
 Una fecha que deja sin responder permanece en **Atrasado**. No impide que lleguen las fechas siguientes.
 
+Un recordatorio también puede crear una tarea cada vez que llega, como explica @doc(tasks.overview). La fecha y la tarea se cierran por separado: responder a la fecha no completa la tarea, y completar la tarea no responde a la fecha.
+
 ## Cuando un recordatorio se detiene
 
 Un recordatorio puede detenerse por sí solo, y su página dice entonces por qué:
@@ -51,6 +53,7 @@ Un recordatorio puede detenerse por sí solo, y su página dice entonces por qu�
 - **No se envía nada mientras el registro esté eliminado.** El contacto del que trata se eliminó.
 - **Este recordatorio no tiene ninguna fecha que seguir.** Leía una fecha de un campo y la fecha se borró. Escriba la fecha de nuevo en el contacto, con **Recordarme esta fecha** marcada, para construir un recordatorio nuevo.
 - **Este recordatorio no tiene ningún campo que leer.** El campo que leía se quitó de la plantilla del contacto. Vuelva a poner el campo y el recordatorio empieza de nuevo por sí solo.
+- **No se envía nada mientras la tarea esté cerrada.** Reabra la tarea y volverán las fechas que quedan por venir.
 
 ## Pasos siguientes
 

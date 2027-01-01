@@ -4,7 +4,7 @@ title: Atsakykite į priminimą
 description: Pasakykite Monica, ar prisiminėte, ar pamiršote, kai ateina priminimo diena, ir raskite, kas pradelsta ar artėja.
 slug: atsakykite-i-priminima
 section: priminimai-ir-pranesimai
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Atsakykite į priminimą
@@ -44,6 +44,8 @@ Atsakymas yra galutinis. Atsakius į datą, atsakymo pakeisti negalima, o nieko,
 
 Data, į kurią neatsakote, lieka skiltyje **Pradelsta**. Ji netrukdo ateiti kitoms datoms.
 
+Priminimas taip pat gali sukurti užduotį kaskart, kai ateina jo diena, kaip paaiškina @doc(tasks.overview). Data ir užduotis uždaromos atskirai: atsakius į datą, užduotis neatliekama, o atlikus užduotį, į datą neatsakoma.
+
 ## Kai priminimas sustoja
 
 Priminimas gali sustoti pats, ir jo puslapyje parašoma, kodėl:
@@ -51,6 +53,7 @@ Priminimas gali sustoti pats, ir jo puslapyje parašoma, kodėl:
 - **Kol įrašas ištrintas, niekas nesiunčiama.** Kontaktas, apie kurį jis, buvo ištrintas.
 - **Šis priminimas neturi sekamos datos.** Jis skaitė datą iš lauko, o data buvo išvalyta. Dar kartą įrašykite datą kontakte su pažymėta **Priminti man apie šią datą**, kad būtų sukurtas naujas priminimas.
 - **Šis priminimas neturi skaitomo lauko.** Laukas, kurį jis skaitė, buvo pašalintas iš kontakto šablono. Grąžinkite lauką, ir priminimas vėl pats pradės veikti.
+- **Kol užduotis uždaryta, niekas nesiunčiama.** Užduotis atlikta arba atšaukta. Atidarykite užduotį iš naujo, ir dar laukiančios datos sugrįš.
 
 ## Kiti žingsniai
 

@@ -4,7 +4,7 @@ title: Bokse
 description: Lær, hvad en boks rummer, hvornår en anden hjælper, og hvorfor du bør vælge boksen, før du tilføjer nogen.
 slug: bokse
 section: bokse
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Bokse
@@ -23,5 +23,6 @@ Vælg boksen, før du tilføjer nogen, for Monica kan ikke flytte en kontakt fra
 2. @doc(vaults.settings). Omdøb en boks, skift dens farve, og vælg den skabelon, nye kontakter starter fra.
 3. @doc(vaults.delete). Fjern en boks og alt i den.
 4. @doc(vaults.trash). Hent noget tilbage, du slettede, eller slet det for altid.
+5. @doc(tasks.overview). Gem det, du skal gøre, ved siden af de mennesker, det handler om.
 
 På monicahq.com rummer den gratis plan én boks, så en anden kræver fuld adgang.

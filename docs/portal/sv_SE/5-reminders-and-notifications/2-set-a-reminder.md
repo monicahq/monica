@@ -4,7 +4,7 @@ title: Skapa en påminnelse
 description: Be Monica berätta om en person en dag och en tid du väljer, en gång eller enligt ett återkommande schema.
 slug: skapa-en-paminnelse
 section: paminnelser-och-notiser
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Skapa en påminnelse
@@ -13,7 +13,7 @@ Be Monica berätta om något som rör en person, en dag du väljer, en gång ell
 
 Säg att Joey har en audition nästa vecka och att du vill komma ihåg att fråga hur det gick. Du lägger till en påminnelse på Joeys sida, och Monica berättar det för dig på dagen.
 
-En påminnelse som du lägger till här hör till en kontakt. Monica berättar för dig på själva dagen, vid den tid du väljer, en gång på varje kanal som du har slagit på. Den skickar aldrig något i förväg.
+En påminnelse som du lägger till här hör till en kontakt. En påminnelse om en uppgift läggs till av en assistent eller ett skript, som @doc(tasks.overview) förklarar. Monica berättar för dig på själva dagen, vid den tid du väljer, en gång på varje kanal som du har slagit på. Den skickar aldrig något i förväg.
 
 ## Födelsedagar och andra datum
 

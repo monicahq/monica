@@ -4,7 +4,7 @@ title: 保险库
 description: 了解保险库包含什么、什么时候需要第二个保险库，以及为什么应在添加某人之前先选好保险库。
 slug: baoxianku
 section: baoxianku
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # 保险库
@@ -23,5 +23,6 @@ last_updated: 2026-12-12
 2. @doc(vaults.settings)。重命名保险库、更改颜色，并选择新联系人使用的模板。
 3. @doc(vaults.delete)。删除一个保险库及其中的所有内容。
 4. @doc(vaults.trash)。恢复你删除的内容，或将其永久删除。
+5. @doc(tasks.overview)。把你要做的事放在与之相关的人旁边。
 
 在 monicahq.com 上，免费方案只包含一个保险库，因此第二个保险库需要完整权限。

@@ -4,7 +4,7 @@ title: Settu áminningu
 description: Biddu Monica að láta þig vita um manneskju á degi og tíma sem þú velur, einu sinni eða eftir endurteknri áætlun.
 slug: settu-aminningu
 section: aminningar-og-tilkynningar
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Settu áminningu
@@ -13,7 +13,7 @@ Biddu Monica að láta þig vita um eitthvað sem tengist manneskju, á degi sem
 
 Segjum að Joey eigi prufu í næstu viku og þú viljir muna að spyrja hann hvernig gekk. Þú bætir áminningu við á síðu Joey og Monica lætur þig vita á deginum.
 
-Áminning sem þú bætir við hér tilheyrir tengilið. Monica lætur þig vita á sjálfum deginum, á tímanum sem þú velur, einu sinni á hverri tilkynningarrás sem þú kveiktir á. Hún sendir aldrei neitt fyrir daginn.
+Áminning sem þú bætir við hér tilheyrir tengilið. Áminningu um verkefni bætir aðstoðarmaður eða forskrift við, eins og @doc(tasks.overview) útskýrir. Monica lætur þig vita á sjálfum deginum, á tímanum sem þú velur, einu sinni á hverri tilkynningarrás sem þú kveiktir á. Hún sendir aldrei neitt fyrir daginn.
 
 ## Afmælisdagar og aðrar dagsetningar
 

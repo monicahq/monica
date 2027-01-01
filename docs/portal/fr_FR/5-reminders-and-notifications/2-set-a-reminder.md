@@ -4,7 +4,7 @@ title: Créer un rappel
 description: Demandez à Monica de vous prévenir au sujet d’une personne, un jour et à une heure de votre choix, une seule fois ou selon un calendrier répété.
 slug: creer-un-rappel
 section: rappels-et-notifications
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Créer un rappel
@@ -13,7 +13,7 @@ Demandez à Monica de vous prévenir de quelque chose qui concerne une personne,
 
 Imaginons que Joey ait une audition la semaine prochaine, et que vous vouliez penser à lui demander comment elle s’est passée. Vous ajoutez un rappel sur la page de Joey, et Monica vous prévient le jour venu.
 
-Un rappel que vous ajoutez ici appartient à un contact. Monica vous prévient le jour même, à l’heure que vous choisissez, une fois sur chaque canal que vous avez activé. Elle n’envoie jamais rien avant ce jour.
+Un rappel que vous ajoutez ici appartient à un contact. Un rappel au sujet d’une tâche est ajouté par un assistant ou un script, comme l’explique @doc(tasks.overview). Monica vous prévient le jour même, à l’heure que vous choisissez, une fois sur chaque canal que vous avez activé. Elle n’envoie jamais rien avant ce jour.
 
 ## Anniversaires et autres dates
 

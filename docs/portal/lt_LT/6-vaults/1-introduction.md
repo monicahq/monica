@@ -4,7 +4,7 @@ title: Seifai
 description: Sužinokite, ką saugo seifas, kada praverčia antras ir kodėl seifą verta pasirinkti prieš pridedant žmogų.
 slug: seifai
 section: seifai
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Seifai
@@ -23,5 +23,6 @@ Seifą pasirinkite prieš pridėdami žmogų, nes Monica negali perkelti kontakt
 2. @doc(vaults.settings). Pervardykite seifą, pakeiskite jo spalvą ir pasirinkite šabloną, nuo kurio prasideda nauji kontaktai.
 3. @doc(vaults.delete). Pašalinkite seifą ir viską, kas jame yra.
 4. @doc(vaults.trash). Atkurkite ištrintą dalyką arba ištrinkite jį visam laikui.
+5. @doc(tasks.overview). Laikykite tai, ką turite padaryti, šalia žmonių, su kuriais tai susiję.
 
 Adresu monicahq.com nemokamas planas apima vieną seifą, todėl antram reikia visos prieigos.

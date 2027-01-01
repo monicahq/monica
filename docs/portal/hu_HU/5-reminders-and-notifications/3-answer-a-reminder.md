@@ -4,7 +4,7 @@ title: Emlékeztetőre válaszolás
 description: Mondd meg a Monicának, hogy emlékeztél-e vagy elfelejtetted, amikor eljön egy emlékeztető napja, és találd meg, mi esedékes vagy mi következik.
 slug: emlekeztetore-valaszolas
 section: emlekeztetok-es-ertesitesek
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Emlékeztetőre válaszolás
@@ -44,6 +44,8 @@ A válasz végleges. Miután megválaszoltál egy dátumot, nem módosíthatod a
 
 A megválaszolatlanul hagyott dátum a **Lejárt** alatt marad. Nem akadályozza meg a következő dátumok érkezését.
 
+Egy emlékeztető minden alkalommal feladatot is létrehozhat, ahogy a @doc(tasks.overview) oldal elmagyarázza. A dátum és a feladat külön zárul le: a dátum megválaszolása nem fejezi be a feladatot, és a feladat befejezése nem válaszol a dátumra.
+
 ## Amikor egy emlékeztető leáll
 
 Egy emlékeztető magától leállhat, és az oldala ilyenkor megmondja, miért:
@@ -51,6 +53,7 @@ Egy emlékeztető magától leállhat, és az oldala ilyenkor megmondja, miért:
 - **Semmi sem megy ki, amíg a rekord törölve van.** A névjegy, amelyről szól, törölve lett.
 - **Ennek az emlékeztetőnek nincs követendő dátuma.** Egy mezőből olvasott dátumot, és a dátum törölve lett. Írd be újra a dátumot a névjegyen, az **Emlékeztess erre a dátumra** bejelölve, hogy új emlékeztetőt építs.
 - **Ennek az emlékeztetőnek nincs olvasható mezője.** A mező, amelyet olvasott, le lett véve a névjegy sablonjáról. Tedd vissza a mezőt, és az emlékeztető magától újraindul.
+- **Semmi sem megy ki, amíg a feladat le van zárva.** A feladatot, amelyről szól, befejezték vagy visszavonták. Nyisd meg újra a feladatot, és a még hátralévő dátumok visszatérnek.
 
 ## Következő lépések
 

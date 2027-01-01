@@ -4,7 +4,7 @@ title: Criar um lembrete
 description: Peça ao Monica que avise você sobre uma pessoa em um dia e horário à sua escolha, uma vez ou em um calendário repetido.
 slug: criar-um-lembrete
 section: lembretes-e-notificacoes
-last_updated: 2026-12-20
+last_updated: 2027-01-01
 ---
 
 # Criar um lembrete
@@ -13,7 +13,7 @@ Peça ao Monica que avise você sobre algo ligado a uma pessoa, em um dia que vo
 
 Digamos que Joey tenha um teste de elenco na semana que vem e você queira se lembrar de perguntar como foi. Você adiciona um lembrete na página de Joey, e o Monica avisa você no dia.
 
-Um lembrete adicionado aqui pertence a um contato. O Monica avisa você no próprio dia, no horário que você escolher, uma vez em cada canal que você ativou. Ela nunca envia nada antes do dia.
+Um lembrete adicionado aqui pertence a um contato. Um lembrete sobre uma tarefa é adicionado por um assistente ou um script, como @doc(tasks.overview) explica. O Monica avisa você no próprio dia, no horário que você escolher, uma vez em cada canal que você ativou. Ela nunca envia nada antes do dia.
 
 ## Aniversários e outras datas
 

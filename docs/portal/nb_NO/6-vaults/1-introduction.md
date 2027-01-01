@@ -4,7 +4,7 @@ title: Hvelv
 description: Lær hva et hvelv rommer, når et andre hvelv hjelper, og hvorfor du bør velge hvelv før du legger til noen.
 slug: hvelv
 section: hvelv
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Hvelv
@@ -23,5 +23,6 @@ Velg hvelv før du legger til noen, fordi Monica ikke kan flytte en kontakt fra 
 2. @doc(vaults.settings). Gi et hvelv nytt navn, endre fargen og velg malen nye kontakter starter fra.
 3. @doc(vaults.delete). Fjern et hvelv og alt i det.
 4. @doc(vaults.trash). Hent tilbake noe du har slettet, eller slett det for godt.
+5. @doc(tasks.overview). Ta vare på det du må gjøre, ved siden av personene det gjelder.
 
 På monicahq.com rommer den gratis planen ett hvelv, så et andre krever full tilgang.

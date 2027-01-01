@@ -4,7 +4,7 @@ title: Seyflar
 description: Seyf nimani saqlashini, ikkinchisi qachon foydali ekanini va nega kimnidir qoʻshishdan oldin seyfni tanlash kerakligini bilib oling.
 slug: seyflar
 section: seyflar
-last_updated: 2026-12-12
+last_updated: 2027-01-01
 ---
 
 # Seyflar
@@ -23,5 +23,6 @@ Kimnidir qoʻshishdan oldin seyfni tanlang, chunki Monica kontaktni bir seyfdan 
 2. @doc(vaults.settings). Seyf nomini oʻzgartiring, rangini almashtiring va yangi kontaktlar boshlanadigan shablonni tanlang.
 3. @doc(vaults.delete). Seyfni va undagi hamma narsani olib tashlang.
 4. @doc(vaults.trash). Oʻchirgan narsangizni qaytaring yoki butunlay oʻchiring.
+5. @doc(tasks.overview). Qilishingiz kerak boʻlgan ishlarni ular tegishli boʻlgan odamlar yonida saqlang.
 
 monicahq.com da bepul tarif bitta seyfni oʻz ichiga oladi, shuning uchun ikkinchisi uchun toʻliq kirish kerak.

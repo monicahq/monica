@@ -4,7 +4,7 @@ title: Rispondi a un promemoria
 description: Di’ a Monica se te ne sei ricordato o l’hai dimenticato quando arriva il giorno di un promemoria, e trova ciò che è in ritardo o in arrivo.
 slug: rispondi-a-un-promemoria
 section: promemoria-e-notifiche
-last_updated: 2026-11-13
+last_updated: 2027-01-01
 ---
 
 # Rispondi a un promemoria
@@ -44,6 +44,8 @@ Una risposta è definitiva. Una volta risposto a una data, non puoi cambiare la 
 
 Una data a cui non rispondi resta sotto **In ritardo**. Non impedisce alle date successive di arrivare.
 
+Un promemoria può anche creare un compito ogni volta che cade, come spiega @doc(tasks.overview). La data e il compito si chiudono separatamente: rispondere alla data non completa il compito, e completare il compito non risponde alla data.
+
 ## Quando un promemoria si ferma
 
 Un promemoria può fermarsi da solo, e la sua pagina dice allora perché:
@@ -51,6 +53,7 @@ Un promemoria può fermarsi da solo, e la sua pagina dice allora perché:
 - **Non viene inviato nulla finché la scheda è eliminata**: il contatto di cui si tratta è stato eliminato.
 - **Questo promemoria non ha nessuna data da seguire**: leggeva una data da un campo, e la data è stata cancellata. Scrivi di nuovo la data sul contatto, con **Ricordami questa data** selezionato, per costruire un nuovo promemoria.
 - **Questo promemoria non ha nessun campo da leggere**: il campo che leggeva è stato tolto dal modello del contatto. Rimetti il campo, e il promemoria riparte da solo.
+- **Non viene inviato nulla finché il compito è chiuso**: il compito di cui si tratta è completato o annullato. Riapri il compito, e le date ancora da venire tornano.
 
 ## Passi successivi
 
